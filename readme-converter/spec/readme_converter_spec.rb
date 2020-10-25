@@ -113,4 +113,31 @@ describe ReadmeConverter do
     end
   end
 
+  describe 'api header block' do
+    let (:block) {
+      <<~STRING
+        [block:api-header]
+        {
+          "title": "Some heading"
+        }
+        [/block]
+      STRING
+    }
+
+    let(:block_md) {
+      '# Some heading'
+    }
+
+    describe '.get_markdown' do
+
+      let (:subject) {
+        ApiHeaderBlockReplacer.new(block).get_markdown
+      }
+
+      it 'replaces with the correct markdown' do
+        expect(subject).to eq block_md
+      end
+    end
+  end
+
 end

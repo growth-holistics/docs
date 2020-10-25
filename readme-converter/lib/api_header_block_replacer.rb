@@ -7,21 +7,10 @@ class ApiHeaderBlockReplacer
   end
 
   def get_markdown()
-    json_string = block_string.strip[12..-9]
+    json_string = block_string.strip[18..-9]
     h = JSON.parse(json_string)
 
-    markdowns = h['codes'].map do |item|
-      code = item['code']
-      language = item['language']
-      puts "  Language: #{language}"
-
-      <<-MARKDOWN
-```#{language}
-      #{code}
-```
-      MARKDOWN
-    end
-    markdowns.join("\n")
+    "# #{h['title']}"
   end
 
   def self.scan(body)

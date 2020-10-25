@@ -3,6 +3,7 @@ require 'json'
 require 'pry'
 require_relative 'image_block_replacer'
 require_relative 'code_block_replacer'
+require_relative 'api_header_block_replacer'
 
 class Doc
   attr_accessor :body, :title, :slug, :excerpt
@@ -67,6 +68,7 @@ class ReadmeConverter
 
       doc.body = ImageBlockReplacer.scan(doc.body)
       doc.body = CodeBlockReplacer.scan(doc.body)
+      doc.body = ApiHeaderBlockReplacer.scan(doc.body)
 
       filepath = "gen_docs/#{slug}.md"
       puts "Writing to file #{filepath}..."
