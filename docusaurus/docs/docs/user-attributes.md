@@ -13,7 +13,7 @@ Once defined, a User Attribute will be created globally for all Users and User G
 
 **Row-level Permission control for Reporting (Datasets, Dashboards)**
 
-Please navigate to **[Row Level Permission](/v3.0/docs/row-level-permission)** to understand more on how it works.
+Please navigate to **[Row Level Permission](row-level-permission.md)** to understand more on how it works.
 <br />
 
 **Row-level Permission using System Email**
@@ -92,7 +92,7 @@ Here are settings for each User Attribute:
 
 - **Name**: must be standardized and unique within an organization's scope, as this will be used across **Holistics's Analytics Modeling Language (coming soon)**. Attribute's name can only contain lowercase letters, numbers, underscores, and cannot start with a number.
 - **Label**: a user-friendly way to display the Attribute name.
-- **Type**: Currently there are four types: Text, TrueFalse, Number. Date. These types need to match with Dataset's field types in **[Row-level Permission Settings](/v3.0/docs/row-level-permission).**
+- **Type**: Currently there are four types: Text, TrueFalse, Number. Date. These types need to match with Dataset's field types in **[Row-level Permission Settings](row-level-permission.md).**
     - **Text**: To specify an array of string values, for example, Country, Department...
     - **TrueFalse**: To specify `f` for false value, `t` for true value
     - **Number**: To specify an array of number values, for example, User ID, Store ID...

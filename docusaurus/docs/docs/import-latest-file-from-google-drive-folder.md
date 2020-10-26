@@ -16,7 +16,7 @@ Here is a quick 3-step process for querying the latest file in your drive's fold
 ### 1. Set up a data source to allow data imports
 
 Set up your SQL database to allow write access for a given data source.
-Please check our docs on <a href="/connecting-your-data-source/">how to connect your database to Holistics</a>. 
+Please check our docs on [how to connect your database to Holistics](connect-database.md). 
 
 ### 2. Set up files in Google Drive
 

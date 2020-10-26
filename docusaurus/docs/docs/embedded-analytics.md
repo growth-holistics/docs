@@ -256,7 +256,8 @@ The final iframe code would look like:
 ```
 
 
-<img src="https://cdn.holistics.io/docs-images/embed/embed-web.png" style="max-width: 600px" />
+![](https://cdn.holistics.io/docs-images/embed/embed-web.png)
+
 # Security
 For security purpose, it's recommended to use HTTPS when embedding Holistics in your side.
 

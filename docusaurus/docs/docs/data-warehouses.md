@@ -34,7 +34,7 @@ List of currently supported data warehouses:
   </li>
 </ul>
 </div>
-<style></style>
+
 
 # Connect to your Data Warehouse
 ## When you are getting started with Holistics

@@ -10,13 +10,9 @@ id: settings
 The time zone set will be applied to your relative date resolution (i.e `yesterday`, `2 weeks ago`,...)
 
 ##Friendly Loading Message
-<div>
-  <p>
-   Please check <a href="https://docs.holistics.io/docs/friendly-loading-messages"> Friendly Loading Message </a>docs
-  </p>
-</div>
 
-<style></style>
+Please check [Friendly Loading Message](friendly-loading-messages.md)
+
 
 # Email Schedule Settings
 
@@ -31,8 +27,6 @@ However, for some technical reason, after changing the Sender's Name and Email, 
 <div>
 <p>Check <a href="https://docs.holistics.io/docs/themes-and-colors#section-color-palettes"> Color Palettes</a> for more information</p>
 </div>
-
-<style></style>
 
 
 
@@ -58,8 +52,6 @@ Users could also set Default Cache Duration (120 minutes for example)
   </p>
 </div>
 
-<style></style>
-
 
 
 # Maintenance Mode
@@ -84,4 +76,3 @@ Users could also set Default Cache Duration (120 minutes for example)
   <p>Check <a href="https://docs.holistics.io/docs/whitelist-ip-addresses">IP Whitelisting</a> for more information</p>
 </div>
 
-<style></style>

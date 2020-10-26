@@ -14,7 +14,7 @@ The **Google Analytics Data Model** lets you load your GA data into your relatio
 
 
 :::warning Requirement
-Please note that you need a [Data Warehouse](data-warehouse.md#section-supported-data-warehouse) to load your Google Analytics data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
+Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your Google Analytics data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
 :::
 
 ## 1. Go to Data Modeling page
@@ -160,12 +160,12 @@ For more details, please refer to [Google Analytics's Filter Syntax docs](https:
 After that, click **Validate query** to Preview your data, then Execute.
 
 ##5. Advanced Settings
-From [Advanced Settings](third-party-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 # Other Notes
 
 ## Relative Date
-Holistics allows relative date range when loading data from Google Analytics. Please refer to [Working With Dates - Relative Date Syntax](working-with-date.md#section-relative-date-syntax) for more information.
+Holistics allows relative date range when loading data from Google Analytics. Please refer to [Working With Dates - Relative Date Syntax](working-with-dates.md#section-relative-date-syntax) for more information.
 
 ![](https://cdn.holistics.io/docs/readme/acb1aff-Screenshot_2.png)
 

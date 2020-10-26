@@ -59,7 +59,7 @@ In some cases, you will see we apply SELECT DISTINCT in the underlying query for
 
 ![](https://cdn.holistics.io/docs/readme/b3b5250-Screenshot_4.png)
 
-First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](fan-out-issue.md)
+First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](/faqs/fan-out-issue.md)
 
 Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data.
 Let's say for example, you have a model/table recording each and every customers' orders

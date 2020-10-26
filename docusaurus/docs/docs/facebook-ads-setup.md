@@ -10,7 +10,7 @@ The **Facebook Ads Data Model** lets you load data from your Facebook Ads to you
 # Model your Facebook Ads data
 
 :::warning Requirement
-Please note that you need a [Data Warehouse](data-warehouse.md#section-supported-data-warehouse) to load your Facebook Ads data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
+Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your Facebook Ads data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
 :::
 
 ## 1. Go to Data Modeling page
@@ -70,7 +70,7 @@ Now that you can click **Test Connection** and connect to your facebook ads data
 
 
 ##4. Advanced Settings
-From [Advanced Settings](third-party-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 ##5. Additional data
 Here are details of our supported tables.

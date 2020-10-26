@@ -21,12 +21,12 @@ module.exports = {
           label: 'Docs',
           position: 'left',
         },
-        {
-          to: '/guides/',
-          label: 'Guides',
-          activeBasePath: 'guides',
-          position: 'left',
-        },
+        // {
+        //   to: '/guides/',
+        //   label: 'Guides',
+        //   activeBasePath: 'guides',
+        //   position: 'left',
+        // },
         {
           to: '/faqs/',
           label: 'FAQs',
@@ -72,10 +72,6 @@ module.exports = {
         {
           title: 'More',
           items: [
-            {
-              label: 'Blog',
-              to: 'blog',
-            },
             {
               label: 'GitHub',
               href: 'https://github.com/facebook/docusaurus',

@@ -184,6 +184,7 @@ module.exports = {
         'docs/job-queue-management',
         'docs/whitelist-ip-addresses',
         'docs/enterprise-features',
+        'docs/data-caching',
       ]
     },
   ],

@@ -19,17 +19,14 @@ Start using this feature by clicking on the **Schedule to Slack** button at any 
 
 You will be redirected to Slack authorization page and asked for a Slack team you want to send to. This authorization process is required for any user since Holistics can only post to Slack channels which user has access to.
 
-<p class="image-wrapper text-center">
-  <img src="https://cdn.holistics.io/docs-images/integrations/slack/slack-authorization.png" style="max-height: 400px; width: auto;" />
-</p>
+![](https://cdn.holistics.io/docs-images/integrations/slack/slack-authorization.png)
 
 
 ## Selecting Team
 The first authorization with Slack requires an **admin role**. This authorization determines the Slack team connecting to the Holistics tenant. A Holistics tenant can connect to only 1 Slack team at a time.
 
-<p class="image-wrapper text-center">
-  <img src="https://cdn.holistics.io/docs-images/integrations/slack/slack-team.png" /> 
-</p>
+![](https://cdn.holistics.io/docs-images/integrations/slack/slack-team.png)
+
 
 To change your Slack team or disable Slack integration please visit: <a href="https://secure.holistics.io/manage/integrations" target="_blank">Integrations Settings</a>
 
@@ -39,13 +36,10 @@ This feature allows scheduling reports and sending the result to Slack channel.
 
 From the Slack schedule form, you can choose public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
 
-<p class="image-wrapper text-center">
-  <img src="https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-form-1.png" style="max-height: 500px; width: auto;" /> 
-</p>
+![](https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-form-1.png)
 
-<p class="image-wrapper text-center">
-  <img src="https://cdn.holistics.io/docs-images/integrations/slack/slack-message-preview.png" style="max-height: 400px; width: auto;" /> 
-</p>
+
+![](https://cdn.holistics.io/docs-images/integrations/slack/slack-message-preview.png)
 
 ##Slack Schedule for Dashboard
 You can now schedule a whole Dashboard to send to your Slack channel.

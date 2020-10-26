@@ -17,7 +17,7 @@ To help our customers make use of both the power of MongoDB and SQL databases, H
 # Model your MongoDB data
 
 :::warning Requirement
-Please note that you need a [Data Warehouse](data-warehouse.md#section-supported-data-warehouse) to load your MongoDB data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
+Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your MongoDB data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
 :::
 
 ## 1. Go to Data Modeling page
@@ -36,7 +36,7 @@ By default, your first MongoDB integration in the list will be selected. If you 
 ![](https://cdn.holistics.io/docs/readme/c2928dd-mongo_connect.png)
 
 ##4. Advanced Settings
-From [Advanced Settings](third-party-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 
 ##5. Get value for column where values are arrays of key-value pairs like below:
@@ -60,4 +60,4 @@ If you are using PostgreSQL as your Data Warehouse, in order to extract only the
 * For nested object, you can use MongoDB dot notation to navigate to the wanted value.
 * When specifying where_clause, you need to specify a JSON object similar to find() method of MongoDB.
 
-For more detailed information on incremental loads for MongoDB, please have a look at our supporting documentation on [Incremental Imports for loading data from MongoDB](imports-incremental.md)
+For more detailed information on incremental loads for MongoDB, please have a look at our supporting documentation on [Incremental Imports for loading data from MongoDB](https://docs.holistics.io/v2.0.0/docs/imports-incremental)

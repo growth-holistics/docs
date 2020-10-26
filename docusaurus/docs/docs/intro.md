@@ -21,7 +21,7 @@ The Holistics experience consists of six large components:
 - [**Data Consolidation:** ](import-data.md) Bring your data from multiple different sources to a central storage (data warehouse).
 - [**Data Transformation:**](transform-data.md) Clean, transform and standardize your data for better usability and query performance
 - [**Data Modeling:**](data-modeling.md) Map your business and data logic. Add context to your data to make knowledge accessible to your organization
-- [**Data Exploration:**](dataset.md) Dig deeper into your data with a familiar drag-and-drop experience
+- [**Data Exploration:**](datasets.md) Dig deeper into your data with a familiar drag-and-drop experience
 - [**Data Visualization & Reporting:**](visualizations.md) Bring your data alive with Holistics's reports, dashboards and visualizations system
 - **Data Delivery:** Push your reports and dashboards directly to your end-user in their preferred channel
 

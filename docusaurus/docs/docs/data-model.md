@@ -21,10 +21,10 @@ From a model structure's view we can see the following components:
 To fully grasp the concept of Data Model, let's go through the following points:
 
 - Types of Data Model: 
-    - [Base Models](base-model.md) 
-    - [Import Models](third-party-models.md) 
-    - [Transform Models](derived-model.md) 
-- [Dependencies](derived-model.md) 
+    - [Base Models](base-models.md) 
+    - [Import Models](import-models.md) 
+    - [Transform Models](transform-models.md) 
+- [Dependencies](transform-models.md) 
 - [Relationships](relationships.md) 
 - [Persistence/Storage settings](storage-settings.md) 
 
@@ -66,7 +66,7 @@ Holistics 3.0 can visualize these dependencies in a **Dependency map.** This map
 - Trace the data lineage of a model to have better context of your data
 - Trace data inaccuracies to parent models
 
-For more details on how to specify dependencies between models, please visit [Derived Model](derived-model.md).
+For more details on how to specify dependencies between models, please visit [Derived Model](transform-models.md).
 
 # Relationship
 

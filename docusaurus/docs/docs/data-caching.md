@@ -64,4 +64,4 @@ It is possible to set multiple preloading schedules in **Additional Preloads** s
 
 **Answer:**
 When the filter value changes, the underlying query changed thus invalidated the cache. 
-What we can suggest is that you can use our [Data Transforms](data-transforms.md)  functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
+What we can suggest is that you can use our [Data Transforms](transform-data.md)  functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.

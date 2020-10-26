@@ -25,7 +25,7 @@ Holistics supports most common SQL databases, including:
 - Amazon Redshift
 - ...
 
-We also support a number of popular third-party data sources for data importing and visualization. Please visit [Supported Databases](supported-databases.md) for the full list.
+We also support a number of popular third-party data sources for data importing and visualization. Please visit [Supported Databases](data-warehouses.md) for the full list.
 
 # Frequently Asked Questions 
 

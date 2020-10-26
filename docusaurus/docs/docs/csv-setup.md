@@ -5,7 +5,7 @@ id: csv-setup
 # Model your CSV data
 
 :::warning
-Please note that you need a [Data Warehouse](data-warehouse.md#section-supported-data-warehouse) to load your CSV file into. If you don't have any, please create one or contact us via [support@holistics.io](mailto:support@holistics.io).
+Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your CSV file into. If you don't have any, please create one or contact us via [support@holistics.io](mailto:support@holistics.io).
 :::
 
 ## 1. Go to Data Modeling page
@@ -24,7 +24,7 @@ You can click, or simply drag your CSV file into the blank space to upload your 
 ![](https://cdn.holistics.io/docs/readme/dbbf8c8-preview-csv.png)
 
 ##4. Advance Settings
-From [Advanced Settings](third-party-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 
 ![](https://cdn.holistics.io/docs/readme/1252448-sync-config-csv.png)

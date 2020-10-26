@@ -29,7 +29,8 @@ FROM jobs J
 
 You can see that the `CASE WHEN J.status` is something that will appear again in other reports with Status column. So we can define a `{{ @job_status(status) }}` query template as follows:
 
-<img src="https://cdn.holistics.io/docs-images/query_template.png" style="max-width:550px" />
+![](https://cdn.holistics.io/docs-images/query_template.png)
+
 
 Then rewrite your report's SQL as:
 
@@ -47,10 +48,12 @@ Now, whenever your report runs, the query template will automatically be replace
 Using variables inside query templates allows you to accept additional parameters, when your query template runs inside a report. 
 
 The basic query template with variable structure is `template(variable1, variable2)`. In this example, the query template `age_groups` accepts two variables that were added, `field` and `range`. So this query template with variable would operate as `age_groups(field, range)` when called, and pass the respective input values into the query template.
-<img src="https://cdn.holistics.io/docs-images/qt-variable-add.png" style="max-width:550px" />
+
+![](https://cdn.holistics.io/docs-images/qt-variable-add.png)
 
 Here you can see it in action in a report. In this report, the `field` variable has accepted a line of SQL code `EXTRACT(year from age...)`, while `range` accepted a shared filter input called `age_groups` that was added to the report.
-<img src="https://cdn.holistics.io/docs-images/qt-variables.png" style="max-width:550px" />
+
+![](https://cdn.holistics.io/docs-images/qt-variables.png)
 
 ### Notes
 
