@@ -1,7 +1,7 @@
 module.exports = {
   title: 'Holistics Docs',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
-  url: 'https://your-docusaurus-test-site.com',
+  url: 'https://docs4.holistics.io',
   baseUrl: '/',
   onBrokenLinks: 'throw',
   favicon: 'img/favicon.ico',
