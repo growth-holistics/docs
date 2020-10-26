@@ -4,21 +4,21 @@ id: metric-kpi
 ---
 In Holistics, Metric/KPI visualization presents your data as a single number. This is a simple yet effective way to draw attention and invite further data exploration.
 
-# When to use Metric/KPI?
+## When to use Metric/KPI?
 
 Sometimes, a number is worth a thousand words.
 Metric/KPI visualization is the best choice when you just want a snapshot of your performance, or quickly compare your number with another value (for example, past performance, goals...)
 
 ![](https://cdn.holistics.io/docs/readme/e035cb2-Selection_436.png)
 
-# Create a Metric/KPI
+## Create a Metric/KPI
 
 To create a Metric/KPI, simply select the visualization and drag the necessary measure into **Value** field. 
 You can optionally include a **Comparison Value** to give your number more context, for example, last month's number, or a goal. When you doing so, both the value and comparison value will be displayed in a tooltip.
 
 ![](https://cdn.holistics.io/docs/readme/5790dff-Selection_438.png)
 
-# Styling options
+## Styling options
 
 ![](https://cdn.holistics.io/docs/readme/d529b0a-styling_metrickpi.png)
 

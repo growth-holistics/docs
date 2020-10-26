@@ -5,7 +5,9 @@ id: amazon-aws-athena-setup
 The following steps will help you setup connection to your Athena Instance. Please ensure that you have an Amazon IAM account, and an S3 bucket.
 
 You can follow this video for a walkthrough of the steps, or skip ahead to follow the instructions below.
-<iframe src="https://www.youtube.com/watch?v=_-uJn8JJzlg"></iframe>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/_-uJn8JJzlg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 
 ## Step 1: Create an Holistics User in Amazon IAM Console
 
@@ -29,7 +31,7 @@ Create an Athena database using [AWS Athena Console](https://console.aws.amazon.
 
 ![](https://cdn.holistics.io/docs/readme/0f84b5e-create_db.png)
 
-Visit <a target="_blank" href="https://secure.holistics.io/data_sources">Data Source page</a> and add a new data source. Select AWS Athena data source type, then fill in the form:
+Visit (https://secure.holistics.io/data_sources) and add a new data source. Select AWS Athena data source type, then fill in the form:
 
 - **Region**: AWS region hosting Athena database, source file S3 buckets, and query result S3 bucket. 
 - **Database Name**: Specify the default database. Other databases can still be accessed, but Holistics treats this database as the default database.
