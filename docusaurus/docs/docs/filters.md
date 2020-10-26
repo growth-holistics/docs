@@ -2,7 +2,8 @@
 title: "Filters"
 id: filters
 ---
-# How filters work
+
+## How filters work
 
 Filters can be added to Dashboards to control the data displayed in the widgets. When interacting with a dashboard filter (selecting operators, filter values...), a final condition will be applied to the widgets that use the filter.
 
@@ -12,7 +13,7 @@ Filters can be added to Dashboards to control the data displayed in the widgets.
 
 ![](https://cdn.holistics.io/docs/readme/1659c33-Untitled_1.png)
 
-# Structure of a filter
+## Structure of a filter
 
 - **Operator**: specify the comparison type, for example IS, IS NOT...
 - **Value**: the value of the filter. The value you can select/input depends on the [data type](data-types.md) of the filter.
@@ -20,19 +21,19 @@ Filters can be added to Dashboards to control the data displayed in the widgets.
 
 ![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
 
-# Filter types
+## Filter types
 
 Please follow the links for more details about each type of filter
 
-- [Field Filters](field-filters.md): Filters of this type get values from a field available in a [Dataset](datasets.md) 
+- [Field Filters](filters/field-filters.md): Filters of this type get values from a field available in a [Dataset](datasets.md) 
 - **Manual-input Filters**: Filters that requires you to manually input filter values. These include:
-  - [Text Filters](text-filters.md) 
-  - [Number Filters](number-filters.md) 
-  - [Date Filters](date-filters.md) 
-  - [True/False Filters](truefalse-filters.md) 
+  - [Text Filters](filters/text-filters.md) 
+  - [Number Filters](filters/number-filters.md) 
+  - [Date Filters](filters/date-filters.md) 
+  - [True/False Filters](filters/truefalse-filters.md) 
 
 
-# Add filters to a dashboard
+## Add filters to a dashboard
 
 In Dashboard editor view, create filters by clicking the funnel icon along the top right corner.
 

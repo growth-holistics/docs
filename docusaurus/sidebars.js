@@ -95,12 +95,12 @@ module.exports = {
           label: 'Filters',
           items: [
             'docs/filters',
-            'docs/field-filters',
-            'docs/text-filters',
-            'docs/number-filters',
-            'docs/date-filters',
-            'docs/truefalse-filters',
             'docs/filter-suggestions',
+            'docs/filters/field-filters',
+            'docs/filters/text-filters',
+            'docs/filters/number-filters',
+            'docs/filters/date-filters',
+            'docs/filters/truefalse-filters',
           ]
         },
         {

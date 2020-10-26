@@ -2,7 +2,7 @@
 title: "Filter Suggestions"
 id: filter-suggestions
 ---
-By default, in dashboards or data explorations, when a user enters a value in a [text filter](https://docs.holistics.io/docs/text-filters), Holistics will suggest options that match what the user enters.
+By default, in dashboards or data explorations, when a user enters a value in a [text filter](filters/text-filters.md), Holistics will suggest options that match what the user enters.
 
 ![](https://cdn.holistics.io/docs/readme/c8fa0eb-Filter_Suggestion.gif)
 
