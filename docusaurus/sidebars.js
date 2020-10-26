@@ -4,7 +4,7 @@ module.exports = {
       type: 'category',
       label: 'Holistics',
       items: [
-        'docs/introduction',
+        'docs/intro',
       ]
     },
     {
@@ -188,11 +188,11 @@ module.exports = {
     },
   ],
   guides: [
-    'guides/index',
+    'guides/intro',
     'guides/setup-bigquery',
   ],
   faqs: [
-    'faqs/index',
+    'faqs/intro',
     'faqs/fan-out-issue'
   ]
 };

@@ -1,6 +1,6 @@
 ---
 title: "Introduction"
-id: introduction
+slug: /docs/
 ---
 # What is Holistics?
 

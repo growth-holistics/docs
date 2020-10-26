@@ -16,19 +16,19 @@ module.exports = {
       },
       items: [
         {
-          to: '/docs/introduction',
+          to: '/docs/',
           activeBasePath: 'docs',
           label: 'Docs',
           position: 'left',
         },
         {
-          to: '/guides/index',
+          to: '/guides/',
           label: 'Guides',
           activeBasePath: 'guides',
           position: 'left',
         },
         {
-          to: '/faqs/index',
+          to: '/faqs/',
           label: 'FAQs',
           activeBasePath: 'faqs',
           position: 'left',

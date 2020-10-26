@@ -1,5 +1,6 @@
 ---
 title: Guides
+slug: /guides/
 ---
 
 * Basic Modules
