@@ -8,7 +8,7 @@ For example:
 - To see revenue on a specific date
 - To see user growth in the last 3 weeks
 
-Date Filter can be applied to fields of Date and Datetime [data type](data-types.md).
+Date Filter can be applied to fields of Date and Datetime [data type](/docs/data-types.md).
 
 ![](https://cdn.holistics.io/docs/readme/b02d061-Selection_193.png)
 

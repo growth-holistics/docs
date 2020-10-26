@@ -28,7 +28,7 @@ Then click Submit.
 
 ## View Annotations on Chart
 
-The annotations will appear in charts with a time axis, for example [Line Chart](line-chart.md), [Column Chart](column-chart.md), [Area Chart](area-chart.md).
+The annotations will appear in charts with a time axis, for example [Line Chart](charts/line-chart.md), [Column Chart](charts/column-chart.md), [Area Chart](charts/area-chart.md).
 
 The letters on the chart represent annotations on that date. When clicking on the letters, the annotation sidebar will expand.
 
