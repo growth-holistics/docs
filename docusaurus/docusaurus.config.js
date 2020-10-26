@@ -21,12 +21,12 @@ module.exports = {
           label: 'Docs',
           position: 'left',
         },
-        // {
-        //   to: '/guides/',
-        //   label: 'Guides',
-        //   activeBasePath: 'guides',
-        //   position: 'left',
-        // },
+        {
+          to: '/guides/',
+          label: 'Guides',
+          activeBasePath: 'guides',
+          position: 'left',
+        },
         {
           to: '/faqs/',
           label: 'FAQs',
