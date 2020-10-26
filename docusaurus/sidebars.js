@@ -204,6 +204,7 @@ module.exports = {
   ],
   faqs: [
     'faqs/intro',
+    'faqs/create-reports-from-sql',
     'faqs/fan-out-issue'
   ]
 };

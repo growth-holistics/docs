@@ -1,5 +1,5 @@
 ---
-title: "Google Sheets Scheduled Export"
+title: "Google Sheets Export Schedules"
 id: export-google-sheet
 ---
 Google Sheets Export is a feature that allows you to automatically export data from a report/chart widget to a Google spreadsheet.
@@ -9,7 +9,7 @@ This is useful when you want to push raw data from your database into google she
 ![](https://cdn.holistics.io/docs/readme/c01c96c-google-sheet-sample-1.png)
 
 
-# How It Works
+## How It Works
 In dashboard view page, click **Schedules** on the top right > Select **Google Spreadsheet**, then follow the instructions:
 
 - **Destination sheet & Worksheet**: Select a spreadsheet and specific worksheet to which you want to export data.
@@ -24,7 +24,8 @@ Do note that at the moment, only the underlying data behind the charts/widgets w
 ![](https://cdn.holistics.io/docs/readme/cd85cba-Screen_Shot_2020-08-07_at_2.35.31_PM.png)
 
 
-# FAQs
+## FAQs
+
 ### Will the entire Google Spreadsheet document (with multiple sheets) be overriden?
 
 No. Each schedule will export data from a single chart widget into a single sheet in your spreadsheet document. The other sheets will remain intact.
