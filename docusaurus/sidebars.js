@@ -149,6 +149,7 @@ module.exports = {
       items: [
         'docs/embedded-analytics',
         'docs/concurrent-workers',
+        'docs/how-to-embed-your-holistics-dashboard',
       ]
     },
     {
@@ -191,8 +192,15 @@ module.exports = {
   guides: [
     'guides/intro',
     'guides/setup-bigquery',
-    'guides/create-cloud-db',
-    'guides/how-to-embed-your-holistics-dashboard',
+    {
+      type: 'category',
+      label: 'Spinning up Data Warehouse',
+      collapsed: false,
+      items: [
+        'guides/create-cloud-db',
+
+      ]
+    },
   ],
   faqs: [
     'faqs/intro',
