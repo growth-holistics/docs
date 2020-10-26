@@ -2,17 +2,20 @@
 title: "Embedded Analytics"
 id: embedded-analytics
 ---
-# What is Embedded Analytics
-Holistics Embedded Analytics helps you embed a Holistics dashboard inside your own web application so that your customers/users can view the data.
+
+Embedded Analytics helps you embed a Holistics dashboard inside your own web application so that your customers/users can view the data.
 
 ![](https://cdn.holistics.io/docs/readme/f3b7395-embed_sample_view.png)
 
 
-# Sample Use-cases
+## Sample Use-cases
+
 * Embed inside your CRM Application, set up the right dashboards for the right customers
 * E-commerce/Retails: Embed dashboards into Web/Mobile App to deliver insights to each merchant
 * Include your Dashboard or Report publicly on your website
-# How To Use
+
+## How To Use
+
 ### 1. Enable Embedded Analytics
 Go to <a href="https://secure.holistics.io/embed" target="_blank">Embed Link Manager</a>, click **Configure** button and enable it.
 
@@ -258,7 +261,7 @@ The final iframe code would look like:
 
 ![](https://cdn.holistics.io/docs-images/embed/embed-web.png)
 
-# Security
+## Security
 For security purpose, it's recommended to use HTTPS when embedding Holistics in your side.
 
 ### Secret Key
@@ -274,7 +277,9 @@ Note that the JWT only allows us to check the integrity of the received payload.
 
 ### Reset Secret Key
 In case your secret key is leaked, you can go to the embed analytics editing section and click **Reset Secret Key**.
-# FAQs
+
+## FAQs
+
 ### Why so complicated, all this JWT and extra code?
 
 Our Embedded feature is designed for use cases where our clients want to embed a dashboard into their own application, where when each of their customers log in they will see different data, i.e a restaurant ordering SaaS system will use Holistics Embedded to provide analytics to their individual restaurant customers, where each restaurant only sees data related to their own restaurant.

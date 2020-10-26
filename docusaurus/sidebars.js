@@ -191,6 +191,7 @@ module.exports = {
   guides: [
     'guides/intro',
     'guides/setup-bigquery',
+    'guides/how-to-embed-your-holistics-dashboard',
   ],
   faqs: [
     'faqs/intro',
