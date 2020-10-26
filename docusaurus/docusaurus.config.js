@@ -1,6 +1,6 @@
 module.exports = {
   title: 'Holistics Docs',
-  tagline: 'The tagline of my site',
+  tagline: 'Documentation for Holistics - Self-service BI Platform',
   url: 'https://your-docusaurus-test-site.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
@@ -12,7 +12,7 @@ module.exports = {
       title: 'Holistics Docs',
       logo: {
         alt: 'My Site Logo',
-        src: 'img/logo.svg',
+        src: 'img/logo.png',
       },
       items: [
         {
@@ -22,14 +22,20 @@ module.exports = {
           position: 'left',
         },
         {
-          to: '/docs/guides/index',
+          to: '/guides/index',
           label: 'Guides',
           activeBasePath: 'guides',
           position: 'left',
         },
         {
-          href: 'https://github.com/facebook/docusaurus',
-          label: 'GitHub',
+          to: '/faqs/index',
+          label: 'FAQs',
+          activeBasePath: 'faqs',
+          position: 'left',
+        },
+        {
+          href: 'https://holistics.io',
+          label: 'Homepage',
           position: 'right',
         },
       ],
@@ -38,15 +44,11 @@ module.exports = {
       style: 'dark',
       links: [
         {
-          title: 'Docs',
+          title: 'Holistics Docs',
           items: [
             {
               label: 'Style Guide',
               to: 'docs/',
-            },
-            {
-              label: 'Second Doc',
-              to: 'docs/doc2/',
             },
           ],
         },
@@ -90,9 +92,9 @@ module.exports = {
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          editUrl:
-            'https://github.com/holistics/docs/edit/master/website/',
+          routeBasePath: '/',
+          // editUrl:
+          //   'https://github.com/holistics/docs/edit/master/website/',
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),

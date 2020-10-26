@@ -2,30 +2,51 @@ module.exports = {
   docs: [
     {
       type: 'category',
-      label: 'Getting Started',
+      label: 'Holistics',
       items: [
-        'introduction',
+        'docs/introduction',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Getting Started',
+      collapsed: false,
+      items: [
+        'docs/connect-database',
         {
           type: 'category',
-          label: 'Connect Database',
+          label: 'Databases',
           items: [
-            'data-connections',
-            'data-source-management',
-            'whitelist-holistics-ip-addresses',
-            'allow-external-connections',
-            'tunnel-setup',
-            'create-holistics-db-user',
-            'connection-timeout-setting',
+            'docs/data-warehouses',
+            'docs/amazon-aws-athena-setup',
+            'docs/amazon-rds-setup',
+            'docs/bigquery-setup',
           ]
         },
         {
           type: 'category',
-          label: 'Supported Databases',
+          label: 'Connection Settings',
           items: [
-            'data-warehouses',
-            'amazon-aws-athena-setup',
-            'amazon-rds-setup',
-            'bigquery-setup',
+            'docs/data-connections',
+            'docs/data-source-management',
+            'docs/whitelist-holistics-ip-addresses',
+            'docs/allow-external-connections',
+            'docs/tunnel-setup',
+            'docs/create-holistics-db-user',
+            'docs/connection-timeout-setting',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Integrations',
+          items: [
+            'docs/integrations',
+            'docs/google-analytics-setup',
+            'docs/csv-setup',
+            'docs/google-spreadsheets-setup',
+            'docs/pipedrive-setup',
+            'docs/mongodb-setup',
+            'docs/facebook-ads-setup',
           ]
         },
       ]
@@ -33,22 +54,145 @@ module.exports = {
     {
       type: 'category',
       label: 'Data Modeling',
-      items: []
+      items: [
+        'docs/data-modeling',
+        {
+          type: 'category',
+          label: 'Data Model',
+          items: [
+            'docs/data-model',
+            'docs/base-models',
+            'docs/transform-models',
+            'docs/import-models',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Concepts',
+          items: [
+            'docs/model-fields',
+            'docs/relationships',
+            'docs/data-types',
+            'docs/storage-settings',
+          ]
+        },
+        'docs/import-data',
+        'docs/transform-data',
+        'docs/data-modeling-syntax'
+      ]
     },
     {
       type: 'category',
-      label: 'Reporting',
-      items: []
+      label: 'Data Reporting',
+      items: [
+        'docs/reporting',
+        'docs/dashboards',
+        'docs/datasets',
+        'docs/explore-data',
+        'docs/widgets',
+        {
+          type: 'category',
+          label: 'Filters',
+          items: [
+            'docs/filters',
+            'docs/field-filters',
+            'docs/text-filters',
+            'docs/number-filters',
+            'docs/date-filters',
+            'docs/truefalse-filters',
+            'docs/filter-suggestions',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Data Drills',
+          items: [
+            'docs/date-drill',
+            'docs/drill-through',
+          ]
+        },
+        'docs/visualizations',
+        'docs/data-format',
+        {
+          type: 'category',
+          label: 'Chart Types',
+          items: [
+            'docs/area-chart',
+            'docs/bar-chart',
+            'docs/bubble-chart',
+            'docs/cohort-retention',
+            'docs/column-chart',
+            'docs/combination-chart',
+            'docs/conversion-funnel',
+            'docs/gauge-chart',
+            'docs/map',
+            'docs/table',
+            'docs/line-chart',
+            'docs/metric-kpi',
+            'docs/metric-sheets',
+            'docs/pivot-table',
+            'docs/pie-chart-donut-chart',
+            'docs/scatter-chart',
+            'docs/radar-chart',
+            'docs/word-cloud',
+          ]
+        },
+        'docs/working-with-dates',
+        // 'docs/annotations',
+        // 'docs/commenting-on-reports-and-dashboards',
+        'docs/private-workspace',
+      ]
     },
     {
       type: 'category',
-      label: 'Getting Started',
-      items: []
+      label: 'Embedded Analytics',
+      items: [
+        'docs/embedded-analytics',
+        'docs/concurrent-workers',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Data Delivery',
+      items: [
+        'docs/export-data',
+        'docs/shareable-links',
+        'docs/email-schedules',
+        'docs/slack-schedules',
+        'docs/export-google-sheet',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'User Management',
+      items: [
+        'docs/manage-users',
+        'docs/permission-system',
+        'docs/row-level-permission',
+        'docs/user-attributes',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Tools',
+      items: [
+        'docs/query-editor',
+        'docs/themes-and-colors',
+        'docs/get-data-via-api',
+        'docs/holistics-cli',
+        'docs/settings',
+        'docs/job-queue-management',
+        'docs/whitelist-ip-addresses',
+        'docs/enterprise-features',
+      ]
     },
   ],
   guides: [
     'guides/index',
-    'guides/create-dashboard',
+    'guides/setup-bigquery',
+  ],
+  faqs: [
+    'faqs/index',
+    'faqs/fan-out-issue'
   ]
-
 };
