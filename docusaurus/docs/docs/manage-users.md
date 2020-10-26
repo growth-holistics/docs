@@ -2,7 +2,6 @@
 title: "Users Management"
 id: manage-users
 ---
-# User Management page
 
 From **User Management** page, administrators can perform various actions regarding users:
 
@@ -14,7 +13,7 @@ From **User Management** page, administrators can perform various actions regard
 
 ![](https://cdn.holistics.io/docs/readme/f7d2d7b-Selection_557.png)
 
-# Invite Your Teammate Into Holistics
+## Invite Your Teammate Into Holistics
 
 On the top right, click **Settings > Users** to access Users Management:
 
@@ -30,7 +29,7 @@ Here you can see a list of users in your organization. On the right below Settin
 - **Allow API Access**: Allow access to Holistics API for this user.
 - **Custom Message**: Message sent along with the invitation link to the input email.
 
-# User Roles
+## User Roles
 
 In Holistics we have four user roles:
 
@@ -40,13 +39,13 @@ In Holistics we have four user roles:
 - **Viewer** (Business User)**:** Can only view reports and dashboards that are shared with them.
 
 
-# User Status
+## User Status
 
 - **Active**: user's account is activated
 - **Pending**: the user was invited via email and need to create account to use Holistics
 - **Deleted**: user's account is deleted and does not have access to Holistics
 
-# View and Edit as other users
+## View and Edit as other users
 
 As an Admin, you may need to *impersonate* other users on various occasions, for examples:
 - When you want to check you have correctly implemented some permission controls.
@@ -62,7 +61,7 @@ Select a user, and you will be able to view Holistics reports/dashboards as if y
 This feature only works for Admin accounts. Other accounts when clicking on the **View and Edit as...** menu will not see any other users to be impersonated.
 :::
 
-# Allow/disallow exporting data (Enterprise feature)
+## Allow/disallow exporting data (Enterprise feature)
 
 By default, your explorers and viewers can export data as CSV or Excel when viewing the dashboard or exploring a dataset. It raises concerns about data leakage for several companies.
 Holistics allows you to control this action for specific users when adding new users or editing the current users

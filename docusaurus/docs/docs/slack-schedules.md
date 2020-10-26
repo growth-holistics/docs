@@ -9,7 +9,7 @@ Enabling Slack integration to deliver reports data to your Slack team. This help
   and watch it with your favorite video player!
 </video>
 
-# Setup
+## Setup
 Start using this feature by clicking on the **Schedule to Slack** button at any report page.
 
 <p class="image-wrapper text-center">
@@ -41,7 +41,7 @@ From the Slack schedule form, you can choose public channels you want to send to
 
 ![](https://cdn.holistics.io/docs-images/integrations/slack/slack-message-preview.png)
 
-##Slack Schedule for Dashboard
+## Slack Schedule for Dashboard
 You can now schedule a whole Dashboard to send to your Slack channel.
 From the Dashboard you want to set Slack Schedule, select Schedules > Add Slack Schedules 
 
@@ -52,8 +52,9 @@ After selecting Channel, Schedule time, Filters and Message, click Submit to sav
 ![](https://cdn.holistics.io/docs/readme/20a7d81-Screen_Shot_2020-03-04_at_4.53.42_PM.png)
 
 
-# Formatting Message
-Please refer to the following Slack doumentation: https://api.slack.com/messaging/composing/formatting
+## Formatting Message
+
+Please refer to the following Slack documentation: https://api.slack.com/messaging/composing/formatting
 :::info Note
 Slack Schedule always uses updated data from the user's database (does not fetch data from our cache).
 :::

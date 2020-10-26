@@ -2,7 +2,8 @@
 title: "Introduction"
 slug: /docs/
 ---
-# What is Holistics?
+
+## What is Holistics?
 
 Holistics is a Full-stack Data Workspace that helps you manage your analytical works with a unified experience in a single platform.
 
@@ -12,7 +13,7 @@ Every feature that we build in Holistics revolves around a single philosophy cal
 
 The role of Holistics in an organization is discussed further [in this blog post](https://www.holistics.io/blog/how-holistics-fits-into-a-data-organisation/).
 
-# How Holistics Works
+## How Holistics Works
 
 ![](https://cdn.holistics.io/docs/readme/6eb7eef-Group_3.svg)
 
@@ -32,7 +33,7 @@ The Holistics experience consists of six large components:
 It should only take a few minutes to get started with Holistics. If at any time you get stuck, send us an email at [support@holistics.io](mailto:support@holistics.io)
 :::
 
-# How Holistics caters different user roles
+## How Holistics caters different user roles
 
 Holistics aims to empower both Data Analysts and Business Users, but how you use Holistics depends on your role in the organization. 
 

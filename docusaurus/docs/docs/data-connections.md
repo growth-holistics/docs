@@ -2,7 +2,8 @@
 title: "Data Connections"
 id: data-connections
 ---
-# What is Data connection
+
+## What is Data connection
 
 A Data Connection in Holistics is a connection to a data source (for example: databases web applications, files...) so you can extract data from, or write data to. For example: connection to a MySQL database, a Google spreadsheet, a CSV file...
 

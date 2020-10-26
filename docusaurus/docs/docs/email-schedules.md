@@ -2,7 +2,6 @@
 title: "Email Schedules"
 id: email-schedules
 ---
-# Automated Email Schedules
 
 Email Schedules allow admins/analysts to schedule a report/dashboard to be send to a group of recipients via email. The feature can apply to multiple use cases such as:
 

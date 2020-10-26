@@ -34,6 +34,11 @@ module.exports = {
           position: 'left',
         },
         {
+          to: 'https://releases.holistics.io',
+          label: 'Release Notes',
+          position: 'left',
+        },
+        {
           href: 'https://holistics.io',
           label: 'Homepage',
           position: 'right',

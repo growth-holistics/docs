@@ -2,7 +2,6 @@
 title: "BigQuery Setup"
 id: bigquery-setup
 ---
-# Connecting Holistics to BigQuery  
 
 This document shows steps to set up a new BigQuery data source for use with Holistics' reporting and adhoc query features. Following the steps below to set up Google BigQuery data source.
 
@@ -54,10 +53,10 @@ Fill up the form through each step
 
 Now you can use your BigQuery data source in your reports and ad-hoc queries!
 
-# Google Sheets via BigQuery#
+## Google Sheets via BigQuery
 If you've added Google Sheets tables to your BigQuery project, you can query them in Holistics from your BigQuery connection after a few settings updates.
 
-## Enable Google Drive API#
+### Enable Google Drive API
 - Log in to your [Google Cloud Console](https://console.developers.google.com/apis/dashboard) and choose **APIs & Services > Dashboard** in the left navigation. Then click **Enable APIs and Services**
 
 
@@ -68,7 +67,7 @@ Search for **Google Drive API**, select it, and click **Enable**.
 
 ![](https://cdn.holistics.io/docs/readme/332ed09-Screen_Shot_2018-11-14_at_4.44.04_PM.png)
 
-## Add Service Account client ID to the Google Sheet
+### Add Service Account client ID to the Google Sheet
 - Open **[Google Cloud Console](https://console.cloud.google.com/iam-admin/serviceaccounts) > IAM & admin > Service accounts**
 - Select the service account which is used to connect to BigQuery (in above instructions) and copy the email
 

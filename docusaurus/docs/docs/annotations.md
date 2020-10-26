@@ -7,13 +7,14 @@ id: annotations
   but don't worry, you can <a href="http://cdn.holistics.io/report-annotation.mov">download it</a>
   and watch it with your favorite video player!
 </video>
-# Introduction
+
+## Introduction
 
 When viewing a time-series, you often wonder why there is a huge dip, or what caused a spike in your data. This is where Annotations will help - to provide contextual information on what happened at a particular date.
 
 ![](https://cdn.holistics.io/docs/readme/395af3a-Selection_551.png)
 
- # How to create Annotations
+## How to create Annotations
 
 You can access the Annotations page from the Tools menu:
 
@@ -25,7 +26,7 @@ In the Annotations page, enter the event date, title and the details of what hap
 
 Then click Submit. 
 
-# View Annotations on Chart
+## View Annotations on Chart
 
 The annotations will appear in charts with a time axis, for example [Line Chart](line-chart.md), [Column Chart](column-chart.md), [Area Chart](area-chart.md).
 

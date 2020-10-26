@@ -2,7 +2,9 @@
 title: "Data Types"
 id: data-types
 ---
-# Holistics's Generic Data Types
+
+## Holistics's Generic Data Types
+
 Within each data source, the same data types can be implemented in different ways and called by different names. For example, remembering all the different names for integer numbers across all of your data sources requires serious mental efforts.
 
 To ease up the user experience, we implemented a Generic Data Types system that is used across Holistics's UI. They are:
@@ -15,6 +17,6 @@ To ease up the user experience, we implemented a Generic Data Types system that 
 
 When interacting with your data via Holistics, you only need to know these data types, and Holistics will automatically map them to the most sensible option in your database.
 
-# Data Type Mappings in Data Imports
+## Data Type Mappings in Data Imports
 
 For more information about how data types are mapped during data imports, please visit [Import Data](import-data.md).

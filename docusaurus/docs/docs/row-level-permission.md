@@ -2,7 +2,8 @@
 title: "Row-level Permission (Beta)"
 id: row-level-permission
 ---
-# What is Row-level Permission (RLP)
+
+## What is Row-level Permission (RLP)
 
 Row-level Permission (RLP) is one of the [three types of permission control](/docs/permission-system) that Holistics supports. RLP allows you to control which record users can retrieve from the database. 
 
@@ -17,12 +18,12 @@ You can apply RLP in the following cases in Holistics:
 In general, you need to set up filters in Dashboards or permission settings in Datasets to control how users retrieve data when viewing or exploring data Holistics. See more details of RLP in use in each scenario below:
 <br />
 
-# RLP in Embedded Analytics
+## RLP in Embedded Analytics
 
 Embedded Analytics allows you to deliver analytics to your clients, investors, or managers by embedding Holistics dashboards within your own applications. Visit [Embedded Analytics Permission Settings](/docs/embedded-analytics#3-configure-embedded-analytics-sandbox) to setup RLP in Embedded Analytics.
 <br />
 
-# RLP in Shareable Links
+## RLP in Shareable Links
 
 RLP in Shareable Links allows you to control which data the public viewers can retrieve from your shareable links.
 
@@ -35,7 +36,7 @@ Consider our below use case, when you want to only show a merchant manager the d
 Learn more about [Shareable Link Permission Settings](/docs/shareable-links#row-level-permission-permission-settings).
 <br />
 
-# RLP in Email / Slack Schedules
+## RLP in Email / Slack Schedules
 
 RLP in Email Schedules allows you to set some static filters to control what data users can see when they recieve your email.
 
@@ -44,12 +45,12 @@ RLP in Email Schedules allows you to set some static filters to control what dat
 Learn more about [Email Schedules](/docs/email-schedules)
 <br />
 
-# RLP in Reporting
+## RLP in Reporting
 
 With RLP in reporting, you can control which record values your users can retrieve from a specific dataset or dashboard.
 <br />
 
-## **General concept of RLP in Reporting**
+### **General concept of RLP in Reporting**
 
 ![](https://cdn.holistics.io/docs/readme/86cecb6-dataset_permission.png)
 
@@ -70,13 +71,13 @@ To test your Permission Rules, use [View and Edit as](https://docs.holistics.io/
 To understand more about how RLP in Reporting works with real use-case, please follow the sample use-case below.
 <br />
 
-## Sample use-case 1
+### Sample use-case 1
 
 In this case, let's say you already have a data structure like the one below, each admin manages a few merchants and has an account in Holistics, and you want them to see only the data from the merchants they are managing.
 
 ![](https://cdn.holistics.io/docs/readme/9138b50-merchant_and_admin.png)
 
-### Invite Merchant Admins to Holistics
+#### Invite Merchant Admins to Holistics
 
 Firstly, you need to [invite your admins](https://docs.holistics.io/docs/manage-users#invite-your-teammate-into-holistics) to Holistics with the same emails in your database.
 
@@ -84,7 +85,7 @@ For mass import, you can check out our API for inviting users (coming soon).
 
 ![](https://cdn.holistics.io/docs/readme/8da23ff-users_management.png)
 
-### Setup Permission Rules in Dataset
+#### Setup Permission Rules in Dataset
 
 To set up permission settings that matches the requirement above for any dataset, both `admins` and `merchant` models have to be linked and included in that same dataset.
 
@@ -97,7 +98,7 @@ Open Permission Settings of the dataset you want to set up, add a permission rul
 From now on, whenever your admins login to Holistics, any results generated from this dataset will be filtered by their email addresses (which are being used as Holistics account name).
 
 
-### Test Your Permission Rules
+#### Test Your Permission Rules
 
 To make sure your permission rules work properly, use **View and edit as** under App Settings to test with each account.
 
@@ -105,7 +106,7 @@ For example, we impersonate user `Aalund Dani`, and the result returns only the 
 
 ![](https://cdn.holistics.io/docs/readme/dd569e1-View_and_edit_as.gif)
 
-## Sample use-case 2
+### Sample use-case 2
 - An international eCommerce company that has multiple stores located in 6 countries (Vietnam, Indonesia, Malaysia, Singapore, Philippines, United States). For each country, you have one regional manager and many merchant managers.
 - You want to build a reporting system that:
     - A CEO can see any data from all stores in all countries.
@@ -140,9 +141,9 @@ To setup this RLP system, please follow these steps below:
 <br />
 
 
-### 1. Add a new User Attribute
+#### 1. Add a new User Attribute
 
-###     1.1 Setup User Attribute for each merchant manager manually
+####     1.1 Setup User Attribute for each merchant manager manually
 
 Starting with a merchant manager, who can only see data of their merchant.
 
@@ -166,7 +167,7 @@ After being defined, `merchant`'s value of each user will be **Inherited from gr
 
 An attribute will be created globally for all users and groups. The default value of this attribute for other users will be **Inherited from groups**, which is empty.
 
-### 1.2 Setup for Country Managers & Regional managers
+#### 1.2 Setup for Country Managers & Regional managers
 
 In this example, we want to achieve these 2 requirements
 
@@ -189,7 +190,7 @@ To set up for APAC Manager, you just need to add apac_manager@holistics.io to al
 
 ![](https://cdn.holistics.io/docs/readme/fdd849f-setup-apac-manager.gif)
 
-### 1.3 Setup for CEO
+#### 1.3 Setup for CEO
 
 Since we haven't set up value for User Attributes `country` and `merchant` of CEO, their default values are inherited from groups that are empty.
 
@@ -199,7 +200,7 @@ To allow the CEO's account to see all merchants in all countries, change `countr
 
 <br />
 
-### 2. Add Permission Rules in Dataset
+#### 2. Add Permission Rules in Dataset
 
 Navigate to the **Dataset** you want to setup permission settings**,** open **Permission Settings** modal. Click **Add permission** to create a new row-level permission rule.
 
@@ -217,7 +218,7 @@ Please note that **Permission Rules** can be only applied to explorers and busin
 
 <br />
 
-### 3. Test Your Permission Rules
+#### 3. Test Your Permission Rules
 
 To make sure your permission rules work properly, use **View and edit as** under App Settings to test with each account.
 

@@ -4,7 +4,7 @@ id: allow-external-connections
 ---
 Some databases by default do not allow external connections to the DB. If that is the case, please follow these steps:
 
-# **PostgreSQL**
+## PostgreSQL
 
 Open `postgresql.conf` (usually in `/etc/postgresql/9.x/main/`) and enable the following:
 
@@ -26,7 +26,7 @@ And restart your database to take effect:
 sudo service postgresql restart
 ```
 
-# **MySQL**
+## MySQL
 
 Open `my.conf` and comment out `bind-address` line:
 

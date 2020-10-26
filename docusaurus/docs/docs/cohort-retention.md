@@ -8,13 +8,13 @@ Cohort Retention Analysis is a powerful technique that every business owner shou
 
 There are many ways to visualize cohort retention, but the most common and useful way is using a two-dimensional "heat map" whose cells are colored based on their values. This is where Holistics's **Retention Heatmap** comes in.
 
-# When to use Retention Heatmap
+## When to use Retention Heatmap
 
 Displaying cohort retention can be done with Table visualization and conditional formatting, but it is much easier with a dedicated visualization that is Retention Heat Map.
 
 ![](https://cdn.holistics.io/docs/readme/77f0f82-retention_heatmap.png)
 
-# Create a Retention Heatmap
+## Create a Retention Heatmap
 
 To create a Retention Heatmap, you need to fill up the following fields:
 
@@ -28,7 +28,7 @@ When the cohort size is not selected, the first month would become the cohort si
 
 ![](https://cdn.holistics.io/docs/readme/9c441fe-Selection_493.png)
 
-# Ordering your columns
+## Ordering your columns
 
 The variable you use for **Duration** will always be converted into **string type**, and your columns will be in **alphabetical order.**
 
