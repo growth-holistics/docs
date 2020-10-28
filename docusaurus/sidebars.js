@@ -191,16 +191,85 @@ module.exports = {
   ],
   guides: [
     'guides/intro',
-    'guides/setup-bigquery',
+    {
+      type: 'category',
+      label: 'Getting Started',
+      collapsed: false,
+      items: [
+        'guides/what-is-holistics',
+        'guides/what-data-builders-can-do-with-holistics',
+        'guides/what-data-consumers-can-do-with-holistics',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Prepare Data',
+      items: [
+        'guides/connect-to-data-warehouse',
+        'guides/consolidate-data-from-different-sources',
+      ]
+    },
+    {
+      label: 'Model Data',
+      type: 'category',
+      items: [
+        'guides/what-is-data-modeling',
+        'guides/add-metadata-on-top-of-physical-tables',
+        'guides/add-and-manage-your-model-relationships',
+        'guides/add-custom-dimensions-and-measures',
+        'guides/transform-data',
+      ]
+    },
     {
       type: 'category',
       label: 'Spinning up Data Warehouse',
       collapsed: false,
       items: [
         'guides/create-cloud-db',
-
+        'guides/setup-bigquery',
       ]
     },
+    {
+      type: 'category',
+      label: 'Explore and Visualize data',
+      items: [
+        'guides/use-datasets-to-explore-data',
+        'guides/use-datasets-to-explore-data',
+        'guides/filter-data-in-a-dashboard',
+        'guides/interact-with-dashboard',
+        'guides/how-to-use-drill-through',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Publish and Share Data',
+      items: [
+        'guides/user-access',
+        'guides/export-dashboards',
+        'guides/schedule-reports-and-dashboards',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Video Guides',
+      items: [
+        'guides/data-models',
+        'guides/third-party-models',
+        'guides/datasets',
+      ]
+    },
+    {
+      label: 'Use Cases',
+      type: 'category',
+      items: [
+        'guides/use-cases',
+        'guides/setup-bigquery',
+        'guides/create-cloud-db',
+        'guides/free-postgres',
+        'guides/how-to-create-a-filled-map',
+        'guides/how-to-create-a-point-map',
+      ]
+    }
   ],
   faqs: [
     'faqs/intro',

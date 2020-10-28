@@ -1,0 +1,8 @@
+---
+title: Getting Started
+---
+New to Holistics or just starting your trial? Start here!
+
+* **[What is Holistics?](http://holistics.io/guides/what-is-holistics)**
+* **[What Data Builders can do with Holistics](http://holistics.io/guides/what-data-builders-can-do-with-holistics)**
+* **[What Data Consumers can do with Holistics](http://holistics.io/guides/what-data-consumers-can-do-with-holistics)**

@@ -1,0 +1,261 @@
+---
+title: Holistics Guide Overview
+description: ""
+layout: home_layout
+stylesheets:
+- guides
+---
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@riophae/vue-treeselect@^0.4.0/dist/vue-treeselect.min.css">
+
+<div id="guides" class="guides">
+  <section class="guides__welcome light-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 pt-5 pt-md-0 d-flex flex-column justify-content-center">
+          <h2 class="txt-primary-heading font-size-xl mb-3">Welcome to Holistics Guides!</h2>
+          <treeselect
+              v-model="value"
+              :options="options"
+              :disable-branch-nodes=true
+              @select="goToPage"
+              :match-keys="['label','intro']"
+              :disable-fuzzy-matching=true
+              placeholder="Search for articles in guides..."
+            >
+            <div
+              slot="option-label"
+              slot-scope="{ node }"
+            >
+              <a class="d-flex py-2 flex-column">
+                <span class="txt-title font-weight-bold mb-0">{{ node.raw.label }}</span>
+                <span class="txt-neutral font-size-s position-relative text-truncate d-block" style="top:-3px;">{{ node.raw.intro }}</span>
+              </a>
+            </div>
+          </treeselect>
+          <i class="fal fa-search" aria-hidden="true"></i>
+        </div>
+        <div class="col-md-6 d-flex justify-content-md-end justify-content-center">
+          <img class="position-relative" style="max-width: 300px;top:40px;" src="https://cdn.holistics.io/images/guides.svg" alt="guidebook">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-m">
+    <div class="container">
+      <div class="guides__masonry">
+        <% data.guides.guides.each do |guide| %>
+          <div class="guides__masonry-brick">
+            <div class="p-4 box-shadow-light border-rounded">
+              <div class="w-100 d-flex justify-content-between">
+                <div class="d-flex flex-column justify-content-center">
+                  <h3 class="font-size-m-big txt-title"><%= guide.title %></h3>
+                  <p><%= guide.intro %></p>
+                </div>
+                <div class="d-flex align-items-start p-2">
+                  <img style="width:50px;height:auto;" src="<%= guide.icon %>" alt="<%= guide.title %>">
+                </div>
+              </div>
+              <ul class="normal-list">
+                <% guide.items.each do |item| %>
+                  <li class="guides__masonry-item mb-2"><a class="guides__masonry-link txt-brand" href="<%= item.href %>"><%= item.title %></a></li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@^2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@riophae/vue-treeselect@^0.4.0/dist/vue-treeselect.umd.min.js"></script>
+
+<script>
+  // register the component
+  Vue.component('treeselect', VueTreeselect.Treeselect)
+
+  new Vue({
+    el: '#guides',
+    data: {
+      // define the default value
+      value: null,
+      // define options
+      options: [ {
+        id: 'getting-started',
+        label: 'Getting Started',
+        href: '#',
+        intro: 'New to Holistics or just starting your trial? Start here!',
+        children: [ {
+            id: 'what-is-holistics',
+            label: 'What is Holistics?',
+            href: '/guides/what-is-holistics',
+            intro: 'Holistics is a full-stack data platform that helps you set up and run you data analytics stack.'
+          }, {
+            id: 'data-builders',
+            label: 'For Data Builders',
+            href: '/guides/what-data-builders-can-do-with-holistics',
+            intro: 'Data engineer or data leader, you are data builders who can make full use of Holistics’s functions and abilities.'
+          }, {
+            id: 'data-consumers',
+            label: 'For Data Consumers',
+            href: '/guides/what-data-consumers-can-do-with-holistics',
+            intro: 'You are a data consumer that uses data to make well-informed decisions daily, but are less technical-inclined.'
+          } ],
+      }, {
+        id: 'prepare-data',
+        label: 'Prepare Data',
+        href: '#',
+        intro: 'How to centralize data from different sources into a single data warehouse.',
+        children: [ {
+            id: 'connect-to-data-warehouse',
+            label: 'Connect to Data Warehouse',
+            href: '/guides/connect-to-data-warehouse',
+            intro: 'To get started on Holistics, you need to connect your own Data Warehouse since Holistics itself does not serve as a data warehouse.'
+          }, {
+            id: 'consolidate-data-from-different-sources',
+            label: 'Consolidate Data from Different Sources',
+            href: '/guides/consolidate-data-from-different-sources',
+            intro: 'To answer certain data questions for your organization, Holistics helps you consolidate data from different sources.'
+          } ],
+      }, {
+        id: 'model-data',
+        label: 'Model Data',
+        href: '#',
+        intro: 'Data Modeling layer helps you map business logic to data logic, and enable self-service analytics.',
+        children: [ {
+            id: 'what-is-data-modeling',
+            label: 'Intro to Data Modeling',
+            href: '/guides/what-is-data-modeling',
+            intro: 'Data modeling is the process of applying business logic to raw data so that anyone in the team can easily manipulate and turn that data into meaningful reports/dashboards.'
+          }, {
+            id: 'add-and-manage-your-model-relationships',
+            label: 'Manage Model Relationships',
+            href: '/guides/add-and-manage-your-model-relationships',
+            intro: 'Adding Relationships to your models allows you to combine fields and measures across models, and have a diagrammatic view of your data.'
+          }, {
+            id: 'add-custom-dimensions-and-measures',
+            label: 'Calculated Fields & Measures',
+            href: '/guides/add-custom-dimensions-and-measures',
+            intro: 'Calculated Fields and Measures are virtual fields created on a model to combine existing fields/measures:'
+          }, {
+            id: 'transform-data',
+            label: 'Transform Data',
+            href: '/guides/transform-data',
+            intro: 'After importing data, data is still in “raw” state and needs to be transformed to be usable in reports and explorations.'
+          } ],
+      } , {
+        id: 'explore-and-visualize-data',
+        label: 'Explore and Visualize Data',
+        href: '#',
+        intro: 'How to explore data, present data and communicate insights with Holistics.',
+        children: [ {
+            id: 'use-datasets-to-explore-data',
+            label: 'Use Datasets to Explore Data',
+            href: '/guides/use-datasets-to-explore-data',
+            intro: 'Dataset is the collection of data models that share the same interests.'
+          }, {
+            id: 'filter-data-in-a-dashboard',
+            label: 'Filter Data in a Dashboard',
+            href: '/guides/filter-data-in-a-dashboard',
+            intro: 'Add some filters to your dashboard so that consumers can flexibly interact and easily find the information they need.'
+          }, {
+            id: 'interact-with-dashboard',
+            label: 'Interact with Dashboard',
+            href: '/guides/interact-with-dashboard',
+            intro: 'What if business user want to dig deeper into the numbers instead of viewing passively?'
+          } ],
+      } , {
+        id: 'publish-and-share-data',
+        label: 'Publish and Share Data',
+        href: '#',
+        intro: 'Learn different ways to deliver data and dashboard to your end-users.',
+        children: [ {
+            id: '/user-access',
+            label: 'Control who can View or Edit Dashboards',
+            href: '/guides/user-access',
+            intro: 'Holistics provides some simple ways to ensure users only have access to their relevant information.'
+          }, {
+            id: 'export-dashboards',
+            label: 'Export Dashboards',
+            href: '/guides/export-dashboards',
+            intro: 'Holistics provides a few ways for you to export dashboards as PDF and PNG.'
+          }, {
+            id: 'schedule-reports-and-dashboards',
+            label: 'Schedule Reports & Dashboards',
+            href: '/guides/schedule-reports-and-dashboards',
+            intro: 'Automatically sent a snapshot of the dashboard to your employees, customers or partners at specified intervals.'
+          } ],
+      } , {
+        id: 'embedded-analytics',
+        label: 'Embedded Analytics',
+        href: '#',
+        intro: 'Learn how to embed analytics dashboards inside your own web application.',
+        children: [ {
+            id: 'how-to-embed-your-holistics-dashboard',
+            label: 'How to Embed your Holistics Dashboard',
+            href: '/guides/how-to-embed-your-holistics-dashboard',
+            intro: 'Build dashboards for your clients or your managers without forcing them to create Holistics accounts.'
+          } ],
+      }, {
+        id: 'video-guides',
+        label: 'Video Guides',
+        href: '#',
+        intro: 'Bored to read many texts? Watch video guides now.',
+        children: [ {
+            id: 'data-models',
+            label: 'Modeling Analytics Codebase sith SQL',
+            href: '/guides/data-models',
+            intro: 'Takes away the pain of rewriting and troubleshooting SQL queries, by letting you build reusable models on SQL.'
+          }, {
+            id: 'third-party-models',
+            label: 'Unifying External Data Sources In Your SQL Database',
+            href: '/guides/third-party-models',
+            intro: 'Unify and model your data from different sources, using SQL-based data models to generate analytics.'
+          }, {
+            id: 'datasets',
+            label: 'No-code Data Exploration',
+            href: '/guides/datasets',
+            intro: 'Ask intuitive business questions using a drag-and-drop interface, without needing to ask data analysts to build any queries.'
+          } ],
+      }, {
+        id: 'use-case',
+        label: 'Use Cases',
+        href: '#',
+        intro: 'Get the most value out of the software by some use cases.',
+        children: [ {
+            id: 'use-cases',
+            label: 'Use Cases',
+            href: '/guides/use-cases',
+            intro: 'A Complete guide to analylize MongoDb, Pipedrive data or CSV/Google Sheet.'
+          }, {
+            id: 'setup-bigquery',
+            label: 'Setup Google BigQuery For Data Warehousing',
+            href: '/guides/setup-bigquery',
+            intro: 'Set up a Google BigQuery data warehouse in 3 minutes, and connect it to Holistics.'
+          }, {
+            id: 'create-cloud-db',
+            label: 'Setup Your Own PostgreSQL or MySQL Cloud Database',
+            href: '/guides/create-cloud-db',
+            intro: 'Set up a PostgreSQL database on the Google Cloud platform in minutes, and connect it to Holistics.'
+          }, {
+            id: '/free-postgres',
+            label: 'Setup a Free 20Mb Cloud Database',
+            href: '/guides/free-postgres',
+            intro: 'How to build an automated report using Holistics and a free cloud database service called ElephantSQL.'
+          }, {
+            id: 'how-to-work-with-pipedrives-custom-fields',
+            label: "How to work with Pipedrive's custom fields",
+            href: '/guides/how-to-work-with-pipedrives-custom-fields',
+            intro: 'In this guide we will walk you through the steps to handle Pipedrive’s custom fields.'
+          } ],
+      } ],
+    },
+    methods: {
+      goToPage (node) {
+        window.location.href = node.href;
+      }
+    }
+  })
+</script>

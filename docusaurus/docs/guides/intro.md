@@ -1,18 +1,17 @@
 ---
-title: Guides
+title: Introduction - The Big Picture
+description: Watch our video guides to see how Holistics works for you.
 slug: /guides/
 ---
 
-* Basic Modules
-  * Self Service Analytics for Non-Technical Users
-  * Creating your first dashboard with Holistics
-  * Building Datasets and Data Models for Data Teams
-  * Data Delivery and Sharing
-* Others
-  * Transforming data for performance improvement
-  * Data Access Control at row-level
-  * Embed analytics dashboards into your own application
-* Importing Data
-  * Importing google sheets data into your data-warehouse
-  * Import Data from Different Sources
-  * Reporting on MongoDB data
+## A Full-stack Data Platform For All Your Analytics Needs
+![](https://cdn.holistics.io/guides/holistics-flow.png)
+
+
+Welcome to Holistics! These are our video guides, to help you get up and running on Holistics in no time.
+
+With Holistics, you get a fullstack data platform covering each each step of the data value chain. From **Data Reporting**, **Data Modeling**, **Data Integration** to **Data Delivery**, Holistics lets you easily manage analytics from your databases and data systems, **giving you full control of your raw data**.
+
+**You connect your data sources, we'll provide the software solution**. Holistics does not store your data, and instead connects to and uses your databases. This allows you to **scale up your data infrastructure whenever you require**.
+
+Remember to <a target="_blank" href="https://secure.holistics.io/manage/users">invite your team to join you on the platform</a>, to get more done together. Let's get started! <iframe width="853" height="480" src="https://www.youtube.com/embed/POhcv45-jh0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

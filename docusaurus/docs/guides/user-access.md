@@ -1,0 +1,31 @@
+---
+title: Control who can view or edit Dashboards
+intro: User Access for Dashboard
+---
+In a large organization, the amount of dashboards and reports can be overwhelming, and information security is a big concern. Holistics provides some simple ways to ensure users only have access to their relevant information.
+
+## Share a dashboard
+
+With Holistics's **User Access** function, you can share reports/dashboards/folders to **specific users or groups.**
+
+Here we're going to share the **Ecommerce Dashboard** to a particular user or a user group. Just click on **Share > Share by Users/Groups:**
+
+![](https://res.cloudinary.com/holistics/image/upload/v1586849175/1_rptfa6.gif)
+
+In contrast, if you want to publish my dashboard to all users, just simply toggle on Publish mode: 
+
+![](https://res.cloudinary.com/holistics/image/upload/v1586849344/2_ec04fi.png)
+
+For more information, please refer to our docs: [Permission System](https://docs.holistics.io/docs/permission-system#section-dashboard-permissions) 
+
+## Lock a dashboard
+
+Normally there may be several users playing the role Analysts in your organization, and you do not want everyone to make adjustments to your dashboards. In this case, **locking your dashboard** should be a good choice.
+
+Simply click on the **More** menu on the top right corner of your dashboard, then **Lock:**
+
+![](https://res.cloudinary.com/holistics/image/upload/v1586849466/3_ih2q7l.png)
+
+When a dashboard is locked, you will see an icon indicating that only the owner or admins can modify it. 
+
+![](https://res.cloudinary.com/holistics/image/upload/v1586849466/3_ih2q7l.png)
