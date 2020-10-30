@@ -2,7 +2,7 @@
 title: "Data Models"
 id: data-model
 ---
-# What is Holistics's Data Model?
+## What is Holistics's Data Model?
 
 A Data Model is like a view, a "virtual table" that sits on top of your actual data table. You can easily manipulate Data Models to add or remove semantic information without touching the underlying data.
 
@@ -28,7 +28,7 @@ To fully grasp the concept of Data Model, let's go through the following points:
 - [Relationships](relationships.md) 
 - [Persistence/Storage settings](storage-settings.md) 
 
-# Types of Data Model
+## Types of Data Model
 
 There are 3 types of data models in Holistics:
 
@@ -36,26 +36,26 @@ There are 3 types of data models in Holistics:
 - **Import models:** Models created from data coming from other sources (Google Sheet, CSV...)
 - **Transform models:** Models created by writing SQL to select from tables or other SQL models
 
-## Base models
+### Base models
 Base Models are created directly from your database tables. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom fields and measures to extend on the original data.
 
 ![](https://cdn.holistics.io/docs/readme/93b9ddd-Selection_269.png)
 
 For more details on this, please visit [Base Model](base-models.md) 
 
-## Import Models
+### Import Models
 Import models are created from sources that are not tables in your databases, but external applications like Google Sheet, Google Analytics, Pipedrive... When creating a model from these sources, you can specify the schedule to pull data and persist it into your own data warehouse.
 
 ![](https://cdn.holistics.io/docs/readme/d1cc208-release_-_3rd_party_dm.gif)
 
-## Transform Models
+### Transform Models
 Transform Model is one of Holistics's most powerful features. These Models are created from some SQL transformations, like joining, union, or aggregation. Transform Models query data from other models or tables, and it will inherit all data changes in their parent models. This will be essential for analysts to create a consistent modeling flow.
 
 ![](https://cdn.holistics.io/docs/readme/b257c03-derived_model.png)
 
 For more details on this topic, please visit page 
 
-# Dependencies
+## Dependencies
 
 When a model is derived from other models, we say that these models have **Dependencies.**
 
@@ -68,7 +68,7 @@ Holistics 3.0 can visualize these dependencies in a **Dependency map.** This map
 
 For more details on how to specify dependencies between models, please visit [Derived Model](transform-models.md).
 
-# Relationship
+## Relationship
 
 A relationship between two models specifies how those two models can be joined in a [Dataset](datasets.md). It includes the two fields as join key, and the relationship type between them (one-to-one, one-to-many).
 
@@ -81,7 +81,7 @@ At the model structure tab, you can add relationships directly to Base Dimension
 
 For more details on how to specify different types of relationship, please visit page [Relationships](relationships.md).
 
-# Persistence
+## Persistence
 
 In the data model view, when you toggle on the persistence setting, a physical data table will be created in your database, which helps to increase model loading performance.
 
@@ -89,15 +89,15 @@ In the data model view, when you toggle on the persistence setting, a physical d
 
 For more details about Persistence Settings, please check page [Storage settings](storage-settings.md)
 
-# Interacting with Data Model
+## Interacting with Data Model
 
-## Data Model Preview
+### Data Model Preview
 
 ![](https://cdn.holistics.io/docs/readme/08ffc8c-preview.gif)
 
 After creating the model, you can go to Preview tab, then drag and drop fields to preview result.
 
-## Explore Data Model
+### Explore Data Model
 
 ![](https://cdn.holistics.io/docs/readme/12f7737-explore.gif)
 
