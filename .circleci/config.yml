@@ -1,0 +1,13 @@
+---
+version: 2
+jobs:
+  build:
+    docker:
+      - image: node:erbium
+    working_directory: ~/docs
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Build docs
+          command: cd ~/docs/docusaurus && yarn install && yarn build
