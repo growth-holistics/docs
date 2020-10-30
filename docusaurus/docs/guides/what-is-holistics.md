@@ -3,7 +3,7 @@ title: What is Holistics?
 intro: What is Holistics?
 
 ---
-Holistics is a **full-stack data platform** that helps you set up and run you data analytics stack. With Holistics, you can consolidate multiple data sources, model your data and generate meaningful insights. It not only gives Data Analysts full control of their data flows, but also allows non-tech users to answer their own business questions without relying too much on the analysts.
+Holistics is a **self-service BI platform** that helps you set up and run you data analytics stack. With Holistics, you can consolidate multiple data sources, model your data and generate meaningful insights. It not only gives Data Analysts full control of their data flows, but also allows non-tech users to answer their own business questions without relying too much on the analysts.
 
 ![Holistics Workflow](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png "Holistics Workflow")
 
