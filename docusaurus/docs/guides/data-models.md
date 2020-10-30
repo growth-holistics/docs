@@ -19,21 +19,16 @@ A Data Model can be generated from
 
 **Automatically generate a database diagram**: Allow your data users to easily get the full picture of your data relationships with one glance.
 
-<div class="img-frame">
-    <img src="https://cdn.holistics.io/features/generate-dbdiagram.gif" alt = "Easily generate database ER diagrams automatically" />
-</div>
+<img src="https://cdn.holistics.io/features/generate-dbdiagram.gif" alt = "Easily generate database ER diagrams automatically" />
 
 **Easily maintain definitions of business measures, dimensions and queries**: Have a single centrally defined version of your key business metrics and measurements, for the company to use. No more in-fighting over how to define the same formula, by different departments!
 
-<div class="img-frame">
-    <img src="https://cdn.holistics.io/features/model-measures.gif" alt = "Centrally defined business measures for overall consistency" />
-</div>
+<img src="https://cdn.holistics.io/features/model-measures.gif" alt = "Centrally defined business measures for overall consistency" />
 
 **Simple error handling for automated data ingestion and transformation jobs**: Have a single data ingestion and transformation flow with linked job dependencies, so you know that your end data results are accurate and updated.
 
-<div class="img-frame">
-    <img style="max-width:80%;" src="https://cdn.holistics.io/features/import-dependency.png" alt = "Trigger ingestion jobs to load data, from a single view of your sources" />
-</div>
+
+<img src="https://cdn.holistics.io/features/import-dependency.png" alt = "Trigger ingestion jobs to load data, from a single view of your sources" />
 
 Holistics' Data Modeling functions as the hub of your cumulative business logic, as the single source of truth containing the consistent data definitions for your organization. Every single metric and dimension of your business will be defined in this modeling layer, and can be easily updated from a single point.
 

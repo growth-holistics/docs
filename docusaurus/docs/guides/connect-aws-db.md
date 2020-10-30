@@ -22,7 +22,7 @@ In this example, to connect your AWS Relational Database Service (RDS) database,
 
 Complete the required database details, and test your connection. Voila! You have verified your connection, so click on **Connect**, and you can now begin working with your database inside Holistics!
 
-<img style="max-width:70%;" alt="Success! Database connected" src="http://cdn.holistics.io/guides/source-connect.png" />
+<img alt="Success! Database connected" src="http://cdn.holistics.io/guides/source-connect.png" />
 
 For more information on the various ways to connect your database to Holistics, please have a look at our supporting documentation on
  <a href="https://docs.holistics.io/docs/connect-database">how to connect your database to Holistics</a>.

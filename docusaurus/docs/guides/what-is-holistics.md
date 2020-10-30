@@ -17,7 +17,7 @@ In general, these are the steps to start delivering values with Holistics:
 4. View and interact with reports/dashboards
 5. Share reports/dashboards with others
 
-<center><iframe style="width: 700px; height: 400px;" src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
+<center><iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
 
 <center>Holistics Product Overview</center>
 
