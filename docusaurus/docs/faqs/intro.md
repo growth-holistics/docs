@@ -4,3 +4,5 @@ slug: /faqs/
 ---
 
 These are the commonly asked questions when working with Holistics.
+
+Some extra intro.
