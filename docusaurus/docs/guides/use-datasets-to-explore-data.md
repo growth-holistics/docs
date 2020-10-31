@@ -47,7 +47,7 @@ Holistics will detect such cases and automatically disable some relationships. I
 * Deactivate a relationship in the undesired path to cut it off
 * Reactivate the relationships in your desired path
 
-For more information about path ambiguity, please check our [docs here](https://docs.holistics.io/docs/datasets#section-ambiguity-in-paths).
+For more information about path ambiguity, please check our [docs here](https://docs.holistics.io/docs/datasets#ambiguity-in-paths).
 
 ## Explore Dataset
 

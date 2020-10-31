@@ -19,7 +19,7 @@ Unless you have special requirements or configurations, we strongly recommend yo
 ### A. Introduction
 With our automated bash script, connecting Holistics to your data source using a reverse tunnel is much faster and more convenient.
 
-**NOTE**: The script supports Debian and RHEL based distros. For other systems, please see this doc on [setting up the tunnel manually](#section-set-up-reverse-ssh-tunnels-manually).
+**NOTE**: The script supports Debian and RHEL based distros. For other systems, please see this doc on [setting up the tunnel manually](#set-up-reverse-ssh-tunnels-manually).
 
 ### B. Guide
 1. Enter the Display Name of the data source and choose your Database Type.
@@ -32,7 +32,7 @@ With our automated bash script, connecting Holistics to your data source using a
 
 ![](https://cdn.holistics.io/docs/readme/a2ca237-reverse_tunnel_command_4.png)
 
-5. Copy the command and execute it on your proxy/bastion server. Note that you should not prepend the command with sudo, because some packages will be installed for current user only. You will be asked for superuser privileges to install packages and set up system services **later**. See the [last section](#section-5-script-operations-automated-) to know all the actions that the script carries out.
+5. Copy the command and execute it on your proxy/bastion server. Note that you should not prepend the command with sudo, because some packages will be installed for current user only. You will be asked for superuser privileges to install packages and set up system services **later**. See the [last section](#5-script-operations-automated-) to know all the actions that the script carries out.
 
 ![](https://cdn.holistics.io/docs/readme/ebe5a30-run_reverse_tunnel_command_3.png)
 

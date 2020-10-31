@@ -8,7 +8,7 @@ Every user when login to Holistics will have a Private Workspace and Shared With
 ![](https://cdn.holistics.io/docs/readme/0c2e8fb-Private_Workspace.png)
 
 ## Public Workspace 
-Public Workspace is your company's shared workspace where [certain accounts](permission-system.md#section-roles-groups) within your tenant/organization have access to.
+Public Workspace is your company's shared workspace where [certain accounts](permission-system.md#roles-groups) within your tenant/organization have access to.
 
 Admins and Analysts can move their reports/dashboards/folders from their Private Workspace to the Public Workspace 
 

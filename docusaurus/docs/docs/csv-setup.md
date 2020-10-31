@@ -24,7 +24,7 @@ You can click, or simply drag your CSV file into the blank space to upload your 
 ![](https://cdn.holistics.io/docs/readme/dbbf8c8-preview-csv.png)
 
 ##4. Advance Settings
-From [Advanced Settings](import-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 
 ![](https://cdn.holistics.io/docs/readme/1252448-sync-config-csv.png)

@@ -27,7 +27,7 @@ To add new SFTP connection, click **Add SFTP Connection** and fill the required 
 ![](https://cdn.holistics.io/docs/readme/cc16c92-Group_20.png)
 
 ### SFTP User Permissions
-You will need to restrict the permissions of the SFTP user on your side. Typically, you would create an user dedicated for SFTP purpose, and allow this user to only read and write files within the root path. [Example here](#section-how-to-setup-sftp-user-on-your-server).
+You will need to restrict the permissions of the SFTP user on your side. Typically, you would create an user dedicated for SFTP purpose, and allow this user to only read and write files within the root path. [Example here](#how-to-setup-sftp-user-on-your-server).
 
 ## Setup an SFTP Schedule
 

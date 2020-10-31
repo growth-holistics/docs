@@ -89,7 +89,7 @@ For example, you want to import data from SQL Server and your destination Data W
 
 ![](https://cdn.holistics.io/docs/readme/3afe710-Data_Type_Mapping.png)
 
-Please refer to [the Data Type Mappings section](import-data.md#section-data-type-mappings) for more details.
+Please refer to [the Data Type Mappings section](import-data.md#data-type-mappings) for more details.
 
 In most cases, Holistics can interpret the data being loaded in and map your fields to data types supported by the destination database. However, in more complicated cases you can manually map data types by using the **Custom type** selection:
 

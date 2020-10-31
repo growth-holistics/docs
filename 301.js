@@ -1,6 +1,4 @@
-redirects = [
-  {
-    from: 'docs/fan-out-issue',
-    to: 'faqs/fan-out-issue'
-  },
-];
+var redirects = `
+/docs/fan-out-issue /faqs/fan-out-issue
+/docs/tunnel-setup /docs/connect/connect-tunnel
+`

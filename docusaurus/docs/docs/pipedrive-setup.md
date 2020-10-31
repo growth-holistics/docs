@@ -14,7 +14,7 @@ The **Pipedrive Data Model** lets you load data from your Pipedrive to your rela
 # Model your Pipedrive data
 
 :::warning Requirement
-Please note that you need a SQL database to load your Pipedrive data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
+Please note that you need a SQL database to load your Pipedrive data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
 :::
 
 
@@ -34,7 +34,7 @@ By default, your first Pipedrive connection in the list will be selected. If you
 ![](https://cdn.holistics.io/docs/readme/7c27ac9-pipedrive-integration.png)
 
 ##4. Advanced Settings
-From [Advanced Settings](import-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 # Additional Data
 Here are the details for our supported API endpoints.
