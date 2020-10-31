@@ -2,7 +2,6 @@
 title: "Job Queue Management"
 id: job-queue-management
 ---
-# Holistics Job Queue Management
 
 This section talks about the Holistics Job Queue system, or how jobs are being distributed and managed from within Holistics.
 
@@ -62,13 +61,13 @@ Since the max concurrent jobs are being capped per queue, when a user A purposel
 
 To prevent this from happening, admins can set a limit on how many report jobs each user can run **concurrently**. This is done in the Admin, Settings page.
 
-<img src="[https://cdn.holistics.io/docs-images/jobs/user_report_jobs_limit.png](https://cdn.holistics.io/docs-images/jobs/user_report_jobs_limit.png)" />
+![](https://cdn.holistics.io/docs-images/jobs/user_report_jobs_limit.png)
 
 ### Cancel Running Jobs
 
 Some type of jobs are able to be cancelled while running. This is incredibly helpful when a user accidentally farms a long-running job as an available slot in the queue will be wasted.
 
-<img src="[https://cdn.holistics.io/docs-images/jobs/cancel_job.png](https://cdn.holistics.io/docs-images/jobs/cancel_job.png)" />
+![](https://cdn.holistics.io/docs-images/jobs/cancel_job.png)
 
 A running job's ability to be canceled is determined based on the job's `Source type` and `Action`.
 Currently, Holistics supports canceling these types of running job:
@@ -81,7 +80,7 @@ Currently, Holistics supports canceling these types of running job:
 
 For `QueryReport` jobs (`execute`, `preview`), there are also `Cancel` buttons in `Report view` and `Report editor`, which share the same effect of cancelling the job from `Jobs monitoring` screen.
 
-<img src="[https://cdn.holistics.io/docs-images/jobs/cancel_query.png](https://cdn.holistics.io/docs-images/jobs/cancel_query.png)" />
+![](https://cdn.holistics.io/docs-images/jobs/cancel_query.png)
 
 ### Avoid Running Duplicate Report Query Jobs
 

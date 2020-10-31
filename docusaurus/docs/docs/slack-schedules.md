@@ -12,9 +12,7 @@ Enabling Slack integration to deliver reports data to your Slack team. This help
 ## Setup
 Start using this feature by clicking on the **Schedule to Slack** button at any report page.
 
-<p class="image-wrapper text-center">
-  <img src="https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-button.png" />
-</p>
+![](https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-button.png)
 
 
 You will be redirected to Slack authorization page and asked for a Slack team you want to send to. This authorization process is required for any user since Holistics can only post to Slack channels which user has access to.
@@ -28,7 +26,7 @@ The first authorization with Slack requires an **admin role**. This authorizatio
 ![](https://cdn.holistics.io/docs-images/integrations/slack/slack-team.png)
 
 
-To change your Slack team or disable Slack integration please visit: <a href="https://secure.holistics.io/manage/integrations" target="_blank">Integrations Settings</a>
+To change your Slack team or disable Slack integration please visit: [Integration Settings](https://secure.holistics.io/manage/integrations")
 
 ## Scheduling Report To Post To Slack
 

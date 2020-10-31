@@ -6,7 +6,7 @@ intro: Explore with Datasets
 
 What if you want to know *How many orders they have bought*, *What are the delivery attempts for each user*, etc. that when **Dataset** jumps in, combine all related models (**users, orders, order_items**, etc.) to serve your data needs. For more detailed information, please refer to our docs: [Dataset](https://docs.holistics.io/docs/datasets) 
 
-<center><iframe style="width: 700px; height: 400px;" src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
+<iframe src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Create Dataset
 

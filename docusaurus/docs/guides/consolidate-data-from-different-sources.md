@@ -5,7 +5,7 @@ To answer certain data questions for your organization, sometimes you need to pu
 
 At Holistics, [Import Models](https://docs.holistics.io/docs/import-models) are models created to load data from other sources (e.g. CSV, Google Analytics, etc.) to your current [Data Warehouse](https://docs.holistics.io/docs/data-warehouses). In this tutorial, we will walk you through simple steps to create Import Model and consolidate your Data
 
-<center><iframe style="width: 700px; height: 400px;" src="https://www.youtube.com/embed/iOyVAb3YTis" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
+<iframe src="https://www.youtube.com/embed/iOyVAb3YTis" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Import Data
 

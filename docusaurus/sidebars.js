@@ -273,7 +273,14 @@ module.exports = {
   ],
   faqs: [
     'faqs/intro',
+    {
+      type: 'category',
+      label: 'Billing',
+      items: [
+        'faqs/billing/update-address',
+      ]
+    },
     'faqs/create-reports-from-sql',
-    'faqs/fan-out-issue'
+    'faqs/fan-out-issue',
   ]
 };

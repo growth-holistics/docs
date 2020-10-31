@@ -21,7 +21,7 @@ To create a Filled Map, select the filled map icon from the visualizations pane.
 
 ![Visualization icons ](https://res.cloudinary.com/holistics/image/upload/v1601548619/Tuan/Map%20/doc-map-icon_jpvvgb.png "Select the map icon with \\\\\\\\\"Beta\\\\\\\\\" text ")
 
-In the Viz settings, drag and drop your location field into **Location.** Right after you drag the field inside, a dropdown will expand, asking you to assign a specific location type for that field. This is not optional. However, we recommend you doing that to improve the precision of the map. Read more here: [How to improve map precision in Holistics](https://www.holistics.io/guides/how-to-improve-map-precision-in-holistics/).
+In the Viz settings, drag and drop your location field into **Location.** Right after you drag the field inside, a dropdown will expand, asking you to assign a specific location type for that field. This is not optional. However, we recommend you doing that to improve the precision of the map. Read more here: [How to improve map precision in Holistics](/guides/how-to-improve-map-precision-in-holistics.md).
 
 In our example, we'll select **State/Province** for our field **State**.
 
@@ -77,4 +77,4 @@ When this happens we will display a small notice modal on the lower right of the
 
 This may happen if there is a location or abbreviation that Holistics does not recognize, mostly because of typos, wrong formats, or the fact that such location exists in 2 different places (i.e. "Paris" is both the city of France and the city of Texas, USA)
 
-To improve the map precision, see [How to improve map precision in Holistics](holistics.io/guides/how-to-improve-map-precision-in-holistics)*.*
+To improve the map precision, see [How to improve map precision in Holistics](/guides/how-to-improve-map-precision-in-holistics.md)*.*

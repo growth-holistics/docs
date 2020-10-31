@@ -7,7 +7,7 @@ description: Drill-through to data fields and dimensions, to focus on specific d
 -/-/-
 
 With data drill-through, you can explore additional data related to one or more data in the original report. For example, you are presented with a table of sales revenue of each category by country.
-<iframe style="width: 700px; height: 400px;" src="https://www.youtube.com/embed/rcvuQ1Kv1Fs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/rcvuQ1Kv1Fs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 Let's say you want to see related information about T-shirts' revenue like **Revenue by year** or **Revenue by city** in the United States. With drill-through, we can easily navigate to such data with a click.
 

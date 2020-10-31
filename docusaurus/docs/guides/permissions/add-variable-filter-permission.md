@@ -11,7 +11,7 @@ stores, the admins will need to update the changes in their own system and updat
 Consider these tables:
 
 <div class="container">
-  <table style="float:left; margin-right: 50px">
+  <table>
     <caption class='table-name'>managers</caption>
     <tr>
       <th>ID</th>
@@ -31,7 +31,7 @@ Consider these tables:
     </tr>
   </table>
 
-  <table style="float:left; margin-right: 50px">
+  <table>
     <caption class='table-name'>stores</caption>
     <tr>
       <th>Store ID</th>
