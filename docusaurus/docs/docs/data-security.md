@@ -43,8 +43,8 @@ Just like with reports, dashboards, filters, etc., what is stored in Holistics i
 
 To securely open your DB for Holistics to access, there are two ways:
 
-- **IP Whitelist**: You can add Holistics' IP addresses to your whitelist so that Holistics can connect to your DB. For more information, please refer to [Connect Database](connect-database.md) section.
-- **SSH Tunnel**: You can setup a secure SSH tunnel from your DB to Holistics Network, so that all traffic will go through this channel. For more information, please refer to [Setup Reverse SSH Tunnels](tunnel-setup.md) section.
+- **IP Whitelist**: You can add Holistics' IP addresses to your whitelist so that Holistics can connect to your DB. For more information, please refer to [Direct Connection](/docs/connect/connect-direct.md) section.
+- **SSH Tunnel**: You can setup a secure SSH tunnel from your DB to Holistics Network, so that all traffic will go through this channel. For more information, please refer to [Setup Reverse SSH Tunnels](/docs/connect/connect-tunnel.md) section.
 
 # Since our database credentials are stored in Holistics's system, how do you protect them?
 

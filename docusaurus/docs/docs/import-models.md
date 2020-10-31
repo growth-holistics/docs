@@ -12,12 +12,6 @@ Import Models are created when you [Import Data](import-data.md). Under the hood
 At Data Modeling page, simply click **Create -> Add Data Model from Other Sources -> Select Import Source.**
 
 
-# Supported Data Sources
-
-Please refer to [Data Warehouses](data-warehouses.md) and [Integrations](integrations.md) for the full list.
-
-![](https://cdn.holistics.io/docs/readme/9aa2519-3rd-model-creation.png)
-
 # Edit Import Model
 After creating the import model, you can still adjust its settings (destination and sync configuration). 
 

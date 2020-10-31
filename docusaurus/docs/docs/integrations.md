@@ -5,7 +5,7 @@ id: integrations
 # What is Integration?
 Data integration is the act of combining data from different sources for analytical purpose.
 
-In Holistics, Integrations are [connections](data-connections.md) to a data source you can extract data from (but cannot use as a [data warehouse](data-warehouses.md) , for example web applications, or No-SQL databases.
+In Holistics, Integrations are [connections](data-connections.md) to a data source you can extract data from (but cannot use as a data warehouse, for example web applications, or No-SQL databases.
 
 To analyze data from integrations, you need to extract and load their data into a central warehouse using our [Import Models](import-models.md). 
 # Supported Integrations

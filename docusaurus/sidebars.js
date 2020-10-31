@@ -2,53 +2,51 @@ module.exports = {
   docs: [
     {
       type: 'category',
-      label: 'Holistics',
+      label: 'Introduction',
       items: [
         'docs/intro',
       ]
     },
     {
       type: 'category',
-      label: 'Getting Started',
+      label: 'Connect Database',
       collapsed: false,
       items: [
-        'docs/connect-database',
+        'docs/connect/connect',
+        'docs/connect/connect-direct',
+        'docs/connect/connect-tunnel',
         {
           type: 'category',
-          label: 'Databases',
+          label: 'Databases Guides',
           items: [
-            'docs/data-warehouses',
-            'docs/amazon-aws-athena-setup',
-            'docs/amazon-rds-setup',
-            'docs/bigquery-setup',
+            'docs/connect/databases/amazon-athena',
+            'docs/connect/databases/bigquery',
           ]
         },
         {
           type: 'category',
-          label: 'Connection Settings',
+          label: 'Additional',
           items: [
-            'docs/data-connections',
-            'docs/data-source-management',
-            'docs/whitelist-holistics-ip-addresses',
-            'docs/allow-external-connections',
-            'docs/tunnel-setup',
-            'docs/create-holistics-db-user',
-            'docs/connection-timeout-setting',
+            'docs/connect/ip-whitelisting',
+            'docs/connect/create-db-user',
+            'docs/connect/allow-remote-connections',
           ]
         },
-        {
-          type: 'category',
-          label: 'Integrations',
-          items: [
-            'docs/integrations',
-            'docs/google-analytics-setup',
-            'docs/csv-setup',
-            'docs/google-spreadsheets-setup',
-            'docs/pipedrive-setup',
-            'docs/mongodb-setup',
-            'docs/facebook-ads-setup',
-          ]
-        },
+        // 'docs/data-source-management',
+        // 'docs/connection-timeout-setting',
+        // {
+        //   type: 'category',
+        //   label: 'Integrations',
+        //   items: [
+        //     'docs/integrations',
+        //     // 'docs/google-analytics-setup',
+        //     'docs/csv-setup',
+        //     'docs/google-spreadsheets-setup',
+        //     // 'docs/pipedrive-setup',
+        //     'docs/mongodb-setup',
+        //     // 'docs/facebook-ads-setup',
+        //   ]
+        // },
       ]
     },
     {
@@ -183,7 +181,7 @@ module.exports = {
         'docs/holistics-cli',
         'docs/settings',
         'docs/job-queue-management',
-        'docs/whitelist-ip-addresses',
+        // 'docs/whitelist-ip-addresses',
         'docs/enterprise-features',
         'docs/data-caching',
       ]
@@ -263,8 +261,6 @@ module.exports = {
       type: 'category',
       items: [
         'guides/use-cases',
-        'guides/setup-bigquery',
-        'guides/create-cloud-db',
         'guides/free-postgres',
         'guides/how-to-create-a-filled-map',
         'guides/how-to-create-a-point-map',

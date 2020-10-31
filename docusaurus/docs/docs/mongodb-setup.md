@@ -17,7 +17,7 @@ To help our customers make use of both the power of MongoDB and SQL databases, H
 # Model your MongoDB data
 
 :::warning Requirement
-Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your MongoDB data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
+Please note that you need a SQL database to load your MongoDB data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
 :::
 
 ## 1. Go to Data Modeling page

@@ -14,7 +14,7 @@ The **Google Analytics Data Model** lets you load your GA data into your relatio
 
 
 :::warning Requirement
-Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your Google Analytics data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
+Please note that you need a SQL database to load your Google Analytics data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#section-check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
 :::
 
 ## 1. Go to Data Modeling page

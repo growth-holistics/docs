@@ -11,7 +11,7 @@ The **Google Spreadsheet Data Model** lets you load data from your Google Spread
 ## Model your Google Spreadsheet data
 
 :::warning Requirement
-Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your Google Spreadsheets data into. If you don't have any, please create one or contact us via [support@holistics.io](mailto:support@holistics.io).
+Please note that you need a Data Warehouse to load your Google Spreadsheets data into. If you don't have any, please create one or contact us via [support@holistics.io](mailto:support@holistics.io).
 :::
 
 

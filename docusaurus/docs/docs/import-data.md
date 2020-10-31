@@ -16,9 +16,6 @@ In Holistics, you can import data from other sources (new SQL sources have not b
 
 ![](https://cdn.holistics.io/docs/readme/c2bd12b-release_-_3rd_Party_DM_new.gif)
 
-# Supported Data Sources
-
-Please refer to [Data Warehouses](data-warehouses.md) and [Integrations](integrations.md)  for the full list.
 
 ![](https://cdn.holistics.io/docs/readme/9aa2519-3rd-model-creation.png)
 

@@ -1,8 +1,12 @@
 ---
-title: "Setup Reverse SSH Tunnels"
-id: tunnel-setup
+title: "Tunnel Connection"
 ---
-If you want to open a dedicated connection from your [bastion server](https://en.wikipedia.org/wiki/Bastion_host) to our tunnel server, it is best to set up a reverse tunnel. This way, all connections to your DB will look as if it originates from your bastion server, and all data transfer will securely go through the tunnel.
+
+## Introduction
+
+If your database is behind a firewall/closed network you don't want to modify any firewall rules, you can consider setting up a reverse SSH tunnel.
+
+This will open a dedicated secure connection from your [bastion server](https://en.wikipedia.org/wiki/Bastion_host) to our tunnel server. This way, all connections to your DB will look as if it originates from your bastion server, and all data transfer will securely go through the tunnel.
 
 Holistics provides 2 methods to set up reverse SSH tunnels:
 * Automated tunnel script generation
@@ -10,14 +14,14 @@ Holistics provides 2 methods to set up reverse SSH tunnels:
 
 Unless you have special requirements or configurations, we strongly recommend you follow the automated tunnel script generation right below.
 
-# Set up Reverse SSH Tunnels Automatically
+## Set up Reverse SSH Tunnels Automatically
 
-## A. Introduction
+### A. Introduction
 With our automated bash script, connecting Holistics to your data source using a reverse tunnel is much faster and more convenient.
 
 **NOTE**: The script supports Debian and RHEL based distros. For other systems, please see this doc on [setting up the tunnel manually](#section-set-up-reverse-ssh-tunnels-manually).
 
-## B. Guide
+### B. Guide
 1. Enter the Display Name of the data source and choose your Database Type.
 2. Choose **Use reverse tunnel**
 3. Fill in the `Host` and `Port` where your database can be accessed from your proxy server. **NOTE**: If your database in on an AWS machine, specifying `localhost` may not work, so use the machine's local IP instead (e.g. '172.31.2.1')    
@@ -49,7 +53,7 @@ With our automated bash script, connecting Holistics to your data source using a
 
 ![](https://cdn.holistics.io/docs/readme/d955f13-h_autossh_status.png)
 
-## C. The h_autossh service
+### C. The h_autossh service
 As described in Script Operation / Final steps below, the reverse tunnel script creates a service for you to manage all tunnel connections to Holistics, and runs them automatically on startup.
 
 **How to use the service:**
@@ -59,7 +63,7 @@ As described in Script Operation / Final steps below, the reverse tunnel script 
 - to **restart** all Holistics tunnels, run `sudo service h_autossh restart`
 - to see the **status** of Holistics tunnels service, run `sudo service h_autossh status`
 
-## D. Removing Reverse Tunnel
+### D. Removing Reverse Tunnel
 For data sources using reverse tunnel connection, when you click `Delete`, we will generate another script for you to execute on the proxy server.
 
 ![](https://cdn.holistics.io/docs/readme/3e4c0f3-remove_reverse_tunnel_data_source.png)
@@ -69,7 +73,7 @@ If the reverse tunnel being removed is the last tunnel in `h_autossh` (i.e. you 
 Finally, the data source will be deleted.
 
 
-## E. Script Operations (Automated)
+### E. Script Operations (Automated)
 The script takes the following actions (in order):
 
 1. Create Holistics Directory
@@ -90,7 +94,7 @@ The script creates a reverse tunnel SSH connection from your proxy server to our
 5. Create/Update `h_autossh` service
 At the point the script tells you to return to the browser, it starts waiting for your data source result. If the data source is saved successfully, the script will stop the reverse tunnel that was made previously. Then, it creates a new service called `h_autossh`, which is stored in `/etc/init.d/` and contains the command to run the reverse tunnel. If the service exists, the script will update it to include the new tunnel configuration. The service is also enabled to run on startup.
 
-## F. Troubleshooting
+### F. Troubleshooting
 When there is an error with the Data Source that you connected using the automated script, please perform these checks:
 
 1. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running
@@ -106,21 +110,21 @@ mysql -h <database_host_ip> -P <database_port> -u <db_username> -p
 
 If all the above checks return successful results, please send the output of the above commands to [support@holistics.io](mailto:support@holistics.io) and we will help you with further troubleshooting.
 
-# Set up Reverse SSH Tunnels Manually
+## Set up Reverse SSH Tunnels Manually
 
-## A. Introduction
+### A. Introduction
 
 In case your system does not use Debian or RHEL based distros or use Windows, please follow these steps to set up reverse SSH tunnels manually.
 
-## B. Set up in Linux environment
+### B. Set up in Linux environment
 
 We will use `autossh` to create the reverse SSH tunnel. `autossh` manages the SSH connections automatically and restarts it when it dies/drops off. In other words, we will have a more persistent tunnel with it.
 
 ![](https://cdn.holistics.io/docs/readme/b900333-ssh-tunnel.png)
 
-### 1. Generate SSH Key Pair
+#### 1. Generate SSH Key Pair
 
-#### Generate a new SSH key pair with:
+##### Generate a new SSH key pair with:
 
 ```bash
 ssh-keygen -t rsa -b 4096
@@ -128,21 +132,21 @@ ssh-keygen -t rsa -b 4096
 
 When asked for a passphrase, press 'Enter'. A pair of files will be created as per the path you entered.
 
-#### Already Have A Key Pair
+##### Already Have A Key Pair
 If you already have a key pair, please ensure your private key is only readable by your user account:
 
 ```bash
 chmod 400 <path_to_your_private_key_file>
 ```
 
-#### Send Us Your Public Key
+##### Send Us Your Public Key
 
 After that, send us the public key (file `~/.ssh/id_rsa.pub`) at [support@holistics.io](mailto:support@holistics.io) so we can add it to our tunnel server. In the mail, please also include the reason why you would like to set up the tunnel manually instead of using our automated script.
 
 We will confirm with you after we have installed your public key and send you the available secured ports to connect to. Make sure you receive the confirmation from us before you continue with the steps below, otherwise the commands will fail.
 
 
-### 2. Set Up Tunnel
+#### 2. Set Up Tunnel
 
 Install `autossh`:
 
@@ -197,7 +201,7 @@ In the above example:
 - To enter the screen again: `screen -x holistics`
 
 
-### 3. Add New Data Source
+#### 3. Add New Data Source
 
 Now open Holistics to add a data source using the credentials you have. Enter the following host & port:
 
@@ -210,7 +214,7 @@ Select **Direct connection** because we are not using the automation script
 
 You should be good to go.
 
-## C. Setup in Windows environment
+### C. Setup in Windows environment
 
 1. Download Putty via [https://www.putty.org/](https://www.putty.org/)
 2. Open PuttyGen
@@ -240,7 +244,7 @@ You should be good to go.
 16. Login
 17. [Add new Data Source using the tunnel connection you have just setup](#3-add-new-data-source)
 
-### Set up SQL Server Security for User login
+#### Set up SQL Server Security for User login
 
 Login to your server in SQL Server Management Studio
 Right-click on server -> Properties -> Security

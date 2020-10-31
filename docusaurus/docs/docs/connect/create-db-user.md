@@ -1,24 +1,23 @@
 ---
-title: "Create Holistics DB User"
-id: create-holistics-db-user
+title: "Creating DB User"
 ---
-# Permissions Required
 
-Permissions needed for the Holistics database user:
+It is recommended that you create a new database user/credential to connect to Holistics.
 
-1. **Data Reporting**: Read Access
-2. **Data Preparation**: Read Access + Write Access
-3. **Data Modeling:** Read Access + Write Access
+## Read-only or write permission?
 
-# Create User & Grant Permissions to tables
+To function properly, Holistics only requires a read-only permission to your database.
 
-Depending on your setup and security requirements, you may have to create a new user account to connect exclusively to Holistics.
+However, if you want to use Imports and Persistence Transforms functionalities, you will need to grant additinal write permission. The write permission can be limited to a specific schema in your database.
 
-To use **Data Reporting** module, the user must have been granted **SELECT permissions** on necessary tables. For **Data Preparation** and **Data Modeling** modules, **write permission** is needed since they will create/drop tables, as well as perform data insert/update/delete.
+* Import Models allow you to load data from simple 3rd party places (MongoDB, Google sheets, CSV files) into your SQL database.
+* Transform Models (persistent) allow you to pre-aggregate/summarize data and write the results back to your SQL database.
+
+## Create User & Grant Permissions to tables
 
 Assuming that the DB Username is **holistics**, the below section shows you how to create the DB user, and grant necessary access to it.
 
-## MySQL
+### MySQL
 ```sql
 -- create user
 CREATE USER 'holistics'@'%' IDENTIFIED BY 'USE_A_NICE_STRONG_PASSWORD_PLEASE';
@@ -55,7 +54,7 @@ GRANT ALL PRIVILEGES ON mydb.* TO 'holistics'@'%';
 ```
 
 
-## PostgreSQL
+### PostgreSQL
 ```sql
 -- create user
 CREATE ROLE holistics WITH LOGIN ENCRYPTED PASSWORD 'USE_A_NICE_STRONG_PASSWORD_PLEASE';
@@ -74,7 +73,8 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO holistics;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO holistics;
 ```
 
-## Oracle Database
+### Oracle
+
 - Oracle's schema is basically the set of all tables and other objects owned by user account, so it is roughly equivalent to a user account.
 - Oracle supports four different character data types namely: CHAR, VARCHAR2, NCHAR, NVARCHAR2.
 ```sql
@@ -85,7 +85,8 @@ CREATE USER holistics IDENTIFIED BY 'USE_A_NICE_STRONG_PASSWORD_PLEASE';
 GRANT CONNECT TO holistics;
 ```
 
-## Amazon Redshift
+### Amazon Redshift
+
 ```sql
 -- create user
 CREATE USER holistics PASSWORD 'USE_A_NICE_STRONG_PASSWORD_PLEASE';

@@ -5,7 +5,7 @@ id: csv-setup
 # Model your CSV data
 
 :::warning
-Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your CSV file into. If you don't have any, please create one or contact us via [support@holistics.io](mailto:support@holistics.io).
+Please note that you need a SQL database to load your CSV file into. If you don't have any, please create one or contact us via [support@holistics.io](mailto:support@holistics.io).
 :::
 
 ## 1. Go to Data Modeling page

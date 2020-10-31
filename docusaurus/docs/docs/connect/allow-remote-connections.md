@@ -1,8 +1,9 @@
 ---
-title: "Allow External Connections"
-id: allow-external-connections
+title: "Allow Remote DB Connections"
 ---
-Some databases by default do not allow external connections to the DB. If that is the case, please follow these steps:
+If you use [Direct Connection](connect-direct.md) method and run into this error **"Could not connect to server: Connection refused"**, it's likely that you haven't configured your database to allow remote database connection.
+
+If that is the case, please follow these steps:
 
 ## PostgreSQL
 
@@ -43,3 +44,4 @@ sudo service mysql restart
 ```
 
 If you are using SSH tunneling and your bastion server is the same as your DB host, then the steps above are not necessary since the DB connection will look like a local connection.
+
