@@ -3,15 +3,16 @@ title: "Connect to Amazon Athena"
 ---
 The following steps will help you setup connection to your Athena Instance. Please ensure that you have an Amazon IAM account, and an S3 bucket.
 
-You can follow this video for a walkthrough of the steps, or skip ahead to follow the instructions below.
+You can follow the video below for a walkthrough of the steps, or skip ahead to follow the instructions below.
 
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/_-uJn8JJzlg"
     frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
+## Step-by-step Instructions
 
-## Step 1: Create an Holistics User in Amazon IAM Console
+### Step 1: Create an Holistics User in Amazon IAM Console
 
 Add a user with 'Programmatic Access' in Amazon IAM Console.
 
@@ -27,7 +28,7 @@ Or a custom policy with full access to Athena, and **List**, **Read**, **Write**
 ![](https://cdn.holistics.io/docs/readme/b8be8aa-policy.png)
 
 
-## Step 2: Add AWS Athena Data Source
+### Step 2: Add AWS Athena Data Source
 
 Create an Athena database using [AWS Athena Console](https://console.aws.amazon.com/athena/home).
 
@@ -44,7 +45,7 @@ Visit (https://secure.holistics.io/data_sources) and add a new data source. Sele
 
 ![](https://cdn.holistics.io/docs/readme/22c23d4-athena.png)
 
-## Step 3: Setup your Athena Instance for Querying
+### Step 3: Setup your Athena Instance for Querying
 
 First, you need to create Athena table to be used as schema-on-read during query execution (Please refer to [AWS Athena docs](https://docs.aws.amazon.com/athena/latest/ug/what-is.html#understanding-tables-databases-and-the-data-catalog) for more details). Remember to enable Non-select Queries.
 
