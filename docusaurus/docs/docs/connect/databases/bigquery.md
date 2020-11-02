@@ -1,13 +1,13 @@
 ---
-title: "BigQuery Setup"
-id: bigquery-setup
+title: 'Connect to BigQuery'
 ---
 
 This document shows steps to set up a new BigQuery data source for use with Holistics' reporting and adhoc query features. Following the steps below to set up Google BigQuery data source.
 
-## Standard SQL queries
+<!-- ## Standard SQL queries
 
 ![](https://cdn.holistics.io/docs/readme/aa9b08e-bigquery-syntax.PNG)
+-->
 
 ## Step 1: Create Google service account
 

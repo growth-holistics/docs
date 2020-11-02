@@ -1,6 +1,5 @@
 ---
-title: "AWS Athena Setup"
-id: amazon-aws-athena-setup
+title: "Connect to Amazon Athena"
 ---
 The following steps will help you setup connection to your Athena Instance. Please ensure that you have an Amazon IAM account, and an S3 bucket.
 

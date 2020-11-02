@@ -4,8 +4,8 @@ id: themes-and-colors
 ---
 Holistics app allows users to create custom color palettes to be applied to your reports and dashboards.
 
-* [Setting Chart Colors](themes-and-colors.md#section-setting-chart-colors): set colors of an individual chart as you wish
-* [Color Palettes](themes-and-colors.md#section-color-palettes): define a color palette to be used in your charts for consistency
+* [Setting Chart Colors](themes-and-colors.md#setting-chart-colors): set colors of an individual chart as you wish
+* [Color Palettes](themes-and-colors.md#color-palettes): define a color palette to be used in your charts for consistency
 
 ## Setting Chart Colors
 

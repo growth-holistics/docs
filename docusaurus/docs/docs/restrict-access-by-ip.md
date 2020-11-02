@@ -1,8 +1,6 @@
 ---
-title: "Whitelist IP Addresses"
-id: whitelist-ip-addresses
+title: "Restrict Access to Limited IP Addresses"
 ---
-# Whitelist IP Addresses
 
 This feature allows you to restrict access to Holistics application to only some IP addresses you define.
 

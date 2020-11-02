@@ -8,7 +8,7 @@ Actually, you don't even need to open the platform - instead, let the numbers co
 
 Currently supported channels are **Email, Slack** and **Google Spreadsheet.** In case you're using other integrations, do not hesitate to let us know via support@holistics.io. 
 
-Note that only **Admins** and **Analysts** are able to setup schedule for a report or dashboard. For more information, please refer to our document: [Users Role](https://docs.holistics.io/docs/manage-users#section-user-roles)
+Note that only **Admins** and **Analysts** are able to setup schedule for a report or dashboard. For more information, please refer to our document: [Users Role](https://docs.holistics.io/docs/manage-users#user-roles)
 
 ## Setup Email Schedules
 

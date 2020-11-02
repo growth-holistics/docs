@@ -14,8 +14,8 @@ At the model structure tab, you can add relationships to a dimension (Base Dimen
 
 By default, Holistics only support **one-to-one (1 - 1)** and one-to-many (1 - n) relationships. Please refer to the following sections about how to create:
 
-- [Relationship on two keys (or more)](relationships.md#section-relationship-on-two-keys-or-more-) 
-- [Many-to-many relationship](relationships.md#section-many-to-many-relationship)
+- [Relationship on two keys (or more)](relationships.md#relationship-on-two-keys-or-more-) 
+- [Many-to-many relationship](relationships.md#many-to-many-relationship)
 
 # Relationship on two keys (or more)
 

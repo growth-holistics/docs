@@ -14,7 +14,7 @@ Holistics lets you unify and model your data from different sources, using SQL-b
 
 ![data model](https://res.cloudinary.com/holistics/image/upload/v1586856671/Untitled_15_jbkxaj.png "data model")
 
-With [Holistics's Data Modeling layer](https://docs.holistics.io/docs/data-modeling#section-holisticss-data-modeling-layer), you can map business logic to your physical data so the end-users can understand and explore data easily with minimal help from the data team. This can help reducing data miscommunications by offering a single source of truth for everyone to understand all different data definitions, from what a metric means in the business context to how it's being calculated.
+With [Holistics's Data Modeling layer](https://docs.holistics.io/docs/data-modeling#holisticss-data-modeling-layer), you can map business logic to your physical data so the end-users can understand and explore data easily with minimal help from the data team. This can help reducing data miscommunications by offering a single source of truth for everyone to understand all different data definitions, from what a metric means in the business context to how it's being calculated.
 
 ## Transform your data
 

@@ -6,9 +6,9 @@ id: model-fields
 
 ![](https://cdn.holistics.io/docs/readme/a4cfa82-model_fields2.png)
 
-- [Base Dimensions](model-fields.md#section-base-dimensions)
-- [Custom Dimensions](model-fields.md#section-custom-dimensions)
-- [Measures](model-fields.md#section-measures)
+- [Base Dimensions](model-fields.md#base-dimensions)
+- [Custom Dimensions](model-fields.md#custom-dimensions)
+- [Measures](model-fields.md#measures)
 
 
 

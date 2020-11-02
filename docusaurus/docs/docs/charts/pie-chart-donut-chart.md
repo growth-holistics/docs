@@ -13,7 +13,7 @@ Pie Chart is, however, unsuitable in cases:
 - When you want to have an accurate comparison of values between categories, especially when the differences are small.
 - When there are too many categories.
 
-For such use cases, [Bar Chart](bar-chart.md) and [Column Chart](column-chart.md) are recommended. For a detailed explanation, please refer to [The Dos and Don'ts](#section-the-dos-and-don-ts)
+For such use cases, [Bar Chart](bar-chart.md) and [Column Chart](column-chart.md) are recommended. For a detailed explanation, please refer to [The Dos and Don'ts](#the-dos-and-don-ts)
 
 ![](https://cdn.holistics.io/docs/readme/dc7041e-pie_start.png)
 

@@ -11,7 +11,7 @@ The **Google Spreadsheet Data Model** lets you load data from your Google Spread
 ## Model your Google Spreadsheet data
 
 :::warning Requirement
-Please note that you need a [Data Warehouse](data-warehouses.md#section-supported-data-warehouse) to load your Google Spreadsheets data into. If you don't have any, please create one or contact us via [support@holistics.io](mailto:support@holistics.io).
+Please note that you need a Data Warehouse to load your Google Spreadsheets data into. If you don't have any, please create one or contact us via [support@holistics.io](mailto:support@holistics.io).
 :::
 
 
@@ -34,7 +34,7 @@ Paste the URL of your Google Spreadsheet into the Google Source URL box, then cl
 If this is the first time you connect to a spreadsheet, you will be prompted to grant Holistics permission to connect to your Google Account. Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
 
 ###4. Advanced Settings
-From [Advanced Settings](import-models.md#section-advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 ## Other Notes
 ### Google Spreadsheet's Sync Configuration

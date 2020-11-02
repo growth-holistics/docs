@@ -25,7 +25,7 @@ However, for some technical reason, after changing the Sender's Name and Email, 
 # Chart Color Palettes
 
 <div>
-<p>Check <a href="https://docs.holistics.io/docs/themes-and-colors#section-color-palettes"> Color Palettes</a> for more information</p>
+<p>Check <a href="https://docs.holistics.io/docs/themes-and-colors#color-palettes"> Color Palettes</a> for more information</p>
 </div>
 
 

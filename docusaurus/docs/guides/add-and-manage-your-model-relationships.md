@@ -4,7 +4,7 @@ intro: Manage Model Relationships
 ---
 Adding **Relationships** to your models allows you to combine fields and measures across models, and have a diagrammatic view of your data. 
 
-By default, Holistics only support **one-to-one (1 - 1)** and **one-to-many (1 - n)** relationships. For more information, please refer to our docs: [Relationships](https://docs.holistics.io/docs/relationships#section-create-relationships) 
+By default, Holistics only support **one-to-one (1 - 1)** and **one-to-many (1 - n)** relationships. For more information, please refer to our docs: [Relationships](https://docs.holistics.io/docs/relationships#create-relationships) 
 
 For example, I will connect **contestants** model and **users** model by adding a relationship on **email** field:
 

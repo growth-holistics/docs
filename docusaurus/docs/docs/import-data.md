@@ -16,9 +16,6 @@ In Holistics, you can import data from other sources (new SQL sources have not b
 
 ![](https://cdn.holistics.io/docs/readme/c2bd12b-release_-_3rd_Party_DM_new.gif)
 
-# Supported Data Sources
-
-Please refer to [Data Warehouses](data-warehouses.md) and [Integrations](integrations.md)  for the full list.
 
 ![](https://cdn.holistics.io/docs/readme/9aa2519-3rd-model-creation.png)
 
@@ -92,7 +89,7 @@ For example, you want to import data from SQL Server and your destination Data W
 
 ![](https://cdn.holistics.io/docs/readme/3afe710-Data_Type_Mapping.png)
 
-Please refer to [the Data Type Mappings section](import-data.md#section-data-type-mappings) for more details.
+Please refer to [the Data Type Mappings section](import-data.md#data-type-mappings) for more details.
 
 In most cases, Holistics can interpret the data being loaded in and map your fields to data types supported by the destination database. However, in more complicated cases you can manually map data types by using the **Custom type** selection:
 
