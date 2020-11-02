@@ -45,6 +45,11 @@ module.exports = {
           position: 'left',
         },
         {
+          href: 'https://docs-v2.holistics.io',
+          label: 'Holistics 2.0 Docs',
+          position: 'right',
+        },
+        {
           href: 'https://holistics.io',
           label: 'Holistics.io',
           position: 'right',
