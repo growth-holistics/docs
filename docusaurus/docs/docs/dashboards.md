@@ -33,13 +33,13 @@ Then you can Add Widgets to your dashboard to make it more meaningful. After the
 
 ### Share
 
-You can give dashboard access to users in your organization, or share with an external party with a shareable link. For more details, please refer to the [Permission System](permission-system.md) and [Shareable Links](shareable-links.md) pages. 
+You can give dashboard access to users in your organization, or share with an external party with a shareable link. For more details, please refer to the [Permission System](permission-system.md) and [Shareable Links](delivery/shareable-links.md) pages. 
 
 ![](https://cdn.holistics.io/docs/readme/4275234-share_dash.png)
 
 ### Export
 
-You can export your dashboard to a static snapshot in PNG or PDF format. Please refer to the [Data Export](export-data.md) for more details about this feature.
+You can export your dashboard to a static snapshot in PNG or PDF format. Please refer to the [Data Export](delivery/export-data.md) for more details about this feature.
 
 ![](https://cdn.holistics.io/docs/readme/993c673-Screen_Shot_2020-03-06_at_3.13.44_PM.png)
 
@@ -47,7 +47,7 @@ You can export your dashboard to a static snapshot in PNG or PDF format. Please 
 
 In case you want a regular snapshot of your dashboard delivered to your hand, you can easily set up a schedule just like with reports.
 
-For more details, please refer to the [Data Schedules](data-schedules.md) section.
+For more details, please refer to the Delivery section in the docs.
 
 ![](https://cdn.holistics.io/docs/readme/867de83-Screen_Shot_2020-03-06_at_3.05.34_PM.png)
 
@@ -57,7 +57,7 @@ For more details, please refer to the [Data Schedules](data-schedules.md) sectio
 
 At the Dashboard level, you can create filters to be used in multiple widgets. All filters that you created in a widget will also be available to other widgets in the same dashboard as well. 
 
-By default, filter values at Dashboard level will override those at Report level. For more information, please refer to [Filters](filters.md) page. 
+By default, filter values at Dashboard level will override those at Report level. For more information, please refer to [Filters](filters/index.md) page. 
 
 ![](https://cdn.holistics.io/docs/readme/e8c75a6-Screen_Shot_2020-03-06_at_3.13.54_PM.png)
 

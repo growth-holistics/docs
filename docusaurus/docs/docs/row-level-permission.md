@@ -33,8 +33,9 @@ Consider our below use case, when you want to only show a merchant manager the d
 
 ![](https://cdn.holistics.io/docs/readme/5262656-rlp-shareable-link.png)
 
-Learn more about [Shareable Link Permission Settings](/docs/shareable-links#row-level-permission-permission-settings).
-<br />
+Learn more about [Shareable Link Permission Settings](/docs/delivery/shareable-links.md#row-level-permission-permission-settings).
+
+
 
 ## RLP in Email / Slack Schedules
 
@@ -42,7 +43,7 @@ RLP in Email Schedules allows you to set some static filters to control what dat
 
 ![](https://cdn.holistics.io/docs/readme/f5293ca-rlp-in-schedule.png)
 
-Learn more about [Email Schedules](/docs/email-schedules)
+Learn more about [Email Schedules](/docs/delivery/email-schedules.md)
 <br />
 
 ## RLP in Reporting
