@@ -1,3 +1,8 @@
+---
+title: "Azure Data Lake Storage Gen2 schedules"
+id: adls2-schedules
+---
+
 Using Azure Storage schedules to send your report to your **Azure Data Lake Storage Gen2 (ADLS2)**.
 
 **Some common use cases:**

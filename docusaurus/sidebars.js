@@ -168,7 +168,7 @@ module.exports = {
         'docs/delivery/email-schedules',
         'docs/delivery/slack-schedules',
         'docs/delivery/google-sheets',
-        // 'docs/delivery/adls2' -> this will be enabled later when adls2 is deployed
+        // 'docs/delivery/adls2-schedules' -> this will be enabled later when adls2 is deployed
       ]
     },
     {
