@@ -1,5 +1,5 @@
 ---
-title: "Restrict Access to Limited IP Addresses"
+title: "Restricted Access by IP Addresses"
 ---
 
 This feature allows you to restrict access to Holistics application to only some IP addresses you define.
