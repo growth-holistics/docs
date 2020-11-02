@@ -8,7 +8,8 @@ Data modeling refers to the process of applying business logic to make sense of 
 - Transform data, produce business-friendly data units, in other words, easier to query and to interpret
 - Give business meaning to raw data generated from your system with metadata
 - Promote data self-service and collaboration
-# Holistics's Data Modeling Layer
+
+## Holistics's Data Modeling Layer
 Holistics's propriety Data Modeling layer is an extension of this concept. It is **a part of the semantic layer** that sits on top of your physical database/data warehouse. It acts as the single source of truth containing all data definitions, including metrics, dimensions, metadata... of your organization.
 
 ![](https://cdn.holistics.io/docs/readme/5391dc8-Grab_On-Premise_3.0-layers.png)
@@ -25,7 +26,7 @@ Some of the benefits that you can reap using the Data Modeling layer:
 - It helps Business users perform self-service analytics with minimal help from data team.
 - It decouples business logic and physical data, which enables everyone in your organization to understand internal business & data logic just by looking at the modeling layer.
 
-# Key Concepts
+## Key Concepts
 
 ![](https://cdn.holistics.io/docs/readme/ef0d7f1-Data_Modeling_Components.png)
 
@@ -37,7 +38,7 @@ Some of the benefits that you can reap using the Data Modeling layer:
     - Data unit test for the models, or model fields
     - Dependency between models (specified by the [Data Modeling Syntax](data-modeling-syntax.md))
 
-# The Holistics Workflow
+## The Holistics Workflow
 How the workflows look like with Holistics:
 
 ![](https://cdn.holistics.io/docs/readme/de88ca3-Holistics_work_flow.png)

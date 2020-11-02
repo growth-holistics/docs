@@ -2,7 +2,7 @@
 title: "Model Fields"
 id: model-fields
 ---
-# What are included in Model Fields?
+## What are included in Model Fields?
 
 ![](https://cdn.holistics.io/docs/readme/a4cfa82-model_fields2.png)
 
@@ -23,7 +23,7 @@ This way you have more options to present your data without directly modifying t
 
 ![](https://cdn.holistics.io/docs/readme/04960b1-b6de25b-field_concept.png)
 
-# Base Dimensions
+## Base Dimensions
 
 Base Dimensions are the "original" dimensions that you got when you first create your model.
 - In [Base Models](base-models.md), Dimensions map directly to the underlying data table's columns. 
@@ -33,7 +33,7 @@ Base Dimensions are the "original" dimensions that you got when you first create
 Base dimensions can only be hidden, and cannot be removed via the UI. These are the only fields that can be persisted into the database. 
 
 
-# Custom Dimensions and Measures
+## Custom Dimensions and Measures
 
 To extend on the base dimensions, users can create Custom Dimensions and Measures. Properties of these custom fields:
 
@@ -46,7 +46,7 @@ From Data Model's Structure tab, simply clicking on **Add**→ **Measure** or�
 
 The formula of your Custom Dimensions and Measures depends entirely on your database's SQL flavor. These are the code snippets that are inserted between the `SELECT ... FROM ...` keywords in your final query. 
 
-## Custom Dimensions
+### Custom Dimensions
 
 Custom Dimensions (or Calculated Fields) are created by using **non-aggregate (scalar) functions and operations** to transform one or multiple columns, for example: `CASE ... WHEN`, `CONCAT()`, or `field_a + field_b`... In the model's structure view, Calculated Fields are represented with the Function Icon **(*fx*)** right next to Field Name.
 
@@ -60,7 +60,7 @@ Aggregate functions and Measures are not allowed within Custom Dimensions.
 
 ![](https://cdn.holistics.io/docs/readme/4ac9ed9-invalid_cfield.png)
 
-## Measures
+### Measures
 
 Measures are created from SQL's **aggregate functions and operations** such as `COUNT()`, `SUM()`, `AVG()`, `SUM(field_a) + SUM(field_b)`... Measures have the Sigma (Σ) icon on the left of the Field Name and are colored blue.
 

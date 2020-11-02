@@ -2,7 +2,7 @@
 title: "Import Data"
 id: import-data
 ---
-# How to import data
+## How to import data
 
 ![](https://cdn.holistics.io/docs/readme/e967fde-Group_1656_1.png)
 
@@ -19,7 +19,7 @@ In Holistics, you can import data from other sources (new SQL sources have not b
 
 ![](https://cdn.holistics.io/docs/readme/9aa2519-3rd-model-creation.png)
 
-# How It Works
+## How It Works
 
 When creating an Import Model, this is what happens behind the scene:
 
@@ -29,17 +29,17 @@ When creating an Import Model, this is what happens behind the scene:
 4. The downloaded data is cleared.
 5. A Data Model is created on top of the persisted table. 
 
-# Advanced Settings
+## Advanced Settings
 
 Advance Settings section gives you more granular control of your data import:
 
 ![](https://cdn.holistics.io/docs/readme/8318519-advanced_settings.png)
 
-## Destination Settings
+### Destination Settings
 
 ![](https://cdn.holistics.io/docs/readme/64ea528-Destination.png)
 
-### Table Destination 
+#### Table Destination 
 Here you can specify the schema and the table name to write your data to.
 
 - The Schema Name will default to the Default Schema that you selected when you first connected your data source. 
@@ -47,11 +47,11 @@ Here you can specify the schema and the table name to write your data to.
 
 For example, your Source `Table name` is **Users** and the `Default Schema` in your Destination is **public**, then your corresponding table in the destination will be **public.persisted_users**.
 
-### Refresh Schedule
+#### Refresh Schedule
  
 By setting the Refresh Schedule, the persisted table can be automatically updated with new data. The default option is `Daily at 7:00`.
 
-### Mode
+#### Mode
 
 Holistics provides you with four loading modes to accommodate your different needs:
 
@@ -64,18 +64,18 @@ Holistics provides you with four loading modes to accommodate your different nee
 
 The Full mode is selected by default. For more information on when you should use which mode, please visit [Storage settings](storage-settings.md).
 
-## Sync Configuration
+### Sync Configuration
 
 ![](https://cdn.holistics.io/docs/readme/af7b252-sync-config.png)
 
 
-### Destination Column Name
+#### Destination Column Name
 
 Source Column names could be arbitrary if the data source is not a standardized one (for example CSV files, or Google Sheets). By default, Holistics will normalize the source column names (use all lowercase alpha-numeric characters and underscores). However, users should still pay attention to the different naming conventions supported by databases and make changes accordingly. 
 
 ![](https://cdn.holistics.io/docs/readme/1e38da2-Selection_806.png)
 
-### Destination Data Type
+#### Destination Data Type
 
 To best assist users when importing data, Holistics will:
 - Map your data to one of the Generic Data Types first (Whole Number, Decimal, TrueFalse, Date, DataTime, Text) 

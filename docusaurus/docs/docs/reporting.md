@@ -1,8 +1,7 @@
 ---
 title: "Reporting"
-id: reporting
 ---
-# Overall Workflow
+## Overall Workflow
 
 In Holistics, the overall workflow from raw data to reporting is as follow:
 
@@ -19,7 +18,7 @@ If you are already browsing a Dashboard, you can also add a Widget, select a Dat
 
 ![](https://cdn.holistics.io/docs/readme/0d635d3-docs-create-rp-ds.gif)
 
-# Explore Data
+## Explore Data
 
 When clicking on the **Explore Data** option in the widget's menu, the underlying Dataset will be opened for you to explore. This is particularly useful when you want to dig deeper into the numbers presented.
 
@@ -27,9 +26,9 @@ For more details about data exploration, please refer to [Explore Data](explore-
 
 ![](https://cdn.holistics.io/docs/readme/5aa3ef1-319316e-ExploreEverywhere_Explorer.gif)
 
-# Frequently Asked Questions
+## FAQs
 
-## Can I create reports from SQL?
+### Can I create reports from SQL?
 
 To avoid the report sprawl scenario, in the latest version Holistics do not support creating reports directly from SQL. Instead, we encourage you plan ahead, model your data and create [Datasets](datasets.md) to reuse your data logic. 
 

@@ -1,20 +1,19 @@
 ---
 title: "Working with Data via API"
-id: get-data-via-api
 ---
 There are several ways for working with APIs in Holistics, you can refer to the [full documentation here](https://docs.holistics.io/api/#api-request-authorization).
 
 For getting data via API, you can use our [HTTP API](https://docs.holistics.io/reference#getting-report-data-api) methods and [Python package](https://docs.holistics.io/reference#package-for-python).
 
-# Reports API
+## Reports API
 
 This is useful especially if you need to pass live data to your other applications. For example, you may want to feed a live CSV endpoint of your user segmentation list into your email marketing application so that you can always get fresh data upon retrieving them.
 
-## API Key
+### API Key
 
 Please see [guide](https://docs.holistics.io/api/#api-request-authorization) to setup your API key.
 
-## Submit Report Query
+### Submit Report Query
 
 To submit a report query job, you will need to use the following HTTP endpoint:
 
@@ -35,7 +34,7 @@ Do note that the results are paginated, look into the `paginated` section of the
 * `_page_size`: (optional) set the page size of the response
 * `_page`: (optional) set the page number of data to fetch
 
-## Submit Report Export Job
+### Submit Report Export Job
 
 In order to download the CSV or Excel for a report's result set, you will need to use the following:
 
@@ -77,7 +76,7 @@ Once the job status is 'success', you can download the result file via `exports/
 ```
 GET /exports/download?job_id=<job_id>
 ```
-# Pushing CSV data back into Holistics via CLI
+## Pushing CSV data back into Holistics via CLI
 For more details on setting up the Holistics gem for command line tools, you can refer to our [Holistics CLI documentation](https://docs.holistics.io/docs/holistics-cli).
 
 Once you have setup the Holistics gem for your CLI tool, authenticate your API token in your CLI.
@@ -97,7 +96,7 @@ holistics import csv -d, --dest-ds-id=DEST_DS_ID -f, --filepath=FILEPATH -t, --d
 More details on importing via CLI can be found using `help`:
 [![Holistics CLI import](https://cdn.holistics.io/docs-images/cli-import.png)](https://cdn.holistics.io/docs-images/cli-import.png)
 
-# Package for Python
+## Package for Python
 
 Our package ([**Holistics Package for Python**](https://github.com/holistics/holistics-python)) allow Python's user export report's data by inputting:
 - Your API-key
@@ -109,7 +108,7 @@ Our package ([**Holistics Package for Python**](https://github.com/holistics/hol
 :::
 
 
-##**Installation**
+### Installation
 Package can be installed with `pip`:
 ```
 pip install holistics
@@ -123,7 +122,7 @@ python setup.py install
 
 
 
-##**How to export data**
+### How to export data
 Beginning by import holistics package
 ```
 from holistics import HolisticsAPI
@@ -172,7 +171,7 @@ A DataFrame object. If `path` is not None, save object as .csv file at that path
 - `ParserError`: If program can't parse downloaded data as DataFrame object. 
    - It could be caused when downloaded data is None.
 
-# Finding your Source ID and Source Type
+## Finding your Source ID and Source Type
 
 The Source ID and Type could get easily by viewing on the URL: `https://secure.holistics.io/<type>/<source id>-sample-name`
 

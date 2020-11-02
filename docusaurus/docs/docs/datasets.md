@@ -2,13 +2,14 @@
 title: "Datasets"
 id: datasets
 ---
-# What is Holistics's Dataset?
+
+## What is Holistics's Dataset?
 
 Dataset is a collection of [Data Models](data-model.md) that share the same interest and have relationships with one another. It is similar to a set of database tables with join keys and join paths pre-defined by the analyst. Technically, a Dataset is a **tool that generate SQL queries** base on the dimensions, measures and conditions that you selected. 
 
 ![](https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png)
 
-# Paths between models
+## Paths between models
 
 In SQL, joining order between tables determines the result you receive:
 
@@ -42,7 +43,7 @@ ORDER BY 2 DESC
 ```
 
 
-# How paths are constructed
+## How paths are constructed
 
 The paths are constructed following some simple rules:
 
@@ -53,7 +54,7 @@ The paths are constructed following some simple rules:
 
 During the creation of Dataset, Holistics will automatically detect and disable relationships that introduce **ambiguity** in the JOIN paths. However, you could also browse the Relationship list and adjust your active relationship as your needs. 
 
-## SELECT DISTINCT when exploring the dataset
+### SELECT DISTINCT when exploring the dataset
 
 In some cases, you will see we apply SELECT DISTINCT in the underlying query for 2 reasons.
 
@@ -161,7 +162,7 @@ We believe that there is no analytical benefit by showing all the duplicated rec
   </tbody>
 </table>
 
-## Ambiguity in paths
+### Ambiguity in paths
 
 **Ambiguity in paths** means that there are many possible paths to combine fields between two models. 
 
@@ -183,7 +184,7 @@ It is recommended that you duplicate Cities and Countries models into dedicated 
 
 ![](https://cdn.holistics.io/docs/readme/c2cb672-Selection_566.png)
 
-# Creating a dataset
+## Creating a dataset
 
 To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
 
@@ -198,7 +199,7 @@ You also have the option to create a Dataset directly from Data Models to explor
 
 ![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png)
 
-# Explore a dataset
+## Explore a dataset
 
 With Dataset, business users can ask and answer questions themselves without relying on the analyst to write SQL at every step in their exploration. 
 
@@ -211,7 +212,7 @@ To learn more about Visualizations, please refer to the [Visualizations](visuali
 
 You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](explore-data.md)
 
-# Share a Dataset
+## Share a Dataset
 
 Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
 

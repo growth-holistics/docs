@@ -1,18 +1,17 @@
 ---
 title: "Import Models"
-id: import-models
 ---
-# What is Import Model?
+## What is Import Model?
 
 Import Models are created when you [Import Data](import-data.md). Under the hood, an Import Model is a data model coupled with mechanisms to help you import data from other sources (API connection, refresh schedule, data persistence, type casting...).
 
 ![](https://cdn.holistics.io/docs/readme/8f5e478-Selection_181.png)
 
-# Create Import Models
+## Create Import Models
 At Data Modeling page, simply click **Create -> Add Data Model from Other Sources -> Select Import Source.**
 
 
-# Edit Import Model
+## Edit Import Model
 After creating the import model, you can still adjust its settings (destination and sync configuration). 
 
 You tend to edit the import model whenever:
@@ -25,7 +24,7 @@ In those cases, just simply click on Edit in Storage Settings and the Import Mod
 
 ![](https://cdn.holistics.io/docs/readme/25d3278-import_editor.gif)
 
-### Refresh Source Structure
+## Refresh Source Structure
 When your sources' structure has some changes (add new columns, delete some columns, rename columns, etc.):
 
 - If you edit **Google Spreadsheet Model**, we don't automatically refresh the Source structure for you. You need to click on the Re-validate button to get the updated structure. But all of your current Data Type and Destination Column name will be reverted back to default.

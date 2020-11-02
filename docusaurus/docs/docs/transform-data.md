@@ -1,8 +1,7 @@
 ---
 title: "Transform Data"
-id: transform-data
 ---
-# How to transform data
+## How to transform data
 
 ![](https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png)
 
@@ -34,7 +33,7 @@ left join {{ #ecommerce_products AS p }} on {{#oi.product_id}} = {{#p.id}}
 
 Query syntax depends entirely on the SQL flavor of your databases - Holistics only add a few syntax for model and field reference. For more details, please visit [Data Modeling Syntax](data-modeling-syntax.md).
 
-# Complex transformation
+## Complex transformation
 
 In Holistics, we encourage users to **refactor your complex transformations** into components that can be used in several places. Holistics can recognize the dependency between your models and determine the sequence of transformation.
 

@@ -1,8 +1,7 @@
 ---
 title: "Transform Models"
-id: transform-models
 ---
-# What is Transform Model?
+## What is Transform Model?
 
 ![](https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png)
 
@@ -10,17 +9,17 @@ Transform Models (or Derived Models) are created from `SELECT` statements that p
 
 At the moment, you can create Transform Models from SQL. More methods to create Transform Models will be available in the future.
 
-# When to use?
+## When to use?
 
 - When raw data in your [Base Models](base-models.md) are not in usable state, and need to be cleaned
 - When you have a complicated transformation that involve many steps
 - When your data is large and need pre-aggregation to improve query performance
 
-# Different states of the Transform Model
+## Different states of the Transform Model
 
 After creating the Transform Models, you can write (**persist**) the data back into a table in your data warehouse. 
 
-## Persisted
+### Persisted
 If you select this option, the Transform Model will be backed by a physical table in your data warehouse (Think of this similar to "materialized view" concept in standard SQL databases). The table will be updated with new data following a schedule of your choice.
 
 When you refer to a persisted model in another transformation, you will be querying from the table instead of rerunning the whole transformation sequence. The final query will look like this:
@@ -40,7 +39,7 @@ from persisted_model_a
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
 - It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
 
-## Not persisted
+### Not persisted
 If you choose to not persist your Transform Model, the model will resemble a "view" in your database. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence. 
 
 ```sql
@@ -66,7 +65,7 @@ from model_a
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
 
-# Create Transform Models
+## Create Transform Models
 Simply go to **Data Modeling** page, click **Create -> Add Data Model from SQL**
 
 ```
@@ -91,7 +90,7 @@ To edit a Transform Data Model, click on Custom SQL under Source to open the SQL
 ![](https://cdn.holistics.io/docs/readme/17e7023-5dc6d24-create_model_from_SQL.gif)
 
 
-# Model Dependencies 
+## Model Dependencies 
 
 Holistics uses the modeling syntax to know the dependencies between SQL models and determine the sequence of transformation.
 
@@ -134,9 +133,9 @@ If you save the query to a model called `user_facts_aggr`, Holistics can generat
 
 Changes you made in the parent model will be carried over subsequent models. If in model `orders_master` we changed the definition of `gmv` field and got different values, this change will reflect to `user_facts_aggr`.
 
-# Troubleshooting 
+## Troubleshooting 
 
-## Effects when changing model structure
+### Effects when changing model structure
 
 When editing a Transform Model, if you change the structure of the result set (add fields, remove fields...), there will be side effects:
 
@@ -147,7 +146,7 @@ When editing a Transform Model, if you change the structure of the result set (a
     - Break any Transform Model or report that refers to that field
 - Merely changing a field's data type will not reset the persistence setting. However, it can cause unforeseen issues in custom dimensions, measures and models using that field.
 
-## Broken downstream models
+### Broken downstream models
 
 Transform Model can be broken when the structure of an upstream model is changed. For example:
 

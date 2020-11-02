@@ -2,15 +2,16 @@
 title: "Data Modeling Syntax"
 id: data-modeling-syntax
 ---
-# Where the syntax is used
+
+## Where the syntax is used
 Data Modeling Syntax is used in SQL interfaces, including:
 
 - **SQL editors:** SQL Editor, Transform Model's creation interface
 - **Custom Dimensions and Measures creation** in Data Modeling
 
-# In SQL editors
+## In SQL editors
 
-## Model reference
+### Model reference
 In queries, you can use models just like your normal database tables. This means you can combine models and raw database tables in a query. However, it is **recommended** that you use models all the time for consistency and ensure dependency between SQL models.
 
 <table>
@@ -64,7 +65,8 @@ from {{#ecommerce_orders}} -- No alias
 left join val on {{ #ecommerce_orders.id }} = val.order_id -- Use model name
 ```
 
-## Field reference
+### Field reference
+
 <table>
   <thead>
     <th>Action</th>
@@ -105,7 +107,7 @@ group by 1
 
 Custom Dimensions and Measures are just SQL snippets, so you **must specify a field name** when using them in a query. If not, the resulted column will be named automatically by your database's SQL.
 
-# In Custom Dimensions & Measures 
+## In Custom Dimensions & Measures 
 To refer to a Base Dimensions, custom Dimensions or Measure in the same model, the syntax is
 
 `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`
@@ -134,7 +136,7 @@ In the final query:
 
 ![](https://cdn.holistics.io/docs/readme/6714fa6-Selection_246.png)
 
-# Query optimization
+## Query optimization
 When you are selecting from a [Base Model](base-models.md), or a persisted [Transform Model](transform-models.md), if you use Holistics's field reference syntax, Holistics will be able to select only the necessary fields to be inserted into the CTE. 
 If the normal SQL syntax is used, the engine will need to insert **all the fields in the base table** to the CTE.
 

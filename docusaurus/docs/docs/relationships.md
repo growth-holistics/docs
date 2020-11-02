@@ -6,7 +6,7 @@ A relationship between two models specifies how those two models can be joined i
 
 ![](https://cdn.holistics.io/docs/readme/601d194-relationships.png)
 
-# Create Relationships
+## Create Relationships
 
 At the model structure tab, you can add relationships to a dimension (Base Dimension or Custom Dimension) but **not to Measures.**
 
@@ -17,7 +17,7 @@ By default, Holistics only support **one-to-one (1 - 1)** and one-to-many (1 - n
 - [Relationship on two keys (or more)](relationships.md#relationship-on-two-keys-or-more-) 
 - [Many-to-many relationship](relationships.md#many-to-many-relationship)
 
-# Relationship on two keys (or more)
+## Relationship on two keys (or more)
 
 There are cases where models must be joined on two keys. For example, last year's sales aggregation by cities vs. this year's sales aggregation by cities:
 
@@ -51,7 +51,7 @@ join last_year ly
     on concat(ty.city, ty.month) = concat(ly.city, ly.month) -- using one compound key
 ```
 
-# Many-to-many relationship
+## Many-to-many relationship
 
 It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationship, you will need a junction model so that the relationships is turned in to 1 - n - 1.
 
