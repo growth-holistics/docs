@@ -5,7 +5,10 @@ The following steps will help you setup connection to your Athena Instance. Plea
 
 You can follow this video for a walkthrough of the steps, or skip ahead to follow the instructions below.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/_-uJn8JJzlg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/_-uJn8JJzlg"
+    frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
 
 
 ## Step 1: Create an Holistics User in Amazon IAM Console
