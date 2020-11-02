@@ -21,6 +21,15 @@ redirects:
 - src: /docs/filter-suggestions
   dst: /docs/filters/#filter-suggestions
 
+# delivery
+- src: /docs/export-data
+  dst: /docs/delivery/export-data
+- src: /docs/email-schedules
+  dst: /docs/delivery/email-schedules
+- src: /docs/slack-schedules
+  dst: /docs/delivery/slack-schedules
+- src: /docs/export-google-sheet
+  dst: /docs/delivery/google-sheets
 
 # charts
 - src: /docs/area-chart

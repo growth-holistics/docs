@@ -1,6 +1,5 @@
 ---
 title: "Shareable Links"
-id: shareable-links
 ---
 Shareable Links is a feature that **allows everyone with the link to access** reports/dashboards **without a Holistics login account.**
 This is especially useful when you want to **share data to external stakeholders (merchants, clients, investors, partners)** by simply sending them a customized, password-protected link to the reports/dashboards.

@@ -1,6 +1,5 @@
 ---
-title: "Google Sheets Export Schedules"
-id: export-google-sheet
+title: "Google Sheets Schedules"
 ---
 Google Sheets Export is a feature that allows you to automatically export data from a report/chart widget to a Google spreadsheet.
 

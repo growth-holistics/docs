@@ -1,6 +1,5 @@
 ---
 title: "Concurrent Workers"
-id: concurrent-workers
 ---
 ## What is a Concurrent Worker?
 

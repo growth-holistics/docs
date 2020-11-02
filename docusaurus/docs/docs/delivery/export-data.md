@@ -1,8 +1,6 @@
 ---
-title: "Data Export"
-id: export-data
+title: "Download & Export Data"
 ---
-
 
 You can easily export any dashboard to PNG or PDF by clicking on Download icon > Select Download type
 

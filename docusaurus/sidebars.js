@@ -153,11 +153,11 @@ module.exports = {
       type: 'category',
       label: 'Data Delivery',
       items: [
-        'docs/export-data',
-        'docs/shareable-links',
-        'docs/email-schedules',
-        'docs/slack-schedules',
-        'docs/export-google-sheet',
+        'docs/delivery/export-data',
+        'docs/delivery/shareable-links',
+        'docs/delivery/email-schedules',
+        'docs/delivery/slack-schedules',
+        'docs/delivery/google-sheets',
       ]
     },
     {

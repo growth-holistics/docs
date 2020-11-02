@@ -17,7 +17,7 @@ When interacting with a dashboard filter (selecting operators, filter values...)
 ## Structure of a filter
 
 - **Operator**: specify the comparison type, for example IS, IS NOT...
-- **Value**: the value of the filter. The value you can select/input depends on the [data type](data-types.md) of the filter.
+- **Value**: the value of the filter. The value you can select/input depends on the [data type](/docs/data-types.md) of the filter.
 - **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years.
 
 ![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
@@ -26,12 +26,12 @@ When interacting with a dashboard filter (selecting operators, filter values...)
 
 Please follow the links for more details about each type of filter
 
-- [Field Filters](filters/field-filters.md): Filters of this type get values from a field available in a [Dataset](datasets.md) 
+- [Field Filters](field-filters.md): Filters of this type get values from a field available in a [Dataset](/docs/datasets.md) 
 - **Manual-input Filters**: Filters that requires you to manually input filter values. These include:
-  - [Text Filters](filters/text-filters.md) 
-  - [Number Filters](filters/number-filters.md) 
-  - [Date Filters](filters/date-filters.md) 
-  - [True/False Filters](filters/truefalse-filters.md) 
+  - [Text Filters](text-filters.md) 
+  - [Number Filters](number-filters.md) 
+  - [Date Filters](date-filters.md) 
+  - [True/False Filters](truefalse-filters.md) 
 
 
 ## Add filters to a dashboard
@@ -62,7 +62,7 @@ Click "Submit" to finish creating a filter.
 
 ## Filter Suggestions
  
-By default, in dashboards or data explorations, when a user enters a value in a [text filter](filters/text-filters.md), Holistics will suggest options that match what the user enters.
+By default, in dashboards or data explorations, when a user enters a value in a [text filter](text-filters.md), Holistics will suggest options that match what the user enters.
 
 ![](https://cdn.holistics.io/docs/readme/c8fa0eb-Filter_Suggestion.gif)
 
