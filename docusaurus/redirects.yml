@@ -1,4 +1,9 @@
 redirects:
+
+# api
+- src: /reference
+  dst: /api/
+
 # connects
 - src: /docs/tunnel-setup
   dst: /docs/connect/connect-tunnel

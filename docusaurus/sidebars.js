@@ -278,5 +278,24 @@ module.exports = {
     },
     'faqs/create-reports-from-sql',
     'faqs/fan-out-issue',
+  ],
+  api: [
+    {
+      type: 'category',
+      label: 'Getting Started',
+      collapsed: false,
+      items: [
+        'api/index',
+        'api/setup',
+      ]
+    },
+    {
+      type: 'category',
+      collapsed: false,
+      label: 'APIs',
+      items: [
+        'api/jobs',
+      ]
+    },
   ]
 };

@@ -34,6 +34,12 @@ module.exports = {
           position: 'left',
         },
         {
+          to: '/api/',
+          label: 'API',
+          activeBasePath: 'api',
+          position: 'left',
+        },
+        {
           to: 'https://releases.holistics.io',
           label: 'Release Notes',
           position: 'left',
