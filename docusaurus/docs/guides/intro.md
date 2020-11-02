@@ -4,7 +4,6 @@ description: Watch our video guides to see how Holistics works for you.
 slug: /guides/
 ---
 
-## A Full-stack Data Platform For All Your Analytics Needs
 ![](https://cdn.holistics.io/guides/holistics-flow.png)
 
 
@@ -14,4 +13,8 @@ With Holistics, you get a fullstack data platform covering each each step of the
 
 **You connect your data sources, we'll provide the software solution**. Holistics does not store your data, and instead connects to and uses your databases. This allows you to **scale up your data infrastructure whenever you require**.
 
-Remember to <a target="_blank" href="https://secure.holistics.io/manage/users">invite your team to join you on the platform</a>, to get more done together. Let's get started! <iframe width="853" height="480" src="https://www.youtube.com/embed/POhcv45-jh0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+Remember to [invite your team to join you on the platform](https://secure.holistics.io/manage/users), to get more done together. Let's get started!
+
+<figure class='video-container'>
+  <iframe width="100%" src="https://www.youtube.com/embed/POhcv45-jh0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
