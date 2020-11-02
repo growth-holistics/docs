@@ -1,8 +1,8 @@
 ---
 title: "Date Filters"
-id: date-filters
 ---
-# What is Date Filter?
+## What is Date Filter?
+
 Date Filter is one of the manual-input filter types that can create filtering conditions on time-base fields.
 For example:
 - To see revenue on a specific date
@@ -12,7 +12,8 @@ Date Filter can be applied to fields of Date and Datetime [data type](/docs/data
 
 ![](https://cdn.holistics.io/docs/readme/b02d061-Selection_193.png)
 
-# Date Operators
+## Date Operators
+
 - last, next: when selecting these operators, you can also choose a **modifier** to specify the time unit (day, week, month, year)
 - between
 - before
@@ -21,7 +22,7 @@ Date Filter can be applied to fields of Date and Datetime [data type](/docs/data
 - is null
 - is not null
 
-# Matches
+## Matches
 
 ![](https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif)
 
@@ -37,7 +38,8 @@ Examples of valid syntax:
 - Dec 2018 - 1/1/2020
 - 1998 - 2018
 
-## Exact date
+### Exact date
+
 Both absolute and relative date values are acceptable.
 <table>
   <thead>
@@ -101,7 +103,7 @@ Both absolute and relative date values are acceptable.
   </tbody>
 </table>
 
-## Date / Time range
+### Date / Time range
 
 Note: We only support Date Range at the moment, please [leave us a note](https://form.jotform.com/201562151159045) if Time range is critical to you.
 <table>

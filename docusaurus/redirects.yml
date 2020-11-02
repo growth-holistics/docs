@@ -16,6 +16,12 @@ redirects:
   dst: /docs/connect/databases/amazon-athena
 - src: /docs/bigquery-setup
   dst: /docs/connect/databases/bigquery
+
+# reporting
+- src: /docs/filter-suggestions
+  dst: /docs/filters/#filter-suggestions
+
+
 # charts
 - src: /docs/area-chart
   dst: /docs/charts/area-chart

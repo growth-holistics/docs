@@ -92,8 +92,7 @@ module.exports = {
           type: 'category',
           label: 'Filters',
           items: [
-            'docs/filters',
-            'docs/filter-suggestions',
+            'docs/filters/index',
             'docs/filters/field-filters',
             'docs/filters/text-filters',
             'docs/filters/number-filters',
