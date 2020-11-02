@@ -1,7 +1,7 @@
 module.exports = {
   title: 'Holistics Docs',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
-  url: 'https://docs4.holistics.io',
+  url: 'https://docs.holistics.io',
   baseUrl: '/',
   onBrokenLinks: 'throw',
   favicon: 'img/favicon.ico',
@@ -11,7 +11,7 @@ module.exports = {
     navbar: {
       title: 'Holistics Docs',
       logo: {
-        alt: 'My Site Logo',
+        alt: 'Holistics',
         src: 'img/logo.png',
       },
       items: [
@@ -40,7 +40,7 @@ module.exports = {
         },
         {
           href: 'https://holistics.io',
-          label: 'Homepage',
+          label: 'Holistics.io',
           position: 'right',
         },
       ],
@@ -48,43 +48,43 @@ module.exports = {
     footer: {
       style: 'dark',
       links: [
-        {
-          title: 'Holistics Docs',
-          items: [
-            {
-              label: 'Style Guide',
-              to: 'docs/',
-            },
-          ],
-        },
-        {
-          title: 'Community',
-          items: [
-            {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'Twitter',
-              href: 'https://twitter.com/docusaurus',
-            },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
-            },
-          ],
-        },
+        // {
+        //   title: 'Holistics Docs',
+        //   items: [
+        //     {
+        //       label: 'Holistics.io',
+        //       to: 'https://www.holistics.io',
+        //     },
+        //   ],
+        // },
+        // {
+        //   title: 'Community',
+        //   items: [
+        //     {
+        //       label: 'Stack Overflow',
+        //       href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+        //     },
+        //     {
+        //       label: 'Discord',
+        //       href: 'https://discordapp.com/invite/docusaurus',
+        //     },
+        //     {
+        //       label: 'Twitter',
+        //       href: 'https://twitter.com/docusaurus',
+        //     },
+        //   ],
+        // },
+        // {
+        //   title: 'More',
+        //   items: [
+        //     {
+        //       label: 'GitHub',
+        //       href: 'https://github.com/facebook/docusaurus',
+        //     },
+        //   ],
+        // },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Holistics Data.`,
     },
   },
   presets: [
