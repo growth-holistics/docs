@@ -142,6 +142,16 @@ module.exports = {
     },
     {
       type: 'category',
+      label: 'User Management',
+      items: [
+        'docs/manage-users',
+        'docs/permission-system',
+        'docs/row-level-permission',
+        'docs/user-attributes',
+      ]
+    },
+    {
+      type: 'category',
       label: 'Embedded Analytics',
       items: [
         'docs/embedded-analytics',
@@ -162,17 +172,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'User Management',
-      items: [
-        'docs/manage-users',
-        'docs/permission-system',
-        'docs/row-level-permission',
-        'docs/user-attributes',
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Tools',
+      label: 'Others',
       items: [
         'docs/query-editor',
         'docs/themes-and-colors',
@@ -180,9 +180,10 @@ module.exports = {
         'docs/holistics-cli',
         'docs/settings',
         'docs/job-queue-management',
-        // 'docs/whitelist-ip-addresses',
+        'docs/restrict-access-by-ip',
         'docs/enterprise-features',
         'docs/data-caching',
+        'docs/product-versions',
       ]
     },
   ],

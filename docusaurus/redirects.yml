@@ -72,6 +72,11 @@ redirects:
   dst: /docs/charts/table
 - src: /docs/word-cloud
   dst: /docs/charts/word-cloud
+
+# others
+- src: /docs/whitelist-ip-addresses
+  dst: /docs/restrict-access-by-ip
+
 # faqs
 - src: /docs/fan-out-issue
   dst: /faqs/fan-out-issue

@@ -3,7 +3,8 @@ title: "User Management"
 id: manage-users
 ---
 
-This section talks about how you can manage users and groups within Holistics. The main page to manage users are located at "Settings > [Manage Users](https://secure.holistics.io/manage/users)"
+This section talks about how you can manage users and groups within Holistics.
+The main page to manage users are located at "Settings → [Manage Users](https://secure.holistics.io/manage/users)"
 
 ## User Roles
 
