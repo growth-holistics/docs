@@ -1,0 +1,452 @@
+---
+title: "Holistics Expression"
+id: holistics-expression
+---
+
+## What is Holistics Expression
+
+Holistics Expression is our propriety language that allows you to specify data definition, transformation, calculations,... in a database-agnostic way. In other words, it abstracts away the little differences between SQL flavors and lets you focus on what really matters: your data logic.
+
+## Why Holistics Expression is necessary
+
+Firstly, in comparison to SQL, Holistics Expression serves more complex business use cases. For example, you can: 
+
+- Create a period-over-period growth percentage
+- Analyze cumulative sum from the selected range
+- Create custom fields combining data from multiple models instead of just the current model
+- Apply Column Level Permission easily
+- And so much more
+
+Next, if you are working with multiple databases with different SQL dialects, Holistics Expression will help you to create dimension/measure flexibly with unified syntax that functions properly with all of your databases (and of course, with our system as well).
+
+## Where to use Holistics Expression
+
+Holistics Expression aims to support both Data Analysts and Explorers to efficiently create calculation thus fulfilling their analytics needs. However, while Analysts work primarily in the modeling layer and prepare reusable measures/calculations, Explorers, on the other hand, view prepared reports and only explore or create calculations on-demand, so that Holistics has introduced two places where Holistics Expression can be created and used. 
+
+### Business Calculation
+
+[Business Calculations](doc:business-calculation) can be created when exploring Dataset or Reports and Explorers are its target users. You can imagine it's like calculating 2 or multiple fields in an Excel Sheet. Its formula can be adjusted easily right in Dataset Exploration View.
+
+
+### Model Field Expression
+
+In contrast, [Model Field Expression](doc:model-field-expression) can only be created in a specific model and used when exploring the related model in Dataset. The formula of Model Field Expression cannot be modified in Dataset Exploration View.
+
+
+## How Holistics Expression works
+
+Holistics Expression provides a unified syntax against different SQL dialects for defining any measure (metric) on top of a set of models inside a dataset. For simple measure which only involves a single model, a measure expression work just like an aggregate function in SQL. Behind the scene, when you use a measure in a dataset, it's translated to a simple SQL expression and put into the final query. 
+
+With more complicated measures that involve more models, since we know what you are computing, which models and relationships are involved, we can dynamically prepare these dependencies in different parts of the final query with respect to correctness and performance.
+
+## Supported Functions
+
+### **Aggregators**
+
+Aggregators are functions that group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...).
+
+Currently available functions:
+
+<table>
+<thead>
+  <tr>
+    <th>Expression</th>
+    <th>Return Type</th>
+    <th>Description</th>
+    <th>Example</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>count(field)</td>
+    <td>Whole Number</td>
+    <td>Counts the total number of items in a group, not including NULL values.</td>
+    <td>COUNT(orders.id)</td>
+  </tr>
+  <tr>
+    <td>count_distinct(field)</td>
+    <td>Whole Number</td>
+    <td>Counts the total number of distinct items in a group, not including NULL values.</td>
+    <td>COUNTD(orders.id)</td>
+  </tr>
+  <tr>
+    <td>average(field)</td>
+    <td>Vary</td>
+    <td>Averages the values of items in a group, not including NULL values.</td>
+    <td>AVG(orders.id)</td>
+  </tr>
+  <tr>
+    <td>min(field)</td>
+    <td>Vary</td>
+    <td>Computes the item in the group with the smallest numeric value.</td>
+    <td>MIN(order_item.quantity)</td>
+  </tr>
+  <tr>
+    <td>max(field)</td>
+    <td>Vary</td>
+    <td>Computes the item in the group with the largest numeric value.</td>
+    <td>MAX(order_item.quantity)</td>
+  </tr>
+  <tr>
+    <td>sum(field)</td>
+    <td>Number</td>
+    <td>Sums the total number of items in a group, not including NULL values.</td>
+    <td>SUM(order_item.quantity)</td>
+  </tr>
+  <tr>
+    <td>median(field)</td>
+    <td>Number</td>
+    <td>Computes the median of an expression, which is the value that the values in the expression are below 50% of the time.</td>
+    <td>MEDIAN(order_item.quantity)</td>
+  </tr>
+  <tr>
+    <td>stdev(field)</td>
+    <td>Number</td>
+    <td>Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>stdevp(field)</td>
+    <td>Number</td>
+    <td>Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>var(field)</td>
+    <td>Number</td>
+    <td>Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>varp(field)</td>
+    <td>Number</td>
+    <td>Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list.</td>
+    <td></td>
+  </tr>
+</tbody>
+</table>
+
+### **Logical function**
+Logical functions return value based on some logical conditions.
+
+Currently available functions:
+
+#### case when
+The CASE statement goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). So, once a condition is true, it will stop reading and return the result. If no conditions are true, it returns the value in the ELSE clause.
+
+Syntax
+``` 
+case(when: condition_expression, then: value_expression, else: value_expression)
+```
+
+Example
+```
+case(
+when: users.gender == 'm', then: 'male',
+when: users.gender == 'f', then: 'female',
+else: 'others'
+)
+```
+
+SQL output
+```
+Case 
+  When users.gender = 'm' then 'male'
+  When users.gender = 'f' then 'female'
+  Else 'others'
+End
+```
+
+Return
+<table>
+<thead>
+  <tr>
+    <th>gender</th>
+    <th>case</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>m</td>
+    <td>male</td>
+  </tr>
+  <tr>
+    <td>f</td>
+    <td>female</td>
+  </tr>
+  <tr>
+    <td>m</td>
+    <td>male</td>
+  </tr>
+</tbody>
+</table>
+
+-----
+#### and()
+Logical `AND` compares between two Booleans as expression and returns true when both expressions are true...
+
+Syntax
+```
+and(condition_expression, ...)
+```
+
+Example
+```
+and(
+    products.id >= 2,
+    products.id <= 8
+  )
+```
+
+SQL output
+```
+(
+(products.id >= 2.0) AND (products.id <= 8.0)
+)
+```
+
+Return
+<table>
+<thead>
+  <tr>
+    <th>gender</th>
+    <th>case</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>m</td>
+    <td>male</td>
+  </tr>
+  <tr>
+    <td>f</td>
+    <td>female</td>
+  </tr>
+  <tr>
+    <td>m</td>
+    <td>male</td>
+  </tr>
+</tbody>
+</table>
+
+-----
+#### or()
+Logical OR compares two Booleans as expression and returns true when one of the expressions is true...
+
+Syntax
+```
+or(condition_expression, ...)
+```
+
+Example
+```
+or(
+    products.id <= 2,
+    products.id >= 8
+  )
+```
+
+SQL output
+```
+(
+(products.id <= 2.0) OR (products.id >= 8.0)
+)
+```
+
+Return
+<table>
+<thead>
+  <tr>
+    <th>id</th>
+    <th>or</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>1</td>
+    <td>true</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>false</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>false</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>true</td>
+  </tr>
+</tbody>
+</table>
+
+-----
+#### not()
+`not` takes a single Boolean as an argument and invert it.
+
+Syntax
+```
+not(field_expression)
+```
+
+Example
+```
+not(is(products.id, null))
+```
+
+SQL output
+```
+NOT (products.id IS NULL)
+```
+
+Return
+<table>
+<thead>
+  <tr>
+    <th>id</th>
+    <th>not</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>1</td>
+    <td>true</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>false</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>true</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>true</td>
+  </tr>
+</tbody>
+</table>
+
+-----
+#### in()
+`in` takes a field expression and a list of values. Return true if that list of values contains the value of that field expression.
+
+Syntax
+```
+in(field_expression, value_expression, value...)
+```
+
+Example
+```
+in(users.name, 'bob', 'alice', 'jack)
+```
+
+SQL output
+```
+user.name in ('bob', 'alice', 'jack)
+```
+
+Return
+<table>
+<thead>
+  <tr>
+    <th>name</th>
+    <th>in</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>bob</td>
+    <td>true</td>
+  </tr>
+  <tr>
+    <td>alice</td>
+    <td>true</td>
+  </tr>
+  <tr>
+    <td>peter</td>
+    <td>false</td>
+  </tr>
+</tbody>
+</table>
+
+
+### **Filter Functions (Coming Soon)**
+
+The filter function is a list of filter expressions that are applied to a measure calculation. It only works with measure types that perform aggregation
+
+
+### **Time intelligence functions (Coming Soon)**
+
+This type of function is used to process date/time value and support both approaches:
+
+- Truncate a TIMESTAMP or an INTERVAL value based on a specified date part e.g., hour, week, or month
+- Extracts a subfield from a date or time value
+
+<table>
+<thead>
+  <tr>
+    <th>Expression</th>
+    <th>Return Type</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute')</td>
+    <td>datetime</td>
+    <td>Truncate a TIMESTAMP on secific date part</td>
+  </tr>
+  <tr>
+    <td>now()</td>
+    <td>datetime</td>
+    <td>Function that returns current time</td>
+  </tr>
+  <tr>
+    <td>day()</td>
+    <td>number</td>
+    <td>Extract the day from the same timestamp</td>
+  </tr>
+  <tr>
+    <td>month()</td>
+    <td>number</td>
+    <td>Extract the month from the same timestamp</td>
+  </tr>
+  <tr>
+    <td>year()</td>
+    <td>number</td>
+    <td>Extract the year from the same timestamp</td>
+  </tr>
+  <tr>
+    <td>quarter()</td>
+    <td>number</td>
+    <td>Extract the quarter from the same timestamp</td>
+  </tr>
+  <tr>
+    <td>week()</td>
+    <td>number</td>
+    <td>Extract the week from the same timestamp</td>
+  </tr>
+  <tr>
+    <td>hour()</td>
+    <td>number</td>
+    <td>Extract the hour from the same timestamp</td>
+  </tr>
+  <tr>
+    <td>minute()</td>
+    <td>number</td>
+    <td>Extract the minute from the same timestamp</td>
+  </tr>
+  <tr>
+    <td>week_day()</td>
+    <td>number</td>
+    <td>Return the day number of a specific date (within a week)</td>
+  </tr>
+  <tr>
+    <td>week_num()</td>
+    <td>number</td>
+    <td>Return the week number of a specific date  (within a year)</td>
+  </tr>
+</tbody>
+</table>

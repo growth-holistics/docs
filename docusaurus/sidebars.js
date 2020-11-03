@@ -76,7 +76,8 @@ module.exports = {
         },
         'docs/import-data',
         'docs/transform-data',
-        'docs/data-modeling-syntax'
+        'docs/data-modeling-syntax',
+        'docs/holistics-expression',
       ]
     },
     {
