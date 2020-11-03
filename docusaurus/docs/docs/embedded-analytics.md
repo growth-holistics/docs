@@ -170,6 +170,10 @@ permissions = {
 
 This Setting is used to override the default filters' value when your users view the dashboard via embed link.
 
+<figure class='video-container'>
+  <iframe src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
+
 Holistics Filter Display Setting syntax includes: filter name, hidden, default value and modifier
 
 ```jsx
