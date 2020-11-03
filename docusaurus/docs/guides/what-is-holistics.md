@@ -18,7 +18,7 @@ In general, these are the steps to start delivering values with Holistics:
 5. Share reports/dashboards with others
 
 <figure class='video-container'>
-<iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
 The way you interact with Holistics depends on your role in the organization:
@@ -33,4 +33,4 @@ For more details on what each role is capable of, you can check the following li
 
 See you in the next guides!
 
-<iframe width="560" height="315" src="[https://www.youtube.com/embed/YUZb1vJZOso](https://www.youtube.com/embed/YUZb1vJZOso "https://www.youtube.com/embed/YUZb1vJZOso")" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/YUZb1vJZOso" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
