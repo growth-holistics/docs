@@ -1,10 +1,10 @@
 ---
-title: "Restricted Access by IP Addresses"
----
+title: Restricted Access by IP Addresses
 
+---
 This feature allows you to restrict access to Holistics application to only some IP addresses you define.
 
-Go to <a href='https://secure.holistics.io/manage/settings' target='_blank'>Settings</a>, scroll down to **IP Whitelisting** and turn on `Restrict Access via IPs`.
+Go to [Settings](https://secure.holistics.io/manage/settings "Settings"), scroll down to **IP Whitelisting** and turn on `Restrict Access via IPs`.
 
 Then add the IP addresses you want to whitelist and `Save`.
 
