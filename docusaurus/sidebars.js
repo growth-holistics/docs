@@ -218,6 +218,7 @@ module.exports = {
         'guides/add-and-manage-your-model-relationships',
         'guides/add-custom-dimensions-and-measures',
         'guides/transform-data',
+        'guides/using-date-dim-model',
       ]
     },
     {
