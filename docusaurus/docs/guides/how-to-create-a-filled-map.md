@@ -58,14 +58,22 @@ If you want to change the color scale (make it smooth, change min-max values, ch
 
 **Set color by...**: Select a field to color your map. After you have selected a field, the following options will appear.
 
-* **Style**: Click on the color scale to change the color style of the map. Choose **Smooth** to generate a color gradient for both the map and the scale. Choosing **Steps** to explicitly divide the color scale into color blocks, each of which will contain a range of values. For example, if our data ranges from 0-100, and we set 5 steps, there will be 5 corresponding blocks of color: 0-20, 20-40... 
-* **Min - Mid - Max**: by default, these fields' values will be set to **Auto**. However, you can select from the drop-down list to the left of the input field to change to **Number** or **Percent**. Then, you can type your own data and the changes will be applied immediately to the color scale in **Style**. 
+* **Style**: Click on the color scale to change the color style of the map. Choose **Smooth** to generate a color gradient for both the map and the scale. Choosing **Steps** to explicitly divide the color scale into color blocks, each of which will contain a range of values. For example, if our data ranges from 0-100, and we set 5 steps, there will be 5 corresponding blocks of color: 0-20, 20-40...
+* **Min - Mid - Max**: by default, these fields' values will be set to **Auto**. However, you can select from the drop-down list to the left of the input field to change to **Number** or **Percent**. Then, you can type your own data and the changes will be applied immediately to the color scale in **Style**.
 
-Note: If your input data in **min**-**max** is out of range (i.e. your data range is 1-100 but you input 101 in **min**), Holistics will choose the max color as the displaying color. If your input data in **mid** is out of range (i.e. you put 1000 in **mid**), Holistics will not make any change to the color scale. 
+Note: If your input data in **min**-**max** is out of range (i.e. your data range is 1-100 but you input 101 in **min**), Holistics will choose the max color as the displaying color. If your input data in **mid** is out of range (i.e. you put 1000 in **mid**), Holistics will not make any change to the color scale.
 
 ### Distribution Map (Coming soon)
 
 Distribution Maps are Filled maps but the regions are colored based on a string value, most typically a subject such as an animal, religion, or political parties.
+
+### Custom Map
+
+Custom Maps are designed to support dataset that contains geographical data type that Holistics has not supported (i.e. Zipcode, Counties, districts, wards...) (see more: [Supported location formats](/docs/supported-location-formats.md))
+
+[Learn how to create custom map](/guides/how-to-create-a-custom-map.md) like the map of Alabama's counties' population below.
+
+![Custom map of Alabama counties' population](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-map-generated.png)
 
 ## Improving map precision
 
