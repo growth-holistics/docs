@@ -267,6 +267,7 @@ module.exports = {
         'guides/how-to-create-a-filled-map',
         'guides/how-to-create-a-point-map',
         'guides/how-to-create-a-custom-map',
+        'guides/how-to-create-a-geo-heat-map'
       ]
     }
   ],
