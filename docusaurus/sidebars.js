@@ -219,16 +219,6 @@ module.exports = {
         'guides/add-and-manage-your-model-relationships',
         'guides/add-custom-dimensions-and-measures',
         'guides/transform-data',
-        'guides/using-date-dim-model',
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Spinning up Data Warehouse',
-      collapsed: false,
-      items: [
-        'guides/create-cloud-db',
-        'guides/setup-bigquery',
       ]
     },
     {
@@ -249,6 +239,23 @@ module.exports = {
         'guides/user-access',
         'guides/export-dashboards',
         'guides/schedule-reports-and-dashboards',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Spinning up Data Warehouse',
+      collapsed: false,
+      items: [
+        'guides/create-cloud-db',
+        'guides/setup-bigquery',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Best Practices',
+      collapsed: false,
+      items: [
+        'guides/using-date-dim-model',
       ]
     },
     {
