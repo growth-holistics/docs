@@ -2,64 +2,107 @@
 title: "Metric Sheets"
 id: metric-sheets
 ---
-Holistics Metric Sheets is a new visualization type that allows you to quickly look at how key metrics of your company change through time, thus helping high-level executives make timely and strategic decisions. 
-
-In particular, you can now gather multiple measures into the same table, view them by different time periods (by day, week, month, month to date...), and organize them by headings or notes. 
+Tired of collating your key metrics from different dashboards or charts to create an executive report? Fret no more - Holistics's Metric Sheets brings all of your key metrics into a spreadsheet, gives you a bird's-eye view of your organization's performance and allows simple yet powerful customizations.
 
 ![](https://cdn.holistics.io/docs/readme/d1616c1-metricsheetsdemo.gif)
 
+## How Metric Sheets works
+
+One of the most common reporting formats is something that:
+  - Shows all important metrics in **one place**
+  - Each row represents a metric
+  - Each column shows data aggregated to a certain time period (daily, weekly, monthly, quarterly, yearly...)
+  - Arrange metrics in a **hierarchy**
+  - Let you easily change report start time, end time, aggregation time period
+  - Automatically update with latest data
+
+This is often done in an Excel sheet like so:
+
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/metric-sheets/excel-sheet.png)
+
+But:
+- You don't have access to fresh data, because you need to periodically query and dump your raw data into an external sheet and manipulate it.
+- You need different sheets for different aggregation period, especially for non-additive metrics (like unique counts, averages or ratios)
+
+Normal SQL-based reporting can give you access to fresh data, but emulating the same format with SQL is tricky.
+
+Holistics's Metric Sheets combines the best of both worlds: You can have **fresh and correct data** from your database/data warehouse thanks to Holistics's SQL modeling layer, and **display it in an Excel-like format** with **only a few drags and drops:**
+
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/metric-sheets/metric-sheet-creating.gif)
+
+One killer feature is that our Metric Sheets can easily deal with non-additive metrics. More about that in the FAQ section below.
+
+
+
 ## Setting up Metric Sheet
 
-Metric Sheets is available as a visualization type and can be added as a widget within the Dashboard. 
+Metric Sheets is available as a visualization type and can be added as a widget within the Dashboard.
 
-To create a metric sheet, two fields are compulsory: 
+### Basic setup
 
-- **Metrics**: Each metric is a row in the Metric Sheet, it must be an aggregated field such as measure, aggregated dimension, or business calculation
-- **Date Field:** You can use any date field in your dataset and the measure will be calculated based on that date field. For example, if you use `user.signup_date` for the Metric Sheet, and in Rows, you have `Count of orders` → The Metric Sheet will display *the number of orders made by users who signed up on a specific date*.
-:::info We support the following date aggregations:
-- **Standard**: Daily, Weekly, Monthly, Quarterly, Yearly
-- **To** **Date**: Week-to-Date, Month-to-Date, Year-to-Date
+- **Date Field:** You can use any date field in your dataset and the measure will be **aggregated on that date field**.
+
+    We support the following date aggregations:
+    - **Standard**: Daily, Weekly, Monthly, Quarterly, Yearly
+    - **To-Date**: Week-to-Date, Month-to-Date, Year-to-Date
+- **Rows:** In Metric Sheets, each metric is displayed in a row. A metric can be any aggregation: simple count, sum... provided in the UI, pre-built Measures, or Business Calculations.
+
+For example, if you use `user.signup_date` as the Date Field, and in Rows you have `Count of orders` → The Metric Sheet will display *the number of orders made by users who signed up on a specific date*
+
+:::note
+Check out [When and how to use a Date Dimension Model?](https://www.notion.so/When-and-how-to-use-a-Date-Dimension-Model-73697337dd7340e194a05b16819d8ebc) for best practice when dealing with reporting date/time periods
 :::
 
 
 
-![](https://cdn.holistics.io/docs/readme/a88cbab-metric-sheet-creating.gif)
+### Customization options
 
-## Customize your Metric Sheet
-
-**1. Number of Columns**: Specify how much data will be displayed on the Metric Sheet
-**2. Heading/notes color**: Add color to the heading to make the sections more distinguishable
-**3. Indent**: Adding space from the left margin to indicate hierarchy for measures
-**4. Sparkline**: Visualize the changes of measures through time
+1. **Number of Columns**: Specify how much data will be displayed on the Metric Sheet
+2. **Heading/notes color**: Add color to the heading to make the sections more distinguishable
+3. **Indent**: Adding space from the left margin to indicate hierarchy for measures
+4. **Sparkline**: Visualize the changes of measures through time
 
 ![](https://cdn.holistics.io/docs/readme/edb3021-doc-ms-viz-settings.png)
 
 ## Set up Filters for Metric Sheet
 
-You can add filters for the Metric Sheet by creating a dashboard filter and apply that filter to the Metric Sheet. 
+You can add filters for the Metric Sheet by creating a dashboard filter and apply that filter to the Metric Sheet.
 
 Changing the filters in the dashboard will then affect the data in the Metric Sheet.
 
 ![](https://cdn.holistics.io/docs/readme/a58d7ec-Screen_Shot_2020-08-19_at_11.43.35.png)
 
-For date filters, the sequence will look like this:
+How date filters and display settings works on the final result:
 
-- The dashboard will apply the date range to the Metric Sheet
-- The Metric Sheet, based on the Number of Column and date aggregation (i.e. Day, Week, Month...), will limit the data once more, then display the final results
+- **Filtering on the exact field** that you chose as the Date Field will define the **base time range to query your underlying data.**
+- **Aggregation Period** and **Number of Columns** in visualization settings may filter your data one more time if their combination produces a shorter time range.
 
+    For example, you have:
+
+    - **Sign Up Date** as Date Field, **Total Signups** as a metric
+    - Filtering condition is **Sign Up Date between 2019-01-01 and 2019-12-31** (12 months)
+    - Aggregation period is **Month**
+
+    If you choose **Number of Columns = 4**, the final sheet will only show the **last four months** instead of 12 columns for 12 months
+
+    ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/metric-sheets/last-four-months.png)
 ## Send Metric Sheets in Email Schedule
 
-Since the Metric Sheet is a part of the dashboard, you can schedule it to be sent to your team's or clients' emails. Please note that the metric sheet will be included in the email as a screenshot of its current state in the dashboard. 
+Since the Metric Sheet is a part of the dashboard, you can schedule it to be sent to your team's or clients' emails. Please note that the metric sheet will be included in the email as a screenshot of its current state in the dashboard.
 
 ![](https://cdn.holistics.io/docs/readme/391c923-Untitled.png)
 
-## FAQ: Working with non-additive metrics
+## FAQ
+### Do Metric Sheets work with non-additive metrics?
 
-One possible question raised is whether the new metric sheets work well with non-additive metrics (like daily active users). The answer is yes, since the measure definition is defined separatedly at the modeling layer.
+**Yes, provided that you have access to non-aggregated data**.
 
-Consider a metric sheets that shows daily active users. Below is the modeling layer:
+With Metric Sheets, non-additive metrics like unique count of users, average revenue of each time period etc... is calculated correctly when you change time aggregation period (Daily to Weekly, Monthly, Yearly... and vice versa)
 
+For example, we have the following `user_activities` dataset. In model `activities`, each row is an event created by a user:
 ```
+Dataset user_activities
+
 Model dim_dates {
   field date_d
 }
@@ -72,15 +115,31 @@ Model activities {
 }
 ```
 
-In the metric sheets, users can drag in the `active_users` measure together with date field. The final SQL generated to calculate weekly active users metric are something like:
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/metric-sheets/user-activities.png)
 
-```
+Let's say the report consumer is provided with an Excel report containing data pre-aggregated to daily level:
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/metric-sheets/excel-report.png)
+
+Since **count of active users** is a `count_distinct`, the report consumer cannot simply sum the daily numbers to weekly, monthly, yearly levels as it will **double count** the number of active users.
+
+This is not a problem with Holistics's Metric Sheet, because every time you change the aggregation period, the metric will be calculated from scratch:
+
+When choosing Daily aggregation:
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/metric-sheets/daily-aggregation.png)
+
+```sql
 select
-  DATE_TRUNC('week', D.date_d) as week_d,
-  COUNT(DISTINCT user_id) AS active_users
+	D.date_d
+  , COUNT(DISTINCT user_id) AS active_users
+from activities A ON D.date_d = A.date_d
+```
+When choosing Weekly aggregation:
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/metric-sheets/weekly-aggregation.png)
+
+```sql
+select
+  DATE_TRUNC('week', D.date_d) as week_d -- aggregation period is changed
+  , COUNT(DISTINCT user_id) AS active_users
 from dim_dates D
 left join activities A ON D.date_d = A.date_d
-[where...]
 ```
-
-As we can see, the non-additive nature of the metrics can be achieved.
