@@ -264,11 +264,17 @@ module.exports = {
       items: [
         'guides/use-cases',
         'guides/free-postgres',
-        'guides/how-to-create-a-filled-map',
-        'guides/how-to-create-a-point-map',
-        'guides/how-to-create-a-custom-map',
-        'guides/how-to-create-a-geo-heat-map',
-        'guides/how-to-improve-map-precision',
+      ]
+    },
+    {
+      label: 'Working with Geo Maps',
+      type: 'category',
+      items: [
+        'guides/map/create-filled-map',
+        'guides/map/create-point-map',
+        'guides/map/create-custom-map',
+        'guides/map/create-geo-heat-map',
+        'guides/map/improve-map-precision',
       ]
     }
   ],

@@ -21,7 +21,7 @@ To create a Filled Map, select the filled map icon from the visualizations pane.
 
 ![Visualization icons ](https://res.cloudinary.com/holistics/image/upload/v1601548619/Tuan/Map%20/doc-map-icon_jpvvgb.png "Select the map icon with \\\\\\\\\"Beta\\\\\\\\\" text ")
 
-In the Viz settings, drag and drop your location field into **Location.** Right after you drag the field inside, a dropdown will expand, asking you to assign a specific location type for that field. This is not optional. However, we recommend you doing that to improve the precision of the map. Read more here: [How to improve map precision in Holistics](/guides/how-to-improve-map-precision-in-holistics.md).
+In the Viz settings, drag and drop your location field into **Location.** Right after you drag the field inside, a dropdown will expand, asking you to assign a specific location type for that field. This is not optional. However, we recommend you doing that to improve the precision of the map. Read more here: [How to improve map precision in Holistics](/guides/map/improve-map-precision.md).
 
 In our example, we'll select **State/Province** for our field **State**.
 
@@ -71,9 +71,9 @@ Distribution Maps are Filled maps but the regions are colored based on a string 
 
 Custom Maps are designed to support dataset that contains geographical data type that Holistics has not supported (i.e. Zipcode, Counties, districts, wards...) (see more: [Supported location formats](/docs/supported-location-formats.md))
 
-[Learn how to create custom map](/guides/how-to-create-a-custom-map.md) like the map of Alabama's counties' population below.
+[Learn how to create custom map](/guides/map/create-a-custom-map.md) like the map of Alabama's counties' population below.
 
-![Custom map of Alabama counties' population](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-map-generated.png)
+![Custom map of Alabama counties' population](https://cdn.holistics.io/docs/v3/custom-map-generated.png)
 
 ## Improving map precision
 
@@ -85,4 +85,4 @@ When this happens we will display a small notice modal on the lower right of the
 
 This may happen if there is a location or abbreviation that Holistics does not recognize, mostly because of typos, wrong formats, or the fact that such location exists in 2 different places (i.e. "Paris" is both the city of France and the city of Texas, USA)
 
-To improve the map precision, see [How to improve map precision in Holistics](/guides/how-to-improve-map-precision-in-holistics.md)*.*
+To improve the map precision, see [How to improve map precision in Holistics](/guides/map/improve-map-precision.md)*.*
