@@ -130,6 +130,43 @@ Currently available functions:
 Logical functions return value based on some logical conditions.
 
 Currently available functions:
+<table>
+  <thead>
+    <tr>
+      <th>Expression</th>
+      <th>Return type</th>
+      <th>Description</th>
+  </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>case when</td>
+      <td>vary</td>
+      <td>The CASE statement goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement).</td>
+    </tr>
+    <tr>
+      <td>and()</td>
+      <td>boolean</td>
+      <td>Logical AND compares between two Booleans as expression and returns true when both expressions are true...</td>
+    </tr>
+    <tr>
+      <td>or()</td>
+      <td>boolean</td>
+      <td>Logical OR compares two Booleans as expression and returns true when one of the expressions is true...</td>
+    </tr>
+    <tr>
+      <td>not()</td>
+      <td>boolean</td>
+      <td>not takes a single Boolean as an argument and invert it.</td>
+    </tr>
+    <tr>
+      <td>in()</td>
+      <td>boolean</td>
+      <td>in takes a field expression and a list of values. Return true if that list of values contains the value of that field expression.</td>
+    </tr>
+  </tbody>
+</table>
+
 
 #### case when
 The CASE statement goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). So, once a condition is true, it will stop reading and return the result. If no conditions are true, it returns the value in the ELSE clause.
@@ -209,22 +246,26 @@ Return
 <table>
 <thead>
   <tr>
-    <th>gender</th>
-    <th>case</th>
+    <th>id</th>
+    <th>and</th>
   </tr>
 </thead>
 <tbody>
   <tr>
-    <td>m</td>
-    <td>male</td>
+    <td>1</td>
+    <td>false</td>
   </tr>
   <tr>
-    <td>f</td>
-    <td>female</td>
+    <td>2</td>
+    <td>true</td>
   </tr>
   <tr>
-    <td>m</td>
-    <td>male</td>
+    <td>8</td>
+    <td>true</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>false</td>
   </tr>
 </tbody>
 </table>
