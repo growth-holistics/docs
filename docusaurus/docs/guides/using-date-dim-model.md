@@ -76,7 +76,7 @@ If you are exploring data from one model, then you can use any **date** field in
 
 However, if your dataset is comprised of multiple data models, each of which has its own date field, then we highly recommend creating a `dim_dates` model to use as the **spine** of the report.
 
-### **Step 1: Create a `dim_dates` model with a `date` field**
+### Step 1: Create a `dim_dates` model with a `date` field
 
 The `dim_dates` model is basically a SQL model that produces a full list of dates between a **start date** and **end date,** each row contains a unique date value.
 
@@ -100,7 +100,7 @@ Click **Run** and **Save** the model.
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/create-date-dim-model-results.png)
 
-### **Step 2: Link all models that contain the metrics to the `dim_dates` model.**
+### Step 2: Link all models that contain the metrics to the `dim_dates` model.
 
 Go to **Data Modeling** tab > **Relationships** > Select the `dim_dates` model we have just created > **Create Relationships**
 
@@ -112,7 +112,7 @@ The final result will look something like the image below
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/relationship.png)
 
-### **Step 3: Use the `date_d` field in the report**
+### Step 3: Use the `date_d` field in the report
 
 Drag in the Date field from the `dim_dates` model to report the numbers along with it. Note that if in the `dim_dates` model you use a future date instead of `current_date` as the end of the date series, you will need to add a filter to show only rows up to the current date:
 
