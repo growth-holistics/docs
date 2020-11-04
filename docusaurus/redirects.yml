@@ -38,6 +38,8 @@ redirects:
   dst: /docs/delivery/email-schedules
 - src: /docs/slack-schedules
   dst: /docs/delivery/slack-schedules
+- src: /slack-integrations
+  dst: /docs/delivery/slack-schedules
 - src: /docs/export-google-sheet
   dst: /docs/delivery/google-sheets
 
