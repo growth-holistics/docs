@@ -178,6 +178,10 @@ redirects:
 #- src: /images/([a-z]*)
 #  dst: http://cdn.holistics.io/docs/$1
 
+# v1
+
+- src: /slack-integrations
+  dst: /docs/slack-schedules
 - src: /docs/holistics-metric-sheets-metrics
   dst: /docs/holistics-metric-sheets
 - src: /docs/shareable-links-manager
