@@ -1,15 +1,20 @@
 ---
 title: "Slack Schedules"
-id: slack-schedules
+
 ---
+
 Enabling Slack integration to deliver reports data to your Slack team. This helps your team keeps in touch with latest data change as well as starts discussing data questions instantly from Slack
-<video src="https://holistics-cdn.s3.amazonaws.com/docs/integration/slack/slack_schedule_no_voice.mp4" width="100%" autoplay loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/report-annotation.mov">download it</a>
-  and watch it with your favorite video player!
-</video>
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/integration/slack/slack_schedule_no_voice.mp4" width="100%" autoplay loop controls>
+    Sorry, your browser doesn't support embedded videos, 
+    but don't worry, you can <a href="http://cdn.holistics.io/report-annotation.mov">download it</a>
+    and watch it with your favorite video player!
+  </video>
+</figure>
 
 ## Setup
+
 Start using this feature by clicking on the **Schedule to Slack** button at any report page.
 
 ![](https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-button.png)
