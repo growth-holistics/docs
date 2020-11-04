@@ -38,8 +38,6 @@ redirects:
   dst: /docs/delivery/email-schedules
 - src: /docs/slack-schedules
   dst: /docs/delivery/slack-schedules
-- src: /slack-integrations
-  dst: /docs/delivery/slack-schedules
 - src: /docs/export-google-sheet
   dst: /docs/delivery/google-sheets
 
@@ -178,8 +176,8 @@ redirects:
 #- src: /images/([a-z]*)
 #  dst: http://cdn.holistics.io/docs/$1
 
-# v1
 
+# v1
 - src: /slack-integrations
   dst: /docs/slack-schedules
 - src: /docs/holistics-metric-sheets-metrics
@@ -430,8 +428,6 @@ redirects:
   dst: /docs/export-google-sheet
 - src: /export-data/export-spreadsheet
   dst: /docs/export-google-sheet
-- src: /slack-integrations/
-  dst: /docs/slack-schedules
 - src: /data-preparation/
   dst: /docs/holistics-data-prepartion
 - src: /data-import/
