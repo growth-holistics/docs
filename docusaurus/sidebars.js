@@ -110,7 +110,6 @@ module.exports = {
           ]
         },
         'docs/visualizations',
-        'docs/data-format',
         {
           type: 'category',
           label: 'Chart Types',
@@ -135,6 +134,7 @@ module.exports = {
             'docs/charts/word-cloud',
           ]
         },
+        'docs/data-format',
         'docs/working-with-dates',
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
