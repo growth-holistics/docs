@@ -491,3 +491,21 @@ This type of function is used to process date/time value and support both approa
   </tr>
 </tbody>
 </table>
+
+## FAQs
+### Holistics Expression is case sensitive
+
+**Question**: Can I use `CASE(WHEN:...,THEN:...,ELSE:...)`, `AND()`, `OR()`,...
+
+**Answer**: No, Since Holistics Expression is **case sentitive** and we don't support capitalized letters in our Expression so the exact needs to be followed
+* `case(when:...,then:...,else:...)`
+* `and()`
+* `or()`
+* ...
+
+### Cannot refer to SQL field in Holistics Expression
+**Quesntion**: My Analyst has created a custom measure/dimension (by SQL) in modeling layer, why I cannot use that measure in Business Calculation / Holistics Expression 
+
+**Answer**: At this moment, we don't support referring to SQL Custom Measure/Dimension in Holistics Expression which is based on AML expression 
+![SQL Custom Measure](https://cdn.holistics.io/docs/holistics-expression/sql-field.png)
+![Not support referring to SQL field in Biz Cal](https://cdn.holistics.io/docs/holistics-expression/biz_cal_notsql.png)
