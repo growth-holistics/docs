@@ -50,7 +50,7 @@ Metric Sheets is available as a visualization type and can be added as a widget 
 For example, if you use `user.signup_date` as the Date Field, and in Rows you have `Count of orders` → The Metric Sheet will display *the number of orders made by users who signed up on a specific date*
 
 :::note
-Check out [When and how to use a Date Dimension Model?](https://www.notion.so/When-and-how-to-use-a-Date-Dimension-Model-73697337dd7340e194a05b16819d8ebc) for best practice when dealing with reporting date/time periods
+Check out [When and how to use a Date Dimension Model?](/guides/using-date-dim-model.md) for best practice when dealing with reporting date/time periods
 :::
 
 
