@@ -71,7 +71,7 @@ Distribution Maps are Filled maps but the regions are colored based on a string 
 
 Custom Maps are designed to support dataset that contains geographical data type that Holistics has not supported (i.e. Zipcode, Counties, districts, wards...) (see more: [Supported location formats](/docs/supported-location-formats.md))
 
-[Learn how to create custom map](/guides/map/create-a-custom-map.md) like the map of Alabama's counties' population below.
+[Learn how to create custom map](/guides/map/create-custom-map.md) like the map of Alabama's counties' population below.
 
 ![Custom map of Alabama counties' population](https://cdn.holistics.io/docs/v3/custom-map-generated.png)
 

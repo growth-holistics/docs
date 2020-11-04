@@ -1,6 +1,7 @@
 ---
 title: How to improve map precision in Holistics
 ---
+
 Sometimes Holistics will not recognize one or more of the location names in your data. When this happens you will see a similar error banner at the bottom left of the map preview panel. Hovering on this banner will show you the list of all the unshown locations.
 
 *Note: this will only be visible in the data exploration view.*
@@ -56,7 +57,7 @@ If your business operates on a hyper-local scale, the chance is you possess very
 
 To check if our library has already supported your data, please try to search for some location names in Holistics' [Supported location formats](https://docs.holistics.io/docs/supported-location-formats).
 
-If we have not supported your location data, don't worry. We have designed Custom Maps so you can upload your own GeoJSON file and build unique maps with your geographical data. For more information, see [how to create a custom map](/guides/how-to-create-a-custom-map.md)
+If we have not supported your location data, don't worry. We have designed Custom Maps so you can upload your own GeoJSON file and build unique maps with your geographical data. For more information, see [how to create a custom map](/guides/map/create-custom-map.md)
 
 *Please note that we only need the Geojson file of your data - used for drawing the map, not your business data (i.e. sales by country, profit per districts...)*
 

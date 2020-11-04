@@ -40,7 +40,7 @@ Then go to <a href="https://www.facebook.com/ads/manager/account_settings/inform
 
 You will find your **Ad Account ID** as in the image:
 
-![Ad Account ID](https://holistics-cdn.s3.amazonaws.com/docs/data_import/fb/fb_ads_account_id.png)
+![Ad Account ID](https://cdn.holistics.io/docs/data_import/fb/fb_ads_account_id.png)
 
 
 ### 3.3. Setup your facebook app
@@ -49,7 +49,7 @@ Create a new facebook app if you haven't got one: please refer <a href="https://
 
 Holistics is using API v5.0. Please set permitted API version to v5.0 in **Settings** -> **Advanced**:
 
-![Facebook API version](https://holistics-cdn.s3.amazonaws.com/docs/data_import/fb/fb_ads_api.png)
+![Facebook API version](https://cdn.holistics.io/docs/data_import/fb/fb_ads_api.png)
 
 
 
@@ -57,12 +57,12 @@ Holistics is using API v5.0. Please set permitted API version to v5.0 in **Setti
 
 In your app dashboard, add a new product called **Marketing API**:
 
-![Add new product](https://holistics-cdn.s3.amazonaws.com/docs/data_import/fb/fb_ads_add_product.png)
+![Add new product](https://cdn.holistics.io/docs/data_import/fb/fb_ads_add_product.png)
 
 
 Now go to tab **Tools** under **Marketing API**. In section **Get Access Token**, check **ads_read**, then click **Get Token**
 
-![Add new product](https://holistics-cdn.s3.amazonaws.com/docs/data_import/fb/fb_ads_get_token.png)
+![Add new product](https://cdn.holistics.io/docs/data_import/fb/fb_ads_get_token.png)
 
 You will see your generated token. Copy and paste it to field **Access Token** in your new data source form.
 

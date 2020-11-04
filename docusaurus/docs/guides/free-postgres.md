@@ -11,12 +11,12 @@ For those of you who haven't got a database, <a href="https://elephantsql.com" t
 ## How It Works
 Head on over to the ElephantSQL website at <a href="https://elephantsql.com" target="_blank">https://elephantsql.com</a>, create an account and select the free tier. Now you just need to give your database instance a name, select the region and data center (typically one that's closest to you), click create instance and you're done!
 
-![Create a free PostgreSQL database](https://holistics-cdn.s3.amazonaws.com/guides/elephant-sql.gif)
+![Create a free PostgreSQL database](https://cdn.holistics.io/guides/elephant-sql.gif)
 
 
 Connecting your new cloud database to Holistics requires just a few details. Click on your new database to pull up its details, and copy over the following information of **1. Host, 2. Database Name and Username, 3. Password and 4. Port**.
 
-![Database details to connect to Holistics](https://holistics-cdn.s3.amazonaws.com/guides/elephant-dbdetails.png)
+![Database details to connect to Holistics](https://cdn.holistics.io/guides/elephant-dbdetails.png)
 
 
 Now that your database is connected, you're ready to begin merging your spreadsheets to create your Holistics reports! The two examples given in the video are:

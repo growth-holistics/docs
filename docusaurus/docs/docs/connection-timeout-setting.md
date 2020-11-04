@@ -19,8 +19,8 @@ When your query reaches the timeout limit, an error will be raised, and depend o
 
 Currently, this feature is only available for **PostgreSQL** and **RedShift**.
 
-<video src="https://holistics-cdn.s3.amazonaws.com/docs/release_note_clips/query_timeout.mov" width="100%" loop controls>
+<video src="https://cdn.holistics.io/docs/release_note_clips/query_timeout.mov" width="100%" loop controls>
   Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://holistics-cdn.s3.amazonaws.com/docs/release_note_clips/query_timeout.mov">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/release_note_clips/query_timeout.mov">download it</a>
   and watch it with your favorite video player!
 </video>
