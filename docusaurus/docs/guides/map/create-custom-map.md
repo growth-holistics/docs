@@ -10,15 +10,13 @@ Your company might have hyper-local geographical data that Holistics has not sup
 
 To create a Custom map in Holistics, you need two components:
 
-1.  A GeoJSON file that contains the location name and polygons to draw on the map. If you only have a JSON file, follow these steps to convert it to GeoJSON:
+1. A GeoJSON file that contains the location name and polygons to draw on the map. If you only have a JSON file, follow these steps to convert it to GeoJSON:
 
--   Visit [https://geojson.io](https://geojson.io/)
--   Sign in with you Github account
--   On the top left, select Open > File > Choose the JSON file on your computer. The file will be uploaded and you'll see the location data being visualized immediately. Below is a typical JSON file format and display.
-
+    - Visit [https://geojson.io](https://geojson.io/)
+    - Sign in with you Github account
+    - On the top left, select Open > File > Choose the JSON file on your computer. The file will be uploaded and you'll see the location data being visualized immediately. Below is a typical JSON file format and display.
       ![JSON file of Colorado State](https://cdn.holistics.io/docs/v3/geojson-io.png)
-
--   On the top left, select Save > GeoJSON and download the GeoJSON file to your computer. You will later upload this file to Holistics.
+    - On the top left, select Save > GeoJSON and download the GeoJSON file to your computer. You will later upload this file to Holistics.
 
 2.  Your dataset must contain the location fields. Please note that the location names in your dataset must match exactly that of the GeoJSON file. The locations whose names do not match will not be displayed on the map.
 
@@ -35,15 +33,13 @@ You need to have Admin role to be able to upload the Custom map data to Holistic
 
 #### 1. **Upload GeoJSON file**
 
--   In Holistics, on the top right corner, select Your Tenant name > Organization Settings > More Settings. At the Settings screen, navigate to Custom Map.
-
+- In Holistics, on the top right corner, select Your Tenant name > Organization Settings > More Settings. At the Settings screen, navigate to Custom Map.
 ![](https://cdn.holistics.io/docs/v3/custom-map-settings.png)
 
 -   Click on Add a Custom Map to start uploading your GeoJSON file. Please note that Holistics only supports GeoJSON format and a maximum file size of 10MB at the moment.
 -   After uploading the GeoJSON file, you'll be presented with a few settings:
-
-    -   **Map name**: How you want to call this map. This will help you differentiate the maps in the Settings screen. Let's name our map Alabama-population.
-    -   Select the field that contains the location name data: When you upload the file, Holistics will scan all the properties in the file and list them by each row. You just need to find the property/row that contains the location name data (i.e. United States, Singapore...) - you can see this in the Sample data. In our example, let's go ahead and select NAME (Sample data is Morgan, Randolph...).
+    - **Map name**: How you want to call this map. This will help you differentiate the maps in the Settings screen. Let's name our map Alabama-population.
+    - Select the field that contains the location name data: When you upload the file, Holistics will scan all the properties in the file and list them by each row. You just need to find the property/row that contains the location name data (i.e. United States, Singapore...) - you can see this in the Sample data. In our example, let's go ahead and select NAME (Sample data is Morgan, Randolph...).
 
     :::note
     Why do you need this step? By selecting the property that contains the location names, you are telling Holistics to use this property as a location type. Later on, when building the map, you'll define the location field in your dataset with this location type so Holistics can draw the map precisely.  
@@ -51,12 +47,11 @@ You need to have Admin role to be able to upload the Custom map data to Holistic
 
     ![](https://cdn.holistics.io/docs/v3/custom-map-settings-2.png)
 
-    -   **Display name**: After selecting the NAME property, let's change the Display name into County Name so we can easily recognize it later. Then click Submit and this step is complete.
+    - **Display name**: After selecting the NAME property, let's change the Display name into County Name so we can easily recognize it later. Then click Submit and this step is complete.
 
 #### 2. **Build Custom map in Viz Settings**
 
 -   Navigate to our dataset Alabama_pop, then select the Visualizations type Filled Map.
-
       ![](https://cdn.holistics.io/docs/v3/alabama-pop.png)
 
 :::note
@@ -73,26 +68,22 @@ Holistics supports building Custom map for Filled map only.
 
 #### 3. Customize the Custom map
 
--   Before we customize our Custom map, let's add Ruc Code into Legend. In Alabama, some counties will share the same Ruc Code. We can use this to color these counties later on. Then click Get Results again.
--   Navigate to Style tab. There are two sections here:
+Before we customize our Custom map, let's add Ruc Code into Legend. In Alabama, some counties will share the same Ruc Code. We can use this to color these counties later on. Then click Get Results again.
 
-    **3.1. Map display settings**
+Navigate to Style tab. There are two sections here:
 
-    -   Show color scale: To display/hide the color scale at the bottom right of the map.
-    -   Color scale layout: To display the color scale horizontally or vertically.
-    -   Map background: To change the map's layer display. Holistics supports 5 options: Light, Dark, Street, Satellite, Outdoor.
+* **3.1. Map display settings**
+  - Show color scale: To display/hide the color scale at the bottom right of the map.
+  - Color scale layout: To display the color scale horizontally or vertically.
+  - Map background: To change the map's layer display. Holistics supports 5 options: Light, Dark, Street, Satellite, Outdoor. ![](https://cdn.holistics.io/docs/v3/map-display-setting.png)
 
-        ![](https://cdn.holistics.io/docs/v3/map-display-setting.png)
+* **3.2. Color Formatting**
+  - This section allows you to customize this map's color. We can color this map by each county's name, Ruc Code, or population. Let's go with Population (value) for now as it's the most common to color by value.
+  - **Color formatting options**
 
-    **3.2. Color Formatting**
+![](https://cdn.holistics.io/docs/v3/color-formatting.png)
 
-      This section allows you to customize this map's color. We can color this map by each county's name, Ruc Code, or population. Let's go with Population (value) for now as it's the most common to color by value.
-
-      **Color formatting options**
-
-      ![](https://cdn.holistics.io/docs/v3/color-formatting.png)
-
-    -   **Style**: Click on the color scale to change the color style of the map. Choose **Smooth** to generate a color gradient for both the map and the scale. Choosing **Steps** to explicitly divide the color scale into color blocks, each of which
+-   **Style**: Click on the color scale to change the color style of the map. Choose **Smooth** to generate a color gradient for both the map and the scale. Choosing **Steps** to explicitly divide the color scale into color blocks, each of which
         will contain a range of values. For example, if our data ranges from
         0-100, and we set 5 steps, there will be 5 corresponding blocks of
         color: 0-20, 20-40…
