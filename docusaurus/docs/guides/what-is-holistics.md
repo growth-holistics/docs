@@ -1,6 +1,5 @@
 ---
 title: What is Holistics?
-intro: What is Holistics?
 
 ---
 Holistics is a **self-service BI platform** that helps you set up and run you data analytics stack. With Holistics, you can consolidate multiple data sources, model your data and generate meaningful insights. It not only gives Data Analysts full control of their data flows, but also allows non-tech users to answer their own business questions without relying too much on the analysts.
@@ -28,8 +27,8 @@ The way you interact with Holistics depends on your role in the organization:
 
 For more details on what each role is capable of, you can check the following links:
 
-* [**What data builders can do with Holistics**](https://www.holistics.io/guides/what-data-builders-can-do-with-holistics)
-* [**What data consumers can do with Holistics**](https://www.holistics.io/guides/what-data-consumers-can-do-with-holistics/)
+* [**What data builders can do with Holistics**](/guides/what-data-builders-can-do-with-holistics.md)
+* [**What data consumers can do with Holistics**](/guides/what-data-consumers-can-do-with-holistics.md)
 
 See you in the next guides!
 

@@ -105,8 +105,6 @@ redirects:
   dst: /docs/model-fields
 - src: /docs/non-data-warehouse-sources
   dst: /docs/integrations
-- src: /docs/data-warehouse
-  dst: /docs/data-warehouses
 - src: /docs/supported-databases
   dst: /docs/data-warehouses
 - src: /docs/data-source
@@ -184,7 +182,7 @@ redirects:
   dst: /docs/holistics-metric-sheets
 - src: /docs/shareable-links-manager
   dst: /docs/shareable-links
-- src: /docs/permission
+- src: /docs/permission/
   dst: /docs/permission-system#section-filter-permissions
 - src: /discuss
   dst: https://www.holistics.io/community/

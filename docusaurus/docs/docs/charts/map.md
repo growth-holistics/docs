@@ -28,8 +28,8 @@ When you drag or type in a location field to **Location**, Holistics will automa
 ![](https://cdn.holistics.io/docs/readme/7de7fb1-doc-map-dropdown.png)
 
 Other fields are required or optional based on the type of map you are setting:
-- **Legend** (only required for [Distribution map](https://docs.holistics.io/docs/map#distribution-map-coming-soon)): Provide more dimensional information for a location. Legend accepts a dimension's value as its input. The best scenario is when your dataset has one unique legend per location. If your dataset has more legends per location, consider using Point Map to fully visualize the information.
-- **Value** (only required for [Choropleth map](https://www.holistics.io/guides/how-to-improve-map-precision-in-holistics/)): Provide a statistical meaning to your map. Value accepts a measure's value as its input.
+- **Legend** (only required for [Distribution map](/docs/map.md#distribution-map-coming-soon)): Provide more dimensional information for a location. Legend accepts a dimension's value as its input. The best scenario is when your dataset has one unique legend per location. If your dataset has more legends per location, consider using Point Map to fully visualize the information.
+- **Value** (only required for [Choropleth map](/guides/improve-map-precision.md)): Provide a statistical meaning to your map. Value accepts a measure's value as its input.
 - **Condition** (optional): Help you filter your data and only see the locations that match the conditions (i.e. only see countries from continent Europe). Please remember that our Conditions only work with non-aggregated results.
 
 ![](https://cdn.holistics.io/docs/readme/3c54d75-viz_settings.png)
@@ -54,7 +54,7 @@ Choropleth Maps are Filled maps but the regions are colored based on a numerical
 
 More specifically, choropleth maps use color progression to represent the spatial difference, most common of which is a single hue progression (as in the image below) or a transition from a color to another.
 
-Choropleth Maps require at least one `Location` field and one `Value` field. Learn [how to set up Choropleth Maps here](https://www.holistics.io/guides/how-to-create-filled-map).
+Choropleth Maps require at least one `Location` field and one `Value` field. Learn [how to set up Choropleth Maps here](/guides/map/create-filled-map.md).
 
 ![](https://cdn.holistics.io/docs/readme/9a896b9-map-official.gif)
 
