@@ -298,6 +298,7 @@ module.exports = {
     },
     'faqs/create-reports-from-sql',
     'faqs/fan-out-issue',
+    'faqs/bigquery-too-many-subqueries-query-too-complex',
   ],
   api: [
     {
