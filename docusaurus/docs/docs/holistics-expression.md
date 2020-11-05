@@ -30,7 +30,7 @@ Holistics Expression aims to support both Data Analysts and Explorers to efficie
 
 ### Model Field Expression
 
-In contrast, [Model Field Expression](doc:model-field-expression) can only be created in a specific model and used when exploring the related model in Dataset. The formula of Model Field Expression cannot be modified in Dataset Exploration View.
+In contrast, **Model Field Expression** can only be created in a specific model and used when exploring the related model in Dataset. The formula of Model Field Expression cannot be modified in Dataset Exploration View.
 
 
 ## How Holistics Expression works

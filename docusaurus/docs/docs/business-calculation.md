@@ -32,5 +32,5 @@ There are some major differences between Business Calculation and Model Field Ex
 In Exploration View (when you're exploring dataset or report), just simply click on `+Add Field` in Visualization Panel and select +Add Business Calculation
 ![Add Business Calculation](https://i.imgur.com/zg3cCbX.png)
 
-After that, you need to fill in Field Label and the Syntax/Expression to create the Calculation. The syntax of Business Calculation is based on [Holistics Expression](doc:holistics-expression)
+After that, you need to fill in Field Label and the Syntax/Expression to create the Calculation. The syntax of Business Calculation is based on [Holistics Expression](holistics-expression.md)
 ![Business Calculation creation](https://i.imgur.com/3MOrYBd.png)
