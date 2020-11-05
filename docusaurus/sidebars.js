@@ -78,6 +78,7 @@ module.exports = {
         'docs/transform-data',
         'docs/data-modeling-syntax',
         'docs/holistics-expression',
+        'docs/business-calculation',
       ]
     },
     {

@@ -1,0 +1,36 @@
+---
+title: "Business Calculation"
+id: business-calculation
+---
+
+## What is Business Calculation
+
+<figure class='video-container'>
+  <iframe src="https://cdn.holistics.io/assets/videos/business_calculation.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
+
+Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities.
+
+When you create a Business Calculation, you are essentially creating a new field (or column) in your current report, the values of which are determined by a calculation that you control. This new field is saved to your report and can be used to create more robust visualizations. But don't worry: your data in the original data warehouse and modeling layer remains untouched.
+
+Business Calculation is based on the mechanism and concept of [Holistics Expression](holistics-expression.md). Please refer to the doc for more information.  
+
+You can use calculated fields for many, many reasons. Some examples might include:
+
+- Calculation Ratio between 2 columns (like Excel)
+- Aggregate Data quickly
+- Filter result (apply both for dimension and measures)
+
+## Business Calculation is different from other fields
+There are some major differences between Business Calculation and Model Field Expression
+
+- **Business Calculation** can be created by anyone who has at least explore permission (especially Explorers), as opposed to Model Field Expression where creators need to have permission to manage the modeling layer and have a thorough understanding of the company's modeling structure
+- A **Business Calculation** can only be used inside a specific report where it's created while Model Field Expression can be reused across reports or datasets that contain the field's model.
+- **Business Calculations** operate on the result-set of the exploration activities (where relationship among models is not stricly involved) while **Model Field Expressions** is calculated inside its models (and requires `modeling relationships` if it involves fields in different models).
+
+## Create Business Calculation
+In Exploration View (when you're exploring dataset or report), just simply click on `+Add Field` in Visualization Panel and select +Add Business Calculation
+![Add Business Calculation](https://i.imgur.com/zg3cCbX.png)
+
+After that, you need to fill in Field Label and the Syntax/Expression to create the Calculation. The syntax of Business Calculation is based on [Holistics Expression](doc:holistics-expression)
+![Business Calculation creation](https://i.imgur.com/3MOrYBd.png)
