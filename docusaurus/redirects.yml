@@ -505,3 +505,8 @@ redirects:
   dst: https://www.holistics.io/sql-guide/combine-measures
 - src: /embedded-analytics/sandbox/
   dst: https://www.holistics.io/tools/embedded-analytics-sandbox/
+
+# v2
+
+- src: /docs/sftp-schedules
+  dst: /v2.0/docs/sftp-schedules/
