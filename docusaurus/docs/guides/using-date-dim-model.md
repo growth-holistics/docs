@@ -2,15 +2,15 @@
 title: Using a Date Dimension model
 ---
 
-Date Dimension is a popular data modeling practice when working with date/calendar data.
+Date Dimension is a popular data modeling practice when working with date/calendar data. Date Dimension is a table that has one record per each day. Depends on the period used in the business you can define start and end of the date dimension.
 
-Using date dimension helps with:
+Some of the common scenarios that using Date Dimension helps with:
 * Avoid scenario where you don't have continuous date values in your data
 * Help compare metrics from different tables by time dimension
 
-## Creating Date Dimension Model
+## Creating Date Dimension Model in Holistics
 
-A Date Dimension model is simply a model/table that contains a continuous range of date data. In Holistics, you can do it through 3 steps:
+In Holistics, you can create and use Date Dimension through 3 steps:
 1. Create a date model
 2. Add Relationship between the date model with the relevant models' date fields.
 3. Include the date model in the interested datasets
@@ -34,7 +34,7 @@ You may add more columns to extract other information from the date and create a
 
 Note that this step only needs to be done once. Skip if you already have a date dimension model.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/create-date-dim-model-results.png)
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/create-date-dim-model-results.png)
 
 
 
@@ -46,39 +46,50 @@ Go to `dim_dates` model and create a 1-many relationship between the `date_d` fi
 
 The final result will look something like the image below
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/relationship.png)
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/relationship.png)
 
 
 ### 3. Include Date Model in Relevant Datasets 
 
 Edit your existing dataset and include `dim_dates` model.
 
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/date-dim-model/date_dim_link_datasets.mp4" autoplay loop controls></video>
+</figure>
+
+Then, in the Explore UI, drag in the Date field from the `dim_dates` model to report the numbers along with it. Note that if in the `dim_dates` model you use a future date instead of `current_date` as the end of the date series, you will need to add a filter to show only rows up to the current date:
 
 
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/date-dim-model/date_dim_explore.mp4" autoplay loop controls></video>
+</figure>
 
-In the Explore UI, drag in the Date field from the `dim_dates` model to report the numbers along with it. Note that if in the `dim_dates` model you use a future date instead of `current_date` as the end of the date series, you will need to add a filter to show only rows up to the current date:
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/add-conditions.png)
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/add-conditions.png)
+
 
 When adding the exploration to a dashboard, remember to filter on the Date dimension instead of the **Order Date** or **Sign Up Date:**
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/dim-date.gif)
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/dim-date.gif)
+
 
 
 
 ## Use Case: Compare metrics from different tables by date
 
-Let's say you have an Ecommerce dataset with `orders` and `users` model having a relationship like so:
+Let's go through a use case in Holistics that utilizes Date Dimension effectively.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/user-and-order.png)
+Suppose you have an Ecommerce dataset with `orders` and `users` model having a relationship like so:
+
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/user-and-order.png)
 
 You want to place **number of signups daily** and **number of orders daily** in the same report:
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/table-same-report.png)
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/table-same-report.png)
 
 Using the dataset above, you may drag in two measures **Signups Count**, **Orders Count**, and for date dimension you may use **Sign Up Date:**
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/how-to-use-date-dim-model/dragging-measures.png)
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/dragging-measures.png)
 
 Unfortunately, this is not the correct result. Because of the relationship `orders.user_id - users.id` in the dataset, using **Sign Up Date** here will give you **number of orders created by users who registered at a certain date** (Which is not what you want)
 
