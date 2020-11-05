@@ -25,7 +25,7 @@ Holistics Expression aims to support both Data Analysts and Explorers to efficie
 
 ### Business Calculation
 
-[Business Calculations](doc:business-calculation) can be created when exploring Dataset or Reports and Explorers are its target users. You can imagine it's like calculating 2 or multiple fields in an Excel Sheet. Its formula can be adjusted easily right in Dataset Exploration View.
+[Business Calculations](business-calculation.md) can be created when exploring Dataset or Reports and Explorers are its target users. You can imagine it's like calculating 2 or multiple fields in an Excel Sheet. Its formula can be adjusted easily right in Dataset Exploration View.
 
 
 ### Model Field Expression
