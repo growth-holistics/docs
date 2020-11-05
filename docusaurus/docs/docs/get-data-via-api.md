@@ -136,7 +136,7 @@ obj = HolisticsAPI(api_key = 'aerg454hoiaKJGlgku', url = 'demo.holistics.io')
 - `api_key` **(str): **Your account's API-key. 
     - [How to generate API-key](https://docs.holistics.io/api/)
 - `url` **(str) (optional):** URL of your Holistics server 
-    - Default value: 'https://secure.holistics.io'
+    - Default value: 'https://secure.holistics.io
     
 
 Finally, call export_data function with specific syntax:

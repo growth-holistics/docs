@@ -31,7 +31,7 @@ The first authorization with Slack requires an **admin role**. This authorizatio
 ![](https://cdn.holistics.io/docs-images/integrations/slack/slack-team.png)
 
 
-To change your Slack team or disable Slack integration please visit: [Integration Settings](https://secure.holistics.io/manage/integrations")
+To change your Slack team or disable Slack integration please visit: [Integration Settings](https://secure.holistics.io/manage/integrations)
 
 ## Scheduling Report To Post To Slack
 

@@ -37,4 +37,4 @@ The rest of the guide video will show you how to load a table of data from Googl
 If you'd like to setup a MySQL database instead, the steps are very similar. You can follow this video guide instead.
 
 For more information on how to start using Holistics, please have a look at our supporting documentation on
- <a href="https://docs.holistics.io/">Getting Started</a>. If you have other questions you need help with,  please feel free to directly contact us <a href="https://www.holicretstics.io/contact-us/">here</a>.
+ <a href="https://docs.holistics.io/">Getting Started</a>. If you have other questions you need help with,  please feel free to directly contact us <a href="https://www.holistics.io/contact-us/">here</a>.

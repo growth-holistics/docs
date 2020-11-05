@@ -20,9 +20,9 @@ In Holistics, a map comprises of 2 components:
 
 To create a map, the compulsory field is the **Location field**. This field will accept your location field's value as input.
 
-Your location data can be in the form of full name or code (read more: [Supported location formats](https://docs.holistics.io/docs/supported-location-formats)).
+Your location data can be in the form of full name or code (read more: [Supported location formats](/docs/supported-location-formats.md)).
 
-When you drag or type in a location field to **Location**, Holistics will automatically expand a dropdown for you to choose the Location type for that field. This will help Holistics better detect and locate each location on the map. Read more: [How to improve map precision in Holistics](https://www.holistics.io/guides/how-to-improve-map-precision-in-holistics/)
+When you drag or type in a location field to **Location**, Holistics will automatically expand a dropdown for you to choose the Location type for that field. This will help Holistics better detect and locate each location on the map. Read more: [How to improve map precision in Holistics](/guides/map/improve-map-precision/)
 
 
 ![](https://cdn.holistics.io/docs/readme/7de7fb1-doc-map-dropdown.png)
@@ -100,7 +100,7 @@ Heat Maps are Point Map where points on the map are not visualized by concrete c
   </video>
 </figure>
 
-Learn more about [how to create a Heat Map here](guides/map/create-geo-heat-map.md).
+Learn more about [how to create a Heat Map here](/guides/map/create-geo-heat-map.md).
 
 ---
 *Updated on 11th August 2020:  We are revamping the current Heat Map to be more powerful, customizable, and fit to the new map design. If you are already using Holistics Heat Map, you might see some changes in the upcoming weeks.*
