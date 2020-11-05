@@ -28,8 +28,8 @@ When you drag or type in a location field to **Location**, Holistics will automa
 ![](https://cdn.holistics.io/docs/readme/7de7fb1-doc-map-dropdown.png)
 
 Other fields are required or optional based on the type of map you are setting:
-- **Legend** (only required for [Distribution map](/docs/map.md#distribution-map-coming-soon)): Provide more dimensional information for a location. Legend accepts a dimension's value as its input. The best scenario is when your dataset has one unique legend per location. If your dataset has more legends per location, consider using Point Map to fully visualize the information.
-- **Value** (only required for [Choropleth map](/guides/improve-map-precision.md)): Provide a statistical meaning to your map. Value accepts a measure's value as its input.
+- **Legend** (only required for [Distribution map](/docs/charts/map.md#distribution-map-coming-soon)): Provide more dimensional information for a location. Legend accepts a dimension's value as its input. The best scenario is when your dataset has one unique legend per location. If your dataset has more legends per location, consider using Point Map to fully visualize the information.
+- **Value** (only required for [Choropleth map](/guides/map/improve-map-precision.md)): Provide a statistical meaning to your map. Value accepts a measure's value as its input.
 - **Condition** (optional): Help you filter your data and only see the locations that match the conditions (i.e. only see countries from continent Europe). Please remember that our Conditions only work with non-aggregated results.
 
 ![](https://cdn.holistics.io/docs/readme/3c54d75-viz_settings.png)
