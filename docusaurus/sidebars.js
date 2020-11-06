@@ -220,6 +220,9 @@ module.exports = {
         'guides/add-and-manage-your-model-relationships',
         'guides/add-custom-dimensions-and-measures',
         'guides/transform-data',
+        'guides/data-models',
+        'guides/third-party-models',
+        'guides/datasets',
       ]
     },
     {
@@ -249,6 +252,7 @@ module.exports = {
       items: [
         'guides/create-cloud-db',
         'guides/setup-bigquery',
+        'guides/free-postgres',
       ]
     },
     {
@@ -260,20 +264,11 @@ module.exports = {
       ]
     },
     {
-      type: 'category',
-      label: 'Video Guides',
-      items: [
-        'guides/data-models',
-        'guides/third-party-models',
-        'guides/datasets',
-      ]
-    },
-    {
       label: 'Use Cases',
       type: 'category',
       items: [
         'guides/use-cases',
-        'guides/free-postgres',
+        'guides/mongodb-reporting',
       ]
     },
     {

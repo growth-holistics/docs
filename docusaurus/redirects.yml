@@ -96,6 +96,16 @@ redirects:
 - src: /docs/fan-out-issue
   dst: /faqs/fan-out-issue
 
+
+
+# misc
+- src: /docs/mongodb-setup
+  dst: /guides/mongodb-reporting
+
+
+
+
+
 # old readme.com
 - src: /docs/reports/
   dst: /docs/reporting/

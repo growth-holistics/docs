@@ -12,7 +12,7 @@ To analyze data from integrations, you need to extract and load their data into 
 Please follow the links for setup details.
 
 ## Databases
-- [MongoDB](mongodb-setup.md) 
+- [MongoDB](/guides/mongodb-reporting.md) 
 
 ## Applications and others
 - [Google Analytics](google-analytics-setup.md) 
