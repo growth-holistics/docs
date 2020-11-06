@@ -188,6 +188,7 @@ module.exports = {
         'docs/data-security',
         'docs/data-caching',
         'docs/product-versions',
+        'docs/storage-mode',
       ]
     },
   ],
