@@ -185,6 +185,7 @@ module.exports = {
         'docs/job-queue-management',
         'docs/restrict-access-by-ip',
         'docs/enterprise-features',
+        'docs/data-security',
         'docs/data-caching',
         'docs/product-versions',
       ]
