@@ -62,7 +62,7 @@ This should be used if your data is large, but past records do not change. New r
         ```
 
     - **Step 3**: insert new records to destination
-- **Pros:** You can significantly reduce the build time by just transforming new records
+- **Pros:** You can significantly reduce the build time by just transforming/importing new records
 - **Cons:**
     - Incremental requires extra configuration (select incremental column)
     - For Data Import: only work with SQL databases
@@ -95,7 +95,7 @@ In case your data is large and past records change, this should be used. You wil
 
     - **Step 3**: Referring to the primary key of records in the list in step 2, delete related rows in destination
     - **Step 4**: Insert all new records from the list of step 2 to destination
-- **Pros:** You can significantly reduce the build time by just transforming new and updated records
+- **Pros:** You can significantly reduce the build time by just transforming/importing new and updated records
 - **Cons:**
     - Upsert requires extra configuration (select incremental column)
     - For Data Import: only work with SQL databases
