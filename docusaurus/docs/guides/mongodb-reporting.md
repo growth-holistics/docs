@@ -36,7 +36,7 @@ By default, your first MongoDB integration in the list will be selected. If you 
 ![](https://cdn.holistics.io/docs/readme/c2928dd-mongo_connect.png)
 
 ### 4. Advanced Settings
-From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](/docs/import-data.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 
 ### 5. Get value for column where values are arrays of key-value pairs like below:
@@ -52,7 +52,7 @@ If you have a column whose type is an array like this:
    }
 ]
 ```
-You can load them into your Data Warehouse as text/string first, and then create [custom dimention](model-fields.md#custom-dimensions) to extract the column. Depending on your Data Warehouse, the extraction syntax might be slightly different. 
+You can load them into your Data Warehouse as text/string first, and then create [custom dimention](/docs/model-fields.md#custom-dimensions) to extract the column. Depending on your Data Warehouse, the extraction syntax might be slightly different. 
 If you are using PostgreSQL as your Data Warehouse, in order to extract only the value of `status` key, the syntax in your custom dimension is 
 `{{ #THIS.your_column }}::jsonb -> 0 ->> 'status'`
 
