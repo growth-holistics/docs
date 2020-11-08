@@ -5,10 +5,10 @@ id: storage-mode
 
 When loading data from another source to or materializing a SQL Model in your data warehouse, there are 4 types of storage mode including:
 
-- Full
-- Append
-- Incremental
-- Upsert
+- [Full](storage-mode.md#full-mode)
+- [Append](storage-mode.md#append)
+- [Incremental](storage-mode.md#incremental)
+- [Upsert](storage-mode.md#upsert)
 
 ## Configure Storage Settings
 
