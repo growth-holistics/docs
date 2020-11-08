@@ -48,20 +48,21 @@ This should be used if your data is large, but past records do not change. New r
 ![https://cdn.holistics.io/docs/data_import/incremental.png](https://cdn.holistics.io/docs/data_import/incremental.png)
 
 - **Mechanism**: We will rely on the incremental columns (which you have specified in advance) to only get the new records and store in a list (called `max_value_destination`)
-    - **Step 1**: select max value of incremental column from destination table
+    - **Step 1**: select **max value** of **incremental column** from the **destination** table and store in a list (called `max_value_destination`)
 
         ```sql
         SELECT MAX(incremental_col) FROM des_table
         ```
 
-    - **Step 2**: Only retrieve records that have the value in the incremental column from source greater than that from destination
+    - **Step 2**: Only **retrieve records** that have the value in the **incremental column** from **source** table **greater** than that from **destination** table
 
         ```sql
-        SELECT source_data FROM source_table
-        WHERE incremental_col > max_value_des
+        SELECT source_data 
+        FROM source_table
+        WHERE incremental_col > max_value_destination
         ```
 
-    - **Step 3**: insert new records to destination
+    - **Step 3**: **Insert all new records** from the list of step 2 to **destination**
 - **Pros:** You can significantly reduce the build time by just transforming/importing new records
 - **Cons:**
     - Incremental requires extra configuration (select incremental column)
@@ -80,21 +81,22 @@ In case your data is large and past records change, this should be used. You wil
 ![https://cdn.holistics.io/docs/data_import/upsert.png](https://cdn.holistics.io/docs/data_import/upsert.png)
 
 - **Mechanism**:
-    - **Step 1**: select max value of incremental column from the destination table (usually `updated_at` column) and store in a list (called `max_value_destination`)
+    - **Step 1**: select **max value** of **incremental column** from the **destination** table (usually `updated_at` column) and store in a list (called `max_value_destination`)
 
         ```sql
         SELECT MAX(incremental_col) FROM des_table
         ```
 
-    - **Step 2**: Only retrieve records that have the value in the incremental column from source greater than that from destination
+    - **Step 2**: Only **retrieve records** that have the value in the **incremental column** from **source** table **greater** than that from **destination** table
 
         ```sql
-        SELECT primary_key, source_data FROM source_table
+        SELECT primary_key, source_data 
+        FROM source_table
         WHERE incremental_col_source > max_value_destination
         ```
 
-    - **Step 3**: Referring to the primary key of records in the list in step 2, delete related rows in destination
-    - **Step 4**: Insert all new records from the list of step 2 to destination
+    - **Step 3**: Referring to the `primary_key` of records in the list in step 2, **delete related rows** in **destination**
+    - **Step 4**: **Insert all new records** from the list of step 2 to **destination**
 - **Pros:** You can significantly reduce the build time by just transforming/importing new and updated records
 - **Cons:**
     - Upsert requires extra configuration (select incremental column)
