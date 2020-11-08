@@ -5,7 +5,7 @@ id: storage-mode
 
 When loading data from another source to or materializing a SQL Model in your data warehouse, there are 4 types of storage mode including:
 
-- [Full](storage-mode.md#full-mode)
+- [Full](storage-mode.md#full)
 - [Append](storage-mode.md#append)
 - [Incremental](storage-mode.md#incremental)
 - [Upsert](storage-mode.md#upsert)
@@ -16,7 +16,7 @@ At this moment, Storage Settings are enable for Import Model or when you want to
 
 For more details, please refer to [Storage Settings](storage-settings.md)
 
-## Full mode
+## Full
 
 Whenever the storage process is run, the whole result set of the SQL will be used to replace the previously created table. This should be used if your data is small, the records change regularly and you do not need to retain the history of your data. 
 
