@@ -70,6 +70,7 @@ This should be used if your data is large, but past records do not change. New r
 - **Advice (when to use):**
     - Source data tables have millions, or even billions, of rows.
     - The transformations on the source data are computationally expensive (that is, take a long time to execute), for example, complex Regex functions, or UDFs are being used to transform data.
+    - Only use this if your past data doesn't change. If there are changes in past record, you should refer to [Upsert](storage-mode.md#upsert).
 
 ## Upsert
 
@@ -104,3 +105,4 @@ In case your data is large and past records change, this should be used. You wil
 - **Advice (when to use):**
     - Source data tables have millions, or even billions, of rows.
     - The transformations on the source data are computationally expensive (that is, take a long time to execute), for example, complex Regex functions, or UDFs are being used to transform data.
+    - When your past data in source table changes through time and you want to update them in destination table.
