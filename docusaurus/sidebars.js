@@ -144,7 +144,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'User Management',
+      label: 'User Access Control',
       items: [
         'docs/manage-users',
         'docs/permission-system',
