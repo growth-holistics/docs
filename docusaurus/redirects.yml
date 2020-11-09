@@ -96,14 +96,19 @@ redirects:
 - src: /docs/fan-out-issue
   dst: /faqs/fan-out-issue
 
+# guides
+
+- src: /guides/create-cloud-db
+  dst: /guides/setup-db/google-cloud-sql
+- src: /guides/setup-bigquery
+  dst: /guides/setup-db/bigquery
+- src: /guides/free-postgres
+  dst: /guides/setup-db/postgresql-elephantsql
 
 
 # misc
 - src: /docs/mongodb-setup
   dst: /guides/mongodb-reporting
-
-
-
 
 
 # old readme.com
@@ -137,52 +142,6 @@ redirects:
   dst: /v2.0/docs/imports-incremental
 - src: /v2.0/docs/holistics-filters
   dst: /v2.0/docs/filters
-
-#- src: /guides/
-#  dst: https://www.holistics.io/guides/
-#- src: /guides/connect-aws-db
-#  dst: https://www.holistics.io/guides/connect-aws-db
-#- src: /guides/create-first-report
-#  dst: https://www.holistics.io/guides/create-first-report
-#- src: /guides/using-filters
-#  dst: https://www.holistics.io/guides/using-filters
-#- src: /guides/adding-filters
-#  dst: https://www.holistics.io/guides/adding-filters
-#- src: /guides/creating-time-period-filters
-#  dst: https://www.holistics.io/guides/creating-time-period-filters
-#- src: /guides/report-editor
-#  dst: https://www.holistics.io/guides/report-editor
-#- src: /guides/ga-holistics
-#  dst: https://www.holistics.io/guides/ga-holistics
-#- src: /guides/mongodb
-#  dst: https://www.holistics.io/blog/build-reporting-analytics-mongodb-using-holistics-for-free/
-#- src: /v2.0/guides/mongodb
-#  dst: https://www.holistics.io/blog/build-reporting-analytics-mongodb-using-holistics-for-free/
-#- src: /guides/drilldown
-#  dst: https://www.holistics.io/guides/drilldown
-#- src: /guides/data-access-control-record-level
-#  dst: https://www.holistics.io/guides/data-access-control-record-level
-#- src: /guides/permissions/add-variable-filter-permission
-#  dst: https://www.holistics.io/guides/permissions/add-variable-filter-permission
-#- src: /guides/etl/combine-multiple-databases-tables-to-1-table/
-#  dst: https://www.holistics.io/guides/etl/combine-multiple-databases-tables-to-1-table/
-#- src: /guides/import-database-tables
-#  dst: https://www.holistics.io/guides/import-database-tables
-#- src: /guides/import-google-spreadsheet
-#  dst: https://www.holistics.io/guides/import-google-spreadsheet
-#- src: /guides/import-google-folder
-#  dst: https://www.holistics.io/guides/import-google-folder
-#- src: /guides/data-transforms
-#  dst: https://www.holistics.io/guides/data-transforms
-#- src: /guides/embed-analytics
-#  dst: https://www.holistics.io/guides/embed-analytics
-#- src: /guides/create-cloud-db
-#  dst: https://www.holistics.io/guides/create-cloud-db
-#- src: /guides/data-alerts
-#  dst: https://www.holistics.io/guides/data-alerts
-
-#- src: /images/([a-z]*)
-#  dst: http://cdn.holistics.io/docs/$1
 
 
 # v1

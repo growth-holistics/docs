@@ -1,12 +1,17 @@
 ---
-title: Free Cloud Database For Combining Multiple Google Sheets Into One Report
-intro: Setup a Free 20Mb Cloud Database
-youtube_code: jAtZh8RB1lU
+title: Free PostgreSQL Cloud Database with ElephantSQL
+sidebar_label: Free PostgreSQL with ElephantSQL
 ---
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/jAtZh8RB1lU" frameborder="0" 
+    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+  </iframe>
+</figure>
 
 The days of manually combining and merging spreadsheet files into a report are over! This guide will show you how to build an automated report that accepts scheduled imports of your spreadsheets, using Holistics and a free cloud database service called ElephantSQL. This is especially useful if you just want to test things out, and aren't sure whether to use services like Amazon or Google to create your cloud database. 
 
-For those of you who haven't got a database, <a href="https://elephantsql.com" target="_blank">ElephantSQL offers a free tier</a>, for a small PostgreSQL cloud database instance! It **literally takes less than 10 seconds to setup**, and will let you use our powerful Holistics features to automate your spreadsheet reporting process.
+For those of you who haven't got a database, [ElephantSQL offers a free tier](https://elephantsql.com), for a small PostgreSQL cloud database instance! It **literally takes less than 10 seconds to setup**, and will let you use our powerful Holistics features to automate your spreadsheet reporting process.
 
 ## How It Works
 Head on over to the ElephantSQL website at <a href="https://elephantsql.com" target="_blank">https://elephantsql.com</a>, create an account and select the free tier. Now you just need to give your database instance a name, select the region and data center (typically one that's closest to you), click create instance and you're done!

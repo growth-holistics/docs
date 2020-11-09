@@ -1,15 +1,23 @@
 ---
-title: Setup Your Own PostgreSQL or MySQL Cloud Database
-intro: Setup PostgreSQL or MySQL Cloud Database
+title: Setup SQL Database with Google Cloud SQL
+sidebar_label: Google Cloud SQL
 description: How to setup up a database online (PostgreSQL or MySQL database)
   with Google Cloud SQL
-youtube_code: NVK6euGfeSY
 ---
 
 
 One challenge many people face when trying to go digital and get more out of their data,
 is the problem of setting up a database online in the cloud. In this video demonstration,
 we’ll show you how to set up a PostgreSQL database on the Google Cloud platform \*\*in minutes\*\*, and connect it to Holistics.
+
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/NVK6euGfeSY" frameborder="0" 
+    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+  </iframe>
+</figure>
+
+
 
 First, login to your Google Cloud Console, and create a PostgreSQL instance in Google Cloud SQL.
 
@@ -32,7 +40,9 @@ You can now connect this data source to Holistics.
 
 The rest of the guide video will show you how to load a table of data from Google Spreadsheets into your PostgreSQL database using the Data Imports feature on Holistics, as well as how to build a simple chart in Holistics using the data that was imported.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/CCGPheSCVYQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/CCGPheSCVYQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
 
 If you'd like to setup a MySQL database instead, the steps are very similar. You can follow this video guide instead.
 

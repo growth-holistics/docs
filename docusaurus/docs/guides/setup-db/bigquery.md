@@ -1,14 +1,20 @@
 ---
 title: Setup Google BigQuery For Data Warehousing
-intro: Setup a BigQuery Data Warehouse
+sidebar_label: Google BigQuery
 description: How to setup Google BigQuery in under 3 minutes, as your data warehouse. Google BigQuery has a free tier too, so make use of it.
-youtube_code: vvFVcaBJdiQ
 ---
 
 With cloud services today like <a target="_blank" href="https://console.cloud.google.com/">Google Cloud Platform (GCP)</a> and Holistics, setting up a data warehouse is insanely simple. In this video,
 we’ll show you how to set up a Google BigQuery data warehouse **in 3 minutes**, and connect it to Holistics. BigQuery Stores the **first 10 GB and processes 1 TB of queried data per month for free**, which is pretty excellent for a free tier, so do make use of this.
 
-First, setup and login to your <a target="_blank" href="https://console.cloud.google.com/">Google Cloud Console</a>. Select or create a project, navigate to BigQuery in your side menu, and create a new dataset. A dataset functions like a "folder" for your data tables that you want to upload.
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/vvFVcaBJdiQ" frameborder="0" 
+    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+  </iframe>
+</figure>
+
+
+First, setup and login to your [Google Cloud Console](https://console.cloud.google.com). Select or create a project, navigate to BigQuery in your side menu, and create a new dataset. A dataset functions like a "folder" for your data tables that you want to upload.
 
 ![Create a new BigQuery instance and setup a dataset.](https://cdn.holistics.io/guides/bigq-dataset.png)
 

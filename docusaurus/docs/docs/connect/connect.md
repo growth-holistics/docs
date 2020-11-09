@@ -5,6 +5,8 @@ slug: '/docs/connect/'
 
 The first thing to do is to connect Holistics to your SQL database (usually data warehouse). In Holistics we call this Data Source.
 
+If you don't use a SQL database, please refer to [this page](/docs/connect/dont-have-sql-database.md) for more information.
+
 ## Connection Methods
 
 There are 2 methods to connect SQL database to Holistics:
@@ -31,22 +33,13 @@ Holistics currently support the following SQL databases:
 
 ## FAQs
 
-### I use NoSQL (MongoDB, etc). What should I do?
+### I'm concerned about data security.
 
-Our bias is that MongoDB (and most NoSQL databases in general) are not well-designed for analytics purpose. We [recommend](https://www.holistics.io/books/setup-analytics/a-simple-setup-for-people-just-starting-out/) you to set up a SQL data warehouse, and use an ELT tool to load data into the warehouse.
+You can check out our [Data Security](/docs/data-security.md) policy for more information. But in short:
+* We don't store your raw data, we just store metadata/connection to your database.
+* We encrypt the database credentials you provided
+* The connection between Holistics and your database are secure
 
-If you use MongoDB, you can use Holistics to load data from MongoDB into your data warehouse.
-
-### Do I need to build a data warehouse, can I just connect to my production SQL database?
-
-You have 3 options:
-1. (Least recommended) Connect directly to your SQL production database. This is quick, but it will have impact on your app performance as your BI load increases.
-2. Connect to a replica database if you have any.
-3. (Recommended) Spin up a data-warehouse and load your SQL data into it.
-
-### How can I spin up a SQL data warehouse quickly?
-
-Check this guide to learn [how to spin up a free BigQuery data warehouse](/guides/setup-bigquery.md).
 
 ### Can I connect to a local SQL database (for testing purpose)?
 

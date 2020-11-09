@@ -15,6 +15,7 @@ module.exports = {
         'docs/connect/connect',
         'docs/connect/connect-direct',
         'docs/connect/connect-tunnel',
+        'docs/connect/dont-have-sql-database',
         {
           type: 'category',
           label: 'Databases Guides',
@@ -248,12 +249,12 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Spinning up Data Warehouse',
+      label: 'Spinnig up SQL Databases',
       collapsed: false,
       items: [
-        'guides/create-cloud-db',
-        'guides/setup-bigquery',
-        'guides/free-postgres',
+        'guides/setup-db/bigquery',
+        'guides/setup-db/google-cloud-sql',
+        'guides/setup-db/postgresql-elephantsql',
       ]
     },
     {
