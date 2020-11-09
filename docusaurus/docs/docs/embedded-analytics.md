@@ -159,7 +159,7 @@ permissions = {
     },
 		{
         path: "ecommerce.ecommerce_countries.city_name",
-        operator: 'is_not',
+        operator: 'is',
         values: cities
     },
   ]
