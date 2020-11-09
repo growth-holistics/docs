@@ -1,7 +1,13 @@
 ---
 title: "Azure Data Lake Storage Gen2 schedules"
 id: adls2-schedules
+slug: '/docs/delivery/adls2-schedules/'
 ---
+
+:::info Note
+This feature will be enabled only for version 2.0, 2.5 and 2.7.
+Refer to [this doc](/docs/product-versions) to check your product version.
+:::
 
 Using Azure Storage schedules to send your report to your **Azure Data Lake Storage Gen2 (ADLS2)**.
 
@@ -31,7 +37,9 @@ To add a new Azure Data Lake Storage Gen2 connection, click **Add ADLS2** and fi
 
 ### Azure Data Lake Storage Gen2 User Permissions
 
+We need at least the CREATE/WRITE blob permission.
 
+If possible, please give us permission to delete blob to delete temporary file created by Holistics for connection test.
 
 ## Setup an Azure Data Lake Storage Gen2 Schedule
 
