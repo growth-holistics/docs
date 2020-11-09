@@ -3,9 +3,11 @@ title: Consolidate data from different sources
 ---
 To answer certain data questions for your organization, sometimes you need to pull data from different sources (CSV, Google Analytics, Google Spreadsheet or production data) to do analytics
 
-At Holistics, [Import Models](https://docs.holistics.io/docs/import-models) are models created to load data from other sources (e.g. CSV, Google Analytics, etc.) to your current [Data Warehouse](https://docs.holistics.io/docs/data-warehouses). In this tutorial, we will walk you through simple steps to create Import Model and consolidate your Data
+At Holistics, [Import Models](/docs/import-models.md) are models created to load data from other sources (e.g. CSV, Google Analytics, etc.) to your current Data Warehouse. In this tutorial, we will walk you through simple steps to create Import Model and consolidate your Data
 
-<iframe src="https://www.youtube.com/embed/iOyVAb3YTis" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/iOyVAb3YTis" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
 
 ## Import Data
 
@@ -63,5 +65,5 @@ For example, you have an ecommerce dataset that contains 5 models: users, orders
 
 Another use case is that you can aggregate orders count to the daily level, and combine it with an Import Model that pulls in GA's daily traffic numbers to see if your marketing attempts have any significant effects.
 
-Now, after loading them all to your Data Warehouse, you can start modeling them, creating [relationships](https://docs.holistics.io/docs/relationships) properly for the data needs of your organization.
+Now, after loading them all to your Data Warehouse, you can start modeling them, creating [relationships](/docs/relationships.md) properly for the data needs of your organization.
 
