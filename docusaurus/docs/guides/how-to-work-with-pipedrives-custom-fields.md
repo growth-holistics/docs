@@ -1,7 +1,7 @@
 ---
-title: How to work with Pipedrive's custom fields
-intro: Work with Pipedrive's Custom Fields
+title: Working with Pipedrive's custom fields
 ---
+
 In [A Complete Guide to Analyze Pipedrive data with Holistics for Free](https://www.holistics.io/blog/a-complete-guide-to-analyze-pipedrive-data-with-holistics-for-free/) we have gone through the basics steps to work with Pipedrive data. However, things are more complicated when **custom fields** are involved.
 
 In this guide we will walk you through the steps to handle Pipedrive's custom fields, assuming that you are:
@@ -10,7 +10,7 @@ In this guide we will walk you through the steps to handle Pipedrive's custom fi
 * Familiar with SQL.
 * Comfortable with viewing source HTML of webpages (optional).
 
-# The problem with Pipedrive's custom field
+## The problem with Pipedrive's custom field
 
 For each entity (deals, organization, persons...) Pipedrive comes with some default data fields that are enough for basic use cases. These default fields are automatically recognized by Holistics and can be imported in a straightforward way.
 
@@ -20,7 +20,7 @@ Things get a little bit hairy when you have custom fields in Pipedrive to serve 
 
 These fields are not automatically recognized, and the fields' values come in raw form that does not resemble what you see in Pipedrive.
 
-# How to import custom fields
+## How to import custom fields
 
 When creating Import Model from a Pipedrive's table, open **Sync Configuration** section and scroll through the whole list of default fields to see **Add New Column** option:
 
@@ -50,7 +50,7 @@ For example, In the `prospect_fit_tags` column, instead of seeing verbose labels
 
 Next we will look at how to translate these IDs into user-friendly textual values.
 
-## Find out the text labels of option IDs
+### Find out the text labels of option IDs
 
 When importing custom single-option and multiple-option fields, Pipedrive does not automatically return the verbose field values as you see in your user interface. Instead, they return the IDs of those values.
 
@@ -68,7 +68,7 @@ In this example, you can see that ID 552 corresponds to "Bad Fit", ID 553 corres
 
 We admit that this step may look intimidating if you are not familiar with HTML, but we have not found a faster way to do it. If you happen to know a more user-friendly way to do this, please let us know!
 
-## Handle single-option custom fields
+### Handle single-option custom fields
 
 Now that we know the textual value of those option IDs, we can now create a calculated field in the Pipedrive model to do translation.
 
@@ -82,7 +82,7 @@ In the case of a single-option field like **Prospect Fit, each deal corresponds 
 
 However, in the case of multiple-option fields like Deal Source, you need other tricks.
 
-## Handle multiple-option custom fields
+### Handle multiple-option custom fields
 
 In the case of **Deal Source** field, each deal can have multiple values. How will you answer questions like "how many deals are there from different sources?"
 
@@ -109,7 +109,3 @@ Go back to your Deals dataset, add the newly created model to your dataset and d
 Finally you can count the number of deals coming from each source. In this example, we have four deals but three of them came from inbound trial requests:
 
 ![](https://res.cloudinary.com/holistics/image/upload/v1591170261/Untitled_14_y3uctp.png)
-
-- - -
-
-Hope that by now you have had a solid grasp of how to deal with Pipedrive's custom fields. In the final section, we also encountered a very common problem in analytics that is **nested fields.** In the next guide **How to deal with nested data in BigQuery (Nested data in BigQuery)**, we will go into greater details on how to deal with it.
