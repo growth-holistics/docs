@@ -1,8 +1,8 @@
 ---
 title: "Drill-through"
-id: drill-through
 ---
-#What is Drill-through
+
+## What is Drill-through
 
 With data drill-through, Holistics' customers can explore additional data related to one or more data in the original report. 
 
@@ -12,7 +12,7 @@ For example, we are looking at the total revenue of the T-shirt in New York. We 
 
 ![](https://cdn.holistics.io/docs/readme/44db720-Untitled1.gif)
 
-# Holistics's Drill-through
+## Holistics's Drill-through
 
 In Holistics, drill-through is the process of linking many **source dashboard [S]** to one **target dashboard [T]** that contains information relevant to all the sources. 
 
@@ -32,7 +32,7 @@ For example:
 
 ![](https://cdn.holistics.io/docs/readme/f83ef39-Untitled.png)
 
-# How to set up Drill-through in Holistics
+## How to set up Drill-through in Holistics
 
 To start setting up drill-through, navigate to the target dashboard and edit the filters we want to enable drill-through to. Toggle "Enable drill-through" on.
 
@@ -40,7 +40,7 @@ To start setting up drill-through, navigate to the target dashboard and edit the
 
 Since Holistics only supports drill-through for fields in the same dataset at the moment, it automatically assumes that *the field you are setting up is also the source field* so you will not have to connect them manually.
 
-# How to use drill-through
+## How to use drill-through
 
 Go to the source dashboard and right-click on the data point that has been set as our drill-through filter. In our example, right-click on New York.
 

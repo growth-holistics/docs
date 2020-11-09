@@ -2,7 +2,8 @@
 title: "Explore Data"
 id: explore-data
 ---
-# How Explore data can help
+
+## How Explore data can help
 
 Explore Data give users the flexibility to dig deeper into the data, ask questions and make adjustments to reports without Analysts' support.
 
@@ -22,7 +23,7 @@ You can even perform aggregations and calculations on your numeric fields, witho
 
 ![](https://cdn.holistics.io/docs/readme/50ddb70-explore-aggregations.PNG)
 
-# How to use Explore Data
+## How to use Explore Data
 
 You can Explore data in various ways:
 - **From More options menu:** Click on More option > Select Explore. Then, you will see an Exploration view opening.
