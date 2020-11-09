@@ -1,7 +1,11 @@
 ---
-title: "Row-level Permission (Beta)"
-id: row-level-permission
+title: "Row-level Permission"
 ---
+
+:::info
+This feature is currently in Beta. Please share your feedback and suggestions to Holistics team.
+:::
+
 
 ## What is Row-level Permission (RLP)
 
@@ -13,15 +17,14 @@ You can apply RLP in the following cases in Holistics:
 - **Shareable Link**: Share your dashboards via public links.
 - **Email / Slack Schedules**: Schedule email dashboards to be sent to your employees, customers, or partners.
 - **Row-level Permission for Reporting**: restrict what data users can see when logging in to Holistics
-<br />
 
 In general, you need to set up filters in Dashboards or permission settings in Datasets to control how users retrieve data when viewing or exploring data Holistics. See more details of RLP in use in each scenario below:
-<br />
 
 ## RLP in Embedded Analytics
 
 Embedded Analytics allows you to deliver analytics to your clients, investors, or managers by embedding Holistics dashboards within your own applications. Visit [Embedded Analytics Permission Settings](/docs/embedded-analytics#3-configure-embedded-analytics-sandbox) to setup RLP in Embedded Analytics.
-<br />
+
+
 
 ## RLP in Shareable Links
 
@@ -44,12 +47,12 @@ RLP in Email Schedules allows you to set some static filters to control what dat
 ![](https://cdn.holistics.io/docs/readme/f5293ca-rlp-in-schedule.png)
 
 Learn more about [Email Schedules](/docs/delivery/email-schedules.md)
-<br />
+
 
 ## RLP in Reporting
 
 With RLP in reporting, you can control which record values your users can retrieve from a specific dataset or dashboard.
-<br />
+
 
 ### **General concept of RLP in Reporting**
 
@@ -70,7 +73,7 @@ To test your Permission Rules, use [View and Edit as](https://docs.holistics.io/
 :::
 
 To understand more about how RLP in Reporting works with real use-case, please follow the sample use-case below.
-<br />
+
 
 ### Sample use-case 1
 
@@ -139,7 +142,7 @@ To setup this RLP system, please follow these steps below:
 2. Setup Permission Settings in Dataset
 
 3. Test permission settings
-<br />
+
 
 
 #### 1. Add a new User Attribute
@@ -199,7 +202,7 @@ To allow the CEO's account to see all merchants in all countries, change `countr
 
 ![](https://cdn.holistics.io/docs/readme/e3723cc-all-values.gif)
 
-<br />
+
 
 #### 2. Add Permission Rules in Dataset
 
@@ -216,8 +219,6 @@ From now on, when users log in to Holistics, data from all dashboards and widget
 :::info 
 Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
 :::
-
-<br />
 
 #### 3. Test Your Permission Rules
 
