@@ -21,6 +21,6 @@ We understand that data security is always a top-priority concern, especially fo
 Beside downloading dashboard as a local file, you can also get a dashboard delivered to your colleagues or clients via Email/Slack/Google Sheet. 
 In Holistics, you are allowed to do an adhoc export or schedule it by simply click on **Export > Select export channel**:
 
-![](https://cdn.holistics.io/docs/adhoc-export/adhoc-export.gif)
+![](https://cdn.holistics.io/docs/adhoc-export/adhoc_export_video.mp4)
 
 After configuring required fields, click **Send** to export data to your preferred channels. 
