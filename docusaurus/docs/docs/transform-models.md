@@ -68,14 +68,14 @@ from model_a
 ## Create Transform Models
 Simply go to **Data Modeling** page, click **Create -> Add Data Model from SQL**
 
-```
+```sql
 select 
-    o.user_id
-    , {{#oi.orders_count}} as total_orders_count
-    , {{#oi.aov}} as average_order_value
-    , min( {{#o.order_created_date}}) as first_order_date
+    {{ #o.user_id }}
+    , {{ #oi.orders_count }} as total_orders_count
+    , {{ #oi.aov }} as average_order_value
+    , min( {{ #o.order_created_date }} ) as first_order_date
   from {{ #orders_master oi }}  
-  left join {{ #ecommerce_orders o }} on o.id = oi.order_id
+  left join {{ #ecommerce_orders o }} on {{ #o.id }} = {{ #oi.order_id }}
   group by 1
 ```
 
@@ -99,22 +99,22 @@ For example, when you run the following query, Holistics knows that model `order
 ```sql
 with base as (
   select 
-    o.user_id
+    {{ #o.user_id }}
   
-    , {{#oi.orders_count}} as total_orders_count
-    , {{#oi.delivered_orders_count}}  as delivered_orders_count
-    , {{#oi.gmv}} as gmv
-    , {{#oi.nmv}} as nmv
-    , min( {{#o.order_created_date}}) as first_order_date
-    , max( {{#o.order_created_date}}) as last_order_date
-    , current_date - max( {{#o.order_created_date}}) as days_from_last_order
+    , {{ #oi.orders_count }} as total_orders_count
+    , {{ #oi.delivered_orders_count }}  as delivered_orders_count
+    , {{ #oi.gmv }} as gmv
+    , {{ #oi.nmv }} as nmv
+    , min( {{ #o.order_created_date }} ) as first_order_date
+    , max( {{ #o.order_created_date }}) as last_order_date
+    , current_date - max( {{ #o.order_created_date }}) as days_from_last_order
   from {{ #orders_master oi }}  
-  left join {{ #ecommerce_orders o }} on o.id = oi.order_id
+  left join {{ #ecommerce_orders o }} on {{ #o.id }} = {{ #oi.order_id }}
   group by 1
 )
 
 select
-    u.id as user_id
+    {{ #u.id }} as user_id
     , total_orders_count
     , delivered_orders_count
     , gmv
@@ -123,8 +123,8 @@ select
     , last_order_date
     , days_from_last_order
     
-from {{#ecommerce_users u}}
-left join base on u.id = base.user_id
+from {{ #ecommerce_users u }}
+left join base on {{ #u.id }} = base.user_id
 ```
 
 If you save the query to a model called `user_facts_aggr`, Holistics can generate a dependency map for that model.
