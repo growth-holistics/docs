@@ -7,13 +7,16 @@ description: Drill-through to data fields and dimensions, to focus on specific d
 -/-/-
 
 With data drill-through, you can explore additional data related to one or more data in the original report. For example, you are presented with a table of sales revenue of each category by country.
-<iframe src="https://www.youtube.com/embed/rcvuQ1Kv1Fs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/rcvuQ1Kv1Fs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
 
 Let's say you want to see related information about T-shirts' revenue like **Revenue by year** or **Revenue by city** in the United States. With drill-through, we can easily navigate to such data with a click.
 
 ## How to set up Drill-through
 
-Before you set up drill-through, you should determine the [source dashboard](https://docs.holistics.io/docs/drill-through#holisticss-drill-through) that you want to drill from, and the target dashboard that you want to drill through to.
+Before you set up drill-through, you should determine the [source dashboard](/docs/drill-through.md#holisticss-drill-through) that you want to drill from, and the target dashboard that you want to drill through to.
 
 ![category sales revenue by country](https://res.cloudinary.com/holistics/image/upload/v1589786664/Tuan/Category_sales_pzvebc.png)
 
