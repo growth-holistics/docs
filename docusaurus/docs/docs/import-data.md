@@ -53,16 +53,8 @@ By setting the Refresh Schedule, the persisted table can be automatically update
 
 #### Mode
 
-Holistics provides you with four loading modes to accommodate your different needs:
-
-- **Full mode**: Your old data will be dropped entirely and replaced with new data
-- **Append mode**: Append new data to the table while **retaining old data.**
-- **Incremental**: Rely on `Incremental Column` to load only new data from Source to Destination and keep existing Data from Destination  
-- **Upsert**: Combination of Update and Insert. 
-   + `Incremental Column`: this column will be checked to select and load new records from Source to Destination
-   + `Primary Key`: new records with same primary key value will overwrite existing ones
-
-The Full mode is selected by default. For more information on when you should use which mode, please visit [Storage settings](storage-settings.md).
+Holistics provides you with four loading modes (Full, Append, Incremental, Upsert) to accommodate your different needs.
+For more information, please refer to [Storage Mode](storage-mode.md).
 
 ### Sync Configuration
 
