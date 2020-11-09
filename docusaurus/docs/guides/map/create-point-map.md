@@ -59,4 +59,4 @@ With a little bit of tweaking around, here's our final point map
 
 The Heat map is actually Point Map but points on the map are not visualized by concrete circles, but rather areas of color. The color reflects the concentration of data clusters in a given area.
 
-The new Heat map will be coming soon! In the meantime, you can learn [how to create our current Heat map](https://www.holistics.io/guides/how-to-create-geo-heat-map/).
+The new Heat map will be coming soon! In the meantime, you can learn [how to create our current Heat map](/guides/map/create-geo-heat-map/).
