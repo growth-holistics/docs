@@ -1,3 +1,5 @@
+const path = require('path');
+
 module.exports = {
   title: 'Holistics Docs',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
@@ -128,6 +130,12 @@ module.exports = {
         hashed: true,
         indexBlog: false,
       },
+    ],
+    [
+      path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'),
+      {
+        id: 'GTM-P8VLLZP',
+      }
     ]
   ],
 };
