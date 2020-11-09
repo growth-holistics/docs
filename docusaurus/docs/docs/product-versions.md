@@ -147,7 +147,7 @@ To differentiate these four versions in details, please take a glance at the fol
 </td></tr>
 <tr><td><p><strong>Standalone Report</strong></p>
 </td>
-<td><p>Users can save their query or exploration result as an independent report</p>
+<td><p>Users can save tables/charts as independent reports</p>
 </td>
 <td><p>Supported</p>
 </td>
