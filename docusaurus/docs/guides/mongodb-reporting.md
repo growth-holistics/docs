@@ -17,7 +17,7 @@ To help our customers make use of both the power of MongoDB and SQL databases, H
 ## Model your MongoDB data
 
 :::warning Requirement
-Please note that you need a SQL database to load your MongoDB data into. If you don't have any, please check out our guide [here](/docs/connect.md#how-can-i-spin-up-a-sql-data-warehouse-quickly).
+Please note that you need a SQL database to load your MongoDB data into. If you don't have any, please check out our guide [here](/docs/connect/connect.md#how-can-i-spin-up-a-sql-data-warehouse-quickly).
 :::
 
 ### 1. Go to Data Modeling page
