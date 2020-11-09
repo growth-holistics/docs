@@ -1,8 +1,9 @@
 ---
 title: "Google Spreadsheets Setup"
-id: google-spreadsheets-setup
 ---
+
 ## What is Google Sheet Data
+
 The **Google Spreadsheet Data Model** lets you load data from your Google Spreadsheets to your relational databases.
 
 ![](https://cdn.holistics.io/docs/readme/b10776a-spreadsheet_integration.png)
