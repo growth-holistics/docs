@@ -17,7 +17,7 @@ To help our customers make use of both the power of MongoDB and SQL databases, H
 ## Model your MongoDB data
 
 :::warning Requirement
-Please note that you need a SQL database to load your MongoDB data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
+Please note that you need a SQL database to load your MongoDB data into. If you don't have any, please check out our guide [here](/docs/connect.md#how-can-i-spin-up-a-sql-data-warehouse-quickly).
 :::
 
 ### 1. Go to Data Modeling page
@@ -60,4 +60,4 @@ If you are using PostgreSQL as your Data Warehouse, in order to extract only the
 * For nested object, you can use MongoDB dot notation to navigate to the wanted value.
 * When specifying where_clause, you need to specify a JSON object similar to find() method of MongoDB.
 
-For more detailed information on incremental loads for MongoDB, please have a look at our supporting documentation on [Incremental Imports for loading data from MongoDB](https://docs.holistics.io/v2.0.0/docs/imports-incremental)
+For more detailed information on incremental loads for MongoDB, please have a look at our supporting documentation on [Incremental Imports for loading data from MongoDB](https://docs.holistics.io/v2.0/docs/imports-incremental)
