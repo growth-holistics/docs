@@ -2,79 +2,54 @@
 title: 'Connect to BigQuery'
 ---
 
-This document shows steps to set up a new BigQuery data source for use with Holistics' reporting and adhoc query features. Following the steps below to set up Google BigQuery data source.
+[BigQuery](https://cloud.google.com/bigquery/) is Google's serverless data warehouse solution designed for analytics. 
 
-<!-- ## Standard SQL queries
+In this document, we will walk you through the steps to 
 
-![](https://cdn.holistics.io/docs/readme/aa9b08e-bigquery-syntax.PNG)
--->
-
-## Step 1: Create Google service account
-
-![](https://cdn.holistics.io/docs/readme/417fa95-service_account.png)
-
-* Go to <a href="https://console.developers.google.com/iam-admin/serviceaccounts" target="_blank">Google console's service account page</a>
-* Create a new service account by clicking on the **CREATE SERVICE ACCOUNT** button.
-
-![](https://cdn.holistics.io/docs/readme/134fda8-Screen_Shot_2018-11-14_at_2.46.04_PM.png)
-
-Fill up the form through each step
-
-![](https://cdn.holistics.io/docs/readme/d672a61-Screen_Shot_2018-11-14_at_2.47.46_PM.png)
-
-* For service account permissions in **step 2**, grant the required access to BigQuery. A BigQuery Admin role would have the required privileges.
+- Create a service account for Holistics to interact with your BigQuery data
+- Connect BigQuery to Holistics as a data source.
 
 
-![](https://cdn.holistics.io/docs/readme/1dd8080-bigq-service-access.PNG)
+## Step 1: Create a Service Account for Holistics
 
-* In **step 3**, remember to chose **Create key** to download the **Private Key**
+- Go to [Google Cloud Console](https://cloud.google.com/) page. Create a new project if you are starting from scratch, or select an existing project that already contains data you need to model.
 
-![](https://cdn.holistics.io/docs/readme/e1dbd5e-Screen_Shot_2018-11-14_at_2.51.26_PM.png)
+  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq01-select-project.png)
 
-**Key type** should be JSON
+- From the left navigation bar, navigate to **IAM & Admin > Service Accounts** and click **CREATE SERVICE ACCOUNT**. 
 
-![](https://cdn.holistics.io/docs/readme/7ff6fa5-Screen_Shot_2018-11-14_at_2.51.08_PM.png)
+  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq03-create-service-accounts.png)
 
-* Click on the **CREATE** to download the private key.
-* And **DONE** to create the service account.
+  The service account allows you to control the features that Holistics have access to. Fill in the account details and click **Create**.
 
-## Step 2: Add Google BigQuery data source
+  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq04-service-account-details.png)
 
+- Next, click **Select a role > BigQuery User** to grant permission to the account.
 
+  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq05-set-role.png)
 
-![](https://cdn.holistics.io/docs/readme/719ea53-bigquery.png)
+  More details about roles in [Google's official docs](https://cloud.google.com/iam/docs/understanding-roles?&_ga=2.153828155.-2035801214.1528358046#bigquery-roles).
 
-* Go to [Data Sources Management](https://secure.holistics.io/manage/data_sources) and click "New Data Source" button.
-* Fill in the name of the data source. Set the data source type to "BigQuery".
-* Fill in the project ID of your BigQuery project.
-* In the JSON credentials text box, copy and paste the content of JSON file downloaded in the previous step.
-* Click on **Test connection** to ensure the connection works.
-* Click on Submit button to finish.
+  After that, click **Done** to finish the account setup. You now have a service account for Holistics to interact with your project. 
 
-Now you can use your BigQuery data source in your reports and ad-hoc queries!
+- Next, at the service account you have just created, click on **Actions > Create key** to create a private key for the account. **Key type** should be JSON.
 
-## Google Sheets via BigQuery
-If you've added Google Sheets tables to your BigQuery project, you can query them in Holistics from your BigQuery connection after a few settings updates.
+  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq07-json-key.png)
 
-### Enable Google Drive API
-- Log in to your [Google Cloud Console](https://console.developers.google.com/apis/dashboard) and choose **APIs & Services > Dashboard** in the left navigation. Then click **Enable APIs and Services**
+  Download and store the JSON file in a safe location. This file will be used to connect your BigQuery account to Holistics.
 
+## Step 2: Add Google BigQuery data source to Holistics
 
-![](https://cdn.holistics.io/docs/readme/7612690-Screen_Shot_2018-11-14_at_4.41.01_PM.png)
+- From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**. 
 
-Search for **Google Drive API**, select it, and click **Enable**.
+  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq08-holistics-datasources.png)
 
+- Click **New Data Source** button, and select **Google BigQuery** as the database type. Fill in the display name for the data source, the project ID of your BigQuery project. The project ID can be found in the JSON key file.
 
-![](https://cdn.holistics.io/docs/readme/332ed09-Screen_Shot_2018-11-14_at_4.44.04_PM.png)
+  In the JSON credentials box, paste in the content of the JSON file downloaded in the previous step.
 
-### Add Service Account client ID to the Google Sheet
-- Open **[Google Cloud Console](https://console.cloud.google.com/iam-admin/serviceaccounts) > IAM & admin > Service accounts**
-- Select the service account which is used to connect to BigQuery (in above instructions) and copy the email
+  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq09-holistics-connect.png)
 
-![](https://cdn.holistics.io/docs/readme/add20ce-Screen_Shot_2018-11-14_at_4.51.39_PM.png)
+- Click on **Test connection** to ensure the connection works, and then **Save** to finish.
 
-- Open your **Google Sheet**, and click on the **Share** button, then enter the **Email** above to text box **People**, and click **Send**
-
-![](https://cdn.holistics.io/docs/readme/2ad7ccf-Screen_Shot_2018-11-14_at_4.54.50_PM.png)
-
-- And now you would be able to select the table whose source is the Google Sheet above.
+Now you can start using Holistics to import, transform and model data in your BigQuery data warehouse.
