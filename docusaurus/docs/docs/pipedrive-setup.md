@@ -1,6 +1,5 @@
 ---
 title: "Pipedrive Setup"
-id: pipedrive-setup
 ---
 :::info Related Resources
 [A Complete Guide to Build Reporting Analytics on MongoDB using Holistics for Free](https://www.holistics.io/blog/a-complete-guide-to-analyze-pipedrive-data-with-holistics-for-free/)
@@ -11,35 +10,35 @@ The **Pipedrive Data Model** lets you load data from your Pipedrive to your rela
 ![](https://cdn.holistics.io/docs/readme/9d2be12-pipedrive_integration.png)
 
 
-# Model your Pipedrive data
+## Model your Pipedrive data
 
 :::warning Requirement
 Please note that you need a SQL database to load your Pipedrive data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
 :::
 
 
-## 1. Go to Data Modeling page
+### 1. Go to Data Modeling page
 At this step, you must already have a modeling-support source. Select the source that you want to load your Pipedrive into.
 
 ![](https://cdn.holistics.io/docs/readme/89eb400-choose-dw.png)
 
-##2. Create Data Model from Other Sources
+### 2. Create Data Model from Other Sources
 Click on Create, choose Data Import and select **Pipedrive**.
 
 ![](https://cdn.holistics.io/docs/readme/6868144-step2.png)
 
-##3. Connect to Pipedrive
+### 3. Connect to Pipedrive
 By default, your first Pipedrive connection in the list will be selected. If you want to choose another Pipedrive Connection, simply click on the Dropdown to **select another one** or **connect to new data source** 
 
 ![](https://cdn.holistics.io/docs/readme/7c27ac9-pipedrive-integration.png)
 
-##4. Advanced Settings
+### 4. Advanced Settings
 From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
-# Additional Data
+## Additional Data
 Here are the details for our supported API endpoints.
 
-## Activities
+### Activities
 <table>
   <thead>
     <th>Column</th>
@@ -173,7 +172,7 @@ Here are the details for our supported API endpoints.
   </tbody>
 </table>
 
-## Deals
+### Deals
 <table>
   <thead>
     <th>Column</th>
@@ -371,7 +370,7 @@ Here are the details for our supported API endpoints.
   </tbody>
 </table>
 
-## Organizations
+### Organizations
 <table>
   <thead>
     <th>Column</th>
@@ -505,7 +504,7 @@ Here are the details for our supported API endpoints.
   </tbody>
 </table>
 
-## Persons
+### Persons
 <table>
   <thead>
     <th>Column</th>
@@ -659,7 +658,7 @@ Here are the details for our supported API endpoints.
   </tbody>
 </table>
 
-## Stages
+### Stages
 <table>
   <thead>
     <th>Column</th>
