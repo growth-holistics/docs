@@ -1,7 +1,7 @@
 ---
-title: "Azure Data Lake Storage Gen2 schedules"
-id: adls2-schedules
-slug: '/docs/delivery/adls2-schedules/'
+title: "Azure Blob Schedules"
+id: azure-blob-schedules
+slug: '/docs/delivery/azure-blob-schedules/'
 ---
 
 :::info Note
@@ -9,52 +9,52 @@ This feature will be enabled only for version 2.0, 2.5 and 2.7.
 Refer to [this doc](/docs/product-versions) to check your product version.
 :::
 
-Using Azure Storage schedules to send your report to your **Azure Data Lake Storage Gen2 (ADLS2)**.
+Using Azure Storage schedules to send your report to your **Azure Blob Storage**.
 
 **Some common use cases:**
 
-- Backup report data periodically to an Azure Data Lake Storage Gen2 server
+- Backup report data periodically to an Azure Blob Storage server
 - Deliver data regularly to your partners' servers
 
 ## How It Works
 
-This section describes how you can set up Holistics to export report data to your Azure Data Lake Storage Gen2 schedule.
+This section describes how you can set up Holistics to export report data to your Azure Blob Storage schedule.
 
-## Configuring Azure Data Lake Storage Gen2 Integration
+## Configuring Azure Blob Integration
 
-To manage your **ADLS2** connections, please visit [Integrations Page](https://secure.holistics.io/manage/integrations)
+To manage your **Azure Blob Storage** connections, please visit [Integrations Page](https://secure.holistics.io/manage/integrations)
 
-![ADLS2 integration](https://i.imgur.com/gbobDtH.png)
+![Azure Blob integration](https://i.imgur.com/gbobDtH.png)
 
-To add a new Azure Data Lake Storage Gen2 connection, click **Add ADLS2** and fill in the required information below
+To add a new Azure Blob Storage connection, click **Add Azure Blob Storage** and fill in the required information below
 
-![ADLS2 connection](https://i.imgur.com/tEgjqcS.png)
+![Azure Blob connection](https://i.imgur.com/tEgjqcS.png)
 
 - **Display name**: Add integration title to manage your different connections
 - **Storage Name**: Your storage account name
 - **Storage SAS Token**: 
 - **Container**: Your container name
 
-### Azure Data Lake Storage Gen2 User Permissions
+### Azure Blob Storage User Permissions
 
 We need at least the CREATE/WRITE blob permission.
 
 If possible, please give us permission to delete blob to delete temporary file created by Holistics for connection test.
 
-## Setup an Azure Data Lake Storage Gen2 Schedule
+## Setup an Azure Blob Schedule
 
-In any report, click **Schedules** on the toolbar, then choose **New ADLS2 ADLS2ADLS2Schedule**
+In any report, click **Schedules** on the toolbar, then choose **New Azure Blob Schedules**
 
 ![Create schedule](https://i.imgur.com/E9y9ygn.png)
 
 Then fill in the required information below for your schedule export
 
-- **ADLS2 Connection**: Choose the connection you want to create an export schedule, you can manage it at [Integrations Page](https://secure.holistics.io/manage/integrations)
+- **Azure Blob Connection**: Choose the connection you want to create an export schedule, you can manage it at [Integrations Page](https://secure.holistics.io/manage/integrations)
 - **File path**: The path of the destination file. Holistics will create folders/files if they do not exist. Otherwise, that file will be overwritten (CSV/Excel files are supported)
 - **Schedule**: Monthly/Weekly/Daily/Hourly...
 - **Filter Values**: Set the filter values for the report
 
-*Note: if you're on an Object-based plan, each Azure Data Lake Storage Gen2 schedule will be 10 objects.* 
+*Note: if you're on an Object-based plan, each Azure Blob Schedules will be 10 objects.* 
 
 ![Schedule](https://i.imgur.com/GcyDPeh.png)
 
@@ -79,11 +79,11 @@ The variables you can use are:
 - `$source_title`: Title of the report, in lowercase and has its special characters
 replaced by underscores. E.g. 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table'
 
-## **ADLS2** Schedule Execution Flow
+## **Azure Blob** Schedule Execution Flow
 
-An **ADLS2** Schedule execution follows these steps:
+An **Azure Blob** Schedule execution follows these steps:
 
 1. Execute the Query Report to get result data
-2. Write the result data to a temporary file in `$ROOT_PATH/.holistics_tmp/` (`$ROOT_PATH` is configured in the **ADLS2** connection)
+2. Write the result data to a temporary file in `$ROOT_PATH/.holistics_tmp/` (`$ROOT_PATH` is configured in the **Azure Blob** connection)
 3. Prepare the destination path: create the necessary directories in the destination path if not exist
 4. Move the temporary file to the destination path

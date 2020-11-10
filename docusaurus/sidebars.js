@@ -171,7 +171,7 @@ module.exports = {
         'docs/delivery/email-schedules',
         'docs/delivery/slack-schedules',
         'docs/delivery/google-sheets',
-        'docs/delivery/adls2-schedules'
+        'docs/delivery/azure-blob-schedules',
       ]
     },
     {
