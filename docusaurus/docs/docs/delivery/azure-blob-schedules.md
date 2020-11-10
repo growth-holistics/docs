@@ -32,8 +32,8 @@ To add a new Azure Blob Storage connection, click **Add Azure Blob Storage** and
 
 - **Display name**: Add integration title to manage your different connections
 - **Storage Name**: Your storage account name
-- **Storage SAS Token**: 
-- **Container**: Your container name
+- **Storage SAS**: Token: Shared Access Signature token to access your storage. See below for more information about the permission.
+- **Container**: All your files will be stored in this container
 
 ### Azure Blob Storage User Permissions
 
@@ -84,6 +84,6 @@ replaced by underscores. E.g. 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table'
 An **Azure Blob** Schedule execution follows these steps:
 
 1. Execute the Query Report to get result data
-2. Write the result data to a temporary file in `$ROOT_PATH/.holistics_tmp/` (`$ROOT_PATH` is configured in the **Azure Blob** connection)
+2. Write the result data to a temporary file in `$CONTAINER/.holistics_tmp/` (`$CONTAINER` is configured in the **Azure Blob** connection)
 3. Prepare the destination path: create the necessary directories in the destination path if not exist
 4. Move the temporary file to the destination path
