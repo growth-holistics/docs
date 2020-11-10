@@ -1,24 +1,23 @@
 ---
 title: "Troubleshooting"
-id: troubleshooting
 ---
-# Field not found/not exist/not recognized
+## Field not found/not exist/not recognized
 In general, it means that the field you does not exist in the table/CTE you are referring to. This error can happen in the following cases:
 
-## Normal SQL syntax is mixed with Holistics's syntax.
+### Normal SQL syntax is mixed with Holistics's syntax.
 In a query, when you used `{{ #alias.field_name }}` syntax to refer to some fields, only those fields are selected in the source CTE and can be referred with `alias.field_name`. If you happen to use `alias.field_name` to refer to a field outside of the available, a "column not found/not exist" error will be raised.
 In the example below, when querying model `ecommerce_orders` and refer to ID field with `{{#o.id}}`, only the ID field is available in the base CTE, and field `created_at` is not available.
 
 ![](https://cdn.holistics.io/docs/readme/4b5c17b-Selection_242.png)
 
-## Custom fields/measures in the upstream CTE are not named
+### Custom fields/measures in the upstream CTE are not named
 Calculated fields and measures are actually SQL statements that will be inserted into the final query. You need to name the column resulted from the statement, or the column name will revert to the database's default.
 
 ![](https://cdn.holistics.io/docs/readme/9d447fb-Selection_243.png)
 
 In the example above, because we did not name the calculated field `age_group`, the resulted column name falls back to PostgreSQL's default and of course the name `age_group` does not correspond to any column.
 
-## A field is missing in an upstream model
+### A field is missing in an upstream model
 
 If you have two models like this:
 ```sql
@@ -60,7 +59,7 @@ If the downstream model uses Holistics's syntax, you will receive a more descrip
 
 ![](https://cdn.holistics.io/docs/readme/dd0ede9-Selection_240.png)
 
-# Error line number does not match
+## Error line number does not match
 When you use Holistics's query syntax, what you write will be parsed into a full query in your database's SQL flavor. This means that the **actual query run against your database** will be **longer than what you write** in the SQL editor, especially when your custom fields and measures are complicated:
 
 ![](https://cdn.holistics.io/docs/readme/825ac03-Selection_244.png)
@@ -69,7 +68,7 @@ In this example, the error happens at line 16 in the executed query but the caus
 
 Therefore, when debugging the query, it is best to check the Executed Query panel for the final SQL error, then trace it back to what you write in the query editor.
 
-# Illegal model/field naming
+## Illegal model/field naming
 When naming your models and fields, it is best to avoid SQL/database keywords like `user`, `order`, `limit`, `select`... as it may raise **Unexpected keyword** error.
 
 ![](https://cdn.holistics.io/docs/readme/b2153ce-Selection_999018.png)

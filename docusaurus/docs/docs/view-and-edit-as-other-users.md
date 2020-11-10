@@ -1,6 +1,5 @@
 ---
 title: "View and Edit as other users"
-id: view-and-edit-as-other-users
 ---
 As an Admin, you may need to *impersonate* other users on various occasions, for examples:
 - When you want to check you have correctly implemented some permission controls.

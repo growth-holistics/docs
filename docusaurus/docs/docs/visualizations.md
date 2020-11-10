@@ -29,9 +29,9 @@ Please visit the following pages to find out more about our supported visualizat
 - [Gauge Chart](charts/gauge-chart.md) 
 
 
-# Visualization Settings
+## Visualization Settings
 
-## Visualization select panel
+### Visualization select panel
 
 ![](https://cdn.holistics.io/docs/readme/5977d63-vizselect.png)
 
@@ -39,7 +39,7 @@ This is where you choose your visualization (chart) type. Each type has unique r
 
 Please visit the individual docs of each visualization type for more details on their settings.
 
-## Settings tab
+### Settings tab
 
 ![](https://cdn.holistics.io/docs/readme/e1f5a56-settings.png)
 
@@ -51,21 +51,21 @@ Settings tab is where you select the basic settings to build up your visualizati
 
 ![](https://cdn.holistics.io/docs/readme/0406bee-sort.png)
 
-## Styles tab
+### Styles tab
 
 ![](https://cdn.holistics.io/docs/readme/1938c56-styles.png)
 
 This is where you control the graphical styling of your charts. The options will vary between different chart types.
 
-## Format tab
+### Format tab
 
 ![](https://cdn.holistics.io/docs/readme/228b8e5-Selection_517.png)
 
 This is where you choose display format for your data. This tab is the same for all chart types.
 The visualization editor will default to variable character (varchar) type if it is unable to detect your column's data type.
 
-# Troubleshooting
-## Error: Too many columns, not showing all data
+## Troubleshooting
+### Error: Too many columns, not showing all data
 This error happens when you add a field (which contains **more than 100 values**) to the **Column Field **(of Pivot Table) or to **Legend Field** (of other charts) in the Viz Setting. 
 
 ![](https://cdn.holistics.io/docs/readme/05b7812-8baade9-too_many_columns.png)
