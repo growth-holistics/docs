@@ -84,6 +84,4 @@ replaced by underscores. E.g. 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table'
 An **Azure Blob** Schedule execution follows these steps:
 
 1. Execute the Query Report to get result data
-2. Write the result data to a temporary file in `$CONTAINER/.holistics_tmp/` (`$CONTAINER` is configured in the **Azure Blob** connection)
-3. Prepare the destination path: create the necessary directories in the destination path if not exist
-4. Move the temporary file to the destination path
+2. Move the file (storing the result data) to the destination path of the container. 
