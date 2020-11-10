@@ -276,7 +276,6 @@ module.exports = {
       label: 'Use Cases',
       type: 'category',
       items: [
-        'guides/use-cases',
         'guides/mongodb-reporting',
         'guides/how-to-work-with-pipedrives-custom-fields',
       ]
