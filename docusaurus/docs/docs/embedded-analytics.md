@@ -203,7 +203,7 @@ filters = {
 
 ![Filter in Dashboard](https://i.imgur.com/9XTZZgl.png)
 
-Let's say you want your embedded dashboard by default to prevent data in the last 6 months, the Filter Display Setting will do the job
+Let's say you want your embedded dashboard by default to present data in the last 6 months, the Filter Display Setting will do the job
 
 ![Filter value](https://i.imgur.com/xtHCp1o.png)
 
