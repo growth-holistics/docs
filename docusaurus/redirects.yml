@@ -40,6 +40,8 @@ redirects:
   dst: /docs/delivery/slack-schedules
 - src: /docs/export-google-sheet
   dst: /docs/delivery/google-sheets
+- src: /docs/delivery/adls2-schedules
+  dst: /docs/delivery/azure-blob-schedules
 
 # charts
 - src: /docs/pie-chart
