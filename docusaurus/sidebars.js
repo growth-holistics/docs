@@ -249,7 +249,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Spinnig up SQL Databases',
+      label: 'Spinning up SQL Databases',
       collapsed: false,
       items: [
         'guides/setup-db/bigquery',
