@@ -54,8 +54,6 @@ Then fill in the required information below for your schedule export
 - **Schedule**: Monthly/Weekly/Daily/Hourly...
 - **Filter Values**: Set the filter values for the report
 
-*Note: if you're on an Object-based plan, each Azure Blob Schedules will be 10 objects.* 
-
 ![Schedule](https://i.imgur.com/GcyDPeh.png)
 
 ## Writing Sequential Files
