@@ -180,7 +180,6 @@ module.exports = {
       items: [
         'docs/query-editor',
         'docs/themes-and-colors',
-        'docs/get-data-via-api',
         'docs/holistics-cli',
         'docs/settings',
         'docs/job-queue-management',
@@ -277,6 +276,7 @@ module.exports = {
       type: 'category',
       items: [
         'guides/mongodb-reporting',
+        // 'guides/get-data-via-api',
         'guides/how-to-work-with-pipedrives-custom-fields',
       ]
     },

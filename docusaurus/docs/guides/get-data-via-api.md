@@ -1,7 +1,7 @@
 ---
-title: "Working with Data via API"
+title: "Getting Report Data via API"
 ---
-There are several ways for working with APIs in Holistics, you can refer to the [full documentation here](https://docs.holistics.io/api/#api-request-authorization).
+There are several ways for working with APIs in Holistics, you can refer to the [full documentation here](/api/setup.md).
 
 For getting data via API, you can use our [HTTP API](https://docs.holistics.io/reference#getting-report-data-api) methods and [Python package](https://docs.holistics.io/reference#package-for-python).
 

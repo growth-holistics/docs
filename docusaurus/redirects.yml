@@ -103,6 +103,11 @@ redirects:
 
 # guides
 
+- src: /docs/get-data-via-api
+  dst: /guides/get-data-via-api
+
+
+# guides / spin up db
 - src: /guides/create-cloud-db
   dst: /guides/setup-db/google-cloud-sql
 - src: /guides/setup-bigquery
