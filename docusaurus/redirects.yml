@@ -94,6 +94,9 @@ redirects:
 - src: /docs/whitelist-ip-addresses
   dst: /docs/restrict-access-by-ip
 
+- src: /docs/holistics-support-and-feature-requests
+  dst: /docs/customer-support
+
 # faqs
 - src: /docs/fan-out-issue
   dst: /faqs/fan-out-issue

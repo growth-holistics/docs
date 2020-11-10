@@ -176,7 +176,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Others',
+      label: 'Other Features',
       items: [
         'docs/query-editor',
         'docs/themes-and-colors',
@@ -185,11 +185,18 @@ module.exports = {
         'docs/settings',
         'docs/job-queue-management',
         'docs/restrict-access-by-ip',
+        'docs/storage-mode',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Generic Information',
+      items: [
+        'docs/customer-support',
         'docs/enterprise-features',
         'docs/data-security',
         'docs/data-caching',
         'docs/product-versions',
-        'docs/storage-mode',
       ]
     },
   ],
