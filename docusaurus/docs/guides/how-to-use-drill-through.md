@@ -2,9 +2,9 @@
 title: How To Use Drill-through
 description: Drill-through to data fields and dimensions, to focus on specific data views your team needs.
 ---
-\-/-/-\
-*If you have any questions or feedback regarding drill-through, let us know by [filling in this form](https://form.jotform.com/201550651125444)! We'll get back to you asap.* \
--/-/-
+
+*If you have any questions or feedback regarding drill-through, let us know by [filling in this form](https://form.jotform.com/201550651125444)! We'll get back to you asap.*
+
 
 With data drill-through, you can explore additional data related to one or more data in the original report. For example, you are presented with a table of sales revenue of each category by country.
 
@@ -18,11 +18,11 @@ Let's say you want to see related information about T-shirts' revenue like **Rev
 
 Before you set up drill-through, you should determine the [source dashboard](/docs/drill-through.md#holisticss-drill-through) that you want to drill from, and the target dashboard that you want to drill through to.
 
-![category sales revenue by country](https://res.cloudinary.com/holistics/image/upload/v1589786664/Tuan/Category_sales_pzvebc.png)
-
 In our example, we have a `Category Analysis` dashboard that contains the total sales revenue by year and by city. This is our target dashboard.
+![Category analysis dashboard](https://holistics-cdn.s3.amazonaws.com/docs/v3/Drill/cat-analysis.png)
 
 On the other hand, our source dashboard is `Category revenue by country`
+![category sales revenue by country](https://holistics-cdn.s3.amazonaws.com/docs/v3/Drill/cat-sales-by-country.png)
 
 ### Set up drill-through at the target dashboard
 
@@ -34,7 +34,6 @@ Since we want to apply category T-shirts to both widgets, we will select both of
 
 We are doing this so that when we click on the revenue field of Category **T-shirts** in `Category revenue by country`, we will be able to navigate to `Category Analysis` with filter **Category Name = T-shirts**
 
-![select widgets to apply filter](https://res.cloudinary.com/holistics/image/upload/v1589787699/Tuan/update_reports_l7wfuf.png)
 
 &#8291;2. In **Enable drill-through**, toggle on. After you complete this step, you can start drilling through from any widget (in any dashboard) that contain the field **Category.**
 
