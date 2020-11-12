@@ -1,6 +1,7 @@
 ---
-title: "What is Filter"
+title: "Filters in Holistics"
 slug: /docs/filters/
+sidebar_label: "What is Filter?"
 ---
 
 ## What is Filter
