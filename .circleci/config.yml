@@ -1,5 +1,5 @@
 ---
-version: 2
+version: 2.1
 jobs:
   build:
     docker:
@@ -11,3 +11,46 @@ jobs:
       - run:
           name: Build docs
           command: cd ~/docs/docusaurus && yarn install && yarn build
+  lint:
+    build:
+    docker:
+      - image: python:3
+    working_directory: ~/docs
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Install yamllint
+          command: pip3 install yamllint~=1.25.0
+      - run:
+          name: Check rewrite rules
+          command: yamllint ~/docs/docusaurus/redirects.yml
+  deploy:
+    docker:
+      - image: python:3
+    resource_class: small
+    steps:
+      - run:
+          name: Install awxkit
+          command: pip3 install awxkit~=15.0.0
+      - run:
+          name: Prepare extra variables
+          command: |
+            export GH_COMMIT_ID="${CIRCLE_SHA1:0:7}"
+            export GH_USERNAME="${CIRCLE_USERNAME}"
+            echo "git_repo_branch: ${GH_COMMIT_ID}" >> extra_vars.yml
+            echo "slack_custom_message: 'CircleCI: Site updated to ${GH_COMMIT_ID} by ${GH_USERNAME}'" >> extra_vars.yml
+      - run:
+          name: Launch deploy docs template
+          command: awx job_templates launch "${TOWER_DEPLOY_DOCS_TEMPLATE}" --extra_vars '@extra_vars.yml'
+
+workflows:
+  build_and_deploy:
+    jobs:
+      - build
+      - lint
+      - deploy:
+          requires: [build, lint]
+          filters:
+            branches:
+              only: [master]
