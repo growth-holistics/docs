@@ -64,7 +64,8 @@ This is where you control the graphical styling of your charts. The options will
 This is where you choose display format for your data. This tab is the same for all chart types.
 The visualization editor will default to variable character (varchar) type if it is unable to detect your column's data type.
 
-## Troubleshooting
+## FAQs
+
 ### Error: Too many columns, not showing all data
 This error happens when you add a field (which contains **more than 100 values**) to the **Column Field **(of Pivot Table) or to **Legend Field** (of other charts) in the Viz Setting. 
 
