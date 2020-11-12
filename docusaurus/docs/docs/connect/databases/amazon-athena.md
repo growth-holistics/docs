@@ -27,6 +27,26 @@ Or a custom policy with full access to Athena, and **List**, **Read**, **Write**
 
 ![](https://cdn.holistics.io/docs/readme/b8be8aa-policy.png)
 
+Holistics requires below actions to be allowed for all operations working properly:
+
+- `athena:StartQueryExecution`
+- `athena:GetQueryResults`
+- `athena:StopQueryExecution`
+- `athena:GetQueryExecution`
+- `athena:ListDatabases`
+- `s3:PutObject`
+- `s3:GetObject`
+- `s3:DeleteObject`
+- `s3:AbortMultipartUpload`
+- `s3:ListBucket`
+- `s3:ListBucketMultipartUploads`
+- `s3:ListMultipartUploadParts`
+- `glue:GetDatabase`
+- `glue:GetDatabases`
+- `glue:GetTable`
+- `glue:GetTables`
+- `glue:CreateTable`
+- `glue:DeleteTable`
 
 ### Step 2: Add AWS Athena Data Source
 
@@ -36,14 +56,12 @@ Create an Athena database using [AWS Athena Console](https://console.aws.amazon.
 
 Visit (https://secure.holistics.io/data_sources) and add a new data source. Select AWS Athena data source type, then fill in the form:
 
-- **Region**: AWS region hosting Athena database, source file S3 buckets, and query result S3 bucket. 
-- **Database Name**: Specify the default database. Other databases can still be accessed, but Holistics treats this database as the default database.
-- **Access Key ID** and **Secret Access Key** are from the Amazon account you created in Step 1. 
-- **Database Name**: the Athena database you've just set up. All queries are sent to this database.
+- **Region**: AWS region hosting Athena database, source file S3 buckets, and query result S3 bucket.
+- **Access Key ID** and **Secret Access Key** are from the Amazon account you created in Step 1.
 - **Result Bucket**: all Athena query results are stored in this bucket. The current Amazon account should be able to access this bucket. Please see [AWS Athena docs](https://docs.aws.amazon.com/athena/latest/ug/querying.html) for more details.
 - **Storage Bucket URL**: This is the bucket to store your imported data and files.
 
-![](https://cdn.holistics.io/docs/readme/22c23d4-athena.png)
+![](https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/data-source/athena.png)
 
 ### Step 3: Setup your Athena Instance for Querying
 
@@ -52,3 +70,5 @@ First, you need to create Athena table to be used as schema-on-read during query
 ![](https://cdn.holistics.io/docs/readme/a3ff2d1-new_table_athena.png)
 
 Then you can build report, view results, and make charts.
+
+**Note**: In AWS Athena Schema and Data source are the same thing (https://docs.aws.amazon.com/athena/latest/ug/create-database.html). If you don't specify the schema in your query, the query will be executed on the default schema.

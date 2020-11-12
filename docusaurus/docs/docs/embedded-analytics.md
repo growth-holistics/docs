@@ -195,7 +195,7 @@ filters = {
 
 **Default Value** is the value you want to auto-apply in the embedded dashboard
 
-**Hidden** has boolean type, by setting it to `true`, the filter will be hidden in the embedded dashboard (but the default value has already been applied) so that your viewers cannot modify your filter value.
+**Hidden** has boolean type, by setting it to `true`, the filter will be hidden in the embedded dashboard (but the default value has already been applied). This option will make your dashboard nicer and cleaner. 
 
 **Modifier** (optional): only available for some of the operators in Date filter (for example, next, last X days/months/years.
 
@@ -217,7 +217,7 @@ You can get the `filter_name` by using our Embedded Analytics Sandbox, under `fi
 
 For example, you want your user can only see data in the last 6 months by default. 
 
-Let's change the `hidden` property to `true` so your user can not modify the value,  the operator to `matches`, and the values to `last 6 months`.
+Let's change the `hidden` property to `true` and you dashboard will become nicer.
 
 ```jsx
 filters = {
@@ -333,6 +333,8 @@ However, we want to confirm that 2 settings serve 2 totally different intentions
 When the Permission is set, it's also applied to the related filters. For example, your dashboard has countries. If you set the RLP for country_name to Vietnam, your country filter will only show the value Vietnam and it will return no value if you try to change the filter value to another value other than Vietnam.
 
 ![Filter vs Permission](https://i.imgur.com/rgDKrql.png)
+
+Furthermore, please note that **hiding the filter display** (`"hidden": true`) will only make your dashboard nicer and cleaner. It should not be used to restrict data scope
 
 ### Why so complicated, all this JWT and extra code?
 

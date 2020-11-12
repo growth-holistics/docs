@@ -238,7 +238,6 @@ module.exports = {
       label: 'Explore and Visualize data',
       items: [
         'guides/use-datasets-to-explore-data',
-        'guides/use-datasets-to-explore-data',
         'guides/filter-data-in-a-dashboard',
         'guides/interact-with-dashboard',
         'guides/how-to-use-drill-through',
