@@ -136,6 +136,7 @@ module.exports = {
             'docs/charts/word-cloud',
           ]
         },
+        'docs/themes-and-colors',
         'docs/data-format',
         'docs/working-with-dates',
         // 'docs/annotations',
@@ -179,7 +180,6 @@ module.exports = {
       label: 'Other Features',
       items: [
         'docs/query-editor',
-        'docs/themes-and-colors',
         'docs/holistics-cli',
         'docs/settings',
         'docs/restrict-access-by-ip',
