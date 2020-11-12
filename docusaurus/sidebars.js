@@ -111,6 +111,7 @@ module.exports = {
             'docs/drill-through',
           ]
         },
+        'docs/working-with-dates',
         'docs/visualizations',
         {
           type: 'category',
@@ -138,7 +139,6 @@ module.exports = {
         },
         'docs/themes-and-colors',
         'docs/data-format',
-        'docs/working-with-dates',
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         'docs/private-workspace',
