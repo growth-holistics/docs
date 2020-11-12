@@ -182,7 +182,6 @@ module.exports = {
         'docs/themes-and-colors',
         'docs/holistics-cli',
         'docs/settings',
-        'docs/job-queue-management',
         'docs/restrict-access-by-ip',
         'docs/storage-mode',
       ]
@@ -191,10 +190,11 @@ module.exports = {
       type: 'category',
       label: 'Generic Information',
       items: [
-        'docs/customer-support',
-        'docs/enterprise-features',
+        'docs/job-queue-management',
         'docs/data-security',
         'docs/data-caching',
+        'docs/customer-support',
+        'docs/enterprise-features',
         'docs/product-versions',
       ]
     },
