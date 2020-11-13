@@ -39,17 +39,83 @@ In general, the issue might happen because:
 
 Below is the current list of queues (and their default slots, i.e. number of jobs running concurrently) for each tenant:
 
-- Default: 5
-- Filter: 3
-- Report: 10
-- Prefetch: 2
-- Preview: 3
-- Export: 10
-- Email Schedule: 2
-- Data_import: 2
-- Data_transform: 2
-- Embed: 0 (enable later)
-- Validate: 5
+<table>
+<thead>
+  <tr>
+    <th>Queue</th>
+    <th>Default Slot</th>
+    <th>Action included</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Default</td>
+    <td>5</td>
+    <td>1. Create/Update Custom Field
+    <br/>2. Refresh Models and Dependant Models
+    <br/>3. Run Adhoc Query
+    </td>
+  </tr>
+  <tr>
+    <td>Filter</td>
+    <td>3</td>
+    <td>1. Filter suggestion
+      <br/> 2. Process filter in Dashboard
+    </td>
+  </tr>
+  <tr>
+    <td>Report</td>
+    <td>10</td>
+    <td>Execute report/widget</td>
+  </tr>
+  <tr>
+    <td>Prefetch</td>
+    <td>2</td>
+    <td>1. Synchronize Schema <br/>2. Prefetch Filter Cache  </td>
+  </tr>
+  <tr>
+    <td>Preview</td>
+    <td>3</td>
+    <td>1. Validate Data Import <br/>2. Preview Report/Query</td>
+  </tr>
+  <tr>
+    <td>Export</td>
+    <td>10</td>
+    <td>1. Export Dashboard <br/> 2. Export Dashboard Widget/Report</td>
+  </tr>
+  <tr>
+    <td>Email Schedule</td>
+    <td>2</td>
+    <td>Executing schedule (Email, Slack, SFTP, Google Scheet)</td>
+  </tr>
+  <tr>
+    <td>Data Import</td>
+    <td>2</td>
+    <td>Executing Data Import</td>
+  </tr>
+  <tr>
+    <td>Data Transform</td>
+    <td>2</td>
+    <td>Executing Data Transform (or Storage Settings)</td>
+  </tr>
+  <tr>
+    <td>Embed</td>
+    <td>0</td>
+    <td>1. Execute Dashboard Widget/Report  
+    <br/>2. Export Dashboard
+    <br/>3. Export Dashboard Widget/Report
+    </td>
+  </tr>
+  <tr>
+    <td>Validate</td>
+    <td>5</td>
+    <td>1. Validate Table Structure in Data Transform 
+    <br/>2. Validate Query in Data Transform
+    <br/>3. Preview Data Transform
+    </td>
+  </tr>
+</tbody>
+</table>
 
 Please note that these limitations of your tenant might be slightly different from the list above if we have already increased the concurrent worker for you. If you want to know your default slots for specific job queues, please contact us via [support@holistics.io](mailto:support@holistics.io)
 
