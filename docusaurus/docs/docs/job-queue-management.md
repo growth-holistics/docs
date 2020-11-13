@@ -101,9 +101,9 @@ Below is the current list of queues (and their default slots, i.e. number of job
   <tr>
     <td>Embed</td>
     <td>0</td>
-    <td>1. Execute Dashboard Widget/Report  
-    <br/>2. Export Dashboard
-    <br/>3. Export Dashboard Widget/Report
+    <td>1. Execute Embedded Dashboard Widget/Report  
+    <br/>2. Export Embedded Dashboard
+    <br/>3. Export Embedded Dashboard Widget/Report
     </td>
   </tr>
   <tr>
@@ -117,7 +117,9 @@ Below is the current list of queues (and their default slots, i.e. number of job
 </tbody>
 </table>
 
-Please note that these limitations of your tenant might be slightly different from the list above if we have already increased the concurrent worker for you. If you want to know your default slots for specific job queues, please contact us via [support@holistics.io](mailto:support@holistics.io)
+Please note that these limitations of your tenant might be slightly different from the list above if we have already increased the concurrent worker for you. If you want to know your default slots for specific job queues, please contact us via [support@holistics.io](mailto:support@holistics.io).
+
+Also, the default slot for `Embed Queue` is `0` and `priced differently` from that for other queues. If you want to use Embedded Analytics feature, you will have to manually enable it. Please refer to our doc about [Embedded Analytics](/docs/embedded-analytics.md) for more information.
 
 ## What to do when encountering slow jobs
 
