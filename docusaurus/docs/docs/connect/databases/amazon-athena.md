@@ -12,7 +12,7 @@ You can follow the video below for a walkthrough of the steps, or skip ahead to 
 
 ## Step-by-step Instructions
 
-### Step 1: Create an Holistics User in Amazon IAM Console
+### Step 1: Create a Holistics User in Amazon IAM Console
 
 Add a user with 'Programmatic Access' in Amazon IAM Console.
 
