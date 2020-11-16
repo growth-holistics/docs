@@ -5,14 +5,13 @@ jobs:
     docker:
       - image: node:erbium
     working_directory: ~/docs
-    resource_class: small
+    resource_class: medium
     steps:
       - checkout
       - run:
           name: Build docs
           command: cd ~/docs/docusaurus && yarn install && yarn build
   lint:
-    build:
     docker:
       - image: python:3
     working_directory: ~/docs
