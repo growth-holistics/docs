@@ -9,9 +9,6 @@ module.exports = {
   favicon: 'img/favicon.ico',
   organizationName: 'holistics', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
-  scripts: [
-    'https://fonts.googleapis.com/css?family=Inter&display=swap',
-  ],
   themeConfig: {
     navbar: {
       title: 'Holistics Docs',
