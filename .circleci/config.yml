@@ -8,9 +8,20 @@ jobs:
     resource_class: medium
     steps:
       - checkout
+      - restore_cache:
+          key: holistics-docs-yarn-{{ checksum "docusaurus/yarn.lock" }}
+      - run:
+          name: Yarn install
+          command: yarn install
+          working_directory: ~/docs/docusaurus
+      - save_cache:
+          key: holistics-docs-yarn-{{ checksum "docusaurus/yarn.lock" }}
+          paths:
+            - ~/docs/docusaurus/node_modules
       - run:
           name: Build docs
-          command: cd ~/docs/docusaurus && yarn install && yarn build
+          command: yarn build
+          working_directory: ~/docs/docusaurus
   lint:
     docker:
       - image: python:3
