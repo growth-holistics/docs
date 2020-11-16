@@ -26,7 +26,7 @@ When creating Import Model from a Pipedrive's table, open **Sync Configuration**
 
 ![](https://res.cloudinary.com/holistics/image/upload/v1591170037/Untitled_i5hy9o.png)
 
-Click on the button and a new blank field will appear. From here you can input the custom field's API key and an user-friendly field name to be used in the model.
+Click on the button and a new blank field will appear. From here you can input the custom field's API key and a user-friendly field name to be used in the model.
 
 To have the API key of the field, you need to log in your Pipedrive account and navigate to **Setting > Custom fields** section. You will see the default fields are in black, while the custom fields are in blue and have API key that looks like the product of an office cat walked through a keyboard:
 
