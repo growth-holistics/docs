@@ -2,32 +2,32 @@
 title: "Customer Support"
 ---
 
-Holistics is used by hundreds of companies and thousands of users, we always try to continuously develop our product to give our customers the best BI solution. Please understand that even we would love to implement all of the requests, but due to limited resources, we have to prioritize which one would benefit all the Holistics users first.
+## How to reach our support team
+If you have questions or need our help with Holistics, you can reach us via the **Contact Support** form in the application, or drop us an email at [support@holistics.io](mailto:support@holistics.io)
 
-Please read our document below to understand more how we prioritize our support requests.
-
-## How to Submit Support Tickets
-Please submit a ticket via [this form](https://form.jotform.com/201562151159045) or send us an email to support@holistics.io. 
+![](https://cdn.holistics.io/docs/v3/customer-support/contact-support.png)
 
 ## Feature Request
-For feature requests, you can track how many people request or add your requests here http://holistics.io/community
-The status of your request will be updated in the community threads as well.
 
-## Support Priority
+In product development, market and customer requests are one of our main sources for feature ideas. However, we will prioritize features that are most aligned with our vision, and will benefit as many Holistics users as possible.
+
+## Feature Request & Support Request Prioritization
+
+This section aims to give you a general idea of how we prioritize support tickets and feature requests internally.
 
 ### P1 - Critical
-* This is highly prioritized by our team, we will support and help you resolve this problem as soon as possible.
-* *Response Time*: within 72 business hours
+- **Support request:** Tickets of this priority mostly concern **Holistics system issues, security issues, bugs, or breakages that completely block your work.** We will help you resolve these problems as soon as possible.
+- **Feature request:** Features are assigned **P1** when we estimate that it will benefit at least 30% of our customers. Bonus points if the feature is already in our roadmap.
 
 ### P2 - Normal
-* We will discuss internally to have a plan for it in our product roadmap in the near future.
-* Response Time*: within 5 business days
+- **Support request:** Tickets of this priority are often **issues that cause some inconvenience, but do not immediately block your day-to-day operations.**
+- **Feature request:** Features are assigned **P2** when about 15% of our customers benefit from it. We will add it to our roadmap to be implemented in the near future.
 
 ### P3 - Nice to have
-* We will add to our product backlog, when we come back to this feature we will include your suggestions into our development plan
-* *Response Time*: within 10 business days
+- **Support request:** These are mostly issues **not entirely in our control**, for example: network issues, database issues, SQL how-to, analytics questions, or questions that need deep business domain knowledge. We will assist you with these questions to the best of our abilities.
+- **Feature request:** Features are assigned **P3** when only about 5% of our customers benefit from it. We will add it to our backlog, and will come back to it later when resources are available.
 
-## How We Prioritize Support Tickets 
+### Summarization of prioritization criteria
 
 <table>
   <thead>
@@ -91,3 +91,14 @@ The status of your request will be updated in the community threads as well.
 </table>
 
 If you are on Enterprise Plan, please contact your account manager for direct requests.
+
+## Support Impersonation
+
+For complex issues that we cannot replicate on our side, sometimes we will need your permission to impersonate your user account to investigate. 
+
+You can enable it from your tenant's Settings page,  [Security section](https://secure.holistics.io/manage/settings#form-security)
+
+
+![](https://cdn.holistics.io/docs/v3/customer-support/support-impersonation.png)
+
+As per protocol, we will also ask for your permission in the support ticket.
