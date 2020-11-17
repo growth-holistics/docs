@@ -10,6 +10,11 @@ module.exports = {
   organizationName: 'holistics', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
   themeConfig: {
+    algolia: {
+      apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
+      indexName: 'holistics',
+      searchParameters: {},
+    },
     navbar: {
       title: 'Holistics Docs',
       logo: {
@@ -123,14 +128,6 @@ module.exports = {
     ],
   ],
   plugins: [
-    [
-      require.resolve("@easyops-cn/docusaurus-search-local"),
-      {
-        // `hashed` is recommended as long-term-cache of index file is possible.
-        hashed: true,
-        indexBlog: false,
-      },
-    ],
     [
       path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'),
       {
