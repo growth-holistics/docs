@@ -32,4 +32,6 @@ For more details on what each role is capable of, you can check the following li
 
 See you in the next guides!
 
-<iframe src="https://www.youtube.com/embed/YUZb1vJZOso" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/YUZb1vJZOso" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
