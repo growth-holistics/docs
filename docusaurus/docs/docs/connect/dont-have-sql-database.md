@@ -28,8 +28,4 @@ You have 3 options:
 
 ## How can I spin up a SQL data warehouse quickly?
 
-Check out these guides on how to spin up a simple SQL database for data warehousing:
-
-* [Free BigQuery data warehouse](/guides/setup-db/bigquery.md)
-* [Setup database on Google Cloud SQL](/guides/setup-db/google-cloud-sql.md)
-* [Free PostgreSQL database with ElephantSQL](/guides/setup-db/postgresql-elephantsql.md)
+Check [this page](/guides/setup-db/)

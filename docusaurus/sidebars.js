@@ -257,23 +257,17 @@ module.exports = {
       label: 'Spinning up SQL Databases',
       collapsed: false,
       items: [
+        'guides/setup-db/intro',
         'guides/setup-db/bigquery',
         'guides/setup-db/google-cloud-sql',
         'guides/setup-db/postgresql-elephantsql',
       ]
     },
     {
+      label: 'Use Cases & Best Practices',
       type: 'category',
-      label: 'Best Practices',
-      collapsed: false,
       items: [
         'guides/using-date-dim-model',
-      ]
-    },
-    {
-      label: 'Use Cases',
-      type: 'category',
-      items: [
         'guides/mongodb-reporting',
         // 'guides/get-data-via-api',
         'guides/how-to-work-with-pipedrives-custom-fields',
