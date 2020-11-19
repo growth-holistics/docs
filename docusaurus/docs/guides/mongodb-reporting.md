@@ -6,13 +6,63 @@ title: "Reporting with MongoDB"
 [A Complete Guide to Build Reporting Analytics on MongoDB using Holistics for Free](https://www.holistics.io/blog/build-reporting-analytics-mongodb-using-holistics-for-free/)
 :::
 
-The **Mongo Data Model** lets you load data from your MongoDB to your relational databases.
+This document shows how you can set up reporting when you're using MongoDB as your primary data source.
+
+## High-level Approach
+
+Our bias is that MongoDB are not well-designed for analytics purpose, we recommend you to set up a SQL data warehouse, and use an ELT tool to load data into the warehouse.
+
+![](https://cdn.holistics.io/landing/features/mongodb-etl-dw.png)
+
+The general steps are as follows:
+
+1. Setting up a SQL database as data warehouse
+2. Load data from MongoDB into SQL data warehouse (EL)
+3. Transform data to unnest nested fields and nested arrays
+4. Perform reporting operations off the SQL database
+
+## Step-by-step Guide
+
+
+### 1. Setting up SQL data warehouse
+
+If you don't already have a SQL data warehouse, you will need to set up one. Refer to [this page](/guides/setup-db/) for guides on how to set up SQL databases as data warehouse.
+
+After spinning up SQL data warehouse, please connect them to Holistics.
+
+![](https://www.holistics.io/blog/content/images/2020/03/1_connect_postgres.gif)
+
+
+### 2. Load data from MongoDB into your SQL data warehouse
+
+Holistics has a **built-in EL(T) functionality to pull data from MongoDB to SQL database**. After that, users can easily query and create dashboards/reports easily using SQL.
+
+Use the Import Models functionality to load individual MongoDB collections into data warehouse tables.
+
+*TODO: Record and insert a GIF of MongoDB import.*
+
+### 3. Transform nested fields and nested arrays
+
+MongoDB deal with a lot of nested fields/arrays. Please refer to the section below on how to work with nested fields/arrays in MongoDB.
+
+### 4. Build reports and visualizations
+
+Now that you have loaded MongoDB data into SQL database, you can use Holistics Reporting to aggregate and visualize the data.
+
+![](https://www.holistics.io/blog/content/images/2020/03/10_explore_chart.gif)
+
+And put them together into a dashboard.
+
+![](https://www.holistics.io/blog/content/images/2020/03/11_create_dashboard-1.gif)
+
+
+ 
+<!-- The **Mongo Data Model** lets you load data from your MongoDB to your relational databases.
 
 ![](https://cdn.holistics.io/docs/readme/3642643-mongo_integration.png)
 
 While MongoDB is useful in production, using it for **complex analytical purposes is a challenge** (For example, JOIN operation using $lookup is a disaster and the limitation of BSON is 16 MB). 
 
-To help our customers make use of both the power of MongoDB and SQL databases, Holistics have a **built-in ETL tool to pull data from MongoDB to a SQL data warehouse**. After that, users can easily query and create dashboards/reports easily using SQL.
 
 ## Model your MongoDB data
 
@@ -36,28 +86,31 @@ By default, your first MongoDB integration in the list will be selected. If you 
 ![](https://cdn.holistics.io/docs/readme/c2928dd-mongo_connect.png)
 
 ### 4. Advanced Settings
-From [Advanced Settings](/docs/import-data.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](/docs/import-data.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details. --> -->
+
+## Working with nested fields & nested arrays
 
 
-### 5. Get value for column where values are arrays of key-value pairs like below:
+### Working with nested fields
 
-If you have a column whose type is an array like this:
+* Using dot notation at Import level
+* Creating custom field at Modeling layer
 
-```
-[
-   {
-      "id": 1,
-      "status": "ACTIVE",
-      "currency": "EUR",
-   }
-]
-```
+#### Custom Dimension
+
 You can load them into your Data Warehouse as text/string first, and then create [custom dimention](/docs/model-fields.md#custom-dimensions) to extract the column. Depending on your Data Warehouse, the extraction syntax might be slightly different. 
 If you are using PostgreSQL as your Data Warehouse, in order to extract only the value of `status` key, the syntax in your custom dimension is 
 `{{ #THIS.your_column }}::jsonb -> 0 ->> 'status'`
 
-### 6. Due to the NoSQL nature of MongoDB, here are a few things to take note.
+
+### Working with nested arrays
+
+* Creating derived model to denormalized nested array
+
+<!-- ### 5. Get value for column where values are arrays of key-value pairs like below: -->
+
+<!-- ### 6. Due to the NoSQL nature of MongoDB, here are a few things to take note.
 * For nested object, you can use MongoDB dot notation to navigate to the wanted value.
 * When specifying where_clause, you need to specify a JSON object similar to find() method of MongoDB.
 
-For more detailed information on incremental loads for MongoDB, please have a look at our supporting documentation on [Incremental Imports for loading data from MongoDB](https://docs.holistics.io/v2.0/docs/imports-incremental)
+For more detailed information on incremental loads for MongoDB, please have a look at our supporting documentation on [Incremental Imports for loading data from MongoDB](https://docs.holistics.io/v2.0/docs/imports-incremental) -->
