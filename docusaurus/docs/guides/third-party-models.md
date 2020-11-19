@@ -25,3 +25,7 @@ In the past, you would have to find a way to first load and combine these three 
 </div>
 
 Please have a look at our supporting documentation on Third-party Data Models for additional details, or reach out to our team for more information.
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/iOyVAb3YTis" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
