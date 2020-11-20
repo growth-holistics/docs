@@ -133,6 +133,12 @@ module.exports = {
       {
         id: 'GTM-P8VLLZP',
       }
+    ],
+    [
+      path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
+      {
+        selector: '.markdown img'
+      }
     ]
   ],
 };
