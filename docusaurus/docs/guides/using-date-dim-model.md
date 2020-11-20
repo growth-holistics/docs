@@ -54,14 +54,14 @@ The final result will look something like the image below
 Edit your existing dataset and include `dim_dates` model.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/date-dim-model/date_dim_link_datasets.mp4" autoplay loop controls></video>
+  <video src="https://cdn.holistics.io/docs/v3/date-dim-model/date_dim_link_datasets.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
 Then, in the Explore UI, drag in the Date field from the `dim_dates` model to report the numbers along with it. Note that if in the `dim_dates` model you use a future date instead of `current_date` as the end of the date series, you will need to add a filter to show only rows up to the current date:
 
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/date-dim-model/date_dim_explore.mp4" autoplay loop controls></video>
+  <video src="https://cdn.holistics.io/docs/v3/date-dim-model/date_dim_explore.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
 

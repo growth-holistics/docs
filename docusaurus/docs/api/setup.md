@@ -8,7 +8,7 @@ First of all, you need to grant User permission to access API in User Management
 
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/api/enable-user-api.mp4" autoplay loop controls>
+  <video src="https://cdn.holistics.io/docs/api/enable-user-api.mp4" autoplay="autoplay" muted loop controls>
   </video>
 </figure>
 

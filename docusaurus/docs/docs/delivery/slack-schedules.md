@@ -6,7 +6,7 @@ title: "Slack Schedules"
 Enabling Slack integration to deliver reports data to your Slack team. This helps your team keeps in touch with latest data change as well as starts discussing data questions instantly from Slack
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/integration/slack/slack_schedule_no_voice.mp4" width="100%" autoplay loop controls>
+  <video src="https://cdn.holistics.io/docs/integration/slack/slack_schedule_no_voice.mp4" width="100%" autoplay="autoplay" muted loop controls>
     Sorry, your browser doesn't support embedded videos, 
     but don't worry, you can <a href="http://cdn.holistics.io/report-annotation.mov">download it</a>
     and watch it with your favorite video player!
