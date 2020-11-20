@@ -22,7 +22,7 @@ Beside downloading dashboard as a local file, you can also get a dashboard deliv
 In Holistics, you are allowed to do an adhoc export or schedule it by simply click on **Export > Select export channel**:
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/adhoc-export/adhoc_export_video.mp4" autoplay loop controls></video>
+  <video src="https://cdn.holistics.io/docs/adhoc-export/adhoc_export_video.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
 After configuring required fields, click **Send** to export data to your preferred channels. 

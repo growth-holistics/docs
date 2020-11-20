@@ -3,7 +3,7 @@ title: "Query Editor"
 id: query-editor
 ---
 Holistics Query Editor is great for running SQL queries for adhoc analysis, and sharing quick results with your colleagues
-<video src="https://cdn.holistics.io/docs/adhoc/query_editor_history2.mov" width="100%" autoplay loop controls>
+<video src="https://cdn.holistics.io/docs/adhoc/query_editor_history2.mov" width="100%" autoplay="autoplay" muted loop controls>
   Your browser doesn't support embedded video. 
   <a href="https://cdn.holistics.io/docs/adhoc/query_editor_history2.mov">Download Video File</a>.
 </video>
