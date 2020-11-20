@@ -30,7 +30,7 @@ Using Holistics Modeling, you can create a Custom Dimension that references insi
 
 In the example below, we extract the `height` field out from field `size`
 
-```sql
+```json
 {"h":14,"w":21,"uom":"cm"}
 ```
 
