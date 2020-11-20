@@ -269,6 +269,7 @@ module.exports = {
       items: [
         'guides/using-date-dim-model',
         'guides/mongodb-reporting',
+        'guides/handle-nested-json'
         // 'guides/get-data-via-api',
         'guides/how-to-work-with-pipedrives-custom-fields',
       ]
