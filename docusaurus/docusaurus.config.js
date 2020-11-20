@@ -136,7 +136,9 @@ module.exports = {
     ],
     [
       path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
-      {}
+      {
+        selector: '.markdown img'
+      }
     ]
   ],
 };
