@@ -11,7 +11,7 @@ On the other hand, **Relative date/time** are calculated using the Global Time Z
 
 ## Relative Data Syntax in Filters
 
-Using NLP, matches operator can smartly translate the text you input to a time range. To learn more, please follow this [doc](/docs/filters/date-filters.md).
+Using NLP, matches operator can smartly translate the text you input to a time range. To learn more, [please follow this doc](/docs/filters/date-filters.md).
 
 ![](https://cdn.holistics.io/docs/readme/f9358ff-b4199b6-smart_date_filters1.gif)
 
