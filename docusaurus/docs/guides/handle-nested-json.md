@@ -1,3 +1,7 @@
+---
+title: Working with nested JSON data in Holistics
+---
+
 Often times when you load data from NoSQL source into Holistics, the data will be stored as JSON/nested object and nested array. This document outlines different approaches for working with them effectively.
 
 This guide is intended to be database-agnostic, but for simplicity's sake, we will use PostgreSQL syntax for demonstration.
