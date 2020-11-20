@@ -22,9 +22,9 @@ If you are **dealing with non-array JSON**, the solution can be either:
 
 If you are **dealing with a JSON array**, the solution is to unnest the array into a separate table, and join them along with the original table. We can do this using Holistics **SQL Transform Model** feature as well.
 
-# Handling non-array JSON objects
+## Handling non-array JSON objects
 
-## Creating Custom Field for a specific JSON property
+### Creating Custom Field for a specific JSON property
 
 Using Holistics Modeling, you can create a Custom Dimension that references inside the non-array JSON column to the property you want. This field will then be exposed to others to use.
 
@@ -38,7 +38,7 @@ Formula for field height: `({{ #THIS.size }} ->> 'h')::numeric`
 
 ![](https://cdn.holistics.io/docs/v3/handle-nested-json/json-custom-field.gif)
 
-## Flattening your nested JSON into a separate table
+### Flattening your nested JSON into a separate table
 
 A second approach would be writing a SQL model to hold your flattening logic, this basically creates a new, derived table from the original table with the flatten fields.
 
@@ -53,7 +53,7 @@ from {{ #inventories_proper inv }}
 
 ![](https://cdn.holistics.io/docs/v3/handle-nested-json/json-flatten-model.gif)
 
-# Working with array JSON field
+## Working with array JSON field
 
 As mentioned, when you have an array JSON field, what we should do is to **normalize the data,** by bringing the JSON array into a proper relational table.
 
@@ -83,6 +83,7 @@ To answer the question: "How many blog posts there are for each tag?", simply dr
 Here's the full animated video of the steps:
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-array-unnest.mp4" autoplay loop controls>
+  <video muted autoplay="autoplay" loop controls>
+    <source src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-array-unnest.mp4" type="video/mp4" />
   </video>
 </figure>
