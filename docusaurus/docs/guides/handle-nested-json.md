@@ -6,7 +6,7 @@ Often times when you load data from NoSQL source into Holistics, the data will b
 
 This guide is intended to be database-agnostic, but for simplicity's sake, we will use PostgreSQL syntax for demonstration.
 
-If you use MongoDB and haven't loaded the data into a SQL database, please check out this MongoDB Reporting guide.
+If you use MongoDB and haven't loaded the data into a SQL database, please check out this [MongoDB Reporting guide](/guides/mongodb-reporting.md).
 
 ## High-level Approach
 
