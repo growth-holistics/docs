@@ -1,39 +1,51 @@
 ---
 title: "Introduction"
 slug: /docs/
+sidebar_label: 'What is Holistics?'
 ---
 
 ## What is Holistics?
 
-Holistics is a Full-stack Data Workspace that helps you manage your analytical works with a unified experience in a single platform.
+Holistics is a **data modeling & self-service BI platform** that helps you set up and run you BI stack. With Holistics, you can consolidate multiple data sources into your data warehouse, model your data and generate meaningful insights.
 
-It means that Holistics can handle from ETL/ELT, data modeling to data visualization, data exploration and delivery. We aim to bring you from raw data to insights in the shortest amount of time and help you build up data culture by making data knowledge visible across the organization.
-
-Every feature that we build in Holistics revolves around a single philosophy called **DataOps**.
-
-The role of Holistics in an organization is discussed further [in this blog post](https://www.holistics.io/blog/how-holistics-fits-into-a-data-organisation/).
+With Holistics:
+* Data Analysts gain full control of their data flows via Data Modeling layer.
+* Non-technical users can answer their own business questions without relying too much on the analysts.
 
 ## How Holistics Works
 
-![](https://cdn.holistics.io/docs/readme/6eb7eef-Group_3.svg)
-
-The Holistics experience consists of six large components:
-
-- [**Data Consolidation:** ](import-data.md) Bring your data from multiple different sources to a central storage (data warehouse).
-- [**Data Transformation:**](transform-data.md) Clean, transform and standardize your data for better usability and query performance
-- [**Data Modeling:**](data-modeling.md) Map your business and data logic. Add context to your data to make knowledge accessible to your organization
-- [**Data Exploration:**](datasets.md) Dig deeper into your data with a familiar drag-and-drop experience
-- [**Data Visualization & Reporting:**](visualizations.md) Bring your data alive with Holistics's reports, dashboards and visualizations system
-- **Data Delivery:** Push your reports and dashboards directly to your end-user in their preferred channel
-
-![](https://cdn.holistics.io/docs/readme/1296b66-Holisticss_components.png)
+![Holistics Workflow](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png "Holistics Workflow")
 
 
-:::info
-It should only take a few minutes to get started with Holistics. If at any time you get stuck, send us an email at [support@holistics.io](mailto:support@holistics.io)
-:::
+These are the high-level steps in Holistics:
 
-## How Holistics caters different user roles
+1. **Connect:** You connect Holistics to an existing SQL data warehouse.
+2. **Model & Transform**: You use Holistics Data Modeling to model and transform analytics data.
+3. **Dataset Building:** You build datasets (a combination of data models) 
+4. **Self-service Analytics:** Non-technical users can self-service explore data based on datasets prepared by data teams, or build interactive reporting dashboards.
+5. **Sharing:** Dashboards can be shared with others, or pushed to other platforms (email, Slack, webhooks, etc)
+
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
+
+
+## How you interact with Holistics
+
+The way you interact with Holistics depends on your role in the organization:
+
+* If you are data analysts, data engineers, data leaders... you are **"data builders"** who will make full use of Holistics's functions to build data pipeline and prepare clean data sets ready to be consumed by the whole organization.
+* If you are product managers, sales, marketing team members... who use data to make decisions daily but are less technically inclined, you are **"data consumers"** and have access to only the self-service exploration and reporting layer of Holistics.
+
+For more details on what each role is capable of, you can check the following links:
+
+* [**What data builders can do with Holistics**](/docs/for-data-teams.md)
+* [**What data consumers can do with Holistics**](/docs/for-business-teams.md)
+
+
+
+<!-- ## How Holistics caters different user roles
 
 Holistics aims to empower both Data Analysts and Business Users, but how you use Holistics depends on your role in the organization. 
 
@@ -43,4 +55,11 @@ You may be a business person with keen eyes for numbers and a curious mind full 
 
 Management level folks who require regular, up-to-date numbers to make important decisions can also have data directly delivered to them via Email, Slacks.
 
-Please visit the page about [Manage Users](manage-users.md) to have a formal definition of user roles in Holistics.
+Please visit the page about [Manage Users](manage-users.md) to have a formal definition of user roles in Holistics. -->
+
+
+<!-- It means that Holistics can handle from ETL/ELT, data modeling to data visualization, data exploration and delivery. We aim to bring you from raw data to insights in the shortest amount of time and help you build up data culture by making data knowledge visible across the organization. -->
+
+<!-- Every feature that we build in Holistics revolves around a single philosophy called **DataOps**.
+
+The role of Holistics in an organization is discussed further [in this blog post](https://www.holistics.io/blog/how-holistics-fits-into-a-data-organisation/). -->

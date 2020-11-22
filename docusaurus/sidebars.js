@@ -5,6 +5,8 @@ module.exports = {
       label: 'Introduction',
       items: [
         'docs/intro',
+        'docs/for-data-teams',
+        'docs/for-business-teams',
       ]
     },
     {
@@ -203,19 +205,9 @@ module.exports = {
     'guides/intro',
     {
       type: 'category',
-      label: 'Getting Started',
-      collapsed: false,
-      items: [
-        'guides/what-is-holistics',
-        'guides/what-data-builders-can-do-with-holistics',
-        'guides/what-data-consumers-can-do-with-holistics',
-      ]
-    },
-    {
-      type: 'category',
       label: 'Prepare Data',
       items: [
-        'guides/connect-to-data-warehouse',
+        // 'guides/connect-to-data-warehouse',
         'guides/consolidate-data-from-different-sources',
       ]
     },
