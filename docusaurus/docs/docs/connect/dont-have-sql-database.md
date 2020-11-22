@@ -8,9 +8,7 @@ If you don't have a SQL database for doing analytics, consider the below scenari
 
 Our bias is that MongoDB (and most NoSQL databases in general) are not well-designed for analytics purpose. We [recommend](https://www.holistics.io/books/setup-analytics/a-simple-setup-for-people-just-starting-out/) you to set up a SQL data warehouse, and use an ELT tool to load data into the warehouse.
 
-If you use MongoDB, you can use Holistics to load data from MongoDB into your data warehouse.
-
-Refer to this [MongoDB guide](/guides/mongodb-reporting.md) for more information on how to work with MongoDB in Holistics.
+If you use MongoDB, you can use Holistics to load data from MongoDB into your data warehouse. Refer to this [MongoDB guide](/guides/mongodb-reporting.md) for more information on how to work with MongoDB in Holistics.
 
 ## I only have Excel CSV files and/or Google spreadsheets (no other database)
 
