@@ -3,7 +3,9 @@ title: What is Data Modeling?
 ---
 Data modeling is the process of **applying business logic to raw data** so that anyone in the team can easily manipulate and turn that data into meaningful reports/dashboards.
 
-<iframe src="https://www.youtube.com/embed/KTIwG7MYPzM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/KTIwG7MYPzM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
 
 
 Data modeling achieves this via a data modeling layer, which is explained in more details in our docs: [Data Modeling](/docs/data-modeling.md#holisticss-data-modeling-layer) 
