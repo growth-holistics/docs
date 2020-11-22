@@ -8,18 +8,20 @@ Direct Connection is the simplest method to connect to Holistics. The steps are 
 2. Perform IP whitelisting if your DB is behind firewall.
 3. Connect Holistics to your SQL database.
 
-## 1. Create a database user
+## Steps
+
+### 1. Create a database user
 
 * It's recommended that you create a dedicated database user to connect to Holistics.
 [Learn more here](create-db-user.md)
 
 
-## 2. Allow access from Holistics IPs
+### 2. Allow access from Holistics IPs
 
 * If your database is behind a firewall, please allow [access for Holistics IPs](ip-whitelisting.md).
 * If you don't want or unable to whitelist our IP, consider using [Connection via Reverse Tunnel](connect-tunnel.md) instead.
 
-## 3. Connect to Holistics
+### 3. Connect to Holistics
 
 If you set up Holistics the first time, simply follow the in-app guide. If you're adding additional SQL connection, go to Settings ⇒ Data Sources ⇒ New Data Source and fill in your connection details.
 
@@ -30,3 +32,11 @@ If you set up Holistics the first time, simply follow the in-app guide. If you'r
 In the Data Source Connection form:
 * **Display Name**: Input any name you want to represent the 
 * **Share this data source with all analysts**: Allow all other 'analyst' users to have access to this data source. Learn more about [access control](/docs/permission-system.md).
+
+## Invite others to help you with the connection
+
+If you don't have access to your database, you can invite members who have database credentials to Holistics, and ask them to help you:
+
+![Invite members](https://res.cloudinary.com/holistics/image/upload/v1586755993/1_1_trqtov.gif "Invite members")
+
+Make sure to select **Admin** or **Analyst** role for the user before sending the invitation, since only these roles are allowed to establish connections to SQL Database.
