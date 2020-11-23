@@ -46,7 +46,7 @@ Use the Import Models functionality to load individual MongoDB collections into 
 
 MongoDB deal with a lot of nested fields/arrays. Please refer to the section below on how to work with nested fields/arrays in MongoDB.
 
-[Handling nested/JSON data in Holistics](/guide/handle-nested-json.md)
+[Handling nested/JSON data in Holistics](/guides/handle-nested-json.md)
 
 ### 4. Build reports and visualizations
 
