@@ -109,11 +109,11 @@ redirects:
   - src: /docs/get-data-via-api
     dst: /guides/get-data-via-api
   - src: /guides/what-is-holistics/
-    dst: /docs/
+    dst: /docs
   - src: /guides/what-data-builders-can-do-with-holistics/
-    dst: /docs/for-data-teams/
+    dst: /docs/for-data-teams
   - src: /guides/what-data-consumers-can-do-with-holistics/
-    dst: /docs/for-business-teams/
+    dst: /docs/for-business-teams
 
 
   # guides / spin up db
