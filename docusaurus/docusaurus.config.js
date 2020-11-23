@@ -63,9 +63,9 @@ module.exports = {
         },
       ],
     },
-    googleAnalytics: {
-      trackingID: 'UA-47899822-3',
-    },
+    // googleAnalytics: {
+    //   trackingID: 'UA-47899822-3',
+    // },
     footer: {
       style: 'dark',
       links: [
@@ -121,9 +121,9 @@ module.exports = {
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
-        googleAnalytics: {
-          trackingID: 'UA-47899822-3',
-        },
+        // googleAnalytics: {
+        //   trackingID: 'UA-47899822-3',
+        // },
       },
     ],
   ],
