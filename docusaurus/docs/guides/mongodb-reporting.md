@@ -37,13 +37,16 @@ After spinning up SQL data warehouse, please connect them to Holistics.
 
 Holistics has a **built-in EL(T) functionality to pull data from MongoDB to SQL database**. After that, users can easily query and create dashboards/reports easily using SQL.
 
-Use the Import Models functionality to load individual MongoDB collections into data warehouse tables.
+Use the Import Models functionality to load individual MongoDB collections into data warehouse tables. It will automatically create the tables in your SQL datawarehouse, and pull the MongoDB data into it.
 
-*TODO: Record and insert a GIF of MongoDB import.*
+![](https://cdn.holistics.io/docs/v3/mongodb/mongodb-import.gif)
+
 
 ### 3. Transform nested fields and nested arrays
 
 MongoDB deal with a lot of nested fields/arrays. Please refer to the section below on how to work with nested fields/arrays in MongoDB.
+
+[Handling nested/JSON data in Holistics](/guide/handle-nested-json.md)
 
 ### 4. Build reports and visualizations
 
@@ -88,7 +91,7 @@ By default, your first MongoDB integration in the list will be selected. If you 
 ### 4. Advanced Settings
 From [Advanced Settings](/docs/import-data.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details. --> -->
 
-## Working with nested fields & nested arrays
+<!-- ## Working with nested fields & nested arrays
 
 
 ### Working with nested fields
@@ -105,7 +108,7 @@ If you are using PostgreSQL as your Data Warehouse, in order to extract only the
 
 ### Working with nested arrays
 
-* Creating derived model to denormalized nested array
+* Creating derived model to denormalized nested array -->
 
 <!-- ### 5. Get value for column where values are arrays of key-value pairs like below: -->
 
