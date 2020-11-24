@@ -161,7 +161,6 @@ module.exports = {
       label: 'Embedded Analytics',
       items: [
         'docs/embedded-analytics',
-        'docs/concurrent-workers',
         'docs/how-to-embed-your-holistics-dashboard',
       ]
     },
@@ -198,6 +197,7 @@ module.exports = {
         'docs/customer-support',
         'docs/enterprise-features',
         'docs/product-versions',
+        'docs/concurrent-workers',
       ]
     },
   ],
