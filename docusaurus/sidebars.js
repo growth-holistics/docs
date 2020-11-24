@@ -160,8 +160,14 @@ module.exports = {
       type: 'category',
       label: 'Embedded Analytics',
       items: [
-        'docs/embedded-analytics',
-        'docs/how-to-embed-your-holistics-dashboard',
+        'docs/embedded-analytics/embedded-analytics',
+        'docs/embedded-analytics/permission-settings',
+        'docs/embedded-analytics/filter-display-settings',
+        'docs/embedded-analytics/other-configuration',
+        'docs/embedded-analytics/integrate-into-application',
+        'docs/embedded-analytics/security',
+        'docs/embedded-analytics/faqs',
+        // 'docs/how-to-embed-your-holistics-dashboard',
       ]
     },
     {
