@@ -437,7 +437,7 @@ redirects:
   - src: /data-transform/
     dst: /v2.0/docs/data-transforms
   - src: /embedded-analytics/
-    dst: /docs/embedded-analytics/embedded-analytics
+    dst: /docs/embedded-analytics/
   - src: /data-manager/
     dst: /docs/data-manager
   - src: /query-editor/

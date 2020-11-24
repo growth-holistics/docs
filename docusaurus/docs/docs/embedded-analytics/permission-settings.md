@@ -1,6 +1,6 @@
 ---
-title: "Permission Settings"
-id: permission-settings
+title: "Embedded: Permission Settings"
+sidebar_label: "Permission Settings"
 ---
 
 **Row-level Permission (RLP)** is one of the three types of permission control that Holistics supports. RLP allows you to control which record users can retrieve from the database. **Our Embedded Analytics support RLP**.

@@ -1,6 +1,6 @@
 ---
 title: "Embedded Analytics"
-id: embedded-analytics
+slug: /docs/embedded-analytics/
 ---
 
 ## What is Embedded Analytics
@@ -15,7 +15,7 @@ Holistics Embedded Analytics helps you embed a Holistics dashboard inside your o
 - E-commerce/Retails: Embed dashboards into Web/Mobile App to deliver insights to each merchant
 - Include your Dashboard or Report publicly on your website
 
-## How our embedded analytics work
+## How Embedded Analytics works
 
 Note that your customers do not have to sign in inside Holistics to see the shared reports. Therefore, you are required to issue an encrypted token for your customer. The token is for us to:
 
@@ -37,11 +37,11 @@ This section will show you the overall steps to embed your Holistics
     ![Enable Embed](https://i.imgur.com/RwNeDVW.png)
 2. Create Embed Link for your Dashboard
     ![Go to Sandbox](https://i.imgur.com/IYlehgl.png)
-3. [Configure Permission Settings](/docs/embedded-analytics/permission-settings) (optional)
-4. [Configure Filter Display Settings](/docs/embedded-analytics/filter-display-settings) (optional)
-5. [Configure Other Settings](/docs/embedded-analytics/other-configuration) (optional)
-6. [Generate Embed Tokens](/docs/embedded-analytics/integrate-into-application#generate-embed-tokens)
-7. [Generate Embed URL and Integrate into your application](/docs/embedded-analytics/integrate-into-application#generate-embed-url-and-integrate-into-your-application)
+3. [Configure Permission Settings](/docs/embedded-analytics/permission-settings.md) (optional)
+4. [Configure Filter Display Settings](/docs/embedded-analytics/filter-display-settings.md) (optional)
+5. [Configure Other Settings](/docs/embedded-analytics/other-configurations.md) (optional)
+6. [Generate Embed Tokens](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
+7. [Generate Embed URL and Integrate into your application](/docs/embedded-analytics/integrate-into-application.md#generate-embed-url-and-integrate-into-your-application)
 
 ## Security
 For security purpose, it's recommended to use HTTPS when embedding Holistics in your side. Please refer to our doc here about [Security in Embedded Analytics](/docs/embedded-analytics/security) for more information

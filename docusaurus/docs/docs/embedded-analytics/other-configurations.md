@@ -1,6 +1,5 @@
 ---
-title: "Other configuration"
-id: other-configuration
+title: "Other Configurations"
 ---
 
 At this moment, our embedded analytics support an option to enable/disable the ability to export data in embedded dashboard.

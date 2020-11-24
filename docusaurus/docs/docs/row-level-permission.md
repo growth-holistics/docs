@@ -22,7 +22,7 @@ In general, you need to set up filters in Dashboards or permission settings in D
 
 ## RLP in Embedded Analytics
 
-Embedded Analytics allows you to deliver analytics to your clients, investors, or managers by embedding Holistics dashboards within your own applications. Visit [Embedded Analytics Permission Settings](/docs/embedded-analytics/embedded-analytics#3-configure-embedded-analytics-sandbox) to setup RLP in Embedded Analytics.
+Embedded Analytics allows you to deliver analytics to your clients, investors, or managers by embedding Holistics dashboards within your own applications. Visit [Embedded Analytics Permission Settings](/docs/embedded-analytics/index.md#3-configure-embedded-analytics-sandbox) to setup RLP in Embedded Analytics.
 
 
 

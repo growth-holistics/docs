@@ -1,6 +1,6 @@
 ---
-title: "FAQs Embedded Analytics"
-id: faqs
+title: "Embedded: FAQs"
+sidebar_label: "FAQs"
 ---
 
 ### What are the differences between the Permission Settings and Filter Display Settings?

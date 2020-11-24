@@ -1,6 +1,6 @@
 ---
-title: "Filter Display Settings"
-id: filter-display-settings
+sidebar_label: "Filter Display Settings"
+title: "Embedded: Filter Display Settings"
 ---
 
 This Setting is used to override the default filters' value when your users view the dashboard via embed link.

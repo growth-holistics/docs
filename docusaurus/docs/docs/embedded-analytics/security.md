@@ -1,6 +1,6 @@
 ---
-title: "Security in Embedded Analytics"
-id: security
+title: "Embedded: Security"
+sidebar_label: 'Security'
 ---
 
 For security purpose, it's recommended to use HTTPS when embedding Holistics in your side.

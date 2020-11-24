@@ -160,10 +160,10 @@ module.exports = {
       type: 'category',
       label: 'Embedded Analytics',
       items: [
-        'docs/embedded-analytics/embedded-analytics',
+        'docs/embedded-analytics/index',
         'docs/embedded-analytics/permission-settings',
         'docs/embedded-analytics/filter-display-settings',
-        'docs/embedded-analytics/other-configuration',
+        'docs/embedded-analytics/other-configurations',
         'docs/embedded-analytics/integrate-into-application',
         'docs/embedded-analytics/security',
         'docs/embedded-analytics/faqs',

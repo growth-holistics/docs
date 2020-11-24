@@ -1,6 +1,6 @@
 ---
-title: "Integrate Into Your Application"
-id: integrate-into-application
+sidebar_label: "Integrate Into Your Application"
+title: "Embedded: Integrate Into Your Application"
 ---
 
 ## Generate Embed Tokens
