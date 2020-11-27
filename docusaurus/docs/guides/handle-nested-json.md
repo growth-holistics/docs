@@ -4,7 +4,9 @@ title: Handling nested JSON data in Holistics
 
 Often times when you load data from NoSQL source into Holistics, the data will be stored as JSON/nested object and nested array. This document outlines different approaches for working with them effectively.
 
-This guide is intended to be database-agnostic, but for simplicity's sake, we will use PostgreSQL syntax for demonstration.
+:::info
+This guide is intended to be database-agnostic, but for simplicity's sake, we will use PostgreSQL syntax for demonstration. For other syntaxes: [BigQuery](https://www.holistics.io/blog/how-to-extract-nested-or-array-json-in-bigquery/) and [MySQL](https://www.holistics.io/blog/how-to-extract-nested-json-data-in-mysql-8-0/)
+:::
 
 If you use MongoDB and haven't loaded the data into a SQL database, please check out this [MongoDB Reporting guide](/guides/mongodb-reporting.md).
 
