@@ -41,7 +41,7 @@ With more complicated measures that involve more models, since we know what you 
 
 ## Supported Functions
 
-### **Aggregators**
+### Aggregators
 
 Aggregators are functions that group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...).
 
@@ -126,7 +126,7 @@ Currently available functions:
 </tbody>
 </table>
 
-### **Logical function**
+### Logical Function
 Logical functions return value based on some logical conditions.
 
 Currently available functions:
@@ -413,12 +413,12 @@ Return
 </table>
 
 
-### **Filter Functions (Coming Soon)**
+### Filter Functions (Coming Soon)
 
 The filter function is a list of filter expressions that are applied to a measure calculation. It only works with measure types that perform aggregation
 
 
-### **Time intelligence functions (Coming Soon)**
+### Time intelligence functions (Coming Soon)
 
 This type of function is used to process date/time value and support both approaches:
 
