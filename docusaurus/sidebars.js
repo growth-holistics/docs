@@ -271,7 +271,7 @@ module.exports = {
       ]
     },
     {
-      label: 'Modeling Practices',
+      label: 'Modeling Best Practices',
       type: 'category',
       items: [
         'guides/using-date-dim-model',
