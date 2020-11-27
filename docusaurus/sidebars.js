@@ -289,7 +289,8 @@ module.exports = {
         'guides/map/improve-map-precision',
       ]
     },
-    'guides/using-user-attributes-in-aml'
+    'guides/using-user-attributes-in-aml',
+    'guides/y-o-y'
   ],
   faqs: [
     'faqs/intro',
