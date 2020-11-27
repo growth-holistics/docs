@@ -288,7 +288,8 @@ module.exports = {
         'guides/map/create-geo-heat-map',
         'guides/map/improve-map-precision',
       ]
-    }
+    },
+    'guides/using-user-attributes-in-aml'
   ],
   faqs: [
     'faqs/intro',
