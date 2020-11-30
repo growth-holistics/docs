@@ -275,6 +275,7 @@ module.exports = {
       type: 'category',
       items: [
         'guides/using-date-dim-model',
+        'guides/optimize-holistics-reporting-performance'
         // 'guides/get-data-via-api',
       ]
     },
