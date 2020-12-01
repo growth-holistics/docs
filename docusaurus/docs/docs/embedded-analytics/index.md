@@ -9,15 +9,22 @@ Holistics Embedded Analytics helps you embed a Holistics dashboard inside your o
 
 ![Embedded Dashboard](https://i.imgur.com/ciC326l.png)
 
-## Sample Use-cases
+**Sample Use-cases**
 
 - Embed inside your CRM Application, set up the right dashboards for the right customers
 - E-commerce/Retails: Embed dashboards into Web/Mobile App to deliver insights to each merchant
 - Include your Dashboard or Report publicly on your website
 
+**Benefits of Holistics Embedded Analytics**
+
+- Your Engineers don't have to waste time building the dashboard for your application from scratch. 
+- Your Viewers/Users don't need to login inside Holistics to view your Dashboard.
+- Prevent data leakage: your viewers can only see data that you allow them to see.
+- White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
+
 ## How Embedded Analytics works
 
-Note that your customers do not have to sign in inside Holistics to see the shared reports. Therefore, you are required to issue an encrypted token for your customer. The token is for us to:
+You are required to issue an encrypted token for your customer. The token is for us to:
 
 - Correctly identify which of your customers is viewing the dashboard.
 - Prevent your customers from faking their identity by simply changing the parameters inside the URL.
