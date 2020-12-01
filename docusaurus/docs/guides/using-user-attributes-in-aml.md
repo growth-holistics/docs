@@ -4,7 +4,7 @@ title: Using User Attributes in AML
 ---
 
 
-By using **[User Attribute](../docs/user-attributes)** in AML, you can mask the data you don't want your users to see, or manipulate how the values will be returned based on User Attribute setup of the current logged in users. 
+By using **[User Attribute](https://holistics.io/docs/user-attributes)** in AML, you can mask the data you don't want your users to see, or manipulate how the values will be returned based on User Attribute setup of the current logged in users. 
 
 Please follow our examples below to understand more how it works:
 
@@ -16,7 +16,7 @@ Please follow our examples below to understand more how it works:
 
 ### Use-case
 
-You only want to display sensitive info such as user emails to the [Viewers/Explorers](../docs/manage-users/#user-roles) who are in Executive or Regional Manager teams.
+You only want to display sensitive info such as user emails to the [Viewers/Explorers](https://holistics.io/docs/manage-users/#user-roles) who are in Executive or Regional Manager teams.
 
 In this example, you will have Data Model `users` as below
 
@@ -26,14 +26,14 @@ In this example, you will have Data Model `users` as below
 ### How-to
 
 There are 3 main steps
-  1. Create [User Attribute](../docs/user-attributes) Level and assign approriate level (*Executive*, *Regional Manager*, *Staff*, etc.) to each user
+  1. Create [User Attribute](https://holistics.io/docs/user-attributes) Level and assign approriate level (*Executive*, *Regional Manager*, *Staff*, etc.) to each user
   2. Create custom field `email_censored` which only allows users who have Level assigned with *Executive* or *Regional Manager* to view, hide the original email field
   3. Test your setup
 
 
 **1\. Setup User Attributes**
 
-You need to create **[User Attribute](../docs/user-attributes)** `level` and set an appropriate level for each user.
+You need to create **[User Attribute](https://holistics.io/docs/user-attributes)** `level` and set an appropriate level for each user.
 
 ![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-attributes.png)
 CEO User Attributes
@@ -63,7 +63,7 @@ case(
 
 **3\. Test**
 
-Finally, test your setup in your datasets and dashboards using [View and Edit](../docs/manage-users/#impersonation-view-and-edit-as-other-users) as feature.
+Finally, test your setup in your datasets and dashboards using [View and Edit](https://holistics.io/docs/manage-users/#impersonation-view-and-edit-as-other-users) as feature.
 
 ![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-view.png)
 CEO's view
