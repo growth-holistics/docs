@@ -275,6 +275,7 @@ module.exports = {
       type: 'category',
       items: [
         'guides/using-date-dim-model',
+        'guides/optimize-holistics-reporting-performance'
         // 'guides/get-data-via-api',
       ]
     },
@@ -288,7 +289,9 @@ module.exports = {
         'guides/map/create-geo-heat-map',
         'guides/map/improve-map-precision',
       ]
-    }
+    },
+    'guides/using-user-attributes-in-aml',
+    'guides/y-o-y'
   ],
   faqs: [
     'faqs/intro',

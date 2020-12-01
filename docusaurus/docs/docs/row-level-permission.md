@@ -93,9 +93,9 @@ For mass import, you can check out our API for inviting users (coming soon).
 
 To set up permission settings that matches the requirement above for any dataset, both `admins` and `merchant` models have to be linked and included in that same dataset.
 
-Open Permission Settings of the dataset you want to set up, add a permission rule like the one below
+Open the Dataset you want to setup, select Permission Settings, add a permission rule like the one below
 
-`**Users (admin) > Email: macthes User attribute h_email**`
+` Users (admin) > Email: macthes User attribute h_email `
 
 ![](https://cdn.holistics.io/docs/readme/6c49871-permission_settings.gif)
 
