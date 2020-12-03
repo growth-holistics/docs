@@ -164,6 +164,7 @@ module.exports = {
         'docs/embedded-analytics/permission-settings',
         'docs/embedded-analytics/filter-display-settings',
         'docs/embedded-analytics/other-configurations',
+        'docs/embedded-analytics/drill-through-embed',
         'docs/embedded-analytics/integrate-into-application',
         'docs/embedded-analytics/security',
         'docs/embedded-analytics/faqs',
