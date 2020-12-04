@@ -35,6 +35,7 @@ drillthroughs = {
 ```
 
 In order to get the id of your destination dashboard, you could refer to the dashboard URL
+![get dashboard id](https://cdn.holistics.io/v3/embedded-analytics/drill-through/get-url.png)
 
 ### Edit Filter Display in your destination dashboard (optional)
 
