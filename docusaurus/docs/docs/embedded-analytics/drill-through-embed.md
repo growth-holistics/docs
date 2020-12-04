@@ -15,13 +15,26 @@ In order to drill through an Embedded Dashboard, just right-click on a data poin
 You must have already set up a drill-through for the dashboard inside Holistics. In order to do so, please refer to this doc about [Drill Through](/docs/drill-through.md).
 :::
 
-After that, to enable drill-through for the embedded dashboard, you need to include `drillthroughs = {}` in your code. 
+At first, to enable drill through in your embedded dashboard, add the `drillthroughs` value to the payload (alongside with other settings like `permissions` or `filters`).
+
+```json
+payload = {
+	settings: settings,
+	permissions: permissions,
+	filters: filters, 
+	drillthroughs: drillthroughs,
+	exp: expired_time
+}
+```
+
+
+The `drillthroughs` value comprises of the id(s) of the dashboard that you allow your embed users to drill to.
 
 ### Add destination dashboard_id to the drillthroughs
 
-Please note that your dashboard inside Holistics may be able to drill to multiple dashboards. Thus, in order to control which dashboard you allow your application users (or embed users) to drill to, you need to add the related dashboard's ID inside drillthroughs value. 
+Please note that your dashboard inside Holistics may be able to drill to multiple dashboards. Thus, in order to control which dashboard you allow your application users (or embed users) to drill to, you need to add the drill-able dashboard's ID inside drillthroughs value. 
 
-Let's say, for example, your dashboard A **inside Holistics** can drill to dashboard B, C, D, E with id 123, 456, 789, and 111 respectively. If you want your users to drill from your embedded dashboard to dashboard B, C, D; just simply include id 123, 456, 789 inside drillthroughs value `drillthroughs = { }`.
+Let's say, for example, your dashboard **A** **inside Holistics** can drill to dashboard **B, C, D, E** with id **123, 456, 789, and 111** respectively. If you want your users to drill from your embedded dashboard to dashboard B, C, D; just simply include id 123, 456, 789 inside drillthroughs value `drillthroughs = { }`.
 
 ```sql
 drillthroughs = {
@@ -34,7 +47,10 @@ drillthroughs = {
 }
 ```
 
-In order to get the id of your destination dashboard, you could refer to the dashboard URL
+:::info Note
+In order to get the **id** of your destination dashboard, you could refer to the **its URL**.
+:::
+
 ![get dashboard id](https://cdn.holistics.io/v3/embedded-analytics/drill-through/get-url.png)
 
 ### Edit Filter Display in your destination dashboard (optional)
@@ -75,8 +91,8 @@ drillthroughs = {
 }
 ```
 
-In the example above, I want to hide both filter city and country in the destination dashboard and overwrite the default filter value of country (set to Vietnam), I changed the hidden value to true and change the value inside default_condition to Vietnam.
+In the example above, I want to hide both filter city and country in the destination dashboard and overwrite the default filter value of country (set to Vietnam), I changed the **hidden** value to `true` and change the value inside **default_condition** to `Vietnam`.
 
 ## Apply drill_through in the Embed Token
 
-After done setting up drill through, you need to add drillthroughs value to the payload and generate embed tokens. For more information, please refer to [this doc](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
+After done setting up drill through, you need to generate embed tokens. For more information, please refer to [this doc](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
