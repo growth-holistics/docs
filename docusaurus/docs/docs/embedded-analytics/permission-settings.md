@@ -3,9 +3,28 @@ title: "Embedded: Permission Settings"
 sidebar_label: "Permission Settings"
 ---
 
+## What is Row-level Permission (RLP) in Embedded Dashboard
+
+### Definition
+
 **Row-level Permission (RLP)** is one of the three types of permission control that Holistics supports. RLP allows you to control which record users can retrieve from the database. **Our Embedded Analytics support RLP**.
 
-In order to take advantage of RLP in embedded analytics, it's critical to understand how our Embed Permission Setting constructs. Each permission includes **Path**, **Operators**, **Values,** and **Modifiers**. 
+### Why do you need RLP?
+
+When your embedded (or application) users visit your embedded dashboard, without RLP or any data restriction, they can see all the data which potentially leads to data leakage.
+
+For example, you're building an embedded dashboard for your multi-national ecommerce company and your **Ecommerce sample** shows sales for all the stores worldwide. Without RLP, no matter which manager signs in and views the report, they all see the same data. 
+The CEO has determined each country manager should only see the sales for the stores they manage. Thus, RLP allows the CEO to restrict data based on the area they manage.
+
+![ERD](https://i.imgur.com/rySVbCs.png)
+
+By applying the RLP on the `country name` field of the model `country`, whenever your country managers login, the condition `country.name = 'their_country'` is applied so they can only data from their countries.
+
+## How to add Row-level Permission (RLP) in Embedded Dashboard
+
+### General structure of Embedded Row-level Permission
+
+![Permission Settings](https://i.imgur.com/eWQju3W.gif)
 
 ```jsx
 permissions = {
@@ -15,86 +34,40 @@ permissions = {
       "operator": "expected_operator",
       "modifier": null,
       "values": [
-        "your_expected_value"
+      "your_expected_value"
       ]
     }
   ]
 }
 ```
 
-**The Path** will help define the **exact field** on which the condition will be applied. Since our row-level-permission in applied on dataset level, the path needs include **dataset unique name**, **data model name** and **field name**. 
+**row_based** property is an array with multiple permission rules, each Permission Rule is the combination of Operator, Values, and Modifier which construct the condition applied to restrict data of a particular field. 
 
-After defining the exact field, **Operator** will specify the comparison type (IS, IS NOT...) for the field.
+- **The Path** will help define the **exact field** on which the condition will be applied. Since our row-level-permission in applied on dataset level, the path needs include **dataset unique name**, **data model name** and **field name**. 
 
-**Values** are used to restrict the data for that particular field
+- After defining the exact field, **Operator** will specify the comparison type (IS, IS NOT...) for the field.
 
-**Modifier** (optional): only available for some of the operators in Date filter (for example, next, last X days/months/years.
+- **Values** are used to restrict the data for that particular field
 
-![Permission Settings](https://i.imgur.com/eWQju3W.gif)
+- **Modifier** (optional): only available for some of the operators in Date filter (for example, next, last X days/months/years.
 
-## Adding Row-level Permission
+:::info Note
 
-Our **Ecommerce sample** shows sales for all the stores worldwide. Without RLP, no matter which manager signs in and views the report, they all see the same data. CEO has determined each country manager should only see the sales for the stores they manage. Using RLP allows the CEO to restrict data based on the area they manage.
+Dataset's unique name at this moment is not presented explicitly but you can still retrieve that information via our Embedded Analytics Sandbox.
 
-![ERD](https://i.imgur.com/rySVbCs.png)
+We recommend that you should use our Embedded Analytics Sandbox to retrieve the **exact path** in your RLP settings
 
-By applying the RLP on the `country name` field of the model `country`, whenever your country managers login, we will apply the condition `country.name = 'their_country'` so they can only data from their countries.
+:::
 
-## Apply RLP to the embed token
-
-The RLP permission settings must be in JSON type:
-
-```jsx
-{
-  "row_based": [...]
-}
-```
-
-`row_based` property is an array with multiple permission rules, each Permission Rule is the combination of Operator, Values, and Modifier which construct the condition applied to restrict data of a particular field . Below is an example of the permission rule:
-
-```jsx
-{
-	"path": "dataset_uname.data_model_uname.field_name",
-	"operator": "is",
-	"modifier": null,
-	"values": [
-		"your_expected_value"
-	]
-}
-```
-
-Please note that `dataset_uname` is the dataset unique name. At this moment `dataset_uname` is auto-generated from your dataset name. You can get the full path (dataset uname + model name + field name) from Embedded Analytics Sandbox 
+### Apply Row-level Permission to retrict data based on users
 
 ![Permission Syntax](https://i.imgur.com/4D4Wj5a.png)
 
-Below is a sample code of permission settings which will show:
+Below is a sample code of permission settings to ensure:
 
-- General Manager can see data from all country
-- Vietnam Manager can only see data from:
-    - `country_name` is Vietnam
-
-```jsx
-country = []
-
-if (current_user().email == "general_manager@ecommerce.com") {
-    country = [] // manager can see data from all countries, stores, and cities
-} else if (current_user().email == "vn_manager@ecommerce.com") {
-    country = ['Vietnam']
-}
-
-permissions = {
-    row_based: [
-    {
-        path: "ecommerce.ecommerce_countries.country_name",
-        operator: 'is',
-        values: country
-    },
-  ]
-}
-```
-
-- Vietnam Manager can see all stores in Vietnam
-- Consultant can only see stores in Ha Noi
+- **General Manager** can see data from all countries.
+- **Vietnam Manager** can only see data from `Vietnam`.
+- Consultant can only see stores in `Ha Noi`.
 
 ```jsx
 country = []
@@ -114,7 +87,7 @@ permissions = {
         operator: 'is',
         values: country
     },
-		{
+    {
         path: "ecommerce.ecommerce_countries.city_name",
         operator: 'is',
         values: cities
@@ -122,3 +95,13 @@ permissions = {
   ]
 }
 ```
+
+:::info Note
+
+Do note that the sample code above is only for you to understand the basic concept of our Row-level Permission. You can modify the code as your preference and use cases.
+
+:::
+
+## Apply RLP to the embed token
+
+After done setting up RLP, you need to generate embed tokens. For more information, please refer to [this doc](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
