@@ -3,11 +3,17 @@ sidebar_label: "Filter Display Settings"
 title: "Embedded: Filter Display Settings"
 ---
 
+## What is Filter Display Settings in Embedded dashboard
+
 This Setting is used to override the default filters' value when your users view the dashboard via embed link.
 
 <figure class='video-container'>
   <iframe src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
+
+## How to config Filter Display in Embedded dashboard
+
+### General structure of Filter Display Settings
 
 Holistics Filter Display Setting syntax includes: filter name, hidden, default value and modifier
 
@@ -34,7 +40,7 @@ filters = {
 
 **Modifier** (optional): only available for some of the operators in Date filter (for example, next, last X days/months/years.
 
-## Adding Filter Display Settings
+### Adding Filter Display Settings
 
 ![Filter in Dashboard](https://i.imgur.com/9XTZZgl.png)
 
@@ -42,17 +48,9 @@ Let's say you want your embedded dashboard by default to present data in the las
 
 ![Filter value](https://i.imgur.com/xtHCp1o.png)
 
-## Apply Filter Display Settings to the embed token
+To make your dashboard nicer, you can change the `hidden` property to `true`
 
-The code being generated from the Filter Display Settings is shown below
-
-You can get the `filter_name` by using our Embedded Analytics Sandbox, under `filters` section.
-
-![Filter Syntax](https://i.imgur.com/SZrxY8e.png)
-
-For example, you want your user can only see data in the last 6 months by default. 
-
-Let's change the `hidden` property to `true` and you dashboard will become nicer.
+The sample code shows below:
 
 ```jsx
 filters = {
@@ -66,3 +64,7 @@ filters = {
   },
 }
 ```
+
+## Apply Filter Display Settings to the embed token
+
+After done setting up Filter Display, you need to generate embed tokens. For more information, please refer to [this doc](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
