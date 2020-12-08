@@ -22,11 +22,11 @@ In queries, you can use models just like your normal database tables. This means
   <tbody>
     <tr>
       <td><p>Referring a model</p></td>
-      <td><p><code>&#x007B&#x007B #model_name }}</code></p></td>
+      <td><p><code>&#123;&#123; #model_name }}</code></p></td>
     </tr>
     <tr>
       <td><p>Aliasing a model</p></td>
-      <td><p><code>&#x007B&#x007B #model_name alias }}</code> (place alias inside the curly brackets)</p></td>
+      <td><p><code>&#123;&#123; #model_name alias }}</code> (place alias inside the curly brackets)</p></td>
     </tr>
   </tbody>
 </table>
