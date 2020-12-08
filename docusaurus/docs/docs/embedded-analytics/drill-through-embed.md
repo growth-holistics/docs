@@ -38,11 +38,17 @@ Let's say, for example, your dashboard **A** **inside Holistics** can drill to d
 
 ```sql
 drillthroughs = {
-"123": { },
+	"123": { 
+		# other settings of dashboard 123 goes here 
+	},
 
-"456": { },
+	"456": { 
+		# other settings of dashboard 456 goes here
+	},
   
-"789": { }
+	"789": { 
+		# other settings of dashboard 789 goes here
+	}
 
 }
 ```
@@ -81,11 +87,11 @@ drillthroughs = {
   },
   
   "456": { 
-
+		# other settings of dashboard 456 goes here
   },
   
   "789": {
-
+		# other settings of dashboard 456 goes here
   }
 
 }
@@ -93,6 +99,6 @@ drillthroughs = {
 
 In the example above, I want to hide both filter city and country in the destination dashboard and overwrite the default filter value of country (set to Vietnam), I changed the **hidden** value to `true` and change the value inside **default_condition** to `Vietnam`.
 
-## Apply drill_through in the Embed Token
+### Continue with the rest of your setup
 
-After done setting up drill through, you need to generate embed tokens. For more information, please refer to [this doc](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
+After done setting up drill through, you can continue with other setups to embed the dashboard into your application. For more information, please refer to [this doc](/docs/embedded-analytics/index.md#embed-your-dashboard-in-your-application)

@@ -31,8 +31,9 @@ This section will show you the overall steps to embed your Holistics dashboard i
 3. [Configure Permission Settings](/docs/embedded-analytics/permission-settings.md) (optional)
 4. [Configure Filter Display Settings](/docs/embedded-analytics/filter-display-settings.md) (optional)
 5. [Configure Other Settings](/docs/embedded-analytics/other-configurations.md) (optional)
-6. [Generate Embed Tokens](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
-7. [Generate Embed URL and Integrate into your application](/docs/embedded-analytics/integrate-into-application.md#generate-embed-url-and-integrate-into-your-application)
+6. [Configure Embed Drill Through](/docs/embedded-analytics/drill-through-embed.md) (optional)
+7. [Generate Embed Tokens](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
+8. [Generate Embed URL and Integrate into your application](/docs/embedded-analytics/integrate-into-application.md#generate-embed-url-and-integrate-into-your-application)
 
 ## How Embedded Analytics works
 

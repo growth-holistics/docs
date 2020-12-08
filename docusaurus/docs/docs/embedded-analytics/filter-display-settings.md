@@ -65,6 +65,6 @@ filters = {
 }
 ```
 
-## Apply Filter Display Settings to the embed token
+### Continue with the rest of your setup
 
-After done setting up Filter Display, you need to generate embed tokens. For more information, please refer to [this doc](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
+After done setting up Filter Display, you can continue with other setups to embed the dashboard into your application. For more information, please refer to [this doc](/docs/embedded-analytics/index.md#embed-your-dashboard-in-your-application)
