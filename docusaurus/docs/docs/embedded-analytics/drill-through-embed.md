@@ -39,15 +39,15 @@ Let's say, for example, your dashboard **A** **inside Holistics** can drill to d
 ```sql
 drillthroughs = {
 	"123": { 
-		# other settings of dashboard 123 goes here 
+		# other settings of dashboard 123 go here 
 	},
 
 	"456": { 
-		# other settings of dashboard 456 goes here
+		# other settings of dashboard 456 go here
 	},
   
 	"789": { 
-		# other settings of dashboard 789 goes here
+		# other settings of dashboard 789 go here
 	}
 
 }
@@ -87,11 +87,11 @@ drillthroughs = {
   },
   
   "456": { 
-		# other settings of dashboard 456 goes here
+		# other settings of dashboard 456 go here
   },
   
   "789": {
-		# other settings of dashboard 789 goes here
+		# other settings of dashboard 789 go here
   }
 
 }

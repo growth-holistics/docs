@@ -54,3 +54,92 @@ For security purpose, it's recommended to use HTTPS when embedding Holistics in 
 
 ## FAQs
 For all the common questions about Holistics Embedded Analytics, please refer to our [Document](/docs/embedded-analytics/faqs) here for more information.
+
+## Sample code
+
+Below is the sample code of Holistics Embedded Analytics, and we use `Ruby` as the example.
+
+```sql
+# Example code below uses JWT for encoding
+# Execute 'gem install jwt' (or add gem 'jwt' to your GemFile) to install it first
+
+embed_code = 'your_embed_code'
+secret_key = 'your_secret_key'
+
+# Will expire after 1 day, change it to the value you want.
+expired_time = Time.now.to_i + 24 * 60 * 60
+settings = {
+  "enable_export_data": false/true
+}
+
+# Row-level Permission Settings
+permissions = {
+  "row_based": [
+    # permission rule 1
+    {
+      "path": "data_set_name.data_model_name.field_name",
+      "operator": "expected_operator",
+      "modifier": null,
+      "values": [
+      "your_expected_value"
+      ]
+    },
+
+    # permission rule 2
+    {
+      "path": "data_set_name.data_model_name.field_name",
+      "operator": "expected_operator",
+      "modifier": null,
+      "values": [
+      "your_expected_value"
+      ]
+    }
+    
+  ]
+}
+
+# Filter Display Settings
+filters = {
+  "your_filter_name": {
+    "hidden": false/true,
+    "default_condition": {
+      "operator": "THE_OPERATOR",
+      "values": ["your default value"],
+      "modifier": "THE_MODIFIER"
+  }
+}
+
+# Enable Drill Through for your Embedded Dashboard
+drillthroughs = {
+  "destination_dashboard_id_1": {
+    # other settings of this destination dashboard go here
+  },
+  
+  "destination_dashboard_id_2": {
+    # other settings of this destination dashboard go here
+  }
+}
+
+# Add all above settings to the payload
+payload = {
+  settings: settings,
+  permissions: permissions,
+  filters: filters,
+  drillthroughs: drillthroughs,
+  exp: expired_time,
+}
+
+# Generate Embed Token
+token = JWT.encode(payload, secret_key, 'HS256')
+
+```
+
+After that, you need to include the HTML iframe in your application:
+```html
+<!-- Embedded Ruby(erb) template -->
+<iframe src="https://staging.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
+  style="width: 100%; height: 600px;"
+  frameborder="0"
+  allowfullscreen>
+</iframe>
+```
