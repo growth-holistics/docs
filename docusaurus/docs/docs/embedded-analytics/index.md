@@ -137,7 +137,7 @@ token = JWT.encode(payload, secret_key, 'HS256')
 After that, you need to include the HTML iframe in your application:
 ```html
 <!-- Embedded Ruby(erb) template -->
-<iframe src="https://staging.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
+<iframe src="https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
   style="width: 100%; height: 600px;"
   frameborder="0"
   allowfullscreen>
