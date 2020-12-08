@@ -91,7 +91,7 @@ drillthroughs = {
   },
   
   "789": {
-		# other settings of dashboard 456 goes here
+		# other settings of dashboard 789 goes here
   }
 
 }
