@@ -191,6 +191,7 @@ module.exports = {
         'docs/holistics-cli',
         'docs/settings',
         'docs/restrict-access-by-ip',
+        'docs/sso-config',
         'docs/storage-mode',
       ]
     },
