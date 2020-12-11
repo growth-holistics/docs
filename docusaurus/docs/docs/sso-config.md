@@ -10,7 +10,11 @@ slug: /docs/sso-configuration/
 
 We use **SAML (Security Assertion Markup Language)**, a standard that permits identity managers like Okta to safely pass authorization credentials to service providers like Holistics.
 
-**Note:** SAML SSO is only available for companies on our Professional Plan. [Contact sales to learn more →](https://www.jotform.com/form/201282106053441)
+:::info Note
+
+SAML SSO is only available for companies on our Professional Plan. [Contact sales to learn more →](https://www.jotform.com/form/201282106053441)
+
+:::
 
 In order to authenticate your users with SSO/SAML in your organization, you need to Enable SSO. Navigate to `General Settings > Single Sign On > Enable Authenticate with SSO (SAML)`.
 
