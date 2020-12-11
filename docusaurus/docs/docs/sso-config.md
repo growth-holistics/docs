@@ -20,7 +20,7 @@ In order to authenticate your users with SSO/SAML in your organization, you need
 
 ## Okta setup
 
-These are instructions for setting up Holistics SAML SSO with Okta. If you use a different identity provider and need assistance with configuration, please contact our support team.
+These are instructions for setting up Holistics SAML SSO with Okta. If you use a different identity provider and need assistance with configuration, please [contact our support team](mailto:support@holistics.io).
 
 You can always follow steps on Okta's website here:
 
