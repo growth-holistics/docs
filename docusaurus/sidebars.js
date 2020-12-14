@@ -308,6 +308,7 @@ module.exports = {
     'faqs/fan-out-issue',
     'faqs/bigquery-too-many-subqueries-query-too-complex',
     'faqs/bigquery-date-sharded-table',
+    'faqs/holistics-2.7',
   ],
   api: [
     {
