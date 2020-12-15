@@ -89,8 +89,8 @@ The downside is that there's 2 separate learning curve (building the reports wit
 Technically you can do so, and we considered that option for our customers too. However,
 doing so will require you to do the following:
 
-1. Sign up for a new Holistics account (inform us first)
-2. Rename the email addresses of your existing users in the old Holistics account to a different name, say "name+holistics2@company.com)". Our current system don't allow duplicate email accounts across different tenants.
+1. Sign up for a new Holistics account (inform us first).
+2. Rename the email addresses of your existing users in the old Holistics account to a different name, say "name+holistics2@company.com". Our current system don't allow duplicate email accounts across different tenants.
 3. Recreate your existing reports and re-invite your users in the new version.
 
 As you can imagine, that's a fair bit of work on your side. We have tried this with some customers and the migration process for them internally is quite difficult unless they make the migration a priority.
@@ -125,7 +125,7 @@ Yes we will be happy to provide you early access.
 
 Yes you can contact Janice or any of our team members to setup an intro call. We are also gathering interest on either a webinar (or recorded video) soon to share the key differences between Holistics 2.0 and 3.0.
 
-### How is Holistics 3.0 different from ... ?
+### How is Holistics 3.0 different from <name of BI vendor\> ?
 
 Happy to share more details with you over a call, but in general - Holistics focus a lot
 on analytics workflows to make self-service analytics successful. Getting
