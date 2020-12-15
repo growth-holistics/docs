@@ -10,6 +10,26 @@ In this document, we will walk you through the steps to
 - Connect BigQuery to Holistics as a data source.
 
 
+## Permissions required for the Service Accounts
+
+You can check this [official docs from Google](https://cloud.google.com/iam/docs/understanding-roles?&_ga=2.153828155.-2035801214.1528358046#bigquery-roles) for the full list of BigQuery roles and permissions. 
+
+![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq-service-account-permissions.png)
+
+Holistics only need some of these permissions to run on your BigQuery data warehouse. For a quick start, we recommend you to create a Google service account with the **BigQuery User** role.
+
+If you want to have finer control of what Holistics can do on your BigQuery, here are some other alternatives:
+
+- If you want Holistics to **only read from BigQuery**, the Google service account must have at least:
+  - **BigQuery Job User** (to execute queries)
+  - **BigQuery Data Viewer** (to get data from tables)
+
+  Or any role which has: `bigquery.tables.getData` and `bigquery.jobs.create` permissions.
+
+- If you only want to import, transform data/persist your models to your BigQuery, Holistics will need **permission to create/edit tables**. One of these roles will suffice:
+  - **BigQuery Data Editor**
+  - **BigQuery Data Owner**
+
 ## Step 1: Create a Service Account for Holistics
 
 - Go to [Google Cloud Console](https://cloud.google.com/) page. Create a new project if you are starting from scratch, or select an existing project that already contains data you need to model.
