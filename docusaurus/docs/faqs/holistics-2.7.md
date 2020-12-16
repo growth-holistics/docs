@@ -26,13 +26,13 @@ Another issue we are solving is the merging of the roadmaps for all our customer
 
 Click on the help icon on the top right of your application. You will be able to find your version number at the bottom of the menu.
 
-![Holistics Workflow](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png)
+![Holistics Version](https://cdn.holistics.io/docs/v3/faqs/holistics-version.png)
 
 ### How is Holistics 3.0 different from 2.0?
 
 While Holistics 2.0 reports are built using reports from disparate SQL queries (each report contains their own SQL query), Holistics 3.0 reports are built from datasets. And datasets are built from data models. See below diagram
 
-![Holistics Version](https://cdn.holistics.io/docs/v3/faqs/holistics-version.png)
+![Holistics Workflow](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png)
 
 Some additional benefits that Holistics 3.0 has over 2.0 as below:
 
