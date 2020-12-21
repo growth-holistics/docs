@@ -84,6 +84,7 @@ menu__link--sublist {
 
 .inline-container > * {
   padding: 0 20px;
+  flex: 1;
 }
 
 @media (max-width: 992px) {
