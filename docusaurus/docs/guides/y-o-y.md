@@ -5,11 +5,16 @@ slug: /guides/build-year-over-year-metrics/
 
 In this guide, I will walk you through detailed steps on how to calculate year-over-year metrics with Holistics modeling.
 
+<figure class='video-container'>
+  <iframe src="https://cdn.holistics.io/v3/guides/y-o-y/y-o-y-demo-dashboard.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
+
 ## Context
 
 You are working for a travel agency. Let's say you have a table/model called `historical_data` which records all of your bookings and their value. 
 
-![Historical Data](https://cdn.holistics.io/v3/guides/y-o-y/sample-historical-data.png)
+
+![Historical Data](https://cdn.holistics.io/v3/guides/y-o-y/y-o-y.png)
 
 ```sql
 Table historical_data {
@@ -75,9 +80,25 @@ where
 
 In the booking model, create one **custom dimension** for join key and **one measure** to calculate revenue
 
-![join-key](https://cdn.holistics.io/v3/guides/y-o-y/join-key.png)
+```sql
+Model bookings {
 
-![Measure Revenue](https://cdn.holistics.io/v3/guides/y-o-y/measure-rev.png)
+  --Base field
+  field id integer
+  field date_d date
+  field dim_market varchar
+  field commission_usd real
+  
+  --Custom field
+  field join_key = "CONCAT(dim_market,'_',date_d::varchar)"
+  measure revenue = "SUM(commission_price_usd)"
+
+}
+```
+
+<!-- ![join-key](https://cdn.holistics.io/v3/guides/y-o-y/join-key.png)
+
+![Measure Revenue](https://cdn.holistics.io/v3/guides/y-o-y/measure-rev.png) -->
 
 ### Create Last Year Bookings model
 
@@ -97,9 +118,25 @@ from
 
 In the `booking_ly` model, create one **custom dimension** for join key and **one measure** to calculate revenue
 
-![join-key](https://cdn.holistics.io/v3/guides/y-o-y/join-key.png)
+```sql
+Model bookings_ly {
 
-![Last Year revenue](https://cdn.holistics.io/v3/guides/y-o-y/measure-rev-ly.png)
+  --Based Field
+  field id
+  field date_d date
+  field dim_market varchar
+  field commission_usd
+
+  -- Custom Field
+  field join_key = "CONCAT(dim_market, '_',date_d::varchar)"
+  measure revenue_ly = "SUM(commission_price_usd)"
+
+}
+```
+
+<!-- ![join-key](https://cdn.holistics.io/v3/guides/y-o-y/join-key.png)
+
+![Last Year revenue](https://cdn.holistics.io/v3/guides/y-o-y/measure-rev-ly.png) -->
 
 ### Create Dimension model
 
@@ -151,21 +188,44 @@ group by
 
 Create the 1 custom dimension for the **join_key** 3 measures to calculate total **revenue**, **revenue last year** and **revenue year-over-year**.
 
-![join key yoy](https://cdn.holistics.io/v3/guides/y-o-y/join-key-yoy.png)
+```sql
+Model bookings_yoy {
+
+  --Base Field
+  field date_d date
+  field dim_market varchar
+  field revenue real
+  field revenue_ly real
+
+  --Custom Field
+  measure sum_revenue = "SUM(revenue)"
+  measure sum_revenue_ly = "SUM(revenue_ly)"
+  measure revenue_yoy = "sum({{$this.sum_revenue}}) / NULLIF(sum({{$this.sum_revenue_ly}}), 0) - 1"
+
+}
+```
+
+<!-- ![join key yoy](https://cdn.holistics.io/v3/guides/y-o-y/join-key-yoy.png)
 
 ![Rev YoY](https://cdn.holistics.io/v3/guides/y-o-y/rev-yoy.png)
 
 ![Rev Ly YoY](https://cdn.holistics.io/v3/guides/y-o-y/rev-ly-yoy.png)
 
-![Rev YoY %](https://cdn.holistics.io/v3/guides/y-o-y/rev-yoy-percent.png)
+![Rev YoY %](https://cdn.holistics.io/v3/guides/y-o-y/rev-yoy-percent.png) -->
 
 ### Create Dataset
 
 Business users can now drag and drop to explore the data. They can also use filters and set conditions so that they can do comparisons across different years or drill down into specific markets, all without any additional code:
 
+<div class="inline-container">
+
 ![Date d dataset](https://cdn.holistics.io/v3/guides/y-o-y/date-d-dataset.png)
+Year-over-Year comparison by month
 
 ![Market Dataset](https://cdn.holistics.io/v3/guides/y-o-y/market-dataset.png)
+Year-over-Year comparison by market
+
+</div>
 
 ## Final Dashboard
 
