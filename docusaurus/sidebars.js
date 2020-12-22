@@ -302,6 +302,7 @@ module.exports = {
       label: 'Billing',
       items: [
         'faqs/billing/update-address',
+        'faqs/billing/subscribe',
       ]
     },
     'faqs/create-reports-from-sql',
