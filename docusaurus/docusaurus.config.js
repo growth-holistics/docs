@@ -16,7 +16,7 @@ module.exports = {
       searchParameters: {},
     },
     navbar: {
-      title: 'Holistics Docs',
+      title: 'Holistics Docs (3.0)',
       logo: {
         alt: 'Holistics',
         src: 'img/logo.png',
@@ -53,7 +53,7 @@ module.exports = {
         },
         {
           href: 'https://docs-v2.holistics.io',
-          label: 'Holistics 2.0 Docs',
+          label: 'Go to 2.0 Docs',
           position: 'right',
         },
         {
