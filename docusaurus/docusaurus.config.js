@@ -53,7 +53,7 @@ module.exports = {
         },
         {
           href: 'https://docs-v2.holistics.io',
-          label: 'Go to 2.0 Docs',
+          label: '(Go to 2.0 Docs)',
           position: 'right',
         },
         {
