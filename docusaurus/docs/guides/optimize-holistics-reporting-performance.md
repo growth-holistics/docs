@@ -36,4 +36,6 @@ When writing Transform Models, instead of using the normal `model_alias.field_na
 
 When you open a dashboard without cache or refresh a dashboard, each widget will spawn a report query job that takes up a slot in your tenant's job queue. If the number of widgets triggered is greater than the job queue limit, some widgets will be blocked until other widgets are loaded, and free slots become available.
 
+Besides, [Drill Through](/docs/drill-through.md) is a great way to provide additional details without jamming more visuals onto the current dashboard.
+
 Therefore, it is advisable to have **maximum 10 - 15 widgets** per dashboard for better report performance. This will also make your dashboards easier to navigate.
