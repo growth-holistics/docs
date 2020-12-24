@@ -505,7 +505,7 @@ This type of function is used to process date/time value and support both approa
 
 ### How to create calculation with only a subset of my current data
 
-**Question**: How can I create a calculation with only a subset of my current data (using condition inside an aggregate function). <br>
+**Question**: How can I create a calculation with only a subset of my current data (using condition inside an aggregate function). <br/>
 For example, from the eCommerce dataset, what if I want to calculate the total value from the **delivered orders** only (exclude all other cancelled and refunded orders)
 
 **Answer**: Since `Filter function` inside an `Aggregate function` is currently not supported, we recommend that at this moment, you can combine `measure` function with `case when` inside to calculate the data with any specific condition being applied.
