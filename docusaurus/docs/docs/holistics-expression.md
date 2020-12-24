@@ -415,7 +415,7 @@ Return
 
 ### Filter Functions (Coming Soon)
 
-The filter function is a list of filter expressions that are applied to a measure calculation. It only works with measure types that perform aggregation
+The filter function is a list of filter expressions that are applied to a measure calculation. It only works with measure types that perform aggregation.
 
 
 ### Time intelligence functions (Coming Soon)
@@ -503,9 +503,19 @@ This type of function is used to process date/time value and support both approa
 * `or()`
 * ...
 
-### Cannot refer to SQL field in Holistics Expression
-**Question**: My Analyst has created a custom measure/dimension (by SQL) in modeling layer, why I cannot use that measure in Business Calculation / Holistics Expression 
+### How to create calculation with only a subset of my current data
 
-**Answer**: At this moment, we don't support referring to SQL Custom Measure/Dimension in Holistics Expression which is based on AML expression 
-![SQL Custom Measure](https://cdn.holistics.io/docs/holistics-expression/sql-field.png)
-![Not support referring to SQL field in Biz Cal](https://cdn.holistics.io/docs/holistics-expression/biz_cal_notsql.png)
+**Question**: How can I create a calculation with only a subset of my current data (using condition inside an aggregate function). <br>
+For example, from the eCommerce dataset, what if I want to calculate the total value from the **delivered orders** only (exclude all other cancelled and refunded orders)
+
+**Answer**: Since `Filter function` inside an `Aggregate function` is currently not supported, we recommend that at this moment, you can combine `measure` function with `case when` inside to calculate the data with any specific condition being applied.
+
+```sql
+sum(
+  case(
+    when: order_derived.order_status == 'delivered'
+    , then: order_derived.item_value
+    , else: null
+  )
+)
+```
