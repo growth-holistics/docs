@@ -92,3 +92,7 @@ menu__link--sublist {
     display: block;
   }
 }
+
+.margin-vert--lg {
+  margin-bottom: 4rem !important;
+}

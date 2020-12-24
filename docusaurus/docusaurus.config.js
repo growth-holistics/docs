@@ -139,6 +139,10 @@ module.exports = {
       {
         selector: '.markdown img'
       }
+    ],
+    [
+      path.resolve(__dirname, 'plugins', 'docusaurus-get-feedback'),
+      {}
     ]
   ],
 };
