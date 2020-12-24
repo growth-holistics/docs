@@ -21,7 +21,7 @@ Next, if you are working with multiple databases with different SQL dialects, Ho
 
 ## Where to use Holistics Expression
 
-Holistics Expression aims to support both Data Analysts and Explorers to efficiently create calculation thus fulfilling their analytics needs. However, while Analysts work primarily in the modeling layer and prepare reusable measures/calculations, Explorers, on the other hand, view prepared reports and only explore or create calculations on-demand, so that Holistics has introduced two places where Holistics Expression can be created and used. 
+Holistics Expression aims to support both Data Analysts and Explorers to efficiently create calculations thus fulfilling their analytics needs. However, while Analysts work primarily in the modeling layer and prepare reusable measures/calculations, Explorers, on the other hand, view prepared reports and only explore or create calculations on-demand, so that Holistics has introduced two places where Holistics Expression can be created and used. 
 
 ### Business Calculation
 
@@ -35,7 +35,7 @@ In contrast, **Model Field Expression** can only be created in a specific model 
 
 ## How Holistics Expression works
 
-Holistics Expression provides a unified syntax against different SQL dialects for defining any measure (metric) on top of a set of models inside a dataset. For simple measure which only involves a single model, a measure expression work just like an aggregate function in SQL. Behind the scene, when you use a measure in a dataset, it's translated to a simple SQL expression and put into the final query. 
+Holistics Expression provides a unified syntax against different SQL dialects for defining any measure (metric) on top of a set of models inside a dataset. For a simple measure which only involves a single model, a measure expression work just like an aggregate function in SQL. Behind the scene, when you use a measure in a dataset, it's translated to a simple SQL expression and put into the final query. 
 
 With more complicated measures that involve more models, since we know what you are computing, which models and relationships are involved, we can dynamically prepare these dependencies in different parts of the final query with respect to correctness and performance.
 
@@ -497,7 +497,7 @@ This type of function is used to process date/time value and support both approa
 
 **Question**: Can I use `CASE(WHEN:...,THEN:...,ELSE:...)`, `AND()`, `OR()`,...
 
-**Answer**: No, Since Holistics Expression is **case sentitive** and we don't support capitalized letters in our Expression so the exact needs to be followed
+**Answer**: No, Since Holistics Expression is **case sensitive** and we don't support capitalized letters in our Expression so the exact needs to be followed
 * `case(when:...,then:...,else:...)`
 * `and()`
 * `or()`
