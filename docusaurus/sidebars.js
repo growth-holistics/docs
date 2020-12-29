@@ -303,6 +303,7 @@ module.exports = {
       items: [
         'faqs/billing/update-address',
         'faqs/billing/subscribe',
+        'faqs/billing/cancellaion',
       ]
     },
     'faqs/create-reports-from-sql',
