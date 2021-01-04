@@ -34,6 +34,7 @@ Holistics requires below actions to be allowed for all operations working proper
 - `athena:StopQueryExecution`
 - `athena:GetQueryExecution`
 - `athena:ListDatabases`
+- `s3:GetBucketLocation`
 - `s3:PutObject`
 - `s3:GetObject`
 - `s3:DeleteObject`
