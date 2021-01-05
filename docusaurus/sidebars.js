@@ -324,10 +324,15 @@ module.exports = {
     {
       type: 'category',
       collapsed: false,
-      label: 'APIs',
+      label: 'API v1',
       items: [
         'api/jobs',
       ]
     },
+    {
+      type: 'link',
+      label: 'API v2',
+      href: 'v2',
+    }
   ]
 };
