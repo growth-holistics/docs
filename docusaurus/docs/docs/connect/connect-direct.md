@@ -13,7 +13,7 @@ Direct Connection is the simplest method to connect to Holistics. The steps are 
 ### 1. Create a database user
 
 * It's recommended that you create a dedicated database user to connect to Holistics.
-[Learn more here](create-db-user.md)
+[Learn more here.](create-db-user.md)
 
 
 ### 2. Allow access from Holistics IPs
