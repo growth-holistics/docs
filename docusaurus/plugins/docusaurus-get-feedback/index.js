@@ -8,7 +8,7 @@ module.exports = function (context, options) {
           `
           <script>
             let openFeedbackForm = function() {
-              if (window.location.pathname != '/api/v2') {
+              if (window.location.pathname.replace(/\/+$/, "") != '/api/v2') {
                 // create p node to write text
                 const par = document.createElement("p");
                 par.style.textAlign = 'center';
