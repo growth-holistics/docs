@@ -19,6 +19,20 @@ To ensure the performance and stability for both Holistics and the tenant's syst
 
 Furthermore, depending on the nature of the job, it'll be classified into different queues (or pools). For example, a `report job` runs in a different queue than a data transform job.
 
+### Job status
+
+Each job will have the following status:
+
+- **created**: When a job is first triggered (whenever you click `submit` or `create` button), it will have `created` status.
+- **queued**: Depend on the default slot limit of **a specific queue** in your tenant/company, if the slot is currently **not fully occupied**, the `created` job will be `queued`.  
+- **running**: Depend on the available slots of our concurrent running workers, Holistics will then **execute/run** jobs which are currently being `queued`. 
+- **success**: If the job runs successfully, it will have `success` status.
+- **failure**: If the job runs unsuccessfully, it will have `failure` status.
+- **cancelling**: While a job is running, if you manually cancel the job, it will have `cancelling` status. 
+- **cancelled**: If the job is cancelled successfully, it will have `cancelled` status.
+- **already_existed**: When a job have this status, it means that this job currently coincides with the previous jobs **created / queued / being run**.
+
+
 ### The issue you might encounter when there are too many jobs stuck at Created
 
 Your reports are loading so slow.
