@@ -8,7 +8,7 @@ id: import-data
 
 In Holistics, you can import data from other sources (new SQL sources have not been connected, CSVs, Google Sheets...) with [Import Models](import-models.md). The general workflow is:
 
-1. Go to **Data Modeling** page, click **Create -> Add Data Model from Other Sources**, or click the **(+)** next to the folder that you want to put your Import Model in. 
+1. Go to **Data Modeling** page, click **Create -> Add Import Model**, or click the **(+)** next to the folder that you want to put your Import Model in. 
 2. Select a data source type. If there is no available data source of that type, you will be prompted to connect a relevant source (visit [Data Sources](data-connections.md) for more details)
 3. Select the data you want to import.
 4. Change Destination Settings and Sync Configuration to your liking.
