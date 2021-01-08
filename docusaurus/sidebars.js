@@ -211,14 +211,7 @@ module.exports = {
   ],
   guides: [
     'guides/intro',
-    {
-      type: 'category',
-      label: 'Prepare Data',
-      items: [
-        // 'guides/connect-to-data-warehouse',
-        'guides/consolidate-data-from-different-sources',
-      ]
-    },
+  
     {
       label: 'Model Data',
       type: 'category',
@@ -261,6 +254,14 @@ module.exports = {
         'guides/setup-db/bigquery',
         'guides/setup-db/google-cloud-sql',
         'guides/setup-db/postgresql-elephantsql',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Combine Data',
+      items: [
+        // 'guides/connect-to-data-warehouse',
+        'guides/consolidate-data-from-different-sources',
       ]
     },
     {
