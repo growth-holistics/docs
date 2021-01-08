@@ -2,6 +2,10 @@
 title: "Conversion Funnel"
 id: conversion-funnel
 ---
+
+> Since 7th December 2020, we've applied a redesigned version of Conversion Funnel (see our announcement post here). If you are finding information about the legacy Conversion Funnel, please refer to [this document](/docs/charts/conversion-funnel-legacy).
+
+
 **Conversion Funnel** refers to a "journey" that a subject goes through in a particular business context. For example:
 
 - A lead's progress in a sales funnel: lead sourcing  → lead qualified with a sales call → follow-ups → lead becomes customers
@@ -9,25 +13,27 @@ id: conversion-funnel
 
 The Conversion Funnel Chart helps you visualize such journeys and the **conversion rates** between the steps.
 
-# When to use Conversion Funnel?
+## When to use Conversion Funnel?
 
-Conversion Funnel is useful when you want to have full visibility on a process and see where to optimize.
+Conversion Funnel is useful when you want to have full visibility on a process, identify opportunities to improve a drop between steps in the funnel.
 
-![](https://cdn.holistics.io/docs/readme/ce02925-Selection_505.png)
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/conversion-funnel/doc-conversion-funnel.png)
 
-# Create a Conversion Funnel
+## Create a Conversion Funnel
 
 The Conversion Funnel Chart has two components to visualize your funnel: the chart and the table.
 
-The chart will display the overall funnel, while the table shows a detailed break-down of the funnel over a dimension.
+The chart will display the overall funnel, while the table shows a detailed break-down of the funnel over multiple legends.
+- **Breakdown**: help you break your funnel down by one dimension. In our example, we want to see this conversion funnel by country so we dragged the Country field in.
+- **Values**: each value field you drag in here will represent a step in the funnel. In our example, we used 4 values to build that funnel: Number of people who visited the page (`Sum of Visited`), Number of people who signed in (`Sum of Signed In`), number of people who viewed listings (`Sum of Viewed Listings`), number of people who booked a hotel (`Sum of Booked Hotel`).
 
-- **X Axis:** the dimension containing categories that you want your measures to be broken down
-- **Legend:** the dimension containing sub-categories that further break down your measures
-- **Y Axis:** This is where you place the measures to quantify the steps in your funnel. In the example above, we used Registered Users, Purchased Customers and Repeated Customers as measurements of our funnel.
+Note that you can change the steps' order by re-arranging the fields' order in visualization settings.
 
-![](https://cdn.holistics.io/docs/readme/0bbab1e-ezgif-4-0996b10d9.gif)
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/conversion-funnel/conversion-funnel-creation.gif)
 
-# Styling options
+## Styling options
 
 - **Columns color:** choose the color for your the columns
 - **Circle color:** choose the color for the circle containing the overall conversion rate
+
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/conversion-funnel/conversion-funnel-styles.gif)
