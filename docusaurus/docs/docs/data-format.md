@@ -67,4 +67,4 @@ Holistics currently supports 27 currencies:
 You can change them to week, month, quarter or year as your preference. 
 
 ### True/False
-A Boolean value of either a True or False. We do not support other formats for this type of data.
+A Boolean value of either a True or False. We do not support other formats for this type of data at this moment.
