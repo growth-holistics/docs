@@ -14,7 +14,7 @@ module.exports = function (context, options) {
               par.style.padding = '25px';
               par.style.background = '#fbfbfb';
               par.style.borderRadius = '4px';
-              const text = document.createTextNode("Is this document helpful for you? ")
+              const text = document.createTextNode("💬 Is this document helpful for you? ")
               par.appendChild(text);
 
               // create a link to open feedbackform
