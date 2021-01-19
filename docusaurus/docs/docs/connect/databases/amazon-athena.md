@@ -73,3 +73,16 @@ First, you need to create Athena table to be used as schema-on-read during query
 Then you can build report, view results, and make charts.
 
 **Note**: In AWS Athena Schema and Data source are the same thing (https://docs.aws.amazon.com/athena/latest/ug/create-database.html). If you don't specify the schema in your query, the query will be executed on the default schema.
+
+## FAQ
+
+### ATHENA_NAME_ERROR
+
+*Sometimes you'll receive this error with pattern like this:
+`ATHENA_NAME_ERROR: HIVE_METASTORE_ERROR: com.facebook.presto.spi.PrestoException: Error: name expected at the position ... of ... but 'special character' is found.`*
+
+There is a reason for that:
+
+- Special characters other than underscore (_) are not supported for Table, Database and columns names.
+- Although you may succeed in creating table, view, database, or column names that contain special characters other than underscore by enclosing them in backtick (`) characters, subsequent DDL or DML queries that reference them can fail.
+- For more details please refer to the official docs of AWS Athena [here](https://docs.aws.amazon.com/athena/latest/ug/tables-databases-columns-names.html)
