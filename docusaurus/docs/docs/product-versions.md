@@ -199,5 +199,7 @@ If you signed up after 18 February 2020, you mostly are on our latest version 3.
 
 ![](https://cdn.holistics.io/docs/readme/d8fd890-Screen_Shot_2020-09-16_at_11.21.25_AM.png)
 
-## My company is using Holistics version 2.0 / 2.5 / 2.7, how can we upgrade to Holistics 3.0?
-If your team is using our old versions and would like to experience our latest product version, please contact us via email support@holistics.io.
+## My company is using Holistics version 2.0 / 2.5 , how can we upgrade to Holistics 3.0?
+Existing Holistics customers on version 2.0 and 2.5 can upgrade to a special version, Holistics 2.7.  Holistics 2.7 is a hybrid version that allows users to get the full functionality of both Holistics 3.0 and Holistics 2.0/2.5.
+
+We prepared an <a href = "https://docs.holistics.io/faqs/holistics-2.7"> FAQ on Holistics 2.7 </a> to answer some of those questions. If you have more questions, feel free to reach out to our team for more information!

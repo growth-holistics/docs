@@ -371,6 +371,8 @@ redirects:
     dst: /docs/dropdown-filter
   - src: /report-filters/#date-filter
     dst: /docs/date-filter
+  - src: /docs/date-filters
+    dst: /docs/filters/date-filters
   - src: /report-filters/#date-range-filter
     dst: /docs/date-range-filter
   - src: /report-filters/#list-input-filter
