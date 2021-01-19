@@ -211,7 +211,7 @@ module.exports = {
   ],
   guides: [
     'guides/intro',
-  
+
     {
       label: 'Model Data',
       type: 'category',
@@ -294,7 +294,8 @@ module.exports = {
     },
     'guides/optimize-holistics-reporting-performance',
     'guides/using-user-attributes-in-aml',
-    'guides/y-o-y'
+    'guides/y-o-y',
+    'guides/filter-by-measure'
   ],
   faqs: [
     'faqs/intro',
