@@ -295,7 +295,8 @@ module.exports = {
     'guides/optimize-holistics-reporting-performance',
     'guides/using-user-attributes-in-aml',
     'guides/y-o-y',
-    'guides/filter-by-measure'
+    'guides/filter-by-measure',
+    'guides/top-bottom-N-filter'
   ],
   faqs: [
     'faqs/intro',
