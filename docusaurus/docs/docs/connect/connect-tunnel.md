@@ -123,7 +123,8 @@ Thus, if you are using MacOS, after your data source has been created successful
     3. replace `-M` with `-M 0`
     4. remove `-S <socket_path>`
 3. Run the modified command, e.g. `sudo su <user> -c '/usr/local/bin/autossh -M 0 -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
-4. Keep the command running on terminal, and refresh Holistics page to see if the connection is working.
+4. Refresh Holistics page to see if the connection is working.
+5. Keep the command at step 3 running to keep the tunnel connection. `autossh` already has some built-in features to maintain the connection, but, for example, you still need to run the command again after restarting your machine.
 
 ## Set up Reverse SSH Tunnels Manually
 
