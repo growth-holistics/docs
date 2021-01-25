@@ -24,11 +24,11 @@ With our automated bash script, connecting Holistics to your data source using a
 ### B. Guide
 1. Enter the Display Name of the data source and choose your Database Type.
 2. Choose **Use reverse tunnel**
-3. Fill in the `Host` and `Port` where your database can be accessed from your proxy server. **NOTE**: If your database in on an AWS machine, specifying `localhost` may not work, so use the machine's local IP instead (e.g. '172.31.2.1')    
+3. Fill in the `Host` and `Port` where your database can be accessed from your proxy server. **NOTE**: If your database in on an AWS machine, specifying `localhost` may not work, so use the machine's local IP instead (e.g. '172.31.2.1')
 
 ![](https://cdn.holistics.io/docs/readme/c58f94d-create_reverse_tunnel_data_source.png)
 
-4. Click `Generate Script` and wait for the script to be generated  
+4. Click `Generate Script` and wait for the script to be generated
 
 ![](https://cdn.holistics.io/docs/readme/a2ca237-reverse_tunnel_command_4.png)
 
@@ -77,7 +77,7 @@ Finally, the data source will be deleted.
 The script takes the following actions (in order):
 
 1. Create Holistics Directory
-Creates a directory to store all files related to the whole process.  
+Creates a directory to store all files related to the whole process.
 Full path: `$HOME/.holistics`
 
 2. Install Packages
@@ -99,12 +99,12 @@ When there is an error with the Data Source that you connected using the automat
 
 1. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running
 
-2. Check if your proxy server can connect to the database successfully using: 
+2. Check if your proxy server can connect to the database successfully using:
     - `ping <database_host_ip>`
     - `telnet <database_host_ip> <database_port>`
     - A database CLI. For example, using `mysql`:
 
-```bash 
+```bash
 mysql -h <database_host_ip> -P <database_port> -u <db_username> -p
 ```
 
@@ -118,11 +118,11 @@ The script should work fine up until the last step of setting up automated servi
 Thus, if you are using MacOS, after your data source has been created successfully on Holistics and the script has finished, you will need to run and manage the tunnel manually :
 1. In the terminal output of our automated script, you should see an ssh command right after `Running temporary tunnel`. It should be something like: `sudo su <user> -c 'ssh -f -M -S <socket_path> -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
 2. Modify the command by:
-    i. replacing `ssh` with `/usr/local/bin/autossh`
-    ii. remove `-f` to run the command in foreground (optional, so that you can use `Ctrl-C` to stop the tunnel)
-    iii. replace `-M` with `-M 0`
-    iv. remove `-S <socket_path`
-3. Run modified command, e.g. `sudo su <user> -c '/usr/local/bin/autossh -M 0 -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
+    1. replacing `ssh` with `/usr/local/bin/autossh`
+    2. remove `-f` to run the command in foreground (optional, so that you can use `Ctrl-C` to stop the tunnel)
+    3. replace `-M` with `-M 0`
+    4. remove `-S <socket_path>`
+3. Run the modified command, e.g. `sudo su <user> -c '/usr/local/bin/autossh -M 0 -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
 4. Keep the command running on terminal, and refresh Holistics page to see if the connection is working.
 
 ## Set up Reverse SSH Tunnels Manually
@@ -240,7 +240,7 @@ You should be good to go.
 ![](https://cdn.holistics.io/docs/readme/377ae81-Screenshot_9.png)
 
 6. Send the public key to Holistics Support at support@holistics.io, and then receive the port range
-7. Download Bitvise SSH Client (Tunnelier) via [https://www.bitvise.com/download-area](https://www.bitvise.com/download-area) 
+7. Download Bitvise SSH Client (Tunnelier) via [https://www.bitvise.com/download-area](https://www.bitvise.com/download-area)
 8. Open Tunnelier
 9. Fill in the ‘Server’ section as in the next screenshot  10. Click ‘Client key manager’
 10. Click ‘Client key manager’
