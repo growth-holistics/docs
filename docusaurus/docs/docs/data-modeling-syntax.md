@@ -75,15 +75,15 @@ left join val on {{ #ecommerce_orders.id }} = val.order_id -- Use model name
   <tbody>
     <tr><td><p>Referring a base dimension or custom dimension</p>
 </td>
-<td><p><code>&#123;&#123; #model_name.field_name}}</code></p>
+<td><p><code>&#123;&#123; #model_name.field_name }}</code></p>
 </td></tr>
 <tr><td><p>Referring a measure</p>
 </td>
-<td><p><code>&#123;&#123; #model_name.measure_name}}</code></p>
+<td><p><code>&#123;&#123; #model_name.measure_name }}</code></p>
 </td></tr>
 <tr><td><p>Getting all fields</p>
 </td>
-<td><p><code>&#123;&#123; #model_name.*}}</code></p>
+<td><p><code>&#123;&#123; #model_name.* }}</code></p>
 </td></tr>
   </tbody>
 </table>
