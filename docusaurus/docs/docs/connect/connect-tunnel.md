@@ -117,14 +117,10 @@ If all the above checks return successful results, please send the output of the
 The script should work fine up until the last step of setting up automated service `h_autossh` (see this [section](#e-script-operations-automated) for info about `h_autossh`), because it has not supported MacOS services.
 Thus, if you are using MacOS, after your data source has been created successfully on Holistics and the script has finished, you will need to run and manage the tunnel manually :
 1. In the terminal output of our automated script, you should see an ssh command right after `Running temporary tunnel`. It should be something like: `sudo su <user> -c 'ssh -f -M -S <socket_path> -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
-2. Modify the command by:
-    1. replacing `ssh` with `/usr/local/bin/autossh`
-    2. remove `-f` to run the command in foreground (optional, so that you can use `Ctrl-C` to stop the tunnel)
-    3. replace `-M` with `-M 0`
-    4. remove `-S <socket_path>`
-3. Run the modified command, e.g. `sudo su <user> -c '/usr/local/bin/autossh -M 0 -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
+2. (Optional) Remove `-f` in the command to run the command in foreground, so that you can use `Ctrl-C` to stop the tunnel
+3. Run the modified command, e.g. `sudo su <user> -c 'ssh -M -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
 4. Refresh Holistics page to see if the connection is working.
-5. Keep the command at step 3 running to keep the tunnel connection. `autossh` already has some built-in features to maintain the connection, but, for example, you still need to run the command again after restarting your machine.
+5. Keep the command at step 3 running to keep the tunnel connection. You will have to manage and maintain the process manually. For example, you will need to run the command again after restarting your machine.
 
 ## Set up Reverse SSH Tunnels Manually
 
