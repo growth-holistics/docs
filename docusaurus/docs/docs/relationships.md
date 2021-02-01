@@ -77,3 +77,21 @@ from products_merchants pm
 left join products p on pm.product_id = p.id
 left join merchants m on pm.merchant_id = m.id
 ```
+
+## Auto-detected Relationships 
+
+In some cases, when creating table models, you will find that we have already created relationships for you.
+
+This can be done because we have detected foreign keys in your current Data Warehouse and generate relationships accordingly.
+
+For example, you have already added foreign keys for your tables (Users, Orders, Order Items, Products).
+
+![](https://cdn.holistics.io/v3/relationships/fk.png)
+
+If you create table models from those tables, we will rely on the foreign keys (FK) to apply relationships accordingly.
+
+![](https://cdn.holistics.io/v3/relationships/rls-list.png)
+
+:::info Note
+Please note that since this operation rely on foreign keys, at this moment it's only applicable to PostgreSQL, MySQL, Microsoft SQL Server.
+:::
