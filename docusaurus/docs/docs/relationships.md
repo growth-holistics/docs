@@ -93,5 +93,5 @@ If you create table models from those tables, we will rely on the foreign keys (
 ![](https://cdn.holistics.io/v3/relationships/rls-list.png)
 
 :::info Note
-Please note that since this operation rely on foreign keys, at this moment it's only applicable to PostgreSQL, MySQL, Microsoft SQL Server.
+Please note that since this operation relies on foreign keys, at this moment it's only applicable to PostgreSQL, MySQL, Microsoft SQL Server.
 :::
