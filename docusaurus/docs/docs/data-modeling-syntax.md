@@ -1,6 +1,5 @@
 ---
-title: "Data Modeling Syntax"
-id: data-modeling-syntax
+title: "Modeling Syntax"
 ---
 
 ## Where the syntax is used

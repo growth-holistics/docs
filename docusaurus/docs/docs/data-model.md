@@ -1,10 +1,9 @@
 ---
-title: "Data Models"
-id: data-model
+title: "Data Model"
 ---
-## What is Holistics's Data Model?
+## What is Data Model?
 
-A Data Model is like a view, a "virtual table" that sits on top of your actual data table. You can easily manipulate Data Models to add or remove semantic information without touching the underlying data.
+In Holistics, a data model is like a view, a "virtual table" that sits on top of your actual data table. You can easily manipulate Data Models to add or remove semantic information without touching the underlying data.
 
 ![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
 
