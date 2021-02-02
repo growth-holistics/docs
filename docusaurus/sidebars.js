@@ -2,17 +2,14 @@ module.exports = {
   docs: [
     {
       type: 'category',
-      label: 'Introduction',
+      label: 'Getting Started',
       items: [
         'docs/intro',
-        'docs/for-data-teams',
-        'docs/for-business-teams',
       ]
     },
     {
       type: 'category',
       label: 'Connect Database',
-      collapsed: false,
       items: [
         'docs/connect/connect',
         'docs/connect/connect-direct',
@@ -56,17 +53,19 @@ module.exports = {
       type: 'category',
       label: 'Data Modeling',
       items: [
-        'docs/data-modeling',
+        // 'docs/data-modeling',
+        'docs/modeling/intro',
+        'docs/data-model',
         {
           type: 'category',
-          label: 'Data Model',
+          label: 'Types of Data Model',
           items: [
-            'docs/data-model',
             'docs/base-models',
             'docs/transform-models',
             'docs/import-models',
           ]
         },
+        'docs/datasets',
         {
           type: 'category',
           label: 'Concepts',
@@ -90,7 +89,6 @@ module.exports = {
       items: [
         'docs/reporting',
         'docs/dashboards',
-        'docs/datasets',
         'docs/explore-data',
         'docs/widgets',
         {
@@ -210,8 +208,15 @@ module.exports = {
     },
   ],
   guides: [
-    'guides/intro',
-
+    {
+      label: 'Introduction',
+      type: 'category',
+      items: [
+        'guides/intro',
+        'docs/for-data-teams',
+        'docs/for-business-teams',
+      ]
+    },
     {
       label: 'Model Data',
       type: 'category',

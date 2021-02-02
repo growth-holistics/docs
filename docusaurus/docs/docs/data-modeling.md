@@ -2,6 +2,9 @@
 title: "Data Modeling"
 id: data-modeling
 ---
+
+_This is an old modeling page. Please refer to [the new modeling page](/docs/modeling/)_
+
 Data modeling refers to the process of applying business logic to make sense of physical data. This process aims to:
 
 - Consolidate data from multiple data sources

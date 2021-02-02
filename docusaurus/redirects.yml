@@ -499,3 +499,7 @@ redirects:
 
   - src: /docs/sftp-schedules
     dst: /v2.0/docs/sftp-schedules/
+
+  # modeling redirects
+  - src: /docs/data-modeling
+    dst: /docs/modeling

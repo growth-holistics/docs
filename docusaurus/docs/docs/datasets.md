@@ -1,11 +1,12 @@
 ---
 title: "Datasets"
-id: datasets
 ---
 
-## What is Holistics's Dataset?
+## What is Dataset?
 
-Dataset is a collection of [Data Models](data-model.md) that share the same interest and have relationships with one another. It is similar to a set of database tables with join keys and join paths pre-defined by the analyst. Technically, a Dataset is a **tool that generate SQL queries** base on the dimensions, measures and conditions that you selected. 
+In Holistics, a dataset is a collection of [Data Models](data-model.md) that share the same interest and have relationships with one another. It is similar to a set of database tables with join keys and join paths pre-defined by the analyst.
+
+Technically, a Dataset is a **tool that generate SQL queries** base on the dimensions, measures and conditions that you selected. 
 
 ![](https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png)
 
