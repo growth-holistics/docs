@@ -14,7 +14,7 @@ There are three main reasons Holistics might not be able to recognize your data.
 
 This problem happens when your dataset contains a location name that can exist in multiple countries. A few examples of this problem are:
 
-* "Georgia" is a country in Euroasia but also a state of the United States
+* "Georgia" is a country in Eurasia but also a state of the United States
 * "Paris" is a city of France (we all know this), but also a city of Texas state in the United States
 
 To help Holistics recognize your location data better, the first step is to choose a location type for the data.
@@ -25,7 +25,7 @@ Without any configuration, our initial map (from this dataset) will look like th
 
 ![](https://res.cloudinary.com/holistics/image/upload/v1601608041/Tuan/Map%20/wronglocation_jqjvp4.gif)
 
-As you can see, all the states in the US are colored except Georgia. In this case, Holistics recognizes [Georgia as a country in Euroasia](https://en.wikipedia.org/wiki/Georgia_(country)) (to the south of Russia) rather than [a state of the US](https://en.wikipedia.org/wiki/Georgia_(U.S._state)).
+As you can see, all the states in the US are colored except Georgia. In this case, Holistics recognizes [Georgia as a country in Eurasia](https://en.wikipedia.org/wiki/Georgia_(country)) (to the south of Russia) rather than [a state of the US](https://en.wikipedia.org/wiki/Georgia_(U.S._state)).
 
 In order to fix this, we should "tell" Holistics that all of our location data is "State" rather than "Country".
 
