@@ -1,5 +1,5 @@
 ---
-title: Transform data
+title: Transforming data
 ---
 
 After you import data from your sources, data is still in "raw" state and needs to be transformed to be usable in reports and explorations. For example:
@@ -7,7 +7,7 @@ After you import data from your sources, data is still in "raw" state and needs 
 * You imported data from MongoDB, and the data you need is still in a nested field
 * You imported data from two financial platforms of your company, and need to combine them to have a full view of your customer activities.
 
-This guide will walk you through the steps to transform your data with [Holistics's Transform Model](https://docs.holistics.io/docs/transform-models).
+This guide will walk you through the steps to transform your data with [Holistics's Transform Model](/docs/transform-models).
 
 ## What is a Transform Model?
 

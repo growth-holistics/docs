@@ -1,6 +1,5 @@
 ---
-title: "Import Data"
-id: import-data
+title: "Importing Data from Other Sources"
 ---
 ## How to import data
 

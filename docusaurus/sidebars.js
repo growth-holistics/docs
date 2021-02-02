@@ -76,8 +76,6 @@ module.exports = {
             'docs/storage-settings',
           ]
         },
-        'docs/import-data',
-        'docs/transform-data',
         'docs/data-modeling-syntax',
         'docs/holistics-expression',
         'docs/business-calculation',
@@ -225,7 +223,6 @@ module.exports = {
         'guides/add-metadata-on-top-of-physical-tables',
         'guides/add-and-manage-your-model-relationships',
         'guides/add-custom-dimensions-and-measures',
-        'guides/transform-data',
         'guides/data-models',
         'guides/third-party-models',
         'guides/datasets',
@@ -253,7 +250,6 @@ module.exports = {
     {
       type: 'category',
       label: 'Spinning up SQL Databases',
-      collapsed: false,
       items: [
         'guides/setup-db/intro',
         'guides/setup-db/bigquery',
@@ -263,17 +259,18 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Combine Data',
+      label: 'Combining & Transforming Data',
       items: [
         // 'guides/connect-to-data-warehouse',
         'guides/consolidate-data-from-different-sources',
+        'docs/import-data',
+        'guides/transform-data',
       ]
     },
     {
       label: 'Working with NoSQL data',
       type: 'category',
       items: [
-        'guides/mongodb-reporting',
         'guides/handle-nested-json',
         'guides/how-to-work-with-pipedrives-custom-fields',
       ]
@@ -297,6 +294,7 @@ module.exports = {
         'guides/map/improve-map-precision',
       ]
     },
+    'guides/mongodb-reporting',
     'guides/optimize-holistics-reporting-performance',
     'guides/using-user-attributes-in-aml',
     'guides/y-o-y',

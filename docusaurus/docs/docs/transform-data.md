@@ -1,6 +1,8 @@
 ---
 title: "Transform Data"
 ---
+
+_[Click here](/guides/transform-data.md) for a updated version of this guide_
 ## How to transform data
 
 ![](https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png)
