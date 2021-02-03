@@ -29,6 +29,11 @@ There are some major differences between Business Calculation and Model Field Ex
 - **Business Calculations** operate on the result-set of the exploration activities (where relationship among models is not stricly involved) while **Model Field Expressions** is calculated inside its models (and requires `modeling relationships` if it involves fields in different models).
 
 ## Create Business Calculation
+
+:::info Note
+Please note that in order to use Business Calculation in any datasets or reports, you need to at least have EXPLORE permission in those datasets or reports.
+:::
+
 In Exploration View (when you're exploring dataset or report), just simply click on `+Add Field` in Visualization Panel and select +Add Business Calculation
 ![Add Business Calculation](https://i.imgur.com/zg3cCbX.png)
 
