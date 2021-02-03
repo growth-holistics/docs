@@ -1,11 +1,11 @@
 ---
-title: "Transform Models"
+title: "Transform Model"
 ---
-## What is Transform Model?
+## Definition
 
 ![](https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png)
 
-Transform Models (or Derived Models) are created from `SELECT` statements that perform **data transformations** on other tables and models. This feature is essential for analysts to create reusable data components, do complex data cleaning and standardizing operations on their raw data.
+Holistics Transform Model (or Derived Model) is data model created from `SELECT` statements that perform **data transformations** on other tables and models. This feature is essential for analysts to create reusable data components, do complex data cleaning and standardizing operations on their raw data.
 
 At the moment, you can create Transform Models from SQL. More methods to create Transform Models will be available in the future.
 

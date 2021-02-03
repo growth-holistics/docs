@@ -1,5 +1,5 @@
 ---
-title: "Modeling Syntax"
+title: "Referencing Models in SQL"
 ---
 
 ## Where the syntax is used

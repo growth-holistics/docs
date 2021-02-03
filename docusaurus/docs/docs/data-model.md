@@ -23,7 +23,7 @@ To fully grasp the concept of Data Model, let's go through the following points:
     - [Base Models](base-models.md) 
     - [Import Models](import-models.md) 
     - [Transform Models](transform-models.md) 
-- [Dependencies](transform-models.md) 
+- [Dependencies](transform-models.md#model-dependencies) 
 - [Relationships](relationships.md) 
 - [Persistence/Storage settings](storage-settings.md) 
 

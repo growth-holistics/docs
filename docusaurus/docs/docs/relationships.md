@@ -1,23 +1,25 @@
 ---
 title: "Relationships"
-id: relationships
 ---
-A relationship between two models specifies how those two models can be joined in a [Dataset](datasets.md). It includes the two fields as join key, and the relationship type between them.
+
+## Definition
+
+Holistics relationship allows you to define "joins" between 2 models. It includes the two fields as join key, and the relationship type between them. This concept is similar to how you define 'relationship' between 2 SQL tables.
 
 ![](https://cdn.holistics.io/docs/readme/601d194-relationships.png)
 
-## Create Relationships
+Currently we support:
+* One-to-one (1-1) relationship
+* One-to-many (1-n) relationship
 
-At the model structure tab, you can add relationships to a dimension (Base Dimension or Custom Dimension) but **not to Measures.**
 
-![](https://cdn.holistics.io/docs/readme/249aa5d-create_relationship.gif)
+<!-- At the model structure tab, you can add relationships to a dimension (Base Dimension or Custom Dimension) but **not to Measures.** -->
 
-By default, Holistics only support **one-to-one (1 - 1)** and one-to-many (1 - n) relationships. Please refer to the following sections about how to create:
+<!-- ![](https://cdn.holistics.io/docs/readme/249aa5d-create_relationship.gif) -->
 
-- [Relationship on two keys (or more)](relationships.md#relationship-on-two-keys-or-more-) 
-- [Many-to-many relationship](relationships.md#many-to-many-relationship)
 
-## Relationship on two keys (or more)
+
+## Relationship with Composite Keys
 
 There are cases where models must be joined on two keys. For example, last year's sales aggregation by cities vs. this year's sales aggregation by cities:
 
@@ -51,7 +53,7 @@ join last_year ly
     on concat(ty.city, ty.month) = concat(ly.city, ly.month) -- using one compound key
 ```
 
-## Many-to-many relationship
+## Many-to-many (n-n) Relationship
 
 It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationship, you will need a junction model so that the relationships is turned in to 1 - n - 1.
 
@@ -78,20 +80,17 @@ left join products p on pm.product_id = p.id
 left join merchants m on pm.merchant_id = m.id
 ```
 
-## Auto-detected Relationships 
+## Auto Creation of Relationships
 
-In some cases, when creating table models, you will find that we have already created relationships for you.
+In some databases where defining foreign key relationships are supported, Holistics automatically detect the underlying database relationships and automatically create them for you.
 
-This can be done because we have detected foreign keys in your current Data Warehouse and generate relationships accordingly.
+Currently the list of supported databases are: PostgreSQL, MySQL, Microsoft SQL Server.
 
-For example, you have already added foreign keys for your tables (Users, Orders, Order Items, Products).
+<!-- For example, you have already added foreign keys for your tables (Users, Orders, Order Items, Products).
 
 ![](https://cdn.holistics.io/v3/relationships/fk.png)
 
 If you create table models from those tables, we will rely on the foreign keys (FK) to apply relationships accordingly.
 
-![](https://cdn.holistics.io/v3/relationships/rls-list.png)
+![](https://cdn.holistics.io/v3/relationships/rls-list.png) -->
 
-:::info Note
-Please note that since this operation relies on foreign keys, at this moment it's only applicable to PostgreSQL, MySQL, Microsoft SQL Server.
-:::

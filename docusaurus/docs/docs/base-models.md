@@ -1,9 +1,8 @@
 ---
-title: "Base Models"
-id: base-models
+title: "Base Model"
 ---
 
-Base Models are created directly from tables in a database that you already connected. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures to extend on the original data.
+Base Model is a data model **created directly from an existing SQL table**. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures to extend on the original data.
 
 ![](https://cdn.holistics.io/docs/readme/5c3fa09-Selection_269.png)
 

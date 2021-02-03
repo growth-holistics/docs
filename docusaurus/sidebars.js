@@ -17,7 +17,7 @@ module.exports = {
         'docs/connect/dont-have-sql-database',
         {
           type: 'category',
-          label: 'Databases Guides',
+          label: 'Specific Databases',
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
@@ -66,12 +66,12 @@ module.exports = {
           ]
         },
         'docs/datasets',
+        'docs/relationships',
         {
           type: 'category',
           label: 'Concepts',
           items: [
             'docs/model-fields',
-            'docs/relationships',
             'docs/data-types',
             'docs/storage-settings',
           ]
@@ -247,6 +247,7 @@ module.exports = {
         'guides/schedule-reports-and-dashboards',
       ]
     },
+    // TODO: Should we move this into Docs? At a later date.
     {
       type: 'category',
       label: 'Spinning up SQL Databases',

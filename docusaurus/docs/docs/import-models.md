@@ -1,17 +1,17 @@
 ---
-title: "Import Models"
+title: "Import Model"
 ---
-## What is Import Model?
+## Definition
 
-Import Models are created when you [Import Data](import-data.md). Under the hood, an Import Model is a data model coupled with mechanisms to help you import data from other sources (API connection, refresh schedule, data persistence, type casting...).
+Holistics Import Model is data model created when you [Import Data](import-data.md). Under the hood, an Import Model is a data model coupled with mechanisms to help you import data from other sources (API connection, refresh schedule, data persistence, type casting...).
 
 ![](https://cdn.holistics.io/docs/readme/8f5e478-Selection_181.png)
 
-## Create Import Models
+## Creating Import Model
 At Data Modeling page, simply click **Create -> Add Data Model from Other Sources -> Select Import Source.**
 
 
-## Edit Import Model
+## Editting Import Model
 After creating the import model, you can still adjust its settings (destination and sync configuration). 
 
 You tend to edit the import model whenever:

@@ -1,7 +1,7 @@
 ---
 title: 'Spinning up SQL databases'
 slug: '/guides/setup-db/'
-sidebar_label: 'Intro'
+sidebar_label: 'Introduction'
 ---
 
 If you [don't have a SQL database](/docs/connect/dont-have-sql-database.md), this page shows you how to can spin up one quickly for data warehousing purposes.
