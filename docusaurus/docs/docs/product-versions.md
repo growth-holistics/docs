@@ -203,3 +203,15 @@ If you signed up after 18 February 2020, you mostly are on our latest version 3.
 Existing Holistics customers on version 2.0 and 2.5 can upgrade to a special version, Holistics 2.7.  Holistics 2.7 is a hybrid version that allows users to get the full functionality of both Holistics 3.0 and Holistics 2.0/2.5.
 
 We prepared an <a href = "https://docs.holistics.io/faqs/holistics-2.7"> FAQ on Holistics 2.7 </a> to answer some of those questions. If you have more questions, feel free to reach out to our team for more information!
+
+## Features not yet supported in 3.0
+
+Not all features in 2.0 are available in 3.0 yet. These are features **not yet** present in Holistics 3.0:
+
+- **Reporting:** No more Query Templates (replaced with Data Modeling), KPI Comparison Time Period
+- **Data Imports:** Google Drive import
+- **Data Delivery:** Data Alerts
+- **Filters:** Parent-child Filters, List filter (type), no more filter templates (replaced by filters 3.0)
+- **Data Sources**: Oracle, Druid
+- **Data Imports Limitations:** Post Import Query and Apply Conditions, New Column Source Expression
+- **Data Transform Limitations:** New Adhoc Column; Post Transform Query, Suffix Options for Create Table
