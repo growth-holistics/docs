@@ -1,21 +1,31 @@
 ---
-title: "Relationships"
+title: "Model Relationship"
 ---
 
 ## Definition
 
-Holistics relationship allows you to define "joins" between 2 models. It includes the two fields as join key, and the relationship type between them. This concept is similar to how you define 'relationship' between 2 SQL tables.
+Holistics Model Relationship allows you to define "joins" between 2 models. It includes the two fields as join key, and the relationship type between them. This concept is similar to how you define 'relationship' between 2 SQL tables.
 
 ![](https://cdn.holistics.io/docs/readme/601d194-relationships.png)
 
-Currently we support:
-* One-to-one (1-1) relationship
-* One-to-many (1-n) relationship
+Currently Holistics support **one-to-one (1-1)** and **one-to-many (1-n)** relationships.
 
 
-<!-- At the model structure tab, you can add relationships to a dimension (Base Dimension or Custom Dimension) but **not to Measures.** -->
 
-<!-- ![](https://cdn.holistics.io/docs/readme/249aa5d-create_relationship.gif) -->
+## Creating Model Relationship
+
+### Manual
+
+To create model relationship, simply go to the model, at a Dimension field, click on Context Menu, Add Relationship, and choose the destination model and field.
+
+![](https://cdn.holistics.io/docs/readme/249aa5d-create_relationship.gif)
+
+### Auto Detection
+
+In some databases where defining foreign key relationships are supported, Holistics automatically detect the underlying database relationships and automatically create them for you.
+
+Currently the list of supported databases are: PostgreSQL, MySQL, Microsoft SQL Server.
+
 
 
 
@@ -79,12 +89,6 @@ from products_merchants pm
 left join products p on pm.product_id = p.id
 left join merchants m on pm.merchant_id = m.id
 ```
-
-## Auto Creation of Relationships
-
-In some databases where defining foreign key relationships are supported, Holistics automatically detect the underlying database relationships and automatically create them for you.
-
-Currently the list of supported databases are: PostgreSQL, MySQL, Microsoft SQL Server.
 
 <!-- For example, you have already added foreign keys for your tables (Users, Orders, Order Items, Products).
 
