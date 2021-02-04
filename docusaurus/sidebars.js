@@ -58,24 +58,24 @@ module.exports = {
         'docs/data-model',
         {
           type: 'category',
-          label: 'Types of Data Model',
+          label: "Data Model's Types",
           items: [
             'docs/base-models',
             'docs/transform-models',
             'docs/import-models',
           ]
         },
-        'docs/datasets',
-        'docs/relationships',
         {
           type: 'category',
-          label: 'Concepts',
+          label: "Data Model's Attributes",
           items: [
             'docs/model-fields',
             'docs/data-types',
             'docs/storage-settings',
           ]
         },
+        'docs/datasets',
+        'docs/relationships',
         'docs/data-modeling-syntax',
         'docs/holistics-expression',
         'docs/business-calculation',
