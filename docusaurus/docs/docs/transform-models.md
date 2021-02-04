@@ -3,17 +3,46 @@ title: "Transform Model"
 ---
 ## Definition
 
-![](https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png)
+<!-- ![](https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png) -->
 
-Holistics Transform Model (or Derived Model) is data model created from `SELECT` statements that perform **data transformations** on other tables and models. This feature is essential for analysts to create reusable data components, do complex data cleaning and standardizing operations on their raw data.
+In Holistics, a Transform Model (or SQL Model) is a data model created from a SQL `SELECT` statements that perform **data transformations** on other tables/models.
 
-At the moment, you can create Transform Models from SQL. More methods to create Transform Models will be available in the future.
+You can create Transform Model for many different purposes:
+- To do data cleaning, standardizing operations from the raw data (usually stored in based models)
+- To pre-aggregate large amount of data for performance improvement purpose
+- Building reusable models to be used in multiple places, avoid repeating the same SQL query/logic.
 
-## When to use?
 
-- When raw data in your [Base Models](base-models.md) are not in usable state, and need to be cleaned
-- When you have a complicated transformation that involve many steps
-- When your data is large and need pre-aggregation to improve query performance
+At the moment, you can create Transform Models using SQL. More methods to create Transform Models will be available in the future.
+
+## Creating Transform Model
+Simply go to **Data Modeling** page, click **Create -> Add Data Model from SQL**
+
+![](https://cdn.holistics.io/docs/readme/66ef5d4-cfd982b-edit_model_from_sql.gif)
+
+### Referencing Other Models
+
+In your SQL query, it is recommended that you should reference directly to other data models, instead of querying the physical table. For example:
+
+```
+select 
+    {{ #o.user_id }}
+    , {{ #oi.orders_count }} as total_orders_count
+    , {{ #oi.aov }} as average_order_value
+    , min( {{ #o.order_created_date }} ) as first_order_date
+  from {{ #orders_master oi }}  
+  left join {{ #ecommerce_orders o }} on {{ #o.id }} = {{ #oi.order_id }}
+  group by 1
+```
+
+Doing this will:
+
+- Decouple the logical and physical aspect of the database. You woulnd't be able to worry about whether there exists an `orders_master` table in the underlying database.
+- Let Holistics build a proper dependency graph between the data models, helping with data flow.
+
+
+Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](data-modeling-syntax.md).
+
 
 ## Different states of the Transform Model
 
@@ -65,29 +94,6 @@ from model_a
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
 
-## Create Transform Models
-Simply go to **Data Modeling** page, click **Create -> Add Data Model from SQL**
-
-```sql
-select 
-    {{ #o.user_id }}
-    , {{ #oi.orders_count }} as total_orders_count
-    , {{ #oi.aov }} as average_order_value
-    , min( {{ #o.order_created_date }} ) as first_order_date
-  from {{ #orders_master oi }}  
-  left join {{ #ecommerce_orders o }} on {{ #o.id }} = {{ #oi.order_id }}
-  group by 1
-```
-
-When running the query above, Holistics will compile it into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](data-modeling-syntax.md).
-
-
-![](https://cdn.holistics.io/docs/readme/66ef5d4-cfd982b-edit_model_from_sql.gif)
-
-To edit a Transform Data Model, click on Custom SQL under Source to open the SQL editor window.
-
-
-![](https://cdn.holistics.io/docs/readme/17e7023-5dc6d24-create_model_from_SQL.gif)
 
 
 ## Model Dependencies 
