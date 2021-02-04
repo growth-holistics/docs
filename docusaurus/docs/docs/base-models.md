@@ -2,11 +2,13 @@
 title: "Base Model"
 ---
 
+## Definition
+
 Base Model is a data model **created directly from an existing SQL table**. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures to extend on the original data.
 
-![](https://cdn.holistics.io/docs/readme/5c3fa09-Selection_269.png)
-
 The goal of creating base model is to "load" an existing SQL table into the Holistics modeling layer.
+
+![](https://cdn.holistics.io/docs/readme/5c3fa09-Selection_269.png)
 
 
 ## Creating Base Model

@@ -3,9 +3,14 @@ title: "Import Model"
 ---
 ## Definition
 
-Holistics Import Model is data model created when you [Import Data](import-data.md). Under the hood, an Import Model is a data model coupled with mechanisms to help you import data from other sources (API connection, refresh schedule, data persistence, type casting...).
+In Holistics, Import Model is a data model created when you want to **import data from other data source into SQL database** (EL in ELT).
+
+Under the hood, an Import Model is a data model coupled with an Extract-Load mechanism to help you load data from other data sources (MongoDB, CSV, Google Sheets, etc). Refer to this [Import Data](import-data.md) page for a detailed tutorial on importing data.
 
 ![](https://cdn.holistics.io/docs/readme/8f5e478-Selection_181.png)
+
+
+
 
 ## Creating Import Model
 At Data Modeling page, simply click **Create -> Add Data Model from Other Sources -> Select Import Source.**

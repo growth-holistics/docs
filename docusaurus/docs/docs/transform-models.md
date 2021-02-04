@@ -13,14 +13,14 @@ You can create Transform Model for many different purposes:
 - Building reusable models to be used in multiple places, avoid repeating the same SQL query/logic.
 
 
-At the moment, you can create Transform Models using SQL. More methods to create Transform Models will be available in the future.
+At the moment, you can create Transform Models using SQL. In the future, you'll be able to do this with Python or other languages.
 
 ## Creating Transform Model
 Simply go to **Data Modeling** page, click **Create -> Add Data Model from SQL**
 
 ![](https://cdn.holistics.io/docs/readme/66ef5d4-cfd982b-edit_model_from_sql.gif)
 
-### Referencing Other Models
+### Querying other models
 
 In your SQL query, it is recommended that you should reference directly to other data models, instead of querying the physical table. For example:
 
@@ -44,12 +44,15 @@ Doing this will:
 Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](data-modeling-syntax.md).
 
 
-## Different states of the Transform Model
+## Persisting model's results into SQL table
 
-After creating the Transform Models, you can write (**persist**) the data back into a table in your data warehouse. 
+When defining your Transform Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled interval, the models' SQL query will be executed, and write the results into a database table.
 
-### Persisted
-If you select this option, the Transform Model will be backed by a physical table in your data warehouse (Think of this similar to "materialized view" concept in standard SQL databases). The table will be updated with new data following a schedule of your choice.
+![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png)
+
+
+### Persisted model
+If you select this option, the Transform Model will be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases. 
 
 When you refer to a persisted model in another transformation, you will be querying from the table instead of rerunning the whole transformation sequence. The final query will look like this:
 
@@ -68,8 +71,10 @@ from persisted_model_a
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
 - It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
 
-### Not persisted
-If you choose to not persist your Transform Model, the model will resemble a "view" in your database. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence. 
+### Non-persisted model
+If you choose to not persist your Transform Model, the model will **resemble a "view" in your database**. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence.
+
+When querying a "non-persisted transform model", the compiled SQL will usually contain a CTE (SQL `WITH` statement). Something like:
 
 ```sql
 with model_a as (
@@ -89,6 +94,7 @@ from model_a
 
 - **Pros:** Have visibility of the whole transformation sequence 
 - **Cons:** Possible higher load to your database, and slower query.
+
 
 **Advise:** keep your model not persisted when
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
