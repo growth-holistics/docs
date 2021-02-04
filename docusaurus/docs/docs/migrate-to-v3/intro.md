@@ -1,6 +1,6 @@
 ---
 title: "Migrating to Holistics 3.0"
-slug: /migrate-to-v3/
+slug: /docs/migrate-to-v3/
 ---
 
 ## Why am I here?
