@@ -8,9 +8,9 @@ Our latest version is Holistics 3.0 which evolves around the Data Modeling Layer
 ## Why did Holistics decide to make a move to version 3.0?  
 Since we realized that creating reports directly from SQL can cause report sprawl scenario. Although they are seemingly quick and easy to generate, SQL-based reports are non-reusable and hard to manage, especially when your team has to deal with a huge amount of data. That's why we came up with version 3.0.
 
-As we mentioned above, the core value of our latest version is [Data Modeling Layer](https://docs.holistics.io/docs/data-modeling): 
+As we mentioned above, the core value of our latest version is [Data Modeling Layer](/docs/modeling): 
 - If you are a Data Analyst, our semantic layer can help you match your organization’s physical data with business logic, build reusable Data Models for future complex analyses and reports, or share them with the business teams to explore. 
-- If you are a non-technical person with keen eyes for numbers, you might want to explore data yourself without relying too much on data analysts, but are still intimidated by SQL. In that case, our [Datasets](https://docs.holistics.io/docs/datasets) and [Explore Data feature](https://docs.holistics.io/docs/explore-data) will be most useful for you.
+- If you are a non-technical person with keen eyes for numbers, you might want to explore data yourself without relying too much on data analysts, but are still intimidated by SQL. In that case, our [Datasets](/docs/datasets.md) and [Explore Data feature](/docs/explore-data) will be most useful for you.
 
 ## How many versions are there in Holistics?  
 In brief, there are four different versions with different :
@@ -202,7 +202,7 @@ If you signed up after 18 February 2020, you mostly are on our latest version 3.
 ## My company is using Holistics version 2.0 / 2.5 , how can we upgrade to Holistics 3.0?
 Existing Holistics customers on version 2.0 and 2.5 can upgrade to a special version, Holistics 2.7.  Holistics 2.7 is a hybrid version that allows users to get the full functionality of both Holistics 3.0 and Holistics 2.0/2.5.
 
-We prepared an <a href = "https://docs.holistics.io/faqs/holistics-2.7"> FAQ on Holistics 2.7 </a> to answer some of those questions. If you have more questions, feel free to reach out to our team for more information!
+We prepared an [FAQ on Holistics 2.7](/faqs/holistics-2.7) to answer some of those questions. If you have more questions, feel free to reach out to our team for more information!
 
 ## Features not yet supported in 3.0
 
