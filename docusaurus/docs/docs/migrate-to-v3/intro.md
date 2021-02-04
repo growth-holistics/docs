@@ -2,3 +2,74 @@
 title: "Migrating to Holistics 3.0"
 slug: /migrate-to-v3/
 ---
+
+## Why am I here?
+
+You're here because:
+
+- If you signed up for Holistics before March 2020, your account is on version 2.0 of Holistics.
+- You somehow heard about [Holistics 3.0](https://holistics.io/holistics-3) with all the self-service data reporting and data modeling capabilities. You're intrigued and wanted to try.
+- This page explains to you about the difference between 2.0 and 3.0, and lay out details of migration for you.
+<!-- - But 2.0 and 3.0 are not compatible, so a Holistics Account Manager put you on a hybrid version where you can maintain both 2.0 reports and create new 3.0 reports. We call this **version 2.7.** -->
+
+
+## First, what is Holistics 3.0 and how is it better?
+
+Holistics 3.0 is our next version of Holistics with a totally **different report-creation paradigm**.
+
+Holistics 2.0 is designed as a "SQL to charts" BI tool. Where you write a SQL query (with some dynamic filters) and save it as a report.
+
+![](https://cdn.holistics.io/docs/v3/migration/2.0-mechanism.png)
+
+While simple, the downside of this approach is:
+
+- **Fixed Reporting:** Non-technical users cannot build their own reports without knowing SQL.
+- **SQL definitions sprawl:** As reports increase, reports definitions get duplicated all over the place.
+
+Holistics 3.0 takes a different approach by introducing a data modeling layer:
+
+![](https://cdn.holistics.io/docs/v3/migration/3.0-mechanism.png)
+
+
+With Holistics 3.0, you will get:
+
+- **Self-service:** Non-technical users can build their own reports without relying on data teams.
+- **Central definitions:** All business logic are centralized and organized in one place.
+
+:::info
+**3.0 and 2.0 are not directly compatible**: Because both took very different approach ("SQL to charts" vs "modeling-based"), it's hard to provide an automated migration/upgrade from 2.0 to 3.0
+:::
+
+## Ok I'm interested. How can I upgrade to 3.0?
+
+In order to upgrade to 3.0, our Account Manager will put you in a **hybrid version called 2.7**.
+
+* Upgrade to 2.7
+* Migrate from SQL-based reports to modeling-based reports
+* Once all SQL reports are migrated, upgrade to 3.0
+
+## What is Holistics 2.7?
+
+Think of it as a Holistics version where both 2.0 and 3.0 functionalities are available to you.
+
+* You can keep your existing 2.0 reports
+* You can create new 3.0 reports based on existing 2.0 reports
+* Once all 2.0 reports are moved over to 3.0, you can ask your Account Manager to turn off 2.0 completely.
+
+This approach provides an incremental upgrade path where you can keep your existing business operations (2.0 reports), while experimenting with the new 3.0 report creation paradigm.
+
+[Learn more](/faqs/holistics-2.7)
+
+
+## Features not yet supported in 3.0
+
+Not all features in 2.0 are available in 3.0 yet. These are features **not yet** present in Holistics 3.0:
+
+- **Reporting:** No more Query Templates (replaced with Data Modeling), KPI Comparison Time Period
+- **Data Imports:** Google Drive import
+- **Data Delivery:** Data Alerts
+- **Filters:** Parent-child Filters, List filter (type), no more filter templates (replaced by filters 3.0)
+- **Data Sources**: Oracle, Druid
+- **Data Imports Limitations:** Post Import Query and Apply Conditions, New Column Source Expression
+- **Data Transform Limitations:** New Adhoc Column; Post Transform Query, Suffix Options for Create Table
+

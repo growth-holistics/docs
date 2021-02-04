@@ -22,12 +22,6 @@ That version of Holistics (SQL -> Charts) which a number of our customers are us
 
 Another issue we are solving is the merging of the roadmaps for all our customers. Otherwise, the roadmap plans for Holistics 2.0 will get increasingly limited.
 
-### How can I find out my current version of Holistics?
-
-Click on the help icon on the top right of your application. You will be able to find your version number at the bottom of the menu.
-
-![Holistics Version](https://cdn.holistics.io/docs/v3/faqs/holistics-version.png)
-
 ### How is Holistics 3.0 different from 2.0?
 
 While Holistics 2.0 reports are built using reports from disparate SQL queries (each report contains their own SQL query), Holistics 3.0 reports are built from datasets. And datasets are built from data models. See below diagram
