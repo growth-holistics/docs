@@ -200,8 +200,16 @@ module.exports = {
         'docs/data-caching',
         'docs/customer-support',
         'docs/enterprise-features',
-        'docs/product-versions',
         'docs/concurrent-workers',
+      ]
+    },
+    {
+      type: 'category',
+      label: '2.0 to 3.0 Migration',
+      items: [
+        // 'docs/migrate-to-v3/intro',
+        'faqs/holistics-2.7',
+        'docs/product-versions',
       ]
     },
   ],
@@ -317,7 +325,6 @@ module.exports = {
     'faqs/fan-out-issue',
     'faqs/bigquery-too-many-subqueries-query-too-complex',
     'faqs/bigquery-date-sharded-table',
-    'faqs/holistics-2.7',
   ],
   api: [
     {
