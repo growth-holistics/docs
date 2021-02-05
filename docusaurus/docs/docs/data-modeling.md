@@ -1,6 +1,5 @@
 ---
 title: "Data Modeling"
-id: data-modeling
 ---
 
 _This is an old modeling page. Please refer to [the new modeling page](/docs/modeling/)_

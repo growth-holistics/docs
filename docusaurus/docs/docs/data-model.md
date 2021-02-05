@@ -11,7 +11,7 @@ From a model structure's view we can see the following components:
 
 - **Source:** Each Model could be generated from Database Table, SQL or Exploration Result.
 - **Dependencies:** A map to visualize the dependencies between current models and other models.
-- **Fields:** Including Base Dimensions (originally from the table or SQL), Custom Dimensions and Measures
+- **[Fields](model-fields.md):** Including Base Dimensions, Custom Dimensions and Measures
 - **Relationships:** Defining how the model connects to other models by specifying the join key and relationship type
 - **Persistence:** Improve model loading performance by turning your logical data model into a physical table in your database.
 
