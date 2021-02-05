@@ -61,9 +61,7 @@ This approach provides an incremental upgrade path where you can keep your exist
 
 ## Can you tell me more about the impact between Holistics 2.7 and Holistics 3.0? 
 
-Here's the slide deck on the difference between Holistics 2.7 and Holistics 3.0.
-
-<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQZuCxAoZCHDaY5P_vLdg_HZFFa7cCedT6kBpsCDml183g79YTHwJmiNqSN04x5I9imGTojpFtxYeJ7/embed?start=false&loop=false&delayms=3000" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+Here's a [slide deck on the difference between Holistics 2.7 and Holistics 3.0.](https://docs.google.com/presentation/d/108kvhrTZHerOVj6uwbTWSSeORWjKcrPE1hmCB-ESuMM/edit#slide=id.gbbff7bc6d6_0_45)
 
 
 ## Features not yet supported in 3.0
