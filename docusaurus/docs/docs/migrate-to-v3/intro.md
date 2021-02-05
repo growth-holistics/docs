@@ -1,5 +1,5 @@
 ---
-title: "Migrating to Holistics 3.0"
+title: "Migrating to the new Holistics (3.0 and 2.7)"
 slug: /docs/migrate-to-v3/
 ---
 
@@ -7,7 +7,7 @@ slug: /docs/migrate-to-v3/
 
 You're here because:
 
-- If you signed up for Holistics before March 2020, your account is on version 2.0 of Holistics.
+- If you signed up for Holistics before March 2020, your account is likely to be version 2.0 (or 2.5) of Holistics.
 - You somehow heard about [Holistics 3.0](https://holistics.io/holistics-3) with all the self-service data reporting and data modeling capabilities. You're intrigued and wanted to try.
 - This page explains to you about the difference between 2.0 and 3.0, and lay out details of migration for you.
 <!-- - But 2.0 and 3.0 are not compatible, so a Holistics Account Manager put you on a hybrid version where you can maintain both 2.0 reports and create new 3.0 reports. We call this **version 2.7.** -->
@@ -40,13 +40,12 @@ With Holistics 3.0, you will get:
 **3.0 and 2.0 are not directly compatible**: Because both took very different approach ("SQL to charts" vs "modeling-based"), it's hard to provide an automated migration/upgrade from 2.0 to 3.0
 :::
 
-## Ok I'm interested. How can I upgrade to 3.0?
+## Ok I'm interested. How can I upgrade to this new version of Holistics?
 
-In order to upgrade to 3.0, our Account Manager will put you in a **hybrid version called 2.7**.
+In order to upgrade to 3.0, please fill up this [form](https://docs.google.com/forms/d/1O310P4Sqwy_BXlUhIOnqwy525cvPu-PAw-OsuAvyYq4/)
 
-* Upgrade to 2.7
-* Migrate from SQL-based reports to modeling-based reports
-* Once all SQL reports are migrated, upgrade to 3.0
+After we received your request, we will enable Holistics 2.7 for you within a day.
+
 
 ## What is Holistics 2.7?
 
@@ -54,11 +53,15 @@ Think of it as a Holistics version where both 2.0 and 3.0 functionalities are av
 
 * You can keep your existing 2.0 reports
 * You can create new 3.0 reports based on existing 2.0 reports
-* Once all 2.0 reports are moved over to 3.0, you can ask your Account Manager to turn off 2.0 completely.
 
 This approach provides an incremental upgrade path where you can keep your existing business operations (2.0 reports), while experimenting with the new 3.0 report creation paradigm.
 
 [Learn more](/faqs/holistics-2.7)
+
+
+## Can you tell me more about the impact between Holistics 2.7 and Holistics 3.0? 
+
+Here's a [slide deck on the difference between Holistics 2.7 and Holistics 3.0.](https://docs.google.com/presentation/d/108kvhrTZHerOVj6uwbTWSSeORWjKcrPE1hmCB-ESuMM/edit#slide=id.gbbff7bc6d6_0_45)
 
 
 ## Features not yet supported in 3.0
