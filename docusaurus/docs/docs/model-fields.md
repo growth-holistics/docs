@@ -53,6 +53,31 @@ Base dimensions can only be hidden, and cannot be removed via the UI.
 
 To extend on base dimension, you can create Custom Dimension by supplying a formula. For example, given a `birth_date` field, you can create custom dimension `age` to determine how old a user is.
 
+```
+Model users {
+  type: 'table'
+  label: 'Users'
+  table_name: 'public.users'
+
+  // .. other basic fields
+
+  dimension birth_date {
+    label: 'Birth Date'
+    type: 'datetime'
+    definition: @sql{{ birth_date }};;
+  }
+
+  dimension age {
+    label: 'Age'
+    type: 'number'
+    definition: @sql {{ date_part('year', current_date) -
+                        date_part('year', {{ #THIS.birth_date }}) }};;
+  }
+
+}
+```
+
+
 ![](https://cdn.holistics.io/docs/readme/5d601d9-create_cfield.png)
 
 Custom dimensions are created using SQL syntaxes with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
