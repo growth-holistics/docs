@@ -190,6 +190,7 @@ module.exports = {
         'docs/customer-support',
         'docs/restrict-access-by-ip',
         'docs/sso-config',
+        'docs/settings',      
       ]
     },
     {
@@ -199,8 +200,6 @@ module.exports = {
         'docs/enterprise-features',
         'docs/query-editor',
         'docs/holistics-cli',
-        'docs/settings',
-        'docs/restrict-access-by-ip',
       ]
     },
     {

@@ -1,7 +1,9 @@
 ---
-title: "Settings"
-id: settings
+title: "Admin Settings"
 ---
+
+The Admin settings can be accessed by going to Organization -> [More Settings](https://secure.holistics.io/manage/settings).
+
 ## General Settings
 
 ### Time Zone
@@ -10,7 +12,7 @@ id: settings
 
 The time zone set will be applied to your relative date resolution (i.e `yesterday`, `2 weeks ago`,...)
 
-##Friendly Loading Message
+## Friendly Loading Message
 
 Please check [Friendly Loading Message](friendly-loading-messages.md)
 
