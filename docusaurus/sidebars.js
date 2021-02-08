@@ -181,26 +181,26 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Other Features',
+      label: 'Adminstration',
       items: [
-        'docs/query-editor',
-        'docs/holistics-cli',
-        'docs/settings',
+        'docs/data-security',
+        'docs/data-caching',
+        'docs/concurrent-workers',
+        'docs/job-queue-management',
+        'docs/customer-support',
         'docs/restrict-access-by-ip',
         'docs/sso-config',
-        'docs/storage-mode',
       ]
     },
     {
       type: 'category',
-      label: 'Generic Information',
+      label: 'Other Features',
       items: [
-        'docs/job-queue-management',
-        'docs/data-security',
-        'docs/data-caching',
-        'docs/customer-support',
         'docs/enterprise-features',
-        'docs/concurrent-workers',
+        'docs/query-editor',
+        'docs/holistics-cli',
+        'docs/settings',
+        'docs/restrict-access-by-ip',
       ]
     },
     {
