@@ -51,7 +51,7 @@ In general, the issue might happen because:
 
 ## Default slots for specific job queues
 
-Below is the current list of queues (and their default slots, i.e. number of jobs running concurrently) for each tenant:
+Below is the current list of queues (and their default slots, i.e. number of jobs running concurrently) for each account. Do note that the Embedded Analytic features utilize a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager:
 
 <table>
 <thead>
@@ -126,6 +126,27 @@ Below is the current list of queues (and their default slots, i.e. number of job
     <td>1. Validate Table Structure in Data Transform 
     <br/>2. Validate Query in Data Transform
     <br/>3. Preview Data Transform
+    </td>
+  </tr>
+</tbody>
+</table>
+
+
+
+<table>
+<thead>
+  <tr>
+    <th>Embed Analytics Queue</th>
+    <th>Default Slot</th>
+    <th>Action included</th>
+  </tr>
+</thead>
+<tbody>
+      <td>Embed</td>
+    <td>0</td>
+    <td>1. Execute Embedded Dashboard Widget/Report  
+    <br/>2. Export Embedded Dashboard
+    <br/>3. Export Embedded Dashboard Widget/Report
     </td>
   </tr>
 </tbody>
