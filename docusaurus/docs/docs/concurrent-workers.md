@@ -35,13 +35,13 @@ Custom officers are therefore in place to properly permit travellers to enter th
 
 ![New-Character-Illustrations-Feb-2019--Recovered-_Artboard-1](https://holistics.io/blog/content/images/2019/03/New-Character-Illustrations-Feb-2019--Recovered-_Artboard-1.png)
 
-## Use-Case: Embedded Analytics
+## Embedded Analytics - Embed Workers
 
-Holistics Embedded Analytics feature allows you to embed your dashboard onto your webpage. It is as simple as embedding a YouTube video with compact iframes ([link](https://www.holistics.io/features/embedded-analytics/)). With an embedded dashboard, you can now empower your customers with the data analytics. 
+Holistics' Embedded Analytics feature uses a special worker type called an Embed Worker. These workers sole usage is to support your embedding of Holistics' Dashboards into your webpage or app.
 
-As you scale your business, you will realize that you have more customers wanting to look into the dashboards. This inevitably slows down the querying process as multiple SQL queries are sent to your database at the same time. Concurrent Workers come in to ensure that the process of querying these visualization becomes a smooth process for all your customers. The more Concurrent Workers you have, the faster your customers get their results they need. 
+As you scale your business, you will have inreasing simultaneous dashboard viewers. This inevitably slows down the querying process as multiple SQL queries are sent to your database at the same time. Embed Workers come in to ensure that the process of querying these visualization becomes a smooth process for all your customers. The more Embed Workers you have, the faster your customers get the results they need. 
 
-The minimum Concurrent Workers required for our Embedded Analytics featured is 3. You will be able to add more Concurrent Workers as you scale your business. If you wish to find out more about Embedded Analytics, feel free to head to our documentation page ([link](https://docs.holistics.io/docs/embedded-analytics)). Otherwise, watch our short 4mins video guide:
+Embed Workers can be toggled and increased from the Embedded Analytics Manager ([link](https://secure.holistics.io/tools/embed))  The minimum number Embed Workers required for our Embedded Analytics featured is 3 with a (current) maximum of 9. If you wish to find out more about Embedded Analytics, feel free to head to our documentation page ([link](https://docs.holistics.io/docs/embedded-analytics)). For  a quick overview, you can watch our short 4mins video guide:
 
  
 <iframe width="560" height="315" src="https://www.youtube.com/embed/9ujTNLLxxVA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
