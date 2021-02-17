@@ -37,7 +37,7 @@ With Holistics 3.0, you will get:
 - **Central definitions:** All business logic are centralized and organized in one place.
 
 :::info
-**3.0 and 2.0 are not directly compatible**: Because both took very different approach ("SQL to charts" vs "modeling-based"), it's hard to provide an automated migration/upgrade from 2.0 to 3.0
+**3.0/2.7 and 2.0/2.5 are not directly compatible**: Because both took very different approach ("SQL to charts" vs "modeling-based"), it's hard to provide an automated migration/upgrade from 2.0 to 3.0
 :::
 
 ## Ok I'm interested. How can I upgrade to this new version of Holistics?
