@@ -319,7 +319,8 @@ module.exports = {
         'faqs/billing/subscribe',	
         'faqs/billing/cancellation',	
       ] 
-    } ,
+    }
+  ],
   api: [
     {
       type: 'category',
