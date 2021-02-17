@@ -311,12 +311,15 @@ module.exports = {
   ],
   faqs: [
     'faqs/intro',
-    'faqs/billing-and-subscriptions',
-    'faqs/create-reports-from-sql',
-    'faqs/fan-out-issue',
-    'faqs/bigquery-too-many-subqueries-query-too-complex',
-    'faqs/bigquery-date-sharded-table',
-  ],
+    {
+      type: 'category',	
+      label: 'Billing',	
+      items: [	
+        'faqs/billing/update-address',	
+        'faqs/billing/subscribe',	
+        'faqs/billing/cancellation',	
+      ] 
+    } ,
   api: [
     {
       type: 'category',
