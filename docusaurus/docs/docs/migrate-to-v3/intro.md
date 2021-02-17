@@ -42,7 +42,7 @@ With Holistics 3.0, you will get:
 
 ## Ok I'm interested. How can I upgrade to this new version of Holistics?
 
-In order to upgrade to 3.0, please fill up this [form](https://docs.google.com/forms/d/1O310P4Sqwy_BXlUhIOnqwy525cvPu-PAw-OsuAvyYq4/)
+In order to upgrade to the new version of Holistics, please fill up this [form](https://docs.google.com/forms/d/1O310P4Sqwy_BXlUhIOnqwy525cvPu-PAw-OsuAvyYq4/)
 
 After we received your request, we will enable Holistics 2.7 for you within a day.
 
@@ -61,7 +61,11 @@ This approach provides an incremental upgrade path where you can keep your exist
 
 ## Can you tell me more about the impact between Holistics 2.7 and Holistics 3.0? 
 
-Here's a [slide deck on the difference between Holistics 2.7 and Holistics 3.0.](https://docs.google.com/presentation/d/108kvhrTZHerOVj6uwbTWSSeORWjKcrPE1hmCB-ESuMM/edit#slide=id.gbbff7bc6d6_0_45)
+
+
+Here's a [slide deck on the difference between Holistics 2.7 and Holistics 3.0.](https://docs.google.com/presentation/d/108kvhrTZHerOVj6uwbTWSSeORWjKcrPE1hmCB-ESuMM/edit#slide=id.gbbff7bc6d6_0_45) that we went through during the webinar on Feb 2021.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/EbCHiY-k1fk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
 ## Features not yet supported in 3.0
