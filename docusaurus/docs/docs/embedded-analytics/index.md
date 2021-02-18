@@ -3,26 +3,35 @@ title: "Embedded Analytics"
 slug: /docs/embedded-analytics/
 ---
 
-## What is Embedded Analytics
+## Definition
 
-Holistics Embedded Analytics helps you embed a Holistics dashboard inside your own web application so that your customers/users can view the data.
+In Holistics, Embedded Analytics helps you embed a Holistics dashboard inside your own web application so that your customers/users can view the data.
 
-![Embedded Dashboard](https://i.imgur.com/ciC326l.png)
-
-**Sample Use-cases**
+**Use Cases**
 
 - Embed inside your CRM Application, set up the right dashboards for the right customers
 - E-commerce/Retails: Embed dashboards into Web/Mobile App to deliver insights to each merchant
 - Include your Dashboard or Report publicly on your website
 
-**Benefits of Holistics Embedded Analytics**
+**Benefits**
 
 - Your Engineers don't have to waste time building the dashboard for your application from scratch. 
 - Your Viewers/Users don't need to login inside Holistics to view your Dashboard.
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
 
-## Embed your Dashboard in your Application
+![Embedded Dashboard](https://i.imgur.com/ciC326l.png)
+
+## Video Guide
+
+Watch the below video to understand how we set up embedded dashboards step-by-step.
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
+
+
+## Setting Up Embedded
 
 This section will show you the overall steps to embed your Holistics dashboard into your application
 
@@ -35,7 +44,7 @@ This section will show you the overall steps to embed your Holistics dashboard i
 7. [Generate Embed Tokens](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
 8. [Generate Embed URL and Integrate into your application](/docs/embedded-analytics/integrate-into-application.md#generate-embed-url-and-integrate-into-your-application)
 
-## How Embedded Analytics works
+## Mechanism
 
 We use JWT (JSON Web Token) as a mechanism to authenticate the code. This is how it works:
 
@@ -49,13 +58,15 @@ You are required to issue an encrypted token for your customer. The token is for
 - Prevent your customers from faking their identity by simply changing the parameters inside the URL.
 - Expire the token after a specified period of time.
 
+
+
 ## Security
 For security purpose, it's recommended to use HTTPS when embedding Holistics in your side. Please refer to our doc here about [Security in Embedded Analytics](/docs/embedded-analytics/security) for more information
 
 ## FAQs
 For all the common questions about Holistics Embedded Analytics, please refer to our [Document](/docs/embedded-analytics/faqs) here for more information.
 
-## Sample code
+## Sample Code
 
 Below is the sample code of Holistics Embedded Analytics, and we use `Ruby` as the example.
 
