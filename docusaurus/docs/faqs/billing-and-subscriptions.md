@@ -2,7 +2,7 @@
 title: 'Billing and Subscription'
 ---
 
-##Subscribing to a paid plan
+## Subscribing to a paid plan
 
 To subscribe to a plan, you will have to do it within Holistics.
 When you've signed in, click on your company name at the top-right hand corner and then click "Billing & Usage".
@@ -22,40 +22,40 @@ On the [billing page](https://secure.holistics.io/manage/billing):
 This will bring you to our billing portal where you can key in your company information and enter your credit card information (stored and processed by Stripe, not by Holistics).
 Once this is complete, your subscription will be activated and you will also receive an email invite to the billing portal so you can view and download all past and future invoices online.
 
-##Changing Plan or Billing Frequency
+## Changing Plan or Billing Frequency
 At the moment, this is not yet self-service accessible. Please contact your account manager or hello@holistics.io.
 
-##Adding Users or Objects to your plan
+## Adding Users or Objects to your plan
 
 You can change your add-ons (such as additional objects or users) from within Holistics.
 On the [billing page within Holistics](https://secure.holistics.io/manage/billing), scroll down to the add-ons section and toggle the number of additional users and/or objects you would like to purchase. Click on 'Proceed to Payment' to complete payment on our external blling portal.
 Do note that the price shown within the Holistics billing page is what you will have to pay monthly inclusive of the base plan price, not just the new add-ons. It will be reflected correctly when you make payment on the external billing portal.
 
-##Checking your usage
+## Checking your usage
 
 To see how your objects are being counted, go to the [billing page](https://secure.holistics.io/manage/billing) and click on 'Usage Details' under 'Usage Limit'.
 
-##Setting billing contacts
+## Setting billing contacts
 
 By default, the email address used to sign up for the Holistics trial will be set as the primary billing contact. The primary billing contact will receive all invoices and will be ble to perform certain admin billing functions on the external billing platform.
 To change or add billing contacts, contact hello@holistics.io and cc your current primary billing contact or your billing department so we can confirm approval from your end. We will add/change billing contacts and email external billing portal invites. Do remember to check your emal inbox for the invite and accept it to enable access to the external billing portal.
 
-##Update Billing and Company Address
+## Update Billing and Company Address
 
 Your primary billing contact can edit your company's billing address from the [external billing portal](http://portal.holistics.io/).
 
 Once logged in, simply go to the 'Home' page and scroll down to the 'My Account Details' section. The primary contact can click on the blue pencil icon under 'Billing Address' to edit the billing address.
 If you are unable to see the 'Billing Address' section or the blue pencil icon, you are not your company's primary billing contact.
 
-##Changing Invoice Recepients
+## Changing Invoice Recepients
 By default, your invoices will be emailed to your primary billing contact. Email hello@holistics.io to change who should receive the invoices.
 
-##Downloading invoices
+## Downloading invoices
 
 You can download invoices from the [external billing portal](http://portal.holistics.io/). Simply log in to the external billing portal and click on 'Invoices' in the sidebar to view and download invoices.
 
 
-##Cancelling Subscriptiion
+## Cancelling Subscriptiion
 To cancel your subscription, your primary billing contact can easily do so from our [external billing portal](http://portal.holistics.io/).
 
 
