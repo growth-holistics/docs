@@ -113,14 +113,6 @@ Below is the current list of queues (and their default slots, i.e. number of job
     <td>Executing Data Transform (or Storage Settings)</td>
   </tr>
   <tr>
-    <td>Embed</td>
-    <td>0</td>
-    <td>1. Execute Embedded Dashboard Widget/Report  
-    <br/>2. Export Embedded Dashboard
-    <br/>3. Export Embedded Dashboard Widget/Report
-    </td>
-  </tr>
-  <tr>
     <td>Validate</td>
     <td>5</td>
     <td>1. Validate Table Structure in Data Transform 
