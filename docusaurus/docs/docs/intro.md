@@ -6,7 +6,7 @@ sidebar_label: 'What is Holistics?'
 
 ## What is Holistics?
 
-Holistics is a **data modeling & self-service BI platform** that helps you set up and run you BI stack. With Holistics, you can consolidate multiple data sources into your data warehouse, model your data and generate meaningful insights.
+Holistics is a *self-service & data modeling platform* that enables non-technical users to get access to analytics without bothering data teams. Once raw data is stored in a data warehouse, data teams use Holistics to transform, model the data and prepare well-defined datasets and reports for key data consumers.
 
 With Holistics:
 * Data Analysts gain full control of their data flows via Data Modeling layer.
