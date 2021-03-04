@@ -7,6 +7,8 @@ title: "Transform Model"
 
 In Holistics, a Transform Model (or SQL Model) is a data model created from a SQL `SELECT` statements that perform **data transformations** on other tables/models.
 
+Think of transform model as a **view** (or **materialized view**) in your database.
+
 You can create Transform Model for many different purposes:
 - To do data cleaning, standardizing operations from the raw data (usually stored in based models)
 - To pre-aggregate large amount of data for performance improvement purpose
