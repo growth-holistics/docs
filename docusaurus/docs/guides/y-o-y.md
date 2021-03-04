@@ -109,7 +109,7 @@ Model bookings {
 ```sql
 select
   {{ #bookings.id }},
-  ({{ #bookings.date_d }} - '1 year' :: interval) :: date as date_d,
+  ({{ #bookings.date_d }} + '1 year' :: interval) :: date as date_d,
   {{ #bookings.dim_market }},
   {{ #bookings.commission_price_usd }}
 from
