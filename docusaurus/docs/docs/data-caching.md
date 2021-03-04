@@ -15,7 +15,7 @@ While this ensures that your data **always sits securely in your ecosystem** (as
 
 To speed up report loading time, we have auto-enabled **Caching**. When users open a report, instead of running a fresh query against your database, Holistics will fetch the **aggregated result set** from a cache server.
 
-![](https://cdn.holistics.io/docs/readme/6029dd4-7ba1cda-cache-settings.png)
+![](https://cdn.holistics.io/docs/v3/data-caching/cache-settings.png)
 
 This approach brings a few benefits:
 - **Reducing waiting time** for the report viewers
