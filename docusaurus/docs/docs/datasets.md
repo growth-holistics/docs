@@ -1,16 +1,64 @@
 ---
 title: "Datasets"
 ---
+## Definition
 
-## What is Dataset?
+In Holistics, a **dataset** is a collection of related [data models](data-model.md) (and their [relationships](relationships.md)).
 
-In Holistics, a dataset is a collection of [Data Models](data-model.md) that share the same interest and have relationships with one another. It is similar to a set of database tables with join keys and join paths pre-defined by the analyst.
+A dataset has 2 jobs:
+- For end users to perform data exploration
+- Report/chart creations
 
-Technically, a Dataset is a **tool that generate SQL queries** base on the dimensions, measures and conditions that you selected. 
+A dataset can be thought of as a **virtual datamart**. A datamart is a physical database with a curated set of database tables shared for a specific department/business unit for analytics purpose. A dataset can achieve similar results with a datamart, while no physical database being created.
 
-![](https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png)
+A Dataset can also thought as a **tool that generate SQL queries** base on the dimensions, measures and conditions that you selected. 
 
-## Paths between models
+
+<!-- ![](https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png) -->
+
+
+![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif)
+_UI of a dataset exploration_
+
+
+## Using Dataset
+
+### Creating a dataset
+
+To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
+
+First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships enable the paths you need.
+
+![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
+
+In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models. 
+
+You also have the option to create a Dataset directly from Data Models to explore it
+
+
+![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png)
+
+### Explore a dataset
+
+With Dataset, business users can ask and answer questions themselves without relying on the analyst to write SQL at every step in their exploration. 
+
+If you want to start fresh, simply go to the **Dataset** section on Reporting page and click on a Dataset. You will be presented with the Explore screen where you can start dragging in fields, measures, apply conditions, and tweak the visualizations.
+
+![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif)
+
+When you are satisfied with the exploration result, you can save it as a widget in a dashboard.
+
+You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](explore-data.md)
+
+### Share a Dataset
+
+Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
+
+![](https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png)
+
+
+
+## Mechanism: Paths between models
 
 In SQL, joining order between tables determines the result you receive:
 
@@ -184,38 +232,3 @@ To prevent this, Holistics will automatically deactivate the relationship betwee
 It is recommended that you duplicate Cities and Countries models into dedicated models for Users and Merchants. This makes your dataset clearer to the end-user:
 
 ![](https://cdn.holistics.io/docs/readme/c2cb672-Selection_566.png)
-
-## Creating a dataset
-
-To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
-
-First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships enable the paths you need.
-
-![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
-
-In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models. 
-
-You also have the option to create a Dataset directly from Data Models to explore it
-
-
-![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png)
-
-## Explore a dataset
-
-With Dataset, business users can ask and answer questions themselves without relying on the analyst to write SQL at every step in their exploration. 
-
-If you want to start fresh, simply go to the **Dataset** section on Reporting page and click on a Dataset. You will be presented with the Explore screen where you can start dragging in fields, measures, apply conditions, and tweak the visualizations.
-
-![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif)
-
-When you are satisfied with the exploration result, you can save it as an individual report or a widget in a larger dashboard. Saved reports can also be brought into a dashboard as a widget just like any other SQL report.
-To learn more about Visualizations, please refer to the [Visualizations](visualizations.md) page.
-
-You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](explore-data.md)
-
-## Share a Dataset
-
-Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
-
-![](https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png)
-
