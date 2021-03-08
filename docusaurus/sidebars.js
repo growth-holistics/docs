@@ -339,7 +339,15 @@ module.exports = {
     {
       type: 'link',
       label: 'API v2',
-      href: 'v2',
-    }
+      href: '/api/v2',
+    },
+    {
+      type: 'category',
+      collapsed: false,
+      label: 'Tutorials',
+      items: [
+        'api/v2/get-data',
+      ]
+    },
   ]
 };
