@@ -10,6 +10,10 @@ This is useful especially if you need to pass live data to your other applicatio
 
 This tutorial uses Ruby, but you can easily use any other language for it. You can also refer to the [full source code here](https://github.com/holistics/api/blob/main/ruby/report_export.rb).
 
+:::info
+We'll be working on client libraries wrapper around our API. Once done, using the APIs will be simpler by just making a few function calls.
+:::
+
 ## Mechanism
 
 Since Holistics uses a async job queuing system to process job, you can't make a single API call to retrieve the results. We need to submit an 'export request', then wait for the export job to finish, and then make an API call to download the results.
