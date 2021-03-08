@@ -24,3 +24,5 @@ In most cases, the SQL reports only contain SELECT statements. However, in advan
 In this case, you can toggle on Non-select query. If this is not toggled on, the non-SELECT query will be invalid.
 
 ![](https://cdn.holistics.io/docs/v2/readme/2e1ecbd-nonselect.png)
+
+This functionality is available to all account types that has access to Query Editor (i.e Admin & Analyst)
