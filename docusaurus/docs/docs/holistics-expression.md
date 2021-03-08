@@ -493,6 +493,7 @@ This type of function is used to process date/time value and support both approa
 </table>
 
 ## FAQs
+
 ### Holistics Expression is case sensitive
 
 **Question**: Can I use `CASE(WHEN:...,THEN:...,ELSE:...)`, `AND()`, `OR()`,...
@@ -517,5 +518,21 @@ sum(
     , then: order_derived.item_value
     , else: null
   )
+)
+```
+
+### How to handle error Divide by 0
+
+**Question**: When doing division in Business Calculation (field_a/field_b), sometimes I encounter `division by zero` error which is obviously because my Divisor = 0. How should I handle this case?
+
+**Answer**: In this case, you should add conditional expression in your divisor to return NULL whenever it has the value of 0
+
+```sql
+sum(model.field_a)
+/
+case(
+  when: sum(model.field_b) == 0
+    , then: null
+    , else: sum(model.field_b)
 )
 ```
