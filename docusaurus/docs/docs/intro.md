@@ -6,11 +6,26 @@ sidebar_label: 'What is Holistics?'
 
 ## What is Holistics?
 
-Holistics is a *self-service & data modeling platform* that enables non-technical users to get access to analytics without bothering data teams. Once raw data is stored in a data warehouse, data teams use Holistics to transform, model the data and prepare well-defined datasets and reports for key data consumers.
+Holistics is a **self-service BI & data modeling platform** that enables non-technical users to get access to analytics without bothering data teams.
+
+Once raw data is stored in a data warehouse, data teams use Holistics to transform, model the data and prepare well-defined datasets and reports for key data consumers.
 
 With Holistics:
-* Data Analysts gain full control of their data flows via Data Modeling layer.
-* Non-technical users can answer their own business questions without relying too much on the analysts.
+- Data Analysts gain full control of their data pipeline & logic via Data Modeling layer.
+- Non-technical users can answer their own business questions without relying too much on the analysts.
+
+## What makes Holistics different?
+
+One of the key innovations of Holistics is our **SQL-based data modeling layer**, where it allows data users to use familiar and powerful language (SQL) to define a central definition of metrics.
+
+Most other BI platforms are either:
+- Designed with pure SQL approach with no modeling layer in between (which makes it difficult for non-technical users to work with),
+- Or provide a visual drag-and-drop interface with a custom-built data modeling engine instead (which is less flexible for data analysts)
+
+Holistics manges to strike the balance between the two, making it both intuitive for business users to get data (**self-service**), and powerful/friendly for data analysts to work with (**SQL-based modeling**).
+
+![](https://cdn.holistics.io/docs/v3/intro/sql-based-modeling-compare.png)
+
 
 ## How Holistics Works
 
@@ -38,11 +53,11 @@ The way you interact with Holistics depends on your role in the organization:
 * If you are data analysts, data engineers, data leaders... you are **"data builders"** who will make full use of Holistics's functions to build data pipeline and prepare clean data sets ready to be consumed by the whole organization.
 * If you are product managers, sales, marketing team members... who use data to make decisions daily but are less technically inclined, you are **"data consumers"** and have access to only the self-service exploration and reporting layer of Holistics.
 
-For more details on what each role is capable of, you can check the following links:
+<!-- For more details on what each role is capable of, you can check the following links:
 
 * [**What data builders can do with Holistics**](/docs/for-data-teams.md)
 * [**What data consumers can do with Holistics**](/docs/for-business-teams.md)
-
+ -->
 
 
 <!-- ## How Holistics caters different user roles
