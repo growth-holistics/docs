@@ -8,7 +8,7 @@ This short tutorial shows you how to use the Holistics APIs to get report data.
 
 This is useful especially if you need to pass live data to your other applications. For example, you may want to feed a live CSV endpoint of your user segmentation list into your email marketing application so that you can always get fresh data upon retrieving them.
 
-This tutorial uses Ruby, but you can easily use any other language for it. You can also refer to the [full source code here](https://gist.github.com/nvquanghuy/af982740ac041c37f67f4c65fb2fbe4b).
+This tutorial uses Ruby, but you can easily use any other language for it. You can also refer to the [full source code here](https://github.com/holistics/api/blob/main/ruby/report_export.rb).
 
 ## Mechanism
 
@@ -102,7 +102,7 @@ class HolisticsAPI
       end
 
       # Wait a while before pinging again
-      sleep 0.2
+      sleep 2
     end
   end
 end
