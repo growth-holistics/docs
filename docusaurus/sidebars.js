@@ -181,6 +181,15 @@ module.exports = {
     },
     {
       type: 'category',
+      label: 'Other Features',
+      items: [
+        'docs/enterprise-features',
+        'docs/query-editor',
+        'docs/holistics-cli',
+      ]
+    },
+    {
+      type: 'category',
       label: 'Adminstration',
       items: [
         'docs/data-security',
@@ -191,15 +200,6 @@ module.exports = {
         'docs/restrict-access-by-ip',
         'docs/sso-config',
         'docs/settings',      
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Other Features',
-      items: [
-        'docs/enterprise-features',
-        'docs/query-editor',
-        'docs/holistics-cli',
       ]
     },
     {
