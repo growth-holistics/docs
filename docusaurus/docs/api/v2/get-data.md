@@ -4,9 +4,7 @@ title: "Get Reporting Data via API"
 
 ## Introduction
 
-This short tutorial shows you how to use the Holistics APIs to get report data.
-
-This is useful especially if you need to pass live data to your other applications. For example, you may want to feed a live CSV endpoint of your user segmentation list into your email marketing application so that you can always get fresh data upon retrieving them.
+This short tutorial shows you how to use the Holistics APIs to get report data in raw tabular form (CSV, Excel).
 
 This tutorial uses Ruby, but you can easily use any other language for it. You can also refer to the [full source code here](https://github.com/holistics/api/blob/main/ruby/report_export.rb).
 
