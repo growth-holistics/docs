@@ -16,9 +16,9 @@ Since Holistics uses a async job queuing system to process job, you can't make a
 
 
 **API Endpoints used:**
-- [Export a Dashboard Widget](/api/v2.html#operation/DashboardWidgetsSubmitExport)
-- [Retrieve Job info](/api/v2.html#operation/JobsGet)
-- [Download an exported job](/api/v2.html#operation/ExportsDownload)
+- [Export a Dashboard Widget](https://docs.holistics.io/api/v2.html#operation/DashboardWidgetsSubmitExport)
+- [Retrieve Job info](https://docs.holistics.io/api/v2.html#operation/JobsGet)
+- [Download an exported job](https://docs.holistics.io/api/v2.html#operation/ExportsDownload)
 
 ## Steps
 
