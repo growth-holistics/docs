@@ -8,23 +8,26 @@ sidebar_label: 'What is Holistics?'
 
 Holistics is a **self-service BI & data modeling platform** that enables non-technical users to get access to analytics without bothering data teams.
 
-Once raw data is stored in a data warehouse, data teams use Holistics to transform, model the data and prepare well-defined datasets and reports for key data consumers.
-
-With Holistics:
-- Data Analysts gain full control of their data pipeline & logic via Data Modeling layer.
-- Non-technical users can answer their own business questions without relying too much on the analysts.
+Once raw data is stored in a data warehouse, data teams use Holistics to transform, model the data and prepare well-defined datasets and reports for key data consumers (self-service analytics)
 
 ## What makes Holistics different?
 
-One of the key innovations of Holistics is our **SQL-based data modeling layer**, where it allows data users to use familiar and powerful language (SQL) to define a central definition of metrics.
+One of the key innovations of Holistics is our **SQL-based data modeling layer**, where it allows data teams to use familiar SQL language to define a central definition of metrics, then let business users perform self-service analytics on top.
 
-Most other BI platforms are designed to favor either the business users or the data analysts:
-- Favor data analysts: Pure SQL approach with no visual drag-and-drop interface, which makes it difficult for business users to work with.
+Most other BI platforms are designed either favoring the business users or the data teams:
+- Favor data teams: Pure SQL approach with no visual drag-and-drop interface, which makes it difficult for business users to work with.
 - Favor business users: Provide visual report builder interface with a custom-built modeling layer (not exposing SQL interface behind), making it less flexible for data teams to manage.
 
 Holistics strikes the balance by making it both intuitive for business users to get data (**self-service**), and powerful/friendly for data analysts to work with (**SQL-based modeling**).
 
 ![](https://cdn.holistics.io/docs/v3/intro/sql-based-modeling-compare.png)
+
+## Features
+
+A quick summary of Holistics features:
+
+- 
+
 
 
 ## How Holistics Works
