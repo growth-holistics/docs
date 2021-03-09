@@ -2,7 +2,7 @@
 title: "Our Philosophy"
 ---
 
-The below are the philosophies we subscribe to when building our Holistics.
+The below are the philosophies we subscribe to when building Holistics.
 
 
 ## Death to silos
