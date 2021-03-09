@@ -22,39 +22,26 @@ Holistics strikes the balance by making it both intuitive for business users to 
 
 ![](https://cdn.holistics.io/docs/v3/intro/sql-based-modeling-compare.png)
 
-## Features
+##  Features
 
-A quick summary of Holistics features:
-
-- 
-
-
-
-## How Holistics Works
-
-![Holistics Workflow](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png "Holistics Workflow")
-
-
-These are the high-level steps in Holistics:
-
-1. **Connect:** You connect Holistics to an existing SQL data warehouse.
-2. **Model & Transform**: You use Holistics Data Modeling to model and transform analytics data.
-3. **Dataset Building:** You build datasets (a combination of data models) 
-4. **Self-service Analytics:** Non-technical users can self-service explore data based on datasets prepared by data teams, or build interactive reporting dashboards.
-5. **Sharing:** Dashboards can be shared with others, or pushed to other platforms (email, Slack, webhooks, etc)
+- **SQL-friendly:** Friendly for data teams who enjoy using SQL
+- **In-database Querying:** Does not store your raw data, connect directly to your SQL database.
+- **Rich Visualizations:** support chart types, cohort retention, conversion funnel, pivot table, metrics KPIs, pivot tables.
+- **Data Modeling**: define business metrics centrally into a logical semantic layer.
+- **Data Transformation:** transform data into modular components for reusable and consistency purpose.
+- **Dashboard Interactions:** Interact with existing dashboards via drill-downs, drill-throughs, filters and cross-filtering.
+- **Data Exploration:** Ask questions and build reports without help from data team.
+- **Data Sharing:** Push dashboards/charts to Excel/CSV, Email, Slack, Google Sheets, SFTP, Azure Cloud or Webhooks.
+- **User Access Control:** Restrict display of data per record, row-level or column-level.
+- **White-label Embedding:** Bring analytics to customers within your own application.
+- **API as first-class citizen (upcoming):** Powerful APIs to integrate with your existing workflow.
+- **Code-based & version control:** Check in BI code into Git, track and manage analytics changes over time. [Learn more](https://holistics.io/as-code)
 
 
-<figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
+Read [all features](https://holistics.io/features)
 
 
-## How you interact with Holistics
 
-The way you interact with Holistics depends on your role in the organization:
-
-* If you are data analysts, data engineers, data leaders... you are **"data builders"** who will make full use of Holistics's functions to build data pipeline and prepare clean data sets ready to be consumed by the whole organization.
-* If you are product managers, sales, marketing team members... who use data to make decisions daily but are less technically inclined, you are **"data consumers"** and have access to only the self-service exploration and reporting layer of Holistics.
 
 <!-- For more details on what each role is capable of, you can check the following links:
 

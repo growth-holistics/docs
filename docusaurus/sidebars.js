@@ -5,6 +5,7 @@ module.exports = {
       label: 'Getting Started',
       items: [
         'docs/intro',
+        'docs/key-concepts',
         'docs/philosophy',
       ]
     },
