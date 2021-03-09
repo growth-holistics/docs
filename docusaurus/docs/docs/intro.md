@@ -18,11 +18,11 @@ With Holistics:
 
 One of the key innovations of Holistics is our **SQL-based data modeling layer**, where it allows data users to use familiar and powerful language (SQL) to define a central definition of metrics.
 
-Most other BI platforms are either:
-- Designed with pure SQL approach with no modeling layer in between (which makes it difficult for non-technical users to work with),
-- Or provide a visual drag-and-drop interface with a custom-built data modeling engine instead (which is less flexible for data analysts)
+Most other BI platforms are designed to favor either the business users or the data analysts:
+- Favor data analysts: Pure SQL approach with no visual drag-and-drop interface, which makes it difficult for business users to work with.
+- Favor business users: Provide visual report builder interface with a custom-built modeling layer (not exposing SQL interface behind), making it less flexible for data teams to manage.
 
-Holistics manges to strike the balance between the two, making it both intuitive for business users to get data (**self-service**), and powerful/friendly for data analysts to work with (**SQL-based modeling**).
+Holistics strikes the balance by making it both intuitive for business users to get data (**self-service**), and powerful/friendly for data analysts to work with (**SQL-based modeling**).
 
 ![](https://cdn.holistics.io/docs/v3/intro/sql-based-modeling-compare.png)
 
