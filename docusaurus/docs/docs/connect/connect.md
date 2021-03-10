@@ -31,6 +31,8 @@ Holistics currently support the following SQL databases:
 - Clickhouse
 - Amazon Athena
 
+**For non-SQL data sources:** we support [MongoDB](/guides/mongodb-reporting.md), Google Sheets, CSV/Excel. However, you need to have a SQL database, and use Holistics to [load data](/docs/import-data.md) from these sources into your SQL database.
+
 ## FAQs
 
 ### I'm concerned about data security.
