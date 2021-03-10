@@ -60,7 +60,7 @@ module.exports = {
         'docs/data-model',
         {
           type: 'category',
-          label: "Data Model's Types",
+          label: "Types of Models",
           items: [
             'docs/base-models',
             'docs/transform-models',
@@ -69,7 +69,7 @@ module.exports = {
         },
         {
           type: 'category',
-          label: "Data Model's Attributes",
+          label: "Model Attributes",
           items: [
             'docs/model-fields',
             'docs/data-types',
