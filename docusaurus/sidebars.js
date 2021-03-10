@@ -264,7 +264,6 @@ module.exports = {
         'guides/setup-db/intro',
         'guides/setup-db/bigquery',
         'guides/setup-db/google-cloud-sql',
-        'guides/setup-db/postgresql-elephantsql',
       ]
     },
     {

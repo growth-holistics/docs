@@ -13,9 +13,9 @@ Built for data analysts and developers, Data Models lets you **easily manage mul
 
 &nbsp;
 A Data Model can be generated from
-<li>A **Database Table**</li>
-<li>A Data Table from **3rd Party Sources** (Google Analytics, Facebook Ads...)</li>
-<li>Result of **Custom SQL Queries**</li>
+- A **Database Table**
+- A Data Table from **3rd Party Sources** (Google Analytics, Facebook Ads...)
+- Result of **Custom SQL Queries**
 
 **Automatically generate a database diagram**: Allow your data users to easily get the full picture of your data relationships with one glance.
 
