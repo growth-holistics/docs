@@ -33,7 +33,7 @@ left join {{ #ecommerce_orders AS o }} on {{#oi.order_id}} = {{#o.id}}
 left join {{ #ecommerce_products AS p }} on {{#oi.product_id}} = {{#p.id}}
 ```
 
-Query syntax depends entirely on the SQL flavor of your databases - Holistics only add a few syntax for model and field reference. For more details, please visit [Data Modeling Syntax](data-modeling-syntax.md).
+Query syntax depends entirely on the SQL flavor of your databases - Holistics only add a few syntax for model and field reference. For more details, please visit [Data Modeling Syntax](/docs/modeling/query-syntax).
 
 ## Complex transformation
 

@@ -86,7 +86,7 @@ module.exports = {
         },
         'docs/datasets',
         'docs/relationships',
-        'docs/data-modeling-syntax',
+        'docs/modeling/query-syntax',
         'docs/holistics-expression',
         'docs/business-calculation',
       ]

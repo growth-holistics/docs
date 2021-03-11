@@ -38,7 +38,7 @@ Some of the benefits that you can reap using the Data Modeling layer:
 - Data Models also contains other Metadata like:
     - Model & Field descriptions, to give more context to your data
     - Data unit test for the models, or model fields
-    - Dependency between models (specified by the [Data Modeling Syntax](data-modeling-syntax.md))
+    - Dependency between models (specified by the [Data Modeling Syntax](/docs/modeling/query-syntax))
 
 ## The Holistics Workflow
 How the workflows look like with Holistics:

@@ -10,7 +10,7 @@ While Holistics uses SQL as our underlying, final query language, we extend SQL 
 
 ### Querying Models & Fields
 
-In SQL queries (mostly [Transform Models](transform-models.md)), instead of querying physical tables, you can query the model instead using this syntax.
+In SQL queries (mostly [Transform Models](/docs/transform-models.md)), instead of querying physical tables, you can query the model instead using this syntax.
 
 <table>
   <thead>
