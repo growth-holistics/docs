@@ -135,12 +135,9 @@ module.exports = {
         specs: [
           {
             routePath: "/api/v2",
-            spec: require.resolve('./static/api/swagger.json'),
+            spec: require.resolve('./static/api/current.public.yml'),
           },
         ],
-        theme: {
-          customCss: require.resolve('./src/css/custom.css'),
-        },
       },
     ],
   ],
