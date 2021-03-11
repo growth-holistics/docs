@@ -146,9 +146,15 @@ Note: there must be spaces around the hyphen</p>
 </td></tr>
 <tr><td><p><code>x year(s)/ month(s) /week(s) ago</code></p>
 </td>
-<td><p>Cover all dates in a single month/year/week at <strong>x units</strong> before the current time.</p>
+<td><p>Cover all dates in a single year/month/week at <strong>x units</strong> before the current time.</p>
 </td>
-<td><p>Today is Mar 15 2020. <code>2 months ago</code> covers the whole January, <code>2 years ago</code> covers 2018.</p>
+<td><p>Today is Mar 15 2020. <code>2 months ago</code> covers the whole January 2020, <code>2 years ago</code> covers 2018.</p>
+</td></tr>
+<tr><td><p><code>this year/month/week</code></p>
+</td>
+<td><p>Cover all dates within the same year/month/week with the current time.</p>
+</td>
+<td><p>Today is Mar 15 2020. <code>this month</code> covers the whole March 2020, <code>this year</code> covers 2020.</p>
 </td></tr>
 <tr><td><p><code>next x year(s)/ month(s)/ week(s)/ day(s)</code></p>
 </td>
