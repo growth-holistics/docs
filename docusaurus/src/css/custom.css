@@ -98,6 +98,9 @@ menu__link--sublist {
 }
 
 /* Redocusaurus restyling */
+.redocusaurus  {
+  font-family: var(--ifm-font-family-base);
+}
 .redocusaurus .menu-content label:hover,
 .redocusaurus .menu-content label.active,
 .redocusaurus .api-content h1,
@@ -109,9 +112,16 @@ menu__link--sublist {
   color: var(--ifm-navbar-link-hover-color);
   text-decoration: underline;
 }
-.redocusaurus .redoc-markdown table tr {
+.redocusaurus .api-content table {
+  overflow: visible;
+  font-size: 14px;
+}
+.redocusaurus .api-content table tr {
   background-color: transparent;
 }
 .redocusaurus .scrollbar-container ul[role="navigation"] + div {
   visibility: hidden;
+}
+.redocusaurus .api-content .hhpGmh  {
+  color: var(--ifm-color-primary);
 }
