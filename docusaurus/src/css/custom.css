@@ -112,3 +112,6 @@ menu__link--sublist {
 .redocusaurus .redoc-markdown table tr {
   background-color: transparent;
 }
+.redocusaurus .scrollbar-container ul[role="navigation"] + div {
+  visibility: hidden;
+}
