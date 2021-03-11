@@ -6,43 +6,48 @@ sidebar_label: 'What is Holistics?'
 
 ## What is Holistics?
 
-Holistics is a *self-service & data modeling platform* that enables non-technical users to get access to analytics without bothering data teams. Once raw data is stored in a data warehouse, data teams use Holistics to transform, model the data and prepare well-defined datasets and reports for key data consumers.
+Holistics is a **self-service BI & data modeling platform** that enables non-technical users to get access to analytics without bothering data teams.
 
-With Holistics:
-* Data Analysts gain full control of their data flows via Data Modeling layer.
-* Non-technical users can answer their own business questions without relying too much on the analysts.
+Once raw data is stored in a data warehouse, data teams use Holistics to transform, model the data and prepare well-defined datasets and reports for key data consumers (self-service analytics)
 
-## How Holistics Works
+## What makes Holistics different?
 
-![Holistics Workflow](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png "Holistics Workflow")
+One of the key innovations of Holistics is our **SQL-based data modeling layer**, where it allows data teams to use familiar SQL language to define a central definition of metrics, then let business users perform self-service analytics on top.
+
+Most other BI platforms are designed either favoring the business users or the data teams:
+- Favor data teams: Pure SQL approach with no visual drag-and-drop interface, which makes it difficult for business users to work with.
+- Favor business users: Provide visual report builder interface with a custom-built modeling layer (not exposing SQL interface behind), making it less flexible for data teams to manage.
+
+Holistics strikes the balance by making it both intuitive for business users to get data (**self-service**), and powerful/friendly for data analysts to work with (**SQL-based modeling**).
+
+![](https://cdn.holistics.io/docs/v3/intro/sql-based-modeling-compare.png)
+
+##  Features
+
+- **SQL-friendly:** Friendly for data teams who enjoy using SQL
+- **In-database Querying:** Does not store your raw data, connect directly to your SQL database.
+- **Rich Visualizations:** support chart types, cohort retention, conversion funnel, pivot table, metrics KPIs, pivot tables.
+- **Data Modeling**: define business metrics centrally into a logical semantic layer.
+- **Data Transformation:** transform data into modular components for reusable and consistency purpose.
+- **Dashboard Interactions:** Interact with existing dashboards via drill-downs, drill-throughs, filters and cross-filtering.
+- **Data Exploration:** Ask questions and build reports without help from data team.
+- **Data Sharing:** Push dashboards/charts to Excel/CSV, Email, Slack, Google Sheets, SFTP, Azure Cloud or Webhooks.
+- **User Access Control:** Restrict display of data per record, row-level or column-level.
+- **White-label Embedding:** Bring analytics to customers within your own application.
+- **API as first-class citizen (upcoming):** Powerful APIs to integrate with your existing workflow.
+- **Code-based & version control:** Check in BI code into Git, track and manage analytics changes over time. [Learn more](https://holistics.io/as-code)
 
 
-These are the high-level steps in Holistics:
-
-1. **Connect:** You connect Holistics to an existing SQL data warehouse.
-2. **Model & Transform**: You use Holistics Data Modeling to model and transform analytics data.
-3. **Dataset Building:** You build datasets (a combination of data models) 
-4. **Self-service Analytics:** Non-technical users can self-service explore data based on datasets prepared by data teams, or build interactive reporting dashboards.
-5. **Sharing:** Dashboards can be shared with others, or pushed to other platforms (email, Slack, webhooks, etc)
+Read [all features](https://holistics.io/features)
 
 
-<figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
 
 
-## How you interact with Holistics
-
-The way you interact with Holistics depends on your role in the organization:
-
-* If you are data analysts, data engineers, data leaders... you are **"data builders"** who will make full use of Holistics's functions to build data pipeline and prepare clean data sets ready to be consumed by the whole organization.
-* If you are product managers, sales, marketing team members... who use data to make decisions daily but are less technically inclined, you are **"data consumers"** and have access to only the self-service exploration and reporting layer of Holistics.
-
-For more details on what each role is capable of, you can check the following links:
+<!-- For more details on what each role is capable of, you can check the following links:
 
 * [**What data builders can do with Holistics**](/docs/for-data-teams.md)
 * [**What data consumers can do with Holistics**](/docs/for-business-teams.md)
-
+ -->
 
 
 <!-- ## How Holistics caters different user roles

@@ -5,6 +5,8 @@ module.exports = {
       label: 'Getting Started',
       items: [
         'docs/intro',
+        'docs/key-concepts',
+        'docs/philosophy',
       ]
     },
     {
@@ -58,7 +60,7 @@ module.exports = {
         'docs/data-model',
         {
           type: 'category',
-          label: "Data Model's Types",
+          label: "Types of Models",
           items: [
             'docs/base-models',
             'docs/transform-models',
@@ -67,7 +69,7 @@ module.exports = {
         },
         {
           type: 'category',
-          label: "Data Model's Attributes",
+          label: "Model Attributes",
           items: [
             'docs/model-fields',
             'docs/data-types',
@@ -181,6 +183,15 @@ module.exports = {
     },
     {
       type: 'category',
+      label: 'Other Features',
+      items: [
+        'docs/enterprise-features',
+        'docs/query-editor',
+        'docs/holistics-cli',
+      ]
+    },
+    {
+      type: 'category',
       label: 'Adminstration',
       items: [
         'docs/data-security',
@@ -191,15 +202,6 @@ module.exports = {
         'docs/restrict-access-by-ip',
         'docs/sso-config',
         'docs/settings',      
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Other Features',
-      items: [
-        'docs/enterprise-features',
-        'docs/query-editor',
-        'docs/holistics-cli',
       ]
     },
     {
@@ -262,7 +264,6 @@ module.exports = {
         'guides/setup-db/intro',
         'guides/setup-db/bigquery',
         'guides/setup-db/google-cloud-sql',
-        'guides/setup-db/postgresql-elephantsql',
       ]
     },
     {
@@ -339,7 +340,15 @@ module.exports = {
     {
       type: 'link',
       label: 'API v2',
-      href: 'v2',
-    }
+      href: '/api/v2',
+    },
+    {
+      type: 'category',
+      collapsed: false,
+      label: 'Tutorials',
+      items: [
+        'api/v2/get-data',
+      ]
+    },
   ]
 };

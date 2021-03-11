@@ -10,6 +10,9 @@ module.exports = {
   organizationName: 'holistics', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
   themeConfig: {
+    prism: {
+      additionalLanguages: ['ruby'],
+    },
     algolia: {
       apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
       indexName: 'holistics',

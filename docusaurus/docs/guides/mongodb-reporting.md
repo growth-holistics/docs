@@ -3,7 +3,7 @@ title: "Reporting with MongoDB"
 ---
 
 :::info Related Resources
-[A Complete Guide to Build Reporting Analytics on MongoDB using Holistics for Free](https://www.holistics.io/blog/build-reporting-analytics-mongodb-using-holistics-for-free/)
+[A Complete Guide to Build Reporting Analytics on MongoDB using Holistics](https://www.holistics.io/blog/build-reporting-analytics-mongodb-using-holistics-for-free/)
 :::
 
 This document shows how you can set up reporting when you're using MongoDB as your primary data source.

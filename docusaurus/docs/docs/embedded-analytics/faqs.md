@@ -7,7 +7,10 @@ sidebar_label: "FAQs"
 
 We do understand that there is confusion between Permission Settings and Filter Display Settings since you can use Filter Display Settings to hard-set certain values to your dashboard viewers and function the same as permission.
 
-However, we want to confirm that 2 settings serve 2 totally different intentions. To generalize, while permission settings allow users to apply data access restriction at dataset level, filter display settings only help you to override the default filter value of your dashboard and your viewers can still change the filter value to see more data that they're not allowed to see.
+However, these 2 settings serve 2 totally different intentions:
+
+- Permission settings allow users to **apply data access restriction (at dataset level)**. This is very strict, you should use this when you want to restrict data access.
+- Filter display settings only help you to **override the default filter values of your dashboard**. Your viewers can still change the values to see more data.
 
 When the Permission is set, it's also applied to the related filters. For example, your dashboard has countries. If you set the RLP for country_name to Vietnam, your country filter will only show the value Vietnam and it will return no value if you try to change the filter value to another value other than Vietnam.
 

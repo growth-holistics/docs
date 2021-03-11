@@ -15,7 +15,9 @@ Please also refer to [Manage Users](manage-users.md) page for more information a
 ![](https://cdn.holistics.io/docs/readme/cba9e20-69c0b32-perm-share-with.png)
 
 Administrators can share data sources to specific analysts from the Manage Data Sources page. 
-Note that even if a data source is shared with an analyst, they cannot view or modify database credentials information of that data source. Behind the scene, the database user that they use to is the one specified in the data source itself. Therefore, the analyst can only run queries against the schemas and tables allowed for that database user.
+Note that even if a data source is shared with an analyst, they cannot view or modify database credentials information of that data source.
+
+Behind the scene, the database user that they use to is the one specified in the data source itself. Therefore, the analyst can only run queries against the schemas and tables allowed for that database user.
 
 ## Dashboard Permissions
 You can share reports, dashboards and folders to **specific users or groups**. Sharing a folder will automatically share all items inside.
