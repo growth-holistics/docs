@@ -48,7 +48,7 @@ jobs:
           command: |
             export GH_COMMIT_ID="${CIRCLE_SHA1:0:7}"
             export GH_USERNAME="${CIRCLE_USERNAME}"
-            echo "git_repo_branch: ${GH_COMMIT_ID}" >> extra_vars.yml
+            echo "git_repo_branch: '${GH_COMMIT_ID}'" >> extra_vars.yml
             echo "slack_custom_message: 'CircleCI: Site updated to ${GH_COMMIT_ID} by ${GH_USERNAME}'" >> extra_vars.yml
       - run:
           name: Launch deploy docs template
