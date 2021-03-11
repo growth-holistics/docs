@@ -1,6 +1,6 @@
 ---
 title: Setup SQL Database with Google Cloud SQL
-sidebar_label: Google Cloud SQL
+sidebar_label: Google CloudSQL (PostgreSQL)
 description: How to setup up a database online (PostgreSQL or MySQL database)
   with Google Cloud SQL
 ---
