@@ -2,6 +2,10 @@
 title: Use Datasets to Explore data
 intro: Explore with Datasets
 ---
+
+_Please go to the new [Datasets](/docs/datasets.md) page_
+
+
 **Dataset** is the collection of data models that share the same interests. For example, you are working in an eCommerce company, doing analytics on one standalone model **users** can only answer certain questions about users (their age, group, gender).
 
 What if you want to know *How many orders they have bought*, *What are the delivery attempts for each user*, etc. that when **Dataset** jumps in, combine all related models (**users, orders, order_items**, etc.) to serve your data needs. For more detailed information, please refer to our docs: [Dataset](https://docs.holistics.io/docs/datasets) 

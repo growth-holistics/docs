@@ -8,7 +8,7 @@ slug: /guides/
 ![](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png)
 
 
-Welcome to Holistics Guides! These are our video guides to help you get up and running on Holistics in no time.
+Welcome to Holistics Guides! These are use-case specific guides to help you achieve certain outcomes.
 
 With Holistics, you get a self-service & data modeling platform covering each each step of the data value chain. From **Data Reporting**, **Data Modeling**, **Data Integration** to **Data Delivery**, Holistics lets you easily manage analytics from your databases and data systems, **giving you full control of your raw data**.
 

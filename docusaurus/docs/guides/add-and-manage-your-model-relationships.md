@@ -1,5 +1,5 @@
 ---
-title: Add and manage Model Relationships
+title: Adding relationships
 intro: Manage Model Relationships
 ---
 Adding **Relationships** to your models allows you to combine fields and measures across models, and have a diagrammatic view of your data. 

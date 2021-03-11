@@ -6,10 +6,15 @@ title: "Model Relationship"
 
 Holistics Model Relationship allows you to define "joins" between 2 models. It includes the two fields as join key, and the relationship type between them. This concept is similar to how you define 'relationship' between 2 SQL tables.
 
-![](https://cdn.holistics.io/docs/readme/601d194-relationships.png)
-
 Currently Holistics support **one-to-one (1-1)** and **one-to-many (1-n)** relationships.
 
+
+![](https://cdn.holistics.io/docs/readme/601d194-relationships.png)
+
+
+Once you define your relationships between model, Holistics also allow you to see how they're linked together in a big-picture view.
+
+![rls](https://res.cloudinary.com/holistics/image/upload/v1586770063/Screen_Shot_2020-04-13_at_4.27.16_PM_kbu8vk.png "rls")
 
 
 ## Creating Model Relationship
@@ -18,7 +23,9 @@ Currently Holistics support **one-to-one (1-1)** and **one-to-many (1-n)** relat
 
 To create model relationship, simply go to the model, at a Dimension field, click on Context Menu, Add Relationship, and choose the destination model and field.
 
-![](https://cdn.holistics.io/docs/readme/249aa5d-create_relationship.gif)
+![relationship](https://res.cloudinary.com/holistics/image/upload/v1586769429/rls_pdaqrl.gif "relationship")
+
+<!-- ![](https://cdn.holistics.io/docs/readme/249aa5d-create_relationship.gif) -->
 
 ### Auto Detection
 

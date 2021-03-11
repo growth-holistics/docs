@@ -2,9 +2,9 @@
 title: Filter data in a dashboard
 intro: Dashboard Filter
 ---
-In [Use Datasets to Explore data](http://holistics.io/guides/use-datasets-to-explore-data) guide, we have known how to apply conditions to filter data in exploration. In this guide, we will walk you through the steps to apply filters on your dashboard.
+_Please go to the new [filters doc](/docs/filters/index.md) here_
 
-Let's get started!
+In this guide, we will walk you through the steps to apply filters on your dashboard. Let's get started!
 
 ## Differential Widget filters and Dashboard filters
 

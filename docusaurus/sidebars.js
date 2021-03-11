@@ -19,7 +19,7 @@ module.exports = {
         'docs/connect/dont-have-sql-database',
         {
           type: 'category',
-          label: 'Specific Databases',
+          label: 'By Specific DBs',
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
@@ -34,7 +34,15 @@ module.exports = {
             'docs/connect/allow-remote-connections',
           ]
         },
-        // 'docs/data-source-management',
+        {
+          type: 'category',
+          label: 'Spinning up DBs',
+          items: [
+            'guides/setup-db/bigquery',
+            'guides/setup-db/google-cloud-sql',
+          ]
+        },
+            // 'docs/data-source-management',
         // 'docs/connection-timeout-setting',
         // {
         //   type: 'category',
@@ -219,77 +227,21 @@ module.exports = {
       label: 'Introduction',
       type: 'category',
       items: [
-        'guides/intro',
-        'docs/for-data-teams',
-        'docs/for-business-teams',
+        // 'guides/intro',
+        // 'docs/for-data-teams',
+        // 'docs/for-business-teams',
       ]
     },
+    'guides/intro',
     {
-      label: 'Model Data',
+      label: 'Reporting',
       type: 'category',
+      collapsed: false,
       items: [
-        'guides/what-is-data-modeling',
-        'guides/add-metadata-on-top-of-physical-tables',
-        'guides/add-and-manage-your-model-relationships',
-        'guides/add-custom-dimensions-and-measures',
-        'guides/data-models',
-        'guides/third-party-models',
-        'guides/datasets',
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Explore and Visualize data',
-      items: [
-        'guides/use-datasets-to-explore-data',
-        'guides/filter-data-in-a-dashboard',
-        'guides/interact-with-dashboard',
+        'guides/filter-by-measure',
+        'guides/y-o-y',
+        'guides/top-bottom-N-filter',
         'guides/how-to-use-drill-through',
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Publish and Share Data',
-      items: [
-        'guides/user-access',
-        'guides/export-dashboards',
-        'guides/schedule-reports-and-dashboards',
-      ]
-    },
-    // TODO: Should we move this into Docs? At a later date.
-    {
-      type: 'category',
-      label: 'Spinning up SQL Databases',
-      items: [
-        'guides/setup-db/intro',
-        'guides/setup-db/bigquery',
-        'guides/setup-db/google-cloud-sql',
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Combining & Transforming Data',
-      items: [
-        // 'guides/connect-to-data-warehouse',
-        'guides/consolidate-data-from-different-sources',
-        'docs/import-data',
-        'guides/transform-data',
-      ]
-    },
-    {
-      label: 'Working with NoSQL data',
-      type: 'category',
-      items: [
-        'guides/handle-nested-json',
-        'guides/how-to-work-with-pipedrives-custom-fields',
-      ]
-    },
-    {
-      label: 'Modeling Best Practices',
-      type: 'category',
-      items: [
-        'guides/using-date-dim-model',
-        // 'guides/get-data-via-api',
       ]
     },
     {
@@ -303,12 +255,66 @@ module.exports = {
         'guides/map/improve-map-precision',
       ]
     },
-    'guides/mongodb-reporting',
+    {
+      label: 'Model Data',
+      type: 'category',
+      items: [
+        // 'guides/what-is-data-modeling',
+        // 'guides/add-metadata-on-top-of-physical-tables',
+        // 'guides/add-and-manage-your-model-relationships',
+        // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
+        // 'guides/data-models',
+        // 'guides/datasets',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Explore and Visualize data',
+      items: [
+        // 'guides/use-datasets-to-explore-data',
+        // 'guides/filter-data-in-a-dashboard',
+        // 'guides/interact-with-dashboard',
+      ]
+    },
+    // {
+    //   type: 'category',
+    //   label: 'Publish and Share Data',
+    //   items: [
+    //     // 'guides/user-access',
+    //     // 'guides/export-dashboards',
+    //     // 'guides/schedule-reports-and-dashboards', TODO: can review this one.
+    //   ]
+    // },
+    {
+      type: 'category',
+      label: 'Combining & Transforming Data',
+      items: [
+        // 'guides/connect-to-data-warehouse',
+        'guides/third-party-models',
+        'guides/consolidate-data-from-different-sources',
+        'docs/import-data',
+        'guides/transform-data',
+      ]
+    },
+    {
+      label: 'Working with NoSQL data',
+      type: 'category',
+      items: [
+        'guides/mongodb-reporting',
+        'guides/handle-nested-json',
+        'guides/how-to-work-with-pipedrives-custom-fields',
+      ]
+    },
+    {
+      label: 'Modeling Best Practices',
+      type: 'category',
+      items: [
+        'guides/using-date-dim-model',
+        // 'guides/get-data-via-api',
+      ]
+    },
     'guides/optimize-holistics-reporting-performance',
     'guides/using-user-attributes-in-aml',
-    'guides/y-o-y',
-    'guides/filter-by-measure',
-    'guides/top-bottom-N-filter'
   ],
   faqs: [
     'faqs/intro',

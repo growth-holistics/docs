@@ -1,6 +1,6 @@
 ---
-title: Setup Google BigQuery For Data Warehousing
-sidebar_label: Google BigQuery
+title: Spinning Up Google BigQuery For Data Warehousing
+sidebar_label: Spin up Google BigQuery
 description: How to setup Google BigQuery in under 3 minutes, as your data warehouse. Google BigQuery has a free tier too, so make use of it.
 ---
 

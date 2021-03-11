@@ -1,10 +1,15 @@
 ---
-title: Import Models For Unifying External Data Sources In Your SQL Database
+title: Import Data from Other Sources into Your SQL Database
 intro: Unifying External Data Sources In Your SQL Database
 description: Unify and model your data from different sources, using SQL-based
   data models to generate analytics.
 youtube_code: iOyVAb3YTis
 ---
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/iOyVAb3YTis" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
+
 
 Holistics Third-party Data Models lets you unify and model your data from different sources, using SQL-based data models to generate analytics.
 
@@ -26,6 +31,3 @@ In the past, you would have to find a way to first load and combine these three 
 
 Please have a look at our supporting documentation on Third-party Data Models for additional details, or reach out to our team for more information.
 
-<figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/iOyVAb3YTis" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>

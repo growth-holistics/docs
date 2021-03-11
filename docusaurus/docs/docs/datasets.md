@@ -1,11 +1,18 @@
 ---
 title: "Datasets"
 ---
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</figure>
+
 ## Definition
 
 In Holistics, a **dataset** is a collection of related [data models](data-model.md) (and their [relationships](relationships.md)). A dataset has 2 main purposes:
 - **Data exploration:** Datasets can be shared to end users for self-service exploration
 - **Report/chart creations**: In Holistics, charts can only be created from datasets.
+
+![](https://cdn.holistics.io/guides/full-data-flow.png)
 
 When a user explores a dataset, Holistics will then generate the correct SQL query and send them to the SQL database.
 
@@ -15,8 +22,11 @@ When a user explores a dataset, Holistics will then generate the correct SQL que
 <!-- ![](https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png) -->
 
 
-![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif)
+![](https://cdn.holistics.io/features/datasets.gif)
 _UI of a dataset exploration_
+
+<!-- ![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif) -->
+
 
 
 ## Using Dataset

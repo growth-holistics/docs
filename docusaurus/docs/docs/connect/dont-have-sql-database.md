@@ -26,4 +26,7 @@ You have 3 options:
 
 ## How can I spin up a SQL data warehouse quickly?
 
-Check [this page](/guides/setup-db/)
+If you don't have a SQL database, refer to below to spin up one quickly for data warehousing purposes.
+
+* [Free BigQuery data warehouse](/guides/setup-db/bigquery.md)
+* [Setup database on Google Cloud SQL](/guides/setup-db/google-cloud-sql.md)

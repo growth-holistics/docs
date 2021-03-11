@@ -9,11 +9,22 @@ sidebar_label: "What is Filter?"
 Filter is component to be added to the dashboard to let end-users (viewers) filter down (control/restrict) the data displayed.
 When interacting with a dashboard filter (selecting operators, filter values...), a final condition will be applied to the widgets that use the filter.
 
-![](https://cdn.holistics.io/docs/readme/fe2c769-Untitled.png)
+<!-- ![](https://cdn.holistics.io/docs/readme/fe2c769-Untitled.png) -->
+
+<!-- ![](https://cdn.holistics.io/docs/readme/1659c33-Untitled_1.png) -->
+
+## Widget Filters and Dashboard Filters
+
+**Widget filters (or Local filters)** are conditions that are applied on any specific report/widget. Here I'm going to apply conditions to my report when exploring it:
+
+![filters](https://res.cloudinary.com/holistics/image/upload/v1586853782/Untitled_5_taa2mm.gif "filters")
+
+**Dashboard filters** are the main filters created at Dashboard level. When you edit a filter, a filtering condition will be generated and applied to the widgets that filter is mapped to.
+
+![filters](https://res.cloudinary.com/holistics/image/upload/v1586854338/Untitled_e2lxks.gif "filters")
 
 
 
-![](https://cdn.holistics.io/docs/readme/1659c33-Untitled_1.png)
 
 ## Structure of a filter
 
@@ -37,29 +48,20 @@ Please follow the links for more details about each type of filter
 
 ## Add filters to a dashboard
 
-In Dashboard editor view, create filters by clicking the funnel icon along the top right corner.
+As a creator, you can add some filters to your dashboard so that consumers can flexibly interact and easily find the information they need.
 
-![](https://cdn.holistics.io/docs/readme/4f7bf89-Untitled_2.png)
+Click on **Add filter** icon on the top right corner, and choose from the five types of filters (Field, Date, Text, Number, True/False) to filter your data. 
 
-A modal will pop up for you to start setting up the filter:
+In this example, I create filter named **Date** from field **orders.created_at** of **Ecommerce Dataset** and map it to **orders.created_at** fields of all widgets. When a viewer changes the **Date** filter value, a filtering condition will be applied to all widgets that are mapped to this filter.
 
-- **Filter Label**: required
-- **Filter Types**: Select from the list of filter types. If you select Field type, you will be prompted to select the model field you want to get data from
-- **Default value**: (Optional) Specify the default operator and value you want to apply to the widgets when you open the dashboard.
+![filters](https://res.cloudinary.com/holistics/image/upload/v1586837581/filters_j1vnku.gif "filters")
 
-![](https://cdn.holistics.io/docs/readme/3e16907-Selection_184.png)
+A note on mapping between filter and widgets:
 
-After setting up a filter, you need to map it to the widgets and the field that will be filtered on.
 - Field filters will be automatically mapped to the widgets that use the same Dataset
 - Manual-input filters need to be manually mapped to widgets and fields.
+- Filters can only be mapped to the fields of the same data type.
 
-Filters can only be mapped to the fields of the same data type.
-
-![](https://cdn.holistics.io/docs/readme/0ac0184-Untitled_6.png)
-
-Click "Submit" to finish creating a filter. 
-
-![](https://cdn.holistics.io/docs/readme/51287bf-Selection_185.png)
 
 ## Filter Suggestions
  

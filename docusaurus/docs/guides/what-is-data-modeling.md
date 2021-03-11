@@ -1,6 +1,10 @@
 ---
 title: What is Data Modeling?
 ---
+
+_This is an old modeling page. Please refer to [the new modeling page](/docs/modeling/)_
+
+
 Data modeling is the process of **applying business logic to raw data** so that anyone in the team can easily manipulate and turn that data into meaningful reports/dashboards.
 
 <figure class='video-container'>

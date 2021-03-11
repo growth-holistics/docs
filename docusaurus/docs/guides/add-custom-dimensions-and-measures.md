@@ -1,6 +1,5 @@
 ---
-title: Add Custom Dimensions and Measures
-intro: Calculated Fields & Measures
+title: Adding Custom Dimensions & Measures
 ---
 **Custom Dimensions** (or Calculated Fields) and **Measures** are virtual fields created on a model to combine existing fields/measures: 
 
