@@ -8,5 +8,4 @@ If you [don't have a SQL database](/docs/connect/dont-have-sql-database.md), thi
 
 * [Free BigQuery data warehouse](/guides/setup-db/bigquery.md)
 * [Setup database on Google Cloud SQL](/guides/setup-db/google-cloud-sql.md)
-* [Free PostgreSQL database with ElephantSQL](/guides/setup-db/postgresql-elephantsql.md)
 
