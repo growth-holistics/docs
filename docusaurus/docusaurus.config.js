@@ -129,6 +129,17 @@ module.exports = {
         // },
       },
     ],
+    [
+      "redocusaurus",
+      {
+        specs: [
+          {
+            routePath: "/api/v2",
+            spec: require.resolve('./static/api/v2.yml'),
+          },
+        ],
+      },
+    ],
   ],
   plugins: [
     [

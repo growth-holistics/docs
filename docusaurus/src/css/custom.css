@@ -96,3 +96,32 @@ menu__link--sublist {
 .margin-vert--lg {
   margin-bottom: 4rem !important;
 }
+
+/* Redocusaurus restyling */
+.redocusaurus * {
+  font-family: var(--ifm-font-family-base) !important;
+}
+.redocusaurus .menu-content label:hover,
+.redocusaurus .menu-content label.active,
+.redocusaurus .api-content h1,
+.redocusaurus .api-content a,
+.redocusaurus .api-content a:visited {
+  color: var(--ifm-navbar-link-hover-color);
+}
+.redocusaurus .api-content a:hover {
+  color: var(--ifm-navbar-link-hover-color);
+  text-decoration: underline;
+}
+.redocusaurus .api-content table {
+  overflow: visible;
+  font-size: 14px;
+}
+.redocusaurus .api-content table tr {
+  background-color: transparent;
+}
+.redocusaurus .scrollbar-container ul[role="navigation"] + div {
+  visibility: hidden;
+}
+.redocusaurus .api-content .hhpGmh  {
+  color: var(--ifm-color-primary);
+}
