@@ -5,12 +5,12 @@ title: "Syntax for Querying Models"
 ## Syntaxes
 
 
-While Holistics uses SQL as their underlying, final query language, we extends SQL to add our own little language on top. This page talks about the different syntaxes we put on top of SQL, and how they will be translated back to SQL.
+While Holistics uses SQL as our underlying, final query language, we extend SQL to add our own little language on top. This page talks about the different syntax we put on top of SQL, and how they will be translated back to SQL.
 
 
 ### Querying Models & Fields
 
-In SQL queries (mostly [Transform Model](transform-models.md)), instead of querying physical tables, you can query the model instead using this syntax.
+In SQL queries (mostly [Transform Models](transform-models.md)), instead of querying physical tables, you can query the model instead using this syntax.
 
 <table>
   <thead>
@@ -64,14 +64,14 @@ from {{#ecommerce_orders o}}
 left join val on {{ #o.id }} = val.order_id
 ```
 
-Behind the scene, our query engine will parse the syntaxes into a full, valid SQL query to run against your database. Referred models will be turned into CTEs (or persisted table if persistence is turned on). Referred custom fields/measures will be turned into the full formula.
+Behind the scenes, our query engine will parse the syntaxes into a full, valid SQL query to run against your database. Referred models will be turned into CTEs or a persisted table (if persistence is turned on). Referred custom fields/measures will be turned into the full formula.
 
 It is **recommended** that you use models all the time for consistency and ensure dependency between SQL models.
 
 
 ### When Defining Fields
 
-When defining custom dimension or measure. To refer to a dimension or measure in the same model, the syntax is: `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`
+When defining custom dimensions or measures, to refer to a dimension or measure in the same model, the syntax is: `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`
 
 ![](https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png)
 
@@ -79,7 +79,7 @@ When defining custom dimension or measure. To refer to a dimension or measure in
 ## Using model syntax for better query performance
 
 When you are selecting from a [Base Model](base-models.md), or a persisted [Transform Model](transform-models.md), if you use Holistics's field reference syntax, Holistics will be able to select only the necessary fields to be inserted into the CTE. 
-If the normal SQL syntax is used, the engine will need to insert **all the fields in the base table** to the CTE.
+If normal SQL syntax is used, the engine will need to insert **all the fields in the base table** into the CTE.
 
 For example, selecting from a Base Model created from a table with more than 20 fields, using normal SQL syntax:
 
@@ -92,7 +92,7 @@ select
 from {{#homestay_listings}}
 ```
 
-The resulted query will include all the fields:
+The resulting query will include all the fields:
 
 ![](https://cdn.holistics.io/docs/readme/944fc06-Selection_248.png)
 
