@@ -326,26 +326,18 @@ module.exports = {
     'faqs/holistics-2.7'
   ],
   api: [
-    {
-      type: 'category',
-      label: 'Getting Started',
-      collapsed: false,
-      items: [
-        'api/index',
-        'api/setup',
-      ]
-    },
-    {
-      type: 'category',
-      collapsed: false,
-      label: 'API v1',
-      items: [
-        'api/jobs',
-      ]
-    },
+    'api/index',
+    // {
+    //   type: 'category',
+    //   collapsed: false,
+    //   label: 'API v1',
+    //   items: [
+    //     'api/jobs',
+    //   ]
+    // },
     {
       type: 'link',
-      label: 'API v2',
+      label: 'API Docs',
       href: '/api/v2',
     },
     {
