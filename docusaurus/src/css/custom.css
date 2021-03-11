@@ -109,6 +109,6 @@ menu__link--sublist {
   color: var(--ifm-navbar-link-hover-color);
   text-decoration: underline;
 }
-.redocusaurus table tr {
+.redocusaurus .redoc-markdown table tr {
   background-color: transparent;
 }
