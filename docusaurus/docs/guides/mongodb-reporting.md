@@ -12,7 +12,7 @@ This document shows how you can set up reporting when you're using MongoDB as yo
 
 Our bias is that MongoDB are not well-designed for analytics purpose, we recommend you to set up a SQL data warehouse, and use an ELT tool to load data into the warehouse.
 
-![](https://cdn.holistics.io/landing/features/mongodb-etl-dw.png)
+![](https://cdn.holistics.io/landing/features/mongodb-etl-ddonthavew.png)
 
 The general steps are as follows:
 
@@ -26,7 +26,7 @@ The general steps are as follows:
 
 ### 1. Setting up SQL data warehouse
 
-If you don't already have a SQL data warehouse, you will need to set up one. Refer to [this page](/guides/setup-db/) for guides on how to set up SQL databases as data warehouse.
+If you don't already have a SQL data warehouse, you will need to set up one. Refer to [this page](/docs/connect/dont-have-sql-database.md) for guides on how to set up SQL databases as data warehouse.
 
 After spinning up SQL data warehouse, please connect them to Holistics.
 
