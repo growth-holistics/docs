@@ -96,3 +96,19 @@ menu__link--sublist {
 .margin-vert--lg {
   margin-bottom: 4rem !important;
 }
+
+/* Redocusaurus restyling */
+.redocusaurus .menu-content label:hover,
+.redocusaurus .menu-content label.active,
+.redocusaurus .api-content h1,
+.redocusaurus .api-content a,
+.redocusaurus .api-content a:visited {
+  color: var(--ifm-navbar-link-hover-color);
+}
+.redocusaurus .api-content a:hover {
+  color: var(--ifm-navbar-link-hover-color);
+  text-decoration: underline;
+}
+.redocusaurus table tr {
+  background-color: transparent;
+}

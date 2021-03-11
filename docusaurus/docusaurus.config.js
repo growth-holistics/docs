@@ -126,6 +126,20 @@ module.exports = {
         // },
       },
     ],
+    [
+      "redocusaurus",
+      {
+        specs: [
+          {
+            routePath: "/api/v2",
+            spec: require.resolve('./static/api/swagger.json'),
+          },
+        ],
+        theme: {
+          customCss: require.resolve('./src/css/custom.css'),
+        },
+      },
+    ],
   ],
   plugins: [
     [

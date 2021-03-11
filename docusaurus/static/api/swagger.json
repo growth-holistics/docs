@@ -1,0 +1,1871 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Holistics API",
+    "version": "2.0",
+    "description": "# Introduction\nUsing these APIs, you are able to programmatically work with Holistics. For example:\n\n- You can programmatically retrieve CSV, XLSX and JSON data from any Holistics report.\n- You can use our API to trigger execution of an data schedule, transform or data import.\netc...\n\nThis is useful especially if you need to pass live data to your other applications.\nFor example, you may want to feed a live CSV endpoint of your user segmentation list into your email marketing application so that you can always get fresh data upon retrieving them.\n\n**NOTE**: Please note that Holistics **API version** does not correlate with Holistics **feature version**.\nFor example, Holistics API v2 can support operations on all Holistics 2.0, 2.7 and 3.0.\n\n# Authentication\n<SecurityDefinition />\n\n<!-- ReDoc-Inject: <security-definitions> -->\n\n### Allow user API access\nIn order for a user to use API key, they must be allowed to use API access in [User Management](https://secure.holistics.io/manage/users). Edit the User and tick the checkbox **Allow API access**:\n<video style=\"width: 100%;\" autoplay loop>\n  <source src=\"https://cdn.holistics.io/docs/user_api_management.mp4\" type=\"video/mp4\">\n</video>\n### API Key\nThe allowed user can then visit [user settings](https://secure.holistics.io/users/settings) and generate a new API key.\n\n![Retrieve API key](https://cdn.holistics.io/docs-images/new_api_key.png)\n\nThen you can set the API key in the request header when calling our APIs.\n### API Request Authorization\nSet the custom `X-Holistics-Key` header to your API key. Example:\n```bash\ncurl -X POST \\\n  -H \"Accept:application/json\" \\\n  -H \"Content-Type:application/json\" \\\n  -H \"X-Holistics-Key:api_key\" \\\n  https://secure.holistics.io/api/v2/data_schedules/1/execute.yml\n```\n",
+    "contact": {
+      "name": "Holistics Support",
+      "email": "support@holistics.io"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://secure.holistics.io/api/v2"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuthentication": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuthentication": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Holistics-Key"
+      }
+    },
+    "schemas": {
+      "_BaseError": {
+        "$ref": "#/components/schemas/BaseError"
+      },
+      "_RecordError": {
+        "$ref": "#/components/schemas/RecordError"
+      },
+      "_DataModelingCondition": {
+        "$ref": "#/components/schemas/Condition"
+      },
+      "PaginationCursor": {
+        "type": "object",
+        "properties": {
+          "cursors": {
+            "type": "object",
+            "properties": {
+              "previous": {
+                "type": "string",
+                "nullable": true,
+                "description": "Put this value in the `before` parameter to go to previous page. Current page is the first page if this value is null."
+              },
+              "next": {
+                "type": "string",
+                "nullable": true,
+                "description": "Put this value in the `after` parameter to go to next page. Current page is the last page if this value is null."
+              }
+            }
+          }
+        },
+        "required": [
+          "cursors"
+        ]
+      },
+      "Schedule": {
+        "type": "object",
+        "properties": {
+          "repeat": {
+            "type": "string",
+            "description": "Crontab expression. Example: `0 4 * * *` will start a job at 4:00\nAM everyday. You can check your crontab expression by using https://crontab.guru\n\nWe recommend that you should change the `repeat` time to prevent anti-spam filter from your email provider.\nFor example `0 4 * * *` (job start at 4:00 AM) could be `1 4 * * *` (job start at 4:01 AM) or `5 4 * * *`(job start at 4:05 AM).\nThis will also help your database does not get overload when there are many email schedules that execute at the same time.\n"
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Pause execution temporarily"
+          }
+        },
+        "required": [
+          "repeat",
+          "paused"
+        ]
+      },
+      "Condition": {
+        "title": "DataModelingCondition",
+        "type": "object",
+        "description": "Condition that can be applied on the Data Modeling layer to filter your data.  \n\n[Examples](#section/DataModelingCondition)",
+        "properties": {
+          "operator": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array"
+          }
+        },
+        "discriminator": {
+          "propertyName": "operator",
+          "mapping": {
+            "is": "#/components/schemas/Is",
+            "is_not": "#/components/schemas/IsNot",
+            "is_null": "#/components/schemas/IsNull",
+            "not_null": "#/components/schemas/NotNull",
+            "greator_than": "#/components/schemas/GreatorThan",
+            "less_than": "#/components/schemas/LessThan",
+            "between": "#/components/schemas/Between",
+            "matches_user_attribute": "#/components/schemas/MatchesUserAttribute",
+            "contains": "#/components/schemas/Contains",
+            "does_not_contain": "#/components/schemas/DoesNotContain",
+            "is_true": "#/components/schemas/IsTrue",
+            "is_false": "#/components/schemas/IsFalse",
+            "last": "#/components/schemas/Last",
+            "next": "#/components/schemas/Next",
+            "before": "#/components/schemas/Before",
+            "after": "#/components/schemas/After",
+            "matches": "#/components/schemas/Matches"
+          }
+        },
+        "required": [
+          "operator",
+          "values"
+        ]
+      },
+      "Is": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1
+              }
+            },
+            "example": {
+              "operator": "is",
+              "values": [
+                "Alice",
+                "Bob"
+              ]
+            }
+          }
+        ]
+      },
+      "IsNot": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1
+              }
+            },
+            "example": {
+              "operator": "is_not",
+              "values": [
+                "Alice",
+                "Bob"
+              ]
+            }
+          }
+        ]
+      },
+      "IsNull": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "example": {
+              "operator": "is_null",
+              "values": []
+            }
+          }
+        ]
+      },
+      "NotNull": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "example": {
+              "operator": "not_null",
+              "values": []
+            }
+          }
+        ]
+      },
+      "GreatorThan": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "example": {
+              "operator": "greator_than",
+              "values": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "LessThan": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "example": {
+              "operator": "less_than",
+              "values": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "Between": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "example": {
+              "operator": "between",
+              "values": [
+                3,
+                5
+              ]
+            }
+          }
+        ]
+      },
+      "MatchesUserAttribute": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1
+              }
+            },
+            "example": {
+              "operator": "matches_user_attribute",
+              "values": [
+                "h_email"
+              ]
+            }
+          }
+        ]
+      },
+      "Contains": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1
+              }
+            },
+            "example": {
+              "operator": "contains",
+              "values": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ]
+      },
+      "DoesNotContain": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1
+              }
+            },
+            "example": {
+              "operator": "does_not_contain",
+              "values": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ]
+      },
+      "IsTrue": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "example": {
+              "operator": "is_true",
+              "values": []
+            }
+          }
+        ]
+      },
+      "IsFalse": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "example": {
+              "operator": "is_false",
+              "values": []
+            }
+          }
+        ]
+      },
+      "DateTime": {
+        "type": "string",
+        "enum": [
+          "year",
+          "quarter",
+          "month",
+          "week",
+          "day",
+          "hour",
+          "minute"
+        ]
+      },
+      "Last": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "modifier": {
+                "$ref": "#/components/schemas/DateTime"
+              }
+            },
+            "example": {
+              "operator": "last",
+              "values": [
+                2
+              ],
+              "modifier": "day"
+            }
+          }
+        ]
+      },
+      "Next": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "modifier": {
+                "$ref": "#/components/schemas/DateTime"
+              }
+            },
+            "example": {
+              "operator": "next",
+              "values": [
+                2
+              ],
+              "modifier": "day"
+            }
+          }
+        ]
+      },
+      "Before": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "example": {
+              "operator": "before",
+              "values": [
+                "2020-03-21T00:00:00.000Z"
+              ]
+            }
+          }
+        ]
+      },
+      "After": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "example": {
+              "operator": "after",
+              "values": [
+                "2020-03-21T00:00:00.000Z"
+              ]
+            }
+          }
+        ]
+      },
+      "Matches": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "example": {
+              "operator": "matches",
+              "values": [
+                "last 3 days"
+              ]
+            }
+          }
+        ]
+      },
+      "DynamicFilterPreset": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "dynamic_filter_id": {
+            "type": "integer"
+          },
+          "preset_condition": {
+            "$ref": "#/components/schemas/Condition"
+          },
+          "public_hidden": {
+            "type": "boolean",
+            "default": false,
+            "description": "(Only available in Shareable Links)\n\nWhether the associated filter should be hidden to public users.\n\nNote: This is an UI-only setting and should not be used for permission control.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "dynamic_filter_id",
+          "preset_condition"
+        ]
+      },
+      "DataScheduleEmailDest": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DataScheduleDest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Email subject. In default, source title will be used if title is not available. Dynamic title: https://docs.holistics.io/docs/delivery/email-schedules/#dynamic-variables"
+              },
+              "recipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email"
+                }
+              },
+              "options": {
+                "type": "object",
+                "properties": {
+                  "preview": {
+                    "type": "boolean",
+                    "description": "Include preview inside email content."
+                  },
+                  "include_header": {
+                    "type": "boolean",
+                    "description": "Include column headers in Excel, CSV attachments."
+                  },
+                  "include_report_link": {
+                    "type": "boolean",
+                    "description": "Include link to report / dashboard."
+                  },
+                  "include_filters": {
+                    "type": "boolean",
+                    "description": "Include filters info in email content."
+                  },
+                  "dont_send_when_empty": {
+                    "type": "boolean",
+                    "description": "Only send the email when at least one widget has data."
+                  },
+                  "body_text": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Text content inside email body."
+                  },
+                  "attachment_formats": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/DataScheduleAttachmentFormat"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "required": [
+          "recipients"
+        ]
+      },
+      "DataScheduleSftpDest": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DataScheduleDest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "dashboard_widget_id": {
+                "type": "integer",
+                "nullable": true,
+                "description": "The widget whose data will be exported to the SFTP destination. Only available for dashboard data schedules."
+              },
+              "data_source_id": {
+                "type": "integer"
+              },
+              "file_path": {
+                "type": "string"
+              },
+              "format": {
+                "$ref": "#/components/schemas/DataScheduleDataAttachmentFormat"
+              },
+              "include_header": {
+                "type": "boolean",
+                "description": "Include column headers in the attachment."
+              },
+              "separator": {
+                "type": "string",
+                "description": "CSV separator.",
+                "nullable": true,
+                "enum": [
+                  ",",
+                  "|",
+                  "\t",
+                  "^",
+                  ";"
+                ]
+              }
+            }
+          }
+        ],
+        "required": [
+          "data_source_id",
+          "file_path"
+        ]
+      },
+      "DataScheduleDest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "EmailDest",
+              "SftpDest"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "DataScheduleAttachmentFormat": {
+        "description": "Attachment format",
+        "type": "string",
+        "enum": [
+          "csv",
+          "xlsx",
+          "pdf",
+          "png"
+        ]
+      },
+      "DataScheduleDataAttachmentFormat": {
+        "description": "Attachment format",
+        "type": "string",
+        "enum": [
+          "csv",
+          "xlsx"
+        ]
+      },
+      "DataSchedule": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique data schedule identifier"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "Dashboard",
+              "QueryReport"
+            ]
+          },
+          "source_id": {
+            "type": "integer"
+          },
+          "schedule": {
+            "$ref": "#/components/schemas/Schedule"
+          },
+          "dynamic_filter_presets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicFilterPreset"
+            }
+          },
+          "dest": {
+            "type": "object",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DataScheduleEmailDest"
+              },
+              {
+                "$ref": "#/components/schemas/DataScheduleSftpDest"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "EmailDest": "#/components/schemas/DataScheduleEmailDest",
+                "SftpDest": "#/components/schemas/DataScheduleSftpDest"
+              }
+            }
+          }
+        },
+        "required": [
+          "source_type",
+          "source_id",
+          "dest",
+          "schedule"
+        ]
+      },
+      "BaseError": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "BaseError",
+              "RecordError",
+              "InvalidParameterError",
+              "AuthError",
+              "MaintenanceError",
+              "TrialExpiredError",
+              "PermissionDeniedError",
+              "InternalHolisticsError"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "description": "Details about this error",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "docs": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "type",
+          "message"
+        ]
+      },
+      "JobStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "queued",
+              "running",
+              "success",
+              "failure",
+              "cancelled",
+              "cancelling",
+              "already_existed"
+            ]
+          }
+        }
+      },
+      "AsyncResult": {
+        "type": "object",
+        "properties": {
+          "job": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobStatus"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "job"
+        ]
+      },
+      "FilterSource": {
+        "type": "object",
+        "properties": {
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "ManualFilterSource",
+              "DmFieldFilterSource"
+            ]
+          }
+        },
+        "required": [
+          "source_type"
+        ]
+      },
+      "ManualFilterSource": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FilterSource"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "manual_options": {
+                "type": "array"
+              }
+            }
+          }
+        ]
+      },
+      "FieldPath": {
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "type": "string"
+          },
+          "model_id": {
+            "type": "integer"
+          },
+          "data_set_id": {
+            "type": "integer",
+            "nullable": true
+          }
+        }
+      },
+      "DmFieldFilterSource": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FilterSource"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data_set_id": {
+                "type": "integer"
+              },
+              "field_path": {
+                "$ref": "#/components/schemas/FieldPath"
+              }
+            }
+          }
+        ]
+      },
+      "DynamicFilterDefinition": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "label": {
+            "type": "string"
+          },
+          "default_condition": {
+            "$ref": "#/components/schemas/Condition"
+          },
+          "filter_type": {
+            "type": "string",
+            "enum": [
+              "number",
+              "string",
+              "date",
+              "boolean"
+            ]
+          },
+          "is_sharable": {
+            "type": "boolean"
+          },
+          "filter_source": {
+            "type": "object",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ManualFilterSource"
+              },
+              {
+                "$ref": "#/components/schemas/DmFieldFilterSource"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "source_type"
+            }
+          }
+        }
+      },
+      "DynamicFilterMapping": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "viz_conditionable_id": {
+            "type": "integer",
+            "description": "The id of DashboardWidget that this filter will apply to."
+          },
+          "viz_conditionable_type": {
+            "type": "string",
+            "enum": [
+              "DashboardWidget"
+            ]
+          },
+          "field_path": {
+            "$ref": "#/components/schemas/FieldPath"
+          },
+          "aggregation": {
+            "type": "string",
+            "nullable": true
+          },
+          "permissions": {
+            "type": "object",
+            "properties": {
+              "crud": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "DynamicFilter": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "uname": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "object",
+            "properties": {
+              "read": {
+                "type": "boolean"
+              },
+              "crud": {
+                "type": "boolean"
+              },
+              "use": {
+                "type": "boolean"
+              }
+            }
+          },
+          "definition": {
+            "$ref": "#/components/schemas/DynamicFilterDefinition"
+          },
+          "drillthrough_enabled": {
+            "type": "boolean"
+          },
+          "mappings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicFilterMapping"
+            }
+          }
+        }
+      },
+      "DashboardWidget": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "source_id": {
+            "type": "integer"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "QueryReport",
+              "QueryMetric",
+              "Text"
+            ]
+          },
+          "source_title": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "object",
+            "properties": {
+              "explore": {
+                "type": "boolean",
+                "description": "Current user can explore the widget's dataset."
+              },
+              "export": {
+                "type": "boolean",
+                "description": "Current user can use the export feature on this widget."
+              },
+              "export_data": {
+                "type": "boolean",
+                "description": "Current user can export data as csv, xlsx. This is a sub-permission of the `export` permission."
+              }
+            }
+          }
+        }
+      },
+      "Dashboard": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category_id": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer",
+            "enum": [
+              1,
+              3
+            ]
+          },
+          "dynamic_filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicFilter"
+            }
+          },
+          "widgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardWidget"
+            }
+          }
+        }
+      },
+      "DynamicFilterCondition": {
+        "type": "object",
+        "description": "Selected Condition on a DynamicFilter.",
+        "properties": {
+          "dynamic_filter_id": {
+            "type": "integer"
+          },
+          "condition": {
+            "$ref": "#/components/schemas/Condition"
+          }
+        },
+        "required": [
+          "dynamic_filter_id",
+          "condition"
+        ]
+      },
+      "Job": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "user_id": {
+                "type": "integer"
+              },
+              "start_time": {
+                "type": "string",
+                "nullable": true
+              },
+              "end_time": {
+                "type": "string",
+                "nullable": true
+              },
+              "cancellable": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
+      "JobLog": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "ERROR",
+              "INFO"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RecordError": {
+        "type": "object",
+        "description": "Error when saving a record",
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "RecordError"
+                ]
+              }
+            }
+          },
+          {
+            "$ref": "#/components/schemas/BaseError"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "record": {
+                "description": "Detailed errors of the record being created/updated.",
+                "type": "object",
+                "properties": {
+                  "base": {
+                    "description": "Overall errors of the whole record (not specific to a single field).",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": {
+                  "description": "Errors of a specific field.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "parameters": {
+      "Before": {
+        "name": "before",
+        "in": "query",
+        "description": "Only get records before this cursor.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "After": {
+        "name": "after",
+        "in": "query",
+        "description": "Only get records after this cursor.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Limit number of records per page",
+        "schema": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "ResourceId": {
+        "name": "id",
+        "in": "path",
+        "description": "Resource id",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "responses": {
+      "UnauthorizedError": {
+        "description": "Unauthorized access or invalid credential was used.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseError"
+            }
+          }
+        }
+      },
+      "PermissionDeniedError": {
+        "description": "Access forbidden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseError"
+            }
+          }
+        }
+      },
+      "InvalidParametersError": {
+        "description": "Invalid parameters was sent.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseError"
+            }
+          }
+        }
+      },
+      "NotFoundError": {
+        "description": "Resource was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseError"
+            }
+          }
+        }
+      },
+      "AsyncResult": {
+        "description": "Async result.  \nThe operation will be executed asynchronously in a Job. You can check Job status using [Jobs APIs](#tag/Jobs) ",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AsyncResult"
+            }
+          }
+        }
+      },
+      "ExportJobNotReady": {
+        "description": "Job is not successful or not ready to be downloaded yet.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseError"
+            }
+          }
+        }
+      }
+    },
+    "examples": {
+      "DataScheduleEmailDest": {
+        "value": {
+          "data_schedule": {
+            "id": 1,
+            "source_type": "Dashboard",
+            "source_id": 1,
+            "schedule": {
+              "repeat": "* * * * *",
+              "paused": false
+            },
+            "dynamic_filter_presets": [
+              {
+                "id": 1,
+                "dynamic_filter_id": 1,
+                "public_hidden": true,
+                "preset_condition": {
+                  "modifier": null,
+                  "operator": "is",
+                  "values": [
+                    "alice"
+                  ]
+                }
+              }
+            ],
+            "dest": {
+              "type": "EmailDest",
+              "title": "Sale report for {{$today}}",
+              "recipients": [
+                "support@holistics.io",
+                "hello@holistics.io"
+              ],
+              "options": {
+                "preview": true,
+                "include_header": true,
+                "include_report_link": true,
+                "include_filters": false,
+                "dont_send_when_empty": true,
+                "body_text": "Report",
+                "attachment_formats": [
+                  "pdf",
+                  "csv"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "DataScheduleSftpDest": {
+        "value": {
+          "data_schedule": {
+            "id": 1,
+            "source_type": "Dashboard",
+            "source_id": 1,
+            "schedule": {
+              "repeat": "* * * * *",
+              "paused": false
+            },
+            "dynamic_filter_presets": [
+              {
+                "id": 1,
+                "dynamic_filter_id": 1,
+                "public_hidden": true,
+                "preset_condition": {
+                  "modifier": null,
+                  "operator": "is",
+                  "values": [
+                    "alice"
+                  ]
+                }
+              }
+            ],
+            "dest": {
+              "type": "SftpDest",
+              "dashboard_widget_id": 1,
+              "data_source_id": 1,
+              "file_path": "/report",
+              "format": "csv",
+              "include_header": true,
+              "separator": ","
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/data_schedules": {
+      "get": {
+        "operationId": "DataSchedulesList",
+        "summary": "List Data Schedules",
+        "tags": [
+          "Data Schedules"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Before"
+          },
+          {
+            "$ref": "#/components/parameters/After"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "name": "dest_type",
+            "in": "query",
+            "description": "Filter by destination type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "EmailDest",
+                "SlackDest",
+                "Adls2Dest",
+                "SftpDest"
+              ]
+            }
+          },
+          {
+            "name": "source_type",
+            "in": "query",
+            "description": "Filter by source type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "QueryReport",
+                "Dashboard"
+              ]
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "description": "Filter by source id",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of Data Schedules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginationCursor"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data_schedules": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/DataSchedule"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "required": [
+                    "data_schedules"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "DataSchedulesCreate",
+        "summary": "Create Data Schedule",
+        "tags": [
+          "Data Schedules"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data_schedule": {
+                    "$ref": "#/components/schemas/DataSchedule"
+                  }
+                },
+                "required": [
+                  "data_schedule"
+                ]
+              },
+              "examples": {
+                "EmailSchedule": {
+                  "$ref": "#/components/examples/DataScheduleEmailDest"
+                },
+                "SftpSchedule": {
+                  "$ref": "#/components/examples/DataScheduleSftpDest"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Data schedule was created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data_schedule": {
+                      "$ref": "#/components/schemas/DataSchedule"
+                    }
+                  },
+                  "required": [
+                    "data_schedule"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionDeniedError"
+          },
+          "422": {
+            "$ref": "#/components/responses/InvalidParametersError"
+          }
+        }
+      }
+    },
+    "/data_schedules/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ResourceId"
+        }
+      ],
+      "get": {
+        "operationId": "DataSchedulesGet",
+        "summary": "Get a Data Schedule",
+        "tags": [
+          "Data Schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "A Data Schedule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data_schedule": {
+                      "$ref": "#/components/schemas/DataSchedule"
+                    }
+                  },
+                  "required": [
+                    "data_schedule"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionDeniedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "DataSchedulesUpdate",
+        "summary": "Update a Data Schedule",
+        "tags": [
+          "Data Schedules"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data_schedule": {
+                    "$ref": "#/components/schemas/DataSchedule"
+                  }
+                },
+                "required": [
+                  "data_schedule"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Data Schedule was updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data_schedule": {
+                      "$ref": "#/components/schemas/DataSchedule"
+                    }
+                  },
+                  "required": [
+                    "data_schedule"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DataSchedulesDelete",
+        "summary": "Delete a Data Schedule",
+        "tags": [
+          "Data Schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "Data schedule was deleted successfully",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/data_schedules/{id}/submit_execute": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ResourceId"
+        }
+      ],
+      "post": {
+        "operationId": "DataSchedulesSubmitExecute",
+        "summary": "Execute a Data Schedule",
+        "tags": [
+          "Data Schedules"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AsyncResult"
+          }
+        }
+      }
+    },
+    "/dashboards/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ResourceId"
+        }
+      ],
+      "get": {
+        "operationId": "DashboardsGet",
+        "summary": "Get a Dashboard",
+        "tags": [
+          "Dashboards"
+        ],
+        "responses": {
+          "200": {
+            "description": "A Dashboard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dashboard": {
+                      "$ref": "#/components/schemas/Dashboard"
+                    }
+                  },
+                  "required": [
+                    "dashboard"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dashboard_widgets/{id}/submit_export": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ResourceId"
+        }
+      ],
+      "post": {
+        "operationId": "DashboardWidgetsSubmitExport",
+        "summary": "Export a Dashboard Widget",
+        "description": "When the Job is finished, you can download the exported file using [this API](#operation/ExportsDownload).",
+        "tags": [
+          "Dashboard Widgets"
+        ],
+        "parameters": [
+          {
+            "name": "output",
+            "in": "query",
+            "description": "Output file type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "csv",
+                "xlsx"
+              ]
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dashboard_filter_conditions": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/DynamicFilterCondition"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AsyncResult"
+          }
+        }
+      }
+    },
+    "/jobs/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ResourceId"
+        }
+      ],
+      "get": {
+        "operationId": "JobsGet",
+        "summary": "Get a Job",
+        "tags": [
+          "Jobs"
+        ],
+        "responses": {
+          "200": {
+            "description": "A Job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job": {
+                      "$ref": "#/components/schemas/Job"
+                    }
+                  },
+                  "required": [
+                    "job"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{id}/logs": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ResourceId"
+        }
+      ],
+      "get": {
+        "operationId": "JobsGetLogs",
+        "summary": "Get a Job's logs",
+        "tags": [
+          "Jobs"
+        ],
+        "responses": {
+          "200": {
+            "description": "Job's logs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job_logs": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/JobLog"
+                      }
+                    }
+                  },
+                  "required": [
+                    "job_logs"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/exports/download": {
+      "get": {
+        "operationId": "ExportsDownload",
+        "summary": "Download an exported file",
+        "tags": [
+          "Exports"
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "query",
+            "description": "ID of the Job that has done the exporting",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": " Successful Response. You will be redirected to the exported file's secured URL on Amazon S3.  \nNote that the response content type depends on your exported file. `text/csv` below is just an example. ",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ExportJobNotReady"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Errors",
+      "description": "|HTTP Code|Description|\n---|---\n|200 - OK|Everything worked as expected.|\n|400 - Bad Request|The request was unacceptable due to missing request parameter or wrong request structure.|\n|401 - Unauthorized|No valid API key provided.|\n|403 - Forbidden|The API Key owner does not have permission to perform the request.|\n|404 - Not Found|The requested resource does not exist or cannot found.|\n|422 - Unprocessable Entity|Cannot process the request parameter due to semantic errors. See the message for more detail.|\n|429 - Too Many Requests|Too many requests were sent.|\n|500 - Internal Holistics Error|Something went wrong on Holistics side (rarely).|\n\n|Error type|Description|\n---|---\n|BaseError|Base schema for all types of errors.|\n|RecordError|Error when saving a record.|\n|InvalidParameterError|One or more parameters are missing or do not satisfy the endpoint's requirements.|\n|AuthError|Could not authorize current user, typically due to missing or expired authentication token.|\n|MaintenanceError|Your admins has set Holistics to Maintenance mode|\n|TrialExpiredError|Your Holistics trial has expired|\n|PermissionDeniedError|The API Key owner does not have permission to access a resource.|\n|InternalHolisticsError|Internal Holistics error. Please provide us the `debug id` in error message so we can investigate further.|\n\n### Base Error (All errors inherit from this):\n<SchemaDefinition schemaRef=\"#/components/schemas/_BaseError\" />\n### Record Error:\n<SchemaDefinition schemaRef=\"#/components/schemas/_RecordError\" />\n"
+    },
+    {
+      "name": "Jobs",
+      "description": "Async (asynchronous) operations are operations that are executed within a background Job.  \nIf an API endpoint triggers an async operation, it will return an AsyncResult response containing the background Job info.  \nYou can use the bellow APIs to poll for the updated Job status.  "
+    },
+    {
+      "name": "Dashboards",
+      "description": "Reporting Dashboards"
+    },
+    {
+      "name": "Dashboard Widgets",
+      "description": "Reporting Dashboard Widgets"
+    },
+    {
+      "name": "Data Schedules",
+      "description": "Data delivery using automated schedules"
+    },
+    {
+      "name": "Exports"
+    },
+    {
+      "name": "Data Modeling",
+      "description": "## DataModelingCondition\nCondition that can be applied on the Data Modeling layer to filter your data. See the examples in the Example panel.  \n<SchemaDefinition schemaRef=\"#/components/schemas/_DataModelingCondition\" />"
+    }
+  ]
+}
