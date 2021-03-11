@@ -135,7 +135,7 @@ module.exports = {
         specs: [
           {
             routePath: "/api/v2",
-            spec: require.resolve('./static/api/current.public.yml'),
+            spec: require.resolve('./static/api/v2.yml'),
           },
         ],
       },

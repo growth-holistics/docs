@@ -98,8 +98,8 @@ menu__link--sublist {
 }
 
 /* Redocusaurus restyling */
-.redocusaurus  {
-  font-family: var(--ifm-font-family-base);
+.redocusaurus * {
+  font-family: var(--ifm-font-family-base) !important;
 }
 .redocusaurus .menu-content label:hover,
 .redocusaurus .menu-content label.active,
