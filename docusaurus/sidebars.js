@@ -196,7 +196,6 @@ module.exports = {
       items: [
         'docs/enterprise-features',
         'docs/query-editor',
-        'docs/holistics-cli',
       ]
     },
     {
@@ -341,7 +340,7 @@ module.exports = {
       label: 'API Docs',
       href: '/api/v2',
     },
-    {
+    'docs/holistics-cli',    {
       type: 'category',
       collapsed: false,
       label: 'Tutorials',
