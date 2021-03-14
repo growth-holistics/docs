@@ -97,6 +97,11 @@ menu__link--sublist {
   margin-bottom: 4rem !important;
 }
 
+.markdown table td {
+  /* Override custom style redoc */
+  border: var(--ifm-table-border-width) solid var(--ifm-table-border-color);
+}
+
 /* Redocusaurus restyling */
 .redocusaurus * {
   font-family: var(--ifm-font-family-base) !important;
@@ -118,6 +123,7 @@ menu__link--sublist {
 }
 .redocusaurus .api-content table tr {
   background-color: transparent;
+  border-bottom: 1px solid #ddd;
 }
 .redocusaurus .scrollbar-container ul[role="navigation"] + div {
   visibility: hidden;
