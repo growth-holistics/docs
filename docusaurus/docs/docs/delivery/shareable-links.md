@@ -11,7 +11,7 @@ With Shareable Links, you can:
 - Set password protection for each link
 
 
-## Creating Sharable Links
+## Creating Shareable Links
 
 Go to the dashboard and click on menu **Share → Get Shareable Link**
 
