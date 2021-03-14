@@ -1,6 +1,7 @@
 ---
 title: Connect to Data Warehouse
 todo: Redirect this page to /docs/connect/
+youtube_code: MIUJlJgumFk
 ---
 Data Warehouse is a central **SQL database** to store data from different sources (BigQuery, MySQL, MongoDB, Google Analytics, Google Sheets...) and optimized for analytical purposes.
 
