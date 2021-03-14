@@ -1,5 +1,5 @@
 ---
-title: "Row-level Permission"
+title: "Row-level Access Control"
 ---
 
 :::info
@@ -7,9 +7,9 @@ This feature is currently in Beta. Please share your feedback and suggestions to
 :::
 
 
-## What is Row-level Permission (RLP)
+## Definition
 
-Row-level Permission (RLP) is one of the [three types of permission control](/docs/permission-system) that Holistics supports. RLP allows you to control which record users can retrieve from the database. 
+Row-level Permission (RLP) _(or commonly known as Row-level Security)_ is one of the [three types of permission control](/docs/permission-system) that Holistics supports. RLP allows you to control which record users can retrieve from the database. 
 
 You can apply RLP in the following cases in Holistics:
 
@@ -22,7 +22,7 @@ In general, you need to set up filters in Dashboards or permission settings in D
 
 ## RLP in Embedded Analytics
 
-Embedded Analytics allows you to deliver analytics to your clients, investors, or managers by embedding Holistics dashboards within your own applications. Visit [Embedded Analytics Permission Settings](/docs/embedded-analytics/index.md#3-configure-embedded-analytics-sandbox) to setup RLP in Embedded Analytics.
+Embedded Analytics allows you to deliver analytics to your clients, investors, or managers by embedding Holistics dashboards within your own applications. Visit [Embedded Analytics, Permission Settings](/docs/embedded-analytics/permission-settings.md) to setup RLP in Embedded Analytics.
 
 
 

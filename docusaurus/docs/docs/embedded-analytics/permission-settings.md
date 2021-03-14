@@ -3,13 +3,11 @@ title: "Embedded: Permission Settings"
 sidebar_label: "Permission Settings"
 ---
 
-## What is Row-level Permission (RLP) in Embedded Dashboard
-
-### Definition
+## Definition
 
 **Row-level Permission (RLP)** is one of the three types of permission control that Holistics supports. RLP allows you to control which record users can retrieve from the database. **Our Embedded Analytics support RLP**.
 
-### Why do you need RLP?
+## Why do you need RLP?
 
 When your embedded (or application) users visit your embedded dashboard, without RLP or any data restriction, they can see all the data which potentially leads to data leakage.
 
@@ -20,7 +18,7 @@ The CEO has determined each country manager should only see the sales for the st
 
 By applying the RLP on the `country name` field of the model `country`, whenever your country managers login, the condition `country.name = 'their_country'` is applied so they can only data from their countries.
 
-## How to add Row-level Permission (RLP) in Embedded Dashboard
+## How it works
 
 ### General structure of Embedded Row-level Permission
 
