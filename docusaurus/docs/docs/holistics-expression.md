@@ -1,9 +1,8 @@
 ---
 title: "Holistics Expression"
-id: holistics-expression
 ---
 
-## What is Holistics Expression
+## Definition
 
 Holistics Expression is our propriety language that allows you to specify data definition, transformation, calculations,... in a database-agnostic way. In other words, it abstracts away the little differences between SQL flavors and lets you focus on what really matters: your data logic.
 
