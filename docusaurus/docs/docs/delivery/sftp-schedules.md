@@ -15,35 +15,37 @@ This section describes how you can set up Holistics to export report data to you
 
 To manage your SFTP connections, please visit <a href="https://secure.holistics.io/manage/integrations" target="_blank">Integrations Page</a>
 
-![](https://cdn.holistics.io/docs/readme/e5dbdf5-Web_1366__4.png)
+![](https://cdn.holistics.io/docs/sftp-schedule-1.png)
 
 To add new SFTP connection, click **Add SFTP Connection** and fill the required information below
-- **Display name**: Add integration title to manage your different connections
+- **Display Name**: Add integration title to manage your different connections
 - **Host, Port**: Address of the SFTP server
-- **Remote Path**: Destination files will be preceded by this path
+- **Root Path**: Destination files will be preceded by this path
 - **Username, Password**: Credentials to access the SFTP server
-- **Holistics Public Key** If you are using public key authentication instead of username/password, please add Holistics public key to your authorized keys
+- **Holistics Public Key**: If you are using public key authentication instead of username/password, please add Holistics public key to your authorized keys
 
-![](https://cdn.holistics.io/docs/readme/cc16c92-Group_20.png)
+![](https://cdn.holistics.io/docs/sftp-schedule-2.png)
 
 ### SFTP User Permissions
 You will need to restrict the permissions of the SFTP user on your side. Typically, you would create an user dedicated for SFTP purpose, and allow this user to only read and write files within the root path. [Example here](#how-to-setup-sftp-user-on-your-server).
 
 ## Setup an SFTP Schedule
 
-In any report, click **Schedules** on the toolbar, then choose **New SFTP Schedule**
+In any report, click **Export** on the toolbar, choose **Manage Schedules**, then click **New Schedule** and **Add SFTP Schedule**
 
-![](https://cdn.holistics.io/docs/readme/b106749-Web_1366__2.png)
+![](https://cdn.holistics.io/docs/sftp-schedule-3.png)
+![](https://cdn.holistics.io/docs/sftp-schedule-4.png)
 
 Then fill the required information below for your schedule export
-- **SFTP Connection**: Choose the connection you want to create export schedule, you can manage it at [Integrations Page](https://secure.holistics.io/manage/integrations)
-- **File path**:  The path of the destination file. Holistics will create folders/files if they do not exist. Otherwise, that file will be overwritten (CSV/Excel files are supported)
-- **Schedule**: Monthly/Weekly/Daily/Hourly...
-- **Filter Values**: Set the filter values for the report
+- **Exported Widget**: Choose the widget you want to create Export Schedule
+- **SFTP Connection**: Choose the connection you want to create Export Schedule, you can manage it at [Integrations Page](https://secure.holistics.io/manage/integrations)
+- **File Name**:  The path of the destination file. Holistics will create folders/files if they do not exist. Otherwise, that file will be overwritten (CSV/Excel files are supported). You are able to include/exclude headers and choose the suitable separator.
+- **Frequency**: Besides sending Once/Hourly/Daily/Weekly/Monthly, Holistics also offers an option for users to customize their own frequency (e.g. every 10 minutes)
+- **Filter**: Set the filter values for the report
 
 *Note: if you're on Object-based plan, each SFTP schedule will be 10 objects.* 
 
-![](https://cdn.holistics.io/docs/readme/a785c77-Web_1366__3.png)
+![](https://cdn.holistics.io/docs/sftp-schedule-5.png)
 
 ## Writing Sequential Files
 
