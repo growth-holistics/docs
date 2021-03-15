@@ -5,6 +5,7 @@ module.exports = {
       label: 'Getting Started',
       items: [
         'docs/intro',
+        'docs/difference',
         'docs/key-concepts',
         'docs/philosophy',
       ]
@@ -86,7 +87,7 @@ module.exports = {
         },
         'docs/datasets',
         'docs/relationships',
-        'docs/data-modeling-syntax',
+        'docs/modeling/query-syntax',
         'docs/holistics-expression',
         'docs/business-calculation',
       ]
@@ -195,7 +196,6 @@ module.exports = {
       items: [
         'docs/enterprise-features',
         'docs/query-editor',
-        'docs/holistics-cli',
       ]
     },
     {
@@ -326,29 +326,21 @@ module.exports = {
     'faqs/holistics-2.7'
   ],
   api: [
-    {
-      type: 'category',
-      label: 'Getting Started',
-      collapsed: false,
-      items: [
-        'api/index',
-        'api/setup',
-      ]
-    },
-    {
-      type: 'category',
-      collapsed: false,
-      label: 'API v1',
-      items: [
-        'api/jobs',
-      ]
-    },
+    'api/index',
+    // {
+    //   type: 'category',
+    //   collapsed: false,
+    //   label: 'API v1',
+    //   items: [
+    //     'api/jobs',
+    //   ]
+    // },
     {
       type: 'link',
-      label: 'API v2',
+      label: 'API Docs',
       href: '/api/v2',
     },
-    {
+    'docs/holistics-cli',    {
       type: 'category',
       collapsed: false,
       label: 'Tutorials',

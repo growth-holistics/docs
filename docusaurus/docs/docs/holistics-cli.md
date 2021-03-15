@@ -1,13 +1,12 @@
 ---
 title: "Holistics CLI"
-id: holistics-cli
 ---
-# Holistics Command-line Tool 
 
 Holistics CLI is an interface to Holistics Data Preparation module (like data transport, data transform, import). 
 
 
 ## Setting Up
+
 :::info Ruby 2.5+ compatibility issues
 Currently, the Holistics CLI encounters some unexpected compatibility issues on Ruby 2.5 or later. We are working on it!
 :::
@@ -22,7 +21,7 @@ After you have Ruby installed on your computer, then run:
 $ gem install holistics
 ```
 
-### Help
+## Help
 
 For general help or a list of command, run:
 
@@ -32,7 +31,7 @@ $ holistics help
 Here is a list of some Holistics CLI commands you can run:
 [![Holistics CLI commands](https://cdn.holistics.io/docs-images/cli-commands.png)](https://cdn.holistics.io/docs-images/cli-commands.png)
 
-### Authentication (done once)
+## Authentication (done once)
 
 Next, perform authentication, you can get the token in Holistics (go to Settings, under API Key section). Specifically, first grant user permissions to access API in [User Management](https://secure.holistics.io/manage/users), then visit <a href="https://secure.holistics.io/users/settings" target="_blank">your user settings</a> and generate a user token.
 

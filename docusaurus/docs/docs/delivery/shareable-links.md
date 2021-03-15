@@ -4,14 +4,11 @@ title: "Shareable Links"
 
 ## Introduction
 
-In Holistics, Shareable Links allow you to give dashboard access to other viewers **without needing a Holistics account**.
-
-This is useful where you need to share one-off, auto-updated report data to **external stakeholders (merchants, clients, investors, partners)**.
+In Holistics, Shareable Links allow you to share dashboard access to **external users** with **strict access control measures** in place, so that they only see the data specifically prepared for them. Viewers also don't need a Holistics account to access the dashboard.
 
 With Shareable Links, you can:
-- Set password protection for each view
-- Restrict the data (by particular condition) for each view
-- Customize the filters that viewer can interact with the view
+- Restrict the data (by particular conditions) for each link shared
+- Set password protection for each link
 
 
 ## Creating Sharable Links
@@ -20,34 +17,31 @@ Go to the dashboard and click on menu **Share → Get Shareable Link**
 
 ![](https://cdn.holistics.io/docs/readme/7f46637-get-shareable-links.gif)
 
-## Password Protection
+## Protecting Links with Password
 Since the link is publicly accessible, anyone with the link can access the underlying data, and this is not secure. To overcome this, Holistics allow you to set a password for the shareable link.
-
-![](https://cdn.holistics.io/docs/readme/f442ef5-Screen_Shot_2020-02-25_at_5.37.15_PM.png)
 
 When a public user visit the a password-protected link, he/she will have to enter the password to proceed.
 
+![](https://cdn.holistics.io/docs/readme/f442ef5-Screen_Shot_2020-02-25_at_5.37.15_PM.png)
+
+
 <!-- ![](https://cdn.holistics.io/docs/readme/08ad2fa-password-protection-login.png) -->
 
-## Manage Shareable Links
-When you have many shareable links and need to keep track of every sharing, you can manage your shareable links via the dropdown menu in **Holistics toolbar (Tools > [Shareable Links](https://secure.holistics.io/tools/shareable_links))**. You can quickly search, sort and visit the reports and dashboards.
+## User Access Control in Shareable Links (Row-level Permission)
 
-![](https://cdn.holistics.io/docs/readme/0b7158f-manage-shareable-links.png)
+One crucial feature of Shareable Links is ability to **restrict report data for each link generated**. You can do that by applying the proper "Permission Settings". 
 
-## Restricting Data View (or Row-level Permission)
+For example, given a generic Revenue dashboard, you have 2 external customers that you want to share data such that:
+- Customer A can only see Revenue data in country A.
+- Customer B can only see Revenue data in country B.
 
-If you want to restrict the viewing of data per link. For example:
-- Vietnam users access link 1 can only see Vietnam data
-- Singapore users access link 2 can only see Singapore data
-- etc.
-
-You can do that by applying the proper "Permission Settings". 
-
-![](https://cdn.holistics.io/docs/readme/bc745e9-rlp-shareable.png)
 
 How this works:
 - You apply a permission condition at the dataset/data model level (e.g. `Country.code == 'Vietnam'`)
 - The Shareable Link will always apply that condition when viewers open the link.
+
+![](https://cdn.holistics.io/docs/readme/bc745e9-rlp-shareable.png)
+
 
 
 <!-- The example below generate a shareable link that restricts data to only country Vietnam. -->
@@ -66,10 +60,16 @@ And vòila, when viewing the Shareable Link, only data in Vietnam is presented
 
 ![](https://cdn.holistics.io/docs/readme/ea61fe2-rlp-dashboard.png) -->
 
-## Filter Display Settings
-If you want to set the hard-set the filter value for your dashboard, you can just do that in Shareable Link Settings.
+## Default Filters Settings
+If you want to set the default values for the filters, you can just do that in Shareable Link Settings.
+
 Let's say, for example, you don't want your dashboard viewers to see the data earlier than the last 3 months, you can just set the default value for the Order Date filter under Filter Settings.
 
 ![](https://cdn.holistics.io/docs/readme/83a1589-filter_settings.png)
 
-Please note that if you don't check Hide Filter, you viewers can still change that field value when viewing the Shareable Dashboard.
+
+## Manage Shareable Links
+When you have many shareable links and need to keep track of every sharing, you can manage your shareable links via the dropdown menu in **Holistics toolbar (Tools > [Shareable Links](https://secure.holistics.io/tools/shareable_links))**. You can quickly search, sort and visit the reports and dashboards.
+
+![](https://cdn.holistics.io/docs/readme/0b7158f-manage-shareable-links.png)
+

@@ -43,7 +43,7 @@ Doing this will:
 - Let Holistics build a proper dependency graph between the data models, helping with data flow.
 
 
-Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](data-modeling-syntax.md).
+Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](/docs/modeling/query-syntax).
 
 
 ## Persisting model's results into SQL table

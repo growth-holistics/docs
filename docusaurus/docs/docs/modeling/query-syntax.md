@@ -10,7 +10,7 @@ While Holistics uses SQL as our underlying, final query language, we extend SQL 
 
 ### Querying Models & Fields
 
-In SQL queries (mostly [Transform Models](transform-models.md)), instead of querying physical tables, you can query the model instead using this syntax.
+In SQL queries (mostly [Transform Models](/docs/transform-models.md)), instead of querying physical tables, you can query the model instead using this syntax.
 
 <table>
   <thead>
@@ -78,7 +78,7 @@ When defining custom dimensions or measures, to refer to a dimension or measure 
 
 ## Using model syntax for better query performance
 
-When you are selecting from a [Base Model](base-models.md), or a persisted [Transform Model](transform-models.md), if you use Holistics's field reference syntax, Holistics will be able to select only the necessary fields to be inserted into the CTE. 
+When you are selecting from a [Base Model](/docs/base-models.md), or a persisted [Transform Model](/docs/transform-models.md), if you use Holistics's field reference syntax, Holistics will be able to select only the necessary fields to be inserted into the CTE. 
 If normal SQL syntax is used, the engine will need to insert **all the fields in the base table** into the CTE.
 
 For example, selecting from a Base Model created from a table with more than 20 fields, using normal SQL syntax:

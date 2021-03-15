@@ -503,3 +503,5 @@ redirects:
   # modeling redirects
   - src: /docs/data-modeling
     dst: /docs/modeling
+  - src: /docs/data-modeling-syntax
+    dst: /docs/modeling/query-syntax
