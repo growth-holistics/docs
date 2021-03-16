@@ -1,5 +1,5 @@
 ---
-title: "Data format"
+title: "Data Format"
 id: data-format
 ---
 
