@@ -1,5 +1,5 @@
 ---
-title: Cross-filtering
+title: Cross-filtering (Beta)
 slug: /docs/cross-filtering
 ---
 
