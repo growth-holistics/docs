@@ -185,6 +185,7 @@ module.exports = {
         'docs/delivery/export-data',
         'docs/delivery/shareable-links',
         'docs/delivery/email-schedules',
+        'docs/delivery/sftp-schedules',
         'docs/delivery/slack-schedules',
         'docs/delivery/google-sheets',
         'docs/delivery/azure-blob-schedules',
