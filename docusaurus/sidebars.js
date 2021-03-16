@@ -151,6 +151,7 @@ module.exports = {
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         'docs/private-workspace',
+        'docs/cross-filtering',
       ]
     },
     {
@@ -210,7 +211,7 @@ module.exports = {
         'docs/customer-support',
         'docs/restrict-access-by-ip',
         'docs/sso-config',
-        'docs/settings',      
+        'docs/settings',
       ]
     },
     {
