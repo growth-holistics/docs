@@ -15,7 +15,7 @@ This section describes how you can set up Holistics to export report data to you
 
 To manage your SFTP connections, please visit <a href="https://secure.holistics.io/manage/integrations" target="_blank">Integrations Page</a>
 
-![](https://cdn.holistics.io/docs/sftp-schedule-1.png)
+![](https://cdn.holistics.io/docs/schedules/sftp-schedule-1.png)
 
 To add new SFTP connection, click **Add SFTP Connection** and fill the required information below
 - **Display Name**: Add integration title to manage your different connections
@@ -24,7 +24,7 @@ To add new SFTP connection, click **Add SFTP Connection** and fill the required 
 - **Username, Password**: Credentials to access the SFTP server
 - **Holistics Public Key**: If you are using public key authentication instead of username/password, please add Holistics public key to your authorized keys
 
-![](https://cdn.holistics.io/docs/sftp-schedule-2.png)
+![](https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png)
 
 ### SFTP User Permissions
 You will need to restrict the permissions of the SFTP user on your side. Typically, you would create an user dedicated for SFTP purpose, and allow this user to only read and write files within the root path. [Example here](#how-to-setup-sftp-user-on-your-server).
@@ -33,8 +33,8 @@ You will need to restrict the permissions of the SFTP user on your side. Typical
 
 In any report, click **Export** on the toolbar, choose **Manage Schedules**, then click **New Schedule** and **Add SFTP Schedule**
 
-![](https://cdn.holistics.io/docs/sftp-schedule-3.png)
-![](https://cdn.holistics.io/docs/sftp-schedule-4.png)
+![](https://cdn.holistics.io/docs/schedules/sftp-schedule-3.png)
+![](https://cdn.holistics.io/docs/schedules/sftp-schedule-4.png)
 
 Then fill the required information below for your schedule export
 - **Exported Widget**: Choose the widget you want to create Export Schedule
@@ -45,7 +45,7 @@ Then fill the required information below for your schedule export
 
 *Note: if you're on Object-based plan, each SFTP schedule will be 10 objects.* 
 
-![](https://cdn.holistics.io/docs/sftp-schedule-5.png)
+![](https://cdn.holistics.io/docs/schedules/sftp-schedule-5.png)
 
 ## Writing Sequential Files
 
