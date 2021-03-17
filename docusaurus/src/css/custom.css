@@ -102,6 +102,20 @@ menu__link--sublist {
   border: var(--ifm-table-border-width) solid var(--ifm-table-border-color);
 }
 
+.feedback-form {
+  text-align: center;
+  padding: 25px;
+  border-radius: 4px;
+}
+
+html[data-theme="light"] .feedback-form {
+  background: #fbfbfb;
+}
+
+html[data-theme="dark"] .feedback-form {
+  background: transparent;
+}
+
 /* Redocusaurus restyling */
 .redocusaurus * {
   font-family: var(--ifm-font-family-base) !important;
