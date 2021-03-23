@@ -10,7 +10,7 @@ Cross-filtering makes it easier for viewers to interact with the dashboard's dat
 For example, you can click on the slice **Philippines** in `Revenue Distribution by Country` to see only the GMV, user count, and conversion funnel of buyers from that country.
 
 <figure class='video-container'>
-  <iframe src="https://holistics-cdn.s3.amazonaws.com/docs/v3/cross-filtering/cross-filtering-how-to.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-how-to.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
 ## How to use cross-filtering
@@ -24,7 +24,7 @@ To enable cross-filtering for a dashboard:
 - Go to Dashboard Preferences > Cross-filtering and switch the toggle to ON.
 - Refresh the dashboard for the change to take effect
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/cross-filtering/cross-filtering-enable.png)
+![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-enable.png)
 
 Please note that since Cross-filtering is still in beta, dashboards with more widgets may have higher loading time.
 
@@ -34,12 +34,12 @@ To start cross-filtering, click on any data point in any chart. A series of even
 
 - Blue filters will show up on the filter panel which indicates that all the values related to the clicked data point are being applied to all reports in that dashboard.
 
-    ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/cross-filtering/cross-filtering-blue-filters.png)
+    ![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-blue-filters.png)
 
 - The reports are filtered by the blue filters. You might see a visual change in the charts.
 - A blue funnel icon will appear to the right of the report name, which indicates that the blue filters are applying to that report.
 
-    ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/cross-filtering/cross-filtering-funnel-icon.png)
+    ![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-funnel-icon.png)
 
 ### Remove cross-filtering
 
@@ -76,7 +76,7 @@ As a result, you will see
 
 Note: Total Sales of **Jeans** is a measure, so it is not used as the filter value.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/cross-filtering/cross-filtering-example.png)
+![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-example.png)
 
 ## Supported visualization types
 

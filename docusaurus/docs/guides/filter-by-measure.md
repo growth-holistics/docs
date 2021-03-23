@@ -31,13 +31,13 @@ Table order_items {
 
 From that model, you have built a table with Product Id, Product Created Date, Product Name, and Sum of Total Item Value
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-by-measure/product-overview.png)
+![](https://cdn.holistics.io/docs/v3/filter-by-measure/product-overview.png)
 
 Now, the question is: *How to select the products with Sum of Total Item Value greater than 9000?*
 
 The expected result looks like this:
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-by-measure/product-overview-filtered.png)
+![](https://cdn.holistics.io/docs/v3/filter-by-measure/product-overview-filtered.png)
 
 ## Solution in Holistics
 
@@ -51,7 +51,7 @@ There are two ways to get the desired result: using the dashboard filter or usin
 - Step 4: Click on the filter, select operator **Greater than,** and fill in the value of **9,000**. Click **Submit**.
 
 <figure class='video-container'>
-  <iframe src="https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-by-measure/guide-filter-aggr-dashboard.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe src="https://cdn.holistics.io/docs/v3/filter-by-measure/guide-filter-aggr-dashboard.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
 
@@ -61,7 +61,7 @@ There are two ways to get the desired result: using the dashboard filter or usin
 - Step 2: Drag/select the field Total Item Value into Conditions. Click on it once again to select aggregator **Sum**. Change from **Equal** to **Greater than** and input **9000** as the value. Click **Get Results**.
 
 <figure class='video-container'>
-  <iframe src="https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-by-measure/guide-filter-aggr-viz.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe src="https://cdn.holistics.io/docs/v3/filter-by-measure/guide-filter-aggr-viz.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
 ---

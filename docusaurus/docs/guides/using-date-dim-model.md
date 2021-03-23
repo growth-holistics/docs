@@ -34,7 +34,7 @@ You may add more columns to extract other information from the date and create a
 
 Note that this step only needs to be done once. Skip if you already have a date dimension model.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/create-date-dim-model-results.png)
+![](https://cdn.holistics.io/docs/v3/date-dim-model/create-date-dim-model-results.png)
 
 
 
@@ -46,7 +46,7 @@ Go to `dim_dates` model and create a 1-many relationship between the `date_d` fi
 
 The final result will look something like the image below
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/relationship.png)
+![](https://cdn.holistics.io/docs/v3/date-dim-model/relationship.png)
 
 
 ### 3. Include Date Model in Relevant Datasets 
@@ -65,12 +65,12 @@ Then, in the Explore UI, drag in the Date field from the `dim_dates` model to re
 </figure>
 
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/add-conditions.png)
+![](https://cdn.holistics.io/docs/v3/date-dim-model/add-conditions.png)
 
 
 When adding the exploration to a dashboard, remember to filter on the Date dimension instead of the **Order Date** or **Sign Up Date:**
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/dim-date.gif)
+![](https://cdn.holistics.io/docs/v3/date-dim-model/dim-date.gif)
 
 
 
@@ -81,15 +81,15 @@ Let's go through a use case in Holistics that utilizes Date Dimension effectivel
 
 Suppose you have an Ecommerce dataset with `orders` and `users` model having a relationship like so:
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/user-and-order.png)
+![](https://cdn.holistics.io/docs/v3/date-dim-model/user-and-order.png)
 
 You want to place **number of signups daily** and **number of orders daily** in the same report:
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/table-same-report.png)
+![](https://cdn.holistics.io/docs/v3/date-dim-model/table-same-report.png)
 
 Using the dataset above, you may drag in two measures **Signups Count**, **Orders Count**, and for date dimension you may use **Sign Up Date:**
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/date-dim-model/dragging-measures.png)
+![](https://cdn.holistics.io/docs/v3/date-dim-model/dragging-measures.png)
 
 Unfortunately, this is not the correct result. Because of the relationship `orders.user_id - users.id` in the dataset, using **Sign Up Date** here will give you **number of orders created by users who registered at a certain date** (Which is not what you want)
 

@@ -30,11 +30,11 @@ total_item_value  -- item_value = order_item.quantity * product.price
 
 From that model, you have built a Product-overview table that contains `Product Id`, `Product Created Date`, `Product Name`, and `Product Price`. You can see we have many products here.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-top-n/doc-top3-original.png)
+![](https://cdn.holistics.io/docs/v3/filter-top-n/doc-top3-original.png)
 
 Now, the question is: We want to filter the table to only display **the top 3 products** with the highest **Revenue** (**sum of total item value)**. The expected result looks like below. You can see now we only have 3 products: Body Treatments, Body Cleanser, and Body Scrub, because they have the highest Revenue.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-top-n/doc-top3expected.png)
+![](https://cdn.holistics.io/docs/v3/filter-top-n/doc-top3expected.png)
 
 ## Solution in Holistics
 
@@ -48,7 +48,7 @@ By default, Holistics will select **Sum** as the aggregate function. You can cha
 Click **Apply**, then **Get Results**.
 
 <figure class='video-container'>
-  <iframe src="https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-top-n/doc-filter-top-n-demo.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe src="https://cdn.holistics.io/docs/v3/filter-top-n/doc-filter-top-n-demo.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
 Note: The field `Total Item Value` does not necessarily need to be used in the table for you to use it in top/bottom N filter.
@@ -56,7 +56,7 @@ Note: The field `Total Item Value` does not necessarily need to be used in the t
 - The table is filtered to only show the top 3 products by the sum of total item value. We're seeing 3 different product names here: Body Treatments, Body Cleanser, and Body Scrub.
 - To double-check the result, you might want to create another table that only shows the product name and sum of the total item value, then sort the sum of the total item value column by descending.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-top-n/doc-top3-by-value.png)
+![](https://cdn.holistics.io/docs/v3/filter-top-n/doc-top3-by-value.png)
 
 - The top 3 results are: Body Treatments, Body Scrub, and Body Cleanser, which match the 3 product names we see in our original table. Great!
 
@@ -71,7 +71,7 @@ Note: The field `Total Item Value` does not necessarily need to be used in the t
 
 	As you can see, the 3 products name are now different: Sony Smart TV, Body Cleanser and Sofa 1, which means the date filter is applied _before_ the top N filter.
 
-	![](https://holistics-cdn.s3.amazonaws.com/docs/v3/filter-top-n/doc-date-filter.png)
+	![](https://cdn.holistics.io/docs/v3/filter-top-n/doc-date-filter.png)
 
 	If you apply a dashboard filter to a report that already has top N filter applied, the dashboard filter will still be applied first, then the top N filter will be applied to that report.
 

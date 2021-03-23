@@ -19,10 +19,10 @@ Let's say you want to see related information about T-shirts' revenue like **Rev
 Before you set up drill-through, you should determine the [source dashboard](/docs/drill-through.md#holisticss-drill-through) that you want to drill from, and the target dashboard that you want to drill through to.
 
 In our example, we have a `Category Analysis` dashboard that contains the total sales revenue by year and by city. This is our target dashboard.
-![Category analysis dashboard](https://holistics-cdn.s3.amazonaws.com/docs/v3/Drill/cat-analysis.png)
+![Category analysis dashboard](https://cdn.holistics.io/docs/v3/Drill/cat-analysis.png)
 
 On the other hand, our source dashboard is `Category revenue by country`
-![category sales revenue by country](https://holistics-cdn.s3.amazonaws.com/docs/v3/Drill/cat-sales-by-country.png)
+![category sales revenue by country](https://cdn.holistics.io/docs/v3/Drill/cat-sales-by-country.png)
 
 ### Set up drill-through at the target dashboard
 
