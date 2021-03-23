@@ -48,3 +48,4 @@ If you have some complex reporting logic that the available Datasets cannot sati
 
 ![](https://cdn.holistics.io/docs/readme/521267c-Selection_984.png)
 
+- Do note that the preview of your exploration is limited to 100,000 rows, and report results are limited to 1 million rows.

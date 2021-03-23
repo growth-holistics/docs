@@ -151,6 +151,7 @@ module.exports = {
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         'docs/private-workspace',
+        'docs/cross-filtering',
       ]
     },
     {
@@ -185,6 +186,7 @@ module.exports = {
         'docs/delivery/export-data',
         'docs/delivery/shareable-links',
         'docs/delivery/email-schedules',
+        'docs/delivery/sftp-schedules',
         'docs/delivery/slack-schedules',
         'docs/delivery/google-sheets',
         'docs/delivery/azure-blob-schedules',
@@ -209,7 +211,7 @@ module.exports = {
         'docs/customer-support',
         'docs/restrict-access-by-ip',
         'docs/sso-config',
-        'docs/settings',      
+        'docs/settings',
       ]
     },
     {
