@@ -20,7 +20,15 @@ module.exports = {
         'docs/connect/dont-have-sql-database',
         {
           type: 'category',
-          label: 'By Specific DBs',
+          label: 'Spinning up DBs',
+          items: [
+            'guides/setup-db/bigquery',
+            'guides/setup-db/google-cloud-sql',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Guides by specific DBs',
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
@@ -33,14 +41,6 @@ module.exports = {
             'docs/connect/ip-whitelisting',
             'docs/connect/create-db-user',
             'docs/connect/allow-remote-connections',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Spinning up DBs',
-          items: [
-            'guides/setup-db/bigquery',
-            'guides/setup-db/google-cloud-sql',
           ]
         },
             // 'docs/data-source-management',
