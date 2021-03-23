@@ -20,9 +20,9 @@ Our API is currently work-in-progress, so some of the use cases/features might n
 While there are many possible ideas, these are some common use cases that you could use our API for:
 
 - **Get Report Data:** Use API to programmatically retrieve CSV, Excel data from any Holistics dashboard/chart. Useful if you need to pass live data to your other applications.
-- **Trigger executions:** Integrate with your own workflow, use our API or CLI to trigger jobs to run on Holistics.
+- **Trigger data schedule executions:** Integrate with your own workflow, use our API or CLI to trigger [data schedule jobs](https://www.holistics.io/product/data-delivery/).
 - **Manage/CRUD of Dashboard Schedules:** Set up email report delivery to your customers when a new customer onboards.
-- **User Management:** Automatic provision/deprovision of users via our API.
+- **User Management** (upcoming): Automatic provision/deprovision of users via our API.
 
 
 
