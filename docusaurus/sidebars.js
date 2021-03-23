@@ -112,14 +112,9 @@ module.exports = {
             'docs/filters/truefalse-filters',
           ]
         },
-        {
-          type: 'category',
-          label: 'Data Drills',
-          items: [
-            'docs/date-drill',
-            'docs/drill-through',
-          ]
-        },
+        'docs/cross-filtering',
+        'docs/drill-through',
+        'docs/date-drill',
         'docs/working-with-dates',
         'docs/visualizations',
         {
@@ -151,7 +146,6 @@ module.exports = {
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         'docs/private-workspace',
-        'docs/cross-filtering',
       ]
     },
     {

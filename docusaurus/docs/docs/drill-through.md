@@ -1,5 +1,5 @@
 ---
-title: "Drill-through"
+title: Drill-through
 ---
 
 ## What is Drill-through
