@@ -6,20 +6,25 @@ sidebar_label: Introduction
 
 ## Introduction
 
-Holistics exposes a simple REST API for you to work with. Some of the use cases the API supports:
+At Holistics, we treat API interface as a first-class citizen. Our goal is to allow you to flexibly integrate Holistics with your workflow as much as possible.
 
-* You can programmatically retrieve CSV, XLSX and JSON data from any Holistics report.
-* You can use our API to trigger execution of an email schedule, transform or data import.
-* etc...
-
-This is useful especially if you need to pass live data to your other applications.
-
-For example, you may want to feed a live CSV endpoint of your user segmentation list into your email marketing application so that you can always get fresh data upon retrieving them.
+We do this by trying to design an extensive, easy to use API coupled with readily available libraries.
 
 
 :::info
-We're still updating the documentation for our API. Please contact us directly if you have further questions.
+Our API is currently work-in-progress, so some of the use cases/features might not be available. If you have an API use case you want to support/prioritize, please reach out to our Support.
 :::
+
+## Use Cases
+
+While there are many possible ideas, these are some common use cases that you could use our API for:
+
+- **Get Report Data:** Use API to programmatically retrieve CSV, Excel data from any Holistics dashboard/chart. Useful if you need to pass live data to your other applications.
+- **Trigger executions:** Integrate with your own workflow, use our API or CLI to trigger jobs to run on Holistics.
+- **Manage/CRUD of Dashboard Schedules:** Set up email report delivery to your customers when a new customer onboards.
+- **User Management:** Automatic provision/deprovision of users via our API.
+
+
 
 ## Setup: Enable API Access
 
