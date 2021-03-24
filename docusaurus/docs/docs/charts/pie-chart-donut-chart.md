@@ -1,10 +1,9 @@
 ---
 title: "Pie Chart & Donut Chart"
-id: pie-chart-donut-chart
 ---
 Pie Chart presents your data as a circle divided into sectors that represent proportions of the whole.
 
-# When to use Pie Chart?
+## When to use Pie Chart?
 
 Pie Chart fits into use cases where you want to attract end-users to a **large difference** between a few sectors, help users to have a feel of the data distribution and encourage them to do further exploration.
 
@@ -17,13 +16,13 @@ For such use cases, [Bar Chart](bar-chart.md) and [Column Chart](column-chart.md
 
 ![](https://cdn.holistics.io/docs/readme/dc7041e-pie_start.png)
 
-# Create a Pie Chart
+## Creating Pie Chart
 
 To create a Pie Chart, simply drag in the categorical variable in the Legend Field and the measure into the Y-axis field. The size of a sector will correspond to the value of the category that it represents.
 
-# The Dos and Don'ts
+## The Dos and Don'ts
 
-## Do not use Pie Chart for accurate comparisons
+### Do not use Pie Chart for accurate comparisons
 
 Using angles to compare values is much less accurate than using heights or lengths. For example, the different contribution of orders from different cities are hard to see with Pie Chart when the difference is small, even when we display the underlying data:
 
@@ -33,7 +32,7 @@ Using Column Chart can give us a clearer picture:
 
 ![](https://cdn.holistics.io/docs/readme/c3e1774-Selection_483.png)
 
-## Avoid dimensions with too many categories
+### Avoid dimensions with too many categories
 
 When there are too many categories, the slices will be too small and it is hard to estimate their relative values. It is tempting to add data labels in this case, but it will only make your visualization more cluttered:
 
@@ -41,7 +40,7 @@ When there are too many categories, the slices will be too small and it is hard 
 
 It is best to choose a low-cardinality dimension, or group small values into "Others".
 
-# Styling options
+## Styling options
 
 ![](https://cdn.holistics.io/docs/readme/cb84746-Selection_480.png)
 
