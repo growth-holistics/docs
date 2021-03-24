@@ -15,9 +15,9 @@ Holistics **only stores** a few things:
 - **Metadata**: the definitions and settings of your reports, dashboards, models... etc. For examples: report's query, description, chart type, delivery schedules...
 - **Cache**: Holistics gives you the option to set a cache for your reports, dashboards and filters. This speeds up access to your data and also protects your database against repeated queries. Cached data will expire after a determined period of time. No cache data will ever be stored forever on Holistics servers.
 
-## Does your cache store the results of the SQL query, or the raw data of my database?
+## What does your cache store?
 
-The cache layer only stores the **query results**. For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](holistics-mechanism.md).
+The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](holistics-mechanism.md).
 
 ## When exactly does your cache store the data, and for how long?
 
@@ -40,7 +40,7 @@ Just like with reports, dashboards, filters, etc., what is stored in Holistics i
 
 ## My database is behind a private firewall. How do I give access to Holistics?
 
-To securely open your DB for Holistics to access, there are two ways:
+As mentioned in [Connect Database](/docs/connect/connect.md), to securely open your DB for Holistics to access, there are two ways:
 
 - **IP Whitelist**: You can add Holistics' IP addresses to your whitelist so that Holistics can connect to your DB. For more information, please refer to [Direct Connection](/docs/connect/connect-direct.md) section.
 - **SSH Tunnel**: You can setup a secure SSH tunnel from your DB to Holistics Network, so that all traffic will go through this channel. For more information, please refer to [Setup Reverse SSH Tunnels](/docs/connect/connect-tunnel.md) section.
@@ -56,4 +56,6 @@ Our servers are hosted with a reputable data center provider based in Singapore.
 
 ## How do I track what data/reports my team has accessed?
 
-Holistics provides you real-time activity logs and audit trails to know the reports your team access to, the IP they accessed from, and their respective usage activities. Enterprise clients can also get more specific and detailed information on a regular basis.
+Holistics provides you real-time activity logs and audit trails to know the reports your team access to, the IP they accessed from, and their respective usage activities. You can refer to the [Jobs Monitoring](https://secure.holistics.io/manage/jobs) page and [Activity Logs](https://secure.holistics.io/manage/activities) page inside your application.
+
+Enterprise clients can also get more specific and detailed information on a regular basis.
