@@ -4,8 +4,9 @@ title: 'Billing and Subscription'
 
 ## Subscribing to a paid plan
 
-To subscribe to a plan, you will have to do it within Holistics.
+To subscribe to a plan, you will have to do it within Holistics. 
 When you've signed in, click on your company name at the top-right hand corner and then click "Billing & Usage".
+Only users with the "Admin" role can see the billing page and perform billing functions such as subscribing to a plan and adjusting add-ons. If your billing needs to be handled by your accounts team, you can invite them to your Holistics account as an Admin and they will be able ton perform billing functions.
 
 
 
@@ -22,7 +23,7 @@ On the [billing page](https://secure.holistics.io/manage/billing):
 This will bring you to our billing portal where you can key in your company information and enter your credit card information (stored and processed by Stripe, not by Holistics).
 Once this is complete, your subscription will be activated and you will also receive an email invite to the billing portal so you can view and download all past and future invoices online.
 
-## Changing Plan or Billing Frequency
+## Changing Billing Frequency
 At the moment, this is not yet self-service accessible. Please contact your account manager or hello@holistics.io.
 
 ## Adding Users or Objects to your plan
@@ -37,12 +38,12 @@ To see how your objects are being counted, go to the [billing page](https://secu
 
 ## Setting billing contacts
 
-By default, the email address used to sign up for the Holistics trial will be set as the primary billing contact. The primary billing contact will receive all invoices and will be ble to perform certain admin billing functions on the external billing platform.
+By default, the email address used to sign up for the Holistics trial will be set as the primary billing contact. The primary billing contact will receive all invoices and will be able to perform certain admin billing functions on the external billing platform.
 To change or add billing contacts, contact hello@holistics.io and cc your current primary billing contact or your billing department so we can confirm approval from your end. We will add/change billing contacts and email external billing portal invites. Do remember to check your emal inbox for the invite and accept it to enable access to the external billing portal.
 
 ## Update Billing Info and Company Address
 
-Your primary billing contact can edit your company's billing address from the [external billing portal](http://portal.holistics.io/).
+Your primary billing contact can edit your company's billing address from the [external billing portal](http://portal.holistics.io/). This will be reflected in your invoices.
 
 Once logged in, simply go to the 'Home' page and scroll down to the 'My Account Details' section. The primary contact can click on the blue pencil icon under 'Billing Address' to edit the billing address.
 If you are unable to see the 'Billing Address' section or the blue pencil icon, you are not your company's primary billing contact.
