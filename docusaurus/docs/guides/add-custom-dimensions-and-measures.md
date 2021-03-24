@@ -28,6 +28,10 @@ Or something more interesting, like the average gift value of young winners (thi
 
 ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures")
 
+## Changing datatypes
+
+Custom dimensions can also be used to convert datatypes. Simply use your SQL DB's equivalent of the `CAST()` operation on the field that needs to be modified and a new field with the new datatype will be created. You can also hide the original field in the Data Model so users will only see the new field when creating reports.
+
 For more information, please refer to our docs: [Model Fields](https://docs.holistics.io/docs/model-fields)
 
 See you in the next guide!
