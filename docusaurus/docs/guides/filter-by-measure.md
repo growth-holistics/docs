@@ -51,9 +51,9 @@ There are two ways to get the desired result: using the dashboard filter or usin
 - Step 4: Click on the filter, select operator **Greater than,** and fill in the value of **9,000**. Click **Submit**.
 
 <figure class='video-container'>
-  <iframe src="https://cdn.holistics.io/docs/v3/filter-by-measure/guide-filter-aggr-dashboard.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+	<video src="https://cdn.holistics.io/docs/v3/filter-by-measure/guide-filter-aggr-dashboard.mp4" width="100%" controls autoplay loop>
+	</video>
 </figure>
-
 
 ### Using Conditions in visualization settings
 
