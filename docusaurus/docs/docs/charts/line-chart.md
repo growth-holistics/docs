@@ -1,18 +1,17 @@
 ---
 title: "Line Chart"
-id: line-chart
 ---
 Line Chart displays your data as a series of points ordered along an X-axis and connected by straight lines. This is one of the basic chart types used in almost every business scenario.
 
 ![](https://cdn.holistics.io/docs/readme/f0073ed-Selection_448.png)
 
-# When to use Line Chart?
+## When to use Line Chart?
 
 Line Chart is useful when you want to examine a trend of a **continuous variable** over a dimension, for example, the change of your revenue over months. (If that dimension is time, then we have a "time series".)
 
 Line Chart can be used to examine a single series, multiple series of the same scale, or multiple series of different scales.
 
-# Create a Line Chart
+## Create a Line Chart
 
 To use Line Chart, the result set of your query or data exploration must have a series of data points and a dimension by which you want to aggregate your data.
 
@@ -25,13 +24,13 @@ Select **Line Chart** visualization, and drag in necessary fields in Settings ta
 
 ![](https://cdn.holistics.io/docs/readme/5869d0a-cc49fe9-linechart.gif)
 
-## Multiple series using Legend
+### Multiple series using Legend
 
 **Legend** contains the dimension to **split** your series so you can compare the same metrics across different groups. For example, the number of orders by gender:
 
 ![](https://cdn.holistics.io/docs/readme/ea01d63-Selection_444.png)
 
-## Multiple series on the same Y-axis
+### Multiple series on the same Y-axis
 
 In the Y-axis field you can drag in multiple series **of the same scale** to be displayed along one another.
 
@@ -41,15 +40,15 @@ The min and max value of the Y-axis is determined by the min and max of all meas
 
 ![](https://cdn.holistics.io/docs/readme/f6bfa0b-Selection_445.png)
 
-## Multiple series on different Y-axes
+### Multiple series on different Y-axes
 
 To solve the cases where you want to put different series of different scales together, you will need to add another Y-axis to your chart:
 
 ![](https://cdn.holistics.io/docs/readme/3a4a041-Selection_446.png)
 
-# The Dos and Don'ts
+## The Dos and Don'ts
 
-## Use low-cardinality dimension in Legend
+### Use low-cardinality dimension in Legend
 
 The ease to add multiple series to your chart also means you can easily clutter your visualization with noise:
 
@@ -65,13 +64,13 @@ Or group small values into "**Others**" using our styling option.
 
 ![](https://cdn.holistics.io/docs/readme/663ff4d-Selection_462.png)
 
-## There should be two Y-Axes at most
+### There should be two Y-Axes at most
 
 If you want to use multiple Y-axes, there should be only two Y-axes at most, and the axes should be aligned on two sides of the chart to reduce clutter:
 
 ![](https://cdn.holistics.io/docs/readme/f1a24e7-Selection_447.png)
 
-# Styling options
+## Styling options
 
 ![](https://cdn.holistics.io/docs/readme/ffedcf7-Selection_451.png)
 

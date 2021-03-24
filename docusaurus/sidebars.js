@@ -119,24 +119,30 @@ module.exports = {
         'docs/visualizations',
         {
           type: 'category',
-          label: 'Chart Types',
+          label: 'Basic Charts',
           items: [
             'docs/charts/table',
             'docs/charts/pivot-table',
+            'docs/charts/line-chart',
             'docs/charts/area-chart',
             'docs/charts/bar-chart',
-            'docs/charts/bubble-chart',
-            'docs/charts/cohort-retention',
             'docs/charts/column-chart',
+            'docs/charts/pie-chart-donut-chart',
+            'docs/charts/scatter-chart',
+            'docs/charts/bubble-chart',
             'docs/charts/combination-chart',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Advanced Charts',
+          items: [
+            'docs/charts/cohort-retention',
             'docs/charts/conversion-funnel',
             'docs/charts/gauge-chart',
             'docs/charts/map',
-            'docs/charts/line-chart',
             'docs/charts/metric-kpi',
             'docs/charts/metric-sheets',
-            'docs/charts/pie-chart-donut-chart',
-            'docs/charts/scatter-chart',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
           ]

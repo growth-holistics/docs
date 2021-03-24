@@ -1,7 +1,8 @@
 ---
 title: "Conversion Funnel"
-id: conversion-funnel
 ---
+
+## Introduction
 
 > Since 7th December 2020, we've applied a redesigned version of Conversion Funnel (see our announcement post here). If you are finding information about the legacy Conversion Funnel, please refer to [this document](/docs/charts/conversion-funnel-legacy).
 
