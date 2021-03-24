@@ -221,6 +221,7 @@ module.exports = {
         'docs/migrate-to-v3/intro',
         'faqs/holistics-2.7',
         'docs/product-versions',
+        'docs/migrate-to-v3/check-product-version',
       ]
     },
   ],
