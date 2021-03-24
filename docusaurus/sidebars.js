@@ -218,10 +218,10 @@ module.exports = {
       type: 'category',
       label: '2.0 to 3.0 Migration',
       items: [
+        'docs/migrate-to-v3/check-product-version',
         'docs/migrate-to-v3/intro',
         'faqs/holistics-2.7',
         'docs/product-versions',
-        'docs/migrate-to-v3/check-product-version',
       ]
     },
   ],
