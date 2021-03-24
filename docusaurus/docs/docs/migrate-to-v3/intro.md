@@ -1,5 +1,5 @@
 ---
-title: "Migrating to the new Holistics (3.0 and 2.7)"
+title: "Migrating to new Holistics (2.7, 3.0)"
 slug: /docs/migrate-to-v3/
 ---
 
