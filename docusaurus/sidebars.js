@@ -324,8 +324,21 @@ module.exports = {
     'faqs/billing-and-subscriptions',
     'faqs/create-reports-from-sql',
     'faqs/fan-out-issue',
-    'faqs/bigquery-too-many-subqueries-query-too-complex',
-    'faqs/bigquery-date-sharded-table',
+    {
+      label: 'BigQuery',
+      type: 'category',
+      items: [
+        'faqs/bigquery-too-many-subqueries-query-too-complex',
+        'faqs/bigquery-date-sharded-table',
+      ]
+    },
+    {
+      label: 'PostgreSQL',
+      type: 'category',
+      items: [
+        'faqs/postgresql-cancelling-statement-conflict-recovery',
+      ]
+    },
   ],
   api: [
     'api/index',
