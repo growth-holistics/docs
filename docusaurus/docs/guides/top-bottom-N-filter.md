@@ -16,15 +16,15 @@ You have a data model `order_items` that contain all the transactions of the bus
 
 ```sql
 Table order_items {
-order_item_id
-order_id
-order_created_at
-product_created_at
-product_name
-product_id
-quantity
-product_price
-total_item_value  -- item_value = order_item.quantity * product.price
+	order_item_id
+	order_id
+	order_created_at
+	product_created_at
+	product_name
+	product_id
+	quantity
+	product_price
+	total_item_value  -- item_value = order_item.quantity * product.price
 }
 ```
 
@@ -48,7 +48,8 @@ By default, Holistics will select **Sum** as the aggregate function. You can cha
 Click **Apply**, then **Get Results**.
 
 <figure class='video-container'>
-  <iframe src="https://cdn.holistics.io/docs/v3/filter-top-n/doc-filter-top-n-demo.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <video src="https://cdn.holistics.io/docs/v3/filter-top-n/doc-filter-top-n-demo.mp4" autoplay="autoplay" muted loop controls>
+  </video>
 </figure>
 
 Note: The field `Total Item Value` does not necessarily need to be used in the table for you to use it in top/bottom N filter.
