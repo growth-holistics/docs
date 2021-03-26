@@ -176,7 +176,7 @@ module.exports = {
         'docs/embedded-analytics/integrate-into-application',
         'docs/embedded-analytics/security',
         'docs/embedded-analytics/faqs',
-        // 'docs/how-to-embed-your-holistics-dashboard',
+        'docs/how-to-embed-your-holistics-dashboard',
       ]
     },
     {
