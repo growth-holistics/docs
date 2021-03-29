@@ -34,18 +34,19 @@ Other fields are required or optional based on the type of map you are setting:
 
 ![](https://cdn.holistics.io/docs/readme/3c54d75-viz_settings.png)
 
-## Holistics supported map
+## Holistics supported maps
 
-In Holistics we support 2 main types of map:
+In Holistics we support three main types of map:
 
 - Filled Map
 - Point Map
+- Heatmap
 
 ### **1. Filled Map**
 
 Filled Maps are maps that have polygon shapes often defined by the geographical borders (i.e. country's border, state's border), and each shape will contain a different color based on the value it carries.
 
-In Holistics we support 2 sub-categories of Filled Map based on the fields required to set up those maps: Choropleth and Distribution Map.
+In Holistics we support 2 sub-categories of Filled Map based on the fields required to set up those maps: Choropleth and Distribution Map. Besides, we support creating custom Filled Map in case you have special geographical datasets.
 
 
 #### **Choropleth Map**
@@ -88,19 +89,12 @@ Learn [how to set up Point Maps here.](/guides/map/create-point-map.md)
 ![](https://cdn.holistics.io/docs/v3/Geo%20map%20Intro%20post/pointmap-demo.gif)
 
 
-#### **Heat Map (Released)**
+### **Heatmap**
 
-Heat Maps are Point Map where points on the map are not visualized by concrete circles, but rather areas of color. The color reflects the concentration of data clusters in a given area.
+Heat Maps are basically Point Map but points on the map are not visualized by concrete circles, but rather areas of color. The color reflects the concentration of data clusters or of the value of those clusters in a given area.
 
-<figure class='video-container'>
-  <video src="http://cdn.holistics.io/docs/geo-heatmap-demo.mov" width="100%" autoplay="autoplay" muted loop controls>
-    Sorry, your browser doesn't support embedded videos,
-    but don't worry, you can <a href="http://cdn.holistics.io/docs/geo-heatmap-demo.mov">download it</a>
-    and watch it with your favorite video player!
-  </video>
-</figure>
+![](https://cdn.holistics.io.com/docs/v3/create-heatmap/us-pop-with-value.png)
 
-Learn more about [how to create a Heat Map here](/guides/map/create-geo-heat-map.md).
+Learn more about [how to create a Heat Map here](/guides/map/create-heatmap.md).
 
 ---
-*Updated on 11th August 2020:  We are revamping the current Heat Map to be more powerful, customizable, and fit to the new map design. If you are already using Holistics Heat Map, you might see some changes in the upcoming weeks.*

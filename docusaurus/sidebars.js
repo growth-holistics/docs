@@ -255,7 +255,7 @@ module.exports = {
         'guides/map/create-filled-map',
         'guides/map/create-point-map',
         'guides/map/create-custom-map',
-        'guides/map/create-geo-heat-map',
+        'guides/map/create-heatmap',
         'guides/map/improve-map-precision',
       ]
     },

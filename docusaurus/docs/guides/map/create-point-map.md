@@ -54,9 +54,3 @@ Also, we can change how the bubbles are colored by using Color Formatting.
 With a little bit of tweaking around, here's our final point map
 
   ![](https://res.cloudinary.com/holistics/image/upload/v1602145873/Tuan/Map%20/final-point-map_mxpin4.png)
-
-## Creating a Heat map
-
-The Heat map is actually Point Map but points on the map are not visualized by concrete circles, but rather areas of color. The color reflects the concentration of data clusters in a given area.
-
-The new Heat map will be coming soon! In the meantime, you can learn [how to create our current Heat map](/guides/map/create-geo-heat-map/).
