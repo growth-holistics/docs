@@ -212,6 +212,7 @@ module.exports = {
         'docs/restrict-access-by-ip',
         'docs/sso-config',
         'docs/settings',
+        'docs/timezone-settings',
       ]
     },
     {
