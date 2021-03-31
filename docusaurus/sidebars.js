@@ -190,6 +190,7 @@ module.exports = {
         'docs/delivery/slack-schedules',
         'docs/delivery/google-sheets',
         'docs/delivery/azure-blob-schedules',
+        'docs/delivery/data-alert',
       ]
     },
     {
