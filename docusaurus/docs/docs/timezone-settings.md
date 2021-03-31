@@ -30,7 +30,7 @@ Database Timezone is configured **per data source** in the Data Source dialog wh
 
 ![](https://cdn.holistics.io/timezone/database_timezone.png)
 
-:::info
+:::caution
 Setting this value to anything other than the time zone that your database is in may lead to unexpected results.
 :::
 
@@ -53,12 +53,24 @@ For example, given your ecommerce business in Vietnam (UTC+7), an order placed a
 
 ![](https://cdn.holistics.io/timezone/aggregation.png)
 
-Without Organization Timezone, the daily summary will be based on Database Timezone (UTC), which is not what you want.
+Without Organization Timezone, the daily summary will be based on Database Timezone (UTC), which might not be what you want.
 
-The generated SQL will look like this:
+Demonstrated by SQL:
 
 ```sql
-todo
+# UTC+07
+select
+	date_trunc('day', 'ordered_at' AT TIME ZONE 'UTC+7')
+	count(*)
+from ...
+group by 1
+
+# UTC
+select
+	date_trunc('day', 'ordered_at')
+	count(*)
+from ...
+group by 1
 ```
 
 ### Exact datetime conditions (datetime filter)
@@ -70,7 +82,8 @@ For example, given your business in UTC+7, when looking at orders for the entire
 The generated WHERE condition will look like:
 
 ```sql
-todo
+WHERE
+  ordered_at AT TIME ZONE 'UTC+7' >= '2021-03-01 00:00:00'
 ```
 
 ### Relative date resolutions
@@ -96,6 +109,6 @@ You can change Organization Timezone in **Admin Settings > Timezone** section. B
 
 ![](https://cdn.holistics.io/timezone/org_timezone.png)
 
-:::info  
+:::caution  
 Changing Organization Timezone will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
 :::
