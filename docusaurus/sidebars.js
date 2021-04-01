@@ -190,6 +190,7 @@ module.exports = {
         'docs/delivery/slack-schedules',
         'docs/delivery/google-sheets',
         'docs/delivery/azure-blob-schedules',
+        'docs/delivery/data-alert',
       ]
     },
     {
@@ -212,6 +213,7 @@ module.exports = {
         'docs/restrict-access-by-ip',
         'docs/sso-config',
         'docs/settings',
+        'docs/timezone-settings',
       ]
     },
     {
@@ -254,7 +256,7 @@ module.exports = {
         'guides/map/create-filled-map',
         'guides/map/create-point-map',
         'guides/map/create-custom-map',
-        'guides/map/create-geo-heat-map',
+        'guides/map/create-heatmap',
         'guides/map/improve-map-precision',
       ]
     },

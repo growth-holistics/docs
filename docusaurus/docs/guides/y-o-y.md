@@ -105,7 +105,7 @@ Model bookings {
 
 `bookings_ly` - modified version of the `bookings` model to account for previous years
 
-![Booking Last Year Model](https://cdn.holistics.io/v3/guides/y-o-y/bookings_ly-model.png)
+![Booking Last Year Model](https://i.imgur.com/YJIO0Sk.png)
 
 ```sql
 select
