@@ -2,9 +2,7 @@
 title: Timezone Settings
 ---
 
-(Coming soon)
-
-## Timezone Settings in Holistics 
+_(This feature is currently in private beta)_
 
 This page describes how Holistics help you deal with timezones. Understanding different timezone settings correctly is important for you to get the right results when working with your data.
 

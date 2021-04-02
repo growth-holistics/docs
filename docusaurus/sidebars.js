@@ -116,6 +116,7 @@ module.exports = {
         'docs/drill-through',
         'docs/date-drill',
         'docs/working-with-dates',
+        'docs/timezone-settings',
         'docs/visualizations',
         {
           type: 'category',
@@ -213,7 +214,6 @@ module.exports = {
         'docs/restrict-access-by-ip',
         'docs/sso-config',
         'docs/settings',
-        'docs/timezone-settings',
       ]
     },
     {

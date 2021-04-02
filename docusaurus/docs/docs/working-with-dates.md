@@ -3,12 +3,12 @@ title: "Working With Dates"
 ---
 There are a few things to note when working with dates in Holistics.
 
-## Global Time Zone
+<!-- ## Global Time Zone
 
 In Holistics, **All schedules** (email schedules, imports, data transforms, etc...) are based on your browser's timezone. 
 
 On the other hand, **Relative date/time** are calculated using the Global Time Zone that is set in the [Settings](https://secure.holistics.io/manage/settings) page. This is the organization-wide timezone.
-
+ -->
 ## Relative Data Syntax in Filters
 
 Using NLP, matches operator can smartly translate the text you input to a time range. To learn more, [please follow this doc](/docs/filters/date-filters.md).
