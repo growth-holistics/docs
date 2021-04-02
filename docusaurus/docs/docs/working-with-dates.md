@@ -35,7 +35,7 @@ For examples:
 
 We also support "begin" or "end" to indicate the beginning/end of each week/month/year.
 
-## Date Format
+<!-- ## Date Format
 
 We currently support the following date format when displaying in charts:
 * Day
@@ -45,4 +45,4 @@ We currently support the following date format when displaying in charts:
 * Year
 
 ![](https://cdn.holistics.io/docs/readme/10f8fa2-bd69670-date-format.png)
-
+ -->
