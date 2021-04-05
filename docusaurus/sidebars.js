@@ -20,7 +20,15 @@ module.exports = {
         'docs/connect/dont-have-sql-database',
         {
           type: 'category',
-          label: 'By Specific DBs',
+          label: 'Spinning up DBs',
+          items: [
+            'guides/setup-db/bigquery',
+            'guides/setup-db/google-cloud-sql',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Guides by specific DBs',
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
@@ -33,14 +41,6 @@ module.exports = {
             'docs/connect/ip-whitelisting',
             'docs/connect/create-db-user',
             'docs/connect/allow-remote-connections',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Spinning up DBs',
-          items: [
-            'guides/setup-db/bigquery',
-            'guides/setup-db/google-cloud-sql',
           ]
         },
             // 'docs/data-source-management',
@@ -112,36 +112,38 @@ module.exports = {
             'docs/filters/truefalse-filters',
           ]
         },
-        {
-          type: 'category',
-          label: 'Data Drills',
-          items: [
-            'docs/date-drill',
-            'docs/drill-through',
-          ]
-        },
+        'docs/cross-filtering',
+        'docs/drill-through',
+        'docs/date-drill',
         'docs/working-with-dates',
+        'docs/timezone-settings',
         'docs/visualizations',
         {
           type: 'category',
-          label: 'Chart Types',
+          label: 'Basic Charts',
           items: [
+            'docs/charts/table',
+            'docs/charts/pivot-table',
+            'docs/charts/line-chart',
             'docs/charts/area-chart',
             'docs/charts/bar-chart',
-            'docs/charts/bubble-chart',
-            'docs/charts/cohort-retention',
             'docs/charts/column-chart',
+            'docs/charts/pie-chart-donut-chart',
+            'docs/charts/scatter-chart',
+            'docs/charts/bubble-chart',
             'docs/charts/combination-chart',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Advanced Charts',
+          items: [
+            'docs/charts/cohort-retention',
             'docs/charts/conversion-funnel',
             'docs/charts/gauge-chart',
             'docs/charts/map',
-            'docs/charts/table',
-            'docs/charts/line-chart',
             'docs/charts/metric-kpi',
             'docs/charts/metric-sheets',
-            'docs/charts/pivot-table',
-            'docs/charts/pie-chart-donut-chart',
-            'docs/charts/scatter-chart',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
           ]
@@ -175,7 +177,7 @@ module.exports = {
         'docs/embedded-analytics/integrate-into-application',
         'docs/embedded-analytics/security',
         'docs/embedded-analytics/faqs',
-        // 'docs/how-to-embed-your-holistics-dashboard',
+        'docs/how-to-embed-your-holistics-dashboard',
       ]
     },
     {
@@ -185,9 +187,11 @@ module.exports = {
         'docs/delivery/export-data',
         'docs/delivery/shareable-links',
         'docs/delivery/email-schedules',
+        'docs/delivery/sftp-schedules',
         'docs/delivery/slack-schedules',
         'docs/delivery/google-sheets',
         'docs/delivery/azure-blob-schedules',
+        'docs/delivery/data-alert',
       ]
     },
     {
@@ -209,13 +213,14 @@ module.exports = {
         'docs/customer-support',
         'docs/restrict-access-by-ip',
         'docs/sso-config',
-        'docs/settings',      
+        'docs/settings',
       ]
     },
     {
       type: 'category',
       label: '2.0 to 3.0 Migration',
       items: [
+        'docs/migrate-to-v3/check-product-version',
         'docs/migrate-to-v3/intro',
         'faqs/holistics-2.7',
         'docs/product-versions',
@@ -251,7 +256,7 @@ module.exports = {
         'guides/map/create-filled-map',
         'guides/map/create-point-map',
         'guides/map/create-custom-map',
-        'guides/map/create-geo-heat-map',
+        'guides/map/create-heatmap',
         'guides/map/improve-map-precision',
       ]
     },
@@ -321,9 +326,21 @@ module.exports = {
     'faqs/billing-and-subscriptions',
     'faqs/create-reports-from-sql',
     'faqs/fan-out-issue',
-    'faqs/bigquery-too-many-subqueries-query-too-complex',
-    'faqs/bigquery-date-sharded-table',
-    'faqs/holistics-2.7'
+    {
+      label: 'BigQuery',
+      type: 'category',
+      items: [
+        'faqs/bigquery-too-many-subqueries-query-too-complex',
+        'faqs/bigquery-date-sharded-table',
+      ]
+    },
+    {
+      label: 'PostgreSQL',
+      type: 'category',
+      items: [
+        'faqs/postgresql-cancelling-statement-conflict-recovery',
+      ]
+    },
   ],
   api: [
     'api/index',

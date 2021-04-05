@@ -66,20 +66,6 @@ Now, Qubole uses ^A character (\u0001) to delimit columns and newline (\n) to de
 5) As we cannot work around the limitation of Qubole on our side, we would need your help to achieve a solution. Please replace the tab character in SQL query, or clean the data directly in the database.
 
 
-##  Getting "canceling statement due to conflict with recovery" Error
-
-PostgreSQL data source, I get this error when running a report
-
-```
-ERROR: canceling statement due to conflict with recovery
-DETAIL: User query might have needed to see row versions that must be removed.
-```
-
-
-[Refer to this thread on our Community forum](https://www.holistics.io/community/t/report-sometimes-return-error-canceling-statement-due-to-conflict-with-recovery/22)
-
-
-
 
 ## Unicode Character Not Displayed Properly with MySQL
 

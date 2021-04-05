@@ -1,6 +1,5 @@
 ---
 title: "Data Types"
-id: data-types
 ---
 
 ## Holistics's Generic Data Types

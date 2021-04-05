@@ -1,6 +1,10 @@
 ---
 title: "Getting Report Data via API"
 ---
+
+_This page is outdated, please refer to [this page](/api/v2/get-data) instead._
+
+
 There are several ways for working with APIs in Holistics, you can refer to the [full documentation here](/api/index.md).
 
 For getting data via API, you can use our [HTTP API](https://docs.holistics.io/reference#getting-report-data-api) methods and [Python package](https://docs.holistics.io/reference#package-for-python).

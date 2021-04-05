@@ -1,6 +1,8 @@
 ---
-title: How to create a Geo Heat Map?
+title: How to create a Geo Heatmap (Legacy)?
 ---
+> From 26th March 2021, we have released an [improved version of Heatmap](create-heatmap.md). You can still use this document if you need to edit, explore and save any Heatmap created before this day (which we will refer to as *Legacy Heatmap*). Visit [this document](https://www.holistics.io/blog/whats-new-in-heatmap/) to learn more about the changes in this new version.
+
 Geographic Heat Map (**Geo Heatmap** for short) is an interactive visualization that displays your data points on a real map and signifies areas of low and high density.
 
 

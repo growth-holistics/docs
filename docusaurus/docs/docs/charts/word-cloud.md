@@ -1,16 +1,15 @@
 ---
 title: "Word Cloud"
-id: word-cloud
 ---
 Word Cloud represents your text data as a cluster of words, where the importance of the words is shown with font size and color.
 
-# When to use Word Cloud?
+## When to use Word Cloud?
 
 Word Cloud is a striking visualization that can easily grab your users' attention. This format is often used in marketing context, or when you want users to quickly grasp the most prominent terms in a body of text.
 
 ![](https://cdn.holistics.io/docs/readme/b8dad6d-Selection_514.png)
 
-# Create a Word Cloud
+## Create a Word Cloud
 
 To use Word Cloud, the following data is needed:
 

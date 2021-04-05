@@ -1,5 +1,5 @@
 ---
-title: How to Embed your Holistics Dashboard
+title: "Tutorial: How to Embed your Holistics Dashboard"
 ---
 <!--StartFragment-->
 

@@ -89,6 +89,7 @@ When creating Custom Dimensions (Calculated Fields), you can reuse other dimensi
 
 Notes:
 - When you use Persistence setting, Custom Dimensions will not be persisted to the database.
+- You can use your SQL DB's equivalent of the `CAST()` operation in a custom dimension to create a new field with the new datatype.
 
 
 ### Custom Measure

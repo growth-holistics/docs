@@ -1,10 +1,9 @@
 ---
 title: "Scatter Chart"
-id: scatter-chart
 ---
 Scatter Chart, or scatter plot, use values from two variables as coordinates to put data points on a two-dimensional graph.
 
-# When to use Scatter Chart?
+## When to use Scatter Chart?
 
 Scatter Chart is most useful when you want to visualize the relationship between two variables. In the example below, we plot Orders Count against Avg. Price of different categories. We can easily see a negative correlation here: cheaper products are purchased more, and vice versa.
 
@@ -12,7 +11,7 @@ Typically, the two variables are **continuous variables,** though it is possible
 
 ![](https://cdn.holistics.io/docs/readme/658148d-Selection_487.png)
 
-# Create a Scatter Chart
+## Create a Scatter Chart
 
 To create a Scatter Chart, simply drag in the necessary variables:
 

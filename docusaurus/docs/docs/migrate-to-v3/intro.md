@@ -1,5 +1,5 @@
 ---
-title: "Migrating to the new Holistics (3.0 and 2.7)"
+title: "Migrating to new Holistics (2.7, 3.0)"
 slug: /docs/migrate-to-v3/
 ---
 
@@ -81,3 +81,5 @@ Not all features in 2.0 are available in 3.0 yet. These are features **not yet**
 - **Data Imports Limitations:** Post Import Query and Apply Conditions, New Column Source Expression
 - **Data Transform Limitations:** New Adhoc Column; Post Transform Query, Suffix Options for Create Table
 
+## How do I check my current Holistics version?
+You can click on the 'Help' button within Holistics and view the current version in the dropdown menu.

@@ -6,7 +6,8 @@ slug: /guides/build-year-over-year-metrics/
 In this guide, I will walk you through detailed steps on how to calculate year-over-year metrics with Holistics modeling.
 
 <figure class='video-container'>
-  <iframe src="https://cdn.holistics.io/v3/guides/y-o-y/y-o-y-demo-dashboard.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <video src="https://cdn.holistics.io/v3/guides/y-o-y/y-o-y-demo-dashboard.mp4" width="100%" controls autoplay loop>
+  </video>
 </figure>
 
 ## Context
@@ -104,7 +105,7 @@ Model bookings {
 
 `bookings_ly` - modified version of the `bookings` model to account for previous years
 
-![Booking Last Year Model](https://cdn.holistics.io/v3/guides/y-o-y/bookings_ly-model.png)
+![Booking Last Year Model](https://i.imgur.com/YJIO0Sk.png)
 
 ```sql
 select
