@@ -8,7 +8,7 @@ Period-over-Period Comparison enables **Holistics users to compare metrics from 
 
 ## Concept
 ### Real-world example
-Robert, a product manager at company X, is responsible for the pricing strategy. The goal this year is to optimize the pricing model. His idea is to test the new pricing to see if it is better than the last one, which was used last year.
+Robert, a product manager at company X, is responsible for the pricing strategy. The goal this year is to optimize the pricing model. His idea is to test the new pricing and see if it is better than the last one, which was used last year.
 
 To do that, he compares the `revenue` from the time the new pricing model is introduced to date `(01 February 2021 - 04 April 2021)` with the same period last year `(01 February 2020 - 04 April 2020)`.
 
