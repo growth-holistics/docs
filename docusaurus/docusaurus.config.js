@@ -138,6 +138,11 @@ module.exports = {
             spec: require.resolve('./static/api/v2.yml'),
           },
         ],
+        theme: {
+          redocOptions: {
+            hideDownloadButton: false,
+          },
+        },
       },
     ],
   ],
