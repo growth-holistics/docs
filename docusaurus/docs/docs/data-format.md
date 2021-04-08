@@ -91,7 +91,7 @@ A Boolean value of either a True or False. We do not support formatting for this
 
 ## Setting data format
 
-In Holistics, you can set a field’s data format in the **Visualization panel** or in **Data Modeling (coming soon)**. Please note that different [Data Types](data-types.md) will have different Data Format.
+In Holistics, you can set a field’s data format in the **Visualization panel** or in **Data Modeling**. Please note that different [Data Types](data-types.md) will have different Data Format.
 
 ### Visualization panel
 
@@ -100,7 +100,7 @@ In visualization panel, go to FORMAT. Here you can specify the data type and the
   ![https://cdn.holistics.io/docs/readme/f0f4f27-change_data_format.png](https://cdn.holistics.io/docs/readme/f0f4f27-change_data_format.png)
 
 
-### Data modeling (coming soon)
+### Data modeling
 
 You will be able to reuse the same data format of a field across all reports if you define its format in the data modeling layer.
 
