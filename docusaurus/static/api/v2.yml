@@ -91,26 +91,6 @@ components:
       $ref: '#/components/schemas/RecordError'
     _DataModelingCondition:
       $ref: '#/components/schemas/Condition'
-    PaginationCursor:
-      type: object
-      properties:
-        cursors:
-          type: object
-          properties:
-            previous:
-              type: string
-              nullable: true
-              description: >-
-                Put this value in the `before` parameter to go to previous page.
-                Current page is the first page if this value is null.
-            next:
-              type: string
-              nullable: true
-              description: >-
-                Put this value in the `after` parameter to go to next page.
-                Current page is the last page if this value is null.
-      required:
-        - cursors
     Schedule:
       type: object
       properties:
@@ -137,12 +117,16 @@ components:
       required:
         - repeat
         - paused
+    ConditionValue:
+      oneOf:
+        - type: string
+        - type: integer
     Condition:
       title: DataModelingCondition
       type: object
       description: >-
         Condition that can be applied on the Data Modeling layer to filter your
-        data.  
+        data.
 
 
         [Examples](#section/DataModelingCondition)
@@ -151,6 +135,8 @@ components:
           type: string
         values:
           type: array
+          items:
+            $ref: '#/components/schemas/ConditionValue'
       discriminator:
         propertyName: operator
         mapping:
@@ -158,7 +144,7 @@ components:
           is_not: '#/components/schemas/IsNot'
           is_null: '#/components/schemas/IsNull'
           not_null: '#/components/schemas/NotNull'
-          greator_than: '#/components/schemas/GreatorThan'
+          greater_than: '#/components/schemas/GreaterThan'
           less_than: '#/components/schemas/LessThan'
           between: '#/components/schemas/Between'
           matches_user_attribute: '#/components/schemas/MatchesUserAttribute'
@@ -177,93 +163,106 @@ components:
     Is:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
           example:
             operator: is
             values:
               - Alice
               - Bob
+        - $ref: '#/components/schemas/Condition'
     IsNot:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
           example:
             operator: is_not
             values:
               - Alice
               - Bob
+        - $ref: '#/components/schemas/Condition'
     IsNull:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 0
               maxItems: 0
           example:
             operator: is_null
             values: []
+        - $ref: '#/components/schemas/Condition'
     NotNull:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 0
               maxItems: 0
           example:
             operator: not_null
             values: []
-    GreatorThan:
+        - $ref: '#/components/schemas/Condition'
+    GreaterThan:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
               maxItems: 1
           example:
-            operator: greator_than
+            operator: greater_than
             values:
               - 3
+        - $ref: '#/components/schemas/Condition'
     LessThan:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
               maxItems: 1
           example:
             operator: less_than
             values:
               - 3
+        - $ref: '#/components/schemas/Condition'
     Between:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 2
               maxItems: 2
           example:
@@ -271,73 +270,84 @@ components:
             values:
               - 3
               - 5
+        - $ref: '#/components/schemas/Condition'
     MatchesUserAttribute:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
           example:
             operator: matches_user_attribute
             values:
               - h_email
+        - $ref: '#/components/schemas/Condition'
     Contains:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
           example:
             operator: contains
             values:
               - a
               - b
+        - $ref: '#/components/schemas/Condition'
     DoesNotContain:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
           example:
             operator: does_not_contain
             values:
               - a
               - b
+        - $ref: '#/components/schemas/Condition'
     IsTrue:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 0
               maxItems: 0
           example:
             operator: is_true
             values: []
+        - $ref: '#/components/schemas/Condition'
     IsFalse:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 0
               maxItems: 0
           example:
             operator: is_false
             values: []
+        - $ref: '#/components/schemas/Condition'
     DateTime:
       type: string
       enum:
@@ -351,11 +361,12 @@ components:
     Last:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
               maxItems: 1
             modifier:
@@ -365,14 +376,16 @@ components:
             values:
               - 2
             modifier: day
+        - $ref: '#/components/schemas/Condition'
     Next:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
               maxItems: 1
             modifier:
@@ -382,48 +395,55 @@ components:
             values:
               - 2
             modifier: day
+        - $ref: '#/components/schemas/Condition'
     Before:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
               maxItems: 1
           example:
             operator: before
             values:
               - 2020-03-21T00:00:00.000Z
+        - $ref: '#/components/schemas/Condition'
     After:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
               maxItems: 1
           example:
             operator: after
             values:
               - 2020-03-21T00:00:00.000Z
+        - $ref: '#/components/schemas/Condition'
     Matches:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Condition'
         - type: object
           properties:
             values:
               type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
               minItems: 1
               maxItems: 1
           example:
             operator: matches
             values:
               - last 3 days
+        - $ref: '#/components/schemas/Condition'
     DynamicFilterPreset:
       type: object
       properties:
@@ -452,7 +472,6 @@ components:
     DataScheduleEmailDest:
       type: object
       allOf:
-        - $ref: '#/components/schemas/DataScheduleDest'
         - type: object
           properties:
             title:
@@ -492,12 +511,12 @@ components:
                   type: array
                   items:
                     $ref: '#/components/schemas/DataScheduleAttachmentFormat'
+        - $ref: '#/components/schemas/DataScheduleDest'
       required:
         - recipients
     DataScheduleSftpDest:
       type: object
       allOf:
-        - $ref: '#/components/schemas/DataScheduleDest'
         - type: object
           properties:
             dashboard_widget_id:
@@ -525,9 +544,18 @@ components:
                 - "\t"
                 - ^
                 - ;
+        - $ref: '#/components/schemas/DataScheduleDest'
       required:
         - data_source_id
         - file_path
+    DataScheduleAttachmentFormat:
+      description: Attachment format
+      type: string
+      enum:
+        - csv
+        - xlsx
+        - pdf
+        - png
     DataScheduleDest:
       type: object
       properties:
@@ -538,14 +566,6 @@ components:
             - SftpDest
       required:
         - type
-    DataScheduleAttachmentFormat:
-      description: Attachment format
-      type: string
-      enum:
-        - csv
-        - xlsx
-        - pdf
-        - png
     DataScheduleDataAttachmentFormat:
       description: Attachment format
       type: string
@@ -586,6 +606,26 @@ components:
         - source_id
         - dest
         - schedule
+    PaginationCursor:
+      type: object
+      properties:
+        cursors:
+          type: object
+          properties:
+            previous:
+              type: string
+              nullable: true
+              description: >-
+                Put this value in the `before` parameter to go to previous page.
+                Current page is the first page if this value is null.
+            next:
+              type: string
+              nullable: true
+              description: >-
+                Put this value in the `after` parameter to go to next page.
+                Current page is the last page if this value is null.
+      required:
+        - cursors
     BaseError:
       type: object
       properties:
@@ -633,11 +673,11 @@ components:
         job:
           type: object
           allOf:
-            - $ref: '#/components/schemas/JobStatus'
             - type: object
               properties:
                 id:
                   type: integer
+            - $ref: '#/components/schemas/JobStatus'
       required:
         - job
     FilterSource:
@@ -653,11 +693,18 @@ components:
     ManualFilterSource:
       type: object
       allOf:
-        - $ref: '#/components/schemas/FilterSource'
         - type: object
           properties:
             manual_options:
               type: array
+              items:
+                type: object
+                properties:
+                  value:
+                    oneOf:
+                      - type: string
+                      - type: integer
+        - $ref: '#/components/schemas/FilterSource'
     FieldPath:
       type: object
       properties:
@@ -671,13 +718,13 @@ components:
     DmFieldFilterSource:
       type: object
       allOf:
-        - $ref: '#/components/schemas/FilterSource'
         - type: object
           properties:
             data_set_id:
               type: integer
             field_path:
               $ref: '#/components/schemas/FieldPath'
+        - $ref: '#/components/schemas/FilterSource'
     DynamicFilterDefinition:
       type: object
       properties:
@@ -816,7 +863,6 @@ components:
     Job:
       type: object
       allOf:
-        - $ref: '#/components/schemas/JobStatus'
         - type: object
           properties:
             id:
@@ -831,6 +877,7 @@ components:
               nullable: true
             cancellable:
               type: boolean
+        - $ref: '#/components/schemas/JobStatus'
     JobLog:
       type: object
       properties:
@@ -854,7 +901,6 @@ components:
               type: string
               enum:
                 - RecordError
-        - $ref: '#/components/schemas/BaseError'
         - type: object
           properties:
             record:
@@ -873,6 +919,7 @@ components:
                 type: array
                 items:
                   type: string
+        - $ref: '#/components/schemas/BaseError'
   parameters:
     Before:
       name: before
@@ -1007,7 +1054,7 @@ components:
 paths:
   /data_schedules:
     get:
-      operationId: DataSchedulesList
+      operationId: DataSchedules_List
       summary: List Data Schedules
       tags:
         - Data Schedules
@@ -1046,19 +1093,19 @@ paths:
               schema:
                 type: object
                 allOf:
-                  - $ref: '#/components/schemas/PaginationCursor'
                   - type: object
                     properties:
                       data_schedules:
                         type: array
                         items:
                           $ref: '#/components/schemas/DataSchedule'
-                required:
-                  - data_schedules
+                    required:
+                      - data_schedules
+                  - $ref: '#/components/schemas/PaginationCursor'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
     post:
-      operationId: DataSchedulesCreate
+      operationId: DataSchedules_Create
       summary: Create Data Schedule
       tags:
         - Data Schedules
@@ -1097,7 +1144,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
     get:
-      operationId: DataSchedulesGet
+      operationId: DataSchedules_Get
       summary: Get a Data Schedule
       tags:
         - Data Schedules
@@ -1118,7 +1165,7 @@ paths:
         '404':
           $ref: '#/components/responses/NotFoundError'
     put:
-      operationId: DataSchedulesUpdate
+      operationId: DataSchedules_Update
       summary: Update a Data Schedule
       tags:
         - Data Schedules
@@ -1145,7 +1192,7 @@ paths:
                 required:
                   - data_schedule
     delete:
-      operationId: DataSchedulesDelete
+      operationId: DataSchedules_Delete
       summary: Delete a Data Schedule
       tags:
         - Data Schedules
@@ -1158,7 +1205,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
     post:
-      operationId: DataSchedulesSubmitExecute
+      operationId: DataSchedules_SubmitExecute
       summary: Execute a Data Schedule
       tags:
         - Data Schedules
@@ -1169,7 +1216,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
     get:
-      operationId: DashboardsGet
+      operationId: Dashboards_Get
       summary: Get a Dashboard
       tags:
         - Dashboards
@@ -1189,7 +1236,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
     post:
-      operationId: DashboardWidgetsSubmitExport
+      operationId: DashboardWidgets_SubmitExport
       summary: Export a Dashboard Widget
       description: >-
         When the Job is finished, you can download the exported file using [this
@@ -1223,7 +1270,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
     get:
-      operationId: JobsGet
+      operationId: Jobs_Get
       summary: Get a Job
       tags:
         - Jobs
@@ -1243,7 +1290,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
     get:
-      operationId: JobsGetLogs
+      operationId: Jobs_GetLogs
       summary: Get a Job's logs
       tags:
         - Jobs
@@ -1263,7 +1310,7 @@ paths:
                   - job_logs
   /exports/download:
     get:
-      operationId: ExportsDownload
+      operationId: Exports_Download
       summary: Download an exported file
       tags:
         - Exports
@@ -1277,13 +1324,14 @@ paths:
       responses:
         '302':
           description: >2-
-             Successful Response. You will be redirected to the exported file's secured URL on Amazon S3.  
+             Successful Response. You will be redirected to the exported file's secured URL on Amazon S3.
             Note that the response content type depends on your exported file.
             `text/csv` below is just an example. 
           content:
             text/csv:
               schema:
                 type: string
+                format: binary
         '422':
           $ref: '#/components/responses/ExportJobNotReady'
 tags:
