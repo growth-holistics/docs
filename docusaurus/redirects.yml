@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /guides/top-bottom-n-filter
+    dst: /docs/top-bottom-n-filter
+
   # api
   - src: /reference
     dst: /api/

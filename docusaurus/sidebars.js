@@ -117,7 +117,7 @@ module.exports = {
         'docs/date-drill',
         'docs/working-with-dates',
         'docs/timezone-settings',
-        'guides/top-bottom-n-filter',
+        'docs/top-bottom-n-filter',
         'docs/visualizations',
         {
           type: 'category',
