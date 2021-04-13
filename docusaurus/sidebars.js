@@ -246,7 +246,6 @@ module.exports = {
       items: [
         'guides/filter-by-measure',
         'guides/y-o-y',
-        'guides/how-to-use-drill-through',
       ]
     },
     {

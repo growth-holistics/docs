@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /guides/how-to-use-drill-through
+    dst: /docs/drill-through
+
   - src: /docs/import-latest-file-from-google-drive-folder/
     dst: https://docs-v2.holistics.io/docs/import-latest-file-from-google-drive-folder
 
