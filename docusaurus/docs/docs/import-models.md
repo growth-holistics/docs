@@ -16,7 +16,7 @@ Under the hood, an Import Model is a data model coupled with an Extract-Load mec
 At Data Modeling page, simply click **Create -> Add Data Model from Other Sources -> Select Import Source.**
 
 
-## Editting Import Model
+## Editing Import Model
 After creating the import model, you can still adjust its settings (destination and sync configuration). 
 
 You tend to edit the import model whenever:
