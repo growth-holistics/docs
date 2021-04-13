@@ -1,8 +1,6 @@
 ---
-title: How to use Top/Bottom N filter
-slug: /guides/top-bottom-n-filter
+title: Top/Bottom N filter
 ---
-
 
 > Top N Filter is available in Holistics since 26th January 2021.
 

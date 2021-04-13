@@ -117,6 +117,7 @@ module.exports = {
         'docs/date-drill',
         'docs/working-with-dates',
         'docs/timezone-settings',
+        'guides/top-bottom-n-filter',
         'docs/visualizations',
         {
           type: 'category',
@@ -245,7 +246,6 @@ module.exports = {
       items: [
         'guides/filter-by-measure',
         'guides/y-o-y',
-        'guides/top-bottom-N-filter',
         'guides/how-to-use-drill-through',
       ]
     },
