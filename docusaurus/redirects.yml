@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/import-latest-file-from-google-drive-folder/
+    dst: https://docs-v2.holistics.io/docs/import-latest-file-from-google-drive-folder/
+
   - src: /guides/top-bottom-n-filter
     dst: /docs/top-bottom-n-filter
 

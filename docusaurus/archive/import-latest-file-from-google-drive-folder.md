@@ -1,6 +1,5 @@
 ---
 title: "Import Latest File from Google Drive Folder"
-id: import-latest-file-from-google-drive-folder
 ---
 **Import Latest File in Google Drive** lets admins and analysts import data 
 from Google Drive to a specified database table. Admins/analysts can setup import schedules to sync with data in Google Drive. This feature is similar to **Import from Google Spreadsheet**.
