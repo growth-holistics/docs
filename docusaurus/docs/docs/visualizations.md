@@ -10,23 +10,24 @@ By default, Holistics displays your report data in a table. While this gives you
 
 Please visit the following pages to find out more about our supported visualizations.
 
-- [Table](charts/table.md) 
-- [Pivot Table](charts/pivot-table.md) 
-- [Metric/KPI](charts/metric-kpi.md) 
-- [Line Chart](charts/line-chart.md) 
-- [Area Chart](charts/area-chart.md) 
-- [Column Chart](charts/column-chart.md) 
+- [Table](charts/table.md)
+- [Pivot Table](charts/pivot-table.md)
+- [Metric/KPI](charts/metric-kpi.md)
+- [Metric Sheets](charts/metric-sheets.md) 
+- [Line Chart](charts/line-chart.md)
+- [Area Chart](charts/area-chart.md)
+- [Column Chart](charts/column-chart.md)
 - [Bar Chart](charts/bar-chart.md)
 - [Combination Chart](charts/combination-chart.md)
-- [Pie Chart & Donut Chart](charts/pie-chart-donut-chart.md) 
-- [Scatter Chart](charts/scatter-chart.md) 
-- [Bubble Chart](charts/bubble-chart.md) 
-- [Retention Heatmap](charts/cohort-retention.md) 
-- [Geo Map (Beta)](charts/map.md) 
-- [Conversion Funnel](charts/conversion-funnel.md) 
-- [Radar Chart](charts/radar-chart.md) 
-- [Word Cloud](charts/word-cloud.md) 
-- [Gauge Chart](charts/gauge-chart.md) 
+- [Pie Chart & Donut Chart](charts/pie-chart-donut-chart.md)
+- [Scatter Chart](charts/scatter-chart.md)
+- [Bubble Chart](charts/bubble-chart.md)
+- [Retention Heatmap](charts/cohort-retention.md)
+- [Geo Map (Beta)](charts/map.md)
+- [Conversion Funnel](charts/conversion-funnel.md)
+- [Radar Chart](charts/radar-chart.md)
+- [Word Cloud](charts/word-cloud.md)
+- [Gauge Chart](charts/gauge-chart.md)
 
 
 ## Visualization Settings
@@ -67,7 +68,7 @@ The visualization editor will default to variable character (varchar) type if it
 ## FAQs
 
 ### Error: Too many columns, not showing all data
-This error happens when you add a field (which contains **more than 100 values**) to the **Column Field **(of Pivot Table) or to **Legend Field** (of other charts) in the Viz Setting. 
+This error happens when you add a field (which contains **more than 100 values**) to the **Column Field **(of Pivot Table) or to **Legend Field** (of other charts) in the Viz Setting.
 
 ![](https://cdn.holistics.io/docs/readme/05b7812-8baade9-too_many_columns.png)
 
