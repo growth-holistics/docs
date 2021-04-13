@@ -215,6 +215,7 @@ module.exports = {
         'docs/restrict-access-by-ip',
         'docs/sso-config',
         'docs/settings',
+        'docs/week-start-date-settings',
       ]
     },
     {
