@@ -11,11 +11,7 @@ title: Drill-through
 
 ## Introduction
 
-In Holistics, Drillthrough allows viewers to 'drill to the details' of data they're looking at. 
-
-With data drill-through, Holistics' customers can explore additional data related to one or more data in the original report. 
-
-When we use drill-through, we right-click on a data point from any widget and navigate to a target dashboard to get details that are filtered to that context.
+In Holistics, Drillthrough allows viewers to explore additional data related to one or more data in the original report.
 
 For example, we are looking at the total revenue of the T-shirt in New York. We might wonder what the customer demographic and their contact info are. With drill-through, we can easily navigate to that data with a click.
 
