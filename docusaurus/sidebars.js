@@ -307,7 +307,7 @@ module.exports = {
       items: [
         'guides/mongodb-reporting',
         'guides/handle-nested-json',
-        'guides/how-to-work-with-pipedrives-custom-fields',
+        // 'guides/how-to-work-with-pipedrives-custom-fields',
       ]
     },
     {
