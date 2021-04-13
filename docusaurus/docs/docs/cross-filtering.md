@@ -10,7 +10,8 @@ Cross-filtering makes it easier for viewers to interact with the dashboard's dat
 For example, you can click on the slice **Philippines** in `Revenue Distribution by Country` to see only the GMV, user count, and conversion funnel of buyers from that country.
 
 <figure class='video-container'>
-  <iframe src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-how-to.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <video src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-how-to.mp4" autoplay="autoplay" muted loop controls>
+  </video>
 </figure>
 
 ## How to use cross-filtering
@@ -19,10 +20,8 @@ For example, you can click on the slice **Philippines** in `Revenue Distribution
 
 You can enable/disable Cross-filtering for each individual dashboard.
 
-To enable cross-filtering for a dashboard:
-
-- Go to Dashboard Preferences > Cross-filtering and switch the toggle to ON.
-- Refresh the dashboard for the change to take effect
+- Go to Dashboard Preferences -> Cross-filtering and switch the toggle to ON.
+- Refresh the dashboard for the change to take effect.
 
 ![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-enable.png)
 
