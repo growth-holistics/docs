@@ -20,7 +20,7 @@ From a model structure's view we can see the following components:
 To fully grasp the concept of Data Model, let's go through the following points:
 
 - Types of Data Model: 
-    - [Base Models](base-models.md) 
+    - [Table Models](table-models.md) 
     - [Import Models](import-models.md) 
     - [Transform Models](transform-models.md) 
 - [Dependencies](transform-models.md#model-dependencies) 
@@ -31,16 +31,16 @@ To fully grasp the concept of Data Model, let's go through the following points:
 
 There are 3 types of data models in Holistics:
 
-- **Base models:** Models created from existing tables in the database. 
+- **Table models:** Models created from existing tables in the database. 
 - **Import models:** Models created from data coming from other sources (Google Sheet, CSV...)
 - **Transform models:** Models created by writing SQL to select from tables or other SQL models
 
-### Base models
-Base Models are created directly from your database tables. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom fields and measures to extend on the original data.
+### Table models
+Table Models are created directly from your database tables. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom fields and measures to extend on the original data.
 
 ![](https://cdn.holistics.io/docs/readme/93b9ddd-Selection_269.png)
 
-For more details on this, please visit [Base Model](base-models.md) 
+For more details on this, please visit [Table Model](table-models.md) 
 
 ### Import Models
 Import models are created from sources that are not tables in your databases, but external applications like Google Sheet, Google Analytics, Pipedrive... When creating a model from these sources, you can specify the schedule to pull data and persist it into your own data warehouse.

@@ -7,8 +7,8 @@ Normally database tables and columns are not end-user friendly. Their names can 
 
 Model name is the **unique identifier** of your model within a data warehouse.
 
-* With [Base Models](https://docs.holistics.io/docs/base-model) created from database tables, the name is automatically generated and cannot be changed.
-* With [Import Models](https://docs.holistics.io/docs/import-models), the name is automatically generated but you can edit it to your likings when using Data Import. 
+* With [Table Models](/docs/table-models.md) created from database tables, the name is automatically generated and cannot be changed.
+* With [Import Models](/docs/import-models.md), the name is automatically generated but you can edit it to your likings when using Data Import. 
 
   Here I simply click on **Model name** to rename my import model: 
 

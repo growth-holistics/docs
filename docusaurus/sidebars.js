@@ -71,7 +71,7 @@ module.exports = {
           type: 'category',
           label: "Types of Models",
           items: [
-            'docs/base-models',
+            'docs/table-models',
             'docs/transform-models',
             'docs/import-models',
           ]

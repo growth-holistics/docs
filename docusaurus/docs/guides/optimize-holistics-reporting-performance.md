@@ -8,7 +8,7 @@ While we are continuously working on improving Holistics's performance, you can 
 
 ## Avoid using large tables in datasets
 
-It is not advisable to include large tables in an end-user facing dataset. Models creating from large tables (for example, events or log tables) should only serve as a base model for you to build other derived models upon. 
+It is not advisable to include large tables in an end-user facing dataset. Models creating from large tables (for example, events or log tables) should only serve as a base for you to build other derived models upon. 
 
 Large tables often have indexes that are well-known to analysts and engineers. However, end-users of datasets may not know this and can generate poor performance queries while exploring.
 

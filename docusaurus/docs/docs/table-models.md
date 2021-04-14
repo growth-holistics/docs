@@ -1,19 +1,19 @@
 ---
-title: "Base Model"
+title: "Table Model"
 ---
 
 ## Definition
 
-Base Model is a data model **created directly from an existing SQL table**. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures to extend on the original data.
+Table Model is a data model **created directly from an existing database table**. This is like an abstract representation of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures to extend on the original data.
 
-The goal of creating base model is to "load" an existing SQL table into the Holistics modeling layer. That's why it is sometimes referred to as Table Model.
+The goal of creating table model is to "load" an existing SQL table into the Holistics modeling layer.
 
 ![](https://cdn.holistics.io/docs/readme/5c3fa09-Selection_269.png)
 
 
-## Creating Base Model
+## Creating Table Model
 
-You can directly add tables from your database to Holistics as base models by clicking Create (or the **+** button next to the folders on the left panel) → Add Data Model From Database Table
+You can directly add tables from your database to Holistics as table models by clicking Create (or the **+** button next to the folders on the left panel) → Add Data Model From Database Table
 
 The model structure will reflect the table structure:
 
@@ -23,7 +23,7 @@ The model structure will reflect the table structure:
 ![](https://cdn.holistics.io/docs/readme/c54f189-create_base_model.gif)
 
 
-## Refreshing a base model
+## Refreshing Table Model
 
 If there are any changes in your underlying database table (columns are deleted, renamed, added and so on), you can refresh the model to reflect the changes.
 

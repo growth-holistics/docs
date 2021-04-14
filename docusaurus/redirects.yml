@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/base-models
+    dst: /docs/table-models
+
   - src: /guides/how-to-use-drill-through
     dst: /docs/drill-through
 

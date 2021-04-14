@@ -45,7 +45,7 @@ Base Dimensions are the "original" dimensions that you got when you first create
 
 Base dimensions can only be hidden, and cannot be removed via the UI.
 
-<!-- - For [Base Model](base-models.md), Dimensions map directly to the underlying data table's columns. 
+<!-- - For [Table Model](table-models.md), Dimensions map directly to the underlying data table's columns. 
 - For [Transform Model](transform-models.md), they map to the resulted fields of the SQL. 
 - For [Import Model](import-models.md), they map to the fields that you included in the import process. -->
 
