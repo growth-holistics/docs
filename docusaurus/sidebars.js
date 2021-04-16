@@ -161,7 +161,7 @@ module.exports = {
         'docs/data-format',
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
-        'docs/private-workspace',
+        'docs/workspaces',
       ]
     },
     {

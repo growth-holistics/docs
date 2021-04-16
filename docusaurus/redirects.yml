@@ -2,6 +2,10 @@
 ---
 redirects:
 
+  - src: /docs/private-workspace
+    dst: /docs/workspaces
+
+
   - src: /docs/timezone-settings
     dst: /docs/timezones
 
