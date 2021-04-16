@@ -191,7 +191,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Data Delivery',
+      label: 'Sharing Data',
       items: [
         'docs/delivery/export-data',
         'docs/delivery/shareable-links',
