@@ -62,7 +62,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Data Modeling',
+      label: 'Modeling Data',
       items: [
         // 'docs/data-modeling',
         'docs/modeling/intro',
@@ -94,7 +94,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Data Reporting',
+      label: 'Reporting Data',
       items: [
         'docs/reporting',
         'docs/dashboards',
@@ -115,8 +115,16 @@ module.exports = {
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
-        'docs/working-with-dates',
-        'docs/timezone-settings',
+        {
+          type: 'category',
+          label: 'Working with Dates',
+          items: [
+            'docs/timezones',
+            'docs/relative-dates',
+            'docs/week-start-date',
+          ]
+        },
+        
         'docs/top-bottom-n-filter',
         'docs/visualizations',
         {
@@ -215,7 +223,6 @@ module.exports = {
         'docs/restrict-access-by-ip',
         'docs/sso-config',
         'docs/settings',
-        'docs/week-start-date-settings',
       ]
     },
     {

@@ -2,27 +2,34 @@
 title: Timezone Settings
 ---
 
-_(This feature is currently in private beta)_
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+
+## Introduction
+
+There are 2 problems you usually face when working with Timezone:
+
+1. **Process datetime with no timezone information**: Sometimes datetime fields stored in your database don't have timezone information, thus Holistics does not know how to offset the time correctly.
+2. **Change the processed timezone**: Your database often operates under a default timezone (normally UTC), but you will likely want every calculation or display to be in a different timezone.
 
 This page describes how Holistics help you deal with timezones. Understanding different timezone settings correctly is important for you to get the right results when working with your data.
 
-There are two 2 important timezone settings in Holistics:
-- Database Timezone
-- Organization Timezone
-
 ## Database Timezone
 
-Your database often operates under a default timezone, which is typically UTC in most of the cases. Holistics needs to know your database timezone in advance so we can offset the time correctly. 
+In your database, sometimes time columns doesn't contain the timezone part. When such case happens, Holistics uses this setting to offset the time correctly. 
 
-This setting serves for 2 main purposes:
+Your database often operates under a default timezone. Holistics needs to know your database timezone in advance so we can offset the time correctly.
+
+<!-- This setting serves for 2 main purposes:
 1. It is the default timezone for time columns that doesn't contain the timezone part. 
-2. The database would auto convert the time columns to that timezone.
+2. The database would auto convert the time columns to that timezone. -->
 
 For example, the following column `ordered_at` (type `datetime`) only contains date + time data. If you set your Database Timezone as "UTC", Holistics will treat the column as `datetime` in UTC.
 
 ![](https://cdn.holistics.io/timezone/table.png)
 
 Depending on your database (PostgreSQL, Snowflake, etc), those time fields with no timezone usually have type `timestamp without time zone` or `datetime`.
+
+### Configuring Database Timezone
 
 Database Timezone is configured **per data source** in the Data Source dialog when you connect to your database. You can also change this setting later on. 
 
@@ -35,7 +42,7 @@ Setting this value to anything other than the time zone that your database is in
 
 ## Organization Timezone
 
-Organization Timezone should be the timezone your business operates on. For example, if you run an E-commerce business in Vietnam (UTC+7), regardless of what timezone your database store your data, you will likely want every calculation or display to be based in UTC+7.
+Organization Timezone should be the timezone where you want to process and display your data, normally it's a timezone that your business operates in. For example, if you run an E-commerce business in Vietnam (UTC+7), regardless of what timezone your database store your data, you will likely want every calculation or display to be based in UTC+7.
 
 Organization Timezone will have effect in the following scenarios:
 - **Datetime aggregation:** Aggregating records by date.
