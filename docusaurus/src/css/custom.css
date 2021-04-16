@@ -167,6 +167,7 @@ html[data-theme="dark"] .feedback-form {
 
 div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
   background: #F5F7F9;
+  min-width: 300px;
   width: calc((100% - 1480px) / 2 + 300px);
   padding-left: calc((100% - 1480px) / 2);
 }
