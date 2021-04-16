@@ -1,6 +1,5 @@
 ---
-title: "User Management"
-id: manage-users
+title: "Managing Users"
 ---
 
 This section talks about how you can manage users and groups within Holistics.
