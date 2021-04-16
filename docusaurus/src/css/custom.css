@@ -5,7 +5,8 @@
  * work well for content-centric websites.
  */
 
- @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap');
 
 /* You can override the default Infima variables here. */
 :root {
@@ -25,12 +26,14 @@
   --ifm-menu-color-active: #009f6f;
   --ifm-navbar-link-hover-color: #009f6f;
 
-  --ifm-font-family-base: 'Inter';
+  --ifm-font-family-base: 'Open Sans';
   --ifm-color-info: #23b0c7;
   --ifm-alert-background-color: #23b0c7;
   --ifm-alert-border-color: #23b0c7;
 
   --ifm-color-danger: #f1444a;
+
+  --ifm-navbar-link-color: rgb(59, 69, 78);
 }
 
 .admonition-icon {
@@ -49,14 +52,49 @@
   line-height: 16px;
 }
 
-menu__link--sublist {
+.menu__link:active, .menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  background: rgba(199, 239, 226, 0.5);
+  background:rgba(212, 232, 225, 0.5);
+  background: transparent;
+}
+
+.menu__link:hover {
+  color: var(--ifm-color-primary);
+  background: rgba(199, 239, 226, 0.5);
+  background:rgba(212, 232, 225, 0.5);
+  background: transparent;
+}
+
+.menu__link--sublist {
   font-weight: 600;
 }
 
 .menu__link--sublist:after {
-  background-size: 1.2rem 1.2rem;
+  background-size: 1rem;
 }
 
+.table-of-contents {
+  border: none;
+}
+
+.table-of-contents__link {
+  transition: all .15s ease-in-out;
+  display: inline-block;
+}
+
+.table-of-contents__link:hover {
+  transform: translateX(4px);
+}
+
+.table-of-contents:before {
+  content: "On this page";
+  margin-left: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--docsearch-muted-color);
+}
 
 /* Copied from https://github.com/facebook/flux/blob/master/website/src/css/custom.css */
 .video-container {
@@ -97,6 +135,10 @@ menu__link--sublist {
   margin-bottom: 4rem !important;
 }
 
+.markdown {
+  line-height: 1.65rem;
+}
+
 .markdown table td {
   /* Override custom style redoc */
   border: var(--ifm-table-border-width) solid var(--ifm-table-border-color);
@@ -116,10 +158,32 @@ html[data-theme="dark"] .feedback-form {
   background: transparent;
 }
 
+.navbar__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.docPage_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage-{
+  max-width: 1382px;
+  margin: 0 auto;
+}
+
+@media only screen and (min-width: 996px) {
+  div.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+    padding: 0 32px;
+  }
+}
+
 /* Redocusaurus restyling */
 .redocusaurus * {
   font-family: var(--ifm-font-family-base) !important;
 }
+
+.redoc-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
 .redocusaurus .menu-content label:hover,
 .redocusaurus .menu-content label.active,
 .redocusaurus .api-content h1,
