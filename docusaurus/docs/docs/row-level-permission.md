@@ -54,43 +54,32 @@ Compared with the view of the CEO:
 <!-- ![](https://cdn.holistics.io/docs/readme/251458a-apac-manager-view.png) -->
 
 
-### Setting up User Attributes
+### 1. Setting up User Attributes
 
 We define a user attribute called 'country_access', and set this value to the relevant country managers. So something like:
 
 ```
-vn_manager.country_access = 'Vietnam'
-us_manager.country_access = 'United States'
+vn_manager.country_access = 'vn'
+us_manager.country_access = 'us'
 ...
 ```
 
+### 2. Setting up Permission Settings in Dataset
+
+Navigate to the **Dataset** you want to setup permission settings**,** open **Permission Settings** modal. Click **Add permission** to create a new row-level permission rule.
+
+Map **Country Code** from Data Model **Countries** to User Attribute `country_access`**.
+
+From now on, when users log in to Holistics, data from all dashboards and widgets that are created from this dataset will always be restricted with the value they are allowed to see from the setup above.
+
+![](https://cdn.holistics.io/docs/readme/5ba9b5f-add-permission-rules.gif)
+
+
 <!-- ### 
 
-2. Setup Permission Settings in Dataset
+2. 
 
 3. Test permission settings
-
-
-
-### 1. Add a new User Attribute
-
-###     1.1 Setup User Attribute for each merchant manager manually
-
-Starting with a merchant manager, who can only see data of their merchant.
-
-Firstly, you need to create a new attribute.
-
-- Navigate to the user management page and click Attributes.
-
-![](https://cdn.holistics.io/docs/readme/503048c-attributes.png)
-
-- Click **Add or manage Attribute** to open User Attribute management modal.
-- Click **Add new User Attribute,** enter the attribute name (`merchant` in this case)
-- Click **Save**
-
-![](https://cdn.holistics.io/docs/readme/48e018a-save-attribute.png)
-
-Note:  `h_email` is a system user attribute, which cannot be modified and has `h_` as its prefix to distinguish with custom user attributes. 
 
 After being defined, `merchant`'s value of each user will be **Inherited from groups** by default. To allow this `king_inc_manager@holistics.io` to see only data of King Inc later in dataset, you need to change the input type to **manual input,** set this attribute's value to `King Inc`, and click **Save**.
 
@@ -132,15 +121,6 @@ To allow the CEO's account to see all merchants in all countries, change `countr
 
 
 #### 2. Add Permission Rules in Dataset
-
-Navigate to the **Dataset** you want to setup permission settings**,** open **Permission Settings** modal. Click **Add permission** to create a new row-level permission rule.
-
-Map **Merchant Name** from Data Model **Merchants** to User Attribute `merchant`**, Country Name** in Data Model **Countries** to User Attribute `country`.
-
-From now on, when users log in to Holistics, data from all dashboards and widgets that are created from this dataset will always be restricted with the value they are allowed to see from the setup above.
-
-
-![](https://cdn.holistics.io/docs/readme/5ba9b5f-add-permission-rules.gif)
 
 
 :::info 
