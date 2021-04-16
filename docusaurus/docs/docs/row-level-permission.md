@@ -6,95 +6,65 @@ _This feature is currently in Beta. Please share your feedback and suggestions t
 
 ## Introduction
 
-Row-level Permission allows you to restrict data access for users at the record level.
+Row-level Permission allows you to grant filtered access for your users (aka record-level permission).
 
-For example, for the same Sales dashboard, country managers of US can only see US data, and country managers of UK can only see UK data.
+For example, you have many sales people that manage different regions, and you want each of them can only see sales data related to their assigned region.
 
 
-## General Concept
+## High-level Mechanism
 
-![](https://cdn.holistics.io/docs/readme/86cecb6-dataset_permission.png)
+For Holistics to know what row-level access each user has, your users will need to have some distinct attributes associated with their accounts. We’ll then use these attributes as the basis for filtering. For that, Holistics introduces a concept called 'User Attributes'. You can define an attribute at the user level, and assign unique values for each user.
 
-There are two main concepts to set up RLP in Reporting:
+We then define a Permission Rule at the Dataset level, linking this user's attribute to the relevant dataset's field. The permission rule ensures the user attribute is applied as a filter directly to the dataset's model field whenever the dataset executes.
 
-- **Users/User Groups Attributes**: user's metadata that allows admins to manage and use in Dataset's Row-level Permission. For more information about User Attributes, visit [User Attributes docs](/docs/user-attributes).
-- **Dataset Permission Settings**: Each Dataset has its own Permission Settings where you can add Permission Rules. Each Permission Rule is a dataset condition that restricts the data results generated from that dataset. You can also reference User Attributes in Permission Rules to restrict the dataset result according to the User Attribute values of the viewing users.
+Now, whenever the user views a dashboard or explores a dataset, the permission rule is automatically applied, filtering the data down to whatever the user is allowed to access.
+
+<!-- 
+![](https://cdn.holistics.io/docs/readme/86cecb6-dataset_permission.png) -->
+
 
 ![](https://cdn.holistics.io/docs/readme/62a9685-add-permission-rule.gif)
 
 
 :::info 
 Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
-
-To test your Permission Rules, use [View and Edit as](https://docs.holistics.io/docs/manage-users#view-and-edit-as-other-users) feature to impersonate your users.
 :::
 
-To understand more about how RLP in Reporting works with real use-case, please follow the sample use-case below.
 
+## Implementation
 
-## Sample use-case 1
+To understand how to set up Row-level Permission, let's walk through a simple example below.
 
-In this case, let's say you already have a data structure like the one below, each admin manages a few merchants and has an account in Holistics, and you want them to see only the data from the merchants they are managing.
+### Use Case
 
-![](https://cdn.holistics.io/docs/readme/9138b50-merchant_and_admin.png)
+You run an international eCommerce company that has multiple stores located in 6 countries: Vietnam, Indonesia, Malaysia, Singapore, Philippines, United States. For each country, you have one regional manager and many merchant managers.
 
-### Invite Merchant Admins to Holistics
+You want to build a reporting system that:
+- The CEO can see any data from all countries.
+- Each country manager should only see data related to their country.
 
-Firstly, you need to [invite your admins](https://docs.holistics.io/docs/manage-users#invite-your-teammate-into-holistics) to Holistics with the same emails in your database.
-
-For mass import, you can check out our API for inviting users (coming soon).
-
-![](https://cdn.holistics.io/docs/readme/8da23ff-users_management.png)
-
-### Setup Permission Rules in Dataset
-
-To set up permission settings that matches the requirement above for any dataset, both `admins` and `merchant` models have to be linked and included in that same dataset.
-
-Open the Dataset you want to setup, select Permission Settings, add a permission rule like the one below
-
-` Users (admin) > Email: macthes User attribute h_email `
-
-![](https://cdn.holistics.io/docs/readme/6c49871-permission_settings.gif)
-
-From now on, whenever your admins login to Holistics, any results generated from this dataset will be filtered by their email addresses (which are being used as Holistics account name).
-
-
-### Test Your Permission Rules
-
-To make sure your permission rules work properly, use **View and edit as** under App Settings to test with each account.
-
-For example, we impersonate user `Aalund Dani`, and the result returns only the data of the merchants that are linked to Aalund.
-
-![](https://cdn.holistics.io/docs/readme/dd569e1-View_and_edit_as.gif)
-
-## Sample use-case 2
-- An international eCommerce company that has multiple stores located in 6 countries (Vietnam, Indonesia, Malaysia, Singapore, Philippines, United States). For each country, you have one regional manager and many merchant managers.
-- You want to build a reporting system that:
-    - A CEO can see any data from all stores in all countries.
-    - Each regional manager should only see merchants relevant to their region
-    - Each merchant manager can only see data they are entitled to.
-
-For example, this is our expected result:
-
-![](https://cdn.holistics.io/docs/readme/643907b-ceo-view.png)
-
-
-
-![](https://cdn.holistics.io/docs/readme/251458a-apac-manager-view.png)
-
-
+For example, this is what a Malaysia country manager should see:
 
 ![](https://cdn.holistics.io/docs/readme/8f45f03-merchant-manager-view.png)
 
-To setup this RLP system, please follow these steps below:
+Compared with the view of the CEO:
 
-1. Setup User Attributes
+![](https://cdn.holistics.io/docs/readme/643907b-ceo-view.png)
 
-    1.1. Setup User Attribute for each merchant manager
+<!-- ![](https://cdn.holistics.io/docs/readme/251458a-apac-manager-view.png) -->
 
-    1.2 Setup User Attribute for Country managers and APAC manager
 
-    1.3 Setup User Attribute for CEO
+### Setting up User Attributes
+
+We define a user attribute called 'country_access', and set this value to the relevant country managers. So something like:
+
+```
+vn_manager.country_access = 'Vietnam'
+us_manager.country_access = 'United States'
+...
+```
+
+<!-- ### 
 
 2. Setup Permission Settings in Dataset
 
@@ -181,5 +151,42 @@ Please note that **Permission Rules** can be only applied to explorers and busin
 
 To make sure your permission rules work properly, use **View and edit as** under App Settings to test with each account.
 
-![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif)
+![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif) -->
 
+
+
+<!-- 
+## Sample use-case 1
+
+In this case, let's say you already have a data structure like the one below, each admin manages a few merchants and has an account in Holistics, and you want them to see only the data from the merchants they are managing.
+
+![](https://cdn.holistics.io/docs/readme/9138b50-merchant_and_admin.png)
+
+### Invite Merchant Admins to Holistics
+
+Firstly, you need to [invite your admins](https://docs.holistics.io/docs/manage-users#invite-your-teammate-into-holistics) to Holistics with the same emails in your database.
+
+For mass import, you can check out our API for inviting users (coming soon).
+
+![](https://cdn.holistics.io/docs/readme/8da23ff-users_management.png)
+
+### Setup Permission Rules in Dataset
+
+To set up permission settings that matches the requirement above for any dataset, both `admins` and `merchant` models have to be linked and included in that same dataset.
+
+Open the Dataset you want to setup, select Permission Settings, add a permission rule like the one below
+
+` Users (admin) > Email: macthes User attribute h_email `
+
+![](https://cdn.holistics.io/docs/readme/6c49871-permission_settings.gif)
+
+From now on, whenever your admins login to Holistics, any results generated from this dataset will be filtered by their email addresses (which are being used as Holistics account name).
+
+
+### Test Your Permission Rules
+
+To make sure your permission rules work properly, use **View and edit as** under App Settings to test with each account.
+
+For example, we impersonate user `Aalund Dani`, and the result returns only the data of the merchants that are linked to Aalund.
+
+![](https://cdn.holistics.io/docs/readme/dd569e1-View_and_edit_as.gif) -->
