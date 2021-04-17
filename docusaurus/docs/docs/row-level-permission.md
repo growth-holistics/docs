@@ -54,12 +54,17 @@ Compared with the view of the CEO on the same dashboard. S/he can see data from 
 
 We define a user attribute called 'country_access', and set this value to the relevant country managers. So something like:
 
+You can do this by going to "Manage Users" and click on "Attributes" next to your user.
+
+![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-set-user-attribute.png)
+
 ```
 vn_manager.country_access = 'vn'
 us_manager.country_access = 'us'
 my_manager.country_access = 'my'
 ...
 ```
+
 
 ### 2. Setting up Permission Settings in Dataset
 
@@ -131,14 +136,9 @@ To allow the CEO's account to see all merchants in all countries, change `countr
 
 
 
-#### 2. Add Permission Rules in Dataset
-
-
 :::info 
 Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
 :::
-
-### 3. Test Your Permission Rules
 
 
 
