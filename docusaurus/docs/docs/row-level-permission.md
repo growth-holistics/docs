@@ -97,7 +97,7 @@ From now on, when users log in to Holistics, data from all dashboards and widget
 
 To make sure your permission rules work properly, use Impersonation feature(**View and edit as**) under App Settings to test with each account.
 
-![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif) -->
+![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif)
 
 
 
@@ -114,19 +114,51 @@ In the user's attribute dialog, instead of setting a specific value, you can sim
 
 ![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-inherit-group.png)
 
+## Determining row-level permission dynamically
+
+The above approach works if you have few employees, and don't mind manually set their permission from time to time. If you have hundreds of employees and already have your own mapping of which countries each employee can access in your existing database. There's a better way to do this:
+
+- Holistics exposes a system attribute called `h_email` that's set to the Holistics account's email.
+- When setting up Permission Rule, we use link user's email to the mapping table that's maintained in your database.
+- We don't need to set individual attribute for each user
+
+Given the following tables in a dataset, where employees_countries contains the mapping of which countries each employee can have access to.
+
+```dbml
+Table employees {
+  id integer [pk]
+  email varchar
+}
+
+Table employees_countries {
+  employee_id integer [ref: > employees.id]
+  country_code integer [ref: > countries.code]
+}
+
+Table countries {
+  code varchar [pk]
+  name varchar
+}
+
+Table orders {
+  id integer [pk]
+  country_code varchar [ref: > countries.code]
+  amount integer
+}
+```
+
+Instead of setting each of your user's attributes, you can skip that step, and set the Dataset's Permission Rule to the following:
+
+```
+employees.email matches <user_attributes>.h_email
+```
+
+![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-email.png)
+
+Once that is set up, now every time the dataset is viewed, the data will be filtered down exactly to that user only.
 
 
-<!-- ### 
-
-2. 
-
-3. Test permission settings
-
-After being defined, `merchant`'s value of each user will be **Inherited from groups** by default. To allow this `king_inc_manager@holistics.io` to see only data of King Inc later in dataset, you need to change the input type to **manual input,** set this attribute's value to `King Inc`, and click **Save**.
-
-![](https://cdn.holistics.io/docs/readme/823dcb1-view-user-attributes.png)
-
-An attribute will be created globally for all users and groups. The default value of this attribute for other users will be **Inherited from groups**, which is empty.
+<!--
 
 ### 1.2 Setup for Country Managers & Regional managers
 
