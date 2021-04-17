@@ -23,13 +23,6 @@ Now, whenever the user views a dashboard or explores a dataset, the permission r
 ![](https://cdn.holistics.io/docs/readme/86cecb6-dataset_permission.png) -->
 
 
-![](https://cdn.holistics.io/docs/readme/62a9685-add-permission-rule.gif)
-
-
-:::info 
-Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
-:::
-
 
 ## Implementation
 
@@ -43,11 +36,11 @@ You want to build a reporting system that:
 - The CEO can see any data from all countries.
 - Each country manager should only see data related to their country.
 
-For example, this is what a Malaysia country manager should see:
+For example, this is what a Malaysia country manager should see (only data in Malaysia):
 
 ![](https://cdn.holistics.io/docs/readme/8f45f03-merchant-manager-view.png)
 
-Compared with the view of the CEO:
+Compared with the view of the CEO on the same dashboard. S/he can see data from all countries:
 
 ![](https://cdn.holistics.io/docs/readme/643907b-ceo-view.png)
 
@@ -61,6 +54,7 @@ We define a user attribute called 'country_access', and set this value to the re
 ```
 vn_manager.country_access = 'vn'
 us_manager.country_access = 'us'
+my_manager.country_access = 'my'
 ...
 ```
 
@@ -68,11 +62,25 @@ us_manager.country_access = 'us'
 
 Navigate to the **Dataset** you want to setup permission settings**,** open **Permission Settings** modal. Click **Add permission** to create a new row-level permission rule.
 
-Map **Country Code** from Data Model **Countries** to User Attribute `country_access`**.
+Map ``Country Code`` from Data Model **Countries** to User Attribute `country_access`.
 
 From now on, when users log in to Holistics, data from all dashboards and widgets that are created from this dataset will always be restricted with the value they are allowed to see from the setup above.
 
 ![](https://cdn.holistics.io/docs/readme/5ba9b5f-add-permission-rules.gif)
+
+:::info 
+Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
+:::
+
+
+
+### 3. Making sure that it works as expected
+
+To make sure your permission rules work properly, use Impersonation feature(**View and edit as**) under App Settings to test with each account.
+
+![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif) -->
+
+
 
 
 <!-- ### 
@@ -128,10 +136,6 @@ Please note that **Permission Rules** can be only applied to explorers and busin
 :::
 
 ### 3. Test Your Permission Rules
-
-To make sure your permission rules work properly, use **View and edit as** under App Settings to test with each account.
-
-![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif) -->
 
 
 
