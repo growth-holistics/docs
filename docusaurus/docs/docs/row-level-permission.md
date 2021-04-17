@@ -4,6 +4,8 @@ title: "Row-level Permission"
 _This feature is currently in Beta. Please share your feedback and suggestions to us._
 
 
+<!-- Old doc: https://gist.github.com/nvquanghuy/221500db5aa6822a71c17534cba67286 -->
+
 ## Introduction
 
 Row-level Permission allows you to grant filtered access for your users (aka record-level permission).
@@ -59,20 +61,27 @@ You can do this by going to "Manage Users" and click on "Attributes" next to you
 ![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-set-user-attribute.png)
 
 ```
-vn_manager.country_access = 'vn'
-us_manager.country_access = 'us'
-my_manager.country_access = 'my'
+vn_manager.country_access = ['sg'];
+us_manager.country_access = ['us'];
+my_manager.country_access = ['my'];
+apac_manager.country_access = ['sg', 'my'];
+ceo.country_access = All;
 ...
 ```
 
+Do note a few things:
 
-### 2. Setting up Permission Settings in Dataset
+- You can set multiple values for the user attribute, for example we set country access for apac_manager to both Singapore and Malaysia above.
+- Holistics uses allowlist mechanism. So by default a none-set attribute will be considered None. And that user won't be able to see any data for a permission-ruled dataset.
+- For the CEO, we set their country_access value to `All`.
 
-Navigate to the **Dataset** you want to setup permission settings**,** open **Permission Settings** modal. Click **Add permission** to create a new row-level permission rule.
+
+### 2. Setting up Permission Rule in Dataset
+
+Navigate to the **Dataset** you want to setup permission settings**,** open **Permission Settings** modal. Click **Add permission** to create a new permission rule.
 
 Map ``Country Code`` from Data Model **Countries** to User Attribute `country_access`.
 
-From now on, when users log in to Holistics, data from all dashboards and widgets that are created from this dataset will always be restricted with the value they are allowed to see from the setup above.
 
 ![](https://cdn.holistics.io/docs/readme/5ba9b5f-add-permission-rules.gif)
 
@@ -81,13 +90,29 @@ Please note that **Permission Rules** can be only applied to explorers and busin
 :::
 
 
-
 ### 3. Making sure that it works as expected
+
+From now on, when users log in to Holistics, data from all dashboards and widgets that are created from this dataset will always be restricted with the value they are allowed to see from the setup above.
+
 
 To make sure your permission rules work properly, use Impersonation feature(**View and edit as**) under App Settings to test with each account.
 
 ![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif) -->
 
+
+
+## Granting access to a group of users
+
+If you have multiple users that you want to grant access to the same country, it's easier to put all of them in the same user group, and set the attribute at the group's level.
+
+For example, in the below, we create groups 'US', 'SG', 'MY' and set their respective `country_access` values, and then add the relevant users to those groups.
+
+![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-usergroup.png)
+
+
+In the user's attribute dialog, instead of setting a specific value, you can simply choose "Inherit from Groups", and the system auto-resolves the list of values from all the groups this user belongs to.
+
+![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-inherit-group.png)
 
 
 
