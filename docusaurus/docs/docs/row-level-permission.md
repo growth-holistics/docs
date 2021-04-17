@@ -19,8 +19,8 @@ We then define a Permission Rule at the Dataset level, linking this user's attri
 
 Now, whenever the user views a dashboard or explores a dataset, the permission rule is automatically applied, filtering the data down to whatever the user is allowed to access.
 
-<!-- 
-![](https://cdn.holistics.io/docs/readme/86cecb6-dataset_permission.png) -->
+
+![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-mechanism.png)
 
 
 
