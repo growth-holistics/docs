@@ -8,7 +8,10 @@ _This feature is currently in Beta. Please share your feedback and suggestions t
 
 Row-level Permission allows you to grant filtered access for your users (aka record-level permission).
 
-For example, you have many sales people that manage different regions, and you want each of them can only see sales data related to their assigned region.
+For example, you have many sales people that manage different countries, and you want each of them can only see sales data related to their assigned country.
+
+![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-context.png)
+
 
 
 ## High-level Mechanism
