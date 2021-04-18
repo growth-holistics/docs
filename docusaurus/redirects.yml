@@ -2,9 +2,11 @@
 ---
 redirects:
 
+  - src: /docs/row-level-permission
+    dst: /docs/access-control/row-level-permission
+
   - src: /docs/private-workspace
     dst: /docs/workspaces
-
 
   - src: /docs/timezone-settings
     dst: /docs/timezones

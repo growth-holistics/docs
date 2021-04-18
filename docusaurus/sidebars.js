@@ -170,7 +170,8 @@ module.exports = {
       items: [
         'docs/manage-users',
         'docs/permission-system',
-        'docs/row-level-permission',
+        'docs/access-control/row-level-permission',
+        'docs/access-control/column-level-permission',
         'docs/user-attributes',
       ]
     },
