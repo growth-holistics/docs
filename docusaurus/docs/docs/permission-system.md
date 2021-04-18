@@ -27,4 +27,4 @@ In contrast, if you want to publish my dashboard to all users, just simply toggl
 
 ## Row-level Permission
 
-Please refer to [Row-level Permission](row-level-permission.md) to learn more.
+Please refer to [Row-level Permission](access-control/row-level-permission.md) to learn more.
