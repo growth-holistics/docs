@@ -1,6 +1,5 @@
 ---
 title: "User Attributes"
-id: user-attributes
 ---
 
 ## What is User Attribute?

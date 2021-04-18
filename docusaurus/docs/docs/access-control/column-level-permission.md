@@ -2,18 +2,21 @@
 title: "Column-level Permission"
 ---
 
+_(Or restricting user access control at the column level)_
+
 ## Introduction
 
 Sometimes in a report/dashboard, you want to restrict access control at the column level, allow/disallow certain users to see certain columns. In Holistics, we call this Column-level Permission.
 
 Consider some of these real-world use cases:
 
-- **Restrict PII Data Access:** For example, you only want to grant PII access to a certan group of users, other users can still see other report data, but cannot see the columns related to customer information.
-- **Restrict access based on users:** In a department (e.g sales) where you want each salesperson to see other colleagues' sales data, but wanted to mask the customers' information (like email or phone numbers). Each person can only see their own customers' personal information.
-
-Unlike Row-level Permission, this approach doesn't completely remove the rows for the users, only hiding the columns that the user is not supposed to see.
+- **Restrict access based on users:** In a department (e.g sales), you want each salesperson to see others' data, but they can only see customer's information on the deals they own.
+- **Restrict PII Data Access:** For reports with PII (personally identifiable information) data, you want to grant access to selected set of users. Other users can still see report data, but cannot see the PII-related columns.
 
 ![Column-level Permission for PII](https://cdn.holistics.io/docs/v3/row-level-permission/clp-pii-context.png)
+
+Unlike [Row-level Permission](row-level-permission.md), this approach doesn't completely remove the rows for the users, only hiding the columns that the user is not supposed to see.
+
 
 
 ## Use Case
@@ -28,11 +31,18 @@ Once set up, whenever a user views the Orders report or dataset, appropriate PII
 
 ## High-level Approach
 
+To determine if a user can see PII data, we create a user attribute (e.g `pii_access`). We create a `Managers` group with default `pii_access` turned on. All manager-level users will be added to this group.
 
-This is how we'll implement this:
-- Create a user attribute to determine if a user has access to PII data. We call this `pii_access`, and set it as as a boolean (true/false) type.
-- Create a usergroup 'Managers' with `pii_access` set to True. All managers will inherit this property from the group.
-- Create a custom field `customer_email_pii` with logic to check on PII access. Hide the original `customer_email` field.
+In the data model, we create a custom field (e.g `customer_email_pii`) with logic to check on PII. We use this field as the main email going forward. The custom field's logic will look like (pseudocode):
+
+```
+if $user.pii_access == true
+  then model.customer_email
+  else '(redacted)'
+end
+```
+
+So when a manager (with `pii_access = true`) views a dashboard, s/he will see the full data. When a non-manager views, s/he will see the customer email redacted.
 
 ## Implementation Steps
 
