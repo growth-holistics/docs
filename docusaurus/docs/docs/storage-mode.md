@@ -76,8 +76,8 @@ This should be used if your data is large, but past records do not change. New r
 
 In case your data is large and past records change, this should be used. You will need to specify a Primary Key and an increment column. 
 
-- If the new records from the model's SQL carry new Primary Key values, those records will be appended to the table
-- If the new records' Primary Key values already existed, and the increment column's values are new, then the old records will be replaced.
+- If there are new records from Source table, those will be appended to the Destination table.
+- If the existing records from the Source table are updated, we will replace the related rows in Destination with the updated ones from Source.
 
 ![https://cdn.holistics.io/docs/data_import/upsert.png](https://cdn.holistics.io/docs/data_import/upsert.png)
 

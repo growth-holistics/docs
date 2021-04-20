@@ -33,7 +33,7 @@ There are 3 types of data models in Holistics:
 
 - **Table models:** Models created from existing tables in the database. 
 - **Import models:** Models created from data coming from other sources (Google Sheet, CSV...)
-- **Transform models:** Models created by writing SQL to select from tables or other SQL models
+- **Transform models:** Models created by writing SQL to select from tables or other SQL models
 
 ### Table models
 Table Models are created directly from your database tables. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom fields and measures to extend on the original data.

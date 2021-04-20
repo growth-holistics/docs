@@ -27,7 +27,7 @@ In short, your data stack will contain:
 
 **[Data Modeling](/docs/modeling/intro.md)** - The core of Holistics, an abstract/semantic layer where mapping between business logic and underlying data table sits. Data Teams will spend most of their time in this layer.
 
-**[Data Model](/docs/data-model.md)** - An abstract concept that sits on top of a database table, where different business logic are added in the modeling layer. Part of the modeling layer. There are 3 types of data models: Base, Transform and Import.
+**[Data Model](/docs/data-model.md)** - An abstract concept that sits on top of a database table, where different business logic are added in the modeling layer. Part of the modeling layer. There are 3 types of data models: Table, Transform and Import.
 
 **[Relationship](/docs/relationships.md)** - The linking between data models. Similar to joins/foreign-key relationship in database.
 

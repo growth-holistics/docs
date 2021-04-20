@@ -162,7 +162,7 @@ module.exports = {
         'docs/data-format',
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
-        'docs/private-workspace',
+        'docs/workspaces',
       ]
     },
     {
@@ -171,7 +171,8 @@ module.exports = {
       items: [
         'docs/manage-users',
         'docs/permission-system',
-        'docs/row-level-permission',
+        'docs/access-control/row-level-permission',
+        'docs/access-control/column-level-permission',
         'docs/user-attributes',
       ]
     },
@@ -192,7 +193,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Data Delivery',
+      label: 'Sharing Data',
       items: [
         'docs/delivery/export-data',
         'docs/delivery/shareable-links',

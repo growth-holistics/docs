@@ -3,18 +3,18 @@ title: Using User Attributes in AML
 
 ---
 
+## Introduction
 
 By using **[User Attribute](https://holistics.io/docs/user-attributes)** in AML, you can mask the data you don't want your users to see, or manipulate how the values will be returned based on User Attribute setup of the current logged in users. 
 
 Please follow our examples below to understand more how it works:
 
-- [Hide user emails if staff level is not Executive or Regional Manager](#hide-user-emails-if-staff-level-is-not-executive-or-regional-manager)
-- [Display field values based on User Attributes](#display-field-values-based-on-user-attributes)
 
+## Grant access to see customer personal info only for a selected group of users
 
-## Hide user emails if Viewers and Explorers dont't belong to Executive or Regional Manager teams
+Read this case here in [Column-level Access Control](/docs/access-control/column-level-permission.md).
 
-### Use-case
+<!-- ### Use-case
 
 You only want to display sensitive info such as user emails to the [Viewers/Explorers](https://holistics.io/docs/manage-users/#user-roles) who are in Executive or Regional Manager teams.
 
@@ -70,7 +70,7 @@ CEO's view
 
 
 ![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-view.png)
-Normal staff's view
+Normal staff's view -->
 
 ## Display field values based on User Attributes
 
