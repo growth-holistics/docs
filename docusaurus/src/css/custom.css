@@ -5,7 +5,8 @@
  * work well for content-centric websites.
  */
 
- @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap');
 
 /* You can override the default Infima variables here. */
 :root {
@@ -20,17 +21,22 @@
 
   --ifm-menu-link-padding-vertical: 6px;
   --ifm-menu-link-padding-horizontal: 15px;
+  --ifm-list-item-margin: .5rem;
 
   --ifm-link-color: #009f6f;
   --ifm-menu-color-active: #009f6f;
   --ifm-navbar-link-hover-color: #009f6f;
 
-  --ifm-font-family-base: 'Inter';
+  --ifm-font-family-base: 'Open Sans', 'Inter', sans-serif;
   --ifm-color-info: #23b0c7;
   --ifm-alert-background-color: #23b0c7;
   --ifm-alert-border-color: #23b0c7;
 
   --ifm-color-danger: #f1444a;
+
+  --ifm-navbar-link-color: rgb(59, 69, 78);
+  --ifm-line-height-base: 1.5;
+  --ifm-heading-line-height: 1.25;
 }
 
 .admonition-icon {
@@ -47,16 +53,53 @@
 .menu__link {
   font-size: 90%;
   line-height: 16px;
+  padding: 7px 16px;
+  color: #454a51;; /*20% brighten var(--ifm-font-color-base);*/
 }
 
-menu__link--sublist {
+.menu__link:active, .menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  background: rgba(199, 239, 226, 0.5);
+  background:rgba(212, 232, 225, 0.5);
+  background: transparent;
+}
+
+.menu__link:hover {
+  color: var(--ifm-color-primary);
+  background: rgba(199, 239, 226, 0.5);
+  background:rgba(212, 232, 225, 0.5);
+  background: transparent;
+}
+
+.menu__link--sublist {
   font-weight: 600;
 }
 
 .menu__link--sublist:after {
-  background-size: 1.2rem 1.2rem;
+  background-size: 1rem;
 }
 
+.table-of-contents {
+  border: none;
+}
+
+.table-of-contents__link {
+  transition: all .15s ease-in-out;
+  display: inline-block;
+}
+
+.table-of-contents__link:hover {
+  transform: translateX(4px);
+}
+
+.table-of-contents:before {
+  content: "On this page";
+  margin-left: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--docsearch-muted-color);
+}
 
 /* Copied from https://github.com/facebook/flux/blob/master/website/src/css/custom.css */
 .video-container {
@@ -97,6 +140,42 @@ menu__link--sublist {
   margin-bottom: 4rem !important;
 }
 
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin-top: 32px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-top: 70px;
+}
+
+.admonition h5 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.markdown h2 {
+  --ifm-h2-font-size: 1.5em;
+  padding-bottom: .3em;
+  border-bottom: 1px solid #eaecef;
+}
+
+.markdown h3 {
+  --ifm-h3-font-size: 1.25em;
+}
+
+h1.docTitle_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+  font-size: 2em;
+}
+
+.markdown li + li {
+  margin-top: var(--ifm-list-item-margin);
+}
+
 .markdown table td {
   /* Override custom style redoc */
   border: var(--ifm-table-border-width) solid var(--ifm-table-border-color);
@@ -116,10 +195,44 @@ html[data-theme="dark"] .feedback-form {
   background: transparent;
 }
 
+.navbar__link {
+  font-weight: 600;
+}
+
+.navbar__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+  background: #F5F7F9;
+  min-width: 300px;
+  width: calc((100% - 1480px) / 2 + 300px);
+  padding-left: calc((100% - 1480px) / 2);
+}
+
+.docItemWrapper_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+  max-width: 1480px;
+}
+
+.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+  max-width: 750px;
+}
+
+.docMainContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+  padding-right: calc((100% - 1480px) / 2);
+}
+
 /* Redocusaurus restyling */
 .redocusaurus * {
   font-family: var(--ifm-font-family-base) !important;
 }
+
+.redoc-wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
 .redocusaurus .menu-content label:hover,
 .redocusaurus .menu-content label.active,
 .redocusaurus .api-content h1,
@@ -144,4 +257,28 @@ html[data-theme="dark"] .feedback-form {
 }
 .redocusaurus .api-content .hhpGmh  {
   color: var(--ifm-color-primary);
+}
+
+
+.redocusaurus h1,
+.redocusaurus h2,
+.redocusaurus h3,
+.redocusaurus h4,
+.redocusaurus h5,
+.redocusaurus h6 {
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-top: 70px;
+}
+
+.redocusaurus h1 {
+  font-size: 2em;
+}
+
+.redocusaurus h2 {
+  font-size: 1.5em;
+}
+
+.redocusaurus h3 {
+  font-size: 1.25em;
 }
