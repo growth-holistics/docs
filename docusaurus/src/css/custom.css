@@ -80,6 +80,18 @@
   background-size: 1rem;
 }
 
+@media (max-width: 1170px) {
+  .navbar__item {
+    display: none;
+  }
+  .navbar__toggle {
+    display: inherit;
+  }
+  .navbar-sidebar {
+    display: block;
+  }
+}
+
 .table-of-contents {
   border: none;
 }
