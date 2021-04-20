@@ -168,7 +168,7 @@
   --ifm-h3-font-size: 1.25em;
 }
 
-h1.docTitle_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+h1 {
   font-size: 2em;
 }
 
@@ -204,22 +204,22 @@ html[data-theme="dark"] .feedback-form {
   margin: 0 auto;
 }
 
-div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+div.docSidebarContainer_3_JD {
   background: #F5F7F9;
   min-width: 300px;
   width: calc((100% - 1480px) / 2 + 300px);
   padding-left: calc((100% - 1480px) / 2);
 }
 
-.docItemWrapper_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+.docItemWrapper_1EkI {
   max-width: 1480px;
 }
 
-.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+.docItemContainer_3QWW {
   max-width: 750px;
 }
 
-.docMainContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+.docMainContainer_3EyW {
   padding-right: calc((100% - 1480px) / 2);
 }
 
