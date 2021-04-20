@@ -21,12 +21,13 @@
 
   --ifm-menu-link-padding-vertical: 6px;
   --ifm-menu-link-padding-horizontal: 15px;
+  --ifm-list-item-margin: .5rem;
 
   --ifm-link-color: #009f6f;
   --ifm-menu-color-active: #009f6f;
   --ifm-navbar-link-hover-color: #009f6f;
 
-  --ifm-font-family-base: 'Open Sans';
+  --ifm-font-family-base: 'Open Sans', 'Inter', sans-serif;
   --ifm-color-info: #23b0c7;
   --ifm-alert-background-color: #23b0c7;
   --ifm-alert-border-color: #23b0c7;
@@ -34,6 +35,8 @@
   --ifm-color-danger: #f1444a;
 
   --ifm-navbar-link-color: rgb(59, 69, 78);
+  --ifm-line-height-base: 1.5;
+  --ifm-heading-line-height: 1.25;
 }
 
 .admonition-icon {
@@ -137,8 +140,35 @@
   margin-bottom: 4rem !important;
 }
 
-.markdown {
-  line-height: 1.65rem;
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin-top: 32px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-top: 70px;
+}
+
+.markdown h2 {
+  --ifm-h2-font-size: 1.5em;
+  padding-bottom: .3em;
+  border-bottom: 1px solid #eaecef;
+}
+
+.markdown h3 {
+  --ifm-h3-font-size: 1.25em;
+}
+
+h1.docTitle_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+  font-size: 2em;
+}
+
+.markdown li + li {
+  margin-top: var(--ifm-list-item-margin);
 }
 
 .markdown table td {
@@ -175,12 +205,6 @@ div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPag
   width: calc((100% - 1480px) / 2 + 300px);
   padding-left: calc((100% - 1480px) / 2);
 }
-
-/* @media only screen and (min-width: 997px) {
-  div.docItemCol_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
-      max-width: 70% !important;
-  }
-} */
 
 .docItemWrapper_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
   max-width: 1480px;
