@@ -153,6 +153,11 @@
   scroll-margin-top: 70px;
 }
 
+.admonition h5 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
 .markdown h2 {
   --ifm-h2-font-size: 1.5em;
   padding-bottom: .3em;
