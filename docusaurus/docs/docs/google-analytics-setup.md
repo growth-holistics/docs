@@ -165,7 +165,7 @@ From [Advanced Settings](import-models.md#advanced-settings) you can modify the 
 # Other Notes
 
 ## Relative Date
-Holistics allows relative date range when loading data from Google Analytics. Please refer to [Working With Dates - Relative Date Syntax](working-with-dates.md#relative-date-syntax) for more information.
+Holistics allows relative date range when loading data from Google Analytics. Please refer to [Working With Dates - Relative Date Syntax](/docs/datetimes/relative-dates.md) for more information.
 
 ![](https://cdn.holistics.io/docs/readme/acb1aff-Screenshot_2.png)
 

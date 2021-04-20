@@ -2,6 +2,15 @@
 ---
 redirects:
 
+  - src: /docs/timezones
+    dst: /docs/datetimes/timezones
+
+  - src: /docs/relative-dates
+    dst: /docs/datetimes/relative-dates
+
+  - src: /docs/week-start-date
+    dst: /docs/datetimes/week-start-date
+
   - src: /docs/timezone-settings
     dst: /docs/timezones
 

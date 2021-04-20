@@ -119,9 +119,9 @@ module.exports = {
           type: 'category',
           label: 'Working with Dates',
           items: [
-            'docs/timezones',
-            'docs/relative-dates',
-            'docs/week-start-date',
+            'docs/datetimes/timezones',
+            'docs/datetimes/relative-dates',
+            'docs/datetimes/week-start-date',
           ]
         },
         
