@@ -41,6 +41,7 @@ module.exports = {
             'docs/connect/ip-whitelisting',
             'docs/connect/create-db-user',
             'docs/connect/allow-remote-connections',
+            'docs/connect/databases-supported',
           ]
         },
             // 'docs/data-source-management',
