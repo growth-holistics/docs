@@ -253,3 +253,27 @@ div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPag
 .redocusaurus .api-content .hhpGmh  {
   color: var(--ifm-color-primary);
 }
+
+
+.redocusaurus h1,
+.redocusaurus h2,
+.redocusaurus h3,
+.redocusaurus h4,
+.redocusaurus h5,
+.redocusaurus h6 {
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-top: 70px;
+}
+
+.redocusaurus h1 {
+  font-size: 2em;
+}
+
+.redocusaurus h2 {
+  font-size: 1.5em;
+}
+
+.redocusaurus h3 {
+  font-size: 1.25em;
+}
