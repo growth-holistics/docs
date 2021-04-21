@@ -34,7 +34,6 @@
 
   --ifm-color-danger: #f1444a;
 
-  --ifm-navbar-link-color: rgb(59, 69, 78);
   --ifm-line-height-base: 1.5;
   --ifm-heading-line-height: 1.25;
 }
@@ -54,21 +53,16 @@
   font-size: 90%;
   line-height: 16px;
   padding: 7px 16px;
-  color: #454a51;; /*20% brighten var(--ifm-font-color-base);*/
 }
 
 .menu__link:active, .menu__link--active:not(.menu__link--sublist) {
   font-weight: 600;
   color: var(--ifm-color-primary);
-  background: rgba(199, 239, 226, 0.5);
-  background:rgba(212, 232, 225, 0.5);
   background: transparent;
 }
 
 .menu__link:hover {
   color: var(--ifm-color-primary);
-  background: rgba(199, 239, 226, 0.5);
-  background:rgba(212, 232, 225, 0.5);
   background: transparent;
 }
 
@@ -78,6 +72,18 @@
 
 .menu__link--sublist:after {
   background-size: 1rem;
+}
+
+@media (max-width: 1170px) {
+  .navbar__item {
+    display: none;
+  }
+  .navbar__toggle {
+    display: inherit;
+  }
+  .navbar-sidebar {
+    display: block;
+  }
 }
 
 .table-of-contents {
@@ -168,7 +174,7 @@
   --ifm-h3-font-size: 1.25em;
 }
 
-h1.docTitle_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+h1 {
   font-size: 2em;
 }
 
@@ -191,6 +197,25 @@ html[data-theme="light"] .feedback-form {
   background: #fbfbfb;
 }
 
+html[data-theme="light"] .menu__link {
+  --ifm-menu-color: #454a51;
+}
+
+html[data-theme="dark"] div.docSidebarContainer_3_JD {
+  background: transparent;
+}
+
+html[data-theme="dark"] .menu__link:active, html[data-theme="dark"] .menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  background: transparent;
+}
+
+html[data-theme="dark"] .menu__link:hover {
+  color: var(--ifm-color-primary);
+  background: transparent;
+}
+
 html[data-theme="dark"] .feedback-form {
   background: transparent;
 }
@@ -204,22 +229,22 @@ html[data-theme="dark"] .feedback-form {
   margin: 0 auto;
 }
 
-div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+div.docSidebarContainer_3_JD {
   background: #F5F7F9;
   min-width: 300px;
   width: calc((100% - 1480px) / 2 + 300px);
   padding-left: calc((100% - 1480px) / 2);
 }
 
-.docItemWrapper_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+.docItemWrapper_1EkI {
   max-width: 1480px;
 }
 
-.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
+.docItemContainer_3QWW {
   max-width: 750px;
 }
 
-.docMainContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+.docMainContainer_3EyW {
   padding-right: calc((100% - 1480px) / 2);
 }
 
