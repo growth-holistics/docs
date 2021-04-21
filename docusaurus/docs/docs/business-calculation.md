@@ -6,7 +6,7 @@ id: business-calculation
 ## What is Business Calculation
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/v3/business-calculation/business-calculation-demo.mp4"></video>
+  <video src="https://cdn.holistics.io/v3/business-calculation/business-calculation-demo.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
 Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities.
