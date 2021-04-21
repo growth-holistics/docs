@@ -39,3 +39,8 @@ In Exploration View (when you're exploring dataset or report), just simply click
 
 After that, you need to fill in Field Label and the Syntax/Expression to create the Calculation. The syntax of Business Calculation is based on [Holistics Expression](holistics-expression.md)
 ![Business Calculation creation](https://i.imgur.com/3MOrYBd.png)
+
+## Some notes
+
+Business Calculation currently does not support cross model calculation unless fields used in the syntax are aggregated
+for example: We support `sum(model1.field_a) + sum(model2.field_b)` but DO NOT support `sum(model1.field_a + model2.field_b)`
