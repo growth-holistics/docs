@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/period-over-period
+    dst: /docs/reporting/period-over-period
+
   - src: /docs/timezones
     dst: /docs/datetimes/timezones
 

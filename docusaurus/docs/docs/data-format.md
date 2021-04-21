@@ -1,5 +1,5 @@
 ---
-title: "Data Formats"
+title: "Formatting Data"
 ---
 
 ## What is a data format?

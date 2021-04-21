@@ -116,6 +116,7 @@ module.exports = {
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
+        'docs/reporting/period-over-period',
         {
           type: 'category',
           label: 'Working with Dates',

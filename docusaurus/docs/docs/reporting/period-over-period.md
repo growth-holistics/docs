@@ -1,14 +1,17 @@
 ---
-title: "Period-over-Period Comparison (Coming soon)"
-slug: '/docs/period-over-period/'
+title: "Period-over-Period Comparison (coming soon)"
 ---
 
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+
 ## Introduction
+
 Period-over-Period Comparison enables **Holistics users to compare metrics from two different time periods** and **visualize that in appropriate charts.**
 
 ![](https://cdn.holistics.io/docs/pop/pop_chart_output.png)
 
 ## Concept
+
 ### Real-world example
 Robert, a product manager at company X, is responsible for the pricing strategy. The goal this year is to optimize the pricing model. His idea is to test the new pricing and see if it is better than the last one, which was used last year.
 
@@ -31,7 +34,3 @@ In the example above, the input is `Date` and `Revenue`
 
 #### Chart
 ![](https://cdn.holistics.io/docs/pop/pop_chart_output.png)
-
-
-## Beta test Period-over-Period Comparison
-If you're interested in testing the beta version of this feature, please let us know at product@holistics.io!

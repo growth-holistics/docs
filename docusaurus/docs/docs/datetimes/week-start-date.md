@@ -1,12 +1,10 @@
 ---
-title: Week Start Date Settings
+title: Week Start Date
 ---
 
-_(This feature is currently in private beta)_
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
-## Week Start Date Settings in Holistics
-
-This page describes how to configure the first day of the week to suit your needs.
+## Introduction
 
 By default, Holistics considers Monday as the "start of the week". If this does not suit your organization's definition of week, for example, you want Sunday to be the first day of the week, you can easily change it in **Admin Settings > Week Start Date** section. 
 
