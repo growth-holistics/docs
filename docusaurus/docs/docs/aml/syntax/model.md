@@ -2,6 +2,8 @@
 title: "Data Model"
 ---
 
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+
 ## Table Model syntax
 
 ```jsx
