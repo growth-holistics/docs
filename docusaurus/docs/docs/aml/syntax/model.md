@@ -74,6 +74,7 @@ owner               | Define who should be in charge of managing the current mod
 table_name          | Changes the SQL table on which a model is based
 data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)
 dimension           | Define a dimensoin.
+measure             | Define a measure.
 
 ## Data Model syntax example
 

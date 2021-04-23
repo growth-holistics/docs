@@ -14,10 +14,9 @@ In another term, your entire data system can be serialized into code and the syn
 
 ## Why AML is necessary
 
-![](https://cdn.holistics.io/landing/analytics-as-code/aml-syntax.svg)
 
 AML provides analytics-as-code infrastructure to allow for:
 
-- End-to-end data analytics pipeline from data ingestion to visualization (dashboard/charts) to data delivery
-- Reusable modules that can be used to build custom data pipeline
-- Easy to manage changes with Git integration
+- End-to-end data analytics pipeline from data ingestion to visualization (dashboard/charts) to data delivery.
+- Reusable modules that can be used to build custom data pipeline.
+- Easy to manage changes with Git integration.
