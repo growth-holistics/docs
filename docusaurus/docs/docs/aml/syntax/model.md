@@ -1,6 +1,5 @@
 ---
-title: "Data Model syntax"
-id: model-syntax
+title: "Data Model"
 ---
 
 ## Table Model syntax

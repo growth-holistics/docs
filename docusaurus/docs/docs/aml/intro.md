@@ -1,6 +1,5 @@
 ---
 title: "AML Concept"
-id: aml-concept
 ---
 
 ## What is AML
