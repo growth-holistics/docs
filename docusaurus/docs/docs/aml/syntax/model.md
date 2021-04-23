@@ -1,5 +1,5 @@
 ---
-title: "Data Model"
+title: "Data Model Syntax"
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
