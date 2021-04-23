@@ -240,9 +240,9 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'AML (Coming Soon)',
+      label: 'AML',
       items: [
-        
+
       ]
     }
   ],
