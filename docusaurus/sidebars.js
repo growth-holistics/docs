@@ -242,7 +242,8 @@ module.exports = {
       type: 'category',
       label: 'AML',
       items: [
-
+        'docs/aml/intro',
+        'docs/aml/syntax/model',
       ]
     }
   ],
