@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/transform-data
+    dst: /docs/transform-models
+
   - src: /docs/period-over-period
     dst: /docs/reporting/period-over-period
 

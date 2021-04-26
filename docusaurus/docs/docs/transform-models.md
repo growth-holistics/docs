@@ -1,21 +1,26 @@
 ---
-title: "Transform Model"
+title: "Transform Model: Transforming data for better performance"
 ---
+
 ## Definition
 
 <!-- ![](https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png) -->
 
-In Holistics, a Transform Model (or SQL Model) is a data model created from a SQL `SELECT` statements that perform **data transformations** on other tables/models.
+When you have duplicate SQL logic in multiple reports, or a slow-running complex SQL query you want to speed up performance, one possible solution is to pre-transform the data and centralize the logic. Transform Model is designed to help with that use case.
 
-Think of transform model as a **view** (or **materialized view**) in your database.
 
-You can create Transform Model for many different purposes:
-- To do data cleaning, standardizing operations from the raw data (usually stored in based models)
-- To pre-aggregate large amount of data for performance improvement purpose
-- Building reusable models to be used in multiple places, avoid repeating the same SQL query/logic.
+In Holistics, a Transform Model (or SQL Model) is a data model created from a SQL `SELECT` statements that perform data transformations on other tables/models. Think of transform model as a **view** (or **materialized view**) in your database.
 
+**Benefits:**
+- **Query performance:** Pre-aggregate large query that scan many rows into smaller table for performance improvement.
+- **Reusability of logic:** Building reusable models to be used in multiple places, avoid repeating the same SQL query/logic.
+
+![](https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png)
 
 At the moment, you can create Transform Models using SQL. In the future, you'll be able to do this with Python or other languages.
+
+
+**Does the results of the query store back to my database?** By default it doesn't store the query results into your database. However, you can turn on Persistence mode and it will be written into your database table.
 
 ## Creating Transform Model
 Simply go to **Data Modeling** page, click **Create -> Add Data Model from SQL**
