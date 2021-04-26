@@ -312,13 +312,12 @@ module.exports = {
     // },
     {
       type: 'category',
-      label: 'Combining & Transforming Data',
+      label: 'Combining Data',
       items: [
         // 'guides/connect-to-data-warehouse',
         'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
         'docs/import-data',
-        'guides/transform-data',
       ]
     },
     {
