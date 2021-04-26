@@ -6,7 +6,7 @@ id: business-calculation
 ## What is Business Calculation
 
 <figure class='video-container'>
-  <iframe src="https://cdn.holistics.io/v3/business-calculation/business-calculation-demo.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <video src="https://cdn.holistics.io/v3/business-calculation/business-calculation-demo.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
 Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities.
@@ -39,3 +39,11 @@ In Exploration View (when you're exploring dataset or report), just simply click
 
 After that, you need to fill in Field Label and the Syntax/Expression to create the Calculation. The syntax of Business Calculation is based on [Holistics Expression](holistics-expression.md)
 ![Business Calculation creation](https://i.imgur.com/3MOrYBd.png)
+
+## Some notes
+
+Business Calculation currently does not support cross model calculation unless fields used in the syntax are aggregated
+
+For example: 
+- We support `sum(model1.field_a) + sum(model2.field_b)` 
+- But DO NOT support `sum(model1.field_a + model2.field_b)`

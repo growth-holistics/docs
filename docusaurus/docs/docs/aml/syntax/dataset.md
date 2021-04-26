@@ -1,0 +1,86 @@
+---
+title: "Dataset syntax"
+---
+
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+
+## Dataset definition 
+
+Dataset syntax defines the Dataset inside a project which will be then deployed to production as Ready-to-explore Dataset for end users to explore and get insights.
+
+The syntax of Dataset includes 4 main components
+
+- Dataset metadata: dataset labels, descriptions, owners
+- Data Source reference: users' exploration activities will
+- Data models included
+- Relationship
+
+## Dataset syntax
+
+```jsx
+import 'path/to/model_a' {model_a}
+import 'path/to/model_b' {model_b}
+
+Dataset raw_ecommerce {
+  label: 'Raw Ecommerce'
+  description: '''
+    This Dataset is about Ecommerce data
+  '''
+	owner: 'your_email@domain.com'
+  
+  data_source_name: 'demodb'
+
+  models: [
+    model_a,
+	model_b
+  ]
+
+	relationships: [
+		RelationshipConfig { }
+	]
+
+}
+```
+
+## Parameter definition
+
+Parameter name      | Description
+--------------      | ------------
+import              | Add other files to the current dataset file
+dataset             | Create Dataset
+label               | Specifies how the dataset will appear in the Ready-to-explore Dataset
+description         | Add dataset description 
+owner               | Define who should be in charge of managing the current dataset
+data_source_name    | Specify the database that Holistics will execute the generated query against (in dataset)
+relationships       | Specify relationship and their configuration among added models
+models              | Specify which models will be used in the dataset
+
+## Dataset syntax example 
+
+```jsx
+import '../models/base-model/users.model.aml' { users }
+import '../models/base-model/orders.model.aml' { orders } 
+
+Dataset raw_ecommerce {
+  label: 'Raw Ecommerce'
+  description: '''
+    This Dataset is about Ecommerce data nha
+  '''
+	owner: 'khai@holistics.io'
+  
+  data_source_name: 'demodb'
+
+  models: [
+    users,
+    orders
+  ]
+
+relationships: [
+  // relationship configuration goes here
+]
+}
+```
+
+**The output**
+
+![dataset-aml](https://i.imgur.com/KKC5zOy.png)

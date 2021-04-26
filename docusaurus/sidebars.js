@@ -238,6 +238,16 @@ module.exports = {
         'docs/product-versions',
       ]
     },
+    {
+      type: 'category',
+      label: 'AML',
+      items: [
+        'docs/aml/intro',
+        'docs/aml/syntax/model',
+        'docs/aml/syntax/field',
+        'docs/aml/syntax/dataset',
+      ]
+    }
   ],
   guides: [
     {
