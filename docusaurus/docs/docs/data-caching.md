@@ -1,29 +1,37 @@
 ---
-title: "Data Caching"
+title: "Caching Mechanism (Cache)"
 ---
 
-## Introduction
+## How Holistics cache data
 
 Holistics works by connecting directly to your SQL database instead of storing your raw data on our own server. When you access a report, Holsitics send report SQL query to the database, wait for the results and visualize them to the end users.
 
 ![](https://cdn.holistics.io/docs/readme/74230d3-c9092f9-Holistics_Cache.png)
 
-While this ensures that your data **always sits securely in your ecosystem** (as shared in [Data Security](data-security.md) section), there are a few caveats:
+1. Each Holistics widget will send a specific SQL query to your database
+2. After your database returns the results to Holistics, we will cache that result. The duration of this cache is configurable (min 10 minutes, and can be configured). The generated SQL query is the cache key.
+3. If within that cache duration, another user visit the same dashboard with the same set of filter values (ie same SQL query generated) - Holistics will intelligently retrieve the results of that query from our cache instead of sending a fresh query to your database
+4. What this means is that the data sent to the subsequent users will only be as fresh as the time the first user access the data.
+5. Even so, the subsequent user can choose to force reload, or change the filter parameters and Holistics will send a new query to your database.
+
+
+<!-- While this ensures that your data **always sits securely in your ecosystem** (as shared in [Data Security](data-security.md) section), there are a few caveats:
 
 - The report's loading time will largely **depend on your database's performance** and the complexity of the query. If the database or the query are not optimized, it will take more time to run.
 - The loading time also depends on the **size** of the resultset, as Holistics needs to process them.
 
-To speed up report loading time, we have auto-enabled **Caching**. When users open a report, instead of running a fresh query against your database, Holistics will fetch the **aggregated result set** from a cache server.
+To speed up report loading time, we have auto-enabled **Caching**. When users open a report, instead of running a fresh query against your database, Holistics will fetch the **aggregated result set** from a cache server. -->
 
-![](https://cdn.holistics.io/docs/v3/data-caching/cache-settings.png)
 
-This approach brings a few benefits:
+<!-- This approach brings a few benefits:
 - **Reducing waiting time** for the report viewers
-- **Reducing loads on customers' databases** since Holistics does not need to repeatedly send queries to the databases.
+- **Reducing loads on customers' databases** since Holistics does not need to repeatedly send queries to the databases. -->
 
 You can specify **Caching Duration** to control how long your result sets are stored in Holistics's cache server before expiring.
 
-Adjusting these two parameters means balancing your needs for **real-time data** and **report performance**:
+![](https://cdn.holistics.io/docs/v3/data-caching/cache-settings.png)
+
+Adjusting this parameter means balancing your needs for **real-time data** and **report performance**:
 - **Short cache duration** gives you fresher data. But the cache expires faster. Users may occasionally suffer long loading time if the cache already expired.
 - **Long cache duration** yields shorter report loading time, but might give **stale data**.
 
