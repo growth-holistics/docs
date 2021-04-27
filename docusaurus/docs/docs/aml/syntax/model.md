@@ -4,6 +4,10 @@ title: "Data Model Syntax"
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
+## Data Model definition
+
+Data model syntax defines a model in Holistics whether that model is created from a native table in your database or a result-set from a SQL query. Models are typically declared in the model files (one model per file). Dimensions and Measures are also being defined under the model.
+
 ## Table Model syntax
 
 ```jsx
