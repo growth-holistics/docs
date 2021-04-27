@@ -4,7 +4,7 @@ title: "BigQuery: Working with Date-sharded Tables"
 
 ## Question
 
-I'm connecting Holistics with Firebase through BigQuery. Firebase created one table every days:
+I'm connecting Holistics with Firebase through BigQuery. Firebase creates one table every day:
 * `events_20201101`
 * `events_20201102`
 * `events_20201103`
@@ -17,7 +17,7 @@ How do I get this to work with Holistics' Data Modeling? Do I need to create mul
 
 Your table is actually a "date-sharded table" in BigQuery. In other words, your event table is automatically broken into multiple individual tables that hold event data of exactly one day.
 
-At the moment, Holistics have not supported creating data model on tables with sharded structures.
+At the moment, Holistics does not support creating data models on tables with sharded structures.
 
 What you can do is: create a Transform Model that query directly from your event_YYYYMMDD table, and aggregate the events into your desired level.
 

@@ -1,5 +1,5 @@
 ---
-title: "Transform Model: Transforming data for better performance"
+title: "Transforming Data with Transform Model"
 ---
 
 ## Definition
@@ -23,15 +23,31 @@ At the moment, you can create Transform Models using SQL. In the future, you'll 
 **Does the results of the query store back to my database?** By default it doesn't store the query results into your database. However, you can turn on Persistence mode and it will be written into your database table.
 
 ## Creating Transform Model
-Simply go to **Data Modeling** page, click **Create -> Add Data Model from SQL**
 
-![](https://cdn.holistics.io/docs/readme/66ef5d4-cfd982b-edit_model_from_sql.gif)
+To begin, follow these steps:
 
-### Querying other models
+1. Go to **Data Modeling** page and navigate to a folder that you want to place your model in.
+2. Click the **(+) button** next to the folder's name on the left panel, or click **Create** on the top right corner of the screen.
+3. Select **Add Data Model from → Data Transform,** and the SQL editor will appear. From here you can start writing your transformation SQL.
+4. After finishing your SQL, **Run & Validate** to preview your transformed data, then lick **Save** to finish the process.
 
-In your SQL query, it is recommended that you should reference directly to other data models, instead of querying the physical table. For example:
+For example, I'm writing a model to combine **order_items**, **orders** and **products** models into a master model so I can calculate metrics like GMV, NMV... later:
 
-```
+![transform model](https://res.cloudinary.com/holistics/image/upload/v1586773874/Untitled_wezpxc.gif "transform model")
+
+The syntax depends on your database's SQL flavor (in the example above, we used a PostgreSQL database). Therefore, you do not need to learn a totally new query language, aside from some additional Holistics syntax:
+
+* **Model reference:** <code>{{ #model_name as alias }}</code> instead of select directly from tables. This is required so that Holistics's engine can recognize the other models that your transformation depends on.
+
+* **Field reference:** <code>{{ #alias.field_name }}</code> or <code>{{ #model_name.field_name }}</code> . This is to ensure Holistics's engine to pickup only necessary fields, and to make use of any Calculated Fields/Measures you pre-created on any of the referenced models.
+
+
+
+<!-- ![](https://cdn.holistics.io/docs/readme/66ef5d4-cfd982b-edit_model_from_sql.gif) -->
+
+In your SQL query, it is recommended that you should reference directly to other data models, instead of querying the physical table. Doing this will:
+
+<!-- ```
 select 
     {{ #o.user_id }}
     , {{ #oi.orders_count }} as total_orders_count
@@ -40,9 +56,9 @@ select
   from {{ #orders_master oi }}  
   left join {{ #ecommerce_orders o }} on {{ #o.id }} = {{ #oi.order_id }}
   group by 1
-```
+``` -->
 
-Doing this will:
+
 
 - Decouple the logical and physical aspect of the database. You woulnd't be able to worry about whether there exists an `orders_master` table in the underlying database.
 - Let Holistics build a proper dependency graph between the data models, helping with data flow.
@@ -51,7 +67,7 @@ Doing this will:
 Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](/docs/modeling/query-syntax).
 
 
-## Persisting model's results into SQL table
+## Persisting (Materializing) query resultsets into SQL table
 
 When defining your Transform Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled interval, the models' SQL query will be executed, and write the results into a database table.
 
@@ -151,6 +167,37 @@ If you save the query to a model called `user_facts_aggr`, Holistics can generat
 ![](https://cdn.holistics.io/docs/readme/3c61855-dependencies.png)
 
 Changes you made in the parent model will be carried over subsequent models. If in model `orders_master` we changed the definition of `gmv` field and got different values, this change will reflect to `user_facts_aggr`.
+
+## Reuse Calculated Fields / Measures in transformations
+
+In [Calculated Fields and Measures guide](http://holistics.io/guides/add-custom-dimensions-and-measures), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
+
+For example, in model **order_item_transform** and **ecommerce_orders**, I have created a few measures like **orders_count** and **delivered_orders_count** as follows:
+
+```
+//orders_count
+count({{#THIS.id}})
+
+// delivered_orders_count
+count(case when {{#THIS.status}} = 'delivered' then {{#THIS.id}} else null end)
+```
+
+Now I want to write a Transform Model to aggregate some statistics of each user. Normally I will need to write the whole `CASE ... WHEN ...` clause again, but here I only need to refer to the easure's name:
+
+![measures](https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_4_rolvvq.png "measures")
+
+Calculated Fields can also be used in the same way:
+
+![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_5_ophdrm.png "calculated fields")
+
+Holistics's SQL generation engine will parse the field and measure reference, and generate the appropriate query to be run against your database.
+
+**Notes:**
+
+* Measures and Calculated Fields are simply SQL snippets, so when you use them in queries you have to give them a name (alias), or the resulted column will be named by your database's engine.
+* Measures are still aggregations (`SUM`, `COUNT`, `MAX`, `MIN`...) so you still need the `GROUP BY` clause at the end of your query.
+
+Calculated Fields/Measures reference in your query is a very powerful tool, especially when you want to reuse your logic and improve your analytics code readability. In this article, we only briefly see what it can do.
 
 ## Troubleshooting 
 

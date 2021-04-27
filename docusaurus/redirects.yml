@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /guides/transform-data
+    dst: /docs/transform-models
+
   - src: /docs/transform-data
     dst: /docs/transform-models
 
