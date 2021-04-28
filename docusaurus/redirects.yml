@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /guides/filter-data-in-a-dashboard
+    dst: /docs/filters/
+
   - src: /guides/transform-data
     dst: /docs/transform-models
 

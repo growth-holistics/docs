@@ -101,11 +101,11 @@ module.exports = {
         'docs/dashboards',
         'docs/explore-data',
         'docs/widgets',
+        'docs/filters/index',
         {
           type: 'category',
-          label: 'Filters',
+          label: 'Types of Filters',
           items: [
-            'docs/filters/index',
             'docs/filters/field-filters',
             'docs/filters/text-filters',
             'docs/filters/number-filters',
