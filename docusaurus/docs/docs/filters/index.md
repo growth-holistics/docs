@@ -7,7 +7,7 @@ slug: /docs/filters/
 As a report creator, you can add filters to your dashboard so that consumers can flexibly interact with the dashboard data.
 
 Filters are components to be added to the dashboard to let end-users (viewers) filter down (control/restrict) the data displayed.
-When interacting with a dashboard filter (selecting operators, filter values...), a final condition will be applied to the widgets that use the filter.
+When interacting with a dashboard filter (selecting operators, filter values...), an additional WHERE condition will be applied to the widgets that use the filter.
 
 <!-- 
 ## Widget Filters and Dashboard Filters
