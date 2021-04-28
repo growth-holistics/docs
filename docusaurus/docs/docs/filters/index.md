@@ -22,7 +22,7 @@ When interacting with a dashboard filter (selecting operators, filter values...)
  -->
 
 
-## Setting up dashboard filters
+## Setting up filters in dashboard
 
 To set up filters in dashboard:
 
