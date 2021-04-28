@@ -6,7 +6,6 @@
  */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap');
 
 /* You can override the default Infima variables here. */
 :root {
@@ -27,7 +26,7 @@
   --ifm-menu-color-active: #009f6f;
   --ifm-navbar-link-hover-color: #009f6f;
 
-  --ifm-font-family-base: 'Open Sans', 'Inter', sans-serif;
+  --ifm-font-family-base: 'Inter', sans-serif;
   --ifm-color-info: #23b0c7;
   --ifm-alert-background-color: #23b0c7;
   --ifm-alert-border-color: #23b0c7;
@@ -250,6 +249,10 @@ div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPag
 .docMainContainer_3EyW,
 .docMainContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
   padding-right: calc((100% - 1480px) / 2);
+}
+
+.menu {
+  font-weight: var(--ifm-font-weight-normal);
 }
 
 /* Redocusaurus restyling */
