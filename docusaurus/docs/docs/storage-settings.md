@@ -14,7 +14,7 @@ Storage Settings can be coupled with dependencies to create a flow-based storage
 
 ## Setting up Storage
 
-At any SQL model or third-party model, you can toggle on Storage Settings:
+You can toggle Storage Settings for Transform Models and Import Settings for Import Models:
 
 ![](https://cdn.holistics.io/docs/readme/ecd08cc-Screenshot_1.png)
 
