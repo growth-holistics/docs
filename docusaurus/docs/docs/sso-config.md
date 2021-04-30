@@ -1,6 +1,5 @@
 ---
-sidebar_label: "SAML SSO Configuration"
-title: "SAML SSO configuration"
+title: "SAML/SSO Authentication"
 slug: /docs/sso-configuration/
 ---
 

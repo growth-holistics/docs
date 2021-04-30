@@ -12,7 +12,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Connect Database',
+      label: 'Connecting to Database',
       items: [
         'docs/connect/connect',
         'docs/connect/connect-direct',
@@ -168,13 +168,22 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'User Access Control',
+      label: 'Security & Data Access Control',
       items: [
-        'docs/manage-users',
         'docs/permission-system',
         'docs/access-control/row-level-permission',
         'docs/access-control/column-level-permission',
+        'docs/manage-users',
         'docs/user-attributes',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Data Security',
+      items: [
+        'docs/data-security',
+        'docs/restrict-access-by-ip',
+        'docs/sso-config',
       ]
     },
     {
@@ -194,7 +203,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Sharing Data',
+      label: 'Sharing Data Externally',
       items: [
         'docs/delivery/export-data',
         'docs/delivery/shareable-links',
@@ -218,13 +227,10 @@ module.exports = {
       type: 'category',
       label: 'Adminstration',
       items: [
-        'docs/data-security',
         'docs/data-caching',
         'docs/concurrent-workers',
         'docs/job-queue-management',
         'docs/customer-support',
-        'docs/restrict-access-by-ip',
-        'docs/sso-config',
         'docs/settings',
       ]
     },
