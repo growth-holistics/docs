@@ -168,7 +168,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Security & Data Access Control',
+      label: 'Data Access Control',
       items: [
         'docs/permission-system',
         'docs/access-control/row-level-permission',
