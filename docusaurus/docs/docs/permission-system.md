@@ -29,7 +29,7 @@ In contrast, if you want to publish my dashboard to all users, just simply toggl
 
 ## Roles and Resource Permissions Matrix
 
-All the permissions of each role are listed in the table below to help decide which role you should assign to each user.
+All permissions of each role are listed below to help you decide which role to assign.
 
 **CRUD**: Create, Read, Update and Delete
 

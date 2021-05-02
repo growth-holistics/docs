@@ -14,6 +14,8 @@ In Holistics we have four user roles:
 - **Explorer:** Can explore datasets & reports, and can save their exploration to their private workspace, but not the public workspace.
 - **Viewer** (Business User)**:** Can only view reports and dashboards that are shared with them.
 
+To understand more about the permissions each role can have, please read more here [Permission System](permission-system.md#roles-and-resource-permissions-matrix)
+
 ## Impersonation (View and Edit as other users)
 
 As an Admin, you may need to *impersonate* other users on various occasions, for examples:
