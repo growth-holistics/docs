@@ -18,6 +18,7 @@ module.exports = {
         'docs/connect/connect-direct',
         'docs/connect/connect-tunnel',
         'docs/connect/dont-have-sql-database',
+        'docs/connect/databases-supported',
         {
           type: 'category',
           label: 'Spinning up DBs',
@@ -41,7 +42,6 @@ module.exports = {
             'docs/connect/ip-whitelisting',
             'docs/connect/create-db-user',
             'docs/connect/allow-remote-connections',
-            'docs/connect/databases-supported',
           ]
         },
             // 'docs/data-source-management',
