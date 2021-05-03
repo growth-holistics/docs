@@ -12,7 +12,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Connecting to Database',
+      label: 'Connecting Database',
       items: [
         'docs/connect/connect',
         'docs/connect/connect-direct',
