@@ -170,7 +170,18 @@ module.exports = {
             'docs/charts/word-cloud',
           ]
         },
-        'docs/themes-and-colors',
+        {
+          label: 'Working with Geo Maps',
+          type: 'category',
+          items: [
+            'guides/map/create-filled-map',
+            'guides/map/create-point-map',
+            'guides/map/create-custom-map',
+            'guides/map/create-heatmap',
+            'guides/map/improve-map-precision',
+          ]
+        },
+            'docs/themes-and-colors',
         'docs/data-format',
       ]
     },
@@ -275,17 +286,6 @@ module.exports = {
       items: [
         'guides/filter-by-measure',
         'guides/y-o-y',
-      ]
-    },
-    {
-      label: 'Working with Geo Maps',
-      type: 'category',
-      items: [
-        'guides/map/create-filled-map',
-        'guides/map/create-point-map',
-        'guides/map/create-custom-map',
-        'guides/map/create-heatmap',
-        'guides/map/improve-map-precision',
       ]
     },
     {
