@@ -1,5 +1,5 @@
 ---
-title: "Working with Filters"
+title: "Working with Filters in Dashboard"
 slug: /docs/filters/
 ---
 ## Introduction
