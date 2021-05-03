@@ -86,6 +86,7 @@ module.exports = {
             'docs/storage-settings',
           ]
         },
+        'docs/custom-dimensions-measures',
         'docs/relationships',
         'docs/datasets',
         'docs/modeling/query-syntax',
@@ -128,6 +129,15 @@ module.exports = {
         },
         
         'docs/top-bottom-n-filter',
+        // 'docs/annotations',
+        // 'docs/commenting-on-reports-and-dashboards',
+        'docs/workspaces',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Visualizations & Formatting',
+      items: [
         'docs/visualizations',
         {
           type: 'category',
@@ -161,11 +171,9 @@ module.exports = {
         },
         'docs/themes-and-colors',
         'docs/data-format',
-        // 'docs/annotations',
-        // 'docs/commenting-on-reports-and-dashboards',
-        'docs/workspaces',
       ]
     },
+
     {
       type: 'category',
       label: 'Data Access Control',

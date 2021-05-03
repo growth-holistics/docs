@@ -1,14 +1,25 @@
 ---
-title: Adding Custom Dimensions & Measures
+title: Adding Custom Fields to Model
 ---
-**Custom Dimensions** (or Calculated Fields) and **Measures** are virtual fields created on a model to combine existing fields/measures: 
 
-* [Custom Dimensions](https://docs.holistics.io/docs/model-fields#custom-dimensions) are created by using **non-aggregate functions** to transform one or multiple columns, for example `CASE ... WHEN`, `CONCAT()`, or `field_a + field_b`...
-* [Measures](https://docs.holistics.io/docs/model-fields#measures) are created from **SQL's aggregate functions** and operations such as `COUNT()`,`SUM()`, `AVG()`, `SUM(field_a) + SUM(field_b)`...
+Holistics allows you to add a **custom column (called custom field)** to your data model. These custom fields can be used when building the reports.
 
-## Add Custom dimensions
+There are 2 types of custom fields:
 
-Here I'm adding a field that calculate contestants' ages on **contestants** model by selecting **Add > Calculated Column**, inputting field name and SQL snippet. Then I click **Create**, and a new column named **Age** will be created: 
+- **Dimension:** is created by using **non-aggregate functions** to transform one or multiple columns, for example `CASE ... WHEN`, `CONCAT()`, or `field_a + field_b`..
+- **Measure**: is created from **SQL's aggregate functions** and operations such as `COUNT()`,`SUM()`, `AVG()`, `SUM(field_a) + SUM(field_b)`..
+
+
+![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
+
+
+## Adding custom dimensions to data model
+
+To add a custom dimension:
+
+1. Go to the model view UI, click **Add -> Calculated Column**,
+2. Input field name and SQL formula.
+3. Click **Create**, and a new column named will be created
 
 ![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif "calculated fields")
 
@@ -16,7 +27,7 @@ I can also make use of my aforementioned fields by creating another field named 
 
 ![calculated field](https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif "calculated field")
 
-## Add Measures
+## Adding measures to data model
 
 Metric formula is one of the main sources of headaches when different departments report on the same metrics. With Holistics, you can pre-define your calculations in Measures so everyone can have the same definition, and can get insights without writing SQL by themselves.
 
@@ -27,6 +38,13 @@ Similarly, I can create a simple Measure on **contestants** model to count the n
 Or something more interesting, like the average gift value of young winners (this will combine a base field **Gift Price** and the **Age Group** field I created earlier):
 
 ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures")
+
+## How custom fields work
+
+When defining the custom fields, the structure of the underlying data table will not be changed. No additional columns is created in the database table.
+
+The custom column's logic will only be executed when a report referencing the column is executed.
+
 
 ## Changing datatypes
 
