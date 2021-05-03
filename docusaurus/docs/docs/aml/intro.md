@@ -1,5 +1,5 @@
 ---
-title: "AML Concept"
+title: "AML (Holistics As-Code)"
 slug: /docs/aml
 ---
 

@@ -5,8 +5,8 @@ module.exports = {
       label: 'Getting Started',
       items: [
         'docs/intro',
-        'docs/difference',
         'docs/key-concepts',
+        'docs/difference',
         'docs/philosophy',
       ]
     },
@@ -132,6 +132,7 @@ module.exports = {
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         'docs/workspaces',
+        'docs/query-editor',
       ]
     },
     {
@@ -225,20 +226,13 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Other Features',
-      items: [
-        'docs/enterprise-features',
-        'docs/query-editor',
-      ]
-    },
-    {
-      type: 'category',
       label: 'Adminstration',
       items: [
         'docs/data-caching',
         'docs/concurrent-workers',
         'docs/job-queue-management',
         'docs/customer-support',
+        'docs/enterprise-features',
         'docs/settings',
       ]
     },
@@ -254,7 +248,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'AML',
+      label: 'AML (Holistics As-Code)',
       items: [
         'docs/aml/intro',
         'docs/aml/syntax/model',
