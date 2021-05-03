@@ -5,6 +5,11 @@ title: "Data Model"
 
 In Holistics, a data model is like a view, a "virtual table" that sits on top of your actual data table. You can easily manipulate Data Models to add or remove semantic information without touching the underlying data.
 
+
+![](https://cdn.holistics.io/guidebook/data-model-concept.png)
+
+## What does a model consist of?
+
 ![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
 
 From a model structure's view we can see the following components:
@@ -43,7 +48,7 @@ Table Models are created directly from your database tables. This is like a "vie
 For more details on this, please visit [Table Model](table-models.md) 
 
 ### Import Models
-Import models are created from sources that are not tables in your databases, but external applications like Google Sheet, Google Analytics, Pipedrive... When creating a model from these sources, you can specify the schedule to pull data and persist it into your own data warehouse.
+Import models are created from sources that are not tables in your databases, but external applications like Google Sheet, Google Analytics, Pipedrive... When creating a model from these sources, you can specify the schedule to pull data and persist it into your own data warehouse.
 
 ![](https://cdn.holistics.io/docs/readme/d1cc208-release_-_3rd_party_dm.gif)
 
