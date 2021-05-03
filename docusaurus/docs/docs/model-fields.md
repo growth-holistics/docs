@@ -1,15 +1,21 @@
 ---
-title: "Model Fields"
+title: "Working with Model's Fields"
 ---
 ## Introduction
 
-Each data model contains fields (similar to data table and their respective columns). This page describe the fields in details.
 
 As mentioned in [Modeling](modeling/intro.md#data-model) section, Data Model is abstract representation of database table with additional metadata. Similarly, Model's Fields can be thought of an abstract representation of table's columns with additional metadata.
 
-![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
 
-## Model Field's Attributes
+
+
+
+![](https://cdn.holistics.io/docs/readme/a1ef4b4-fields_calcualtedfields_measures.png)
+
+<!-- 
+![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png) -->
+
+<!-- ## Model Field's Attributes
 
 These are the attributes of a data model's field:
 
@@ -21,22 +27,12 @@ These are the attributes of a data model's field:
   - It is still visible in Data Modeling interface and accessible in SQL interfaces (when writing SQLs or creating calculated fields)
 
 ![](https://cdn.holistics.io/docs/readme/04960b1-b6de25b-field_concept.png)
+ -->
 
-
-
-## Types of Model Field
-
-There are 3 types of model fields:
-
-- **Base Dimension**
-- **Custom Dimension**
-- **Custom Measure**
 
 
 <!-- ![](https://cdn.holistics.io/docs/readme/a4cfa82-model_fields2.png) -->
 
-
-![](https://cdn.holistics.io/docs/readme/a1ef4b4-fields_calcualtedfields_measures.png)
 
 
 ### Base Dimension
@@ -50,32 +46,6 @@ Base dimensions can only be hidden, and cannot be removed via the UI.
 - For [Import Model](import-models.md), they map to the fields that you included in the import process. -->
 
 ### Custom Dimension
-
-To extend on base dimension, you can create Custom Dimension by supplying a formula. For example, given a `birth_date` field, you can create custom dimension `age` to determine how old a user is.
-
-```
-Model users {
-  type: 'table'
-  label: 'Users'
-  table_name: 'public.users'
-
-  // .. other basic fields
-
-  dimension birth_date {
-    label: 'Birth Date'
-    type: 'datetime'
-    definition: @sql{{ birth_date }};;
-  }
-
-  dimension age {
-    label: 'Age'
-    type: 'number'
-    definition: @sql {{ date_part('year', current_date) -
-                        date_part('year', {{ #THIS.birth_date }}) }};;
-  }
-
-}
-```
 
 
 ![](https://cdn.holistics.io/docs/readme/5d601d9-create_cfield.png)

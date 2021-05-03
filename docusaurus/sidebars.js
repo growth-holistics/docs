@@ -63,42 +63,23 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Modeling Data',
+      label: 'Creating Data Models',
       items: [
-        // 'docs/data-modeling',
         'docs/modeling/intro',
         'docs/data-model',
-        {
-          type: 'category',
-          label: "Types of Models",
-          items: [
-            'docs/table-models',
-            'docs/transform-models',
-            'docs/import-models',
-          ]
-        },
-        {
-          type: 'category',
-          label: "Model Attributes",
-          items: [
-            'docs/model-fields',
-            'docs/data-types',
-            'docs/storage-settings',
-          ]
-        },
+        'docs/table-models',
+        'docs/import-models',
+        'docs/transform-models',
         'docs/custom-dimensions-measures',
         'docs/relationships',
-        'docs/datasets',
-        'docs/modeling/query-syntax',
-        'docs/holistics-expression',
-        'docs/business-calculation',
       ]
     },
     {
       type: 'category',
       label: 'Reporting Data',
       items: [
-        'docs/reporting',
+        'docs/datasets',
+        // 'docs/reporting',
         'docs/dashboards',
         'docs/explore-data',
         'docs/widgets',
@@ -133,6 +114,18 @@ module.exports = {
         // 'docs/commenting-on-reports-and-dashboards',
         'docs/workspaces',
         'docs/query-editor',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Advanced Modeling',
+      items: [
+        // 'docs/model-fields',
+        'docs/modeling/query-syntax',
+        'docs/holistics-expression',
+        'docs/business-calculation',
+        'docs/data-types',
+        'docs/storage-settings',
       ]
     },
     {

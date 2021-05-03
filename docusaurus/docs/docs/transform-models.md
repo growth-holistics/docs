@@ -1,5 +1,5 @@
 ---
-title: "Transforming Data with Transform Model"
+title: "Transforming Data (T) with Transform Model"
 ---
 
 ## Definition
@@ -168,9 +168,9 @@ If you save the query to a model called `user_facts_aggr`, Holistics can generat
 
 Changes you made in the parent model will be carried over subsequent models. If in model `orders_master` we changed the definition of `gmv` field and got different values, this change will reflect to `user_facts_aggr`.
 
-## Reuse Calculated Fields / Measures in transformations
+<!-- ## Reuse Calculated Fields / Measures in transformations
 
-In [Calculated Fields and Measures guide](http://holistics.io/guides/add-custom-dimensions-and-measures), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
+In [previous doc](/docs/custom-dimensions-measures.md), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
 
 For example, in model **order_item_transform** and **ecommerce_orders**, I have created a few measures like **orders_count** and **delivered_orders_count** as follows:
 
@@ -197,7 +197,7 @@ Holistics's SQL generation engine will parse the field and measure reference, an
 * Measures and Calculated Fields are simply SQL snippets, so when you use them in queries you have to give them a name (alias), or the resulted column will be named by your database's engine.
 * Measures are still aggregations (`SUM`, `COUNT`, `MAX`, `MIN`...) so you still need the `GROUP BY` clause at the end of your query.
 
-Calculated Fields/Measures reference in your query is a very powerful tool, especially when you want to reuse your logic and improve your analytics code readability. In this article, we only briefly see what it can do.
+Calculated Fields/Measures reference in your query is a very powerful tool, especially when you want to reuse your logic and improve your analytics code readability. In this article, we only briefly see what it can do. -->
 
 ## Troubleshooting 
 

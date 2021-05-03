@@ -2,8 +2,6 @@
 title: "Joining Models using Relationships"
 ---
 
-## Introduction
-
 Once you've properly created your data models, you can "link/join" them together using our Relationships concept. This concept is similar to how you define 'foreign key relationship' between 2 SQL tables.
 
 This step is needed for Holistics to understand the relationships between your models. When building the reports, Holistics uses this information to construct the right SQL joins between the tables.

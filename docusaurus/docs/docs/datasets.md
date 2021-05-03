@@ -1,20 +1,32 @@
 ---
-title: "Datasets"
+title: "Creating Dataset from Data Models"
 ---
+
+## Introduction
+
+A **[dataset](/docs/datasets.md)** contains metadata about which data models (tables) to use and how they're joined together (relationships).
+
+Dataset is needed to perform further reporting-related work: **data exploration** and **building visualizations**
+
+* **Data Exploration:** Dataset can be shared to Explorers (non-technical users) to do self-service exploration of the data.
+* **Creating Charts:** All Charts in Holistics have to be created from a dataset. This is done either by the Analyst or the Explorer
+
+Conceptually, think of dataset as as a collection of models.
+
+When a user explores a dataset, Holistics will then generate the correct SQL query and send them to the SQL database.
+
 
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
-## Definition
-
+<!-- 
 In Holistics, a **dataset** is a collection of related [data models](data-model.md) (and their [relationships](relationships.md)). A dataset has 2 main purposes:
 - **Data exploration:** Datasets can be shared to end users for self-service exploration
-- **Report/chart creations**: In Holistics, charts can only be created from datasets.
+- **Report/chart creations**: In Holistics, charts can only be created from datasets. -->
 
-![](https://cdn.holistics.io/guides/full-data-flow.png)
+<!-- ![](https://cdn.holistics.io/guides/full-data-flow.png) -->
 
-When a user explores a dataset, Holistics will then generate the correct SQL query and send them to the SQL database.
 
 <!-- A dataset can be thought of as a **virtual datamart**. A datamart is a physical database with a curated set of database tables shared for a specific department/business unit for analytics purpose. A dataset can achieve similar results with a datamart, while no physical database being created. -->
 

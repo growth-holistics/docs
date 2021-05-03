@@ -1,5 +1,5 @@
 ---
-title: "Key Concepts"
+title: "How Holistics works"
 ---
 
 This page gives a quick high-level understanding of how Holistics works, what are different components and how they interact with each other.

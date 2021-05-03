@@ -24,11 +24,8 @@ Data Modeling Layer is the interface between your SQL database and the BI interf
 ![](https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png)
 
 
-## Key Concepts
 
-At the fundamental level, there are 2 key concepts we need to understand: data model and dataset.
-
-### Data Model
+<!-- ### Data Model
 
 A [**data model**](/docs/data-model.md) is an abstract representation on top of a SQL database table that you may manipulate without directly affecting the underlying data. You can also store additional metadata that enrich the underlying data in the data table.
 
@@ -36,10 +33,10 @@ Data model contains metadata information such as: calculated dimensions, calcula
 
 ![](https://cdn.holistics.io/docs/v3/modeling/data-model.png)
 
-[Learn more](/docs/data-model.md) about data model.
+[Learn more](/docs/data-model.md) about data model. -->
 
 
-### Dataset
+<!-- ### Dataset
 
 A **[dataset](/docs/datasets.md)** contains metadata about which data models (tables) to use and how they're joined together (relationships).
 
@@ -52,4 +49,4 @@ Conceptually, think of dataset as as a collection of models.
 
 <!-- ![](https://cdn.holistics.io/docs/v3/modeling/dataset-concept.png) -->
 
-[Learn more](/docs/datasets.md) about dataset.
+[Learn more](/docs/datasets.md) about dataset. -->

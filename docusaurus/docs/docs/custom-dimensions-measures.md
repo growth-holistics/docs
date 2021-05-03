@@ -2,18 +2,54 @@
 title: Adding Custom Fields to Model
 ---
 
-Holistics allows you to add a **custom column (called custom field)** to your data model. These custom fields can be used when building the reports.
+Each data model contains fields (similar to data table and their respective columns).  There are 3 types of fields:
 
-There are 2 types of custom fields:
-
-- **Dimension:** is created by using **non-aggregate functions** to transform one or multiple columns, for example `CASE ... WHEN`, `CONCAT()`, or `field_a + field_b`..
-- **Measure**: is created from **SQL's aggregate functions** and operations such as `COUNT()`,`SUM()`, `AVG()`, `SUM(field_a) + SUM(field_b)`..
+- **Base Dimension**: the "original" fields in your source data.
+- **Custom Dimension**: created by using **non-aggregate functions** to transform one or multiple dimensios.
+- **Custom Measure**: created by using **aggregate functions** (SUM, COUNT, etc)
 
 
 ![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
 
+## Base Dimension
+
+Base Dimensions are the "original" dimensions that you got when you first create your model. Think of this as, when you "load" your database table into a model, the table's columns become base dimensions.
+
+Base dimensions can only be hidden, and cannot be removed via the UI.
+
 
 ## Adding custom dimensions to data model
+
+To extend on base dimension, you can create Custom Dimension by supplying a formula. Custom dimensions are created using SQL syntaxes with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
+
+
+For example, given a `birth_date` field, you can create custom dimension `age` to determine how old a user is.
+
+```
+Model users {
+  type: 'table'
+  label: 'Users'
+  table_name: 'public.users'
+
+  // .. other basic fields
+
+  dimension birth_date {
+    label: 'Birth Date'
+    type: 'datetime'
+    definition: @sql{{ birth_date }};;
+  }
+
+  dimension age {
+    label: 'Age'
+    type: 'number'
+    definition: @sql {{ date_part('year', current_date) -
+                        date_part('year', {{ #THIS.birth_date }}) }};;
+  }
+
+}
+```
+
+
 
 To add a custom dimension:
 
@@ -27,9 +63,16 @@ I can also make use of my aforementioned fields by creating another field named 
 
 ![calculated field](https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif "calculated field")
 
+
+Notes:
+- When you use Persistence setting, Custom Dimensions will not be persisted to the database.
+- You can use your SQL DB's equivalent of the `CAST()` operation in a custom dimension to create a new field with the new datatype.
+
 ## Adding measures to data model
 
-Metric formula is one of the main sources of headaches when different departments report on the same metrics. With Holistics, you can pre-define your calculations in Measures so everyone can have the same definition, and can get insights without writing SQL by themselves.
+Measures are similar to Custom Dimension, except that they're created using only aggregate functions/operations. Think of Measure as the aggregate expression of your typical SQL statement.
+
+<!-- Metric formula is one of the main sources of headaches when different departments report on the same metrics. With Holistics, you can pre-define your calculations in Measures so everyone can have the same definition, and can get insights without writing SQL by themselves. -->
 
 Similarly, I can create a simple Measure on **contestants** model to count the number of winners:
 
@@ -39,17 +82,7 @@ Or something more interesting, like the average gift value of young winners (thi
 
 ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures")
 
-## How custom fields work
 
-When defining the custom fields, the structure of the underlying data table will not be changed. No additional columns is created in the database table.
+<!-- ## Using custom dimension to change datatypes
 
-The custom column's logic will only be executed when a report referencing the column is executed.
-
-
-## Changing datatypes
-
-Custom dimensions can also be used to convert datatypes. Simply use your SQL DB's equivalent of the `CAST()` operation on the field that needs to be modified and a new field with the new datatype will be created. You can also hide the original field in the Data Model so users will only see the new field when creating reports.
-
-For more information, please refer to our docs: [Model Fields](https://docs.holistics.io/docs/model-fields)
-
-See you in the next guide!
+Custom dimensions can also be used to convert datatypes. Simply use your SQL DB's equivalent of the `CAST()` operation on the field that needs to be modified and a new field with the new datatype will be created. You can also hide the original field in the Data Model so users will only see the new field when creating reports. -->

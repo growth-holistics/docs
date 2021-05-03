@@ -1,8 +1,7 @@
 ---
 title: "Storage Settings"
-id: storage-settings
 ---
-## What is Storage Settings?
+## Introduction
 
 Every time you explore or query a SQL model, the whole query is run again. These operations can have low performance, put unnecessary strains on your resources, or become costly (in case of pay-per-use data warehouses like BigQuery) if the query is unoptimized. 
 

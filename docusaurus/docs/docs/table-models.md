@@ -1,5 +1,5 @@
 ---
-title: "Table Model"
+title: "Creating Table Model"
 ---
 
 ## Definition
@@ -7,6 +7,9 @@ title: "Table Model"
 Table Model is a data model **created directly from an existing database table**. This is like an abstract representation of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures to extend on the original data.
 
 The goal of creating table model is to "load" an existing SQL table into the Holistics modeling layer.
+
+![](https://cdn.holistics.io/guidebook/data-model-concept.png)
+
 
 ![](https://cdn.holistics.io/docs/readme/5c3fa09-Selection_269.png)
 

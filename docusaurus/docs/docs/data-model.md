@@ -1,36 +1,31 @@
 ---
-title: "Data Model"
+title: "What is Data Model?"
 ---
-## What is Data Model?
 
-In Holistics, a data model is like a view, a "virtual table" that sits on top of your actual data table. You can easily manipulate Data Models to add or remove semantic information without touching the underlying data.
+## Introduction
+
+A data model is **an abstract representation on top of a database table/SQL query** that you may manipulate without directly affecting the underlying data.
+
+You can also store additional metadata that enrich the underlying data in the data table. Data model contains metadata information such as: calculated dimensions, calculated measures, textual descriptions and relationships to other models.
 
 
 ![](https://cdn.holistics.io/guidebook/data-model-concept.png)
 
 ## What does a model consist of?
 
-![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
 
-From a model structure's view we can see the following components:
+A data model consists of:
 
-- **Source:** Each Model could be generated from Database Table, SQL or Exploration Result.
-- **Dependencies:** A map to visualize the dependencies between current models and other models.
+- **Source of Model:** Whether it's backed by a Database Table, a SQL query or data from another source.
 - **[Fields](model-fields.md):** Including Base Dimensions, Custom Dimensions and Measures
 - **Relationships:** Defining how the model connects to other models by specifying the join key and relationship type
 - **Persistence:** Improve model loading performance by turning your logical data model into a physical table in your database.
 
-![](https://cdn.holistics.io/docs/readme/0503391-dm_example.png)
+![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
 
-To fully grasp the concept of Data Model, let's go through the following points:
 
-- Types of Data Model: 
-    - [Table Models](table-models.md) 
-    - [Import Models](import-models.md) 
-    - [Transform Models](transform-models.md) 
-- [Dependencies](transform-models.md#model-dependencies) 
-- [Relationships](relationships.md) 
-- [Persistence/Storage settings](storage-settings.md) 
+<!-- ![](https://cdn.holistics.io/docs/readme/0503391-dm_example.png) -->
+
 
 ## Types of Data Model
 
@@ -40,7 +35,7 @@ There are 3 types of data models in Holistics:
 - **Import models:** Models created from data coming from other sources (Google Sheet, CSV...)
 - **Transform models:** Models created by writing SQL to select from tables or other SQL models
 
-### Table models
+<!-- ### Table models
 Table Models are created directly from your database tables. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom fields and measures to extend on the original data.
 
 ![](https://cdn.holistics.io/docs/readme/93b9ddd-Selection_269.png)
@@ -57,20 +52,8 @@ Transform Model is one of Holistics's most powerful features. These Models are c
 
 ![](https://cdn.holistics.io/docs/readme/b257c03-derived_model.png)
 
-For more details on this topic, please visit page 
+For more details on this topic, please visit page  -->
 
-## Dependencies
-
-When a model is derived from other models, we say that these models have **Dependencies.**
-
-![](https://cdn.holistics.io/docs/readme/e01da16-dependencies.png)
-
-Holistics 3.0 can visualize these dependencies in a **Dependency map.** This map will be especially beneficial when you want to:
-
-- Trace the data lineage of a model to have better context of your data
-- Trace data inaccuracies to parent models
-
-For more details on how to specify dependencies between models, please visit [Derived Model](transform-models.md).
 
 ## Relationship
 
@@ -93,7 +76,21 @@ In the data model view, when you toggle on the persistence setting, a physical d
 
 For more details about Persistence Settings, please check page [Storage settings](storage-settings.md)
 
-## Interacting with Data Model
+## Dependencies
+
+When a model is derived from other models, we say that these models have **Dependencies.**
+
+![](https://cdn.holistics.io/docs/readme/e01da16-dependencies.png)
+
+Holistics 3.0 can visualize these dependencies in a **Dependency map.** This map will be especially beneficial when you want to:
+
+- Trace the data lineage of a model to have better context of your data
+- Trace data inaccuracies to parent models
+
+For more details on how to specify dependencies between models, please visit [Derived Model](transform-models.md).
+
+
+<!-- ## Interacting with Data Model
 
 ### Data Model Preview
 
@@ -109,4 +106,4 @@ After successfully creating a Data Model and defining all data knowledge (field 
 
 ![](https://cdn.holistics.io/docs/readme/ffc4fc4-explore2.png)
 
-If the Data Model you are viewing has already been a part of some Datasets, you also have the option to explore the model from these Datasets.
+If the Data Model you are viewing has already been a part of some Datasets, you also have the option to explore the model from these Datasets. -->
