@@ -29,7 +29,7 @@ Please visit the following pages to find out more about our supported visualizat
 - [Word Cloud](charts/word-cloud.md)
 - [Gauge Chart](charts/gauge-chart.md)
 
-
+<!-- 
 ## Visualization Settings
 
 ### Visualization select panel
@@ -63,7 +63,7 @@ This is where you control the graphical styling of your charts. The options will
 ![](https://cdn.holistics.io/docs/readme/228b8e5-Selection_517.png)
 
 This is where you choose display format for your data. This tab is the same for all chart types.
-The visualization editor will default to variable character (varchar) type if it is unable to detect your column's data type.
+The visualization editor will default to variable character (varchar) type if it is unable to detect your column's data type. -->
 
 ## FAQs
 
