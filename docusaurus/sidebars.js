@@ -86,8 +86,8 @@ module.exports = {
             'docs/storage-settings',
           ]
         },
-        'docs/datasets',
         'docs/relationships',
+        'docs/datasets',
         'docs/modeling/query-syntax',
         'docs/holistics-expression',
         'docs/business-calculation',
