@@ -69,6 +69,13 @@
   font-weight: 600;
 }
 
+.menu__link--sublist[tabindex='0'] {
+  font-weight: 400;
+}
+.menu__link--sublist[tabindex='0'].menu__link--active {
+  font-weight: 600;
+}
+
 .menu__link--sublist:after {
   background-size: 1rem;
 }
