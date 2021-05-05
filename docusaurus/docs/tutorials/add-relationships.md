@@ -1,4 +1,6 @@
-# Add Relationships
+---
+title: "Add Relationships"
+---
 
 In [Create and explore a Dataset](create-explore-dataset.md), we have used a single model to answer a simple question. What if we want to know, say, the total revenue of movies released by companies in the year 2017?
 

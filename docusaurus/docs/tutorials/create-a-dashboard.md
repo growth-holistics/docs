@@ -1,4 +1,6 @@
-# Create a dashboard
+---
+title: "Create a dashboard"
+---
 
 In the [Add Relationships](add-relationships.md) tutorial, we were exploring the Movies Analysis dataset. The results you found at this step are only available to you, and to share it with others, you need to save it to a Dashboard
 

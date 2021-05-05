@@ -1,4 +1,6 @@
-# Add Custom Dimensions and Measures
+---
+title: "Add Custom Dimensions and Measures"
+---
 
 This is where things start to get interesting. in Holistics, you can create Custom Dimensions and Measures to assist your data exploration. 
 
