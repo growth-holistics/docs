@@ -57,7 +57,7 @@ The name of production companies are not in the `movies_metadata` model, but the
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-relationships-11.png)
 
-Congratulation! You are off to a good start. However, this is just a glimpse of what Holistics can do. In the next section - [Develop a Dashboard](../Develop%20a%20Dashboard%207d891f775b6a47588a664dcab1de0e67.md) - we will explore more functionalities that enable you to answer complex analytics questions.
+Congratulation! You are off to a good start. However, this is just a glimpse of what Holistics can do. In the next section we will explore more functionalities that enable you to answer complex analytics questions.
 
 If you want to add other relationships to the models, you can set them up according to this diagram:
 
