@@ -258,7 +258,36 @@ module.exports = {
         'docs/aml/syntax/model',
         'docs/aml/syntax/field',
         'docs/aml/syntax/dataset',
-        'docs/aml/syntax/relationship',
+        'docs/aml/syntax/relationship'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Tutorial',
+      items: [
+        'tutorials/getting-started',
+        {
+          type: 'category',
+          label: 'Develop a Dataset',
+          items: [
+            'tutorials/create-table-models',
+            'tutorials/add-custom-fields',
+            'tutorials/create-explore-dataset',
+            'tutorials/add-relationships'
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Develop a Dashboard',
+          items: [
+            'tutorials/create-a-dashboard',
+            'tutorials/add-widgets',
+            'tutorials/add-filters',
+            'tutorials/interact-dashboard',
+            'tutorials/use-drill-through',
+            'tutorials/schedule-dashboard'
+          ]
+        }
       ]
     }
   ],
