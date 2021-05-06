@@ -65,21 +65,21 @@ When viewing a dashboard, you can also open an Exploration screen of a widget to
 
 6. Click **Get Result,** and you will see the NULL Budget Range row was removed
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-010.png)
+    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-10.png)
 
 7. Remove **Release Date last 20 years** condition since we will not need it. **Get Result**, then click on the **v** icon on top of **Movies Count** → **Sort Descending.** 
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-011.png)
+    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-11.png)
 
     We will see that in this data set, the largest portion of the movie has a budget between $1 million - $5 million USD.
 
 8. Click **Save As →** Input widget title and select a new dashboard to save this exploration into. In this case, we have created a **Movie Production Companies Overview** dashboard beforehand.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-012.png)
+    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-12.png)
 
 9. Follow the link provided and you will be navigated to the new Dashboard
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-013.png)
+    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-13.png)
 
 # Business Calculation
 
@@ -89,11 +89,11 @@ Among the movies with known budgets, how many movies are profitable? We will ans
 
 1. Click **...** on top of the **Movie Metrics by Budget Range** widget → **Edit Report** to enter the report edit mode.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-014.png)
+    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-14.png)
 
 2. In the Table Fields area, click **Add field...** → **Add Business Calculation.**
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-015.png)
+    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-15.png)
 
     The **Create Business Calculation** modal will appear. Enter **Field Label**, **Description** (if necessary), and the **Formula:**
 
@@ -107,10 +107,10 @@ Among the movies with known budgets, how many movies are profitable? We will ans
     )
     ```
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-016.png)
+    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-16.png)
 
 3. Click **Create** to finish. **Get Result** to view the result of the new calculation
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-017.png)
+    ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-17.png)
 
 4. Click **Save** to finish, and you will be brought back to the dashboard view.
