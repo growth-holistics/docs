@@ -48,7 +48,7 @@ This should be used if your data is large, but past records do not change. New r
 ![https://cdn.holistics.io/docs/data_import/incremental.png](https://cdn.holistics.io/docs/data_import/incremental.png)
 
 - **Mechanism**: We will rely on the incremental columns (which you have specified in advance) to only get the new records and store in a list (called `max_value_destination`)
-    - **Step 1**: select **max value** of **incremental column** from the **destination** table and store in a list (called `max_value_destination`)
+    - **Step 1**: get the **max value** of **incremental column** from the **destination** table (let's call it `max_value_destination`)
 
         ```sql
         SELECT MAX(incremental_col) FROM des_table
@@ -62,7 +62,7 @@ This should be used if your data is large, but past records do not change. New r
         WHERE incremental_col > max_value_destination
         ```
 
-    - **Step 3**: **Insert all new records** from the list of step 2 to **destination**
+    - **Step 3**: **Insert all new records** from the `max_value_destination` of step 2 to **destination**
 - **Pros:** You can significantly reduce the build time by just transforming/importing new records
 - **Cons:**
     - Incremental requires extra configuration (select incremental column)
@@ -82,7 +82,7 @@ In case your data is large and past records change, this should be used. You wil
 ![https://cdn.holistics.io/docs/data_import/upsert.png](https://cdn.holistics.io/docs/data_import/upsert.png)
 
 - **Mechanism**:
-    - **Step 1**: select **max value** of **incremental column** from the **destination** table (usually `updated_at` column) and store in a list (called `max_value_destination`)
+    - **Step 1**: select **max value** of **incremental column** from the **destination** table (usually `updated_at` column) and let's call it `max_value_destination`)
 
         ```sql
         SELECT MAX(incremental_col) FROM des_table
@@ -96,12 +96,16 @@ In case your data is large and past records change, this should be used. You wil
         WHERE incremental_col_source > max_value_destination
         ```
 
-    - **Step 3**: Referring to the `primary_key` of records in the list in step 2, **delete related rows** in **destination**
+    - **Step 3**: Referring to the `primary_key` of records in the `max_value_destination` in step 2, **delete related rows** in **destination**
+    
     - **Step 4**: **Insert all new records** from the list of step 2 to **destination**
+
 - **Pros:** You can significantly reduce the build time by just transforming/importing new and updated records
+
 - **Cons:**
     - Upsert requires extra configuration (select incremental column)
     - For Data Import: only work with SQL databases
+
 - **Advice (when to use):**
     - Source data tables have millions, or even billions, of rows.
     - The transformations on the source data are computationally expensive (that is, take a long time to execute), for example, complex Regex functions, or UDFs are being used to transform data.
