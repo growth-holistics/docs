@@ -35,10 +35,13 @@ Once you define the relationships, Holistics show you how the models are linked 
 
 ## Automatic Relationship Creations
 
-In some databases where defining foreign key relationships are supported, Holistics automatically detect the underlying database relationships and automatically create them for you.
+In some databases where defining foreign key relationships is supported, Holistics will automatically detect the underlying database relationships and automatically create them for you.
 
-Currently the list of supported databases are: PostgreSQL, MySQL, Microsoft SQL Server.
-
+Currently, the list of supported databases are: 
+- PostgreSQL
+- MySQL
+- Microsoft SQL Server
+- Redshift
 
 
 ## Relationship with Composite Keys
