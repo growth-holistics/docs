@@ -17,21 +17,20 @@ Model model_name {
   description: ""
   owner: 'user@your-domain.com'
   data_source_name: 'data_source_name'
-
-	table_name: '"scheme"."table_name"'
-
   
+  table_name: '"scheme"."table_name"'
+
   dimension dimension_name_1 {
-      // dimension 1 definition
-      }
+    // dimension 1 definition
+  }
 
   dimension dimension_name_2 {
-      // dimension 2 definition
-      }
+    // dimension 2 definition
+  }
 
   measure measure_name_1 {
-      // measure 1 definition
-    }
+    // measure 1 definition
+  }
 
 }
 ```
@@ -53,15 +52,15 @@ Model model_name {
   query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
   
   dimension dimension_name_1 {
-      // dimension 1 definition
+    // dimension 1 definition
   }
 
   dimension dimension_name_2 {
-      // dimension 2 definition
+    // dimension 2 definition
   }
 
   measure measure_name_1 {
-      // measure 1 definition
+    // measure 1 definition
   }
 
 }
