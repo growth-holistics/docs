@@ -54,15 +54,15 @@ Model model_name {
   
   dimension dimension_name_1 {
       // dimension 1 definition
-      }
+  }
 
   dimension dimension_name_2 {
       // dimension 2 definition
-      }
+  }
 
   measure measure_name_1 {
       // measure 1 definition
-    }
+  }
 
 }
 ```

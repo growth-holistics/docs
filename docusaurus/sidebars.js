@@ -255,10 +255,24 @@ module.exports = {
       label: 'AML (Holistics As-Code)',
       items: [
         'docs/aml/intro',
-        'docs/aml/syntax/model',
-        'docs/aml/syntax/field',
-        'docs/aml/syntax/dataset',
-        'docs/aml/syntax/relationship'
+        {
+          type: 'category',
+          label: 'Development Fundamental',
+          items: [
+            'docs/aml/development/project',
+            'docs/aml/development/dev-prod-mode',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'AML Syntax',
+          items: [
+            'docs/aml/syntax/model',
+            'docs/aml/syntax/field',
+            'docs/aml/syntax/dataset',
+            'docs/aml/syntax/relationship',
+          ]
+        },
       ]
     },
     {
@@ -308,7 +322,7 @@ module.exports = {
       collapsed: false,
       items: [
         'guides/filter-by-measure',
-        'guides/y-o-y',
+        'guides/p-o-p',
       ]
     },
     {
