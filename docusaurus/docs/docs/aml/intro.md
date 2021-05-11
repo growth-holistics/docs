@@ -1,6 +1,7 @@
 ---
 title: "AML (Holistics As-Code)"
 slug: /docs/aml
+sidebar_label: Introduction
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
