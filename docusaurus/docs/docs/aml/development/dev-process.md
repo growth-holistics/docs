@@ -48,7 +48,7 @@ There are 2 types of model (Table Model and Query Model) and both of them compri
     - **Step 5**: define the query of the model
     - **Step 6**:  Specify which [dimensions and measures](/docs/aml/syntax/field.md) you want to include in the model.
 
-![](https://i.imgur.com/AEapF82.png)
+![](https://i.imgur.com/fbumoDd.png)
 
 ## Develop Dataset
 
