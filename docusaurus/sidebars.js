@@ -257,7 +257,7 @@ module.exports = {
         'docs/aml/intro',
         {
           type: 'category',
-          label: 'Development Fundamental',
+          label: 'Development Concept',
           items: [
             'docs/aml/development/project',
             'docs/aml/development/dev-prod-mode',
