@@ -16,7 +16,7 @@ For more information about Holistics project, you can refer to [How a project wo
 
 Each project has two modes (development and production). You need to enable Development Mode to edit and create project files.
 
-For more information aobut Project Mode, you can refer to [Development Mode, Production Mode and Deploy](/docs/aml/development/dev-prod-mode.md)
+For more information about Project Mode, you can refer to [Development Mode, Production Mode and Deploy](/docs/aml/development/dev-prod-mode.md)
 
 
 ## Develop Data Model
