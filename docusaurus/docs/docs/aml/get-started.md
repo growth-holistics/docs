@@ -1,7 +1,7 @@
 ---
 title: "How to start working on AML Modeling"
-sidebar_label: Develop AML Modeling
-slug: '/docs/aml/develop-aml-modeling'
+sidebar_label: Getting Started with AML
+slug: '/docs/aml/getting-started'
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
