@@ -17,4 +17,5 @@ In the previous tutorials, we have built a Movie Statistics Dashboard. Let's say
     ![](https://cdn.holistics.io/docs/v3/tutorials/schedule-dashboard-01.png)
 
 3. Click **Send Test** if you want to send a single email to the specified addresses to test your setup.
+
 4. Click **Save** to finish the process. The dashboard export will be sent when the next time point specified in Frequency is reached.
