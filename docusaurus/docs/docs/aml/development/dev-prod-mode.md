@@ -13,15 +13,13 @@ If you're familiar with git, each Holistics project has an associated Git reposi
 
 ## Production Mode
 
-Production mode is the shortcut for your analysts to quickly switch to the production version of your project files. Basically, your business users can only see and explore datasets that you deploy to production.
-
-Note that all files in production mode are **non-editable**.
+The **Production Mode** of the project is where you have access to the finalized version of your data models & datasets that are ready for end-users to explore and build reports. You **cannot make changes** to project files when you are on **Production Mode**.
 
 ## Development Mode
 
-Development Mode is the shortcut for your analysts to switch to the development version of your project files. All of your reports in Reporting will not be affected during your development process in Development Mode. 
+The Development Mode of the project is where you can make changes to the project files without affecting what your end-users are using in Reporting. 
 
-Also, if you decide to integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), each of your analysts can work on their isolated branch in development mode without affecting each other works. 
+If you decide to integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), your analysts can work on their isolated branch in development mode without affecting each other works. 
 
 ## Getting your changes from Development to Production
 
