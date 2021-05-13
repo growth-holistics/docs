@@ -10,6 +10,27 @@ In this series of tutorials, you will go through a full Holistics workflow, from
 
 ... and more!
 
+## Overview of Holistics workflow
+
+In this tutorial, we will walk you through a basic Holistics workflow:
+
+- Develop a Dataset: 
+  - [Create Table Models](create-table-models.md)
+  - [Add custom fields](add-custom-fields.md)
+  - [Create & Explore a Dataset](create-explore-dataset.md)
+  - [Add Relationships](add-relationships.md)
+
+- Develop a Dashboard:
+  - [Create a dashboard](create-a-dashboard.md)
+  - [Add Widgets to the Dashboard](add-widgets.md)
+  - [Add Filters to the Dashboard](add-filters.md)
+  - [Interacting with the Dashboard](interact-dashboard.md)
+  - [Set up a Drill-through](use-drill-through.md)
+  - [Schedule a Dashboard](schedule-dashboard.md)
+  - [Transform your data](transform-data.md)
+
+
+> **Note:** Holistics requires **at least one connection** to a SQL database to work. The demo account used in this tutorial already has a demo database connected. If you are looking for instructions on how to connect to a database, please refer to [this guide](../guides/connect-to-data-warehouse.md).
 
 ## Access Holistics's demo account
 
