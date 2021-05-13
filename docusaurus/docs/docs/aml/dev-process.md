@@ -1,7 +1,7 @@
 ---
-title: "Holistics Development process fundamental"
-sidebar_label: Development process
-slug: '/docs/aml/development/process'
+title: "How to start working on AML Modeling"
+sidebar_label: Develop AML Modeling
+slug: '/docs/aml/develop-aml-modeling'
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
@@ -11,6 +11,13 @@ _(This feature is currently in active development. Please reach out if you want 
 By default, we will help you to create a project in Data Modeling. You can create new files under the project for your development process.
 
 For more information about Holistics project, you can refer to [How a project works in Holistics](/docs/aml/development/project.md).
+
+## Connect to Data Warehouse
+
+Database connection is necessary for Holistics to execute the generated query (from your AML project setup) agaist. As such, your analysts are able to run & validate *if their project setup returns expected result* and your end-users can *get data and build reports* from your prepared set of data. 
+
+In order to check which database Holistics supports natively and how to connect, you can refer to our document about [Connect Database](/docs/connect/connect).
+
 
 ## Enable Development mode and start working on your project
 
@@ -42,11 +49,13 @@ There are 2 types of model (Table Model and Query Model) and both of them compri
 
 - **Step 1**: Import all the files that store the models you want to include in your model's query (simply add `import 'path/to/model_a_file' {model_a}`)
 - **Step 2**: Add a model object in the model file and name it (simply type `Model your_model_name { }`)
-- Inside the curly brackets `{ }` of model object
-    - **Step 3**: Define model's metadata (type, label. description, ...)
-    - **Step 4**: Insert model name which will be then used inside the query (simply add models `models: [model_a, model_b]`)
-    - **Step 5**: define the query of the model
-    - **Step 6**:  Specify which [dimensions and measures](/docs/aml/syntax/field.md) you want to include in the model.
+
+Then inside the curly brackets `{ }` of model object
+
+- **Step 3**: Define model's metadata (type, label. description, ...)
+- **Step 4**: Insert model name which will be then used inside the query (simply add models `models: [model_a, model_b]`)
+- **Step 5**: define the query of the model
+- **Step 6**:  Specify which [dimensions and measures](/docs/aml/syntax/field.md) you want to include in the model.
 
 ![](https://i.imgur.com/fbumoDd.png)
 
@@ -62,11 +71,13 @@ Steps to create a dataset
 
 - **Step 1**: Import all the files that store the models you want to include in the dataset (add `import 'path/to/model_a' {model_a}`)
 - **Step 2**: Add dataset object in the dataset file and name it (simply type `Dataset dataset_name { }`)
-- Inside the curly brackets `{ }` of dataset object
-    - **Step 3**: Define Dataset metadata (label, description, owner)
-    - **Step 4**: Specify the database that Holistics will execute the generated query against (`data_source_name: 'your_data_source'`)
-    - **Step 5**: Include all the models in the dataset
-    - **Step 6**: Define the [relationship](/docs/aml/syntax/relationship.md) among those models added in **step 5**.
+
+Then inside the curly brackets `{ }` of dataset object
+
+- **Step 3**: Define Dataset metadata (label, description, owner)
+- **Step 4**: Specify the database that Holistics will execute the generated query against (`data_source_name: 'your_data_source'`)
+- **Step 5**: Include all the models in the dataset
+- **Step 6**: Define the [relationship](/docs/aml/syntax/relationship.md) among those models added in **step 5**.
 
 ![](https://i.imgur.com/OA8hbYy.png)
 

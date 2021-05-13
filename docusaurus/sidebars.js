@@ -255,11 +255,11 @@ module.exports = {
       label: 'AML (Holistics As-Code)',
       items: [
         'docs/aml/intro',
+        'docs/aml/dev-process',
         {
           type: 'category',
           label: 'Development Concept',
           items: [
-            'docs/aml/development/dev-process',
             'docs/aml/development/project',
             'docs/aml/development/dev-prod-mode',
           ]
