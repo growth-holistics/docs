@@ -18,7 +18,6 @@ In another term, your entire data system can be serialized into code and the syn
 
 ## Why AML is necessary
 
-
 AML enables analytics-as-code infrastructure to allow:
 
 - Managing changes and collaborations on the analytics setup with Git integration.

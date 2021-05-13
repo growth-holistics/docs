@@ -87,13 +87,13 @@ In order to publish what you have been preparing to production and let your busi
 
 **Step 1**: Do note that before deploying, you need to create a file called `index.aml` and include all the links to the datasets that you wish to deploy to production for your Business Users to explore.
 
-![index.aml file example](https://i.imgur.com/2oF7rFL.png)
+![index.aml file example](https://i.imgur.com/Lz78ZJQ.png)
 
 In the example above, I want to publish two datasets `raw_ecommerce` and `thong_dataset` and leave other datasets untouched by Business Users in Reporting. 
 
 **Step 2**: Click Deploy to Production
 
-![Deploy to production](https://i.imgur.com/tv50iSJ.png)
+![Deploy to production](https://i.imgur.com/Ujtk93P.png)
 
 **Step 3**: Check your Dataset in Reporting
 
