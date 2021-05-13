@@ -14,15 +14,15 @@ In Holistics, a project is a collection of files that defines all the basic comp
 ```
 project-name (root)
     |- model-directory
-        |- model-file-1.model.aml
-        |- model-file-2.model.aml
-        |- model-file-n.model.aml
+    |   |- model-file-1.model.aml
+    |   |- model-file-2.model.aml
+    |   |- model-file-n.model.aml
     |- dataset-directory
-        |- dataset-file-1.dataset.aml
-        |- dataset-file-n.dataset.aml
+    |   |- dataset-file-1.dataset.aml
+    |   |- dataset-file-n.dataset.aml
     |- dashboard-directory
-        |- dashboard-file-1.dashboard.aml (not supported yet)
-        |- report-file-1.viz.aml (not supported yet)
+    |   |- dashboard-file-1.dashboard.aml (not supported yet)
+    |   |- report-file-1.viz.aml (not supported yet)
     |- index.aml
     |- README.md
 ```
