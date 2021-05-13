@@ -7,15 +7,15 @@
 
 ## Lasting Changes (Technical)
 
-(please list down: code changes/things that have wide-effect; new libraries/functions added that can be used by others; examples below)
+Please list down more details about the changes you made to docs. For example:
 
-* (Added `class EmailValidator` to validate email address' validity)
-* (Added `Tenant#is_trial?` check)
+- Add a docs for feature ABC. File: `abc.md`
+- Add a guide for use case XYZ. FIle: `file/path/XYZ.md`
 
 ## Type of change
-- [ ] Bug fix (non-breaking change that fixes an issue)
-- [ ] New feature (non-breaking change that adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] New docs 
+- [ ] Docs fixes
+- [ ] Docs page structure changes
 
 ## Checklists
 
