@@ -4,7 +4,7 @@ title: "Relationship syntax"
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
-## Relationship definition
+## Relationship syntax definition
 
 Relationship syntax defines relationships among related Data models. The relationship can be defined inside a model file or directly inside the dataset file 
 

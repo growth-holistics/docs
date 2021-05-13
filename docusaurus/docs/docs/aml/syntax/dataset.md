@@ -4,7 +4,7 @@ title: "Dataset syntax"
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
-## Dataset definition 
+## Dataset syntax definition 
 
 Dataset syntax defines the Dataset inside a project which will be then deployed to production as Ready-to-explore Dataset for end users to explore and get insights.
 
