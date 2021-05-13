@@ -300,7 +300,8 @@ module.exports = {
             'tutorials/add-filters',
             'tutorials/interact-dashboard',
             'tutorials/use-drill-through',
-            'tutorials/schedule-dashboard'
+            'tutorials/schedule-dashboard',
+            'tutorials/transform-data'
           ]
         }
       ]
