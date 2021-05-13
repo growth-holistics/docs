@@ -255,7 +255,7 @@ module.exports = {
       label: 'AML (Holistics As-Code)',
       items: [
         'docs/aml/intro',
-        'docs/aml/dev-process',
+        'docs/aml/get-started',
         {
           type: 'category',
           label: 'Development Concept',
