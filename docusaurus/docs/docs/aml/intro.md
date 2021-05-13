@@ -21,6 +21,6 @@ In another term, your entire data system can be serialized into code and the syn
 
 AML enables analytics-as-code infrastructure to allow:
 
-- End-to-end data analytics pipeline from data ingestion to visualization (dashboard/charts) to data delivery.
-- Reusable modules that can be used to build custom data pipeline.
-- Easy to manage changes with Git integration.
+- Managing changes and collaborations on the analytics setup with Git integration.
+- Giving data builders more granular control of data models, and end-users greater confidence when performing self-service analytics.
+- Providing a layer to translate business logic into data logic, and serve as the **single source of truth for the organization.**
