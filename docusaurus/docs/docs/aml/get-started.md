@@ -97,6 +97,6 @@ In the example above, I want to publish two datasets `raw_ecommerce` and `thong_
 
 **Step 3**: Check your Dataset in Reporting
 
-![](https://i.imgur.com/Z3rHTim.png)
+![](https://i.imgur.com/62V7CSz.png)
 
 For more information about the deployment process, please refer to [Getting your changes from Development to Production](/docs/aml/development/dev-prod-mode#getting-your-changes-from-development-to-production)
