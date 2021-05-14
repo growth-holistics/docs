@@ -4,6 +4,10 @@ title: "Data Model Syntax"
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
+:::info
+Please note that the model file has the extension `.model.aml`. Its full name is `model_name.model.aml`.
+:::
+
 ## Data Model syntax definition
 
 Data model syntax defines a model in Holistics whether that model is created from a native table in your database or a result-set from a SQL query. Models are typically declared in the model files (one model per file). Dimensions and Measures are also being defined under the model.
@@ -22,6 +26,11 @@ Model model_name {
 
   dimension dimension_name_1 {
     // dimension 1 definition
+    label: 'Dimension Label 1'
+    type: 'text | number | date | datetime | truefalse'
+    description: 'Field Description'
+    hidden: true|false
+    definition: @sql {{#SOURCE.column_name}};;
   }
 
   dimension dimension_name_2 {
@@ -30,6 +39,10 @@ Model model_name {
 
   measure measure_name_1 {
     // measure 1 definition
+    label: 'Measure Name 1'
+    type: 'number | date | datetime'
+    definition: @sql {{#SOURCE.column_name}};;
+    aggregation_type: 'count | count_distinct | sum | avg'
   }
 
 }
@@ -53,6 +66,11 @@ Model model_name {
   
   dimension dimension_name_1 {
     // dimension 1 definition
+    label: 'Dimension Label 1'
+    type: 'text | number | date | datetime | truefalse'
+    description: 'Field Description'
+    hidden: true|false
+    definition: @sql {{#SOURCE.column_name}};;
   }
 
   dimension dimension_name_2 {
@@ -61,6 +79,10 @@ Model model_name {
 
   measure measure_name_1 {
     // measure 1 definition
+    label: 'Measure Name'
+    type: 'number | date | datetime'
+    definition: @sql {{#SOURCE.column_name}};;
+    aggregation_type: 'count | count_distinct | sum | avg'
   }
 
 }

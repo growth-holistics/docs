@@ -48,7 +48,7 @@ measure measure_name {
 	label: 'Measure Name'
 	type: 'number | date | datetime'
 	definition: @sql {{#SOURCE.column_name}};;
-	aggregation_type: 'count | count_distinct | sum | avg '
+	aggregation_type: 'count | count_distinct | sum | avg'
  }
 ```
 

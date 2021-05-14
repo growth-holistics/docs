@@ -4,6 +4,10 @@ title: "Dataset syntax"
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
+:::info
+Please note that the dataset file has the extension `.dataset.aml`. Its full name is `dataset_name.model.aml`.
+:::
+
 ## Dataset syntax definition 
 
 Dataset syntax defines the Dataset inside a project which will be then deployed to production as Ready-to-explore Dataset for end users to explore and get insights.
@@ -32,12 +36,21 @@ Dataset raw_ecommerce {
 
   models: [
     model_a,
-	model_b
+    model_b
   ]
 
-	relationships: [
-		RelationshipConfig { }
-	]
+  relationships: [
+    RelationshipConfig { 
+          // Relationship Config syntax goes here
+          rel: Relationship { 
+          type: 'many_to_one | one_to_many | one_to_one'
+          from: ref('model_name','dimension_name')
+          to: ref('model_name','dimension_name') 
+          }
+          active: true | false
+          filter_direction: 'two_way | one_to_many'
+    }
+  ]
 
 }
 ```
