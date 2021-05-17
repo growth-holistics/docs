@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /guides/build-year-over-year-metrics/
+    dst: /guides/build-period-over-period-metrics/
+
   - src: /guides/filter-data-in-a-dashboard
     dst: /docs/filters/
 
