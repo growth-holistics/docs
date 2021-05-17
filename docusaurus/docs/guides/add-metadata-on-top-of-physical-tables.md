@@ -14,7 +14,7 @@ Model name is the **unique identifier** of your model within a data warehouse.
 
 ![Rename model](https://res.cloudinary.com/holistics/image/upload/v1586765811/Untitled_1_sxwmjp.png "Rename model")
 
-* As for [Transform Model](https://docs.holistics.io/docs/transform-models), you can click on the "Input Model Name" box to name it when you first created it. Please note that Holistics has not supported renaming a transform model after you have created it.  .
+* As for [Transform Model](https://docs.holistics.io/docs/transform-models), you can click on the "Input Model Name" box to name a model when you first created it. Please note that Holistics has not supported renaming a transform model after you have created it.  .
 
 ![Rename model](https://holistics-cdn.s3.amazonaws.com/docs/data_transform/doc-create-transform-model-edit-name.png "Name transform model")
 
