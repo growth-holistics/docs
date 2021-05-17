@@ -17,6 +17,8 @@ The **Production Mode** of the project is where you have access to the finalized
 
 ## Development Mode
 
+![Dev Mode](https://cdn.holistics.io/docs/v3/aml-studio/Development.png)
+
 The Development Mode of the project is where you can make changes to the project files without affecting what your end-users are using in Reporting. 
 
 If you decide to integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), your analysts can work on their isolated branch in development mode without affecting each other works. 
