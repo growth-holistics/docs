@@ -18,7 +18,7 @@ Holistics currently support the following SQL databases:
 
 Since each database has their own unique features, not all functionalities in Holistics are supported across all databases. Below is the matrix table of what we support for each database.
 
-![](https://cdn.holistics.io/docs/v3/connect/databases-supported-matrix.png)
+![](https://cdn.holistics.io/docs/v3/connect/supported-database.png)
 
 ## Support for Non-SQL Data Sources
 
