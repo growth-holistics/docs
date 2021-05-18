@@ -16,7 +16,7 @@ dimension dimension_name {
 	type: 'text | number | date | datetime | truefalse'
 	description: 'Field Description'
 	hidden: true|false
-	definition: @sql {{#SOURCE.column_name}};;
+	definition: @sql {{ dimension }};;
 }
 ```
 
@@ -31,6 +31,17 @@ description         | Add dimension description
 hidden              | Hides dimension from the Exploration interface of Dataset and Report
 definition          | Determines how the dimension will be define or calculate
 
+
+### SQL Definition of dimension
+
+The sql definition for dimensions can generally take any valid SQL that would go into a single column of a SELECT statement which rely on Holistics operation. There are two forms of the operation:
+
+- `@sql {{ #SOURCE.column_name }};;` references a column in the table that is connected to the table model you’re working on.
+- `@sql {{ dimension_name }};;` references a dimension within the model you’re working on.
+
+If the field definition is left unspecified, then Holistics will assume that there is a column in the underlying table with the same name as the field. For example, selecting a field called `email` without a sql parameter would be equivalent to specifying sql: `@sql {{ #SOURCE.email }};;`.
+
+
 ## Measure
 
 Measure syntax defines the measure of a data model. Measure represents an aggregated dimension in a model.
@@ -41,13 +52,13 @@ Measure syntax defines the measure of a data model. Measure represents an aggreg
 measure measure_name {
 	label: 'Measure Name'
 	type: 'number | date | datetime'
-	definition: @sql count({{#SOURCE.column_name}});;
+	definition: @sql count( {{ dimension }} );;
  }
 
 measure measure_name {
 	label: 'Measure Name'
 	type: 'number | date | datetime'
-	definition: @sql {{#SOURCE.column_name}};;
+	definition: @sql {{ dimension }};;
 	aggregation_type: 'count | count_distinct | sum | avg'
  }
 ```
@@ -63,3 +74,33 @@ description         | Add measure description
 hidden              | Hides measure from the Exploration interface of Dataset and Report
 definition          | Determines how the measure will be define or calculate
 aggregation_type    | Specify the aggregate function of the measure (sum/count/count_distinct/avg/...)
+
+
+### Definition of measure
+
+The sql definition for measures takes one of two forms:
+
+- Performing aggregate function (sum, count, count_distinct, avg, etc.) using our operation as described in [dimension section](/docs/aml/syntax/field#sql-definition-of-dimension) above
+- A value based on several other measures
+
+For example, if we wanted to calculate the total users:
+
+```jsx
+measure total_users {
+	label: 'Total Users'
+	type: 'number'
+	definition: @sql {{ user_id }};;
+	aggregation_type: 'count'
+ }
+
+```
+
+Or if we wanted to calculate our total profit, we might use:
+
+```jsx
+measure profit {
+	label: 'Profit'
+	type: 'number'
+	definition: @sql {{ revenue }} - {{ cost }};;
+ }
+```
