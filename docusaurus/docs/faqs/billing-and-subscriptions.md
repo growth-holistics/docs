@@ -58,7 +58,7 @@ By default, your invoices will be emailed to your primary billing contact. Email
 You can download invoices from the [external billing portal](http://portal.holistics.io/). Simply log in to the external billing portal and click on 'Invoices' in the sidebar to view and download invoices.
 
 
-## Cancelling Subscriptiion
+## Cancelling Subscription
 To cancel your subscription, any of your billing contacts can easily do so from our [external billing portal](http://portal.holistics.io/).
 
 
