@@ -156,5 +156,5 @@ end
 
 ### 7. Profit!
 
-Save the data into CSV, convert them into array, or feed them to other applications. Do whatever you want with it.
+Save the data into CSV, convert them into array, or feed them to other applications. The potentials are limitless!
 
