@@ -20,7 +20,7 @@ In Holistics, a Transform Model (or SQL Model) is a data model created from a SQ
 At the moment, you can create Transform Models using SQL. In the future, you'll be able to do this with Python or other languages.
 
 
-**Does the results of the query store back to my database?** By default it doesn't store the query results into your database. However, you can turn on Persistence mode and it will be written into your database table.
+**Does the results of the query store back to my database?** By default it doesn't store the query results into your database. However, you can turn on **Persistence mode** and it will be written into your database table.
 
 ## Creating Transform Model
 
@@ -67,7 +67,7 @@ select
 Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](/docs/modeling/query-syntax).
 
 
-## Persisting (Materializing) query resultsets into SQL table
+## Persisting (Materializing) query result into the database
 
 When defining your Transform Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled interval, the models' SQL query will be executed, and write the results into a database table.
 
@@ -88,11 +88,13 @@ from persisted_model_a
 ```
 
 - **Pros: ** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
-- **Cons:** Data can be staled or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
+- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
 
 **Advise:** persist your transform model when
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
 - It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
+
+For more details on how the persistence works, please check [Improving query performance with Storage Settings](/docs/storage-settings.md).
 
 ### Non-persisted model
 If you choose to not persist your Transform Model, the model will **resemble a "view" in your database**. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence.
@@ -131,7 +133,7 @@ Holistics uses the modeling syntax to know the dependencies between SQL models a
 
 For example, when you run the following query, Holistics knows that model `order_master`, `ecommerce_orders` and `ecommerce_users` must be executed first.
 
-```sql
+```js
 with base as (
   select 
     {{ #o.user_id }}
