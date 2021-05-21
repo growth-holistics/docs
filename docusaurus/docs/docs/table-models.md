@@ -16,7 +16,7 @@ The goal of creating table models is to make an existing SQL table available in 
 
 ## Creating Table Model
 
-To create Table Models, othe Data Modeling page, click Create (or the **+** button next to the folders on the left panel) → Add Data Model From Database Table
+To create Table Models, at the Data Modeling page, click Create (or the **+** button next to the folders on the left panel) → Add Data Model From Database Table
 
 The model structure will reflect the table structure:
 
@@ -28,13 +28,13 @@ The model structure will reflect the table structure:
 
 ## Refreshing Table Model
 
-If there are any changes in the schema of the underlying table (columns are deleted, renamed, added...), you can refresh the model to reflect the changes.
+If there are any changes in the schema of the underlying table (columns are deleted, renamed, or added...), you can refresh the model to reflect the changes.
 
 ![](https://cdn.holistics.io/docs/readme/e761b75-refresh_base.png)
 
 When refreshing a model, take note:
 
-- If the Database Table has new columns added / removed, corresponding fields will also be added to/removed from the model.
+- If the Database Table has new columns added/removed, corresponding fields will also be added to/removed from the model.
 - If any columns got renamed in the Database Table, the corresponding fields in the model will be replaced by new fields.
-- If a column's data type is changed, data type of the corresponding field will also change.
+- If a column's data type is changed, the data type of the corresponding field will also change.
 - For now, if the underlying Database Table is renamed or removed, the model will be broken and you have to manually re-create the model.
