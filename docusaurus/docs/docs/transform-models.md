@@ -95,7 +95,7 @@ from persisted_model_a
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
 - It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
 
-For more details on how the persistence works, please check our docs on [Storage Settings](/docs/storage-settings.md).
+For more details on how the persistence works, please check our docs on [Storage Settings](/docs/storage-settings).
 
 ### Non-persisted model
 If you choose to not persist your Transform Model, the model will **resemble a "view" in your database**. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence.

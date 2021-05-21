@@ -1,17 +1,17 @@
 ---
-title: "Understanding Data Write Modes"
+title: "Storage Settings"
 ---
 ## Introduction
 
 In Holistics, you can control how your [Import Models](/docs/import-models.md) and [Transform Models](/docs/transform-models.md) write data to your data warehouse with four modes:
 
-![](https://cdn.holistics.io/docs/v3/data-models/import-model-modes.png)
+<!-- ![](https://cdn.holistics.io/docs/v3/data-models/import-model-modes.png) -->
 
 ![](https://cdn.holistics.io/docs/v3/data-models/transform-model-modes.png)
 
 - [**Full mode:**](storage-settings.md#full-mode) The destination table will be replaced completely by a new result set.
 - [**Append mode:**](storage-settings.md#append-mode) A full snapshot of the source data will be appeneded to the destination table, and old record are left intact. This mode is available for Import Models only.
-- [**Incremental mode:**]((storage-settings.md#incremental-mode)) New records will be appended to the destination table.
+- [**Incremental mode:**](storage-settings.md#incremental-mode)) New records will be appended to the destination table.
 - [**Upsert mode:**](storage-settings.md#upsert-mode) A combination of UPDATE and INSERT. Records with changes will be updated, and new records will be inserted into the destination table.
 
 These four modes behave a bit differently in Import Models and Transforms Models, and we will go into the details below.
@@ -155,7 +155,7 @@ How it works:
 
 This means **the whole source table is still scanned**, and the process can be potentially costly.
 
-## Upsert
+## Upsert mode
 
 This mode also behaves differently between Import and Transform Models.
 
