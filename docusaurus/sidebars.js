@@ -72,6 +72,7 @@ module.exports = {
         'docs/transform-models',
         'docs/custom-dimensions-measures',
         'docs/relationships',
+        'docs/storage-settings',
       ]
     },
     {
@@ -125,7 +126,6 @@ module.exports = {
         'docs/holistics-expression',
         'docs/business-calculation',
         'docs/data-types',
-        'docs/storage-settings',
       ]
     },
     {
