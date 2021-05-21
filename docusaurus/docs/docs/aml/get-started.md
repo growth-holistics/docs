@@ -89,7 +89,7 @@ In order to publish what you have been preparing to production and let your busi
 
 ![index.aml file example](https://i.imgur.com/Lz78ZJQ.png)
 
-In the example above, I want to publish two datasets `raw_ecommerce` and `thong_dataset` and leave other datasets untouched by Business Users in Reporting. 
+In the example above, I want to publish two datasets `raw_ecommerce` and `general_dataset` and leave other datasets untouched by Business Users in Reporting. 
 
 **Step 2**: Click Deploy to Production
 
