@@ -9,8 +9,7 @@ Under the hood, an Import Model is a data model coupled with an Extract-Load mec
 
 ![](https://cdn.holistics.io/docs/readme/8f5e478-Selection_181.png)
 
-
-
+> **Note:** Holistics's Import Model is designed for you to quickly get started with your reporting needs, and do not intend to replace full-fledged data integration solutions. 
 
 ## Creating Import Model
 At Data Modeling page, simply click **Create -> Add Data Model from Other Sources -> Select Import Source.**
@@ -27,6 +26,10 @@ You tend to edit the import model whenever:
 In those cases, click on **Edit** in Storage Settings and the Import Model Editor view will appear.
 
 ![](https://cdn.holistics.io/docs/readme/25d3278-import_editor.gif)
+
+## Import Modes
+
+Currently Holistics support Full, Append and Incremental/Upsert modes. For more details on how these modes work, please refer to our docs on [Storage Settings](/docs/storage-settings.md).
 
 ## Refresh Source Structure of Import Model
 When your sources' structure has some changes (columns are added, deleted or renamed...):
