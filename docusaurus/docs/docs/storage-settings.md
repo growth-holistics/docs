@@ -3,7 +3,7 @@ title: "Storage Settings"
 ---
 ## Introduction
 
-In Holistics, you can control how your [Import Models](/docs/import-models.md) and [Transform Models](/docs/transform-models.md) write data to your data warehouse with four modes:
+In both Holistics's [Import Models](/docs/import-models.md) and [Transform Models](/docs/transform-models.md), Holistics writes data to your data warehouse to either make it available for querying, or to improve query performance. There are four writing modes supported in Holistics:
 
 <!-- ![](https://cdn.holistics.io/docs/v3/data-models/import-model-modes.png) -->
 
@@ -11,11 +11,10 @@ In Holistics, you can control how your [Import Models](/docs/import-models.md) a
 
 - [**Full mode:**](storage-settings.md#full-mode) The destination table will be replaced completely by a new result set.
 - [**Append mode:**](storage-settings.md#append-mode) A full snapshot of the source data will be appeneded to the destination table, and old record are left intact. This mode is available for Import Models only.
-- [**Incremental mode:**](storage-settings.md#incremental-mode)) New records will be appended to the destination table.
+- [**Incremental mode:**](storage-settings.md#incremental-mode) New records will be appended to the destination table.
 - [**Upsert mode:**](storage-settings.md#upsert-mode) A combination of UPDATE and INSERT. Records with changes will be updated, and new records will be inserted into the destination table.
 
-These four modes behave a bit differently in Import Models and Transforms Models, and we will go into the details below.
-
+These modes behave a bit differently between Import Models and Transforms Models, and we will go into the details below.
 
 <!-- Every time you explore or query a SQL model, the whole query is run again. These operations can have low performance, put unnecessary strains on your resources, or become costly (in case of pay-per-use data warehouses like BigQuery) if the query is unoptimized. 
 
@@ -46,7 +45,7 @@ The following window will popup:
 
 ## Full mode
 
-You may want to use Full mode if your data is small, the records change regularly and you do not need to retain the history of your data. 
+You may want to use Full mode if your data is small, the records change regularly, and you do not need to retain the history of your data. 
 
 > **Note:** If you are importing a large table (like events or log tables), you should avoid Full mode and use Incremental mode instead.
 
@@ -94,9 +93,9 @@ This should be used if your source table is large, and **past records do not cha
 
 To use Incremental mode, you only need to specify an **increment column**, and Holistics will use that column to determine the data range to be queried from the source. Depending on your case, this can be a `created_at` or an `updated_at` column.
 
-How the import will works:
+How the import will work:
 
-  - **Step 1**: get the **current max value** of the **increment column** from the destination table (let's call it `max_value_destination`)
+  - **Step 1**: get the **current max value** of the **increment column** from the destination table (let's call it `max_value_of_destination`)
 
     ```sql
     SELECT MAX(incremental_column) FROM dest_table
@@ -107,13 +106,13 @@ How the import will works:
     ```sql
     SELECT source_data 
     FROM source_table
-    WHERE incremental_col > max_value_destination
+    WHERE incremental_col > max_value_of_destination
     ```
 
   - **Step 3**: Insert all new records retrieved in Step 2 to the destination table.
 
 
-This way, the import run time is reduced significantly because Holistics only need to scan a section of your data, not the whole source table.
+This way, the import run time is reduced significantly because Holistics only needs to scan a section of your data, not the whole source table.
 
 ### In Transform Models
 
@@ -121,12 +120,12 @@ At the moment, Holsitics's Transform Model **cannot dynamically limit the range 
 
 How it works:
 
-- **Step 1**: get the max value of the **increment column** from the destination table (let's call it `max_value_destination`):
+- **Step 1**: get the max value of the **increment column** from the destination table (let's call it `max_value_of_destination`):
 
     ```sql
     SELECT MAX(incremental_column) FROM dest_table
     ```
-- **Step 2**: Run the model's SQL as-is to produce a result set. For example, we have a `orders_aggregation` model that counts the number of orders created daily:
+- **Step 2**: Run the model's SQL as-is to produce a result set. For example, we have an `orders_aggregation` model that counts the number of orders created daily:
 
   ```sql
   SELECT
@@ -135,7 +134,7 @@ How it works:
   FROM orders
   group by 1
   ```
-- **Step 3**: Holistics use the `max_value_destination` to filter the result set produced in Step 2, and insert the filtered records into the destination table.
+- **Step 3**: Holistics uses `max_value_of_destination` to filter the result set produced in Step 2, and insert the filtered records into the destination table.
 
   Basically, the process will look something like:
 
@@ -149,7 +148,7 @@ How it works:
     group by 1
   )
   SELECT * FROM base 
-  WHERE created_date > {{max_value_destination}} -- Filter is outside of the CTE
+  WHERE created_date > {{max_value_of_destination}} -- Filter is outside of the CTE
 
   ```
 
@@ -174,25 +173,25 @@ In case your source table is large and past records are updated, this should be 
 
 To use this mode, wou will need to specify both the **Primary Key** and the **increment column**. Normally they are the the `id` and `updated_at` columns.
 
-  - **Step 1**: Get the max value of hte **increment column** from the destination table (let's call it `max_value_destination`')
+  - **Step 1**: Get the max value of hte **increment column** from the destination table (let's call it `max_value_of_destination`')
 
       ```sql
       SELECT MAX(incremental_col) FROM des_table
       ```
 
-  - **Step 2**: Retrieve the source records with increment column's value greater than `max_value_destination`
+  - **Step 2**: Retrieve the source records with increment column's value greater than `max_value_of_destination`
 
       ```sql
       SELECT primary_key, source_data 
       FROM source_table
-      WHERE incremental_col_source > max_value_destination
+      WHERE incremental_col_source > max_value_of_destination
       ```
 
   - **Step 3**: Delete records in the destination table with `primary_key` existing in the result set of Step 2.
   
   - **Step 4**: Insert all new records produced in Step 2 to the destination table.
 
-Similar to Incremental mode, this can also reduce your data import run time. Similar to
+Similar to Incremental mode, this can also reduce your data import run time.
 
 ### In Transform Models
 
@@ -202,5 +201,5 @@ Therefore, Upsert mode in Transform Models is still potentially costly.
 
 ## What if I still want to do incremental transform?
 
-As stated in [Transform Models docs](/docs/transform-models.md), we do not intend to make this feature a full blown ETL solution. Normally for more advanced data transformation use cases, we recommend our customers to checkout dedicated transformation tools like [dbt](https://www.getdbt.com/) or [Dataform](https://dataform.co/)
+As stated in [Transform Models docs](/docs/transform-models.md), we do not intend to make this feature a full-fledged ETL solution. Normally for more advanced data transformation use cases, we recommend our customers to checkout dedicated transformation tools like [dbt](https://www.getdbt.com/) or [Dataform](https://dataform.co/).
 
