@@ -13,7 +13,7 @@ To create a Custom map in Holistics, you need two components:
 1. A GeoJSON file that contains the location name and polygons to draw on the map. If you only have a JSON file, follow these steps to convert it to GeoJSON:
 
     - Visit [https://geojson.io](https://geojson.io/)
-    - Sign in with you Github account
+    - Sign in with your Github account
     - On the top left, select Open > File > Choose the JSON file on your computer. The file will be uploaded and you'll see the location data being visualized immediately. Below is a typical JSON file format and display.
       ![JSON file of Colorado State](https://cdn.holistics.io/docs/v3/geojson-io.png)
     - On the top left, select Save > GeoJSON and download the GeoJSON file to your computer. You will later upload this file to Holistics.
