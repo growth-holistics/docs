@@ -1,22 +1,20 @@
 ---
-title: Week Start Date
+title:  Week Start Date
 ---
-
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 ## Introduction
 
-By default, Holistics considers Monday as the "start of the week". If this does not suit your organization's definition of week, for example, you want Sunday to be the first day of the week, you can easily change it with our **Week Start Date Setting**. 
+By default, Holistics considers Monday as the "start of the week". If this does not suit your organization's definition of week, for example, you want Sunday to be the first day of the week, you can easily change it with our ** Date Setting**. 
 
-You can find this setting in **Admin Settings > Week Start Date** section: 
+You can find this setting in **Admin Settings >  Date** section: 
 
 ![](https://cdn.holistics.io/docs/week%20start%20date/WSD%20Settings.png)
 
 :::caution
-Changing Week Start Date Settings will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
+Changing  Date Settings will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
 :::
 
-## How Week Start Date affects your report
+## How  Date affects your report
 
 This setting will have effect in the following scenarios: 
 
@@ -25,7 +23,7 @@ This setting will have effect in the following scenarios:
 
 ### Processed date range in Week Transformation 
 
-When you have a date or time field, and you want to report a measure aggregated to Week grain, Holistics will get the week value out of your date-time value, and display the start-end dates of that week. Different **Week Start Date settings** will produce different processed date ranges:
+When you have a date or time field, and you want to report a measure aggregated to Week grain, Holistics will get the week value out of your date-time value, and display the start-end dates of that week. Different ** Date settings** will produce different processed date ranges:
 
 ![](https://cdn.holistics.io/docs/week%20start%20date/Week%20aggregation.png)
 
@@ -45,13 +43,23 @@ When you have a date or time field, and you want to report a measure aggregated 
 
 ### Relative week resolution
 
-The Week Start Date Setting also affects how Holistics resolves "relative week" filter values into actual date range. 
+The  Date Setting also affects how Holistics resolves "relative week" filter values into actual date range. 
 
 ![](https://cdn.holistics.io/docs/week%20start%20date/relative%20week%202.png)
 
 For example, given **today is 19th August 2019 (Wednesday):**
 
 - If your weeks start on Monday, `last week` will be resolved into a date range from **10th August 2019 (Monday)** to **16th August 2019 (Sunday)**.
-- However, if your week starts on Sunday, the result will be totally different.
+- However, if your s on Sunday, the result will be totally different.
 
 ![](https://cdn.holistics.io/docs/week%20start%20date/relative%20week%201.png)
+
+## FAQs 
+**1. I have changed our week start day from Monday to Sunday, but I found nothing changes. What should I do?** <br />
+After changing your week definition in **Admin Settings**, please refresh your dashboard cache to apply new week start date. 
+![](https://cdn.holistics.io/docs/week%20start%20date/faq.png) 
+
+If the new setting is still not applied, please send us a support ticket via support@holistics.io.
+
+**2. Our Holistics account is on version 2.0 / 2.5 / 2.7. How can we try the Week Start Date Setting?** <br />
+Currently, we only support this setting on Holistics 3.0 version by default. If you are on other previous versions and want to try our new feature, please share your case via support@holistics.io. 
