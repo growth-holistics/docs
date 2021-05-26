@@ -58,14 +58,18 @@ By default, your invoices will be emailed to your primary billing contact. Email
 You can download invoices from the [external billing portal](http://portal.holistics.io/). Simply log in to the external billing portal and click on 'Invoices' in the sidebar to view and download invoices.
 
 
-## Cancelling Subscriptiion
-To cancel your subscription, any of your billing contacts can easily do so from our [external billing portal](http://portal.holistics.io/).
+## Cancelling Subscription
+To cancel your subscription, any of your admins can do so from the [Billing & Usage page](https://secure.holistics.io/manage/billing).
 
 
-After logging into the billing portal:
-1. Click on 'Subscriptions' in the sidebar
-2. Select your active plan
-3. Click on 'Cancel Subscription'
-4. Click 'Cancel On Next Renewal'
-5. Select your Reason for Cancellation
-6. Click 'Proceed'
+After logging into Holistics:
+1. Navigate to the [Billing & Usage page](https://secure.holistics.io/manage/billing) from the top-right drop-down menu
+2. Click on the Plan Details tab
+3. Click on Cancel Subscription
+
+
+![](https://cdn.holistics.io/docs/v3/faqs/billing/cancel-subscription.PNG)
+
+4. Click on the Proceed with Cancellation button 
+5. Share your reason for cancellation
+6. Click the Cancel subscription button

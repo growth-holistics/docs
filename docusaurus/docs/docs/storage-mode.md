@@ -3,6 +3,8 @@ title: "Storage Mode"
 id: storage-mode
 ---
 
+(Merged to [Storage Settings](/docs/storage-settings.md))
+
 When loading data from another source to or materializing a SQL Model in your data warehouse, there are 4 types of storage mode including:
 
 - [Full](storage-mode.md#full)

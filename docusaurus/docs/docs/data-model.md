@@ -6,7 +6,7 @@ title: "What is Data Model?"
 
 A data model is **an abstract representation on top of a database table/SQL query** that you may manipulate without directly affecting the underlying data.
 
-You can also store additional metadata that enrich the underlying data in the data table. Data model contains metadata information such as: calculated dimensions, calculated measures, textual descriptions and relationships to other models.
+You can also store additional metadata that enrich the underlying data in the data table. Data model contains information about the data itself, such as: model descriptions, field descriptions, and relationships to other models. You can also extend the data model with calculated dimensions and measures.
 
 
 ![](https://cdn.holistics.io/guidebook/data-model-concept.png)
@@ -87,7 +87,7 @@ Holistics 3.0 can visualize these dependencies in a **Dependency map.** This map
 - Trace the data lineage of a model to have better context of your data
 - Trace data inaccuracies to parent models
 
-For more details on how to specify dependencies between models, please visit [Derived Model](transform-models.md).
+For more details on how to specify dependencies between models, please visit [this documentation](transform-models.md).
 
 
 <!-- ## Interacting with Data Model

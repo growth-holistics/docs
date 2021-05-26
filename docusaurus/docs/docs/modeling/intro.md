@@ -10,20 +10,22 @@ slug: /docs/modeling/
 
 ## Introduction
 
-At the core of Holistics is a Data Modeling Layer. The modeling layer contains information about business logic and definitions and how they're being mapped to the underlying physical database (SQL data warehouse).
+At the core of Holistics is a **Data Modeling** layer. This modeling layer is where the data producers translate business logic into data logic, for example, dictating how metrics should be calculated from certain tables, or what tables can be joined together...
 
-Based on these business definitions, when a non-technical user accesses certain metrics, Holistics use them to construct SQL queries against your data warehouse.
+Based on these mappings of business and data logic, when a non-technical user accesses certain metrics, Holistics uses them to construct SQL queries against your data warehouse.
 
 
 ![](https://cdn.holistics.io/guidebook/data-modeling-layer.png)
 
 ## Overall Architecture
 
-Data Modeling Layer is the interface between your SQL database and the BI interface.
+Holistics's Data Modeling Layer is the interface between your SQL database and the data exploration/reporting surface.
 
 ![](https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png)
 
-
+Please follow these links to learn more about the core concepts of Holistics:
+- [Data Models](/docs/data-model.md)
+- [Datasets](/docs/datasets.md)
 
 <!-- ### Data Model
 
@@ -48,5 +50,3 @@ Dataset is needed to perform further reporting-related work: **data exploration*
 Conceptually, think of dataset as as a collection of models.
 
 <!-- ![](https://cdn.holistics.io/docs/v3/modeling/dataset-concept.png) -->
-
-[Learn more](/docs/datasets.md) about dataset. -->
