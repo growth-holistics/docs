@@ -94,6 +94,7 @@ module.exports = {
             'docs/filters/number-filters',
             'docs/filters/date-filters',
             'docs/filters/truefalse-filters',
+            'docs/filters/parent-child'
           ]
         },
         'docs/cross-filtering',
@@ -109,7 +110,7 @@ module.exports = {
             'docs/datetimes/week-start-date',
           ]
         },
-        
+
         'docs/top-bottom-n-filter',
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
