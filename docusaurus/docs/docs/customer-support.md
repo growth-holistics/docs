@@ -3,31 +3,66 @@ title: "Customer Support"
 ---
 
 ## How to reach our support team
-If you have questions or need our help with Holistics, you can reach us via the **Contact Support** form in the application, or drop us an email at [support@holistics.io](mailto:support@holistics.io)
+If you have questions or need our help with Holistics, you can reach us via the **Contact Support** form in the application, or drop us an email at [support@holistics.io](mailto:support@holistics.io).
 
 ![](https://cdn.holistics.io/docs/v3/customer-support/contact-support.png)
 
-## Feature Request
+
+You can also find our [Support SLA here.](https://www.holistics.io/support-sla/)
+
+## Business Hours
+Holistics business hours are from 9am - 6pm Singapore Time (UTC+8), excluding Singapore public holidays.
+
+## Support Requests Prioritization
+
+Holistics will attempt to respond to your support requests within the time frame associated with the severity level of the issue.
+
+"Response" means that Holistics will make commercially reasonable efforts to respond to your emails or phone calls received during Holistics's Business Hours.
+
+Holistics may revise the priority level upward or downward and modify the order, classifications and method of responding to and/or addressing such issues, if any, at any time.
+
+
+### L1 - Emergency
+Critical impact on application systems such that business operations are crippled and business-critical works cannot continue.
+**Response time:** 1 business hour
+
+### L2 - Urgent
+Software is still operational, but system function and performance is materially degraded to the extent that it causes a major impact to business operations and productivity.
+**Response time:** 2 business hour
+
+### L3 - Acceptable
+- Software is usable, but non-critical functionality or system components are affected while most operations are unaffected.
+- Issues that are **not entirely in our control**, for example: network issues, database issues, SQL how-to, analytics questions, or questions that need deep business domain knowledge. We will assist you with these questions to the best of our abilities.
+**Response time:** 8 business hour
+
+### Suggested Support Information
+Providing the below information in your support email will help us speed up investigation and problem resolution. Holistics may also need to get more information from you to resolve the issue.
+
+- Report ID(s) or Definition ID(s) affected.
+- Job Run/Execution ID(s) affected.
+- User ID(s) affected:
+- Indicative time-period the issue happened
+- Supplementing Information (if any)
+  - Screenshot of Timeout/Error Pages (if any),
+  - Other attachments (if applicable)
+
+
+## Feature Requests Prioritization
 
 In product development, market and customer requests are one of our main sources for feature ideas. However, we will prioritize features that are most aligned with our vision, and will benefit as many Holistics users as possible.
 
-## Feature Request & Support Request Prioritization
-
-This section aims to give you a general idea of how we prioritize support tickets and feature requests internally.
+This section aims to give you a general idea of how we prioritize feature requests internally.
 
 ### P1 - Critical
-- **Support request:** Tickets of this priority mostly concern **Holistics system issues, security issues, bugs, or breakages that completely block your work.** We will help you resolve these problems as soon as possible.
-- **Feature request:** Features are assigned **P1** when we estimate that it will benefit at least 30% of our customers. Bonus points if the feature is already in our roadmap.
+Features are assigned **P1** when we estimate that it will benefit at least **30%** of our customers. Bonus points if the feature is already in our roadmap.
 
 ### P2 - Normal
-- **Support request:** Tickets of this priority are often **issues that cause some inconvenience, but do not immediately block your day-to-day operations.**
-- **Feature request:** Features are assigned **P2** when about 15% of our customers benefit from it. We will add it to our roadmap to be implemented in the near future.
+Features are assigned **P2** when about **15%** of our customers benefit from it. We will add it to our roadmap to be implemented in the near future.
 
 ### P3 - Nice to have
-- **Support request:** These are mostly issues **not entirely in our control**, for example: network issues, database issues, SQL how-to, analytics questions, or questions that need deep business domain knowledge. We will assist you with these questions to the best of our abilities.
-- **Feature request:** Features are assigned **P3** when only about 5% of our customers benefit from it. We will add it to our backlog, and will come back to it later when resources are available.
+Features are assigned **P3** when only about **5%** of our customers benefit from it. We will add it to our backlog, and will come back to it later when resources are available.
 
-### Summarization of prioritization criteria
+<!-- ### Summarization of prioritization criteria
 
 <table>
   <thead>
@@ -88,7 +123,7 @@ This section aims to give you a general idea of how we prioritize support ticket
     </td>
   </tr>
   </tbody>
-</table>
+</table> -->
 
 If you are on Enterprise Plan, please contact your account manager for direct requests.
 
