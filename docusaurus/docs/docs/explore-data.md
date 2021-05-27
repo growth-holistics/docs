@@ -56,4 +56,4 @@ Simply right-click then click **Explore**, or click on **More (...) -> Explore**
 - **From expanded widgets:** When you are expanding a report, you are totally able to explore your current report by clicking on the Explore results button.
 - **When opening an external report:** When you are opening an external report, on the top of your current report, click Explore results. -->
 
-In general, the exploration UI is great for the less technical-inclined members. If you are well-versed in SQL, probably you would love to write your own queries in our [SQL Editor](/docs/sql-editor.md).
+In general, the exploration UI is great for the less technical-inclined members. If you are well-versed in SQL, probably you would love to write your own queries in our [SQL Editor](/docs/query-editor.md).
