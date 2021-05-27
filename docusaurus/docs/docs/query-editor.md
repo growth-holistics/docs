@@ -1,28 +1,28 @@
 ---
-title: "SQL Query Editor"
+title: "Run Ad-hoc queries in SQL Editor"
 ---
 
-## Intro
+## Introduction
 
-Holistics Query Editor is great for running SQL queries for adhoc analysis, and sharing quick results with your colleagues.
+Beside the [Dataset](/docs/datasets.md), Holistics also has the **SQL Editor** as another way to explore your data. This tool is great for running SQL queries for adhoc analysis, to understand the shape of your data, or to prototype a data model setup. Similar to the Dataset UI, it also has the visualization panel in case you want to visualize your query results:
 
 <figure class='video-container'>
 
-<video src="https://cdn.holistics.io/docs/adhoc/query_editor_history2.mov" width="100%" autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/v3/sql-editor.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Your browser doesn't support embedded video. 
-  <a href="https://cdn.holistics.io/docs/adhoc/query_editor_history2.mov">Download Video File</a>.
+  <a href="https://cdn.holistics.io/docs/v3/sql-editor.mp4">Download Video File</a>.
 </video>
 
 </figure>
 
-
-
 ## Running non-select SQL queries
 
-In most cases, the SQL reports only contain SELECT statements. However, in advance use cases you may want the SQL to run a non-SELECT query before a SELECT (for example, create a temporary function).
-
-In this case, you can toggle on Non-select query. If this is not toggled on, the non-SELECT query will be invalid.
+By default, Holistics only allows SELECT statements to run against your database. However, you can still run non-SELECT statements (like INSERT, UPDATE, DROP, CREATE, GRANT...) in the SQL Editor by toggling on **Non-select query** option:
 
 ![](https://cdn.holistics.io/docs/v2/readme/2e1ecbd-nonselect.png)
 
-This functionality is available to all account types that has access to Query Editor (i.e Admin & Analyst)
+If this is not toggled on, the non-SELECT query will be invalidated by Holistics.
+
+This functionality is available to all account types that has access to Query Editor (i.e Admin & Analyst).
+
+> **Note:** Non-select statements may affect your database directly and cause irreversible changes. Please take great care when using this functionality.
