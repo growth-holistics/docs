@@ -4,7 +4,7 @@ title: "Creating Dataset from Data Models"
 
 ## Introduction
 
-A **[dataset](/docs/datasets.md)** contains metadata about which data models (tables) to use and how they're joined together (relationships).
+A **Dataset** contains metadata about which data models (tables) to use and how they're joined together (relationships).
 
 Dataset is needed to perform further reporting-related work: **data exploration** and **building visualizations**
 
@@ -13,12 +13,15 @@ Dataset is needed to perform further reporting-related work: **data exploration*
 
 Conceptually, think of dataset as as a collection of models.
 
-When a user explores a dataset, Holistics will then generate the correct SQL query and send them to the SQL database.
+When a user explores a dataset, Holistics will then generate the correct SQL query and send them to the underlying SQL database.
 
 
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
+
+![](https://cdn.holistics.io/features/datasets.gif)
+_UI of a dataset exploration_
 
 <!-- 
 In Holistics, a **dataset** is a collection of related [data models](data-model.md) (and their [relationships](relationships.md)). A dataset has 2 main purposes:
@@ -34,8 +37,6 @@ In Holistics, a **dataset** is a collection of related [data models](data-model.
 <!-- ![](https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png) -->
 
 
-![](https://cdn.holistics.io/features/datasets.gif)
-_UI of a dataset exploration_
 
 <!-- ![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif) -->
 
@@ -47,14 +48,13 @@ _UI of a dataset exploration_
 
 To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
 
-First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships enable the paths you need.
+First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
 
 ![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
 
 In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models. 
 
 You also have the option to create a Dataset directly from Data Models to explore it
-
 
 ![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png)
 
@@ -138,21 +138,17 @@ To prevent this, when creating datasets, Holistics automatically detects and dis
 
 
 
-
-
-
-
 ### Which JOIN types (left, right, full) does Holistics use?
 
 The JOINs are constructed following some simple rules:
 
 - If the relationship between A and B is **n - 1**, then valid JOIN path is **from n to 1** (`A LEFT JOIN B` or `B RIGHT JOIN A`)
-- If the relationship is **1 - 1**, the path is valid both ways (`A LEFT JOIN B` or `B LEFT JOIN A` are OK) so we apply FULL JOIN in this case.
+- If the relationship is **1 - 1**, the path is valid both ways (`A LEFT JOIN B` or `B LEFT JOIN A` are OK) so we apply **FULL JOIN** in this case.
 
 
 ### Why do I sometimes see 'SELECT DISTINCT' in the SQL?
 
-In some cases, you will see we apply SELECT DISTINCT in the underlying query for 2 reasons.
+In some cases, you will see we apply SELECT DISTINCT in the underlying query for two reasons.
 
 ![](https://cdn.holistics.io/docs/readme/b3b5250-Screenshot_4.png)
 
