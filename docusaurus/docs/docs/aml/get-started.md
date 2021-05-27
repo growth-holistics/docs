@@ -34,7 +34,7 @@ For more information, please refer to [Model Syntax](/docs/aml/syntax/model.md) 
 
 A Model object is being defined in a model file. You can first create a model file by adding a new file with the extension `.model.aml` (its full form is `model_name.model.aml`).
 
-There are 2 types of model (Table Model and Query Model) and both of them comprise of model_name, model_type (table or query), its description, model's owner, data_source_name
+There are two types of model (Table Model and Query Model) and both of them comprise of model_name, model_type (table or query), its description, model's owner, data_source_name
 
 ### Table Model
 
@@ -42,7 +42,41 @@ There are 2 types of model (Table Model and Query Model) and both of them compri
 - **Step 2**: Inside the curly brackets `{ }`, define model's metadata (type, label. description, ...)
 - **Step 3**:  Specify which [dimensions and measures](/docs/aml/syntax/field.md) you want to include in the model.
 
-![](https://i.imgur.com/jibQMAf.png)
+![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/tablemodel.png)
+
+**Example**:
+```jsx
+Model users {
+
+  type: 'table'
+  label: "Users"
+  description: ""
+  owner: 'khai@holistics.io'
+  table_name: '"ecommerce"."users"'
+  data_source_name: 'demodb'
+  
+  dimension id {
+    label: 'Id'
+    type: 'number'
+  }
+
+  dimension first_name {
+    label: 'First Name'
+    type: 'text'
+  }
+
+  dimension email {
+    label: 'Email'
+    type: 'text'
+  }
+
+  dimension birth_date {
+    label: 'Birth Date'
+    type: 'date'
+  }
+
+}
+```
 
 
 ### SQL/Query Model
@@ -57,7 +91,43 @@ Then inside the curly brackets `{ }` of model object
 - **Step 5**: define the query of the model
 - **Step 6**:  Specify which [dimensions and measures](/docs/aml/syntax/field.md) you want to include in the model.
 
-![](https://i.imgur.com/fbumoDd.png)
+![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/sql-model.png)
+
+**Example**:
+```jsx
+import '../base-model/cities.model.aml' {cities}
+import '../base-model/countries.model.aml' {countries}
+
+
+Model location {
+
+  type: 'query'
+  label: 'Location'
+  owner: "khai@holistics.io"
+  description: ""
+  data_source_name: 'demodb'
+
+  models: [cities, countries]
+  
+  query: @sql 
+            SELECT {{ #ci.name }} as city_name,
+                {{ #co.name }} as country_name
+            FROM {{ #cities as ci }}
+                LEFT JOIN {{ #countries as co }} ON {{ #co.code }} = {{ #ci.country_code }} 
+            ;;
+
+  dimension city_name {
+    label: 'City Name'
+    type: 'text'
+  }
+
+  dimension country_name {
+    label: 'Country Name'
+    type: 'text'
+  }
+
+}
+```
 
 ## Develop Dataset
 
@@ -79,7 +149,49 @@ Then inside the curly brackets `{ }` of dataset object
 - **Step 5**: Include all the models in the dataset
 - **Step 6**: Define the [relationship](/docs/aml/syntax/relationship.md) among those models added in **step 5**.
 
-![](https://i.imgur.com/OA8hbYy.png)
+![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/dataset.png)
+
+**Example**:
+```jsx
+import '../models/base-model/users.model.aml' { users }
+import '../models/base-model/cities.model.aml' {cities}
+import '../models/base-model/countries.model.aml' {countries}
+
+Dataset general_dataset {
+  
+  label: "General Dataset"
+  description: "Short Descritpion"
+
+  data_source_name: 'demodb'
+  
+  models: [
+    users,
+    cities,
+    countries
+  ]
+
+  relationships: [
+    RelationshipConfig {
+      rel: Relationship { 
+        type: 'many_to_one'
+        from: ref('users','city_id')
+        to: ref('cities','id')
+      }
+      active: true
+      direction: 'two_way'
+    },
+    RelationshipConfig {
+      rel: Relationship { 
+        type: 'many_to_one'
+        from: ref('cities','country_code')
+        to: ref('countries','code') 
+      }
+      active: true
+      direction: 'two_way'
+    }
+  ]
+}
+```
 
 ## Deploy to production
 
@@ -89,7 +201,7 @@ In order to publish what you have been preparing to production and let your busi
 
 ![index.aml file example](https://i.imgur.com/Lz78ZJQ.png)
 
-In the example above, I want to publish two datasets `raw_ecommerce` and `thong_dataset` and leave other datasets untouched by Business Users in Reporting. 
+In the example above, I want to publish two datasets `raw_ecommerce` and `general_dataset` and leave other datasets untouched by Business Users in Reporting. 
 
 **Step 2**: Click Deploy to Production
 
