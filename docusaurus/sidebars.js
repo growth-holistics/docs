@@ -77,12 +77,19 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Reporting Data',
+      label: 'Exploring Data',
       items: [
         'docs/datasets',
+        'docs/explore-data',
+        'docs/query-editor',
+      ]
+    }, 
+    {
+      type: 'category',
+      label: 'Reporting Data',
+      items: [
         // 'docs/reporting',
         'docs/dashboards',
-        'docs/explore-data',
         'docs/widgets',
         'docs/filters/index',
         {
@@ -115,7 +122,6 @@ module.exports = {
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         'docs/workspaces',
-        'docs/query-editor',
       ]
     },
     {
