@@ -1,20 +1,21 @@
 ---
-title: Week Start Date
+title: Week Start Day
+
 ---
 
 ## Introduction
 
-By default, Holistics considers Monday as the "start of the week". If this does not suit your organization's definition of week, for example, you want Sunday to be the first day of the week, you can easily change it with our **Week Start Date Setting**. 
+By default, Holistics considers Monday as the "start of the week". If this does not suit your organization's definition of week, for example, you want Sunday to be the first day of the week, you can easily change it with our **Week Start Day Setting**. 
 
-You can find this setting in **Admin Settings > Week Start Date** section: 
+You can find this setting in **Admin Settings > Week Start Day** section: 
 
 ![](https://cdn.holistics.io/docs/week%20start%20date/WSD%20Settings.png)
 
 :::caution
-Changing Week Start Date Settings will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
+Changing Week Start Day Settings will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
 :::
 
-## How Week Start Date affects your report
+## How Week Start Day affects your report
 
 This setting will have effect in the following scenarios: 
 
@@ -23,7 +24,7 @@ This setting will have effect in the following scenarios:
 
 ### Processed date range in Week Transformation 
 
-When you have a date or time field, and you want to report a measure aggregated to Week grain, Holistics will get the week value out of your date-time value, and display the start-end dates of that week. Different **Week Start Date settings** will produce different processed date ranges:
+When you have a date or time field, and you want to report a measure aggregated to Week grain, Holistics will get the week value out of your date-time value, and display the start-end dates of that week. Different **Week Start Day settings** will produce different processed date ranges:
 
 ![](https://cdn.holistics.io/docs/week%20start%20date/Week%20aggregation.png)
 
@@ -43,7 +44,7 @@ When you have a date or time field, and you want to report a measure aggregated 
 
 ### Relative week resolution
 
-The Week Start Date Setting also affects how Holistics resolves "relative week" filter values into actual date range. 
+The Week Start Day Setting also affects how Holistics resolves "relative week" filter values into actual date range. 
 
 ![](https://cdn.holistics.io/docs/week%20start%20date/relative%20week%202.png)
 
@@ -55,9 +56,9 @@ For example, given **today is 19th August 2019 (Wednesday):**
 ![](https://cdn.holistics.io/docs/week%20start%20date/relative%20week%201.png)
 
 ## FAQs 
-**1. I have changed our Week Start Date from Monday to Sunday, but I found nothing changes. What should I do?** <br />
-After changing your week definition in **Admin Settings**, please refresh your dashboard cache to apply new week start date. 
-![](https://cdn.holistics.io/docs/week%20start%20date/faq.png) 
+**1. I have changed our Week Start Day from Monday to Sunday, but I found nothing changes. What should I do?** <br />
+After changing your week definition in **Admin Settings**, please refresh your dashboard cache to apply new week start day. 
+![](https://cdn.holistics.io/docs/week%20start%20day/faq.png) 
 
 If the new setting is still not applied, please send us a support ticket via support@holistics.io.
 
@@ -65,5 +66,5 @@ If the new setting is still not applied, please send us a support ticket via sup
 Since the new changes may affect your current reports, we are gradually opening this feature to each 3.0 account. However, we expect to release it to all 3.0 accounts on 10 June 2021. <br/>
 In case you want to try it ealier, please share your case via support@holistics.io. 
 
-**3. Our Holistics account is on version 2.0 / 2.5 / 2.7. How can we try the Week Start Date Setting?** <br />
+**3. Our Holistics account is on version 2.0 / 2.5 / 2.7. How can we try the Week Start ay Setting?** <br />
 Currently, we only support this setting on Holistics 3.0 version by default. If you are on other previous versions and want to try our new feature, please share your case via support@holistics.io. 

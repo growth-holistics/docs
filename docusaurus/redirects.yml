@@ -34,6 +34,9 @@ redirects:
   - src: /docs/timezone-settings
     dst: /docs/timezones
 
+  - src: /docs/week-start-date 
+    dst: /docs/week-start-day
+
   - src: /docs/week-start-date-settings
     dst: /docs/week-start-date
 
