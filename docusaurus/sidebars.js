@@ -114,7 +114,7 @@ module.exports = {
           items: [
             'docs/datetimes/timezones',
             'docs/datetimes/relative-dates',
-            'docs/datetimes/week-start-date',
+            'docs/datetimes/week-start-day',
           ]
         },
 
