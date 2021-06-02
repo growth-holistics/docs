@@ -23,8 +23,6 @@ redirects:
   - src: /docs/relative-dates
     dst: /docs/datetimes/relative-dates
 
-  - src: /docs/week-start-date
-    dst: /docs/datetimes/week-start-date
   - src: /docs/row-level-permission
     dst: /docs/access-control/row-level-permission
 
@@ -35,7 +33,13 @@ redirects:
     dst: /docs/timezones
 
   - src: /docs/week-start-date-settings
-    dst: /docs/week-start-day
+    dst: /docs/datetimes/week-start-day
+
+  - src: /docs/week-start-date
+    dst: /docs/datetimes/week-start-day
+
+  - src: /docs/datetimes/week-start-date
+    dst: /docs/datetimes/week-start-day
 
   - src: /docs/working-with-dates
     dst: /docs/relative-dates
