@@ -1,6 +1,6 @@
 ---
 title: Week Start Day
-
+sidebar_label: Week Start Day
 ---
 
 ## Introduction
