@@ -77,20 +77,20 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Exploring Data',
+      label: 'Exploring & Reporting Data',
       items: [
         'docs/datasets',
         'docs/explore-data',
         'docs/query-editor',
+        'docs/dashboards',
+        // 'docs/widgets',
       ]
     }, 
     {
       type: 'category',
-      label: 'Reporting Data',
+      label: 'Interacting with Dashboard',
       items: [
         // 'docs/reporting',
-        'docs/dashboards',
-        'docs/widgets',
         'docs/filters/index',
         {
           type: 'category',

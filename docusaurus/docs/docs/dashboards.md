@@ -1,33 +1,88 @@
 ---
-title: "Dashboards"
+title: "Creating Dashboards"
 ---
-## What is Holistics's Dashboard?
+## Introduction
 
-In Holistics, Dashboard is a collection of reports/widgets that help you tell a story, or paint a big picture of your organization.
+In Holistics, Dashboard is a collection of widgets that help you tell a story, or paint a big picture of your organization. This is where you save your ad-hoc [data exploration](docs/explore-data.md) into something permanent and deliver continuous values to your end users.
+
 <video src="https://cdn.holistics.io/landing/videos/dashboard-3.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
   but don't worry, you can <a href="https://cdn.holistics.io/landing/videos/dashboard-3.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
-## Create Dashboards
+## Creating a Dashboard
 
-You can start creating dashboards by clicking add dashboard from different ways:
-- Top menu 
+On Reporting page, you can create a new dashboard by clicking on the **(+)** next to a folder:
 
-![](https://cdn.holistics.io/docs/readme/e53c9d5-Screen_Shot_2020-03-06_at_2.28.49_PM.png)
+![](https://cdn.holistics.io/docs/v3/dashboards/nav-create.png)
 
-- Left-side bar menu 
+Or you can use the **Create** menu when you are browsing dashboards
 
-![](https://cdn.holistics.io/docs/readme/cf82008-Screen_Shot_2020-03-06_at_2.30.09_PM.png)
+![](https://cdn.holistics.io/docs/v3/dashboards/browser-create.png)
 
-- Create menu in the Reporting page
+<!-- Result:
 
-![](https://cdn.holistics.io/docs/readme/2b4c6be-new_dash.png)
+![](https://cdn.holistics.io/docs/v3/dashboards/blank-dashboard.png) -->
 
-Then you can Add Widgets to your dashboard to make it more meaningful. After the widget is added, you can change its size, position and settings. Please refer to the [Widgets](widgets.md) page for more details on widget types and control options.
+## Adding widgets
 
-![](https://cdn.holistics.io/docs/readme/2d98ab1-Screen_Shot_2020-03-06_at_2.46.23_PM.png)
+After creating a dashboard, you can start adding widgets directly from the dashboard page, or save your data exploration results into the dashboard.
+
+<video src="https://cdn.holistics.io/docs/v3/dashboards/add-widgets.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/v3/dashboards/add-widgets.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+### From dashboard view
+
+From the dashboard view, you can add a new widget by clicking **Add -> Add New Report** to add a new report widget, or **Add Text** to add a text widget (More on [Widget types](#widget-types) below).
+
+
+After selecting a dataset, the drag-and-drop UI will appear, and you can exploring and create visualizations.
+
+![](https://cdn.holistics.io/docs/v3/dashboards/toolbar-add-widget.png)
+
+![](https://cdn.holistics.io/docs/v3/dashboards/create-report.png)
+
+### From dataset exploration
+
+While exploring data, you can also click **Save**, and select an existing dashboard to save your exploration result to it.
+
+![](https://cdn.holistics.io/docs/v3/dashboards/save-exploration-report.png)
+
+If the dashboard you desire is not available, you can also quickly create a new one in the report saving view.
+
+### Widget types
+
+In Holistics's dashboard, there are two types of widgets: Report widget and Text widget.
+
+**Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data:
+
+![](https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif)
+
+On the other hand, **Text widgets** are used to provide additional instructions, context, warnings... directly in your dashboard. The widget supports Markdown, which should serve your most common formatting requirements.
+
+For example, adding dashboard section header:
+![](https://cdn.holistics.io/docs/readme/feae514-text-widget.png)
+
+
+Or embed videos in your dashboard:
+![](https://cdn.holistics.io/docs/readme/057f9b7-text_wg.png)
+
+
+## Adding filters
+
+## Explore dashboard
+## Export & Share your Dashboards
+
+- Download a snapshot
+- Send dashboard to a destination
+- Schedule an Export
+- Share with Shareable Links
+
+## Access Control
 
 ## Dashboard Delivery
 
