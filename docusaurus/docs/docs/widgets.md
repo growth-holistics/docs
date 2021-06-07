@@ -1,6 +1,9 @@
 ---
 title: "Widgets"
 ---
+
+(Merged with [Dashboards docs](docs/dashboards.md))
+
 ## Types of widget
 
 ![](https://cdn.holistics.io/docs/readme/808ce3e-widgets.png)
