@@ -58,7 +58,7 @@ For example, given **today is 19th August 2019 (Wednesday):**
 ## FAQs 
 **1. I have changed our Week Start Day from Monday to Sunday, but I found nothing changes. What should I do?** <br />
 After changing your week definition in **Admin Settings**, please refresh your dashboard cache to apply new week start day. 
-![](https://cdn.holistics.io/docs/week%20start%20day/faq.png) 
+![](https://cdn.holistics.io/docs/week%20start%20date/faq.png) 
 
 If the new setting is still not applied, please send us a support ticket via support@holistics.io.
 
