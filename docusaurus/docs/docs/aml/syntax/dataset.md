@@ -25,14 +25,12 @@ The syntax of Dataset includes 4 main components
 import 'path/to/model_a' {model_a}
 import 'path/to/model_b' {model_b}
 
-Dataset raw_ecommerce {
-  label: 'Raw Ecommerce'
-  description: '''
-    This Dataset is about Ecommerce data
-  '''
-	owner: 'your_email@domain.com'
+Dataset dataset_name {
+  label: 'Dataset Label'
+  description: "Dataset description here"
+  owner: 'your_email@domain.com'
   
-  data_source_name: 'demodb'
+  data_source_name: 'data_source_name'
 
   models: [
     model_a,
@@ -41,14 +39,14 @@ Dataset raw_ecommerce {
 
   relationships: [
     RelationshipConfig { 
-          // Relationship Config syntax goes here
-          rel: Relationship { 
-          type: 'many_to_one | one_to_many | one_to_one'
-          from: ref('model_name','dimension_name')
-          to: ref('model_name','dimension_name') 
-          }
-          active: true | false
-          filter_direction: 'two_way | one_to_many'
+      // Relationship Config syntax goes here
+      rel: Relationship { 
+        type: 'many_to_one | one_to_many | one_to_one'
+        from: ref('model_name','dimension_name')
+        to: ref('model_name','dimension_name') 
+      }
+      active: true | false
+      direction: 'two_way | one_to_many'
     }
   ]
 
@@ -76,9 +74,7 @@ import '../models/base-model/orders.model.aml' { orders }
 
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
-  description: '''
-    This Dataset is about Ecommerce data nha
-  '''
+  description: "This Dataset is about Ecommerce data nha"
 	owner: 'khai@holistics.io'
   
   data_source_name: 'demodb'
@@ -89,11 +85,19 @@ Dataset raw_ecommerce {
   ]
 
 relationships: [
-  // relationship configuration goes here
+  RelationshipConfig {
+      rel: Relationship { 
+        type: 'many_to_one'
+        from: ref('orders','user_id')
+        to: ref('users','id') 
+      }
+      active: true
+      direction: 'two_way'
+    }
 ]
 }
 ```
 
 **The output**
 
-![dataset-aml](https://i.imgur.com/KKC5zOy.png)
+![dataset-aml](https://cdn.holistics.io/docs/v3/aml-studio/ds-output.png)
