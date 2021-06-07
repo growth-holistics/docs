@@ -54,6 +54,8 @@ While exploring data, you can also click **Save**, and select an existing dashbo
 
 If the dashboard you desire is not available, you can also quickly create a new one in the report saving view.
 
+To learn more about how to explore and save your result, visit [Exploring Data with Datasets](/docs/explore-data.md) documentation page.
+
 ### Widget types
 
 In Holistics's dashboard, there are two types of widgets: Report widget and Text widget.
@@ -65,61 +67,50 @@ In Holistics's dashboard, there are two types of widgets: Report widget and Text
 On the other hand, **Text widgets** are used to provide additional instructions, context, warnings... directly in your dashboard. The widget supports Markdown, which should serve your most common formatting requirements.
 
 For example, adding dashboard section header:
+
 ![](https://cdn.holistics.io/docs/readme/feae514-text-widget.png)
 
 
 Or embed videos in your dashboard:
+
 ![](https://cdn.holistics.io/docs/readme/057f9b7-text_wg.png)
 
 
-## Adding filters
+## Work with your dashboard
 
-## Explore dashboard
-## Export & Share your Dashboards
+### Adding dashboard filters
+After adding widgets to your dashboard, you may want to add some dashboard filters that can affect all widgets, or just some selected ones. 
 
-- Download a snapshot
-- Send dashboard to a destination
-- Schedule an Export
-- Share with Shareable Links
+To add dashboard filters, you can select **Add -> Add Filter** from the menu bar on the top right corner:
 
-## Access Control
+![](https://cdn.holistics.io/docs/v3/dashboards/add-filters.png)
 
-## Dashboard Delivery
+To learn more about Holistics filters, please visit our [Working with Filters in Dashboard](/docs/filters/index.md) documentation page. 
 
-### Share
+### Export your dashboard
 
-You can give dashboard access to users in your organization, or share with an external party with a shareable link. For more details, please refer to the [Permission System](permission-system.md) and [Shareable Links](delivery/shareable-links.md) pages. 
+You can either download your dashboard as a static PNG/PDF snapshot, or set a schedule to deliver the snapshot regularly to you. Please refer to the [Data Export](delivery/export-data.md) for more details about this feature.
 
-![](https://cdn.holistics.io/docs/readme/4275234-share_dash.png)
+![](https://cdn.holistics.io/docs/v3/dashboards/export-dashboard.png)
 
-### Export
 
-You can export your dashboard to a static snapshot in PNG or PDF format. Please refer to the [Data Export](delivery/export-data.md) for more details about this feature.
+### Share your dashboard
 
-![](https://cdn.holistics.io/docs/readme/993c673-Screen_Shot_2020-03-06_at_3.13.44_PM.png)
+You can give users in your organization access to a dashboard, or share it with an external party with a shareable link. For more details, please refer to the [Permission System](permission-system.md) and [Shareable Links](delivery/shareable-links.md) documentation pages.
 
-### Data Schedules
+![](https://cdn.holistics.io/docs/v3/dashboards/share-dashboard.png)
 
-In case you want a regular snapshot of your dashboard delivered to your hand, you can easily set up a schedule just like with reports.
+### Other dashboard options
 
-For more details, please refer to the Delivery section in the docs.
+If you click on the **...** (More) symbol, you can see there are a few more things you can do with your dashboard:
 
-![](https://cdn.holistics.io/docs/readme/867de83-Screen_Shot_2020-03-06_at_3.05.34_PM.png)
+![](https://cdn.holistics.io/docs/v3/dashboards/more-options.png)
 
-## Other features
-
-### Dashboard Filters
-
-At the Dashboard level, you can create filters to be used in multiple widgets. All filters that you created in a widget will also be available to other widgets in the same dashboard as well. 
-
-By default, filter values at Dashboard level will override those at Report level. For more information, please refer to [Filters](filters/index.md) page. 
-
-![](https://cdn.holistics.io/docs/readme/e8c75a6-Screen_Shot_2020-03-06_at_3.13.54_PM.png)
-
-### Copy & Move Dashboard
-
-You can copy and move your dashboards to other folders or workspaces by clicking on More icon. If you're the owner of this dashboard, you can also lock it to prevent other people adjust your own dashboard. 
-
-![](https://cdn.holistics.io/docs/readme/167e41d-Screen_Shot_2020-03-06_at_3.17.52_PM.png)
-
-The Copy feature is particularly useful when you want to experiment with your designs, or create different versions of your dashboards to suit different needs and audiences.
+- **Dashboard Preferences:** This section contains all important configurations of your dashboard, including the ones we have mentioned above.
+- **Embedded Analytics**: Embed Holistics dashboard in your own application and make it available to your own customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics/index.md) documentation page.
+- **Lock:** If you are an Admin, you can lock important dashboards to prevent other Analysts from making accidental changes.
+- **Duplicate:** Quickly replicate your whole dashboard to a new one. 
+- **Move to**: Move your dashboard to another folder. Note that:
+    - If the dashboard is in the public workspace, it can only be moved within the public workspace. 
+    - If the dashboard is in your private workspace, it can be moved out to the public workspace.
+- **Delete:** **Permanently** remove your dashboard from the workspace. This action is irreversible.
