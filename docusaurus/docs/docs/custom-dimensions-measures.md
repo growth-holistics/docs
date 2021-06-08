@@ -5,7 +5,7 @@ title: Adding Custom Fields to Model
 Each data model contains fields (similar to data table and their respective columns).  There are 3 types of fields:
 
 - **Base Dimension**: the "original" fields in your source data.
-- **Custom Dimension**: created by using **non-aggregate functions** to transform one or multiple dimensios.
+- **Custom Dimension**: created by using **non-aggregate functions** to transform one or multiple dimensions.
 - **Custom Measure**: created by using **aggregate functions** (SUM, COUNT, etc)
 
 
@@ -20,7 +20,7 @@ Base dimensions can only be hidden, and cannot be removed via the UI.
 
 ## Adding custom dimensions to data model
 
-To extend on base dimension, you can create Custom Dimension by supplying a formula. Custom dimensions are created using SQL syntaxes with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
+To extend on base dimension, you can create Custom Dimension by supplying a formula. Custom dimensions are created using SQL syntax with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
 
 
 For example, given a `birth_date` field, you can create custom dimension `age` to determine how old a user is.
