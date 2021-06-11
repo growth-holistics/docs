@@ -67,7 +67,7 @@ You may want to use Append mode if your source records are updated directly, and
 
 **Mechanism**: 
 
-Holistics will get all record from the source, and insert them to the existing destination table. Old records are left untouched.
+Holistics will get all records from the source, and insert them to the existing destination table. Old records are left untouched.
 
 - **Pros**: Can retain historical changes of your data.
 - **Cons**: Your destination table will become bloated quickly if the run frequency is high. 
@@ -78,7 +78,7 @@ Holistics will get all record from the source, and insert them to the existing d
 
 ## Incremental mode
 
-This mode behaves differently between Import and Transform Models: it can reduce the amout of data scanned in Import Models, but cannot do so in Transform Models.
+This mode behaves differently between Import and Transform Models: it can reduce the amount of data scanned in Import Models, but cannot do so in Transform Models.
 
 ### In Import Models
 
@@ -116,7 +116,7 @@ This way, the import run time is reduced significantly because Holistics only ne
 
 ### In Transform Models
 
-At the moment, Holsitics's Transform Model **cannot dynamically limit the range of data** it will query. The Incremental Mode can only determine which records to be inserted into the destination table. 
+At the moment, Holistics Transform Model **cannot dynamically limit the range of data** it will query. The Incremental Mode can only determine which records to be inserted into the destination table. 
 
 How it works:
 
@@ -171,7 +171,7 @@ In case your source table is large and past records are updated, this should be 
 
 **Mechanism**:
 
-To use this mode, wou will need to specify both the **Primary Key** and the **increment column**. Normally they are the the `id` and `updated_at` columns.
+To use this mode, you will need to specify both the **Primary Key** and the **increment column**. Normally they are the the `id` and `updated_at` columns.
 
   - **Step 1**: Get the max value of hte **increment column** from the destination table (let's call it `max_value_of_destination`')
 
