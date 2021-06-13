@@ -108,16 +108,6 @@ module.exports = {
         'docs/drill-through',
         'docs/date-drill',
         'docs/reporting/period-over-period',
-        {
-          type: 'category',
-          label: 'Working with Dates',
-          items: [
-            'docs/datetimes/timezones',
-            'docs/datetimes/relative-dates',
-            'docs/datetimes/week-start-day',
-          ]
-        },
-
         'docs/top-bottom-n-filter',
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
@@ -185,7 +175,15 @@ module.exports = {
         'docs/data-format',
       ]
     },
-
+    {
+      type: 'category',
+      label: 'Working with Dates',
+      items: [
+        'docs/datetimes/timezones',
+        'docs/datetimes/relative-dates',
+        'docs/datetimes/week-start-day',
+      ]
+    },
     {
       type: 'category',
       label: 'Data Access Control',
