@@ -4,17 +4,12 @@ title: "Creating Dataset from Data Models"
 
 ## Introduction
 
-A **Dataset** contains metadata about which data models (tables) to use and how they're joined together (relationships).
+In Holistics, a **Datasets** is a "container" holding several [data models](/docs/data-model.md) together so they can be explored together, and dictating which join path to be used in a particular analytics use case.
 
-Dataset is needed to perform further reporting-related work: **data exploration** and **building visualizations**
+In other words, Dataset is like a mini **data mart** that enables two things:
 
 * **Data Exploration:** Dataset can be shared to Explorers (non-technical users) to do self-service exploration of the data.
 * **Creating Charts:** All Charts in Holistics have to be created from a dataset. This is done either by the Analyst or the Explorer
-
-Conceptually, think of dataset as as a collection of models.
-
-When a user explores a dataset, Holistics will then generate the correct SQL query and send them to the underlying SQL database.
-
 
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -2,9 +2,9 @@
 title: "Joining Models using Relationships"
 ---
 
-Once you've properly created your data models, you can "link/join" them together using our Relationships concept. This concept is similar to how you define 'foreign key relationship' between 2 SQL tables.
+Once you've created your data models, you can specify **how they should be joined together** by setting up Relationships. 
 
-This step is needed for Holistics to understand the relationships between your models. When building the reports, Holistics uses this information to construct the right SQL joins between the tables.
+This step is needed for Holistics to build the right SQL when you combine fields from different models to create a report.
 
 ## Creating relationship
 
@@ -33,18 +33,18 @@ Once you define the relationships, Holistics show you how the models are linked 
 ![rls](https://res.cloudinary.com/holistics/image/upload/v1586770063/Screen_Shot_2020-04-13_at_4.27.16_PM_kbu8vk.png "rls") -->
 
 
-## Automatic Relationship Creations
+## Automatic Relationship Creation
 
-In some databases where defining foreign key relationships is supported, Holistics will automatically detect the underlying database relationships and automatically create them for you.
+In some databases where foreign key constraints are already implemented, Holistics will automatically detect these constraints and turn them into relationships.
 
-Currently, the list of supported databases are: 
+Currently, this feature is available for the following databases: 
 - PostgreSQL
 - MySQL
 - Microsoft SQL Server
 - Redshift
 
 
-## Relationship with Composite Keys
+## Relationship on Composite Keys
 
 There are cases where models must be joined on two keys. For example, last year's sales aggregation by cities vs. this year's sales aggregation by cities:
 
