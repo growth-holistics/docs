@@ -6,28 +6,32 @@ title: "Formatting Data"
 
 When working with tables and charts, you have options to format your data field to suit your display needs, for example: format numbers as currencies, percentage, format dates as weeks, month...
 
-A data format contains 2 components: **Data Type** + **Formatting**.
+A data format contains 2 components: **Data Type** + **Data Format**.
 
 ## Data Types
 
 For each of the value, the first thing we need to decide is their "data type", from there we will choose their respective "formatting". There are 4 main data types:
 
-### Text
+### 1. Text
 
-Holistics supports 2 text format: **String** and **HTML**. **HTML** is a special format type can read HTML tags in your string field and render the content of that field. You can make use of it to include images in your table, or turn strings into hyper links.
+Holistics supports 2 text formats: **String** and **HTML**. **HTML** is a special format type can read HTML tags in your string field and render the content of that field. You can make use of it to include images in your table, or turn strings into hyper links.
 
-![https://cdn.holistics.io/docs/readme/38aeccc-html-format.gif](https://cdn.holistics.io/docs/readme/38aeccc-html-format.gif)
+<figure class='video-container'>
+  <video src="https://holistics-cdn.s3.amazonaws.com/docs/v3/data-format/data-format-string-to-html.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
 
-### Number
+### 2. Number
 
-Holistics supports 2 primary number format: **Normal number** and **Currency**:
+Holistics supports 3 types of number formats: **Normal**, **Currency** and **Percentage**.
 
-- **Normal Number**: By default, your **number data type** will be using this format (with comma as the thousands separator).
-However, you can change it to no format, percent or specify the number of digits after the decimal point.
+- **Normal**: This format will have comma as the thousands separator, and 2 decimal places.
 
-![https://cdn.holistics.io/docs/readme/a751fba-number_format_adjust.gif](https://cdn.holistics.io/docs/readme/a751fba-number_format_adjust.gif)
+By default, your **Number** data type will be using this format, which is displayed "Default".
 
--  **Currency**: Holistics currently supports 27 currencies:
+However, you can change it to other pre-defined formats or use **Custom formats**.
+
+- **Currency**: Holistics currently supports 28 currencies:
     - US Dollar ($)
     - Euro (€)
     - Yen (¥)
@@ -57,13 +61,13 @@ However, you can change it to no format, percent or specify the number of digits
     - BGD Taka (Tk)
     - ZAR (R)
 
-### Date and Datetime
+### 3. Date and Timestamp
 
-`Date` represents just a Date (no time portion) while `Datetime` shows both a date and time value. You can change them to week, month, quarter or year as your preference.
+`Date` represents just a Date (no time portion) while `Timestamp` shows both a date and time value. You can change them to week, month, quarter or year.
 
-### True/False (Boolean)
+### 4. True/False (Boolean)
 
-A Boolean value of either a True or False. We do not support formatting for this type of data at this moment.
+A Boolean value of either a True or False. We do not support formatting for this type of data.
 
 
 
@@ -89,20 +93,28 @@ A Boolean value of either a True or False. We do not support formatting for this
 
 
 
-## Setting data format
+## Data format
 
-In Holistics, you can set a field’s data format in the **Visualization panel** or in **Data Modeling**. Please note that different [Data Types](data-types.md) will have different Data Format.
+In Holistics, you can set a field’s data format in the **Visualization settings** or in **Data Modeling** layer. Please note that different [Data Types](data-types.md) will have different Data formats.
 
-### Visualization panel
+### Data format in Visualization settings
 
-In visualization panel, go to FORMAT. Here you can specify the data type and the data format for any field you drag into visualization settings.
+You can format your data right from the visualization settings.
 
-  ![https://cdn.holistics.io/docs/readme/f0f4f27-change_data_format.png](https://cdn.holistics.io/docs/readme/f0f4f27-change_data_format.png)
+This is useful if you want to replace the default format set in the [Data Modeling](#data-format-in-data-modeling), or if you want to format your business calculation fields.
 
+If you format a field within the visualization settings of one report, that format will not be carried over to other reports. This is the local format setting.
 
-### Data modeling
+In visualization settings, go to FORMAT. Here you can specify the data type and the data format for any field you drag into visualization settings.
 
-You will be able to reuse the same data format of a field across all reports if you define its format in the data modeling layer.
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/data-format/data-format-viz-settings-demo.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
+
+### Data format in Data modeling
+
+You will be able to reuse the same data format of a field across all reports if you define its format in the data modeling layer. This is the global format setting of any field.
 
 For example, if you set the format of your field **Revenue** to $, it will always be displayed with the $ symbol as a prefix.
 
@@ -113,7 +125,10 @@ To change the data format of a **Number** or **Date** type field:
 - Head to Data Modeling > Data Models, click on a **Number** or **Date** field.
 - Click on the drop-down box in Format, and choose a format value from the suggested options.
 
-![](https://cdn.holistics.io/docs/v3/data-format/format-number.png)
+<figure class='video-container'>
+  <video src="https://holistics-cdn.s3.amazonaws.com/docs/v3/data-format/data-format-official.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
 
 ## Custom Formatting
 
@@ -122,7 +137,7 @@ You can also customize the format you need by clicking on **More Custom Format.*
 ### Number
 
 For Number-type fields, you can customize:
-- **Abbreviation**: Shorten long numbers by adding suffixes K, M, or B and dividing the number by 1000, 1 000 000 or 1 000 000 000 respectively.
+- **Abbreviation**: Shorten long numbers by adding suffixes K, M, or B and dividing the number by 1,000, 1,000,000 or 1,000,000,000 respectively.
 - **Decimal places**: Specify how many numbers are displayed to the right of the decimal point.
 - **Separator style**: Specify what separator to use (comma or dot), and the function of the separator (decimal point or thousand separators)
 - **Currency**: Adding a prefixed symbol of any currency
@@ -137,4 +152,4 @@ For Date-type field, you can customize:
 
 ![](https://cdn.holistics.io/docs/v3/data-format/format-date.png)
 
-If you need help with setting data format or want to request a new data format, please fill in the form below. Thank you!
+If you need help with setting data format or want to request a new data format, please let us know via support@holistics.io. Thank you!
