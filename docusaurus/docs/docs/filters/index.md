@@ -43,61 +43,25 @@ The basic steps to ad a new dashboard filter are:
 
 ![filters](https://res.cloudinary.com/holistics/image/upload/v1586837581/filters_j1vnku.gif "filters")
 
-In Holistics, filters are divided into two categories: Field filters and Manual filters. In the next section we will go deeper into the difference in their behaviors.
-
-### Field filters
-
-Field Filters get data from a model field available in a Dataset. The filter's data type will depend on the data type of the field itself.
-
-When selecting Field Type as Field, you will be prompted to specify the path to the field you want. The path is in the form: **Dataset > Data Model > Field**. 
-
-![](https://cdn.holistics.io/docs/readme/622ff29-Selection_188.png)
-
-
-Properties of Field filter:
-
-- **Take on the source field's data type:** For example, if the source field is of Date type, the filter will also have Date type, and so on.
-
-  ![](https://cdn.holistics.io/docs/v3/filters/filter-map-same-type.png)
-
-  *Category filter is created from the Category field and recognized as a Text filter*
-
-- **Suggest filter values:** If the source field is of Text type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your own values. 
-  By default, Holistics will fetch 100K distinct values of the field and cache the result. Any [permission rules](/docs/permission-system.md) for the user would be applied as well.
-
-  ![](https://cdn.holistics.io/docs/v3/filters/filter-value-suggestion.png)
-
-- **Automatically map to widgets:** 
-  - If the filter is created from a field of dataset A, it will be automatically mapped to all widgets created from dataset A. 
-  - When you add a **new widget** to a dashboard, if it is also created from dataset A, the filter will also be **automatically mapped to the new widget**
-
-  ![](https://cdn.holistics.io/docs/v3/filters/filter-auto-map.gif)
-
-**Notes:** 
-  - Since the mapping is automated, please make sure that the filter is **mapped to the right field** in the widget. 
-  - It is **not required** to map the field filter to the exact same field in the widget. You can **map it to any fields** of the same data type.
-
-
-### Manual filters
-
-Manual filters refer to the rest of the filter types: 
-- [Text Filter](/docs/text-filters.md)
-- [Number Filter](/docs/number-filters.md)
-- [Date Filter](/docs/date-filters.md)
-- [True/False Filter](/docs/truefalse-filters.md).
+In Holistics, filters are divided into two categories: 
 
 ![](https://cdn.holistics.io/docs/v3/filters/filter-types.png)
 
-Unlike Field filters, Manual filters do not draw information from any model field. This means:
+- **[Field filters](/docs/filters/field-filters.md)**: This category of filter gets information from a model field, and will take on the field's data type (Text, Number, Date, True/False)
+- **Manual filters**: This category of filter is not backed by any model fields, and need to be set up manually. This includes:
+  - [Text Filter](/docs/filters/text-filters.md)
+  - [Number Filter](/docs/filters/number-filters.md)
+  - [Date Filter](/docs/filters/date-filters.md)
+  - [True/False Filter](/docs/filters/truefalse-filters.md)
 
-- **No filter value suggestion**: If your filter is of Text type, you will need to manually enter the filter value instead of having a list of values to select from.
-- **No automatic mapping**: When setting up the filter, you will need to manually map the filter to a suitable field in the dashboard widget.
+Please follow the links to the docs page for detailed information about each filter type.
 
-### Which filter to use?
+### Field filter or Manual filter?
 
-In general, Field filter is recommended because of its ease to set up, and especially when you want to use [Drill-through](/docs/drill-through.md). Field filter's auto-mapping feature is also convenient when most of your dashboard widgets are created from the same dataset and **should be filtered on the same field**. 
+In general, **Field filters** are recommended because of its ease to set up, and especially when you want to use [Drill-through](/docs/drill-through.md). Field filter's auto-mapping feature is also convenient when most of your dashboard widgets are created from the same dataset and **should be filtered on the same field**. 
 
-On the other hand, if your dashboard widgets are created from multiple different datasets, or if you want to be extra-careful when setting up filters, Manual filter is a great choice.
+On the other hand, **Manual filters** are recommended if your dashboard widgets are created from multiple different datasets, or if you want to be extra-careful when setting up filters. However, Manual filters do not have some convenient features like filter value suggestion or automatic mapping.
+
 
 ## Dashboard filters & Widget filters
 
@@ -109,7 +73,7 @@ In other words, widget filter is a filtering condition pre-applied to a widget. 
 
 To know which conditions are applied on a widget, you can hover on the filter icon next to the widget's name:
 
-![](https://cdn.holistics.io/docs/v3/filters/filter-dashboard-widget.png)
+![](https://cdn.holistics.io/docs/v3/filters/filter-tooltip.png)
 
 <!-- 
 The Filters pane contains filters that were added to the dashboard by the creators. As a consumer/viewer, you can only interact with the filters to refine the dashboard data but can't add new filters.

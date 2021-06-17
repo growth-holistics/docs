@@ -96,22 +96,23 @@ module.exports = {
           type: 'category',
           label: 'Types of Filters',
           items: [
-            // 'docs/filters/field-filters',
+            'docs/filters/field-filters',
             'docs/filters/text-filters',
             'docs/filters/number-filters',
             'docs/filters/date-filters',
             'docs/filters/truefalse-filters',
-            'docs/filters/parent-child'
+            'docs/top-bottom-n-filter',
+            'docs/filters/parent-child',
           ]
         },
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
         'docs/reporting/period-over-period',
-        'docs/top-bottom-n-filter',
+        
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
-        'docs/workspaces',
+        // 'docs/workspaces',
       ]
     },
     {
