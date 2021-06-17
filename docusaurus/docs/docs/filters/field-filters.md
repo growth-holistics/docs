@@ -2,6 +2,9 @@
 title: "Field Filters"
 
 ---
+
+(Merged with /docs/filters/index.md)
+
 ## What is Field Filter
 
 Field Filter gets data from a model field available in a Dataset. The filter's data type will depend on the data type of the field itself.

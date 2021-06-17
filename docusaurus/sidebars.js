@@ -96,7 +96,7 @@ module.exports = {
           type: 'category',
           label: 'Types of Filters',
           items: [
-            'docs/filters/field-filters',
+            // 'docs/filters/field-filters',
             'docs/filters/text-filters',
             'docs/filters/number-filters',
             'docs/filters/date-filters',

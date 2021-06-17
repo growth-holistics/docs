@@ -114,7 +114,7 @@ Different field types will have different sets of operators, for example, condit
 
 ![](https://cdn.holistics.io/docs/v3/filters/date-operators.png)
 
-To learn more about basic filtering operations in Holistics, please visit the [Filters & Conditions](/docs/filters/index.md) documentation page.
+To learn more about basic filtering operations in Holistics, please visit the [Filters](/docs/filters/index.md) documentation page.
 
 For more advanced features, you can also check out:
 - [Top/Bottom N filter](/docs/top-bottom-n-filter.md)
@@ -139,7 +139,7 @@ When you are done with exploration, you can save the result as a report on a das
   and watch it with your favorite video player!
 </video>
 
-Note that any filtering condition you were applying while saving the report will be retained as a widget filter:
+Note that any filtering condition you were applying while saving the report will be **retained as a widget filter**:
 
 ![](https://cdn.holistics.io/docs/v3/datasets/widget-filter.png)
 
