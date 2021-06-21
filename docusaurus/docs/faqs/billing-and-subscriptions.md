@@ -20,8 +20,9 @@ On the [billing page](https://secure.holistics.io/manage/billing):
 
 ![](https://cdn.holistics.io/docs/v3/faqs/billing/subscribe.PNG)
 
-This will bring you to our billing portal where you can key in your company information and enter your credit card information (stored and processed by Stripe, not by Holistics).
-Once this is complete, your subscription will be activated and you will also receive an email invite to the billing portal so you can view and download all past and future invoices online.
+This will bring you to our external billing portal where you can key in your company information and enter your credit card information. Your credit card information is stored and processed by Stripe, not by Holistics.
+Once this is complete, your subscription will be activated and you will also receive an email invite to the external billing portal so you can view and download all past and future invoices.
+Do note that your external billing portal login is separate from your Holistics login.
 
 ## Changing Billing Frequency
 At the moment, this is not yet self-service accessible. Please contact your account manager or hello@holistics.io.
@@ -40,7 +41,7 @@ To see how your objects are being counted, go to the [billing page](https://secu
 
 By default, the email address used to sign up for the Holistics trial will be set as the primary billing contact. The primary billing contact will receive all invoices and will be able to perform certain admin billing functions on the external billing platform. Your current primary billing contact will be displayed on the in-app billing page.
 
-To change or add billing contacts, contact hello@holistics.io and cc your current primary billing contact or your billing department so we can confirm approval from your end. We will add/change billing contacts and email external billing portal invites. Do remember to check your emal inbox for the invite and accept it to enable access to the external billing portal.
+To change or add billing contacts, contact hello@holistics.io and cc your current primary billing contact or your accounting/billing department so we can confirm approval from your end. We will add/change billing contacts and email external billing portal invites. Do remember to check your email inbox for the invite and accept it to enable access to the external billing portal. Do note that external billing portal login is separate from Holistics' logins, and as such, a billing contact need not be a paid Holistics user.
 
 When your primary billing contact is changed, there may be a few days delay in updating the contact displayed in the in-app billing page.
 
