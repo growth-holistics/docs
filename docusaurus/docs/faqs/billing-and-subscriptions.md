@@ -38,24 +38,27 @@ To see how your objects are being counted, go to the [billing page](https://secu
 
 ## Setting billing contacts
 
-By default, the email address used to sign up for the Holistics trial will be set as the primary billing contact. The primary billing contact will receive all invoices and will be able to perform certain admin billing functions on the external billing platform.
+By default, the email address used to sign up for the Holistics trial will be set as the primary billing contact. The primary billing contact will receive all invoices and will be able to perform certain admin billing functions on the external billing platform. Your current primary billing contact will be displayed on the in-app billing page.
+
 To change or add billing contacts, contact hello@holistics.io and cc your current primary billing contact or your billing department so we can confirm approval from your end. We will add/change billing contacts and email external billing portal invites. Do remember to check your emal inbox for the invite and accept it to enable access to the external billing portal.
+
+When your primary billing contact is changed, there may be a few days delay in updating the contact displayed in the in-app billing page.
 
 ## Update Billing Info and Company Address
 
 Your primary billing contact can edit your company's billing address from the [external billing portal](http://portal.holistics.io/). This will be reflected in your invoices.
 
-Once logged in, simply go to the 'Home' page and scroll down to the 'My Account Details' section. The primary contact can click on the blue pencil icon under 'Billing Address' to edit the billing address.
+Once logged into the external billing portal, simply go to the 'Home' page and scroll down to the 'My Account Details' section. The primary contact can click on the blue pencil icon under 'Billing Address' to edit the billing address.
 If you are unable to see the 'Billing Address' section or the blue pencil icon, you are not your company's primary billing contact.
 
 The primary billing contact can also edit saved credit card information. Simply scroll down on the homepage to 'Billing Details' and click on the blue pencil icon to edit an existing credit card. If you need to add a new credit card for your subscriptions, please contact hello@holistics.io.
 
 ## Changing Invoice Recepients
-By default, your invoices will be emailed to your primary billing contact. Email hello@holistics.io to change or add more contacts to the invoice mailing list.
+By default, your invoices will be emailed only to your primary billing contact. Email hello@holistics.io to change or add more contacts to the invoice mailing list.
 
 ## Downloading invoices
 
-You can download invoices from the [external billing portal](http://portal.holistics.io/). Simply log in to the external billing portal and click on 'Invoices' in the sidebar to view and download invoices.
+You can download current and past invoices from the [external billing portal](http://portal.holistics.io/). Simply log in to the external billing portal and click on 'Invoices' in the sidebar to view and download invoices.
 
 
 ## Cancelling Subscription
