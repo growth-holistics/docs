@@ -3,7 +3,7 @@ title: "Connect Database"
 slug: '/docs/connect/'
 ---
 
-The first thing to do is to connect Holistics to your SQL database (usually data warehouse). In Holistics we call this Data Source.
+The first thing to do is to connect Holistics to your SQL database (usually data warehouse).
 
 If you don't use a SQL database, please refer to [this page](/docs/connect/dont-have-sql-database.md) for more information.
 

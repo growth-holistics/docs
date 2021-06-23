@@ -2,12 +2,15 @@
 title: "What makes Holistics different?"
 ---
   
-One of the key innovations of Holistics is our **SQL-based data modeling layer**, where it allows data teams to use familiar SQL language to define a central definition of metrics, then let business users perform self-service analytics on top.
+Unlike other business intelligence tools, Holistics is obsessed with helping your organization achieve self-service.
 
-Most other BI platforms are designed either favoring the business users or the data teams:
-- Favor data teams: Pure SQL approach with no visual drag-and-drop interface, which makes it difficult for business users to work with.
-- Favor business users: Provide visual report builder interface with a custom-built modeling layer (not exposing SQL interface behind), making it less flexible for data teams to manage.
+Broadly speaking, there are two ways to scale a data team in order to meet the growing business intelligence needs of your company:
 
-Holistics strikes the balance by making it both intuitive for business users to get data (**self-service**), and powerful/friendly for data analysts to work with (**SQL-based modeling**).
+1. You continually hire more data analysts to keep up with demand. Every request routes through a data analyst, and the bulk of the analyst's job is to act as an English-to-SQL translator.
 
-![](https://cdn.holistics.io/docs/v3/intro/sql-based-modeling-compare.png)
+2. You equip a small data team to empower the entire organization to get the data they need. Some complex queries continue to be handled by analysts, but the bulk of requests may be self-served from some dashboard, report, or drag-and-drop interface.
+
+We think the second option is the more scaleable solution of the two. Holistics is built to help you achieve that second outcome, *without* giving up data security, data quality, or existing best practices around data modeling and tracking data lineage. 
+
+As a result of this obsession, our product focus, education materials, and customer support are  aligned to help you achieve this business outcome, so that your business users are empowered to get the data they need, and your data teams can do more with less.
+

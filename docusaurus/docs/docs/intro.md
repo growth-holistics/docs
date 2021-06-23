@@ -6,24 +6,24 @@ sidebar_label: 'What is Holistics?'
 
 ## What is Holistics?
 
-Holistics is a **self-service BI & data modeling platform** that enables non-technical users to get access to analytics without bothering data teams.
+Holistics is a **self-service Business Intelligence tool** that enables non-technical users to create their own reports and charts without going through data teams, while still giving data teams full control over metric definitions, data security and data quality.
 
-Once raw data is stored in a data warehouse, data teams use Holistics to transform, model the data and prepare well-defined datasets and reports for key data consumers (self-service analytics)
+Once raw data is stored in a data warehouse, data teams use Holistics to model data, define business metrics, and prepare datasets and interactive dashboards for data consumers.
+
+Data consumers are able to create reports and dashboards from Holistics datasets. They are also able to take advantage of interactive features such as drill-throughs and filters.
 
 ##  Features
 
-- **SQL-friendly:** Friendly for data teams who enjoy using SQL
-- **In-database Querying:** Does not store your raw data, connect directly to your SQL database.
-- **Rich Visualizations:** support chart types, cohort retention, conversion funnel, pivot table, metrics KPIs, pivot tables.
-- **Data Modeling**: define business metrics centrally into a logical semantic layer.
-- **Data Transformation:** transform data into modular components for reusable and consistency purpose.
-- **Dashboard Interactions:** Interact with existing dashboards via drill-downs, drill-throughs, filters and cross-filtering.
-- **Data Exploration:** Ask questions and build reports without help from data team.
-- **Data Sharing:** Push dashboards/charts to Excel/CSV, Email, Slack, Google Sheets, SFTP, Azure Cloud or Webhooks.
-- **User Access Control:** Restrict display of data per record, row-level or column-level.
+- **[Connect to a SQL database or data warehouse](/docs/connect/connect.md)**: Holistics is able to connect to a [selection](/docs/connect/databases-supported.md) of databases and data warehouses, either through a [direct connection](/docs/connect/connect-direct.md), or through a [reverse SSH tunnel](/docs/connect/connect-tunnel.md).
+- [**Data Modeling**](/docs/modeling/intro.md): Before you create reports, you'll probably need to define business metrics and transform raw data into useable data models. Holistics comes batteries-included with a data modeling layer.
+- [**Datasets**](/docs/datasets): Holistics datasets are at the core of our self-service offering. Think of datasets as data 'marts' — containers that hold several data models together. You create datasets to share with non-technical users, who are then able to drag-and-drop from a pre-selected set of models in order to create their own charts and dashboards.
+- [**Powerful SQL editor**](/docs/query-editor): Holistics comes with a powerful SQL query editor, in case your data team wants to run ad-hoc queries.
+- [**Dashboards**](/docs/dashboards): Holistics dashboards come with many additional features, including [filters](/docs/filters/), [cross-filters](/docs/cross-filtering.md), [drill-throughs](/docs/drill-through), and [period-over-period comparisons](/docs/reporting/period-over-period.md). Each feature is designed to empower your non-technical data consumers to get the information they need, without repetitively asking for new dashboards.
+- **Data Sharing:** Instead of asking users to log in to Holistics, Holistics support pushing data directly to them via Excel/CSV, Email, Slack, Google Sheets, SFTP or Azure Cloud.
+- **User Access Control:** Holistics allows restricting display of data per record, row-level or column-level for business users.
 - **White-label Embedding:** Bring analytics to customers within your own application.
 - **API as first-class citizen (upcoming):** Powerful APIs to integrate with your existing workflow.
-- **Code-based & version control:** Check in BI code into Git, track and manage analytics changes over time. [Learn more](https://holistics.io/as-code)
+- **Code-based & version control (upcoming):** Check in BI code into Git, track and manage analytics changes over time. [Learn more](https://holistics.io/as-code)
 
 
 Read [all features](https://holistics.io/features)
