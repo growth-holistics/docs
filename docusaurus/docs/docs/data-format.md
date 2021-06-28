@@ -142,7 +142,7 @@ For Number-type fields, you can customize:
 - **Separator style**: Specify what separator to use (comma or dot), and the function of the separator (decimal point or thousand separators)
 - **Currency**: Adding a prefixed symbol of any currency
 - **Percentage**: Adding the symbol % to the right of the number or convert that number to percentage.
-  ![](https://cdn.holistics.io/docs/v3/data-format/format-custom.png)
+  ![](https://cdn.holistics.io/docs/v3/data-format/custom-format-v1.png)
 
 ### Date
 
