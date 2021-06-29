@@ -138,7 +138,7 @@ module.exports = {
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
-        'docs/reporting/period-over-period',
+      
         
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
@@ -202,8 +202,9 @@ module.exports = {
             'guides/map/improve-map-precision',
           ]
         },
-            'docs/themes-and-colors',
+        'docs/themes-and-colors',
         'docs/data-format',
+        'docs/reporting/period-over-period',
       ]
     },
     {
