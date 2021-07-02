@@ -11,9 +11,14 @@ Field Filter gets data from a model field available in a Dataset. The filter's d
 
 ## Setting up a Field Filter
 
-When selecting Field Type as Field, you will be prompted to specify the path to the field you want. The path is in the form: **Dataset > Data Model > Field**. 
+When selecting Field Type as Field, you will need to specify the path to the field you want. The path is in the form: **Dataset > Data Model > Field**. 
 
 ![](https://cdn.holistics.io/docs/readme/622ff29-Selection_188.png)
+
+Next, map the filter to the widgets that you want to control. Widgets created from the same dataset as the filter will be automatically mapped, but you can choose to toggle the mapping off if necessary.
+
+![](https://cdn.holistics.io/docs/v3/filters/filter-auto-map.gif)
+
 
 ## Field filters's properties
 
@@ -34,10 +39,7 @@ Field filters have some neat properties:
   - If the filter is created from a field of dataset A, it will be automatically mapped to all widgets created from dataset A. 
   - When you add a **new widget** to a dashboard, if it is also created from dataset A, the filter will also be **automatically mapped to the new widget**
 
-  ![](https://cdn.holistics.io/docs/v3/filters/filter-auto-map.gif)
-
-
 
 **Notes:** 
-  - Since the mapping is automated, please make sure that the filter is **mapped to the right field** in the widget. 
+  - Since the mapping is automated, please make sure that the mapping is exactly what you need. You may want to map a filter to a different field.
   - It is **not required** to map the field filter to the exact same field in the widget. You can **map it to any fields** of the same data type.

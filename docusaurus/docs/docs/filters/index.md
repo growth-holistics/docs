@@ -31,15 +31,15 @@ When interacting with a dashboard filter (selecting operators, filter values...)
 
 ## Adding a dashboard filter
 
-The basic steps to ad a new dashboard filter are:
+The basic steps to add a new dashboard filter are:
 
 1. In the dashboard, click on **Add filter** icon on the top right corner. The Add filter view will appear.
-2. Enter the name of your filter, and choose from the five types of filters (Field, Date, Text, Number, True/False). 
+2. Enter the name of your filter, and choose from the five types of filters **(Field, Date, Text, Number, True/False)**. 
 3. Enter a default value for your filter if necessary.
-4. Toggle on the widgets that you want your filter to control, and map the filter to a field of that widget. 
+4. Toggle on the widgets that you want to control, and map the filter to a widget's field
   Notes: 
   - You can only map the filter to fields of the same data type.
-  - You can map the filter to all fields available in the widget's dataset, not just the ones you used to create the visualization.
+  - You can map the filter to **all fields available** in the widget's dataset, not just the ones you used to create the visualization.
 
 ![filters](https://res.cloudinary.com/holistics/image/upload/v1586837581/filters_j1vnku.gif "filters")
 
