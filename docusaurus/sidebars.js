@@ -129,8 +129,8 @@ module.exports = {
             'docs/filters/field-filters',
             'docs/filters/text-filters',
             'docs/filters/number-filters',
-            'docs/filters/date-filters',
             'docs/filters/truefalse-filters',
+            'docs/filters/date-filters',
             'docs/top-bottom-n-filter',
             'docs/filters/parent-child',
           ]
