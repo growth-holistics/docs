@@ -28,7 +28,9 @@ Field filters have some neat properties:
 
   ![](https://cdn.holistics.io/docs/v3/filters/filter-map-same-type.png)
 
-  *Category filter is created from the Category field and recognized as a Text filter*
+  *A filter created from the **Category** field is recognized as a Text filter, and can only be mapped to a Text field*
+
+  For more details on the properties of filters on each data type, please visit the individual pages.
 
 - **Suggest filter values:** If the source field is of Text type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your own values. 
   By default, Holistics will fetch 100K distinct values of the field and cache the result. Any [permission rules](/docs/permission-system.md) for the user would be applied as well.

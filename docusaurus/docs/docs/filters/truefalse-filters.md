@@ -3,7 +3,7 @@ title: "True/False Filters"
 id: truefalse-filters
 ---
 ## What is True/False Filter?
-True/False Filter is one of the manual-input filter types that can filtering condition on True/False fields. Values available are only `true` or `false`.
+True/False Filter is one of the manual-input filter types that allows you to limit your data using a boolean condition. Values available are only `true` or `false`.
 
 ![](https://cdn.holistics.io/docs/readme/aee2679-Selection_192.png)
 
@@ -12,3 +12,17 @@ True/False Filter is one of the manual-input filter types that can filtering con
 - is not
 - is null
 - is not null
+
+## Creating a True/False Filters
+You can create a True/False filter in two ways:
+1. At Filter Type, select **Field** filter, and point to a True/False field in a model
+2. Select **True/False** filter to create a manual-input filter
+
+![](https://cdn.holistics.io/docs/v3/filters/select-truefalse-filter.png)
+
+## Mapping a True/False Filter
+The True/False Filter can only be mapped to widget fields of True/False type:
+
+![](https://cdn.holistics.io/docs/v3/filters/map-truefalse-filter.png)
+
+*Only fields of True/False type are available when selecting fields to map your filters to the widgets*
