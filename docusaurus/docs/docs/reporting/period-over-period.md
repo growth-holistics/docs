@@ -101,6 +101,4 @@ For example, when comparing weekly Revenue of January  2021 and February 2021 wi
 
 ## Note
 
-Since this feature is in beta, you might experience some bugs and unexpected operations.
-
-If you have any concerns or feedback about the feature, please reach out to us via support@holistics.io.
+If you want to be a beta tester, please reach out to us via support@holistics.io.
