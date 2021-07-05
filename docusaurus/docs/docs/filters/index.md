@@ -39,7 +39,7 @@ The basic steps to add a new dashboard filter are:
 4. Toggle on the widgets that you want to control, and map the filter to a widget's field
   Notes: 
   - You can only map the filter to fields of the same data type.
-  - You can map the filter to **all fields available** in the widget's dataset, not just the ones you used to create the visualization.
+  - You can map the filter to **any field available** in the widget's dataset, not just the ones you used to create the visualization.
 
 ![filters](https://res.cloudinary.com/holistics/image/upload/v1586837581/filters_j1vnku.gif "filters")
 

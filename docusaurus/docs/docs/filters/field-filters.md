@@ -28,7 +28,7 @@ Field filters have some neat properties:
 
   ![](https://cdn.holistics.io/docs/v3/filters/filter-map-same-type.png)
 
-  *A filter created from the **Category** field is recognized as a Text filter, and can only be mapped to a Text field*
+  *A filter created from the **Category** field is recognized as a Text filter, and can only be mapped to Text fields*
 
   For more details on the properties of filters on each data type, please visit the individual pages.
 
@@ -43,5 +43,5 @@ Field filters have some neat properties:
 
 
 **Notes:** 
-  - Since the mapping is automated, please make sure that the mapping is exactly what you need. You may want to map a filter to a different field.
+  - Since the mapping is automated, please make sure that the mapping is exactly what you need. You may want to map the filter to a different field of the widget.
   - It is **not required** to map the field filter to the exact same field in the widget. You can **map it to any fields** of the same data type.

@@ -23,17 +23,15 @@ Holistics provides a few basic date comparison operators:
 
 The follow sections describe in details the behavior of each operator on your data.
 
+> **Note:** The examples below are taken from BigQuery. The syntax may differ from the database you are working with.
+
 ### Last, Next
 When selecting these operators, you can also choose a **modifier** to specify the time unit (day, week, month, year) to look back/look forward from. For example:
 - Last 180 days
 - Last 3 months
 - Last 1 year
 
-Holistics will use the operator and the modifier to construct the filter condition in the final query. How it works:
-
-1. Holistics use `current_date` as the base boundary, and then generate a second time boundary using the selected filter values.
-2. Holistics will **truncate** the date field and the boundaries using the selected time unit, and then **compare the truncated values**. 
-2. When comparing, Holistics use **"greater than/less than operators (>, <)"**  on the `current_date` side, and use **"greater than or equal to/less than or equal to"** signs on the other boundary.
+Holistics will use the modifier and filter value to generate the boundaries, and use it in the final query.
 
 How it looks in action:
 
@@ -43,23 +41,29 @@ How it looks in action:
 - Last 3 months
   ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-month.png)
 
-This means that if today is July 15th and you use "Last 3 months" condition, you will get data of April, May, Jun, and **no data of July**.
+  This means that if today is July 15th and you use "Last 3 months" condition, you will get data of April, May, Jun, and **no data of July**.
+
+- Last 1 year
+  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-year.png)
+
+  This means that if today is July 15th, 2021 and you use "Last 1 year" condition, you will only get data of the year 2020, and **no data of 2021**.
+
 
 ### Before, After
 
-With `before` and `after` operator, Holistics will also use **"greater than/less than" operators (>, <)**  to compare the date field with the filter value:
+With `before` and `after` operator, any data points that lie on the date selected will be excluded:
 
 ![](https://cdn.holistics.io/docs/v3/filters/date-operator-before.png)
 
 ### Between
 
-With `between` operator, Holistics will use **"greater than/less than or equal to" operators (>=, <=)** to compare the date field with the boundary values:
+With `between` operator, data points that lie on the boundaries will be included:
 
 ![](https://cdn.holistics.io/docs/v3/filters/date-operator-between.png)
 
 ### Is on
 
-With `is on` operator, Holistics will also use **"greater than/less than or equal to" operators (>=, <=)** to compare the date field with the selected date:
+With `is on` operator, you will get the data of the exact date tha tyou selected
 
 ![](https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png)
 
