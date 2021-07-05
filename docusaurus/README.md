@@ -1,6 +1,8 @@
-# Website
+# Holistics docs
 
-This website is built using [Docusaurus 2](https://v2.docusaurus.io/), a modern static website generator.
+[Holistics's docs](https://docs.holistics.io/docs/) is built using [Docusaurus 2](https://v2.docusaurus.io/), a modern static website generator.
+
+The sections below describes how to develop the docs locally.
 
 ## Installation
 
