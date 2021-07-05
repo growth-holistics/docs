@@ -26,12 +26,16 @@ The follow sections describe in details the behavior of each operator on your da
 > **Note:** The examples below are taken from BigQuery. The syntax may differ from the database you are working with.
 
 ### Last, Next
-When selecting these operators, you can also choose a **modifier** to specify the time unit (day, week, month, year) to look back/look forward from. For example:
+When selecting these operators, you can specify a number of time unit (day, week, month, year) to look back/look forward from. For example:
 - Last 180 days
 - Last 3 months
 - Last 1 year
 
-Holistics will use the modifier and filter value to generate the boundaries, and use it in the final query.
+Note that the filtering time period is a **whole period** according to the time unit.
+For example, **last 2 months** is the past 2 whole months, which:
+
+- is not equivalent to **last 60 days** or **last 61 days**, etc.
+- and does not include the current month because **the current month is not whole**.
 
 How it looks in action:
 
@@ -47,7 +51,6 @@ How it looks in action:
   ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-year.png)
 
   This means that if today is July 15th, 2021 and you use "Last 1 year" condition, you will only get data of the year 2020, and **no data of 2021**.
-
 
 ### Before, After
 
