@@ -21,23 +21,25 @@ Holistics provides a few basic date comparison operators:
 - is null
 - is not null
 
-The follow sections describe in details the behavior of each operator on your data.
+The following sections describe in details the behavior of each operator on your data.
 
-> **Note:** The examples below are taken from BigQuery. The syntax may differ from the database you are working with.
+> **Note:** The samples below are from a PostgreSQL database. The syntax may differ from the database you are working with.
 
 ### Last, Next
-When selecting these operators, you can specify a number of time unit (day, week, month, year) to look back/look forward from. For example:
+When selecting these operators, you can specify a number of time units (day, week, month, year) to look back/look forward. For example:
 - Last 180 days
 - Last 3 months
 - Last 1 year
 
 Note that the filtering time period is a **whole period** according to the time unit.
-For example, **last 2 months** is the past 2 whole months, which:
+For example, **last 2 months** will be resolved into "2 whole past months", which:
 
-- is not equivalent to **last 60 days** or **last 61 days**, etc.
-- and does not include the current month because **the current month is not whole**.
+- is not equivalent to last 60 days or last 61 days, etc., because different months have different numbers of days
+- and does not include the current month because **the current month is not whole**).
 
-How it looks in action:
+![](https://cdn.holistics.io/docs/v3/filters/time-unit-whole-partial.png)
+
+Examples of how the `last` operator will work:
 
 - Last 180 days
   ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-day.png)
@@ -52,6 +54,11 @@ How it looks in action:
 
   This means that if today is July 15th, 2021 and you use "Last 1 year" condition, you will only get data of the year 2020, and **no data of 2021**.
 
+
+In case you would like to include the current partial (not whole) time period, you can use [matches](date-filters.md#matches) operator instead. For example, use `last 3 months - today` to include both **data of the past 3 whole months** and **this partial month** up to the current date:
+
+![](https://cdn.holistics.io/docs/v3/filters/matches-last-3-months.png)
+
 ### Before, After
 
 With `before` and `after` operator, any data points that lie on the date selected will be excluded:
@@ -64,9 +71,11 @@ With `between` operator, data points that lie on the boundaries will be included
 
 ![](https://cdn.holistics.io/docs/v3/filters/date-operator-between.png)
 
+In case you would like to exclude data points that lie on the boundaries, you can use [matches](date-filters.md#matches) operator instead.
+
 ### Is on
 
-With `is on` operator, you will get the data of the exact date tha tyou selected
+With `is on` operator, you will get the data of the exact date that you selected
 
 ![](https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png)
 
@@ -178,7 +187,7 @@ The following table details the date range matching syntax and their behaviors.
 </td></tr>
 <tr><td><p><code>[start date] -/to [end date]</code></p>
 </td>
-<td><p>Cover all dates in range, <em>including end date</em>. <code>[date]</code> accepts both absolute and relative values.
+<td><p>Cover all dates in range, <strong>including end date</strong>. <code>[date]</code> accepts both absolute and relative values.
 Note: there must be spaces around the hyphen</p>
 </td>
 <td><p>2020-03-01 to 2020-04-01, last month end - today</p>
