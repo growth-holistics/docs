@@ -63,7 +63,7 @@ WHERE
 ```
 
 
-Finally, we will Full Join Set A and Set B, select `order_id` from Set B and `total_delivery_attempts` from Set A. By doing this, the order_id will be unique and fan-out issue no longer exists. 
+Finally, we will execute Inner Join Set A and Set B, select `order_id` from Set B and `total_delivery_attempts` from Set A. By doing this, the order_id will be unique and fan-out issue no longer exists. 
 
 The final query will be:
 ```sql
@@ -94,7 +94,7 @@ With total_delivery_attemps as (
  		T0."total_delivery_attempts"
  FROM
  		total_delivery_attemps T0
- FULL JOIN 
+ INNER JOIN 
  		distinct_order_id T1 on T0."order_id" = T1."order_id"
  
 ```
