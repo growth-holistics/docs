@@ -9,7 +9,7 @@ Parent-child filters limit the suggested values viewers can choose from in a fil
 For example, a dashboard has filters **Country** and **City**. If viewers choose Country = United States, they will only see the options of Chicago and New York in filter City
 
 <figure class='video-container'>
-  <video src="https://holistics-cdn.s3.amazonaws.com/docs/v3/parent-child-filter/parent-child-filter-demo-1.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/parent-child-filter/parent-child-filter-demo.mp4" autoplay="autoplay" muted loop controls>
   </video>
 </figure>
 
