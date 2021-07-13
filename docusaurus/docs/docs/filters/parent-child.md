@@ -1,9 +1,8 @@
 ---
 title: "Parent-Child Filters"
 ---
-*This feature is currently in active development. Please reach out if you want to become a beta tester.*
 
-## What is the Parent-Child Filters?
+## What is Parent-Child Filters?
 
 Parent-child filters limit the suggested values viewers can choose from in a filter (child) based on the selected values in other filters (parent)
 
