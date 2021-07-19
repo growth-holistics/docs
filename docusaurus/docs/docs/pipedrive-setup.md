@@ -3,7 +3,7 @@ title: "Pipedrive Setup"
 ---
 
 :::warning Deprecation
-Since December 2021, we are no longer updating and providing technical assistance for importing data from Pipedrive. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
+Since July 2021, we are no longer supporting the new version of importing data from Pipedrive. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
 :::
 
 :::info Related Resources
