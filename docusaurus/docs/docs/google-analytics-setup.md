@@ -4,7 +4,8 @@ id: google-analytics-setup
 ---
 
 :::warning Deprecation
-Since December 2021, we are no longer updating and providing technical assistance for importing data from Google Analytics. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
+Since July 2021, we are no longer supporting the new version of importing data from Google Analytics. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
+
 :::
 
 The **Google Analytics Data Model** lets you load your GA data into your relational databases via the <a href="https://developers.google.com/analytics/devguides/reporting/core/v4/" target="_blank">Google Analytics Reporting API</a>.
