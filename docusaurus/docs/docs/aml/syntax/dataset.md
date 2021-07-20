@@ -38,20 +38,21 @@ Dataset dataset_name {
   ]
 
   relationships: [
-    RelationshipConfig { 
-      // Relationship Config syntax goes here
-      rel: Relationship { 
-        type: 'many_to_one | one_to_many | one_to_one'
-        from: ref('model_name','dimension_name')
-        to: ref('model_name','dimension_name') 
-      }
-      active: true | false
-      direction: 'two_way | one_to_many'
-    }
+    // Relationship syntax go here
+
+    // relationship between model_a and model_b is many to one
+    rel(rel_expr: model_a.field_name > model_b.field_name, active: true, direction: 'two_way')
+
+    // relationship between model_a and model_b is one to one
+    rel(rel_expr: model_a.field_name - model_b.field_name, active: true, direction: 'two_way')
+
   ]
 
 }
 ```
+
+For more information about **relationship syntax**, please go to this [doc](/docs/aml/syntax/relationship.md)
+
 
 ## Parameter definition
 
@@ -85,15 +86,8 @@ Dataset raw_ecommerce {
   ]
 
 relationships: [
-  RelationshipConfig {
-      rel: Relationship { 
-        type: 'many_to_one'
-        from: ref('orders','user_id')
-        to: ref('users','id') 
-      }
-      active: true
-      direction: 'two_way'
-    }
+  // define relationship between orders and users is many to one
+  rel(rel_expr: orders.user_id > users.id, active: true, direction: 'two_way')
 ]
 }
 ```
