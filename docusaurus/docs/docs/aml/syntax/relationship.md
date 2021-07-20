@@ -43,7 +43,7 @@ Relationship relationship_name {
 }
 
 // Relationship imported from model file to dataset file
-import '../path/to/file/store/relationship' { relationship_name }
+import '../path/to/file/store/relationship_file' { relationship_name }
 RelationshipConfig {
   rel: relationship_name 
   active: true | false

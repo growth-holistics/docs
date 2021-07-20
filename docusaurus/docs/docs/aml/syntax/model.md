@@ -51,8 +51,8 @@ Model model_name {
 ## Query Model syntax
 
 ```jsx
-import 'path/to/model_a' {model_a}
-import 'path/to/model_b' {model_b}
+import 'path/to/model_a.model.aml' { model_a }
+import 'path/to/model_b.model.aml' { model_b }
 
 Model model_name {
   type: 'query'

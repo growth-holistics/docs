@@ -22,8 +22,8 @@ The syntax of Dataset includes 4 main components
 ## Dataset syntax
 
 ```jsx
-import 'path/to/model_a' {model_a}
-import 'path/to/model_b' {model_b}
+import 'path/to/model_a.model.aml' { model_a }
+import 'path/to/model_b.model.aml' { model_b }
 
 Dataset dataset_name {
   label: 'Dataset Label'
