@@ -18,10 +18,10 @@ For the relationship to be functional in the dataset, you need to also specify t
 ## Relationship syntax
 
 ```jsx
-// Relationship defined in dataset file
+// Relationship full form defined in dataset file
 RelationshipConfig {
   rel: Relationship { 
-    type: 'many_to_one | one_to_many | one_to_one'
+    type: 'many_to_one | one_to_one'
     from: ref('model_name','dimension_name')
     to: ref('model_name','dimension_name') 
   }
@@ -29,9 +29,15 @@ RelationshipConfig {
   filter_direction: 'two_way | one_to_many'
 }
 
+// Relationship short form defined in dataset file, relationship type > is many_to_one
+rel(rel_expr: model_a.field_name > model_b.field_name, active: true, direction: 'two_way')
+
+// Relationship short form defined in dataset file, relationship type - is one_to_one
+rel(rel_expr: model_a.field_name - model_b.field_name, active: true, direction: 'two_way')
+
 // Relationship defined in model file
 Relationship relationship_name {
-  type: 'many_to_one | one_to_many | one_to_one'
+  type: 'many_to_one | one_to_one'
   from: ref('model_name','dimension_name')
   to: ref('model_name','dimension_name')
 }
@@ -62,4 +68,4 @@ Parameter name     | Description
 -----------------  | ------------
 rel                | Define relationship that the config will be applied to
 active             | Determine should the current relationship be active in dataset 
-filter_direction   | Determine the filter direction (whether it's two_way or one_to_many) 
+direction          | Determine the filter direction (whether it's two_way or one_to_many) 
