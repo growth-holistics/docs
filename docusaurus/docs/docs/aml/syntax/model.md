@@ -22,7 +22,7 @@ Model model_name {
   owner: 'user@your-domain.com'
   data_source_name: 'data_source_name'
   
-  table_name: '"scheme"."table_name"'
+  table_name: '"schema"."table_name"'
 
   dimension dimension_name_1 {
     // dimension 1 definition
