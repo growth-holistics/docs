@@ -5,7 +5,7 @@ title: "Dataset syntax"
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 :::info
-Please note that the dataset file has the extension `.dataset.aml`. Its full name is `dataset_name.model.aml`.
+Please note that the dataset file has the extension `.dataset.aml`. Its full name is `dataset_name.dataset.aml`.
 :::
 
 ## Dataset syntax definition 
