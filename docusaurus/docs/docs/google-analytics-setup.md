@@ -4,7 +4,7 @@ id: google-analytics-setup
 ---
 
 :::warning Deprecation
-Since July 2021, we are no longer supporting the new version of importing data from Google Analytics. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
+Since December 2021, we are no longer supporting the new version of importing data from Google Analytics. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
 
 :::
 
