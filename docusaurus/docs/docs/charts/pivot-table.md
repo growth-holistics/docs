@@ -1,33 +1,53 @@
 ---
 title: "Pivot Table"
 ---
-Pivot Table is a visualization type that aggregates data by combinations of dimensions and measures.  Pivoting data is a useful and essential technique in the business world, so we have written a dedicated blog post explaining [What is a Pivot Table](https://www.holistics.io/blog/what-is-a-pivot-table/) and how to use it.
+**Pivot Table**, which is similar to Excel Pivot, is a visualization type that aggregates data in a meaningful way by combinations of dimensions and measures. <br/>
+It is particularly useful if you still want to present your data in table form, but with more meaningful aggregations like sum, average, min, max...
 
-## When to use Pivot Table?
+![](https://cdn.holistics.io/docs/pivots/pivot_1.png)
 
-Pivot Table is useful when you still want to present your data in table form, but with more meaningful aggregations like sum, average, min, max...
+In general, pivoting data is a useful and essential technique in the business world, so we have written a dedicated blog post detailedy explaining [What is a Pivot Table](https://www.holistics.io/blog/what-is-a-pivot-table/) and how to use it.
 
+## Basic Setup
 
+It is very easy to create Pivot Table in Holistics. A Pivot Table has to contain at least 1 row (or column) field and 1 Value field: 
+- In **Rows** and **Columns** fields, select the dimensions that you want to aggregate your data on.
+- In **Values** field, select the column that you want to aggregate. Note that the Values field always contains an aggregation.
 
-![](https://cdn.holistics.io/docs/readme/b890500-pivot1.png)
+![](https://cdn.holistics.io/docs/pivots/pivot_gif.gif)
 
-## Create a Pivot Table
+## Filter / Condition
 
-It is very easy to create Pivot Table in Holistics. In **Rows** and **Columns** fields**,** select the dimensions that you want to aggregate your data on. In Values field, select the column that you want to aggregate. Note that the Values field always contains an aggregation.
+You can use our Conditions to filter out your data:  
+![](https://holistics-cdn.s3.amazonaws.com/docs/pivots/pivot_filter.gif)
 
-![](https://cdn.holistics.io/docs/readme/8c20c60-pivot2.png)
+:::caution
+Holistics will first applies the filter, and then pivot the data. 
+:::
 
-## Sorting
+## Sort
 
-There are two ways to sort data in Pivot Table:  
+**Sort function in Pivot** allows you to get insights by re-ordering your pivot table in a more meaningful way. 
+There are two ways to sort data in Pivot Table:
 - Go to Pivot Table → Add field to sort, and select sort order on Viz Settings → Get Result; or
 - Click on Angle icon on Pivot Header
 
-Note that you are only able to sort fields that are using in Pivot Table. 
-
 ![](https://cdn.holistics.io/docs/readme/f0de943-Untitled.gif)
 
-## Styling options
+Note that you are only able to sort fields that are using in Pivot Table. 
+
+## Totals and Sub-totals
+### Grand totals
+Grand totals are the final amounts aggregating all values in a pivot table:
+- **Column Grand total** is the row that displays summary totals calculated against all rows.
+- **Row Grand total** is the column that displays summary totals calculated against all columns.
+To enable Grand totals for Pivot Table, you can **open the Styling tab** **> Enable Row total / Column total toggle.**  
+
+### Sub total
+Similarly, Holistics also supports **Sub-totals** in Pivot Table. Sub-totals are the amount aggregating values in a specific sub-category. <br/>
+To enable Sub-totals for Pivot Table, you can **open the Styling tab** **> Enable Sub-totals toggle.**
+
+## Styling options 
 
 ![](https://cdn.holistics.io/docs/readme/57f6405-styling_pivot.png)
 
@@ -41,9 +61,18 @@ Note that you are only able to sort fields that are using in Pivot Table.
 
 Conditional Formatting in Pivot Table works the same as in [Table](table.md).
 
-### Aggregation
+## How Holistics calculates Totals / Sub-totals
 
-- Grand Total:
-    - Row Total: the sum of all values on a row
-    - Column Total: The sum of all values on a column
-- Sub Total: Total of values by some dimensions
+Technically, **Totals concept** refers to the total value of a measure within a category (a category is a group of zero or more dimension values)
+
+- When the category has all the dimensions of the Explore, **Total** is the Measure (Value field) itself
+- When the category has less dimensions than the Explore, **Totals** are the Sub-totals
+- When the category has zero dimensions, **Totals** are the Grand totals
+
+## FAQs
+
+**1. I want to enable / disable Row sub-totals and Column sub-total separately. How should I do?** <br/>
+Currently, we haven't supported turning on/off these two types of sub-totals independently. If it has high impact on your business, you can share with us more details about your case via support ticket.
+
+**2.  I want to use some Pivot functions, such as collapsing rows/columns, resizing...,  but I can find them in Holistics. How can I use it?** <br/>
+Currently we haven't supported these functions yet, but our team is actively developing them. If it has high impact on your business, you can share with us more details about your case via support ticket.
