@@ -2,7 +2,7 @@
 title: 'Support for importing data from non-SQL Sources has ended'
 ---
 
-Holistics had supported importing data from non-SQL sources for the past few years. But the time came for us to invest our resources toward more meaningful things we believe in. Therefore, we made a tough decision to stop supporting the new version of importing data from other applications including **Google Analytics, Facebook Ads, and Pipedrive**. This means our support team is still available to help you with the current version of the connector. However, if there is a new update from those sources, we cannot assist you.
+Holistics had supported importing data from non-SQL sources for the past few years. But the time came for us to invest our resources toward more meaningful things we believe in. Therefore, we made a tough decision to stop supporting the new version of importing data from other applications including **Google Analytics, Facebook Ads, and Pipedrive** since December 2021. This means our support team is still available to help you with the current version of the connector. However, if there is a new update from those sources, we cannot assist you.
 
 ## What happens if I still need to import data from these non-SQL sources?
 
