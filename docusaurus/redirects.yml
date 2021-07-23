@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/storage-mode
+    dst: /docs/storage-settings
+
   - src: /guides/third-party-models
     dst: /guides/consolidate-data-from-different-sources
 
