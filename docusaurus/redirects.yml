@@ -1,12 +1,10 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+
   - src: /guides/add-and-manage-your-model-relationships
     dst: /docs/data-model#relationship
 
-  - src: /guides/add-and-manage-your-model-relationships
-    dst: /docs/storage-settings
-  
   - src: /docs/storage-mode
     dst: /docs/storage-settings
 
