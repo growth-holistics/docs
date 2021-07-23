@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /guides/third-party-models
+    dst: /guides/consolidate-data-from-different-sources
+
   - src: /guides/build-year-over-year-metrics
     dst: /guides/build-period-over-period-metrics
 
