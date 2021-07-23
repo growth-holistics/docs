@@ -559,3 +559,6 @@ redirects:
     dst: /docs/modeling
   - src: /docs/data-modeling-syntax
     dst: /docs/modeling/query-syntax
+
+  - src: /docs/embedded-analytics-v2/
+    dst: /docs/embedded-analytics/
