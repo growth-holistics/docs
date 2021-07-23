@@ -22,7 +22,7 @@ Model model_name {
   owner: 'user@your-domain.com'
   data_source_name: 'data_source_name'
   
-  table_name: '"scheme"."table_name"'
+  table_name: '"schema"."table_name"'
 
   dimension dimension_name_1 {
     // dimension 1 definition
@@ -51,8 +51,8 @@ Model model_name {
 ## Query Model syntax
 
 ```jsx
-import 'path/to/model_a' {model_a}
-import 'path/to/model_b' {model_b}
+import 'path/to/model_a.model.aml' { model_a }
+import 'path/to/model_b.model.aml' { model_b }
 
 Model model_name {
   type: 'query'

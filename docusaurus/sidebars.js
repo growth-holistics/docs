@@ -129,8 +129,8 @@ module.exports = {
             'docs/filters/field-filters',
             'docs/filters/text-filters',
             'docs/filters/number-filters',
-            'docs/filters/date-filters',
             'docs/filters/truefalse-filters',
+            'docs/filters/date-filters',
             'docs/top-bottom-n-filter',
             'docs/filters/parent-child',
           ]
@@ -138,7 +138,7 @@ module.exports = {
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
-        'docs/reporting/period-over-period',
+      
         
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
@@ -202,8 +202,9 @@ module.exports = {
             'guides/map/improve-map-precision',
           ]
         },
-            'docs/themes-and-colors',
+        'docs/themes-and-colors',
         'docs/data-format',
+        'docs/reporting/period-over-period',
       ]
     },
     {

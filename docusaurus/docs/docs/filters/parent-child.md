@@ -1,37 +1,57 @@
 ---
-title: "Parent-Child Filters (coming soon)"
+title: "Parent-Child Filters"
 ---
-*This feature is currently in active development. Please reach out if you want to become a beta tester.*
 
-## What is the Parent-Child Filters?
+## What is Parent-Child Filters?
 
-Parent-child filters limit the options viewers can choose from in a filter (child) based on the selected values in other filters (parent)
+Parent-child filters limit the suggested values viewers can choose from in a filter (child) based on the selected values in other filters (parent)
 
-For example, a dashboard has filters Country and City. If viewers choose Country = United States, they will only see the cities of the U.S in City suggested values.
+For example, a dashboard has filters **Country** and **City**. If viewers choose Country = United States, they will only see the options of Chicago and New York in filter City
 
-![https://cdn.holistics.io/docs/v2/readme/a6579bb-parent_child_filters.gif](https://cdn.holistics.io/docs/v2/readme/a6579bb-parent_child_filters.gif)
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/parent-child-filter/parent-child-filter-demo.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
 
+## How to set up Parent-Child filters
+To set up the Parent-Child filters, you need at least 2 filters: one as the Parent and one as the Child. The Parent filter limits the suggested values of the Child filter.
 
+In Holistics, we will start at the Parent filter and link it to the Child filter. In this example, the Parent filter is **Country** and the Child filter is **City**.
+
+1. Edit the Country filter, then go to the **Child Filters** section. Toggle on to start linking.
+2. Find the filter you want to limit the suggested values (in this case: **City**), and toggle it on.
+
+<figure class='video-container'>
+  <video src="https://holistics-cdn.s3.amazonaws.com/docs/v3/parent-child-filter/parent-child-filter-setup.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
+
+**Notes:**
+- Some filters in the Child Filters section cannot be toggled on because the filter type is not [Field](https://docs.holistics.io/docs/filters/field-filters). For more information, please visit the Parent-child filter relationship section.
+- One Parent filter can have many Child filters and vice versa.
 
 ## How does the Parent-Child filter work?
 
-When viewers open the field suggestion of the Child filter, Holistics will run a query with the condition of the **Child filter's definition and the selected values of the Parent filter**.
+When viewers open the field suggestion of the Child filter, Holistics will run a query with the condition of the **Child filter's settings and the selected values of the Parent filter**.
 
-Then it will return the results in the drop-down for users to choose from.
+Then it will return the results in a drop-down for users to choose from.
 
 Let's take the Country - City filter example.
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/parent-child-filter/pcfilter-before.png)
 
-When viewers select Country filter value = United States, nothing will happen, yet.
+When viewers select **Country** filter value = United States, nothing will happen, yet.
 
-When viewers click on the City filter to open the drop-down, Holistics will find **all the cities in the database that belong to the United States**, then return the results as suggested values in the City filter drop-down.
+When viewers click on the **City** filter to open the drop-down, Holistics will find **all the cities in the database that belong to the United States**, then return the results as suggested values in the City filter drop-down.
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/parent-child-filter/prfilter-after.png)
 
 ### Parent-Child relationship
 
-Whether a Parent filter can limit the Child filter's values depending on a few factors as below:
+Whether a Parent filter can limit the Child filter's values depends on 3 factors:
+- The filter type of the Child filter
+- The relationship of the models that contain the fields from which the Parent filter and Child filter are created
+- The dataset that contains the models above
 
 | Case no. | Parent filter type | Child filter type | Model relationship | Same dataset? | Result |
 | -- | -- | -- |-- |-- |-- |
@@ -42,3 +62,8 @@ Whether a Parent filter can limit the Child filter's values depending on a few f
 | 5 | Field | Non-field | | | Not linkable |
 | 6 | Non-field | Field | Yes | | Linkable |
 | 7 | Non-field | Field | No | | Linkable but Parent's values do not limit Child's values |
+
+### Parent-Child direction
+When you link a Parent to Child filter, it's a one-way direction. This means when you select a value in Parent, it will limit the Child filter's suggested values. If you select a value in Child, it will not limit the Parent filter's suggested values.
+
+If you want to make it a two-way direction, you can link the Child to the Parent following the same process in How to set up Parent-Child filter. Please be mindful that these might lead to unwanted results for viewers.

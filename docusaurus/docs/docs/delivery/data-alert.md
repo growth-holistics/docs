@@ -6,11 +6,40 @@ slug: '/docs/delivery/data-alert/'
 ## Introduction
 Data Alert allows users to receive automatic notifications when the data meets certain conditions, so they can make timely and strategic decisions for their business.
 
+![Example of an email alert](https://cdn.holistics.io/docs/v3/data-alert/data-alert-message.png)
+
+## How to create an alert
+To start creating an alert, select **Data Alert** from the menu icon of the report > click **Create New Alert**
+
+Then fill in the following sections:
+- **Alert Conditions:** Select the condition that you want your data to meet.
+- **Check Frequency:** specify how often you want Holistics to check if your data meets the condition set in Alert Conditions.
+- **Alert destination and message**: Select the channel you want to send the alert to (Email/Slack) and the message you want to include in the alert.
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-setup-demo.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
+
+## How to manage alerts
+There are two ways to manage the alerts you have created.
+
+- To manage **all the alerts of a report**, click on the menu icon "..." in the top right of a report, select Data Alert.
+
+  At the Data Alert modal, you can view basic information of an alert: Title, Frequency, and Destination. Clicking on the menu icon "..." will give you 3 options: Edit, pause or delete an alert.
+
+  ![](https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-report.png)
+
+- To manage **all the alerts you have created**, click on Tools > Data Alert. Here, you can filter out alerts whose channels are Email or Slack.
+
+  ![](https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-all.png)
+
+
 ## How Data Alert works
 ### High level
-Holistics Data Alert will be applied on each individual widget. Holistics will check the widget results at a user-specified frequency. Then, if the results match a certain set of conditions, our system will send an alert to users via Slack, Email or Webhook.
+Holistics Data Alert will be applied on each individual widget. Holistics will check the widget results at a user-specified frequency. Then, if the results match a certain set of conditions, our system will send an alert to users via the selected channel.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/data-alert/alert-high-level.png)
+![](https://cdn.holistics.io/docs/v3/data-alert/alert-high-level.png)
 
 ### Details
 Holistics Data Alert comprises of three main components:
@@ -18,21 +47,30 @@ Holistics Data Alert comprises of three main components:
 - Alert Frequency
 - Alert Destination
 
-#### Alert Conditions
+#### 1. Alert Conditions
 
 Alert Conditions are the criteria that the data must meet in order for the alert to be triggered. It contains a field, an operator, and a value.
 The fields that you can select are limited to fields used in the widgets.
-> If that field is removed from the widget settings, it will also be removed from the Alert Condition and displayed as "Invalid field". The Alert will still run, but it will fail and will notify you via email.
 
-#### Alert Frequency
+> If a field is removed from the widget settings, it will also be removed from the Alert Condition and displayed as "Invalid field". The alert will still run, but it will fail and will notify you via email.
+
+Note: When the alert runs, it will scan the complete explore result, then send an alert if any record in the result matches the conditions
+
+#### 2. Alert Frequency
 
 Alert Frequency specifies how often Holistics checks if the widget results meet the Alert Conditions.
+
 For example, you have a widget for "App's Daily Active Users". You want to be notified when the number of daily users passes 1000.
-If you set the Alert Frequency to be Daily at 8:00 AM, Holistics will start checking the number at 8:00 AM every day to see if it is over 1000 or not.
+If you set the Alert Frequency to be Daily at 8:00 AM, Holistics will start checking the data at 8:00 AM every day to see if it is over 1000 or not.
 
-#### Alert Destination
+#### 3. Alert Destination
 
-In Alert Condition, users can specify which channel they want to receive the Alert. Holistics supports 3 channels: Slack, Email and Webhook.
+In Alert Condition, users can specify which channel they want to receive the alert. Holistics supports 2 channels: Slack and Email (Webhook is coming soon)
+
+## Upcoming
+
+- Support Business Calculations fields for Alert Conditions
+- Support attachment files with format: PDF, PNG, CSV, Excel
 
 ## Beta test Data alert
 If you're interested in testing the beta version of feature, please let us know at product@holistics.io!

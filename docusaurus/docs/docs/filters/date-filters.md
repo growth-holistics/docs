@@ -3,18 +3,17 @@ title: "Date Filters"
 ---
 ## What is Date Filter?
 
-Date Filter is one of the manual-input filter types that can create filtering conditions on time-base fields.
-For example:
-- To see revenue on a specific date
-- To see user growth in the last 3 weeks
+Date Filter allows you to filter your data using conditions on time values.
 
-Date Filter can be applied to fields of Date and Datetime [data type](/docs/data-types.md).
+Date Filter can be applied to fields of both Date and Datetime [data types](/docs/data-types.md).
 
 ![](https://cdn.holistics.io/docs/readme/b02d061-Selection_193.png)
 
-## Date Operators
+## Basic date comparison operators
 
-- last, next: when selecting these operators, you can also choose a **modifier** to specify the time unit (day, week, month, year)
+Holistics provides a few basic date comparison operators:
+
+- last, next
 - between
 - before
 - after
@@ -22,11 +21,69 @@ Date Filter can be applied to fields of Date and Datetime [data type](/docs/data
 - is null
 - is not null
 
+The following sections describe in details the behavior of each operator on your data.
+
+> **Note:** The samples below are from a PostgreSQL database. The syntax may differ from the database you are working with.
+
+### Last, Next
+When selecting these operators, you can specify a number of time units (day, week, month, year) to look back/look forward. For example:
+- Last 180 days
+- Last 3 months
+- Last 1 year
+
+Note that the filtering time period is a **whole period** according to the time unit.
+For example, **last 2 months** will be resolved into "2 whole past months", which:
+
+- is not equivalent to last 60 days or last 61 days, etc., because different months have different numbers of days
+- and does not include the current month because **the current month is not whole**).
+
+![](https://cdn.holistics.io/docs/v3/filters/time-unit-whole-partial.png)
+
+Examples of how the `last` operator will work:
+
+- Last 180 days
+  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-day.png)
+
+- Last 3 months
+  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-month.png)
+
+  This means that if today is July 15th and you use "Last 3 months" condition, you will get data of April, May, Jun, and **no data of July**.
+
+- Last 1 year
+  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-year.png)
+
+  This means that if today is July 15th, 2021 and you use "Last 1 year" condition, you will only get data of the year 2020, and **no data of 2021**.
+
+
+In case you would like to include the current partial (not whole) time period, you can use [matches](date-filters.md#matches) operator instead. For example, use `last 3 months - today` to include both **data of the past 3 whole months** and **this partial month** up to the current date:
+
+![](https://cdn.holistics.io/docs/v3/filters/matches-last-3-months.png)
+
+### Before, After
+
+With `before` and `after` operator, any data points that lie on the date selected will be excluded:
+
+![](https://cdn.holistics.io/docs/v3/filters/date-operator-before.png)
+
+### Between
+
+With `between` operator, data points that lie on the boundaries will be included:
+
+![](https://cdn.holistics.io/docs/v3/filters/date-operator-between.png)
+
+In case you would like to exclude data points that lie on the boundaries, you can use [matches](date-filters.md#matches) operator instead.
+
+### Is on
+
+With `is on` operator, you will get the data of the exact date that you selected
+
+![](https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png)
+
 ## Matches
 
 ![](https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif)
 
-Using NLP, `matches` operator can smartly translate the text you input to a time range.
+`matches` is a special operator that can smartly translate time expressions in natural language to exact date ranges.
 
 Examples of valid syntax:
 - yesterday
@@ -37,6 +94,8 @@ Examples of valid syntax:
 - 19:00 yesterday to now
 - Dec 2018 - 1/1/2020
 - 1998 - 2018
+
+The `matches` operator can be used for exact date matching and date range matching.
 
 ### Exact date
 
@@ -103,9 +162,10 @@ Both absolute and relative date values are acceptable.
   </tbody>
 </table>
 
-### Date / Time range
+### Date range
 
-Note: We only support Date Range at the moment, please [leave us a note](https://form.jotform.com/201562151159045) if Time range is critical to you.
+The following table details the date range matching syntax and their behaviors.
+
 <table>
   <thead>
     <th>Format</th>
@@ -127,7 +187,7 @@ Note: We only support Date Range at the moment, please [leave us a note](https:/
 </td></tr>
 <tr><td><p><code>[start date] -/to [end date]</code></p>
 </td>
-<td><p>Cover all dates in range, <em>including end date</em>. <code>[date]</code> accepts both absolute and relative values.
+<td><p>Cover all dates in range, <strong>including end date</strong>. <code>[date]</code> accepts both absolute and relative values.
 Note: there must be spaces around the hyphen</p>
 </td>
 <td><p>2020-03-01 to 2020-04-01, last month end - today</p>
@@ -165,3 +225,4 @@ Note: there must be spaces around the hyphen</p>
   </tbody>
 </table>
 
+> **Note:** We only support Date range matching at the moment. Please [leave us a note](https://form.jotform.com/201562151159045) if **Time range matching** is critical to you.

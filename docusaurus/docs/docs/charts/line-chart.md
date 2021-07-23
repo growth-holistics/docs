@@ -85,7 +85,9 @@ If you want to use multiple Y-axes, there should be only two Y-axes at most, and
     - **Min, Max:** by default, this will choose the min and max value of your data, but here you can specify the minimum and maximum limit of your Y-axis
     - **Show data label:** show the raw number of data points in your series
     - **Stack series:** when a series is split into different groups, this option will stack your groups on one another. You can either display the stack using raw value, or use percentage.
-    - **Display "Total" value in tooltip**
+    - **Display "Total" value in tooltip** 
+      - Totals only work if your measures (in Y-axes) are broken down by Legend; 
+      - Totals are calculated per measures. 
     - **Group small values into "Others":** this is useful when you have too many groups. It will only show the most prominent ones, and gather groups with small values into the "Others" category. You can specify the number of original groups to be displayed.
 
 ![](https://cdn.holistics.io/docs/readme/85feb43-Selection_453.png)
