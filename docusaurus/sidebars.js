@@ -7,7 +7,7 @@ module.exports = {
         'docs/intro',
         'docs/key-concepts',
         'docs/difference',
-        'docs/philosophy',
+        // 'docs/philosophy',
       ]
     },
     {
