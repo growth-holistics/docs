@@ -332,6 +332,7 @@ module.exports = {
       items: [
         'guides/filter-by-measure',
         'guides/p-o-p',
+        'guides/join-tables',
       ]
     },
     {
