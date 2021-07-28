@@ -67,7 +67,7 @@ Example: A subject like this **Sales report for {{$today}}** will become **Sales
 
 ## Setting Sender Name & Email Address
 
-We allow customizing sender name and address of these scheduled email. You can find this in [*Admin Settings*](settings.md#email-schedule-settings). 
+We allow customizing sender name and address of these scheduled email. You can find this in [*Admin Settings*](settings.md). 
  
 ## Failure Notification
 
