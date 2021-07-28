@@ -9,6 +9,7 @@ Holistics currently support the following SQL databases:
 - PostgreSQL
 - MySQL
 - Microsoft SQL Server
+  - Azure DB via Microsoft SQL Server
 - Google BigQuery
 - Amazon Redshift
 - Snowflake
