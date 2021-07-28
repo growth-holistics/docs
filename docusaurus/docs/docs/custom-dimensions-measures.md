@@ -66,7 +66,7 @@ I can also make use of my aforementioned fields by creating another field named 
 
 Notes:
 - When you use Persistence setting, Custom Dimensions will not be persisted to the database.
-- You can use your SQL DB's equivalent of the `CAST()` operation in a custom dimension to create a new field with the new datatype.
+- You can use your SQL DB's equivalent of the `CAST()` operation in a custom dimension to create a new field with the new datatype. e.g. e.g. CAST( {{ #THIS.fielda }} AS INTEGER )
 
 ## Adding measures to data model
 
