@@ -53,7 +53,7 @@ Model users {
 
 To add a custom dimension:
 
-1. Go to the model view UI, click **Add -> Calculated Column**,
+1. Go to the model view UI, click **Add -> Custom Dimension**,
 2. Input field name and SQL formula.
 3. Click **Create**, and a new column named will be created
 
