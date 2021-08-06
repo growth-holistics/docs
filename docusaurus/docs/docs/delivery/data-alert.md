@@ -1,5 +1,5 @@
 ---
-title: "Data Alert (Coming soon)"
+title: "Data Alert (Closed Beta)"
 slug: '/docs/delivery/data-alert/'
 ---
 
@@ -39,7 +39,7 @@ There are two ways to manage the alerts you have created.
 ### High level
 Holistics Data Alert will be applied on each individual widget. Holistics will check the widget results at a user-specified frequency. Then, if the results match a certain set of conditions, our system will send an alert to users via the selected channel.
 
-![](https://cdn.holistics.io/docs/v3/data-alert/alert-high-level.png)
+![](https://cdn.holistics.io/docs/v3/data-alert/data-alert-data-flow.png)
 
 ### Details
 Holistics Data Alert comprises of three main components:
