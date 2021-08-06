@@ -1,6 +1,11 @@
 ---
 title: "Pipedrive Setup"
 ---
+
+:::warning Deprecation
+Since December 2021, we are no longer supporting the new version of importing data from Pipedrive. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
+:::
+
 :::info Related Resources
 [A Complete Guide to Build Reporting Analytics on MongoDB using Holistics for Free](https://www.holistics.io/blog/a-complete-guide-to-analyze-pipedrive-data-with-holistics-for-free/)
 :::

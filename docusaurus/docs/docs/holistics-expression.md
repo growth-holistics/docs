@@ -535,3 +535,18 @@ case(
     , else: sum(model.field_b)
 )
 ```
+
+### Can I add comments?
+
+You can add comments using `//` syntax:
+
+```sql
+sum(
+  // only take delivered orders
+  case(
+    when: order_derived.order_status == 'delivered'
+    , then: order_derived.item_value
+    , else: null
+  )
+)
+```

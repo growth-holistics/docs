@@ -74,6 +74,7 @@ Here's a [slide deck on the difference between Holistics 2.7 and Holistics 3.0.]
 Not all features in 2.0 are available in 3.0 yet. These are features **not yet** present in Holistics 3.0:
 
 - **Reporting:** No more Query Templates (replaced with Data Modeling), KPI Comparison Time Period
+- **Visualization** Inability to set [background color of widget](https://docs-v2.holistics.io/docs/widgets#widget-background) 
 - **Data Imports:** Google Drive import
 - **Data Delivery:** Data Alerts
 - **Filters:** Parent-child Filters, List filter (type), no more filter templates (replaced by filters 3.0)

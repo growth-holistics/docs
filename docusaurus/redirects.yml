@@ -2,6 +2,15 @@
 ---
 redirects:
 
+  - src: /guides/add-and-manage-your-model-relationships
+    dst: /docs/relationships
+
+  - src: /docs/storage-mode
+    dst: /docs/storage-settings
+
+  - src: /guides/third-party-models
+    dst: /guides/consolidate-data-from-different-sources
+
   - src: /guides/build-year-over-year-metrics
     dst: /guides/build-period-over-period-metrics
 
@@ -559,3 +568,6 @@ redirects:
     dst: /docs/modeling
   - src: /docs/data-modeling-syntax
     dst: /docs/modeling/query-syntax
+
+  - src: /docs/embedded-analytics-v2
+    dst: /docs/embedded-analytics

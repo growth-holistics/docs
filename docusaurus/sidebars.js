@@ -7,7 +7,7 @@ module.exports = {
         'docs/intro',
         'docs/key-concepts',
         'docs/difference',
-        'docs/philosophy',
+        // 'docs/philosophy',
       ]
     },
     {
@@ -332,6 +332,7 @@ module.exports = {
       items: [
         'guides/filter-by-measure',
         'guides/p-o-p',
+        'guides/join-tables',
       ]
     },
     {
@@ -369,7 +370,7 @@ module.exports = {
       label: 'Combining Data',
       items: [
         // 'guides/connect-to-data-warehouse',
-        'guides/third-party-models',
+        // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
         'docs/import-data',
       ]
