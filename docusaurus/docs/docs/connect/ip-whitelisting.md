@@ -11,10 +11,13 @@ Please consult with your SysOps, DBA to help you to whitelist our IP addresses. 
 
 ## IP Addresses to whitelist
 
-You can find the 2 IP addresses in your [Data Source Connection Form](https://secure.holistics.io/manage/data_sources) (click **New Data Source** to open the form). They are:
-* 188.166.198.14
-* 188.166.196.151
-
+You can find the 2 IP addresses in your **Data Source Connection Form**. Or, you can check your Data Center and then whitelist the compatible IPs: 
+* **APAC**: 
+    * 188.166.198.14
+    * 188.166.196.151
+* **EU**: 
+    * 157.245.16.185
+    * 157.245.16.186
 
 ![](https://cdn.holistics.io/docs/readme/877d08f-Group_2285.png)
 
