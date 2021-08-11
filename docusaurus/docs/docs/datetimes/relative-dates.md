@@ -8,7 +8,7 @@ Using NLP, matches operator can smartly translate the text you input to a time r
 
 ![](https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif)
 
-Using NLP, `matches` operator can smartly translate the text you input to a time range.
+Using NLP, `matches` operator can smartly translate the text you input to a time range. Do note that the `matches` operator resolves condition values at runtime, not when saving the report.
 
 Examples of valid syntax:
 - yesterday
