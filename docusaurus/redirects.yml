@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /tutorials/connect-to-datasource
+    dst: /docs/connect/
+
   - src: /guides/add-and-manage-your-model-relationships
     dst: /docs/relationships
 
