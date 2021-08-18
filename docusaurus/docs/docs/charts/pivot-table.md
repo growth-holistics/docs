@@ -63,11 +63,11 @@ Conditional Formatting in Pivot Table works the same as in [Table](table.md).
 
 ## How Holistics calculates Totals / Sub-totals
 
-Technically, **Totals concept** refers to the total value of a measure within a category (a category is a group of zero or more dimension values)
-
+Technically, the Total concept refers to the total value of a measure within a category (a category is a group of zero or more dimension values).
 - When the category has all the dimensions of the Explore, **Total** is the Measure (Value field) itself
-- When the category has less dimensions than the Explore, **Totals** are the Sub-totals
-- When the category has zero dimensions, **Totals** are the Grand totals
+- When the category has less dimensions than the Explore, **Totals** are the Sub-totals. The biggest Sub-totals are called **Row Totals** or **Column Totals** according to their placement in the result. 
+- When the category has zero dimensions, **Totals** are the Grand totals.
+Thus, Holistics calculates Totals by running additional queries which contain less dimensions than the original Explore.
 
 ## FAQs
 

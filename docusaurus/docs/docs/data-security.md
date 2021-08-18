@@ -52,7 +52,9 @@ We apply AES encryption before storing your credentials in our database. The cre
 Our DB server is under a private VPC network and is only accessible by our app servers.
 
 ## Where are your servers hosted?
-Our servers are hosted with a reputable data center provider based in Singapore.
+All of our servers are hosted with reputable data center providers:
+* Servers used for Asia-Pacific countries are in Singapore.
+* Servers used for European and American countries are in Franfurt (Germany).
 
 ## How do I track what data/reports my team has accessed?
 

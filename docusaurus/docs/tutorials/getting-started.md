@@ -32,6 +32,3 @@ In this tutorial, we will walk you through a basic Holistics workflow:
 
 
 To begin, head over to [Access Demo Account](access-demo-account.md) to get yourself a demo environment inside Holistics.
-
-
-> **Note:** Holistics requires **at least one connection** to a SQL database to work. The demo account used in this tutorial already has a demo database connected. If you are looking for instructions on how to connect to a database, please refer to [this guide](../guides/connect-to-data-warehouse.md).

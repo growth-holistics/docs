@@ -1,5 +1,5 @@
 ---
-title: "Data Alert (Coming soon)"
+title: "Data Alert (Closed Beta)"
 slug: '/docs/delivery/data-alert/'
 ---
 
@@ -12,6 +12,7 @@ Data Alert allows users to receive automatic notifications when the data meets c
 To start creating an alert, select **Data Alert** from the menu icon of the report > click **Create New Alert**
 
 Then fill in the following sections:
+- **Dashboard Filter (optional):** The dashboard filters will be applied to the widget result first, before Holistics checks if the widget result meets the Alert Conditions below.
 - **Alert Conditions:** Select the condition that you want your data to meet.
 - **Check Frequency:** specify how often you want Holistics to check if your data meets the condition set in Alert Conditions.
 - **Alert destination and message**: Select the channel you want to send the alert to (Email/Slack) and the message you want to include in the alert.
@@ -37,9 +38,11 @@ There are two ways to manage the alerts you have created.
 
 ## How Data Alert works
 ### High level
-Holistics Data Alert will be applied on each individual widget. Holistics will check the widget results at a user-specified frequency. Then, if the results match a certain set of conditions, our system will send an alert to users via the selected channel.
+Holistics Data Alert will be applied on each individual widget. Holistics will check the widget results at a user-specified frequency.
 
-![](https://cdn.holistics.io/docs/v3/data-alert/alert-high-level.png)
+Then, if the results match a certain set of conditions, our system will send an alert to users via the selected channel.
+
+![](https://cdn.holistics.io/docs/v3/data-alert/data-alert-data-flow.png)
 
 ### Details
 Holistics Data Alert comprises of three main components:
@@ -50,7 +53,7 @@ Holistics Data Alert comprises of three main components:
 #### 1. Alert Conditions
 
 Alert Conditions are the criteria that the data must meet in order for the alert to be triggered. It contains a field, an operator, and a value.
-The fields that you can select are limited to fields used in the widgets.
+The fields that you can select are limited to fields used in the widgets settings.
 
 > If a field is removed from the widget settings, it will also be removed from the Alert Condition and displayed as "Invalid field". The alert will still run, but it will fail and will notify you via email.
 
@@ -71,6 +74,19 @@ In Alert Condition, users can specify which channel they want to receive the ale
 
 - Support Business Calculations fields for Alert Conditions
 - Support attachment files with format: PDF, PNG, CSV, Excel
+
+## FAQ
+**1. Which role can add or edit a Data Alert?**
+Users with Admin and Analyst role can add or edit any Data Alerts
+
+**2. Can I edit/remove the Data Alert created by another person?**
+Yes, if your role in Holistics is Admin or Analyst, you can do that.
+
+**3. When to use Dashboard filters?**
+It's best to use Dashboard filters when you want to limit the widget results before Holistics checks if that result meets the Alert condition.
+
+Also, you might consider using Dashboard filters as an alternative to Alert Conditions when the field you want to set as Alert Conditions does not exist in the widget settings.
+
 
 ## Beta test Data alert
 If you're interested in testing the beta version of feature, please let us know at product@holistics.io!
