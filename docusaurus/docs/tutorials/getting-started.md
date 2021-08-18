@@ -20,7 +20,6 @@ In this tutorial, we will walk you through a basic Holistics workflow:
   - [Add custom fields](add-custom-fields.md)
   - [Create & Explore a Dataset](create-explore-dataset.md)
   - [Add Relationships](add-relationships.md)
-
 - Develop a Dashboard:
   - [Create a dashboard](create-a-dashboard.md)
   - [Add Widgets to the Dashboard](add-widgets.md)
@@ -29,6 +28,5 @@ In this tutorial, we will walk you through a basic Holistics workflow:
   - [Set up a Drill-through](use-drill-through.md)
   - [Schedule a Dashboard](schedule-dashboard.md)
   - [Transform your data](transform-data.md)
-
 
 To begin, head over to [Access Demo Account](access-demo-account.md) to get yourself a demo environment inside Holistics.
