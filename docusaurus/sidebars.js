@@ -15,6 +15,7 @@ module.exports = {
       label: 'Walkthrough Tutorial',
       items: [
         'tutorials/getting-started',
+        'tutorials/access-demo-account',
         {
           type: 'category',
           label: 'Develop a Dataset',
