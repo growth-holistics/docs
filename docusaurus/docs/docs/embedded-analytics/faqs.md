@@ -50,3 +50,9 @@ the Content Settings button and view the fourth item under Cookies.
 2. Make sure that the option **Block third-party cookies and site data** is unchecked.
 
 If this setting is checked, third-party scripts cookies are disallowed and access to localStorage may result in thrown SecurityError exceptions.
+
+## I saw a blank page when try to use the embedded frame at my local PC
+
+Due to our security policy, using HTTPS is enforced to prevent token leakage that might lead to your data leakage. It could be the case that your local environment doesn't set up HTTPS.
+
+To solve this problem, please embed the iframe inside a webpage that is served with HTTPS.
