@@ -235,6 +235,10 @@ html[data-theme="dark"] .feedback-form {
   margin: 0 auto;
 }
 
+ol ol, ol ul, ul ol, ul ul {
+  margin-top: 8px;
+}
+
 div.docSidebarContainer_3_JD,
 div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
   background: #F5F7F9;
