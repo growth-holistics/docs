@@ -20,6 +20,7 @@ All of our servers are hosted with reputable data center providers:
 
 * Our Asia-Pacific servers are located in Singapore
 * Our Europe servers are located in Frankfurt (Germany)
+* We're working to open up servers in US at the moment.
 
 ## Does Holistics store my data?
 
