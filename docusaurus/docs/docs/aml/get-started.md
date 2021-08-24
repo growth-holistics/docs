@@ -171,24 +171,11 @@ Dataset general_dataset {
   ]
 
   relationships: [
-    RelationshipConfig {
-      rel: Relationship { 
-        type: 'many_to_one'
-        from: ref('users','city_id')
-        to: ref('cities','id')
-      }
-      active: true
-      direction: 'two_way'
-    },
-    RelationshipConfig {
-      rel: Relationship { 
-        type: 'many_to_one'
-        from: ref('cities','country_code')
-        to: ref('countries','code') 
-      }
-      active: true
-      direction: 'two_way'
-    }
+    // define relationship between users and cities is many to one
+    rel(rel_expr: users.city_id > cities.id, active: true),
+
+    // define relationship between cities and countries is many to one
+    rel(rel_expr: cities.country_code > countries.code, active: true)
   ]
 }
 ```
