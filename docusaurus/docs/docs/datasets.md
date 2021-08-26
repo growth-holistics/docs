@@ -151,3 +151,16 @@ First, this is part of our mechanism to avoid fan-out issue. For more informatio
 
 Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data.
 
+## Show items with no data
+
+By default, Holistics will not present items with no data when exploring dataset. 
+
+For example, you have 2 models users and orders, the relationship between them is 1 to many. If you want to understand how many orders each user has, you will add in 2 fields: `users.name` and `count(orders.id)`. However, we will exclude users that have not made any purchases.
+
+![](https://cdn.holistics.io/docs/v3/datasets/users-orders.png)
+
+In order to include items with no data, you can toggle on the option `Include empty children rows` under `STYLE` > `Others` in our Visualization Settings. Please refer to the video below
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls></video>
+</figure>
