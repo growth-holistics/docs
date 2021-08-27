@@ -38,11 +38,11 @@ For each metric, PoP will generate an additional data series whose data points a
 In general, there are two main kinds of charts when comparing date period:
 
 1. ***Time-series*** chart
-2. ***Non time-series*** (categorical) chart
+2. ***Non-time-series*** (categorical) chart
 
-Time-series chart visualizes a sequence of data points indexed in time order. While non-time-series chart visualizes a sequence of data points without timestamps.
+Time-series chart visualizes a sequence of data points indexed in time order. While non-time-series chart visualizes a sequence of data points without timestamps. [Metric KPI](https://docs.holistics.io/docs/charts/metric-kpi) is a non-time-series chart.
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_time_series.png)
+![](https://cdn.holistics.io/docs/v3/pop/pop_time_series_2.png)
 
 For non-time-series charts, you need to set a filter on the PoP Date Field to narrow down the range. Without a filtering condition, two periods will return the same result.
 
@@ -54,7 +54,7 @@ For non-time-series charts, you need to set a filter on the PoP Date Field to na
 - Select preceding period
 - Compare more than two periods
 - Select Delta, Growth Rate, etc, between two values
-- PoP for Metrics KPI, Data Table, and Pivot Table
+- PoP for Data Table, and Pivot Table
 
 The order above is not our prioritized order. Feel free to reach out to us at support@holistics.io if you have any suggestions for improvement.
 
