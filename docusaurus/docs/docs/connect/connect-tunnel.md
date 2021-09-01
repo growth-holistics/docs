@@ -19,7 +19,9 @@ Unless you have special requirements or configurations, we strongly recommend yo
 ### A. Introduction
 With our automated bash script, connecting Holistics to your data source using a reverse tunnel is much faster and more convenient.
 
-**NOTE**: The script only fully supports Debian and RHEL based distros, and partially supports MacOS (see this [section](#running-automated-script-on-macos) for notes on MacOS). For other systems, please see this doc on [setting up the tunnel manually](#running-automated-script-on-macos).
+**NOTES**:
+* The script only fully supports Debian and RHEL based distros, and partially supports MacOS (see this [section](#running-automated-script-on-macos) for notes on MacOS). For other systems, please see this doc on [setting up the tunnel manually](#running-automated-script-on-macos).
+* The tunnel service only runs as one user per machine. Thus, within a single bastion server, please use the **same user** to setup all tunnel connections.
 
 ### B. Guide
 1. Enter the Display Name of the data source and choose your Database Type.
