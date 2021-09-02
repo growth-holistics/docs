@@ -40,7 +40,7 @@ Specifically, when the measure/aggregation is on the dimension model instead of 
 For example, let take the example above, when we sum the `delivery_attempts`, this query will run first inside `order` model to calculate total `delivery_attempts` for each order_id. Let's call this Set A
 ```sql
 SELECT
-  T0."order_id" AS "order_id",
+  T0."id" AS "order_id",
   SUM(T0."delivery_attempts") AS "total_delivery_attempts"
 FROM
   "ecommerce"."orders" T0
