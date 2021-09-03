@@ -152,6 +152,7 @@ module.exports = {
       items: [
         // 'docs/model-fields',
         'docs/modeling/query-syntax',
+        'docs/modeling/non-additive-measures',
         'docs/holistics-expression',
         'docs/business-calculation',
         'docs/data-types',
