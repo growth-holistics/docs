@@ -18,7 +18,7 @@ Table orders {
   id integer [PK]
   user_id integer
   created_at datetime
-	bigint order_value
+  bigint order_value
 }
 ```
 
