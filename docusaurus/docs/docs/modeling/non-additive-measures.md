@@ -56,7 +56,7 @@ FROM orders
 GROUP BY 1
 ```
 
-In this case, Revenue is a additive metric, and Active Users is a non-additive metric.
+In this case, Revenue is an additive metric, and Active Users is a non-additive metric.
 
 ## How does Holistics modeling layer work with non-additive measures?
 
