@@ -34,7 +34,7 @@ SELECT
   SUM(order_value) as daily_revenue -- correct
   COUNT(DISTINCT user_id) as daily_unique_users --correct
 FROM orders
-GROUP BY 1
+GROUP BY 1;
 
 -- Aggregate monthly
 CREATE TABLE orders_monthly AS
