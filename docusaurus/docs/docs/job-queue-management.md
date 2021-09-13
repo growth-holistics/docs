@@ -100,7 +100,7 @@ Below is the current list of queues (and their default slots, i.e. number of job
   <tr>
     <td>Email Schedule</td>
     <td>2</td>
-    <td>Executing schedule (Email, Slack, SFTP, Google Scheet)</td>
+    <td>Executing schedule (Email, Slack, SFTP, Google Sheet)</td>
   </tr>
   <tr>
     <td>Data Import</td>
