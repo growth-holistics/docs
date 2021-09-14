@@ -1,21 +1,61 @@
 ---
-title: "Date Drills"
+title: "Date Drill"
 ---
 
 ## Introduction
 
-When a visualization has a date/date-time axis, you can drill in different time levels (year, quarter, month, date, hour, minute).
+Date drill allows viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports.
 
-![](https://cdn.holistics.io/docs/readme/6b48844-75f6e8b-date_drill_release22.gif)
+This feature is helpful in helping you zoom out of the details to identify a trend, or look closely at day-to-day operations.
 
-Simply right-click on the chart → select a period → the chart will show the values aggregated up to that time period.
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/Drill/datedrill-intro.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
+
+## How to use Date Drill
+
+There are two ways to use Date Drill: using **report date drill** or **dashboard date drill**.
+
+### 1. Report date drill
+
+- Simply right-click on the report > select Date Drill > select the time granularity.
+- With report date drill, you change the time granularity of *one single report* at a time.
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/Drill/report-datedrill.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
+
+### 2. Dashboard date drill
+
+- Click on the Date drill drop-down on the right of the sticky panel > select the time granularity.
+- With dashboard date drill, you change the time granularity of *all reports* in the dashboard that meet the requirements specified in [Date drill requirements](#date-drill-requirements).
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/Drill/Dashboard-datedrill.mp4" autoplay="autoplay" muted loop controls>
+  </video>
+</figure>
+
+## Date drill requirements
+
+There are two requirements for date drill to work:
+
+1. The report must contain a date field in the X-axis/Legend (depending on the chart type)
+2. The report must be created from one of the following visualization types:
+    - [Area chart](/docs/charts/area-chart)
+    - [Bar chart](/docs/charts/bar-chart)
+    - [Column chart](/docs/charts/column-chart)
+    - [Combination chart](/docs/charts/combination-chart)
+    - Funnel chart
+    - [Line chart](/docs/charts/line-chart)
+    - Pyramid chart
 
 ## Mechanism
 
+When using date drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](/docs/explore-data#how-to-start-exploring).
 
-:::warning Date Drills only affects the result set of your SQL report
-Date Drills does not alter the SQL of your report - it only performs aggregations on the resulted data. Do take care when you work with averages or ratios to avoid incompatible drillings. 
+Date drill provides a temporary view of the data by different time levels. Therefore, if the viewer refreshes the dashboard, the report that they previously used date drill on will revert to the default date transformation (set by the report creator in Visualization Settings).
 
-For example, your original result set contains Daily average order value (AOV). Using Date Drills to aggregate it to Monthly level may not make sense as you will take ***average of averages***.
-:::
-
+---
+That's all for Date drill. If you have any feedback for this feature, please [let us know](mailto:support@holistics.io)!
