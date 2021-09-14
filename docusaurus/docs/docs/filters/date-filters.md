@@ -90,6 +90,7 @@ Examples of valid syntax:
 - monday last week
 - last 2 months
 - 3 weeks ago till today
+- 300 days ago - 7 days ago
 - next 3 years in the future
 - 19:00 yesterday to now
 - Dec 2018 - 1/1/2020
@@ -196,7 +197,7 @@ Note: there must be spaces around the hyphen</p>
 </td>
 <td><p>Cover all dates in range, <strong>excluding end date</strong>.</p>
 </td>
-<td><p>2020-03-01 till 2020-04-01, last month end until today</p>
+<td><p>2020-03-01 till 2020-04-01, last month end until today, 60 days ago until 8 days ago</p>
 </td></tr>
 <tr><td><p><code>last x year(s)/ month(s)/ week(s)/ day(s)</code></p>
 </td>
