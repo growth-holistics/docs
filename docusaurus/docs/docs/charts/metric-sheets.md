@@ -92,15 +92,16 @@ Since the Metric Sheet is a part of the dashboard, you can schedule it to be sen
 
 ![](https://cdn.holistics.io/docs/readme/391c923-Untitled.png)
 
-## FAQ
-### Do Metric Sheets work with non-additive metrics?
+## FAQs
+
+### Do Metric Sheets work with [non-additive metrics](/docs/modeling/non-additive-measures.md)?
 
 **Yes, provided that you have access to non-aggregated data**.
 
 With Metric Sheets, non-additive metrics like unique count of users, average revenue of each time period etc... is calculated correctly when you change time aggregation period (Daily to Weekly, Monthly, Yearly... and vice versa)
 
 For example, we have the following `user_activities` dataset. In model `activities`, each row is an event created by a user:
-```
+```jsx
 Dataset user_activities
 
 Model dim_dates {

@@ -19,7 +19,9 @@ Unless you have special requirements or configurations, we strongly recommend yo
 ### A. Introduction
 With our automated bash script, connecting Holistics to your data source using a reverse tunnel is much faster and more convenient.
 
-**NOTE**: The script only fully supports Debian and RHEL based distros, and partially supports MacOS (see this [section](#running-automated-script-on-macos) for notes on MacOS). For other systems, please see this doc on [setting up the tunnel manually](#running-automated-script-on-macos).
+**NOTES**:
+* The script only fully supports Debian and RHEL based distros, and partially supports MacOS (see this [section](#running-automated-script-on-macos) for notes on MacOS). For other systems, please see this doc on [setting up the tunnel manually](#running-automated-script-on-macos).
+* The tunnel service only runs as one user per machine. Thus, within a single bastion server, please use the **same user** to setup all tunnel connections.
 
 ### B. Guide
 1. Enter the Display Name of the data source and choose your Database Type.
@@ -89,24 +91,22 @@ The script will try to install two main packages:
 A new key pair will be generated in Holistics directory using `ssh-keygen`. If the key pair exists, for example when you have already set up another tunnel, the existing key pair will be used. Then, the public key is submitted to Holistics web server. Holistics will add your public key to the tunnel server so that SSH connection can be established, and also assign a specific port on the tunnel server for your new connection.
 
 4. Start the reverse tunnel
-The script creates a reverse tunnel SSH connection from your proxy server to our tunnel server. The port on the tunnel server will be the one assigned by Holistics, and the port on your server is the one you configured in the data source form. Afterward, the script will notify Holistics web server about the running tunnel.
+The script creates a reverse tunnel SSH connection from your proxy server to our tunnel server. The remote port will be the one assigned by Holistics, and the local port is the one you configured in the data source form. Afterward, the script will notify Holistics web server about the running tunnel.
 
 5. Create/Update `h_autossh` service
-At the point the script tells you to return to the browser, it starts waiting for your data source result. If the data source is saved successfully, the script will stop the reverse tunnel that was made previously. Then, it creates a new service called `h_autossh`, which is stored in `/etc/init.d/` and contains the command to run the reverse tunnel. If the service exists, the script will update it to include the new tunnel configuration. The service is also enabled to run on startup.
+At the point when the script tells you to return to the browser, it starts waiting for your data source result. If the data source is saved successfully, the script will stop the reverse tunnel that was made previously. Then, it creates a new service called `h_autossh`, which is stored in `/etc/init.d/` and contains the command to run the reverse tunnel. If the service exists, the script will update it to include the new tunnel configuration. The service is also enabled to run on startup.
 
 ### F. Troubleshooting
 When there is an error with the Data Source that you connected using the automated script, please perform these checks:
+1. Check on the proxy server whether it can connect to Holistics tunnel server at port 50022
+    - With netcat: `nc -w 10 tunnel.holistics.io 50022 && echo 'success' || echo 'fail'`
+    - Or with telnet: `telnet tunnel.holistics.io 50022`
 
-1. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running
+2. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running
 
-2. Check if your proxy server can connect to the database successfully using:
-    - `ping <database_host_ip>`
+3. Check if your proxy server can connect to the database successfully using:
     - `telnet <database_host_ip> <database_port>`
-    - A database CLI. For example, using `mysql`:
-
-```bash
-mysql -h <database_host_ip> -P <database_port> -u <db_username> -p
-```
+    - A database CLI. For example, using `mysql`: `mysql -h <database_host_ip> -P <database_port> -u <db_username> -p`
 
 If all the above checks return successful results, please send the output of the above commands to [support@holistics.io](mailto:support@holistics.io) and we will help you with further troubleshooting.
 

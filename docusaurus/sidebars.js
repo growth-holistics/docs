@@ -15,6 +15,7 @@ module.exports = {
       label: 'Walkthrough Tutorial',
       items: [
         'tutorials/getting-started',
+        'tutorials/access-demo-account',
         {
           type: 'category',
           label: 'Develop a Dataset',
@@ -151,6 +152,7 @@ module.exports = {
       items: [
         // 'docs/model-fields',
         'docs/modeling/query-syntax',
+        'docs/modeling/non-additive-measures',
         'docs/holistics-expression',
         'docs/business-calculation',
         'docs/data-types',

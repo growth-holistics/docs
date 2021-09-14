@@ -31,9 +31,12 @@ Later you can also connect to another data warehouse by going to **Data Modeling
 ![Connect Data Warehouse](https://res.cloudinary.com/holistics/image/upload/v1603426589/Group_2285_1_kngead.png "Connect Data Warehouse")
 
 In cases your organization restrict external access to your databases, you will need to whitelist the following IP addresses so Holistics can connect to your system:
-
-* 188.166.198.14
-* 188.166.196.151
+* **APAC**: 
+    * 188.166.198.14
+    * 188.166.196.151
+* **EU**: 
+    * 157.245.16.185
+    * 157.245.16.186
 
 For more technical details, please refer to our docs: [Connect Database](/docs/connect/connect.md)
 

@@ -40,7 +40,7 @@ Specifically, when the measure/aggregation is on the dimension model instead of 
 For example, let take the example above, when we sum the `delivery_attempts`, this query will run first inside `order` model to calculate total `delivery_attempts` for each order_id. Let's call this Set A
 ```sql
 SELECT
-  T0."order_id" AS "order_id",
+  T0."id" AS "order_id",
   SUM(T0."delivery_attempts") AS "total_delivery_attempts"
 FROM
   "ecommerce"."orders" T0
@@ -103,5 +103,5 @@ With total_delivery_attemps as (
 ## Notes
 Please remember that we have handled the fan-out issues from our side only if we know the aggregated function of your measure. With that being said, for now if your measure is an only basic calculation (COUNT, SUM, AVG,...), you can use our **aggregation in our dataset exploration** interface. 
 
-On the contrary, if you **measure is created inside model**, there will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
+On the contrary, if your **measure is created inside model**, there will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
 ![](https://cdn.holistics.io/docs/readme/6566064-measure.png)

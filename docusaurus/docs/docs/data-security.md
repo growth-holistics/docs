@@ -1,6 +1,27 @@
 ---
 title: "Data Security"
 ---
+
+## Is Holistics GDPR-compliant?
+
+Yes we are. Please see our [GDPR page](https://www.holistics.io/gdpr/) for more information.
+
+## Is Holistics SOC2-compliant?
+
+As of Q3 2021, we are actively pursuing a SOC2 certification.
+
+We have engaged a US security vendor to provide a **live, up-to-date report to demonstrate our compliance progress**. The report explains and measures how compliant we are with each of the SOC2 standards at all times. You can read it to see how we safeguard your data.
+
+Please reach out to support@holistics.io to get access to the live report.
+
+## Where are Holistics' servers located?
+
+All of our servers are hosted with reputable data center providers:
+
+* Our Asia-Pacific servers are located in Singapore
+* Our Europe servers are located in Frankfurt (Germany)
+* We're working to open up servers in US at the moment.
+
 ## Does Holistics store my data?
 
 Holistics **does not** **store** your raw data in our servers. This means that your data sits securely within your system at all times. You retain full ownership and control over your data.
@@ -50,9 +71,6 @@ As mentioned in [Connect Database](/docs/connect/connect.md), to securely open y
 We apply AES encryption before storing your credentials in our database. The credentials are then decrypted on the fly whenever we make a connection to your DB server, and the raw credentials are never persisted anywhere. The encryption key resides in a server separated from the DB server.
 
 Our DB server is under a private VPC network and is only accessible by our app servers.
-
-## Where are your servers hosted?
-Our servers are hosted with a reputable data center provider based in Singapore.
 
 ## How do I track what data/reports my team has accessed?
 
