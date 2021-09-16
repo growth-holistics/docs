@@ -5,10 +5,13 @@ title: Timezone Settings
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 ## Introduction
+Your database often operates under a default timezone (normally UTC), but you will likely want every calculation or display to be in a different timezone. 
 
-There are 2 problems you usually face when working with Timezone:
+This page describes how Holistics help you deal with this timezone issue. Understanding different timezone settings correctly is important for you to get the right results when working with your data.
 
-1. **Process datetime with no timezone information**: Sometimes datetime fields stored in your database don't have timezone information, thus Holistics does not know how to offset the time correctly.
+<!--There are 2 problems you usually face when working with Timezone:
+
+1. **Process datetime with no timezone information**: Sometimes datetime fields stored in your database don't have timezone information, thus Holistics does not know how to offset the time correctly. 
 2. **Change the processed timezone**: Your database often operates under a default timezone (normally UTC), but you will likely want every calculation or display to be in a different timezone.
 
 This page describes how Holistics help you deal with timezones. Understanding different timezone settings correctly is important for you to get the right results when working with your data.
@@ -21,7 +24,7 @@ Your database often operates under a default timezone. Holistics needs to know y
 
 <!-- This setting serves for 2 main purposes:
 1. It is the default timezone for time columns that doesn't contain the timezone part. 
-2. The database would auto convert the time columns to that timezone. -->
+2. The database would auto convert the time columns to that timezone. 
 
 For example, the following column `ordered_at` (type `datetime`) only contains date + time data. If you set your Database Timezone as "UTC", Holistics will treat the column as `datetime` in UTC.
 
@@ -38,6 +41,7 @@ Database Timezone is configured **per data source** in the Data Source dialog wh
 :::caution
 Setting this value to anything other than the time zone that your database is in may lead to unexpected results.
 :::
+-->
 
 
 ## Organization Timezone
@@ -117,3 +121,18 @@ You can change Organization Timezone in **Admin Settings > Timezone** section. B
 :::caution  
 Changing Organization Timezone will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
 :::
+
+## FAQs 
+### 1. What should I do if I want to be the beta tester of timezone feature?
+If you find it interesting to try our beta version, please contact us via support@holistics.io. However, please take a look at these following important notes first: 
+
+**1.1. The beta version is only available for Postgresql and Redshift up to now (but we're working on other databases)** <br/> Only data that stores on these databases can be applied our new timezone setting. Data coming from other databases will be handled under UTC as before. Therefore, if you are using both supported and unsupported databases, it can somehow mess up your dashboard data.
+
+**1.2. The beta version requires you to remove all logics that handle timezone issues in Data Modeling**
+- If you have already handled the timezone issues by transforming your data models, you need to remove these logics to apply the new timezone setting. 
+- However, in the worst case, if you face some issues during the time using our beta version, we need to disable it on your account. It means that you need to re-add your logic to data models afterwards.
+Therefore, we recommend you to only join the beta test if you do not add any logics to handle timezone issue, or your logics are very simple to re-add.
+
+### 2. Is this feature supported for all Holistics versions (2.0 / 2.5 / 2.7 / 3.0)? 
+We only support new Timezone Setting for dataset-based reports, which means this feature is only available for Holistics 2.5 / 2.7 / 3.0.  
+For SQL-based reports, we haven't had any plan to support timezone setting for it yet. Our team will let you know if there is any further update on it later. 
