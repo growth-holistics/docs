@@ -97,4 +97,6 @@ For example, you check try running the Executed Query directly on the database c
 Also, it is possible that the data loading process (either via Holistics or other tools) has some problems. Because of them, wrong data was loaded, or the data loading has not even been completed yet, etc.
 ### 4. Contact Holistics Support
 If you have gone through all the steps but are still not sure why the result data is different, please contact support@holistics.io for further assistance.
-Please also include relevant findings from the steps above to help us troubleshoot better.
+In order for us to troubleshoot better, please also let us know:
+* The relevant findings from the steps above
+* Your expected result, and how/where you got that result
