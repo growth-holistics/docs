@@ -2,7 +2,7 @@
 title: Timezone Settings
 ---
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+_(This feature is currently in active development. Please read our [FAQs](#1-what-should-i-do-if-i-want-to-be-the-beta-tester-of-timezone-feature) if you want to become beta testers)_
 
 ## Introduction
 Your database often operates under a default timezone (normally UTC), but you will likely want every calculation or display to be in a different timezone. 
@@ -134,5 +134,4 @@ If you find it interesting to try our beta version, please contact us via suppor
 Therefore, we recommend you to only join the beta test if you do not add any logics to handle timezone issue, or your logics are very simple to re-add.
 
 ### 2. Is this feature supported for all Holistics versions (2.0 / 2.5 / 2.7 / 3.0)? 
-We only support new Timezone Setting for dataset-based reports, which means this feature is only available for Holistics 2.5 / 2.7 / 3.0.  
-For SQL-based reports, we haven't had any plan to support timezone setting for it yet. Our team will let you know if there is any further update on it later. 
+Due to the difference in working mechanism, we only support new Timezone Setting for Holistics version 3.0. 
