@@ -3,7 +3,7 @@
 redirects:
 
   - src: /docs/troubleshooting
-    dst: /faqs/troubleshoot-modeling
+    dst: /faqs/troubleshoot-reporting
 
   - src: /tutorials/connect-to-datasource
     dst: /docs/connect/
