@@ -1,6 +1,7 @@
 ---
 title: 'FAQs'
 slug: /faqs/
+sidebar_label: 'FAQs Intro'
 ---
 
 ## Does Holistics store my data?

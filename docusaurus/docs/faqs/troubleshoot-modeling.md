@@ -1,12 +1,15 @@
 ---
-title: "Troubleshooting"
+title: "Data Modeling Troubleshoot"
 ---
-# Data Modeling
+
 ## Field not found/not exist/not recognized
+
 In general, it means that the field you does not exist in the table/CTE you are referring to. This error can happen in the following cases:
 
 ### Normal SQL syntax is mixed with Holistics's syntax.
+
 In a query, when you used `{{ #alias.field_name }}` syntax to refer to some fields, only those fields are selected in the source CTE and can be referred with `alias.field_name`. If you happen to use `alias.field_name` to refer to a field outside of the available, a "column not found/not exist" error will be raised.
+
 In the example below, when querying model `ecommerce_orders` and refer to ID field with `{{#o.id}}`, only the ID field is available in the base CTE, and field `created_at` is not available.
 
 ![](https://cdn.holistics.io/docs/readme/4b5c17b-Selection_242.png)
@@ -73,30 +76,3 @@ Therefore, when debugging the query, it is best to check the Executed Query pane
 When naming your models and fields, it is best to avoid SQL/database keywords like `user`, `order`, `limit`, `select`... as it may raise **Unexpected keyword** error.
 
 ![](https://cdn.holistics.io/docs/readme/b2153ce-Selection_999018.png)
-
-# Data Reporting
-## Result data is different from your expectation
-There can be some cases where you find the result data different from what you expected:
-* The result has less or more data than you expected
-* The result data seems wrong to you
-
-In these cases, we would recommend going through the following steps to troubleshoot:
-### 1. Check the cache status right on the right side of the Dashboard title.
-The result might have been cached and you are seeing an old result. Read more about Holistics Caching Mechanism [here](/docs/data-caching).
-### 2. Check if the Executed Query matches your expectation.
-You can find the Executed Query in the bottom section of an expanded widget, or in your Job Logs.  
-If the Executed Query does not match your expectation, you should
-1. Review the Filter settings on the Dashboards (if any) and check whether they have been correctly mapped to your Report. Read more [here](/docs/filters#adding-a-dashboard-filter).
-2. Review the Visualization settings in the Report, check whether you have the correct fields selected.
-3. Review the Data Models and Relationships definitions/configs in the Dataset of your Report. Common problems:
-	* The Link Type of the Relationships (many-to-one/one-to-many/one-to-one) was incorrectly set. Read more about Relationships [here](/docs/relationships).
-	* The Relationship setup in your Dataset has wrong join paths. Read more about Relationships in Dataset [here](/docs/datasets#relationships-in-dataset).
-### 3. Check the data in your Data Warehouse
-For example, you check try running the Executed Query directly on the database console.
-
-Also, it is possible that the data loading process (either via Holistics or other tools) has some problems. Because of them, wrong data was loaded, or the data loading has not even been completed yet, etc.
-### 4. Contact Holistics Support
-If you have gone through all the steps but are still not sure why the result data is different, please contact support@holistics.io for further assistance.
-In order for us to troubleshoot better, please also let us know:
-* The relevant findings from the steps above
-* Your expected result, and how/where you got that result
