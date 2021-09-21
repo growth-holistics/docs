@@ -20,10 +20,10 @@ Base dimensions can only be hidden, and cannot be removed via the UI.
 
 ## Adding custom dimensions to data model
 
-To extend on base dimension, you can create Custom Dimension by supplying a formula. Custom dimensions are created using SQL syntax with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
+To extend on base dimensions, you can create Custom Dimensions by supplying a formula. Custom dimensions are created using SQL syntax with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
 
 
-For example, given a `birth_date` field, you can create custom dimension `age` to determine how old a user is.
+For example, given a `birth_date` field, you can create a custom dimension `age` to determine how old a user is.
 
 ```
 Model users {
@@ -65,12 +65,13 @@ I can also make use of my aforementioned fields by creating another field named 
 
 
 Notes:
-- When you use Persistence setting, Custom Dimensions will not be persisted to the database.
-- You can use your SQL DB's equivalent of the `CAST()` operation in a custom dimension to create a new field with the new datatype. e.g. e.g. CAST( {{ #THIS.fielda }} AS INTEGER )
+- Custom dimensions can only refer to fields within the same model. If you need to create a cross-model dimension, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the custom dimension within the model's code or as a custom dimension.
+- You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `CAST( {{ #THIS.field_a }} AS INTEGER )`
+- When you use Persistence settings, Custom Dimensions will not be persisted to the database.
 
 ## Adding measures to data model
 
-Measures are similar to Custom Dimension, except that they're created using only aggregate functions/operations. Think of Measure as the aggregate expression of your typical SQL statement.
+Measures are similar to Custom Dimensions, except that they're created using aggregate functions/operations. Think of Measures as the aggregate expression of your typical SQL statement. They do not need a table to be aggregated beforehand and will automatically apply `GROUP BY` clauses based on the reports you build.
 
 <!-- Metric formula is one of the main sources of headaches when different departments report on the same metrics. With Holistics, you can pre-define your calculations in Measures so everyone can have the same definition, and can get insights without writing SQL by themselves. -->
 
@@ -81,6 +82,12 @@ Similarly, I can create a simple Measure on **contestants** model to count the n
 Or something more interesting, like the average gift value of young winners (this will combine a base field **Gift Price** and the **Age Group** field I created earlier):
 
 ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures")
+
+Notes:
+- Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
+- Custom measures can only refer to fields within the same model. If you need to create a cross-model measure, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the pre-aggregate and define the measure within the model's code, or create a custom measure.
+- You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `COUNT(CAST( {{ #THIS.field_a }} AS INTEGER ))`
+- When you use Persistence settings, Custom Measures will not be persisted to the database.
 
 
 <!-- ## Using custom dimension to change datatypes

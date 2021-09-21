@@ -402,6 +402,8 @@ module.exports = {
     'faqs/billing-and-subscriptions',
     'faqs/create-reports-from-sql',
     'faqs/fan-out-issue',
+    'faqs/troubleshoot-modeling',
+    'faqs/troubleshoot-reporting',
     {
       label: 'BigQuery',
       type: 'category',

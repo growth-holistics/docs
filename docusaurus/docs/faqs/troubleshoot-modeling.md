@@ -1,11 +1,15 @@
 ---
-title: "Troubleshooting"
+title: "Data Modeling Troubleshoot"
 ---
+
 ## Field not found/not exist/not recognized
+
 In general, it means that the field you does not exist in the table/CTE you are referring to. This error can happen in the following cases:
 
 ### Normal SQL syntax is mixed with Holistics's syntax.
+
 In a query, when you used `{{ #alias.field_name }}` syntax to refer to some fields, only those fields are selected in the source CTE and can be referred with `alias.field_name`. If you happen to use `alias.field_name` to refer to a field outside of the available, a "column not found/not exist" error will be raised.
+
 In the example below, when querying model `ecommerce_orders` and refer to ID field with `{{#o.id}}`, only the ID field is available in the base CTE, and field `created_at` is not available.
 
 ![](https://cdn.holistics.io/docs/readme/4b5c17b-Selection_242.png)
@@ -72,4 +76,3 @@ Therefore, when debugging the query, it is best to check the Executed Query pane
 When naming your models and fields, it is best to avoid SQL/database keywords like `user`, `order`, `limit`, `select`... as it may raise **Unexpected keyword** error.
 
 ![](https://cdn.holistics.io/docs/readme/b2153ce-Selection_999018.png)
-
