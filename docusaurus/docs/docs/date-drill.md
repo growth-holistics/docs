@@ -27,7 +27,8 @@ There are two ways to use Date Drill: using **report date drill** or **dashboard
   </video>
 </figure>
 
-### 2. Dashboard date drill
+### 2. Dashboard date drill (beta)
+> This feature is currently in beta. Contact us so we can enable this feature for you. 
 
 - Click on the Date drill drop-down on the right of the sticky panel > select the time granularity.
 - With dashboard date drill, you change the time granularity of *all reports* in the dashboard that meet the requirements specified in [Date drill requirements](#date-drill-requirements).
