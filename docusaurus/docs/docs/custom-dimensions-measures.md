@@ -71,7 +71,7 @@ Notes:
 
 ## Adding measures to data model
 
-Measures are similar to Custom Dimensions, except that they're created using only aggregate functions/operations. Think of Measure as the aggregate expression of your typical SQL statement. They do not need a table to be aggregated beforehand and will automatically apply `GROUP BY` clauses based on the reports you build.
+Measures are similar to Custom Dimensions, except that they're created using aggregate functions/operations. Think of Measures as the aggregate expression of your typical SQL statement. They do not need a table to be aggregated beforehand and will automatically apply `GROUP BY` clauses based on the reports you build.
 
 <!-- Metric formula is one of the main sources of headaches when different departments report on the same metrics. With Holistics, you can pre-define your calculations in Measures so everyone can have the same definition, and can get insights without writing SQL by themselves. -->
 
