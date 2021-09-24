@@ -175,6 +175,9 @@ redirects:
   # faqs
   - src: /docs/fan-out-issue
     dst: /faqs/fan-out-issue
+    
+  - src: /faqs/el-deprecation
+    dst: https://releases.holistics.io/jz4hq1v/support-for-importing-data-from-non-sql-sources-has-ended
 
   # guides
 
