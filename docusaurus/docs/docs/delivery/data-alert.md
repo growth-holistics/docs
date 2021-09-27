@@ -1,7 +1,8 @@
 ---
-title: "Data Alert (Closed Beta)"
+title: "Data Alert (Beta)"
 slug: '/docs/delivery/data-alert/'
 ---
+
 
 ## Introduction
 Data Alert allows users to receive automatic notifications when the data meets certain conditions, so they can make timely and strategic decisions for their business.
@@ -87,6 +88,5 @@ It's best to use Dashboard filters when you want to limit the widget results bef
 
 Also, you might consider using Dashboard filters as an alternative to Alert Conditions when the field you want to set as Alert Conditions does not exist in the widget settings.
 
-
-## Beta test Data alert
-If you're interested in testing the beta version of feature, please let us know at product@holistics.io!
+## Note
+Since this feature is in beta, you might experience some unexpected bugs. If you have any feedback about the feature, please reach out to us via support@holistics.io.
