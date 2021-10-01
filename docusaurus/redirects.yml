@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /annotations
+    dst: /docs/annotations
+
   - src: /docs/troubleshooting
     dst: /faqs/troubleshoot-reporting
 
