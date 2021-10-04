@@ -6,7 +6,7 @@ title: 'Billing and Subscription'
 
 To subscribe to a plan, you will have to do it within Holistics. 
 When you've signed in, click on your company name at the top-right hand corner and then click "Billing & Usage".
-Only users with the "Admin" role can see the billing page and perform billing functions such as subscribing to a plan and adjusting add-ons. If your billing needs to be handled by your accounts team, you can invite them to your Holistics account as an Admin and they will be able ton perform billing functions.
+Only users with the "Admin" role can see the billing page and perform billing functions such as subscribing to a plan and adjusting add-ons. If your billing needs to be handled by your accounts team, you can invite them to your Holistics account as an Admin and they will be able to perform billing functions.
 
 
 
