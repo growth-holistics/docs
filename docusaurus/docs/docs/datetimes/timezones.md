@@ -2,7 +2,7 @@
 title: Timezone Settings
 ---
 
-_(This feature is currently in active development. Please read our [FAQs](#1-what-should-i-do-if-i-want-to-be-the-beta-tester-of-timezone-feature) if you want to become beta testers)_
+_(This feature is currently in active development. Please read our [FAQs](#2-what-should-i-do-if-i-want-to-be-the-beta-tester-of-timezone-feature) if you want to become beta testers)_
 
 ## Introduction
 Your database often operates under a default timezone (normally UTC), but you will likely want every calculation or display to be in a different timezone. 
@@ -122,16 +122,66 @@ You can change Organization Timezone in **Admin Settings > Timezone** section. B
 Changing Organization Timezone will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
 :::
 
+## Supported Databases
+
+Here are all databases that Holistics supports Timezone Settings up to now: 
+- PostgreSQL
+- Redshift
+- BigQuery
+
+Coming soon: 
+- Snowflake (Nov 2021)
+- MySQL, Microsoft SQL Server (Dec 2021)
+- Others: Early 2022
+
 ## FAQs 
-### 1. What should I do if I want to be the beta tester of timezone feature?
+### 1. What happens if I use the database that Holistics does not support Timezone Settings?
+In case Holistics has not supported Timezone Settings for your database yet, please take note of the main technical differences compared to supported ones:  
+<table>
+  <thead>
+    <th>Item</th>
+<th>Supported Databases</th>
+<th>Unsupported Databases</th>
+  </thead>
+  <tbody>
+    <tr><td><p><strong>Database Type</strong></p>
+		</td>
+		<td><p>Check our <a href="https://docs.holistics.io/docs/datetimes/timezones#supported-databases">supported databases</a> here</p>
+		</td>
+		<td><p>Not in the above list</p>
+		</td></tr>
+	<tr><td><p><strong>Query Processing</strong></p>
+		</td>
+		<td><p>Use your Organization Timezone</p>
+		</td>
+		<td><p>Use your default database timezone</p>
+		</td></tr>
+	<tr><td><p><strong>Holistics Internal Processing</strong></p>
+		</td>
+		<td><p>Use your Organization Timezone</p>
+		</td>
+		<td><p>Use UTC</p>
+		</td></tr>  
+	<tr><td><p><strong>Date Filter</strong></p>
+		</td>
+		<td><p>Use your Organization Timezone</p>
+		</td>
+		<td><p>Use your Organization Timezone</p>
+		</td></tr>    
+  </tbody>
+</table>
+
+### 2. What should I do if I want to be the beta tester of timezone feature?
 If you find it interesting to try our beta version, please contact us via support@holistics.io. However, please take a look at these following important notes first: 
 
-**1.1. The beta version is only available for Postgresql and Redshift up to now (but we're working on other databases)** <br/> Only data that stores on these databases can be applied our new timezone setting. Data coming from other databases will be handled under UTC as before. Therefore, if you are using both supported and unsupported databases, it can somehow mess up your dashboard data.
+**2.1. The beta version is only available for Postgresql, Redshift and BigQuery up to now (but we're working on other databases)** <br/> Only data that stores on these databases can be applied our new Timezone Settings. Data coming from other databases will be handled as before. For more information on technical differences among these databases, please read our [FAQs](#1-what-happens-if-i-use-the-database-that-holistics-does-not-support-timezone-settings) here. 
 
-**1.2. The beta version requires you to remove all logics that handle timezone issues in Data Modeling**
+Thus, if you are using both supported and unsupported databases, it can somehow mess up your dashboard data.
+
+**2.2. The beta version requires you to remove all logics that handle timezone issues in Data Modeling**
 - If you have already handled the timezone issues by transforming your data models, you need to remove these logics to apply the new timezone setting. 
 - However, in the worst case, if you face some issues during the time using our beta version, we need to disable it on your account. It means that you need to re-add your logic to data models afterwards.
 Therefore, we recommend you to only join the beta test if you do not add any logics to handle timezone issue, or your logics are very simple to re-add.
 
-### 2. Is this feature supported for all Holistics versions (2.0 / 2.5 / 2.7 / 3.0)? 
+### 3. Is this feature supported for all Holistics versions (2.0 / 2.5 / 2.7 / 3.0)? 
 Due to the difference in working mechanism, we only support new Timezone Setting for Holistics version 3.0. 
