@@ -140,16 +140,10 @@ In case Holistics has not supported Timezone Settings for your database yet, ple
 <table>
   <thead>
     <th>Item</th>
-<th>Supported Databases</th>
+<th><a href="https://docs.holistics.io/docs/datetimes/timezones#supported-databases">Supported Databases</a></th>
 <th>Unsupported Databases</th>
   </thead>
   <tbody>
-    <tr><td><p><strong>Database Type</strong></p>
-		</td>
-		<td><p>Check our <a href="https://docs.holistics.io/docs/datetimes/timezones#supported-databases">supported databases</a> here</p>
-		</td>
-		<td><p>Not in the above list</p>
-		</td></tr>
 	<tr><td><p><strong>Query Processing</strong></p>
 		</td>
 		<td><p>Use your Organization Timezone</p>
