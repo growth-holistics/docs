@@ -335,6 +335,7 @@ module.exports = {
         'guides/filter-by-measure',
         'guides/p-o-p',
         'guides/join-tables',
+        'guides/cohort-retention-analysis'
       ]
     },
     {
