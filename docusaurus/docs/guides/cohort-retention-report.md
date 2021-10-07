@@ -1,6 +1,5 @@
 ---
 title: "Build Cohort Retention Chart using Holistics"
-id: "cohort-retention-analysis"
 ---
 
 ## Introduction
