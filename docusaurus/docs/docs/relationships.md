@@ -4,7 +4,7 @@ title: "Joining Models using Relationships"
 
 Once you've created your data models, you can specify **how they should be joined together** by setting up Relationships. 
 
-This step is needed for Holistics to build the right SQL when you combine fields from different models to create a report.
+This step is needed for Holistics to build the right SQL query when you combine fields from different models to create a report.
 
 ## Creating relationship
 
@@ -22,7 +22,7 @@ For example, I will connect **contestants** model and **users** model by adding 
 **Editing and Deleting Relationship:** You can edit or delete a relationship by clicking on the three dot (...) icon on the right side. You can only delete a relationship when it is not active in your dataset.
 
 
-Once you define the relationships, Holistics show you how the models are linked together.
+Once you define the relationships, Holistics shows you how the models are linked together.
 
 ![](https://cdn.holistics.io/docs/readme/601d194-relationships.png)
 
@@ -62,11 +62,11 @@ join last_year ly
     on ty.city = ly.city and ty.month = ly.month -- using two keys
 ```
 
-In Holistics, to replicate this behavior, you can concatenate the individual keys to create compound keys (using Custom Dimensions), and add a relationship on these fields.
+In Holistics, to replicate this behavior, you can concatenate the individual keys to create compound keys (using [Custom Dimensions](/docs/custom-dimensions-measures)), and add a relationship on these fields.
 
 ![](https://cdn.holistics.io/docs/readme/457d5db-one_key.png)
 
-With this approach, the generated query will be like:
+With this approach, the generated query will be:
 ```sql
 select
     ty.city
@@ -80,9 +80,9 @@ join last_year ly
 
 ## Handling many-to-many (n-n) relationship
 
-It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationship, you will need a junction model so that the relationships is turned in to 1 - n - 1.
+It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationships, you will need a junction model so that the relationship is interpreted as 1 - n - 1.
 
-Consider the following case, where you have two models `products` and `merchants`. Products can have multiple merchants, and a merchant can provide many products.
+Consider the following case where you have two models: `products` and `merchants`. Products can have multiple merchants, and a merchant can provide many products.
 
 ![](https://cdn.holistics.io/docs/readme/3f72246-many_to_many.png)
 
@@ -92,7 +92,7 @@ To join these two models, you will need a `products_merchants` junction model:
 
 After that, you are good to explore datasets with those 3 data models.
 
-If you decide to write a query to transform data, you can write like this:
+If you decide to write a query to transform data, you can create a [Transform Model](/docs/transform-models) like this:
 ```sql
 select
     p.id as product_id
