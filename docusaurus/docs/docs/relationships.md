@@ -80,13 +80,13 @@ join last_year ly
 
 ## Handling many-to-many (n-n) relationship
 
-It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationships, you will need a junction model so that the relationship is interpreted as 1 - n - 1.
+It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationships, you will need a junction model, which you can create with a [Transform Model](/docs/transform-models), so that the relationship is interpreted as 1 - n - 1.
 
 Consider the following case where you have two models: `products` and `merchants`. Products can have multiple merchants, and a merchant can provide many products.
 
 ![](https://cdn.holistics.io/docs/readme/3f72246-many_to_many.png)
 
-To join these two models, you will need a `products_merchants` junction model which you can create as a [Transform Model](/docs/transform-models):
+To join these two models, you will need a `products_merchants` junction model:
 
 ![](https://cdn.holistics.io/docs/readme/9f76307-junction.png)
 
