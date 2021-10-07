@@ -73,9 +73,11 @@ Model cohort_dfn {
     type: 'date'
   }
   query: @sql
-     select {{#o.user_id}}
-			      , date_trunc('month', min({{#o.created_at}}))::date as cohort_month
-     from {{#orders as o}} group by 1
+    select
+      {{#o.user_id}},
+      date_trunc('month', min({{#o.created_at}}))::date as cohort_month
+    from {{#orders as o}}
+    group by 1
 	;;
  }
 ```
@@ -142,11 +144,12 @@ Model retention_by_user_by_month {
 	  type: 'number'
   }
   query: @sql
-    select {{#o.user_id}}
-        , ((date_part('year', {{#o.created_at}}::date) - date_part('year', {{#c.cohort_month}}::date)) * 12 +
-          (date_part('month', {{#o.created_at}}::date) - date_part('month', {{#c.cohort_month}}::date))) as month_number
+    select
+      {{#o.user_id}},
+      ((date_part('year', {{#o.created_at}}::date) - date_part('year', {{#c.cohort_month}}::date)) * 12 +
+        (date_part('month', {{#o.created_at}}::date) - date_part('month', {{#c.cohort_month}}::date))) as month_number
     from {{#orders as o}}
-		    left join {{#cohort_dfn as c}} on {{#o.user_id}} = {{#c.user_id}}
+		left join {{#cohort_dfn as c}} on {{#o.user_id}} = {{#c.user_id}}
 	;;
 }
 ```
@@ -155,9 +158,7 @@ Model retention_by_user_by_month {
 
 From the data in step 3, we aggregate them and build `cohort_retention (cohort_month, month_number, num_users)`. This indicates how many users in cohort X make purchases in month number Y.
 
-<p align="center">
-    <img src="https://cdn.holistics.io/docs/guide/cohort_outputdata.png" width="500"/>
-</p>
+![](https://cdn.holistics.io/docs/guide/cohort_outputdata.png)
 
 Query below. We use `count distinct` to calculate number of users in each group `(cohort_month, month_number)` and assign it to dimension `num_users`.
 
@@ -216,9 +217,7 @@ Now that we’ve built the dataset, go to Reporting and choose the Visualization
 
 It’s great to know our absolute user count by month, but what would actually be even better is to know what percentage of each cohort is being retained over time. We can achieve this via a simple click using **Styles tab** and **Toggle** on **Support Percentage Display**.
 
-<p align="center">
-    <img src="https://cdn.holistics.io/docs/guide/cohort_styles.png" />
-</p>
+![](https://cdn.holistics.io/docs/guide/cohort_styles.png)
 
 ## Conclusion
 
