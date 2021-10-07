@@ -86,13 +86,14 @@ Consider the following case where you have two models: `products` and `merchants
 
 ![](https://cdn.holistics.io/docs/readme/3f72246-many_to_many.png)
 
-To join these two models, you will need a `products_merchants` junction model:
+To join these two models, you will need a `products_merchants` junction model which you can create as a [Transform Model](/docs/transform-models):
 
 ![](https://cdn.holistics.io/docs/readme/9f76307-junction.png)
 
 After that, you are good to explore datasets with those 3 data models.
 
-If you decide to write a query to transform data, you can create a [Transform Model](/docs/transform-models) like this:
+<!-- 
+The query for this junction model would look like this:
 ```sql
 select
     p.id as product_id
@@ -105,7 +106,7 @@ left join products p on pm.product_id = p.id
 left join merchants m on pm.merchant_id = m.id
 ```
 
-<!-- For example, you have already added foreign keys for your tables (Users, Orders, Order Items, Products).
+For example, you have already added foreign keys for your tables (Users, Orders, Order Items, Products).
 
 ![](https://cdn.holistics.io/v3/relationships/fk.png)
 
