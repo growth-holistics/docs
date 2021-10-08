@@ -14,7 +14,7 @@ Let's start with some definition:
 
 By this post, we'll show you how to build the below Cohort Retention report:
 
-![](https://cdn.holistics.io/docs/guide/cohort_retention_chart.png)
+![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_retention_chart.png)
 
 > *By monthly cohorts, how many of our first-time buyers are coming back to make purchases the subsequent months?*
 > 
@@ -45,7 +45,7 @@ The transformed data should look like the table below:
 - The `cohort month` and corresponding total users in that cohort (`cohort size`)
 - The months since the user has made the first purchase `month number` and how many users are still active on all subsequent months after their first purchase `number users`.
 
-![](https://cdn.holistics.io/docs/guide/cohort-transformdata.png)
+![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort-transformdata.png)
 
 ## Step-by-step Instructions
 
@@ -53,7 +53,7 @@ The transformed data should look like the table below:
 
 As it's not a simple transformation, we break them down into multiple steps with interim charts. The diagram below puts the steps together:
 
-![](https://cdn.holistics.io/docs/guide/cohort_diagram.png)
+![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_diagram.png)
 
 ### Step 1: Defining Cohort
 
@@ -158,7 +158,7 @@ Model retention_by_user_by_month {
 
 From the data in step 3, we aggregate them and build `cohort_retention (cohort_month, month_number, num_users)`. This indicates how many users in cohort X make purchases in month number Y.
 
-![](https://cdn.holistics.io/docs/guide/cohort_outputdata.png)
+![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_outputdata.png)
 
 Query below. We use `count distinct` to calculate number of users in each group `(cohort_month, month_number)` and assign it to dimension `num_users`.
 
@@ -213,11 +213,11 @@ Dataset cohort {
 
 Now that we’ve built the dataset, go to Reporting and choose the Visualization Retention Heatmap, drag the fields for each element of chart.
 
-![](https://cdn.holistics.io/docs/guide/cohort_buildingchart.png)
+![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_buildingchart.png)
 
 It’s great to know our absolute user count by month, but what would actually be even better is to know what percentage of each cohort is being retained over time. We can achieve this via a simple click using **Styles tab** and **Toggle** on **Support Percentage Display**.
 
-![](https://cdn.holistics.io/docs/guide/cohort_styles.png)
+![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_styles.png)
 
 ## Conclusion
 
