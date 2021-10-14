@@ -1,5 +1,5 @@
 ---
-title: "Creating Table Model"
+title: "Table Model"
 ---
 
 ## Definition

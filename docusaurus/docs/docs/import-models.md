@@ -1,5 +1,5 @@
 ---
-title: "Loading Data (EL) with Import Model"
+title: "Import Model"
 ---
 ## Definition
 

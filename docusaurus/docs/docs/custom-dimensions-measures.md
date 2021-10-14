@@ -1,5 +1,5 @@
 ---
-title: Adding Custom Fields to Model
+title: Custom Fields
 ---
 
 Each data model contains fields (similar to data table and their respective columns).  There are 3 types of fields:

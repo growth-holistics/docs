@@ -5,6 +5,7 @@ module.exports = {
       label: 'Introduction',
       items: [
         'docs/intro',
+        'docs/how-holistics-works',
         'docs/key-concepts',
         'docs/difference',
         // 'docs/philosophy',

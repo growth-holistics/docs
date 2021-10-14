@@ -1,5 +1,5 @@
 ---
-title: "Transforming Data (T) with Transform Model"
+title: "Transform Model"
 ---
 
 ## Definition
