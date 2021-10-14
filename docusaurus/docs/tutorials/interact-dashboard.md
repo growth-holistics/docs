@@ -4,7 +4,7 @@ title: "Interacting with the Dashboard"
 
 In this tutorial, we will go through a few basic interactions with a dashboard.
 
-# Editing a widget
+## Editing a widget
 
 In this section, we will add more information to the basic **Revenue by Production Company** widget.
 
@@ -26,7 +26,7 @@ In this section, we will add more information to the basic **Revenue by Producti
 
 3. Click **Save** to finish, and you will be navigated back to the dashboard
 
-# Explore a widget
+## Explore a widget
 
 When viewing a dashboard, you can also open an Exploration screen of a widget to freely drag-and-drop without accidentally modifying the underlying widget.
 
@@ -81,7 +81,7 @@ When viewing a dashboard, you can also open an Exploration screen of a widget to
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-13.png)
 
-# Business Calculation
+## Business Calculation
 
 Among the movies with known budgets, how many movies are profitable? We will answer this using a **Business Calculation.**
 
