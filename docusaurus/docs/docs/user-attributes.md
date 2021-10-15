@@ -7,14 +7,12 @@ title: "User Attributes"
 User Attributes are users' metadata that can be used by admins to control what data each user can access in Dataset's Row-level Permission. 
 
 Once defined, a User Attribute will be created globally for all Users and User Groups. These User Attribute values can be assigned to Dataset fields as filter values to restrict the data retrieved from that Dataset.
-<br />
 
-### Sample Use-cases of User Attributes
+### Sample use cases of User Attributes
 
 **Row-level Permission control for Reporting (Datasets, Dashboards)**
 
 Please navigate to **[Row Level Permission](/docs/access-control/row-level-permission.md)** to understand more on how it works.
-<br />
 
 **Row-level Permission using System Email**
 
@@ -45,7 +43,7 @@ In the following example, each store manager has an account in Holistics (recipi
 
 ![](https://cdn.holistics.io/docs/readme/5bf1397-filtering-email-schedule.png)
 
-### Types of User Attributes
+## Types of User Attributes
 
 There are two types of User Attributes.
 
@@ -53,7 +51,7 @@ There are two types of User Attributes.
 - **Custom User Attributes**: These are admin-defined attributes to customize the experience for their users.
 <br />
 
-## System User Attributes
+### System User Attributes
 
 System User Attributes are provided by Holistics, prefixed with `h_` and cannot be modified by any users. 
 
@@ -62,17 +60,16 @@ Here is the list of System Attributes we currently support
 - `h_email`: email of a user account
 
 Note: You cannot create custom User Attributes beginning with `h_` since this keyword is reserved for System Attributes.
-<br />
 
-## Custom User Attributes
+### Custom User Attributes
 
 Holistics allows admins to add and manage custom attributes of other users for more flexible permission control. For example, you can create extra fields to control Dataset Permission such as `country_access`, `department`, etc.
 
-Notes:
+:::note
 
 - You cannot set User Attribute values for other admin users and admin users are not restricted by RLP.
 - The default value of each User Attribute is **Inherit from groups.**
-<br />
+:::
 
 ### View & Manage User Attributes
 
@@ -140,18 +137,17 @@ For instance, if you have a CEO who manage all merchants and department of all c
 
 ![](https://cdn.holistics.io/docs/readme/99373bd-all-attributes.gif)
 
-<br />
 
 #### 3. Delete User Attributes
 
 You can only delete a User Attribute if it is not used anywhere in Holistics. Click **Add or manage Attributes** to open **User Attributes management** modal and click **Delete** to remove the User Attribute you no longer need.
 
-Notes:
+:::note
 
 - The attribute will be deleted for **all Users and Groups** .
 - Delete action cannot be undone.
 - If an attribute has been used in Dataset Permission Settings, you need to delete that permission rule first.
-
+:::
 
 ![](https://cdn.holistics.io/docs/readme/6d0f9ed-delete-attribute.gif)
 
