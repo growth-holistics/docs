@@ -64,10 +64,11 @@ I can also make use of my aforementioned fields by creating another field named 
 ![calculated field](https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif "calculated field")
 
 
-Notes:
+:::note
 - Custom dimensions can only refer to fields within the same model. If you need to create a cross-model dimension, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the custom dimension within the model's code or as a custom dimension.
 - You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `CAST( {{ #THIS.field_a }} AS INTEGER )`
 - When you use Persistence settings, Custom Dimensions will not be persisted to the database.
+:::
 
 ## Adding measures to data model
 
@@ -83,12 +84,12 @@ Or something more interesting, like the average gift value of young winners (thi
 
 ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures")
 
-Notes:
+:::note
 - Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
 - Custom measures can only refer to fields within the same model. If you need to create a cross-model measure, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the pre-aggregate and define the measure within the model's code, or create a custom measure.
 - You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `COUNT(CAST( {{ #THIS.field_a }} AS INTEGER ))`
 - When you use Persistence settings, Custom Measures will not be persisted to the database.
-
+:::
 
 <!-- ## Using custom dimension to change datatypes
 

@@ -9,5 +9,7 @@ Go to [Settings](https://secure.holistics.io/manage/settings "Settings"), scroll
 
 Now, only the IP addresses you list here can access Holistics or using API. IP addresses out of this list will get `You do not have permission to visit this page`.
 
-**Note**: To avoid blocking yourself, the list must include your current IP.
+:::note
+To avoid blocking yourself, the list must include your current IP.
 In case you need technical support from Holistics support team, please add Holistics' Office IP address: **115.73.214.220**.
+:::
