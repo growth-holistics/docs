@@ -4,7 +4,7 @@ title: "Dataset"
 
 ## Introduction
 
-In Holistics, a **Datasets** is a "container" holding several [data models](/docs/data-model.md) together so they can be explored together, and dictating which join path to be used in a particular analytics use case.
+In Holistics, a **Dataset** is a "container" holding several [data models](/docs/data-model.md) together so they can be explored together, and dictating which join path to be used in a particular analytics use case.
 
 In other words, Dataset is like a mini **data mart** that enables two things:
 

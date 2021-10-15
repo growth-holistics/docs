@@ -9,7 +9,7 @@ If you don't use a SQL database, please refer to [this page](/docs/connect/dont-
 
 ## Creating DB User
 
-It's a standard security practice that you should create a separate, usually read-only database user for 3rd-party services. [Learn more](create-db-user.md)
+It's a standard security practice that [you should create a separate, usually read-only database user for 3rd-party services](create-db-user.md)
 After you have set up this dedicated user, you can connect it to Holistics.
 
 ## Connection Methods
