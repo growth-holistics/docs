@@ -17,7 +17,7 @@ You can also store additional metadata that enrich the underlying data in the da
 A data model consists of:
 
 - **Source of Model:** Whether it's backed by a Database Table, a SQL query or data from another source.
-- **[Fields](model-fields.md):** Including Base Dimensions, Custom Dimensions and Measures
+- **Fields:** Including Base Dimensions, Custom Dimensions and Measures
 - **Relationships:** Defining how the model connects to other models by specifying the join key and relationship type
 - **Persistence:** Improve model loading performance by turning your logical data model into a physical table in your database.
 
@@ -31,9 +31,9 @@ A data model consists of:
 
 There are 3 types of data models in Holistics:
 
-- **Table models:** Models created from existing tables in the database. 
-- **Import models:** Models created from data coming from other sources (Google Sheet, CSV...)
-- **Transform models:** Models created by writing SQL to select from tables or other SQL models
+- **[Table models](table-models.md):** Models created from existing tables in the database. 
+- **[Import models](import-models.md):** Models created from data coming from other sources (Google Sheet, CSV...)
+- **[Transform models](transform-models.md):** Models created by writing SQL to select from tables or other SQL models
 
 <!-- ### Table models
 Table Models are created directly from your database tables. This is like a "view" of your underlying table which you can easily manipulate, annotate, add custom fields and measures to extend on the original data.
