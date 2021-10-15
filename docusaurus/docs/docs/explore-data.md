@@ -1,5 +1,5 @@
 ---
-title: "Exploring Data and Building Charts"
+title: "Explore Data"
 id: explore-data
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Creating Dashboards"
+title: "Dashboard"
 ---
 ## Introduction
 

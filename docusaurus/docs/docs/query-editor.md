@@ -1,5 +1,5 @@
 ---
-title: "Running Ad-hoc queries"
+title: "SQL Editor"
 ---
 
 ## Introduction

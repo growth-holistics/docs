@@ -1,5 +1,5 @@
 ---
-title: "What is Data Model?"
+title: "Data Model"
 ---
 
 ## Introduction
