@@ -16,14 +16,14 @@ Unless you have special requirements or configurations, we strongly recommend yo
 
 ## Set up Reverse SSH Tunnels Automatically
 
-### A. Introduction
 With our automated bash script, connecting Holistics to your data source using a reverse tunnel is much faster and more convenient.
 
-**NOTES**:
-* The script only fully supports Debian and RHEL based distros, and partially supports MacOS (see this [section](#running-automated-script-on-macos) for notes on MacOS). For other systems, please see this doc on [setting up the tunnel manually](#running-automated-script-on-macos).
-* The tunnel service only runs as one user per machine. Thus, within a single bastion server, please use the **same user** to setup all tunnel connections.
+:::note Common got-chas
+* **The script only fully supports Debian and RHEL based distros, and partially supports MacOS** (see this [section](#running-automated-script-on-macos) for notes on MacOS). For other systems, please see this doc on [setting up the tunnel manually](#running-automated-script-on-macos).
+* **The tunnel service only runs as one user per machine**. Thus, within a single bastion server, please use the **same user** to setup all tunnel connections.
+:::
 
-### B. Guide
+### Step-by-step
 1. Enter the Display Name of the data source and choose your Database Type.
 2. Choose **Use reverse tunnel**
 3. Fill in the `Host` and `Port` where your database can be accessed from your proxy server. **NOTE**: If your database in on an AWS machine, specifying `localhost` may not work, so use the machine's local IP instead (e.g. '172.31.2.1')
@@ -55,7 +55,7 @@ With our automated bash script, connecting Holistics to your data source using a
 
 ![](https://cdn.holistics.io/docs/readme/d955f13-h_autossh_status.png)
 
-### C. The h_autossh service
+### The h_autossh service
 As described in Script Operation / Final steps below, the reverse tunnel script creates a service for you to manage all tunnel connections to Holistics, and runs them automatically on startup.
 
 **How to use the service:**
@@ -65,7 +65,7 @@ As described in Script Operation / Final steps below, the reverse tunnel script 
 - to **restart** all Holistics tunnels, run `sudo service h_autossh restart`
 - to see the **status** of Holistics tunnels service, run `sudo service h_autossh status`
 
-### D. Removing Reverse Tunnel
+### Removing Reverse Tunnel
 For data sources using reverse tunnel connection, when you click `Delete`, we will generate another script for you to execute on the proxy server.
 
 ![](https://cdn.holistics.io/docs/readme/3e4c0f3-remove_reverse_tunnel_data_source.png)
@@ -75,7 +75,7 @@ If the reverse tunnel being removed is the last tunnel in `h_autossh` (i.e. you 
 Finally, the data source will be deleted.
 
 
-### E. Script Operations (Automated)
+### Script Operations (Automated)
 The script takes the following actions (in order):
 
 1. Create Holistics Directory
@@ -96,7 +96,7 @@ The script creates a reverse tunnel SSH connection from your proxy server to our
 5. Create/Update `h_autossh` service
 At the point when the script tells you to return to the browser, it starts waiting for your data source result. If the data source is saved successfully, the script will stop the reverse tunnel that was made previously. Then, it creates a new service called `h_autossh`, which is stored in `/etc/init.d/` and contains the command to run the reverse tunnel. If the service exists, the script will update it to include the new tunnel configuration. The service is also enabled to run on startup.
 
-### F. Troubleshooting
+### Troubleshooting
 When there is an error with the Data Source that you connected using the automated script, please perform these checks:
 1. Check on the proxy server whether it can connect to Holistics tunnel server at port 50022
     - With netcat: `nc -w 10 tunnel.holistics.io 50022 && echo 'success' || echo 'fail'`
@@ -110,7 +110,7 @@ When there is an error with the Data Source that you connected using the automat
 
 If all the above checks return successful results, please send the output of the above commands to [support@holistics.io](mailto:support@holistics.io) and we will help you with further troubleshooting.
 
-### G. Other Notes
+### Other Notes
 
 #### Running automated script on MacOS
 
@@ -124,11 +124,9 @@ Thus, if you are using MacOS, after your data source has been created successful
 
 ## Set up Reverse SSH Tunnels Manually
 
-### A. Introduction
-
 In case your system does not use Debian or RHEL based distros or use Windows, please follow these steps to set up reverse SSH tunnels manually.
 
-### B. Set up in Linux environment
+### Set up in Linux environment
 
 We will use `autossh` to create the reverse SSH tunnel. `autossh` manages the SSH connections automatically and restarts it when it dies/drops off. In other words, we will have a more persistent tunnel with it.
 
@@ -202,11 +200,12 @@ In the above example:
 - Your DB host is: `db.somehost.com`, port `5432` (PostgreSQL)
 - The tunnel port you choose is: `20032`
 
-**Notes:**
+:::note 
 
-- `[tunnel_port]` is the port we will use when connecting to `tunnel.holistics.io`. We have opened up the range `20000:20100` for tunneling purposes, so if you create a second tunnel, please pick a port in this range.
+- `[tunnel_port]` is the port we will use when connecting to `tunnel.holistics.io`. We have opened up the range `20000:20100` for tunneling purposes, so if you create a second tunnel, **please pick a port in this range**.
 - We have restricted traffic for `tunnel.holistics.io` port `20000:20100` to only the Holistics web server, so connecting to these ports from other computers will not be allowed.
 
+:::
 **About GNU screen:**
 
 - To exit the screen: `Ctrl-a d`
@@ -226,7 +225,7 @@ Select **Direct connection** because we are not using the automation script
 
 You should be good to go.
 
-### C. Setup in Windows environment
+### Setup in Windows environment
 
 1. Download Putty via [https://www.putty.org/](https://www.putty.org/)
 2. Open PuttyGen
