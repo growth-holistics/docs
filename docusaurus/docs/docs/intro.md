@@ -24,9 +24,9 @@ Data consumers are able to create reports and dashboards from Holistics datasets
 - **White-label Embedding:** Bring analytics to customers within your own application.
 - **API as first-class citizen (upcoming):** Powerful APIs to integrate with your existing workflow.
 - **Code-based & version control (upcoming):** Check in BI code into Git, track and manage analytics changes over time. [Learn more](https://holistics.io/as-code)
+- **And more...!**
 
-
-Read [all features](https://holistics.io/features)
+We have a [dedicated page](https://holistics.io/features) for all Holistics features. Explore and earn your free trial now!
 
 
 

@@ -117,10 +117,22 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Exploring Data',
+      label: 'Exploring Data in Holistics',
       items: [
-        'docs/datasets',
-        'docs/explore-data',
+        {
+          type: 'category',
+          label: 'How it works',
+          items: [
+            'docs/datasets',
+            'docs/how-explore-data-works',
+          ]
+        },
+        'docs/data-exploration-methods',
+        'docs/data-exploration-actions',
+        'docs/save-data-exploration',
+        'docs/share-data-exploration',
+        // 'docs/datasets',
+        // 'docs/explore-data',
         'docs/query-editor',
         // 'docs/widgets',
       ],
