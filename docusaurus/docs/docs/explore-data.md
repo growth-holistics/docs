@@ -1,5 +1,5 @@
 ---
-title: "Explore Data"
+title: "Explore data in Holistics"
 id: explore-data
 ---
 
