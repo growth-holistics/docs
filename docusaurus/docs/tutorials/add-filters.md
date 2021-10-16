@@ -6,9 +6,9 @@ A static dashboard may be good for a quick overview of the matter, but it is not
 
 ![](https://cdn.holistics.io/docs/v3/tutorials/add-filters-00.png)
 
-In Holistics, there are two filter categories: **Field Filter**, and **Manual Filters** **(Text, Number, Date, True/False).** 
+In Holistics, there are two filter categories: **[Field Filters](../docs/filters/field-filters.md)**, and **Manual Filters** **([Text](../docs/filters/text-filters.md), [Number](../docs/filters/number-filters.md), [Date](../docs/filters/date-filters), [True/False](../docs/filters/truefalse-filters.md)).** 
 
-**Field Filter** works in a streamlined way: it gets filter values from a field in a Dataset, on the data type of that field, and automatically map to widgets using that Dataset. 
+**[Field Filter](../docs/filters/field-filters.md)** works in a streamlined way: it gets filter values from a field in a Dataset, on the data type of that field, and automatically map to widgets using that Dataset. 
 
 On the other hand, with **Manual Filter** we specify the filter data type manually, and have to manually map it to the desired widgets. 
 

@@ -6,7 +6,15 @@ module.exports = {
       items: [
         'docs/intro',
         'docs/how-holistics-works',
-        'docs/key-concepts',
+        'docs/quick-start',
+        {
+          type: 'category',
+          label: 'Key Concepts',
+          items: [
+            'docs/key-concepts',
+            'docs/user-types',
+          ]
+        },
         'docs/difference',
         // 'docs/philosophy',
       ],
