@@ -1,5 +1,5 @@
 ---
-title: "Storage Settings"
+title: "Model Storage Settings"
 ---
 ## Introduction
 

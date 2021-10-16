@@ -1,5 +1,5 @@
 ---
-title: "Relationships"
+title: "Model Relationship"
 ---
 
 Once you've created your data models, you can specify **how they should be joined together** by setting up Relationships. 

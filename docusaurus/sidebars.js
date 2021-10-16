@@ -107,11 +107,19 @@ module.exports = {
       items: [
         'docs/modeling/intro',
         'docs/data-model',
-        'docs/table-models',
-        'docs/import-models',
-        'docs/transform-models',
-        'docs/custom-dimensions-measures',
+        {
+          type: 'category',
+          label: 'Types of Data Models ',
+          items: [
+            'docs/table-models',
+            'docs/import-models',
+            'docs/transform-models',
+          ]
+        },
+        'docs/model-dependency',
         'docs/relationships',
+        'docs/custom-dimensions-measures',
+        'docs/persist-model',
         'docs/storage-settings',
       ],
     },
