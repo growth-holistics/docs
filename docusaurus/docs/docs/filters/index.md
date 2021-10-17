@@ -1,5 +1,5 @@
 ---
-title: "Filter"
+title: "Dashboard Filters"
 slug: /docs/filters/
 ---
 ## Introduction

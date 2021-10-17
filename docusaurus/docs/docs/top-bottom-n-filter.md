@@ -1,5 +1,5 @@
 ---
-title: Top/Bottom N filter
+title: Top/Bottom N Filters
 ---
 
 > Top N Filter is available in Holistics since 26th January 2021.

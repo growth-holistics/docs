@@ -9,7 +9,7 @@ module.exports = {
         'docs/quick-start',
         {
           type: 'category',
-          label: 'Key Concepts',
+          label: 'Holistics Key Concepts',
           items: [
             'docs/key-concepts',
             'docs/user-types',
@@ -157,10 +157,16 @@ module.exports = {
           label: 'Types of Filters',
           items: [
             'docs/filters/field-filters',
-            'docs/filters/text-filters',
-            'docs/filters/number-filters',
-            'docs/filters/truefalse-filters',
-            'docs/filters/date-filters',
+            {
+              type: 'category',
+              label: 'Manual Filters', 
+              items: [
+                'docs/filters/text-filters',
+                'docs/filters/number-filters',
+                'docs/filters/truefalse-filters',
+                'docs/filters/date-filters',
+              ]
+            },
             'docs/top-bottom-n-filter',
             'docs/filters/parent-child',
           ],
