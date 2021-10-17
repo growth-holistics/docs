@@ -1,5 +1,5 @@
 ---
-title: "How to explore data in Holistics"
+title: "Ways to explore data in Holistics"
 id: data-exploration-methods
 ---
 

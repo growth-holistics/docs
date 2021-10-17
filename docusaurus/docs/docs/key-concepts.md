@@ -1,5 +1,5 @@
 ---
-title: "Core Concept Glossary"
+title: "Concept Glossary"
 ---
 
 **[Data Modeling](/docs/modeling/intro.md)** - The core of Holistics, an abstract/semantic layer where mapping between business logic and underlying data table sits. Data Teams will spend most of their time in this layer.
