@@ -194,13 +194,10 @@ module.exports = {
             'docs/share-dashboard',
             'docs/other-dashboard-option',
           ],
-
         },
-        
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
-
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         // 'docs/workspaces',
