@@ -1,0 +1,25 @@
+---
+title: "Dashboard Widget Types"
+id: 'widget-types'
+---
+
+In Holistics's dashboard, there are two types of widgets: **Report widget** and **Text widget**.
+
+## Report widget 
+**Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data:
+
+![](https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif)
+
+## Text widget
+
+On the other hand, **Text widgets** are used to provide additional instructions, context, warnings... directly in your dashboard. The widget supports Markdown, which should serve your most common formatting requirements.
+
+For example, adding dashboard section header:
+
+![](https://cdn.holistics.io/docs/readme/feae514-text-widget.png)
+
+
+Or embed videos in your dashboard:
+
+![](https://cdn.holistics.io/docs/readme/057f9b7-text_wg.png)
+

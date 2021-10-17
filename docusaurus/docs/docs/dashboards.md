@@ -5,7 +5,6 @@ title: "Dashboard"
 
 In Holistics, Dashboard is a collection of widgets that help you tell a story, or paint a big picture of your organization. This is where you save your ad-hoc [data exploration](docs/explore-data.md) into something permanent and deliver continuous values to your end users.
 
-
 ## Creating a Dashboard
 
 On Reporting page, you can create a new dashboard by clicking on the **(+)** next to a folder:
