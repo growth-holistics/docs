@@ -150,16 +150,29 @@ module.exports = {
       label: 'Working with Dashboard',
       items: [
         // 'docs/reporting',
-        'docs/dashboards',
-        'docs/filters/index',
+        // 'docs/dashboards',
+        'docs/dashboard-intro',
+        'docs/create-dashboard',
         {
           type: 'category',
-          label: 'Types of Filters',
+          label: 'Dashboard Widgets',
           items: [
+            'docs/widget-types',
+            'docs/add-widget',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Dashboard Filters',
+          items: [
+            // 'docs/filters/index',
+            'docs/filters/what-is-filter',
+            'docs/filters/filter-types',
+            'docs/filters/manual-or-field',
             'docs/filters/field-filters',
             {
               type: 'category',
-              label: 'Manual Filters', 
+              label: 'Manual Filters',
               items: [
                 'docs/filters/text-filters',
                 'docs/filters/number-filters',
@@ -169,8 +182,21 @@ module.exports = {
             },
             'docs/top-bottom-n-filter',
             'docs/filters/parent-child',
-          ],
+            'docs/filters/dashboard-widget-filters',
+          ]
         },
+        {
+          type: 'category',
+          label: 'Working with your Dashboard',
+          items: [
+            'docs/add-dashboard-filters',
+            'docs/export-dashboard',
+            'docs/share-dashboard',
+            'docs/other-dashboard-option',
+          ],
+
+        },
+        
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
