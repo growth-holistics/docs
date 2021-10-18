@@ -8,7 +8,7 @@ description: How to setup up a database online (PostgreSQL or MySQL database)
 
 One challenge many people face when trying to go digital and get more out of their data,
 is the problem of setting up a database online in the cloud. In this video demonstration,
-we’ll show you how to set up a PostgreSQL database on the Google Cloud platform \*\*in minutes\*\*, and connect it to Holistics.
+we’ll show you how to set up a PostgreSQL database on the Google Cloud platform *in minutes*, and connect it to Holistics.
 
 
 <figure class='video-container'>

@@ -16,7 +16,7 @@ Using Azure Storage schedules to send your report to your **Azure Blob Storage**
 - Backup report data periodically to an Azure Blob Storage server
 - Deliver data regularly to your partners' servers
 
-## How It Works
+## How to Setup
 
 This section describes how you can set up Holistics to export report data to your Azure Blob Storage schedule.
 

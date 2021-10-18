@@ -12,7 +12,7 @@ Once raw data is stored in a data warehouse, data teams use Holistics to model d
 
 Data consumers are able to create reports and dashboards from Holistics datasets. They are also able to take advantage of interactive features such as drill-throughs and filters.
 
-##  Features
+## Holistics Features
 
 - **[Connect to a SQL database or data warehouse](/docs/connect/connect.md)**: Holistics is able to connect to a [selection](/docs/connect/databases-supported.md) of databases and data warehouses, either through a [direct connection](/docs/connect/connect-direct.md), or through a [reverse SSH tunnel](/docs/connect/connect-tunnel.md).
 - [**Data Modeling**](/docs/modeling/intro.md): Before you create reports, you'll probably need to define business metrics and transform raw data into useable data models. Holistics comes batteries-included with a data modeling layer.
