@@ -8,10 +8,10 @@ Using SFTP schedules to setup report/dashboard to be sent to your SFTP folders e
 * Backup report data periodically to an SFTP server
 * Deliver data regularly to your partners' servers
 
-# How It Works
+## How to Setup 
 This section describes how you can set up Holistics to export report data to your SFTP server.
 
-## Configuring SFTP Integration
+### Configuring SFTP Integration
 
 To manage your SFTP connections, please visit <a href="https://secure.holistics.io/manage/integrations" target="_blank">Integrations Page</a>
 
@@ -47,7 +47,16 @@ Then fill the required information below for your schedule export
 
 ![](https://cdn.holistics.io/docs/schedules/sftp-schedule-5.png)
 
-## Writing Sequential Files
+## SFTP Schedule Execution Flow
+
+A SFTP Schedule execution follows these steps:
+
+1. Execute the Query Report to get result data
+2. Write the result data to a temporary file in `$REMOTE_PATH/.holistics_tmp/` (`$REMOTE_PATH` is configured in the SFTP connection)
+3. Prepare the destination path: create the non-existing directories in the destination path
+4. Move the temporary file to destination path
+
+## Export Sequential Files based on Timestamp
 
 Sometimes when writing to destination, you want the system to add new files (based on date/timestamp) instead of overwriting existing files. 
 ```
@@ -65,15 +74,9 @@ The variables you can use are:
 * `$source_title`: Title of the report, in lowercase and has its special characters replaced by underscores. E.g. 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table'
 
 
-## SFTP Schedule Execution Flow
 
-A SFTP Schedule execution follows these steps:
 
-1. Execute the Query Report to get result data
-2. Write the result data to a temporary file in `$REMOTE_PATH/.holistics_tmp/` (`$REMOTE_PATH` is configured in the SFTP connection)
-3. Prepare the destination path: create the non-existing directories in the destination path
-4. Move the temporary file to destination path
-# How to Setup SFTP User on Your Server
+## How to Setup SFTP User on Your Server
 This section will give you a step-by-step instruction on setting up a new user on your SFTP server that is dedicated for SFTP purpose. The new user will be restricted to access a specific directory and use SFTP commands only.
 
 **Run the following commands as root.**  

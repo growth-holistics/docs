@@ -136,7 +136,20 @@ module.exports = {
           ]
         },
         'docs/data-exploration-methods',
-        'docs/data-exploration-actions',
+        {
+          type: 'category',
+          label: 'Data Exploration actions',
+          items: [
+            'docs/data-exploration-actions',
+            'docs/fields-calculation',
+            'docs/add-fields',
+            'docs/aggregate-data',
+            'docs/styling',
+            'docs/filter-data',
+            'docs/format-data',
+            'docs/limit-data',
+          ]
+        },
         'docs/save-data-exploration',
         'docs/share-data-exploration',
         // 'docs/datasets',

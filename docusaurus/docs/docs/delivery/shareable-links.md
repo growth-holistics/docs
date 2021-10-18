@@ -2,8 +2,6 @@
 title: "Shareable Links"
 ---
 
-## Introduction
-
 In Holistics, Shareable Links allow you to share dashboard access to **external users** with **strict access control measures** in place, so that they only see the data specifically prepared for them. Viewers also don't need a Holistics account to access the dashboard.
 
 With Shareable Links, you can:
@@ -11,13 +9,13 @@ With Shareable Links, you can:
 - Set password protection for each link
 
 
-## Creating Shareable Links
+## Create Shareable Links
 
 Go to the dashboard and click on menu **Share → Get Shareable Link**
 
 ![](https://cdn.holistics.io/docs/readme/7f46637-get-shareable-links.gif)
 
-## Protecting Links with Password
+## Protect Shareable Links with Password
 Since the link is publicly accessible, anyone with the link can access the underlying data, and this is not secure. To overcome this, Holistics allow you to set a password for the shareable link.
 
 When a public user visit the a password-protected link, he/she will have to enter the password to proceed.

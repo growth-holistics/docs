@@ -20,7 +20,7 @@ Embedded Analytics is the integration of analytical capabilities within your bus
 * The target audience for this guide is Developers.
 * We are using Ruby for this entire demo
 
-## **Sample Use-case**
+## Sample Use-case
 
 ### Context
 
@@ -42,7 +42,7 @@ We have data structure and objects listed below
 
 <!--StartFragment-->
 
-### **Expected result**
+### Expected result
 
 When users log in your admin page and view dashboard:
 
