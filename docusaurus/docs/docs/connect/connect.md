@@ -36,7 +36,7 @@ Holistics currently support the following SQL databases:
 
 (For list of features we supported for each database, [click here](/docs/connect/databases-supported.md))
 
-**For non-SQL data sources:** we support [MongoDB](/guides/mongodb-reporting.md), Google Sheets, CSV/Excel. However, you need to have a SQL database, and use Holistics to [load data](/docs/import-data.md) from these sources into your SQL database.
+**For non-SQL data sources:** we support Google Sheets and CSV/Excel. However, you need to have a SQL database, and use Holistics to [load data](/docs/import-data.md) from these sources into your SQL database.
 
 ## FAQs
 
