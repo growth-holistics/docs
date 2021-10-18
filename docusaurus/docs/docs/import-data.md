@@ -16,7 +16,7 @@ In Holistics, you can import data from other sources (new SQL sources have not b
 ![](https://cdn.holistics.io/docs/readme/c2bd12b-release_-_3rd_Party_DM_new.gif)
 
 
-![](https://cdn.holistics.io/docs/readme/9aa2519-3rd-model-creation.png)
+![](https://cdn.holistics.io/docs/v3/data-import/import-data.png)
 
 ## How It Works
 
@@ -98,7 +98,7 @@ By default, all the columns in Sync Configuration will be Nullable
 
 **Delete Column**
 If you want to exclude any columns from being loaded to the Destination, you can remove them here.
-Currently, this option is not available for no-SQL Data Sources (Spreadsheet, CSV, MongoDB,...)
+Currently, this option is not available for no-SQL Data Sources (Spreadsheet, CSV,...)
 
 
 ## Data Type Mappings
@@ -198,62 +198,6 @@ Currently, this option is not available for no-SQL Data Sources (Spreadsheet, CS
 <td><p>timestamp.*</p>
 </td>
 <td><p>varchar.<em>, nvarchar.</em>, varchar2.<em>, char.</em>, nchar.<em>, nvarchar2.</em>, long.<em>, blob.</em>, raw.<em>, long raw.</em></p>
-</td></tr>
-<tr><td><p><strong>Pipedrive</strong></p>
-</td>
-<td><p>int.*</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>timestamp.*</p>
-</td>
-<td><p>json.*</p>
-</td></tr>
-<tr><td><p><strong>Zendesk</strong></p>
-</td>
-<td><p>int.*</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>timestamp.*</p>
-</td>
-<td><p>array.<em>, object.</em>, bigint.*</p>
-</td></tr>
-<tr><td><p><strong>Google Analytics</strong></p>
-</td>
-<td><p>integer.*</p>
-</td>
-<td><p>float.<em>, percent.</em></p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>time.<em>, string.</em>, currency.*</p>
-</td></tr>
-<tr><td><p><strong>Mongodb</strong></p>
-</td>
-<td><p>numeric</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>varchar, jsonb</p>
 </td></tr>
   </tbody>
 </table>
