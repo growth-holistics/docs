@@ -2,11 +2,15 @@
 title: "Add Relationships"
 ---
 
-In [Create and explore a Dataset](create-explore-dataset.md), we have used a single model to answer a simple question. What if we want to know, say, the total revenue of movies released by companies in the year 2017?
+In [Create and explore a Dataset](create-explore-dataset.md), we have used a single model to answer a simple question. What if we want to know, say, *the total revenue of movies released by companies in the year 2017?*
 
-The name of production companies are not in the `movies_metadata` model, but the `movies_production_companies` model. We will need to **add a relationship** to link these two together.
+The name of production companies are not in the `movies_metadata` model, but the `movies_production_companies` model. We will need to [add a relationship](../docs/relationships) to link these two together.
 
 ![](https://cdn.holistics.io/docs/v3/tutorials/add-relationships-00.png)
+
+To learn more about relationship between models in Holistics, refer to [Model Relationship](../docs/relationships). 
+
+Let's go through the steps to create relationship between our two models! 
 
 1. Go back to the Data Modeling page, open the `movies_jproduction_companies` model
 2. Click on **...** symbol on the `movie_id` field → **Add relationship**
@@ -57,9 +61,7 @@ The name of production companies are not in the `movies_metadata` model, but the
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-relationships-11.png)
 
-Congratulation! You are off to a good start. However, this is just a glimpse of what Holistics can do. In the next section we will explore more functionalities that enable you to answer complex analytics questions.
+Congratulations 🥳! You are off to a good start. However,*this is just a glimpse of what Holistics can do*. In the next section we will explore more functionalities that enable you to answer complex analytics questions.
 
-If you want to add other relationships to the models, you can set them up according to this diagram:
-
-[https://dbdiagram.io/embed/6077d1d3b6aeb3052d90320c](https://dbdiagram.io/embed/6077d1d3b6aeb3052d90320c)
+💡 If you want to practice this section more, try setting up other models' relationships based on this diagram: [https://dbdiagram.io/embed/6077d1d3b6aeb3052d90320c](https://dbdiagram.io/embed/6077d1d3b6aeb3052d90320c)
 
