@@ -6,7 +6,7 @@ In the Holistics's demo account, you will have access to the `demo_database` Dat
 
 In Holistics, the first step to access the tables in your database is to create [Table Models](../docs/table-models). Table Models are like views created on top that allow you to add more functionality to your physical tables without actually modifying them.
 
-[Table Models](../docs/table-models) is one of the three types of Data Models in Holistics, along with [Transform Models](../docs/transform-models) and [Import Models](../docs/import-models). To learn more about data modeling concept in Holistics, be sure to check out [What is a Data Model ?](../docs/data-models)
+[Table Models](../docs/table-models) is one of the three types of Data Models in Holistics, along with [Transform Models](../docs/transform-models) and [Import Models](../docs/import-models). To learn more about data modeling concept in Holistics, be sure to check out [What is a Data Model ?](../docs/data-model)
 
 Now, let's create your first Table Model !
 
