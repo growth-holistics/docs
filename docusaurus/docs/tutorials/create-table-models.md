@@ -4,9 +4,11 @@ title: "Create Table Models"
 
 In the Holistics's demo account, you will have access to the `demo_database` Data Source. This Data Source is a PostgreSQL database that contains several demo datasets in different schemas, and the data we will use for this tutorial is in the `movies` schema.
 
-In Holistics, the first step to access the tables in your database is to create **Table Models**. Table Models are like views created on top that allow you to add more functionality to your physical tables without actually modifying them.
+In Holistics, the first step to access the tables in your database is to create [Table Models](../docs/table-models). Table Models are like views created on top that allow you to add more functionality to your physical tables without actually modifying them.
 
-**Table Model** is one of the three types of Data Models in Holistics, along with **Transform Model** and **Import Model.**
+[Table Models](../docs/table-models) is one of the three types of Data Models in Holistics, along with [Transform Models](../docs/transform-models) and [Import Models](../docs/import-models). To learn more about data modeling concept in Holistics, be sure to check out [What is a Data Model ?](../docs/data-models)
+
+Now, let's create your first Table Model !
 
 1. Navigate to the Data Modeling page 
 
@@ -35,8 +37,12 @@ In Holistics, the first step to access the tables in your database is to create 
 
 5. Add descriptions for the model and the fields
 
-    To help your end-users understand the context of data, it is best to add descriptions to important fields, or change the default field label to make it clear.
+    To help your end-users understand the context of data, it is good practice to add descriptions to important fields, or change the default field label to make it clear.
+
+    For example, I have changed the default label of `budget` to `estimate budget`. 
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/create-table-models-06.png)
+
+    And add description for the `budget` field to better explain what this field is about. Descriptions are also added for `revenue` and `imdb_id` fields.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/create-table-models-07.png)

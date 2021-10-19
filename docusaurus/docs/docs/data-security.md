@@ -1,5 +1,5 @@
 ---
-title: "Data Security"
+title: "Holistics Data Security FAQs"
 ---
 
 ## Is Holistics GDPR-compliant?
