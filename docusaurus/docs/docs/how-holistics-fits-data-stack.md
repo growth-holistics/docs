@@ -1,4 +1,3 @@
-
 ---
 title: "How Holistics Fits In Your Data Stack"
 ---

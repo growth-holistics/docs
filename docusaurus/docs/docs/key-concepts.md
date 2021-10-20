@@ -18,7 +18,7 @@ An abstract concept that sits on top of a database table, where different busine
 ### **[Relationship](/docs/relationships.md)** 
 The linking between data models. Similar to joins/foreign-key relationship in database.
 
-### Dimension and Measure
+### **[Dimension and Measure](/docs/custom-dimensions-measures)**
 
 Each data model contains fields (similar to the data table and their respective columns). There are 3 types of fields:
 
@@ -29,7 +29,7 @@ Each data model contains fields (similar to the data table and their respective 
 ## **[Dataset](/docs/datasets.md)** 
 A selected collection of data models and their relationships. Dataset is needed to explore data, and creating charts/dashboards.
 
-### Business Calculation
+### **[Business Calculation](/docs/business-calculation)**
 
 Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities, but it doesn't touch the original data warehouse and modeling layer.
 
