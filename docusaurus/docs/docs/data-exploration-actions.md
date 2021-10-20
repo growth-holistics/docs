@@ -6,9 +6,11 @@ id: data-exploration-actions
 You can **explore your Dataset in many ways with Holistics**. To learn more about these Dataset Exploration actions, click on the corresponding link 👇.
 
 
-- [Dimensions, Measures, and Business Calculations](fields-calculation)
+- [Field Types: Dimensions, Measures](fields-calculation)
 
 - [Adding fields](add-fields)
+
+- [Business Calculation](business-calculation)
 
 - [Aggregating data](aggregate-data)
 

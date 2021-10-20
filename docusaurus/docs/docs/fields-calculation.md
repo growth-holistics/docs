@@ -1,5 +1,5 @@
 ---
-title: "Dimensions, Measures, and Business Calculations"
+title: "Field Types: Dimensions, Measures"
 
 ---
 
@@ -7,7 +7,7 @@ In general, you will be interacting with two types of field:
 - **Dimensions** are non-aggregated data fields displayed in black. Dimensions can be of any data type.
 - **Measures** are displayed in blue with a sigma icon, and they are used to aggregate your data (for example, counting, summing, averaging...). Measures always return a numerical result.
 
-When opening a dataset, a list of dimensions and measures from its component data models will be displayed on the left. 
+When opening a dataset, a list of dimensions and measures from its component data models will be displayed on the left. You use these fields to create report widget to present the data.
 
 ![](https://cdn.holistics.io/docs/v3/datasets/dimensions-measures.png)
 
