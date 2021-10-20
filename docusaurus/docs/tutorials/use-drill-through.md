@@ -2,19 +2,19 @@
 title: "Set up a Drill-through"
 ---
 
-In the previous tutorials, we have created the **Movies Statistics Overview** dashboard which gives an overview of the whole movie industry.
+In the previous tutorials, we have created the `Movies Statistics Overview` dashboard which gives an overview of the whole movie industry.
 
-While looking at the big picture, we also want to quickly glance at a company that we find interesting:
+While looking at the big picture, it is natural for dashboard viewers to want to explore more on things that they find interesting. Let's set up a [drill-through](docs/drill-through) so that they can learn about, say  `Warner Bros`, who is the top perfomer in the industry while viewing our report. 
 
 ![](https://cdn.holistics.io/docs/v3/tutorials/drill-through-00.png)
 
-Let's say we already have a **Movie Production Companies Overview** dashboard that provides detailed company-level metrics:
+Assuming that we already have a **Movie Production Companies Overview** dashboard that provides detailed company-level metrics:
 
 ![](https://cdn.holistics.io/docs/v3/tutorials/drill-through-01.png)
 
 With Holistics's **Drill-through** feature, you can seamlessly use a data point in dashboard A to filter and view dashboard B without leaving the dashboard A's view.
 
-To do that:
+Let's go over the steps to do that!
 
 1. In the Company dashboard, create a field filter with the following path: **Movies Analysis → Production Companies → Company name**:
 
