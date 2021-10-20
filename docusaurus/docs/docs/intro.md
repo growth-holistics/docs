@@ -10,10 +10,11 @@ Holistics is a **self-service Business Intelligence tool** that enables non-tech
 
 Once raw data is stored in a data warehouse, data teams use Holistics to model data, define business metrics, and prepare datasets and interactive dashboards for data consumers.
 
-Data consumers are able to create reports and dashboards from Holistics datasets. They are also able to take advantage of interactive features such as drill-throughs and filters.
+Business users are able to create reports and dashboards from Holistics datasets. They are also able to take advantage of interactive features such as drill-throughs and filters.
 
 ## Holistics Features
 
+There are some of the most important and interesting features of Holistics:
 - **[Connect to a SQL database or data warehouse](/docs/connect/connect.md)**: Holistics is able to connect to a [selection](/docs/connect/databases-supported.md) of databases and data warehouses, either through a [direct connection](/docs/connect/connect-direct.md), or through a [reverse SSH tunnel](/docs/connect/connect-tunnel.md).
 - [**Data Modeling**](/docs/modeling/intro.md): Before you create reports, you'll probably need to define business metrics and transform raw data into useable data models. Holistics comes batteries-included with a data modeling layer.
 - [**Datasets**](/docs/datasets): Holistics datasets are at the core of our self-service offering. Think of datasets as data 'marts' — containers that hold several data models together. You create datasets to share with non-technical users, who are then able to drag-and-drop from a pre-selected set of models in order to create their own charts and dashboards.
