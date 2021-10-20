@@ -2,7 +2,15 @@
 title: "Schedule a Dashboard"
 ---
 
-In the previous tutorials, we have built a Movie Statistics Dashboard. Let's say you and your friends are movie enthusiasts and would like to regularly keep track of the development of the movie industry. This can be easily done by **scheduling an export** to your emails.
+In the previous tutorials, we have built a `Movie Statistics Dashboard`. Let's say you and your friends are movie enthusiasts and would like to regularly keep track of the development of the movie industry. This can be easily done by [scheduling an export](docs/delivery/email-schedules) to your emails.
+
+:::info Did you know
+
+Apart from [email export schedule](docs/delivery/email-schedules), Holistics also offers a variety of dashboard schedule methods such as [Slack export schedule](docs/delivery/slack-schedules), [Google Sheets export schedule](docs/delivery/google-sheets), etc. Head over to **Sharing Data Externally** section to learn more!
+
+:::
+
+Let's go over the step to schedule an email export on our dashboard!
 
 1. At the Dashboard view, click on **Export → Send to Email**
 

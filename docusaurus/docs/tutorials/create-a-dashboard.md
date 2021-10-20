@@ -2,7 +2,11 @@
 title: "Create a dashboard"
 ---
 
-In the [Add Relationships](add-relationships.md) tutorial, we were exploring the Movies Analysis dataset. The results you found at this step are only available to you, and to share it with others, you need to save it to a Dashboard
+In the [Add Relationships](add-relationships.md) tutorial, we were exploring the Movies Analysis dataset to answer common business questions. However, the results you found at this step are only available to you.In order to make it available to others, you need to **save it to a Dashboard**.
+
+To learn about the dashboard concept in Holistics, and what awesome things you can do with it, visit [What is a Holistics Dashboard?](../docs/dashboard-intro)
+
+Now, let's create our dashboard!
 
 1. Click on the **Save** button on top of the exploration screen. 
 
@@ -20,9 +24,11 @@ In the [Add Relationships](add-relationships.md) tutorial, we were exploring the
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/create-a-dashboard-03.png)
 
-3. Click **Save** to finish, and click on the link to view your result
+3. Click **Save** to finish, and follow on the link to view your result
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/create-a-dashboard-04.png)
+
+    Voilà! Our `Movies Statistics Overview` dashboard is created. You can see our first report, `Revenue by Production Company`, being displayed here.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/create-a-dashboard-05.png)
 

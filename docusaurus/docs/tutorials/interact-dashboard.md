@@ -2,7 +2,7 @@
 title: "Interacting with the Dashboard"
 ---
 
-In this tutorial, we will go through a few basic interactions with a dashboard.
+In this tutorial, let's go through a few basic interactions with a dashboard.
 
 ## Editing a widget
 
@@ -83,7 +83,7 @@ When viewing a dashboard, you can also open an Exploration screen of a widget to
 
 ## Business Calculation
 
-Among the movies with known budgets, how many movies are profitable? We will answer this using a **Business Calculation.**
+*Among the movies with known budgets, how many movies are profitable?* We will answer this using a **Business Calculation.**
 
 **Business Calculation** feature allows end-users add calculations to the report using a simple set of syntax. In this section, we will create a **Profitable Movies Count** calculation that only count the movies with revenue greater than budget.
 
