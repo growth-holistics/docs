@@ -38,6 +38,7 @@ Now, let's create your first Table Model !
 5. Add descriptions for the model and the fields
 
     To help your end-users understand the context of data, it is good practice to add descriptions to important fields, or change the default field label to make it clear.
+    You will be navigated to our Data Modeling Layer Page by clicking on each data model and start editing the description.
 
     For example, I have changed the default label of `budget` to `estimate budget`. 
 
