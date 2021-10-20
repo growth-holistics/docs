@@ -6,10 +6,10 @@ module.exports = {
       items: [
         'docs/intro',
         'docs/how-holistics-works',
-        'docs/quick-start',
+        'docs/how-holistics-fits-data-stack',
         {
           type: 'category',
-          label: 'Holistics Key Concepts',
+          label: 'Holistics Key Concepts and User Roles',
           items: [
             'docs/key-concepts',
             'docs/user-types',
