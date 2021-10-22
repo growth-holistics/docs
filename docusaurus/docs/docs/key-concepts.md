@@ -1,5 +1,5 @@
 ---
-title: "Holistics Key Concepts"
+title: "Key Concepts"
 ---
 
 This page defines terms and concepts that appear repeatedly in Holistics. The following diagram shows the relationships among elements that are contained within other elements. All terms shown here are defined in the following sections.

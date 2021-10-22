@@ -4,8 +4,7 @@ title: "How Holistics works"
 
 This page gives a quick high-level understanding of how Holistics works, what are different components and how they interact with each other.
 
-
-## Holistics high-level workflow
+## High-level Workflow
 
 Holistics offers a user-friendly workflow, is completely browser-based (eliminating the need for desktop software). By providing a modeling layer alongside BI functionality, Holistics simplifies complex data in five short steps:
 
@@ -17,16 +16,3 @@ Holistics offers a user-friendly workflow, is completely browser-based (eliminat
 
 
 ![Holistics Workflow](https://cdn.holistics.io/docs/Intro/Holistics_mechanism_edited.png)
-
-The topics below describe in more detail how Holistics works:
-
-- [Holistics Key Concepts](https://docs.holistics.io/docs/key-concepts)
-- [Holistics User Roles](https://docs.holistics.io/docs/user-types)
-
-## Quickstart Holistics
-
-The following video is a brief overview of using Holistics to model data, create dashboards, and share reports.
-
-<figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
