@@ -19,8 +19,6 @@ For example, I will connect **contestants** model and **users** model by adding 
 
 ![relationship](https://res.cloudinary.com/holistics/image/upload/v1586769429/rls_pdaqrl.gif "relationship")
 
-**Editing and Deleting Relationship:** You can edit or delete a relationship by clicking on the three dot (...) icon on the right side. You can only delete a relationship when it is not active in your dataset.
-
 
 Once you define the relationships, Holistics shows you how the models are linked together.
 

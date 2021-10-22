@@ -97,7 +97,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Creating Data Models',
+      label: 'Building Data Models',
       items: [
         'docs/modeling/intro',
         'docs/data-model',
@@ -119,7 +119,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Exploring Data in Holistics',
+      label: 'Exploring Data',
       items: [
         {
           type: 'category',

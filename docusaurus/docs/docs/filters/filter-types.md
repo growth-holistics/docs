@@ -1,5 +1,5 @@
 ---
-title: "Dashboard Filter Types"
+title: "Filter Types"
 ---
 
 
