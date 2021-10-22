@@ -62,7 +62,7 @@ join last_year ly
     on ty.city = ly.city and ty.month = ly.month -- using two keys
 ```
 
-In Holistics, to replicate this behavior, you can concatenate the individual keys to create compound keys (using [Custom Dimensions](/docs/custom-dimensions-measures)), and add a relationship on these fields.
+In Holistics, to replicate this behavior, you can concatenate the individual keys to create compound keys (using [Custom Dimensions](/docs/model-fields)), and add a relationship on these fields.
 
 ![](https://cdn.holistics.io/docs/readme/457d5db-one_key.png)
 

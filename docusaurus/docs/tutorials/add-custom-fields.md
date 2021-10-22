@@ -2,13 +2,13 @@
 title: "Add Custom Dimensions and Measures"
 ---
 
-This is where things start to get interesting. in Holistics, you can create [Custom Dimensions and Measures](../docs/custom-dimensions-measures) to assist your data exploration. 
+This is where things start to get interesting. in Holistics, you can create [Custom Dimensions and Measures](../docs/model-fields) to assist your data exploration. 
 
 **Custom Dimensions** are created from **non-aggregate** functions that transform existing model fields, and **Custom Measures** are **aggregate** functions like `SUM`, `AVG`, `MIN`, `MAX`... that summarize your data across some dimensions. 
 
 Basic aggregations are provided in Holistics's Data Exploration UI, but with **Custom Measures** you can specify more complicated calculations like `conditional SUM`.
 
-To learn more about **Custom Dimensions** and **Custom Measures** concepts in Holistics, be sure to check out [Model Custom Fields](../docs/custom-dimensions-measures). 
+To learn more about **Custom Dimensions** and **Custom Measures** concepts in Holistics, be sure to check out [Model Custom Fields](../docs/model-fields). 
 
 Without further ado, let's dive right in! 
 

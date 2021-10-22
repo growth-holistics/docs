@@ -118,7 +118,7 @@ module.exports = {
         },
         'docs/model-dependency',
         'docs/relationships',
-        'docs/custom-dimensions-measures',
+        'docs/model-fields',
         'docs/persist-model',
         'docs/storage-settings',
       ],

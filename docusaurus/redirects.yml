@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/custom-dimensions-measures
+    dst: /docs/model-fields
+
   - src: /annotations
     dst: /docs/annotations
 

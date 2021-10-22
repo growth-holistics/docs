@@ -1,5 +1,5 @@
 ---
-title: "What is a Data Model ?"
+title: "What is a Data Model?"
 ---
 
 A data model is **an abstract representation on top of a database table/SQL query** that you may manipulate without directly affecting the underlying data.
@@ -9,7 +9,7 @@ You can also store additional metadata that enrich the underlying data in the da
 
 ![](https://cdn.holistics.io/guidebook/data-model-concept.png)
 
-## What does a Data Model consist of ?
+## Components of a Data Model
 
 A data model consists of:
 

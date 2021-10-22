@@ -18,7 +18,7 @@ An abstract concept that sits on top of a database table, where different busine
 ### **[Relationship](/docs/relationships.md)** 
 The linking between data models. Similar to joins/foreign-key relationship in database.
 
-### **[Dimension and Measure](/docs/custom-dimensions-measures)**
+### **[Dimension and Measure](/docs/model-fields)**
 
 Each data model contains fields (similar to the data table and their respective columns). There are 3 types of fields:
 

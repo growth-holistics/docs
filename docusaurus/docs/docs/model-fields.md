@@ -1,91 +1,98 @@
 ---
-title: "Working with Model's Fields"
+title: "Model Fields"
 ---
-## Introduction
+
+## Intro
+
+Each data model contains fields (similar to data table and their respective columns).  There are 3 types of fields:
+
+- **Base Dimension**: the "original" fields in your source data.
+- **Custom Dimension**: created by using **non-aggregate functions** to transform one or multiple dimensions.
+- **Custom Measure**: created by using **aggregate functions** (SUM, COUNT, etc)
 
 
-As mentioned in [Modeling](modeling/intro.md#data-model) section, Data Model is abstract representation of database table with additional metadata. Similarly, Model's Fields can be thought of an abstract representation of table's columns with additional metadata.
+![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
 
-
-
-
-
-![](https://cdn.holistics.io/docs/readme/a1ef4b4-fields_calcualtedfields_measures.png)
-
-<!-- 
-![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png) -->
-
-<!-- ## Model Field's Attributes
-
-These are the attributes of a data model's field:
-
-- **Name:** True, unique name of the field which analysts will see when managing modeling. Think of this as variable names.
-  - Only lowercase alpha-numeric characters (a-z, 0 - 9) and underscores (_) are allowed. If the name starts with a numeric character, the name will be prepended with an underscore (`1abcxy` → `_1abcxy`)
-- **Label:** Nice name of the field (what viewers see). You should make the Label as descriptive as possible.
-- **Description:** This provides more context to understand the field, for example how the field is calculated, or what this field should be used for.
-- **Visibility:** Whether this field should be visible or hidden to the end business users.
-  - It is still visible in Data Modeling interface and accessible in SQL interfaces (when writing SQLs or creating calculated fields)
-
-![](https://cdn.holistics.io/docs/readme/04960b1-b6de25b-field_concept.png)
- -->
-
-
-
-<!-- ![](https://cdn.holistics.io/docs/readme/a4cfa82-model_fields2.png) -->
-
-
-
-### Base Dimension
+## Base Dimension
 
 Base Dimensions are the "original" dimensions that you got when you first create your model. Think of this as, when you "load" your database table into a model, the table's columns become base dimensions.
 
 Base dimensions can only be hidden, and cannot be removed via the UI.
 
-<!-- - For [Table Model](table-models.md), Dimensions map directly to the underlying data table's columns. 
-- For [Transform Model](transform-models.md), they map to the resulted fields of the SQL. 
-- For [Import Model](import-models.md), they map to the fields that you included in the import process. -->
 
-### Custom Dimension
+## Adding custom dimensions to data model
 
-
-![](https://cdn.holistics.io/docs/readme/5d601d9-create_cfield.png)
-
-Custom dimensions are created using SQL syntaxes with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
-
-When creating Custom Dimensions (Calculated Fields), you can reuse other dimensions that you created in the same model:
-
-![](https://cdn.holistics.io/docs/readme/d19bce0-reuse_cfield.png)
+To extend on base dimensions, you can create Custom Dimensions by supplying a formula. Custom dimensions are created using SQL syntax with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
 
 
-Notes:
-- When you use Persistence setting, Custom Dimensions will not be persisted to the database.
-- You can use your SQL DB's equivalent of the `CAST()` operation in a custom dimension to create a new field with the new datatype.
+For example, given a `birth_date` field, you can create a custom dimension `age` to determine how old a user is.
 
+```
+Model users {
+  type: 'table'
+  label: 'Users'
+  table_name: 'public.users'
 
-### Custom Measure
+  // .. other basic fields
 
-Measures are similar to Custom Dimension, except that they're created using only **aggregate functions/operations**. Think of Measure as the aggregate expression of your typical SQL statement.
+  dimension birth_date {
+    label: 'Birth Date'
+    type: 'datetime'
+    definition: @sql{{ birth_date }};;
+  }
 
-In Measures' formula, you can refer to any base dimension, custom dimension and measures you created in the same model.
+  dimension age {
+    label: 'Age'
+    type: 'number'
+    definition: @sql {{ date_part('year', current_date) -
+                        date_part('year', {{ #THIS.birth_date }}) }};;
+  }
 
-<!-- For example, in the formula for Cancelled Value Ratio we used measure `cancelled_value` and dimension `item_value`: -->
-
-![](https://cdn.holistics.io/docs/readme/d07886b-measure.png)
-
-
-
-
-<!-- Measures have the Sigma (Σ) icon on the left of the Field Name and are colored blue. -->
-
-<!-- 
-![](https://cdn.holistics.io/docs/readme/74141ed-scalar_field.png)
+}
+```
 
 
 
+To add a custom dimension:
 
-![](https://cdn.holistics.io/docs/readme/af87f15-measure2.png) -->
+1. Go to the model view UI, click **Add -> Custom Dimension**,
+2. Input field name and SQL formula.
+3. Click **Create**, and a new column named will be created
 
-<!-- Measures must be aggregated, therefore simply using scalar operations or referring only dimensions are not allowed:
+![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif "calculated fields")
 
-![](https://cdn.holistics.io/docs/readme/3f62a19-invalid_measure.png) -->
+I can also make use of my aforementioned fields by creating another field named **Age Group** based on their age: 
 
+![calculated field](https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif "calculated field")
+
+
+:::note
+- Custom dimensions can only refer to fields within the same model. If you need to create a cross-model dimension, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the custom dimension within the model's code or as a custom dimension.
+- You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `CAST( {{ #THIS.field_a }} AS INTEGER )`
+- When you use Persistence settings, Custom Dimensions will not be persisted to the database.
+:::
+
+## Adding measures to data model
+
+Measures are similar to Custom Dimensions, except that they're created using aggregate functions/operations. Think of Measures as the aggregate expression of your typical SQL statement. They do not need a table to be aggregated beforehand and will automatically apply `GROUP BY` clauses based on the reports you build.
+
+<!-- Metric formula is one of the main sources of headaches when different departments report on the same metrics. With Holistics, you can pre-define your calculations in Measures so everyone can have the same definition, and can get insights without writing SQL by themselves. -->
+
+Similarly, I can create a simple Measure on **contestants** model to count the number of winners:
+
+![measures](https://res.cloudinary.com/holistics/image/upload/v1586771605/measure1_spw0lw.gif "measures")
+
+Or something more interesting, like the average gift value of young winners (this will combine a base field **Gift Price** and the **Age Group** field I created earlier):
+
+![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures")
+
+:::note
+- Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
+- Custom measures can only refer to fields within the same model. If you need to create a cross-model measure, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the pre-aggregate and define the measure within the model's code, or create a custom measure.
+- You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `COUNT(CAST( {{ #THIS.field_a }} AS INTEGER ))`
+- When you use Persistence settings, Custom Measures will not be persisted to the database.
+:::
+
+<!-- ## Using custom dimension to change datatypes
+
+Custom dimensions can also be used to convert datatypes. Simply use your SQL DB's equivalent of the `CAST()` operation on the field that needs to be modified and a new field with the new datatype will be created. You can also hide the original field in the Data Model so users will only see the new field when creating reports. -->

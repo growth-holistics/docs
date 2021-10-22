@@ -173,7 +173,7 @@ Changes you made in the parent model will be carried over subsequent models. If 
 
 <!-- ## Reuse Calculated Fields / Measures in transformations
 
-In [previous doc](/docs/custom-dimensions-measures.md), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
+In [previous doc](/docs/model-fields.md), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
 
 For example, in model **order_item_transform** and **ecommerce_orders**, I have created a few measures like **orders_count** and **delivered_orders_count** as follows:
 
