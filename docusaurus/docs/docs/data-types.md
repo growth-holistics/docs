@@ -21,5 +21,5 @@ When interacting with your data via Holistics, you only need to know these data 
 For more information about how data types are mapped during data imports, please visit [Import Data](import-data.md).
 
 ## Changing data types of fields in Holistics
-You can create a [custom dimension](custom-dimensions-measures.md) and use your SQL DB's equivalent of the CAST function to create a new field with the correct data type.
+You can create a [custom dimension](model-fields.md) and use your SQL DB's equivalent of the CAST function to create a new field with the correct data type.
 e.g. CAST({{ #THIS.fielda }} as INTEGER) to change a field data type to a number in MySQL or Snowflake.

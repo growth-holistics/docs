@@ -34,7 +34,6 @@ Now you can begin moving data into BigQuery for your analytics. Use our **Data I
     <img src="https://cdn.holistics.io/landing/features/data-imports/db-import.gif" alt = "Moving database tables from MySQL to PostgreSQL" />
 </div>
 
-For more information on how to start using Holistics, please have a look at our
- <a href="https://docs.holistics.io/">supporting
- documentation</a>. If you have other questions you need help with,
- please feel free to contact us directly <a href="https://www.holistics.io/contact-us/">here</a>. See you on Holistics!
+
+For more information on how to start using Holistics, please have a look at our [supporting documentation](https://docs.holistics.io/). 
+If you have other questions you need help with, please feel free to contact us directly [here](https://www.holistics.io/contact-us/). See you on Holistics!

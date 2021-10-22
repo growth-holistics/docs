@@ -1,5 +1,5 @@
 ---
-title: How to improve map precision in Holistics
+title: Improve map precision in Holistics
 ---
 
 Sometimes Holistics will not recognize one or more of the location names in your data. When this happens you will see a similar error banner at the bottom left of the map preview panel. Hovering on this banner will show you the list of all the unshown locations.
@@ -8,9 +8,10 @@ Sometimes Holistics will not recognize one or more of the location names in your
 
 ![Holistics map missing location](https://res.cloudinary.com/holistics/image/upload/v1601608966/Tuan/Map%20/location-bug_c2maw5.png "Holistics map missing location")
 
+## Troubleshooting
 There are three main reasons Holistics might not be able to recognize your data.
 
-## 1. The location might exist in multiple places
+### The location might exist in multiple places
 
 This problem happens when your dataset contains a location name that can exist in multiple countries. A few examples of this problem are:
 
@@ -51,7 +52,7 @@ Let's click **Get Results** and see what we get.
 
 Awesome! Our Georgia state is back! Now we can start adding fields to add more meaning to the map.
 
-## 2. Holistics Geojson library has not supported your location data
+### Holistics Geojson library has not supported your location data
 
 If your business operates on a hyper-local scale, the chance is you possess very complicated and specific geographical data of some regions which Holistics have not added to our library.
 
@@ -61,7 +62,7 @@ If we have not supported your location data, don't worry. We have designed Custo
 
 *Please note that we only need the Geojson file of your data - used for drawing the map, not your business data (i.e. sales by country, profit per districts...)*
 
-## 3. Your data may contain typos, or written in a different format from its name in our database.
+### Your data may contain typos, or written in a different format from its name in our database.
 
 In this case, please follow these steps:
 

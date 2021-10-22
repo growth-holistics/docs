@@ -1,10 +1,10 @@
 ---
-title: "Creating Dataset from Data Models"
+title: "Data Exploration Concept: Dataset"
 ---
 
 ## Introduction
 
-In Holistics, a **Datasets** is a "container" holding several [data models](/docs/data-model.md) together so they can be explored together, and dictating which join path to be used in a particular analytics use case.
+In Holistics, a **Dataset** is a "container" holding several [data models](/docs/data-model.md) together so they can be explored together, and dictating which join path to be used in a particular analytics use case.
 
 In other words, Dataset is like a mini **data mart** that enables two things:
 
@@ -159,7 +159,7 @@ For example, you have 2 models users and orders, the relationship between them i
 
 ![](https://cdn.holistics.io/docs/v3/datasets/users-orders.png)
 
-In order to include items with no data, you can toggle on the option `Include empty children rows` under `STYLE` > `Others` in our Visualization Settings. Please refer to the video below
+In order to include items with no data, you can toggle on the option `Include empty children rows` under `STYLE` > `Others` in our Visualization Settings. Please refer to the video below:
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls></video>

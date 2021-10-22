@@ -2,7 +2,7 @@
 title: "Supported Databases"
 ---
 
-## SQL Databases Supported
+## SQL Supported Databases
 
 Holistics currently support the following SQL databases:
 

@@ -1,8 +1,8 @@
 ---
-title: "Running Ad-hoc queries"
+title: "SQL Editor"
 ---
 
-## Introduction
+<!-- ## Introduction -->
 
 Beside the [Dataset](/docs/datasets.md), Holistics also has the **SQL Editor** as another way to explore your data. This tool is great for running SQL queries for adhoc analysis, to understand the shape of your data, or to prototype a data model setup. Similar to the Dataset UI, it also has the visualization panel in case you want to visualize your query results:
 
@@ -25,4 +25,6 @@ If this is not toggled on, the non-SELECT query will be invalidated by Holistics
 
 This functionality is available to all account types that has access to Query Editor (i.e Admin & Analyst).
 
-> **Note:** Non-select statements may affect your database directly and cause irreversible changes. Please take great care when using this functionality.
+:::caution
+Non-select statements may affect your database directly and cause irreversible changes. Please take great care when using this functionality.
+:::

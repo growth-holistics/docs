@@ -5,10 +5,13 @@ module.exports = {
       label: 'Introduction',
       items: [
         'docs/intro',
+        'docs/how-holistics-works',
         'docs/key-concepts',
+        'docs/user-types',
         'docs/difference',
+        'docs/how-holistics-fits-data-stack',
         // 'docs/philosophy',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -23,8 +26,8 @@ module.exports = {
             'tutorials/create-table-models',
             'tutorials/add-custom-fields',
             'tutorials/create-explore-dataset',
-            'tutorials/add-relationships'
-          ]
+            'tutorials/add-relationships',
+          ],
         },
         {
           type: 'category',
@@ -36,10 +39,10 @@ module.exports = {
             'tutorials/interact-dashboard',
             'tutorials/use-drill-through',
             'tutorials/schedule-dashboard',
-            'tutorials/transform-data'
-          ]
-        }
-      ]
+            'tutorials/transform-data',
+          ],
+        },
+      ],
     },
     {
       type: 'category',
@@ -56,7 +59,7 @@ module.exports = {
           items: [
             'guides/setup-db/bigquery',
             'guides/setup-db/google-cloud-sql',
-          ]
+          ],
         },
         {
           type: 'category',
@@ -64,7 +67,7 @@ module.exports = {
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
-          ]
+          ],
         },
         {
           type: 'category',
@@ -73,9 +76,9 @@ module.exports = {
             'docs/connect/ip-whitelisting',
             'docs/connect/create-db-user',
             'docs/connect/allow-remote-connections',
-          ]
+          ],
         },
-            // 'docs/data-source-management',
+        // 'docs/data-source-management',
         // 'docs/connection-timeout-setting',
         // {
         //   type: 'category',
@@ -90,61 +93,123 @@ module.exports = {
         //     // 'docs/facebook-ads-setup',
         //   ]
         // },
-      ]
+      ],
     },
     {
       type: 'category',
-      label: 'Creating Data Models',
+      label: 'Building Data Models',
       items: [
         'docs/modeling/intro',
         'docs/data-model',
-        'docs/table-models',
-        'docs/import-models',
-        'docs/transform-models',
-        'docs/custom-dimensions-measures',
+        {
+          type: 'category',
+          label: 'Types of Data Models ',
+          items: [
+            'docs/table-models',
+            'docs/import-models',
+            'docs/transform-models',
+          ]
+        },
+        'docs/model-dependency',
         'docs/relationships',
+        'docs/model-fields',
+        'docs/persist-model',
         'docs/storage-settings',
-      ]
+      ],
     },
     {
       type: 'category',
       label: 'Exploring Data',
       items: [
-        'docs/datasets',
-        'docs/explore-data',
+        {
+          type: 'category',
+          label: 'How it works',
+          items: [
+            'docs/datasets',
+            'docs/how-explore-data-works',
+          ]
+        },
+        'docs/data-exploration-methods',
+        {
+          type: 'category',
+          label: 'Data Exploration actions',
+          items: [
+            'docs/data-exploration-actions',
+            'docs/fields-calculation',
+            'docs/add-fields',
+            'docs/business-calculation',
+            'docs/aggregate-data',
+            'docs/styling',
+            'docs/filter-data',
+            'docs/format-data',
+            'docs/limit-data',
+          ]
+        },
+        'docs/save-data-exploration',
+        'docs/share-data-exploration',
+        // 'docs/datasets',
+        // 'docs/explore-data',
         'docs/query-editor',
         // 'docs/widgets',
-      ]
-    }, 
+      ],
+    },
     {
       type: 'category',
       label: 'Working with Dashboard',
       items: [
         // 'docs/reporting',
-        'docs/dashboards',
-        'docs/filters/index',
+        // 'docs/dashboards',
+        'docs/dashboard-intro',
+        'docs/create-dashboard',
         {
           type: 'category',
-          label: 'Types of Filters',
+          label: 'Dashboard Widgets',
           items: [
+            'docs/widget-types',
+            'docs/add-widget',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Dashboard Filters',
+          items: [
+            // 'docs/filters/index',
+            'docs/filters/what-is-filter',
+            'docs/filters/filter-types',
+            'docs/filters/manual-or-field',
             'docs/filters/field-filters',
-            'docs/filters/text-filters',
-            'docs/filters/number-filters',
-            'docs/filters/truefalse-filters',
-            'docs/filters/date-filters',
+            {
+              type: 'category',
+              label: 'Manual Filters',
+              items: [
+                'docs/filters/text-filters',
+                'docs/filters/number-filters',
+                'docs/filters/truefalse-filters',
+                'docs/filters/date-filters',
+              ]
+            },
             'docs/top-bottom-n-filter',
             'docs/filters/parent-child',
+            'docs/filters/dashboard-widget-filters',
           ]
+        },
+        {
+          type: 'category',
+          label: 'Working with your Dashboard',
+          items: [
+            'docs/add-dashboard-filters',
+            'docs/export-dashboard',
+            'docs/share-dashboard',
+            'docs/other-dashboard-option',
+          ],
         },
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
-      
-        
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         // 'docs/workspaces',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -154,9 +219,8 @@ module.exports = {
         'docs/modeling/query-syntax',
         'docs/modeling/non-additive-measures',
         'docs/holistics-expression',
-        'docs/business-calculation',
         'docs/data-types',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -177,7 +241,7 @@ module.exports = {
             'docs/charts/scatter-chart',
             'docs/charts/bubble-chart',
             'docs/charts/combination-chart',
-          ]
+          ],
         },
         {
           type: 'category',
@@ -191,7 +255,7 @@ module.exports = {
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
-          ]
+          ],
         },
         {
           label: 'Working with Geo Maps',
@@ -202,12 +266,12 @@ module.exports = {
             'guides/map/create-custom-map',
             'guides/map/create-heatmap',
             'guides/map/improve-map-precision',
-          ]
+          ],
         },
         'docs/themes-and-colors',
         'docs/data-format',
         'docs/reporting/period-over-period',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -216,7 +280,7 @@ module.exports = {
         'docs/datetimes/timezones',
         'docs/datetimes/relative-dates',
         'docs/datetimes/week-start-day',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -227,7 +291,7 @@ module.exports = {
         'docs/access-control/column-level-permission',
         'docs/manage-users',
         'docs/user-attributes',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -236,7 +300,7 @@ module.exports = {
         'docs/data-security',
         'docs/restrict-access-by-ip',
         'docs/sso-config',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -251,7 +315,7 @@ module.exports = {
         'docs/embedded-analytics/security',
         'docs/embedded-analytics/faqs',
         'docs/how-to-embed-your-holistics-dashboard',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -265,7 +329,7 @@ module.exports = {
         'docs/delivery/google-sheets',
         'docs/delivery/azure-blob-schedules',
         'docs/delivery/data-alert',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -277,7 +341,7 @@ module.exports = {
         'docs/customer-support',
         'docs/enterprise-features',
         'docs/settings',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -287,7 +351,7 @@ module.exports = {
         'docs/migrate-to-v3/intro',
         'faqs/holistics-2.7',
         'docs/product-versions',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -301,7 +365,7 @@ module.exports = {
           items: [
             'docs/aml/development/project',
             'docs/aml/development/dev-prod-mode',
-          ]
+          ],
         },
         {
           type: 'category',
@@ -311,9 +375,9 @@ module.exports = {
             'docs/aml/syntax/field',
             'docs/aml/syntax/dataset',
             'docs/aml/syntax/relationship',
-          ]
+          ],
         },
-      ]
+      ],
     },
   ],
   guides: [
@@ -324,7 +388,7 @@ module.exports = {
         // 'guides/intro',
         // 'docs/for-data-teams',
         // 'docs/for-business-teams',
-      ]
+      ],
     },
     'guides/intro',
     {
@@ -335,7 +399,8 @@ module.exports = {
         'guides/filter-by-measure',
         'guides/p-o-p',
         'guides/join-tables',
-      ]
+        'guides/cohort-retention-report',
+      ],
     },
     {
       label: 'Model Data',
@@ -347,7 +412,7 @@ module.exports = {
         // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
         // 'guides/data-models',
         // 'guides/datasets',
-      ]
+      ],
     },
     {
       type: 'category',
@@ -356,7 +421,7 @@ module.exports = {
         // 'guides/use-datasets-to-explore-data',
         // 'guides/filter-data-in-a-dashboard',
         // 'guides/interact-with-dashboard',
-      ]
+      ],
     },
     // {
     //   type: 'category',
@@ -375,7 +440,7 @@ module.exports = {
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
         'docs/import-data',
-      ]
+      ],
     },
     {
       label: 'Working with NoSQL data',
@@ -384,7 +449,7 @@ module.exports = {
         'guides/mongodb-reporting',
         'guides/handle-nested-json',
         // 'guides/how-to-work-with-pipedrives-custom-fields',
-      ]
+      ],
     },
     {
       label: 'Modeling Best Practices',
@@ -392,7 +457,7 @@ module.exports = {
       items: [
         'guides/using-date-dim-model',
         // 'guides/get-data-via-api',
-      ]
+      ],
     },
     'guides/optimize-holistics-reporting-performance',
     'guides/using-user-attributes-in-aml',
@@ -410,14 +475,19 @@ module.exports = {
       items: [
         'faqs/bigquery-too-many-subqueries-query-too-complex',
         'faqs/bigquery-date-sharded-table',
-      ]
+      ],
+    },
+    {
+      label: 'Snowflake',
+      type: 'category',
+      items: [
+        'faqs/snowflake-query-multiple-databases',
+      ],
     },
     {
       label: 'PostgreSQL',
       type: 'category',
-      items: [
-        'faqs/postgresql-cancelling-statement-conflict-recovery',
-      ]
+      items: ['faqs/postgresql-cancelling-statement-conflict-recovery'],
     },
   ],
   api: [
@@ -435,13 +505,12 @@ module.exports = {
       label: 'API Docs',
       href: '/api/v2',
     },
-    'docs/holistics-cli',    {
+    'docs/holistics-cli',
+    {
       type: 'category',
       collapsed: false,
       label: 'Tutorials',
-      items: [
-        'api/v2/get-data',
-      ]
+      items: ['api/v2/get-data'],
     },
-  ]
+  ],
 };

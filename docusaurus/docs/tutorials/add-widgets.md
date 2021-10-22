@@ -1,18 +1,24 @@
 ---
-title: "Add Widgets to the Dashboard"
+title: "Add Report Widget to Dashboard"
 ---
 
-In this tutorial, we will go through the steps to add a new widget to the dashboard. Let's say we are trying to answer the question: "How many movies are released each year?" with a Column Chart.
+Our `Movies Statistics Overview` dashboard now has one report widget: `Revenue by Production Company`. Let's try adding another report widget to it. This widget will answer the business question: *"How many movies are released each year?"* with a [Column Chart](docs/charts/column-chart).
 
-In [Create a dashboard](create-a-dashboard.md) tutorial, we have added a widget directly in the dataset exploration workflow. You can also do this from the dashboard page.
+In [Create a dashboard](create-a-dashboard.md) tutorial, we have added our widget directly in the dataset exploration workflow. You can also do this from the dashboard page.
+
+To learn more about dashboard widgets in Holistics, be sure to check out [Dashboard Widget Types](docs/widget-types). 
+
+Let's quickly go through the steps!
 
 1. Click **Add → Add New Report**. 
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-00.png)
 
-2. You will be navigated to the Dataset selection screen. Select the Movie Analysis dataset that we already created, and you will see the familiar dataset exploration UI:
+2. You will be navigated to the Dataset selection screen. Select the Movie Analysis dataset that we already created.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-01.png)
+
+    You should see the familiar dataset exploration UI:
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-02.png)
 
@@ -31,6 +37,6 @@ In [Create a dashboard](create-a-dashboard.md) tutorial, we have added a widget 
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-05.png)
 
-5. Once the save process is done, you will be navigated back to the dashboard
+5. Once saved, you will be redirected to the dashboard. You should see two report widgets on the dashboard now. Try adding more!
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-06.png)

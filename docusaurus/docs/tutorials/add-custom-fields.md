@@ -2,9 +2,15 @@
 title: "Add Custom Dimensions and Measures"
 ---
 
-This is where things start to get interesting. in Holistics, you can create Custom Dimensions and Measures to assist your data exploration. 
+This is where things start to get interesting. in Holistics, you can create [Custom Dimensions and Measures](../docs/model-fields) to assist your data exploration. 
 
-Custom Dimensions are created from **non-aggregate** functions that transform existing model fields, and Custom Measures are **aggregate** functions like SUM, AVG, MIN, MAX... that summarize your data across some dimensions. Basic aggregations are provided in Holistics's Data Exploration UI, but with Custom Measures you can specify more complicated calculations like conditional SUM.
+**Custom Dimensions** are created from **non-aggregate** functions that transform existing model fields, and **Custom Measures** are **aggregate** functions like `SUM`, `AVG`, `MIN`, `MAX`... that summarize your data across some dimensions. 
+
+Basic aggregations are provided in Holistics's Data Exploration UI, but with **Custom Measures** you can specify more complicated calculations like `conditional SUM`.
+
+To learn more about **Custom Dimensions** and **Custom Measures** concepts in Holistics, be sure to check out [Model Custom Fields](../docs/model-fields). 
+
+Without further ado, let's dive right in! 
 
 1. Navigate to `movies_metadata` model, and click **Add field**
 
@@ -38,13 +44,13 @@ Custom Dimensions are created from **non-aggregate** functions that transform ex
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-02.png)
 
-3. Click **Add field → Measure** to create a simple `all_movies_count` measures that count all movies available in the dataset
+3. Click **Add field → Measure** to create a simple `all_movies_count` measures that count all movies available in the dataset. 
 
-    This is equal to when you choose COUNT aggregation on the Movie ID field in the Exploration UI.
+    This is equivalent to choosing COUNT aggregation on the Movie ID field in the Exploration UI.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-03.png)
 
-    Click Create to finish.
+    Click **Create** to finish.
 
 4. If you want to quickly check how the newly created dimensions and measures look like, you can switch to the **Preview** tab**,** drag in the new fields and click **Get Result**
 
