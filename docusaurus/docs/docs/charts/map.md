@@ -93,7 +93,7 @@ Learn [how to set up Point Maps here.](/guides/map/create-point-map.md)
 
 Heat Maps are basically Point Map but points on the map are not visualized by concrete circles, but rather areas of color. The color reflects the concentration of data clusters or of the value of those clusters in a given area.
 
-![](https://cdn.holistics.io.com/docs/v3/create-heatmap/us-pop-with-value.png)
+![](https://cdn.holistics.io/docs/v3/create-heatmap/us-pop-without-value.png)
 
 Learn more about [how to create a Heat Map here](/guides/map/create-heatmap.md).
 
