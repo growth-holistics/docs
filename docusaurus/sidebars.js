@@ -478,6 +478,13 @@ module.exports = {
       ],
     },
     {
+      label: 'Snowflake',
+      type: 'category',
+      items: [
+        'faqs/snowflake-query-multiple-databases',
+      ],
+    },
+    {
       label: 'PostgreSQL',
       type: 'category',
       items: ['faqs/postgresql-cancelling-statement-conflict-recovery'],
