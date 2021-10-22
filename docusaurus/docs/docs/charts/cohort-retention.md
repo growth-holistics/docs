@@ -4,7 +4,7 @@ id: cohort-retention
 ---
 **Cohort Retention** is an important measurement that reflects a business's health. Retention metric is often analyzed across groups of customers that share some common properties, hence the name **Cohort Retention Analysis.**
 
-Cohort Retention Analysis is a powerful technique that every business owner should know. For more details, please check our dedicated guide on [Build Cohort Retention Chart using Holistics](/docs/guides/cohort-retention-report).
+Cohort Retention Analysis is a powerful technique that every business owner should know. For more details, please check our dedicated guide on [Build Cohort Retention Chart using Holistics](/guides/cohort-retention-report).
 
 There are many ways to visualize cohort retention, but the most common and useful way is using a two-dimensional "heat map" whose cells are colored based on their values. This is where Holistics's **Retention Heatmap** comes in.
 
