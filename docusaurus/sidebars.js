@@ -121,11 +121,11 @@ module.exports = {
       type: 'category',
       label: 'Exploring Data',
       items: [
-        'docs/how-explore-data-works',
+        'docs/how-data-exploration-works',
         'docs/datasets',
         {
           type: 'category',
-          label: 'Data Exploration actions',
+          label: 'Dataset Exploration',
           items: [
             'docs/data-exploration-actions',
             'docs/fields-calculation',

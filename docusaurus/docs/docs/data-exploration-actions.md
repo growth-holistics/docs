@@ -1,5 +1,5 @@
 ---
-title: "Dataset Exploration"
+title: "Overview"
 ---
 <!-- this doc is refactored from explore-data.md -->
 You can **explore your Dataset in many ways with Holistics**. The topics below describes the various features at your disposal and tasks related to exploring data and building charts in Holistics.
