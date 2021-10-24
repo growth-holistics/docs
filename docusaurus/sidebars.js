@@ -121,15 +121,8 @@ module.exports = {
       type: 'category',
       label: 'Exploring Data',
       items: [
-        {
-          type: 'category',
-          label: 'How it works',
-          items: [
-            'docs/datasets',
-            'docs/how-explore-data-works',
-          ]
-        },
-        'docs/data-exploration-methods',
+        'docs/how-explore-data-works',
+        'docs/datasets',
         {
           type: 'category',
           label: 'Data Exploration actions',

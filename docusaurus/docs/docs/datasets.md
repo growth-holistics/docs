@@ -1,5 +1,5 @@
 ---
-title: "Data Exploration Concept: Dataset"
+title: "Understanding Dataset"
 ---
 
 ## Introduction
