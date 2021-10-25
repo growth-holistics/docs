@@ -95,10 +95,10 @@ Model users_summary {
     type: 'number'
   }
   dimension username {
-    type: 'string'
+    type: 'text'
   }
   dimension full_name {
-    type: 'string'
+    type: 'text'
   }
 }
 ```
