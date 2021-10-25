@@ -370,6 +370,7 @@ module.exports = {
             'docs/aml/syntax/relationship',
           ],
         },
+        'docs/aml/dbt-integration',
       ],
     },
   ],
