@@ -3,7 +3,7 @@ title: "Field Types: Dimensions, Measures"
 
 ---
 
-In general, you will be interacting with two types of field:
+The basic structure for every report is made of dimension and measure fields. In Holistcs, you will also be interacting with two types of field to explore and create charts:
 - **Dimensions** are non-aggregated data fields displayed in black. Dimensions can be of any data type.
 - **Measures** are displayed in blue with a sigma icon, and they are used to aggregate your data (for example, counting, summing, averaging...). Measures always return a numerical result.
 

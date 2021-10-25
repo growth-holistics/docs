@@ -27,13 +27,13 @@ Let's go over the basic steps to create and explore a dataset in Holistics!
 ## Explore the dataset and start building your first visualization
 Click on the link and you will be navigated to the Dataset Exploration UI. From here you can start to drag and drop fields to analyze your data.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-03.png)
+![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-03.png)
 
-    For example, a simple question: How many movies were released each year? To answer this:
+For example, a simple question: How many movies were released each year? To answer this:
 
-    - Drag in **Release Date** field, change time period to **Year**
-    - Drag in **All Movies Count** field
-    - Select **Column Chart** from the list of visualizations
-    - Click **Get Result**
+- Drag in **Release Date** field, change time period to **Year**
+- Drag in **All Movies Count** field
+- Select **Column Chart** from the list of visualizations
+- Click **Get Result**
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-04.png)
+![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-04.png)

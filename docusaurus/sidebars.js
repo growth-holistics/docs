@@ -129,18 +129,14 @@ module.exports = {
           items: [
             'docs/data-exploration-actions',
             'docs/fields-calculation',
-            'docs/add-fields',
-            'docs/business-calculation',
+            'docs/create-quick-exploration',
             'docs/aggregate-data',
-            'docs/styling',
+            'docs/visualizing-formatting',
             'docs/filter-data',
-            'docs/format-data',
-            'docs/limit-data',
+            'docs/save-data-exploration'
           ]
         },
-        'docs/save-data-exploration',
-        'docs/share-data-exploration',
-        // 'docs/datasets',
+        'docs/business-calculation',
         // 'docs/explore-data',
         'docs/query-editor',
         // 'docs/widgets',

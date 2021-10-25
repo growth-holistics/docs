@@ -6,16 +6,14 @@ You can **explore your Dataset in many ways with Holistics**. The topics below d
 
 - [Field Types: Dimensions, Measures](fields-calculation)
 
-- [Adding fields](add-fields)
+- [Creating a quick exploration](create-quick-exploration)
 
 - [Aggregating data](aggregate-data)
 
-- [Visualizing data & Styling](styling)
+- [Visualizing & Formatting data](visualizing-formatting)
 
 - [Filtering data](filter-data)
 
-- [Formatting data](format-data)
-
-- [Limiting data](limit-data)
+- [Save your data exploration](save-data-exploration)
 
 And more...!
