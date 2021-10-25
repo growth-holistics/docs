@@ -5,6 +5,7 @@ There are two ways you can explore the data: the first is exploring data from aÂ
 
 The difference between these two methods is that theÂ Dataset Exploration UI provides an interface with drag-and-drop experience to explore data and create charts. With SQL editor, you can write your own queries to create reports.
 
+
 In Holistics, **exploring data from a [dataset](/docs/datasets.md)** is the starting point toward building a dashboard. Using datasets prepared by data analysts, business users can slice and dice your data with a drag-and-drop interface, as well as combining different data models to answer complex questions.
 
 ![](https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif)
