@@ -103,7 +103,7 @@ Model users_summary {
 }
 ```
 
-When viewed in Holistics UI, the descriptions of the fields are automatically pulled in from dbt metadata: [insert screenshot]
+When viewed in Holistics UI, the descriptions of the fields are automatically pulled in from dbt metadata
 
 ![Center panel](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-table-model.png)
 
