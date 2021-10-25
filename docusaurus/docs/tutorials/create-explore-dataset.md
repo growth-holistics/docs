@@ -25,7 +25,7 @@ Let's go over the basic steps to create and explore a dataset in Holistics!
     ![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-02.png)
 
 ## Explore the dataset and start building your first visualization
-Click on the link and you will be navigated to the Dataset Exploration UI. From here you can start to drag and drop fields to analyze your data.
+    Click on the link and you will be navigated to the Dataset Exploration UI. From here you can start to drag and drop fields to analyze your data.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-03.png)
 
