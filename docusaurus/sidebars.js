@@ -165,7 +165,6 @@ module.exports = {
         // 'docs/reporting',
         // 'docs/dashboards',
         'docs/dashboard-intro',
-        'docs/create-dashboard',
         {
           type: 'category',
           label: 'Dashboard Widgets',
@@ -181,7 +180,6 @@ module.exports = {
             // 'docs/filters/index',
             'docs/filters/what-is-filter',
             'docs/filters/filter-types',
-            'docs/filters/manual-or-field',
             'docs/filters/field-filters',
             {
               type: 'category',
@@ -195,26 +193,34 @@ module.exports = {
             },
             'docs/top-bottom-n-filter',
             'docs/filters/parent-child',
-            'docs/filters/dashboard-widget-filters',
           ]
         },
-        {
-          type: 'category',
-          label: 'Working with your Dashboard',
-          items: [
-            'docs/add-dashboard-filters',
-            'docs/export-dashboard',
-            'docs/share-dashboard',
-            'docs/other-dashboard-option',
-          ],
-        },
-        'docs/cross-filtering',
-        'docs/drill-through',
-        'docs/date-drill',
+        'docs/interact-with-dashboard',
+        // {
+        //   type: 'category',
+        //   label: 'Interact with the Dashboard',
+        //   items: [
+        //     'docs/create-dashboard',
+        //     'docs/add-dashboard-filters',
+        //     'docs/export-dashboard',
+        //     'docs/share-dashboard',
+        //     'docs/other-dashboard-option',
+        //   ],
+        // },
+        
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         // 'docs/workspaces',
       ],
+    },
+    {
+      type: 'category',
+      label: 'Advanced Filtering',
+      items: [
+        'docs/cross-filtering',
+        'docs/drill-through',
+        'docs/date-drill',
+      ]
     },
     {
       type: 'category',
