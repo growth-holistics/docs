@@ -1,5 +1,5 @@
 ---
-title: "How Data Exploration works in Holistics"
+title: "How Data Exploration works"
 ---
 There are two ways you can explore the data: the first is exploring data from a dataset, and the second is using SQL editor.
 

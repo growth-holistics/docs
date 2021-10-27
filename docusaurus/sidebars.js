@@ -113,8 +113,7 @@ module.exports = {
         'docs/model-dependency',
         'docs/relationships',
         'docs/model-fields',
-        'docs/persist-model',
-        'docs/storage-settings',
+        //'docs/persist-model',
       ],
     },
     {
@@ -199,7 +198,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Advanced Filtering',
+      label: 'Advanced Interactions',
       items: [
         'docs/cross-filtering',
         'docs/drill-through',
@@ -215,6 +214,7 @@ module.exports = {
         'docs/modeling/non-additive-measures',
         'docs/holistics-expression',
         'docs/data-types',
+        'docs/storage-settings',
       ],
     },
     {
