@@ -372,6 +372,7 @@ module.exports = {
             'docs/aml/syntax/relationship',
           ],
         },
+        'docs/aml/reporting-validation',
         'docs/aml/dbt-integration',
       ],
     },
