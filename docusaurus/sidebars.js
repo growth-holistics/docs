@@ -110,7 +110,7 @@ module.exports = {
             'docs/transform-models',
           ]
         },
-        'docs/model-dependency',
+        // 'docs/model-dependency',
         'docs/relationships',
         'docs/model-fields',
         //'docs/persist-model',
