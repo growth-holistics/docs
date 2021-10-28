@@ -367,6 +367,7 @@ module.exports = {
           label: 'AML Syntax',
           items: [
             'docs/aml/syntax/model',
+            'docs/aml/syntax/table-model',
             'docs/aml/syntax/field',
             'docs/aml/syntax/dataset',
             'docs/aml/syntax/relationship',
