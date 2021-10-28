@@ -368,6 +368,7 @@ module.exports = {
           items: [
             'docs/aml/syntax/model',
             'docs/aml/syntax/table-model',
+            'docs/aml/syntax/query-model',
             'docs/aml/syntax/field',
             'docs/aml/syntax/dataset',
             'docs/aml/syntax/relationship',

@@ -5,7 +5,7 @@ sidebar_label: 'Table Model'
 
 ## Intro
 
-[Table Model](/docs/table-model.md) defines a data model that sits on top of a database table.
+[Table Model](/docs/table-models.md) defines a data model that sits on top of a database table.
 
 ## Syntax Construct
 
