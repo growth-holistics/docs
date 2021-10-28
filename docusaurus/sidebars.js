@@ -350,7 +350,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'AML (Holistics As-Code)',
+      label: 'As-Code (Holistics 4.0)',
       items: [
         'docs/aml/intro',
         'docs/aml/get-started',
