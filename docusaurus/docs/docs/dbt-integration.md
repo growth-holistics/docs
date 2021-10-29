@@ -5,7 +5,7 @@ sidebar_label: dbt integration
 
 *This feature is only available in Holistics 4.0 (Holistics's BI As-Code).*
 
-![dbt-to-holistics](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-to-holistics.png)
+![dbt-to-holistics](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png)
 
 ## Introduction
 
@@ -38,7 +38,7 @@ How this works on the high-level:
 
 Some of the metadata from dbt that can be presented in Holistics includes Tables description, columns description, dbt's lineage diagrams.
 
-![dbt-high-level-mechanism](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-high-level-mechanism.png)
+![dbt-high-level-mechanism](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-high-level-mechanism.png)
     
 
 ## Setting up
