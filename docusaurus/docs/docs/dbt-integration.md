@@ -1,7 +1,6 @@
 ---
-title: "How to integrate dbt project with Holistics"
-sidebar_label: dbt integration
-slug: '/docs/aml/dbt-integration'   
+title: "Integrate dbt with Holistics"
+sidebar_label: dbt integration  
 ---
 
 *This feature is only available in Holistics 4.0 (Holistics's BI As-Code).*

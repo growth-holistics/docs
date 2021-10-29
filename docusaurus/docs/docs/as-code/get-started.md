@@ -1,7 +1,6 @@
 ---
-title: "How to start working on AML Modeling"
-sidebar_label: Getting Started with AML
-slug: '/docs/aml/getting-started'
+title: "Getting Started with As-Code"
+sidebar_label: Getting Started with As-Code
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
@@ -10,7 +9,7 @@ _(This feature is currently in active development. Please reach out if you want 
 
 By default, we will help you to create a project in Data Modeling. You can create new files under the project for your development process.
 
-For more information about Holistics project, you can refer to [How a project works in Holistics](/docs/aml/development/project.md).
+For more information about Holistics project, you can refer to [How a project works in Holistics](/docs/as-code/development/project.md).
 
 ## Connect to Data Warehouse
 
@@ -23,13 +22,13 @@ In order to check which database Holistics supports natively and how to connect,
 
 Each project has two modes (development and production). You need to enable Development Mode to edit and create project files.
 
-For more information about Project Mode, you can refer to [Development Mode, Production Mode and Deploy](/docs/aml/development/dev-prod-mode.md)
+For more information about Project Mode, you can refer to [Development Mode, Production Mode and Deploy](/docs/as-code/development/dev-prod-mode.md)
 
 
 ## Develop Data Model
 
 :::info
-For more information, please refer to [Model Syntax](/docs/aml/syntax/model.md) doc
+For more information, please refer to [Model Syntax](/docs/as-code/aml/model.md) doc
 :::
 
 A Model object is being defined in a model file. You can first create a model file by adding a new file with the extension `.model.aml` (its full form is `model_name.model.aml`).
@@ -40,7 +39,7 @@ There are two types of model (Table Model and Query Model) and both of them comp
 
 - **Step 1**: Add a model object in the model file and name it (simply type `Model your_model_name { }`)
 - **Step 2**: Inside the curly brackets `{ }`, define model's metadata (type, label. description, ...)
-- **Step 3**:  Specify which [dimensions and measures](/docs/aml/syntax/field.md) you want to include in the model.
+- **Step 3**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
 
 ![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/tablemodel.png)
 
@@ -89,7 +88,7 @@ Then inside the curly brackets `{ }` of model object
 - **Step 3**: Define model's metadata (type, label. description, ...)
 - **Step 4**: Insert model name which will be then used inside the query (simply add models `models: [model_a, model_b]`)
 - **Step 5**: define the query of the model
-- **Step 6**:  Specify which [dimensions and measures](/docs/aml/syntax/field.md) you want to include in the model.
+- **Step 6**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
 
 ![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/sql-model.png)
 
@@ -132,7 +131,7 @@ Model location {
 ## Develop Dataset
 
 :::info
-For more information, please refer to [Dataset Syntax](/docs/aml/syntax/dataset.md) doc
+For more information, please refer to [Dataset Syntax](/docs/as-code/aml/dataset.md) doc
 :::
 
 A dataset object is defined in a dataset file. You can create a dataset file  by adding a new file with the extension `.dataset.aml` (its full form is `dataset_name.dataset.aml`). A dataset component includes its metadata, models used in the dataset, and the relationship among these models.  
@@ -147,7 +146,7 @@ Then inside the curly brackets `{ }` of dataset object
 - **Step 3**: Define Dataset metadata (label, description, owner)
 - **Step 4**: Specify the database that Holistics will execute the generated query against (`data_source_name: 'your_data_source'`)
 - **Step 5**: Include all the models in the dataset
-- **Step 6**: Define the [relationship](/docs/aml/syntax/relationship.md) among those models added in **step 5**.
+- **Step 6**: Define the [relationship](/docs/as-code/aml/relationship.md) among those models added in **step 5**.
 
 ![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/dataset.png)
 

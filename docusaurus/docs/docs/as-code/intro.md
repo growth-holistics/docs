@@ -1,6 +1,6 @@
 ---
 title: "Holistics As-Code"
-slug: /docs/aml
+slug: /docs/as-code
 sidebar_label: Introduction
 ---
 

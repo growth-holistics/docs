@@ -51,7 +51,7 @@ Dataset dataset_name {
 }
 ```
 
-For more information about **relationship syntax**, please go to this [doc](/docs/aml/syntax/relationship.md)
+For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md)
 
 
 ## Parameter definition

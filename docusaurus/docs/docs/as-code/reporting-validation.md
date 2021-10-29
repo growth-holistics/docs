@@ -1,7 +1,6 @@
 ---
 title: "Reporting Validation"
 sidebar_label: Reporting Validation
-slug: '/docs/aml/reporting-validation'   
 ---
 
 :::info

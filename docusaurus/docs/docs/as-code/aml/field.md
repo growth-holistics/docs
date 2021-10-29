@@ -81,7 +81,7 @@ aggregation_type    | Specify the aggregate function of the measure (sum/count/c
 
 The sql definition for measures takes one of two forms:
 
-- Performing aggregate function (sum, count, count_distinct, avg, etc.) using our operation as described in [dimension section](/docs/aml/syntax/field#sql-definition-of-dimension) above
+- Performing aggregate function (sum, count, count_distinct, avg, etc.) using our operation as described in [dimension section](/docs/as-code/aml/field#sql-definition-of-dimension) above
 - A value based on several other measures
 
 For example, if we wanted to calculate the total users:
