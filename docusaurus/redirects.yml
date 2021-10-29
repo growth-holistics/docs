@@ -5,6 +5,9 @@ redirects:
   - src: /docs/aml
     dst: /docs/as-code
 
+  - src: /docs/aml/dbt-integration
+    dst: /docs/dbt-integration
+
   - src: /docs/custom-dimensions-measures
     dst: /docs/model-fields
 
