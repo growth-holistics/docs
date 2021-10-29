@@ -60,7 +60,7 @@ measure measure_name {
 	label: 'Measure Name'
 	type: 'number | date | datetime'
 	definition: @sql {{ dimension }};;
-	aggregation_type: 'count | count_distinct | sum | avg'
+	aggregation_type: 'count | count distinct | sum | avg'
  }
 ```
 
