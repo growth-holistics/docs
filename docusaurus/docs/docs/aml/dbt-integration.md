@@ -76,7 +76,7 @@ Each manifest file will be linked to a specific data source in Holistics.
 
 If you have successfully pushed the file manifest.json to Holistics, you can go to our admin panel to check the status of your manifest.json file.
 
-![dbt-admin](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-admin.png)
+![dbt-admin](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-admin.png)
 
 ### Step 3: Create the table models in Holistics UI
 
@@ -105,7 +105,7 @@ Model users_summary {
 
 When viewed in Holistics UI, the descriptions of the fields are automatically pulled in from dbt metadata
 
-![Center panel](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-table-model.png)
+![Center panel](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-model.png)
 
 ### **Overriding field's description**
 
@@ -123,7 +123,7 @@ Model users_summary {
 }
 ```
 
-![dbt-meta-overridden](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-meta-overridden.png)
+![dbt-meta-overridden](https://cdn.holistics.io/docs/v4/dbt-integration/overridden-dbt.png)
 
 ## FAQs
 
