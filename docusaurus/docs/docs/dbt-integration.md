@@ -106,7 +106,7 @@ When viewed in Holistics UI, the descriptions of the fields are automatically pu
 
 ![Center panel](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-model.png)
 
-### **Overriding field's description**
+### Overriding field's description
 
 If you want to set a custom description and override the ones defined in dbt, just set the value of `description` attribute of the field.
 
