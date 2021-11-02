@@ -5,7 +5,7 @@ sidebar_label: Introduction
 ---
 
 :::info
-This version is currently in active development, please [reach out](https://form.jotform.com/210530864627455) if you want to become beta user.
+This version is currently in active development, please [reach out](https://holistics.io/as-code) if you want to become beta user.
 :::
 
 ## What is Holistics As-Code?
