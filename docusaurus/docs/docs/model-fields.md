@@ -2,7 +2,7 @@
 title: "Dimensions & Measures"
 ---
 
-## Intro
+## Introduction
 
 Each data model contains fields (similar to data table and their respective columns).  There are 3 types of fields:
 
@@ -59,12 +59,19 @@ To add a custom dimension:
 2. Input field name and SQL formula.
 3. Click **Create**, and a new column named will be created
 
-![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif "calculated fields")
+<!-- ![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif "calculated fields") -->
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/model-fields/create-measure.mp4" autoplay="autoplay" muted loop controls></video>
+</figure>
 
 I can also make use of my aforementioned fields by creating another field named **Age Group** based on their age: 
 
-![calculated field](https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif "calculated field")
+<!-- ![calculated field](https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif "calculated field") -->
 
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/model-fields/create-measure-2.mp4" autoplay="autoplay" muted loop controls></video>
+</figure>
 
 :::note
 - Custom dimensions can only refer to fields within the same model. If you need to create a cross-model dimension, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the custom dimension within the model's code or as a custom dimension.
@@ -80,11 +87,20 @@ Measures are similar to Custom Dimensions, except that they're created using agg
 
 Similarly, I can create a simple Measure on **contestants** model to count the number of winners:
 
-![measures](https://res.cloudinary.com/holistics/image/upload/v1586771605/measure1_spw0lw.gif "measures")
+<!-- ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771605/measure1_spw0lw.gif "measures") -->
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model.mp4" autoplay="autoplay" muted loop controls></video>
+</figure>
+
 
 Or something more interesting, like the average gift value of young winners (this will combine a base field **Gift Price** and the **Age Group** field I created earlier):
 
-![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures")
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model-2.mp4" autoplay="autoplay" muted loop controls></video>
+</figure>
+
+<!-- ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures") -->
 
 :::note
 - Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
