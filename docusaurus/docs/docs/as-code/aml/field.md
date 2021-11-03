@@ -14,7 +14,7 @@ Dimension syntax defines the dimension of a data model. Dimension represents a c
 ```jsx
 dimension dimension_name {
 	label: 'Dimension Label'
-	type: 'text | number | date | datetime | truefalse'
+	type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
 	description: 'Field Description'
 	hidden: true|false
 	definition: @sql {{ dimension }};;
@@ -52,7 +52,7 @@ Measure syntax defines the measure of a data model. Measure represents an aggreg
 ```jsx
 measure measure_name {
 	label: 'Measure Name'
-	type: 'number | date | datetime'
+	type: 'number' | 'date' | 'datetime'
 	definition: @sql count( {{ dimension }} );;
  }
 
@@ -60,7 +60,7 @@ measure measure_name {
 	label: 'Measure Name'
 	type: 'number | date | datetime'
 	definition: @sql {{ dimension }};;
-	aggregation_type: 'count | count distinct | sum | avg'
+	aggregation_type: 'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'
  }
 ```
 
