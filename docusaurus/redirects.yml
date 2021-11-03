@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/holistics-product-version
+    dst: /docs/product-versions
+
   - src: /docs/aml
     dst: /docs/as-code
 
