@@ -9,29 +9,37 @@ Email Schedules allow admins/analysts to schedule a report/dashboard to be send 
 * **Weekly export of data via email to multiple external partners** outside of your company (with each partner only see their own data).
 * **Email alert** so you get email notification when something wrong happens.
 
-
 ![](https://cdn.holistics.io/landing/features/email-schedules/email-schedule.gif)
-
 
 ## Managing Email Schedules
 
 You can manage email schedules 2 ways:
 
-* **Individual Report/Dashboard:** In report/dashboard view page, click on Settings > Email Schedules.
-* **All Email Schedules:** Click "Email Schedules" on the left navigation.
+* **Individual Report/Dashboard:** In report/dashboard view page, click on **Settings > Email Schedules**.
+![](https://cdn.holistics.io/docs/delivery/export-email-schedule.png)
 
-![](https://cdn.holistics.io/docs/readme/fb06945-Screen_Shot_2020-03-04_at_3.50.59_PM.png)
+* **All Email Schedules:** In Dashboard view, click on **Export > Send to Email**.
+![](https://cdn.holistics.io/docs/delivery/export-2.png)
+
+
+<!-- ![](https://cdn.holistics.io/docs/readme/fb06945-Screen_Shot_2020-03-04_at_3.50.59_PM.png) -->
+
+
 
 ## Setting Up Email Schedule
 
 To setup email schedule for a report/dashboard, in the report/dashboard view page, click on **Schedules icon > Add Email Schedule**
 
 
-![](https://cdn.holistics.io/docs/readme/2741f7f-Screen_Shot_2020-03-04_at_3.54.32_PM.png)
+<!-- ![](https://cdn.holistics.io/docs/readme/2741f7f-Screen_Shot_2020-03-04_at_3.54.32_PM.png) -->
+![](https://cdn.holistics.io/docs/delivery/export-3.png)
+
 
 You will see the following form:
 
-![](https://cdn.holistics.io/docs/readme/6f0a09e-Screen_Shot_2020-03-04_at_3.55.37_PM.png)
+<!-- ![](https://cdn.holistics.io/docs/readme/6f0a09e-Screen_Shot_2020-03-04_at_3.55.37_PM.png) -->
+![](https://cdn.holistics.io/docs/delivery/export-4.png)
+
 
 In order to set up your email schedule, you need fulfill following information:
 * **Recipients:** List of email addresses 
