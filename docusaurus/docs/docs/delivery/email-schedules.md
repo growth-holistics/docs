@@ -44,7 +44,7 @@ You'll see the following form:
 ![](https://cdn.holistics.io/docs/delivery/form-1.png)
 
 
-In order to set up your email schedule, you need fulfill following information:
+In order to set up your email schedule, you need fulfill these following information:
 
 * **Recipients:** List of email addresses (separated by commas ,)
 * **Frequency:** Select your scheduling frequency here (every X hours, daily, weekly, monthly, etc)
@@ -55,11 +55,12 @@ In order to set up your email schedule, you need fulfill following information:
     * **Include link to Dashboard:** By checking this box, you can include link to Dashboard in your email as well. Do note that only users with a Holistics user account and have access to the dashboard itself will be able to access the link.
     * **Show dashboard filters:** You can show/hide the filter values of the email schedule in the email's body.
 
-**Note:**
+:::info **Note**
+
 * It's likely that the email will not arrive at the exact timing scheduled, this is because they need to wait for the query to execute.
 * We use a reliable third party email service to deliver email. If for some reason when sending the email we cannot reach the 3rd-party service, we retry up to 3 times before raising error.
 * Even if the reports have cached data, email schedules will bypass the cache and re-execute the queries. This is to ensure it'll get the most up-to-date data.
-
+:::
 
 <!-- ## Setting Up Preferred Timezone
 
