@@ -4,7 +4,6 @@ id: email-schedules
 ---
 
 Email Schedules allow admins/analysts to schedule a report/dashboard to be send to a group of recipients via email. The feature can apply to multiple use cases such as:
-
 * **Daily summary metrics** email to send to management team every morning.
 * **Weekly export of data via email to multiple external partners** outside of your company (with each partner only see their own data).
 * **Email alert** so you get email notification when something wrong happens.
@@ -15,40 +14,46 @@ Email Schedules allow admins/analysts to schedule a report/dashboard to be send 
 
 You can manage email schedules 2 ways:
 
-* **Individual Report/Dashboard:** In report/dashboard view page, click on **Settings > Email Schedules**.
-![](https://cdn.holistics.io/docs/delivery/export-email-schedule.png)
-
-* **All Email Schedules:** In Dashboard view, click on **Export > Send to Email**.
+* **Individual Dashboard:** In the dashboard view page, click on **Export > Schedule Exports** <span class="material-icons">date_range</span>. This includes all types of export schedules. 
+<!-- ![](https://cdn.holistics.io/docs/delivery/export-email-schedule.png) -->
 ![](https://cdn.holistics.io/docs/delivery/export-2.png)
+You can also go to **Dashboard Preferences > Schedules** then select **Send All** to immediately send all email schedules, or **New Schedule** to create new email schedule.
+![](https://cdn.holistics.io/docs/delivery/export1-2.png)
 
 
-<!-- ![](https://cdn.holistics.io/docs/readme/fb06945-Screen_Shot_2020-03-04_at_3.50.59_PM.png) -->
+* **All Email Schedules:** Click on the **Tools icon** <span class="material-icons">build</span>
+ ** > Schedules**. Then select **Email Schedules** <span class="material-icons">email</span> tab. <br></br>
+ To manage invidual schedule, click on the <span class="material-icons">more_horiz</span> icon in the corresponding email schedule. Select **Job History** to see past email schedules and **Manage Recipients** to see recipients to add / remove recipients accross all email schedules.
+
+    ![](https://cdn.holistics.io/docs/delivery/export1-3.png)
 
 
 
 ## Setting Up Email Schedule
 
-To setup email schedule for a report/dashboard, in the report/dashboard view page, click on **Schedules icon > Add Email Schedule**
+To setup email schedule for a dashboard, in the dashboard view page, click on **Export > Add Email Schedule**
 
 
 <!-- ![](https://cdn.holistics.io/docs/readme/2741f7f-Screen_Shot_2020-03-04_at_3.54.32_PM.png) -->
-![](https://cdn.holistics.io/docs/delivery/export-3.png)
+<!-- ![](https://cdn.holistics.io/docs/delivery/export-3.png) -->
+
+![](https://cdn.holistics.io/docs/delivery/export-2.png)
+
+You'll see the following form: 
+
+![](https://cdn.holistics.io/docs/delivery/form-1.png)
 
 
-You will see the following form:
+In order to set up your email schedule, you need fulfill following information:
 
-<!-- ![](https://cdn.holistics.io/docs/readme/6f0a09e-Screen_Shot_2020-03-04_at_3.55.37_PM.png) -->
-![](https://cdn.holistics.io/docs/delivery/export-4.png)
-
-
-In order to set up your email schedule, you need fulfill following information:
-* **Recipients:** List of email addresses 
-* **Schedule:** Select your scheduling here (every X hours, daily, weekly, monthly, etc) 
-
-In additional, you can optionally customize your schedule by modifying these options:
-* **Email Content:** Include Email Subject and Email Body. If you left the subject blank, we will use the title of report/dashboard as default 
-* **Attachments:** By using attachments, you can include PNG/PDF/Excel... file in your email schedules for data preview purpose 
-* **Link to Dashboard:** By checking this box, you can include link to Dashboard in your email as well  
+* **Recipients:** List of email addresses (separated by commas ,)
+* **Frequency:** Select your scheduling frequency here (every X hours, daily, weekly, monthly, etc)
+* **Attachments:** You can attach your dashboards as PNG/PDF/CSV/Excel (.xlsx)/Inline widgets.
+* **Filters:** You can modify the filter conditions prior to sending out each email. You can only modify filters that have been created for the dashboard. Modifying the filter conditions will not affect the main dashboard.
+* **Customize Email Content:** Edit Email Subject and Email Body. If you leave the subject blank, we will use the title of dashboard as default. You can use 2 dynamic variables: `{{$today}}`, `{{$yesterday}}`. Refer to [Dynamic Variable Support](#dynamic-variables-support) for more information.
+* **Advanced Settings:**
+    * **Include link to Dashboard:** By checking this box, you can include link to Dashboard in your email as well. Do note that only users with a Holistics user account and have access to the dashboard itself will be able to access the link.
+    * **Show dashboard filters:** You can show/hide the filter values of the email schedule in the email's body.
 
 **Note:**
 * It's likely that the email will not arrive at the exact timing scheduled, this is because they need to wait for the query to execute.
@@ -56,22 +61,21 @@ In additional, you can optionally customize your schedule by modifying these opt
 * Even if the reports have cached data, email schedules will bypass the cache and re-execute the queries. This is to ensure it'll get the most up-to-date data.
 
 
-## Setting Up Preferred Timezone
+<!-- ## Setting Up Preferred Timezone
 
 For a more intuitive scheduling experience, you can set your time zone preference by going to the user menu on the top right and click on **My Account**. Choose your preferred timezone from "Time Zone" panel and click on "Select" button.
 
 
 ![](https://cdn.holistics.io/docs/readme/fa254e2-my_account.png)
 
-> Note: this is your personal timezone and is meant for displaying purpose
+> Note: this is your personal timezone and is meant for displaying purpose -->
 
-## Dynamic Variables
+## Dynamic Variables Support
 
 We support 2 variables `{{$today}}`, `{{$yesterday}}` that you can pass in the email body and subject. This helps you easily keep track the date the email is sent.
 
-Example: A subject like this **Sales report for {{$today}}** will become **Sales report for 2018-05-8 Tue** when it is sent
+**Example:** A subject like this **Sales report for {{$today}}** will become **Sales report for 2018-05-8 Tue** when it is sent
 
-# Email Schedule Settings
 
 ## Setting Sender Name & Email Address
 
