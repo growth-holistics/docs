@@ -31,7 +31,7 @@ You can also go to **Dashboard Preferences > Schedules** then select **Send All*
 
 ## Setting Up Email Schedule
 
-To setup email schedule for a dashboard, in the dashboard view page, click on **Export > Add Email Schedule**
+To setup email schedule for a dashboard, in the dashboard view page, click on **Export > Schedule Export**
 
 
 <!-- ![](https://cdn.holistics.io/docs/readme/2741f7f-Screen_Shot_2020-03-04_at_3.54.32_PM.png) -->
