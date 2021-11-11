@@ -3,7 +3,12 @@ title: "Integrate dbt with Holistics"
 sidebar_label: dbt integration  
 ---
 
-*This feature is only available in Holistics 4.0 (Holistics's BI As-Code).*
+:::info
+This feature is also currently in active development. Please [reach out](https://form.jotform.com/212091821157450) if you want early access.
+:::
+
+*This feature is only available in Holistics 4.0 (Holistics Analytics As-Code).*
+
 
 ![dbt-to-holistics](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png)
 
