@@ -446,7 +446,7 @@ Currently available functions:
 
 Syntax
 ```
-COALESCE(val1, val2, ...., val_n)
+coalesce(val1, val2, ...., val_n)
 ```
 
 Example
