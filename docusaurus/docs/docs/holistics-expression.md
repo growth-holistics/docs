@@ -441,6 +441,71 @@ Currently available functions:
   </tbody>
 </table>
 
+#### coalesce()
+`coalesce` returns the first non-null value in a list.
+
+Syntax
+```
+COALESCE(val1, val2, ...., val_n)
+```
+
+Example
+```
+coalesce(yearly_payment, quarterly_payment, monthly_payment)
+```
+
+Return
+
+| Name  | Yearly Payment | Quarterly Payment | Monthly Payment | Payment (coalesce) |
+| ----- | -------------- | ----------------- | --------------- | ------------------ |
+| Alice | 70.00          | NULL              | NULL            | 70.00              |
+| Billy | NULL           | 35.00             | NULL            | 35.00              |
+| Conte | NULL           | NULL              | 6.00            | 6.00               | 
+
+#### nullif()
+`nullif` This function returns NULL if two expressions are equal, otherwise it returns the first expression.
+
+Syntax
+```
+nullif(expr1, expr2)
+```
+
+Example
+```
+nullif(sales_target, sales_current)
+```
+
+Return
+
+ | Sales Person | Sales Target | Sales Current | Target to be achieved (nullif) |
+ | ------------ | ------------ | ------------- | ------------------------------ |
+ | Andy         | 10,000       | 10,000        | null                           |
+ | Billy        | 23,000       | 18,000        | 23,000                         |
+ | Cindy        | 21,000       | 21,000        | null                           |
+ | Danny        | 0            | 10,000        | 0                              |
+
+#### safe_divide
+`safe_divide`: Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error.
+
+Syntax
+```
+safe_divide(val1, val2)
+```
+
+Example
+```
+safe_divide(X, Y)
+```
+
+Return
+
+| X   | Y   | safe_divide | normal_division |
+| --- | --- | ----------- | --------------- |
+| 10  | 5   | 2           | 2               |
+| 5   | 0   | null        | ERROR           |
+| 11  | 2   | 5.5         | 5.5             | 
+
+
 ### Filter Functions (Coming Soon)
 
 The filter function is a list of filter expressions that are applied to a measure calculation. It only works with measure types that perform aggregation.
