@@ -68,6 +68,7 @@ Below is the current list of queues (and their default slots, i.e. number of job
     <td>1. Create/Update Custom Field
     <br/>2. Refresh Models and Dependant Models
     <br/>3. Run Adhoc Query
+    <br/>4. Explore Dataset
     </td>
   </tr>
   <tr>
