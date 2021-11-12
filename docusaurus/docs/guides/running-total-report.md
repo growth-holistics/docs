@@ -2,13 +2,13 @@
 title: "Calculate A Holistics Running Total Or Cumulative Total"
 ---
 
-# Introduction
+## Introduction
 
 A running total is a common metric to gain insight into how an amount has accumulated over time. In this article, we'll show you how to set up cumulative number (running total) in Holistics.
 
 ![Intro](https://cdn.holistics.io/docs/guides/running-total/intro.png)
 
-# Use Case
+## Use Case
 
 We'll use a simple table `running_total_demo_data` that contains 3 fields: `date`, `sale`, and `product`. There are 1379 rows, dates range from Jan 2016 to Jun 2020 with no sales made on certain days, prices are random positive values, and the product is assigned randomly between A/B/C.
 
@@ -21,7 +21,7 @@ Given the above demo data, we want to build 2 reports:
 
 ![Running Total](https://cdn.holistics.io/docs/guides/running-total/runningtotal.gif)
 
-# High-level Solution
+## High-level Solution
 
 Currently, Holistics doesn't support native running total calculation, so we need to do some transformations using SQL queries to calculate the running totals.
 
@@ -38,7 +38,7 @@ We will create two query models that calculate running totals as follow:
 
 To perform the cumulative calculation, in this guide we'll be using the self-join technique instead of window functions technique. Read on for more details.
 
-# Transforming Data
+## Transforming Data
 
 1. First, we'll prep the data by adding a numbered `ordering` field to each row and have `rt_prepped` model.
 2. To calculate running total, we self-join the model back on itself, using the `ordering` and `product` fields as the join conditions to calculate the cumulative field `running_total` and save it to new models as below.
@@ -48,7 +48,7 @@ To perform the cumulative calculation, in this guide we'll be using the self-joi
     ![Data model diagram](https://cdn.holistics.io/docs/guides/running-total/diagram.png)
     
 
-## Adding `ordering` column
+### Adding `ordering` column
 
 Our first step will be to create an `ordering` column. Besides being simpler for a lot of `JOIN`-related transformations, it's also easier for humans to read (especially when timestamps between transactions are too similar).
 
@@ -72,7 +72,7 @@ from
 > **Note:** If you are recording both positive and negative value transactions, you might want to use a `DATE_PART()` function to extract the dates based on the intervals of your choice (e.g. 'month' and/or 'year'),  `SUM()` the values, and then group them by your chosen interval so that there is only one entry per interval. You will also have to pre-filter the segments you wish to exclude or segment your report by.
 > 
 
-## Building **Running total by Date (Unsegmented)**
+### Building Running total by Date (Unsegmented)
 
 Now, let's add a new cumulative column to tell people how total prices of all products do we have up to a particular day and save it to `rt_all` model
 
@@ -100,7 +100,7 @@ ORDER BY
   t1.id
 ```
 
-## Building **Running total by Product & Date (segmented)**
+### Building Running total by Product & Date (Segmented)
 
 Sometimes, we need to calculate the running total based on date by product.
 
@@ -132,7 +132,7 @@ ORDER BY
 
 Both segmented and unsegmented models have their time and place when it comes to generating reports.
 
-## **Caveat: Handle Days With No Data**
+### Caveat: Handle Days With No Data
 
 There's a problem with the above models: days with no sales are not shown in the result table (e.g. no sales between Jan 07, 2016 and Jan 31, 2016). This is considered a bug in our query, and needs to be addressed. We do want that particular day to report 0 sales, instead of missing out on the value completely. 
 
@@ -158,7 +158,7 @@ FROM
 	full join date_range on t1.date=date_range.dates
 ```
 
-# Visualizations and Reporting in Holistics
+## Visualizations and Reporting in Holistics
 
 Let's walk through how to present the data using different types of charts.
 
@@ -204,7 +204,7 @@ For our example, we've created a "Product" filter that affects only the segmente
 
 ![Dashboard](https://cdn.holistics.io/docs/guides/running-total/rt_dashboard.png)
 
-# **Summary**
+## Summary
 
 As you saw, in this guide we have shown you how to do a simple cumulative report using the power and flexibility of Holistics data modeling and visualization. We address a few points:
 
@@ -212,7 +212,7 @@ As you saw, in this guide we have shown you how to do a simple cumulative report
 - Avoid empty-row days with generated date ranges
 - The accumulating sums don't only sum for the selected date period. It also takes into account the running total from the beginning of time.
 
-# What's Ahead
+## What's Ahead
 
 Holistics is developing its own language which can be used in conjunction with SQL to simplify many business operations. For example, when our language is developed, an analyst will simply need to use this expression to create a running total column:
 
