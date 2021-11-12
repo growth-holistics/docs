@@ -411,6 +411,35 @@ Return
 </tbody>
 </table>
 
+### Functions to deal with null and zero 
+
+Currently available functions:
+<table>
+  <thead>
+    <tr>
+      <th>Expression</th>
+      <th>Return type</th>
+      <th>Description</th>
+  </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>coalesce</td>
+      <td>vary</td>
+      <td>This function returns the first non-null value in a list</td>
+    </tr>
+    <tr>
+      <td>nullif</td>
+      <td>vary</td>
+      <td>This function returns NULL if two expressions are equal, otherwise it returns the first expression.</td>
+    </tr>
+    <tr>
+      <td>safe_divide</td>
+      <td>vary</td>
+      <td>Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error.</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Filter Functions (Coming Soon)
 
