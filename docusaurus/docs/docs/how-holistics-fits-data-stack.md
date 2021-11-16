@@ -1,5 +1,5 @@
 ---
-title: "How Holistics Fits In Your Data Stack"
+title: "How Holistics fits in your data stack"
 ---
 
 ## What is a Modern Data Stack?

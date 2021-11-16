@@ -6,10 +6,10 @@ module.exports = {
       items: [
         'docs/intro',
         'docs/how-holistics-works',
-        'docs/key-concepts',
-        'docs/user-types',
         'docs/difference',
         'docs/how-holistics-fits-data-stack',
+        'docs/key-concepts',
+        'docs/user-types',
         // 'docs/philosophy',
       ],
     },

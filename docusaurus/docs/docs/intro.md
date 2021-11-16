@@ -6,19 +6,30 @@ sidebar_label: 'What is Holistics?'
 
 ## What is Holistics?
 
-Holistics is a **self-service Business Intelligence tool** that enables non-technical users to create their own reports and charts without going through data teams, while still giving data teams full control over metric definitions, data security and data quality.
+Holistics is a **modern self-service BI platform**.
+
+- Holistics enables non-technical users to build reports without bothering data teams
+- Holistics gives data teams full control over metric definitions, data security and data quality.
 
 Once raw data is stored in a data warehouse, data teams use Holistics to model data, define business metrics, and prepare datasets and interactive dashboards for data consumers.
 
 Business users are able to create reports and dashboards from Holistics datasets. They are also able to take advantage of interactive features such as drill-throughs and filters.
 
-## Quick-start Video
+## Getting Started
+
+To get started, consider the below resources:
+
+- **[2-minute Quickstart Video](https://www.youtube.com/watch?v=KwXBbJ9srwU)**: Watch a short video introducing Holistics.
+- **[How Holistics works](/docs/how-holistics-works.md)**: Understand the high-level concepts and mechanism of Holistics
+- **[Walkthrough Tutorial](/tutorials/getting-started.md)**: Take our hands-on walkthrough tutorial. We show you step-by-step on how to build reports on Holistics using a sample movies database.
+
+<!-- ## Quick-start Video
 
 The following video is a brief overview of using Holistics to model data, create dashboards, and share reports.
 
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
+</figure> -->
 
 <!--
 ## Holistics Features

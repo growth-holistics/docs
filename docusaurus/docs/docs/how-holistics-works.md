@@ -4,7 +4,7 @@ title: "How Holistics works"
 
 This page gives a quick high-level understanding of how Holistics works, what are different components and how they interact with each other.
 
-## High-level Workflow
+## High-level Mechanism
 
 Holistics offers a user-friendly workflow, is completely browser-based (eliminating the need for desktop software). By providing a modeling layer alongside BI functionality, Holistics simplifies complex data in five short steps:
 
