@@ -1,5 +1,5 @@
 ---
-title: "Calculate A Holistics Running Total Or Cumulative Total"
+title: "Calculate Running Totals (Cumulative Totals) using Holistics"
 ---
 
 ## Introduction
