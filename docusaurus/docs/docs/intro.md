@@ -19,9 +19,11 @@ Business users are able to create reports and dashboards from Holistics datasets
 
 To get started, consider the below resources:
 
-- **[2-minute Quickstart Video](https://www.youtube.com/watch?v=KwXBbJ9srwU)**: Watch a short video introducing Holistics.
-- **[How Holistics works](/docs/how-holistics-works.md)**: Understand the high-level concepts and mechanism of Holistics
-- **[Walkthrough Tutorial](/tutorials/getting-started.md)**: Take our hands-on walkthrough tutorial. We show you step-by-step on how to build reports on Holistics using a sample movies database.
+**[2-minute Quickstart Video](https://www.youtube.com/watch?v=KwXBbJ9srwU)**: Watch a short video introducing Holistics.
+
+**[How Holistics works](/docs/how-holistics-works.md)** should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
+
+If you want to actually try out the software without exposing your own database, check out our hands-on **[Walkthrough Tutorial](/tutorials/getting-started.md)**. Here we show you step-by-step on how to build reports on Holistics using a sample movies database.
 
 <!-- ## Quick-start Video
 
