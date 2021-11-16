@@ -12,7 +12,7 @@ Once raw data is stored in a data warehouse, data teams use Holistics to model d
 
 Business users are able to create reports and dashboards from Holistics datasets. They are also able to take advantage of interactive features such as drill-throughs and filters.
 
-## Quickstart Holistics
+## Quick-start Video
 
 The following video is a brief overview of using Holistics to model data, create dashboards, and share reports.
 
@@ -20,6 +20,7 @@ The following video is a brief overview of using Holistics to model data, create
   <iframe src="https://www.youtube.com/embed/KwXBbJ9srwU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
+<!--
 ## Holistics Features
 
 There are some of the most important and interesting features of Holistics:
@@ -36,7 +37,7 @@ There are some of the most important and interesting features of Holistics:
 - **And more...!**
 
 We have a [dedicated page](https://holistics.io/features) for all Holistics features. Explore and earn your free trial now!
-
+-->
 
 
 
