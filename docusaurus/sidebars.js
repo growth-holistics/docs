@@ -51,19 +51,11 @@ module.exports = {
         'docs/connect/connect',
         'docs/connect/connect-direct',
         'docs/connect/connect-tunnel',
-        'docs/connect/dont-have-sql-database',
         'docs/connect/databases-supported',
+        'docs/connect/dont-have-sql-database',
         {
           type: 'category',
-          label: 'Spinning up DBs',
-          items: [
-            'guides/setup-db/bigquery',
-            'guides/setup-db/google-cloud-sql',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Guides by specific DBs',
+          label: 'Guides by DBs',
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
@@ -457,6 +449,14 @@ module.exports = {
       items: [
         'guides/using-date-dim-model',
         // 'guides/get-data-via-api',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Spinning up DBs',
+      items: [
+        'guides/setup-db/bigquery',
+        'guides/setup-db/google-cloud-sql',
       ],
     },
     'guides/optimize-holistics-reporting-performance',
