@@ -68,7 +68,7 @@ $ dbt compile
 Once you have the latest manifest file generated, run:
 
 ```bash
-$ holistics dbt-upload --file-path manifest.json --data-source=your_ds_name
+$ holistics dbt upload --file-path manifest.json --data-source=your_ds_name
 ```
 
 The above command requires 2 params:
