@@ -1,29 +1,37 @@
 ---
-title: "Introduction"
+title: "Holistics Docs"
 slug: /docs/
-sidebar_label: 'What is Holistics?'
+sidebar_label: 'Introduction'
 ---
+
+Learn how to use Holistics to allow everyone in your organization to **get the business data they need without bothering technical teams**.
 
 ## What is Holistics?
 
-Holistics is a **modern self-service BI platform**.
+Holistics is a **modern BI platform** that aims to **enable self-service data access for entire organization**.
 
-- Holistics enables non-technical users to build reports without bothering data teams
-- Holistics gives data teams full control over metric definitions, data security and data quality.
+<!-- - Holistics enables non-technical users to build reports without bothering data teams
+- Holistics gives data teams full control over metric definitions, data security and data quality. -->
 
-Once raw data is stored in a data warehouse, data teams use Holistics to model data, define business metrics, and prepare datasets and interactive dashboards for data consumers.
+In a nutshell: Holistics let _data teams define business metrics_ and prepare curated datasets. Business users _perform self-service exploration_ and _build their reports_ from these well-curated datasets.
 
-Business users are able to create reports and dashboards from Holistics datasets. They are also able to take advantage of interactive features such as drill-throughs and filters.
+Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
+
+
 
 ## Getting Started
 
-To get started, consider the below resources:
+Watch a short video introducing Holistics: [2-minute Quickstart Video](https://www.youtube.com/watch?v=KwXBbJ9srwU).
 
-**[2-minute Quickstart Video](https://www.youtube.com/watch?v=KwXBbJ9srwU)**: Watch a short video introducing Holistics.
+Read [How Holistics works](/docs/how-holistics-works.md), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
 
-**[How Holistics works](/docs/how-holistics-works.md)** should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
 
-If you want to actually try out the software without exposing your own database, check out our hands-on **[Walkthrough Tutorial](/tutorials/getting-started.md)**. Here we show you step-by-step on how to build reports on Holistics using a sample movies database.
+Once you're ready, sign up for a trial, then head over to [Connect Database](/docs/connect/connect.md) to learn how to connect to your SQL database.
+
+## Walk-through Tutorial on Sample Database
+
+If you want to actually try out the software without exposing your own database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started.md). Here we show you step-by-step on how to build reports on Holistics using a sample movies database.
+
 
 <!-- ## Quick-start Video
 

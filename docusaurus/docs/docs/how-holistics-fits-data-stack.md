@@ -2,7 +2,7 @@
 title: "How Holistics fits in your data stack"
 ---
 
-## What is a Modern Data Stack?
+## Building a modern data stack
 
 A modern data stack is built on the foundation of four main components:
 
@@ -14,7 +14,7 @@ A modern data stack is built on the foundation of four main components:
 ![Modern Data Stack](https://cdn.holistics.io/docs/Intro/modern_data_stack.png)
 
 
-## Implementing a Modern data Stack with Holistics
+## How Holistics fits in a modern data stack
 
 Holistics provides a centralized modeling layer for storing all your business logic and data transformation, as well as powerful exploration and sharing capabilities.
 

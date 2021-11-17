@@ -2,7 +2,7 @@ module.exports = {
   docs: [
     {
       type: 'category',
-      label: 'Introduction',
+      label: 'Getting Started',
       items: [
         'docs/intro',
         'docs/how-holistics-works',
