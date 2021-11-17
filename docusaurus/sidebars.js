@@ -396,7 +396,7 @@ module.exports = {
       collapsed: false,
       items: [
         'guides/filter-by-measure',
-        'guides/p-o-p',
+        'guides/build-period-over-period-metrics',
         'guides/join-tables',
         'guides/cohort-retention-report',
         'guides/running-total-report'
