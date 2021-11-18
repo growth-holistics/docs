@@ -171,6 +171,9 @@ module.exports = {
           ]
         },
         'docs/interact-with-dashboard',
+        'docs/cross-filtering',
+        'docs/drill-through',
+        'docs/date-drill',
         // {
         //   type: 'category',
         //   label: 'Interact with the Dashboard',
@@ -186,15 +189,6 @@ module.exports = {
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         // 'docs/workspaces',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Advanced Interactions',
-      items: [
-        'docs/cross-filtering',
-        'docs/drill-through',
-        'docs/date-drill',
       ]
     },
     {
