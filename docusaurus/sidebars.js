@@ -15,37 +15,6 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Walkthrough Tutorial',
-      items: [
-        'tutorials/getting-started',
-        'tutorials/access-demo-account',
-        {
-          type: 'category',
-          label: 'Develop a Dataset',
-          items: [
-            'tutorials/create-table-models',
-            'tutorials/add-custom-fields',
-            'tutorials/create-explore-dataset',
-            'tutorials/add-relationships',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Develop a Dashboard',
-          items: [
-            'tutorials/create-a-dashboard',
-            'tutorials/add-widgets',
-            'tutorials/add-filters',
-            'tutorials/interact-dashboard',
-            'tutorials/use-drill-through',
-            'tutorials/schedule-dashboard',
-            'tutorials/transform-data',
-          ],
-        },
-      ],
-    },
-    {
-      type: 'category',
       label: 'Connecting Database',
       items: [
         'docs/connect/connect',
@@ -376,6 +345,38 @@ module.exports = {
       ],
     },
     'guides/intro',
+    {
+      type: 'category',
+      label: 'Walkthrough Tutorial',
+      items: [
+        'tutorials/getting-started',
+        'tutorials/access-demo-account',
+        {
+          type: 'category',
+          label: 'Develop a Dataset',
+          items: [
+            'tutorials/create-table-models',
+            'tutorials/add-custom-fields',
+            'tutorials/create-explore-dataset',
+            'tutorials/add-relationships',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Develop a Dashboard',
+          items: [
+            'tutorials/create-a-dashboard',
+            'tutorials/add-widgets',
+            'tutorials/add-filters',
+            'tutorials/interact-dashboard',
+            'tutorials/use-drill-through',
+            'tutorials/schedule-dashboard',
+            'tutorials/transform-data',
+          ],
+        },
+      ],
+    },
+
     {
       label: 'Reporting',
       type: 'category',
