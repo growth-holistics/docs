@@ -20,7 +20,8 @@ Since the link is publicly accessible, anyone with the link can access the under
 
 When a public user visit the a password-protected link, he/she will have to enter the password to proceed.
 
-![](https://cdn.holistics.io/docs/readme/f442ef5-Screen_Shot_2020-02-25_at_5.37.15_PM.png)
+<!-- ![](https://cdn.holistics.io/docs/readme/f442ef5-Screen_Shot_2020-02-25_at_5.37.15_PM.png) -->
+![](https://cdn.holistics.io/docs/shareable-links/password-protection.png)
 
 
 <!-- ![](https://cdn.holistics.io/docs/readme/08ad2fa-password-protection-login.png) -->

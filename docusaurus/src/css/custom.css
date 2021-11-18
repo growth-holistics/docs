@@ -22,12 +22,13 @@
   --ifm-menu-link-padding-horizontal: 15px;
   --ifm-list-item-margin: .5rem;
 
-  --ifm-link-color: #009f6f;
+  /* --ifm-link-color: #009f6f; */
+  --ifm-link-color: #4a69c7;
   --ifm-menu-color-active: #009f6f;
   --ifm-navbar-link-hover-color: #009f6f;
 
   --ifm-font-family-base: 'Inter', sans-serif;
-  --ifm-color-info: #23b0c7;
+  --ifm-color-info: #4162c6;
   --ifm-alert-background-color: #23b0c7;
   --ifm-alert-border-color: #23b0c7;
 
@@ -204,7 +205,7 @@ html[data-theme="light"] .feedback-form {
 }
 
 html[data-theme="light"] .menu__link {
-  --ifm-menu-color: #454a51;
+  --ifm-menu-color: #0f1012;
 }
 
 html[data-theme="dark"] div.docSidebarContainer_3_JD {

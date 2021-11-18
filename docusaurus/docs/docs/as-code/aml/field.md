@@ -1,5 +1,6 @@
 ---
-title: "Field (Dimension & Measure) Syntax"
+title: "Dimension & Measure (AML)"
+sidebar_label: "Dimension & Measure"
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
@@ -13,7 +14,7 @@ Dimension syntax defines the dimension of a data model. Dimension represents a c
 ```jsx
 dimension dimension_name {
 	label: 'Dimension Label'
-	type: 'text | number | date | datetime | truefalse'
+	type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
 	description: 'Field Description'
 	hidden: true|false
 	definition: @sql {{ dimension }};;
@@ -51,7 +52,7 @@ Measure syntax defines the measure of a data model. Measure represents an aggreg
 ```jsx
 measure measure_name {
 	label: 'Measure Name'
-	type: 'number | date | datetime'
+	type: 'number' | 'date' | 'datetime'
 	definition: @sql count( {{ dimension }} );;
  }
 
@@ -59,7 +60,7 @@ measure measure_name {
 	label: 'Measure Name'
 	type: 'number | date | datetime'
 	definition: @sql {{ dimension }};;
-	aggregation_type: 'count | count_distinct | sum | avg'
+	aggregation_type: 'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'
  }
 ```
 
@@ -80,7 +81,7 @@ aggregation_type    | Specify the aggregate function of the measure (sum/count/c
 
 The sql definition for measures takes one of two forms:
 
-- Performing aggregate function (sum, count, count_distinct, avg, etc.) using our operation as described in [dimension section](/docs/aml/syntax/field#sql-definition-of-dimension) above
+- Performing aggregate function (sum, count, count_distinct, avg, etc.) using our operation as described in [dimension section](/docs/as-code/aml/field#sql-definition-of-dimension) above
 - A value based on several other measures
 
 For example, if we wanted to calculate the total users:

@@ -1,5 +1,5 @@
 ---
-title: "Holistics User Roles"
+title: "User Roles"
 ---
 
 There are 4 user roles in Holistics:

@@ -6,7 +6,7 @@ This page explains how Holistics works with additive and non-additive measures.
 
 ## What are additive measures and non-additive measures?
 
-Non-additive measures  are measures/calculation that cannot be aggregated multiple times because it will still produce incorrect results.
+Non-additive measures  are measures/calculation that cannot be aggregated multiple times because it will produce incorrect results.
 
 - **Additive measures** usually involve COUNT, SUM calculations. These measures can be rolled up (aggregated) multiple times (e.g daily → weekly → monthly) and still produce correct results.
 - **Non-additive measures** involve calculations like COUNT DISTINCT, AVERAGE, MEDIAN. Due to the nature of calculation, these measures cannot be rolled up multiples times because it will produce incorrect results.

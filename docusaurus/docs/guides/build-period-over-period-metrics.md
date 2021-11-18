@@ -1,10 +1,12 @@
 ---
 title: "How to build period-over-period metrics"
-slug: /guides/build-period-over-period-metrics/
 ---
 
 In this guide, I will walk you through detailed steps on how to calculate period-over-period metrics with Holistics modeling.
-*Note - We are developing a [period-over-period comparison feature](/docs/reporting/period-over-period.md) to perform this function without modeling required.*
+
+:::info
+We released [Period over Period comparison feature](/docs/reporting/period-over-period.md) to perform this function without modeling required.
+:::
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/v3/guides/y-o-y/y-o-y-demo-dashboard.mp4" width="100%" controls autoplay loop>

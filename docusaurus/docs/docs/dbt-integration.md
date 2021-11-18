@@ -1,12 +1,16 @@
 ---
-title: "How to integrate dbt project with Holistics"
-sidebar_label: dbt integration
-slug: '/docs/aml/dbt-integration'   
+title: "Integrate dbt with Holistics"
+sidebar_label: dbt integration  
 ---
 
-*This feature is only available in Holistics 4.0 (Holistics's BI As-Code).*
+:::info
+This feature is also currently in active development. Please [reach out](https://form.jotform.com/212091821157450) if you want early access.
+:::
 
-![dbt-to-holistics](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-to-holistics.png)
+*This feature is only available in Holistics 4.0 (Holistics Analytics As-Code).*
+
+
+![dbt-to-holistics](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png)
 
 ## Introduction
 
@@ -39,7 +43,7 @@ How this works on the high-level:
 
 Some of the metadata from dbt that can be presented in Holistics includes Tables description, columns description, dbt's lineage diagrams.
 
-![dbt-high-level-mechanism](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-high-level-mechanism.png)
+![dbt-high-level-mechanism](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-high-level-mechanism.png)
     
 
 ## Setting up
@@ -64,7 +68,7 @@ $ dbt compile
 Once you have the latest manifest file generated, run:
 
 ```bash
-$ holistics dbt-upload --file-path manifest.json --data-source=your_ds_name
+$ holistics dbt upload --file-path manifest.json --data-source=your_ds_name
 ```
 
 The above command requires 2 params:
@@ -76,7 +80,7 @@ Each manifest file will be linked to a specific data source in Holistics.
 
 If you have successfully pushed the file manifest.json to Holistics, you can go to our admin panel to check the status of your manifest.json file.
 
-![dbt-admin](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-admin.png)
+![dbt-admin](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-admin.png)
 
 ### Step 3: Create the table models in Holistics UI
 
@@ -105,9 +109,9 @@ Model users_summary {
 
 When viewed in Holistics UI, the descriptions of the fields are automatically pulled in from dbt metadata
 
-![Center panel](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-table-model.png)
+![Center panel](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-model.png)
 
-### **Overriding field's description**
+### Overriding field's description
 
 If you want to set a custom description and override the ones defined in dbt, just set the value of `description` attribute of the field.
 
@@ -123,7 +127,7 @@ Model users_summary {
 }
 ```
 
-![dbt-meta-overridden](https://cdn.holistics.io/docs/v3/dbt-integration/dbt-meta-overridden.png)
+![dbt-meta-overridden](https://cdn.holistics.io/docs/v4/dbt-integration/overridden-dbt.png)
 
 ## FAQs
 
