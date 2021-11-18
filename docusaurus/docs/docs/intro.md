@@ -32,6 +32,12 @@ Once you're ready, sign up for a trial, then head over to [Connect Database](/do
 
 If you want to actually try out the software without exposing your own database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started.md). Here we show you step-by-step on how to build reports on Holistics using a sample movies database.
 
+## Product Roadmap
+
+We improve our product regularly. Check out [Release Notes](https://releases.holistics.io) to see what have been released recently and what coming in the next few months.
+
+For suggestions of features, please use the in-app Support button :)
+
 
 <!-- ## Quick-start Video
 
