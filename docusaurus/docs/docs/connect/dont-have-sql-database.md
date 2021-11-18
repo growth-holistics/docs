@@ -1,5 +1,5 @@
 ---
-title: I don't have a SQL database
+title: I Don't Have a SQL Database
 ---
 
 If you don't have a SQL database for doing analytics, consider the below scenarios:

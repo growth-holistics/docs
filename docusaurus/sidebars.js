@@ -49,25 +49,25 @@ module.exports = {
       label: 'Connecting Database',
       items: [
         'docs/connect/connect',
-        'docs/connect/connect-direct',
+        {
+          type: 'category',
+          label: 'Direct Connection',
+          items: [
+            'docs/connect/connect-direct',
+            'docs/connect/ip-whitelisting',
+            'docs/connect/allow-remote-connections',
+          ],
+        },
         'docs/connect/connect-tunnel',
         'docs/connect/databases-supported',
         'docs/connect/dont-have-sql-database',
+        'docs/connect/create-db-user',
         {
           type: 'category',
           label: 'Guides by DBs',
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Additional',
-          items: [
-            'docs/connect/ip-whitelisting',
-            'docs/connect/create-db-user',
-            'docs/connect/allow-remote-connections',
           ],
         },
         // 'docs/data-source-management',
