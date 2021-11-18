@@ -2,7 +2,7 @@
 title: "Supported Databases"
 ---
 
-## SQL Supported Databases
+## SQL-supported databases
 
 Holistics currently support the following SQL databases:
 
@@ -21,17 +21,14 @@ Since each database has their own unique features, not all functionalities in Ho
 
 ![](https://cdn.holistics.io/docs/v3/connect/supported-database.png)
 
-## Support for Non-SQL Data Sources
+## Support for spreadsheets sources
 
-Besides the SQL connectors, Holistics also support a few non-SQL data sources:
+Besides the SQL connectors, Holistics also support a few non-SQL data sources: **CSV/Excel files**, **Google Spreadsheets**.
 
-- CSV/Excel files
-- Google Spreadsheets
-- MongoDB
+To work with these sources, please use our [Import Model](/docs/import-models.md) concept to load them into your SQL database.
 
-**Note:** To work with these sources, you need to import data from these sources into a SQL database using our [Import Model](/docs/import-models.md) concept.
+## Support for other sources
 
+For **non-SQL sources** (MongoDB, CouchDB, etc) and **application sources** (Salesforce, Hubspot, Facebook Ads), we [recommend](https://www.holistics.io/books/setup-analytics/a-simple-setup-for-people-just-starting-out/) you use a dedicated ETL/EL
+tool, load the data into your data warehouse, and use Holistics to visualize them.
 
-
-
-<!-- To update, update this Notion doc: https://www.notion.so/holistics/c1d96917d768481f87805277e92a7d0b?v=f61acb87ff324334a5fb7ff46fc1be97 -->
