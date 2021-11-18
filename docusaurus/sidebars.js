@@ -5,8 +5,8 @@ module.exports = {
       label: 'Getting Started',
       items: [
         'docs/intro',
-        'docs/how-holistics-works',
         'docs/difference',
+        'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
         'docs/user-types',

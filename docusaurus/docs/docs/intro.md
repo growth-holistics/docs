@@ -13,9 +13,9 @@ Holistics is a **modern BI platform** that aims to **enable self-service data ac
 <!-- - Holistics enables non-technical users to build reports without bothering data teams
 - Holistics gives data teams full control over metric definitions, data security and data quality. -->
 
-In a nutshell: Holistics let _data teams define business metrics_ and prepare curated datasets. Business users _perform self-service exploration_ and _build their reports_ from these well-curated datasets.
+In a nutshell: Holistics let data teams pre-define business metrics and data logic. Based on these predefined logic, business users perform self-service data exploration and build their own visualizations and reports.
 
-Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
+Behind the scene, Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
 
 
 
