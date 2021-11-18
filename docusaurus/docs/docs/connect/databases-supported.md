@@ -29,6 +29,6 @@ To work with these sources, please use our [Import Model](/docs/import-models.md
 
 ## Support for other sources
 
-For **non-SQL sources** (MongoDB, CouchDB, etc) and **application sources** (Salesforce, Hubspot, Facebook Ads), we [recommend](https://www.holistics.io/books/setup-analytics/a-simple-setup-for-people-just-starting-out/) you use a dedicated ETL/EL
+For **NoSQL sources** (MongoDB, CouchDB, etc) and **application sources** (Salesforce, Hubspot, Facebook Ads), we [recommend](https://www.holistics.io/books/setup-analytics/a-simple-setup-for-people-just-starting-out/) you use a dedicated ETL/EL
 tool, load the data into your data warehouse, and use Holistics to visualize them.
 
