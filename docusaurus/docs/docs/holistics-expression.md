@@ -591,7 +591,8 @@ This type of function is used to process date/time value and support both approa
 </table>
 
 #### epoch
-`epoch` returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC.
+`epoch` returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC.
+
 You can use this function to return a Unix timestamp based on the current date/time or another specified date/time.
 
 Syntax
@@ -607,10 +608,10 @@ epoch(created_at)
 
 Return
 
-|      created_at      |    epoch    |
-| -------------------- | ----------- | 
-| 2018-06-12 09:26:49  | 1528795609  | 
-| 2018-06-12           | 1528795600  | 
+|      created_at      | epoch(created_at)|
+| -------------------- | ---------------- | 
+| 2018-06-12 09:26:49  |     1528795609   | 
+| 2018-06-12           |     1528795600   | 
 
 ## FAQs
 
@@ -646,7 +647,9 @@ sum(
 **Question**: When doing division in Business Calculation (field_a/field_b), sometimes I encounter `division by zero` error which is obviously because my Divisor = 0. How should I handle this case?
 
 **Answer**: There are 2 ways to handle this case:
+
 Option 1: Use `safe_divide` syntax.
+
 Option 2: You can add conditional expression in your divisor to return NULL whenever it has the value of 0
 
 ```sql

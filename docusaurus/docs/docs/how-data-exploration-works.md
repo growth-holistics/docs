@@ -30,7 +30,7 @@ You can even perform aggregations and calculations on your numeric fields, witho
 ## The mechanism of exploring data from a dataset
 
 On the surface level, you interact with your data using a familiar drag-and-drop interface. Behind the scene, Holistics uses your interactions and the metadata in the modeling layer to generate queries, and then runs it against your database. When the result set is returned from the database, Holistics combines it with the visualization settings to render the result to your browser. 
-![](https://cdn.holistics.io/docs/explore_data/how_exploration_works_edit.png)
+![](https://cdn.holistics.io/docs/explore_data/how_exploration_works_edit.jpg)
 
 Please go [here](https://docs.holistics.io/docs/data-exploration-actions) to learn more about what you can do with Holistics Dataset Exploration tool.
 
