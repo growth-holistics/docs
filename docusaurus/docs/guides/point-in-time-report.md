@@ -2,11 +2,11 @@
 title: "How to Calculate Dynamic Point-In-Time Metrics in Holistics"
 ---
 
-# What is a Point-in-Time Metric?
+## What is a Point-in-Time Metric?
 
 **Point-in-Time** (PIT) is a time metric that allows users to understand a value at a particular time. When you run a Point in Time report with a specific date, you will get a "snapshot" of what your data looked like when that date occurred. Point-in-time can be the start of a time period, the end of a time period, or any point in between.
 
-# **The Business Scenario**
+## **The Business Scenario**
 
 Imagine you have the metric value of entities that last for a period of time. Each change in the value is recorded as a separate line and tagged with a start and end date of the period in which the record was current.
 
@@ -25,7 +25,7 @@ Most commonly, banks would like to see the outstanding balance to their customer
 
 ![](https://cdn.holistics.io/docs/guides/point-in-time/Usecase.png)
 
-# Getting in the details
+## Getting in the details
 
 Assume you work with this simple table `pit_raw` which records all of your `customer_id` and their `pipeline_value` during the active period (between `start_date` and `end_date`)
 
@@ -40,7 +40,7 @@ Assume you work with this simple table `pit_raw` which records all of your `cust
 
 ![](https://cdn.holistics.io/docs/guides/point-in-time/MS.gif)
 
-# High-level Mechanism
+## High-level Mechanism
 
 The solution needs to be dynamic so you can aggregate & report the `sum` value of total `user_id` on the last day of whatever selected period (week, month, year...), without summing all the values of days within the range.
 
@@ -57,15 +57,15 @@ With all that in mind, here is one example way to work all these things together
     - Create a dataset and use Business Calculations with aggregation of `max` to calculate the **End-of-period** sum of the total values.
 3. Use **Metrics Sheet Visualization** or other charts which is enabled for **Date-drill** features. These will help you to quickly change the time granularity (year, quarter, month, date) of reports.
 
-# **Step-by-step Instructions**
+## **Step-by-step Instructions**
 
-## High-level **Transformation Diagram**
+### High-level **Transformation Diagram**
 
 As it's not a simple transformation, we break them down into multiple steps with interim charts. The diagram below puts the steps together:
 
 ![](https://cdn.holistics.io/docs/guides/point-in-time/transform.jpg)
 
-## Step 1: A time spine for the metric
+### Step 1: A time spine for the metric
 
 In this step, we'll focus on expanding the valid start-end date range to multiple rows containing dates within the range and store them into `pit_prep (user_id, pipeline_value, valid_date)`
 
@@ -105,7 +105,7 @@ left join {{#pit_raw a}}
 	on date_range.valid_date >= {{#a.start_date}} and date_range.valid_date <={{#a.end_date}}
 ```
 
-## Step 2: Create Daily Sum model
+### Step 2: Create Daily Sum model
 
 2.1. Create SQL transform model `daily_sum (valid_date, sum_value, row_number)` with which simply the total `pipeline_value` of all `user_id` for each day. 
 
@@ -144,7 +144,7 @@ Based on the 2 custom dimensions, create a new field with aggregation of `max` i
 
 - *Note: 10 billion is an arbitrarily large value here to extend the row numbering to where it shouldn't ever touch the daily quantity value*
 
-## Step 3: Create Business Calculations for End-of-period metrics
+### Step 3: Create Business Calculations for End-of-period metrics
 
 Sounds like your data is modeled properly, add the `daily_sum` model to the `Point_in_time`dataset and it will be ready to be explored.
 
@@ -154,7 +154,7 @@ Create a **business calculation** with aggregation of `max` call `End of period 
 End_of_period_value = max(sum_plus_rnx10bn) - max(rnx10bn)
 ```
 
-## Final step: Building the chart
+### Final step: Building the chart
 
 Now you can throw any of the **End-of-period metrics** and other aggregated metrics together in a report using the `valid_date` field as an axis. 
 
