@@ -1,6 +1,12 @@
 ---
 title: "How Exploration works"
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Dataset concept in Holistics](datasets)
+:::
+
 There are two ways you can explore the data: the first is exploring data from a dataset, and the second is using SQL editor.
 
 The difference between these two methods is that the Dataset Exploration UI provides an interface with drag-and-drop experience to explore data and create charts. With SQL editor, you can write your own queries to create reports.

@@ -72,8 +72,8 @@ module.exports = {
           ]
         },
         // 'docs/model-dependency',
-        'docs/relationships',
         'docs/model-fields',
+        'docs/relationships',
         //'docs/persist-model',
       ],
     },
