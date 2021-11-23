@@ -1,6 +1,11 @@
 ---
 title: "Understanding Dataset"
 ---
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Data Model concept in Holistics](data-model)
+- [Create Relationships between Data Models](relationships)
+:::
 
 ## Introduction
 

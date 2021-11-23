@@ -2,6 +2,12 @@
 title: "Model Relationship"
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Data Model concept in Holistics](data-model)
+- [Dimensions and Measures of a Data Model](model-fields)
+:::
+
 Once you've created your data models, you can specify **how they should be joined together** by setting up Relationships. 
 
 This step is needed for Holistics to build the right SQL query when you combine fields from different models to create a report.
