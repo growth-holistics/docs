@@ -19,7 +19,7 @@ With Holistics's Git Integration, your Holistics codebase is now powered by Git.
 
 ## High-level Mechanism
 
-Behind the scene, Holistics maintains a Git repositories to host the code changes. done by users. Holistics exposes a Git-friendly UI interface for users to commit changes and deploy to production.
+Behind the scene, Holistics maintains a Git repositories to host the code changes. Holistics also exposes a Git-friendly UI interface for users to commit changes and deploy to production.
 
 There are 3 different Git repository concepts with Git Integration:
 
