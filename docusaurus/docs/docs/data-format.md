@@ -1,7 +1,10 @@
 ---
 title: "Formatting Data"
 ---
-
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Data Exploration concept](how-data-exploration-works)
+:::
 ## What is a data format?
 
 When working with tables and charts, you have options to format your data field to suit your display needs, for example: format numbers as currencies, percentage, format dates as weeks, month...

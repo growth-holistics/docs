@@ -2,11 +2,17 @@
 title: "Create and explore a Dataset"
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Dataset concept](../docs/datasets)
+:::
+
+
 To explore data from Data Models, we will need to put it in a [Dataset](../docs/datasets). A **Dataset** is a container of multiple related Data Models which enable you to explore the data and create visualizations. 
 
 Dataset can contain multiple Models, but at this point it will only include the `movies_metadata` model we have just created.
 
-To learn more about Dataset concept in Holistics, head over to [Data Exploration Concept: Dataset](../docs/datasets).
+<!-- To learn more about Dataset concept in Holistics, head over to [Data Exploration Concept: Dataset](../docs/datasets). -->
 
 Let's go over the basic steps to create and explore a dataset in Holistics!
 
