@@ -12,7 +12,9 @@ Imagine you have the metric value of entities that last for a period of time. Ea
 
 **ID | Metric value | Valid from | Valid to**
 
-::: 💡 Now, your business users want to be able to summarize the metric value at a point in time  (can be a month, a week, a day...). They also want PIT metrics can play nicely with **dynamic date periods and ranges** for the interactive dashboards.
+:::tip Business requirement
+Now, your business users want to be able to summarize the metric value at a point in time  (can be a month, a week, a day...). 
+They also want PIT metrics can play nicely with **dynamic date periods and ranges** for the interactive dashboards.
 :::
 
 
