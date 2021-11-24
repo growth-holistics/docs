@@ -2,6 +2,9 @@
 title: "Git Version Control"
 ---
 
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+
+
 ## Introduction
 
 With all of analytics logic being described as code using AML, it is natural to be able to check them into a revision control system such as Git.
