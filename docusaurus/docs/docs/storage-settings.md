@@ -1,6 +1,14 @@
 ---
 title: "Model Storage Settings"
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Persist Transform Model](transform-models#persisted-model)
+- [Persist Import Model](import-models)
+:::
+
+
 ## Introduction
 
 In both Holistics's [Import Models](/docs/import-models.md) and [Transform Models](/docs/transform-models.md), Holistics writes data to your data warehouse to either make it available for querying, or to improve query performance. There are four writing modes supported in Holistics:

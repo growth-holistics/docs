@@ -2,6 +2,12 @@
 title: "Transform your data"
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Data Model: Transform Model](../docs/transform-models.md)
+- [Holistics Expression](../docs/holistics-expression)
+:::
+
 Sometimes your raw data is not in a format suitable for exploration and reporting. In such cases, you can do some light data preparation using Holsitics's [Transform Model](../docs/transform-models.md).
 
 For example, in our Movies dataset, the `credits` table contains information about all credited members of the cast and crew in a movie in JSON arrays:
