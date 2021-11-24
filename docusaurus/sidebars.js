@@ -329,6 +329,7 @@ module.exports = {
             'docs/as-code/aml/relationship',
           ],
         },
+        'docs/git-version-control',
         'docs/as-code/reporting-validation',
         'docs/dbt-integration',
       ],
