@@ -1,5 +1,5 @@
 ---
-title: "Version Control with Git"
+title: "Git Version Control"
 ---
 
 ## Introduction
