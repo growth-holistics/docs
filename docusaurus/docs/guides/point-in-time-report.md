@@ -6,16 +6,17 @@ title: "How to Calculate Dynamic Point-In-Time Metrics in Holistics"
 
 **Point-in-Time** (PIT) is a time metric that allows users to understand a value at a particular time. When you run a Point in Time report with a specific date, you will get a "snapshot" of what your data looked like when that date occurred. Point-in-time can be the start of a time period, the end of a time period, or any point in between.
 
-## **The Business Scenario**
+## The Business Scenario
 
 Imagine you have the metric value of entities that last for a period of time. Each change in the value is recorded as a separate line and tagged with a start and end date of the period in which the record was current.
 
 **ID | Metric value | Valid from | Valid to**
 
-<aside>
-💡 Now, your business users want to be able to summarize the metric value at a point in time  (can be a month, a week, a day...). They also want PIT metrics can play nicely with **dynamic date periods and ranges** for the interactive dashboards.
+:::tip Business requirement
+Now, your business users want to be able to summarize the metric value at a point in time  (can be a month, a week, a day...). 
+They also want PIT metrics can play nicely with **dynamic date periods and ranges** for the interactive dashboards.
+:::
 
-</aside>
 
 ***Here is a specific example:***
 
@@ -57,9 +58,9 @@ With all that in mind, here is one example way to work all these things together
     - Create a dataset and use Business Calculations with aggregation of `max` to calculate the **End-of-period** sum of the total values.
 3. Use **Metrics Sheet Visualization** or other charts which is enabled for **Date-drill** features. These will help you to quickly change the time granularity (year, quarter, month, date) of reports.
 
-## **Step-by-step Instructions**
+## Step-by-step Instructions
 
-### High-level **Transformation Diagram**
+### High-level Transformation Diagram
 
 As it's not a simple transformation, we break them down into multiple steps with interim charts. The diagram below puts the steps together:
 
