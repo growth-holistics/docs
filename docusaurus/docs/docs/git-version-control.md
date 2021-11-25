@@ -22,11 +22,11 @@ With Holistics's Git Integration, your Holistics codebase is now powered by Git.
 
 ## High-level Mechanism
 
-Behind the scene, Holistics maintains a Git repositories to host the code changes. Holistics also exposes a Git-friendly UI interface for users to commit changes and deploy to production.
+Behind the scene, Holistics maintains Git repositories to host the code changes. Holistics also exposes a Git-friendly UI interface for users to commit changes and deploy to production.
 
 There are 3 different Git repository concepts with Git Integration:
 
-- **System Repository**: Git repository that Holistics maintain internally on the server for the analytics code.
+- **System Repository**: Git repository that Holistics maintains internally on the server for the analytics code.
 - **User Repository**: Holistics-managed repository for each user.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
@@ -67,7 +67,7 @@ Notes before creating a new branch:
 
 Once you're in a new branch, go about making your changes using Holistics's Cloud IDE. Once you're happy with it, commit your changes.
 
-Similar to Git, you can make as many commits as you want. Similar to software development, it's recommended that you break your changes into multiple atomic, meaningful commits instead of a big one.
+You can make as many commits as you want. Similar to software development, it's recommended that you break your changes into multiple atomic, meaningful commits instead of a big one.
 
 ![](https://cdn.holistics.io/docs/git/git-commit.png)
 
@@ -93,7 +93,7 @@ If you have a merge conflict in your code, we will inform you which files and wh
 💡 **This feature is** **not supported yet** in the Beta version. It should be supported eventually when Git Integration comes out of Beta.
 :::
 
-Holistics support syncing from System repository into your own external Git repository stored in Github or Gitlab. The syncing will be two ways:
+Holistics supports syncing from System repository into your own external Git repository stored in Github or Gitlab. The syncing will be two ways:
 
 - You can push from System Repository to External Repository for backup and external viewing purpose.
 - You can make your own commits to External Repository, and push to System Repository to "deploy production"
