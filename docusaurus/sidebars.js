@@ -399,7 +399,8 @@ module.exports = {
         'guides/build-period-over-period-metrics',
         'guides/join-tables',
         'guides/cohort-retention-report',
-        'guides/running-total-report'
+        'guides/running-total-report',
+        'guides/setting-goal-metric-in-holistics',
       ],
     },
     {
