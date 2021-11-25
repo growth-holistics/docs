@@ -27,12 +27,14 @@ Behind the scene, Holistics maintains a Git repositories to host the code change
 There are 3 different Git repository concepts with Git Integration:
 
 - **System Repository**: Git repository that Holistics maintain internally on the server for the analytics code.
-- **User Repository**: Holistics-managed repository for each of the user.
+- **User Repository**: Holistics-managed repository for each user.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
 ![](https://cdn.holistics.io/docs/git/git-diagram.png)
 
-The workflow follows a simple 3 steps:
+## How it works
+
+From the user's perspective, the workflow follows a simple 3 steps:
 
 - **Create branch:** User creates a new branch (in their User Repository) to start their development.
 - **Make changes & commit:** User makes their code changes and commit (to User Repository). It is then pushed automatically to System Repository.
