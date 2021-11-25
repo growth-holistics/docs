@@ -1,6 +1,12 @@
 ---
-title: "Interacting with the Dashboard"
+title: "Interact with the Dashboard"
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Holistics Dashboard concept](../docs/dashboard-intro)
+- [Dashboard component: Widgets](../docs/widget-types)
+:::
 
 In this tutorial, let's go through a few basic interactions with a dashboard.
 

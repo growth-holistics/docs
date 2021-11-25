@@ -2,6 +2,12 @@
 title: "Visualizations"
 id: visualizations
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Data Exploration concept](how-data-exploration-works)
+:::
+
 Visualization is the representation of your raw data in graphical form.
 
 By default, Holistics displays your report data in a table. While this gives you a full view of your query result, sometimes interesting patterns only show themselves when you give them shapes and colors.

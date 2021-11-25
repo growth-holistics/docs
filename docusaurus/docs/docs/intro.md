@@ -13,24 +13,31 @@ Holistics is a **modern BI platform** that aims to **enable self-service data ac
 <!-- - Holistics enables non-technical users to build reports without bothering data teams
 - Holistics gives data teams full control over metric definitions, data security and data quality. -->
 
-In a nutshell: Holistics let _data teams define business metrics_ and prepare curated datasets. Business users _perform self-service exploration_ and _build their reports_ from these well-curated datasets.
+In a nutshell: Holistics let data teams pre-define business metrics and data logic. Based on these predefined logic, business users perform self-service data exploration and build their own visualizations and reports.
 
-Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
+Behind the scene, Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
 
 
 
 ## Getting Started
 
-Watch a short video introducing Holistics: [2-minute Quickstart Video](https://www.youtube.com/watch?v=KwXBbJ9srwU).
-
 Read [How Holistics works](/docs/how-holistics-works.md), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
 
+You can also watch a short [2-minute Quickstart Video](https://www.youtube.com/watch?v=KwXBbJ9srwU) about Holistics.
 
 Once you're ready, sign up for a trial, then head over to [Connect Database](/docs/connect/connect.md) to learn how to connect to your SQL database.
 
 ## Walk-through Tutorial on Sample Database
 
-If you want to actually try out the software without exposing your own database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started.md). Here we show you step-by-step on how to build reports on Holistics using a sample movies database.
+If you want a step-by-step walkthrough of the software on a sample database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started.md). Here we show you step-by-step on how to build reports on Holistics using a movies database.
+
+## Product Roadmap
+
+We improve our product regularly. Check out [Release Notes](https://releases.holistics.io) to see what have been released recently and what coming in the next few months.
+
+For suggestions of features, please use the in-app Support button :)
+
+## Data Security
 
 
 <!-- ## Quick-start Video

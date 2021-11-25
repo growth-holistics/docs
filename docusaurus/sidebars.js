@@ -5,8 +5,8 @@ module.exports = {
       label: 'Getting Started',
       items: [
         'docs/intro',
-        'docs/how-holistics-works',
         'docs/difference',
+        'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
         'docs/user-types',
@@ -15,67 +15,28 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Walkthrough Tutorial',
-      items: [
-        'tutorials/getting-started',
-        'tutorials/access-demo-account',
-        {
-          type: 'category',
-          label: 'Develop a Dataset',
-          items: [
-            'tutorials/create-table-models',
-            'tutorials/add-custom-fields',
-            'tutorials/create-explore-dataset',
-            'tutorials/add-relationships',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Develop a Dashboard',
-          items: [
-            'tutorials/create-a-dashboard',
-            'tutorials/add-widgets',
-            'tutorials/add-filters',
-            'tutorials/interact-dashboard',
-            'tutorials/use-drill-through',
-            'tutorials/schedule-dashboard',
-            'tutorials/transform-data',
-          ],
-        },
-      ],
-    },
-    {
-      type: 'category',
       label: 'Connecting Database',
       items: [
         'docs/connect/connect',
-        'docs/connect/connect-direct',
-        'docs/connect/connect-tunnel',
-        'docs/connect/dont-have-sql-database',
-        'docs/connect/databases-supported',
         {
           type: 'category',
-          label: 'Spinning up DBs',
+          label: 'Direct Connection',
           items: [
-            'guides/setup-db/bigquery',
-            'guides/setup-db/google-cloud-sql',
+            'docs/connect/connect-direct',
+            'docs/connect/ip-whitelisting',
+            'docs/connect/allow-remote-connections',
           ],
         },
+        'docs/connect/connect-tunnel',
+        'docs/connect/databases-supported',
+        'docs/connect/dont-have-sql-database',
+        'docs/connect/create-db-user',
         {
           type: 'category',
-          label: 'Guides by specific DBs',
+          label: 'Guides by DBs',
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Additional',
-          items: [
-            'docs/connect/ip-whitelisting',
-            'docs/connect/create-db-user',
-            'docs/connect/allow-remote-connections',
           ],
         },
         // 'docs/data-source-management',
@@ -111,8 +72,8 @@ module.exports = {
           ]
         },
         // 'docs/model-dependency',
-        'docs/relationships',
         'docs/model-fields',
+        'docs/relationships',
         //'docs/persist-model',
       ],
     },
@@ -179,6 +140,9 @@ module.exports = {
           ]
         },
         'docs/interact-with-dashboard',
+        'docs/cross-filtering',
+        'docs/drill-through',
+        'docs/date-drill',
         // {
         //   type: 'category',
         //   label: 'Interact with the Dashboard',
@@ -194,15 +158,6 @@ module.exports = {
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         // 'docs/workspaces',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Advanced Interactions',
-      items: [
-        'docs/cross-filtering',
-        'docs/drill-through',
-        'docs/date-drill',
       ]
     },
     {
@@ -374,6 +329,7 @@ module.exports = {
             'docs/as-code/aml/relationship',
           ],
         },
+        'docs/git-version-control',
         'docs/as-code/reporting-validation',
         'docs/dbt-integration',
       ],
@@ -391,6 +347,38 @@ module.exports = {
     },
     'guides/intro',
     {
+      type: 'category',
+      label: 'Walkthrough Tutorial',
+      items: [
+        'tutorials/getting-started',
+        'tutorials/access-demo-account',
+        {
+          type: 'category',
+          label: 'Develop a Dataset',
+          items: [
+            'tutorials/create-table-models',
+            'tutorials/add-custom-fields',
+            'tutorials/create-explore-dataset',
+            'tutorials/add-relationships',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Develop a Dashboard',
+          items: [
+            'tutorials/create-a-dashboard',
+            'tutorials/add-widgets',
+            'tutorials/add-filters',
+            'tutorials/interact-dashboard',
+            'tutorials/use-drill-through',
+            'tutorials/schedule-dashboard',
+            'tutorials/transform-data',
+          ],
+        },
+      ],
+    },
+
+    {
       label: 'Reporting',
       type: 'category',
       collapsed: false,
@@ -401,6 +389,8 @@ module.exports = {
         'guides/cohort-retention-report',
         'guides/running-total-report',
         'guides/setting-goal-metric-in-holistics',
+        'guides/point-in-time-report'
+
       ],
     },
     {
@@ -458,6 +448,14 @@ module.exports = {
       items: [
         'guides/using-date-dim-model',
         // 'guides/get-data-via-api',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Spinning up DBs',
+      items: [
+        'guides/setup-db/bigquery',
+        'guides/setup-db/google-cloud-sql',
       ],
     },
     'guides/optimize-holistics-reporting-performance',

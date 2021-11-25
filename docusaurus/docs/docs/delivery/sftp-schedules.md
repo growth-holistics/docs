@@ -43,7 +43,6 @@ Then fill the required information below for your schedule export
 - **Frequency**: Besides sending Once/Hourly/Daily/Weekly/Monthly, Holistics also offers an option for users to customize their own frequency (e.g. every 10 minutes)
 - **Filter**: Set the filter values for the report
 
-*Note: if you're on Object-based plan, each SFTP schedule will be 10 objects.* 
 
 ![](https://cdn.holistics.io/docs/schedules/sftp-schedule-5.png)
 
