@@ -388,7 +388,9 @@ module.exports = {
         'guides/join-tables',
         'guides/cohort-retention-report',
         'guides/running-total-report',
+        'guides/setting-goal-metric-in-holistics',
         'guides/point-in-time-report'
+
       ],
     },
     {
