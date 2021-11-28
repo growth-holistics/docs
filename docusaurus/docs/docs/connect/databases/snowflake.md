@@ -64,8 +64,8 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
         GRANT SELECT ON FUTURE TABLES IN SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
         ```
         
-        :::note Note:
-        * Optionally, add in the `[ON FUTURE]`(https://docs.snowflake.net/manuals/sql-reference/sql/grant-privilege.html#future-grants-on-schema-objects) keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
+        :::tip Note:
+        Optionally, add in the `[ON FUTURE]`(https://docs.snowflake.net/manuals/sql-reference/sql/grant-privilege.html#future-grants-on-schema-objects) keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
         ::: 
 
 3. **Create User for Holistics**
