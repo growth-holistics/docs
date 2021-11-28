@@ -64,28 +64,23 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
     -- or
     GRANT SELECT ON FUTURE TABLES IN SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
     ```
-    
-
-> **Note:** 
-Optionally, add in the `[ON FUTURE](https://docs.snowflake.net/manuals/sql-reference/sql/grant-privilege.html#future-grants-on-schema-objects)` keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
->
 
 :::note Note:
-Optionally, add in the `[ON FUTURE](https://docs.snowflake.net/manuals/sql-reference/sql/grant-privilege.html#future-grants-on-schema-objects)` keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
+Optionally, add in the `ON FUTURE` keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
 :::
 
 3. **Create User for Holistics**
 
-Then, you need to create the user that will be connected to Holistics and assign the role to the user.
+    Then, you need to create the user that will be connected to Holistics and assign the role to the user.
 
-```sql
-CREATE USER "HOLISTICS_USER"
-  MUST_CHANGE_PASSWORD = FALSE
-  DEFAULT_WAREHOUSE ="DEMO_WH"
-  DEFAULT_ROLE = "HOLISTICS_ROLE"
-  PASSWORD = "MY_PASSWORD";
-GRANT ROLE "HOLISTICS_ROLE" TO USER "HOLISTICS_USER";
-```
+    ```sql
+    CREATE USER "HOLISTICS_USER"
+    MUST_CHANGE_PASSWORD = FALSE
+    DEFAULT_WAREHOUSE ="DEMO_WH"
+    DEFAULT_ROLE = "HOLISTICS_ROLE"
+    PASSWORD = "MY_PASSWORD";
+    GRANT ROLE "HOLISTICS_ROLE" TO USER "HOLISTICS_USER";
+    ```
 
 ### Persist transform model or import data to Snowflake
 
