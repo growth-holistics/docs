@@ -30,43 +30,49 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
     ```
     
 2. **Create a new role  `HOLISTICS_ROLE` using the following command:**
-    - Create a new role  `HOLISTICS_ROLE`
-        
-        ```sql
-        CREATE ROLE IF NOT EXISTS "HOLISTICS_ROLE";
-        ```
-        
-    - Assign privileges of the data warehouse to that role
-        
-        Assume you are using predefined warehouse (`DEMO_WH`) and database (`HDEMO`)
-        
-        You should grant the **2 privileges: OPERATE** and **USAGE** to the `HOLISTICS_ROLE`
-        
-        ```sql
-        GRANT USAGE ON WAREHOUSE "DEMO_WH" TO ROLE "HOLISTICS_ROLE";
-        GRANT OPERATE ON WAREHOUSE "DEMO_WH" TO "HOLISTICS_ROLE";
-        ```
-        
-        When you visit the warehouse's tab (console#/warehouses), click on the `DEMO_WH` warehouse, you can see the privileges of this warehouse have been granted to  `HOLISTICS_ROLE`
-        
-        ![](https://cdn.holistics.io/docs/connection_settings/snowflake/wh.png)
-        
-    - Grant access to the database/schema:
-        
-        ```sql
-        -- grant read-only database access (repeat for all database/schemas)
-        GRANT USAGE ON DATABASE "HDEMO" TO ROLE "HOLISTICS_ROLE";
-        GRANT USAGE ON SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
-        
-        -- rerun the following any time a table is added to the schema
-        GRANT SELECT ON ALL TABLES IN SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
-        -- or
-        GRANT SELECT ON FUTURE TABLES IN SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
-        ```
-        
-    :::note Note:
-    Optionally, add in the `[ON FUTURE]`(https://docs.snowflake.net/manuals/sql-reference/sql/grant-privilege.html#future-grants-on-schema-objects) keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
-    ::: 
+- Create a new role  `HOLISTICS_ROLE`
+    
+    ```sql
+    CREATE ROLE IF NOT EXISTS "HOLISTICS_ROLE";
+    ```
+    
+- Assign privileges of the data warehouse to that role
+    
+    Assume you are using predefined warehouse (`DEMO_WH`) and database (`HDEMO`)
+    
+    You should grant the **2 privileges: OPERATE** and **USAGE** to the `HOLISTICS_ROLE`
+    
+    ```sql
+    GRANT USAGE ON WAREHOUSE "DEMO_WH" TO ROLE "HOLISTICS_ROLE";
+    GRANT OPERATE ON WAREHOUSE "DEMO_WH" TO "HOLISTICS_ROLE";
+    ```
+    
+    When you visit the warehouse's tab (console#/warehouses), click on the `DEMO_WH` warehouse, you can see the privileges of this warehouse have been granted to  `HOLISTICS_ROLE`
+    
+    ![](https://cdn.holistics.io/docs/connection_settings/snowflake/wh.png)
+    
+
+- Grant access to the database/schema:
+    
+    ```sql
+    -- grant read-only database access (repeat for all database/schemas)
+    GRANT USAGE ON DATABASE "HDEMO" TO ROLE "HOLISTICS_ROLE";
+    GRANT USAGE ON SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
+    
+    -- rerun the following any time a table is added to the schema
+    GRANT SELECT ON ALL TABLES IN SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
+    -- or
+    GRANT SELECT ON FUTURE TABLES IN SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
+    ```
+    
+
+> **Note:** 
+Optionally, add in the `[ON FUTURE](https://docs.snowflake.net/manuals/sql-reference/sql/grant-privilege.html#future-grants-on-schema-objects)` keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
+>
+
+:::note Note:
+Optionally, add in the `[ON FUTURE](https://docs.snowflake.net/manuals/sql-reference/sql/grant-privilege.html#future-grants-on-schema-objects)` keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
+:::
 
 3. **Create User for Holistics**
 
