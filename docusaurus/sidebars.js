@@ -37,6 +37,7 @@ module.exports = {
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
+            'docs/connect/databases/snowflake'
           ],
         },
         // 'docs/data-source-management',
