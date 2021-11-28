@@ -13,7 +13,7 @@ There are 2 main steps to get started using Snowflake with Holistics:
 1. Create a Holistics user on Snowflake and grant access.
 2. Connect Snowflake to Holistics as a data source.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5cdfe3b9-e93d-4599-a5a3-ccbecdbe5445/Untitled.png)
+![](https://cdn.holistics.io/docs/connection_settings/snowflake/highlevel.png)
 
 ## Step-by-step Instructions
 
@@ -49,7 +49,7 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
         
         When you visit the warehouse's tab (console#/warehouses), click on the `DEMO_WH` warehouse, you can see the privileges of this warehouse have been granted to  `HOLISTICS_ROLE`
         
-        ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fda01d04-64b3-49ee-94ba-509a4ca6008c/Untitled.png)
+        ![](https://cdn.holistics.io/docs/connection_settings/snowflake/wh.png)
         
     - Grant access to the database/schema:
         
@@ -64,9 +64,9 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
         GRANT SELECT ON FUTURE TABLES IN SCHEMA "HDEMO"."ECOMMERCE" TO ROLE "HOLISTICS_ROLE";
         ```
         
-        > **Note:** 
+        :::note Note:
         Optionally, add in the `[ON FUTURE](https://docs.snowflake.net/manuals/sql-reference/sql/grant-privilege.html#future-grants-on-schema-objects)` keyword to persist `GRANT` statements on newly created objects. We recommend running this for tables in all schemas that Holistics will use so you are not required to re-run `GRANT` statements as new tables are created.
-        > 
+        ::: 
 
 3. **Create User for Holistics**
 
@@ -90,18 +90,18 @@ For [persisting transform model](https://docs.holistics.io/docs/transform-model
 
 ```sql
 -- create schema for Holistics to write back to
-USE DATABASE HDEMO;
-CREATE SCHEMA IF NOT EXISTS HOLISTICS_DERIVED_MODEL;
+USE DATABASE "HDEMO";
+CREATE SCHEMA IF NOT EXISTS "HOLISTICS_DERIVED_MODEL";
 USE ROLE ACCOUNTADMIN;
-GRANT OWNERSHIP ON SCHEMA HOLISTICS_DERIVED_MODEL TO ROLE SYSADMIN REVOKE CURRENT GRANTS;
-GRANT ALL ON SCHEMA HOLISTICS_DERIVED_MODEL TO ROLE HOLISTICS_ROLE;
+GRANT OWNERSHIP ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE SYSADMIN REVOKE CURRENT GRANTS;
+GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
 ```
 
 ### Step 2: Connect Snowflake to Holistics
 
 - From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a104571b-2fdc-4ebf-b43e-207ddcc9ebcf/Untitled.png)
+    ![](https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png)
     
 - Click **New Data Source** button, and select **Snowflake** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
@@ -112,7 +112,7 @@ GRANT ALL ON SCHEMA HOLISTICS_DERIVED_MODEL TO ROLE HOLISTICS_ROLE;
     - **Password** - Snowflake password for dedicated Holistics user.
     - **Warehouse** - Snowflake warehouse for which the user has been granted USAGE and OPERATE rights in Snowflake `DEMO_WH`
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bc1fc264-453a-45d2-923f-251b4c85d139/Untitled.png)
+    ![](https://cdn.holistics.io/docs/connection_settings/snowflake/connectinfo.png)
     
 - Click on **Test connection** to ensure the connection works, and then **Save** to finish.
 
@@ -125,8 +125,8 @@ Now you can start using Holistics to import, transform, and model data in your S
     Using `HOLISTICS_ROLE` which we guided before, you need to grant `HOLISTICS_ROLE` to those users and also need to change `DEFAULT_ROLE` of them to `HOLISTICS_ROLE`
     
     ```sql
-    GRANT ROLE "HOLISTICS_ROLE" TO USER TEST;
-    ALTER USER TEST DEFAULT_ROLE = "HOLISTICS_ROLE";
+    GRANT ROLE "HOLISTICS_ROLE" TO USER "TEST";
+    ALTER USER "TEST" DEFAULT_ROLE = "HOLISTICS_ROLE";
     ```
     
 ## Troubleshooting
