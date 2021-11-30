@@ -1,5 +1,5 @@
 ---
-title: "Holistics Data Security FAQs"
+title: "Data Security"
 ---
 
 ## Is Holistics GDPR-compliant?
@@ -36,11 +36,11 @@ Holistics **only stores** a few things:
 - **Metadata**: the definitions and settings of your reports, dashboards, models... etc. For examples: report's query, description, chart type, delivery schedules...
 - **Cache**: Holistics gives you the option to set a cache for your reports, dashboards and filters. This speeds up access to your data and also protects your database against repeated queries. Cached data will expire after a determined period of time. No cache data will ever be stored forever on Holistics servers.
 
-## What does your cache store?
+### What does your cache store?
 
 The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](holistics-mechanism.md).
 
-## When exactly does your cache store the data, and for how long?
+### When exactly does your cache store the data, and for how long?
 
 There are two occasions when we store your query result on our cache server.
 
@@ -53,7 +53,7 @@ Second, when someone uses **the Report Export feature (export to Excel/CSV file)
 - The exported files stored on our cloud storage (using AWS S3) are encrypted and automatically removed after 24 hours.
 - You can request to have the exported files stored on your S3 cloud storage instead of ours. As this feature is available on our Enterprise plan, please contact us at [support@holistics.io](mailto:support@holistics.io) if you want this implemented.
 
-## When I persist my SQL data model into a physical table, where is the table stored?
+### When I persist my SQL data model into a physical table, where is the table stored?
 
 As shared in your docs about [Storage Settings](storage-settings.md), if you want to speed up your SQL model load time, you can turn the result set of that SQL into a physical table **in your database.** 
 

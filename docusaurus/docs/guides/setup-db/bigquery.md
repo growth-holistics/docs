@@ -4,6 +4,10 @@ sidebar_label: Spin up Google BigQuery
 description: How to setup Google BigQuery in under 3 minutes, as your data warehouse. Google BigQuery has a free tier too, so make use of it.
 ---
 
+:::info
+Holistics requires you to [have a SQL database](/docs/connect/dont-have-sql-database.md) to host your data. If you don't currently have one, this guide shows you how to set up one with Google BigQuery.
+:::
+
 With cloud services today like <a target="_blank" href="https://console.cloud.google.com/">Google Cloud Platform (GCP)</a> and Holistics, setting up a data warehouse is insanely simple. In this video,
 we’ll show you how to set up a Google BigQuery data warehouse **in 3 minutes**, and connect it to Holistics. BigQuery Stores the **first 10 GB and processes 1 TB of queried data per month for free**, which is pretty excellent for a free tier, so do make use of this.
 

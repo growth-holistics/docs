@@ -71,10 +71,12 @@ Go to your orders model, and create a custom field `customer_email_pii`, use AML
 case(
   when:
     in(1, H.current_user.pii_access),
-  then: car_orders.customer_email,
+  then: orders.customer_email,
   else: '(redacted)'
 )
 ```
+
+(orders is the model that contains list of transactions).
 
 Also go ahead and Hide the original `customer_email` so that it won't appear in the Dataset.
 

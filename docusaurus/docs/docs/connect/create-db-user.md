@@ -1,8 +1,9 @@
 ---
-title: "Creating DB User"
+title: "Creating dedicated DB user to connect Holistics"
+sidebar_label: "Create Dedicated DB User"
 ---
 
-It is recommended that you create a new database user/credential to connect to Holistics.
+It is recommended that you create a new database user/credential to connect to Holistics. This makes it easy to control permission that you want to grant Holistics.
 
 ## Read-only or write permission?
 
@@ -13,7 +14,7 @@ However, if you want to use Imports and Persistence Transforms functionalities, 
 * Import Models allow you to load data from simple 3rd party places (MongoDB, Google sheets, CSV files) into your SQL database.
 * Transform Models (persistent) allow you to pre-aggregate/summarize data and write the results back to your SQL database.
 
-## Create User & Grant Permissions to tables
+## Create user & grant permissions to tables
 
 Assuming that the DB Username is **holistics**, the below section shows you how to create the DB user, and grant necessary access to it.
 

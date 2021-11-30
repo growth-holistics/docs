@@ -5,6 +5,10 @@ description: How to setup up a database online (PostgreSQL or MySQL database)
   with Google Cloud SQL
 ---
 
+:::info
+Holistics requires you to [have a SQL database](/docs/connect/dont-have-sql-database.md) to host your data. If you don't currently have one, this guide shows you how to set up one with PostgreSQL on Google CloudSQL.
+:::
+
 
 One challenge many people face when trying to go digital and get more out of their data,
 is the problem of setting up a database online in the cloud. In this video demonstration,

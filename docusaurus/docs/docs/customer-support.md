@@ -131,8 +131,9 @@ If you are on Enterprise Plan, please contact your account manager for direct re
 
 For complex issues that we cannot replicate on our side, sometimes we will need your permission to impersonate your user account to investigate. 
 
-You can enable it from your tenant's Settings page,  [Security section](https://secure.holistics.io/manage/settings#form-security)
+You can enable it from your tenant's Settings page, [Security section](https://secure.holistics.io/manage/settings#form-security)
 
+During the support/impersonation process, Holsitics's Support Engineers might need to access your reports/dashboards in order to investigate your issues.
 
 ![](https://cdn.holistics.io/docs/v3/customer-support/support-impersonation.png)
 
