@@ -2,7 +2,7 @@ module.exports = {
   docs: [
     {
       type: 'category',
-      label: 'Getting Started',
+      label: 'The Basics',
       items: [
         'docs/intro',
         'docs/difference',
