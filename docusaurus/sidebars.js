@@ -384,8 +384,8 @@ module.exports = {
         'guides/cohort-retention-report',
         'guides/running-total-report',
         'guides/setting-goal-metric-in-holistics',
-        'guides/point-in-time-report'
-
+        'guides/point-in-time-report',
+        'guides/create-data-schedule-using-API'
       ],
     },
     {
