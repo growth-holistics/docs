@@ -1,0 +1,101 @@
+---
+title: "Git Version Control"
+---
+
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+
+
+## Introduction
+
+With all of analytics logic being described as code using AML, it is natural to be able to check them into a revision control system such as Git.
+
+With Holistics's Git Integration, your Holistics codebase is now powered by Git. You can track every change, perform code branching, change reviews for a better analytics development workflow.
+
+![](https://cdn.holistics.io/docs/git/git-intro.png)
+
+**Benefits:**
+
+- **Version Control**: Track and manage every analytics logic change.
+- **Isolated Environment:** Develop your work in a branch to avoid affecting other people. Deploy only when you're confident.
+- **Code Review (Merge Request)**: Have someone else double check your code before deploying to production.
+- **Code Backup:** Back up your analytics logic into a seperate repository for backup purpose.
+
+## High-level Mechanism
+
+Behind the scene, Holistics maintains Git repositories to host the code changes. Holistics also exposes a Git-friendly UI interface for users to commit changes and deploy to production.
+
+There are 3 different Git repository concepts with Git Integration:
+
+- **System Repository**: Git repository that Holistics maintains internally on the server for the analytics code.
+- **User Repository**: Holistics-managed repository for each user.
+- **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
+
+![](https://cdn.holistics.io/docs/git/git-diagram.png)
+
+## How it works
+
+From the user's perspective, the workflow follows a simple 3 steps:
+
+- **Create branch:** User creates a new branch (in their User Repository) to start their development.
+- **Make changes & commit:** User makes their code changes and commit (to User Repository). It is then pushed automatically to System Repository.
+- **Deploy:** Once happy with the changes, user presses *deploy to production.* Their code will then pushed to System Repository's `master` branch (production branch). Live reports and dashboards are updated with the new code logic.
+
+## Development Mode vs Production Mode
+
+Production Mode is where your analytics code is live and active. You cannot make any code changes in Production mode. You can only browse and view. Production mode is linked with System Repository's *master* branch.
+
+Development Mode is where you do your analytics development. You will need to choose a branch in this mode.
+
+![](https://cdn.holistics.io/docs/git/git-devmode.png)
+
+
+You can toggle between Production mode and Development mode, or different branches within Development Mode for browsing purpose. It is similar to branch switching in Git.
+
+## Creating new branch for development
+
+To start making changes, you need to create a new branch (in Development mode). You are not allowed to make changes directly to Production environment.
+
+When creating a new branch, you're asked to choose a base branch (aka branch to fork from). If your change is new, you should fork from *master* (production) branch.
+
+![](https://cdn.holistics.io/docs/git/git-newbranch.png)
+
+
+Notes before creating a new branch:
+
+- If you have a merge conflict on your current branch, you must resolve the conflict before you can create a new branch.
+- If you have any uncommitted changes on the current branch, you must commit the changes on your current branch before creating a new branch.
+
+Once you're in a new branch, go about making your changes using Holistics's Cloud IDE. Once you're happy with it, commit your changes.
+
+You can make as many commits as you want. Similar to software development, it's recommended that you break your changes into multiple atomic, meaningful commits instead of a big one.
+
+![](https://cdn.holistics.io/docs/git/git-commit.png)
+
+## Deploying to Production (Go Live)
+
+When you are happy with your changes in your development branch, you can deploy them to production. Click on "Deploy to production" on top top right corner of the page.
+
+![](https://cdn.holistics.io/docs/git/git-deploy.png)
+
+Changes pushed to Production (master branch) are automatically applied to the Reports, Dashboards (Reporting tab).
+
+In order to deploy to production, your current branch needs to be ahead of the Production branch. If not, you will be asked to Pull changes from Production before proceeding with the deployment.
+
+## Handling changes conflict
+
+In some cases, Git has trouble determining which changes to keep when another developer has made changes since you last pulled and you have made changes in the same area.
+
+If you have a merge conflict in your code, we will inform you which files and which lines have conflict, and you have to resolve the conflict before making any further changes.
+
+## Syncing with External Repository
+
+:::info
+💡 **This feature is** **not supported yet** in the Beta version. It should be supported eventually when Git Integration comes out of Beta.
+:::
+
+Holistics supports syncing from System repository into your own external Git repository stored in Github or Gitlab. The syncing will be two ways:
+
+- You can push from System Repository to External Repository for backup and external viewing purpose.
+- You can make your own commits to External Repository, and push to System Repository to "deploy production"
+
+**Using your own IDE editor:** Once support for syncing with External Repository is released, you can use your own code editors (e.g VS Code) to do analytics development on your local environment, and deploy by simply pushing to System Repository.

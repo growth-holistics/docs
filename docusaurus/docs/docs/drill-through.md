@@ -2,6 +2,12 @@
 title: Drill-through
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Dashboard Report Widget concept](widget-types#report-widget)
+- [Dashboard Filter concept](filters/what-is-filter)
+:::
+
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/rcvuQ1Kv1Fs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>

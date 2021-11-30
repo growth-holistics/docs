@@ -37,6 +37,7 @@ module.exports = {
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
+            'docs/connect/databases/snowflake'
           ],
         },
         // 'docs/data-source-management',
@@ -72,8 +73,8 @@ module.exports = {
           ]
         },
         // 'docs/model-dependency',
-        'docs/relationships',
         'docs/model-fields',
+        'docs/relationships',
         //'docs/persist-model',
       ],
     },
@@ -329,6 +330,7 @@ module.exports = {
             'docs/as-code/aml/relationship',
           ],
         },
+        'docs/git-version-control',
         'docs/as-code/reporting-validation',
         'docs/dbt-integration',
       ],
@@ -386,7 +388,10 @@ module.exports = {
         'guides/build-period-over-period-metrics',
         'guides/join-tables',
         'guides/cohort-retention-report',
-        'guides/running-total-report'
+        'guides/running-total-report',
+        'guides/setting-goal-metric-in-holistics',
+        'guides/point-in-time-report'
+
       ],
     },
     {

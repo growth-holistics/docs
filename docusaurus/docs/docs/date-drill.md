@@ -2,6 +2,12 @@
 title: "Date Drill"
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Dashboard Report Widget concept](widget-types#report-widget)
+- [Dataset field types: Dimensions and Measures](fields-calculation)
+:::
+
 ## Introduction
 
 Date Drill allows viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports.
@@ -55,7 +61,7 @@ There are two requirements for Date Drill to work:
 
 ## Mechanism
 
-When using Date Drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](/docs/explore-data#how-to-start-exploring).
+When using Date Drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](fields-calculation).
 
 Date Drill provides a temporary view of the data by different time levels. Therefore, if the viewer refreshes the dashboard, the report that they previously used Date Drill on will revert to the default date transformation (set by the report creator in Visualization Settings).
 

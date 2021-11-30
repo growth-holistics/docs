@@ -2,6 +2,12 @@
 title: "Add Filters to the Dashboard"
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Holistics Dashboard concept](../docs/dashboard-intro)
+- [Dashboard component: Filters](docs/filters/what-is-filter)
+:::
+
 A static dashboard may be good for a quick overview of the matter, but **it is not useful enough if your viewers cannot interact with it to explore the data themselves**. Let's add some [filters](docs/filters/what-is-filter) to help them do that!
 
 <!-- comment this out as I'm not sure what this pic do -->
@@ -17,7 +23,7 @@ In Holistics, there are two filter categories: **[Field Filters](../docs/filters
 Field Filter works best when your dashboard has multiple widgets created from the same Dataset, while Manual Filter suits the situation when you have widgets coming from different Datasets.
 :::
 
-To learn more about Holistics Filters, head over to [What is a Filter?](docs/filters/what-is-filter)
+<!-- To learn more about Holistics Filters, head over to [What is a Filter?](docs/filters/what-is-filter) -->
 
 
 <!-- comment this out as I'm not sure what this pic do -->

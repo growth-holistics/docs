@@ -34,4 +34,4 @@ A full Holistics workflow will contain 5 steps:
 4. **Sharing**: Dashboards can be shared with others, or pushed to other platforms (email, Slack, web hooks, etc).
 
 
-![Holistics Workflow](https://cdn.holistics.io/docs/Intro/Holistics_mechanism_edited.png)
+![Holistics Workflow](https://cdn.holistics.io/docs/Intro/Holistics_mechanism_edited.jpg)

@@ -2,6 +2,11 @@
 title: "Date Filters"
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Relative Date Syntax](../datetimes/relative-dates)
+:::
+
 Holistics provides several date filtering operators that can be used with [Dashboard Filter](what-is-filter), Report Conditions, and Email Schedule Filters.
 
 :::info 
