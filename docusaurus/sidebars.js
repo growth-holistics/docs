@@ -10,6 +10,7 @@ module.exports = {
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
         'docs/user-types',
+        'docs/data-security',
         // 'docs/philosophy',
       ],
     },
@@ -240,17 +241,10 @@ module.exports = {
         'docs/permission-system',
         'docs/access-control/row-level-permission',
         'docs/access-control/column-level-permission',
-        'docs/manage-users',
-        'docs/user-attributes',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Data Security',
-      items: [
-        'docs/data-security',
         'docs/restrict-access-by-ip',
         'docs/sso-config',
+        'docs/manage-users',
+        'docs/user-attributes',
       ],
     },
     {
