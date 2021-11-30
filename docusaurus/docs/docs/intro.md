@@ -37,8 +37,6 @@ We improve our product regularly. Check out [Release Notes](https://releases.hol
 
 For suggestions of features, please use the in-app Support button :)
 
-## Data Security
-
 
 <!-- ## Quick-start Video
 
