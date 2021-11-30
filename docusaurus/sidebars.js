@@ -399,6 +399,7 @@ module.exports = {
         'guides/p-o-p',
         'guides/join-tables',
         'guides/cohort-retention-report',
+        'guides/create-data-schedule-using-API'
       ],
     },
     {
