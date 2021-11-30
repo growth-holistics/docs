@@ -9,7 +9,6 @@ module.exports = {
         'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
-        'docs/user-types',
         'docs/data-security',
         // 'docs/philosophy',
       ],
@@ -239,6 +238,7 @@ module.exports = {
       label: 'Data Access Control',
       items: [
         'docs/permission-system',
+        'docs/user-types',
         'docs/access-control/row-level-permission',
         'docs/access-control/column-level-permission',
         'docs/restrict-access-by-ip',
