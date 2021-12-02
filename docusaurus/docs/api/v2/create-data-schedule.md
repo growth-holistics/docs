@@ -1,5 +1,5 @@
 ---
-title: "Create Data Schedule Programmatically using Holistics API"
+title: "Create Email Schedules using API"
 ---
 
 ## Introduction
@@ -10,7 +10,7 @@ Holistics offers a [set of public API endpoints](https://docs.holistics.io/api/v
 
 ## The Use Case
 
-Supposed you are a B2B SaaS company that has a feature to email usage statistics to your customers every week. You want to set it up such that:
+Suppose you are a B2B SaaS company that has a feature to email usage statistics to your customers every week. You want to set it up such that:
 
 - When a new customer onboards to your platform, you want **Holistics to send a weekly email report** to that customer.
 - The weekly email reports **should be customised to display information regarding the usage data of that customer only**
@@ -20,7 +20,7 @@ Let's walk through how we can solve this problem using Holistics API.
 
 ## High-level Approach
 
-We will use the API to create an email report. Specifically, we'll send a POST request to send to [Holistics' create email schedule API](https://docs.holistics.io/api/v2#operation/DataSchedules_Create).
+We will use the API to create email reports. Specifically, we'll send a POST request to [Holistics' create email schedule API](https://docs.holistics.io/api/v2#operation/DataSchedules_Create).
 
 Before that, we need to prepare the following:
 
