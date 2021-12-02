@@ -1,5 +1,5 @@
 ---
-title: "Period-over-Period Comparison (Beta)"
+title: "Period-over-Period Comparison"
 ---
 
 ## Introduction
