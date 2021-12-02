@@ -1,5 +1,6 @@
 ---
 title: "What is a Dashboard Filter?"
+slug: /docs/filters/
 
 ---
 

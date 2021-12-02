@@ -122,8 +122,7 @@ module.exports = {
           type: 'category',
           label: 'Dashboard Filters',
           items: [
-            // 'docs/filters/index',
-            'docs/filters/what-is-filter',
+            'docs/filters/index',
             'docs/filters/filter-types',
             'docs/filters/field-filters',
             {

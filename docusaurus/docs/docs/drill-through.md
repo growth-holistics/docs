@@ -5,7 +5,7 @@ title: Drill-through
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
 - [Dashboard Report Widget concept](widget-types#report-widget)
-- [Dashboard Filter concept](filters/what-is-filter)
+- [Dashboard Filter concept](filters/index)
 :::
 
 <figure class='video-container'>

@@ -6,7 +6,7 @@ slug: /docs/cross-filtering
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
 - [Dashboard concept](dashboard-intro)
-- [Dashboard Filter concept](filters/what-is-filter)
+- [Dashboard Filter concept](filters/index)
 :::
 
 ## What is cross-filtering?
