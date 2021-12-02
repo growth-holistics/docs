@@ -384,7 +384,6 @@ module.exports = {
         'guides/running-total-report',
         'guides/setting-goal-metric-in-holistics',
         'guides/point-in-time-report',
-        'guides/create-data-schedule-using-API'
       ],
     },
     {
@@ -503,7 +502,10 @@ module.exports = {
       type: 'category',
       collapsed: false,
       label: 'Tutorials',
-      items: ['api/v2/get-data'],
+      items: [
+        'api/v2/get-data',
+        'api/v2/create-data-schedule',
+    ],
     },
   ],
 };

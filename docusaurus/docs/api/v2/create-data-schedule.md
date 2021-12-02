@@ -1,5 +1,5 @@
 ---
-title: "Create Data Schedule Programmatically using Holistics API"
+title: "Create Email Schedules using API"
 ---
 
 ## Introduction
