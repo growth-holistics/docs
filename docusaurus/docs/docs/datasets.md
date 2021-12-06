@@ -68,7 +68,7 @@ If you want to start fresh, simply go to the **Dataset** section on Reporting pa
 
 When you are satisfied with the exploration result, you can save it as a widget in a dashboard.
 
-You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](explore-data.md)
+You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](how-data-exploration-works)
 
 ### Share a Dataset
 
