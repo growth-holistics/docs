@@ -33,7 +33,7 @@ A selected collection of data models and their relationships. Dataset is needed 
 
 Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities, but it doesn't touch the original data warehouse and modeling layer.
 
-## **[Dashboard](/docs/dashboards.md)** 
+## **[Dashboard](/docs/dashboard-intro.md)** 
 A collection of charts put together. Dashboard can be shared to business users.
 
 ### **[Widget](https://docs.holistics.io/docs/widget-types)**

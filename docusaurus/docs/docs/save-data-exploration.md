@@ -15,4 +15,4 @@ Note that any filtering condition you were applying while saving the report will
 
 ![](https://cdn.holistics.io/docs/v3/datasets/widget-filter.png)
 
-For more details on how to report your data, please refer to the [Creating Dashboards](/docs/dashboards.md) documentation page.
+For more details on how to report your data, please refer to the [Creating Dashboards](docs/interact-with-dashboard#create-a-dashboard) documentation page.
