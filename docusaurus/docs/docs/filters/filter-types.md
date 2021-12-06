@@ -25,7 +25,7 @@ On the other hand, **Manual filters** are recommended if your dashboard widgets 
 
 ## Dashboard filters & Widget filters
 
-As mentioned in the [Data Exploration](/docs/explore-data.md#saving-exploration-as-a-report) docs page, when you save an exploration as a dashboard widget, any filtering condition at the moment will be retained as a widget filter. 
+As mentioned in the [Save your Data Exploration](/docs/save-data-exploration) docs page, when you save an exploration as a dashboard widget, any filtering condition at the moment will be retained as a widget filter. 
 
 In other words, widget filter is a filtering condition pre-applied to a widget. It will not be overridden by the dashboard filter. Instead, the two filtering conditions will be combined with an AND operator.
 
