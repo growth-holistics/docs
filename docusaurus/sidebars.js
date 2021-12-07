@@ -143,6 +143,7 @@ module.exports = {
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
+        'docs/dashboard-faqs'
         // {
         //   type: 'category',
         //   label: 'Interact with the Dashboard',
