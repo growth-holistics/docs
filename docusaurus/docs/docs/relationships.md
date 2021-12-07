@@ -25,7 +25,6 @@ For example, I will connect **contestants** model and **users** model by adding 
 
 ![relationship](https://res.cloudinary.com/holistics/image/upload/v1586769429/rls_pdaqrl.gif "relationship")
 
-
 Once you define the relationships, Holistics shows you how the models are linked together.
 
 ![](https://cdn.holistics.io/docs/readme/601d194-relationships.png)
@@ -35,6 +34,7 @@ Once you define the relationships, Holistics shows you how the models are linked
 <!-- When viewing relationship diagram, you can use the mouse wheel to zoom in (roll forward) or zoom out (roll backward) the diagram wherever the mouse pointer is.
 
 ![rls](https://res.cloudinary.com/holistics/image/upload/v1586770063/Screen_Shot_2020-04-13_at_4.27.16_PM_kbu8vk.png "rls") -->
+
 
 
 ## Automatic Relationship Creation
@@ -118,3 +118,16 @@ If you create table models from those tables, we will rely on the foreign keys (
 
 ![](https://cdn.holistics.io/v3/relationships/rls-list.png) -->
 
+## Common got-chas
+
+### Fan-out issues
+
+When you set relationships between models (many-to-one or one-to-one ), we assume that the fields at the "one" end is already unique.
+
+If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows. 
+
+This would result in the `fan-out error` in the Data Exploration window. 
+
+![](https://cdn.holistics.io/docs/explore_data/fan-out.png)
+
+Visit [Cannot combine fields due to fan-out issues?](/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.

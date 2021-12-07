@@ -23,3 +23,19 @@ Without a set row limit, Holistics supports up to 1,000,000 rows for Data Explor
 - The Row Limit is directly applied on your query. 
 - Our sort order is important in these situations: Holistics will first applies the limit, and then applies the sort.
 ::: 
+
+## Troubleshooting
+
+### Fan-out issue
+
+Please be mindful of possibilities that the `fan-out issue` may occur while you do data exploration. 
+
+When you set relationships between models (many-to-one or one-to-one ), we assume that the fields at the "one" end is already unique.
+
+If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows.
+
+Visit [Cannot combine fields due to fan-out issues?](/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.
+
+![](https://cdn.holistics.io/docs/explore_data/fan-out.png)
+
+
