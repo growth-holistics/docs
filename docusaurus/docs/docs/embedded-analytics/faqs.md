@@ -56,3 +56,8 @@ If this setting is checked, third-party scripts cookies are disallowed and acces
 Due to our security policy, using HTTPS is enforced to prevent token leakage that might lead to your data leakage. It could be the case that your local environment doesn't set up HTTPS.
 
 To solve this problem, please embed the iframe inside a webpage that is served with HTTPS.
+
+
+## Would the embedded dashboards be mobile-friendly (responsive) when viewed outside of Holistics? 
+
+Yes. You can view our release note here: [New Feature: Mobile Responsive View](https://releases.holistics.io/jz4h92/new-feature-mobile-responsive-view)

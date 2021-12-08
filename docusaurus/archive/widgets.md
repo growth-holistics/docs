@@ -2,7 +2,7 @@
 title: "Widgets"
 ---
 
-(Merged with [Dashboards docs](docs/dashboards.md))
+<!-- (Merged with [Dashboards docs](/docs/dashboard-intro)) -->
 
 ## Types of widget
 
@@ -33,7 +33,6 @@ This also means you can embed videos and images into your dashboard:
 ![](https://cdn.holistics.io/docs/readme/057f9b7-text_wg.png)
 
 
-
 ![](https://cdn.holistics.io/docs/readme/feae514-text-widget.png)
 
 ## Arrange widgets
@@ -52,7 +51,7 @@ You can access the full set of widget options by clicking the (...) icon on top:
 
 This will open the exploration screen where users can drag and drop fields to dig deeper into the report data. The exploration screen is also accessible by right-clicking the widget.
 
-For more details on this feature, please visit the [Explore Data](explore-data.md) page.
+For more details on this feature, please visit the [Explore Data](docs/how-data-exploration-works) page.
 
 ![](https://cdn.holistics.io/docs/readme/70d8d4f-319316e-ExploreEverywhere_Explorer.gif)
 
