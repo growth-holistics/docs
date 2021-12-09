@@ -122,6 +122,12 @@ If you create table models from those tables, we will rely on the foreign keys (
 
 ### Fan-out issues
 
+:::info Note
+
+This issue will not occur if you define your model measures using [Holistics AML](/docs/as-code/get-started#table-model)
+
+:::
+
 When you set relationships between models (many-to-one or one-to-one ), we assume that the fields at the "one" end is already unique.
 
 If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows. 
