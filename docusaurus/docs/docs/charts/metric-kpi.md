@@ -13,8 +13,9 @@ Metric/KPI visualization is the best choice when you just want a snapshot of you
 
 ## Create a Metric/KPI
 
-To create a Metric/KPI, simply select the visualization and drag the necessary measure into **Value** field. 
-You can optionally include a **Comparison Value** to give your number more context, for example, last month's number, or a goal. When you doing so, both the value and comparison value will be displayed in a tooltip.
+ To create a Metric/KPI, simply select the visualization and drag the necessary measure into the **Value** field. You can optionally drag another measure to **Comparison Value** to compare with. For example: you can compare this month’s progress with last month’s total or this month’s goal.
+
+Hovering on the **Delta** (the difference between two values) to see the raw values in the tooltip.
 
 ![](https://cdn.holistics.io/docs/readme/5790dff-Selection_438.png)
 
@@ -34,4 +35,3 @@ In the Styles tab, you can specify how you want to display your number. There ar
 - **Reverse color:** By default, in comparison modes, green means increasing (positive) and red means decreasing (negative). For metrics that hold negative meanings (for example, churn rate, revenue lost...) you can reverse the color:
 
 ![](https://cdn.holistics.io/docs/readme/6b13685-Selection_518.png)
-
