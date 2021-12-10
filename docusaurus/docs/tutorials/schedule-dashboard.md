@@ -1,6 +1,11 @@
 ---
-title: "Schedule a Dashboard"
+title: "Schedule a Dashboard Export"
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Holistics Dashboard concept](../docs/dashboard-intro)
+:::
 
 In the previous tutorials, we have built a `Movie Statistics Dashboard`. Let's say you and your friends are movie enthusiasts and would like to regularly keep track of the development of the movie industry. This can be easily done by [scheduling an export](docs/delivery/email-schedules) to your emails.
 

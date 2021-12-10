@@ -12,12 +12,16 @@ Please consult with your SysOps, DBA to help you to whitelist our IP addresses. 
 ## IP Addresses to whitelist
 
 You can find the 2 IP addresses in your **Data Source Connection Form**. Or, you can check your Data Center and then whitelist the compatible IPs: 
+
 * **APAC**: 
     * 188.166.198.14
     * 188.166.196.151
 * **EU**: 
     * 157.245.16.185
     * 157.245.16.186
+* **US**:
+    * 143.244.210.106
+    * 143.244.209.90
 
 ![](https://cdn.holistics.io/docs/readme/877d08f-Group_2285.png)
 

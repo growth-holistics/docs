@@ -3,6 +3,12 @@ title: "Business Calculation"
 id: business-calculation
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Dataset field types: Dimensions and Measures](fields-calculation)
+- [Holistics Expression](holistics-expression)
+:::
+
 ## What is Business Calculation
 
 <figure class='video-container'>

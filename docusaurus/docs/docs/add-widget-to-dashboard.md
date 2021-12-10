@@ -30,4 +30,4 @@ While exploring data, you can also click **Save**, and select an existing dashbo
 
 If the dashboard you desire is not available, you can also quickly create a new one in the report saving view.
 
-To learn more about how to explore and save your result, visit [Exploring Data with Datasets](/docs/explore-data.md) documentation page.
+To learn more about how to explore and save your result, visit [Exploring Data with Datasets](create-quick-exploration) documentation page.

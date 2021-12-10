@@ -6,8 +6,6 @@ title: "Filter Types"
 
 In Holistics, filters are divided into two categories: 
 
-![](https://cdn.holistics.io/docs/v3/filters/filter-types.png)
-
 - **[Field filters](/docs/filters/field-filters.md)**: This category of filter gets information from a model field, and will take on the field's data type (Text, Number, Date, True/False)
 - **Manual filters**: This category of filter is not backed by any model fields, and need to be set up manually. This includes:
   - [Text Filter](/docs/filters/text-filters.md)
@@ -17,6 +15,8 @@ In Holistics, filters are divided into two categories:
 
 Please follow the links to the docs page for detailed information about each filter type.
 
+![](https://cdn.holistics.io/docs/v3/filters/filter-types.png)
+
 ## Field Filter or Manual Filter?
 
 In general, **Field filters** are recommended because of its ease to set up, and especially when you want to use [Drill-through](/docs/drill-through.md). Field filter's auto-mapping feature is also convenient when most of your dashboard widgets are created from the same dataset and **should be filtered on the same field**. 
@@ -25,7 +25,7 @@ On the other hand, **Manual filters** are recommended if your dashboard widgets 
 
 ## Dashboard filters & Widget filters
 
-As mentioned in the [Data Exploration](/docs/explore-data.md#saving-exploration-as-a-report) docs page, when you save an exploration as a dashboard widget, any filtering condition at the moment will be retained as a widget filter. 
+As mentioned in the [Save your Data Exploration](/docs/save-data-exploration) docs page, when you save an exploration as a dashboard widget, any filtering condition at the moment will be retained as a widget filter. 
 
 In other words, widget filter is a filtering condition pre-applied to a widget. It will not be overridden by the dashboard filter. Instead, the two filtering conditions will be combined with an AND operator.
 

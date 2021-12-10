@@ -4,7 +4,7 @@ title: "Key Concepts"
 
 This page defines terms and concepts that appear repeatedly in Holistics. The following diagram shows the relationships among elements that are contained within other elements. All terms shown here are defined in the following sections.
 
-![Holistics Workflow](https://cdn.holistics.io/docs/Intro/keyconcepts.png)
+![Holistics Workflow](https://cdn.holistics.io/docs/Intro/keyconcepts.jpg)
 
 ## **[Data Source](/docs/connect/connect.md)** 
 A data source is a connection to your SQL database. This is the first thing you need to set up in Holistics.
@@ -33,7 +33,7 @@ A selected collection of data models and their relationships. Dataset is needed 
 
 Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities, but it doesn't touch the original data warehouse and modeling layer.
 
-## **[Dashboard](/docs/dashboards.md)** 
+## **[Dashboard](/docs/dashboard-intro)** 
 A collection of charts put together. Dashboard can be shared to business users.
 
 ### **[Widget](https://docs.holistics.io/docs/widget-types)**

@@ -2,11 +2,17 @@
 title: "Add Report Widget to Dashboard"
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Holistics Dashboard concept](../docs/dashboard-intro)
+- [Dashboard component: Widgets](../docs/widget-types)
+:::
+
 Our `Movies Statistics Overview` dashboard now has one report widget: `Revenue by Production Company`. Let's try adding another report widget to it. This widget will answer the business question: *"How many movies are released each year?"* with a [Column Chart](docs/charts/column-chart).
 
 In [Create a dashboard](create-a-dashboard.md) tutorial, we have added our widget directly in the dataset exploration workflow. You can also do this from the dashboard page.
 
-To learn more about dashboard widgets in Holistics, be sure to check out [Dashboard Widget Types](docs/widget-types). 
+<!-- To learn more about dashboard widgets in Holistics, be sure to check out [Dashboard Widget Types](docs/widget-types).  -->
 
 Let's quickly go through the steps!
 

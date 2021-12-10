@@ -3,6 +3,12 @@ title: Cross-filtering (Beta)
 slug: /docs/cross-filtering
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Dashboard concept](dashboard-intro)
+- [Dashboard Filter concept](/docs/filters/index.md)
+:::
+
 ## What is cross-filtering?
 
 Cross-filtering makes it easier for viewers to interact with the dashboard's data and see how reports interact with one another.

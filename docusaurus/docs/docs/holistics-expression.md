@@ -411,6 +411,100 @@ Return
 </tbody>
 </table>
 
+### Functions to deal with null and zero 
+
+Currently available functions:
+<table>
+  <thead>
+    <tr>
+      <th>Expression</th>
+      <th>Return type</th>
+      <th>Description</th>
+  </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>coalesce</td>
+      <td>vary</td>
+      <td>This function returns the first non-null value in a list</td>
+    </tr>
+    <tr>
+      <td>nullif</td>
+      <td>vary</td>
+      <td>This function returns NULL if two expressions are equal, otherwise it returns the first expression.</td>
+    </tr>
+    <tr>
+      <td>safe_divide</td>
+      <td>vary</td>
+      <td>Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error.</td>
+    </tr>
+  </tbody>
+</table>
+
+#### coalesce()
+`coalesce` returns the first non-null value in a list.
+
+Syntax
+```
+coalesce(val1, val2, ...., val_n)
+```
+
+Example
+```
+coalesce(yearly_payment, quarterly_payment, monthly_payment)
+```
+
+Return
+
+| Name  | Yearly Payment | Quarterly Payment | Monthly Payment | Payment (coalesce) |
+| ----- | -------------- | ----------------- | --------------- | ------------------ |
+| Alice | 70.00          | NULL              | NULL            | 70.00              |
+| Billy | NULL           | 35.00             | NULL            | 35.00              |
+| Conte | NULL           | NULL              | 6.00            | 6.00               | 
+
+#### nullif()
+`nullif` This function returns NULL if two expressions are equal, otherwise it returns the first expression.
+
+Syntax
+```
+nullif(expr1, expr2)
+```
+
+Example
+```
+nullif(sales_target, sales_current)
+```
+
+Return
+
+ | Sales Person | Sales Target | Sales Current | Target to be achieved (nullif) |
+ | ------------ | ------------ | ------------- | ------------------------------ |
+ | Andy         | 10,000       | 10,000        | null                           |
+ | Billy        | 23,000       | 18,000        | 23,000                         |
+ | Cindy        | 21,000       | 21,000        | null                           |
+ | Danny        | 0            | 10,000        | 0                              |
+
+#### safe_divide
+`safe_divide`: Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error.
+
+Syntax
+```
+safe_divide(val1, val2)
+```
+
+Example
+```
+safe_divide(X, Y)
+```
+
+Return
+
+| X   | Y   | safe_divide | normal_division |
+| --- | --- | ----------- | --------------- |
+| 10  | 5   | 2           | 2               |
+| 5   | 0   | null        | ERROR           |
+| 11  | 2   | 5.5         | 5.5             | 
+
 
 ### Filter Functions (Coming Soon)
 
@@ -488,8 +582,36 @@ This type of function is used to process date/time value and support both approa
     <td>number</td>
     <td>Return the week number of a specific date  (within a year)</td>
   </tr>
+  <tr>
+    <td>epoch()</td>
+    <td>number</td>
+    <td>This function returns the number of seconds since ‘1970-01-01 00:00:00’ UTC</td>
+  </tr>
 </tbody>
 </table>
+
+#### epoch
+`epoch` returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC.
+
+You can use this function to return a Unix timestamp based on the current date/time or another specified date/time.
+
+Syntax
+```
+epoch(date)
+epoch(datetime)
+```
+
+Example
+```
+epoch(created_at)
+```
+
+Return
+
+|      created_at      | epoch(created_at)|
+| -------------------- | ---------------- | 
+| 2018-06-12 09:26:49  |     1528795609   | 
+| 2018-06-12           |     1528795600   | 
 
 ## FAQs
 
@@ -524,7 +646,11 @@ sum(
 
 **Question**: When doing division in Business Calculation (field_a/field_b), sometimes I encounter `division by zero` error which is obviously because my Divisor = 0. How should I handle this case?
 
-**Answer**: In this case, you should add conditional expression in your divisor to return NULL whenever it has the value of 0
+**Answer**: There are 2 ways to handle this case:
+
+Option 1: Use `safe_divide` syntax.
+
+Option 2: You can add conditional expression in your divisor to return NULL whenever it has the value of 0
 
 ```sql
 sum(model.field_a)

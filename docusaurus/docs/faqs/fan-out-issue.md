@@ -15,7 +15,7 @@ Let's say when exploring this set of Data, if you use any field from `order_item
 ![](https://cdn.holistics.io/docs/readme/da16072-explore-fan-out.png)
 Since our current mechanism will find a join path (LEFT JOIN by default) from the data model that has aggregations (measures) to the data model that does not, the fan-out issue occurs. 
 
-In the abovementioned case, you use measure field `SUM(orders."delivery_attempts")` of **orders** data model and non-measure field `order_items.order_id` of **order_items** data model. 
+In the aforementioned case, you use measure field `SUM(orders."delivery_attempts")` of **orders** data model and non-measure field `order_items.order_id` of **order_items** data model. 
 Since the relationship between `orders` and `order_items` is **one-to-many**, the underlying query will be generated as below
 ```sql
 SELECT

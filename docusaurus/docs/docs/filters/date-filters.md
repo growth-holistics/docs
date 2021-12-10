@@ -1,6 +1,18 @@
 ---
 title: "Date Filters"
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Relative Date Syntax](../datetimes/relative-dates)
+:::
+
+Holistics provides several date filtering operators that can be used with [Dashboard Filter](index), Report Conditions, and Email Schedule Filters.
+
+:::info 
+Date filters will recognise days in relation to the actively applied timezone. This may affect how reports will be seen by different viewers. Head over to [Timezone Settings](../datetimes/timezones) to learn more about the timezone settings available to your organization.
+:::
+
 ## What is Date Filter?
 
 Date Filter allows you to filter your data using conditions on time values.
@@ -13,15 +25,72 @@ Date Filter can be applied to fields of both Date and Datetime [data types](/doc
 
 Holistics provides a few basic date comparison operators:
 
-- last, next
-- between
-- before
-- after
-- is on
-- is null
-- is not null
+- `is on`
 
-The following sections describe in details the behavior of each operator on your data.
+  This operator **selects the exact date**. If my date filter is `is on 2021-07-05`, only `2021-07-05` would be selected.
+    
+- `last`
+    
+  This operator selects historical data and calculates **the time range based on the whole time period** while **excluding the *current* date period**.
+  
+  If today is `2021-06-20` (June 20th 2021) then:
+  
+  - `last 3 days` would include June 17th, 18th, and 19th. The current day, June 20th, is excluded.
+  - `last 3 months` would be March, April, and May. The current month, June, is excluded.
+  - `last 3 years` would be 2018, 2019, and 2020. The current year, 2021, is excluded.
+    
+- `next`
+    
+  This operator selects future data and calculates **the time range based on the whole time period** while **excluding the *current* date period**.
+  
+  If today is `2021-06-20` (June 20th 2021) then:
+  
+  - `next 3 days` would include June 21st, 22nd, and 23rd. The current day, June 20th, is excluded.
+  - `next 3 months` would be July, August, and September. The current month, June, is excluded.
+  - `next 3 years` would be 2022, 2023, and 2024. The current year, 2021, is excluded.
+    
+- `between`
+  
+  This operator **includes the selected date boundaries**. If my date filter is `between 2021-10-08 and 2021-10-10`, the result would consist of 3 days: October 8th, 9th, and 10th.
+    
+- `before`
+    
+    This operator selects historical data that **precedes the selected date**. If my date filter is `before 2021-07-05`, every date **that precedes**`2021-07-05` would be selected, excluding `2021-07-05`. 
+    
+- `after`
+    
+    This operator selects future data that **comes after the selected date**. If my date filter is `after 2021-07-05`, every date that follows `2021-07-05` would be selected, excluding `2021-07-05`. 
+    
+- `is null`
+    
+    This operator **selects all dates that are unavailable (null)**. If my date filter is `is null` on a record like below:
+    
+    ```markdown
+    | Sales item  | Date        |
+    | ----------- | ----------- |
+    | Shoes       | 2021-07-01  |
+    | Hats        | 2021-07-12  |
+    | Scarf       | null        |
+    ```
+    
+    then **only the date on the last row** would be selected.
+    
+- `is not null`
+    
+    This operator **selects all dates that are available (not null)**. If my date filter is `is not null` on a record like below:
+    
+    ```markdown
+    | Sales item  | Date        |
+    | ----------- | ----------- |
+    | Shoes       | 2021-07-01  |
+    | Hats        | 2021-07-12  |
+    | Scarf       | null        |
+    ```
+    
+    then **every date except for the last row** would be selected.
+    
+
+The following section describes in details the behavior of each operator on your data.
 
 > **Note:** The samples below are from a PostgreSQL database. The syntax may differ from the database you are working with.
 

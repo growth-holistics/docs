@@ -1,5 +1,5 @@
 ---
-title: "Holistics Data Security FAQs"
+title: "Data Security"
 ---
 
 ## Is Holistics GDPR-compliant?
@@ -36,11 +36,11 @@ Holistics **only stores** a few things:
 - **Metadata**: the definitions and settings of your reports, dashboards, models... etc. For examples: report's query, description, chart type, delivery schedules...
 - **Cache**: Holistics gives you the option to set a cache for your reports, dashboards and filters. This speeds up access to your data and also protects your database against repeated queries. Cached data will expire after a determined period of time. No cache data will ever be stored forever on Holistics servers.
 
-## What does your cache store?
+### What does your cache store?
 
 The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](holistics-mechanism.md).
 
-## When exactly does your cache store the data, and for how long?
+### When exactly does your cache store the data, and for how long?
 
 There are two occasions when we store your query result on our cache server.
 
@@ -53,7 +53,7 @@ Second, when someone uses **the Report Export feature (export to Excel/CSV file)
 - The exported files stored on our cloud storage (using AWS S3) are encrypted and automatically removed after 24 hours.
 - You can request to have the exported files stored on your S3 cloud storage instead of ours. As this feature is available on our Enterprise plan, please contact us at [support@holistics.io](mailto:support@holistics.io) if you want this implemented.
 
-## When I persist my SQL data model into a physical table, where is the table stored?
+### When I persist my SQL data model into a physical table, where is the table stored?
 
 As shared in your docs about [Storage Settings](storage-settings.md), if you want to speed up your SQL model load time, you can turn the result set of that SQL into a physical table **in your database.** 
 
@@ -74,6 +74,30 @@ Our DB server is under a private VPC network and is only accessible by our app s
 
 ## How do I track what data/reports my team has accessed?
 
-Holistics provides you real-time activity logs and audit trails to know the reports your team access to, the IP they accessed from, and their respective usage activities. You can refer to the [Jobs Monitoring](https://secure.holistics.io/manage/jobs) page and [Activity Logs](https://secure.holistics.io/manage/activities) page inside your application.
+<!-- Holistics provides you real-time activity logs and audit trails to know the reports your team access to, the IP they accessed from, and their respective usage activities. You can refer to the [Jobs Monitoring](https://secure.holistics.io/manage/jobs) page and [Activity Logs](https://secure.holistics.io/manage/activities) page inside your application.
+
+Enterprise clients can also get more specific and detailed information on a regular basis. -->
+
+In Holistics, there are two ways you can monitor operations on your resources: 
+
+- **Activity Logs:** This is a realtime audit trail that documents each user’s activities, including what resources they have viewed/ made changes to, timestamp of dates and times and even their IP addresses. You can also use the built-in filter to query your desired log.
+
+ To access Activity Logs, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">list</span> Activity Logs. Alternatively, assuming you have logged in, visit `https://secure.holistics.io/manage/activities`
+to access this dashboard.
+
+![](https://cdn.holistics.io/docs/data-security/activitylog.png)
+
+    
+- **Job Monitoring:** This dashboard records in realtime every job executed against your resources, timestamp of dates and times, status and the user who triggered the jobs. There is a built-in filter to help you query the records you need.
+
+ To access Job Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring. Alternatively, assuming you have logged in, 
+visit `https://secure.holistics.io/manage/activities` to access this dashboard.
+
+    
+![](https://cdn.holistics.io/docs/data-security/jobmonitor.png)
+
+    
 
 Enterprise clients can also get more specific and detailed information on a regular basis.

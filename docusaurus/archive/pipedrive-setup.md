@@ -712,4 +712,3 @@ Here are the details for our supported API endpoints.
 </td></tr>
   </tbody>
 </table>
-
