@@ -83,8 +83,7 @@ In Holistics, there are two ways you can monitor operations on your resources:
 - **Activity Logs:** This is a realtime audit trail that documents each user’s activities, including what resources they have viewed/ made changes to, timestamp of dates and times and even their IP addresses. You can also use the built-in filter to query your desired log.
 
  To access Activity Logs, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">list</span> Activity Logs. Alternatively, assuming you have logged in, visit `https://secure.holistics.io/manage/activities`
-to access this dashboard.
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">list</span> Activity Logs.
 
 ![](https://cdn.holistics.io/docs/data-security/activitylog.png)
 
@@ -92,8 +91,7 @@ to access this dashboard.
 - **Job Monitoring:** This dashboard records in realtime every job executed against your resources, timestamp of dates and times, status and the user who triggered the jobs. There is a built-in filter to help you query the records you need.
 
  To access Job Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring. Alternatively, assuming you have logged in, 
-visit `https://secure.holistics.io/manage/activities` to access this dashboard.
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
 
     
 ![](https://cdn.holistics.io/docs/data-security/jobmonitor.png)
