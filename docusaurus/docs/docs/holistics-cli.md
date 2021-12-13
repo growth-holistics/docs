@@ -23,6 +23,12 @@ Currently, the Holistics CLI encounters some unexpected compatibility issues on 
 
 The above command would install rvm (a Ruby Version Manager), and the latest stable Ruby version to your device. 
 
+After you have Ruby installed on your computer, run:
+
+```
+$ gem install holistics -v 0.4.0
+```
+
 ### Windows
 Or, if you are using Windows, head over to:
 
