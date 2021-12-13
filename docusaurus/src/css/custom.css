@@ -326,3 +326,7 @@ div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPag
 .redocusaurus h3 {
   font-size: 1.25em;
 }
+
+span[class^="material-icons"] {
+  vertical-align: middle;
+}
