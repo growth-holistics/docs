@@ -13,6 +13,13 @@ Holistics provides 2 methods to set up reverse SSH tunnels:
 * Manual step-by-step
 
 Unless you have special requirements or configurations, we strongly recommend you follow the automated tunnel script generation right below.
+## Tunnel servers
+Holistics provides tunnel service from these tunnel servers according to your region:
+* For [APAC](https://secure.holistics.io): tunnel.holistics.io / apac-tunnel.holistics.io
+* For [EU](https://eu.holistics.io): eu-tunnel.holistics.io
+* For [US](https://us.holistics.io): us-tunnel.holistics.io
+
+When dealing with the tunnel servers manually, please make sure you are connecting to the correct tunnel server of your region.
 
 ## Set up Reverse SSH Tunnels Automatically
 
@@ -104,7 +111,9 @@ When there is an error with the Data Source that you connected using the automat
 
 2. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running
 
-3. Check if your proxy server can connect to the database successfully using:
+3. Check if the tunnel process is actually running using `sudo ps aux | grep tunnel.holistics.io`
+
+4. Check if your proxy server can connect to the database successfully using:
     - `telnet <database_host_ip> <database_port>`
     - A database CLI. For example, using `mysql`: `mysql -h <database_host_ip> -P <database_port> -u <db_username> -p`
 
