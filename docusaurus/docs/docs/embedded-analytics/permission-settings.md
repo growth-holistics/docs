@@ -11,12 +11,12 @@ sidebar_label: "Permission Settings"
 
 When your embedded (or application) users visit your embedded dashboard, without RLP or any data restriction, they can see all the data which potentially leads to data leakage.
 
-For example, you're building an embedded dashboard for your multi-national ecommerce company and your **Ecommerce sample** shows sales for all the stores worldwide. Without RLP, no matter which manager signs in and views the report, they all see the same data. 
+For example, you're building an embedded dashboard for your multi-national ecommerce company and your **Ecommerce sample** shows sales for all the stores worldwide. Without RLP, no matter which manager signs in and views the report, they all see the same data.
 The CEO has determined each country manager should only see the sales for the stores they manage. Thus, RLP allows the CEO to restrict data based on the area they manage.
 
 ![ERD](https://i.imgur.com/rySVbCs.png)
 
-By applying the RLP on the `country name` field of the model `country`, whenever your country managers login, the condition `country.name = 'their_country'` is applied so they can only data from their countries.
+By applying the RLP on the `country name` field of the model `country`, whenever your country managers login, the condition `country.name = 'their_country'` is applied so they can only view data from their countries.
 
 ## How it works
 
@@ -39,9 +39,9 @@ permissions = {
 }
 ```
 
-**row_based** property is an array with multiple permission rules, each Permission Rule is the combination of Operator, Values, and Modifier which construct the condition applied to restrict data of a particular field. 
+**row_based** property is an array with multiple permission rules, each Permission Rule is the combination of Operator, Values, and Modifier which construct the condition applied to restrict data of a particular field.
 
-- **The Path** will help define the **exact field** on which the condition will be applied. Since our row-level-permission in applied on dataset level, the path needs include **dataset unique name**, **data model name** and **field name**. 
+- **The Path** will help define the **exact field** on which the condition will be applied. Since our row-level-permission in applied on dataset level, the path needs include **dataset unique name**, **data model name** and **field name**.
 
 - After defining the exact field, **Operator** will specify the comparison type (IS, IS NOT...) for the field.
 
