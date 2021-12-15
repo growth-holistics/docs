@@ -9,7 +9,7 @@ redirects:
     dst: /docs/as-code
 
   - src: /docs/aml/syntax/query-model
-    dst: /docs/as-code/syntax/query-model
+    dst: /docs/as-code/aml/query-model
 
   - src: /docs/aml/dbt-integration
     dst: /docs/dbt-integration

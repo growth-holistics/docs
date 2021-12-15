@@ -1,6 +1,12 @@
 ---
 title: "Holistics CLI"
 ---
+:::tip Note
+The current Holistics CLI version is: 0.4.0
+
+- Requirements: Ruby 2.7.4 onwards.
+:::
+
 
 Holistics CLI is an interface to Holistics Data Preparation module (like data transport, data transform, import). 
 
@@ -10,18 +16,54 @@ Holistics CLI is an interface to Holistics Data Preparation module (like data tr
 :::info Ruby 2.5+ compatibility issues
 Currently, the Holistics CLI encounters some unexpected compatibility issues on Ruby 2.5 or later. We are working on it!
 :::
-
-Holistics CLI works with Ruby 2.0 onwards, if you don't have it installed on Linux/Mac OSX, we suggest you install it with RVM:
+### Linux/Mac OSX
+ If you are using Linux/Mac OSX, we suggest you install it with RVM:
 
     $ curl -sSL https://get.rvm.io | bash -s stable --ruby
 
-After you have Ruby installed on your computer, then run:
+The above command would install rvm (a Ruby Version Manager), and the latest stable Ruby version to your device. 
+
+After you have Ruby installed on your computer, run:
 
 ```
-$ gem install holistics
+$ gem install holistics -v 0.4.0
 ```
 
-## Help
+### Windows
+Or, if you are using Windows, head over to:
+
+    https://rubyinstaller.org/downloads/
+
+And download Ruby 2.7.4 installer. Remember to select the `Devkit` option for your installer so that you 
+can run the `gem install` command in the next step from your command line. 
+
+After you have Ruby installed on your computer, run:
+
+```
+$ gem install holistics -v 0.4.0
+```
+
+## Authentication (done once)
+
+The next step is authentication. You first need to be granted permissions to have an API authentication token. If you are not 
+sure how, visit: 
+
+    https://docs.holistics.io/api/v2#section/Authentication.
+
+Assuming that the above step is successful, you can access your token by going to  <span class="material-icons">
+settings </span> My Account -> API Key. After that, run this in your command line to authenticate yourself.
+
+```
+$ holistics login <my_authentication_token>
+Authenticating token...
+Authentication successful. Info:
+- ID: 1
+- Email: admin@you.com
+```
+
+## CLI Commands 
+
+### Help Command
 
 For general help or a list of command, run:
 
@@ -31,14 +73,3 @@ $ holistics help
 Here is a list of some Holistics CLI commands you can run:
 [![Holistics CLI commands](https://cdn.holistics.io/docs-images/cli-commands.png)](https://cdn.holistics.io/docs-images/cli-commands.png)
 
-## Authentication (done once)
-
-Next, perform authentication, you can get the token in Holistics (go to Settings, under API Key section). Specifically, first grant user permissions to access API in [User Management](https://secure.holistics.io/manage/users), then visit <a href="https://secure.holistics.io/users/settings" target="_blank">your user settings</a> and generate a user token.
-
-```
-$ holistics login <token>
-Authenticating token...
-Authentication successful. Info:
-- ID: 1
-- Email: admin@you.com
-```
