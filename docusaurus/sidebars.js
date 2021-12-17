@@ -155,7 +155,7 @@ module.exports = {
         //     'docs/other-dashboard-option',
         //   ],
         // },
-        
+
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
         // 'docs/workspaces',
@@ -191,7 +191,7 @@ module.exports = {
             'docs/charts/pie-chart-donut-chart',
             'docs/charts/scatter-chart',
             'docs/charts/bubble-chart',
-            'docs/charts/combination-chart',
+            'docs/charts/combination-chart'
           ],
         },
         {
@@ -222,6 +222,7 @@ module.exports = {
         'docs/themes-and-colors',
         'docs/data-format',
         'docs/reporting/period-over-period',
+        'docs/data-sort'
       ],
     },
     {
