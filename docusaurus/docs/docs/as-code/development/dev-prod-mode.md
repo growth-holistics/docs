@@ -17,7 +17,7 @@ The **Production Mode** of the project is where you have access to the finalized
 
 ## Development Mode
 
-![Dev Mode](https://cdn.holistics.io/docs/v3/aml-studio/Development.png)
+![Dev Mode](https://i.imgur.com/xOT61AK.png)
 
 The Development Mode of the project is where you can make changes to the project files without affecting what your end-users are using in Reporting. 
 
