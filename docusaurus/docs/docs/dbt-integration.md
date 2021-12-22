@@ -4,7 +4,7 @@ sidebar_label: dbt integration
 ---
 
 :::info
-This feature is also currently in active development. Please [reach out](https://form.jotform.com/212091821157450) if you want early access.
+This feature is only available on Holistics 4.0. Please [reach out](https://form.jotform.com/210530864627455) if you want early access to Holistics 4.0.
 :::
 
 *This feature is only available in Holistics 4.0 (Holistics Analytics As-Code).*
