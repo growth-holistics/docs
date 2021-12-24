@@ -80,5 +80,3 @@ To cater to more advanced use-cases, we have the following features under our pl
 - Ability to change the direction of each running dimension
 
 If you happen to need one of the aforementioned features, please share with us your use-case at support@holistics.io so we can increase their priority in our backlog.
-
----
