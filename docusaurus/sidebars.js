@@ -222,7 +222,8 @@ module.exports = {
         'docs/themes-and-colors',
         'docs/data-format',
         'docs/reporting/period-over-period',
-        'docs/data-sort'
+        'docs/data-sort',
+        'docs/running-total'
       ],
     },
     {

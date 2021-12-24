@@ -1,6 +1,10 @@
 ---
-title: "Calculate Running Totals (Cumulative Totals) using Holistics"
+title: "Calculate Running Total (Cumulative Total) using Holistics"
 ---
+
+:::info
+Holistics has supported a native feature to calculate Running Total. Check out [our documentation here](/docs/running-total).
+:::
 
 ## Introduction
 
@@ -28,13 +32,13 @@ Currently, Holistics doesn't support native running total calculation, so we nee
 We will create two query models that calculate running totals as follow:
 
 - We create `rt_all (ordering, date, sales, running_all)` where *running_all* is the cumulative sum of all products' sales.
-    
+
     ![Running All](https://cdn.holistics.io/docs/guides/running-total/running_all.png)
-    
+
 - We create `rt_products (ordering, date, product, sales, running_by_product)` where *running_by_product* is the cumulative sum of each product's sales.
-    
+
     ![Running By Product](https://cdn.holistics.io/docs/guides/running-total/running_by_product.png)
-    
+
 
 To perform the cumulative calculation, in this guide we'll be using the self-join technique instead of window functions technique. Read on for more details.
 
@@ -44,9 +48,9 @@ To perform the cumulative calculation, in this guide we'll be using the self-joi
 2. To calculate running total, we self-join the model back on itself, using the `ordering` and `product` fields as the join conditions to calculate the cumulative field `running_total` and save it to new models as below.
     1. We build `rt_all` model: running total by date
     2. We build `rt_products` model: running total by product and date
-    
+
     ![Data model diagram](https://cdn.holistics.io/docs/guides/running-total/diagram.png)
-    
+
 
 ### Adding `ordering` column
 
@@ -70,7 +74,7 @@ from
 ![Add Ordering](https://cdn.holistics.io/docs/guides/running-total/prep.png)
 
 > **Note:** If you are recording both positive and negative value transactions, you might want to use a `DATE_PART()` function to extract the dates based on the intervals of your choice (e.g. 'month' and/or 'year'),  `SUM()` the values, and then group them by your chosen interval so that there is only one entry per interval. You will also have to pre-filter the segments you wish to exclude or segment your report by.
-> 
+>
 
 ### Building Running total by Date (Unsegmented)
 
@@ -91,7 +95,7 @@ SELECT
 FROM
   {{ #rt_prepped t1}}
   INNER JOIN {{ #rt_prepped t2}} ON t1.ordering>= t2.ordering
-  
+
 GROUP BY
   t1.ordering,
   t1.date,
@@ -106,7 +110,7 @@ Sometimes, we need to calculate the running total based on date by product.
 
 ![Running By Product](https://cdn.holistics.io/docs/guides/running-total/running_by_product.png)
 
-In SQL, this might not be ideal as it would create separate running totals for each `product` type and you will have to do extra work to create an overall running total in your visualizations, but with Holistics it can actually cut down on your work! 
+In SQL, this might not be ideal as it would create separate running totals for each `product` type and you will have to do extra work to create an overall running total in your visualizations, but with Holistics it can actually cut down on your work!
 
 Let's add second JOIN conditions to segment our data by the `product` field and then proceed.
 
@@ -120,7 +124,7 @@ SELECT
 FROM
   {{ #rt_prepped t1}}
   INNER JOIN {{ #rt_prepped t2}} ON t1.ordering>= t2.ordering AND t1.product = t2.product
-  
+
 GROUP BY
   t1.ordering,
   t1.product,
@@ -134,7 +138,7 @@ Both segmented and unsegmented models have their time and place when it comes to
 
 ### Caveat: Handle Days With No Data
 
-There's a problem with the above models: days with no sales are not shown in the result table (e.g. no sales between Jan 07, 2016 and Jan 31, 2016). This is considered a bug in our query, and needs to be addressed. We do want that particular day to report 0 sales, instead of missing out on the value completely. 
+There's a problem with the above models: days with no sales are not shown in the result table (e.g. no sales between Jan 07, 2016 and Jan 31, 2016). This is considered a bug in our query, and needs to be addressed. We do want that particular day to report 0 sales, instead of missing out on the value completely.
 
 We fix this by creating a date dimensions model which generates a list of all dates between `[min(date), max(date)]` (using PostgreSQL's `generate_series` function) and then `FULL JOIN` it to the base model on the `date`/`datetime` field. You then further clean the data by either changing your `price` and other fields with `CASE WHEN` conditions to populate them with 0/'NIL' where appropriate.
 
@@ -142,9 +146,9 @@ Now, let's edit  `rt_prepped` model with a more complicated SQL query as below:
 
 ```sql
 with date_range as(
-	select 
-		generate_series( min({{ #a.date}}), max({{ #a.date}}),'1d')::date as dates 
-	from 
+	select
+		generate_series( min({{ #a.date}}), max({{ #a.date}}),'1d')::date as dates
+	from
 		 {{ #running_total_demo_data a}}
 	)
 
@@ -154,7 +158,7 @@ select
   coalesce(t1.product,'A') as product,
   coalesce(t1.sales,0) as sales
 FROM
-  {{ #running_total_demo_data t1}} 
+  {{ #running_total_demo_data t1}}
 	full join date_range on t1.date=date_range.dates
 ```
 
