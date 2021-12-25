@@ -7,7 +7,7 @@ Sign the Holistics Data Processing Agreement at: https://r.holistics.io/signdpa
 
 ### Holistics Data Processing Agreement
 
-Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https://docs.google.com/document/d/1x1sJDgy_iDkIc6zsyKSSm-O_KCQia16vAoHu1hXnO1c/edit#))
+*Last Updated: 13 Dec 2021*
 
 **Definitions**
 
@@ -105,7 +105,8 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
             <li>persons authorised to process the personal data have committed themselves to confidentiality or are under an appropriate statutory obligation of confidentiality,</li>
          </ol>
    </li>
-   <li>Holistics Data Protection Team will provide prompt and reasonable assistance with any Customer queries related to processing of Customer Personal Data under the Agreement and can be contacted at <a href="mailto:security@holistics.io">security@holistics.io</a> or via <a href="mailto:hi@holistics.io">hi@holistics.io</a>.</li>
+
+   <li>Holistics Data Protection Team will provide prompt and reasonable assistance with any Customer queries related to processing of Customer Personal Data under the Agreement and can be contacted at [redacted].</li>
 </ol>
 
 **Customer Responsibilities**
@@ -306,12 +307,12 @@ Selective Annex(es) where applicable to Customer
 
 | Signature:                 | Signature:     |
 |----------------------------|----------------|
-| Name: Vincent Woon         | Customer Name: |
-| Designation: CEO           | Designation:   |
+| Name: [redacted]        | Customer Name: |
+| Designation: [redacted]           | Designation:   |
 | Holistics Software Pte Ltd | Company:       |
 | Date:                      | Date:          |
 
-### ANNEX 1: Subject Matter and Details of Data Processing
+### Annex 1: Subject Matter and Details of Data Processing
 
 **A. LIST OF PARTIES**
 
@@ -351,7 +352,8 @@ Processing of Personal Data in connection with Customer&#39;s use of the Holisti
 
 Thanh Dinh Khac, Chief Engineer,
 Holistics Software Pte Ltd
-Email: [hi@holistics.io](mailto:hi@holistics.io), [security@holistics.io](mailto:security@holistics.io)
+Email: [redactted]
+<!-- Email: [hi@holistics.io](mailto:hi@holistics.io), [security@holistics.io](mailto:security@holistics.io) -->
 
 **Activities relevant to the data transferred under these Clauses** : Processing of Personal Data in connection with Customer&#39;s use of the Holistics Subscription Services under the Holistics Terms of Service (&quot;Terms&quot;)
 
@@ -407,8 +409,8 @@ For the purposes of the Standard Contractual Clauses, the supervisory authority 
 
 | Signature:                 | Signature:     |
 |----------------------------|----------------|
-| Name: Vincent Woon         | Customer Name: |
-| Designation: CEO           | Designation:   |
+| Name: [redacted]          | Customer Name: |
+| Designation: [redacted]            | Designation:   |
 | Holistics Software Pte Ltd | Company:       |
 | Date:                      | Date:          |
 
@@ -525,8 +527,8 @@ Holistics has implemented tools to
 
 | Signature:                 | Signature:     |
 |----------------------------|----------------|
-| Name: Vincent Woon         | Customer Name: |
-| Designation: CEO           | Designation:   |
+| Name: [redacted]         | Customer Name: |
+| Designation: [redacted]           | Designation:   |
 | Holistics Software Pte Ltd | Company:       |
 | Date:                      | Date:          |
 
@@ -573,7 +575,10 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **GDPR** : [https://cloud.google.com/security/gdpr/](https://cloud.google.com/security/gdpr/)
 
-**Email** : [https://cloud.google.com/contact/](https://cloud.google.com/contact/)
+<!-- **Email** : [https://cloud.google.com/contact/](https://cloud.google.com/contact/) -->
+
+**Email** : [redacted]
+
 
 **2. AppCues**
 
@@ -583,7 +588,9 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **GDPR** : [https://docs.appcues.com/article/318-gdpr-information](https://docs.appcues.com/article/318-gdpr-information)
 
-**Email** : [gdpr@appcues.com](mailto:gdpr@appcues.com)
+<!-- **Email** : [gdpr@appcues.com](mailto:gdpr@appcues.com) -->
+**Email** : [redacted]
+
 
 **3. FullStory**
 
@@ -595,7 +602,9 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **GDPR** : [https://help.fullstory.com/general-data-protection-regulation/gdpr](https://help.fullstory.com/general-data-protection-regulation/gdpr)
 
-**Email** : [privacy@fullstory.com](mailto:privacy@fullstory.com)
+<!-- **Email** : [privacy@fullstory.com](mailto:privacy@fullstory.com) -->
+**Email** : [redacted]
+
 
 **4. HubSpot**
 
@@ -605,7 +614,9 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **GDPR** : [https://www.hubspot.com/data-privacy/gdpr](https://www.hubspot.com/data-privacy/gdpr)
 
-**Email** : [privacy@hubspot.com](mailto:privacy@hubspot.com)
+<!-- **Email** : [privacy@hubspot.com](mailto:privacy@hubspot.com) -->
+**Email** : [redacted]
+
 
 **5. JotForm**
 
@@ -615,7 +626,9 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **GDPR** : [https://www.jotform.com/gdpr-compliance/](https://www.jotform.com/gdpr-compliance/)
 
-**Email** : [gdpr@jotform.com](mailto:gdpr@jotform.com)
+<!-- **Email** : [gdpr@jotform.com](mailto:gdpr@jotform.com) -->
+**Email** : [redacted]
+
 
 **6. Pipedrive**
 
@@ -624,7 +637,9 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Purpose** : Sales Management
 **GDPR** : [https://support.pipedrive.com/hc/en-us/articles/360000335129-Pipedrive-and-GDPR](https://support.pipedrive.com/hc/en-us/articles/360000335129-Pipedrive-and-GDPR)
 
-**Email** : [support@pipedrive.com](mailto:support@pipedrive.com)
+<!-- **Email** : [support@pipedrive.com](mailto:support@pipedrive.com) -->
+**Email** : [redacted]
+
 
 **7. Slack**
 
@@ -641,7 +656,9 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Purpose** : Task Automation
 **GDPR** : [https://zapier.com/help/gdpr/](https://zapier.com/help/gdpr/)
 
-**Email** : [contact@zapier.com](mailto:contact@zapier.com)
+<!-- **Email** : [contact@zapier.com](mailto:contact@zapier.com) -->
+**Email** : [redacted]
+
 
 **9. Zendesk**
 
@@ -660,8 +677,8 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 | Signature:                 | Signature:     |
 |----------------------------|----------------|
-| Name: Vincent Woon         | Customer Name: |
-| Designation: CEO           | Designation:   |
+| Name: [redacted]         | Customer Name: |
+| Designation: [redacted]            | Designation:   |
 | Holistics Software Pte Ltd | Company:       |
 | Date:                      | Date:          |
 
