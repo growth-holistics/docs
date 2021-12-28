@@ -79,6 +79,10 @@ To cater to more advanced use-cases, we have the following features under our pl
 - Ability to choose the order of running dimensions
 - Ability to change the direction of each running dimension
 
+<<<<<<< HEAD
 If you happen to need one of the aforementioned features, please share with us your use-case in <a href="https://community.holistics.io/">our community</a> so we can increase its priority in our backlog.
 
 ---
+=======
+If you happen to need one of the aforementioned features, please share with us your use-case at support@holistics.io so we can increase their priority in our backlog.
+>>>>>>> 93ccc609fd92a6dc76ae08866b760e2424c8360a
