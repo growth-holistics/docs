@@ -1,11 +1,17 @@
 ---
 title: "Holistics Data Processing Agreement"
 ---
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::tip Where to sign this document
 Sign the Holistics Data Processing Agreement at: https://r.holistics.io/signdpa
 :::
 
-### Holistics Data Processing Agreement
+## Holistics Data Processing Agreement
 
 Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https://docs.google.com/document/d/1x1sJDgy_iDkIc6zsyKSSm-O_KCQia16vAoHu1hXnO1c/edit#))
 
@@ -57,7 +63,7 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
  <li>&quot;Terms&quot; refers to the Terms of Service at <a href="https://www.holistics.io/terms">https://www.holistics.io/terms/</a></li>
  </ol>
 
-**Introduction**
+### Introduction
 
 
 <ol type="a">
@@ -79,7 +85,7 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
 </ol>
 
 
-**Holistics&#39; Responsibilities**
+ ### Holistics&#39; Responsibilities
 
 <ol type="a">
    <li>Holistics will only Process Customer Database for the purposes described in this DPA or as otherwise agreed within the scope of the Customer&#39;s Instructions, except where and to the extent otherwise required by applicable law.</li>
@@ -108,7 +114,7 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
    <li>Holistics Data Protection Team will provide prompt and reasonable assistance with any Customer queries related to processing of Customer Personal Data under the Agreement and can be contacted at <a href="mailto:security@holistics.io">security@holistics.io</a> or via <a href="mailto:hi@holistics.io">hi@holistics.io</a>.</li>
 </ol>
 
-**Customer Responsibilities**
+### Customer Responsibilities
 
  <ol type="a">
     <li>Customer is responsible for complying with all applicable Data Protection Laws with respect to its Processing of Personal Data in the Customer Database connected to Holistics.</li>
@@ -158,7 +164,7 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
     <li>Customer is responsible to remove the network connection between Customer Database and the Holistics Software Instance should they terminate the Subscription Service.</li>
  </ol>
 
-**Customer Database Sub-Processors**
+### Customer Database Sub-Processors
 
 
  <ol type="a">
@@ -183,7 +189,7 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
    <li>Wherever Personal Data is transferred outside its country of origin, each party will ensure such transfers are made in compliance with the requirements of Data Protection Laws.</li>
  </ol>
 
-**Provisions Specific for European Data**
+### Provisions Specific for European Data
 
 <ol type="a">
   <li>The parties acknowledge and agree that European Data Protection Law will apply to the processing of Customer Data if</li>
@@ -246,7 +252,7 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
   <li>No Modification of SCCs. Nothing in the Agreement (including these Terms) is intended to modify or contradict any SCCs or prejudice the fundamental rights or freedoms of data subjects under European Data Protection Law.</li>
 </ol>
 
-**Provisions Specific for California Personal Information**
+### Provisions Specific for California Personal Information
 
  <ol type="a">
    <li>This section will apply only with respect to California Personal Information residing in Customer Database.</li>
@@ -256,7 +262,7 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
 
 
 
-**Limitation of Liability**
+### Limitation of Liability
 
  <ol type="a">
    <li>Each party&#39;s liability, taken together in the aggregate, arising out of or related to this DPA, and all DPAs between Customer and Holistics, whether in contract, tort or under any other theory of liability, is subject to the &#39;Limitation of Liability&#39; section of the Terms, and any reference in such section to the liability of a party means the aggregate liability of that party under the Agreement and all DPAs together.</li>
@@ -264,7 +270,7 @@ Last Updated: 13 Dec 2021 (Updated from previous [24 Sep 2021 DPA Version](https
  </ol>
 
 
-**Governing Law and Disputes**
+### Governing Law and Disputes
  <ol type="a">
    <li>
      This DPA will be governed by and construed in accordance with the laws of the Singapore, unless otherwise required by
@@ -413,7 +419,7 @@ For the purposes of the Standard Contractual Clauses, the supervisory authority 
 | Date:                      | Date:          |
 
 
-### Annex 2 - Security Measures
+## Annex 2 - Security Measures
 
 TECHNICAL AND ORGANISATIONAL MEASURES TO ENSURE THE SECURITY OF THE DATA
 
@@ -530,7 +536,7 @@ Holistics has implemented tools to
 | Holistics Software Pte Ltd | Company:       |
 | Date:                      | Date:          |
 
-### Annex 3: List of Holistics Sub-Processors
+## Annex 3: List of Holistics Sub-Processors
 
 &quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([http://r.holistics.io/dpa](http://r.holistics.io/dpa)).
 
@@ -665,7 +671,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 | Holistics Software Pte Ltd | Company:       |
 | Date:                      | Date:          |
 
-### Annex 4: EU SCC Module 2 (Controller to Processor)
+## Annex 4: EU SCC Module 2 (Controller to Processor)
 
 **Note:** If there are actual differences between the official EU SCC
 Module and this version below, the official EU SCC Module prevails.
@@ -1441,7 +1447,7 @@ Member State).\]
 \(d\) The Parties agree to submit themselves to the jurisdiction of such
 courts.
 
-### Annex 5: UK SCC (Controller to Processor)
+## Annex 5: UK SCC (Controller to Processor)
 
 **Note:** If there are actual differences between the official UK SCC Module and this version below, the official EU SCC Module prevails. 
 
@@ -1780,3 +1786,5 @@ ___
 [^6] Mandatory requirements of the national legislation applicable to the data importer which do not go beyond what is necessary in a democratic society on the basis of one of the interests listed in Article 13(1) UK GDPR, that is, if they constitute a necessary measure to safeguard national security, defence, public security, the prevention, investigation, detection and prosecution of criminal offences or of breaches of ethics for the regulated professions, an important economic or financial interest of the State or the protection of the data subject or the rights and freedoms of others, are not in contradiction with the standard contractual clauses. Some examples of such mandatory requirements which do not go beyond what is necessary in a democratic society are, _inter__alia,_ internationally recognised sanctions, tax-reporting requirements or anti-money-laundering reporting requirements.
 
 [^7] This requirement may be satisfied by the subprocessor co-signing the contract entered into between the data exporter and the data importer under this Decision.
+
+

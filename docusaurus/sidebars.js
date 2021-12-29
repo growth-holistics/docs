@@ -10,7 +10,6 @@ module.exports = {
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
         'docs/data-security',
-        'docs/data-processing-agreement'
         // 'docs/philosophy',
       ],
     },
@@ -465,6 +464,7 @@ module.exports = {
     'faqs/fan-out-issue',
     'faqs/troubleshoot-modeling',
     'faqs/troubleshoot-reporting',
+    'faqs/data-processing-agreement',
     {
       label: 'BigQuery',
       type: 'category',
