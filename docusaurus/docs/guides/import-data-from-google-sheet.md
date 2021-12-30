@@ -50,7 +50,9 @@ If this is the **first time you connect to a spreadsheet**, you will be prompted
 
 The popup will show only one time since one Holistics account can only link to one Google account for all imports.
 
-> 💡 Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
+:::info 
+⚠️ Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
+:::
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/access.png)
 
@@ -59,8 +61,14 @@ The popup will show only one time since one Holistics account can only link to o
 - First, you need to remove Holistics app in your old Google account. Visit this [page](https://support.google.com/accounts/answer/3466521?hl=en) for **Remove third-party account access.**
 - Then just paste the URL and click Validate again. The pop-up will show to ask you to reconnect.
 
->⚠️ Please note that the old imports might be failed if the new account does not have permission to access them.
+:::info 
+⚠️Please note that the old imports might be failed if the new account does not have permission to access them.
+:::
 
+<aside>
+⚠️ Please note that the old imports might be failed if the new account does not have permission to access them.
+
+</aside>
 
 ### 4. Advanced Settings
 
@@ -68,8 +76,7 @@ From [Advanced Settings](https://docs.holistics.io/docs/import-data#advanced-se
 
 - **Destination Settings:**
 
-:::NOTE
-⚠️ **COMMON GOT-CHAS**
+:::info **COMMON GOT-CHAS**
 - Make sure that you've set the Destination Table to a schema with WRITE access. If you've changed it, remember to click "Apply"
 - Right now, Holistics forces normal text for the Destination Table Name, that's why you must ensure the target table name is lowercase
 :::
