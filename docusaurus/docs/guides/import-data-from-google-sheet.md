@@ -50,10 +50,7 @@ If this is the **first time you connect to a spreadsheet**, you will be prompted
 
 The popup will show only one time since one Holistics account can only link to one Google account for all imports.
 
-:::info
-💡 Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
-
-:::
+> 💡 Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/access.png)
 
@@ -62,10 +59,8 @@ The popup will show only one time since one Holistics account can only link to o
 - First, you need to remove Holistics app in your old Google account. Visit this [page](https://support.google.com/accounts/answer/3466521?hl=en) for **Remove third-party account access.**
 - Then just paste the URL and click Validate again. The pop-up will show to ask you to reconnect.
 
-:::info
-⚠️ Please note that the old imports might be failed if the new account does not have permission to access them.
+>⚠️ Please note that the old imports might be failed if the new account does not have permission to access them.
 
-:::
 
 ### 4. Advanced Settings
 
@@ -73,11 +68,10 @@ From [Advanced Settings](https://docs.holistics.io/docs/import-data#advanced-se
 
 - **Destination Settings:**
 
-:::info
+:::NOTE
 ⚠️ **COMMON GOT-CHAS**
 - Make sure that you've set the Destination Table to a schema with WRITE access. If you've changed it, remember to click "Apply"
 - Right now, Holistics forces normal text for the Destination Table Name, that's why you must ensure the target table name is lowercase
-
 :::
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/destination.png)
@@ -146,7 +140,7 @@ You can follow the instruction below:
 
 ## Troubleshooting
 
-### To avoid causing any harm to our data, I want to grant Holistics READ-ONLY access to the database but still be able to import data to it
+#### To avoid causing any harm to our data, I want to grant Holistics READ-ONLY access to the database but still be able to import data to it
 
 Our recommended course of action is to create a designated schema in this database replica that does allow for WRITE access so you can specify that Holistics writes the Google Sheet to only this schema. 
 
@@ -154,7 +148,7 @@ If your team gives [**WRITE access](https://docs.holistics.io/docs/connect/creat
 
 Otherwise, your team needs to set up their own Extract-Load (EL) on your end to make this Google Sheet available in your database for querying.
 
-### (Redshift Only) I get the error 'stl_load_errors' when loading the sheet into the database
+#### (Redshift Only) I get the error 'stl_load_errors' when loading the sheet into the database
 
 The most likely reason is that your original Google Sheet data is not clean and some value does not match the data type specified. However, the exact error will need to be observed from the `stl_load_errors` table. 
 
