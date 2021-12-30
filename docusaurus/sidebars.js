@@ -428,6 +428,7 @@ module.exports = {
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
         'docs/import-data',
+        'guides/import-data-from-google-sheet',
       ],
     },
     {
