@@ -11,13 +11,19 @@ If you're familiar with git, each Holistics project has an associated Git reposi
 
 :::
 
+<video src="https://cdn.holistics.io/docs/as-code/Development-Mode.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/as-code/Development-Mode.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
 ## Production Mode
 
 The **Production Mode** of the project is where you have access to the finalized version of your data models & datasets that are ready for end-users to explore and build reports. You **cannot make changes** to project files when you are on **Production Mode**.
 
 ## Development Mode
 
-![Dev Mode](https://i.imgur.com/xOT61AK.png)
+<!--![Dev Mode](https://i.imgur.com/xOT61AK.png)-->
 
 The Development Mode of the project is where you can make changes to the project files without affecting what your end-users are using in Reporting. 
 
