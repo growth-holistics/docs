@@ -43,13 +43,14 @@ Then go to Modeling and make sure the data warehouse is selected.
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/connect.png)
 
-### Authorizing access to your Google Account
+### 3. Grant Holistics permission to connect to your Google account
 
 If this is the **first time you connect to a spreadsheet**, you will be prompted to grant Holistics permission to connect to your Google Account.
 
 The popup will show only one time since one Holistics account can only link to one Google account for all imports.
 
-:::info Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
+:::info Note
+Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
 :::
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/access.png)
@@ -59,7 +60,8 @@ The popup will show only one time since one Holistics account can only link to o
 - First, you need to remove Holistics app in your old Google account. Visit this [page](https://support.google.com/accounts/answer/3466521?hl=en) for **Remove third-party account access.**
 - Then just paste the URL and click Validate again. The pop-up will show to ask you to reconnect.
 
-:::info Please note that the old imports might be failed if the new account does not have permission to access them.
+:::info Note
+Please note that the old imports might be failed if the new account does not have permission to access them.
 :::
 
 ### 4. Advanced Settings
