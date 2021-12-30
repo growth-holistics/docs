@@ -10,7 +10,7 @@ module.exports = {
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
         'docs/data-security',
-        'docs/data-processing-agreement'
+        // 'docs/data-processing-agreement'
         // 'docs/philosophy',
       ],
     },
