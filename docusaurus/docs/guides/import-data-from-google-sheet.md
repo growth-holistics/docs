@@ -8,7 +8,7 @@ Holistics allows you to import data from Google Sheets into your data warehouse 
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/sf.gif)
 
-## **High-Level Approach**
+## High-Level Approach
 
 The general workflow to import data from Google Sheets is:
 
@@ -20,9 +20,9 @@ The general workflow to import data from Google Sheets is:
 
 Behind the scene, Holistics connects through Google Sheets API, download the data and load into a table in the data warehouse. That table is then exposed as a data model in the Holistics modeling layer.
 
-## **Step-by-step Instructions**
+## Step-by-step Instructions
 
-### **1. Prepare your Data Warehouse**
+### 1. Prepare your Data Warehouse
 
 You should already connected to your Data Warehouse. Make sure your datawarehouse also have  [WRITE permission](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission).
 
@@ -30,13 +30,13 @@ Then go to Modeling and make sure the data warehouse is selected.
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/choseDB.png)
 
-### **2. Create Data Import Model**
+### 2. Create Data Import Model
 
 Click on **Create Data model**, choose **Data Import** and select **Google Spreadsheets**.
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/import.png)
 
-### **3. Connect to Google Spreadsheet**
+### 3. Connect to Google Spreadsheet
 
 - Paste the URL of your Google Spreadsheet into the Google Source URL box.
 - Click **Validate** and select the spreadsheet you want to connect.
@@ -50,10 +50,10 @@ If this is the **first time you connect to a spreadsheet**, you will be prompted
 
 The popup will show only one time since one Holistics account can only link to one Google account for all imports.
 
-<aside>
+:::info
 💡 Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
 
-</aside>
+:::
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/access.png)
 
@@ -62,23 +62,23 @@ The popup will show only one time since one Holistics account can only link to o
 - First, you need to remove Holistics app in your old Google account. Visit this [page](https://support.google.com/accounts/answer/3466521?hl=en) for **Remove third-party account access.**
 - Then just paste the URL and click Validate again. The pop-up will show to ask you to reconnect.
 
-<aside>
+:::info
 ⚠️ Please note that the old imports might be failed if the new account does not have permission to access them.
 
-</aside>
+:::
 
-### **4. Advanced Settings**
+### 4. Advanced Settings
 
 From [Advanced Settings](https://docs.holistics.io/docs/import-data#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 - **Destination Settings:**
 
-<aside>
-⚠️ **COMMON GOT-CHAS
--** Make sure that you've set the Destination Table to a schema with WRITE access. If you've changed it, remember to click "Apply"
+:::info
+⚠️ **COMMON GOT-CHAS**
+- Make sure that you've set the Destination Table to a schema with WRITE access. If you've changed it, remember to click "Apply"
 - Right now, Holistics forces normal text for the Destination Table Name, that's why you must ensure the target table name is lowercase
 
-</aside>
+:::
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/destination.png)
 
@@ -90,7 +90,7 @@ Holistics could map your data to one of the Generic Data Types first (Whole Numb
 
 Finally, click **Create**. Now you have your Google Sheets data in Holistics for you to analyze, merge with your database data, and visualize on your dashboards.
 
-## **Other Notes**
+## Other Notes
 
 ### Prepare your Google Sheets
 
