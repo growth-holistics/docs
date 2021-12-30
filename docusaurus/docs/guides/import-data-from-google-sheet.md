@@ -30,17 +30,16 @@ Then go to Modeling and make sure the data warehouse is selected.
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/choseDB.png)
 
-### 2. Create Data Import Model
+### 2. Create an Import Model that links to the Google Spreadsheet
 
-Click on **Create Data model**, choose **Data Import** and select **Google Spreadsheets**.
+- First, click on **Create Data model**, choose **Data Import** and select **Google Spreadsheets**.
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/import.png)
 
-### 3. Connect to Google Spreadsheet
-
-- Paste the URL of your Google Spreadsheet into the Google Source URL box.
-- Click **Validate** and select the spreadsheet you want to connect.
-- Now, you can preview the structure of the destination table before proceeding.
+- Then, connect to Google Spreadsheet by following these steps:
+    - Paste the URL of your Google Spreadsheet into the Google Source URL box.
+    - Click **Validate** and select the spreadsheet you want to connect.
+    - Now, you can preview the structure of the destination table before proceeding.
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/connect.png)
 
@@ -50,8 +49,7 @@ If this is the **first time you connect to a spreadsheet**, you will be prompted
 
 The popup will show only one time since one Holistics account can only link to one Google account for all imports.
 
-:::info 
-⚠️ Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
+:::info Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
 :::
 
 ![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/access.png)
@@ -61,14 +59,8 @@ The popup will show only one time since one Holistics account can only link to o
 - First, you need to remove Holistics app in your old Google account. Visit this [page](https://support.google.com/accounts/answer/3466521?hl=en) for **Remove third-party account access.**
 - Then just paste the URL and click Validate again. The pop-up will show to ask you to reconnect.
 
-:::info 
-⚠️Please note that the old imports might be failed if the new account does not have permission to access them.
+:::info Please note that the old imports might be failed if the new account does not have permission to access them.
 :::
-
-<aside>
-⚠️ Please note that the old imports might be failed if the new account does not have permission to access them.
-
-</aside>
 
 ### 4. Advanced Settings
 
