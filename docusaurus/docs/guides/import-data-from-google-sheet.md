@@ -145,7 +145,7 @@ You can follow the instruction below:
 
 Our recommended course of action is to create a designated schema in this database replica that does allow for WRITE access so you can specify that Holistics writes the Google Sheet to only this schema. 
 
-If your team gives [**WRITE access](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission)** only for this schema and keeps other schema access as READ-ONLY, Holistics will only be allowed to import tables and store transform model tables in this schema, and the operation fails if it attempts to select any other schema for the table destination.
+If your team gives [WRITE access](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission) only for this schema and keeps other schema access as READ-ONLY, Holistics will only be allowed to import tables and store transform model tables in this schema, and the operation fails if it attempts to select any other schema for the table destination.
 
 Otherwise, your team needs to set up their own Extract-Load (EL) on your end to make this Google Sheet available in your database for querying.
 
