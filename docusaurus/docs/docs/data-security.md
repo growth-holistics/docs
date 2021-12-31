@@ -19,8 +19,8 @@ Please reach out to support@holistics.io to get access to the live report.
 All of our servers are hosted with reputable data center providers:
 
 * Our Asia-Pacific servers are located in Singapore
-* Our Europe servers are located in Frankfurt, Germany (currently in closed Beta)
-* Our US servers are located in San Francisco (currently in closed Beta)
+* Our Europe servers are located in Frankfurt, Germany
+* Our US servers are located in San Francisco
 
 ## Does Holistics store my data?
 

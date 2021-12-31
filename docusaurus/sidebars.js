@@ -10,6 +10,7 @@ module.exports = {
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
         'docs/data-security',
+        // 'docs/data-processing-agreement'
         // 'docs/philosophy',
       ],
     },
@@ -427,6 +428,7 @@ module.exports = {
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
         'docs/import-data',
+        'guides/import-data-from-google-sheet',
       ],
     },
     {

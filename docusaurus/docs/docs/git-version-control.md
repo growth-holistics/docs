@@ -51,7 +51,9 @@ Development Mode is where you do your analytics development. You will need to ch
 
 You can toggle between Production mode and Development mode, or different branches within Development Mode for browsing purpose. It is similar to branch switching in Git.
 
-## Creating new branch for development
+## Managing branches for development
+
+### Create branch
 
 To start making changes, you need to create a new branch (in Development mode). You are not allowed to make changes directly to Production environment.
 
@@ -70,6 +72,16 @@ Once you're in a new branch, go about making your changes using Holistics's Clou
 You can make as many commits as you want. Similar to software development, it's recommended that you break your changes into multiple atomic, meaningful commits instead of a big one.
 
 ![](https://cdn.holistics.io/docs/git/git-commit.png)
+
+### Delete branch
+
+If there are branches that are no longer useful for development and you want to clean up them, you can delete them in branch management
+
+![](https://cdn.holistics.io/docs/v3/aml-studio/delete-branch.png)
+
+However, do note that even if you delete a branch, if that branch still exists in another repository of another user and he (or she) pushes it back to System repository, it will be once again presented to your branch list.
+
+The reason for this is that you can only delete branches in your user repository and system repository, you will be unable to touch other people's repository. 
 
 ## Deploying to Production (Go Live)
 
