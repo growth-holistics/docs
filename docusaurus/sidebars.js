@@ -466,6 +466,7 @@ module.exports = {
     'faqs/fan-out-issue',
     'faqs/troubleshoot-modeling',
     'faqs/troubleshoot-reporting',
+    'faqs/data-processing-agreement',
     {
       label: 'BigQuery',
       type: 'category',

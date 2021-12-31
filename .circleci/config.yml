@@ -3,7 +3,7 @@ version: 2.1
 jobs:
   build:
     docker:
-      - image: node:erbium
+      - image: node:16.0.0
     working_directory: ~/docs
     resource_class: medium
     steps:
