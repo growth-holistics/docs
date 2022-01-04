@@ -591,7 +591,7 @@ redirects:
     dst: /v2.0/docs/sftp-schedules/
   - src: /docs/data-processing-agreement
     dst: /docs/
-    
+  
   # modeling redirects
   - src: /docs/data-modeling
     dst: /docs/modeling
