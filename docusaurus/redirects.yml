@@ -1,7 +1,6 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-
   - src: /docs/holistics-product-version
     dst: /docs/product-versions
 
@@ -121,8 +120,6 @@ redirects:
   - src: /docs/incremental
     dst: /docs/imports-incremental
 
-
-
   # delivery
   - src: /docs/export-data
     dst: /docs/delivery/export-data
@@ -206,7 +203,6 @@ redirects:
   - src: /guides/what-data-consumers-can-do-with-holistics/
     dst: /docs/for-business-teams
 
-
   # guides / spin up db
   - src: /guides/create-cloud-db
     dst: /guides/setup-db/google-cloud-sql
@@ -215,11 +211,9 @@ redirects:
   - src: /guides/free-postgres
     dst: /guides/setup-db/postgresql-elephantsql
 
-
   # misc
   - src: /docs/mongodb-setup
     dst: /guides/mongodb-reporting
-
 
   # old readme.com
   - src: /docs/reports/
@@ -252,7 +246,6 @@ redirects:
     dst: /v2.0/docs/imports-incremental
   - src: /v2.0/docs/holistics-filters
     dst: /v2.0/docs/filters
-
 
   # v1
   - src: /slack-integrations
@@ -591,7 +584,7 @@ redirects:
     dst: /v2.0/docs/sftp-schedules/
   - src: /docs/data-processing-agreement
     dst: /docs/
-  
+
   # modeling redirects
   - src: /docs/data-modeling
     dst: /docs/modeling
