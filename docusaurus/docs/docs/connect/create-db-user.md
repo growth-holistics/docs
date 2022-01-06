@@ -64,14 +64,14 @@ CREATE ROLE holistics WITH LOGIN ENCRYPTED PASSWORD 'USE_A_NICE_STRONG_PASSWORD_
 GRANT CONNECT ON DATABASE mydb TO holistics;
 
 -- repeat this for other schemas too
-GRANT USAGE ON SCHEMA public TO holistics;
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO holistics;
+GRANT USAGE ON SCHEMA <your new schema name> TO holistics;
+GRANT SELECT ON ALL TABLES IN SCHEMA <your new schema name> TO holistics;
 ```
 
 
 ```sql
 -- remember to repeat this for other schemas too
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO holistics;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA <your new schema name> TO holistics;
 ```
 
 ### Oracle
@@ -93,14 +93,13 @@ GRANT CONNECT TO holistics;
 CREATE USER holistics PASSWORD 'USE_A_NICE_STRONG_PASSWORD_PLEASE';
 
 -- repeat this for other schemas too
-GRANT USAGE ON SCHEMA public TO holistics;
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO holistics;
-
+GRANT USAGE ON SCHEMA <your new schema name> TO holistics;
+GRANT SELECT ON ALL TABLES IN SCHEMA <your new schema name> TO holistics;
 ```
 
 
 ```sql
 -- remember to repeat this for other schemas too
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO holistics;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA <your new schema name> TO holistics;
 ```
 
