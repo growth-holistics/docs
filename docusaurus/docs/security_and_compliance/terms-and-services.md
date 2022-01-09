@@ -23,7 +23,7 @@ _Updated: 2 June 2020_
 2. Customer warrants that it is a legal entity in good standing in the jurisdiction of its formation.
 3. By accepting this TOS or by continuing to access or use the Service, Customer acknowledge that Customer have read, understood, and agree to be bound by this TOS.
 4. The failure of Holistics to exercise or enforce any right or provision of this TOS shall not be a waiver of that right.
-5. From time to time, Holistics may modify this TOS without prior notice, and the TOS becomes effective from the date of posting. Customer can review the most current version of this TOS at any time at [https://docs.holistics.io/security_and_compliance/terms-and-services]([https://docs.holistics.io/security_and_compliance/terms-and-services).
+5. From time to time, Holistics may modify this TOS without prior notice, and the TOS becomes effective from the date of posting. Customer can review the most current version of this TOS at any time at [https://docs.holistics.io/security_and_compliance/terms-and-services](terms-and-services.md).
 
 
 ## 3. Subscription Service
