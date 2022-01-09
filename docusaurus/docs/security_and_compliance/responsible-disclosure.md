@@ -4,7 +4,7 @@ title: Responsible Disclosure Policy
 
 # Software Responsible Disclosure/Bug Bounty Policy
 
-Updated: 26 Aug 2020
+_Updated: 26 Aug 2020_
 
 Data security is a top priority for Holistics, and we believe that working with skilled security researchers can identify weaknesses in any technology. If you believe you’ve found a security vulnerability in Holistics Software’s service, please notify us; we will work with you to resolve the issue promptly.
 
