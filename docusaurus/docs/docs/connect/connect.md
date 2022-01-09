@@ -42,7 +42,7 @@ Holistics currently support the following SQL databases:
 
 ### I'm concerned about data security.
 
-You can check out our [Data Security](/docs/data-security.md) policy for more information. But in short:
+You can check out our [Data Security](../../security_and_compliance/data-security.md) policy for more information. But in short:
 * We don't store your raw data, we just store metadata/connection to your database.
 * We encrypt the database credentials you provided
 * The connection between Holistics and your database are secure
