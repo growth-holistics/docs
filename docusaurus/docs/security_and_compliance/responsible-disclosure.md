@@ -50,7 +50,7 @@ Thank you for helping to keep Holistics Software and our users safe!
 
 ## Changes
 
-We may revise these guidelines from time to time. The most current version of the guidelines will be available at [https://docs.holistics.io/security-and-compliance/disclosure][(https://docs.holistics.io/security-and-compliance/disclosure].
+We may revise these guidelines from time to time. The most current version of the guidelines will be available at [https://docs.holistics.io/security-and-compliance/disclosure](responsible-disclosure.md).
 
 ## Contact
 
