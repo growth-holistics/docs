@@ -9,7 +9,7 @@ module.exports = {
         'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
-        'docs/data-security',
+        // 'docs/data-security',
         // 'docs/data-processing-agreement'
         // 'docs/philosophy',
       ],
@@ -332,6 +332,19 @@ module.exports = {
         'docs/dbt-integration',
       ],
     },
+    {
+      type: 'category',
+      label: 'Security & Compliance',
+      items: [
+        'security_and_compliance/data-security',
+        'security_and_compliance/gpdr',
+        'security_and_compliance/data-processing-agreement',
+        'security_and_compliance/privacy-policy',
+        'security_and_compliance/terms-and-services',
+        'security_and_compliance/support-sla',
+        'security_and_compliance/responsible-disclosure'
+      ],
+    },
   ],
   guides: [
     {
@@ -466,7 +479,6 @@ module.exports = {
     'faqs/fan-out-issue',
     'faqs/troubleshoot-modeling',
     'faqs/troubleshoot-reporting',
-    'faqs/data-processing-agreement',
     {
       label: 'BigQuery',
       type: 'category',

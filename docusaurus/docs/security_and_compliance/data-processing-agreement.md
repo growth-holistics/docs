@@ -1,5 +1,5 @@
 ---
-title: "Holistics Data Processing Agreement"
+title: "Data Processing Agreement"
 ---
 
 <head>
