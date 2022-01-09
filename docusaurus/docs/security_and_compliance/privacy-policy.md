@@ -3,7 +3,7 @@ title: Privacy Policy
 ---
 
 
-Updated: 25 May 2018
+_Updated: 25 May 2018_
 
 Holistics understands you care how information about you is collected and used. Holistics is committed to protecting the privacy of individuals who interact with us. This Holistics Privacy Policy (“Privacy Policy”) describes Holistics Software Pte Ltd and its affiliated entities (collectively “Holistics”) privacy practices for our websites, services, and apps that link to this policy. This policy also details our privacy practices related to Holistics marketing, advertising, and company events.
 
