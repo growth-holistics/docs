@@ -336,13 +336,13 @@ module.exports = {
       type: 'category',
       label: 'Security & Compliance',
       items: [
-        'security_and_compliance/data-security',
-        'security_and_compliance/gpdr',
-        'security_and_compliance/data-processing-agreement',
-        'security_and_compliance/privacy-policy',
-        'security_and_compliance/terms-and-services',
-        'security_and_compliance/support-sla',
-        'security_and_compliance/responsible-disclosure'
+        'docs/data-security',
+        'docs/gdpr',
+        'docs/data-processing-agreement',
+        'docs/privacy-policy',
+        'docs/terms-of-services',
+        'docs/support-sla',
+        'docs/responsible-disclosure'
       ],
     },
   ],

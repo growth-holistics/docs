@@ -10,7 +10,7 @@ Holistics **require a SQL database**. Ideally this is a SQL data warehouse, but 
 
 Holistics **build SQL queries and execute them against your SQL database**. The resultset is then formatted and visualized to the end users. Holistics is a **thin client on top of the SQL data warehouse**, allowing you to utilize your data warehouse's storage and processing capabilities.
 
-Because of this, Holistics also **[does not store or process your raw data](../security_and_compliance/data-security.md#does-holistics-store-my-data)**. Your raw data sits securely within your system at all times. You retain full ownership and control over your data.
+Because of this, Holistics also **[does not store or process your raw data](/docs/data-security.md#does-holistics-store-my-data)**. Your raw data sits securely within your system at all times. You retain full ownership and control over your data.
 
 ## Data teams define business logic through modeling layer
 

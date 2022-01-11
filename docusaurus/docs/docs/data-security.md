@@ -4,7 +4,7 @@ title: "Data Security"
 
 ## Is Holistics GDPR-compliant?
 
-Yes we are. Please see our [GDPR page](gpdr) for more information.
+Yes we are. Please see our [GDPR page](/docs/gdpr.md) for more information.
 
 ## Is Holistics SOC2-compliant?
 
