@@ -340,7 +340,7 @@ module.exports = {
         'docs/gdpr',
         'docs/data-processing-agreement',
         'docs/privacy-policy',
-        'docs/terms-of-services',
+        'docs/terms-of-service',
         'docs/support-sla',
         'docs/responsible-disclosure'
       ],

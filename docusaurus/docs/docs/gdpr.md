@@ -10,7 +10,7 @@ As a data company, we take our responsibility to protect the data of our custome
 
 ## Terms of Service
 
-We have [updated and reviewed our Terms of Service](terms-of-services.md) to better communicate our responsibilities towards our users and their data, and reiterate our commitment towards transparency of our practices.
+We have [updated and reviewed our Terms of Service](terms-of-service.md) to better communicate our responsibilities towards our users and their data, and reiterate our commitment towards transparency of our practices.
 
 ## Privacy Policy
 
