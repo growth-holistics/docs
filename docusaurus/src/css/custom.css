@@ -336,4 +336,7 @@ img {
   padding: 5px;
 }
 
+.navbar__logo img{
+  border: none
+}
 
