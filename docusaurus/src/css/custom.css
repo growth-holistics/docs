@@ -332,8 +332,9 @@ span[class^="material-icons"] {
 }
 
 img {
-  border: 3px solid black;
-  padding: 5px;
+  border: 1px solid #eaecef;
+  border-radius: 4px;
+  box-shadow: 0px 6px 13px rgba(0, 0, 0, 0.09);
 }
 
 .navbar__logo img{
