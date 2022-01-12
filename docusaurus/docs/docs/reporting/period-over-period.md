@@ -54,7 +54,6 @@ For non-time-series charts, you need to set a filter on the PoP Date Field to na
 - Select preceding period
 - Compare more than two periods
 - Select Delta, Growth Rate, etc, between two values
-- PoP for Data Table, and Pivot Table
 
 The order above is not our prioritized order. Feel free to reach out to us at support@holistics.io if you have any suggestions for improvement.
 
@@ -74,7 +73,7 @@ For non-time-series charts, you need to set a filter on the PoP Date Field to na
 
 ### What if present month and previous month don't have the same number of days?
 
-If present month has more days than previous month, then the end date of previous month will be extended to compare with exceeding dates of present month. 
+If present month has more days than previous month, then the end date of previous month will be extended to compare with exceeding dates of present month.
 
 For example, when comparing March (have 31 days) with the previous month, February (have 28 days).
 
@@ -88,7 +87,7 @@ The two cases above are only applied when the date field is aggregated by day. I
 
 ### What happens if I compare weeks from this year to last year?
 
-This type of comparison is highly dependent on your business, so the way we do it may not match your expectation. 
+This type of comparison is highly dependent on your business, so the way we do it may not match your expectation.
 
 We will first calculate the date range of weeks from the original range. The start date of the original range follows the rule of [Week Start Day setting](https://docs.holistics.io/docs/datetimes/week-start-day). Then we shift the start date and end date of the week to a length of time selected by users to create another period. Therefore,
 
