@@ -330,3 +330,13 @@ div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPag
 span[class^="material-icons"] {
   vertical-align: middle;
 }
+
+img {
+  border: 3px solid black;
+  padding: 5px;
+}
+
+.navbar__logo img{
+  border: none
+}
+

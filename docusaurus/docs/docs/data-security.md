@@ -4,7 +4,7 @@ title: "Data Security"
 
 ## Is Holistics GDPR-compliant?
 
-Yes we are. Please see our [GDPR page](https://www.holistics.io/gdpr/) for more information.
+Yes we are. Please see our [GDPR page](/docs/gdpr.md) for more information.
 
 ## Is Holistics SOC2-compliant?
 
@@ -19,8 +19,8 @@ Please reach out to support@holistics.io to get access to the live report.
 All of our servers are hosted with reputable data center providers:
 
 * Our Asia-Pacific servers are located in Singapore
-* Our Europe servers are located in Frankfurt, Germany (currently in closed Beta)
-* Our US servers are located in San Francisco (currently in closed Beta)
+* Our Europe servers are located in Frankfurt, Germany
+* Our US servers are located in San Francisco
 
 ## Does Holistics store my data?
 
@@ -38,7 +38,7 @@ Holistics **only stores** a few things:
 
 ### What does your cache store?
 
-The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](holistics-mechanism.md).
+The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](../docs/holistics-mechanism.md).
 
 ### When exactly does your cache store the data, and for how long?
 
@@ -55,7 +55,7 @@ Second, when someone uses **the Report Export feature (export to Excel/CSV file)
 
 ### When I persist my SQL data model into a physical table, where is the table stored?
 
-As shared in your docs about [Storage Settings](storage-settings.md), if you want to speed up your SQL model load time, you can turn the result set of that SQL into a physical table **in your database.** 
+As shared in your docs about [Storage Settings](../docs/storage-settings.md), if you want to speed up your SQL model load time, you can turn the result set of that SQL into a physical table **in your database.** 
 
 Just like with reports, dashboards, filters, etc., what is stored in Holistics is only the model's metadata (SQL, model description, custom field formula...)
 

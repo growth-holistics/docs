@@ -43,8 +43,9 @@ How this works on the high-level:
 
 Some of the metadata from dbt that can be presented in Holistics includes Tables description, columns description, dbt's lineage diagrams.
 
-![dbt-high-level-mechanism](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-high-level-mechanism.png)
-    
+<!-- ![dbt-high-level-mechanism](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-high-level-mechanism.png) -->
+
+![dbt-high-level-mechanism](https://cdn.holistics.io/docs/dbt-integration/dbt.jpg)    
 
 ## Setting up
 

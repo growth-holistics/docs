@@ -9,8 +9,8 @@ module.exports = {
         'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
-        'docs/data-security',
-        'docs/data-processing-agreement'
+        // 'docs/data-security',
+        // 'docs/data-processing-agreement'
         // 'docs/philosophy',
       ],
     },
@@ -332,6 +332,19 @@ module.exports = {
         'docs/dbt-integration',
       ],
     },
+    {
+      type: 'category',
+      label: 'Security & Compliance',
+      items: [
+        'docs/data-security',
+        'docs/gdpr',
+        'docs/data-processing-agreement',
+        'docs/privacy-policy',
+        'docs/terms-of-service',
+        'docs/support-sla',
+        'docs/responsible-disclosure'
+      ],
+    },
   ],
   guides: [
     {
@@ -428,6 +441,7 @@ module.exports = {
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
         'docs/import-data',
+        'guides/import-data-from-google-sheet',
       ],
     },
     {

@@ -1,4 +1,5 @@
 const path = require('path');
+const webpack = require('webpack');
 
 module.exports = {
   title: 'Holistics Docs',
@@ -165,6 +166,7 @@ module.exports = {
     [
       path.resolve(__dirname, 'plugins', 'docusaurus-get-feedback'),
       {}
-    ]
+    ],
+    require.resolve('./docusaurusWebpack5Config'),
   ],
 };

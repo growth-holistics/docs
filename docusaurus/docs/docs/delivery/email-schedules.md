@@ -5,7 +5,7 @@ id: email-schedules
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Holistics Dashboard concept](docs/dashboard-intro)
+- [Holistics Dashboard concept](../dashboard-intro)
 :::
 
 Email Schedules allow admins/analysts to schedule a report/dashboard to be send to a group of recipients via email. The feature can apply to multiple use cases such as:
