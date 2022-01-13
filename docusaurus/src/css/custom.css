@@ -240,12 +240,18 @@ ol ol, ol ul, ul ol, ul ul {
   margin-top: 8px;
 }
 
-div.docSidebarContainer_3_JD,
-div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+aside.docSidebarContainer_0YBq,
+aside.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocPage-styles-module {
   background: #F5F7F9;
-  min-width: 300px;
   width: calc((100% - 1480px) / 2 + 300px);
   padding-left: calc((100% - 1480px) / 2);
+}
+
+@media (max-width: 1480px) {
+  aside.docSidebarContainer_0YBq,
+  aside.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocPage-styles-module {
+    min-width: 300px;
+  }
 }
 
 .docItemWrapper_1EkI,
@@ -253,13 +259,18 @@ div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPag
   max-width: 1480px;
 }
 
-.docItemContainer_3QWW,
-.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocItem- {
-  max-width: 750px;
+div.docItemCol_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocItem-styles-module {
+  padding: 0 32px !important;
 }
 
-.docMainContainer_3EyW,
-.docMainContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+div.docItemCol_zHA2,
+div.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocItem-styles-module {
+  max-width: 750px !important;
+  margin: 0 auto !important;
+}
+
+.docMainContainer_r8cw,
+.docMainContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocPage-styles-module {
   padding-right: calc((100% - 1480px) / 2);
 }
 
