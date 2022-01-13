@@ -6,11 +6,9 @@ The Admin settings can be accessed by going to Organization -> [More Settings](h
 
 ## General Settings
 
-### Time Zone
+### Timezone
 
-![](https://cdn.holistics.io/docs/readme/6426eb4-Screenshot_1.png)
-
-The time zone set will be applied to your relative date resolution (i.e `yesterday`, `2 weeks ago`,...)
+Read more in [Timezone Settings](/docs/timezones.md) page.
 
 ## Friendly Loading Message
 
