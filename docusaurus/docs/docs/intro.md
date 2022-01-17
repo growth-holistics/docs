@@ -35,5 +35,12 @@ If you want a step-by-step walkthrough of the software on a sample database, che
 
 We improve our product regularly. Check out [Release Notes](https://releases.holistics.io) to see what have been released recently and what coming in the next few months.
 
-For suggestions of features, please use the in-app Support button :)
+## User Community
+
+Don't just learn from us Holistics, learn from other Holistics users too :). Check out our [Community Forum](https://community.holistics.io) to:
+
+* **Get** updates on recent announcements and feature releases.
+* **Request** and vote for your favourite feature suggestions. This helps us prioritize the product better.
+* **Ask** other users on how to do a certain things.
+* **Learn** new tips and tricks on using Holistics
 
