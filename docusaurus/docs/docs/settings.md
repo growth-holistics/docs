@@ -8,7 +8,7 @@ The Admin settings can be accessed by going to Organization -> [More Settings](h
 
 ### Timezone
 
-Read more in [Timezone Settings](/docs/timezones.md) page.
+Read more in [Timezone Settings](/docs/datetimes/timezones.md) page.
 
 ## Friendly Loading Message
 
