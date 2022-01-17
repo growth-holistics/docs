@@ -54,23 +54,23 @@ module.exports = {
           position: 'left',
         },
         {
-          to: 'https://releases.holistics.io',
+          href: 'https://releases.holistics.io',
           label: 'Release Notes',
           position: 'left',
         },
         {
-          to: 'https://community.holistics.io',
+          href: 'https://community.holistics.io',
           label: 'Community',
           position: 'left',
         },
         {
           href: 'https://docs-v2.holistics.io',
-          label: '(Go to 2.0 Docs)',
+          label: '(To 2.0 Docs)',
           position: 'right',
         },
         {
           href: 'https://holistics.io',
-          label: 'Holistics.io',
+          label: 'Homepage',
           position: 'right',
         },
       ],
