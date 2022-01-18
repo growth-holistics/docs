@@ -3,7 +3,7 @@ title: Timezone Settings
 ---
 
 :::info
-_(This feature is currently in active development. Please read our [FAQs](#2-what-should-i-do-if-i-want-to-be-the-beta-tester-of-timezone-feature) if you want to become beta testers)_
+_(This feature is currently in beta release. Please read our [FAQs](#2-what-should-i-do-if-i-want-to-be-the-beta-tester-of-timezone-feature) if you want to become beta testers)_
 :::
 
 ## Introduction
