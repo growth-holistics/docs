@@ -1,6 +1,10 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+
+  - src: /guides/connect-aws-db
+    dst: /docs/connect
+
   - src: /docs/holistics-product-version
     dst: /docs/product-versions
 
