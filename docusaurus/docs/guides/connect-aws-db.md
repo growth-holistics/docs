@@ -10,13 +10,7 @@ From the <a href="https://secure.holistics.io/data_manager" target="_blank">Data
 
 ![](http://cdn.holistics.io/guides/data-sources.png)
 
-Provide your database details for Holistics to make the connection. The Holistics IP addresses which you will need to whitelist for your database are provided here, to restrict authorized access to just the Holistics platform. Refer to our <a href="https://docs.holistics.io/docs/connect-database" target="_blank">documentation for additional details</a>. Or, you can check your Data Center and then whitelist the compatible IPs: 
-* **APAC**: 
-    * 188.166.198.14
-    * 188.166.196.151
-* **EU**: 
-    * 157.245.16.185
-    * 157.245.16.186
+Provide your database details for Holistics to make the connection. The Holistics IP addresses which you will need to whitelist for your database are provided here, to restrict authorized access to just the Holistics platform. Refer to [this page](/docs/connect/ip-whitelisting.md) for additional details about IP addresses to whitelist.
 
 In this example, to connect your AWS Relational Database Service (RDS) database, you will just need to edit the inbound rules settings, and include the two Holistics IP addresses above. Remember to add the suffix of `/32`, to enable the connection! You will need admin privileges for your database to complete this step.
 
@@ -26,5 +20,4 @@ Complete the required database details, and test your connection. Voila! You hav
 
 <img alt="Success! Database connected" src="http://cdn.holistics.io/guides/source-connect.png" />
 
-For more information on the various ways to connect your database to Holistics, please have a look at our supporting documentation on
- <a href="https://docs.holistics.io/docs/connect-database">how to connect your database to Holistics</a>.
+For more information on the various ways to connect your database to Holistics, please have a look at our supporting documentation on [how to connect your database to Holistics](/docs/connect/connect.md)
