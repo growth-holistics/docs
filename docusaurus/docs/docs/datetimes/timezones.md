@@ -26,6 +26,7 @@ Consider the below example where we want to perform a timestamp ⇒ day aggregat
 Using Holistics' [Relative Date Syntax](https://docs.holistics.io/docs/datetimes/relative-dates), users can type texts like `yesterday`, `1 week ago` and Holistics will resolve them into proper exact dates. In the below diagram with the timezone at UTC+7, `today` will resolve to `n+1`, and `yesterday` will resolve to `n`.
 
 This is especially important when you send daily [email reports](https://docs.holistics.io/docs/delivery/email-schedules) with relative date syntax.
+
 ![](https://cdn.holistics.io/timezone/datetime.png)
 
 ## Solution: Organization Timezone
@@ -49,10 +50,13 @@ Timezone can affect how your data is processed, more specifically in these cases
 - Relative Date Resolution: Resolving text like `today`, `yesterday` into absolute dates.
 
 ### Timezone displayed when viewing data
-When viewing any dashboards, viewers can see the timezone where this dashboard is processed at the top right corner:  
+
+When viewing any dashboards, viewers can see the timezone where this dashboard is processed at the top right corner:
+
 ![](https://cdn.holistics.io/timezone/dashboard-timezone.png)
 
 ## Multiple Timezones for Different Business Units (upcoming)
+
 *(This feature is still under development)*
 
 What if your company has multiple teams in different countries, and each team needs to view their data in their own timezones? 
@@ -77,6 +81,7 @@ Coming soon:
 
 ## FAQs 
 ### 1. What happens if I use the database that Holistics does not support Timezone Settings?
+
 In case Holistics has not supported Timezone Settings for your database yet, please take note of the main technical differences compared to supported ones:  
 <table>
   <thead>

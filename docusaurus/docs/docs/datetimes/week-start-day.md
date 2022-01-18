@@ -1,6 +1,5 @@
 ---
 title: Week Start Day
-sidebar_label: Week Start Day
 ---
 
 ## Introduction
@@ -12,7 +11,7 @@ You can find this setting in **Admin Settings > Week Start Day** section:
 ![](https://cdn.holistics.io/docs/week%20start%20date/WSD%20Settings.png)
 
 :::caution
-Changing Week Start Day Settings will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
+Changing Week Start Day Setting will affect the underlying SQL queries being generated for every report, thus their results. Please do this carefully and considerately.
 :::
 
 ## How Week Start Day affects your report
@@ -56,15 +55,20 @@ For example, given **today is 19th August 2019 (Wednesday):**
 ![](https://cdn.holistics.io/docs/week%20start%20date/relative%20week%201.png)
 
 ## FAQs 
-**1. I have changed our Week Start Day from Monday to Sunday, but I found nothing changes. What should I do?** <br />
-After changing your week definition in **Admin Settings**, please refresh your dashboard cache to apply new week start day. 
+
+**1. I have changed our Week Start Day from Monday to Sunday, but I found nothing changes. What should I do?** 
+
+After changing your week definition in **Admin Settings**, please refresh your dashboard cache to apply new week start day.
+
 ![](https://cdn.holistics.io/docs/week%20start%20date/faq.png) 
 
 If the new setting is still not applied, please send us a support ticket via support@holistics.io.
 
-**2. Our Holistics account is on version 3.0 but why can't we find this setting in Admin Settings?** <br/>
+**2. Our Holistics account is on version 3.0 but why can't we find this setting in Admin Settings?**
+
 Since the new changes may affect your current reports, we are gradually opening this feature to each 3.0 account. However, we expect to release it to all 3.0 accounts on 10 June 2021. <br/>
 In case you want to try it ealier, please share your case via support@holistics.io. 
 
-**3. Our Holistics account is on version 2.0 / 2.5 / 2.7. How can we try the Week Start ay Setting?** <br />
+**3. Our Holistics account is on version 2.0 / 2.5 / 2.7. How can we try the Week Start ay Setting?**
+
 Currently, we only support this setting on Holistics 3.0 version by default. If you are on other previous versions and want to try our new feature, please share your case via support@holistics.io. 
