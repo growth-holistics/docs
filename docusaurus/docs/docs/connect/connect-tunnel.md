@@ -236,33 +236,30 @@ You should be good to go.
 
 ### Setup in Windows environment
 
-1. Download Putty via [https://www.putty.org/](https://www.putty.org/)
-2. Open PuttyGen
-3. Generate new key pairs
-4. Enter passphrases and save private key
-5. Copy the public key and save it in a text file
+1. Download Bitvise SSH Client (Tunnelier) via [https://www.bitvise.com/download-area](https://www.bitvise.com/download-area)
+2. Open Bitvise SSH Client
+3. Fill in the ‘Server’ section as in the next screenshot
+4. Click ‘Client key manager’
 
-![](https://cdn.holistics.io/docs/readme/377ae81-Screenshot_9.png)
+![](https://cdn.holistics.io/docs/v3/connect/windows_tunnel_connect_1.png)
+
+3. Click 'Generate New'
+4. Enter passphrases and generate new keypair
+5. Export public key in OpenSSH format
+
+![](https://cdn.holistics.io/docs/v3/connect/windows_tunnel_connect_2.png)
 
 6. Send the public key to Holistics Support at support@holistics.io, and then receive the port range
-7. Download Bitvise SSH Client (Tunnelier) via [https://www.bitvise.com/download-area](https://www.bitvise.com/download-area)
-8. Open Tunnelier
-9. Fill in the ‘Server’ section as in the next screenshot  10. Click ‘Client key manager’
-10. Click ‘Client key manager’
-
-![](https://cdn.holistics.io/docs/readme/000593c-Screenshot_10.png)
-
-11. Import the private key (.ppk) file which was saved in step 4
-12. Fill in the **Authentication** section as above
-13. In the tab **Options,** disable everything in **On Login** section
-14. Go to **S2C** tab, add a new rule:
+7. Fill in the **Authentication** section as in the screenshot in step 4
+8. In the tab **Options,** disable everything in **On Login** section
+9. Go to **S2C** tab, add a new rule:
     - Listen Interface: 127.0.0.1
-    - List. Port: one of the ports received in step 6. Later you should input this port in Holistics Data Source form (step 17)
+    - List. Port: one of the ports received in step 6. Later you should input this port in Holistics Data Source form (step 12)
     - Destination Host: host of SQLServer
     - Dest. Port: listening port of SQLServer (default is 1433)
-15. Save Profile
-16. Login
-17. [Add new Data Source using the tunnel connection you have just setup](#3-add-new-data-source)
+10. Save Profile
+11. Login
+12. [Add new Data Source using the tunnel connection you have just setup](#3-add-new-data-source)
 
 #### Set up SQL Server Security for User login
 
