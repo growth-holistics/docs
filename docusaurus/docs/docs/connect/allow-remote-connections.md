@@ -13,7 +13,7 @@ Open `postgresql.conf` (usually in `/etc/postgresql/<version>/main/`) and enable
 listen_addresses = '*'
 ```
 
-Also, add the following lines to `pg_hba.conf`:
+Also, add the following lines to `pg_hba.conf` (please replace the IP addresses based on your actual server locations)
 
 ```
 # TYPE  DATABASE   USER   ADDRESS              METHOD
