@@ -2,6 +2,7 @@
 title: "Holistics As-Code"
 slug: /docs/as-code
 sidebar_label: Introduction
+description: "Define your BI logic as code. Go through proper review process. Check into Git version control."
 ---
 
 :::info
