@@ -1,7 +1,7 @@
 ---
 title: "Row-level Permission"
 ---
-_This feature is currently in Beta. Please share your feedback and suggestions to us._
+<!-- _This feature is currently in Beta. Please share your feedback and suggestions to us._ -->
 
 
 <!-- Old doc: https://gist.github.com/nvquanghuy/221500db5aa6822a71c17534cba67286 -->
