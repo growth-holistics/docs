@@ -238,28 +238,27 @@ You should be good to go.
 
 1. Download Bitvise SSH Client (Tunnelier) via [https://www.bitvise.com/download-area](https://www.bitvise.com/download-area)
 2. Open Bitvise SSH Client
-3. Fill in the ‘Server’ section as in the next screenshot
-4. Click ‘Client key manager’
+3. Click ‘Client key manager’
 
 ![](https://cdn.holistics.io/docs/v3/connect/windows_tunnel_connect_1.png)
 
-5. Click 'Generate New'
-6. Enter passphrases and generate new keypair
-7. Export public key in OpenSSH format
+4. Click 'Generate New'
+5. Enter passphrases and generate new keypair
+6. Export public key in OpenSSH format
 
 ![](https://cdn.holistics.io/docs/v3/connect/windows_tunnel_connect_2.png)
 
-8. Send the public key to Holistics Support at support@holistics.io, and then receive the port range
-9. Fill in the **Authentication** section as in the screenshot in step 4
-10. In the tab **Options,** disable everything in **On Login** section
-11. Go to **S2C** tab, add a new rule:
+7. Send the public key to Holistics Support at support@holistics.io, and then receive the port range
+8. Fill in the **Server** and **Authentication** sections as in the above screenshot
+9. In the tab **Options,** disable everything in **On Login** section
+10. Go to **S2C** tab, add a new rule:
     - Listen Interface: 127.0.0.1
-    - List. Port: one of the ports received in step 6. Later you should input this port in Holistics Data Source form (step 14)
+    - List. Port: one of the ports received in step 6. Later you should input this port in Holistics Data Source form (step 13)
     - Destination Host: host of SQLServer
     - Dest. Port: listening port of SQLServer (default is 1433)
-12. Save Profile
-13. Login
-14. [Add new Data Source using the tunnel connection you have just setup](#3-add-new-data-source)
+11. Save Profile
+12. Login
+13. [Add new Data Source using the tunnel connection you have just setup](#3-add-new-data-source)
 
 #### Set up SQL Server Security for User login
 
