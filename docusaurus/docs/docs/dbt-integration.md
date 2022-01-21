@@ -5,10 +5,8 @@ description: "Integrate Holistics and dbt so that metadata in dbt can exposed in
 ---
 
 :::info
-This feature is only available on Holistics 4.0. Please [reach out](https://form.jotform.com/210530864627455) if you want early access to Holistics 4.0.
+This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want early access to Holistics 4.0.
 :::
-
-*This feature is only available in Holistics 4.0 (Holistics Analytics As-Code).*
 
 
 ![dbt-to-holistics](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png)
@@ -18,7 +16,7 @@ This feature is only available on Holistics 4.0. Please [reach out](https://form
 dbt is a popular data transformation tool that data teams use to pre-transform data inside data warehouses before pushing to the BI layer. However, a common problem data teams face is: **dbt and BI tools don't talk to each other**. This leads to problems like:
 
 1. **Disconnected metadata at BI layer:** The table fields’ descriptions defined in dbt are not exposed to business users in the BI interface.
-2. **Discontinuous Data flow trigger** (Stale data in BI reports when data refreshes)**:** when underlying data tables get rebuilt by dbt, the BI reports might still be using the cached, stale version.
+2. **Discontinuous data flow trigger** (Stale data in BI reports when data refreshes)**:** when underlying data tables get rebuilt by dbt, the BI reports might still be using the cached, stale version.
 
 Holistics supports "dbt integration" that solves the above 2 problems.
 
@@ -31,7 +29,7 @@ Use Cases & Benefits:
 
 *Notes:*
 
-- *Currently, Holistics dbt integration only supports "connected metadata" functionality. The "data flow trigger" is not currently supported in the current version.*
+- *Currently, Holistics dbt integration only supports "connected metadata" functionality. The "data flow trigger" has not been supported in the current version.*
 - This guide assumes you are familiar with dbt and its concepts.
 
 ## High-level Concept
