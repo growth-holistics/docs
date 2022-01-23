@@ -400,6 +400,7 @@ module.exports = {
         'guides/cohort-retention-report',
         'guides/running-total-report',
         'guides/setting-goal-metric-in-holistics',
+        'guides/calculate-percent-of-total',
         'guides/point-in-time-report',
       ],
     },
