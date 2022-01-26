@@ -11,7 +11,10 @@ Holistics needs to get the correct data source timezone of your Snowflake to app
     ```sql
     SHOW PARAMETERS LIKE 'TIMEZONE%';
     ```
-    
+
+    The result will look like:
+    ![](https://cdn.holistics.io/timezone/snowflake-timezone-2.png)   
+
 - **Step 3:** Use the timezone in the **value** column to set the data source timezone at Holistics:
 ![](https://cdn.holistics.io/timezone/snowflake-timezone.png)
 
@@ -29,8 +32,9 @@ MySQL requires a timezone table to use the Timezone Settings feature. This can b
 
 - **Step 2**: After that, try running some timezone-related queries to ensure the timezone table is loaded properly. For example:  
     ```sql
-    SET time_zone = 'Asia/Singapore';
-    ``` 
+    SET time_zone ='Asia/Singapore';
+    ```
+
 You might **need to restart your MySQL server** in order for the changes to take effect.  
 
 - **Step 3**: Log in to Holistics and test the database connection: 
