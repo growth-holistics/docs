@@ -33,4 +33,4 @@ After configuring required fields, click **Send** to export data to your preferr
 - For 3.0 reports, the maximum number of records you can export is 1 million records. 
 - For 2.0 reports, the default limit is 1 million records. However, there would be no record restriction if you [choose `Non-select query` option](../query-editor#running-non-select-sql-queries) for your report. 
 
-**Exception:** Holistics doesn't apply these limits on SQL Server. 
+**Note:** Holistics doesn't apply these limits on SQL Server. 
