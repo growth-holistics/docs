@@ -50,17 +50,6 @@ If you have [Admin role](permission-system#roles-and-resource-permissions-matrix
 
 ![](https://cdn.holistics.io/docs/data-security/activitylog.png)
 
-
-## Reasons that cause slow jobs
-
-In general, the issue might happen because:
-
-- Each workspace only has a limited number of concurrent workers/jobs for a specific queue. If you have too many jobs stuck at Created, it might never be queued thus causing the slowness when viewing reports or scheduling an email.
-- Slow connection between Holistics and your database
-- Too large amount of data needs to be transmitted from customer database to Holistics
-- The query itself is slow, which leads to major part of the execution time being occupied by waiting for the customer database to finish executing the query.
-- For Data Transform, Data Import and Data Schedule queues, you probably have set the scheduled too close to each other (Run every 10 minutes or 1 hour).
-
 ## Default slots for specific job queues
 
 Below is the current list of queues (and their default slots, i.e. number of jobs running concurrently) for each account. Do note that the Embedded Analytic features utilize a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager:
@@ -161,6 +150,17 @@ Below is the current list of queues (and their default slots, i.e. number of job
 Please note that these limitations of your tenant might be slightly different from the list above if we have already increased the concurrent worker for you. If you want to know your default slots for specific job queues, please contact us via [support@holistics.io](mailto:support@holistics.io).
 
 If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
+
+## Reasons that cause slow jobs
+
+In general, the issue might happen because:
+
+- Each workspace only has a limited number of concurrent workers/jobs for a specific queue. If you have too many jobs stuck at Created, it might never be queued thus causing the slowness when viewing reports or scheduling an email.
+- Slow connection between Holistics and your database
+- Too large amount of data needs to be transmitted from customer database to Holistics
+- The query itself is slow, which leads to major part of the execution time being occupied by waiting for the customer database to finish executing the query.
+- For Data Transform, Data Import and Data Schedule queues, you probably have set the scheduled too close to each other (Run every 10 minutes or 1 hour).
+
 
 ## What to do when encountering slow jobs
 
