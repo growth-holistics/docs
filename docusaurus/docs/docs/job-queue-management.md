@@ -2,14 +2,19 @@
 title: "Job Queue Management"
 id: job-queue-management
 ---
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Job Monitoring Dashboard](data-security#how-do-i-track-what-datareports-my-team-has-accessed)
+:::
+
 
 This section talks about the Holistics Job Queue system, or how jobs are being distributed and managed from within Holistics.
 
-A job is an operation that is
+A job is an operation that:
 
-- Involving interacting with customer database
-- Executed in the background to avoid blocking other user actions
-- Executed based on schedules
+- Involves interacting with customer database
+- Is executed in the background to avoid blocking other user actions
+- Is executed based on schedules
 
 ## Job Queues
 
@@ -38,6 +43,13 @@ Each job will have the following status:
 Your reports are loading so slow.
 
 Data Imports, Data Transforms, and Schedules cannot run at the exact time that you have set.
+
+## Monitor your jobs
+
+If you have [Admin role](permission-system#roles-and-resource-permissions-matrix) in Holistics, access to the **Job Monitoring dashboard** is granted. Read more about the dashboard [here](data-security#how-do-i-track-what-datareports-my-team-has-accessed).
+
+![](https://cdn.holistics.io/docs/data-security/activitylog.png)
+
 
 ## Reasons that cause slow jobs
 
@@ -175,7 +187,7 @@ Currently, Holistics supports canceling these types of running job:
 - **QueryReport**: execute, preview
 - **DashboardWidget**: execute
 
-For `QueryReport` jobs (`execute`, `preview`), there are also `Cancel` buttons in `Report view` and `Report editor`, which share the same effect of cancelling the job from `Jobs monitoring` screen.
+For `QueryReport` jobs (`execute`, `preview`), there are also `Cancel` buttons in `Report view` and `Report editor`, which share the same effect of cancelling the job from [Jobs monitoring screen](data-security#how-do-i-track-what-datareports-my-team-has-accessed).
 
 ![](https://cdn.holistics.io/docs-images/jobs/cancel_query.png)
 
