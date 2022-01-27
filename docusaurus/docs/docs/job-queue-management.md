@@ -202,3 +202,29 @@ Holistics uses a simple, yet effective mechanism to cancel job's running queries
 This approach cannot be done from your side since this action will require our support engineer to adjust the queue size. 
 
 If you think that your current default slot (2 concurrent jobs for data transforms for example) is not enough for your operation, please contact us via support@holistics.io and we will process your request.
+
+## Best practices when reporting slow-running queries
+
+Holistics is here to help! Please send us a ticket via support@holistics.io should you encounter slow-running jobs while using our application. To help us serve you better, consider including these suggested information in your request. 
+
+**✅ Attach your support request with the ID of the job**
+
+Holisitics has a Job Monitoring dashboard which records every job executed.To access this dashboard, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
+
+Then, find the ID of the slow-running job and send it to us.
+
+![](https://cdn.holistics.io/job-queue-management/job1.png)
+
+**✅(Optional) Include a before/ after log that demonstrates a performance degradation**
+
+If your normal jobs become noticeably slower, you can add a before/ after log showing the differences in these jobs’ duration (using the Job Monitoring dashboard like above). 
+
+**✅ (Optional) Check the job logs to see which steps take long time to finish** 
+
+You can see the detailed logs of your job by selecting the Logs button in Jobs Monitoring dashboard. This log is helpful to pinpoint what step(s) is slow. 
+
+![](https://cdn.holistics.io/job-queue-management/job2.png)
+
+
+
