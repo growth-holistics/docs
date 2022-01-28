@@ -1,5 +1,6 @@
 ---
 title: "Data Security"
+description: "Information about Holistics' security: data centers; data storage mechanism; GPDR compliance; etc."
 ---
 
 ## Is Holistics GDPR-compliant?
