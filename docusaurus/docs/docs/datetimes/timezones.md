@@ -69,15 +69,16 @@ For example, your business operates in both Singapore (headquarter) and Vietnam,
 
 ## Supported Databases
 
-Here are all databases that Holistics supports Timezone Settings up to now: 
+Below you will find all databases that Holistics supports Timezone Settings up to now. Please note that some of them **require an additional setup for timezone information** to use this feature:
 - PostgreSQL
 - Redshift
 - BigQuery
+- [Snowflake](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#snowflake) 
+- [MySQL](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#mysql)
 
 Coming soon: 
-- Snowflake (Nov 2021)
-- MySQL, Microsoft SQL Server (Dec 2021)
-- Others: Early 2022
+- Microsoft SQL Server (Mar 2022)
+- Others: Q2 2022
 
 ## FAQs 
 ### 1. What happens if I use the database that Holistics does not support Timezone Settings?
@@ -113,7 +114,7 @@ In case Holistics has not supported Timezone Settings for your database yet, ple
 
 ### 2. What should I do if I want to be the beta tester of timezone feature?
 You can request to join our beta test via [support@holistics.io](mailto:support@holistics.io.) if: 
-- You are using our supported databases (Postgres, Redshift, and BigQuery); **and**
+- You are using our supported databases (Postgres, Redshift, BigQuery, Snowflake and MySQL); **and**
 - You don't manually convert timezone in your data models. In case you already have timezone conversion logic, please contact us for further support.
 
 ### 3. Is this feature supported for all Holistics versions (2.0 / 2.5 / 2.7 / 3.0)? 

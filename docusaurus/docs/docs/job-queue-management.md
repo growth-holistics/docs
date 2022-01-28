@@ -2,14 +2,19 @@
 title: "Job Queue Management"
 id: job-queue-management
 ---
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Job Monitoring Dashboard](data-security#how-do-i-track-what-datareports-my-team-has-accessed)
+:::
+
 
 This section talks about the Holistics Job Queue system, or how jobs are being distributed and managed from within Holistics.
 
-A job is an operation that is
+A job is an operation that:
 
-- Involving interacting with customer database
-- Executed in the background to avoid blocking other user actions
-- Executed based on schedules
+- Involves interacting with customer database
+- Is executed in the background to avoid blocking other user actions
+- Is executed based on schedules
 
 ## Job Queues
 
@@ -39,15 +44,11 @@ Your reports are loading so slow.
 
 Data Imports, Data Transforms, and Schedules cannot run at the exact time that you have set.
 
-## Reasons that cause slow jobs
+## Monitor your jobs
 
-In general, the issue might happen because:
+If you have [Admin role](permission-system#roles-and-resource-permissions-matrix) in Holistics, access to the **Job Monitoring dashboard** is granted. Read more about the dashboard [here](data-security#how-do-i-track-what-datareports-my-team-has-accessed).
 
-- Each workspace only has a limited number of concurrent workers/jobs for a specific queue. If you have too many jobs stuck at Created, it might never be queued thus causing the slowness when viewing reports or scheduling an email.
-- Slow connection between Holistics and your database
-- Too large amount of data needs to be transmitted from customer database to Holistics
-- The query itself is slow, which leads to major part of the execution time being occupied by waiting for the customer database to finish executing the query.
-- For Data Transform, Data Import and Data Schedule queues, you probably have set the scheduled too close to each other (Run every 10 minutes or 1 hour).
+![](https://cdn.holistics.io/docs/data-security/activitylog.png)
 
 ## Default slots for specific job queues
 
@@ -150,6 +151,17 @@ Please note that these limitations of your tenant might be slightly different fr
 
 If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
 
+## Reasons that cause slow jobs
+
+In general, the issue might happen because:
+
+- Each workspace only has a limited number of concurrent workers/jobs for a specific queue. If you have too many jobs stuck at Created, it might never be queued thus causing the slowness when viewing reports or scheduling an email.
+- Slow connection between Holistics and your database
+- Too large amount of data needs to be transmitted from customer database to Holistics
+- The query itself is slow, which leads to major part of the execution time being occupied by waiting for the customer database to finish executing the query.
+- For Data Transform, Data Import and Data Schedule queues, you probably have set the scheduled too close to each other (Run every 10 minutes or 1 hour).
+
+
 ## What to do when encountering slow jobs
 
 ### Limit Number of Report Jobs Run Per User
@@ -175,7 +187,7 @@ Currently, Holistics supports canceling these types of running job:
 - **QueryReport**: execute, preview
 - **DashboardWidget**: execute
 
-For `QueryReport` jobs (`execute`, `preview`), there are also `Cancel` buttons in `Report view` and `Report editor`, which share the same effect of cancelling the job from `Jobs monitoring` screen.
+For `QueryReport` jobs (`execute`, `preview`), there are also `Cancel` buttons in `Report view` and `Report editor`, which share the same effect of cancelling the job from [Jobs monitoring screen](data-security#how-do-i-track-what-datareports-my-team-has-accessed).
 
 ![](https://cdn.holistics.io/docs-images/jobs/cancel_query.png)
 
@@ -202,3 +214,29 @@ Holistics uses a simple, yet effective mechanism to cancel job's running queries
 This approach cannot be done from your side since this action will require our support engineer to adjust the queue size. 
 
 If you think that your current default slot (2 concurrent jobs for data transforms for example) is not enough for your operation, please contact us via support@holistics.io and we will process your request.
+
+## Best practices when reporting slow-running queries
+
+Holistics is here to help! Please send us a ticket via support@holistics.io should you encounter slow-running jobs while using our application. To help us serve you better, consider including these suggested information in your request. 
+
+**✅ Attach your support request with the ID of the job**
+
+Holisitics has a Job Monitoring dashboard which records every job executed.To access this dashboard, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
+
+Then, find the ID of the slow-running job and send it to us.
+
+![](https://cdn.holistics.io/job-queue-management/job1.png)
+
+**✅(Optional) Include a before/ after log that demonstrates a performance degradation**
+
+If your normal jobs become noticeably slower, you can add a before/ after log showing the differences in these jobs’ duration (using the Job Monitoring dashboard like above). 
+
+**✅ (Optional) Check the job logs to see which steps take long time to finish** 
+
+You can see the detailed logs of your job by selecting the Logs button in Jobs Monitoring dashboard. This log is helpful to pinpoint what step(s) is slow. 
+
+![](https://cdn.holistics.io/job-queue-management/job2.png)
+
+
+
