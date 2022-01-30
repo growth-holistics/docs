@@ -13,16 +13,14 @@ You can also find our [Support SLA here.](https://www.holistics.io/support-sla/)
 ## Business Hours
 Holistics business hours are from 9am - 6pm Singapore Time (UTC+8), excluding Singapore public holidays.
 
-## Support Requests Prioritization
+## Support Requests
 
 Holistics will attempt to respond to your support requests within the time frame associated with the severity level of the issue.
 
-"Response" means that Holistics will make commercially reasonable efforts to respond to your emails or phone calls received during Holistics's Business Hours.
-
-Holistics may revise the priority level upward or downward and modify the order, classifications and method of responding to and/or addressing such issues, if any, at any time.
+Please refer to [Holistics' Support SLA](support-sla) for more details on how we define [support priority](support-sla#severity-level) and the [response time](support-sla#severity-level-and-response-time) for each severity level. 
 
 
-### L1 - Emergency
+<!-- ### L1 - Emergency
 A critical incident with very high impact
 
 
@@ -51,7 +49,7 @@ A minor incident with low impact
 - A minor inconvenience for customers, workaround available
 - Issues that are not entirely in our control, for example: network issues, database issues, SQL how-to, analytics questions, or questions that need deep business domain knowledge. We will assist you with these questions to the best of our abilities.
   
-**Response time:** 8 business hour
+**Response time:** 8 business hour -->
 
 
 ### Suggested Support Information
@@ -64,6 +62,8 @@ Providing the below information in your support email will help us speed up inve
 - Supplementing Information (if any)
   - Screenshot of Timeout/Error Pages (if any),
   - Other attachments (if applicable)
+
+
 
 
 ## Feature Requests Prioritization
