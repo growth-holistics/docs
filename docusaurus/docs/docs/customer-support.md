@@ -160,7 +160,7 @@ As per protocol, we will also ask for your permission in the support ticket.
 
 
 
-### Can I monitor Holistics' support agents' activities while they are on impersonation process?
+### Can I monitor Holistics' support agents' activities during impersonation process?
 
 Yes. With admin privilege, you can access [**Activity Logs dashboard**](data-security#how-do-i-track-what-datareports-my-team-has-accessed), which lists out all activities on your resources. In the case of impersonation, the dashboard would also have information about the impersonator, which includes their name, user ID and IP address. 
 
