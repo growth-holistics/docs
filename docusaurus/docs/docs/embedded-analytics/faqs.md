@@ -39,7 +39,7 @@ There are 2 reasons
 - Make sure your site has **https**
 - Enable 3rd-party cookies in your browsers
 
-### Access defined for localStorage
+### Access denied for localStorage
 
 *Uncaught SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document*
 
