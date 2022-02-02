@@ -2,7 +2,6 @@
 title: "What makes Holistics different?"
 ---
 
-## 
 Unlike other business intelligence tools, Holistics is *obsessed* with **helping your organization achieve self-service**.
 
 Broadly speaking, there are two ways to scale a data team in order to meet the growing business intelligence needs of your company:
