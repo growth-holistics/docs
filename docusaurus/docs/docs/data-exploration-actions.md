@@ -12,7 +12,7 @@ You can **explore your Dataset in many ways with Holistics**. The topics below d
 
 - [Visualizing & Formatting data](visualizing-formatting)
 
-- [Filtering data](filter-data)
+- [Filtering & Limiting data](filter-data)
 
 - [Save your data exploration](save-data-exploration)
 
