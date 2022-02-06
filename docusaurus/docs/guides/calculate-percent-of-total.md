@@ -36,9 +36,7 @@ This is how the 1st report would finally appear:
 
 ## General Solution
 
-$$
-percentage=\frac{Partial \, Amount}{Total \, Amount}
-$$
+![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn.png)
 
 We perform some SQL transformations to enable granular calculations of the percentage of total with the following steps:
 
@@ -53,9 +51,7 @@ In this case, we would like to divide the total sum by only **one attribute** su
 
 Particularly, we need to take the Sum of sale quantities for each category and divide it by the Total sale quantities for all categories.
 
-$$
-percentage=\frac{\mathbf{Sum} \, (quantity) \, \mathbf{group} \, \mathbf{by} \, (category)}{\mathbf{Sum} \, (quantity)}
-$$
+![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn1.png)
 
 ### Using transform model
 
@@ -117,9 +113,7 @@ The result will show:
 - Total orders (sale quantities) of each category for each certain day
 - Percentage of that category over total sales of all categories for each certain day
 
-$$
-percentage=\frac{\mathbf{Sum} \, (quantity) \, \mathbf{group} \, \mathbf{by} \, (category, country,date)}{\mathbf{Sum} \, (quantity) \mathbf{group} \, \mathbf{by} \, (date)}
-$$
+![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn2.png)
 
 ### Overall data transformation
 
