@@ -231,5 +231,5 @@ Thus:
 
 There are two cases when the  Persisted table is invalidated and removed:
 
-- These persisted tables will be retained for 24 hours (from when it is created successfully in your database) so after that, these persisted tables will be removed and rebuilt on the subsequent runs.
+- These persisted tables will be retained for 24 hours (from after the persistence is deleted or the related schedule is removed on production).
 - When the current model or upstream dependencies changed. This includes a change to query, incremental column, primary_key, model name, etc.
