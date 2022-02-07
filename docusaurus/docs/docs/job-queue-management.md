@@ -219,6 +219,11 @@ If you think that your current default slot (2 concurrent jobs for data transfor
 
 Holistics is here to help! Please send us a ticket via support@holistics.io should you encounter slow-running jobs while using our application. To help us serve you better, consider including these suggested information in your request. 
 
+:::info
+**Important:** When comparing jobs’ execution time between Holistics and your database, please make sure to run those jobs using the same database user credentials.
+:::
+
+
 **✅ Attach your support request with the ID of the job**
 
 Holisitics has a Job Monitoring dashboard which records every job executed.To access this dashboard, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
