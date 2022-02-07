@@ -198,18 +198,20 @@ Let’s say you have the above set of SQL models that have references with each 
 
 ```
 
+#### Rebuild cascade
+
+> Note: rebuild cascade will be run by default if on_cascade is not set
+
+By setting the `on_cascade` key to ‘**rebuild**’, the persisted table of the current model will be rebuilt when its downstream dependent models are triggered or rebuilt.
+
 #### Reuse cascade
 
 By setting the `on_cascade` key to ‘**reuse**’, the persisted table of the current model will be reused in the downstream persistence models. Do note that if the Persistence is triggered by a schedule (in `schedule.aml` file), it will be rebuilt and disregarded `on_cascade` setting. 
 
-Two main scenarios where you want to use reuse:
+For the most part, you should only use 'reuse' in these two scenarios:
 
 - The model’s data is static
 - You want to control the exact timing of the persistence process. E.g: enable reuse and add a schedule to refresh at 6AM everyday ⇒ it will only be rebuilt once everyday at that time, regardless of other cascading.
-
-#### Rebuild cascade
-
-By setting the `on_cascade` key to ‘**rebuild**’, the persisted table of the current model will be rebuilt when its downstream dependent models are triggered or rebuilt.
 
 ### Order of persistence execution
 
