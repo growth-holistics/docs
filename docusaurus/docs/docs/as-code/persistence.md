@@ -162,7 +162,7 @@ The content of the file includes
     - You can set multiple schedules for one query model.
     - Refer to cron example [here](https://crontab.guru/examples.html) for reference
 
-**Just a note:**
+Just a note:
 
 - The persistence cannot be run at the exact time you set because of several reasons like
     - Cascading persistence
