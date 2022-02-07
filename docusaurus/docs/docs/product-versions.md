@@ -95,7 +95,7 @@ To differentiate these four versions in details, please take a glance at the fol
 <tr><td><p><strong>Report</strong></p>
 </td>
 <td><p>• <strong><a href="https://docs.holistics.io/v2.0/docs/reports">SQL Report (Report 2.0)</a></strong>: Reports created from pure SQL
-• <strong><a href="https://docs.holistics.io/docs/reporting">Dataset Report (Report 3.0)</a></strong>: Created by exploring dataset, easily performed by non-tech users.</p>
+• <strong><a href="https://docs.holistics.io/docs/how-data-exploration-works">Dataset Report (Report 3.0)</a></strong>: Created by exploring dataset, easily performed by non-tech users.</p>
 </td>
 <td><p>SQL Report</p>
 </td>
