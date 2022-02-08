@@ -24,6 +24,8 @@ To ensure the performance and stability for both Holistics and the tenant's syst
 
 Furthermore, depending on the nature of the job, it'll be classified into different queues (or pools). For example, a `report job` runs in a different queue than a data transform job.
 
+### What happens if there are too many jobs stuck at 
+
 ### Job status
 
 Each job will have the following status:
@@ -38,11 +40,6 @@ Each job will have the following status:
 - **already_existed**: When a job have this status, it means that this job currently coincides with the previous jobs **created / queued / being run**.
 
 
-### The issue you might encounter when there are too many jobs stuck at Created
-
-Your reports are loading so slow.
-
-Data Imports, Data Transforms, and Schedules cannot run at the exact time that you have set.
 
 ## Monitor your jobs
 
@@ -242,6 +239,15 @@ If your normal jobs become noticeably slower, you can add a before/ after log sh
 You can see the detailed logs of your job by selecting the Logs button in Jobs Monitoring dashboard. This log is helpful to pinpoint what step(s) is slow. 
 
 ![](https://cdn.holistics.io/job-queue-management/job2.png)
+
+
+## Troubleshooting 
+
+### There are too many jobs stuck at Created
+
+Your reports are loading so slow.
+
+Data Imports, Data Transforms, and Schedules cannot run at the exact time that you have set.
 
 
 
