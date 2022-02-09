@@ -42,7 +42,7 @@ Each job will have the following status:
 
 ## Monitor your jobs
 
-If you have [Admin role](permission-system#roles-and-resource-permissions-matrix) in Holistics, access to the **Job Monitoring dashboard** is granted. Read more about the dashboard [here](data-security#how-do-i-track-what-datareports-my-team-has-accessed).
+If you have [Admin role](permission-system#roles-and-resource-permissions-matrix) in Holistics, access to the **Job Monitoring dashboard** is granted. Read more about the dashboard [here](monitoring-dashboard#job-monitoring).
 
 ![](https://cdn.holistics.io/docs/data-security/activitylog.png)
 
@@ -222,10 +222,9 @@ Holistics is here to help! Please send us a ticket via support@holistics.io shou
 
 ### ✅ Attach your support request with the ID of the job
 
-Holisitics has a Job Monitoring dashboard which records every job executed.To access this dashboard, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
+Holisitics offers [Job Monitoring dashboard](monitoring-dashboard) which records every job executed. 
 
-Then, find the ID of the slow-running job and send it to us.
+Please access this dashboard to find the ID of the slow-running job and send it to us.
 
 ![](https://cdn.holistics.io/job-queue-management/job1.png)
 
