@@ -289,6 +289,7 @@ module.exports = {
         'docs/customer-support',
         'docs/enterprise-features',
         'docs/settings',
+        'docs/monitoring-dashboard'
       ],
     },
     {
