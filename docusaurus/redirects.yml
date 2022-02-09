@@ -598,3 +598,7 @@ redirects:
 
   - src: /docs/embedded-analytics-v2
     dst: /docs/embedded-analytics
+
+  # Google Spreadsheet set up redirects
+  - src: /docs/google-spreadsheets-setup
+    dst: /guides/import-data-from-google-sheet
