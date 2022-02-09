@@ -146,14 +146,20 @@ Model bookings_ly {
 
 `dims` - a created common model to be the base of JOIN operations
 
-![Dim model](https://cdn.holistics.io/v3/guides/y-o-y/dim-model.png)
+You need generate a list of all dates between  `[min, max]` of `opportunity_completed` date.
+ (using PostgreSQL's `generate_series` function) and combine with `dim_market` to create `join_key`.
+
+![Dim model](https://cdn.holistics.io/v3/guides/y-o-y/dim-model.jpg)
 
 ```sql
 with D as (
   select
-    {{ #D.date_d }}
+    generate_series (
+			min({{ #D.opportunity_completed}}), 
+			max({{ #D.opportunity_completed}}),
+			'1d')::date as date_d
   from
-    {{ #dim_dates D }}
+    {{ #historical_data D }}
     ),
 B as (
   select
@@ -163,11 +169,12 @@ B as (
     )
 
 select
-  {{ #D.date_d }},
-  {{ #B.dim_market }},
-  CONCAT({{ #B.dim_market }},'_',{{ #D.date_d }}::varchar)
+  D.date_d,
+	B.dim_market,
+  CONCAT(B.dim_market ,'_', D.date_d }}::varchar) as join_key
 from D
 cross join B
+
 ```
 
 ### Create Year-over-Year growth model
