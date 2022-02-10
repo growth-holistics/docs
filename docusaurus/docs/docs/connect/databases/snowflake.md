@@ -2,11 +2,11 @@
 title: "Connect to Snowflake"
 ---
 
-**Snowflake** is a cloud data platform that provides a data warehouse-as-a-service designed for the cloud.
+**Snowflake** is a cloud data platform that provides a data warehouse-as-a-service designed for the cloud.
 
 This page describes how to connect Snowflake to Holistics as a data source.
 
-## High-Level Approach
+## The High-Level
 
 There are 2 main steps to get started using Snowflake with Holistics:
 

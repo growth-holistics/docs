@@ -22,53 +22,37 @@ Because of this, when creating data models (table models) in Holistics, you can 
 
 Because of this, you don't know how to pull data from database B for Holistics modeling.
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
-
 ## Solution
 
-<Tabs>
-  <TabItem value="3.0" label="Holistics 3.0" default>
+### Create database views in db1 that refer to tables in db2
 
-#### Create Query Model that pulls in data from database B
-
-Instead of creating a 'table model' to link to a database table, you can create a [Query Model](/docs/transform-models.md)
+This is a workaround that we can implement at the moment. Instead of creating a 'table model' to link to a database table, you can create a [Query Model](/docs/transform-models.md)
 
 ```jsx
-Model some_table_in_db_b {
+Model users_db2 {
   type: 'query'
   data_source_name: 'mysnowflake'
 
   dimension field1 {
     type: 'number'
   }
-  dimension field2 {
-    type: 'number'
-  }
   ...
 
   query: @sql
-		select * from DB_B.some_table;
+		select * from db2.public.users;
   ;;
 }
 ```
 
-In the above model, it queries data from database B `DB_B.some_table` instead of the current database A.
+In the above model, it queries data from database B `db2.some_table` instead of the current database A.
 
 Once created, just treat the model as per a normal table model and create relationships to link them with other models in database A.
 
-  </TabItem>
-  <TabItem value="4.0" label="Holistics 4.0">
+### The Proper Solution
 
-#### The Proper Solution (In future version)
+*(This has not been supported. Please reach out to Support for more info)*
 
-Once Holistics includes support for multiple databases and with that, the best practices to handle the cross join within databases will be:
+The proper solution is to fix the above "Add Model" dialog, so that when adding a table model, you can select tables in other databases.
 
-- When creating a table model, select databases you want to bring tables from and select the tables you want to bring in as models
-- This way you can bring tables from two different databases into a single modeling layer
-- These models then can be combined (relationships) or joined together
+This way you can bring tables from two different databases into a single modeling layer. These models then can be combined (relationships) or joined together.
 
-This way your data team can create well-defined datasets that can be exposed to non-technical users for them to explore
-
-  </TabItem>
-</Tabs>
