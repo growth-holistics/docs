@@ -37,6 +37,9 @@ Do note that the price shown within the Holistics billing page is what you will 
 
 To see how your objects are being counted, go to the [billing page](https://secure.holistics.io/manage/billing) and click on 'Usage Details' under 'Usage Limit'.
 
+![](https://cdn.holistics.io/docs/billing.png)
+
+
 ## Setting billing contacts
 
 By default, the email address used to sign up for the Holistics trial will be set as the primary billing contact. The primary billing contact will receive all invoices and will be able to perform certain admin billing functions on the external billing platform. Your current primary billing contact will be displayed on the in-app billing page.

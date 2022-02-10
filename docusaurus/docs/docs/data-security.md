@@ -1,5 +1,6 @@
 ---
 title: "Data Security"
+description: "Information about Holistics' security: data centers; data storage mechanism; GPDR compliance; etc."
 ---
 
 ## Is Holistics GDPR-compliant?
@@ -78,24 +79,4 @@ Our DB server is under a private VPC network and is only accessible by our app s
 
 Enterprise clients can also get more specific and detailed information on a regular basis. -->
 
-In Holistics, there are two ways you can monitor operations on your resources: 
-
-- **Activity Logs:** This is a realtime audit trail that documents each user’s activities, including what resources they have viewed/ made changes to, timestamp of dates and times and even their IP addresses. You can also use the built-in filter to query your desired log.
-
- To access Activity Logs, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">list</span> Activity Logs.
-
-![](https://cdn.holistics.io/docs/data-security/activitylog.png)
-
-    
-- **Job Monitoring:** This dashboard records in realtime every job executed against your resources, timestamp of dates and times, status and the user who triggered the jobs. There is a built-in filter to help you query the records you need.
-
- To access Job Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
-
-    
-![](https://cdn.holistics.io/docs/data-security/jobmonitor.png)
-
-    
-
-Enterprise clients can also get more specific and detailed information on a regular basis.
+Please refer to [Monitoring Dashboard](monitoring-dashboard) for more information.

@@ -13,16 +13,14 @@ You can also find our [Support SLA here.](https://www.holistics.io/support-sla/)
 ## Business Hours
 Holistics business hours are from 9am - 6pm Singapore Time (UTC+8), excluding Singapore public holidays.
 
-## Support Requests Prioritization
+## Support Requests
 
 Holistics will attempt to respond to your support requests within the time frame associated with the severity level of the issue.
 
-"Response" means that Holistics will make commercially reasonable efforts to respond to your emails or phone calls received during Holistics's Business Hours.
-
-Holistics may revise the priority level upward or downward and modify the order, classifications and method of responding to and/or addressing such issues, if any, at any time.
+Please refer to [Holistics' Support SLA](support-sla) for more details on how we define [support priority](support-sla#severity-level) and the [response time](support-sla#severity-level-and-response-time) for each severity level. 
 
 
-### L1 - Emergency
+<!-- ### L1 - Emergency
 A critical incident with very high impact
 
 
@@ -51,19 +49,24 @@ A minor incident with low impact
 - A minor inconvenience for customers, workaround available
 - Issues that are not entirely in our control, for example: network issues, database issues, SQL how-to, analytics questions, or questions that need deep business domain knowledge. We will assist you with these questions to the best of our abilities.
   
-**Response time:** 8 business hour
+**Response time:** 8 business hour -->
 
 
 ### Suggested Support Information
 Providing the below information in your support email will help us speed up investigation and problem resolution. Holistics may also need to get more information from you to resolve the issue.
 
+Extra pieces of information can go a long way to help us pinpoint the problem quicker as well as reduce the back-and-forth emails. Therefore, please do not be hesitant to include other details that you think may be relevant to your incident. 
+
+
 - Report ID(s) or Definition ID(s) affected.
 - Job Run/Execution ID(s) affected.
 - User ID(s) affected:
 - Indicative time-period the issue happened
-- Supplementing Information (if any)
+  - Supplementing Information (if any)
   - Screenshot of Timeout/Error Pages (if any),
   - Other attachments (if applicable)
+
+
 
 
 ## Feature Requests Prioritization
@@ -157,3 +160,11 @@ During the support/impersonation process, Holsitics's Support Engineers might ne
 ![](https://cdn.holistics.io/docs/v3/customer-support/support-impersonation.png)
 
 As per protocol, we will also ask for your permission in the support ticket.
+
+
+
+### Can I monitor Holistics' support agents' activities during impersonation process?
+
+Yes. With admin privilege, you can access [**Activity Logs dashboard**](data-security#how-do-i-track-what-datareports-my-team-has-accessed), which lists out all activities on your resources. In the case of impersonation, the dashboard would also have information about the impersonator, which includes their name, user ID and IP address. 
+
+![](https://cdn.holistics.io/docs/impersonate.png)

@@ -289,6 +289,7 @@ module.exports = {
         'docs/customer-support',
         'docs/enterprise-features',
         'docs/settings',
+        'docs/monitoring-dashboard'
       ],
     },
     {
@@ -329,6 +330,7 @@ module.exports = {
         },
         'docs/git-version-control',
         'docs/as-code/reporting-validation',
+        'docs/as-code/persistence',
         'docs/dbt-integration',
       ],
     },

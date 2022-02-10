@@ -7,7 +7,7 @@ slug: use-drill-through
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
 - [Holistics Dashboard concept](../docs/dashboard-intro)
 - [Dashboard component: Report Widgets](../docs/widget-types#report-widget)
-- [Dashboard component: Filters](docs/filters/index)
+- [Dashboard component: Filters](../docs/filters)
 :::
 
 In the previous tutorials, we have created the `Movies Statistics Overview` dashboard which gives an overview of the whole movie industry.
