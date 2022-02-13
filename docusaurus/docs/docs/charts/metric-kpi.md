@@ -1,23 +1,44 @@
 ---
-title: "Metric/KPI"
+title: "KPI Metric"
 id: metric-kpi
 ---
-In Holistics, Metric/KPI visualization presents your data as a single number. This is a simple yet effective way to draw attention and invite further data exploration.
+In Holistics, KPI Metric visualization presents your data as a single number. This is a simple yet effective way to draw attention and invite further data exploration.
 
-## When to use Metric/KPI?
+## When to use KPI Metric?
 
 Sometimes, a number is worth a thousand words.
-Metric/KPI visualization is the best choice when you just want a snapshot of your performance, or quickly compare your number with another value (for example, past performance, goals...)
+KPI Metric visualization is the best choice when you just want a snapshot of your performance, or quickly compare your number with another value (for example, past performance, goals...)
 
 ![](https://cdn.holistics.io/docs/readme/e035cb2-Selection_436.png)
 
-## Create a Metric/KPI
+## Create a KPI Metric Visualization
 
- To create a Metric/KPI, simply select the visualization and drag the necessary measure into the **Value** field. You can optionally drag another measure to **Comparison Value** to compare with. For example: you can compare this month’s progress with last month’s total or this month’s goal.
+### Step-by-step guide 
 
-Hovering on the **Delta** (the difference between two values) to see the raw values in the tooltip.
+![](https://cdn.holistics.io/docs/metric-kpi-step-by-step2.png)
 
-![](https://cdn.holistics.io/docs/readme/5790dff-Selection_438.png)
+
+Follow these steps to create your KPI Metric chart: 
+1. Go to Visualizations dashboard and select KPI Metric. 
+2. In the Value field, either add a pre-defined custom measure to be used as the KPI value. You can even drag a dimension here and the KPI Metric chart will automatically turn it into an aggregated measure. 
+   - **Example of custom measure:** You can define a custom measure of Sales in September 2021 from your raw column Sales.
+   - **Example of automatically generated aggregate measure:** The dimension Email when input into Value field has transformed into the aggregate measure Count of Email. 
+
+3. (Optional) Another custom measure/ dimension to compare the KPI value with.
+
+
+:::info Compare with absolute value or Compare with other period ?
+- **Compare with absolute value (Default)** : If you input a custom measure/ dimension with this option on, your KPI will be compared against this value. 
+- **Compare with other period:** This option will let you compare your KPI with itself in a previous period. For more information, check out [the Period over Period feature](../../guides/build-period-over-period-metrics).
+:::
+
+![](https://cdn.holistics.io/docs/metric-kpi-step-by-step.png)
+
+4. Click `Get Result`.
+    
+    If you have added the `Comparison value` in step 2, hover over the Delta (represented as a small text above the KPI value) to see the raw numerical values and the Delta.
+
+
 
 ## Styling options
 

@@ -18,7 +18,7 @@ Please visit the following pages to find out more about our supported visualizat
 
 - [Table](charts/table.md)
 - [Pivot Table](charts/pivot-table.md)
-- [Metric/KPI](charts/metric-kpi.md)
+- [KPI Metric](charts/metric-kpi.md)
 - [Metric Sheets](charts/metric-sheets.md) 
 - [Line Chart](charts/line-chart.md)
 - [Area Chart](charts/area-chart.md)
