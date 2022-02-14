@@ -55,8 +55,9 @@ A minor incident with low impact
 ### Suggested Support Information
 Providing the below information in your support email will help us speed up investigation and problem resolution. Holistics may also need to get more information from you to resolve the issue.
 
+:::tip 
 Extra pieces of information can go a long way to help us pinpoint the problem quicker as well as reduce the back-and-forth emails. Therefore, please do not be hesitant to include other details that you think may be relevant to your incident. 
-
+:::
 
 - Report ID(s) or Definition ID(s) affected.
 - Job Run/Execution ID(s) affected.
