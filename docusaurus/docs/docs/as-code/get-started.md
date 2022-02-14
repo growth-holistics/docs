@@ -3,8 +3,28 @@ title: "Getting Started with As-Code"
 sidebar_label: Getting Started with As-Code
 ---
 
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Dimension and Measure concept](/docs/model-fields)
+- [Data Model concept](/docs/data-model)
+- [Dataset concept](/docs/datasets)
+:::
+
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
+## How to enable AML syntax 
+
+:::info Disclaimer
+AML is available by default on Holistics 4.0 only. 
+
+If you are on Holistics 3.0 and would like to try 
+this feature out, please submit a request to us at support@holistics.io
+:::
+
+You can toggle between AML Syntax/ SQL syntax when creating a new dimension/ measure. 
+
+![](https://cdn.holistics.io/docs/as-code/aml-toggle.png)
+ 
 ## Initialize a development project
 
 By default, we will help you to create a project in Data Modeling. You can create new files under the project for your development process.
