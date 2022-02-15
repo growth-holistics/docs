@@ -215,7 +215,7 @@ To delete the underlying table of a persisted model, access Storage Settings Man
 
 <video src="http://cdn.holistics.io/docs/storage-settings-delete.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/report-annotation.mov">download it</a>
+  but don't worry, you can <a href="http://cdn.holistics.io/docs/storage-settings-delete.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
