@@ -33,7 +33,7 @@ For more information about Holistics project, you can refer to [How a project wo
 
 ## Connect to Data Warehouse
 
-Database connection is necessary for Holistics to execute the generated query (from your AML project setup) agaist. As such, your analysts are able to run & validate *if their project setup returns expected result* and your end-users can *get data and build reports* from your prepared set of data. 
+Database connection is necessary for Holistics to execute the generated query (from your AML project setup) against. As such, your analysts are able to run & validate *if their project setup returns expected result* and your end-users can *get data and build reports* from your prepared set of data. 
 
 In order to check which database Holistics supports natively and how to connect, you can refer to our document about [Connect Database](/docs/connect/connect.md).
 
