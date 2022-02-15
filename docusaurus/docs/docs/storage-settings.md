@@ -209,7 +209,7 @@ Therefore, Upsert mode in Transform Models is still potentially costly.
 
 ## Delete persisted model's underlying table 
 
-To delete the underlying table of a persisted model, access Storage Settings Management modal > More > Reset Storage Settings. 
+To delete the underlying table of a persisted model, access **Storage Settings Management modal** > **More** > **Reset Storage Settings**. 
 
 
 
