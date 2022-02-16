@@ -20,7 +20,7 @@ Model orders {
 
   query: @sql SELECT * FROM ecommerce.orders ;;
 
-  **persistence**: // ... your setting here
+  persistence: // ... your setting here
 
   dimension id {
     label: 'Id'
