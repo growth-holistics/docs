@@ -39,7 +39,7 @@ Holistics **only stores** a few things:
 
 ### What does your cache store?
 
-The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](../docs/holistics-mechanism.md).
+The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](../docs/data-caching).
 
 ### When exactly does your cache store the data, and for how long?
 
