@@ -68,15 +68,21 @@ select
 Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](/docs/modeling/query-syntax).
 
 
-## Persisting (Materializing) query result into the database
+## Storage Settings 
 
-When defining your Transform Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled interval, the models' SQL query will be executed, and write the results into a database table.
+When defining your Transform Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled intervals, the models' SQL query will be executed, and write the results into a database table.
 
 ![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png)
 
 
 ### Persisted model
-If you select this option, the Transform Model will be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases. 
+
+You can choose to persist your model by toggling the `Enable Settings` option.
+
+![Enable Storage Settings](https://cdn.holistics.io/docs/storage-settings.png)
+
+
+The Transform Model will now be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases. 
 
 When you refer to a persisted model in another transformation, you will be querying from the table instead of rerunning the whole transformation sequence. The final query will look like this:
 
@@ -88,12 +94,18 @@ select
 from persisted_model_a
 ```
 
-- **Pros: ** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
-- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
+<!-- - **Pros: ** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
+- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future) -->
 
-**Advise:** persist your transform model when
+:::info 
+- **Pros:** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
+- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
+:::
+
+<!-- **Advise:** persist your transform model when
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
-- It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
+- It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience. -->
+
 
 For more details on how the persistence works, please check our docs on [Storage Settings](/docs/storage-settings).
 
@@ -118,11 +130,27 @@ select
 from model_a
 ```
 
+
+
+:::info
 - **Pros:** Have visibility of the whole transformation sequence 
 - **Cons:** Possible higher load to your database, and slower query.
+:::
 
 
-**Advise:** keep your model not persisted when
+<!-- **Advise:** keep your model not persisted when
+- The transformation makes little changes to the data (mostly renaming, concatenating...)
+- You need to ensure a series of data transformation use and produce absolutely up-to-date data. -->
+
+### When should I enable Storage Settings for my Transform Models?
+
+Here is the general rule of thumb to help you decide whether to turn on [Storage Settings](storage-settings) for your models: 
+
+✔️ You *should* turn it on when: 
+- It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
+- It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
+
+❌ You *should not* turn it on when:
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
 
