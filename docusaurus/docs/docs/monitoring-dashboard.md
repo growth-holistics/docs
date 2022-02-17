@@ -1,5 +1,5 @@
 ---
-title: "Monitoring Dashboards"
+title: "Monitoring Dashboard"
 description: This page describes Holistics monitoring tools that can be used to track users' activities on the platform
 
 ---
