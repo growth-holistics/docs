@@ -72,15 +72,18 @@ Holistics will compile the query into valid SQL syntax of your database. For mor
 
 When defining your Transform Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled intervals, the models' SQL query will be executed, and write the results into a database table.
 
-![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png)
-
-
-### Persisted model
-
 You can choose to persist your model by toggling the `Enable Settings` option.
 
 ![Enable Storage Settings](https://cdn.holistics.io/docs/storage-settings.png)
 
+
+<!-- ![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png) -->
+
+This is not an option that you should toggle on by default, but you should base the decision on the nature of your model. 
+
+Refer to the sections below for the differences if you choose to turn on/off this setting. 
+
+### If you choose to turn on Storage Settings
 
 The Transform Model will now be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases. 
 
@@ -109,8 +112,9 @@ from persisted_model_a
 
 For more details on how the persistence works, please check our docs on [Storage Settings](/docs/storage-settings).
 
-### Non-persisted model
-If you choose to not persist your Transform Model, the model will **resemble a "view" in your database**. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence.
+### If you choose to turn off Storage Settings
+
+The model will now **resemble a "view" in your database**. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence.
 
 When querying a "non-persisted transform model", the compiled SQL will usually contain a CTE (SQL `WITH` statement). Something like:
 
@@ -153,7 +157,6 @@ Here is the general rule of thumb to help you decide whether to turn on [Storage
 ❌ You *should not* turn it on when:
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
-
 
 
 ## Model Dependencies 
