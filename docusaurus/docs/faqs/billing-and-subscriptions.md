@@ -1,5 +1,6 @@
 ---
 title: 'Billing and Subscription'
+description: "This guide contains instructions for billing/ subscription operations for Holistics customers"
 ---
 
 ## Subscribing to a paid plan
@@ -52,10 +53,19 @@ When your primary billing contact is changed, there may be a few days delay in u
 
 Your primary billing contact can edit your company's billing address from the [external billing portal](http://portal.holistics.io/). This will be reflected in your invoices.
 
-Once logged into the external billing portal, simply go to the 'Home' page and scroll down to the 'My Account Details' section. The primary contact can click on the blue pencil icon under 'Billing Address' to edit the billing address.
-If you are unable to see the 'Billing Address' section or the blue pencil icon, you are not your company's primary billing contact.
+Once logged into the external billing portal, simply go to the '**Home**' page and scroll down to the '**My Account Details**' section. The primary contact can click on the blue pencil icon  <span style= {{ verticalAlign: "middle" }} class="material-icons">
+edit </span> under '**Billing Address**' to edit the billing address.
 
-The primary billing contact can also edit saved credit card information. Simply scroll down on the homepage to 'Billing Details' and click on the blue pencil icon to edit an existing credit card. If you need to add a new credit card for your subscriptions, please contact billing@holistics.io.
+:::info 
+If you are unable to see the '**Billing Address**' section or the blue pencil icon <span style= {{ verticalAlign: "middle" }} class="material-icons">
+edit </span>, you are not your company's primary billing contact.
+:::
+
+The primary billing contact can also edit saved credit card information. Simply scroll down on the homepage to '**Billing Details**' and click on the blue pencil icon <span style= {{ verticalAlign: "middle" }} class="material-icons">
+edit </span> to edit an existing credit card.
+
+
+If you need to add a new credit card for your subscriptions, please contact billing@holistics.io.
 
 ## Changing Invoice Recepients
 By default, your invoices will be emailed only to your primary billing contact. Email billing@holistics.io to change or add more contacts to the invoice mailing list.
