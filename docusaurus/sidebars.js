@@ -473,6 +473,7 @@ module.exports = {
       ],
     },
     'guides/optimize-holistics-reporting-performance',
+    'guides/support-ticket',
     'guides/using-user-attributes-in-aml',
   ],
   faqs: [
