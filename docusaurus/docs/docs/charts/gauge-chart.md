@@ -1,5 +1,7 @@
 ---
 title: "Gauge Chart"
+description: "This documentation contains information on what is a line chart, when to use gauge chart visualization, how to create a gauge chart in Holistics"
+
 ---
 Gauge Chart displays a comparison of values like Metric/KPI, but also include an image in the shape of a "gauge" to show progress.
 

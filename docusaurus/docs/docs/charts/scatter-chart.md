@@ -1,5 +1,7 @@
 ---
 title: "Scatter Chart"
+description: "This documentation contains information on what a scatter chart is, when to use scatter chart visualization, and how to create a scatter chart in Holistics"
+
 ---
 Scatter Chart, or scatter plot, use values from two variables as coordinates to put data points on a two-dimensional graph.
 

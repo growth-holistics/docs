@@ -1,5 +1,6 @@
 ---
 title: "Radar Chart"
+description: "This documentation contains information on what a radar chart is, when to use radar chart visualization, and how to create a radar chart in Holistics"
 ---
 Radar Chart presents your multivariate data on axes starting from the same point. Values on the axes of the same subject are connected with a straight line, which makes the visualization looks like a "radar".
 

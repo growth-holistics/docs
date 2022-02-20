@@ -1,6 +1,7 @@
 ---
 title: "Bubble Chart"
 id: bubble-chart
+description: "This documentation contains information on what a bubble chart is, when to use bubble chart visualization, and how to create a bubble chart in Holistics"
 ---
 Bubble Chart is an extension of [Scatter Chart](scatter-chart.md). It still displays data points on a two-dimensional graph using values from two variables, but it can format the points' **sizes** based on a **third dimension.**
 
