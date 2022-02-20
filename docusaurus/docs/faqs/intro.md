@@ -6,7 +6,7 @@ sidebar_label: 'FAQs Intro'
 
 ## Does Holistics store my data?
 
-We know your database contains your most sensitive data, which is why Holistics is designed to work directly with your database, and not store any of your database data.
+Please refer to [this documentation](../docs/data-security#does-holistics-store-my-data) for more detail.
 
 
 ## Is Holistics a cloud-based or on-premise solution?
