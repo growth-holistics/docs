@@ -1,6 +1,7 @@
 ---
 title: "Bar Chart"
 id: bar-chart
+description: "This documentation contains information on what a bar chart is, when to use bar chart visualization, how to create a bar chart in Holistics as well as what to do/ not to do when creating a bar chart"
 ---
 Bar Chart presents your data in rectangular horizontal bars with lengths proportional to their values. In other words, it is similar to [Column Chart](column-chart.md) and the only difference is their orientation.
 

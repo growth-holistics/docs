@@ -1,6 +1,8 @@
 ---
 title: "KPI Metric"
 id: metric-kpi
+description: "This documentation contains information on what a KPI Metric chart is, when to use KPI Metric chart visualization, how to create a KPI Metric chart in Holistics"
+
 ---
 In Holistics, KPI Metric visualization presents your data as a single number. This is a simple yet effective way to draw attention and invite further data exploration.
 

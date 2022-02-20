@@ -1,5 +1,6 @@
 ---
 title: "Pie Chart & Donut Chart"
+description: "This documentation contains information on what a pie chart/ donut chart is, when to use pie chart/ donut chart visualization, how to create a pie chart/ donut chart in Holistics"
 ---
 Pie Chart presents your data as a circle divided into sectors that represent proportions of the whole.
 

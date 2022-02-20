@@ -1,5 +1,7 @@
 ---
 title: "Line Chart"
+description: "This documentation contains information on what a line chart is, when to use line chart visualization, how to create a line chart in Holistics"
+
 ---
 Line Chart displays your data as a series of points ordered along an X-axis and connected by straight lines. This is one of the basic chart types used in almost every business scenario.
 

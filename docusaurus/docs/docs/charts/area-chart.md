@@ -1,6 +1,8 @@
 ---
 title: "Area Chart"
 id: area-chart
+description: "This documentation contains information on what is an area chart, when to use area chart visualization, how to create a bar chart in Holistics and types of area chart available in Holistics"
+
 ---
 Area Chart is an extension of Line Chart. It not only displays the series of data points, but also gives you a visual representation of volume. 
 
