@@ -54,6 +54,7 @@ sure how, visit:
 
     https://docs.holistics.io/api/v2#section/Authentication.
 
+
 Assuming that the above step is successful, you can access your token by going to  <span class="material-icons">
 settings </span> My Account -> API Key. After that, run this in your command line to authenticate yourself.
 
@@ -64,6 +65,20 @@ Authentication successful. Info:
 - ID: 1
 - Email: admin@you.com
 ```
+
+:::info Important - Invalid Authentication Token error
+
+By default, the CLI connects to the Asia-Pacific servers. If your account is in another server (EU or US), you will have to specify the `HOLISTICS_HOST` environment variable in your authentication command. 
+
+Assuming you are in EU server (https://eu.holistics.io), the command will now become: 
+
+    HOLISTICS_HOST=https://eu.holistics.io holistics login
+
+Alternatively, you can specify it as a global variable by running: 
+
+    export HOLISTICS_HOST=https://eu.holistics.io
+:::
+
 
 ## CLI Commands 
 
