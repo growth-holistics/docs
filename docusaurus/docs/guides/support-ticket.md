@@ -5,14 +5,11 @@ description: This documentation contains the best practices when sending support
 
 ## Introduction
 
-No one wants to go through the hassle of filing a support ticket, but incidents do happen, and when they do,
-including the "right" pieces of information in your ticket is vital to reduce the initial friction, and thus speed up 
-your ticket resolution time. 
+Including the "right" pieces of information in your ticket is vital to reduce the initial friction in support ticket handling process. It helps bring down the number of back-and-forth emails, and as a result, speeds up your ticket resolution time. 
 
-This guide will give insights into what information would generally be useful to Holistics support agents, as well as
-where to look for it.
+This guide will give insights into what information would generally be useful to Holistics support agents, as well as where to look for it.
 
-## Suggested support information: 
+## Suggested support information
 
 Depending on the nature of your incident, please refer to the appropriate dashboard and include the relevant information
 in your support email. Here is a list of suggested information: 
