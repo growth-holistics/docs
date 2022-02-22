@@ -5,7 +5,6 @@ title: "Holistics CLI"
 The current Holistics CLI version is: 0.4.0
 
 - Requirements:
-  -  Ruby 2.7.4 onwards *or*
   -  Ruby 2.4
 
 **Note:** This CLI is currently incompatabile with Ruby 2.5+. 
@@ -70,13 +69,19 @@ Authentication successful. Info:
 
 By default, the CLI connects to the Asia-Pacific servers. If your account is in another server (EU or US), you will have to specify the `HOLISTICS_HOST` environment variable in your authentication command. 
 
+👉 If you are not sure what server you are on, please follow [this guide](data-center#how-do-i-know-which-data-center-im-on) to find out.
+
 Assuming you are in EU server (https://eu.holistics.io), the command will now become: 
 
     HOLISTICS_HOST=https://eu.holistics.io holistics login
 
-Alternatively, you can specify it as a global variable by running: 
+You will need to prepend every command with `HOLISTICS_HOST=https://eu.holistics.io`. 
+
+Alternatively, specify it only once as a global variable by running: 
 
     export HOLISTICS_HOST=https://eu.holistics.io
+
+And you can run the commands without prepending the host everytime. 
 :::
 
 

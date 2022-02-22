@@ -283,13 +283,14 @@ module.exports = {
       type: 'category',
       label: 'Adminstration',
       items: [
+        'docs/data-center',
         'docs/data-caching',
         'docs/concurrent-workers',
         'docs/job-queue-management',
         'docs/customer-support',
         'docs/enterprise-features',
         'docs/settings',
-        'docs/monitoring-dashboard'
+        'docs/monitoring-dashboard',
       ],
     },
     {
