@@ -1,0 +1,83 @@
+---
+title: "Data Center"
+---
+
+## Holistics’ Data Centers
+
+Holistics currently offers three data centers. All of them are hosted with reputable data center providers:
+
+- Our Asia-Pacific servers (APAC) are located in Singapore
+- Our Europe servers (EU) are located in Frankfurt, Germany
+- Our US servers (US) are located in San Francisco
+
+
+## Whitelist Holistics’ Data Center IP Addresses
+
+If you're using [Direct Connection](https://docs.holistics.io/docs/connect/connect-direct) method, you might need to whitelist Holistics' IP addresses in order to connect properly.
+
+Here are the IP addresses to whitelist depending on your data center: 
+
+- **APAC**:
+    - 188.166.198.14
+    - 188.166.196.151
+- **EU**:
+    - 157.245.16.185
+    - 157.245.16.186
+- **US**:
+    - 143.244.210.106
+    - 143.244.209.90
+
+Alternatively, find them in your **Data Source Connection Form.**
+
+<img src="https://cdn.holistics.io/docs/data-center-4.png" width="500" height="550"   style={{ display: 'block', margin: "0 auto" }} />
+
+<br/>
+
+If you are not sure how to whitelist an IP address, check out our guide [here](connect/connect-direct.md). 
+
+## How do I know which data center I'm on?
+
+Your data center corresponds to your Holistics subdomain: 
+
+- Asia-Pacific (APAC): `https://secure.holistics.io`
+- Europe (EU): `https://eu.holistics.io`
+- United States (US): `https://us.holistics.io`
+
+Alternatively, while in-app, you can click on the <span style= {{ verticalAlign: "middle" }} class="material-icons">
+help_outline</span> icon to find information about your data center.
+
+<img src="https://cdn.holistics.io/docs/data-center-1.png"  width="610" height="400"   style={{ display: 'block', margin: "0 auto" }} />
+
+
+## How do I choose a data center?
+
+Upon registration at https://www.holistics.io/request-trial/, select your desired data center in the registration form.
+
+<img src="https://cdn.holistics.io/docs/data-center-2.png" width="610" height="250"   style={{ display: 'block', margin: "0 auto" }} />
+
+<br/>
+
+
+When logging into Holistics, it is important to choose the correct data center.
+
+
+<img src="https://cdn.holistics.io/docs/data-center-3.png" width="400" height="450"   style={{ display: 'block', margin: "0 auto" }} />
+
+## Can I migrate my account from one region (data center) to another center?
+
+Yes. If you already operate on one data center and need to move to another, we support this through a manual process as described below.
+
+- We will need you to whitelist our EU (or US) application server ([IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist)) before we start the migration.
+- The migration process might take around 30 min - 1 hour.
+    - During the migration, your team **cannot access** your existing Singapore Holistics account. In addition, all automated schedules (emails, slack etc) will be paused (non-executing) during this period.
+    - **All your users’ passwords will be reset**. We will need to reset your passwords during the migration.
+        1. For User passwords: We will send out reset-password emails to your existing users after the migration
+        2. For Shareable links: We will generate new random passwords and send the new passwords to you after the migration
+
+Please take notice that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises, we can always retry the migration.
+
+For more information, please contact us at support@holistics.io, and we will assist you on a case-by-case basis.
+
+
+
+
