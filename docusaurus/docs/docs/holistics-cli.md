@@ -69,7 +69,7 @@ Authentication successful. Info:
 
 By default, the CLI connects to the Asia-Pacific servers. If your account is in another server (EU or US), you will have to specify the `HOLISTICS_HOST` environment variable in your authentication command. 
 
-👉 If you are not sure what server you are on, please follow [this guide](data-center#how-do-i-know-which-data-center-im-on) to find out.
+👉 If you are not sure what server you are on, please follow [this guide](data-centers#how-do-i-know-which-data-center-im-on) to find out.
 
 Assuming you are in EU server (https://eu.holistics.io), the command will now become: 
 
