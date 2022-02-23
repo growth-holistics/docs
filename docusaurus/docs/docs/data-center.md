@@ -1,5 +1,6 @@
 ---
-title: "Data Center"
+title: "Data Centers"
+slug: data-centers
 ---
 
 ## Holistics’ Data Centers
@@ -69,7 +70,7 @@ Yes. If you already operate on one data center and need to move to another, we s
 
 - We will need you to whitelist our EU (or US) application server ([IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist)) before we start the migration.
 - The migration process might take around 30 min - 1 hour.
-    - During the migration, your team **cannot access** your existing Singapore Holistics account. In addition, all automated schedules (emails, slack etc) will be paused (non-executing) during this period.
+    - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with Admin role, **cannot access** Holistics' features. In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
     - **All your users’ passwords will be reset**. We will need to reset your passwords during the migration.
         1. For User passwords: We will send out reset-password emails to your existing users after the migration
         2. For Shareable links: We will generate new random passwords and send the new passwords to you after the migration
