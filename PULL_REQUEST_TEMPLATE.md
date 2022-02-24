@@ -1,20 +1,19 @@
 ## Summary
-* Short summary of the task, what have been done etc
-* Please include screenshots whenever possible (important).
+Update Setting goal/target guide.
 
 ## Asana
-(asana link here)
+https://app.asana.com/0/1116600024842851/1201774719491045/f
 
 ## Lasting Changes (Technical)
 
 Please list down more details about the changes you made to docs. For example:
-
-- Add a docs for feature ABC. File: `abc.md`
-- Add a guide for use case XYZ. FIle: `file/path/XYZ.md`
+Update `setting-goal-metric-in-holistics.md`
+- Static goal: Use custom dimension instead of transform model.
+- Change Column Chart to Combination Chart for better visualization.
 
 ## Type of change
 - [ ] New docs 
-- [ ] Docs fixes
+- [x] Docs fixes
 - [ ] Docs page structure changes
 
 ## Checklists
