@@ -30,8 +30,9 @@ If your goal is just a static number, then you can simply add it as a custom dim
 The result will look like this:
 ![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-static-goal.png)
 
+:::warning
 To avoid the wrong number happening when using date-drill, the static goal-line should be used with Min/Max Aggregation type in Visualization.
-
+:::
 ### If your goal is dynamic 
 Sometimes, the goal of your metrics are not static and involve multiple tables. Imagine that you have a table that contains the monthly sales goal:
 ![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal%20-dynamic-goal-example.png)
