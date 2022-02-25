@@ -9,6 +9,12 @@ Model Persistence is the process of writing your data from your query model to y
 
 ## Creating persistent table
 
+:::info
+
+Do note that Holistics will only execute the Persistence version on Production. Therefore, if you first create (or modify) Persistence and set trigger for it, you will need to **DEPLOY TO PRODUCTION** for the Persistence to be executed properly
+
+:::
+
 In order to add the persistence to your query model, just simply add `persistence:`   param to your query model
 
 ```jsx
