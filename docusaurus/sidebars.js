@@ -290,6 +290,7 @@ module.exports = {
         'docs/enterprise-features',
         'docs/settings',
         'docs/monitoring-dashboard',
+        'docs/impersonation-mode'
       ],
     },
     {

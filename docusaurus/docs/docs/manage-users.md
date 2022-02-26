@@ -16,23 +16,6 @@ In Holistics we have four user roles:
 
 To understand more about the permissions each role can have, please read more here [Permission System](permission-system.md#roles-and-resource-permissions-matrix)
 
-## Impersonation (View and Edit as other users)
-
-As an Admin, you may need to *impersonate* other users on various occasions, for examples:
-- When you want to check you have correctly implemented some permission controls.
-- When you cannot reproduce a reporting problem that your end-user was facing.
-
-The **Impersonating** feature can help you do just that. If you have an Admin account, when clicking on the top-right menu -> **View and Edit as...** you will see a list of users that you can impersonate:
-
-
-![](https://cdn.holistics.io/docs/readme/67819af-eceb367-Selection_558.png)
-
-Select a user, and you will be able to view Holistics reports/dashboards as if you are that user.
-
-:::warning Note
-This feature only works for Admin accounts. Other accounts when clicking on the **View and Edit as...** menu will not see any other users to be impersonated.
-:::
-
 ## Allow/disallow exporting data (Enterprise feature)
 
 By default, your explorers and viewers can export data as CSV or Excel when viewing the dashboard or exploring a dataset. It raises concerns about data leakage for several companies.
