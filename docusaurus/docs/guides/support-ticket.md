@@ -1,6 +1,5 @@
 ---
 title: Best practices when sending support tickets
-description: This documentation contains the best practices when sending support ticket, as well as how to find required information to send to Holistics support agents. 
 ---
 
 ## Introduction

@@ -287,10 +287,19 @@ module.exports = {
         'docs/data-caching',
         'docs/concurrent-workers',
         'docs/job-queue-management',
-        'docs/customer-support',
         'docs/enterprise-features',
         'docs/settings',
         'docs/monitoring-dashboard',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Customer Support',
+      items: [
+        'docs/customer-support',
+        'docs/support-impersonation',
+        'docs/support-request',
+        'guides/support-ticket',
       ],
     },
     {
@@ -474,7 +483,6 @@ module.exports = {
       ],
     },
     'guides/optimize-holistics-reporting-performance',
-    'guides/support-ticket',
     'guides/using-user-attributes-in-aml',
   ],
   faqs: [
