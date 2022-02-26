@@ -27,7 +27,7 @@ In our example, we'll select **State/Province** for our field **State**.
 
 ![Visualization settings](https://res.cloudinary.com/holistics/image/upload/v1601548974/Tuan/Map%20/docs-viz-settings-map_h11no3.png "Visualization settings ")
 
-Your location data should be in the form of full-text country names, abbreviations, or zip code. For more information, see [Supported location formats](https://docs.holistics.io/docs/supported-location-formats).
+Your location data should be in the form of full-text country names or abbreviation. For more information, see [Supported location formats](https://docs.holistics.io/docs/supported-location-formats).
 
 If you click on **Get results**, you will see that all the locations are colored light orange by default.
 

@@ -13,7 +13,7 @@ Let's say you care about the number of orders created monthly, and you want to s
 *The example uses PostgreSQL, but the general idea should be applicable to other SQL flavors.*
 
 ## General approach
-To visualize goal number along with your metrics, you will need to write a Transform Model to combine them in the same table:
+To visualize the goal number, you will need to add your number as a column alongside your metrics column
 ```
 | report_time | total_orders | order_target  |
 | ----------- | ------------ | ------------- |
@@ -24,23 +24,20 @@ To visualize goal number along with your metrics, you will need to write a Trans
 | 5           | 156          | 2000          |
 ```
 ### If your goal is static 
-If your goal is just a static number, then the transformation logic is simple
-```sql
-select
-	date_trunc('month', created_at::date) as report_time, -- pre-aggregate by chosen period
-	2000 as order_target, -- Replace this with a number of your choice
-	count(*) as total_orders
-from ecommerce.orders
-group by 1
-```
+If your goal is just a static number, then you can simply add it as a custom dimension to your model.
+![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-custom-dimension.png)
+
 The result will look like this:
 ![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-static-goal.png)
 
+:::warning
+To avoid the wrong number happening when using date-drill, the static goal-line should be used with Min/Max Aggregation type in Visualization.
+:::
 ### If your goal is dynamic 
-Most of the time, the goal of your metrics are not static. Imagine that you have a table that contains the monthly sales goal:
+Sometimes, the goal of your metrics are not static and involve multiple tables. Imagine that you have a table that contains the monthly sales goal:
 ![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal%20-dynamic-goal-example.png)
 
-Then after calculating your metrics, you need to join it with the goal table: 
+If you’re well versed in SQL, naturally you will write a query to calculate your metric and join it with the goal table: 
 ```sql
 with aggr as (
   select
@@ -59,12 +56,14 @@ left join ecommerce.sales_target tgt on aggr.report_time = tgt.report_time
 Result:
 ![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-dynamic-goal-result.png)
 
+You can then save this as a Transform Model. 
+
 ## Visualization
 After transforming the data, you will need to create a Dataset to visualize it.
 ![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-visualization.png)
 Since we used the Transformation to pre-aggregate the metrics, the metric and the goal will be available as **Dimension fields** in the Holistics Transform/SQL model. 
 
-The sections below will demonstrate how we visualize these fields in **Metric Sheet, Column Chart, and Metric KPI** visualizations.
+The sections below will demonstrate how we visualize these fields in **Metric Sheet, Combination Chart, and Metric KPI** visualizations.
 
 ### Metric Sheet
 If your desired outcome looks something like the table below:
@@ -80,12 +79,12 @@ Choose Metric Sheet in the Visualization Settings and drag in the **Target** and
 The result will look like this: 
 ![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-metric-sheet-result.png) 
 
-### Column Chart 
-Use Column Chart when you want to compare your goal metric to other metrics over time.
+### Combination Chart 
+Use Combination Chart when you want to compare your goal metric to other metrics over time.
 
-Similar to Metric Sheet, at Visualization Settings simply choose a Column chart for visualization. Drag in Order Target and Total Orders in **Y-Axis** for comparison**.**
+Similar to Metric Sheet, at Visualization Settings simply choose a Combination chart for visualization. Drag in Order Target and Total Orders in **Y-Axis** for comparison**.**
 Result: 
-![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-column-chart.png)
+![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-combination-chart.png)
 
 ### Metric KPI 
 If you just want to display the goal metric as a single value, Metric KPI is what you need. Drag in your Total Orders dimension in the Value and the Order Target dimension in the **Comparison Value.**
