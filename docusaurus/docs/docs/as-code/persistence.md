@@ -3,17 +3,17 @@ title: "Persistence Query Model"
 sidebar_label: Persistence Query Model
 ---
 
+:::info
+ Only the Production version of your Persistence(s) will be executed. Therefore, please remember to **DEPLOY TO PRODUCTION** when you create (or modify) a Persistence for Holistics to execute it properly. 
+:::
+
 ## What is Persistence?
 
 Model Persistence is the process of writing your data from your query model to your data warehouse to either make it available for querying, or to improve query performance.
 
 ## Creating persistent table
 
-:::info
 
-Do note that Holistics will only execute the Persistence version on Production. Therefore, if you first create (or modify) Persistence and set trigger for it, you will need to **DEPLOY TO PRODUCTION** for the Persistence to be executed properly
-
-:::
 
 In order to add the persistence to your query model, just simply add `persistence:`   param to your query model
 
