@@ -102,7 +102,7 @@ GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
 
 - From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
     
-    ![](https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png)
+    ![New data source](https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png)
     
 - Click **New Data Source** button, and select **Snowflake** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
