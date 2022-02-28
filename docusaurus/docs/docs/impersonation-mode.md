@@ -1,7 +1,8 @@
 ---
-title: "Impersonation Mode"
+title: "Log In As Another User"
+slug: "log-in-as-another-user"
 ---
-## Impersonation (View and Edit as other users)
+## Impersonation mode (View and Edit as other users)
 
 As an Admin, you may need to *impersonate* other users on various occasions, for examples:
 - When you want to check you have correctly implemented some permission controls.
