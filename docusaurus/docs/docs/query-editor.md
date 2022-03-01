@@ -15,11 +15,19 @@ Beside the [Dataset](/docs/datasets.md), Holistics also has the **SQL Editor** a
 
 </figure>
 
+## How to access SQL Editor tool
+
+In your home page, simply click on the SQL Editor button in the Top Navigation Bar. 
+
+![](https://cdn.holistics.io/docs/updated-sql-editor1.png)
+
+
+
 ## Running non-select SQL queries
 
 By default, Holistics only allows SELECT statements to run against your database. However, you can still run non-SELECT statements (like INSERT, UPDATE, DROP, CREATE, GRANT...) in the SQL Editor by toggling on **Non-select query** option:
 
-![](https://cdn.holistics.io/docs/v2/readme/2e1ecbd-nonselect.png)
+![](https://cdn.holistics.io/docs/updated-sql-editor.png)
 
 If this is not toggled on, the non-SELECT query will be invalidated by Holistics.
 
