@@ -34,6 +34,9 @@ This is especially important when you send daily [email reports](https://docs.ho
 Holistics solves this by allowing you to adjust a setting called **"Organization Timezone"**. This indicates the timezone that the business operates in.
 
 Behind the scene, Holistics converts all timestamps and relative dates to the specified timezone before going with the calculation. Holistics does that by detecting the timezone used by your databases and rewriting the SQL queries to convert to the Organization Timezone.
+:::info
+Some special databases require an additional setup for timezone information. [Read more](#supported-databases).  
+:::
 
 ### How to change Organization Timezone
 To change this setting, go to Admin Settings > General Settings > Organization Timezone:
