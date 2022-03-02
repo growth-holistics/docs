@@ -7,7 +7,6 @@ The current Holistics CLI version is: 0.4.0
 - Requirements:
   -  Ruby 2.4
 
-**Note:** This CLI is currently incompatabile with Ruby 2.5+. 
 :::
 
 
@@ -16,9 +15,6 @@ Holistics CLI is an interface to Holistics Data Preparation module (like data tr
 
 ## Setting Up
 
-:::info Ruby 2.5+ compatibility issues
-Currently, the Holistics CLI encounters some unexpected compatibility issues on Ruby 2.5 or later. We are working on it!
-:::
 ### Linux/Mac OSX
  If you are using Linux/Mac OSX, we suggest you install it with RVM:
 
