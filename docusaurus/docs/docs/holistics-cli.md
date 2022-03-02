@@ -4,8 +4,8 @@ title: "Holistics CLI"
 :::tip Note
 The current Holistics CLI version is: 0.4.0
 
-- Minimum Requirements:
-  -  Ruby 2.4
+Requirements:
+  -  Ruby 2.7
 
 :::
 
