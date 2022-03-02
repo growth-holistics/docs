@@ -2,17 +2,33 @@
 title: "Admin Settings"
 ---
 
-The Admin settings can be accessed by going to Organization -> [More Settings](https://secure.holistics.io/manage/settings).
+## How to access Admin Settings
 
-## General Settings
 
-### Timezone
 
-Read more in [Timezone Settings](/docs/datetimes/timezones.md) page.
+You can access **Admin Settings** by going to: Your home page -> Organization Settings -> [More Settings](https://secure.holistics.io/manage/settings).
+
+
+Alternatively, you can navigate to:  <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> General Settings. 
+
+![](https://cdn.holistics.io/docs/settings.png)
+
+
+
 
 ## Friendly Loading Message
 
-Please check [Friendly Loading Message](friendly-loading-messages.md)
+<!-- Please check [Friendly Loading Message](friendly-loading-messages.md) -->
+
+By default, Holistics will display friendly messages when a Dashboard, Widget or Report is being loaded. 
+
+![](https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif)
+
+
+Disable this feature by toggling off **Friendly Loading Messages** option under **General Settings**.
+
+![](https://cdn.holistics.io/docs/readme/0fbb14c-51241806-2a3c2000-19b1-11e9-9fb2-126219664de6.png)
 
 
 ## Email Schedule Settings
@@ -24,16 +40,22 @@ This setting will help you to edit Sender Name, Sender's Email Address and Infor
 
 However, for some technical reason, after changing the Sender's Name and Email, sometimes emails will be sent to the Spam box, so please avoid using this if possible.
 
-## Chart Color Palettes
+## Colors 
+### Chart Color Palettes
 
 <div>
-<p>Check <a href="https://docs.holistics.io/docs/themes-and-colors#color-palettes"> Color Palettes</a> for more information</p>
+<p>See <a href="https://docs.holistics.io/docs/themes-and-colors#color-palettes"> Color Palettes</a> for more information.</p>
 </div>
 
 
 
 ## Chart Visualization Settings
 
+### Set Limit on Visualization Records
+
+This setting allows you to set a cap on maximum records to be rendered into visualizations. This prevents users' browsers from crashing due to fetching too many records. 
+
+By default, the limit is 5000 records.
 
 ![](https://cdn.holistics.io/docs/readme/c4f5956-Screenshot_2.png)
 
@@ -51,7 +73,7 @@ Users could also set Default Cache Duration (120 minutes for example)
 
 <div>
   <p>
-   Please check <a href="https://docs.holistics.io/docs/job-queue-management"> Job Queue Management</a> docs
+   Please see <a href="https://docs.holistics.io/docs/job-queue-management"> Job Queue Management</a> doc for more information.
   </p>
 </div>
 
@@ -59,23 +81,53 @@ Users could also set Default Cache Duration (120 minutes for example)
 
 ## Maintenance Mode
 
+Maintenance Mode is useful when you need to temporarily block non-admin members from accessing your Holistics workspace. 
 
-![](https://cdn.holistics.io/docs/readme/970faf5-Screenshot_4.png)
+You can also setup a custom message to visitors during this downtime. 
+
+![](https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode.png)
+
+A member with **Admin** role can perform operations in the workspace normally, with the exception of scheduled jobs being disabled. A notification bar will be displayed to remind them that this mode is on. 
+
+![](https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode1.png)
+
+Non-admin members will see a maintenance notice upon logging in. 
+
+![](https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode2.png)
 
 
-## Security
+
+## Security Settings
+
+![](https://cdn.holistics.io/docs/security.png)
+
+### Login Mechanism 
+
+You can choose to allow password-based login and/ or (just) Google login by selecting the corresponding option.
+
+### Allow Support Impersonation
+
+Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation](support-impersonation) doc.
 
 
-![](https://cdn.holistics.io/docs/readme/451b787-Screenshot_5.png)
+## Single Sign On 
+
+This setting is only available in our Professional plan.
+
+![](https://cdn.holistics.io/docs/single-sign-on.png)
+
+Toggle this option on to enable Single Sign On for your team. 
 
 
 ## IP Whitelisting
+
 
 
 ![](https://cdn.holistics.io/docs/readme/f319f18-Screenshot_6.png)
 
 
 <div>
-  <p>Check <a href="https://docs.holistics.io/docs/whitelist-ip-addresses">IP Whitelisting</a> for more information</p>
+  <p>Please check <a href="https://docs.holistics.io/docs/whitelist-ip-addresses">IP Whitelisting</a> for more information.</p>
 </div>
+
 
