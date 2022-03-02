@@ -1,23 +1,35 @@
 ---
-title: "Admin Settings"
+title: "Administration Settings"
 ---
 
-## How to access Admin Settings
+## How to access Administration Settings
 
-
-
-You can access **Admin Settings** by going to: Your home page -> Organization Settings -> [More Settings](https://secure.holistics.io/manage/settings).
+You can access the **Settings** dashboard by going to: Your home page -> Organization Settings -> [More Settings](https://secure.holistics.io/manage/settings).
 
 
 Alternatively, you can navigate to:  <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> General Settings. 
+menu </span> Menu -> Settings. 
 
 ![](https://cdn.holistics.io/docs/settings.png)
 
 
+## General Settings
+
+![](https://cdn.holistics.io/docs/general-settings.png)
 
 
-## Friendly Loading Message
+### Timezone
+
+Please refer to [Timezone](datetimes/timezones) for more information. 
+
+
+### Week Start Day
+
+
+Please refer to [Week Start Day](datetimes/week-start-day) for more information.
+
+
+### Friendly Loading Message
 
 <!-- Please check [Friendly Loading Message](friendly-loading-messages.md) -->
 
@@ -42,6 +54,8 @@ However, for some technical reason, after changing the Sender's Name and Email, 
 
 ## Colors 
 ### Chart Color Palettes
+
+![](https://cdn.holistics.io/docs/color-settings.png)
 
 <div>
 <p>See <a href="https://docs.holistics.io/docs/themes-and-colors#color-palettes"> Color Palettes</a> for more information.</p>
