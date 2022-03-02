@@ -17,10 +17,6 @@ menu </span> Menu -> General Settings.
 
 
 
-## Timezone
-
-Read more in [Timezone Settings](/docs/datetimes/timezones.md) page.
-
 ## Friendly Loading Message
 
 <!-- Please check [Friendly Loading Message](friendly-loading-messages.md) -->
@@ -44,7 +40,8 @@ This setting will help you to edit Sender Name, Sender's Email Address and Infor
 
 However, for some technical reason, after changing the Sender's Name and Email, sometimes emails will be sent to the Spam box, so please avoid using this if possible.
 
-## Chart Color Palettes
+## Colors 
+### Chart Color Palettes
 
 <div>
 <p>See <a href="https://docs.holistics.io/docs/themes-and-colors#color-palettes"> Color Palettes</a> for more information.</p>
@@ -110,7 +107,7 @@ You can choose to allow password-based login and/ or (just) Google login by sele
 
 ### Allow Support Impersonation
 
-Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation](impersonation-mode) doc.
+Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation](support-impersonation) doc.
 
 
 ## Single Sign On 
