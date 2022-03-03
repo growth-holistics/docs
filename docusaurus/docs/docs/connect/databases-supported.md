@@ -4,7 +4,7 @@ title: "Supported Databases"
 
 ## SQL-supported databases
 
-Holistics currently support the following SQL databases:
+Holistics currently support the following SQL databases/ data sources:
 
 - PostgreSQL
 - MySQL
@@ -27,8 +27,8 @@ Besides the SQL connectors, Holistics also support a few non-SQL data sources: *
 
 To work with these sources, please use our [Import Model](/docs/import-models.md) concept to load them into your SQL database.
 
-## Support for other sources
+## Support for other data sources
 
-For **NoSQL sources** (MongoDB, CouchDB, etc) and **application sources** (Salesforce, Hubspot, Facebook Ads), we [recommend](https://www.holistics.io/books/setup-analytics/a-simple-setup-for-people-just-starting-out/) you use a dedicated ETL/EL
+For **NoSQL data sources** (MongoDB, CouchDB, etc) and **application data sources** (Salesforce, Hubspot, Facebook Ads), we [recommend](https://www.holistics.io/books/setup-analytics/a-simple-setup-for-people-just-starting-out/) you use a dedicated ETL/EL
 tool, load the data into your data warehouse, and use Holistics to visualize them.
 
