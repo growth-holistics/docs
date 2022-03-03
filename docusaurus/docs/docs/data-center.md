@@ -66,10 +66,15 @@ When logging into Holistics, it is important to choose the correct data center.
 
 ## Can I migrate my account from one region (data center) to another center?
 
+:::info Important!
+
+Please note that we **do not** support migrating from US/EU server back to APAC server at the moment. 
+:::
+
 Yes. If you already operate on one data center and need to move to another, we support this through a manual process as described below.
 
 - We will need you to whitelist our EU (or US) application server ([IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist)) before we start the migration.
-- The migration process might take around 30 min - 1 hour.
+- The migration process might take around 6 hours - 12 hours. 
     - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with Admin role, **cannot access** Holistics' features. In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
     - **All your users’ passwords will be reset**. We will need to reset your passwords during the migration.
         1. For User passwords: We will send out reset-password emails to your existing users after the migration
