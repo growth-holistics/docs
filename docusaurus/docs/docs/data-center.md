@@ -74,13 +74,13 @@ Please note that we **do not** support migrating from US/EU server back to APAC 
 Yes. If you already operate on one data center and need to move to another, we support this through a manual process as described below.
 
 - We will need you to whitelist our EU (or US) application server ([IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist)) before we start the migration.
-- The migration process might take around 6 hours - 12 hours. 
+- The migration process typically take around 6 hours - 12 hours. 
     - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with Admin role, **cannot access** Holistics' features. In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
     - **All your users’ passwords will be reset**. We will need to reset your passwords during the migration.
-        1. For User passwords: We will send out reset-password emails to your existing users after the migration
-        2. For Shareable links: We will generate new random passwords and send the new passwords to you after the migration
+        -  **For User Passwords:** The users would need to generate new passwords by clicking on *Forgot your password?* upon their first login to the new server. 
+        -  **For Shareable Link Passwords:** All passwords would be reset and you will need to configure them manually again. Please refer [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
 
-Please take notice that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises, we can always retry the migration.
+Please take note that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises,** we can always retry the migration**.
 
 For more information, please contact us at support@holistics.io, and we will assist you on a case-by-case basis.
 
