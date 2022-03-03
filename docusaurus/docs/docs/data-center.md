@@ -75,6 +75,7 @@ Please note that we **do not** support migrating from US/EU server back to APAC 
 
 If you already operate on one data center and need to move to another, we support this through a manual process as described below.
 
+- Please request your migration via our Migration Request form [here](https://www.jotform.com/form/220589454934466). 
 - [IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist) for our EU (or US) application server is needed before we start the migration.
 - The migration process typically takes around **6 hours - 12 hours**. 
     - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features. In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
@@ -93,6 +94,8 @@ After the 4-week period, the old workspace will be deprecated automatically.
 ### Best practices for a successful migration 
 
 ### ✅ Read the migration doc carefully and prepare the necessary resources needed for the migration. 
+
+It is advisable to consider the pros and cons of the migration scrupulously. Please do not hesitate to reach out for Holistics agents if you need more professional consultation before coming to a decision.
 
 ### ✅ Check carefully for anomalies after the migration and inform Holistics ASAP so that we can retry the migration. 
 
