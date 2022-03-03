@@ -64,23 +64,46 @@ When logging into Holistics, it is important to choose the correct data center.
 
 <img src="https://cdn.holistics.io/docs/data-center-3.png" width="400" height="450"   style={{ display: 'block', margin: "0 auto" }} />
 
-## Can I migrate my account from one region (data center) to another center?
+## Migrate to another Data Center
 
 :::info Important!
 
 Please note that we **do not** support migrating from US/EU server back to APAC server at the moment. 
 :::
 
-Yes. If you already operate on one data center and need to move to another, we support this through a manual process as described below.
+### Migration Process
 
-- We will need you to whitelist our EU (or US) application server ([IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist)) before we start the migration.
-- The migration process typically take around 6 hours - 12 hours. 
-    - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with Admin role, **cannot access** Holistics' features. In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
+If you already operate on one data center and need to move to another, we support this through a manual process as described below.
+
+- [IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist) for our EU (or US) application server is needed before we start the migration.
+- The migration process typically takes around **6 hours - 12 hours**. 
+    - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features. In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
     - **All your users’ passwords will be reset**. We will need to reset your passwords during the migration.
         -  **For User Passwords:** The users would need to generate new passwords by clicking on *Forgot your password?* upon their first login to the new server. 
         -  **For Shareable Link Passwords:** All passwords would be reset and you will need to configure them manually again. Please refer [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
 
 Please take note that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises,** we can always retry the migration**.
+
+### Old Tenant's Retention Period
+
+After the migration, all users will retain access to their old Holistics workspace for **4 weeks**. This is a precautionary measure to help your team confirm the migration is done correctly. 
+
+After the 4-week period, the old workspace will be deprecated automatically. 
+
+### Best practices for a successful migration 
+
+### ✔️ Read the migration doc carefully and prepare the necessary resources needed for the migration. 
+
+### ✔️ Check carefully for anomalies after the migration and inform Holistics ASAP so that we can retry the migration. 
+
+Your old tenant, along with all your information, will not be modified or removed for a set time period. Therefore, if errors arise from the current migration, Holistics can safely retry it. 
+
+### ❌ Rush to create new definitions (reports, data models, etc.) without confirming the migration is accurate.
+In the case that a migration needs to be rerun, you will risk losing all newly created definitions. 
+
+
+
+
 
 For more information, please contact us at support@holistics.io, and we will assist you on a case-by-case basis.
 
