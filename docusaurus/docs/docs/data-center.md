@@ -92,9 +92,9 @@ After the 4-week period, the old workspace will be deprecated automatically.
 
 ### Best practices for a successful migration 
 
-### ✔️ Read the migration doc carefully and prepare the necessary resources needed for the migration. 
+### ✅ Read the migration doc carefully and prepare the necessary resources needed for the migration. 
 
-### ✔️ Check carefully for anomalies after the migration and inform Holistics ASAP so that we can retry the migration. 
+### ✅ Check carefully for anomalies after the migration and inform Holistics ASAP so that we can retry the migration. 
 
 Your old tenant, along with all your information, will not be modified or removed for a set time period. Therefore, if errors arise from the current migration, Holistics can safely retry it. 
 
