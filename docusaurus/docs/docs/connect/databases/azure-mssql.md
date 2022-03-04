@@ -11,7 +11,7 @@ This page describes how to connect your Azure MS SQL database to Holistics as a 
 There are 3 main steps to get started using Azure MS SQL database with Holistics:
 
 1. Allow Holistics’IP addresses by creating firewall rules in your Azure database settings.
-2. Create a dedicated database user and Grant privileges [`Read` & `Write`](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission).
+2. Create a dedicated database user and Grant privileges [`Read` & `Write`](/docs/connect/create-db-user#read-only-or-write-permission).
 3. Connect Azure MS SQL database to Holistics as a data source.
 
 ## Step-by-step instructions
@@ -27,7 +27,7 @@ There are 3 main steps to get started using Azure MS SQL database with Holistics
 We then chose TLS 1.2 and add [firewall rule](https://docs.microsoft.com/en-us/azure/azure-sql/database/firewall-configure) 
 
 - Specific the Rule name
-- Specify Holistics’s IP addresses in the **Start IP** and **End IP** fields as per your [region](https://docs.holistics.io/docs/connect/ip-whitelisting) (the IP addresses are also listed in the [Data Source Connection Form](https://secure.holistics.io/manage/data_sources))
+- Specify Holistics’s IP addresses in the **Start IP** and **End IP** fields as per your [region](/docs/connect/ip-whitelisting) (the IP addresses are also listed in the [Data Source Connection Form](https://secure.holistics.io/manage/data_sources))
 
 For example, if you’re in APAC, you need to add 2 new rules using the following IP address:
 
