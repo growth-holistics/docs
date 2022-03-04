@@ -1,5 +1,6 @@
 ---
 title: "Supported Databases"
+description: "View the list of SQL databases that Holistics currently support: PostgreSQL, MySQL, SQL Server, BigQuery, Redshift, Snowflake, Presto, Clickhouse, AWS Athena."
 ---
 
 ## SQL-supported databases
