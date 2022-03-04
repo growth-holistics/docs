@@ -1,10 +1,11 @@
 ---
-title: "Customer Support Resources"
-description: This documentation describes the Customer Support resources for Holistics customers.
+title: "Customer Support"
+description: "This documentation describes the Customer Support resources for Holistics customers."
 
 ---
 
 ## How to reach our Support team
+
 If you have questions or need our help with Holistics, you can reach us via the **Contact Support** form in the application, or drop us an email at [support@holistics.io](mailto:support@holistics.io).
 
 ![](https://cdn.holistics.io/docs/v3/customer-support/contact-support.png)
