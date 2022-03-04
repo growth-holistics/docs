@@ -25,7 +25,7 @@ Since each database has their own unique features, not all functionalities in Ho
 
 Besides the SQL connectors, Holistics also support a few non-SQL data sources: **CSV/Excel files**, **Google Spreadsheets**.
 
-To work with these sources, please use our [Import Model](/docs/import-models.md) concept to load them into your SQL database.
+To work with these sources, please use our [Import Model](/docs/import-models.md) to load them into your SQL database.
 
 ## Support for other data sources
 
