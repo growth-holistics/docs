@@ -284,7 +284,7 @@ module.exports = {
       type: 'category',
       label: 'Adminstration',
       items: [
-        'docs/data-center',
+        'docs/data-centers',
         'docs/data-caching',
         'docs/concurrent-workers',
         'docs/job-queue-management',

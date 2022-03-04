@@ -1,6 +1,5 @@
 ---
 title: "Data Centers"
-slug: data-centers
 ---
 
 ## Holistics’ Data Centers
@@ -64,7 +63,7 @@ When logging into Holistics, it is important to choose the correct data center.
 
 <img src="https://cdn.holistics.io/docs/data-center-3.png" width="400" height="450"   style={{ display: 'block', margin: "0 auto" }} />
 
-## Migrate to another Data Center
+## Migrating to another Region
 
 :::info Important!
 
@@ -78,10 +77,11 @@ If you already operate on one data center and need to move to another, we suppor
 - Please request your migration via our Migration Request form [here](https://www.jotform.com/form/220589454934466). 
 - [IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist) for our EU (or US) application server is needed before we start the migration.
 - The migration process typically takes around **6 hours - 12 hours**. 
-    - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features. In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
-    - **All your users’ passwords will be reset**. We will need to reset your passwords during the migration.
-        -  **For User Passwords:** The users would need to generate new passwords by clicking on *Forgot your password?* upon their first login to the new server. 
-        -  **For Shareable Link Passwords:** All passwords would be reset and you will need to configure them manually again. Please refer [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
+- During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features.
+  - In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
+- **All your users’ passwords will be reset**. We will need to reset your passwords during the migration.
+    -  **For User Passwords:** The users would need to generate new passwords by clicking on *Forgot your password?* upon their first login to the new server. 
+    -  **For Shareable Link Passwords:** All passwords would be reset and you will need to configure them manually again. Please refer [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
 
 Please take note that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises,** we can always retry the migration**.
 
@@ -93,15 +93,16 @@ After the 4-week period, the old workspace will be deprecated automatically.
 
 ### Best practices for a successful migration 
 
-### ✅ Read the migration doc carefully and prepare the necessary resources needed for the migration. 
+**✅ Read the migration doc carefully and prepare the necessary resources needed for the migration.**
 
 It is advisable to consider the pros and cons of the migration scrupulously. Please do not hesitate to reach out for Holistics agents if you need more professional consultation before coming to a decision.
 
-### ✅ Check carefully for anomalies after the migration and inform Holistics ASAP so that we can retry the migration. 
+**✅ Check carefully for anomalies after the migration and inform Holistics ASAP so that we can retry the migration.**
 
 Your old tenant, along with all your information, will not be modified or removed for a set time period. Therefore, if errors arise from the current migration, Holistics can safely retry it. 
 
-### ❌ Rush to create new definitions (reports, data models, etc.) without confirming the migration is accurate.
+**❌ Rush to create new definitions (reports, data models, etc.) without confirming the migration is accurate.**
+
 In the case that a migration needs to be rerun, you will risk losing all newly created definitions. 
 
 
