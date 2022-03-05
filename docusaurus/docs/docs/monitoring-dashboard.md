@@ -190,14 +190,14 @@ The built-in filter allows you to narrow down jobs that fit your pre-defined set
 
 This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](job-queue-management#job-status).
 
-![](https://cdn.holistics.io/docs/filter3.png)
+![](https://cdn.holistics.io/docs/job-status-filter.png)
 
 
 ### Source Type Filter
 
 This filter is useful to discover all jobs that have been fired by a particular type of resources.
 
-![](https://cdn.holistics.io/docs/filter4.png)
+![](https://cdn.holistics.io/docs/source-type-filter.png)
 
  Below is the list of all possible source types. 
 
