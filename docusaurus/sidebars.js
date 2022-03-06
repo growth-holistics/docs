@@ -319,6 +319,7 @@ module.exports = {
       label: '3.0 to 4.0 Migration',
       items: [
         'docs/migrate-to-v4/check-product-version',
+        'docs/migrate-to-v4/3.0-vs-4.0'
       ],
     },
     {
