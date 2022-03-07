@@ -248,7 +248,8 @@ module.exports = {
         'docs/access-control/row-level-permission',
         'docs/access-control/column-level-permission',
         'docs/restrict-access-by-ip',
-        'docs/sso-config', 
+        'docs/sso-config',
+        'docs/access-control/date-based-access-control', 
       ],
     },
     {
