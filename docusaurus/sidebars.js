@@ -350,6 +350,14 @@ module.exports = {
     },
     {
       type: 'category',
+      label: 'Billing & Subscription',
+      items: [
+        'docs/billing-and-subscription/subscriptions',
+        'docs/billing-and-subscription/billing',
+      ]
+    },
+    {
+      type: 'category',
       label: 'Security & Compliance',
       items: [
         'docs/data-security',
@@ -491,7 +499,7 @@ module.exports = {
   ],
   faqs: [
     'faqs/intro',
-    'faqs/billing-and-subscriptions',
+    // 'faqs/billing-and-subscriptions',
     'faqs/create-reports-from-sql',
     'faqs/fan-out-issue',
     'faqs/troubleshoot-modeling',
