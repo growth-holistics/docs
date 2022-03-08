@@ -602,3 +602,7 @@ redirects:
   # Google Spreadsheet set up redirects
   - src: /docs/google-spreadsheets-setup
     dst: /guides/import-data-from-google-sheet
+
+  # FAQ Billing and Subscription redirects
+  - src: /faqs/billing-and-subscriptions
+    dst: /docs/billing-and-subscription/billing
