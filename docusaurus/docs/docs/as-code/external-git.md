@@ -1,0 +1,34 @@
+---
+title: "Connect to an external git repo"
+sidebar_label: Connect to an external git repo
+---
+
+## Why need to connect to an external git repo? 
+
+This has several benefits include:
+
+- You can have your own backup version of your analytics code.
+- You can apply proper data governance process by enforcing review (pull request or merge request) before someone click deploy to production.
+- You can leverage your own local editor (VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently. 
+
+
+## How to connect to your external repo?
+
+1. Create an empty Git repository (without a README) hosted at GitHub or GitLab.
+2. Navigate to the Version Control settings page
+    ![](https://cdn.holistics.io/docs/v4/git-integration/connect-to-git.png)
+
+3. Get the SSH URL for the external Git repository
+4. Paste the SSH URL into the “SSH URL” field on the Version Control settings page:
+5. Copy the “Deploy Key” which Holistics provides on the Version Control settings page and paste it into the Settings for the repository:
+    ![](https://cdn.holistics.io/docs/v4/git-integration/git-deploy.png)
+    
+    - Be sure to select the Allow write access option because Holistics requires this setting in order to make and deploy changes.
+    ![](https://cdn.holistics.io/docs/v4/git-integration/allow-write.png)
+
+6. Navigate back to the Version Control settings page and click “Test connection”.
+7. Once the connection is successfully established, a new `master` branch appears in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the Production branch. 
+
+Note: 
+- Any changes made in Holistics will be synced to the External Repo at the corresponding branches
+- Any changes merged into the `master` branch in Git will be reflected in the Holistics. But it won't affect your production directly, you will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can deploy to production. 
