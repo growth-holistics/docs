@@ -344,6 +344,7 @@ module.exports = {
           ],
         },
         'docs/git-version-control',
+        'docs/as-code/external-git',
         'docs/as-code/reporting-validation',
         'docs/dbt-integration',
       ],
