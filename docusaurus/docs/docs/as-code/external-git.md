@@ -3,6 +3,8 @@ title: "Connect to an external git repo"
 sidebar_label: Connect to an external git repo
 ---
 
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+
 ## Why need to connect to an external git repo? 
 
 This has several benefits include:
