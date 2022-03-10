@@ -33,7 +33,7 @@ Alternatively, find them in your **Data Source Connection Form.**
 
 <br/>
 
-If you are not sure how to whitelist an IP address, check out our guide [here](connect/connect-direct.md). 
+If you are not sure how to whitelist an IP address, check out our guide [here](connect/ip-whitelisting.md). 
 
 ## How do I know which data center I'm on?
 
