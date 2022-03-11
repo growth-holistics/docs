@@ -118,6 +118,7 @@ module.exports = {
           items: [
             'docs/widget-types',
             'docs/add-widget',
+            'docs/other-widget-operations'
           ]
         },
         {
