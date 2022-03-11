@@ -165,6 +165,20 @@ module.exports = {
     },
     {
       type: 'category',
+      label: 'Sharing Data Externally',
+      items: [
+        'docs/delivery/export-data',
+        'docs/delivery/shareable-links',
+        'docs/delivery/email-schedules',
+        'docs/delivery/sftp-schedules',
+        'docs/delivery/slack-schedules',
+        'docs/delivery/google-sheets',
+        'docs/delivery/azure-blob-schedules',
+        'docs/delivery/data-alert',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Advanced Modeling',
       items: [
         // 'docs/model-fields',
@@ -268,44 +282,6 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Sharing Data Externally',
-      items: [
-        'docs/delivery/export-data',
-        'docs/delivery/shareable-links',
-        'docs/delivery/email-schedules',
-        'docs/delivery/sftp-schedules',
-        'docs/delivery/slack-schedules',
-        'docs/delivery/google-sheets',
-        'docs/delivery/azure-blob-schedules',
-        'docs/delivery/data-alert',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Adminstration',
-      items: [
-        'docs/data-centers',
-        'docs/data-caching',
-        'docs/concurrent-workers',
-        'docs/job-queue-management',
-        'docs/enterprise-features',
-        'docs/settings',
-        'docs/monitoring-dashboard',
-        'docs/impersonation-mode'
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Customer Support',
-      items: [
-        'docs/customer-support',
-        'docs/support-impersonation',
-        'docs/support-request',
-        'guides/support-ticket',
-      ],
-    },
-    {
-      type: 'category',
       label: '2.0 to 3.0 Migration',
       items: [
         'docs/migrate-to-v3/check-product-version',
@@ -347,6 +323,17 @@ module.exports = {
         'docs/dbt-integration',
       ],
     },
+
+    {
+      type: 'category',
+      label: 'Internal Mechanism',
+      items: [
+        'docs/data-centers',
+        'docs/data-caching',
+        'docs/concurrent-workers',
+        'docs/job-queue-management',
+      ],
+    },
     {
       type: 'category',
       label: 'Billing & Subscription',
@@ -354,6 +341,30 @@ module.exports = {
         'docs/billing-and-subscription/subscriptions',
         'docs/billing-and-subscription/billing',
       ]
+    },
+    {
+      type: 'category',
+      label: 'Adminstration',
+      items: [
+        // 'docs/data-centers',
+        // 'docs/data-caching',
+        // 'docs/concurrent-workers',
+        // 'docs/job-queue-management',
+        'docs/enterprise-features',
+        'docs/settings',
+        'docs/monitoring-dashboard',
+        'docs/impersonation-mode'
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Customer Support',
+      items: [
+        'docs/customer-support',
+        'docs/support-impersonation',
+        'docs/support-request',
+        'guides/support-ticket',
+      ],
     },
     {
       type: 'category',
