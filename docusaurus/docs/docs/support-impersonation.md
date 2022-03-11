@@ -9,11 +9,11 @@ Support Impersonation mode allows Holistics agents to interact with your resourc
 
 For more information on Impersonation feature, please refer to [Log In As Another User](log-in-as-another-user).
 
-### Why Support Impersonation is necessary
+## Why Support Impersonation is necessary
 What a user can see/ access is dependent upon their roles, configurations, etc. In some cases, it is difficult for Holistics agents to replicate complex support scenarios on our side. Granting us to the permission to impersonate your account is a way to troubleshoot your issues faster. 
 
 
-### How to enable Support Impersonation
+## How to enable Support Impersonation
 
 :::info Important: Whitelist Holistics IP Address 
 
