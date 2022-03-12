@@ -186,6 +186,7 @@ module.exports = {
         'docs/modeling/query-syntax',
         'docs/modeling/non-additive-measures',
         'docs/holistics-expression',
+        'docs/holistics-expression-functions',
         'docs/data-types',
         'docs/storage-settings',
       ],
