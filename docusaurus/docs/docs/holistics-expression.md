@@ -39,7 +39,8 @@ Holistics Expression provides a unified syntax against different SQL dialects fo
 With more complicated measures that involve more models, since we know what you are computing, which models and relationships are involved, we can dynamically prepare these dependencies in different parts of the final query with respect to correctness and performance.
 
 ## Supported Functions
-
+Please refer to [Holistics Expression Reference](holistics-expression-reference) for more information.
+<!-- 
 ### Aggregators
 
 Aggregators are functions that group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...).
@@ -611,7 +612,7 @@ Return
 |      created_at      | epoch(created_at)|
 | -------------------- | ---------------- | 
 | 2018-06-12 09:26:49  |     1528795609   | 
-| 2018-06-12           |     1528795600   | 
+| 2018-06-12           |     1528795600   |  -->
 
 ## FAQs
 
