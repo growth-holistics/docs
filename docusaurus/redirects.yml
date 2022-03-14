@@ -606,3 +606,7 @@ redirects:
   # FAQ Billing and Subscription redirects
   - src: /faqs/billing-and-subscriptions
     dst: /docs/billing-and-subscription/billing
+
+  # /explore-data redirect
+  - src: /docs/explore-data
+    dst: /docs/how-data-exploration-works
