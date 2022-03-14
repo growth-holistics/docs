@@ -30,7 +30,7 @@ If you click in a model file, the metadata shows you how the model is used in th
 
 ![Input Model Name when creating transform model](https://holistics-cdn.s3.amazonaws.com/docs/data_transform/doc-create-transform-model-edit-name.png)
 
-### Model label[
+### Model label
 
 Data Analysts usually name the models their own ways and it's occasionally hard for Explorers / Business Users to understand. That's why we need **Model label.**
 
