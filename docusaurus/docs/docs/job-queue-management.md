@@ -4,7 +4,7 @@ id: job-queue-management
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
-- [Job Monitoring Dashboard](data-security#how-do-i-track-what-datareports-my-team-has-accessed)
+- [Job Monitoring Dashboard](monitoring-dashboard)
 :::
 
 
