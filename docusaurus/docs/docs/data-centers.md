@@ -70,12 +70,10 @@ When logging into Holistics, it is important to choose the correct data center.
 Please note that we **do not** support migrating from US/EU server back to APAC server at the moment. 
 :::
 
-### Migration Process
+### What you need to know about the migration
 
-If you already operate on one data center and need to move to another, we support this through a manual process as described below.
+If you already operate on one data center and need to move to another, please request your migration via our Migration Request form [here](https://www.jotform.com/form/220589454934466). 
 
-- Please request your migration via our Migration Request form [here](https://www.jotform.com/form/220589454934466). 
-- [IP Whitelisting](https://docs.holistics.io/docs/connect/ip-whitelisting#ip-addresses-to-whitelist) for our EU (or US) application server is needed before we start the migration.
 - The migration process typically takes around **6 hours - 12 hours**. 
 - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features.
   - In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
@@ -83,7 +81,48 @@ If you already operate on one data center and need to move to another, we suppor
     -  **For User Passwords:** The users would need to generate new passwords by clicking on *Forgot your password?* upon their first login to the new server. 
     -  **For Shareable Link Passwords:** All passwords would be reset and you will need to configure them manually again. Please refer [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
 
-Please take note that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises,** we can always retry the migration**.
+Please take note that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises, **we can always retry the migration**.
+
+### What you need to prepare for the migration
+
+If you are using [Direct Connection](connect/connect-direct) method to connect to Holistics, [IP Whitelisting](connect/ip-whitelisting) for our EU (or US) application server is needed **before we start the migration**.
+
+If you are connecting to Holistics by [Reverse Tunnel](connect/connect-tunnel) method, after Holistics **have done the migration**, you will need to follow these steps to set up a new tunnel connection in your new tenant:
+- **Step 1: Login to your new US/ EU tenant**
+    - US login link: [https://us.holistics.io](https://us.holistics.io/)
+    - EU login link: [https://eu.holistics.io](https://eu.holistics.io/)
+    
+    If you cannot log in to Holistics, you may need to click *Forgot your password?* and reset your password. 
+    
+- **Step 2: Create a new data source using Reverse Tunnel, connecting to your database**
+    
+    After the migration, you will find your old data sources remaining in your new account. However, they are now unusable and you need to re-create a new one:
+
+    - Go to **Organization Settings > Data Sources**
+
+    ![](https://cdn.holistics.io/docs/guides/data-center/step1.png)
+
+    - Choose **+ New Data Source** > Create a new Data Source using Reverse Tunnel. Fill in your data source information. 
+  
+    Refer to [Tunnel Connection](connect/connect-tunnel) document for more information on how to setup a tunnel connection.
+    
+    <img src="https://cdn.holistics.io/docs/guides/data-center/step2.png" width="400" height="450" style={{ display: 'block', margin: "0 auto" }} />
+    
+    - Repeat for all of your APAC data sources.
+
+**Step 3: Contact Holistics when you have done re-connecting all data sources** 
+
+If you have created multiple data sources, kindly prepare a list which lists out the old connections and their corresponding new names. This would help us know which pairs of data sources to be swapped. 
+
+```markdown
+- Old Data Source name 1 - New Data Source name 1
+- Old Data Source name 2 - New Data Source name 2
+...
+```
+
+After you have confirmed that new connections have been successfully created, we will swap configurations between your old (existing, unusable connections) and newly-created connections. 
+
+When the swapping is complete, you can delete your old connections and the migration is finished.
 
 ### Old Tenant's Retention Period
 
@@ -104,9 +143,6 @@ Your old tenant, along with all your information, will not be modified or remove
 **❌ Rush to create new definitions (reports, data models, etc.) without confirming the migration is accurate.**
 
 In the case that a migration needs to be rerun, you will risk losing all newly created definitions. 
-
-
-
 
 
 For more information, please contact us at support@holistics.io, and we will assist you on a case-by-case basis.
