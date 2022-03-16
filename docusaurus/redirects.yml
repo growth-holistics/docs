@@ -1,7 +1,6 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-
   - src: /guides/connect-aws-db
     dst: /docs/connect
 
@@ -610,3 +609,21 @@ redirects:
   # /explore-data redirect
   - src: /docs/explore-data
     dst: /docs/how-data-exploration-works
+
+  # Fix broken links
+  - src: /tutorials/docs/drill-through
+    dst: /docs/drill-through
+  - src: /tutorials/docs/delivery/email-schedules
+    dst: /docs/delivery/email-schedules
+  - src: /tutorials/docs/delivery/google-sheets
+    dst: /docs/delivery/google-sheets
+  - src: /docs/dashboards
+    dst: /docs/dashboard-intro
+  - src: /docs/filters/index
+    dst: /docs/filters
+  - src: /tutorials/docs/delivery/slack-schedules
+    dst: /docs/delivery/slack-schedules
+  - src: /docs/integration
+    dst: /docs/
+  - src: /tutorials/docs/charts/column-chart
+    dst: /docs/charts/column-chart
