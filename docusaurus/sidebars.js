@@ -354,10 +354,11 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Billing & Subscription',
+      label: 'Billing & Subscriptions',
       items: [
-        'docs/billing-and-subscription/subscriptions',
-        'docs/billing-and-subscription/billing',
+        'docs/billing-and-subscriptions/subscribe-to-a-plan',
+        'docs/billing-and-subscriptions/cancel-a-subscription',
+        'docs/billing-and-subscriptions/billing',
       ]
     },
     {
