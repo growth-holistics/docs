@@ -144,7 +144,7 @@ This option is used to trigger your persistence based on a certain condition or 
 
 ### Schedule trigger
 
-Your persistence will be executed at the exact time that you have set. Schedule trigger will be defined in the `schedule.aml` file like below
+Your persistence will be executed at the exact time that you have set. Schedule trigger will be defined in the `schedules.aml` file like below
 
 ```jsx
 import './cancelled_orders.model.aml' { orders, cancelled_orders }
