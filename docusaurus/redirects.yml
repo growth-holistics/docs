@@ -619,11 +619,11 @@ redirects:
     dst: /docs/delivery/google-sheets
   - src: /docs/dashboards
     dst: /docs/dashboard-intro
-  - src: /docs/filters/index
+  - src: /tutorials/docs/filters/index
     dst: /docs/filters
   - src: /tutorials/docs/delivery/slack-schedules
     dst: /docs/delivery/slack-schedules
-  - src: /docs/integration
+  - src: /docs/integrations
     dst: /docs/
   - src: /tutorials/docs/charts/column-chart
     dst: /docs/charts/column-chart
