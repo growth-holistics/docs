@@ -15,10 +15,10 @@ What a user can see/ access is dependent upon their roles, configurations, etc. 
 
 ## How to enable Support Impersonation
 
-:::info Important: Whitelist Holistics IP Address 
+<!-- :::info Important: Whitelist Holistics IP Address 
 
 If you have enabled [Restrict Access via IPs](restrict-access-by-ip) mode, please remember to whitelist Holistics Office IP Address (**154.73.214.220**) so that Holistics Agents can access your resources during Impersonation sessions. 
-:::
+::: -->
 
 Go to  <span style= {{ verticalAlign: "middle" }} class="material-icons">
 settings </span> Settings **>** [Security section](https://secure.holistics.io/manage/settings#form-security)  **>** Allow Support Impersonation.
