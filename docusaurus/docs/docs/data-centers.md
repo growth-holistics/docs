@@ -72,14 +72,15 @@ Please note that we **do not** support migrating from US/EU server back to APAC 
 
 ### What you need to know about the migration
 
-If you already operate on one data center and need to move to another, please request your migration via our Migration Request form [here](https://www.jotform.com/form/220589454934466). 
+If you already operate on one data center and need to move to another, please request your migration via our **Migration Request form** [here](https://www.jotform.com/form/220589454934466). 
 
 - The migration process typically takes around **6 hours - 12 hours**. 
 - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features.
   - In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
-- **All your users’ passwords will be reset**. We will need to reset your passwords during the migration.
-    -  **For User Passwords:** The users would need to generate new passwords by clicking on *Forgot your password?* upon their first login to the new server. 
-    -  **For Shareable Link Passwords:** All passwords would be reset and you will need to configure them manually again. Please refer [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
+- **Your passwords will possibly be altered.** 
+  - **For User Passwords:** Try logging in using your old passwords first. If you are unable to login, generate new passwords by clicking on *Forgot your password*.  
+  
+  - **For Shareable Link Passwords:** Try logging in using your old passwords first. If the old passwords are invalid, you will need to configure them manually again. Please refer [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
 
 Please take note that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises, **we can always retry the migration**.
 
