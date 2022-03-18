@@ -380,9 +380,9 @@ module.exports = {
       label: 'Customer Support',
       items: [
         'docs/customer-support',
-        'docs/support-impersonation',
-        'docs/support-request',
+        'docs/support-sla',
         'guides/support-ticket',
+        'docs/support-impersonation',
       ],
     },
     {
@@ -394,7 +394,6 @@ module.exports = {
         'docs/data-processing-agreement',
         'docs/privacy-policy',
         'docs/terms-of-service',
-        'docs/support-sla',
         'docs/responsible-disclosure'
       ],
     },
