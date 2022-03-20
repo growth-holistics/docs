@@ -63,7 +63,7 @@ Providing the below information in your support email will help to speed up inve
     + Screenshot of Timeout/Error Pages (if any),
     + Attachment (if applicable for data imports)
 
-## Feature Requests Prioritization
+<!-- ## Feature Requests Prioritization
 
 In product development, market and customer requests are one of our main sources for feature ideas. However, we will prioritize features that are most aligned with our vision, and will benefit as many Holistics users as possible.
 
@@ -76,7 +76,7 @@ Features are assigned **P1** when we estimate that it will benefit at least **30
 Features are assigned **P2** when about **15%** of our customers benefit from it. We will add it to our roadmap to be implemented in the near future.
 
 ### P3 - Nice to have
-Features are assigned **P3** when only about **5%** of our customers benefit from it. We will add it to our backlog, and will come back to it later when resources are available.
+Features are assigned **P3** when only about **5%** of our customers benefit from it. We will add it to our backlog, and will come back to it later when resources are available. -->
 
 <!-- ### Summarization of prioritization criteria
 
@@ -141,5 +141,5 @@ Features are assigned **P3** when only about **5%** of our customers benefit fro
   </tbody>
 </table> -->
 
-If you are on Enterprise Plan, please contact your account manager for direct requests.
+<!-- If you are on Enterprise Plan, please contact your account manager for direct requests. -->
 
