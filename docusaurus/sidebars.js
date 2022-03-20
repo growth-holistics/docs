@@ -184,27 +184,34 @@ module.exports = {
       label: 'Advanced Modeling',
       items: [
         // 'docs/model-fields',
+
+        {
+          type: 'category',
+          label: 'Holstics Expression',
+          items: [
+            'docs/holistics-expression',
+            // 'docs/holistics-expression-reference',
+            {
+              type: 'category',
+              label: 'Holistics Expression Reference',
+              items: [
+              'docs/aggregator-functions',
+              'docs/logical-functions',
+              'docs/functions-that-handle-null-or-zero-value',
+              'docs/filter-functions',
+              'docs/time-intelligence-functions',
+              ]
+            },
+            
+          ],
+        },
+
         'docs/modeling/query-syntax',
         'docs/modeling/non-additive-measures',
-        'docs/holistics-expression',
         'docs/data-types',
         'docs/storage-settings',
       ],
     },
-
-    {
-      type: 'category',
-      label: 'Holstics Expression Reference',
-      items: [
-        'docs/holistics-expression-reference',
-        'docs/aggregator-functions',
-        'docs/logical-functions',
-        'docs/functions-that-handle-null-or-zero-value',
-        'docs/filter-functions',
-        'docs/time-intelligence-functions'
-      ],
-    },
-
     {
       type: 'category',
       label: 'Visualizations & Formatting',
