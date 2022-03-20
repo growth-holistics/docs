@@ -24,4 +24,5 @@ This will bring you to our external billing portal where you can key in your com
 
 
 Once this is complete, your subscription will be activated and you will also receive an email invite to the external billing portal so you can view and download all past and future invoices.
-Do note that your external billing portal login is separate from your Holistics login.
+
+**Please note that your external billing portal login is separate from your Holistics login.**

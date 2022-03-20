@@ -55,7 +55,7 @@ This section is applicable to **Redshift users** only. If you use other data sou
 
 **The problem:** When using AVG function in your Data Exploration, you notice that the results are displayed as whole numbers without their decimals. You try [configuring Data Format](format-data) into showing decimals, but to no avail. 
 
-**Troubleshoot:** By default, [the return type for Redshift AVG function is BIGINT for any integer type argument](https://docs.aws.amazon.com/redshift/latest/dg/r_AVG.html#r_AVG-data-types). Therefore, Holistics would be unable to display decimals for those results (even if you have selected Decimal Number Format in Format setting).
+**Troubleshoot:** By default, [the return type for Redshift AVG function is BIGINT for any integer type argument](https://docs.aws.amazon.com/redshift/latest/dg/r_AVG.html#r_AVG-data-types). Therefore, Holistics would be unable to display decimals for those resultss (even if you have selected Decimal Number Format in Format setting).
 
 To resolve this issue, we advise you to [create a custom dimension](model-fields#adding-custom-dimensions-to-data-model) that casts your integer field into decimals, such as:
 
