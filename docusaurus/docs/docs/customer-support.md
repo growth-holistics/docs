@@ -11,11 +11,6 @@ If you have questions or need our help with Holistics, you can reach us via the 
 ![](https://cdn.holistics.io/docs/v3/customer-support/contact-support.png)
 
 
-You can also find our [Support SLA here.](https://www.holistics.io/support-sla/)
-
-## Business Hours
-Holistics business hours are from 9am - 6pm Singapore Time (UTC+8), excluding Singapore public holidays.
-
 ## Uptime Monitoring Service
 
 You can visit our uptime monitoring tool at http://uptime.holistics.io/ for Holistics' current status. 
