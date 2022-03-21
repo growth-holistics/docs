@@ -1,8 +1,9 @@
 ---
-title: "Functions to deal with null and zero"
+title: "Dealing with Nulls and Zeros"
 ---
 
 ## coalesce				
+    
     coalesce(val1, val2, ...., val_n)
 
 **Description**	

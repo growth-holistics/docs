@@ -193,7 +193,7 @@ module.exports = {
             // 'docs/holistics-expression-reference',
             {
               type: 'category',
-              label: 'Holistics Expression Reference',
+              label: 'Reference',
               items: [
               'docs/aggregator-functions',
               'docs/logical-functions',
