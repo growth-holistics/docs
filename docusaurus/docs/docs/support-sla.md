@@ -1,6 +1,19 @@
 ---
 title: Support Hours & SLA
+description: "How to reach support, support hours & SLA"
 ---
+
+## How to reach our Support team
+
+Reach us via the **Contact Support** form within application, or drop us an email at [support@holistics.io](mailto:support@holistics.io).
+
+![](https://cdn.holistics.io/docs/v3/customer-support/contact-support.png)
+
+
+## Uptime Monitoring
+
+You can visit our uptime monitoring tool at http://uptime.holistics.io/ for Holistics' current status.
+
 
 ## Support Hours
 

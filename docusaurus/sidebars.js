@@ -187,7 +187,7 @@ module.exports = {
 
         {
           type: 'category',
-          label: 'Holstics Expression',
+          label: 'Holistics Expression',
           items: [
             'docs/expression/intro',
             // 'docs/holistics-expression-reference',
@@ -205,7 +205,6 @@ module.exports = {
             
           ],
         },
-
         'docs/modeling/query-syntax',
         'docs/modeling/non-additive-measures',
         'docs/data-types',
@@ -386,9 +385,8 @@ module.exports = {
       type: 'category',
       label: 'Customer Support',
       items: [
-        'docs/customer-support',
         'docs/support-sla',
-        'guides/support-ticket',
+        'docs/support-tips',
         'docs/support-impersonation',
       ],
     },
