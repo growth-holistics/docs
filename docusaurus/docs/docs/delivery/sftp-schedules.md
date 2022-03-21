@@ -1,6 +1,8 @@
 ---
-title: "SFTP Schedules"
-id: sftp-schedules
+title: "Export Reports to SFTP"
+sidebar_label: "Push to SFTP"
+description: "Push report data to SFTP servers automatically"
+
 ---
 Using SFTP schedules to setup report/dashboard to be sent to your SFTP folders every day. SFTP Schedules allow admins/analysts to schedule a report/dashboard to be sent to an SFTP destination.
 

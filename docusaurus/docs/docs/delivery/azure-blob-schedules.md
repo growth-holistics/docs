@@ -1,7 +1,6 @@
 ---
-title: "Azure Blob Schedules"
-id: azure-blob-schedules
-slug: '/docs/delivery/azure-blob-schedules/'
+title: "Export Reports to Azure Blob"
+sidebar_label: "Push to Azure Blob"
 ---
 
 :::info Note

@@ -1,6 +1,6 @@
 ---
 title: "Export Reports to Google Sheets"
-sidebar_label: "Google Sheets Schedules"
+sidebar_label: "Push to Google Sheets"
 ---
 
 

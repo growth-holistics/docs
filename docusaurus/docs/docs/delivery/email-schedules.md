@@ -1,6 +1,6 @@
 ---
 title: "Email Schedules"
-id: email-schedules
+sidebar_label: "Push to Emails"
 ---
 
 :::tip Knowledge Checkpoint
