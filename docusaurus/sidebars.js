@@ -189,17 +189,17 @@ module.exports = {
           type: 'category',
           label: 'Holstics Expression',
           items: [
-            'docs/holistics-expression',
+            'docs/expression/intro',
             // 'docs/holistics-expression-reference',
             {
               type: 'category',
               label: 'Reference',
               items: [
-              'docs/aggregator-functions',
-              'docs/logical-functions',
-              'docs/functions-that-handle-null-or-zero-value',
-              'docs/filter-functions',
-              'docs/time-intelligence-functions',
+                'docs/expression/aggregator-functions',
+                'docs/expression/logical-functions',
+                'docs/expression/functions-that-handle-null-or-zero-value',
+                'docs/expression/filter-functions',
+                'docs/expression/time-intelligence-functions',
               ]
             },
             

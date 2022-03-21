@@ -1,5 +1,6 @@
 ---
 title: "Holistics Expression"
+slug: '/docs/expression'
 ---
 
 ## Definition
@@ -39,7 +40,7 @@ Holistics Expression provides a unified syntax against different SQL dialects fo
 With more complicated measures that involve more models, since we know what you are computing, which models and relationships are involved, we can dynamically prepare these dependencies in different parts of the final query with respect to correctness and performance.
 
 ## Supported Functions
-Please refer to **Holistics Expression Reference** section for more information.
+Please refer to **Reference** section on the left for more information.
 <!-- 
 ### Aggregators
 
