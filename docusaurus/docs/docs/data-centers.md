@@ -92,7 +92,6 @@ If you are connecting to Holistics by [Reverse Tunnel](connect/connect-tunnel) m
 - **Step 1: Login to your new US/ EU tenant**
     - US login link: [https://us.holistics.io](https://us.holistics.io/)
     - EU login link: [https://eu.holistics.io](https://eu.holistics.io/)
-    
     If you cannot log in to Holistics, you may need to click *Forgot your password?* and reset your password. 
     
 - **Step 2: Create a new data source using Reverse Tunnel, connecting to your database**
