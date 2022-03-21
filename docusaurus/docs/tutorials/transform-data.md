@@ -5,7 +5,7 @@ title: "Transform your data"
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
 - [Data Model: Transform Model](../docs/transform-models.md)
-- [Holistics Expression](../docs/holistics-expression)
+- [Holistics Expression](/docs/expression/intro.md)
 :::
 
 Sometimes your raw data is not in a format suitable for exploration and reporting. In such cases, you can do some light data preparation using Holsitics's [Transform Model](../docs/transform-models.md).
