@@ -557,6 +557,11 @@ module.exports = {
       type: 'category',
       items: ['faqs/postgresql-cancelling-statement-conflict-recovery'],
     },
+    {
+      label: 'Redshift',
+      type: 'category',
+      items: ['faqs/redshift-avg-function-rounds-results'],
+    },
   ],
   api: [
     'api/index',
