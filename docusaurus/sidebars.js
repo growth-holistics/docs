@@ -378,7 +378,8 @@ module.exports = {
         'docs/enterprise-features',
         'docs/settings',
         'docs/monitoring-dashboard',
-        'docs/impersonation-mode'
+        'docs/impersonation-mode',
+        'docs/data-source-management'
       ],
     },
     {
