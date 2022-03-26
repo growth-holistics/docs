@@ -15,7 +15,7 @@ There are a few configurations you’ll need to make to use Holistics with a SQL
     - TCP/IP Protocol is enabled with TCP port *1433.*
 - To enable connection from Holistics to the host machine(s):
     - Allow access to SQL Server via the Windows firewall.
-    - Whitelist the Holistics’ IP address if your SQL instance is behind the firewall by using **Direct Connection** as the **Connection** type.
+    - Whitelist the Holistics’ IP address if your SQL instance is behind the firewall by using `Direct Connection` as the Connection type.
     - If you're unable to whitelist our IP or allow remote connection, consider using [Connection via Reverse Tunnel](/docs/connect/connect-tunnel) instead.
 - A dedicated user with [Read & Write](/docs/connect/create-db-user#read-only-or-write-permission) permission.
 
@@ -70,7 +70,7 @@ sudo /opt/mssql/bin/mssql-conf set network.tcpport <new_tcp_port>
 sudo systemctl restart mssql-server
 ```
 
-*For more information, see* [**Sets the network configuration of the target instance of SQL Server](https://docs.microsoft.com/en-us/powershell/module/sqlserver/set-sqlnetworkconfiguration?view=sqlserver-ps), [Install PowerShell on Windows, Linux, and macOS](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-7.2), [Install the SQL Server PowerShell module](https://docs.microsoft.com/en-us/sql/powershell/download-sql-server-ps-module?view=sql-server-ver15), [Configure SQL Server on Linux with the mssql-conf tool](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-configure-mssql-conf?view=sql-server-ver15).**
+*For more information, see [Sets the network configuration of the target instance of SQL Server](https://docs.microsoft.com/en-us/powershell/module/sqlserver/set-sqlnetworkconfiguration?view=sqlserver-ps), [Install PowerShell on Windows, Linux, and macOS](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-7.2), [Install the SQL Server PowerShell module](https://docs.microsoft.com/en-us/sql/powershell/download-sql-server-ps-module?view=sql-server-ver15), [Configure SQL Server on Linux with the mssql-conf tool](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-configure-mssql-conf?view=sql-server-ver15).
 
 ### Step 3: Allow access to SQL Server through the firewall
 
@@ -82,7 +82,7 @@ To access an instance of the SQL Server through a firewall, you must configure t
 ### Step 4: Whitelist the Holistics’ IP address
 
 If your SQL Server instance is behind the firewall, you need to whitelist the Holistics’ IP Address as per your [region](/docs/connect/ip-whitelisting) to allow Holistics to connect to your database. Use **Direct Connection**
- as the **Connection** type when you create the data source.
+ as the Connection type when you create the data source.
 
 **1. On Windows, you need to configure Windows Firewall to allow these IP Address.**
 
@@ -108,7 +108,7 @@ To create this user, please follow [this instruction](/docs/connect/databases/az
     - **Password** - password for dedicated Holistics user.
 - Click the button **Test Connect**, if the connection status is successful, click **Save** to finish.
 
-![Connect MS SQL Server to Holistics as a data source](https://cdn.holistics.io/docs/connection_settings/sqlserver/Connectionsetting.png)
+![Connect MS SQL Server to Holistics as a data source](https://cdn.holistics.io/docs/connection_settings/sqlserver/Connectsetting.png)
 
 ## Connecting to an MS SQL Server Named Instance
 
