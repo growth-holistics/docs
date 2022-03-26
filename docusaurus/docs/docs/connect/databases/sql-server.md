@@ -21,9 +21,9 @@ There are a few configurations you’ll need to make to use Holistics with a SQL
 
 ## Step-by-step Instructions
 
-### Step 1: Configure ****SQL Server**** to allow remote access.
+### Step 1: Configure SQL Server to allow remote access.
 
-1. **Configure remote access**
+**1. Configure remote access**
 
 Run this script to enable remote access on your MSSQL server.
 
@@ -34,7 +34,7 @@ RECONFIGURE WITH OVERRIDE
 GO
 ```
 
-2. **Configuring server authentication**
+**2. Configuring server authentication**
 
 Holistics requires “SQL Server Authentication” on your MSSQL server. If your MSSQL server is configured as “Windows Integrated Authentication” only, change the server configuration to “Windows Integrated Authentication and SQL Server Authentication on the **Security** page.
 
@@ -42,29 +42,29 @@ Holistics requires “SQL Server Authentication” on your MSSQL server. If your
 
 You need to configure the MS SQL Server instance with a specific fixed port to enable Holistics to connect to your MS SQL Server. If enabled, the default instance of the SQL Server Database Engine listens on TCP port 1433.
 
-1. **On Windows, you can use SQL Server Configuration Manager:**
+**1. On Windows, you can use SQL Server Configuration Manager:**
 - In the SQL Server Configuration Manager, expand **SQL Server Network Configuration** and click **Protocols for `instanced name`**
 - In the list of protocol names, right-click **TCP/IP** and select **Properties**.
 - On the **Protocol** tab, from the **Enabled** list, select **Yes**.
 - On the **IP Addresses** tab, find the interface that your workstation uses and see the connection port. By default, the port is 1433. Verify that other running applications do not use the same port. To configure for all IP, scroll down to **IPAII** section, and set the value *1433* for the TCP port.
 
-![Enable TCP/IP connection](https://cdn.holistics.io/docs/connection_settings/EnableTCPIP.png)
+![Enable TCP/IP connection](https://cdn.holistics.io/docs/connection_settings/sqlserver/EnableTCPIP.png)
 
 :::note Note:
  If you changed any settings, restart the server. For most situations, the restart resolves connection problems.
 ::: 
 
-2. **On Linux, you can run mssql-conf script to configure SQL Server.**
+**2. On Linux, you can run mssql-conf script to configure SQL Server**
 
 The **network.tcpport** setting changes the TCP port where SQL Server listens for connections. By default, this port is set to 1433. To change the port, run the following commands:
 
-2.1. **Run the mssql-conf script as root with the "set" command for "network.tcpport":**
+**2.1. Run the mssql-conf script as root with the "set" command for "network.tcpport":**
 
 ```bash
 sudo /opt/mssql/bin/mssql-conf set network.tcpport <new_tcp_port>
 ```
 
-2.2. **Restart the SQL Server service:**
+**2.2. Restart the SQL Server service:**
 
 ```bash
 sudo systemctl restart mssql-server
@@ -84,13 +84,13 @@ To access an instance of the SQL Server through a firewall, you must configure t
 If your SQL Server instance is behind the firewall, you need to whitelist the Holistics’ IP Address as per your [region](/docs/connect/ip-whitelisting) to allow Holistics to connect to your database. Use **Direct Connection**
  as the **Connection** type when you create the data source.
 
-1. **On Windows, you need to configure Windows Firewall to allow these IP Address.**
+**1. On Windows, you need to configure Windows Firewall to allow these IP Address.**
 
 Let’s select the **Inbound rule** that you’ve created in Step 3, click on the **Properties** at the right pane. Then, under the **Scope** tab, specify the **IP address** to connect your database remotely.
 
-![Whitelist the Holistics’ IP address](https://cdn.holistics.io/docs/connection_settings/WhitelistIP.png)
+![Whitelist the Holistics’ IP address](https://cdn.holistics.io/docs/connection_settings/sqlserver/WhitelistIP.png)
 
-2. **On Linux, you can set whitelist IP addresses through tools as UFW (***Uncomplicated Firewall)* **or Firewall-cmd.** See guideline of each tool for more information.
+**2. On Linux, you can set whitelist IP addresses through tools as UFW (*Uncomplicated Firewall*) or Firewall-cmd.** See guideline of each tool for more information.
 
 ### Step 5: Create a dedicated User for the Holistics connection.
 
@@ -108,7 +108,7 @@ To create this user, please follow [this instruction](/docs/connect/databases/az
     - **Password** - password for dedicated Holistics user.
 - Click the button **Test Connect**, if the connection status is successful, click **Save** to finish.
 
-![Connect MS SQL Server to Holistics as a data source](https://cdn.holistics.io/docs/connection_settings/Connectionsetting.png)
+![Connect MS SQL Server to Holistics as a data source](https://cdn.holistics.io/docs/connection_settings/sqlserver/Connectionsetting.png)
 
 ## Connecting to an MS SQL Server Named Instance
 
@@ -119,7 +119,7 @@ Holistics need to know the TCP port number of a SQL Server instance. By default,
 - So, the first step is you need to find the port the named instance is running following this [guide](https://sqlandme.com/2013/05/01/sql-server-finding-tcp-port-number-sql-instance-is-listening-on/).
 - Then, in the [Data Source Connection Form](https://secure.holistics.io/manage/data_sources), you could try to connect normally by replacing the port number `1433` with the dynamic port number that you got in the above step, for example:
     
-    ![Connecting to an MS SQL Server Named Instance](https://cdn.holistics.io/docs/connection_settings/nameinstance.png)
+    ![Connecting to an MS SQL Server Named Instance](https://cdn.holistics.io/docs/connection_settings/sqlserver/nameinstance.png)
     
 
 :::note Note:
