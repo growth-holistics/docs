@@ -43,7 +43,7 @@ Holistics requires “SQL Server Authentication” on your MSSQL server. If your
 You need to configure the MS SQL Server instance with a specific fixed port to enable Holistics to connect to your MS SQL Server. If enabled, the default instance of the SQL Server Database Engine listens on TCP port 1433.
 
 1. **On Windows, you can use SQL Server Configuration Manager:**
-- In the SQL Server Configuration Manager, expand **SQL Server Network Configuration** and click **Protocols for <instanced name>.**
+- In the SQL Server Configuration Manager, expand **SQL Server Network Configuration** and click **Protocols for `instanced name`**
 - In the list of protocol names, right-click **TCP/IP** and select **Properties**.
 - On the **Protocol** tab, from the **Enabled** list, select **Yes**.
 - On the **IP Addresses** tab, find the interface that your workstation uses and see the connection port. By default, the port is 1433. Verify that other running applications do not use the same port. To configure for all IP, scroll down to **IPAII** section, and set the value *1433* for the TCP port.
