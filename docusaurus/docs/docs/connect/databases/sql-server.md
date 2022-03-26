@@ -70,7 +70,7 @@ sudo /opt/mssql/bin/mssql-conf set network.tcpport <new_tcp_port>
 sudo systemctl restart mssql-server
 ```
 
-*For more information, see [Sets the network configuration of the target instance of SQL Server](https://docs.microsoft.com/en-us/powershell/module/sqlserver/set-sqlnetworkconfiguration?view=sqlserver-ps), [Install PowerShell on Windows, Linux, and macOS](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-7.2), [Install the SQL Server PowerShell module](https://docs.microsoft.com/en-us/sql/powershell/download-sql-server-ps-module?view=sql-server-ver15), [Configure SQL Server on Linux with the mssql-conf tool](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-configure-mssql-conf?view=sql-server-ver15).
+*For more information*, see [Sets the network configuration of the target instance of SQL Server](https://docs.microsoft.com/en-us/powershell/module/sqlserver/set-sqlnetworkconfiguration?view=sqlserver-ps), [Install PowerShell on Windows, Linux, and macOS](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-7.2), [Install the SQL Server PowerShell module](https://docs.microsoft.com/en-us/sql/powershell/download-sql-server-ps-module?view=sql-server-ver15), [Configure SQL Server on Linux with the mssql-conf tool](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-configure-mssql-conf?view=sql-server-ver15).
 
 ### Step 3: Allow access to SQL Server through the firewall
 
@@ -119,7 +119,7 @@ Holistics need to know the TCP port number of a SQL Server instance. By default,
 - So, the first step is you need to find the port the named instance is running following this [guide](https://sqlandme.com/2013/05/01/sql-server-finding-tcp-port-number-sql-instance-is-listening-on/).
 - Then, in the [Data Source Connection Form](https://secure.holistics.io/manage/data_sources), you could try to connect normally by replacing the port number `1433` with the dynamic port number that you got in the above step, for example:
     
-    ![Connecting to an MS SQL Server Named Instance](https://cdn.holistics.io/docs/connection_settings/sqlserver/nameinstance.png)
+![Connecting to an MS SQL Server Named Instance](https://cdn.holistics.io/docs/connection_settings/sqlserver/nameinstance.png)
     
 
 :::note Note:
