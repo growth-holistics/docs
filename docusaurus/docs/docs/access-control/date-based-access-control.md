@@ -1,8 +1,9 @@
 ---
-title: "Date-based access control"
+title: "Date-based Access Control"
+description: "How to restrict specific date ranges for different users/usergroups in Holistics"
 ---
 
-Not all data should be viewable by all users and this is often a requirement when building the dashboard. One of the common use cases is how to set specific date ranges for different user groups on the dashboard level.
+Not all data should be viewable by all users and this is often a requirement when building the dashboard. One of the common use cases is how to restrict specific date ranges for different users/usergroups at the dashboard level.
 
 In Holistics, instead of creating different reports based on what users can and cannot see, you can restrict the date range that end-users can query on the dashboard by configuring **[Row Level Permission](/docs/access-control/row-level-permission) (RLP)** on the dataset level.
 
