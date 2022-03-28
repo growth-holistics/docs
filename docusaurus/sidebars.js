@@ -39,7 +39,8 @@ module.exports = {
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
             'docs/connect/databases/snowflake',
-            'docs/connect/databases/azure-mssql'
+            'docs/connect/databases/azure-mssql',
+            'docs/connect/databases/sql-server',
           ],
         },
         // 'docs/data-source-management',
@@ -378,7 +379,8 @@ module.exports = {
         'docs/enterprise-features',
         'docs/settings',
         'docs/monitoring-dashboard',
-        'docs/impersonation-mode'
+        'docs/impersonation-mode',
+        'docs/data-source-management'
       ],
     },
     {
@@ -556,6 +558,11 @@ module.exports = {
       label: 'PostgreSQL',
       type: 'category',
       items: ['faqs/postgresql-cancelling-statement-conflict-recovery'],
+    },
+    {
+      label: 'Redshift',
+      type: 'category',
+      items: ['faqs/redshift-avg-function-rounds-results'],
     },
   ],
   api: [

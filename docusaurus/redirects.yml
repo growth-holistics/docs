@@ -637,3 +637,5 @@ redirects:
     dst: /docs/
   - src: /tutorials/docs/charts/column-chart
     dst: /docs/charts/column-chart
+  - src: /docs/data-connections
+    dst: /docs/data-source-management
