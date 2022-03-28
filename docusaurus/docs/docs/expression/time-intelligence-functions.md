@@ -38,7 +38,7 @@ datetime
 ---
 
 ## day()					
-    now()
+    day()
 
 **Description**	
 
