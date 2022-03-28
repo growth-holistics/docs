@@ -40,6 +40,61 @@ Holistics Expression provides a unified syntax against different SQL dialects fo
 With more complicated measures that involve more models, since we know what you are computing, which models and relationships are involved, we can dynamically prepare these dependencies in different parts of the final query with respect to correctness and performance.
 
 ## Supported Functions
+The functions can be divided into a few basic categories:
+
+- **Aggregator Functions:** take values from multiple rows to perform a calculation
+- **Logical Functions:** return value based on some logical conditions
+- **Dealing with Nulls and Zeros functions**
+- **Time Intelligence Functions:** Date- and time-related functions
+
+### [Aggregator Functions](docs/expression/aggregator-functions.md)
+| Functions | Syntax | Purpose |
+| --- | --- | --- |
+| [count](/docs/expression/aggregator-functions#count.md) | count(field) | Counts the total number of items in a group, not including NULL values |
+| [count_distinct](/docs/expression/aggregator-functions#count_distinct.md) | count_distinct(field) | Counts the total number of distinct items in a group, not including NULL values. |
+| [average](/docs/expression/aggregator-functions#average.md) | average(field) | Averages the values of items in a group, not including NULL values. |
+| [min](/docs/expression/aggregator-functions#min.md) | min(field) | Computes the item in the group with the smallest numeric value. |
+| [max](/docs/expression/aggregator-functions#max.md) | max(field) | Computes the item in the group with the largest numeric value. |
+| [sum](/docs/expression/aggregator-functions#sum.md) | sum(field) | Sums the total number of items in a group, not including NULL values. |
+| [median](/docs/expression/aggregator-functions#median.md) | median(field) | Computes the median of an expression, which is the value that the values in the expression are below 50% of the time. |
+| [stdev](/docs/expression/aggregator-functions#stdev.md) | stdev(field) | Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list. |
+| [stdevp](/docs/expression/aggregator-functions#stdevp.md) | stdevp(field) | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
+| [var](/docs/expression/aggregator-functions#var.md) | var(field) | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
+| [varp](/docs/expression/aggregator-functions#varp.md) | varp(field) | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
+| [running total](docs/running-total.md) |  | Shows how a metric has changed over time. This function can only be used in Dataset Exploration UI. |
+
+### [Logical Funtions](/docs/expression/logical-functions.md)
+| Funtions | Syntax | Purpose |
+| --- | --- | --- |
+| [case when](/docs/expression/logical-functions#case-when.md) | case(when: condition_expression, then: value_expression, else: value_expression) | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
+| [and](/docs/expression/logical-functions#and.md) | and(condition_expression, ...) | compares between two Booleans as expression and returns true when both expressions are true. |
+| [or](/docs/expression/logical-functions#or.md) | or(condition_expression, ...) | compares two Booleans as expression and returns true when one of the expressions is true. |
+| [not](/docs/expression/logical-functions#cnot.md) | not(field_expression) | takes a single Boolean as an argument and invert it. |
+| [in](/docs/expression/logical-functions#in.md) | in(field_expression, value_expression, value...) | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
+
+### [Dealing with Nulls and Zeros functions](/docs/expression/functions-that-handle-null-or-zero-value.md)
+| Funtions | Syntax | Purpose |
+| --- | --- | --- |
+| [coalesce](/docs/expression/functions-that-handle-null-or-zero-value#coalesce.md) | coalesce(val1, val2, ...., val_n) | returns the first non-null value in a list |
+| [nullif](/docs/expression/functions-that-handle-null-or-zero-value#cnullif.md) | nullif(expr1, expr2) | returns NULL if two expressions are equal, otherwise it returns the first expression. |
+| [safe_divide](/docs/expression/functions-that-handle-null-or-zero-value#safe_divide.md) | safe_divide(val1, val2) | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
+
+### [Time Intelligence Functions](/docs/expression/time-intelligence-functions.md)
+| Functions | Syntax | Purpose |
+| --- | --- | --- |
+| [date_trunc](/docs/expression/time-intelligence-functions#date_trunc.md) | date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute') | Truncate a TIMESTAMP on secific date part |
+| [now](/docs/expression/time-intelligence-functions#now().md) | now() | Returns current timestamp |
+| [day](/docs/expression/time-intelligence-functions#day().md) | day() | Extract the day from a given timestamp |
+| [month](/docs/expression/time-intelligence-functions#month().md) | month() | Extract the month from a given timestamp |
+| [year](/docs/expression/time-intelligence-functions#year().md) | year() | Extract the year from a given timestamp |
+| [quarter](/docs/expression/time-intelligence-functions#quarter().md) | quarter() | Extract the quarter from a given timestamp |
+| [week](/docs/expression/time-intelligence-functions#week().md) | week() | Extract the week from a given timestamp |
+| [hour](/docs/expression/time-intelligence-functions#hour().md) | hour() | Extract the hour from a given timestamp |
+| [minute](/docs/expression/time-intelligence-functions#nminute().md) | minute() | Extract the minute from a given timestamp |
+| [week_day](/docs/expression/time-intelligence-functions#week_day().md) | week_day() | Return the day number of a specific date (within a week) |
+| [week_num](/docs/expression/time-intelligence-functions#week_num().md) | week_num() | Return the week number of a specific date (within a year) |
+| [epoch](/docs/expression/time-intelligence-functions#epoch.md) | epoch(date); epoch(datetime) | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
+
 Please refer to **Reference** section on the left for more information.
 <!-- 
 ### Aggregators
