@@ -377,9 +377,10 @@ module.exports = {
         // 'docs/job-queue-management',
         'docs/enterprise-features',
         'docs/settings',
+        'docs/user-management',
         'docs/monitoring-dashboard',
         'docs/impersonation-mode',
-        'docs/data-source-management'
+        'docs/data-source-management',
       ],
     },
     {
