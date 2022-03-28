@@ -40,6 +40,61 @@ Holistics Expression provides a unified syntax against different SQL dialects fo
 With more complicated measures that involve more models, since we know what you are computing, which models and relationships are involved, we can dynamically prepare these dependencies in different parts of the final query with respect to correctness and performance.
 
 ## Supported Functions
+The functions can be divided into a few basic categories:
+
+- **Aggregator Functions:** take values from multiple rows to perform a calculation
+- **Logical Functions:** return value based on some logical conditions
+- **Dealing with Nulls and Zeros functions**
+- **Time Intelligence Functions:** Date- and time-related functions
+
+### Aggregator Functions
+| Functions | Syntax | Purpose |
+| --- | --- | --- |
+| count | count(field) | Counts the total number of items in a group, not including NULL values |
+| count_distinct | count_distinct(field) | Counts the total number of distinct items in a group, not including NULL values. |
+| average | average(field) | Averages the values of items in a group, not including NULL values. |
+| min | min(field) | Computes the item in the group with the smallest numeric value. |
+| max | max(field) | Computes the item in the group with the largest numeric value. |
+| sum | sum(field) | Sums the total number of items in a group, not including NULL values. |
+| median | median(field) | Computes the median of an expression, which is the value that the values in the expression are below 50% of the time. |
+| stdev | stdev(field) | Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list. |
+| stdevp | stdevp(field) | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
+| var | var(field) | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
+| varp | varp(field) | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
+| running total |  | Shows how a metric has changed over time. This function can only be used in Dataset Exploration UI. |
+
+### Logical Funtions
+| Funtions | Syntax | Purpose |
+| --- | --- | --- |
+| case when | case(when: condition_expression, then: value_expression, else: value_expression) | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
+| and | and(condition_expression, ...) | compares between two Booleans as expression and returns true when both expressions are true. |
+| or | or(condition_expression, ...) | compares two Booleans as expression and returns true when one of the expressions is true. |
+| not | not(field_expression) | takes a single Boolean as an argument and invert it. |
+| in | in(field_expression, value_expression, value...) | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
+
+### Dealing with Nulls and Zeros functions
+| Funtions | Syntax | Purpose |
+| --- | --- | --- |
+| coalesce | coalesce(val1, val2, ...., val_n) | returns the first non-null value in a list |
+| nullif | nullif(expr1, expr2) | returns NULL if two expressions are equal, otherwise it returns the first expression. |
+| safe_divide | safe_divide(val1, val2) | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
+
+### Time Intelligence Functions
+| Functions | Syntax | Purpose |
+| --- | --- | --- |
+| date_trunc | date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute') | Truncate a TIMESTAMP on secific date part |
+| now | now() | Returns current timestamp |
+| day | day() | Extract the day from a given timestamp |
+| month | month() | Extract the month from a given timestamp |
+| year | year() | Extract the year from a given timestamp |
+| quarter | quarter() | Extract the quarter from a given timestamp |
+| week | week() | Extract the week from a given timestamp |
+| hour | hour() | Extract the hour from a given timestamp |
+| minute | minute() | Extract the minute from a given timestamp |
+| week_day | week_day() | Return the day number of a specific date (within a week) |
+| week_num | week_num() | Return the week number of a specific date (within a year) |
+| epoch | epoch(date); epoch(datetime) | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
+
 Please refer to **Reference** section on the left for more information.
 <!-- 
 ### Aggregators
