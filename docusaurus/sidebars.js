@@ -194,7 +194,7 @@ module.exports = {
             'docs/expression/aggregator-functions',
             'docs/expression/logical-functions',
             'docs/expression/functions-that-handle-null-or-zero-value',
-            'docs/expression/filter-functions',
+            // 'docs/expression/filter-functions',
             'docs/expression/time-intelligence-functions',
         // 'docs/holistics-expression-reference',
             // {

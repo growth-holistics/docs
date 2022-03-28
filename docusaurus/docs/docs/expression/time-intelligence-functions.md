@@ -1,5 +1,5 @@
 ---
-title: "(Not available) Time Intelligence Functions"
+title: "Time Intelligence Functions"
 ---
 
 This type of function is used to process date/time value and support both approaches:
