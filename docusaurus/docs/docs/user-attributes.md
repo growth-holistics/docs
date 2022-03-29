@@ -71,9 +71,9 @@ Holistics allows admins to add and manage custom attributes of other users for m
 - The default value of each User Attribute is **Inherit from groups.**
 :::
 
-### View & Manage User Attributes
+<!-- ### View & Manage User Attributes -->
 
-To view and manage User Attributes of a User, visit the **[User Management](https://secure.holistics.io/manage/users)** page, and then select **Attributes** in the actions panel of a user you want to view. The **Edit User Attribute values** modal will appear, and you can view, add, or edit the values of each User Attribute.
+<!-- To view and manage User Attributes of a User, visit the **[User Management](https://secure.holistics.io/manage/users)** page, and then select **Attributes** in the actions panel of a user you want to view. The **Edit User Attribute values** modal will appear, and you can view, add, or edit the values of each User Attribute.
 
 ![](https://cdn.holistics.io/docs/readme/fb2aef5-view-manage-attributes.gif)
 
@@ -150,4 +150,4 @@ You can only delete a User Attribute if it is not used anywhere in Holistics. Cl
 :::
 
 ![](https://cdn.holistics.io/docs/readme/6d0f9ed-delete-attribute.gif)
-
+ -->

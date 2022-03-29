@@ -279,8 +279,8 @@ module.exports = {
       items: [
         'docs/permission-system',
         'docs/user-types',
-        'docs/manage-users',
         'docs/user-attributes',
+        'docs/user-access-management',
         'docs/access-control/row-level-permission',
         'docs/access-control/column-level-permission',
         'docs/access-control/date-based-access-control',
