@@ -1,7 +1,6 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-
   - src: /docs/customer-support
     dst: /docs/support-sla
 
@@ -639,5 +638,5 @@ redirects:
     dst: /docs/charts/column-chart
   - src: /docs/data-connections
     dst: /docs/data-source-management
-  - src: /docs/manage-users 
+  - src: /docs/manage-users
     dst: /docs/data-source-management
