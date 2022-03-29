@@ -46,4 +46,4 @@ If you don't have access to your database, you can invite members who have datab
 
 Make sure to select **Admin** or **Analyst** role for the user before sending the invitation, since only these roles are allowed to establish connections to Data Warehouse.
 
-For more details about to user permission, please refer to our document: [User Management](/docs/manage-users.md)
+For more details about to user permission, please refer to our document: [User Access Management](../docs/user-access-management)
