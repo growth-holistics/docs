@@ -1,7 +1,10 @@
 ---
 title: "User Management"
 ---
-
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [User Access Management](user-access-management)
+:::
 
 **User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users. 
 
@@ -13,7 +16,7 @@ person </span> **Users** tab.
 
 ## Understand the User Status
 
-There are 3 possible status for a user in the User Management Dashboard:
+There are 3 possible status for a user in the **User Management Dashboard**:
 
 1. **Active:** A user who has accepted the invitation to join your team.
 2. **Pending:** A user who has not accepted the invitation to join your team.
@@ -58,7 +61,7 @@ An invitation email with a link to join Holistics would be delivered to the new 
 
 
 ### Delete/ Terminate a user 
-To delete a user, from User Management Dashboard:
+To delete a user, from **User Management Dashboard**:
 
 
 ![](https://cdn.holistics.io/docs/user-management/06.png)
@@ -76,6 +79,9 @@ It is important to note that **after terminating a member:**
  - If the terminated members are the owners of important import/ export schedules, we recommend you to contact us at support@holistics.io to re-assign the owner because: 
       - In the case that the schedules fail to run, a failure alert would only be sent to the schedule owner. 
       - If the schedule involves Google Sheet import/ export, the jobs may fail due to authentication expiration.
-
-
 :::
+
+
+### User Access Management Operations 
+
+For more information, refer to [User Access Management](user-access-management).
