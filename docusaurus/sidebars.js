@@ -356,6 +356,7 @@ module.exports = {
         'docs/data-caching',
         'docs/concurrent-workers',
         'docs/job-queue-management',
+        'docs/connection-timeout-setting'
       ],
     },
     {

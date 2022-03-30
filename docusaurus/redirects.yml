@@ -640,3 +640,5 @@ redirects:
     dst: /docs/data-source-management
   - src: /docs/manage-users
     dst: /docs/user-access-management
+  - src: /v1.0/reference
+    dst: /api/v2
