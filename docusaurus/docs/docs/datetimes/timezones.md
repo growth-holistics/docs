@@ -34,8 +34,11 @@ This is especially important when you send daily [email reports](https://docs.ho
 Holistics solves this by allowing you to adjust a setting called **"Organization Timezone"**. This indicates the timezone that the business operates in.
 
 Behind the scene, Holistics converts all timestamps and relative dates to the specified timezone before going with the calculation. Holistics does that by detecting the timezone used by your databases and rewriting the SQL queries to convert to the Organization Timezone.
-:::info
-Some special databases require an additional setup for timezone information. [Read more](#supported-databases).  
+:::caution
+- Some special databases require an additional setup for timezone information. [Read more](#supported-databases).  
+- Our Timezone Settings are not applied to **Adhoc Query** and **Transform Model Creation View:**
+	- We keep your original query untouched to ensure that the data result matches the query logic. It not only enables the users to access raw data with minor modification but also allows them to define any query logic without interfering with Holistics logic.
+	- However, the settings still affect all of your reports although they are built from transform models.
 :::
 
 ### How to change Organization Timezone
