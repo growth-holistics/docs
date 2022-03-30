@@ -639,4 +639,4 @@ redirects:
   - src: /docs/data-connections
     dst: /docs/data-source-management
   - src: /docs/manage-users
-    dst: /docs/data-source-management
+    dst: /docs/user-access-management
