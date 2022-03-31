@@ -642,3 +642,5 @@ redirects:
     dst: /docs/user-access-management
   - src: /v1.0/reference
     dst: /api/v2
+  - src: /docs/connection-timeout-setting
+    dst: /docs/connect/query-timeout

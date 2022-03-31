@@ -47,7 +47,7 @@ module.exports = {
           type: 'category',
           label: 'Advanced Settings',
           items: [
-            'docs/connection-timeout-setting',
+            'docs/connect/query-timeout',
           ],
         },
         // 'docs/data-source-management',
