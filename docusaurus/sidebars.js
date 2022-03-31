@@ -43,6 +43,13 @@ module.exports = {
             'docs/connect/databases/sql-server',
           ],
         },
+        {
+          type: 'category',
+          label: 'Advanced Settings',
+          items: [
+            'docs/connection-timeout-setting',
+          ],
+        },
         // 'docs/data-source-management',
         // 'docs/connection-timeout-setting',
         // {
@@ -356,7 +363,6 @@ module.exports = {
         'docs/data-caching',
         'docs/concurrent-workers',
         'docs/job-queue-management',
-        'docs/connection-timeout-setting'
       ],
     },
     {
