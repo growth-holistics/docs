@@ -507,7 +507,6 @@ module.exports = {
         // 'guides/connect-to-data-warehouse',
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
-        'docs/import-data',
         'guides/import-data-from-google-sheet',
       ],
     },
