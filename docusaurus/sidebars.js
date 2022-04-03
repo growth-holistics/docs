@@ -582,12 +582,19 @@ module.exports = {
     //     'api/jobs',
     //   ]
     // },
+    'docs/holistics-cli',
+    {
+      type: 'category',
+      label: 'API V1 Docs',
+      items: [
+        'api/v1/user-provisioning-api'
+      ]
+    },
     {
       type: 'link',
-      label: 'API Docs',
+      label: 'API V2 Docs',
       href: '/api/v2',
     },
-    'docs/holistics-cli',
     {
       type: 'category',
       collapsed: false,
