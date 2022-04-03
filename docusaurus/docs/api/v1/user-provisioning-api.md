@@ -8,7 +8,19 @@ This is a **legacy API**. It is still functional but is not in active developmen
 
 These API endpoints allows the admin to manage their users and groups programmatically. 
 
+
+
+## How to use these API endpoints
+
+### Obtain API Key 
+
 Before using the API, please obtain the API key by following the instructions [here](https://docs.holistics.io/api/v2#section/Authentication).
+
+### Send API requests to Holistics
+
+To use these APIs, simply append Holistics' host URL `secure.holistics.io` with your chosen endpoint.
+
+ For example, to call the API [Get all users in a tenant with full information](#get-all-users-in-a-tenant-with-full-information), you will have to use **GET** request with this URL: `secure.holistics.io/user.json`.
 
 ## User Operations
 ### Get all users in a tenant with full information
