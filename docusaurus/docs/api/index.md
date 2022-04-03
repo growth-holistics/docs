@@ -4,6 +4,14 @@ slug: /api/
 sidebar_label: Introduction
 ---
 
+:::caution
+Please note that **Holistics API version does not correlate with Holistics feature version**. For example, Holistics API v2 can support operations on Holistics 2.0, 2.7 and 3.0. 
+
+The latest API version is API v2. 
+
+API v1 and below is considered legacy API. Legacy API is functional but is not in active development/ maintenance anymore.
+:::
+
 ## Introduction
 
 At Holistics, we treat API interface as a first-class citizen. Our goal is to allow you to flexibly integrate Holistics with your workflow as much as possible.
