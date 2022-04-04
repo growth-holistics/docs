@@ -587,7 +587,8 @@ module.exports = {
       type: 'category',
       label: 'API V1 Docs',
       items: [
-        'api/v1/user-provisioning-api'
+        'api/v1/user-api',
+        'api/v1/group-api'
       ]
     },
     {
