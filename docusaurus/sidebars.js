@@ -216,6 +216,7 @@ module.exports = {
         'docs/modeling/non-additive-measures',
         'docs/data-types',
         'docs/storage-settings',
+        'docs/how-holistics-handles-joins'
       ],
     },
     {
