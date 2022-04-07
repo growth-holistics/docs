@@ -31,7 +31,9 @@ When a public user visit the a password-protected link, he/she will have to ente
 If you want to make sure all of your Shareable Links are protected with passwords, contact Holistics at support@holistics.io to enable this feature. 
 
 :::info
-Note that if this feature is active, permission to [enable Shareable Links](shareable-links#create-shareable-links) will be granted to only **Admin** accounts in your tenant .
+Note that if this feature is active, permission to [enable Shareable Links](shareable-links#create-shareable-links) will be granted to only **Admin** accounts in your tenant.
+
+Consequently, if you want both Admin and Analyst to be able to generate shareable links, you **will not be able to** enforce passwords for all created links. 
 :::
 
 ## User Access Control in Shareable Links (Row-level Permission)

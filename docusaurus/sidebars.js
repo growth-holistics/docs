@@ -252,6 +252,8 @@ module.exports = {
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
+            'docs/reporting/period-over-period',
+            'docs/running-total'
           ],
         },
         {
@@ -265,11 +267,17 @@ module.exports = {
             'guides/map/improve-map-precision',
           ],
         },
-        'docs/themes-and-colors',
-        'docs/data-format',
-        'docs/reporting/period-over-period',
+        {
+          label: 'Formatting your data',
+          type: 'category',
+          items: [
+            'docs/data-format',
+            'docs/supported-location-formats',
+          
+          ],
+        },
         'docs/data-sort',
-        'docs/running-total'
+        'docs/themes-and-colors',
       ],
     },
     {

@@ -1,5 +1,5 @@
 ---
-title: "Formatting Data"
+title: "Data Formats"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
