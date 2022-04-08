@@ -268,7 +268,7 @@ module.exports = {
           ],
         },
         {
-          label: 'Formatting your data',
+          label: 'Formatting your Data',
           type: 'category',
           items: [
             'docs/data-format',
