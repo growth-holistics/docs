@@ -95,3 +95,33 @@ relationships: [
 **The output**
 
 ![dataset-aml](https://cdn.holistics.io/docs/v3/aml-studio/ds-output.png)
+
+
+## FAQs
+
+### Why is my AML Datasets only available in Preview, but not in actual Data Exploration?
+
+:::info
+
+This section is dedicated for AML 1.0 only. If you are on AML 2.0 and above and encounter this issue, 
+please reach out to Holistics at support@holistics.io. 
+
+:::
+
+![](https://cdn.holistics.io/docs/aml/issue.png)
+
+
+If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
+
+To make AML Datasets available for Data Exploration, please follow these steps:
+
+  > **Step 1:** If you do not have an `index.aml` file in your AML project, create one. 
+
+  > **Step 2:** Include your AML Dataset paths in the `index.aml` file. 
+
+  > **Step 3:** *Save* your changes. 
+
+  > **Step 4:** *Deploy to production* to make the changes live. 
+
+![](https://cdn.holistics.io/docs/aml/index.aml.png)
+
