@@ -71,15 +71,13 @@ Holistics allows admins to add and manage custom attributes of other users for m
 - The default value of each User Attribute is **Inherit from groups.**
 :::
 
-<!-- ### View & Manage User Attributes -->
+## Manage User Attributes
 
-<!-- To view and manage User Attributes of a User, visit the **[User Management](https://secure.holistics.io/manage/users)** page, and then select **Attributes** in the actions panel of a user you want to view. The **Edit User Attribute values** modal will appear, and you can view, add, or edit the values of each User Attribute.
+To view and manage User Attributes of a User, visit the [User Management](user-management) page, and then select **Attributes** in the actions panel of a user you want to view. The **Edit User Attribute values** modal will appear, and you can view, add, or edit the values of each User Attribute.
 
 ![](https://cdn.holistics.io/docs/readme/fb2aef5-view-manage-attributes.gif)
 
-<br />
-
-#### 1. Add New User Attributes
+### Add New User Attributes
 
 To create a new attribute, click **Add or manage User Attributes** button at the bottom left of the User Attributes modal. The **User Attributes Management** will appear, and here you can add new User Attributes that are applicable to all Users and User Groups in the system.
 
@@ -87,26 +85,23 @@ To create a new attribute, click **Add or manage User Attributes** button at the
 
 Here are settings for each User Attribute: 
 
-- **Name**: must be standardized and unique within an organization's scope, as this will be used across **Holistics's Analytics Modeling Language (coming soon)**. Attribute's name can only contain lowercase letters, numbers, underscores, and cannot start with a number.
+- **Name**: must be standardized and unique within an organization's scope, as this will be used across Holistics AML. **Attribute's name can only contain lowercase letters, numbers, underscores, and cannot start with a number.**
 - **Label**: a user-friendly way to display the Attribute name.
 - **Type**: Currently there are four types: Text, TrueFalse, Number. Date. These types need to match with Dataset's field types in **[Row-level Permission](/docs/access-control/row-level-permission.md).**
     - **Text**: To specify an array of string values, for example, Country, Department...
     - **TrueFalse**: To specify `f` for false value, `t` for true value
     - **Number**: To specify an array of number values, for example, User ID, Store ID...
     - **Date:** To specify a date or date range
-<br />
 
-#### 2. Edit User Attribute values
+### Edit User Attributes
 
 After setting up User Attributes, you can set values of each User Attribute in **Edit User Attributes values** view.
 
 There are 3 input types: **Inherit from Groups, Manual Input, All.**
 
-#### 2.1 Inherit from Groups
+#### Inherit from Groups
 
-**Inherit from Groups** combines all the attribute values of all the Groups a user belongs to.
-
-**Inherit from Groups** is a default type of all User Attribute, and if the user doesn't belong to any group, the value will be empty.
+**Inherit from Groups** combines all the attribute values of all the Groups a user belongs to. This is a default type of all User Attribute, and if the user doesn't belong to any group, the value will be empty.
 
 For example, you have a User Attribute `country` and a list of Europe managers. Instead of adding each country in Europe to each manager's `country`, you can create a group called `Europe` which its `country` attribute contains all the countries in Europe, and add all managers to that group.
 
@@ -114,40 +109,37 @@ For example, you have a User Attribute `country` and a list of Europe managers. 
 ![](https://cdn.holistics.io/docs/readme/98706ee-edit-group-attributes.png)
 
 
-
 ![](https://cdn.holistics.io/docs/readme/bc16999-inherit-from-groups.gif)
 
-#### 2.2 Manual Input
-
-Manual Input allows you to manually set the values of an Attribute for the User.
-
-Some notes:
-
-- You can only input the values that their types match the type of the User Attribute.
-- Empty value means the User doesn't have any values for this Attribute.
-
+#### Manual Input
 
 ![](https://cdn.holistics.io/docs/readme/007a0f8-manual-input.gif)
 
-#### 2.3 All
+Manual Input allows you to manually set the values of an Attribute for the User.
+
+:::info
+- You can only input the values that their types match the type of the User Attribute.
+- Empty value means the User doesn't have any values for this Attribute.
+:::
+
+
+#### All
+
+![](https://cdn.holistics.io/docs/readme/99373bd-all-attributes.gif)
 
 If you want to get all available values of a Dataset's field, you can leverage the **ALL** input type. With this type**,** the user will not be restricted by permission controls tied to that Attribute.
 
 For instance, if you have a CEO who manage all merchants and department of all countries, you only need to change his User Attribute's values to **All**.
 
-![](https://cdn.holistics.io/docs/readme/99373bd-all-attributes.gif)
 
+### Delete User Attributes
 
-#### 3. Delete User Attributes
+![](https://cdn.holistics.io/docs/readme/6d0f9ed-delete-attribute.gif)
 
 You can only delete a User Attribute if it is not used anywhere in Holistics. Click **Add or manage Attributes** to open **User Attributes management** modal and click **Delete** to remove the User Attribute you no longer need.
 
-:::note
-
+:::info
 - The attribute will be deleted for **all Users and Groups** .
 - Delete action cannot be undone.
 - If an attribute has been used in Dataset Permission Settings, you need to delete that permission rule first.
 :::
-
-![](https://cdn.holistics.io/docs/readme/6d0f9ed-delete-attribute.gif)
- -->

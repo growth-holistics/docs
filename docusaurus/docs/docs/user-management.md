@@ -3,7 +3,8 @@ title: "User Management"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [User Access Management](user-access-management)
+- [User Role](user-types)
+- [User Attributes](user-attributes)
 :::
 
 **User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users. 
@@ -82,6 +83,28 @@ It is important to note that **after terminating a member:**
 :::
 
 
-### User Access Management Operations 
+### Allow API Access 
 
-For more information, refer to [User Access Management](user-access-management).
+API Access allows a user to use Holistics APIs to programmatically work with Holistics.
+
+To enable API Access for a user, from **User Management Dashboard**:
+
+
+![](https://cdn.holistics.io/user-access-management/02.png)
+
+1. Tick *Allow API access*. 
+2. Click *Submit*. 
+
+### (Enterprise Feature) Allow/disallow exporting data 
+
+By default, your explorers and viewers can export data as CSV or Excel when viewing the dashboard or exploring a dataset. It raises concerns about data leakage for several companies.
+
+Holistics allows you to control this action for specific users when adding new users or editing the current users
+
+![](https://cdn.holistics.io/user-access-management/01.png)
+
+:::info Please note that: 
+- In order to have this Action Permission Control, you need to upgrade to Enterprise. Please contact us via [support@holistics.io](mailto:support@holistics.io) for more details. 
+- Only **Admin** can edit this option
+- Only **Viewers** and **Explorers** are controllable. **Admins** and **Analysts** can still export data by default and this action cannot be adjusted.
+:::
