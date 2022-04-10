@@ -10,3 +10,17 @@ There are four user roles in Holistics:
 - **Viewer (Business User)**: Can only view reports and dashboards that are shared with them.
 
 For more information on the difference between these roles, [please click here](/docs/permission-system#roles-and-resource-permissions-matrix).
+
+
+
+## Edit User Role
+
+There are four user roles in Holistics. To learn more about them, refer to [User Roles](user-types).
+
+To edit a user's role, from **User Management Dashboard**:
+
+![](https://cdn.holistics.io/user-access-management/03.png)
+
+1. Click *Edit*. 
+2. Select the new role from the dropdown box.
+3. Click *Submit*. 
