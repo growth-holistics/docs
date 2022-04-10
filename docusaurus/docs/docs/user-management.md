@@ -77,9 +77,9 @@ It is important to note that **after terminating a member:**
     
  - The resources that they have created would not be deleted. They would retain ownership of those resources.  
  
- - If the terminated members are the owners of important import/ export schedules, we recommend you to contact us at support@holistics.io to re-assign the owner because: 
-      - In the case that the schedules fail to run, a failure alert would only be sent to the schedule owner. 
-      - If the schedule involves Google Sheet import/ export, the jobs may fail due to authentication expiration.
+ - If the terminated members are the owners of important import/ export schedules, we recommend you to contact us at support@holistics.io to re-assign ownership because: 
+      - In the case that a schedule fails to run, failure alerts would only be sent to the schedule owner. 
+      - If a schedule involves Google Sheet import/ export, its jobs may fail due to authentication expiration.
 :::
 
 
