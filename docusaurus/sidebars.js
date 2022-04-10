@@ -95,7 +95,7 @@ module.exports = {
       items: [
         'docs/how-data-exploration-works',
         'docs/datasets',
-        'docs/relationships-in-datasets',
+        'docs/relationships-in-dataset',
         {
           type: 'category',
           label: 'Dataset Exploration',
