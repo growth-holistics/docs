@@ -1,11 +1,17 @@
 ---
-title: "Dataset syntax"
+title: "Dataset Syntax Reference"
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 :::info
 Please note that the dataset file has the extension `.dataset.aml`. Its full name is `dataset_name.dataset.aml`.
+:::
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Dataset](dataset)
+- [Create an AML Dataset](../../datasets#creating-a-dataset)
 :::
 
 ## Dataset syntax definition 
@@ -15,11 +21,11 @@ Dataset syntax defines the Dataset inside a project which will be then deployed 
 The syntax of Dataset includes 4 main components
 
 - Dataset metadata: dataset labels, descriptions, owners
-- Data Source reference: users' exploration activities will
+- Data Source reference: users' exploration activities will use this source
 - Data models included
 - Relationship
 
-## Dataset syntax
+<!-- ## Dataset syntax
 
 ```jsx
 import 'path/to/model_a.model.aml' { model_a }
@@ -51,7 +57,7 @@ Dataset dataset_name {
 }
 ```
 
-For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md)
+For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md) -->
 
 
 ## Parameter definition
