@@ -103,7 +103,7 @@ relationships: [
 
 :::info
 
-This section is dedicated for AML 1.0 only. If you are on AML 2.0 and above and encounter this issue, 
+This section is dedicated for AML 1.0 only. If you are on AML 2.0 or above and encounter this issue, 
 please reach out to Holistics at support@holistics.io. 
 
 :::
