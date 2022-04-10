@@ -3,7 +3,7 @@ title: "User Management"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [User Role](user-types)
+- [User Roles](user-types)
 - [User Attributes](user-attributes)
 :::
 
