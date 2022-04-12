@@ -1,11 +1,17 @@
 ---
-title: "Dataset syntax"
+title: "Dataset Syntax Reference"
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 :::info
 Please note that the dataset file has the extension `.dataset.aml`. Its full name is `dataset_name.dataset.aml`.
+:::
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Dataset](dataset)
+- [Create an AML Dataset](../../datasets#creating-a-dataset)
 :::
 
 ## Dataset syntax definition 
@@ -15,11 +21,11 @@ Dataset syntax defines the Dataset inside a project which will be then deployed 
 The syntax of Dataset includes 4 main components
 
 - Dataset metadata: dataset labels, descriptions, owners
-- Data Source reference: users' exploration activities will
+- Data Source reference: users' exploration activities will use this source
 - Data models included
 - Relationship
 
-## Dataset syntax
+<!-- ## Dataset syntax
 
 ```jsx
 import 'path/to/model_a.model.aml' { model_a }
@@ -51,7 +57,7 @@ Dataset dataset_name {
 }
 ```
 
-For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md)
+For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md) -->
 
 
 ## Parameter definition
@@ -95,3 +101,33 @@ relationships: [
 **The output**
 
 ![dataset-aml](https://cdn.holistics.io/docs/v3/aml-studio/ds-output.png)
+
+
+## FAQs
+
+### Why is my AML Datasets only available in Preview, but not in actual Data Exploration?
+
+:::info
+
+This section is dedicated for AML 1.0 only. If you are on AML 2.0 or above and encounter this issue, 
+please reach out to Holistics at support@holistics.io. 
+
+:::
+
+![](https://cdn.holistics.io/docs/aml/issue.png)
+
+
+If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
+
+To make AML Datasets available for Data Exploration, please follow these steps:
+
+  > **Step 1:** If you do not have an `index.aml` file in your AML project, create one. 
+
+  > **Step 2:** Include your AML Dataset paths in the `index.aml` file. 
+
+  > **Step 3:** *Save* your changes. 
+
+  > **Step 4:** *Deploy to production* to make the changes live. 
+
+![](https://cdn.holistics.io/docs/aml/index.aml.png)
+

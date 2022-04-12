@@ -43,6 +43,13 @@ module.exports = {
             'docs/connect/databases/sql-server',
           ],
         },
+        {
+          type: 'category',
+          label: 'Advanced Settings',
+          items: [
+            'docs/connect/query-timeout',
+          ],
+        },
         // 'docs/data-source-management',
         // 'docs/connection-timeout-setting',
         // {
@@ -88,6 +95,7 @@ module.exports = {
       items: [
         'docs/how-data-exploration-works',
         'docs/datasets',
+        'docs/relationships-in-dataset',
         {
           type: 'category',
           label: 'Dataset Exploration',
@@ -209,6 +217,7 @@ module.exports = {
         'docs/modeling/non-additive-measures',
         'docs/data-types',
         'docs/storage-settings',
+        'docs/how-holistics-handles-joins'
       ],
     },
     {
@@ -244,6 +253,8 @@ module.exports = {
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
+            'docs/reporting/period-over-period',
+            'docs/running-total'
           ],
         },
         {
@@ -257,11 +268,17 @@ module.exports = {
             'guides/map/improve-map-precision',
           ],
         },
-        'docs/themes-and-colors',
-        'docs/data-format',
-        'docs/reporting/period-over-period',
+        {
+          label: 'Formatting your Data',
+          type: 'category',
+          items: [
+            'docs/data-format',
+            'docs/supported-location-formats',
+          
+          ],
+        },
         'docs/data-sort',
-        'docs/running-total'
+        'docs/themes-and-colors',
       ],
     },
     {
@@ -279,7 +296,6 @@ module.exports = {
       items: [
         'docs/permission-system',
         'docs/user-types',
-        'docs/manage-users',
         'docs/user-attributes',
         'docs/access-control/row-level-permission',
         'docs/access-control/column-level-permission',
@@ -500,7 +516,6 @@ module.exports = {
         // 'guides/connect-to-data-warehouse',
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
-        'docs/import-data',
         'guides/import-data-from-google-sheet',
       ],
     },
@@ -539,6 +554,7 @@ module.exports = {
     'faqs/fan-out-issue',
     'faqs/troubleshoot-modeling',
     'faqs/troubleshoot-reporting',
+    'faqs/view-options',
     {
       label: 'BigQuery',
       type: 'category',
@@ -575,12 +591,20 @@ module.exports = {
     //     'api/jobs',
     //   ]
     // },
+    'docs/holistics-cli',
+    {
+      type: 'category',
+      label: 'API V1 Docs',
+      items: [
+        'api/v1/user-api',
+        'api/v1/group-api'
+      ]
+    },
     {
       type: 'link',
-      label: 'API Docs',
+      label: 'API V2 Docs',
       href: '/api/v2',
     },
-    'docs/holistics-cli',
     {
       type: 'category',
       collapsed: false,
