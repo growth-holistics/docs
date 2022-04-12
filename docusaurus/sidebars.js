@@ -344,6 +344,7 @@ module.exports = {
             'docs/as-code/development/dev-prod-mode',
           ],
         },
+        'docs/as-code/aml-quick-reference',
         {
           type: 'category',
           label: 'AML Syntax',
