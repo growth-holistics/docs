@@ -6,22 +6,22 @@ title: "AML Quick Reference"
     <tr>
         <td align="left"><b>AML Dataset File</b></td>
         <td align="left"><a href="#dataset-file">Jump to example</a></td>
-        <td align="left"><a href="../aml/dataset">Go to Reference Page</a></td>
+        <td align="left"><a href="../as-code/aml/dataset">Go to Reference Page</a></td>
     </tr>
     <tr>
         <td align="left"><b>AML Field File</b></td>
         <td align="left"><a href="#field-file">Jump to example</a></td>
-        <td align="left"><a href="../aml/field">Go to Reference Page</a></td>
+        <td align="left"><a href="../as-code/aml/field">Go to Reference Page</a></td>
     </tr>
     <tr>
         <td align="left"><b>AML Model File</b></td>
         <td align="left"><a href="#model-file">Jump to example</a></td>
-        <td align="left"><a href="../aml/model">Go to Reference Page</a></td>
+        <td align="left"><a href="../as-code/aml/model">Go to Reference Page</a></td>
     </tr>
      <tr>
         <td align="left"><b>AML Relationship File</b></td>
         <td align="left"><a href="#relationship-file">Jump to example</a></td>
-        <td align="left"><a href="../aml/relationship">Go to Reference Page</a></td>
+        <td align="left"><a href="../as-code/aml/relationship">Go to Reference Page</a></td>
     </tr>
 </table>
 
