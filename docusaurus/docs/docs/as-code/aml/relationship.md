@@ -68,4 +68,4 @@ Parameter name     | Description
 -----------------  | ------------
 rel                | Define relationship that the config will be applied to
 active             | Determine should the current relationship be active in dataset 
-direction          | Determine the filter direction (whether it's two_way or one_to_many) 
+filter_direction          | Determine the filter direction (whether it's two_way or one_to_many) 
