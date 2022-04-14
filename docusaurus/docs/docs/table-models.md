@@ -2,6 +2,10 @@
 title: "Table Model"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Admonition from '@theme/Admonition';
+
 ## Definition
 
 Table Model is a data model **created directly from an existing database table**. This is like an abstract representation of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures. Withi Table Models, you can extend on the original data without affecting the physical table.
@@ -16,6 +20,16 @@ The goal of creating table models is to make an existing SQL table available in 
 
 ## Creating Table Model
 
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
+
+### Creating 3.0 Table Model
+
 To create Table Models, at the Data Modeling page, click Create (or the **+** button next to the folders on the left panel) → Add Data Model From Database Table
 
 The model structure will reflect the table structure:
@@ -25,6 +39,58 @@ The model structure will reflect the table structure:
 
 ![](https://cdn.holistics.io/docs/readme/c54f189-create_base_model.gif)
 
+</TabItem>
+
+<TabItem value="4.0">
+
+### Creating 4.0 Table Model
+
+<Admonition type="info">
+        <p>  Please refer to <a href="as-code/aml/table-model">AML Table Model Reference</a> to learn more about all available parameters and their example usage.</p>
+  </Admonition>
+
+Your AML Table Model file will typically have the format `my_table_model.model.aml.`. 
+
+
+#### Table Model Syntax
+
+```jsx
+Model model_name {
+  type: 'table'
+  label: "Model Label"
+  description: ""
+  owner: 'user@your-domain.com'
+  data_source_name: 'data_source_name'
+  
+  table_name: '"schema"."table_name"'
+
+  dimension dimension_name_1 {
+    // dimension 1 definition
+    label: 'Dimension Label 1'
+    type: 'text | number | date | datetime | truefalse'
+    description: 'Field Description'
+    hidden: true|false
+    definition: @sql {{#SOURCE.column_name}};;
+  }
+
+  dimension dimension_name_2 {
+    // dimension 2 definition
+  }
+
+  measure measure_name_1 {
+    // measure 1 definition
+    label: 'Measure Name 1'
+    type: 'number | date | datetime'
+    definition: @sql {{#SOURCE.column_name}};;
+    aggregation_type: 'count | count_distinct | sum | avg'
+  }
+
+}
+```
+
+</TabItem>
+
+</Tabs>
 
 ## Refreshing Table Model
 
