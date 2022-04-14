@@ -1,18 +1,19 @@
 ---
 title: "Dataset Syntax Reference"
 ---
-
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Dataset](../../datasets)
+- [Create an AML Dataset](../../datasets#creating-40-dataset)
+:::
 
 :::info
 Please note that the dataset file has the extension `.dataset.aml`. Its full name is `dataset_name.dataset.aml`.
 :::
 
-:::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Dataset](dataset)
-- [Create an AML Dataset](../../datasets#creating-a-dataset)
-:::
+_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+
+
 
 ## Dataset syntax definition 
 

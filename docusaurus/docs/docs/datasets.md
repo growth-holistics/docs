@@ -42,9 +42,8 @@ In Holistics, a **dataset** is a collection of related [data models](data-model.
 
 <!-- ![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif) -->
 
-## Using Dataset
 
-### Creating a dataset
+## Creating a dataset
 
 <Tabs defaultValue="3.0"
 values={[
@@ -53,15 +52,13 @@ values={[
 ]}>
 
   <TabItem value="3.0">
+
+  ### Creating 3.0 Dataset
   
   To create a Dataset, you can go to <b>Datasets</b> section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
-  <br/>
-  <br/>
+
   First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
-
-  <br/>
-  <br/>
-
+  
 ![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
 
 In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models.
@@ -72,6 +69,8 @@ You also have the option to create a Dataset directly from Data Models to explor
 
   </TabItem>
   <TabItem value="4.0">
+
+  ### Creating 4.0 Dataset
 
   <Admonition type="info">
         <p>  Please refer to <a href="as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available parameters and their example usage.</p>
@@ -140,7 +139,7 @@ You also have the option to create a Dataset directly from Data Models to explor
 
 ![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png) -->
 
-### Explore a dataset
+## Explore a dataset
 
 With Dataset, business users can ask and answer questions themselves without relying on the analyst to write SQL at every step in their exploration.
 
@@ -152,7 +151,7 @@ When you are satisfied with the exploration result, you can save it as a widget 
 
 You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](how-data-exploration-works).
 
-### Share a Dataset
+## Share a Dataset
 
 Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
 

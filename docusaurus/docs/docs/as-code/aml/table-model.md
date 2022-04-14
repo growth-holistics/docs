@@ -1,9 +1,15 @@
 ---
-title: "Table Model (AML)"
-sidebar_label: 'Table Model'
+title: "Table Model Reference"
+sidebar_label: 'Table Model Reference'
 ---
 
-## Intro
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Table Model](../../table-models)
+- [Create an AML Table Model](../../table-models#creating-a-40-table-model)
+:::
+
+<!-- ## Intro
 
 [Table Model](/docs/table-models.md) defines a data model that sits on top of a database table.
 
@@ -41,7 +47,7 @@ Model model_name {
   }
 
 }
-```
+``` -->
 
 ## Example Code
 

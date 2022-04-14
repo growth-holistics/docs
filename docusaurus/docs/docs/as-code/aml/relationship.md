@@ -1,10 +1,17 @@
 ---
-title: "Relationship syntax"
+title: "Relationship Syntax Reference"
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Relationship Concept](../../relationships)
+- [Create a 4.0 Relationship](../../relationships#create-40-relationship)
+:::
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
-## Relationship syntax definition
+
+## Relationship Syntax Definition
 
 Relationship syntax defines relationships among related Data models. The relationship can be defined inside a model file or directly inside the dataset file 
 
@@ -15,7 +22,7 @@ To define relationship, you need to specify:
 
 For the relationship to be functional in the dataset, you need to also specify the configuration of the relationship (active status and filter direction)
 
-## Relationship syntax
+## Relationship Syntax 
 
 ```jsx
 // Relationship full form defined in dataset file
@@ -51,7 +58,7 @@ RelationshipConfig {
 }
 ```
 
-## Parameter definition
+## Parameter Definition
 
 ### Relationship
 
@@ -68,4 +75,4 @@ Parameter name     | Description
 -----------------  | ------------
 rel                | Define relationship that the config will be applied to
 active             | Determine should the current relationship be active in dataset 
-direction          | Determine the filter direction (whether it's two_way or one_to_many) 
+filter_direction          | Determine the filter direction (whether it's two_way or one_to_many) 
