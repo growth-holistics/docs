@@ -1,6 +1,6 @@
 ---
-title: "Dimension & Measure (AML)"
-sidebar_label: "Dimension & Measure"
+title: "Dimension & Measure Syntax Reference"
+sidebar_label: "Dimension & Measure Syntax Reference"
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
