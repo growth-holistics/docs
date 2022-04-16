@@ -81,7 +81,7 @@ Your AML Dataset file will typically have the format `my_dataset_name.dataset.am
 
 #### Dataset syntax
 
-The syntax of Dataset includes 4 main components
+The syntax of Dataset includes 4 main components:
 
 - Dataset metadata: dataset labels, descriptions, owners
 - Data Source reference: users' exploration activities will use this source
