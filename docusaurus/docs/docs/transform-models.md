@@ -90,7 +90,7 @@ Holistics will compile the query into valid SQL syntax of your database. For mor
   ### Create 4.0 Transform Model 
 
   <Admonition type="info">
-      <p>  Please refer to <a href="as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all available parameters and example usage.</p>
+      <p>  Please refer to <a href="as-code/aml/query-model">AML Query Model Reference</a> to learn more about all available parameters and example usage.</p>
   </Admonition>
 
 
@@ -168,7 +168,7 @@ values={[
   <TabItem value="4.0">
 
   <Admonition type="info">
-      <p>  Please refer to <a href="as-code/aml/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
+      <p>  Please refer to <a href="as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
   </Admonition>
 
   ### Enable Storage Settings (Model Persistence) for Holistics 4.0
