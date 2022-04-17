@@ -476,6 +476,7 @@ module.exports = {
       type: 'category',
       collapsed: false,
       items: [
+        'guides/how-to-rename-field',
         'guides/filter-by-measure',
         'guides/build-period-over-period-metrics',
         'guides/join-tables',
