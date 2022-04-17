@@ -54,7 +54,6 @@ If you wish to find out more about Embedded Analytics, feel free to head to our 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/9ujTNLLxxVA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### Use case: How does caching work in different scenarios with our workers?
-
 Because Holistics allows you to cache the results of the queries sent to your database, this reduces the workload on the workers when an embedded viewer accesses a previously accessed dashboard. 
 
 To understand more on this topic, let's walk through a simple example below:
@@ -63,8 +62,8 @@ To understand more on this topic, let's walk through a simple example below:
 
 #### **Option 1: If you embed a dashboard that is a company level dashboard (*where the default filter on the dashboard is at the company level*) and doesn't have a custom viewer level filter then:**
 
-• User A1 will help everyone to load the dashboards based on the default filters (This will trigger cache and workers don't mean much here  unless each viewer starts applying different filters)
-• This will help to serve the 2000 number of viewers without affecting the initial load time of the dashboard as the data is retrieved directly from the cache.
+- User A1 will help everyone to load the dashboards based on the default filters (This will trigger cache and workers don't mean much here  unless each viewer starts applying different filters)
+- This will help to serve the 2000 number of viewers without affecting the initial load time of the dashboard as the data is retrieved directly from the cache.
 
 #### **Option 2: If you embed a dashboard where the default dashboard is at the user level (*where you are applying filter at the* viewer *level*)  then:**
 
@@ -74,9 +73,9 @@ To understand more on this topic, let's walk through a simple example below:
 
 Now, diving into Option 2 (which is what your use case seems most likely) for instance you have 5 widgets and each widget takes 2 sec run time and you have 5 concurrent workers: 
 
-• Each user loads 5 widgets (i.e. 5 queries). Each query takes 2 seconds to load.
-• Since you have 5 workers and 5 widgets, it will take 2 seconds for each user to load a dashboard
-• When all 2000 users are viewing the dashboard at the same time 2*2000=4000 seconds i.e. roughly will take 66.6 minutes to load the dashboard for all the viewers. 
+- Each user loads 5 widgets (i.e. 5 queries). Each query takes 2 seconds to load.
+- Since you have 5 workers and 5 widgets, it will take 2 seconds for each user to load a dashboard
+- When all 2000 users are viewing the dashboard at the same time 2*2000=4000 seconds i.e. roughly will take 66.6 minutes to load the dashboard for all the viewers. 
 
 Since the decision of load times depends on the query runtime and concurrent workers, we let you decide how to balance cost vs viewer experience and make decisions if it makes sense to buy more workers or not. 
 
@@ -86,7 +85,7 @@ Outside of concurrency, our workers are typically **not the bottleneck** of the 
 
 In the case of the latter (long-running query), you can use Holistics to set up materialized views to automatically persist the results of the query (Transform Model) into your data warehouse physically (storage settings docs). So anyone querying a dataset or dashboard with this (persisted) model will query the results of the physical table instead of running the query at the time of accessing it. This might help in some cases to speed up query time.
 
-> Note: Within the Holistics app, you can get real-time data on how your jobs are performing at [this](https://secure.holistics.io/manage/jobs).
+> ***Note***: Within the Holistics app, you can get real-time data on how your jobs are performing at [this](https://secure.holistics.io/manage/jobs).
 > 
 
 ### Pricing by concurrent workers
