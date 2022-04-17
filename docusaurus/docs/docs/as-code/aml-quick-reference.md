@@ -100,7 +100,7 @@ measure total_orders {
       definition: @sql {{ #SOURCE.status }};;
   }  
 
-  // This is a dimension which use case-when syntax. 
+  // This is a dimension which uses case-when syntax. 
   dimension age_group {
     label: 'User Age Group'
     description: "'Under 18', '18 - 22', '23 - 30', '31 - 40', 'Over 40'"
@@ -115,6 +115,20 @@ measure total_orders {
         else 'Over 40'
       end;;
   }
+
+  // This is a dimension to extract month's name from the base dimension `created_at`.
+  dimension month_name {
+    label: 'Month Name'
+    type: 'text'
+    description: ''
+    definition: @sql
+      CONCAT(
+        EXTRACT(MONTH FROM TO_DATE(TO_CHAR({{ order_created_at }}, 'Month'), 'Month'))
+        ,' - '
+        , TO_CHAR({{ order_created_at }}, 'Month')
+      );;
+    hidden: false
+}
 ```
 
 ## Model File 
