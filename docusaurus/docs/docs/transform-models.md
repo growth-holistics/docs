@@ -90,7 +90,7 @@ Holistics will compile the query into valid SQL syntax of your database. For mor
   ### Create 4.0 Transform Model 
 
   <Admonition type="info">
-      <p>  Please refer to <a href="as-code/aml/persistence">AML Persistence Query Model Reference</a> to learn more about all available parameters and example usage.</p>
+      <p>  Please refer to <a href="as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all available parameters and example usage.</p>
   </Admonition>
 
 
