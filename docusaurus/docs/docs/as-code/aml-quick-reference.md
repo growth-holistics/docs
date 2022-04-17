@@ -56,29 +56,78 @@ relationships: [
 ### Measure Syntax Example 
 
 ```jsx
-measure measure_name {
-	label: 'Measure Name'
-	type: 'number' | 'date' | 'datetime'
-	definition: @sql count( {{ dimension }} );;
- }
+measure total_orders {
+  label: 'Total Orders'
+  type: 'number'
+  definition: @sql {{ id }};;
+  aggregation_type: 'count'
+}
 
-measure measure_name {
-	label: 'Measure Name'
-	type: 'number | date | datetime'
-	definition: @sql {{ dimension }};;
-	aggregation_type: 'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'
- }
+ measure total_users {
+  label: 'Total Users'
+  type: 'number'
+  definition: @sql count({{#SOURCE.id}});;
+  aggregation_type: 'custom'
+}
 ```
 
 ### Dimension Syntax Example 
 
 ```jsx
-dimension dimension_name {
-	label: 'Dimension Label'
-	type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
-	description: 'Field Description'
-	hidden: true|false
-	definition: @sql {{ dimension }};;
+ 
+
+  // This is a simple dimension. Holistics automatically assume there is a `created_at` column in your 
+  // underlying table
+  dimension created_at {
+    label: 'Created At'
+    type: 'datetime'
+  }
+
+  // This is a derived dimension based on the dimension above. A custom SQL is applied to extract the 
+  // year part of the timestamp.
+  dimension created_at_year {
+    label: 'Created At Year'
+    type: 'number'
+    definition: @sql extract(year from{{ created_at }});;
+  }
+
+  // This is a simple dimension, with explicitly defined column name. 
+  dimension status {
+      label: 'Status'
+      type: 'text'
+      // If you don't include this line, Holistics will automatically use the table's column that bear the 
+      // same name with the dimension (i.e status).
+      definition: @sql {{ #SOURCE.status }};;
+  }  
+
+  // This is a dimension which uses case-when syntax. 
+  dimension age_group {
+    label: 'User Age Group'
+    description: "'Under 18', '18 - 22', '23 - 30', '31 - 40', 'Over 40'"
+    type: 'text'
+    hidden: false
+    definition: @sql
+      case 
+          when {{ age }} < 18 then 'Under 18 .'
+          when {{ age }} >= 18 and {{ age }} < 23 then '18 - 22'
+          when {{ age }} >= 23 and {{ age }} < 31 then '23 - 30'
+          when {{ age }} >= 31 and {{ age }} < 41 then '31 - 40'
+        else 'Over 40'
+      end;;
+  }
+
+  // This is a dimension to extract month's name from the base dimension `created_at`.
+  dimension month_name {
+    label: 'Month Name'
+    type: 'text'
+    description: ''
+    definition: @sql
+      CONCAT(
+        EXTRACT(MONTH FROM TO_DATE(TO_CHAR({{ order_created_at }}, 'Month'), 'Month'))
+        ,' - '
+        , TO_CHAR({{ order_created_at }}, 'Month')
+      );;
+    hidden: false
 }
 ```
 

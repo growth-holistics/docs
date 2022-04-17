@@ -1,6 +1,6 @@
 ---
-title: "Persistence Query Model"
-sidebar_label: Persistence Query Model
+title: "Persistence Query Model Reference"
+sidebar_label: Persistence Query Model Reference
 ---
 
 :::info
