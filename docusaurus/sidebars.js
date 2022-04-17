@@ -85,6 +85,7 @@ module.exports = {
         // 'docs/model-dependency',
         'docs/model-fields',
         'docs/relationships',
+        'docs/storage-settings',
         'docs/add-metadata',
         //'docs/persist-model',
       ],
@@ -216,7 +217,6 @@ module.exports = {
         'docs/modeling/query-syntax',
         'docs/modeling/non-additive-measures',
         'docs/data-types',
-        'docs/storage-settings',
         'docs/how-holistics-handles-joins'
       ],
     },
@@ -344,14 +344,14 @@ module.exports = {
             'docs/as-code/development/dev-prod-mode',
           ],
         },
-        'docs/as-code/aml-quick-reference',
         {
           type: 'category',
           label: 'AML Syntax Reference',
           items: [
+            'docs/as-code/aml-quick-reference',
             {
               type: 'category',
-              label: 'AML Data Model Reference',
+              label: 'Data Model Reference',
               items: [
                 'docs/as-code/aml/model',
                 'docs/as-code/aml/table-model',

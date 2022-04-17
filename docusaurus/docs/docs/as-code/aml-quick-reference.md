@@ -2,6 +2,10 @@
 title: "AML Quick Reference"
 ---
 
+## Introduction
+
+This page serves as a quick lookup for common AML syntaxes to be used with Holistics 4.0. 
+
 <table align="center" class="aml_quick_reference_table">
     <tr>
         <td align="left"><b>AML Dataset File</b></td>

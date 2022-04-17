@@ -1,11 +1,11 @@
 ---
-title: "Connect to an external git repo"
-sidebar_label: Connect to an external git repo
+title: "Connect to an external Git repository"
+sidebar_label: Connect to an external Git Repository
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
-## Why need to connect to an external git repo? 
+## Why you should connect to an external Git repository
 
 This has several benefits include:
 
@@ -14,7 +14,7 @@ This has several benefits include:
 - You can leverage your own local editor (VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently. 
 
 
-## How to connect to your external repo?
+## How to connect to your Git repository
 
 1. Create an empty Git repository (without a README) hosted at GitHub or GitLab.
 2. Navigate to the Version Control settings page
@@ -31,6 +31,6 @@ This has several benefits include:
 6. Navigate back to the Version Control settings page and click “Test connection”.
 7. Once the connection is successfully established, a new `master` branch appears in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the Production branch. 
 
-Note: 
+### Important Notes
 - Any changes made in Holistics will be synced to the External Repo at the corresponding branches
 - Any changes merged into the `master` branch in Git will be reflected in the Holistics. But it won't affect your production directly, you will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can deploy to production. 

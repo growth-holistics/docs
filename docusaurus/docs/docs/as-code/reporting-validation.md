@@ -4,7 +4,7 @@ sidebar_label: Reporting Validation
 ---
 
 :::info
-Currently, we only support "[dataset mapping](reporting-validation#dataset-mapping)" functionality. Other functions of reporting validation including fix model and field's error will be supported in the future
+Currently, we only support "[dataset mapping](reporting-validation#dataset-mapping)" functionality. Other functions of reporting validation including fix model and field's error will be supported in the future.
 :::
 
 ## Introduction
@@ -52,4 +52,4 @@ By clicking on Update, you will be able to update your widgets and point them to
 
 ### Run Reporting Validation
 
-Currently, **this option is not supported yet** but in the future, we will allow you to fix errors at the field and model level
+Currently, **this option is not supported yet** but in the future, we will allow you to fix errors at the field and model level.
