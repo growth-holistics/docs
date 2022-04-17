@@ -161,7 +161,10 @@ values={[
 
   You can choose to persist your model by toggling the `Enable Settings` option.
 
+  To learn more about all available Storage Modes, please visit [Model Storage Settings](storage-settings).
+
   ![Enable Storage Settings](https://cdn.holistics.io/docs/storage-settings.png)
+
 
   </TabItem>
 
