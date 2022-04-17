@@ -49,15 +49,11 @@ Embed Workers can be toggled and increased from the Embedded Analytics Manager (
 ::: 
 
 If you wish to find out more about Embedded Analytics, feel free to head to our documentation page ([link](https://docs.holistics.io/docs/embedded-analytics)). For  a quick overview, you can watch our short 4mins video guide:
-
- 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/9ujTNLLxxVA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### Use case: How does caching work in different scenarios with our workers?
 Because Holistics allows you to cache the results of the queries sent to your database, this reduces the workload on the workers when an embedded viewer accesses a previously accessed dashboard. 
-
 To understand more on this topic, let's walk through a simple example below:
-
 *We have a company 'A' and it has 200 viewers (A1, A2,...A2000) [The initial default dashboard filter is the same for all users within the same company]. Each user loads 5 widgets.*
 
 #### **Option 1: If you embed a dashboard that is a company level dashboard (*where the default filter on the dashboard is at the company level*) and doesn't have a custom viewer level filter then:**
