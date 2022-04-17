@@ -1,7 +1,13 @@
 ---
-title: "Query Model (AML)"
-sidebar_label: 'Query Model'
+title: "Query Model Reference"
+sidebar_label: 'Query Model Reference'
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Transform Model (Query Model) concept](../../transform-models)
+- [Create a 4.0 Transform Model (Query Model)](../../transform-models#create-40-transform-model)
+:::
 
 ## Intro
 
@@ -47,22 +53,7 @@ Model model_name {
 }
 ```
 
-## Parameter definition
-
-Parameter name      | Description
---------------      | ------------
-import              | Add files to a model
-models              | Add models to be used in the querying
-type                | Model type (whether it is Table model or SQL model)
-label               | Specifies how the model will appear in the Ready-to-explore Dataset
-description         | Add model description 
-owner               | Define who should be in charge of managing the current model
-table_name          | Changes the SQL table on which a model is based
-data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)
-dimension           | Define a dimension.
-measure             | Define a measure.
-
-## Example Code
+## Query Model Syntax Example
 
 ```jsx
 // import cities model and countries model to this file 
@@ -113,3 +104,20 @@ Model location {
 
 }
 ```
+
+
+## Parameter definition
+
+Parameter name      | Description
+--------------      | ------------
+import              | Add files to a model
+models              | Add models to be used in the querying
+type                | Model type (whether it is Table model or SQL model)
+label               | Specifies how the model will appear in the Ready-to-explore Dataset
+description         | Add model description 
+owner               | Define who should be in charge of managing the current model
+table_name          | Changes the SQL table on which a model is based
+data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)
+dimension           | Define a dimension.
+measure             | Define a measure.
+

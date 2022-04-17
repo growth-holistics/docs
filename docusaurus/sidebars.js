@@ -349,13 +349,19 @@ module.exports = {
           type: 'category',
           label: 'AML Syntax Reference',
           items: [
-            'docs/as-code/aml/model',
-            'docs/as-code/aml/table-model',
-            'docs/as-code/aml/query-model',
+            {
+              type: 'category',
+              label: 'AML Data Model Reference',
+              items: [
+                'docs/as-code/aml/model',
+                'docs/as-code/aml/table-model',
+                'docs/as-code/aml/query-model',
+              ]
+            },
+            'docs/as-code/aml/field',
             'docs/as-code/aml/dataset',
             'docs/as-code/aml/relationship',
             'docs/as-code/persistence',
-            'docs/as-code/aml/field',
           ],
         },
         'docs/git-version-control',

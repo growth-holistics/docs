@@ -4,6 +4,10 @@ description: "This document contains information on Holistics transform model ty
 transform model definition, use case for transform models and how to create them in Holistics"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Admonition from '@theme/Admonition';
+
 ## Definition
 
 <!-- ![](https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png) -->
@@ -27,7 +31,17 @@ At the moment, you can create Transform Models using SQL. In the future, you'll 
 
 ## Creating Transform Model
 
-To begin, follow these steps:
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+  <TabItem value="3.0">
+
+  ### Create 3.0 Transform Model
+
+To create a Transform Model in Holistics 3.0:
 
 1. Go to **Data Modeling** page and navigate to a folder that you want to place your model in.
 2. Click the **(+) button** next to the folder's name on the left panel, or click **Create** on the top right corner of the screen.
@@ -69,19 +83,123 @@ select
 
 Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](/docs/modeling/query-syntax).
 
+  </TabItem>
 
-## Storage Settings 
+  <TabItem value="4.0">
+
+  ### Create 4.0 Transform Model 
+
+  <Admonition type="info">
+      <p>  Please refer to <a href="as-code/aml/persistence">AML Persistence Query Model Reference</a> to learn more about all available parameters and example usage.</p>
+  </Admonition>
+
+
+  To create a Transform Model (or Query Model) in Holistics 4.0:
+
+  1. Create a new model `my_query_model.model.aml` in your AML project.
+  2. Create the model definition using Query Model syntax. 
+  3. (Optional) Click *Preview* to enter Preview mode. This is useful to verify that your Transform Model behaves correctly. 
+  4. Click *Save*.
+  5. Click *Deploy to production* to make your new model live.
+
+![](https://cdn.holistics.io/docs/aml/add_query_model.png)
+
+
+  #### Query Model Syntax 
+
+  ```jsx
+  import 'path/to/model_a.model.aml' { model_a }
+  import 'path/to/model_b.model.aml' { model_b }
+
+  Model model_name {
+    type: 'query'
+    label: "Model Label"
+    description: ""
+    owner: 'user@your-domain.com'
+    data_source_name: 'data_source_name'
+    
+    models: [model_a, model_b]
+    query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
+    
+    dimension dimension_name_1 {
+      // dimension 1 definition
+      label: 'Dimension Label 1'
+      type: 'text | number | date | datetime | truefalse'
+      description: 'Field Description'
+      hidden: true|false
+      definition: @sql {{#SOURCE.column_name}};;
+    }
+
+    measure measure_name_1 {
+      // measure 1 definition
+      label: 'Measure Name'
+      type: 'number | date | datetime'
+      definition: @sql {{#SOURCE.column_name}};;
+      aggregation_type: 'count | count_distinct | sum | avg'
+    }
+
+  }
+  ```
+   
+  </TabItem>
+</Tabs>
+
+## Storage Settings (or Model Persistence)
 
 When defining your Transform Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled intervals, the models' SQL query will be executed, and write the results into a database table.
 
-You can choose to persist your model by toggling the `Enable Settings` option.
 
-![Enable Storage Settings](https://cdn.holistics.io/docs/storage-settings.png)
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
 
+  <TabItem value="3.0">
+
+  ### Enable Storage Settings for Holistics 3.0
+
+  You can choose to persist your model by toggling the `Enable Settings` option.
+
+  ![Enable Storage Settings](https://cdn.holistics.io/docs/storage-settings.png)
+
+  </TabItem>
+
+  <TabItem value="4.0">
+
+  <Admonition type="info">
+      <p>  Please refer to <a href="as-code/aml/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
+  </Admonition>
+
+  ### Enable Storage Settings (Model Persistence) for Holistics 4.0
+
+  To turn on Storage Settings (or Persistence) for your AML Model, simply add `persistence:` param to your query model
+
+  ```jsx
+    Model orders {
+    type: 'query'
+    label: "Orders"
+    data_source_name: 'demodata'
+    owner: 'khai@holistics.io'
+
+    query: @sql SELECT * FROM ecommerce.orders ;;
+
+    persistence: // ... your selected Persistence mode
+
+    dimension id {
+      label: 'Id'
+      type: 'number'
+    }
+    // dimension ...
+  }
+
+  ```
+  </TabItem>
+</Tabs>
 
 <!-- ![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png) -->
 
-This is not an option that you should toggle on by default, but you should base the decision on the nature of your model. 
+This is **not** an option that you should enable by default, but you should base the decision on the nature of your model. 
 
 Refer to the sections below for the differences if you choose to turn on/off this setting. 
 

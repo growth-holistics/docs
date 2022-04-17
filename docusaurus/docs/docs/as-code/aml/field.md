@@ -2,6 +2,12 @@
 title: "Dimension & Measure Syntax Reference"
 sidebar_label: "Dimension & Measure Syntax Reference"
 ---
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Dimensions & Measure Concept](../../model-fields)
+- [Create an AML Dimension](../../model-fields#adding-40-dimension-to-data-model)
+- [Create an AML Measure](../../model-fields#adding-40-measure-to-data-model)
+:::
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
@@ -36,7 +42,7 @@ dimension dimension_name {
       // If you don't include this line, Holistics will automatically use the table's column that bear the 
       // same name with the dimension (i.e status).
       definition: @sql {{ #SOURCE.status }};;
-
+  }
 
     dimension created_at {
     label: 'Created At'
@@ -94,6 +100,29 @@ measure measure_name {
 	aggregation_type: 'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'
  }
 ```
+
+### Measure Syntax Example
+
+```jsx
+
+Model users {
+  type: 'table'
+  label: ""
+  description: ""
+  owner: 'khai@holistics.io'
+  table_name: '"ecommerce"."users"'
+  data_source_name: 'demodb'
+
+  measure total_users {
+      label: 'Total Users'
+      type: 'number'
+      definition: @sql count({{#SOURCE.id}});;
+      aggregation_type: 'custom'
+  }
+}
+
+```
+
 
 ### Parameter definition
 
