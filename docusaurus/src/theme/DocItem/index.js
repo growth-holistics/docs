@@ -116,7 +116,7 @@ export default function DocItem(props) {
             <ThemeProvider theme={theme}>
               <Button variant="contained" color="neutral" onClick={() => {
                 javascript: void (window.open('https://form.jotform.com/203208444780049?url=' + window.location.href, 'blank', 'scrollbars=yes, toolbar=no, width=500, height=508,top={window.outerHeight / 2 + window.screenY - ( window.outerH / 2)}, left=500'))
-              }}>Send us a feedback →</Button>
+              }}>Send us feedback →</Button>
             </ThemeProvider>
 
 
