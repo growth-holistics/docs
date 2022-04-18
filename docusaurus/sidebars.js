@@ -153,6 +153,7 @@ module.exports = {
             'docs/filters/parent-child',
           ]
         },
+        'docs/workspaces',
         'docs/interact-with-dashboard',
         'docs/cross-filtering',
         'docs/drill-through',
@@ -172,7 +173,6 @@ module.exports = {
 
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
-        // 'docs/workspaces',
       ]
     },
     {
