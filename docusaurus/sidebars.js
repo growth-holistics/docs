@@ -153,7 +153,6 @@ module.exports = {
             'docs/filters/parent-child',
           ]
         },
-        'docs/workspaces',
         'docs/interact-with-dashboard',
         'docs/cross-filtering',
         'docs/drill-through',
@@ -297,6 +296,7 @@ module.exports = {
         'docs/permission-system',
         'docs/user-types',
         'docs/user-attributes',
+        'docs/workspaces',
         'docs/access-control/row-level-permission',
         'docs/access-control/column-level-permission',
         'docs/access-control/date-based-access-control',
