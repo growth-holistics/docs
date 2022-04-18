@@ -58,7 +58,7 @@ export default function DocItem(props) {
     shadows: ["none"],
     typography: {
       button: {
-        fontFamily: 'Inter, sans-serif;',
+        fontFamily: 'Inter, sans-serif',
         textTransform: 'none',
         fontSize: 15,
       }
