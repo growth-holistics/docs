@@ -10,12 +10,6 @@
   margin-top: 0;
 }
 
-Button{
-  float:right;
-  position: absolute;
-  top: 50%;
-  transform: translateY(150%);
-}
 
 @media (min-width: 997px) {
   .docItemCol {

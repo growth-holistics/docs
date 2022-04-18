@@ -60,7 +60,7 @@ export default function DocItem(props) {
       button: {
         fontFamily: 'Inter',
         textTransform: 'none',
-        fontSize: 15 ,
+        fontSize: 15,
       }
     }
   });
@@ -111,13 +111,15 @@ export default function DocItem(props) {
               </div>
 
               <DocItemFooter {...props} />
+                  
+              <ThemeProvider theme={theme}>
+                <Button style={{ float: 'right', marginTop:'50px' }} variant="contained" color="neutral" onClick={() => {
+                  javascript: void (window.open('https://form.jotform.com/203208444780049?url=' + window.location.href, 'blank', 'scrollbars=yes, toolbar=no, width=500, height=508,top={window.outerHeight / 2 + window.screenY - ( window.outerH / 2)}'))
+                }}>Send us feedback →</Button>
+              </ThemeProvider>
             </article>
 
-            <ThemeProvider theme={theme}>
-              <Button variant="contained" color="neutral" onClick={() => {
-                javascript: void (window.open('https://form.jotform.com/203208444780049?url=' + window.location.href, 'blank', 'scrollbars=yes, toolbar=no, width=500, height=508,top={window.outerHeight / 2 + window.screenY - ( window.outerH / 2)}, left=500'))
-              }}>Send us feedback →</Button>
-            </ThemeProvider>
+
 
 
             <div className="margin-vert--lg">
