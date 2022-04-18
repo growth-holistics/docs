@@ -22,6 +22,9 @@ import Button from '@mui/material/Button';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import blue from '@mui/material/colors/blue';
 
+import ReactTooltip from 'react-tooltip';
+
+
 
 export default function DocItem(props) {
 
@@ -113,9 +116,15 @@ export default function DocItem(props) {
               <DocItemFooter {...props} />
                   
               <ThemeProvider theme={theme}>
-                <Button style={{ float: 'right', marginTop:'50px' }} variant="contained" color="neutral" onClick={() => {
+                <Button data-tip data-for="feedback-prompt" style={{ float: 'right', marginTop:'50px' }} variant="contained" color="neutral" onClick={() => {
                   javascript: void (window.open('https://form.jotform.com/203208444780049?url=' + window.location.href, 'blank', 'scrollbars=yes, toolbar=no, width=500, height=508,top={window.outerHeight / 2 + window.screenY - ( window.outerH / 2)}'))
-                }}>Send us feedback →</Button>
+                }}>Send us feedback → 
+                </Button>
+
+                <ReactTooltip id="feedback-prompt" type="dark">
+                  <span>Let us know what you think about this document :)</span>
+                </ReactTooltip>
+
               </ThemeProvider>
             </article>
 
