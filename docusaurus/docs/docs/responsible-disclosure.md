@@ -10,7 +10,7 @@ Data security is a top priority for Holistics, and we believe that working with 
 
 ## Disclosure/Bug Bounty Policy
 
-* If you believe you’ve discovered a potential vulnerability, please let us know by emailing us at security@holistics.io. We will acknowledge your email within one week.
+* If you believe you’ve discovered a potential vulnerability, please let us know by submitting a report  [here](https://form.jotform.com/220754023813044). We will acknowledge your submission within one week.
 * Provide us with a reasonable amount of time to resolve the issue before disclosing it to the public or a third party. We aim to resolve critical issues within five business days of disclosure.
 * Make a good faith effort to avoid violating privacy, destroying data, or interrupting or degrading the Holistics Software service. Please only interact with accounts you own or for which you have explicit permission from the account holder.
 * Depending on the severity of the vulnerability reported, we will consider paying you to compensate for your effort.
