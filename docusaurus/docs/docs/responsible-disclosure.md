@@ -52,6 +52,6 @@ Thank you for helping to keep Holistics Software and our users safe!
 
 We may revise these guidelines from time to time. The most current version of the guidelines will be available at [https://docs.holistics.io/docs/responsible-disclosure](responsible-disclosure.md).
 
-<!-- ## Contact
+## Contact
 
-Holistics Software is always open to feedback, questions, and suggestions. If you would like to talk to us, please feel free to email us at support@holistics.io. -->
+Holistics Software is always open to feedback, questions, and suggestions. If you would like to talk to us, please feel free to email us at support@holistics.io.
