@@ -228,6 +228,10 @@ Please access this dashboard to find the ID of the slow-running job and send it 
 
 ![](https://cdn.holistics.io/job-queue-management/job1.png)
 
+### ✅ Share with us your thoughts on what you've expected of the job's performance 
+
+We would love to gain insights on your expectations of the job's execution speed. If possible, we are keen to know why you have adopted these expectations (i.e that is the normal performance of the applications that you have used).
+
 ### ✅(Optional) Include a before/ after log that demonstrates a performance degradation
 
 If your normal jobs become noticeably slower, you can add a before/ after log showing the differences in these jobs’ duration (using the Job Monitoring dashboard like above). 
