@@ -30,10 +30,14 @@ Please visit the following pages to find out more about our supported visualizat
 - [Bubble Chart](charts/bubble-chart.md)
 - [Retention Heatmap](charts/cohort-retention.md)
 - [Geo Map (Beta)](charts/map.md)
+  - [Point Map](../guides/map/create-point-map)
+  - [Heatmap](charts/geo-heatmap)
+  - [Filled Map](../guides/map/create-filled-map)
 - [Conversion Funnel](charts/conversion-funnel.md)
 - [Radar Chart](charts/radar-chart.md)
 - [Word Cloud](charts/word-cloud.md)
 - [Gauge Chart](charts/gauge-chart.md)
+- Pyramid Chart
 
 <!-- 
 ## Visualization Settings
