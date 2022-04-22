@@ -1,5 +1,6 @@
 ---
 title: Timezone Settings
+description: "Automatically change your data's timezone to the one your business is operating in"
 ---
 
 :::info
@@ -34,19 +35,30 @@ This is especially important when you send daily [email reports](https://docs.ho
 Holistics solves this by allowing you to adjust a setting called **"Organization Timezone"**. This indicates the timezone that the business operates in.
 
 Behind the scene, Holistics converts all timestamps and relative dates to the specified timezone before going with the calculation. Holistics does that by detecting the timezone used by your databases and rewriting the SQL queries to convert to the Organization Timezone.
-:::info
-Some special databases require an additional setup for timezone information. [Read more](#supported-databases).  
+:::caution
+- Some special databases require an additional setup for timezone information. [Read more](#supported-databases).  
+- Our Timezone Settings are not applied to **Adhoc Query** and **Transform Model Creation View:**
+	- We keep your original query untouched to ensure that the data result matches the query logic. It not only enables the users to access raw data with minor modification but also allows them to define any query logic without interfering with Holistics logic.
+	- However, the settings still affect all of your reports although they are built from transform models.
 :::
 
 ### How to change Organization Timezone
 To change this setting, go to Admin Settings > General Settings > Organization Timezone:
+
 ![](https://cdn.holistics.io/timezone/org_timezone.png)
 
 :::caution  
 Changing Organization Timezone will likely affect reports results across the board.
 :::
 
+### Table columns affected by Timezone
+
+Only fields whose types contain time elements (`datetime`, `timestamp`, `timestamp without time zone`, etc) will be under effect of our smart Timezone adjustment.
+
+Fields with `date` type will not be affected.
+
 ### Where Timezone affects your Reporting System
+
 Timezone can affect how your data is processed, more specifically in these cases:
 - Aggregation: Aggregating records by date.
 - Condition: Applying conditions to limit by dates or date ranges.
@@ -120,5 +132,5 @@ You can request to join our beta test via [support@holistics.io](mailto:support@
 - You are using our supported databases (Postgres, Redshift, BigQuery, Snowflake and MySQL); **and**
 - You don't manually convert timezone in your data models. In case you already have timezone conversion logic, please contact us for further support.
 
-### 3. Is this feature supported for all Holistics versions (2.0 / 2.5 / 2.7 / 3.0)? 
-Due to the difference in working mechanism, we only support new Timezone Setting for Holistics version 3.0. 
+### 3. Is this feature supported for all Holistics versions? 
+Due to the difference in working mechanism, we only support new Timezone Setting for Holistics version 3.0 onwards

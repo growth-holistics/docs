@@ -1,7 +1,12 @@
 ---
-title: "Persistence Query Model"
-sidebar_label: Persistence Query Model
+title: "Persistence Query Model Reference"
+sidebar_label: Persistence Query Model Reference
 ---
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+- [Storage Settings (or Persistence)](../storage-settings)
+- [Create Storage Settings (or Persistence) for 4.0 Query Model](../transform-models#enable-storage-settings-model-persistence-for-holistics-40)
+:::
 
 :::info
  Only the Production version of your Persistence(s) will be executed. Therefore, please remember to **DEPLOY TO PRODUCTION** when you create (or modify) a Persistence for Holistics to execute it properly. 
@@ -12,8 +17,6 @@ sidebar_label: Persistence Query Model
 Model Persistence is the process of writing your data from your query model to your data warehouse to either make it available for querying, or to improve query performance.
 
 ## Creating persistent table
-
-
 
 In order to add the persistence to your query model, just simply add `persistence:`   param to your query model
 
@@ -144,7 +147,7 @@ This option is used to trigger your persistence based on a certain condition or 
 
 ### Schedule trigger
 
-Your persistence will be executed at the exact time that you have set. Schedule trigger will be defined in the `schedule.aml` file like below
+Your persistence will be executed at the exact time that you have set. Schedule trigger will be defined in the `schedules.aml` file like below
 
 ```jsx
 import './cancelled_orders.model.aml' { orders, cancelled_orders }

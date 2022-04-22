@@ -1,8 +1,14 @@
 ---
-title: "Dataset"
+title: 'Dataset'
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Admonition from '@theme/Admonition';
+
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+
 - [Data Model concept in Holistics](data-model)
 - [Create Relationships between Data Models](relationships)
 :::
@@ -13,8 +19,8 @@ In Holistics, a **Dataset** is a "container" holding several [data models](/docs
 
 In other words, Dataset is like a mini **data mart** that enables two things:
 
-* **Data Exploration:** Dataset can be shared to Explorers (non-technical users) to do self-service exploration of the data.
-* **Creating Charts:** All Charts in Holistics have to be created from a dataset. This is done either by the Analyst or the Explorer
+- **Data Exploration:** Dataset can be shared to Explorers (non-technical users) to do self-service exploration of the data.
+- **Creating Charts:** All Charts in Holistics have to be created from a dataset. This is done either by the Analyst or the Explorer
 
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -23,44 +29,119 @@ In other words, Dataset is like a mini **data mart** that enables two things:
 ![](https://cdn.holistics.io/features/datasets.gif)
 _UI of a dataset exploration_
 
-<!-- 
+<!--
 In Holistics, a **dataset** is a collection of related [data models](data-model.md) (and their [relationships](relationships.md)). A dataset has 2 main purposes:
 - **Data exploration:** Datasets can be shared to end users for self-service exploration
 - **Report/chart creations**: In Holistics, charts can only be created from datasets. -->
 
 <!-- ![](https://cdn.holistics.io/guides/full-data-flow.png) -->
 
-
 <!-- A dataset can be thought of as a **virtual datamart**. A datamart is a physical database with a curated set of database tables shared for a specific department/business unit for analytics purpose. A dataset can achieve similar results with a datamart, while no physical database being created. -->
 
-
 <!-- ![](https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png) -->
-
-
 
 <!-- ![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif) -->
 
 
+## Creating a dataset
 
-## Using Dataset
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
 
-### Creating a dataset
+  <TabItem value="3.0">
 
-To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
+  ### Creating 3.0 Dataset
+  
+  To create a Dataset, you can go to <b>Datasets</b> section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
 
-First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
-
+  First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
+  
 ![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
 
-In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models. 
+In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models.
 
 You also have the option to create a Dataset directly from Data Models to explore it
 
 ![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png)
 
-### Explore a dataset
+  </TabItem>
+  <TabItem value="4.0">
 
-With Dataset, business users can ask and answer questions themselves without relying on the analyst to write SQL at every step in their exploration. 
+  ### Creating 4.0 Dataset
+
+  <Admonition type="info">
+    <p>  Please refer to <a href="as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available parameters and their example usage.</p>
+  </Admonition>
+
+Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`. 
+
+
+#### Dataset syntax
+
+The syntax of Dataset includes 4 main components:
+
+- Dataset metadata: dataset labels, descriptions, owners
+- Data Source reference: users' exploration activities will use this source
+- Data models included
+- Relationship
+
+```jsx
+
+// 1. Import relevant AML model files to your dataset
+import 'path/to/model_a.model.aml' { model_a }
+import 'path/to/model_b.model.aml' { model_b }
+
+// 2. Define your dataset's metadata
+Dataset dataset_name {
+  label: 'Dataset Label'
+  description: "Dataset description here"
+  owner: 'your_email@domain.com'
+
+  data_source_name: 'data_source_name'
+
+// 3. Define your Dataset's models
+  models: [
+    model_a,
+    model_b
+  ]
+
+  // 4. Define your Dataset's relationships
+  relationships: [
+    // Relationship syntax go here
+
+    // relationship between model_a and model_b is many to one
+    rel(rel_expr: model_a.field_name > model_b.field_name, active: true, direction: 'two_way')
+
+    // relationship between model_a and model_b is one to one
+    rel(rel_expr: model_a.field_name - model_b.field_name, active: true, direction: 'two_way')
+  ]
+}
+```
+
+For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md).
+
+  </TabItem>
+
+</Tabs>
+
+<!-- To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
+
+First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
+
+![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
+
+In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models.
+
+You also have the option to create a Dataset directly from Data Models to explore it
+
+![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png) -->
+
+## Explore a dataset
+
+With Dataset, business users can ask and answer questions themselves without relying on the analyst to write SQL at every step in their exploration.
 
 If you want to start fresh, simply go to the **Dataset** section on Reporting page and click on a Dataset. You will be presented with the Explore screen where you can start dragging in fields, measures, apply conditions, and tweak the visualizations.
 
@@ -68,16 +149,15 @@ If you want to start fresh, simply go to the **Dataset** section on Reporting pa
 
 When you are satisfied with the exploration result, you can save it as a widget in a dashboard.
 
-You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](how-data-exploration-works)
+You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](how-data-exploration-works).
 
-### Share a Dataset
+## Share a Dataset
 
 Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
 
 ![](https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png)
 
-
-## Relationships in Dataset
+<!-- ## Relationships in Dataset
 
 ### Combining data from different models
 
@@ -111,7 +191,7 @@ ORDER BY 2 DESC
 
 ### Ambiguity in join paths
 
-Sometimes, based on the relationships metadata, there are more-than-once possible paths to combine fields between two models. 
+Sometimes, based on the relationships metadata, there are more-than-once possible paths to combine fields between two models.
 
 **Example:** you have some models with relationships as below
 
@@ -125,7 +205,7 @@ To answer the question *"Total order values placed by countries",*  you drag in 
 Each JOIN path will produce a different result with different meanings (total values by users' countries vs. by merchant's origin countries.)
 
 
-To prevent this, when creating datasets, Holistics automatically detects and disable relationships that introduce **ambiguity** in the JOIN paths. However, you could also browse the Relationship list and adjust your active relationship as your needs. 
+To prevent this, when creating datasets, Holistics automatically detects and disable relationships that introduce **ambiguity** in the JOIN paths. However, you could also browse the Relationship list and adjust your active relationship as your needs.
 
 ![](https://cdn.holistics.io/docs/readme/0c4fc65-docs_-_rel_path.gif)
 
@@ -154,11 +234,11 @@ In some cases, you will see we apply SELECT DISTINCT in the underlying query for
 
 First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](/faqs/fan-out-issue.md)
 
-Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data.
+Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data. -->
 
 ## Show items with no data
 
-By default, Holistics will not present items with no data when exploring dataset. 
+By default, Holistics will not present items with no data when exploring dataset.
 
 For example, you have 2 models users and orders, the relationship between them is 1 to many. If you want to understand how many orders each user has, you will add in 2 fields: `users.name` and `count(orders.id)`. However, we will exclude users that have not made any purchases.
 
@@ -168,4 +248,4 @@ In order to include items with no data, you can toggle on the option `Include em
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls></video>
-</figure>
+</figure> 

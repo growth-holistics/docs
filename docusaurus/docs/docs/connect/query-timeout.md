@@ -1,6 +1,6 @@
 ---
 title: "Connection Timeout Setting"
-id: connection-timeout-setting
+id: query-timeout
 ---
 # Query Timeout
 

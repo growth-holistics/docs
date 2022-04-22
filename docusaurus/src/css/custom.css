@@ -367,3 +367,8 @@ img {
   text-align: left;
 }
 
+.aml_quick_reference_table td{
+  padding:20px;
+  padding-right: 50px;
+}
+

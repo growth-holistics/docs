@@ -1,5 +1,5 @@
 ---
-title: "Sorting Data"
+title: "Sorting Data in your Visualization"
 ---
 
 ## Introduction
@@ -25,8 +25,6 @@ To use the sorting function in visualization settings, click on the drop-down fi
 You can use the sorting function to sort your bar/line/column chart, or use the hamburger menu (<span class="material-icons">&#xe5d2;</span>) on the top right corner to sort.
 
 > Note: When you save the report, all the sort settings will be saved as well.
-
-<span class="material-icons">&#xE87C;</span>
 
 
 <figure class='video-container'>

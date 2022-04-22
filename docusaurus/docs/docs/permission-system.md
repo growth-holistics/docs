@@ -1,6 +1,10 @@
 ---
 title: "Permission System"
 ---
+
+import ReactTooltip from 'react-tooltip';
+
+
 In Holistics, you can enforce permission control at several levels.
 
 ## Data Source-Level Permission
@@ -63,7 +67,7 @@ All permissions of each role are listed below to help you decide which role to a
       </tr>
       <tr>
          <td ></td>
-         <td >View all resources that are built from this data source (Data Models, Dataset, Widgets)</td>
+         <td data-tip data-for="CRUD" >CRUD operations on all resources that are built from this data source (Data Models, Dataset, Widgets)</td>
          <td >❌</td>
          <td >❌</td>
          <td >✅ if data source is shared</td>
@@ -154,7 +158,7 @@ All permissions of each role are listed below to help you decide which role to a
       </tr>
       <tr>
          <td ></td>
-         <td >CRUD filters</td>
+         <td data-tip data-for="CRUD">CRUD filters</td>
          <td >❌</td>
          <td >✅ if user is dashboard owner</td>
          <td >✅ if its datasource / dataset is shared</td>
@@ -162,7 +166,7 @@ All permissions of each role are listed below to help you decide which role to a
       </tr>
       <tr>
          <td ></td>
-         <td >CRUD widgets</td>
+         <td data-tip data-for="CRUD" >CRUD widgets</td>
          <td >❌</td>
          <td >✅ if user is dashboard owner</td>
          <td >✅ if its datasource / dataset is shared</td>
@@ -194,7 +198,7 @@ All permissions of each role are listed below to help you decide which role to a
       </tr>
       <tr>
          <td ></td>
-         <td >CRUD Schedules and Shareable Links</td>
+         <td data-tip data-for="CRUD">CRUD Schedules and Shareable Links</td>
          <td >❌</td>
          <td >❌</td>
          <td >✅</td>
@@ -202,7 +206,7 @@ All permissions of each role are listed below to help you decide which role to a
       </tr>
       <tr>
          <td ></td>
-         <td >CRUD Embedded Analytics</td>
+         <td data-tip data-for="CRUD">CRUD Embedded Analytics</td>
          <td >❌</td>
          <td >❌</td>
          <td >❌</td>
@@ -250,4 +254,8 @@ All permissions of each role are listed below to help you decide which role to a
 
 Row-level Permission allows you to grant filtered access for your users (aka record-level permission), please refer to [Row-level Permission](access-control/row-level-permission.md) to learn more.
 
+
+ <ReactTooltip id="CRUD" type="dark">
+   <span>CRUD operations include: create, read, update and delete</span>
+</ReactTooltip>
 

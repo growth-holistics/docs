@@ -1,5 +1,6 @@
 ---
-title: "Slack Schedules"
+title: "Export Reports to Slack"
+sidebar_label: "Push to Slack"
 
 ---
 

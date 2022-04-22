@@ -1,5 +1,5 @@
 ---
-title: "Creating a quick exploration"
+title: "Creating an exploration"
 ---
 
 ## Start exploring by dragging fields
@@ -43,5 +43,4 @@ If the field is not unique, when you drag in fields from those two models, a fan
 Visit [Cannot combine fields due to fan-out issues?](/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.
 
 ![](https://cdn.holistics.io/docs/explore_data/fan-out.png)
-
 

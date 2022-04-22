@@ -8,11 +8,25 @@ We think it would be best if you have a clear understanding of these concepts be
 - [Dimensions and Measures of a Data Model](model-fields)
 :::
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Admonition from '@theme/Admonition';
+
 Once you've created your data models, you can specify **how they should be joined together** by setting up Relationships. 
 
 This step is needed for Holistics to build the right SQL query when you combine fields from different models to create a report.
 
-## Creating relationship
+## Creating Relationship
+
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
+
+### Create 3.0 Relationship
 
 To create a relationship:
 1. Go to the model view
@@ -29,13 +43,70 @@ Once you define the relationships, Holistics shows you how the models are linked
 
 ![](https://cdn.holistics.io/docs/readme/601d194-relationships.png)
 
-
-
 <!-- When viewing relationship diagram, you can use the mouse wheel to zoom in (roll forward) or zoom out (roll backward) the diagram wherever the mouse pointer is.
 
 ![rls](https://res.cloudinary.com/holistics/image/upload/v1586770063/Screen_Shot_2020-04-13_at_4.27.16_PM_kbu8vk.png "rls") -->
 
+</TabItem>
 
+<TabItem value="4.0">
+
+### Create 4.0 Relationship
+
+ <Admonition type="info">
+        <p>  Please refer to <a href="as-code/aml/relationship">AML Relationship Reference</a> to learn more about all available parameters and their example usage.</p>
+  </Admonition>
+
+AML Relationships are defined inside an AML model file or directly inside the AML dataset file.
+
+To define relationship, you need to specify:
+
+- Relationship type
+- The dimension used as join field between two related models
+  
+Additionally, to make relationships functional in AML dataset, you need to also specify the configuration of the relationship (active status and filter direction).
+
+
+#### Relationship Syntax
+
+```jsx
+// Relationship full form defined in dataset file
+RelationshipConfig {
+  rel: Relationship { 
+    type: 'many_to_one | one_to_one'
+    from: ref('model_name','dimension_name')
+    to: ref('model_name','dimension_name') 
+  }
+  active: true | false
+  filter_direction: 'two_way | one_to_many'
+}
+
+// Relationship short form defined in dataset file, relationship type > is many_to_one
+rel(rel_expr: model_a.field_name > model_b.field_name, active: true, direction: 'two_way')
+
+// Relationship short form defined in dataset file, relationship type - is one_to_one
+rel(rel_expr: model_a.field_name - model_b.field_name, active: true, direction: 'two_way')
+
+// Relationship defined in model file
+Relationship relationship_name {
+  type: 'many_to_one | one_to_one'
+  from: ref('model_name','dimension_name')
+  to: ref('model_name','dimension_name')
+}
+
+// Relationship imported from model file to dataset file
+import '../path/to/file/store/relationship_file' { relationship_name }
+RelationshipConfig {
+  rel: relationship_name 
+  active: true | false
+  filter_direction: 'two_way | one_to_many'
+}
+```
+
+</TabItem>
+
+
+</Tabs>
 
 ## Automatic Relationship Creation
 

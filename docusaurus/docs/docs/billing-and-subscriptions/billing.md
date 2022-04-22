@@ -1,5 +1,5 @@
 ---
-title: 'Billing/ Invoicing'
+title: 'Billing / Invoicing'
 description: "This guide contains instructions for billing operations for Holistics customers"
 ---
 
@@ -62,3 +62,9 @@ By default, your invoices will be emailed only to your primary billing contact. 
 ## Downloading Invoices
 
 You can download current and past invoices from the [external billing portal](http://portal.holistics.io/). Simply log in to the external billing portal and click on 'Invoices' in the sidebar to view and download invoices.
+
+## Inviting others to the billing portal to view the invoices
+
+Currently, you would need to contact billing@holistics.io if you want to modify the list of people who can access your team's [external billing portal](http://portal.holistics.io/).
+
+**Provide Holistics with the name(s) and email(s)** that you wish to add to the portal so that we can send out the invitation email(s) to join the portal. 

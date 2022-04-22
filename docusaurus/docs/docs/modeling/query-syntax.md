@@ -4,7 +4,7 @@ title: "Syntax for Querying Models"
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Holistics Expression](../holistics-expression)
+- [Holistics Expression](/docs/expression/intro.md)
 :::
 
 ## Syntaxes

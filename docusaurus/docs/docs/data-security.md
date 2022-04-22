@@ -9,7 +9,7 @@ Yes we are. Please see our [GDPR page](/docs/gdpr.md) for more information.
 
 ## Is Holistics SOC2-compliant?
 
-As of Q3 2021, we are actively pursuing a SOC2 certification.
+As of Q2 2022, we are actively pursuing a SOC2 certification.
 
 We have engaged a US security vendor to provide a **live, up-to-date report to demonstrate our compliance progress**. The report explains and measures how compliant we are with each of the SOC2 standards at all times. You can read it to see how we safeguard your data.
 

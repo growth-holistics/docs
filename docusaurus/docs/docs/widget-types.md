@@ -10,6 +10,13 @@ In Holistics's dashboard, there are two types of widgets: **Report widget** and 
 
 ![](https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif)
 
+
+
+
+
+
+
+
 ## Text widget
 
 On the other hand, **Text widgets** are used to provide additional instructions, context, warnings... directly in your dashboard. The widget supports Markdown, which should serve your most common formatting requirements.
@@ -19,7 +26,20 @@ For example, adding dashboard section header:
 ![](https://cdn.holistics.io/docs/readme/feae514-text-widget.png)
 
 
-Or embed videos in your dashboard:
+### Using HTML
+Since markdown accepts HTML, you can use the `HTML` in Text widget to have Holistics render HTML instead of just showing a text value, such as:
 
-![](https://cdn.holistics.io/docs/readme/057f9b7-text_wg.png)
+- Use HTML to create some inline CSS to style the text
+- use HTML's `img/video` tag to embed videos and images in your dashboard.
+
+Here is an example code of how to add an image/video into Holistics dashboard:
+```
+<img src="insert-link" width="50%" height="50%"/>;
+
+<video width="290" height="130" controls autoplay> <controls> <source src="insert-link" type="video/mp4"> </video>
+
+```
+
+<!--![](https://cdn.holistics.io/docs/readme/057f9b7-text_wg.png)-->
+
 

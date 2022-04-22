@@ -39,7 +39,15 @@ module.exports = {
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
             'docs/connect/databases/snowflake',
-            'docs/connect/databases/azure-mssql'
+            'docs/connect/databases/azure-mssql',
+            'docs/connect/databases/sql-server',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Advanced Settings',
+          items: [
+            'docs/connect/query-timeout',
           ],
         },
         // 'docs/data-source-management',
@@ -77,6 +85,8 @@ module.exports = {
         // 'docs/model-dependency',
         'docs/model-fields',
         'docs/relationships',
+        'docs/storage-settings',
+        'docs/add-metadata',
         //'docs/persist-model',
       ],
     },
@@ -86,6 +96,7 @@ module.exports = {
       items: [
         'docs/how-data-exploration-works',
         'docs/datasets',
+        'docs/relationships-in-dataset',
         {
           type: 'category',
           label: 'Dataset Exploration',
@@ -118,6 +129,7 @@ module.exports = {
           items: [
             'docs/widget-types',
             'docs/add-widget',
+            'docs/other-widget-operations'
           ]
         },
         {
@@ -160,19 +172,51 @@ module.exports = {
 
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
-        // 'docs/workspaces',
       ]
+    },
+    {
+      type: 'category',
+      label: 'Sharing Data Externally',
+      items: [
+        'docs/delivery/export-data',
+        'docs/delivery/shareable-links',
+        'docs/delivery/email-schedules',
+        'docs/delivery/sftp-schedules',
+        'docs/delivery/slack-schedules',
+        'docs/delivery/google-sheets',
+        'docs/delivery/azure-blob-schedules',
+        'docs/delivery/data-alert',
+      ],
     },
     {
       type: 'category',
       label: 'Advanced Modeling',
       items: [
         // 'docs/model-fields',
+
+        {
+          type: 'category',
+          label: 'Holistics Expression',
+          items: [
+            'docs/expression/intro',
+            'docs/expression/aggregator-functions',
+            'docs/expression/logical-functions',
+            'docs/expression/functions-that-handle-null-or-zero-value',
+            // 'docs/expression/filter-functions',
+            'docs/expression/time-intelligence-functions',
+        // 'docs/holistics-expression-reference',
+            // {
+            //   type: 'category',
+            //   label: 'Reference',
+            //   items: [
+            //   ]
+            // },
+          ],
+        },
         'docs/modeling/query-syntax',
         'docs/modeling/non-additive-measures',
-        'docs/holistics-expression',
         'docs/data-types',
-        'docs/storage-settings',
+        'docs/how-holistics-handles-joins'
       ],
     },
     {
@@ -208,6 +252,8 @@ module.exports = {
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
+            'docs/reporting/period-over-period',
+            'docs/running-total'
           ],
         },
         {
@@ -221,11 +267,17 @@ module.exports = {
             'guides/map/improve-map-precision',
           ],
         },
-        'docs/themes-and-colors',
-        'docs/data-format',
-        'docs/reporting/period-over-period',
+        {
+          label: 'Formatting your Data',
+          type: 'category',
+          items: [
+            'docs/data-format',
+            'docs/supported-location-formats',
+          
+          ],
+        },
         'docs/data-sort',
-        'docs/running-total'
+        'docs/themes-and-colors',
       ],
     },
     {
@@ -243,13 +295,13 @@ module.exports = {
       items: [
         'docs/permission-system',
         'docs/user-types',
-        'docs/manage-users',
         'docs/user-attributes',
+        'docs/workspaces',
         'docs/access-control/row-level-permission',
         'docs/access-control/column-level-permission',
+        'docs/access-control/date-based-access-control',
         'docs/restrict-access-by-ip',
-        'docs/sso-config',
-        'docs/access-control/date-based-access-control', 
+        'docs/sso-config', 
       ],
     },
     {
@@ -265,44 +317,6 @@ module.exports = {
         'docs/embedded-analytics/security',
         'docs/embedded-analytics/faqs',
         'docs/how-to-embed-your-holistics-dashboard',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Sharing Data Externally',
-      items: [
-        'docs/delivery/export-data',
-        'docs/delivery/shareable-links',
-        'docs/delivery/email-schedules',
-        'docs/delivery/sftp-schedules',
-        'docs/delivery/slack-schedules',
-        'docs/delivery/google-sheets',
-        'docs/delivery/azure-blob-schedules',
-        'docs/delivery/data-alert',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Adminstration',
-      items: [
-        'docs/data-centers',
-        'docs/data-caching',
-        'docs/concurrent-workers',
-        'docs/job-queue-management',
-        'docs/enterprise-features',
-        'docs/settings',
-        'docs/monitoring-dashboard',
-        'docs/impersonation-mode'
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Customer Support',
-      items: [
-        'docs/customer-support',
-        'docs/support-impersonation',
-        'docs/support-request',
-        'guides/support-ticket',
       ],
     },
     {
@@ -332,15 +346,22 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'AML Syntax',
+          label: 'AML Syntax Reference',
           items: [
-            'docs/as-code/aml/model',
-            'docs/as-code/aml/table-model',
-            'docs/as-code/aml/query-model',
-            'docs/as-code/persistence',
+            'docs/as-code/aml-quick-reference',
+            {
+              type: 'category',
+              label: 'Data Model Reference',
+              items: [
+                'docs/as-code/aml/model',
+                'docs/as-code/aml/table-model',
+                'docs/as-code/aml/query-model',
+              ]
+            },
             'docs/as-code/aml/field',
             'docs/as-code/aml/dataset',
             'docs/as-code/aml/relationship',
+            'docs/as-code/persistence',
           ],
         },
         'docs/git-version-control',
@@ -349,13 +370,50 @@ module.exports = {
         'docs/dbt-integration',
       ],
     },
+
     {
       type: 'category',
-      label: 'Billing & Subscription',
+      label: 'Internal Mechanism',
       items: [
-        'docs/billing-and-subscription/subscriptions',
-        'docs/billing-and-subscription/billing',
+        'docs/data-centers',
+        'docs/data-caching',
+        'docs/concurrent-workers',
+        'docs/job-queue-management',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Billing & Subscriptions',
+      items: [
+        'docs/billing-and-subscriptions/subscribe-to-a-plan',
+        'docs/billing-and-subscriptions/cancel-a-subscription',
+        'docs/billing-and-subscriptions/billing',
       ]
+    },
+    {
+      type: 'category',
+      label: 'Adminstration',
+      items: [
+        // 'docs/data-centers',
+        // 'docs/data-caching',
+        // 'docs/concurrent-workers',
+        // 'docs/job-queue-management',
+        'docs/enterprise-features',
+        'docs/settings',
+        'docs/user-management',
+        'docs/monitoring-dashboard',
+        'docs/impersonation-mode',
+        'docs/data-source-management',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Customer Support',
+      items: [
+        'docs/support-sla',
+        'docs/support-tips',
+        'docs/support-impersonation',
+      ],
     },
     {
       type: 'category',
@@ -366,7 +424,6 @@ module.exports = {
         'docs/data-processing-agreement',
         'docs/privacy-policy',
         'docs/terms-of-service',
-        'docs/support-sla',
         'docs/responsible-disclosure'
       ],
     },
@@ -419,6 +476,7 @@ module.exports = {
       type: 'category',
       collapsed: false,
       items: [
+        'guides/how-to-rename-field',
         'guides/filter-by-measure',
         'guides/build-period-over-period-metrics',
         'guides/join-tables',
@@ -466,7 +524,6 @@ module.exports = {
         // 'guides/connect-to-data-warehouse',
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
-        'docs/import-data',
         'guides/import-data-from-google-sheet',
       ],
     },
@@ -505,6 +562,7 @@ module.exports = {
     'faqs/fan-out-issue',
     'faqs/troubleshoot-modeling',
     'faqs/troubleshoot-reporting',
+    'faqs/view-options',
     {
       label: 'BigQuery',
       type: 'category',
@@ -525,6 +583,11 @@ module.exports = {
       type: 'category',
       items: ['faqs/postgresql-cancelling-statement-conflict-recovery'],
     },
+    {
+      label: 'Redshift',
+      type: 'category',
+      items: ['faqs/redshift-avg-function-rounds-results'],
+    },
   ],
   api: [
     'api/index',
@@ -536,12 +599,20 @@ module.exports = {
     //     'api/jobs',
     //   ]
     // },
+    'docs/holistics-cli',
+    {
+      type: 'category',
+      label: 'API V1 Docs',
+      items: [
+        'api/v1/user-api',
+        'api/v1/group-api'
+      ]
+    },
     {
       type: 'link',
-      label: 'API Docs',
+      label: 'API V2 Docs',
       href: '/api/v2',
     },
-    'docs/holistics-cli',
     {
       type: 'category',
       collapsed: false,

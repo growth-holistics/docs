@@ -1,6 +1,6 @@
 ---
-title: "Data Model (AML)"
-sidebar_label: "Data Model"
+title: "AML Data Model Introduction"
+sidebar_label: "AML Data Model Introduction"
 ---
 
 :::info
@@ -14,5 +14,5 @@ Models are typically declared in the model files (one model per file). Dimension
 
 Types of Model:
 
-- [Table Model](/docs/as-code/aml/table-model.md)
-- [Query Model](/docs/as-code/aml/query-model.md)
+- [Table Model Reference](/docs/as-code/aml/table-model.md)
+- [Query Model Reference](/docs/as-code/aml/query-model.md)

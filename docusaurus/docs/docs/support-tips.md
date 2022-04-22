@@ -1,6 +1,9 @@
 ---
-title: Best practices when sending support tickets
+title: 'Support Best Practices'
+description: "Best practices to get answers fast when sending support tickets"
 ---
+
+*aka best practices to get answers fast when sending support tickets*
 
 ## Introduction
 

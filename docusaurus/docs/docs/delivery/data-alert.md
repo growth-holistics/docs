@@ -1,8 +1,6 @@
 ---
 title: "Data Alert (Beta)"
-slug: '/docs/delivery/data-alert/'
 ---
-
 
 ## Introduction
 Data Alert allows users to receive automatic notifications when the data meets certain conditions, so they can make timely and strategic decisions for their business.
