@@ -39,3 +39,6 @@ When you open a dashboard without cache or refresh a dashboard, each widget will
 Besides, [Drill Through](/docs/drill-through.md) is a great way to provide additional details without jamming more visuals onto the current dashboard.
 
 Therefore, it is advisable to have **maximum 10 - 15 widgets** per dashboard for better report performance. This will also make your dashboards easier to navigate.
+
+## Report poor performance incidents with Holistics
+Finally, the steps above do not significantly improve your performance, please do not be hesitant to reach out to Holistics at support@holistics.io. It is helpful to refer to this document on [Best practices when reporting slow-running queries](../docs/job-queue-management#best-practices-when-reporting-slow-running-queries) when creating a support ticket.
