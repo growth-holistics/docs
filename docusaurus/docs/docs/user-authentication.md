@@ -52,7 +52,7 @@ It is possible to use your Google account to sign into Holistics too. To use thi
 This feature is only available in [**Enterprise** plan](https://www.holistics.io/pricing/).
 :::
 
-Holistics offers a quick, secure way to login with Single Sign On feature. To learn more, please head over to [the dedicated page for SAML/ SSO Authentication](sso-config). 
+Holistics offers a quick, secure way to login with Single Sign On feature. To learn more, please head over to [the dedicated page for SAML/ SSO Authentication](sso-configuration). 
 
 ## Enable/ Disable Login Methods for your Tenant
 
