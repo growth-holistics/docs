@@ -301,7 +301,6 @@ module.exports = {
         'docs/access-control/column-level-permission',
         'docs/access-control/date-based-access-control',
         'docs/restrict-access-by-ip',
-        'docs/sso-config', 
       ],
     },
     {
@@ -401,6 +400,14 @@ module.exports = {
         'docs/enterprise-features',
         'docs/settings',
         'docs/user-management',
+        {
+          type: 'category',
+          label: 'Authentication',
+          items: [
+            'docs/user-authentication',
+            'docs/sso-config',
+          ]
+        },
         'docs/monitoring-dashboard',
         'docs/impersonation-mode',
         'docs/data-source-management',
@@ -433,12 +440,12 @@ module.exports = {
       label: 'Introduction',
       type: 'category',
       items: [
+        'guides/intro',
         // 'guides/intro',
         // 'docs/for-data-teams',
         // 'docs/for-business-teams',
       ],
     },
-    'guides/intro',
     {
       type: 'category',
       label: 'Walkthrough Tutorial',
@@ -487,36 +494,36 @@ module.exports = {
         'guides/point-in-time-report',
       ],
     },
-    {
-      label: 'Model Data',
-      type: 'category',
-      items: [
-        // 'guides/what-is-data-modeling',
-        // 'guides/add-metadata-on-top-of-physical-tables',
-        // 'guides/add-and-manage-your-model-relationships',
-        // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
-        // 'guides/data-models',
-        // 'guides/datasets',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Explore and Visualize data',
-      items: [
-        // 'guides/use-datasets-to-explore-data',
-        // 'guides/filter-data-in-a-dashboard',
-        // 'guides/interact-with-dashboard',
-      ],
-    },
+    // {
+    //   label: 'Model Data',
+    //   type: 'category',
+    //   items: [
+    //     // 'guides/what-is-data-modeling',
+    //     // 'guides/add-metadata-on-top-of-physical-tables',
+    //     // 'guides/add-and-manage-your-model-relationships',
+    //     // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
+    //     // 'guides/data-models',
+    //     // 'guides/datasets',
+    //   ],
+    // },
     // {
     //   type: 'category',
-    //   label: 'Publish and Share Data',
+    //   label: 'Explore and Visualize data',
     //   items: [
-    //     // 'guides/user-access',
-    //     // 'guides/export-dashboards',
-    //     // 'guides/schedule-reports-and-dashboards', TODO: can review this one.
-    //   ]
+    //     // 'guides/use-datasets-to-explore-data',
+    //     // 'guides/filter-data-in-a-dashboard',
+    //     // 'guides/interact-with-dashboard',
+    //   ],
     // },
+    // // {
+    // //   type: 'category',
+    // //   label: 'Publish and Share Data',
+    // //   items: [
+    // //     // 'guides/user-access',
+    // //     // 'guides/export-dashboards',
+    // //     // 'guides/schedule-reports-and-dashboards', TODO: can review this one.
+    // //   ]
+    // // },
     {
       type: 'category',
       label: 'Combining Data',
