@@ -4,7 +4,7 @@ description: "Describe different ways to log in to Holistics"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Single Sign On (SSO) Integration](sso-config)
+- [Single Sign On (SSO) Integration](sso-configuration)
 :::
 
 Holistics offers a number of sign-in methods that you can choose from. They are:
