@@ -50,17 +50,17 @@ The functions can be divided into a few basic categories:
 ### [Aggregator Functions](docs/expression/aggregator-functions.md)
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| [count](aggregator-functions#count) | count(field) | Counts the total number of items in a group, not including NULL values |
-| [count_distinct](aggregator-functions#countdistinct) | count_distinct(field) | Counts the total number of distinct items in a group, not including NULL values. |
-| [average](aggregator-functions#average) | average(field) | Averages the values of items in a group, not including NULL values. |
-| [min](aggregator-functions#min) | min(field) | Computes the item in the group with the smallest numeric value. |
-| [max](/docs/expression/aggregator-functions#max) | max(field) | Computes the item in the group with the largest numeric value. |
-| [sum](/docs/expression/aggregator-functions#sum) | sum(field) | Sums the total number of items in a group, not including NULL values. |
-| [median](/docs/expression/aggregator-functions#median) | median(field) | Computes the median of an expression, which is the value that the values in the expression are below 50% of the time. |
-| [stdev](/docs/expression/aggregator-functions#stdev) | stdev(field) | Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list. |
-| [stdevp](/docs/expression/aggregator-functions#stdevp) | stdevp(field) | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
-| [var](/docs/expression/aggregator-functions#var) | var(field) | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
-| [varp](/docs/expression/aggregator-functions#varp) | varp(field) | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
+| [count](aggregator-functions.md#count) | count(field) | Counts the total number of items in a group, not including NULL values |
+| [count_distinct](aggregator-functions.md#countdistinct) | count_distinct(field) | Counts the total number of distinct items in a group, not including NULL values. |
+| [average](aggregator-functions.md#average) | average(field) | Averages the values of items in a group, not including NULL values. |
+| [min](aggregator-functions.md#min) | min(field) | Computes the item in the group with the smallest numeric value. |
+| [max](/docs/expression/aggregator-functions.md#max) | max(field) | Computes the item in the group with the largest numeric value. |
+| [sum](/docs/expression/aggregator-functions.md#sum) | sum(field) | Sums the total number of items in a group, not including NULL values. |
+| [median](/docs/expression/aggregator-functions.md#median) | median(field) | Computes the median of an expression, which is the value that the values in the expression are below 50% of the time. |
+| [stdev](/docs/expression/aggregator-functions.md#stdev) | stdev(field) | Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list. |
+| [stdevp](/docs/expression/aggregator-functions.md#stdevp) | stdevp(field) | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
+| [var](/docs/expression/aggregator-functions.md#var) | var(field) | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
+| [varp](/docs/expression/aggregator-functions.md#varp) | varp(field) | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
 | [running total](docs/running-total) |  | Shows how a metric has changed over time. This function can only be used in Dataset Exploration UI. |
 
 ### [Logical Funtions](/docs/expression/logical-functions.md)
