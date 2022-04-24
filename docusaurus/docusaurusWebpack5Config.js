@@ -1,5 +1,3 @@
-const webpack = require('webpack');
-
 // eslint-disable-next-line
 module.exports = function (context, options) {
     return {

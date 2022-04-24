@@ -17,11 +17,11 @@ module.exports = {
     prism: {
       additionalLanguages: ['ruby'],
     },
-    algolia: {
-      apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
-      indexName: 'holistics',
-      searchParameters: {},
-    },
+    // algolia: {
+    //   apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
+    //   indexName: 'holistics',
+    //   searchParameters: {},
+    // },
     navbar: {
       title: 'Holistics Docs (3.0)',
       logo: {
@@ -168,10 +168,10 @@ module.exports = {
         selector: '.markdown img'
       }
     ],
-    [
-      path.resolve(__dirname, 'plugins', 'docusaurus-get-feedback'),
-      {}
-    ],
+    // [
+    //   path.resolve(__dirname, 'plugins', 'docusaurus-get-feedback'),
+    //   {}
+    // ],
     require.resolve('./docusaurusWebpack5Config'),
   ],
 };

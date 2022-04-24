@@ -135,8 +135,8 @@ module.exports = {
         {
           type: 'category',
           label: 'Dashboard Filters',
+          link: { type: 'doc', id: 'docs/filters/index'},
           items: [
-            'docs/filters/index',
             'docs/filters/filter-types',
             'docs/filters/field-filters',
             {
