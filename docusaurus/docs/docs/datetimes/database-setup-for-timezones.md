@@ -2,7 +2,7 @@
 title: Database Setup for Timezone Settings
 slug: /docs/datetimes/database-setup-for-timezones/
 ---
-In order to use our [Timezone Settings](https://docs.holistics.io/docs/datetimes/timezones), some special databases require an additional setup for timezone information. 
+In order to use our [Timezone Settings](/docs/datetimes/timezones.md), some special databases require an additional setup for timezone information. 
 
 ## Snowflake
 Holistics needs to get the correct data source timezone of your Snowflake to apply the Timezone Settings feature: 
