@@ -9,11 +9,9 @@ We think it would be best if you have a clear understanding of these concepts be
 
 Holistics offers a number of sign-in methods that you can choose from. They are:
 
-- [Password-based Authentication](#password-based-authentication)
-
-- [Google Sign-In](#google-sign-in)
-
-- [Single Sign On (SSO)](#single-sign-on)
+  - [Password-based Authentication](#password-based-authentication)
+  - [Google Sign-In](#google-sign-in)
+  - [Single Sign On (SSO)](#single-sign-on-sso)
 
 As an Administrator, you can configure which methods that your users can use to login to the Tenant. 
 
@@ -54,7 +52,7 @@ This feature is only available in [**Enterprise** plan](https://www.holistics.io
 
 Holistics offers a quick, secure way to login with Single Sign On feature. To learn more, please head over to [the dedicated page for SAML/ SSO Authentication](sso-configuration). 
 
-## Enable/ Disable Login Methods for your Tenant
+## Enable / Disable Login Methods for your Tenant
 
 As an Administrator, it is possible to control which methods would be used to access your Tenant. 
 
