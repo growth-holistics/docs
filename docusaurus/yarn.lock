@@ -8869,7 +8869,7 @@ redoc@^2.0.0-rc.64:
     swagger2openapi "^7.0.6"
     url-template "^2.0.8"
 
-redocusaurus@1.14.7:
+redocusaurus@1.0.2:
   version "1.0.2"
   resolved "https://registry.yarnpkg.com/redocusaurus/-/redocusaurus-1.0.2.tgz#047180f78702d3c323e9e172fa1c9effdb492fbe"
   integrity sha512-3LABzaO80xbeRfYH9kC8s91Qitv0gkG62vcz2yu8q3RKH5luGvSuWzmIyJW+KyNP5QOQKx9oNXfRQa+WWp83nw==

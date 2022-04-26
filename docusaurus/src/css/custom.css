@@ -372,3 +372,14 @@ img {
   padding-right: 50px;
 }
 
+
+html[data-theme='dark'] .feedback-form,
+html[data-theme="dark"] div.navbar-sidebar__items.navbar-sidebar__items--show-secondary {
+  background: transparent;
+}
+
+div.docSidebarContainer_3_JD,
+div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPage- {
+
+  background: transparent;
+}
