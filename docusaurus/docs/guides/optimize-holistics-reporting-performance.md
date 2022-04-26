@@ -41,4 +41,4 @@ Besides, [Drill Through](/docs/drill-through.md) is a great way to provide addit
 Therefore, it is advisable to have **maximum 10 - 15 widgets** per dashboard for better report performance. This will also make your dashboards easier to navigate.
 
 ## Report poor performance incidents with Holistics
-Finally, the steps above do not significantly improve your performance, please do not be hesitant to reach out to Holistics at support@holistics.io. It is helpful to refer to this document on [Best practices when reporting slow-running queries](../docs/job-queue-management#best-practices-when-reporting-slow-running-queries) when creating a support ticket.
+If you believe the above steps are not the underlying causes of your performance issues, feel free to reach out to our support team. It is helpful to refer to this document on [Best practices when reporting slow-running queries](../docs/job-queue-management#best-practices-when-reporting-slow-running-queries) when creating a support ticket.

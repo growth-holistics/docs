@@ -75,6 +75,17 @@ This is where you control the graphical styling of your charts. The options will
 This is where you choose display format for your data. This tab is the same for all chart types.
 The visualization editor will default to variable character (varchar) type if it is unable to detect your column's data type. -->
 
+## Operations with Visualizations
+
+### Enforce a custom order for your Visualization's legends
+
+
+<img src="https://cdn.holistics.io/docs/community-post/legend.png" width="550" height="550"   style={{ display: 'block', margin: "0 auto" }} />
+
+<br/>
+
+By default, Holistics would sort the legends in your Visualizations alphabetically. Consider [this workaround](https://community.holistics.io/t/customize-your-sort-order-of-a-text-column-in-the-table/659) from the Holistics Community to override this behavior.
+
 ## FAQs
 
 ### Error: Too many columns, not showing all data
