@@ -3,8 +3,8 @@ module.exports = {
     {
       type: 'category',
       label: 'The Basics',
+      link: { type: 'doc', id: 'docs/intro' },
       items: [
-        'docs/intro',
         'docs/difference',
         'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
@@ -17,13 +17,13 @@ module.exports = {
     {
       type: 'category',
       label: 'Connecting Database',
+      link: { type: 'doc', id: 'docs/connect/connect' },
       items: [
-        'docs/connect/connect',
         {
           type: 'category',
           label: 'Direct Connection',
+          link: { type: 'doc', id: 'docs/connect/connect-direct' },
           items: [
-            'docs/connect/connect-direct',
             'docs/connect/ip-whitelisting',
             'docs/connect/allow-remote-connections',
           ],
@@ -46,6 +46,7 @@ module.exports = {
         {
           type: 'category',
           label: 'Advanced Settings',
+          
           items: [
             'docs/connect/query-timeout',
           ],
@@ -70,8 +71,8 @@ module.exports = {
     {
       type: 'category',
       label: 'Building Data Models',
+      link: { type: 'doc', id: 'docs/modeling/intro' },
       items: [
-        'docs/modeling/intro',
         'docs/data-model',
         {
           type: 'category',
@@ -83,25 +84,33 @@ module.exports = {
           ]
         },
         // 'docs/model-dependency',
+        'docs/data-types',
         'docs/model-fields',
         'docs/relationships',
         'docs/storage-settings',
         'docs/add-metadata',
+
         //'docs/persist-model',
       ],
     },
     {
       type: 'category',
       label: 'Exploring Data',
+      link: { type: 'doc', id: 'docs/how-data-exploration-works' },
       items: [
-        'docs/how-data-exploration-works',
-        'docs/datasets',
-        'docs/relationships-in-dataset',
+        {
+          type: 'category',
+          label: 'Dataset Concept',
+          link: { type: 'doc', id: 'docs/datasets' },
+          items: [
+            'docs/relationships-in-dataset',
+          ]
+        },
         {
           type: 'category',
           label: 'Dataset Exploration',
+          link: { type: 'doc', id: 'docs/data-exploration-actions' },
           items: [
-            'docs/data-exploration-actions',
             'docs/fields-calculation',
             'docs/create-quick-exploration',
             'docs/aggregate-data',
@@ -119,15 +128,15 @@ module.exports = {
     {
       type: 'category',
       label: 'Working with Dashboard',
+      link: { type: 'doc', id: 'docs/dashboard-intro' },
       items: [
         // 'docs/reporting',
         // 'docs/dashboards',
-        'docs/dashboard-intro',
         {
           type: 'category',
           label: 'Dashboard Widgets',
+          link: { type: 'doc', id: 'docs/widget-types' },
           items: [
-            'docs/widget-types',
             'docs/add-widget',
             'docs/other-widget-operations'
           ]
@@ -135,8 +144,8 @@ module.exports = {
         {
           type: 'category',
           label: 'Dashboard Filters',
+          link: { type: 'doc', id: 'docs/filters/index' },
           items: [
-            'docs/filters/index',
             'docs/filters/filter-types',
             'docs/filters/field-filters',
             {
@@ -177,8 +186,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Sharing Data Externally',
+      link: { type: 'doc', id: 'docs/delivery/export-data' },
       items: [
-        'docs/delivery/export-data',
+        // 'docs/delivery/export-data',
         'docs/delivery/shareable-links',
         'docs/delivery/email-schedules',
         'docs/delivery/sftp-schedules',
@@ -191,39 +201,32 @@ module.exports = {
     {
       type: 'category',
       label: 'Advanced Modeling',
+      link: { type: 'doc', id: 'docs/advanced-modeling' },
       items: [
         // 'docs/model-fields',
 
         {
           type: 'category',
           label: 'Holistics Expression',
+          link: { type: 'doc', id: 'docs/expression/intro' },
           items: [
-            'docs/expression/intro',
             'docs/expression/aggregator-functions',
             'docs/expression/logical-functions',
             'docs/expression/functions-that-handle-null-or-zero-value',
             // 'docs/expression/filter-functions',
             'docs/expression/time-intelligence-functions',
-        // 'docs/holistics-expression-reference',
-            // {
-            //   type: 'category',
-            //   label: 'Reference',
-            //   items: [
-            //   ]
-            // },
           ],
         },
         'docs/modeling/query-syntax',
         'docs/modeling/non-additive-measures',
-        'docs/data-types',
         'docs/how-holistics-handles-joins'
       ],
     },
     {
       type: 'category',
       label: 'Visualizations & Formatting',
+      link: { type: 'doc', id: 'docs/visualizations' },
       items: [
-        'docs/visualizations',
         {
           type: 'category',
           label: 'Basic Charts',
@@ -273,7 +276,7 @@ module.exports = {
           items: [
             'docs/data-format',
             'docs/supported-location-formats',
-          
+
           ],
         },
         'docs/data-sort',
@@ -282,7 +285,8 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Working with Dates',
+      label: 'Working with Dates and Times',
+      link: { type: 'doc', id: 'dates-and-times' },
       items: [
         'docs/datetimes/timezones',
         'docs/datetimes/relative-dates',
@@ -292,8 +296,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Data Access Control',
+      link: { type: 'doc', id: 'docs/permission-system' },
       items: [
-        'docs/permission-system',
+        // 'docs/permission-system',
         'docs/user-types',
         'docs/user-attributes',
         'docs/workspaces',
@@ -306,8 +311,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Embedded Analytics',
+      link: { type: 'doc', id: 'docs/embedded-analytics/index' },
       items: [
-        'docs/embedded-analytics/index',
+        // 'docs/embedded-analytics/index',
         'docs/embedded-analytics/permission-settings',
         'docs/embedded-analytics/filter-display-settings',
         'docs/embedded-analytics/other-configurations',
@@ -321,9 +327,9 @@ module.exports = {
     {
       type: 'category',
       label: '2.0 to 3.0 Migration',
+      link: { type: 'doc', id: 'docs/migrate-to-v3/intro' },
       items: [
         'docs/migrate-to-v3/check-product-version',
-        'docs/migrate-to-v3/intro',
         'faqs/holistics-2.7',
         'docs/product-versions',
       ],
@@ -331,8 +337,8 @@ module.exports = {
     {
       type: 'category',
       label: 'As-Code (Holistics 4.0)',
+      link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
-        'docs/as-code/intro',
         'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
         {
@@ -346,13 +352,15 @@ module.exports = {
         {
           type: 'category',
           label: 'AML Syntax Reference',
+          link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
           items: [
-            'docs/as-code/aml-quick-reference',
+            // 'docs/as-code/aml-quick-reference',
             {
               type: 'category',
               label: 'Data Model Reference',
+              link: { type: 'doc', id: 'docs/as-code/aml/model' },
               items: [
-                'docs/as-code/aml/model',
+                // 'docs/as-code/aml/model',
                 'docs/as-code/aml/table-model',
                 'docs/as-code/aml/query-model',
               ]
@@ -373,6 +381,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Internal Mechanism',
+      link: { type: 'doc', id: 'docs/internal-mechanisms' },
       items: [
         'docs/data-centers',
         'docs/data-caching',
@@ -383,41 +392,44 @@ module.exports = {
     {
       type: 'category',
       label: 'Billing & Subscriptions',
+      link: { type: 'doc', id: 'docs/billing-and-subscriptions/subscribe-to-a-plan' },
       items: [
-        'docs/billing-and-subscriptions/subscribe-to-a-plan',
+        // 'docs/billing-and-subscriptions/subscribe-to-a-plan',
         'docs/billing-and-subscriptions/cancel-a-subscription',
         'docs/billing-and-subscriptions/billing',
       ]
     },
     {
       type: 'category',
-      label: 'Adminstration',
+      label: 'Adminstration Settings',
+      link: { type: 'doc', id: 'docs/settings' },
       items: [
         // 'docs/data-centers',
         // 'docs/data-caching',
         // 'docs/concurrent-workers',
         // 'docs/job-queue-management',
-        'docs/enterprise-features',
-        'docs/settings',
         'docs/user-management',
         {
           type: 'category',
-          label: 'Authentication',
+          label: 'User Authentication',
+          link: { type: 'doc', id: 'docs/user-authentication' },
           items: [
-            'docs/user-authentication',
+            // 'docs/user-authentication',
             'docs/sso-config',
           ]
         },
         'docs/monitoring-dashboard',
         'docs/impersonation-mode',
         'docs/data-source-management',
+        'docs/enterprise-features',
       ],
     },
     {
       type: 'category',
       label: 'Customer Support',
+      link: { type: 'doc', id: 'docs/support-sla' },
       items: [
-        'docs/support-sla',
+        // 'docs/support-sla',
         'docs/support-tips',
         'docs/support-impersonation',
       ],
@@ -425,6 +437,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Security & Compliance',
+
+      link: { type: 'doc', id: 'docs/security-and-compliance' },
+
       items: [
         'docs/data-security',
         'docs/gdpr',
@@ -627,7 +642,7 @@ module.exports = {
       items: [
         'api/v2/get-data',
         'api/v2/create-data-schedule',
-    ],
+      ],
     },
   ],
 };

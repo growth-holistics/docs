@@ -18,6 +18,7 @@ module.exports = {
       additionalLanguages: ['ruby'],
     },
     algolia: {
+      appId:  'BH4D9OD16A',
       apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
       indexName: 'holistics',
       searchParameters: {},
@@ -143,7 +144,7 @@ module.exports = {
       {
         specs: [
           {
-            routePath: "/api/v2",
+            route: "/api/v2",
             spec: require.resolve('./static/api/v2.yml'),
           },
         ],
@@ -168,10 +169,10 @@ module.exports = {
         selector: '.markdown img'
       }
     ],
-    [
-      path.resolve(__dirname, 'plugins', 'docusaurus-get-feedback'),
-      {}
-    ],
+    // [
+    //   path.resolve(__dirname, 'plugins', 'docusaurus-get-feedback'),
+    //   {}
+    // ],
     require.resolve('./docusaurusWebpack5Config'),
   ],
 };
