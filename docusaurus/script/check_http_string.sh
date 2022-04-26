@@ -4,7 +4,7 @@ echo '------Scanning for unsafe HTTP usage in Doc ------'
 
 set -e
 
-git diff $CIRCLE_BRANCH master --name-only | while read FILE; do
+git diff --diff-filter=d $CIRCLE_BRANCH master --name-only | while read FILE; do
   if [[ "$FILE" == *"check_http_string.sh"* ]]; then 
     continue
   fi
