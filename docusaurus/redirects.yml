@@ -646,3 +646,5 @@ redirects:
     dst: /docs/connect/query-timeout
   - src: /docs/api/v1/user-provisioning-api
     dst: /docs/api/v1/user-api
+  - src: /docs/aml/getting-started#deploy-to-production
+    dst: /docs/as-code/get-started#deploy-to-production
