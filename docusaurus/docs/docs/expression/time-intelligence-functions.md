@@ -7,6 +7,39 @@ This type of function is used to process date/time value and support both approa
 - Truncate a TIMESTAMP or an INTERVAL value based on a specified date part e.g., hour, week, or month
 - Extracts a subfield from a date or time value
 
+:::note 
+Currently, Holistics only supports `epoch` funtion. Other functions are **not available**.
+:::
+
+---
+## epoch()				
+    epoch(date)
+    epoch(datetime)
+
+**Description**	
+
+`epoch` returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC.
+
+You can use this function to return a Unix timestamp based on the current date/time or another specified date/time.
+
+**Return type**
+
+Vary	
+
+**Example**
+
+Given a Holistics expression as below:
+```
+epoch(created_at)
+```
+
+The result would be:  
+
+| created_at          | epoch(created_at) |
+| ------------------- | ----------------- |
+| 2018-06-12 09:26:49 | 1528795609        |
+| 2018-06-12          | 1528795600        |
+
 --- 
 
 ## date_trunc				
@@ -157,31 +190,4 @@ Return the week number of a specific date (within a year)
 
 number			
 
----
-## epoch				
-    epoch(date)
-    epoch(datetime)
 
-**Description**	
-
-`epoch` returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC.
-
-You can use this function to return a Unix timestamp based on the current date/time or another specified date/time.
-
-**Return type**
-
-Vary	
-
-**Example**
-
-Given a Holistics expression as below:
-```
-epoch(created_at)
-```
-
-The result would be:  
-
-| created_at          | epoch(created_at) |
-| ------------------- | ----------------- |
-| 2018-06-12 09:26:49 | 1528795609        |
-| 2018-06-12          | 1528795600        |

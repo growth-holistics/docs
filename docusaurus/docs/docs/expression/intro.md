@@ -46,6 +46,7 @@ The functions can be divided into a few basic categories:
 - **Logical Functions:** return value based on some logical conditions
 - **Dealing with Nulls and Zeros functions**
 - **Time Intelligence Functions:** Date- and time-related functions
+- **(Not Available) Filter Funtions:** filter expressions that are applied to a measure calculation
 
 ### [Aggregator Functions](docs/expression/aggregator-functions.md)
 | Functions | Syntax | Purpose |
@@ -80,8 +81,13 @@ The functions can be divided into a few basic categories:
 | [safe_divide](/docs/expression/functions-that-handle-null-or-zero-value#safe_divide) | safe_divide(val1, val2) | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 
 ### [Time Intelligence Functions](/docs/expression/time-intelligence-functions.md)
+:::note 
+Currently, Holistics only supports `epoch` funtion. Other functions are not available.
+:::
+
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
+| [epoch](/docs/expression/time-intelligence-functions#epoch) | epoch(date); epoch(datetime) | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
 | [date_trunc](/docs/expression/time-intelligence-functions#date_trunc) | date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute') | Truncate a TIMESTAMP on secific date part |
 | [now](/docs/expression/time-intelligence-functions#now) | now() | Returns current timestamp |
 | [day](/docs/expression/time-intelligence-functions#day) | day() | Extract the day from a given timestamp |
@@ -93,7 +99,6 @@ The functions can be divided into a few basic categories:
 | [minute](/docs/expression/time-intelligence-functions#nminute) | minute() | Extract the minute from a given timestamp |
 | [week_day](/docs/expression/time-intelligence-functions#week_day) | week_day() | Return the day number of a specific date (within a week) |
 | [week_num](/docs/expression/time-intelligence-functions#week_num) | week_num() | Return the week number of a specific date (within a year) |
-| [epoch](/docs/expression/time-intelligence-functions#epoch) | epoch(date); epoch(datetime) | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
 
 Please refer to **Reference** section on the left for more information.
 <!-- 
