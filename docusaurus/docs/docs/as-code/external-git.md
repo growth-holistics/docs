@@ -3,6 +3,12 @@ title: "Connect to an external Git repository"
 sidebar_label: Connect to an external Git Repository
 ---
 
+:::warning
+
+Ensure that your external Git repository must be **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc. 
+
+:::
+
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 ## Why you should connect to an external Git repository
