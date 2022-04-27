@@ -7,7 +7,7 @@ This type of function is used to process date/time value and support both approa
 - Truncate a TIMESTAMP or an INTERVAL value based on a specified date part e.g., hour, week, or month
 - Extracts a subfield from a date or time value
 
-:::note 
+:::warning 
 Currently, Holistics only supports `epoch` funtion. Other functions are **not available**.
 :::
 

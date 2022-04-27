@@ -81,7 +81,7 @@ The functions can be divided into a few basic categories:
 | [safe_divide](/docs/expression/functions-that-handle-null-or-zero-value#safe_divide) | safe_divide(val1, val2) | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 
 ### [Time Intelligence Functions](/docs/expression/time-intelligence-functions.md)
-:::note 
+:::warning 
 Currently, Holistics only supports `epoch` funtion. Other functions are not available.
 :::
 
