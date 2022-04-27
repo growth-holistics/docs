@@ -648,5 +648,5 @@ redirects:
     dst: /docs/api/v1/user-api
   - src: /docs/aml/getting-started#deploy-to-production
     dst: /docs/as-code/get-started#deploy-to-production
-  - src: /docs/aml/getting-started  
+  - src: /docs/aml/getting-started
     dst: /docs/as-code/get-started
