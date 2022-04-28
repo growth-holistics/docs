@@ -3,8 +3,9 @@ module.exports = {
     {
       type: 'category',
       label: 'The Basics',
-      link: { type: 'doc', id: 'docs/intro' },
+      // link: { type: 'doc', id: 'docs/intro' },
       items: [
+        'docs/intro',
         'docs/difference',
         'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
@@ -186,9 +187,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Sharing Data Externally',
-      link: { type: 'doc', id: 'docs/delivery/export-data' },
+      // link: { type: 'doc', id: 'docs/delivery/export-data' },
       items: [
-        // 'docs/delivery/export-data',
+        'docs/delivery/export-data',
         'docs/delivery/shareable-links',
         'docs/delivery/email-schedules',
         'docs/delivery/sftp-schedules',
@@ -296,9 +297,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Data Access Control',
-      link: { type: 'doc', id: 'docs/permission-system' },
+      // link: { type: 'doc', id: 'docs/permission-system' },
       items: [
-        // 'docs/permission-system',
+        'docs/permission-system',
         'docs/user-types',
         'docs/user-attributes',
         'docs/workspaces',
