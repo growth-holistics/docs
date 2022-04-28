@@ -4,7 +4,6 @@ sidebar_label: Connect to an external Git Repository
 ---
 
 :::warning
-
 Ensure that your external Git repository must be **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc. 
 :::
 
