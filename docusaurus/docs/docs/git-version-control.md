@@ -40,7 +40,7 @@ There are 3 different Git repository concepts with Git Integration:
 </p>
 </details>
 
-<details><summary><b>Without External Git repository</b></summary>
+<details><summary><b>With External Git repository</b></summary>
 <p>
 
 <!-- ### With External Git repository Diagram -->
