@@ -18,8 +18,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Connecting Database',
-      link: { type: 'doc', id: 'docs/connect/connect' },
+      // link: { type: 'doc', id: 'docs/connect/connect' },
       items: [
+        'docs/connect/connect',
         {
           type: 'category',
           label: 'Direct Connection',
@@ -72,8 +73,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Building Data Models',
-      link: { type: 'doc', id: 'docs/modeling/intro' },
+      // link: { type: 'doc', id: 'docs/modeling/intro' },
       items: [
+        'docs/modeling/intro',
         'docs/data-model',
         {
           type: 'category',
@@ -97,8 +99,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Exploring Data',
-      link: { type: 'doc', id: 'docs/how-data-exploration-works' },
+      // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
       items: [
+        'docs/how-data-exploration-works',
         {
           type: 'category',
           label: 'Dataset Concept',
@@ -129,8 +132,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Working with Dashboard',
-      link: { type: 'doc', id: 'docs/dashboard-intro' },
+      // link: { type: 'doc', id: 'docs/dashboard-intro' },
       items: [
+        'docs/dashboard-intro',
         // 'docs/reporting',
         // 'docs/dashboards',
         {
@@ -312,9 +316,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Embedded Analytics',
-      link: { type: 'doc', id: 'docs/embedded-analytics/index' },
+      // link: { type: 'doc', id: 'docs/embedded-analytics/index' },
       items: [
-        // 'docs/embedded-analytics/index',
+        'docs/embedded-analytics/index',
         'docs/embedded-analytics/permission-settings',
         'docs/embedded-analytics/filter-display-settings',
         'docs/embedded-analytics/other-configurations',
@@ -358,7 +362,7 @@ module.exports = {
             // 'docs/as-code/aml-quick-reference',
             {
               type: 'category',
-              label: 'Data Model Reference',
+              label: 'Data Model',
               link: { type: 'doc', id: 'docs/as-code/aml/model' },
               items: [
                 // 'docs/as-code/aml/model',
@@ -393,9 +397,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Billing & Subscriptions',
-      link: { type: 'doc', id: 'docs/billing-and-subscriptions/subscribe-to-a-plan' },
+      // link: { type: 'doc', id: 'docs/billing-and-subscriptions/subscribe-to-a-plan' },
       items: [
-        // 'docs/billing-and-subscriptions/subscribe-to-a-plan',
+        'docs/billing-and-subscriptions/subscribe-to-a-plan',
         'docs/billing-and-subscriptions/cancel-a-subscription',
         'docs/billing-and-subscriptions/billing',
       ]
@@ -403,8 +407,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Adminstration Settings',
-      link: { type: 'doc', id: 'docs/settings' },
+      // link: { type: 'doc', id: 'docs/settings' },
       items: [
+        'docs/settings',
         // 'docs/data-centers',
         // 'docs/data-caching',
         // 'docs/concurrent-workers',
@@ -413,9 +418,9 @@ module.exports = {
         {
           type: 'category',
           label: 'User Authentication',
-          link: { type: 'doc', id: 'docs/user-authentication' },
+          // link: { type: 'doc', id: 'docs/user-authentication' },
           items: [
-            // 'docs/user-authentication',
+            'docs/user-authentication',
             'docs/sso-config',
           ]
         },
@@ -428,9 +433,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Customer Support',
-      link: { type: 'doc', id: 'docs/support-sla' },
+      // link: { type: 'doc', id: 'docs/support-sla' },
       items: [
-        // 'docs/support-sla',
+        'docs/support-sla',
         'docs/support-tips',
         'docs/support-impersonation',
       ],
@@ -439,9 +444,10 @@ module.exports = {
       type: 'category',
       label: 'Security & Compliance',
 
-      link: { type: 'doc', id: 'docs/security-and-compliance' },
+      // link: { type: 'doc', id: 'docs/security-and-compliance' },
 
       items: [
+        'docs/security-and-compliance',
         'docs/data-security',
         'docs/gdpr',
         'docs/data-processing-agreement',

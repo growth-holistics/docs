@@ -1,6 +1,6 @@
 ---
-title: "Dimension & Measure Syntax Reference"
-sidebar_label: "Dimension & Measure Syntax Reference"
+title: "Dimension & Measure"
+sidebar_label: "Dimension & Measure"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:

@@ -1,6 +1,6 @@
 ---
-title: "Query Model Reference"
-sidebar_label: 'Query Model Reference'
+title: "Query Model"
+sidebar_label: 'Query Model'
 ---
 
 :::tip Knowledge Checkpoint
