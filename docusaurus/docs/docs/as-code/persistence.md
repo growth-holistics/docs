@@ -1,6 +1,6 @@
 ---
-title: "Persistence Query Model Reference"
-sidebar_label: Persistence Query Model Reference
+title: "Persistence Query Model"
+sidebar_label: Persistence Query Model
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
