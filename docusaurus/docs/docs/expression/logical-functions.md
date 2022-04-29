@@ -163,8 +163,43 @@ And the result would be:
 
 --- 
 
+## is()			
+    is(field_expression)		
 
----
+**Description**	
+
+Logical IS evaluates the given statement and return either `true` or `false`. 
+
+**Return type**
+
+Boolean	
+
+**Example**
+
+Given a Holistics expression as below:
+
+```
+is(products.id, null))
+```
+
+The SQL output would be: 
+```
+(products.id IS NULL)
+```
+
+And the result would be:  
+
+| id  | not   |
+| --- | ----- |
+| 1   | false  |
+|     | true |
+| 3   | false  |
+| 4   | false  |
+
+--- 
+
+
+
 
 ## in()			
     in(field_expression, value_expression, value...)	
