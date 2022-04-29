@@ -134,6 +134,11 @@ Dataset ecommerce_test {
 
 ### Relationship config
 
+:::warning Important 
+
+Note that `filter_direction: two_way` is not supported yet. 
+:::
+
 | Parameter name   | Description                                                          |
 | ---------------- | -------------------------------------------------------------------- |
 | rel              | Define relationship that the config will be applied to               |
