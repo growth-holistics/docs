@@ -1,6 +1,6 @@
 ---
-title: "Table Model Reference"
-sidebar_label: 'Table Model Reference'
+title: "Table Model"
+sidebar_label: 'Table Model'
 ---
 
 :::tip Knowledge Checkpoint
