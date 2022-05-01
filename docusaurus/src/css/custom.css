@@ -402,6 +402,9 @@ html[data-theme="dark"] aside.theme-doc-sidebar-container {
   background: transparent;
 }
 
+details {
+  width: 700px;
+}
 main {
   padding-right: calc((100% - 1480px) / 2);
 }

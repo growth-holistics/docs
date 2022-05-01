@@ -390,8 +390,9 @@ module.exports = {
       items: [
         'docs/data-centers',
         'docs/data-caching',
-        'docs/concurrent-workers',
-        'docs/job-queue-management',
+        'docs/job-queues-and-workers'
+        // 'docs/concurrent-workers',
+        // 'docs/job-queue-management',
       ],
     },
     {
