@@ -383,3 +383,7 @@ div.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-theme-DocPag
 
   background: transparent;
 }
+
+details {
+  width: 700px;
+}
