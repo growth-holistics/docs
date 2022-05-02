@@ -613,7 +613,7 @@ redirects:
 
   # FAQ Billing and Subscription redirects
   - src: /faqs/billing-and-subscriptions
-    dst: /docs/billing-and-subscription/billing
+    dst: /docs/billing-and-subscriptions/billing
 
   # /explore-data redirect
   - src: /docs/explore-data
@@ -650,3 +650,6 @@ redirects:
     dst: /docs/as-code/get-started
   - src: /docs/annotations
     dst: /docs/
+
+  - src: /docs/billing-and-subscription/billing
+    dst: /docs/billing-and-subscriptions/billing
