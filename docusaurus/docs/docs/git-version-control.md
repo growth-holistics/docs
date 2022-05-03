@@ -115,11 +115,26 @@ Changes pushed to Production (master branch) are automatically applied to the Re
 
 In order to deploy to production, your current branch needs to be ahead of the Production branch. If not, you will be asked to Pull changes from Production before proceeding with the deployment.
 
-## Handling changes conflict
+## Resolving Merge Conflicts
 
-In some cases, Git has trouble determining which changes to keep when another developer has made changes since you last pulled and you have made changes in the same area.
+:::tip You should know
 
-If you have a merge conflict in your code, we will inform you which files and which lines have conflict, and you have to resolve the conflict before making any further changes.
+A **merge conflict** arises when two Analysts make changes in the same line in a file, or one Analyst deletes a file but other Analyst makes edits in the same file.
+
+:::
+
+When you pull changes from other branches, there is bound to be merge conflicts. Should this happen, your code will be appended with **conflict markers**. 
+
+The merge cannot be executed automatically since **Git** cannot determine what changes to keep so you will have to resolve the conflicts manually.
+
+![](https://cdn.holistics.io/docs/aml/merge-conflicts.png)
+
+To resolve a merge conflict, follow these steps:
+1. **Select which changes you want to keep**: their branches, your branches or both. If you want to discard a change, simply delete the corresponding code section. 
+2. **Delete** the conflict markers. 
+3. **Commit** your changes. 
+
+
 
 ## Syncing with External Repository
 
