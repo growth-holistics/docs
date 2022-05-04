@@ -126,20 +126,31 @@ function DocItemContent(props) {
           <br/>
           <br/>
           <br/>
+          
+
+          
+          <DocPaginator previous={metadata.previous} next={metadata.next} />
+
+          <hr></hr>
+
           <ThemeProvider theme={theme}>
-            <Button data-tip data-for="feedback-prompt" style={{ float: 'right', marginBotton:'5px' }} variant="contained" color="neutral" onClick={() => {
+            <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '5px'}}>
+            {/* <p style={{ marginBottom: '-4px', textTransform: 'uppercase', color:'#6B6B6B', fontSize: '15px'}}>Was this helpful?</p> */}
+            <Button data-tip data-for="feedback-prompt" style={{  }} variant="contained" color="neutral" onClick={() => {
               javascript: void (window.open('https://form.jotform.com/203208444780049?url=' + window.location.href, 'blank', 'scrollbars=yes, toolbar=no, width=500, height=508,top={window.outerHeight / 2 + window.screenY - ( window.outerH / 2)}'))
-            }}>Send us feedback →
+            }}>Send us feedback ►
             </Button>
 
             <ReactTooltip id="feedback-prompt" type="dark">
               <span>Let us know what you think about this document :)</span>
             </ReactTooltip>
 
+
+            </div>
+            
+
           </ThemeProvider>
 
-          
-          <DocPaginator previous={metadata.previous} next={metadata.next} />
         </div>
       </div>
       {renderTocDesktop && (
