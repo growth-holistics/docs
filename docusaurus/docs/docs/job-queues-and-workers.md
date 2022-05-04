@@ -42,7 +42,7 @@ Furthermore, depending on the nature of the job, it will be classified into diff
 
 <img src="https://cdn.holistics.io/docs/job-queue-system/02.png" width="500" height="500"    />
 
-## **Default slots for specific job queues**
+## Default slots for specific job queues
 
 Below is the current list of queues and their default worker count for each account.
 
