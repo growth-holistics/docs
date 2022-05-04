@@ -56,7 +56,7 @@ On the [billing page within Holistics](https://secure.holistics.io/manage/billin
 
 Do note that the price shown within the Holistics billing page is what you will have to pay monthly inclusive of the base plan price, not just the new add-ons. It will be reflected correctly when you make payment on the external billing portal.
 
-## Changing Invoice Recepients
+## Changing Invoice Recipients
 By default, your invoices will be emailed only to your primary billing contact. Email billing@holistics.io to change or add more contacts to the invoice mailing list.
 
 ## Downloading Invoices
