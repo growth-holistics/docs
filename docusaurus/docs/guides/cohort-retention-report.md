@@ -204,7 +204,7 @@ Dataset cohort {
     cohort_size,
   ]
   relationships: [
-    rel(rel_expr: Cohort_retention.Cohort_Month > Cohort_size.Cohort_Month, active: true, direction: 'two_way')
+    rel(rel_expr: Cohort_retention.Cohort_Month > Cohort_size.Cohort_Month, active: true)
   ]
 }
 ```
