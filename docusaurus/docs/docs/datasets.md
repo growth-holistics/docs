@@ -113,10 +113,10 @@ Dataset dataset_name {
     // Relationship syntax go here
 
     // relationship between model_a and model_b is many to one
-    rel(rel_expr: model_a.field_name > model_b.field_name, active: true, direction: 'two_way')
+    rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
 
     // relationship between model_a and model_b is one to one
-    rel(rel_expr: model_a.field_name - model_b.field_name, active: true, direction: 'two_way')
+    rel(rel_expr: model_a.field_name - model_b.field_name, active: true)
   ]
 }
 ```

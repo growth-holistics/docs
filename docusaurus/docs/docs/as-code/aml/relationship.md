@@ -33,14 +33,13 @@ RelationshipConfig {
     to: ref('model_name','dimension_name')
   }
   active: true | false
-  filter_direction: 'two_way | one_to_many'
 }
 
 // Relationship short form defined in dataset file, relationship type > is many_to_one
-rel(rel_expr: model_a.field_name > model_b.field_name, active: true, direction: 'two_way')
+rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
 
 // Relationship short form defined in dataset file, relationship type - is one_to_one
-rel(rel_expr: model_a.field_name - model_b.field_name, active: true, direction: 'two_way')
+rel(rel_expr: model_a.field_name - model_b.field_name, active: true)
 
 // Relationship defined in model file
 Relationship relationship_name {
@@ -54,7 +53,6 @@ import '../path/to/file/store/relationship_file' { relationship_name }
 RelationshipConfig {
   rel: relationship_name
   active: true | false
-  filter_direction: 'two_way | one_to_many'
 }
 ```
 
@@ -80,15 +78,12 @@ Dataset ecommerce_categories_sql {
     RelationshipConfig {
       rel: rel__ecommerce_products_ecommerce_categories_sql
       active: true
-      direction: 'two_way'
     },
     RelationshipConfig {
       rel: rel__ecommerce_order_items_ecommerce_products
       active: true
-      direction: 'two_way'
     }
   ]
-  owner: ""
 }
 ```
 
@@ -112,9 +107,8 @@ Dataset ecommerce_test {
     ecommerce_countries
   ]
   relationships: [
-    rel(rel_expr: ecommerce_cities.id < ecommerce_users.city_id, active: true, direction: 'two_way')
+    rel(rel_expr: ecommerce_cities.id < ecommerce_users.city_id, active: true)
   ]
-  owner: ""
 }
 ```
 
@@ -144,4 +138,3 @@ Note that `filter_direction: two_way` is not supported yet.
 | rel              | Define relationship that the config will be applied to               |
 | active           | Determine should the current relationship be active in dataset       |
 | filter_direction | Determine the filter direction (whether it's two_way or one_to_many) |
-```

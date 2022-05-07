@@ -51,7 +51,7 @@ Dataset raw_ecommerce {
 
 relationships: [
   // define relationship between orders and users is many to one
-  rel(rel_expr: orders.user_id > users.id, active: true, direction: 'two_way')
+  rel(rel_expr: orders.user_id > users.id, active: true)
 ]
 }
 ```
@@ -236,7 +236,6 @@ RelationshipConfig {
     to: ref('merchants','id') 
     }
     active: true
-    direction: 'two_way'
 },
 
 // Relationship defined in model file
@@ -254,14 +253,14 @@ Relationship relationship_name {
 ```jsx
 
 // Relationship short form defined in dataset file, relationship type > is many_to_one
-rel(rel_expr: orders.user_id > users.id, active: true, direction: 'two_way')
+rel(rel_expr: orders.user_id > users.id, active: true)
 
 ```
 #### One to One relationship:
 
 ```jsx
 // Relationship short form defined in dataset file, relationship type - is one_to_one
-rel(rel_expr: users.id - accounts.user_id, active: true, direction: 'two_way')
+rel(rel_expr: users.id - accounts.user_id, active: true)
 
 ```
 
