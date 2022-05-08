@@ -14,10 +14,11 @@ _(This feature is currently in active development. Please reach out if you want 
 ## Relationship Syntax Definition
 
 Relationship syntax defines relationships among related Data models. 
+
 There are 2 ways to define a relationship using AML syntax:
 
 1. You can define it in the model file; when creating the dataset, pull it in. This relationship will be shared or reused in many datasets.
-2. Nevertheless, you can also define the ad-hoc relationship directly inside the AML dataset file.
+2. You can also define the ad-hoc relationship directly inside the AML dataset file.
 
 *Pros/Cons*: The first approach is more reusable; however, the cons is convenience. Because Holistics 4.0 UI currently doesn’t support “pull model relationship” automatically into a dataset for users to toggle like 3.0 yet.  So if you create the relationship in the model, you still need to add the relationship object in the dataset file manually for further configuration.
 
@@ -51,6 +52,9 @@ RelationshipConfig {
   active: true | false
 }
 ```
+> ***Note***: Holistics add a tooltip in code mode when hovering to `relationship_name` in dataset file to show its definition without having to open the model file to look up it.
+>
+
 
 ### Approach #2: Create an ***ad-hoc relationship*** in the dataset file.
 ```jsx

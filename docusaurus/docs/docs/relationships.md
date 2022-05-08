@@ -61,7 +61,7 @@ Relationships are defined inside an AML model file or directly inside the AML da
 - In 3.0, you define relationships at the model level. When creating the dataset, the relationships are pre-loaded and users only need to toggle.
 - In 4.0, we keep and extend this.
     - Relationships can also be defined inside an AML model file and reused in the dataset.
-    - Nevertheless, you can also define the ad-hoc relationship directly inside the AML dataset file.
+    - You can also define the ad-hoc relationship directly inside the AML dataset file.
 
 To define relationship, you need to specify:
 
@@ -70,6 +70,10 @@ To define relationship, you need to specify:
   
 Additionally, to make relationships functional in AML dataset, you need to also specify the configuration of the relationship (active status and filter direction).
 
+:::warning Important 
+
+Note that `filter_direction` is not supported yet. 
+:::
 
 #### Relationship Syntax
 
