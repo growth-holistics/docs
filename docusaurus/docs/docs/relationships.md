@@ -57,7 +57,11 @@ Once you define the relationships, Holistics shows you how the models are linked
         <p>  Please refer to <a href="as-code/aml/relationship">AML Relationship Reference</a> to learn more about all available parameters and their example usage.</p>
   </Admonition>
 
-AML Relationships are defined inside an AML model file or directly inside the AML dataset file.
+Relationships are defined inside an AML model file or directly inside the AML dataset file.
+- In 3.0, you define relationships at the model level. When creating the dataset, the relationships are pre-loaded and users only need to toggle.
+- In 4.0, we keep and extend this.
+    - Relationships can also be defined inside an AML model file and reused in the dataset.
+    - Nevertheless, you can also define the ad-hoc relationship directly inside the AML dataset file.
 
 To define relationship, you need to specify:
 

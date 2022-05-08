@@ -13,17 +13,46 @@ _(This feature is currently in active development. Please reach out if you want 
 
 ## Relationship Syntax Definition
 
-Relationship syntax defines relationships among related Data models. The relationship can be defined inside a model file or directly inside the dataset file
+Relationship syntax defines relationships among related Data models. 
+There are 2 ways to define a relationship using AML syntax:
+
+1. You can define it in the model file; when creating the dataset, pull it in. This relationship will be shared or reused in many datasets.
+2. Nevertheless, you can also define the ad-hoc relationship directly inside the AML dataset file.
+
+*Pros/Cons*: The first approach is more reusable; however, the cons is convenience. Because Holistics 4.0 UI currently doesn’t support “pull model relationship” automatically into a dataset for users to toggle like 3.0 yet.  So if you create the relationship in the model, you still need to add the relationship object in the dataset file manually for further configuration.
 
 To define relationship, you need to specify:
 
-- Relationship type
+- Relationship type: `many_to_one | one_to_one`
 - The dimension used as join field between two related models
 
 For the relationship to be functional in the dataset, you need to also specify the configuration of the relationship (active status and filter direction)
 
+:::warning Important 
+
+Note that `filter_direction` is not supported yet. 
+:::
+
 ## Relationship Syntax
 
+### Approach #1: Create a ***reusable relationship*** in the model file and reuse it in the dataset.
+```jsx
+// Relationship defined in model file
+Relationship relationship_name {
+  type: 'many_to_one | one_to_one'
+  from: ref('model_name','dimension_name')
+  to: ref('model_name','dimension_name')
+}
+
+// Relationship imported from model file to dataset file
+import '../path/to/file/store/relationship_file' { relationship_name }
+RelationshipConfig {
+  rel: relationship_name
+  active: true | false
+}
+```
+
+### Approach #2: Create an ***ad-hoc relationship*** in the dataset file.
 ```jsx
 // Relationship full form defined in dataset file
 RelationshipConfig {
@@ -40,30 +69,34 @@ rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
 
 // Relationship short form defined in dataset file, relationship type - is one_to_one
 rel(rel_expr: model_a.field_name - model_b.field_name, active: true)
-
-// Relationship defined in model file
-Relationship relationship_name {
-  type: 'many_to_one | one_to_one'
-  from: ref('model_name','dimension_name')
-  to: ref('model_name','dimension_name')
-}
-
-// Relationship imported from model file to dataset file
-import '../path/to/file/store/relationship_file' { relationship_name }
-RelationshipConfig {
-  rel: relationship_name
-  active: true | false
-}
 ```
 
 ## Syntax Example
 
-<details><summary><b>Relationship Full Form Example</b></summary>
+<details><summary><b>Reusable Relationship Example</b></summary>
 <p>
 
 
 ```jsx
+//Relationship defined in model file: ecommerce_products.model.aml
+import '../models/base-model/ecommerce_categories_sql.model.aml' { ecommerce_categories_sql}
+Relationship rel__ecommerce_products_ecommerce_categories_sql {
+  type: 'many_to_one'
+  from: ref('ecommerce_categories_sql','category_id')
+  to: ref('ecommerce_products','category_id')
+}
+
+//Relationship defined in model file: ecommerce_order_items.model.aml
+import '../models/base-model/ecommerce_products.model.aml' { ecommerce_products}
+Relationship rel__ecommerce_order_items_ecommerce_products {
+  type: 'many_to_one'
+  from: ref('ecommerce_order_items','category_id')
+  to: ref('ecommerce_products','category_id')
+}
+
 //In your dataset file
+import '../models/base-model/ecommerce_products.model.aml' { rel__ecommerce_products_ecommerce_categories_sql}
+import '../models/base-model/ecommerce_order_items.model.aml' { rel__ecommerce_order_items_ecommerce_products}
 
 Dataset ecommerce_categories_sql {
   label: 'ecommerce_categories_sql'
@@ -90,12 +123,12 @@ Dataset ecommerce_categories_sql {
 </p>
 </details>
 
-<details><summary><b>Relationship Short Form Example</b></summary>
+<details><summary><b>Ad-hoc Relationship Example</b></summary>
 <p>
 
 
 ```jsx
-//In your dataset file
+//Relationship short form defined in dataset file in your dataset file
 
 Dataset ecommerce_test {
   label: 'Ecommerce Test'
@@ -108,8 +141,30 @@ Dataset ecommerce_test {
   ]
   relationships: [
     rel(rel_expr: ecommerce_cities.id < ecommerce_users.city_id, active: true)
+    , rel(rel_expr: ecommerce_cities.country_code > ecommerce_countries.code, active: true)
   ]
 }
+
+//Relationship long form defined in dataset file in your dataset file
+  relationships: [
+    RelationshipConfig {
+      rel: Relationship {
+      type: 'many_to_one'
+      from: ref('ecommerce_cities','country_code')
+      to: ref('ecommerce_countries','code')
+      }
+      active: true
+    },
+    RelationshipConfig {
+      rel: Relationship {
+      type: 'many_to_one'
+      from: ref('ecommerce_users','city_id')
+      to: ref('ecommerce_cities','id')
+      }
+      active: true
+    }
+  ]
+
 ```
 
 </p>
@@ -127,11 +182,6 @@ Dataset ecommerce_test {
 
 
 ### Relationship config
-
-:::warning Important 
-
-Note that `filter_direction: two_way` is not supported yet. 
-:::
 
 | Parameter name   | Description                                                          |
 | ---------------- | -------------------------------------------------------------------- |
