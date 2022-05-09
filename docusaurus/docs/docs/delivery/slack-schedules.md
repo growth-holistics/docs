@@ -63,3 +63,13 @@ Please refer to the following Slack documentation: https://api.slack.com/messagi
 Slack Schedule always uses updated data from the user's database (does not fetch data from our cache).
 :::
 
+## Report Expiration
+:::info Note
+The reports sent to Slack Channel gets expired after a week.
+:::
+
+Right now, by default, the images posted to Slack are stored in our storage. But the image may contain your sensitive data, so for security reasons,  we don't store it infinitely but will automatically expire the link after 1 week.
+
+***Upcoming resolution***: 
+We'll also support uploading the image directly to your Slack workspace, and the images will always be available (please note that there is a File Storage Limit in Slack). If you would love to upload the image directly to Slack, please contact support@holistics.io  and we can enable it for you.
+Note that you may need to re-authorize the Slack in Holistics in order to grant the image uploading permission. Open the page Integration at https://secure.holistics.io/manage/integrations, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
