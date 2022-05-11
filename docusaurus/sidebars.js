@@ -290,8 +290,8 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Working with Dates and Times',
-      link: { type: 'doc', id: 'dates-and-times' },
+      label: 'Working with Date and Time',
+      // link: { type: 'doc', id: 'dates-and-times' },
       items: [
         'docs/datetimes/timezones',
         'docs/datetimes/relative-dates',
