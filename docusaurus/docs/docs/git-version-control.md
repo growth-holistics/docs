@@ -64,16 +64,18 @@ From the user's perspective, the workflow follows a simple 3 steps:
 
 ## Development Mode vs Production Mode
 
-Production Mode is where your analytics code is live and active. You cannot make any code changes in Production mode. You can only browse and view. Production mode is linked with System Repository's *master* branch.
+<!-- Production Mode is where your analytics code is live and active. You cannot make any code changes in Production mode. You can only browse and view. Production mode is linked with System Repository's *master* branch.
 
 Development Mode is where you do your analytics development. You will need to choose a branch in this mode.
 
 ![](https://cdn.holistics.io/docs/git/git-devmode.png)
 
 
-You can toggle between Production mode and Development mode, or different branches within Development Mode for browsing purpose. It is similar to branch switching in Git.
+You can toggle between Production mode and Development mode, or different branches within Development Mode for browsing purpose. It is similar to branch switching in Git. -->
 
-## Managing branches for development
+Please refer to [this document](as-code/development/dev-prod-mode) to learn more about the difference between the two modes.
+
+## Managing branches for Development Mode
 
 ### Create branch
 
@@ -123,7 +125,7 @@ A **merge conflict** arises when two Analysts make changes in the same line in a
 
 :::
 
-When you pull changes from other branches, there is bound to be merge conflicts. Should this happen, your code will be appended with **conflict markers**. 
+When you pull changes from other branches, there is bound to be merge conflicts. Should this happen, Holistics will use the standard Git syntax conflict markers ([Learn more](https://git-scm.com/docs/gitattributes#Documentation/gitattributes.txt-text)) to display conflicts during merging.
 
 The merge cannot be executed automatically since **Git** cannot determine what changes to keep so you will have to resolve the conflicts manually.
 
