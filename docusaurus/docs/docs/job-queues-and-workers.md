@@ -2,9 +2,9 @@
 title: "Job Queue System and Workers"
 ---
 
-This document talks about Holistics Job Queue System: How Holistics processes requests whenever users open a dashboard.
+This document talks about **Holistics Job Queue System**: How Holistics processes requests whenever users open a dashboard.
 
-## Job Queue: How Holistics processes SQL queries
+## High level Mechanism
 
 In Holistics, when a user opens a report, we construct a SQL query that is sent to the customer's data warehouse, wait for it to finish and visualize the results.
 
@@ -16,9 +16,10 @@ A typical flow would look like:
 2. A worker picks up the job, constructs the SQL queries, then runs them against customer’s data warehouse
 3. Once the query is finished, the result set is visualized and presented to the user’s browser.
 
-![](https://cdn.holistics.io/docs/job-queue-system/01.png)
+![](https://cdn.holistics.io/docs/job-queue-system/high-level.png)
 
-What kind of actions will create a job? 
+
+**What kind of actions will create a job?** 
 
 Usually actions that involve running a SQL against the customer’s data warehouse: 
 
@@ -26,7 +27,10 @@ Usually actions that involve running a SQL against the customer’s data warehou
 - Email schedules triggered
 - Etc.
 
-## What is a worker?
+## What is a Worker/Concurrent Worker?
+
+![](https://cdn.holistics.io/docs/job-queue-system/01.png)
+
 
 A worker (or concurrent worker) is an actor that processes jobs pushed into the queue. Jobs in a queue are processed sequentially. An available worker will pick up the next job and process it. Once done, the worker releases the job and picks up the next one.
 
@@ -34,13 +38,87 @@ Think of workers as the staff behind the counters when you visit a bank: You que
 
 *Each Holistics customer (tenant) has a fixed number of workers* that can be adjusted/purchased. The more concurrent workers a tenant has, the higher volume of concurrent queries one can run.
 
-## Each Holistics customer has their own job queue
+
+## Type of Job Queues
 
 *Each Holistics customer has their own job queue and workers*. This ensures one customer overloading the job queue will have zero to little effect to other customers’ system.
 
 Furthermore, depending on the nature of the job, it will be classified into different queues (or pools). For example, a **Report job** runs in a different queue than a **Data Transform job.**
 
 <img src="https://cdn.holistics.io/docs/job-queue-system/02.png" width="500" height="500"    />
+
+
+## Life Cycle of a Job
+![](https://cdn.holistics.io/docs/job-queue-system/04.png)
+
+
+<table>
+
+<thead>
+<tr>
+    <th>State</th>
+    <th>Description</th>
+</tr>
+</thead>
+<tbody>
+  <tr>
+    <td><b>created</b></td>
+    <td>When a job is first triggered (whenever you click <i>Submit</i> or <i>Create</i> button), it will have <b>created</b> status.
+    </td>
+  </tr>
+
+  <tr>
+    <td><b>queued</b></td>
+    <td> Depend on the default slot limit of <b>a specific queue</b> in your tenant/company, if the slot is currently <b>not fully occupied</b>, the <b>created</b> job will be <b>queued</b>.
+    </td>
+  </tr>
+
+  <tr>
+    <td><b>running</b></td>
+    <td>  Depend on the available slots of our concurrent running workers, Holistics will then <b>execute/run</b> jobs which are currently being <b>queued</b>.
+    </td>
+  </tr>
+
+   <tr>
+    <td><b>success</b></td>
+    <td>  If the job runs successfully, it will have <b>success</b> status.
+    </td>
+  </tr>
+
+  <tr>
+    <td><b>failure</b></td>
+    <td>   If the job runs unsuccessfully, it will have <b>failure</b> status.
+    </td>
+  </tr>
+
+
+   <tr>
+    <td><b>cancelling</b></td>
+    <td>   While a job is running, if you manually cancel the job, it will have <b>cancelling</b> status.
+    </td>
+  </tr>
+
+  <tr>
+    <td><b>cancelled</b></td>
+    <td>If the job is cancelled successfully, it will have <b>cancelled</b> status.
+    </td>
+  </tr>
+
+  <tr>
+    <td><b>already_existed</b></td>
+    <td> When a job have this status, it means that this job currently coincides with the previous jobs <b>created / queued / being run</b>.
+    </td>
+  </tr>
+</tbody>
+</table>
+
+If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
+
+
+
+
+
+
 
 ## Default slots for specific job queues
 
@@ -153,71 +231,6 @@ Your account’s configuration might be different from the default above. Please
 Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
 
 
-## Life Cycle of a job
-![](https://cdn.holistics.io/docs/job-queue-system/04.png)
-
-
-<table>
-
-<thead>
-<tr>
-    <th>State</th>
-    <th>Description</th>
-</tr>
-</thead>
-<tbody>
-  <tr>
-    <td><b>created</b></td>
-    <td>When a job is first triggered (whenever you click <i>Submit</i> or <i>Create</i> button), it will have <b>created</b> status.
-    </td>
-  </tr>
-
-  <tr>
-    <td><b>queued</b></td>
-    <td> Depend on the default slot limit of <b>a specific queue</b> in your tenant/company, if the slot is currently <b>not fully occupied</b>, the <b>created</b> job will be <b>queued</b>.
-    </td>
-  </tr>
-
-  <tr>
-    <td><b>running</b></td>
-    <td>  Depend on the available slots of our concurrent running workers, Holistics will then <b>execute/run</b> jobs which are currently being <b>queued</b>.
-    </td>
-  </tr>
-
-   <tr>
-    <td><b>success</b></td>
-    <td>  If the job runs successfully, it will have <b>success</b> status.
-    </td>
-  </tr>
-
-  <tr>
-    <td><b>failure</b></td>
-    <td>   If the job runs unsuccessfully, it will have <b>failure</b> status.
-    </td>
-  </tr>
-
-
-   <tr>
-    <td><b>cancelling</b></td>
-    <td>   While a job is running, if you manually cancel the job, it will have <b>cancelling</b> status.
-    </td>
-  </tr>
-
-  <tr>
-    <td><b>cancelled</b></td>
-    <td>If the job is cancelled successfully, it will have <b>cancelled</b> status.
-    </td>
-  </tr>
-
-  <tr>
-    <td><b>already_existed</b></td>
-    <td> When a job have this status, it means that this job currently coincides with the previous jobs <b>created / queued / being run</b>.
-    </td>
-  </tr>
-</tbody>
-</table>
-
-If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
 
 
 
