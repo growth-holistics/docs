@@ -390,7 +390,14 @@ module.exports = {
       items: [
         'docs/data-centers',
         'docs/data-caching',
-        'docs/job-queues-and-workers'
+        {
+          type: 'category',
+          label: 'Job Queues and Workers',
+          items: [
+            'docs/job-queues-and-workers',
+            'docs/job-queue-optimization',
+          ]
+        },
         // 'docs/concurrent-workers',
         // 'docs/job-queue-management',
       ],
