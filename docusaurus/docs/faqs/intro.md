@@ -24,7 +24,7 @@ We understand as we have worked with enterprises before. Contact us and we will 
 Yes. You can [contact us here](https://www.holistics.io/contact-us/), to discuss how that can be done.
  
 
-## Qubole queries do not work
+<!-- ## Qubole queries do not work
  
 Running query on Qubole data source, I encounter error <pre><code>ERROR: extra data after last expected column</code></pre>
 
@@ -64,11 +64,11 @@ Qubole uses tab character (\t) to delimit columns and '\r\n' sequence to delimit
 
 Now, Qubole uses ^A character (\u0001) to delimit columns and newline (\n) to delimit rows. The tab character is safe but the newline character is not. Newline is a common character in description, address, so using this mode would break other queries using such data.
 
-5) As we cannot work around the limitation of Qubole on our side, we would need your help to achieve a solution. Please replace the tab character in SQL query, or clean the data directly in the database.
+5) As we cannot work around the limitation of Qubole on our side, we would need your help to achieve a solution. Please replace the tab character in SQL query, or clean the data directly in the database. -->
 
 
 
-## Unicode Character Not Displayed Properly with MySQL
+<!-- ## Unicode Character Not Displayed Properly with MySQL
 
 (MySQL) I have Chinese/Vietnamese characters, but when I query it into a report, the characters are not displayed properly?
 
@@ -93,19 +93,19 @@ collation_connection=utf8_unicode_ci
 collation_database=utf8_unicode_ci
 character_set_server=utf8
 character_set_database=utf8
-```
+``` -->
 
 
-##  Getting "Catalog must be specified when session catalog is not set" error for Presto
+<!-- ##  Getting "Catalog must be specified when session catalog is not set" error for Presto
 
 When I try to execute a query on Presto, I encountered this error message "Catalog must be specified when session catalog is not set".
 
 
 
-Please make sure database name (for Presto means catalog) is set properly in your data source configuration. Without a catalog set, Presto will not allow you to execute queries.
+Please make sure database name (for Presto means catalog) is set properly in your data source configuration. Without a catalog set, Presto will not allow you to execute queries. -->
 
 
-## Got the error with Google Spreadsheet
+<!-- ## Got the error with Google Spreadsheet
 
 When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter this error: 
 `failedPrecondition: this operation is not supported for this document`?
@@ -114,10 +114,10 @@ When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter 
 
 This error happens normally because the file was saved in .xlsx extension and you need to converted it to Google Sheet format by importing the excel file in your google spreadsheet instead of directly uploading it to Google Drive.
 
-![](https://cdn.holistics.io/docs/readme/d8f4776-image.png)
+![](https://cdn.holistics.io/docs/readme/d8f4776-image.png) -->
 
 
-## Handle RECORD type in BigQuery
+<!-- ## Handle RECORD type in BigQuery
 
 I have connected my BigQuery data source in which most of the tables we have nested field structure of type record. I'm not able to see/use nested fields to create the visualizations.
 
@@ -134,9 +134,9 @@ I have connected my BigQuery data source in which most of the tables we have nes
 
 - If your field is of STRING type but looks like a JSON, further steps need to be done before accessing all the elements
 
-For more details, please refer to this blog post: [How to extract nested JSON data in BigQuery](https://www.holistics.io/blog/how-to-extract-nested-or-array-json-in-bigquery/)
+For more details, please refer to this blog post: [How to extract nested JSON data in BigQuery](https://www.holistics.io/blog/how-to-extract-nested-or-array-json-in-bigquery/) -->
 
-## Does Holistics support Flow-based scheduling with Airflow?
+<!-- ## Does Holistics support Flow-based scheduling with Airflow?
 
 In Holistics 3.0, we have **NOT** supported Flow-based scheduling yet but it is in our backlog and will be released soon.
 
@@ -149,5 +149,5 @@ command: '$ holistics import:run -n users'
 
 # File users_daily.flow
 depends: 'users'
-command: '$ holistics transform:run -n users_daily'
-```
+command: '$ holistics transform:run -n users_daily' -->
+<!-- ``` -->

@@ -601,11 +601,17 @@ module.exports = {
     'faqs/troubleshoot-reporting',
     'faqs/view-options',
     {
+      label: 'MySQL',
+      type: 'category',
+      items: ['faqs/unicode-character-display-error-with-mysql'],
+    },
+    {
       label: 'BigQuery',
       type: 'category',
       items: [
         'faqs/bigquery-too-many-subqueries-query-too-complex',
         'faqs/bigquery-date-sharded-table',
+        'faqs/handle-record-type-in-bigquery'
       ],
     },
     {
@@ -624,6 +630,28 @@ module.exports = {
       label: 'Redshift',
       type: 'category',
       items: ['faqs/redshift-avg-function-rounds-results'],
+    },
+
+    {
+      label: 'Airflow',
+      type: 'category',
+      items: ['faqs/flow-based-scheduling-with-airflow'],
+    },
+
+    {
+      label: 'Quobe',
+      type: 'category',
+      items: ['faqs/quobe-query-errors'],
+    },
+    {
+      label: 'Google Spreadsheets',
+      type: 'category',
+      items: ['faqs/error-when-working-with-google-spreadsheet'],
+    },
+    {
+      label: 'Presto',
+      type: 'category',
+      items: ['faqs/catalogue-must-be-specified-error-with-presto'],
     },
   ],
   api: [
