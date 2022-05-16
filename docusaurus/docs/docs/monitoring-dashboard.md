@@ -188,7 +188,7 @@ The built-in filter allows you to narrow down jobs that fit your pre-defined set
 
 ### Job Status Filter
 
-This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](job-queue-management#job-status).
+This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](job-queues-and-workers#life-cycle-of-a-job).
 
 ![](https://cdn.holistics.io/docs/job-status-filter.png)
 

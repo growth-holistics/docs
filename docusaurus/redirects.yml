@@ -653,3 +653,6 @@ redirects:
 
   - src: /docs/billing-and-subscription/billing
     dst: /docs/billing-and-subscriptions/billing
+
+  - src: /docs/job-queue-management
+    dst: /docs/job-queues-and-workers
