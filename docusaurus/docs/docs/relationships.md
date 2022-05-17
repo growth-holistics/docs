@@ -57,23 +57,17 @@ Once you define the relationships, Holistics shows you how the models are linked
         <p>  Please refer to <a href="as-code/aml/relationship">AML Relationship Reference</a> to learn more about all available parameters and their example usage.</p>
   </Admonition>
 
-Relationships are defined inside an AML model file or directly inside the AML dataset file.
-- In 3.0, you define relationships at the model level. When creating the dataset, the relationships are pre-loaded and users only need to toggle.
-- In 4.0, we keep and extend this.
-    - Relationships can also be defined inside an AML model file and reused in the dataset.
-    - You can also define the ad-hoc relationship directly inside the AML dataset file.
+In 3.0, you define relationships at the model level. When creating the dataset, the relationships are pre-loaded and users only need to toggle.
+In 4.0, we keep and extend this.
+  - Relationships can also be defined inside an AML model file and reused in the dataset.
+  - You can also define the (ad-hoc) relationship directly inside the AML dataset file.
 
 To define relationship, you need to specify:
 
 - Relationship type
 - The dimension used as join field between two related models
   
-Additionally, to make relationships functional in AML dataset, you need to also specify the configuration of the relationship (active status and filter direction).
-
-:::warning Important 
-
-Note that `filter_direction` is not supported yet. 
-:::
+Additionally, to make relationships functional in AML dataset, you need to also specify the configuration of the relationship (active status).
 
 #### Relationship Syntax
 
@@ -89,10 +83,10 @@ RelationshipConfig {
 }
 
 // Relationship short form defined in dataset file, relationship type > is many_to_one
-rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
+relationship(model_a.field_name > model_b.field_name, true)
 
 // Relationship short form defined in dataset file, relationship type - is one_to_one
-rel(rel_expr: model_a.field_name - model_b.field_name, active: true)
+relationship(model_a.field_name - model_b.field_name, true)
 
 // Relationship defined in model file
 Relationship relationship_name {
