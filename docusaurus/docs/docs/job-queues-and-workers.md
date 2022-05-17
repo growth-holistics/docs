@@ -29,7 +29,7 @@ Usually actions that involve running a SQL against the customer’s data warehou
 
 ## What is a Worker/Concurrent Worker?
 
-![](https://cdn.holistics.io/docs/job-queue-system/01.png)
+![](https://cdn.holistics.io/docs/job-queue-system/worker.png)
 
 
 A worker (or concurrent worker) is an actor that processes jobs pushed into the queue. Jobs in a queue are processed sequentially. An available worker will pick up the next job and process it. Once done, the worker releases the job and picks up the next one.
@@ -49,7 +49,7 @@ Furthermore, depending on the nature of the job, it will be classified into diff
 
 
 ## Life Cycle of a Job
-![](https://cdn.holistics.io/docs/job-queue-system/04.png)
+![](https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png)
 
 
 <table>
