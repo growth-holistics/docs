@@ -89,6 +89,11 @@ Dataset ecommerce_orders {
 </p>
 </details>
 
+- **Pros**: This approach is more reusable. The relationship could be shared or reused in many datasets.
+- **Cons**:
+    - Currently, Holistics 4.0 UI doesn’t support “pull model relationship” automatically into a dataset for users to toggle like 3.0 yet. So you still need to add the relationship object in the dataset file manually.
+    - Readers might not immediately get what `relationship_name` does. But don’t worry, Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the model file to look up it.
+
 ### Approach #2: Create an relationship directly in the dataset file.
 ```jsx
 // Relationship full form defined in dataset file
@@ -165,6 +170,9 @@ Dataset ecommerce_test {
 </p>
 </details>
 
+- **Pros**: Using this approach, you can just conveniently include the relationships’ logic directly in the dataset file. This will make the dataset file easier to read in-line.
+- **Cons**: The cons is reusability. The result is only for that specific dataset (*ad-hoc relationship*).
+
 ## Parameter Definition
 
 ### Relationship
@@ -182,17 +190,5 @@ Dataset ecommerce_test {
 | ---------------- | -------------------------------------------------------------------- |
 | rel              | Define relationship that the config will be applied to               |
 | active           | Determine should the current relationship be active in dataset       |
+
 <!--| filter_direction | Determine the filter direction (whether it's two_way or one_to_many) |:::-->
-
-## Reusable or ad-hoc relationship?
-
-AML supports creating both reusable and ad-hoc relationships.
-
-- Like 3.0, relationships can be defined inside an AML model file and reused in the dataset (*Approach #1*)
-    - **Pros**: This approach is more reusable. The relationship could be shared or reused in many datasets.
-    - **Cons**:
-        - Currently, Holistics 4.0 UI doesn’t support “pull model relationship” automatically into a dataset for users to toggle like 3.0 yet. So you still need to add the relationship object in the dataset file manually.
-        - Readers might not immediately get what `relationship_name` does. But don’t worry, Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the model file to look up it.
-- Moreover, AML allows you to define the ad-hoc relationship directly inside the AML dataset file (*Approach #2*). This is a natural benefit of using as code and our AML system.
-    - **Pros**: Using this approach, you can just conveniently include the relationships’ logic directly in the dataset file, compared to taking more effort to define global relationships and pulling them in (adding syntax in 2 file locations). This will make the dataset file easier to read in-line.
-    - **Cons**: The cons is reusability. The result is only for that specific dataset.
