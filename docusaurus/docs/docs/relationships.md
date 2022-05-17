@@ -58,6 +58,7 @@ Once you define the relationships, Holistics shows you how the models are linked
   </Admonition>
 
 In 3.0, you define relationships at the model level. When creating the dataset, the relationships are pre-loaded and users only need to toggle.
+
 In 4.0, we keep and extend this.
   - Relationships can also be defined inside an AML model file and reused in the dataset.
   - You can also define the (ad-hoc) relationship directly inside the AML dataset file.

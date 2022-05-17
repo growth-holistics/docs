@@ -29,72 +29,7 @@ Note that `filter_direction` is not supported yet.
 
 ## Relationship Syntax
 
-### Approach #1: Create a relationship in the model file and reuse it in the dataset.
-```jsx
-// Relationship defined in model file
-Relationship relationship_name {
-  type: 'many_to_one | one_to_one'
-  from: ref('model_name','dimension_name')
-  to: ref('model_name','dimension_name')
-}
-
-// Relationship imported from model file to dataset file
-import '../path/to/file/store/relationship_file' { relationship_name }
-RelationshipConfig {
-  rel: relationship_name
-  active: true | false
-}
-```
-
-#### Example
-
-<details><summary><b>Relationship defined in model file</b></summary>
-<p>
-
-
-```jsx
-//Relationship defined in model file: ecommerce_order_items.model.aml
-import '../models/base-model/ecommerce_products.model.aml' { ecommerce_products}
-Relationship rel_category {
-  type: 'many_to_one'
-  from: ref('ecommerce_order_items','category_id')
-  to: ref('ecommerce_products','category_code')
-}
-```
-
-</p>
-</details>
-
-<details><summary><b>Relationship imported from model file to dataset file</b></summary>
-<p>
-
-
-```jsx
-import '../models/base-model/ecommerce_order_items.model.aml' { rel_category}
-Dataset ecommerce_orders {
-	data_source_name: 'demodb'
-  models: [
-    model__ecommerce_order_items,
-    model__ecommerce_products
-  ]
-  relationships: [
-    RelationshipConfig {
-      rel: rel_category
-      active: true
-    }
-  ]
-}
-```
-
-</p>
-</details>
-
-- **Pros**: This approach is more reusable. The relationship could be shared or reused in many datasets.
-- **Cons**:
-    - Currently, Holistics 4.0 UI doesn’t support “pull model relationship” automatically into a dataset for users to toggle like 3.0 yet. So you still need to add the relationship object in the dataset file manually.
-    - Readers might not immediately get what `relationship_name` does. But don’t worry, Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the model file to look up it.
-
-### Approach #2: Create an relationship directly in the dataset file.
+### Approach #1: Create an relationship directly in the dataset file.
 ```jsx
 // Relationship full form defined in dataset file
 RelationshipConfig {
@@ -172,6 +107,71 @@ Dataset ecommerce_test {
 
 - **Pros**: Using this approach, you can just conveniently include the relationships’ logic directly in the dataset file. This will make the dataset file easier to read in-line.
 - **Cons**: The cons is reusability. The result is only for that specific dataset (*ad-hoc relationship*).
+
+### Approach #2: Create a relationship in the model file and reuse it in the dataset.
+```jsx
+// Relationship defined in model file
+Relationship relationship_name {
+  type: 'many_to_one | one_to_one'
+  from: ref('model_name','dimension_name')
+  to: ref('model_name','dimension_name')
+}
+
+// Relationship imported from model file to dataset file
+import '../path/to/file/store/relationship_file' { relationship_name }
+RelationshipConfig {
+  rel: relationship_name
+  active: true | false
+}
+```
+
+#### Example
+
+<details><summary><b>Relationship defined in model file</b></summary>
+<p>
+
+
+```jsx
+//Relationship defined in model file: ecommerce_order_items.model.aml
+import '../models/base-model/ecommerce_products.model.aml' { ecommerce_products}
+Relationship rel_category {
+  type: 'many_to_one'
+  from: ref('ecommerce_order_items','category_id')
+  to: ref('ecommerce_products','category_code')
+}
+```
+
+</p>
+</details>
+
+<details><summary><b>Relationship imported from model file to dataset file</b></summary>
+<p>
+
+
+```jsx
+import '../models/base-model/ecommerce_order_items.model.aml' { rel_category}
+Dataset ecommerce_orders {
+	data_source_name: 'demodb'
+  models: [
+    model__ecommerce_order_items,
+    model__ecommerce_products
+  ]
+  relationships: [
+    RelationshipConfig {
+      rel: rel_category
+      active: true
+    }
+  ]
+}
+```
+
+</p>
+</details>
+
+- **Pros**: This approach is more reusable. The relationship could be shared or reused in many datasets.
+- **Cons**:
+    - Currently, Holistics 4.0 UI doesn’t support “pull model relationship” automatically into a dataset for users to toggle like 3.0 yet. So you still need to add the relationship object in the dataset file manually.
+    - Readers might not immediately get what `relationship_name` does. But don’t worry, Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the model file to look up it.
 
 ## Parameter Definition
 
