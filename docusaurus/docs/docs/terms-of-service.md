@@ -2,6 +2,10 @@
 title: Terms of Service
 ---
 
+:::tip Note
+To download our Terms of Service, visit:  https://r.holistics.io/terms.
+:::
+
 _Updated: 2 June 2020_
 
 ## 1. Definitions
