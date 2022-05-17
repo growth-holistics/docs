@@ -45,11 +45,11 @@ Think of workers as the staff behind the counters when you visit a bank: You que
 
 Furthermore, depending on the nature of the job, it will be classified into different queues (or pools). For example, a **Report job** runs in a different queue than a **Data Transform job.**
 
-<img src="https://cdn.holistics.io/docs/job-queue-system/02.png" width="500" height="500"    />
+<img src="https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png" width="500" height="500"    />
 
 
 ## Life Cycle of a Job
-![](https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png)
+![](https://cdn.holistics.io/docs/job-queue-system/04.png)
 
 
 <table>
