@@ -259,6 +259,7 @@ module.exports = {
               type: 'category',
               label: 'Geo Map',
               items: [
+              'docs/charts/map',
               'guides/map/create-filled-map',
               'guides/map/create-point-map',
               'guides/map/create-custom-map',
@@ -266,7 +267,6 @@ module.exports = {
               'guides/map/improve-map-precision',
               ],
             },
-            // 'docs/charts/map',
             'docs/charts/metric-kpi',
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
