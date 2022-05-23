@@ -1,6 +1,12 @@
 ---
-title: Restricted Access by IP Addresses
+title: Restricted Access by IP Addresses (IP Whitelisting)
 ---
+
+:::caution Important
+
+It is important to note that **your shareable links are publicly accessible** even if you have restricted access by IP addresses.
+
+:::
 This feature allows you to restrict access to Holistics application to only some IP addresses you define.
 
 Go to [Settings](https://secure.holistics.io/manage/settings "Settings"), scroll down to **IP Whitelisting** and turn on `Restrict Access via IPs`. Then add the IP addresses you want to whitelist and `Save`.
