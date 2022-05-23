@@ -34,22 +34,25 @@ Other fields are required or optional based on the type of map you are setting:
 
 ![](https://cdn.holistics.io/docs/readme/3c54d75-viz_settings.png)
 
-## Holistics supported maps
+## Holistics supported Geo Maps
 
-In Holistics we support three main types of map:
+In Holistics we support these types of Geo Map:
 
-- Filled Map
-- Point Map
-- Heatmap
+- [Filled Map](../../guides/map/create-filled-map)
+- [Choropleth Map (Beta)](../../guides/map/create-filled-map#choropleth-map-beta)
+- [Distribution Map (Incoming)](../../guides/map/create-filled-map#distribution-map-coming-soon)
+- [Point Map](../../guides/map/create-point-map.md)
+- [Heatmap](geo-heatmap.md)
+- [Custom Map](../../guides/map/create-custom-map.md)
 
-### **1. Filled Map**
+<!-- ### 1. Filled Map
 
 Filled Maps are maps that have polygon shapes often defined by the geographical borders (i.e. country's border, state's border), and each shape will contain a different color based on the value it carries.
 
 In Holistics we support 2 sub-categories of Filled Map based on the fields required to set up those maps: Choropleth and Distribution Map. Besides, we support creating custom Filled Map in case you have special geographical datasets.
 
 
-#### **Choropleth Map**
+#### Choropleth Map
 
 Choropleth Maps are Filled maps but the regions are colored based on a numerical value, most typically ratio data like per-capita income or population density.
 
@@ -97,4 +100,4 @@ Heat Maps are basically Point Map but points on the map are not visualized by co
 
 Learn more about [how to create a Heat Map here](/guides/map/create-heatmap.md).
 
----
+--- -->
