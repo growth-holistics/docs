@@ -34,7 +34,7 @@ Other fields are required or optional based on the type of map you are setting:
 
 ![](https://cdn.holistics.io/docs/readme/3c54d75-viz_settings.png)
 
-## Holistics supported Geo Maps
+## Types of Geo Map that Holistics supports:
 
 In Holistics we support these types of Geo Map:
 
