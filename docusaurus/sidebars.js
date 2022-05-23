@@ -255,7 +255,18 @@ module.exports = {
             'docs/charts/cohort-retention',
             'docs/charts/conversion-funnel',
             'docs/charts/gauge-chart',
-            'docs/charts/map',
+            {
+              type: 'category',
+              label: 'Geo Map',
+              items: [
+              'guides/map/create-filled-map',
+              'guides/map/create-point-map',
+              'guides/map/create-custom-map',
+              'guides/map/create-heatmap',
+              'guides/map/improve-map-precision',
+              ],
+            },
+            // 'docs/charts/map',
             'docs/charts/metric-kpi',
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
@@ -264,17 +275,17 @@ module.exports = {
             'docs/running-total'
           ],
         },
-        {
-          label: 'Working with Geo Maps',
-          type: 'category',
-          items: [
-            'guides/map/create-filled-map',
-            'guides/map/create-point-map',
-            'guides/map/create-custom-map',
-            'guides/map/create-heatmap',
-            'guides/map/improve-map-precision',
-          ],
-        },
+        // {
+        //   label: 'Working with Geo Maps',
+        //   type: 'category',
+        //   items: [
+        //     'guides/map/create-filled-map',
+        //     'guides/map/create-point-map',
+        //     'guides/map/create-custom-map',
+        //     'guides/map/create-heatmap',
+        //     'guides/map/improve-map-precision',
+        //   ],
+        // },
         {
           label: 'Formatting your Data',
           type: 'category',
