@@ -36,6 +36,7 @@ Other fields are required or optional based on the type of map you are setting:
 
 ## Types of Geo Map that Holistics supports
 
+
 In Holistics we support these types of Geo Map:
 
 - [Filled Map](../../guides/map/create-filled-map)
