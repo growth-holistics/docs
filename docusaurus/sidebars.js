@@ -353,8 +353,9 @@ module.exports = {
     {
       type: 'category',
       label: 'As-Code (Holistics 4.0)',
-      link: { type: 'doc', id: 'docs/as-code/intro' },
+      // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
+        'docs/as-code/intro',
         'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
         {
