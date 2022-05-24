@@ -34,3 +34,25 @@ Within a project, there are two main files that we currently support: **model** 
 - Other than model and dataset, there is `index.aml` file which stores the link/path to the dataset files that you allow your business users to explore from these datasets in reporting layer
 
 Other than model and dataset, a project will soon contain dashboard file and visualization file to define dashboard and visualization in Reporting Layer (current not supported).
+
+## Guide to organize project files
+
+An AML project is just a bunch of .aml files, so technically we can just order them in any ways we want. However, for consistency and ease of navigation, we can follow this structure:
+
+```
+.
+|-- data_source
+|   |-- datasets
+|   |   |-- name_by_team_or_usage
+|   |-- models
+|   |   |-- name_by_source_applications
+|   |   |-- name_by_usage
+|   |   |-- ...
+
+```
+
+Notes:
+
+- `data_source`: Models and datasets from **different data sources** should be separated into different parent folders.
+- `datasets` folder contains `.dataset.aml` files. It can be grouped by their usage, or the teams that it mainly serves
+- `models` folder contains `.model.aml` files. It is best to mirror the dbt project structure here.
