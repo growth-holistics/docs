@@ -1,6 +1,6 @@
 ---
-title: "Connect to an external Git repository"
-sidebar_label: Connect to an external Git Repository
+title: "Work with an external Git repository"
+sidebar_label: Work with an external Git Repository
 ---
 
 :::warning
@@ -40,3 +40,15 @@ _(This feature is currently in active development. Please reach out if you want 
 ### Important Notes
 - Any changes made in Holistics will be synced to the **External Repository** at the corresponding branches
 - Any changes merged into the `master` branch in **Git** will be reflected in the Holistics. However, **it won't affect your production directly**. You will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can click *Deploy to production*. 
+
+## The workflow when using AML studio with External Git repository
+Besides 3 simple [steps](/docs/git-version-control#how-it-works) when using Holistics' default repository, the workflow should include a manually enforced Pull Request (PR) process in External Git Repository. 
+
+![The workflow when using AML studio with External Git repository](https://cdn.holistics.io/docs/as-code/aml_wf_with_git.jpg)
+
+⚠️ ***IMPORTANT***: After pushing, do not click ***Deploy*** right away.
+
+Instead, go to the external Git repository, and create a PR. Ask for review from another team members.
+
+- If the PR is approved, merge the PR to master. Then go back to Holistics AML studio and Deploy.
+- If the reviewer request some changes, go back to AML studio, add more changes, and push. Repeat the review process.
