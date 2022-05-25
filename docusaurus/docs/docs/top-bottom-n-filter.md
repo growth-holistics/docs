@@ -59,10 +59,19 @@ Note: The field `Total Item Value` does not necessarily need to be used in the t
 
 - The top 3 results are: Body Treatments, Body Scrub, and Body Cleanser, which match the 3 product names we see in our original table. Great!
 
-## Notes
+## How it works
 
-1. Holistics does not support more than 1 top N Filter at the same time.
-2. Top N Filter will be applied after all other filters have been applied. For example, let's say we have 2 filters:
+**Top/bottom N** items, based on a value, return the list of items with the values in the top N. Behind the scene, Holistics use **dense rank** to return the top N records from each group with no gaps in the sequential rank numbering of rows in each windowing partition.
+
+- There might be more than N items because some might share the same highest values.
+    
+    *For example,* Top 10 products by `Gross Number Of Orders Items sold` return 12 products. 
+    
+    This because products that have the same `Gross Number Of Orders Items sold` will have the same rank. Top 10 filter will show items from #1 to #10, the 12th item is #9, so it also appears in the report.
+
+![Top N Filter Dense Rank example](https://cdn.holistics.io/docs/filter/topn_filter.png)
+
+- Top N Filter will be applied ***after all other filters*** have been applied. For example, let's say we have 2 filters:
 	- Product Created Date is between 1st October 2019 and 1st October 2020.
 	- Top 3 Product name by sum of total item value
 
@@ -74,5 +83,7 @@ Note: The field `Total Item Value` does not necessarily need to be used in the t
 
 	If you apply a dashboard filter to a report that already has top N filter applied, the dashboard filter will still be applied first, then the top N filter will be applied to that report.
 
-3. If there is a tie in the result, then all tied rows are returned. For example, a top 3 filter will not necessarily return only 3 product names, but maybe more names in case 2 products have the same highest sum of total item value.
-4. N value must be a positive integer.
+## Notes
+
+1. Holistics does not support more than 1 top N Filter at the same time.
+2. N value must be a positive integer.
