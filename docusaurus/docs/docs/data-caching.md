@@ -21,19 +21,20 @@ Holistics works by connecting directly to your SQL database instead of storing y
 2. When a new query is executed, the cache is checked to see if the query is similar to the previous run. All filters and row limits must be the same for the cached data to be used. 
 - *If the query has been executed before* and within cache duration, the results will be retrieved from the Holistics cache instead of sending a fresh query to your database.
 - *Otherwise*, Holistics runs the query against the database to get fresh database results (and those results are then cached).
+
     
-  ![Cache Mechanism](https://cdn.holistics.io/docs/cache/cache2.png)
+![Cache Mechanism](https://cdn.holistics.io/docs/cache/cache2.png)
     
-  What this means is that the data sent to the subsequent users will only be as fresh as the time the first user access the data. Even so, the subsequent user can choose to force reload or change the filter parameters and Holistics will send a new query to your database.
+What this means is that the data sent to the subsequent users will only be as fresh as the time the first user access the data. Even so, the subsequent user can choose to force reload or change the filter parameters and Holistics will send a new query to your database.
     
 > **Note that**: When a **filter** is applied to the dashboard, a **new query** will be generated (based on the **WHERE** clause).
 >
 
 <!--1. Each Holistics widget will send a specific SQL query to your database
-2. After your database returns the results to Holistics, we will cache that result. The duration of this cache is configurable (min 10 minutes, and can be configured). The generated SQL query is the cache key.
-3. If within that cache duration, another user visit the same dashboard with the same set of filter values (ie same SQL query generated) - Holistics will intelligently retrieve the results of that query from our cache instead of sending a fresh query to your database
-4. What this means is that the data sent to the subsequent users will only be as fresh as the time the first user access the data.
-5. Even so, the subsequent user can choose to force reload, or change the filter parameters and Holistics will send a new query to your database.-->
+1. After your database returns the results to Holistics, we will cache that result. The duration of this cache is configurable (min 10 minutes, and can be configured). The generated SQL query is the cache key.
+2. If within that cache duration, another user visit the same dashboard with the same set of filter values (ie same SQL query generated) - Holistics will intelligently retrieve the results of that query from our cache instead of sending a fresh query to your database
+3. What this means is that the data sent to the subsequent users will only be as fresh as the time the first user access the data.
+4. Even so, the subsequent user can choose to force reload, or change the filter parameters and Holistics will send a new query to your database.-->
 
 
 <!-- While this ensures that your data **always sits securely in your ecosystem** (as shared in [Data Security](data-security.md) section), there are a few caveats:
