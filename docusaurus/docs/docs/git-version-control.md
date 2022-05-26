@@ -32,7 +32,7 @@ There are 3 different Git repository concepts with Git Integration:
 
 You can either use Holistics' default repository, or [connect to your own external Git repository](as-code/external-git): 
 
-<details><summary><b>Without External Git repository</b></summary>
+<details open><summary><b>Without External Git repository</b></summary>
 <p>
 
 <!-- ### Without External Git repository Diagram -->
@@ -42,17 +42,26 @@ You can either use Holistics' default repository, or [connect to your own extern
 </p>
 </details>
 
-<details><summary><b>With External Git repository</b></summary>
+With an external Git repository, you can choose between **work on your local machine** using a text editor of choice (i.e VS Code), and **work on Holistics Cloud Editor**: 
+
+<details open><summary><b>With External Git repository - Work on your local machine  </b></summary>
 <p>
 
-<!-- ### With External Git repository Diagram -->
 
-![](https://cdn.holistics.io/docs/aml/02.png)
+![](https://cdn.holistics.io/docs/git/git-local-machine-diagram.png)
  
 </p>
 </details>
 
-<!-- ![](https://cdn.holistics.io/docs/git/git-diagram.png) -->
+<details open><summary><b>With External Git repository - Work on Holistics Cloud Editor </b></summary>
+<p>
+
+
+![](https://cdn.holistics.io/docs/git/git-cloud-editor.png)
+ 
+</p>
+</details>
+
 
 ## How it works
 
