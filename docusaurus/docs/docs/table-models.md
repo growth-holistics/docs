@@ -20,6 +20,10 @@ The goal of creating table models is to make an existing SQL table available in 
 
 ## Creating Table Model
 
+:::caution Note 
+It is important to note that Holistics only allows at most **100 Table Models to be created at the same time.**
+:::
+
 <Tabs defaultValue="3.0"
 values={[
 {label: '3.0', value: '3.0'},

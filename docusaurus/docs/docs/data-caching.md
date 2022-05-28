@@ -130,7 +130,7 @@ In reports/dashboards, when clicking on the Refresh button, end-users will see t
 
 ## FAQs
 
-### Is the cache invalid when I change filter values?
+### Is the cache invalidated when I change filter values?
 
 **Question:** I notice that data caching is not very useful when you have filters in the widget/report. As soon as you change filter value query is running over and you have to wait again. What can we do here?
 
@@ -138,8 +138,12 @@ In reports/dashboards, when clicking on the Refresh button, end-users will see t
 When the filter value changes, the underlying query changed thus invalidated the cache. 
 What we can suggest is that you can use our [Transform Model](transform-models.md)  functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
 
-### Is the cache invalid when I explore/edit the widget? 
+### Is the cache invalidated when I explore/edit the widget? 
 
 **Question:** I view Dashboard Widget A (the query gets sent to cache). After I click on Explore/Edit on Widget A, will this first run of the initial widget load be fetched from cache?
 
 **Answer**: When exploring/editing, we are applying an upper limit of 100k rows. The limit is meant to make the preview faster. But it results in different queries when in view mode (no limit) and edit/explore mode (100k).
+
+### What happens if my source table changes everyday, but my cache duration is set to 2 days. What source of data would Holistics use?
+
+If your dashboard is in cache duration, and you **do not create new queries** (by changing a filter, or adding new fields into the report, etc.), Holistics will use the cached query result instead of sending a fresh query to your database. 
