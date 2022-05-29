@@ -21,7 +21,9 @@ The goal of creating table models is to make an existing SQL table available in 
 ## Creating Table Model
 
 :::caution Note 
-It is important to note that Holistics only allows at most **100 Table Models to be created at the same time.**
+It is important to note that Holistics only allows at most **100 Table Models to be created at the same time.** 
+
+There is **no limit** on how many Table Models you can create on your account.
 :::
 
 <Tabs defaultValue="3.0"
