@@ -144,6 +144,6 @@ What we can suggest is that you can use our [Transform Model](transform-models.m
 
 **Answer**: When exploring/editing, we are applying an upper limit of 100k rows. The limit is meant to make the preview faster. But it results in different queries when in view mode (no limit) and edit/explore mode (100k).
 
-### What happens if my source table changes everyday, but my cache duration is set to 2 days. What source of data would Holistics use?
+### What happens if my source table changes everyday, but my cache duration is set to 2 days?
 
-If your dashboard is in cache duration, and you **do not create new queries** (by changing a filter, or adding new fields into the report, etc.), Holistics will use the cached query result instead of sending a fresh query to your database. 
+If your dashboard is in cache duration, and your dashboard viewers **do not create modifications that cause new queries to be generated** (like changing a filter, or adding new fields into the report, etc.), Holistics will use the cached query result instead of sending a fresh query to your database. 
