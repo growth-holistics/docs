@@ -107,7 +107,7 @@ Field names should follow stricter rules compared to field labels. This is appli
     ```
 #### Dimensions
 
-##### Numeric Dimensions
+***Numeric Dimensions***
 
 - General form  `[aggregation name]_object_number`
 - If the aggregated dimension is monhubspot_customer_statusetary: `[aggregation name]_value_amount`
@@ -133,7 +133,7 @@ user_stats: {
 }
 ```
 
-##### Boolean Dimensions
+***Boolean Dimensions***
 
 Dimensions that have boolean (TRUE/FALSE) type
 
