@@ -1,6 +1,6 @@
 ---
 title: "Introduction"
-sidebar_label: Introduction
+sidebar_label: "Introduction"
 ---
 
 Data models are the building blocks of Holistics. Developing your data modeling skills will greatly improve your reports and outputs. This section includes some tactical advice for building a model with Holistics efficiently and easily.

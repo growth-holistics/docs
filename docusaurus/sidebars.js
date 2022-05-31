@@ -598,7 +598,7 @@ module.exports = {
       //label: 'Modeling Best Practices',
       //type: 'category',
       //items: [
-        'guides/using-date-dim-model',
+        //'guides/using-date-dim-model',
         // 'guides/get-data-via-api',
       //],
     //},
@@ -606,13 +606,12 @@ module.exports = {
       type: 'category',
       label: 'Best Practices when using Holistics',
       items: [
-        'best-practices/modeling/intro',
-        'tutorials/access-demo-account',
         {
           type: 'category',
           label: 'Modeling Best Practices',
+          link: { type: 'doc', id: 'best-practices/modeling/intro' },
           items: [
-            'best-practices/modeling/intro',
+            //'best-practices/modeling/intro',
             'best-practices/modeling/use-base-model-relationship',
             'best-practices/modeling/write-transform',
             'best-practices/modeling/meaning-name',
