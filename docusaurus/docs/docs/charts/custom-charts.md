@@ -13,7 +13,7 @@ title: "Custom Charts (Beta)"
 
 ## Introduction
 
-Sometimes, your business has specific needs that demand a highly customized chart - one that does not exist in Holistics. Other times, you may want to change some visual components inside an existing chart. Custom Chart can help you in these cases. 
+Sometimes, your business has specific needs that demand *a highly customized chart* - one that does not exist in Holistics. Other times, you may want to change some visual components inside an existing chart. Custom Charts can help you in these cases. 
 
 This documentation will explain the components of a Custom Chart.
 
@@ -32,17 +32,24 @@ There are two steps to create a Custom Chart:
 **Only Admins are authorized** to create custom chart definitions.
 :::
 
-The chart definition is comprised of three main parts: 
+The chart definition is comprised of three (03) main parts: 
 
-1. **Field definition**
-2. **Option definition**
-3. **Template**
-- A typical chart definition looks like this
+**&nbsp&nbsp&nbsp[1. Field definition](custom-charts#1-field-definition)** <br/>
+
+**&nbsp&nbsp&nbsp[2. Option definition](custom-charts#2-option-definition)** <br/>
+
+**&nbsp&nbsp&nbsp[3. Template definition](custom-charts#3-template-definition)**
+
+<details>
+	<summary> <i>A typical chart definition looks like this:</i></summary>
+
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/chart_definition.png)
 
-:::info **Important**
-It is important that **string interpolation** be used to create the above components to make them dynamic. For more information, head over to **Dynamic chart definition with string interpolation**.
+</details>
+
+:::tip **Use string interpolation in your chart definition**
+It is important that **string interpolation** be used to create the above components to make them dynamic. For more information, head over to **[Dynamic chart definition with string interpolation](custom-charts.md#where-is-string-interpolation-used-in-the-chart-definition)**.
 :::
 
 ### 1. Field definition
@@ -58,11 +65,11 @@ For example, you want to give users the option to toggle on/off tooltip. Your To
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_definition.png)
 
 ### 3. Template definition
-Template is where you write the Vega specifications that render the final visualizations. It is denoted with the `@vgl` notation. 
+Template is **where you write the Vega specifications** that render the final visualizations. It is denoted with the `@vgl` notation. 
 
 There are 03 compulsory properties for this field: 
 
-1. **Data:** determines what data will be encoded with the Vega-Lite specifications. To learn more about this property, head over to [Template definition: “data” property](#template-definition-data-property). 
+1. **Data:** determines what data will be encoded with the Vega-Lite specifications. To learn more about this property, head over to [Template definition: “data” property](custom-charts#3-template-definition-data-property). 
 2. **Mark:** defines the visualization type (bar, line,…) and other customizations
 3. **Encoding:** maps your data to the visual properties of a mark. 
 
@@ -80,13 +87,13 @@ Holistics uses **string interpolation** as a way to dynamically pass the data ge
 
 Simply put, it is the process of substituting values of variables into placeholders in a string. 
 
-For example, if you have a template for saying hello to a person like "Hello {Name of person}, nice to meet you!", you would like to replace the placeholder for name of person with an actual name.
+For example, if you have a template for saying hello to a person like "Hello {Name of person}, nice to meet you!", you would want to replace the placeholder with an actual name.
 
-In Holistics, a string interpolation for `field` looks like this:
+In custom chart definition, the string interpolation for `field` looks like this:
 
 ```json
-"field": @{fields.field_name.type}
 //return the data type of the current field
+"field": @{fields.field_name.type}
 ```
 
 
@@ -126,12 +133,14 @@ To **dynamically refer an option definition**, use this syntax: `@{options.optio
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/string_interpolation_option_def.png)
 
-#### 3. Template definition: “data” property
+#### 3. Template definition: `data` property
 
-It is important to **use this exact code below whenever you see the “data” property in your Template definition**. The string `values` is implicitly defined by Holistics to refer to the data that end users drag-and-drop into the visualization settings.
+It is important to **use this exact code below whenever you see the “data” property in your Template definition**. 
+
+The string `values` is implicitly defined by Holistics to refer to the data that end users drag-and-drop into the visualization settings.
 
 ```json
-// copy and paste the exact code whenever you see "data" is mentioned in the Vega-Lite JSON Specifications
+// copy and paste the exact code whenever you see "data" mentioned in the Vega-Lite JSON Specifications
 "data": {
 	"values": @{values}
 }
