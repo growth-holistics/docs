@@ -11,9 +11,9 @@ For the basics, check out the docs on how our [modeling layer](/docs/modeling/) 
 
 The articles in this section:
 
-- [Use base models and relationships to facilitate data exploration](/docs/best-practices/modeling/use-base-model-relationship)
-- [Write "transformation models" that hold your complex transformation logic](/docs/best-practices/modeling/write-transform)
-- [Provide Users with Meaningful Names](/docs/best-practices/modeling/meaning-name)
-- [Organizing models by levels](/docs/best-practices/modeling/organize-model)
-- [Use Holistics’s modeling syntax](/docs/best-practices/modeling/use-syntax)
-- [Using a Date Dimension model](/docs/guides/using-date-dim-model)
+- [Use base models and relationships to facilitate data exploration](/best-practices/modeling/use-base-model-relationship)
+- [Write "transformation models" that hold your complex transformation logic](/best-practices/modeling/write-transform)
+- [Provide Users with Meaningful Names](/best-practices/modeling/meaning-name)
+- [Organizing models by levels](/best-practices/modeling/organize-model)
+- [Use Holistics’s modeling syntax](/best-practices/modeling/use-syntax)
+- [Using a Date Dimension model](/guides/using-date-dim-model)
