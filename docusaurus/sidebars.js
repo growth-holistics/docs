@@ -272,7 +272,9 @@ module.exports = {
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
             'docs/reporting/period-over-period',
-            'docs/running-total'
+            'docs/running-total',
+            'docs/charts/custom-charts',
+            'docs/charts/custom-chart-properties'
           ],
         },
         // {
@@ -534,6 +536,7 @@ module.exports = {
         'guides/setting-goal-metric-in-holistics',
         'guides/calculate-percent-of-total',
         'guides/point-in-time-report',
+        'guides/create-custom-chart-from-vega-lite-lib'
       ],
     },
     // {
