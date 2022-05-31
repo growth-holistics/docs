@@ -594,12 +594,34 @@ module.exports = {
         // 'guides/how-to-work-with-pipedrives-custom-fields',
       ],
     },
-    {
-      label: 'Modeling Best Practices',
-      type: 'category',
-      items: [
+    //{
+      //label: 'Modeling Best Practices',
+      //type: 'category',
+      //items: [
         'guides/using-date-dim-model',
         // 'guides/get-data-via-api',
+      //],
+    //},
+    {
+      type: 'category',
+      label: 'Best Practices when using Holistics',
+      items: [
+        'best-practices/modeling/intro',
+        'tutorials/access-demo-account',
+        {
+          type: 'category',
+          label: 'Modeling Best Practices',
+          items: [
+            'best-practices/modeling/intro',
+            'best-practices/modeling/use-base-model-relationship',
+            'best-practices/modeling/write-transform',
+            'best-practices/modeling/meaning-name',
+            'best-practices/modeling/organize-model',
+            'best-practices/modeling/use-syntax',
+            'guides/using-date-dim-model',
+          ],
+        },
+        'guides/optimize-holistics-reporting-performance',
       ],
     },
     {
@@ -610,7 +632,7 @@ module.exports = {
         'guides/setup-db/google-cloud-sql',
       ],
     },
-    'guides/optimize-holistics-reporting-performance',
+    //'guides/optimize-holistics-reporting-performance',
     'guides/using-user-attributes-in-aml',
   ],
   faqs: [
