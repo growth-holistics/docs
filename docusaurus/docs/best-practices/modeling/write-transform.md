@@ -1,5 +1,5 @@
 ---
-title: "Write "transform models" that hold your complex transformation logic"
+title: "Write transform models that hold your complex transformation logic"
 ---
 
 If you have specific business logic/ use cases that cannot be captured simply by custom fields, the [transform model](/docs/transform-models) is usually the answer. This type of model will have access to inherited properties and custom fields like normal data models. 
