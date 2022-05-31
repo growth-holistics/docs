@@ -197,7 +197,7 @@ Vega-lite provides plenty of pre-defined themes for your visualization.
     
 - In your Chart definition, create a property called `"config"` at the root level of “template”. Copy and paste the code snippet of the theme into this `"config"` property. Click Submit and enjoy the result!
 
-  ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/tip_customize_3.png)
+  ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/tip_customize_3.png) 
 
 
 
