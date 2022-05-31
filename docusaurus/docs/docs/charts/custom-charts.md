@@ -1,9 +1,10 @@
 ---
-title: "Custom Charts (beta)"
+title: "Custom Charts (Beta)"
 ---
 
 :::info
-- Step-by-step tutorial to create a custom chart: [How to create a custom chart from Vega-Lite library](/../guides/create-custom-chart-from-vega-lite-lib)
+
+- Step-by-step tutorial to create a custom chart: [How to create a custom chart from Vega-Lite library](../../guides/create-custom-chart-from-vega-lite-lib.md)
 
 - Visit [[Public doc] Holistics Custom Chart Library](https://holistics.notion.site/Public-doc-Holistics-Custom-Chart-Library-5e6da84580034c74bd28cf314a84e1e0)  for example codes
 

@@ -35,7 +35,7 @@ Type CustomChart {
 }
 ```
 
-### **CustomChart.fields**
+### CustomChart.fields
 
 #### `field <field_name>`
 

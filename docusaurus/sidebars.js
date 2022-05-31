@@ -273,8 +273,14 @@ module.exports = {
             'docs/charts/word-cloud',
             'docs/reporting/period-over-period',
             'docs/running-total',
-            'docs/charts/custom-charts',
-            'docs/charts/custom-chart-properties'
+            {
+              type: 'category',
+              label: 'Custom Charts (Beta)',
+              items: [
+                'docs/charts/custom-charts',
+                'docs/charts/custom-chart-properties'
+              ],
+            },
           ],
         },
         // {
