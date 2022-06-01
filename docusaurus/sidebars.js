@@ -271,18 +271,19 @@ module.exports = {
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
-            'docs/reporting/period-over-period',
-            'docs/running-total',
-            {
-              type: 'category',
-              label: 'Custom Charts (Beta)',
-              items: [
-                'docs/charts/custom-charts',
-                'docs/charts/custom-chart-properties'
-              ],
-            },
           ],
         },
+        'docs/reporting/period-over-period',
+          'docs/running-total',
+          {
+            type: 'category',
+            label: 'Custom Charts (Beta)',
+            items: [
+              'docs/charts/custom-charts',
+              'guides/create-custom-chart-from-vega-lite-lib',
+              'docs/charts/custom-chart-properties',
+            ],
+          },
         // {
         //   label: 'Working with Geo Maps',
         //   type: 'category',
@@ -542,7 +543,6 @@ module.exports = {
         'guides/setting-goal-metric-in-holistics',
         'guides/calculate-percent-of-total',
         'guides/point-in-time-report',
-        'guides/create-custom-chart-from-vega-lite-lib'
       ],
     },
     // {

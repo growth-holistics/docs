@@ -28,25 +28,27 @@ There are two steps to create a Custom Chart:
 
 ## Components of a chart definition
 
-:::info
-**Only Admins are authorized** to create custom chart definitions.
-:::
-
-The chart definition is comprised of three (03) main parts: 
-
-**&nbsp&nbsp&nbsp[1. Field definition](custom-charts#1-field-definition)** <br/>
-
-**&nbsp&nbsp&nbsp[2. Option definition](custom-charts#2-option-definition)** <br/>
-
-**&nbsp&nbsp&nbsp[3. Template definition](custom-charts#3-template-definition)**
-
 <details>
-	<summary> <i>A typical chart definition looks like this:</i></summary>
+	<summary>(click to see) <b>A typical chart definition</b> looks like this 👇  </summary>
 
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/chart_definition.png)
 
 </details>
+
+<!-- :::info
+**Only Admins are authorized** to create custom chart definitions.
+::: -->
+
+The chart definition is comprised of three (03) main parts: 
+
+- **[Field definition](custom-charts#1-field-definition)**<br/>
+
+- **[Option definition](custom-charts#2-option-definition)**<br/>
+
+- **[Template definition](custom-charts#3-template-definition)**
+
+
 
 :::tip **Use string interpolation in your chart definition**
 It is important that **string interpolation** be used to create the above components to make them dynamic. For more information, head over to **[Dynamic chart definition with string interpolation](custom-charts.md#where-is-string-interpolation-used-in-the-chart-definition)**.
@@ -203,4 +205,4 @@ Vega-lite provides plenty of pre-defined themes for your visualization.
 
 ## Related materials
 
-[Custom Chart properties](custom-chart-properties)
+- [Custom Chart properties:](custom-chart-properties) This is a reference documentation on available Custom Chart properties.
