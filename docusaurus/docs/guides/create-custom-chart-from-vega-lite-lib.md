@@ -60,7 +60,7 @@ CustomChart {
 	}
 ```
 
-To learn more about **Field definition**, visit [Custom chart documentation | Field definition](/../docs/charts/custom-charts#1-field-definition).
+To learn more about **Field definition**, visit [Custom chart documentation | Field definition](../docs/charts/custom-charts#1-field-definition).
 
 ### Step 1.3: Write Template
 
@@ -70,7 +70,7 @@ template: @vgl {
 } ;;
 ```
 
-The Template is where you write the Vega specifications that render the final visualizations. To learn more about Template visit [Custom chart documentation | Template](/../docs/charts/custom-charts#3-template-definition).
+The Template is where you write the Vega specifications that render the final visualizations. To learn more about Template visit [Custom chart documentation | Template](../docs/charts/custom-charts#3-template-definition).
 
 In this example, the Vega specifications are already written by the Vega team, so we can reuse them. 
 
@@ -78,7 +78,7 @@ In this example, the Vega specifications are already written by the Vega team, s
     
     ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/how-to/13_write_template.png)
     
-- Modify the required template properties using string interpolation (learn more about [string interpolation in Custom Chart here](/../docs/charts/custom-charts#3-template-definition#dynamic-chart-definition-with-string-interpolation)
+- Modify the required template properties using string interpolation (learn more about [string interpolation in Custom Chart here](../docs/charts/custom-charts#3-template-definition#dynamic-chart-definition-with-string-interpolation)
     
     Our final code will look like below. You can customize your charts to your business needs by following [Vega-Lite documentations](https://vega.github.io/vega-lite/docs/).
     
