@@ -39,56 +39,56 @@ Type CustomChart {
 
 #### `field <field_name>`
 
-**`type`** **(string) (required)**
+- **`type`** **(string) (required)**
 
-Value: “dimension”, “measure”
+	Value: “dimension”, “measure”
 
-Specify if the field is a dimension or measure. If you set “measure”, any field dragged in this section will be aggregated. 
+	Specify if the field is a dimension or measure. If you set “measure”, any field dragged in this section will be aggregated. 
 
-Note: Example charts from Vega-Lite library usually define aggregation within their codes, therefore you do not need to aggregate once more in Holistics. If you reuse those codes, it’s recommended to use the `type` “dimension” for all fields.
+	**Note**: Example charts from Vega-Lite library usually define aggregation within their codes, therefore you do not need to aggregate once more in Holistics. If you reuse those codes, it’s recommended to use the `type` “dimension” for all fields.
 
-**`label`** **(string) (optional)** 
+- **`label`** **(string) (optional)** 
 
-The field name, displayed in visualization settings to help users understand what it means.
+	The field name, displayed in visualization settings to help users understand what it means.
 
-**`sort`** **(string) (optional)**
+- **`sort`** **(string) (optional)**
 
-`sort` has two properties:
+	`sort` has two properties:
 
-- `direction`: Specify the direction that the field should be sorted.
-- `apply_order`: Specify the order that the field should be sorted, relative to other fields
+	- `direction`: Specify the direction that the field should be sorted.
+	- `apply_order`: Specify the order that the field should be sorted, relative to other fields
 
-**`data_type`** **(string) (optional)**
+- **`data_type`** **(string) (optional)**
 
-Value: “string”, ”number”, “boolean”, “date”
+	Value: “string”, ”number”, “boolean”, “date”
 
-Limit the type of data that users can drag into in the exploration screen. 
+	Limit the type of data that users can drag into in the exploration screen. 
 
 ### CustomChart.options
 
 #### `option <option_name>`
 
-**`type`** **(string) (required)**
+- **`type`** **(string) (required)**
 
-Value: “string”, “number”, “boolean” 
+	Value: “string”, “number”, “boolean” 
 
-**`display_as`** **(string) (required)**
+- **`display_as`** **(string) (required)**
 
-Value: “input”, “toggle”, “radio”, “select”, “color-picker” 
+	Value: “input”, “toggle”, “radio”, “select”, “color-picker” 
 
-How the option will be displayed in the STYLE tab. 
+	How the option will be displayed in the STYLE tab. 
 
-**`options`** **(string) (optional/required)**
+- **`options`** **(string) (optional/required)**
 
-If you set `display_as` as “select”, you are required to specify the option values users can choose from by this property. Otherwise this property is optional. 
+	If you set `display_as` as “select”, you are required to specify the option values users can choose from by this property. Otherwise this property is optional. 
 
-**`label`** **(string) (optional)**
+- **`label`** **(string) (optional)**
 
-The option name, displayed in visualization settings to help users understand what it means
+	The option name, displayed in visualization settings to help users understand what it means
 
-**`default_value`** **(string/number/boolean) (optional)**
+- **`default_value`** **(string/number/boolean) (optional)**
 
-The value the option will take by default
+	The value the option will take by default
 
 ## Runtime data
 
@@ -96,23 +96,23 @@ Runtime data is the data generated while the code is running. It is not possible
 
 #### `field <name>`
 
-**`name`**
+- **`name`**
 
-Refer to the current field with all of its pre-defined properties.
+	Refer to the current field with all of its pre-defined properties.
 
-**`format`**
+- **`format`**
 
-Refer to the current field’s format
+	Refer to the current field’s format
 
-**`type`**
+- **`type`**
 
-Refer to the current field’s data type
+	Refer to the current field’s data type
 
 #### `option <name>`
 
-**`value`**
+- **`value`**
 
-Refer to the current option with all of its pre-defined properties
+	Refer to the current option with all of its pre-defined properties
 
 ## Example
 
