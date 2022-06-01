@@ -61,27 +61,39 @@ Note: The field `Total Item Value` does not necessarily need to be used in the t
 
 ## How it works
 
-**Top/bottom N** items, based on a value, return the list of items with the values in the top N. Behind the scene, Holistics use **dense rank** to return the top N records from each group with no gaps in the sequential rank numbering of rows in each windowing partition.
+### Use dense rank to return the top N records
+**Top/bottom N** items, based on a value, return the list of items with the values in the top N. 
 
-- There might be more than N items because some might share the same highest values.
+Behind the scene, Holistics use **dense rank** to return the top N records from each group with no gaps in the sequential rank numbering of rows in each windowing partition.
+
+There might be more than N items because some might share the same highest values.
     
-    *For example,* Top 10 products by `Gross Number Of Orders Items sold` return 12 products. 
+*For example,* Top 10 products by `Gross Number Of Orders Items sold` return 12 products. 
     
-    This because products that have the same `Gross Number Of Orders Items sold` will have the same rank. Top 10 filter will show items from #1 to #10, the 12th item is #9, so it also appears in the report.
+This because products that have the same `Gross Number Of Orders Items sold` will have the same rank. Top 10 filter will show items from #1 to #10, the 12th item is #9, so it also appears in the report.
 
 ![Top N Filter Dense Rank example](https://cdn.holistics.io/docs/filter/topn_filter.png)
 
-- Top N Filter will be applied ***after all other filters*** have been applied. For example, let's say we have 2 filters:
-	- Product Created Date is between 1st October 2019 and 1st October 2020.
-	- Top 3 Product name by sum of total item value
+### Top N Filter will be applied ***after all other filters*** have been applied. 
+Before you begin filtering Top/Bottom N value, it's important to understand the order in which Holistics executes filters in your report.
 
-	In this case, Holistics will find all the products that are created between 1st October 2019 and 1st October 2020, then find the top 3 products by the sum of total item value that occurs in that time range.
+Top N Filter is one type of Widget Filters, and will be applied after below filters:
+- The dashboard filter
+- All other widget filters
 
-	As you can see, the 3 products name are now different: Sony Smart TV, Body Cleanser and Sofa 1, which means the date filter is applied _before_ the top N filter.
+![Top N Filter orders](https://cdn.holistics.io/docs/filter/top-n-filter.png)
 
-	![](https://cdn.holistics.io/docs/v3/filter-top-n/doc-date-filter.png)
+For example, let's say we have 2 filters:
+- Product Created Date is between 1st October 2019 and 1st October 2020.
+- Top 3 Product name by sum of total item value
 
-	If you apply a dashboard filter to a report that already has top N filter applied, the dashboard filter will still be applied first, then the top N filter will be applied to that report.
+In this case, Holistics will find all the products that are created between 1st October 2019 and 1st October 2020, then find the top 3 products by the sum of total item value that occurs in that time range.
+
+As you can see, the 3 products name are now different: Sony Smart TV, Body Cleanser and Sofa 1, which means the date filter is applied _before_ the top N filter.
+
+![](https://cdn.holistics.io/docs/v3/filter-top-n/doc-date-filter.png)
+
+If you apply a dashboard filter to a report that already has top N filter applied, the dashboard filter will still be applied first, then the top N filter will be applied to that report.
 
 ## Notes
 
