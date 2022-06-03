@@ -656,3 +656,6 @@ redirects:
 
   - src: /docs/job-queue-management
     dst: /docs/job-queues-and-workers
+
+  - src: /guides/schedule-reports-and-dashboards
+    dst: /docs/delivery/email-schedules
