@@ -194,7 +194,7 @@ We also offer **two additional filters** for common job status:
 - **All unfinished statuses**: which include **Queued**, **Created**, **Running**.
 - **All finished statuses**: which include **Success**, **Failure**, **Already Existed**, **Cancelling**, **Cancelled**.
 
-![](https://cdn.holistics.io/docs/job-status-filter.png)
+![](https://cdn.holistics.io/docs/job-status-filter.jpg)
 
 
 ### Source Type Filter
