@@ -190,6 +190,10 @@ The built-in filter allows you to narrow down jobs that fit your pre-defined set
 
 This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](job-queues-and-workers#life-cycle-of-a-job).
 
+We also offer **two additional filters** for common job status:
+- **All unfinished statuses**: which include **Queued**, **Created**, **Running**.
+- **All finished statuses**: which include **Success**, **Failure**, **Already Existed**, **Cancelling**, **Cancelled**.
+
 ![](https://cdn.holistics.io/docs/job-status-filter.png)
 
 
