@@ -5,7 +5,7 @@ slug: "log-in-as-another-user"
 ## Impersonation mode as Admin (View and Edit as other users)
 
 :::info Note 
-Admins **are unable to** impersonate other admin users. 
+Admins are **unable** to impersonate other admin users. 
 :::
 
 As an Admin, you may need to *impersonate* other users on various occasions, for examples:
