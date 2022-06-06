@@ -410,6 +410,7 @@ module.exports = {
       link: { type: 'doc', id: 'docs/internal-mechanisms' },
       items: [
         'docs/data-centers',
+        'docs/report-performance',
         'docs/data-caching',
         {
           type: 'category',
