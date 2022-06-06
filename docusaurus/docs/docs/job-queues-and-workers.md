@@ -124,8 +124,9 @@ If you want to enabled our Embedded Analytics feature, please refer to our doc a
 
 Below is the current list of queues and their default worker count for each account.
 
-<details style={{ backgroundColor:'#ffff'}}><summary><b>Normal Queue</b></summary>
-<p>
+
+### Normal Queue
+
 <table>
 <thead>
 <tr>
@@ -196,12 +197,9 @@ Below is the current list of queues and their default worker count for each acco
 </tr>
 </tbody>
 </table>
-</p>
 
-</details>
 
-<details style={{ backgroundColor:'#ffff'}}><summary><b>Embed Analytics Queue</b></summary>
-
+### Embed Analytics Queue
 <table>
 <thead>
   <tr>
@@ -222,7 +220,6 @@ Below is the current list of queues and their default worker count for each acco
 </tbody>
 </table>
 
-</details>
 
 
 
