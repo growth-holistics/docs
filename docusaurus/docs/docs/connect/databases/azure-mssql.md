@@ -24,9 +24,9 @@ There are 3 main steps to get started using Azure MS SQL database with Holistics
 
 ![Azure Overview](https://cdn.holistics.io/docs/connection_settings/azure/azure_overview.png)
 
-We then chose TLS 1.2 and add [firewall rule](https://docs.microsoft.com/en-us/azure/azure-sql/database/firewall-configure) 
+We then chose TLS 1.2 and add [firewall rule](https://docs.microsoft.com/en-us/azure/azure-sql/database/firewall-configure)
 
-- Specific the Rule name
+- Specify the Rule name
 - Specify Holistics’s IP addresses in the **Start IP** and **End IP** fields as per your [region](/docs/connect/ip-whitelisting) (the IP addresses are also listed in the [Data Source Connection Form](https://secure.holistics.io/manage/data_sources))
 
 For example, if you’re in APAC, you need to add 2 new rules using the following IP address:
@@ -65,7 +65,7 @@ EXEC sp_addrolemember 'db_datawriter', 'holistics';
 Otherwise, if you only want to grant schema-level permission to the user, you could choose to transfer the ownership of a dedicated schema to user `holistic` or create a new schema owned by the Holistics user.
 
 ```sql
---transfer the ownership of a dedicated schema to user holistic 
+--transfer the ownership of a dedicated schema to user holistic
 ALTER AUTHORIZATION ON SCHEMA::[<schema_name>] TO holistics;
 --create a new schema owned by the Holistics user
 CREATE SCHEMA holistic_data AUTHORIZATION holistics;
@@ -74,9 +74,9 @@ CREATE SCHEMA holistic_data AUTHORIZATION holistics;
 ### Step 3: Connect Microsoft Azure to Holistics
 
 - From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
-    
+
 ![New data source](https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png)
-    
+
 - Click **New Data Source** button, and select **Microsoft SQL Server** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
     - **Connection Mode** - Direct connection.
