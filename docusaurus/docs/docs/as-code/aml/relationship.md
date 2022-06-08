@@ -27,9 +27,56 @@ For the relationship to be functional in the dataset, you need to also specify t
 Note that `filter_direction` is not supported yet. 
 :::-->
 
-## Relationship Syntax
+## Defining the relationship inside the dataset file
 
-### Approach #1: Create an relationship directly in the dataset file.
+To understand the relationship that is being defined, consider this example:
+
+### Full-form
+
+You can chose to use full-form to create a relationship:
+
+```jsx
+Dataset ecommerce_test {
+  label: 'Ecommerce Test'
+  data_source_name: 'demodb'
+  models: [
+    ecommerce_cities,
+    ecommerce_countries
+  ]
+  relationships: [
+    RelationshipConfig {
+      rel: Relationship {
+      type: 'many_to_one'
+      from: ref('ecommerce_cities','country_code')
+      to: ref('ecommerce_countries','code')
+      }
+      active: true
+    }
+  ]
+}
+
+```
+
+### Short-form
+
+Or you can use a short-form version:
+
+```jsx
+Dataset ecommerce_test {
+  label: 'Ecommerce Test'
+  data_source_name: 'demodb'
+  models: [
+    ecommerce_cities,
+    ecommerce_countries
+  ]
+  relationships: [
+    relationship(ecommerce_cities.country_code > ecommerce_countries.code, true)
+  ]
+}
+
+```
+<!--
+### Syntax
 ```jsx
 // Relationship full form defined in dataset file
 RelationshipConfig {
@@ -104,11 +151,17 @@ Dataset ecommerce_test {
 
 </p>
 </details>
+:::-->
 
-- **Pros**: Using this approach, you can just conveniently include the relationships’ logic directly in the dataset file. This will make the dataset file easier to read in-line.
-- **Cons**: The cons is reusability. The result is only for that specific dataset (*ad-hoc relationship*).
+Using this approach, you can just conveniently include the relationships’ logic directly in the dataset file. This will make the dataset file easier to read in-line.
 
-### Approach #2: Create a relationship in the model file and reuse it in the dataset.
+
+## Defining Reusable Relationship
+Defining relationships directly in the dataset has a drawback: reusability. The result is only for that specific dataset (*ad-hoc relationship*).
+
+Another way is to define the relationship in the model file and reuse it in the dataset. By this way, the relationship could be shared or reused in many datasets.
+
+<!--
 ```jsx
 // Relationship defined in model file
 Relationship relationship_name {
@@ -124,29 +177,21 @@ RelationshipConfig {
   active: true | false
 }
 ```
+:::-->
 
-#### Example
-
-<details><summary><b>Relationship defined in model file</b></summary>
-<p>
-
+### Relationship defined in model file
 
 ```jsx
 //Relationship defined in model file: ecommerce_order_items.model.aml
 import '../models/base-model/ecommerce_products.model.aml' { ecommerce_products}
+Model ecommerce_order_items{....}
 Relationship rel_category {
   type: 'many_to_one'
   from: ref('ecommerce_order_items','category_id')
   to: ref('ecommerce_products','category_code')
 }
 ```
-
-</p>
-</details>
-
-<details><summary><b>Relationship imported from model file to dataset file</b></summary>
-<p>
-
+### Import relationship from model file to dataset file
 
 ```jsx
 import '../models/base-model/ecommerce_order_items.model.aml' { rel_category}
@@ -164,14 +209,9 @@ Dataset ecommerce_orders {
   ]
 }
 ```
-
-</p>
-</details>
-
-- **Pros**: This approach is more reusable. The relationship could be shared or reused in many datasets.
-- **Cons**:
-    - Currently, Holistics 4.0 UI doesn’t support “pull model relationship” automatically into a dataset for users to toggle like 3.0 yet. So you still need to add the relationship object in the dataset file manually.
-    - Readers might not immediately get what `relationship_name` does. But don’t worry, Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the model file to look up it.
+:::note Note:
+Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the model file to look up it.
+:::
 
 ## Parameter Definition
 
