@@ -2,6 +2,9 @@
 title: "Tunnel Connection"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 ## Introduction
 
 If your database is behind a firewall/closed network you don't want to modify any firewall rules, you can consider setting up a reverse SSH tunnel.
@@ -104,18 +107,101 @@ The script creates a reverse tunnel SSH connection from your proxy server to our
 At the point when the script tells you to return to the browser, it starts waiting for your data source result. If the data source is saved successfully, the script will stop the reverse tunnel that was made previously. Then, it creates a new service called `h_autossh`, which is stored in `/etc/init.d/` and contains the command to run the reverse tunnel. If the service exists, the script will update it to include the new tunnel configuration. The service is also enabled to run on startup.
 
 ### Troubleshooting
+
+:::info 
+
+Note that these are **Linux** commands. If you are using a different OS, please substitute these with your OS's native equivalent ones.
+
+:::
 When there is an error with the Data Source that you connected using the automated script, please perform these checks:
 1. Check on the proxy server whether it can connect to Holistics tunnel server at port 50022
     - With netcat: `nc -w 10 tunnel.holistics.io 50022 && echo 'success' || echo 'fail'`
     - Or with telnet: `telnet tunnel.holistics.io 50022`
 
+    <Tabs>
+    <TabItem value="success" label="✔️ Example of a success response" default>
+
+    - **With netcat approach**, it should output **success** to your console.
+
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/01.png)
+
+    - **With telnet approach**, a **successful** response should look like this. 
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/02.png)
+        
+    </TabItem>
+    <TabItem value="failure" label="❌ Example of a failure response">
+
+    - **With netcat approach**, it should output **failure** to your console.
+    - **With telnet approach**, a **failure** response would contain one of these following messages: 
+
+        ```
+        telnet: Unable to connect to remote host: Connection timed out
+        telnet: could not resolve tunnel.holistics.io: Name or service not known
+        telnet: Unable to connect to remote host: Connection refused
+        ```
+
+    </TabItem>
+    </Tabs>
+    
+
 2. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running
 
-3. Check if the tunnel process is actually running using `sudo ps aux | grep tunnel.holistics.io`
+    <Tabs>
+    <TabItem value="success" label="✔️ Example of a success response" default>
+
+    - A **success** response tells you that the **h_autossh** service is running.
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/03.png)
+        
+    </TabItem>
+    <TabItem value="failure" label="❌ Example of a failure response">
+
+    - A **failure** response tells you that it cannot find **h_autossh** service.
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/04.png)
+
+    </TabItem>
+    </Tabs>
+
+
+3. Check if the tunnel process is actually running using `sudo ps aux | grep tunnel.holistics.io`. Alternatively, use `sudo ps aux | grep tunnel.holistics.io | grep -v grep` to exclude grep from the search result. 
+   
+    <Tabs>
+    <TabItem value="success" label="✔️ Example of a success response" default>
+
+    - A **success** response will list out running tunnel processes.
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/05.png)
+    
+    </TabItem>
+    <TabItem value="failure" label="❌ Example of a failure response">
+
+    - A **failure** response will return 0 result (or 1 result if you don't exclude the grep result).
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/10.png)
+        
+    </TabItem>
+    </Tabs>
+
 
 4. Check if your proxy server can connect to the database successfully using:
     - `telnet <database_host_ip> <database_port>`
     - A database CLI. For example, using `mysql`: `mysql -h <database_host_ip> -P <database_port> -u <db_username> -p`
+
+    <Tabs>
+    <TabItem value="success" label="✔️ Example of a success response" default>
+
+    - If you are able to log in to psql shell (Postgres), the **success** response would look like this.
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/06.png)
+    - If you are using Telnet, its **success** response should look like this.
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/09.png)
+    
+    </TabItem>
+    <TabItem value="failure" label="❌ Example of a failure response">
+
+    - A **failure** response from psql should look like this.
+        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/07.png)
+    - A **failure** response from Telnet should look like this.
+      ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/08.png)
+        
+    </TabItem>
+    </Tabs>
 
 If all the above checks return successful results, please send the output of the above commands to [support@holistics.io](mailto:support@holistics.io) and we will help you with further troubleshooting.
 
