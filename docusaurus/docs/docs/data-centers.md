@@ -144,7 +144,7 @@ Your old tenant, along with all your information, will not be modified or remove
 
 **✅ Inform your users to log in to the new region after the migration is confirmed to be successful.**
 
-When you have confirmed that there are no anomalies with the new account, inform your users to [select the new region when logging in](/data-centers#how-do-i-log-in-to-a-different-data-center).
+When you have confirmed that there are no anomalies with the new account, inform your users to select the new region when logging in.
 
 **❌ Rush to create new definitions (reports, data models, etc.) without confirming the migration is accurate.**
 
