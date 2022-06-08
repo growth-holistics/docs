@@ -102,8 +102,9 @@ If you are connecting to Holistics by [Reverse Tunnel](connect/connect-tunnel) m
   
     After the migration, you will find your old data sources remaining in your new account. However, they are now unusable and you need to re-create a new one:
     - Go to **Organization Settings > Data Sources**
-    
-    ![](https://cdn.holistics.io/docs/guides/data-center/step1.png)
+    <img src="(https://cdn.holistics.io/docs/guides/data-center/step1.png)"   style={{ display: 'block', margin: "0 auto" }} />
+
+    <br/>    
     - Choose **+ New Data Source** > Create a new Data Source using Reverse Tunnel. Fill in your data source information. 
   
     Refer to [Tunnel Connection](connect/connect-tunnel) document for more information on how to setup a tunnel connection.
