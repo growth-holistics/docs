@@ -49,7 +49,7 @@ help_outline</span> icon to find information about your data center.
 <img src="https://cdn.holistics.io/docs/data-center-1.png"  width="610" height="400"   style={{ display: 'block', margin: "0 auto" }} />
 
 
-## How do I choose a data center?
+## How do I choose a data center for my account?
 
 Upon registration at https://www.holistics.io/request-trial/, select your desired data center in the registration form.
 
@@ -57,11 +57,15 @@ Upon registration at https://www.holistics.io/request-trial/, select your desire
 
 <br/>
 
+If you wish to migrate your account, please read the following sections.
+
+## How do I log in to a different data center?
 
 When logging into Holistics, it is important to choose the correct data center.
 
 
 <img src="https://cdn.holistics.io/docs/data-center-3.png" width="400" height="450"   style={{ display: 'block', margin: "0 auto" }} />
+
 
 ## Migrating to another Region
 
@@ -77,8 +81,10 @@ If you already operate on one data center and need to move to another, please re
 - During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features.
   - In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
 - **Your passwords will possibly be altered.** 
-  - **For User Passwords:** Try logging in using your old passwords first. If you are unable to login, generate new passwords by clicking on *Forgot your password*. 
-  - **For Shareable Link Passwords:** Try logging in using your old passwords first. If the old passwords are invalid, you will need to configure them manually again. Please refer [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
+  - **For User Passwords:** Try logging in using your old passwords first. If you are unable to login, first check if you are on the correct region. If you are still unable to login, generate new passwords by clicking on *Forgot your password*. 
+  - **For Shareable Link Passwords:** Try logging in using your old passwords first. If the old passwords are invalid, you will need to configure them manually again. Please refer to [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to setup password for your shareable links.
+ - **For Shareable Link URLs:** After the migration to the new data centre, shareable links will also be hosted on the new domain. Old links will become invalid after your old Holistics account is deprecated.
+    - Example: `https://secure.holistics.io/dashboards/XYZ` will become `https://us.holistics.io/dashboards/XYZ` after migration to the US Data Center or `https://eu.holistics.io/dashboards/XYZ` after migration to the EU Data Center.
 
 Please take note that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, in case any unexpected scenario arises, **we can always retry the migration**.
 
@@ -96,6 +102,7 @@ If you are connecting to Holistics by [Reverse Tunnel](connect/connect-tunnel) m
   
     After the migration, you will find your old data sources remaining in your new account. However, they are now unusable and you need to re-create a new one:
     - Go to **Organization Settings > Data Sources**
+    
     ![](https://cdn.holistics.io/docs/guides/data-center/step1.png)
     - Choose **+ New Data Source** > Create a new Data Source using Reverse Tunnel. Fill in your data source information. 
   
@@ -133,6 +140,10 @@ It is advisable to consider the pros and cons of the migration scrupulously. Ple
 **✅ Check carefully for anomalies after the migration and inform Holistics ASAP so that we can retry the migration.**
 
 Your old tenant, along with all your information, will not be modified or removed for a set time period. Therefore, if errors arise from the current migration, Holistics can safely retry it. 
+
+**✅ Inform your users to log in to the new region after the migration is confirmed to be successful.**
+
+When you have confirmed that there are no anomalies with the new account, inform your users to [select the new region when logging in](https://docs.holistics.io/docs/data-centers#how-do-I-log-in-to-a-different-data-center).
 
 **❌ Rush to create new definitions (reports, data models, etc.) without confirming the migration is accurate.**
 
