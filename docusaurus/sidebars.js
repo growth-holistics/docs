@@ -148,10 +148,10 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'Dashboard Filters',
-          link: { type: 'doc', id: 'docs/filters/index' },
+          label: 'Working with Filters',
+          // link: { type: 'doc', id: 'docs/filters/index' }, 
           items: [
-            'docs/filters/filter-types',
+            'docs/filters/index',
             'docs/filters/field-filters',
             {
               type: 'category',
