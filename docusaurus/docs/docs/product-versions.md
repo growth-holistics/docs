@@ -191,5 +191,18 @@ To differentiate these four versions in details, please take a glance at the fol
   <li>Viewer</li>
 </ul>
 </td></tr>
+
+<tr><td><p><strong>Bust Cache feature in Cache Settings</strong></p>
+</td>
+<td><p>Allow users to bust all cache in reports, filters, etc. </p>
+</td>
+<td>Supported
+</td>
+<td>Supported
+</td>
+<td>Supported
+</td>
+<td>Not Supported
+</td></tr>
   </tbody>
 </table>
