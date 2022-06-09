@@ -296,3 +296,20 @@ Note: there must be spaces around the hyphen</p>
 </table>
 
 > **Note:** We only support Date range matching at the moment. Please [leave us a note](https://form.jotform.com/201562151159045) if **Time range matching** is critical to you.
+
+## Creating a Date Filter
+
+You can create a Date filter in two ways:
+
+1. At Filter Type, select **Field** filter, and point to a Date/ Datetime field in a model
+2. Select **Date** filter to create a manual-input filter
+
+![Creating a Date Filter](https://cdn.holistics.io/docs/filter/create_date_filter.png)
+
+## Mapping a Date Filter
+
+The Date Filter can only be mapped to widget fields of Date/Datetime type:
+
+![Mapping a Date Filter](https://cdn.holistics.io/docs/filter/date_filter.png)
+
+*Only fields of Date type are available when selecting fields to map your filters to the widgets*

@@ -23,6 +23,8 @@ You can create a True/False filter in two ways:
 ## Mapping a True/False Filter
 The True/False Filter can only be mapped to widget fields of True/False type:
 
-![](https://cdn.holistics.io/docs/v3/filters/map-truefalse-filter.png)
+![Mapping a True/False Filter](https://cdn.holistics.io/docs/filter/true_filter.png)
+
+<!-- ![](https://cdn.holistics.io/docs/v3/filters/map-truefalse-filter.png) -->
 
 *Only fields of True/False type are available when selecting fields to map your filters to the widgets*

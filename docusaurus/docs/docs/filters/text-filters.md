@@ -26,6 +26,6 @@ You can create a Text filter in two ways:
 ## Mapping a Text Filter
 The Text Filter can only be mapped to widget fields of Text type:
 
-![](https://cdn.holistics.io/docs/v3/filters/map-text-filter.png)
+![Mapping a Text Filter](https://cdn.holistics.io/docs/filter/text_filter.png)
 
 *Only fields of Text type are available when selecting fields to map your filters to the widgets*
