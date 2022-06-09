@@ -74,14 +74,24 @@ By default, the limit is 5000 records.
 ![](https://cdn.holistics.io/docs/readme/c4f5956-Screenshot_2.png)
 
 
-<!-- ## Cache Settings
+## Cache Settings
+
+:::caution
+**Bust Cache** is a legacy feature. It is available for **Holistics 2.0** tenants only.
+:::
 
 
-![](https://cdn.holistics.io/docs/readme/0958ed6-Screenshot_3.png)
+<!-- ![](https://cdn.holistics.io/docs/readme/0958ed6-Screenshot_3.png)
 
-In this setting, users could bust all cache stored (in reports, filters) by clicking **Bust Cache**. This will help them quickly get updated data without having to manually refresh each and every cache of all the reports, filters, etc.
+In this setting, users could bust all cache stored (in reports, filters) by clicking **Bust Cache**. This will help them quickly get updated data without having to manually refresh each and every cache of all the reports, filters, etc. -->
 
-Users could also set Default Cache Duration (120 minutes for example) -->
+### Default Cache Duration Settings
+
+You can set a default cache duration for your reports and dashboards. There are a range of pre-defined values to choose from. You can also define your custom values.
+
+![](https://cdn.holistics.io/docs/cache-settings.png)
+
+
 
 ## Job Queuing Settings
 
