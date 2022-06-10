@@ -148,7 +148,7 @@ The string `values` is implicitly defined by Holistics to refer to the data that
 }
 ```
 
-## Acknowledgments
+## Limitations
 
 Not supported in this beta:
 
