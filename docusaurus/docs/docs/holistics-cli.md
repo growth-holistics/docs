@@ -18,36 +18,33 @@ Holistics CLI is an interface to Holistics Data Preparation module (like data tr
 ### Linux/Mac OSX
  If you are using Linux/Mac OSX, we suggest you install it with RVM:
 
-    $ curl -sSL https://get.rvm.io | bash -s stable --ruby
+```bash
+curl -sSL https://get.rvm.io | bash -s stable --ruby
+```
 
 The above command would install rvm (a Ruby Version Manager), and the latest stable Ruby version to your device. 
 
 After you have Ruby installed on your computer, run:
 
-```
-$ gem install holistics -v 0.4.0
+```bash
+gem install holistics -v 0.4.0
 ```
 
 ### Windows
-Or, if you are using Windows, head over to:
-
-    https://rubyinstaller.org/downloads/
+Or, if you are using Windows, head over to: [Official Ruby Download Page](https://rubyinstaller.org/downloads).
 
 And download Ruby 2.7.4 installer. Remember to select the `Devkit` option for your installer so that you 
 can run the `gem install` command in the next step from your command line. 
 
 After you have Ruby installed on your computer, run:
 
-```
-$ gem install holistics -v 0.4.0
+```bash
+gem install holistics -v 0.4.0
 ```
 
 ## Authentication (done once)
 
-The next step is authentication. You first need to be granted permissions to have an API authentication token. If you are not 
-sure how, visit: 
-
-    https://docs.holistics.io/api/v2#section/Authentication.
+The next step is authentication. You first need to be granted permissions to have an API authentication token. If you are not sure how, visit: [API Authentication](https://docs.holistics.io/api/v2#section/Authentication).
 
 
 Assuming that the above step is successful, you can access your token by going to  <span class="material-icons">
@@ -69,13 +66,17 @@ By default, the CLI connects to the Asia-Pacific servers. If your account is in 
 
 Assuming you are in EU server (https://eu.holistics.io), the command will now become: 
 
-    HOLISTICS_HOST=https://eu.holistics.io holistics login
+```bash
+HOLISTICS_HOST=https://eu.holistics.io holistics login
+```
 
 You will need to prepend every command with `HOLISTICS_HOST=https://eu.holistics.io`. 
 
-Alternatively, specify it only once as a global variable by running: 
+Alternatively, specify it only once as a **global variable** by running: 
 
-    export HOLISTICS_HOST=https://eu.holistics.io
+```bash
+export HOLISTICS_HOST=https://eu.holistics.io
+```
 
 And you can run the commands without prepending the host everytime. 
 :::
