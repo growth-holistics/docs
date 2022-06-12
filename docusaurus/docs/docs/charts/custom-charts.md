@@ -57,14 +57,14 @@ It is important that **string interpolation** be used to create the above compon
 ### 1. Field definition
 The **Field definition** is where you specify what fields will be used to create the custom charts. To learn more about the properties of `field`, visit [Custom Chart properties](custom-chart-properties).
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/field_to_viz.png)
+![](https://cdn.holistics.io/docs/v3/custom-charts/field_to_viz_v1.png)
 
 ### 2. Option definition
 Option definition is where you define the styling options that users can use in the **Styles tab** in **Data Exploration** view. To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
 
 For example, you want to give users the option to toggle on/off tooltip. Your Tooltip Option could look something like below:
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz.png)
+![](https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz_v1.png)
 
 ### 3. Template definition
 Template is **where you write the Vega specifications** that render the final visualizations. It is denoted with the `@vgl` notation.
@@ -77,7 +77,7 @@ There are 03 compulsory properties for this field:
 
 To learn more about these fields, head over to [Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/).
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/template_definition.png)
+![](https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v1.png)
 
 ## Dynamic chart definition with string interpolation
 
