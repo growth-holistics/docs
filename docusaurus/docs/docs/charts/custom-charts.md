@@ -77,7 +77,7 @@ There are 03 compulsory properties for this field:
 
 To learn more about these fields, head over to [Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/).
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/template_definition_2.png)
+![](https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v2.png)
 
 ## Dynamic chart definition with string interpolation
 
