@@ -662,3 +662,9 @@ redirects:
 
   - src: /guides/schedule-reports-and-dashboards
     dst: /docs/delivery/email-schedules
+
+  - src: /guides/export-dashboards
+    dst: /docs/delivery/export-data
+
+  - src: /docs/export-dashboard
+    dst: /docs/delivery/export-data
