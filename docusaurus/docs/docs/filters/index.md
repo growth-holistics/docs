@@ -1,7 +1,5 @@
 ---
 title: Dashboard Filter
-
-
 ---
 
 As a report creator, you can add filters to your dashboard so that dashboard consumers can restrict the data displayed. In Holistics, you can set filters at two different levels: dashboard-level, and widget-level. 
@@ -9,6 +7,12 @@ As a report creator, you can add filters to your dashboard so that dashboard con
 As mentioned in the [Save your Data Exploration](https://docs.holistics.io/docs/save-data-exploration) docs page, when you save an exploration as a dashboard widget, any filtering condition at the moment will be retained as a widget filter. 
 
 This article explains how to work with dashboard filters.
+
+<video src="https://cdn.holistics.io/docs/filter/filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/as-code/Development-Mode.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 <!-- 
 slug: /docs/filters/
@@ -23,13 +27,21 @@ slug: /docs/filters/
 ![filters](https://res.cloudinary.com/holistics/image/upload/v1586854338/Untitled_e2lxks.gif "filters")
  -->
 
-## Structure of a filter
+## What is a dashboard filter?
 
-- **Operator**: specify the comparison type, for example IS, IS NOT...
-- **Value**: the value of the filter. The value you can select/input depends on the [data type](/docs/data-types.md) of the filter.
-- **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years.
+A dashboard filter will let the viewers restrict the dashboard’s results to only the data the viewer is interested in. Behind the scene, when interacting with a dashboard filter (selecting operators, filter values...), an appropriate WHERE condition will be applied to the widgets that use the filter.
 
-![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
+Dashboard filters can apply to all widgets on a dashboard, or to a few widgets based on your settings. Any field in your dataset can become a filter.
+
+The following example creates a filter called `Country` that can take the value of a field (`country_name`) from the dataset (`Ecommerce`). Then, we map the filter with the corresponding field of 2 reports `GMV` and `Registered User`. 
+
+![Filter Example](https://cdn.holistics.io/docs/filter/filter_example.jpg)
+
+Now, when applying a filter with a condition such as `country="Indonesia"`, the dashboard will be refreshed to only show the result of the orders in "Indonesia".
+
+>***Note:***
+You also don’t necessarily need to add a field to your results to filter on it. For example, you can create a query that filters the Order Country in Indonesia, even though your results only show **Register Users** and **Number of Orders.** 
+>
 
 ## Filter Types
 
@@ -42,9 +54,19 @@ In Holistics, filters are divided into two categories:
   - [Date Filter](/docs/filters/date-filters.md)
   - [True/False Filter](/docs/filters/truefalse-filters.md)
 
+![Filter Types](https://cdn.holistics.io/docs/filter/filter_work.jpeg)
+
 Please follow the links to the docs page for detailed information about each filter type.
 
 ![](https://cdn.holistics.io/docs/v3/filters/filter-types.png)
+
+## Structure of a filter
+
+- **Operator**: specify the comparison type, for example IS, IS NOT...
+- **Value**: the value of the filter. The value you can select/input depends on the [data type](/docs/data-types.md) of the filter.
+- **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years.
+
+![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
 
 ## How to add dashboard filters?
 
@@ -57,17 +79,6 @@ Please follow the links to the docs page for detailed information about each fil
     For each type of filter, we have separate sections for setting up step-by-step.
     ![https://cdn.holistics.io/docs/v3/tutorials/add-filters-03.png](https://cdn.holistics.io/docs/v3/tutorials/add-filters-03.png)
 
-## How it works
-
-Dashboard filters can apply to all widgets on a dashboard, or to a few widgets based on your settings. Any field in your dataset can become a filter.
-
-Technically, we create the field filter (Filter X) at the dashboard that can take the **value** of  **(**`field_a`**)** from dataset **(**`DSa`**)**; and a manual Filter Y**.**
-
-Then, we map the filter with the reports’ fields (We can map the filter with any fields of all data models belonging to that report). 
-
-![How dashboard filter works?](https://cdn.holistics.io/docs/filter/filter_work.jpeg)
-
-When interacting with a dashboard filter (selecting operators, filter values...), an appropriate WHERE condition will be applied to the widgets that use the filter.
 
 ## Field Filter or Manual Filter?
 
