@@ -1,5 +1,5 @@
 ---
-title: Report Performance
+title: Report Performance in Holistics
 ---
 
 Are you experiencing performance problems with your Holistics dashboards?
@@ -108,7 +108,5 @@ Nevertheless, Holistics team does not take this for granted. We acknowledge the 
 - Consult the [Best Practices to improve Reporting Performance](../guides/optimize-holistics-reporting-performance.md). 
   
 - If you have applied all of our best practices but are still unsatisfied with the performance, please help us:
-    - Collect jobs that you find underperforming on the [Job Monitoring page](monitoring-dashboard#job-monitoring)
-    - Then, share it with us via support@holistics.io with [these details](job-queue-optimization#reporting-slow-running-jobs-to-holistics-support)
-    
-    Our Support team is happy to assist you with your case.
+    - Collect jobs that you find underperforming on the [Job Monitoring page](monitoring-dashboard#job-monitoring).
+    - Then, share it with us via support@holistics.io with [these details](job-queue-optimization#reporting-slow-running-jobs-to-holistics-support). Our Support team is happy to assist you with your case.

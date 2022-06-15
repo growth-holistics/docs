@@ -98,6 +98,19 @@ module.exports = {
     },
     {
       type: 'category',
+      label: 'Modeling Best Practices',
+      link: { type: 'doc', id: 'best-practices/modeling/intro' },
+      items: [
+        'best-practices/modeling/use-base-model-relationship',
+        'best-practices/modeling/write-transform',
+        'best-practices/modeling/meaning-name',
+        'best-practices/modeling/organize-model',
+        'best-practices/modeling/use-syntax',
+        'guides/using-date-dim-model',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Exploring Data',
       // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
       items: [
@@ -187,6 +200,15 @@ module.exports = {
         // 'docs/annotations',
         // 'docs/commenting-on-reports-and-dashboards',
       ]
+    },
+    {
+      type: 'category',
+      label: 'Reporting Best Practices',
+      link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
+      items: [
+        'docs/report-performance',
+        'guides/optimize-holistics-reporting-performance',
+      ],
     },
     {
       type: 'category',
@@ -392,6 +414,16 @@ module.exports = {
               ]
             },
             'docs/as-code/aml/field',
+            {
+              type: 'category',
+              label: 'Data Format',
+              link: { type: 'doc', id: 'docs/as-code/data-format' },
+              items: [
+                'docs/as-code/data-format',
+                'docs/as-code/date-format',
+                'docs/as-code/number-format',
+              ]
+            },
             'docs/as-code/aml/dataset',
             'docs/as-code/aml/relationship',
             'docs/as-code/persistence',
@@ -410,7 +442,6 @@ module.exports = {
       link: { type: 'doc', id: 'docs/internal-mechanisms' },
       items: [
         'docs/data-centers',
-        'docs/report-performance',
         'docs/data-caching',
         {
           type: 'category',
@@ -605,26 +636,12 @@ module.exports = {
     //},
     {
       type: 'category',
-      label: 'Modeling Best Practices',
-      link: { type: 'doc', id: 'best-practices/modeling/intro' },
-      items: [
-        'best-practices/modeling/use-base-model-relationship',
-        'best-practices/modeling/write-transform',
-        'best-practices/modeling/meaning-name',
-        'best-practices/modeling/organize-model',
-        'best-practices/modeling/use-syntax',
-        'guides/using-date-dim-model',
-      ],
-    },
-    {
-      type: 'category',
       label: 'Spinning up DBs',
       items: [
         'guides/setup-db/bigquery',
         'guides/setup-db/google-cloud-sql',
       ],
     },
-    'guides/optimize-holistics-reporting-performance',
     'guides/using-user-attributes-in-aml',
   ],
   faqs: [
