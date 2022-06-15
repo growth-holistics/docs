@@ -1,0 +1,20 @@
+---
+title: 'Introduction'
+---
+
+You can format AML fields to **improve readability** for your reports. This section will help you define a **Data-Format-As-Code** using AML. 
+
+Available formats include:
+- [Date Format](date-format)
+- [Number Format](number-format)
+
+
+## High-level concept
+
+To format an AML dimension/measure,  you will need to add a `format` property to the dimension/measure definition that contains a **format pattern** to this dimension/measure. 
+
+If your pattern is invalid, Holistics will **fall back to the default format** to render your data. 
+
+![](https://cdn.holistics.io/docs/aml-data-format/01.png)
+
+

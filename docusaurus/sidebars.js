@@ -414,6 +414,16 @@ module.exports = {
               ]
             },
             'docs/as-code/aml/field',
+            {
+              type: 'category',
+              label: 'Data Format',
+              link: { type: 'doc', id: 'docs/as-code/data-format' },
+              items: [
+                'docs/as-code/data-format',
+                'docs/as-code/date-format',
+                'docs/as-code/number-format',
+              ]
+            },
             'docs/as-code/aml/dataset',
             'docs/as-code/aml/relationship',
             'docs/as-code/persistence',
