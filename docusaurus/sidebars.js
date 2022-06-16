@@ -142,6 +142,15 @@ module.exports = {
         // 'docs/widgets',
       ],
     },
+
+    {
+      type: 'category',
+      label: 'Dataset Best Practices',
+      // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
+      items: [
+        'guides/dataset-best-practices'
+      ],
+    },
     {
       type: 'category',
       label: 'Working with Dashboard',
@@ -417,7 +426,6 @@ module.exports = {
             {
               type: 'category',
               label: 'Data Format',
-              link: { type: 'doc', id: 'docs/as-code/data-format' },
               items: [
                 'docs/as-code/data-format',
                 'docs/as-code/date-format',
