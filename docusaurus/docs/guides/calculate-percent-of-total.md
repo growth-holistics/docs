@@ -36,7 +36,8 @@ This is how the 1st report would finally appear:
 
 ## General Solution
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn.png)
+
+$\large percentage  = {Partial\space Amount \over Total\space Amount}$
 
 We perform some SQL transformations to enable granular calculations of the percentage of total with the following steps:
 
@@ -51,7 +52,9 @@ In this case, we would like to divide the total sum by only **one attribute** su
 
 Particularly, we need to take the Sum of sale quantities for each category and divide it by the Total sale quantities for all categories.
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn1.png)
+<!-- ![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn1.png) -->
+
+$\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨𝐮𝐩\space 𝐛𝐲\space(category,country,date) \over 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨𝐮𝐩\space 𝐛𝐲\space(date)}$
 
 ### Using transform model
 
@@ -113,7 +116,9 @@ The result will show:
 - Total orders (sale quantities) of each category for each certain day
 - Percentage of that category over total sales of all categories for each certain day
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn2.png)
+<!-- ![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn2.png) -->
+
+$\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨𝐮𝐩\space 𝐛𝐲\space(category) \over 𝐒𝐮𝐦\space(quantity)}$
 
 ### Overall data transformation
 
