@@ -56,8 +56,6 @@ Dataset ecommerce_test {
 }
 
 ```
-In this example, the relationship being defined is “from” the model `ecommerce_cities` to the model `ecommerce_countries` with the type `'many_to_one`. We’re saying here that there could be many `cities` for one `country`. The `active:true` means that the current relationship is active in the data set `ecommerce_test`.
-![many_to_one](https://cdn.holistics.io/docs/as-code/many_to_one.jpg)
 - **Relationship{}** is used to define a relationship between two model fields using model name and field name, which is equivalent to this
     
 ![relationship](https://cdn.holistics.io/docs/as-code/relationship/relationship.png)
