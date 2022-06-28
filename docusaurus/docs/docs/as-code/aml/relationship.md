@@ -56,7 +56,7 @@ Dataset ecommerce_test {
 }
 
 ```
-- **Relationship{}** is used to define a relationship between two model fields using model name and field name, which is equivalent to this
+- **Relationship {}** is used to define a relationship between two model fields using model name and field name, which is equivalent to this
     
 ![relationship](https://cdn.holistics.io/docs/as-code/relationship/relationship.png)
     
@@ -64,16 +64,17 @@ Dataset ecommerce_test {
     
 ![relationship config](https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png)
     
-    ```tsx
-     RelationshipConfig {
-        rel: rel
-        active: true|false
-      }
-    ```
+```jsx
+ RelationshipConfig {
+    rel: rel
+    active: true|false
+  }
+```
     
   In that, `rel:` declares relationships we could have in the dataset,  `active` is the status of each relationship in the dataset. The `active:true` means that the defined relationship is enabled in the data set `ecommerce_test`
 
 - The output will be:
+
 ![relationship n-1](https://cdn.holistics.io/docs/as-code/relationship/output.png)
 
 ### Short-form
