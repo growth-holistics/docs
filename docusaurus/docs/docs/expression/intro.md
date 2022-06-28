@@ -71,6 +71,7 @@ The functions can be divided into a few basic categories:
 | [and](/docs/expression/logical-functions#and) | and(condition_expression, ...) | compares between two Booleans as expression and returns true when both expressions are true. |
 | [or](/docs/expression/logical-functions#or) | or(condition_expression, ...) | compares two Booleans as expression and returns true when one of the expressions is true. |
 | [not](/docs/expression/logical-functions#not) | not(field_expression) | takes a single Boolean as an argument and invert it. |
+| [is](/docs/expression/logical-functions#is) | is(field_expression) | evaluates the given statement and return either True or False. |
 | [in](/docs/expression/logical-functions#in) | in(field_expression, value_expression, value...) | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
 
 ### [Dealing with Nulls and Zeros functions](/docs/expression/functions-that-handle-null-or-zero-value.md)
