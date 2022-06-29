@@ -236,8 +236,9 @@ module.exports = {
         {
           type: 'category',
           label: 'Holistics Expression',
-          link: { type: 'doc', id: 'docs/expression/intro' },
+          // link: { type: 'doc', id: 'docs/expression/intro' },
           items: [
+            'docs/expression/intro',
             'docs/expression/aggregator-functions',
             'docs/expression/logical-functions',
             'docs/expression/functions-that-handle-null-or-zero-value',
