@@ -210,15 +210,7 @@ module.exports = {
         // 'docs/commenting-on-reports-and-dashboards',
       ]
     },
-    {
-      type: 'category',
-      label: 'Reporting Best Practices',
-      link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
-      items: [
-        'docs/report-performance',
-        'guides/optimize-holistics-reporting-performance',
-      ],
-    },
+   
     {
       type: 'category',
       label: 'Sharing Data Externally',
@@ -337,6 +329,16 @@ module.exports = {
         },
         'docs/data-sort',
         'docs/themes-and-colors',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Dashboard Best Practices',
+      // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
+      items: [
+        'best-practices/dashboard',
+        'docs/report-performance',
+        'guides/optimize-holistics-reporting-performance',
       ],
     },
     {
