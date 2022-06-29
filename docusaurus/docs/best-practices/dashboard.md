@@ -49,7 +49,7 @@ Moreover, Holistics provides some visualization types by default for common anal
 - Native support with [Period-over-Period Comparison](/docs/reporting/period-over-period)
 - [Metric sheets](/docs/charts/metric-sheets) help to keep all your metrics in one sheet and visualize it with sparklines
 
-### Use the right format for ****easy reading****
+### Use the right format for easy reading
 
 - Be consistent with chart scales on axes, chart dimension ordering, and also the colors used for dimension values within charts.
 - Be sure to encode quantitative data nicely. Don’t exceed three or four numerals when displaying numbers. Display measures to one or two numerals left of the decimal point and scale for thousands or millions i.e. 5.2M, not 5,200,000.
@@ -57,7 +57,7 @@ Moreover, Holistics provides some visualization types by default for common anal
 - Also try to avoid mixing big and small measures on the same scale, such as on a line or bar chart. For example, one measure can be in the millions and the other measure in the thousands. With such a large scale, it would be difficult to see the differences of the measure that is in the thousands. If you need to mix, choose a visualization, like a combination chart, that allows the use of a second axis.
 - Avoid cluttering your charts with data labels that are not needed. The values in bar charts, ***if large enough***, are usually well understood without displaying the actual number.
 
-### ****Tune your BI dashboard for speed****
+### Tune your BI dashboard for speed
 
 We wrote an article on Best practices to [improve Holistics reporting performance](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-widgets-in-a-dashboard), but it’s worth reiterating here. The easiest way to make dashboards load faster is to ask for less data. 
 
