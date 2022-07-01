@@ -46,9 +46,9 @@ Dataset ecommerce_test {
   relationships: [
     RelationshipConfig {
       rel: Relationship {
-      type: 'many_to_one'
-      from: ref('ecommerce_cities','country_code')
-      to: ref('ecommerce_countries','code')
+        type: 'many_to_one'
+        from: ref('ecommerce_cities','country_code')
+        to: ref('ecommerce_countries','code')
       }
       active: true
     }
