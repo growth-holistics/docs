@@ -98,19 +98,6 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Modeling Best Practices',
-      link: { type: 'doc', id: 'best-practices/modeling/intro' },
-      items: [
-        'best-practices/modeling/use-base-model-relationship',
-        'best-practices/modeling/write-transform',
-        'best-practices/modeling/meaning-name',
-        'best-practices/modeling/organize-model',
-        'best-practices/modeling/use-syntax',
-        'guides/using-date-dim-model',
-      ],
-    },
-    {
-      type: 'category',
       label: 'Exploring Data',
       // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
       items: [
@@ -140,15 +127,6 @@ module.exports = {
         // 'docs/explore-data',
         'docs/query-editor',
         // 'docs/widgets',
-      ],
-    },
-
-    {
-      type: 'category',
-      label: 'Dataset Best Practices',
-      // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
-      items: [
-        'guides/dataset-best-practices'
       ],
     },
     {
@@ -210,7 +188,6 @@ module.exports = {
         // 'docs/commenting-on-reports-and-dashboards',
       ]
     },
-   
     {
       type: 'category',
       label: 'Sharing Data Externally',
@@ -242,6 +219,7 @@ module.exports = {
             'docs/expression/aggregator-functions',
             'docs/expression/logical-functions',
             'docs/expression/functions-that-handle-null-or-zero-value',
+            'guides/handle-nested-json',
             // 'docs/expression/filter-functions',
             'docs/expression/time-intelligence-functions',
           ],
@@ -446,7 +424,42 @@ module.exports = {
         'docs/dbt-integration',
       ],
     },
-
+    {
+      type: 'category',
+      label: 'Best Practices when working with Holistics',
+      items:[
+        {
+          type: 'category',
+          label: 'Modeling Best Practices',
+          link: { type: 'doc', id: 'best-practices/modeling/intro' },
+          items: [
+            'best-practices/modeling/use-base-model-relationship',
+            'best-practices/modeling/write-transform',
+            'best-practices/modeling/meaning-name',
+            'best-practices/modeling/organize-model',
+            'best-practices/modeling/use-syntax',
+            'guides/using-date-dim-model',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Reporting Best Practices',
+          link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
+          items: [
+            'docs/report-performance',
+            'guides/optimize-holistics-reporting-performance',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Dataset Best Practices',
+          // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
+          items: [
+            'guides/dataset-best-practices'
+          ],
+        },
+      ],   
+    },
     {
       type: 'category',
       label: 'Internal Mechanism',
