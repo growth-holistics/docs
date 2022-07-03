@@ -19,6 +19,7 @@ openAPI doc is currently hosted inside **holistics** repository. Therefore, in o
 ## Katex syntax
 
 Usage: https://katex.org/
+
 Example of usage in Docs: https://docs.holistics.io/guides/calculate-percent-of-total#use-case-1-the-simple-percent-of-total-sales-per-category
 
 
