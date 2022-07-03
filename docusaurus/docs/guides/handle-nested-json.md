@@ -182,7 +182,7 @@ from {{ #inventories_proper inv }}
 
 
 
-Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **info** column into a separate Transform Model, **order_info**.
+Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **order_info** column into a separate **[Query Model (Transform Model)](../docs/as-code/aml/query-model)**, **order_info**.
 
 <img src="https://cdn.holistics.io/docs/handle-nested-json/table.png" width="200" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
