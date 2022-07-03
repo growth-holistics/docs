@@ -2,6 +2,10 @@
 title: Handling nested JSON data in Holistics
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Admonition from '@theme/Admonition';
+
 Often times when you load data from NoSQL source into Holistics, the data will be stored as JSON/nested object and nested array. This document outlines different approaches for working with them effectively.
 
 :::info
@@ -19,18 +23,34 @@ JSON objects typically have 2 types of data structures that we need to deal with
 
 If you are **dealing with non-array JSON**, the solution can be either:
 
-- Creating **Custom Field** that accesses the specific value inside the nested object, or
-- Flatten the nested object into a separate table using Holistics **SQL Transform Model**
+- Create **Custom Field** that accesses the specific value inside the nested object, or
+- Flatten the nested object into a separate model using Holistics **SQL Transform Model**
 
 If you are **dealing with a JSON array**, the solution is to unnest the array into a separate table, and join them along with the original table. We can do this using Holistics **SQL Transform Model** feature as well.
 
 ## Handling non-array JSON objects
 
+**With with non-array JSON**, we can either:
+
+- Create **Custom Field** that extracts specific values from the JSON object, or
+- Flatten the nested object into a separate model using **[Holistics SQL Transform Model](../docs/transform-models)**.
+
+![](https://cdn.holistics.io/docs/handle-nested-json/high-level.png)
+
+
 ### Creating Custom Field for a specific JSON property
 
 Using Holistics Modeling, you can create a Custom Dimension that references inside the non-array JSON column to the property you want. This field will then be exposed to others to use.
 
-In the example below, we extract the `height` field out from field `size`
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+  <TabItem value="3.0">
+
+In the example below, we extract the `height` field out from field `size`.
 
 ```json
 {"h":14,"w":21,"uom":"cm"}
@@ -40,9 +60,109 @@ Formula for field height: `({{ #THIS.size }} ->> 'h')::numeric`
 
 ![](https://cdn.holistics.io/docs/v3/handle-nested-json/json-custom-field.gif)
 
+  </TabItem>
+
+  <TabItem value="4.0">
+
+Here is a step-by-step guide to create custom fields from **JSON** objects in **Holistics 4.0**.
+  
+Given the column **info** that contains JSON objects storing order information. Your data may look like this:
+
+```json
+{ "customer": "Raju Kumar", "items": {"product": "coffee", "qty": 6}}
+```
+
+1. **(Optional)** Create a [Table Model](../docs/as-code/aml/table-model) from your table. 
+
+  ![](https://cdn.holistics.io/docs/handle-nested-json/01.png)
+
+2. In your model, extract JSON properties into Custom Fields using this syntax.
+   
+```json
+// Extract the first field, customer's name
+dimension name {
+  label: 'Name'
+  type: 'text'
+  hidden: false
+  definition: @sql ({{ #SOURCE.info }} ->> 'customer') ;;
+}
+
+// This is used to access nested item
+dimension order {
+  label: 'Order'
+  type: 'text'
+  hidden: false
+  definition: @sql ({{ #SOURCE.info }} -> 'items' ->> 'product') ;;
+}
+
+// This syntax is used to cast your data into numeric values
+dimension quantity {
+  label: 'Quantity'
+  type: 'text'
+  hidden: false
+  definition: @sql ({{ #SOURCE.info }} -> 'items' ->> 'qty')::numeric ;;
+}
+```
+3. Your result should look like this.
+  ![](https://cdn.holistics.io/docs/handle-nested-json/02.png)
+
+
+
+<details><summary><b>Click to see full code example</b></summary>
+  <p>
+
+  ```json
+  // public_orders.model.aml 
+
+  Model public_orders {
+    type: 'table'
+    label: 'Orders'
+    description: ''
+    data_source_name: 'demo'
+
+    dimension name {
+      label: 'Name'
+      type: 'text'
+      hidden: false
+      definition: @sql ({{ #SOURCE.info }} ->> 'customer') ;;
+    }
+
+    dimension order {
+      label: 'Order'
+      type: 'text'
+      hidden: false
+      definition: @sql ({{ #SOURCE.info }} -> 'items' ->> 'product') ;;
+    }
+
+
+    dimension quantity {
+      label: 'Quantity'
+      type: 'text'
+      hidden: false
+      definition: @sql ({{ #SOURCE.info }} -> 'items' ->> 'qty')::numeric ;;
+    }
+
+    table_name: '"public"."orders"'
+  }
+  ```
+  </p>
+</details> 
+
+  </TabItem>
+
+</Tabs>
+
 ### Flattening your nested JSON into a separate table
 
 A second approach would be writing a SQL model to hold your flattening logic, this basically creates a new, derived table from the original table with the flatten fields.
+
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+  <TabItem value="3.0">
 
 ```sql
 select
@@ -54,6 +174,17 @@ from {{ #inventories_proper inv }}
 ```
 
 ![](https://cdn.holistics.io/docs/v3/handle-nested-json/json-flatten-model.gif)
+
+
+ </TabItem>
+
+ <TabItem value="4.0">
+
+ Currently this method is **not** supported in **Holistics 4.0**.
+
+ </TabItem>
+
+</Tabs>
 
 ## Working with array JSON field
 
