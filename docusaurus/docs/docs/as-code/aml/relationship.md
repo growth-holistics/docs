@@ -46,9 +46,9 @@ Dataset ecommerce_test {
   relationships: [
     RelationshipConfig {
       rel: Relationship {
-      type: 'many_to_one'
-      from: ref('ecommerce_cities','country_code')
-      to: ref('ecommerce_countries','code')
+        type: 'many_to_one'
+        from: ref('ecommerce_cities','country_code')
+        to: ref('ecommerce_countries','code')
       }
       active: true
     }
@@ -56,8 +56,26 @@ Dataset ecommerce_test {
 }
 
 ```
-In this example, the relationship being defined is “from” the model `ecommerce_cities` to the model `ecommerce_countries` with the type `'many_to_one`. We’re saying here that there could be many `cities` for one `country`. The `active:true` means that the current relationship is active in the data set `ecommerce_test`.
-![many_to_one](https://cdn.holistics.io/docs/as-code/many_to_one.jpg)
+- **Relationship {}** is used to define a relationship between two model fields using model name and field name, which is equivalent to this
+    
+![relationship](https://cdn.holistics.io/docs/as-code/relationship/relationship.png)
+    
+- **RelationshipConfig {}** is a function used to define the configuration of the relationship in a dataset, which is equivalent to this
+    
+![relationship config](https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png)
+    
+```jsx
+ RelationshipConfig {
+    rel: rel
+    active: true|false
+  }
+```
+    
+  In that, `rel:` declares relationships we could have in the dataset,  `active` is the status of each relationship in the dataset. The `active:true` means that the defined relationship is enabled in the data set `ecommerce_test`
+
+- The output will be:
+
+![relationship n-1](https://cdn.holistics.io/docs/as-code/relationship/output.png)
 
 ### Short-form
 
