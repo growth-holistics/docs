@@ -312,16 +312,6 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Dashboard Best Practices',
-      // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
-      items: [
-        'best-practices/dashboard',
-        'docs/report-performance',
-        'guides/optimize-holistics-reporting-performance',
-      ],
-    },
-    {
-      type: 'category',
       label: 'Working with Date and Time',
       // link: { type: 'doc', id: 'dates-and-times' },
       items: [
@@ -456,6 +446,16 @@ module.exports = {
           // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
           items: [
             'guides/dataset-best-practices'
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Dashboard Best Practices',
+          // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
+          items: [
+            'best-practices/dashboard',
+            'docs/report-performance',
+            'guides/optimize-holistics-reporting-performance',
           ],
         },
       ],   
