@@ -180,7 +180,84 @@ from {{ #inventories_proper inv }}
 
  <TabItem value="4.0">
 
- Currently this method is **not** supported in **Holistics 4.0**.
+
+
+Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **info** column into a separate Transform Model, **order_info**.
+
+<img src="https://cdn.holistics.io/docs/handle-nested-json/table.png" width="200" height="350" style={{ display: 'block', margin: "0 auto" }} />
+
+<br/>
+
+1. Create a [Table Model](../docs/as-code/aml/table-model) from your table. 
+
+  ![](https://cdn.holistics.io/docs/handle-nested-json/01.png)
+
+2. **(Important)** By default, the auto-generated **JSON** field will have the type **composite**. As **Holistics 4.0** does not support this data type at the moment, change the type of your **JSON** field into **text**.
+
+  ![](https://cdn.holistics.io/docs/handle-nested-json/03.png)
+
+3. Let's build a [Query Model (Transform Model)](../docs/as-code/aml/query-model) from this **Table Model**. The syntax for this model is as below.
+
+  ```sql
+  select
+    ({{ #public_orders1.info }} ->> 'customer') as name,
+    ({{ #public_orders1.info }} -> 'items' ->> 'product')as product,
+    ({{ #public_orders1.info }} -> 'items' ->> 'qty')::numeric as quantity
+  from {{ #public_orders1 }};;
+  ```
+   ![](https://cdn.holistics.io/docs/handle-nested-json/05.png)
+
+4. You should be able to successfully create the `order_info` **Query Model** that contains the flattened **JSON** object.
+  ![](https://cdn.holistics.io/docs/handle-nested-json/06.png)
+
+<details><summary><b>Click to see full code example</b></summary>
+  <p>
+
+```json
+// order_info.model.aml
+// This is a Query Model
+
+import 'path/to/table/model/in/step/one' { public_orders as model__public_orders }
+
+Model order_info {
+  type: 'query'
+  label: 'Order Info'
+  description: ''
+  data_source_name: 'elephant'
+  
+  dimension name {
+    label: 'Name'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.name }};;
+  }
+  dimension product {
+    label: 'Product'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.product }};;
+  }
+  dimension quantity {
+    label: 'Quantity'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.quantity }};;
+  }
+
+  owner: 'demo@holistics.io'
+  query: @sql
+    select
+      ({{ #public_orders.info }} ->> 'customer') as name,
+      ({{ #public_orders.info }} -> 'items' ->> 'product')as product,
+      ({{ #public_orders.info }} -> 'items' ->> 'qty')::numeric as quantity
+    from {{ #public_orders }};;
+  models: [
+    model__public_orders
+  ]
+}
+  ```
+  </p>
+</details> 
 
  </TabItem>
 
