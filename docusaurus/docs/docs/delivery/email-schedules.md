@@ -67,6 +67,12 @@ In order to set up your email schedule, you need fulfill these following informa
 * Even if the reports have cached data, email schedules will bypass the cache and re-execute the queries. This is to ensure it'll get the most up-to-date data.
 :::
 
+:::info **Note**
+
+* If you plan to send monthly reports at the end of each month (i.e. 30th or 31st of every month), the email schedule will not trigger on months without that date (e.g. email scheduled for the 31st of each month will never send in February)
+* We instead recommend that you send such reports on the 1st of each month and set the date filter to `last month begin to last month end`.
+:::
+
 <!-- ## Setting Up Preferred Timezone
 
 For a more intuitive scheduling experience, you can set your time zone preference by going to the user menu on the top right and click on **My Account**. Choose your preferred timezone from "Time Zone" panel and click on "Select" button.
@@ -94,12 +100,12 @@ If for some reason, the email schedule fails to run and deliver, the schedule ow
 
 ![](https://cdn.holistics.io/docs/readme/223f807-failure-email-notif.png)
 
-If you want to add your Data team or other team mailing list to the group, you can set the *Email Failure Recipients List* option (in Admin Settings)
+If you want to add your Data team or other teams' mailing list to the group, you can set the *Email Failure Recipients List* option (in Admin Settings)
 
 ![](http://cdn.holistics.io/docs/email-schedules/failure-recipients.png)
 
 :::info Note
-Email Schedule always uses updated data from the user's database (does not fetch data from our cache).
+Email Schedule always runs a fresh query and uses updated data from the user's database (does not fetch cached data).
 :::
 
 ***Tips:***
