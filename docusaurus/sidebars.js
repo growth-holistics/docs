@@ -454,8 +454,6 @@ module.exports = {
           // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
           items: [
             'best-practices/dashboard',
-            'docs/report-performance',
-            'guides/optimize-holistics-reporting-performance',
           ],
         },
       ],   
