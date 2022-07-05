@@ -408,3 +408,22 @@ details {
 main {
   padding-right: calc((100% - 1480px) / 2);
 }
+
+.permission_table thead tr{
+  display:block;
+}
+
+.permission_table th, .permission_table td{
+  width:180px;
+
+}
+
+.permission_table tbody{
+  display:block;
+  height: 500px;
+  overflow:auto;
+}
+
+
+
+
