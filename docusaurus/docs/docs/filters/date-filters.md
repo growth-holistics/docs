@@ -31,23 +31,19 @@ Holistics provides a few basic date comparison operators:
     
 - `last`
     
-  This operator selects historical data and calculates **the time range based on the whole time period** while **excluding the *current* date period**.
-  
-  If today is `2021-06-20` (June 20th 2021) then:
-  
-  - `last 3 days` would include June 17th, 18th, and 19th. The current day, June 20th, is excluded.
-  - `last 3 months` would be March, April, and May. The current month, June, is excluded.
-  - `last 3 years` would be 2018, 2019, and 2020. The current year, 2021, is excluded.
+  By default, this operator selects historical data and calculates the time range based on the **complete time period**, which means it will **exclude the *current* incomplete period.** 
+
+  - For example: If today is `2021-06-20` (June 20th 2021) then `last 3 days` would include June 17th, 18th, and 19th. The current day, June 20th, is excluded.
+
+  However, we also provide an option to **include the incomplete period** called **“Up to now / Up to today”**
     
 - `next`
     
-  This operator selects future data and calculates **the time range based on the whole time period** while **excluding the *current* date period**.
-  
-  If today is `2021-06-20` (June 20th 2021) then:
-  
-  - `next 3 days` would include June 21st, 22nd, and 23rd. The current day, June 20th, is excluded.
-  - `next 3 months` would be July, August, and September. The current month, June, is excluded.
-  - `next 3 years` would be 2022, 2023, and 2024. The current year, 2021, is excluded.
+  This operator selects future data and calculates the time range based on the **complete time period**, which means it will **exclude the *current* incomplete period** by default.
+
+  - For example: If today is `2021-06-20` (June 20th 2021) then `next 3 days` would include June 21st, 22nd, and 23rd. The current day, June 20th, is excluded.
+
+  However, we also provide an option to **include the incomplete period** called **“From now / From today”**.
     
 - `between`
   
@@ -97,36 +93,41 @@ The following section describes in details the behavior of each operator on your
 ### Last, Next
 When selecting these operators, you can specify a number of time units (day, week, month, year) to look back/look forward. For example:
 - Last 180 days
-- Last 3 months
+- Last 3 months up to today
 - Last 1 year
 
-Note that the filtering time period is a **whole period** according to the time unit.
-For example, **last 2 months** will be resolved into "2 whole past months", which:
+#### Important Notes
+#### **1. The filtering time period defaults to be a complete period according to the time unit**
 
-- is not equivalent to last 60 days or last 61 days, etc., because different months have different numbers of days
-- and does not include the current month because **the current month is not whole**).
+For example, **last 2 months** will be resolved into "2 complete past months", which:
+
+- **is not equivalent to last 60 days or last 61 days**, etc., because different months have different numbers of days
+- **and does not include the current month** because the current month is not complete.
 
 ![](https://cdn.holistics.io/docs/v3/filters/time-unit-whole-partial.png)
 
-Examples of how the `last` operator will work:
+For example, here we filter `last 3 months`: If today is June 15th, you will get data of March, April, May, and **no data of June**.
+  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png)
 
-- Last 180 days
-  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-day.png)
+#### 2. **But, you have an option to include the current partial (incomplete) period for `last` operator**
+- For “minutes” & “hours”: The option **“Up to now”** extends the end point of your selected time range up to this very second.
+- For “days”, “weeks” or longer: The option “**Up to today**” extends the end point of your selected time range up to the end of today.
 
-- Last 3 months
-  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-month.png)
+![](https://cdn.holistics.io/docs/v3/filters/up-to-today.png)
 
-  This means that if today is July 15th and you use "Last 3 months" condition, you will get data of April, May, Jun, and **no data of July**.
+:::info TIPS
+You can also use [**matches**](#matches) operator to include the current partial time period. 
 
-- Last 1 year
-  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-year.png)
+For example, use `last 3 months - today` syntax to include both **data of the past 3 complete months** and **this partial month** up to the current date.
+:::
 
-  This means that if today is July 15th, 2021 and you use "Last 1 year" condition, you will only get data of the year 2020, and **no data of 2021**.
+For example, assuming that it’s 20:01:04 on June 30 right now, if we filter `last 6 hours` with “Up to now” option, we will get data from 14:00:00 to 20:01:04 of June 30.
 
+ ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-hour-utn.png)
 
-In case you would like to include the current partial (not whole) time period, you can use [matches](date-filters.md#matches) operator instead. For example, use `last 3 months - today` to include both **data of the past 3 whole months** and **this partial month** up to the current date:
+Similarly, assuming that today is June 30, 2022, if we filter `last 3 years` with “Up to today” option, we will get data from 2019 to the end of today - June 30, 2022.
 
-![](https://cdn.holistics.io/docs/v3/filters/matches-last-3-months.png)
+  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-year-utt.png)
 
 ### Before, After
 
