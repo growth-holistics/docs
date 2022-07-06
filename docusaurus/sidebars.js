@@ -521,6 +521,7 @@ module.exports = {
         'docs/support-sla',
         'docs/support-tips',
         'docs/support-impersonation',
+        'docs/share-usage-data',
       ],
     },
     {
