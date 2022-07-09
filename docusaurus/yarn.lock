@@ -5727,6 +5727,11 @@ joi@^17.5.0, joi@^17.6.0:
     "@sideway/formula" "^3.0.0"
     "@sideway/pinpoint" "^2.0.0"
 
+jquery@^3.5.0:
+  version "3.6.0"
+  resolved "https://registry.yarnpkg.com/jquery/-/jquery-3.6.0.tgz#c72a09f15c1bdce142f49dbf1170bdf8adac2470"
+  integrity sha512-JVzAR/AjBvVt2BmYhxRCSYysDsPcssdmTFnzyLEts9qNwmjmu4JTAMYubEfwVOSwpQ1I1sKKFcxhZCI2buerfw==
+
 js-levenshtein@^1.1.6:
   version "1.1.6"
   resolved "https://registry.yarnpkg.com/js-levenshtein/-/js-levenshtein-1.1.6.tgz#c6cee58eb3550372df8deb85fad5ce66ce01d59d"
@@ -7420,6 +7425,14 @@ react-router@5.3.3, react-router@^5.2.0:
     react-is "^16.6.0"
     tiny-invariant "^1.0.2"
     tiny-warning "^1.0.0"
+
+react-sticky-table-thead@^1.0.6:
+  version "1.0.6"
+  resolved "https://registry.yarnpkg.com/react-sticky-table-thead/-/react-sticky-table-thead-1.0.6.tgz#912877ea607d323d58db11466b17beb5cd5c6dd6"
+  integrity sha512-doC+eQKIzxdg1f/yJV5YQ8wg0UT4W7OARuqtEvHGZ7yFi3y+U9yL1iwCxPleTBSa9shLkTSNv2U9T1Y1BQplxQ==
+  dependencies:
+    jquery "^3.5.0"
+    prop-types "^15.7.2"
 
 react-tabs@^3.2.2:
   version "3.2.3"
