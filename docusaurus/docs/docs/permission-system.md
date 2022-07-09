@@ -3,6 +3,7 @@ title: "Permission System"
 ---
 
 import ReactTooltip from 'react-tooltip';
+import StickyTable from "react-sticky-table-thead"
 
 
 In Holistics, you can enforce permission control at several levels.
@@ -41,191 +42,193 @@ All permissions of each role are listed below to help you decide which role to a
 
 <h3 style ={{ textAlign: "center" }}> Holistics Permission Matrix : v3.0 </h3>
 
-<table class ="permission_table" style={{ width: "105%" }}>
-   <thead class ="test" style={{ background: "#009F6F", color: "white" }}>
-      <tr>
-         <th colspan="2">Description</th>
-         <th>Viewer</th>
-         <th>Explorer</th>
-         <th>Analyst</th>
-         <th>Admin</th>
-      </tr>
-   </thead>
-   <tbody>
-      <tr>
-         <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="5"><b>Data source</b></td>
-      </tr>
-      <tr>
-         <td >View, edit, and manage data sources (access, connection credentials, etc.)</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td data-tip data-for="CRUD" >CRUD operations on all resources that are built from this data source (Data Models, Dataset, Widgets)</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅ if data source is shared</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Dataset</b></td>
-      </tr>
-      <tr>
-         <td >
-          <li>View Dataset in team workspace</li>
-          <li>Explore Dataset, and Widgets generated from this dataset</li>
-          <li>Create Widgets and Filters from this dataset</li>
-          <li>CRUD Business Calculations</li>
-          </td>
-         <td  >❌</td>
-         <td >✅ if dataset is shared</td>
-         <td >✅ if its data source is shared, or dataset is shared</td>
-         <td  >✅</td>
-      </tr>
-      <tr>
-         <td >Edit and manage Datasets (including managing data models, relationships, user access and row-level permission rules)</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅ if its data source is shared</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td >View custom field's definition and generated SQL</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅ if its data source is shared, or dataset is shared</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Folder</b></td>
-      </tr>
-      <tr>
-         <td >View any folder and its child resources (folders, dashboards)</td>
-         <td >✅ if the folder is shared</td>
-         <td >✅ if the folder is shared</td>
-         <td >✅ but can't see the widget data if its data source is not shared with them</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td >Edit this folder and its child folders/reports/dashboards</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅</td>
-         <td >✅</td>
-      </tr>
-      <tr/>
-      <tr>
-         <td colspan="5"style={{ background: "#77dd77", textAlign: "center" }}><b>Dashboard</b></td>
-      </tr>
-      <tr>
-         <td>
-         <li>View any dashboard in team workspace</li>
-         <li>Interact with Dashboard (Filter, Cross-filter, Drill, be drilled to)</li>
-         <li>Export</li>
-         </td>
-         <td>✅ if the dashboard is shared</td>
-         <td>✅ if the dashboard is shared</td>
-         <td>✅ but can't see the widget data if its data source is not shared with them</td>
-         <td>✅</td>
-      </tr>
-      <tr>
-         <td >Edit dashboard's meta data (title, description)</td>
-         <td >❌</td>
-         <td >✅ if user is dashboard owner</td>
-         <td >✅</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td >Lock dashboard</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅ if user is dashboard owner</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td data-tip data-for="CRUD">CRUD filters</td>
-         <td >❌</td>
-         <td >✅ if user is dashboard owner</td>
-         <td >✅ if its datasource / dataset is shared</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td data-tip data-for="CRUD" >CRUD widgets</td>
-         <td >❌</td>
-         <td >✅ if user is dashboard owner</td>
-         <td >✅ if its datasource / dataset is shared</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td >Copy &amp; Move dashboard/widget</td>
-         <td >❌</td>
-         <td >✅ in private workspace only</td>
-         <td >✅ between private and team workspace</td>
-         <td >✅ between private and team workspace</td>
-      </tr>
-      <tr>
-         <td >Explore a widget</td>
-         <td >❌</td>
-         <td >✅ If its dataset is shared</td>
-         <td >✅ If its data source / dataset is shared</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td >Share access with other users</td>
-         <td >❌</td>
-         <td >✅ if user is dashboard owner</td>
-         <td >✅</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td data-tip data-for="CRUD">CRUD Schedules and Shareable Links</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td data-tip data-for="CRUD">CRUD Embedded Analytics</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td >Edit Cache Settings</td>
-         <td >❌</td>
-         <td >✅ if user is dashboard owner</td>
-         <td >✅</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td >Enable / disable Drill-through / Cross-filtering</td>
-         <td >❌</td>
-         <td >✅ if user is dashboard owner</td>
-         <td >✅</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Admin Management</b></td>
-      </tr>
-      <tr>
-         <td >Workspace settings, Billing, etc.</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅</td>
-      </tr>
-      <tr>
-         <td >Invite and manage Users, User Attributes</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >❌</td>
-         <td >✅</td>
-      </tr>
-   </tbody>
-</table>
+<StickyTable> 
+   <table>
+      <thead style={{ background: "#009F6F", color: "white" }}>
+         <tr>
+            <th >Description</th>
+            <th>Viewer</th>
+            <th>Explorer</th>
+            <th>Analyst</th>
+            <th>Admin</th>
+         </tr>
+      </thead>
+      <tbody>
+         <tr>
+            <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="5"><b>Data source</b></td>
+         </tr>
+         <tr>
+            <td >View, edit, and manage data sources (access, connection credentials, etc.)</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td data-tip data-for="CRUD" >CRUD operations on all resources that are built from this data source (Data Models, Dataset, Widgets)</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅ if data source is shared</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Dataset</b></td>
+         </tr>
+         <tr>
+            <td >
+            <li>View Dataset in team workspace</li>
+            <li>Explore Dataset, and Widgets generated from this dataset</li>
+            <li>Create Widgets and Filters from this dataset</li>
+            <li>CRUD Business Calculations</li>
+            </td>
+            <td  >❌</td>
+            <td >✅ if dataset is shared</td>
+            <td >✅ if its data source is shared, or dataset is shared</td>
+            <td  >✅</td>
+         </tr>
+         <tr>
+            <td >Edit and manage Datasets (including managing data models, relationships, user access and row-level permission rules)</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅ if its data source is shared</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >View custom field's definition and generated SQL</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅ if its data source is shared, or dataset is shared</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Folder</b></td>
+         </tr>
+         <tr>
+            <td >View any folder and its child resources (folders, dashboards)</td>
+            <td >✅ if the folder is shared</td>
+            <td >✅ if the folder is shared</td>
+            <td >✅ but can't see the widget data if its data source is not shared with them</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Edit this folder and its child folders/reports/dashboards</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr/>
+         <tr>
+            <td colspan="5"style={{ background: "#77dd77", textAlign: "center" }}><b>Dashboard</b></td>
+         </tr>
+         <tr>
+            <td>
+            <li>View any dashboard in team workspace</li>
+            <li>Interact with Dashboard (Filter, Cross-filter, Drill, be drilled to)</li>
+            <li>Export</li>
+            </td>
+            <td>✅ if the dashboard is shared</td>
+            <td>✅ if the dashboard is shared</td>
+            <td>✅ but can't see the widget data if its data source is not shared with them</td>
+            <td>✅</td>
+         </tr>
+         <tr>
+            <td >Edit dashboard's meta data (title, description)</td>
+            <td >❌</td>
+            <td >✅ if user is dashboard owner</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Lock dashboard</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅ if user is dashboard owner</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td data-tip data-for="CRUD">CRUD filters</td>
+            <td >❌</td>
+            <td >✅ if user is dashboard owner</td>
+            <td >✅ if its datasource / dataset is shared</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td data-tip data-for="CRUD" >CRUD widgets</td>
+            <td >❌</td>
+            <td >✅ if user is dashboard owner</td>
+            <td >✅ if its datasource / dataset is shared</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Copy &amp; Move dashboard/widget</td>
+            <td >❌</td>
+            <td >✅ in private workspace only</td>
+            <td >✅ between private and team workspace</td>
+            <td >✅ between private and team workspace</td>
+         </tr>
+         <tr>
+            <td >Explore a widget</td>
+            <td >❌</td>
+            <td >✅ If its dataset is shared</td>
+            <td >✅ If its data source / dataset is shared</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Share access with other users</td>
+            <td >❌</td>
+            <td >✅ if user is dashboard owner</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td data-tip data-for="CRUD">CRUD Schedules and Shareable Links</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td data-tip data-for="CRUD">CRUD Embedded Analytics</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Edit Cache Settings</td>
+            <td >❌</td>
+            <td >✅ if user is dashboard owner</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Enable / disable Drill-through / Cross-filtering</td>
+            <td >❌</td>
+            <td >✅ if user is dashboard owner</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Admin Management</b></td>
+         </tr>
+         <tr>
+            <td >Workspace settings, Billing, etc.</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Invite and manage Users, User Attributes</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+         </tr>
+      </tbody>
+   </table>
+</StickyTable>
 
 ## Row-level Permission
 
