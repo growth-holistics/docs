@@ -100,7 +100,9 @@ With total_delivery_attemps as (
 ```
 
 
-## Notes
+## How to avoid fan-out issue in your report
+
+### Use Aggregation on the Dataset Exploration 
 Please remember that we have handled the fan-out issues from our side only if we know the aggregated function of your measure. With that being said, for now if your measure is an only basic calculation (COUNT, SUM, AVG,...), you can use our **aggregation in our dataset exploration** interface. 
 
 On the contrary, if your **measure is created inside model**, there will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
