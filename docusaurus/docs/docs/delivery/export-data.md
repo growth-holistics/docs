@@ -8,10 +8,10 @@ Occasionally, you might find something interesting and want to export dashboards
 
 ## Download data
 
-You can save your dashboard as a PNG or PDF by clicking on **Export > Select file type** that you want to export:
+You can save your dashboard as a **PNG** or **PDF** by clicking on **Export > Select file type** that you want to export:
 
-![adhoc export data](https://cdn.holistics.io/docs/adhoc-export/adhoc-export.gif "adhoc export data")
-
+<!-- ![adhoc export data](https://cdn.holistics.io/docs/adhoc-export/adhoc-export.gif "adhoc export data") -->
+![adhoc export data](https://cdn.holistics.io/docs/delivery/download-dashboard.png)
 ### Disable data download
 
 We understand that data security is always a top-priority concern, especially for large organizations. With Holistics, you can prevent users from download data. As this is an Enterprise feature, please contact us at [support@holistics.io](mailto:support@holistics.io) to implement this.
