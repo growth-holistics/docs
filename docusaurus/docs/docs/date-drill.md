@@ -51,6 +51,8 @@ There are two requirements for Date Drill to work:
 
 1. The report must contain a date field in the X-axis/Legend (depending on the chart type)
 2. The report must be created from one of the following visualization types:
+    - [Table](/docs/charts/table)
+    - [Pivot table](/docs/charts/pivot-table)
     - [Area chart](/docs/charts/area-chart)
     - [Bar chart](/docs/charts/bar-chart)
     - [Column chart](/docs/charts/column-chart)
@@ -72,3 +74,8 @@ Users of all [user roles](/docs/user-types) can use **Dashboard Date Drill** and
 
 ---
 That's all for Date Drill. If you have any feedback for this feature, please [let us know](mailto:support@holistics.io)!
+
+## FAQs
+
+**Q: What if I have two date dimensions in the same table?**
+A: The date drill will be applied to the first date dimension it detects, usually the one in the left-most column.
