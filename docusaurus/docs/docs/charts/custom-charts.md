@@ -180,15 +180,16 @@ If you need to refer to a field many times in the code, you can use “transform
 For example, we have two fields `x_axis` and `measure` and we don’t want to repeat writing `@{fields.x_axis.name}` and `@{fields.measure.name}` later in the code. We will assign them to “label” and “amount” respectively as below:
 
 ```json
-		"transform": [
-			{
-				"as": "label",
-				"calculate": "datum['@{fields.x_axis.name | raw}']"
-			},
-			{
-				"as": "amount",
-				"calculate": "datum['@{fields.measure.name | raw}']"
-				}
+"transform": [
+	{
+		"as": "label",
+		"calculate": "datum['@{fields.x_axis.name | raw}']"
+	},
+	{
+		"as": "amount",
+		"calculate": "datum['@{fields.measure.name | raw}']"
+		}
+]
 ```
 
 #### 3. Customize the overall look of the chart
