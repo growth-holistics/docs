@@ -6,7 +6,6 @@ title: "Custom Chart properties"
 
 ```json
 Type CustomChart {
-
   fields {
     field (multiple) {
       label (optional): String
@@ -121,6 +120,7 @@ CustomChart {
 			sort {
 				apply_order: 1           // this field will be sorted first
 				direction: "asc"         // sort direction: ascending
+			}
 		}
 		field b {
 			type: "measure"            // any field dragged here will be aggregated
@@ -128,6 +128,7 @@ CustomChart {
 			sort {
 				apply_order: 2           // this field will be sorted second
 				direction: "desc"
+			}
 		}
 	}
 

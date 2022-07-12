@@ -188,7 +188,7 @@ Given that your **orders** table contains a column **info** that is of JSON type
 
 <br/>
 
-1. Create a [Table Model](../docs/as-code/aml/table-model) from your table. 
+1. Create a [Table Model](../docs/as-code/aml/table-model) from your table if you haven't already. 
 
   ![](https://cdn.holistics.io/docs/handle-nested-json/01.png)
 
@@ -265,7 +265,15 @@ Model order_info {
 
 ## Working with array JSON field
 
-As mentioned, when you have an array JSON field, what we should do is to **normalize the data,** by bringing the JSON array into a proper relational table.
+When you have an array JSON field, what we should do is to **normalize the data,** by bringing the JSON array into a proper relational table.
+
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+  <TabItem value="3.0">
 
 For example, you have a table model containing blog posts and the comments made to it. The `tags` field is a JSON array:
 
@@ -297,3 +305,197 @@ Here's the full animated video of the steps:
     <source src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-array-unnest.mp4" type="video/mp4" />
   </video>
 </figure>
+
+</TabItem>
+
+
+  <TabItem value="4.0">
+
+  Given the column **info** that contains JSON objects storing information of people's posts. Your data may look like this:
+
+  ```json
+  '{ "author": "Helen", "tags": ["home-grooming","beauty"]}’
+  '{ "author": "Mary", "tags": ["healthy","lifestyle"]}’
+  '{ "author": "Bob", "tags": ["healthy","lifestyle"]}’
+  ``` 
+  Note that this JSON has a `tags` field that contains a JSON array. Let's transform the data so that we can answer the question: *"How many blog posts there are for each tag?"*. 
+
+  1. Create a [Table Model](../docs/as-code/aml/table-model) from your table if you haven't already.
+   
+    ![Create your AML Table Model](https://cdn.holistics.io/docs/handle-nested-json/07.png)
+  2. **(Important)** By default, the auto-generated **JSON** field will have the type **composite**. As **Holistics 4.0** does not support this data type at the moment, change the type of your **JSON** field into **text**.
+   
+    ![Change the type of your AML field](https://cdn.holistics.io/docs/handle-nested-json/08.png)
+  
+  3. Next, extract the **JSON** array from the **tags** field into a **Custom Dimension** using this syntax below.
+   
+   ```json
+    dimension tags {
+      label: 'Tags'
+      type: 'text'
+      hidden: false
+      definition: @sql
+      select
+        ({{ #SOURCE.info }} -> 'tags') as tags;;
+    }
+  ```
+  4. Let's build a [Query Model (Transform Model)](../docs/as-code/aml/query-model) to unnested the values in the JSON array of the newly-created dimension above. The syntax for this model is as below.
+   
+    ```sql
+      select
+        {{ #public_posts.id }} as post_id,
+        tags_unnested #>>'{}' as tags
+      from
+        {{ #public_posts }},
+        json_array_elements({{ #public_posts.tags }} :: json) as tags_unnested
+    ```
+   ![Create a Transform Model to unnested JSON array values](https://cdn.holistics.io/docs/handle-nested-json/transform_model_unnested_array.png)
+
+  5. Finally, create a **Dataset** that contains the **Query Model** created in step 5 `post_info_unnested.model.aml` and the original **Table Model** in step 1 `public_posts.model.aml`. 
+  
+  Then, set-up the relationship between `posts.id` and `posts_info_unnested.post_id` to be **many to one** by adding this [RelationshipConfig](../docs/as-code/aml/relationship#relationship-config) into the **Dataset** definition.
+
+   ![Create a Dataset from the two Models](https://cdn.holistics.io/docs/handle-nested-json/create_dataset.png)
+
+   ```sql
+   relationships: [
+    RelationshipConfig {
+      rel: Relationship {
+        type: 'many_to_one'
+        from: ref('public_posts','id')
+        to: ref('post_info_unnested','post_id')
+      }
+      active: true
+    }
+  ]
+   ```
+
+  1. Let's see this in action. To answer the question: "*How many blog posts there are for each tag?*", simply drag in the **unnested Tags** field and **count distinct [Post ID]** at the Dataset Explore screen.
+    ![Data Exploration](https://cdn.holistics.io/docs/handle-nested-json/data_exploration.png)
+
+
+<details><summary><b>Click to see full code example for the Table Model used in the tutorial</b></summary>
+  <p>
+
+```json
+// public_post.model.aml
+// This is the Table Model
+
+Model public_posts {
+  type: 'table'
+  label: 'Posts'
+  description: ''
+  data_source_name: 'elephant'
+  dimension id {
+    label: 'Id'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.id }};;
+  }
+  
+  dimension info {
+    label: 'Info'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.info }};;
+  }
+
+  dimension tags {
+    label: 'Tags'
+    type: 'text'
+    hidden: false
+    definition: @sql
+    select
+      ({{ #SOURCE.info }} -> 'tags') as tags;;
+  }
+  owner: 'demo@holistics.io'
+  table_name: '"public"."posts"'
+}
+```
+
+  </p>
+</details> 
+
+
+<details><summary><b>Click to see full code example for the Query Model used in the tutorial</b></summary>
+  <p>
+
+  ```json
+  // post_info_unnested.model.aml
+  // This is the Query Model
+
+  import '/path/to/public_posts.model.aml' { public_posts as model__public_posts }
+
+  Model post_info_unnested {
+    type: 'query'
+    label: 'Post Info Unnested'
+    description: ''
+    data_source_name: 'elephant'
+    
+    dimension post_id {
+      label: 'Post Id'
+      type: 'number'
+      hidden: false
+      definition: @sql {{ #SOURCE.post_id }};;
+    }
+    dimension tags {
+      label: 'Tags'
+      type: 'text'
+      hidden: false
+      definition: @sql {{ #SOURCE.tags }};;
+    }
+
+    owner: 'demo@holistics.io'
+    query: @sql
+      select 
+            {{#p.id}} as post_id,
+            tags_unnested #>>'{}' as tags
+          from
+            {{ #public_posts p }},
+            json_array_elements({{#p.tags}}) as tags_unnested;;
+    models: [
+      model__public_posts
+    ]
+}
+  ```
+
+  </p>
+</details> 
+
+<details><summary><b>Click to see full code example for the Dataset used in the tutorial</b></summary>
+  <p>
+
+  ```json
+  // posts.dataset.aml
+  // This is the Dataset
+
+  import '/path/to/public_posts.model.aml' { public_posts }
+  import '/path/to/post_info_unnested.model.aml' { post_info_unnested }
+
+  Dataset posts {
+    label: 'Posts'
+    description: ''
+    data_source_name: 'elephant'
+    models: [
+      post_info_unnested,
+      public_posts
+    ]
+
+  relationships: [
+    RelationshipConfig {
+      rel: Relationship {
+        type: 'many_to_one'
+        from: ref('public_posts','id')
+        to: ref('post_info_unnested','post_id')
+      }
+      active: true
+    }
+  ]
+    owner: 'demo@holistics.io'
+  }
+  ```
+
+  </p>
+</details> 
+  </TabItem>
+</Tabs>
