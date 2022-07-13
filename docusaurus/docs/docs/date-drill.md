@@ -72,10 +72,12 @@ Date Drill provides a temporary view of the data by different time levels. There
 Users of all [user roles](/docs/user-types) can use **Dashboard Date Drill** and **Report Date Drill** on internal dashboards (signed in using their Holistics accounts), [embedded dashboards](/docs/embedded-analytics) or [dashboards shared via shareable links](/guides/user-access#share-a-dashboard).
 
 
----
-That's all for Date Drill. If you have any feedback for this feature, please [let us know](mailto:support@holistics.io)!
-
 ## FAQs
 
 **Q: What if I have two date dimensions in the same table?**
+
 A: The date drill will be applied to the first date dimension it detects, usually the one in the left-most column.
+
+
+---
+That's all for Date Drill. If you have any feedback for this feature, please [let us know](mailto:support@holistics.io)!
