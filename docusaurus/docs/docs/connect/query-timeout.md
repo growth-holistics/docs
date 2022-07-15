@@ -16,8 +16,12 @@ When your query reaches the timeout limit, an error will be raised, and depend o
 
 - In **PostgreSQL**: `ERROR: canceling statement due to statement timeout`
 - In **RedShift**: `ERROR: Query canceled on user's request`
+- In **MySQL**: `ERROR: Query execution was interrupted, maximum statement execution time exceeded`
 
-Currently, this feature is only available for **PostgreSQL** and **RedShift**.
+Currently, this feature is only available for
+* **PostgreSQL**
+* **RedShift**
+* **MySQL 5.7.8 and above**
 
 <video src="https://cdn.holistics.io/docs/release_note_clips/query_timeout.mov" width="100%" loop controls>
   Sorry, your browser doesn't support embedded videos,
