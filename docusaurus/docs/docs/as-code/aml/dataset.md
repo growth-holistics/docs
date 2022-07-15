@@ -106,13 +106,11 @@ relationships: [
 
 ## FAQs
 
-### Why is my AML Datasets only available in Preview, but not in actual Data Exploration?
+### Why is my AML Datasets only available in Preview, but not in Reporting Tab?
 
 :::info
 
-This section is dedicated for AML 1.0 only. If you are on AML 2.0 or above and encounter this issue, 
-please reach out to Holistics at support@holistics.io. 
-
+This section is dedicated for **AML 1.0** only. In the future, we will release AML 2.0 where the use of `index.aml` is no longer necessary.
 :::
 
 ![](https://cdn.holistics.io/docs/aml/issue.png)
