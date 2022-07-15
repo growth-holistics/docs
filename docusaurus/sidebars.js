@@ -257,22 +257,24 @@ module.exports = {
             'docs/charts/cohort-retention',
             'docs/charts/conversion-funnel',
             'docs/charts/gauge-chart',
-            {
-              type: 'category',
-              label: 'Geo Map',
-              items: [
-              'docs/charts/map',
-              'guides/map/create-filled-map',
-              'guides/map/create-point-map',
-              'guides/map/create-custom-map',
-              'guides/map/create-heatmap',
-              'guides/map/improve-map-precision',
-              ],
-            },
+            
             'docs/charts/metric-kpi',
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Geo Map',
+          items: [
+            'docs/charts/map',
+            'guides/map/create-filled-map',
+            'guides/map/create-point-map',
+            'guides/map/create-custom-map',
+            'guides/map/create-heatmap',
+            'guides/map/improve-map-precision',
+            'docs/supported-location-formats',
           ],
         },
         'docs/reporting/period-over-period',
@@ -302,8 +304,6 @@ module.exports = {
           type: 'category',
           items: [
             'docs/data-format',
-            'docs/supported-location-formats',
-
           ],
         },
         'docs/data-sort',
