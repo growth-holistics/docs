@@ -32,7 +32,10 @@ There are two steps to create a Custom Chart:
 	<summary>(click to see) <b>A typical chart definition</b> looks like this 👇  </summary>
 
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/chart_definition_demo.png)
+<!-- ![](https://cdn.holistics.io/docs/v3/custom-charts/chart_definition_demo.png) -->
+
+
+<img src="https://cdn.holistics.io/docs/v3/custom-charts/chart_definition_demo.png" width="500" height="550"   style={{ display: 'block', margin: "0 auto" }} />
 
 </details>
 
