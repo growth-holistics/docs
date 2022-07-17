@@ -113,7 +113,7 @@ relationships: [
 This section is dedicated for **AML 1.0** only. In the future, we will release AML 2.0 where the use of `index.aml` is no longer necessary.
 :::
 
-![](https://cdn.holistics.io/docs/aml/issue.png)
+<!-- ![](https://cdn.holistics.io/docs/aml/issue.png) -->
 
 
 If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
