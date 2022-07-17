@@ -4,6 +4,9 @@ description: "View the list of SQL databases that Holistics currently support: P
 sidebar_label: "Supported Databases"
 ---
 
+import StickyTable from "react-sticky-table-thead"
+
+
 ## SQL-supported databases
 
 Holistics currently support the following SQL databases/ data sources:
@@ -21,7 +24,255 @@ Holistics currently support the following SQL databases/ data sources:
 
 Since each database has their own unique features, not all functionalities in Holistics are supported across all databases. Below is the matrix table of what we support for each database.
 
-![](https://cdn.holistics.io/docs/v3/connect/supported-database.png)
+<!-- ![](https://cdn.holistics.io/docs/v3/connect/supported-database.png) -->
+
+<table>
+  <StickyTable style={{ width:'120%' }}>
+    <thead style={{ background: "#009F6F", color: "white" }}>
+      <tr>
+        <th colspan="2">Feature</th>
+        <th>PostgreSQL</th>
+        <th>MSSQL</th>
+        <th>MySQL</th>
+        <th>Presto</th>
+        <th>BigQuery</th>
+        <th>Redshift</th>
+        <th>Snowflake</th>
+        <th>AWS Athena</th>
+        <th>Clickhouse</th>
+      </tr>	</thead>	
+      <tbody>
+        <tr>
+          <td colspan="2"><b>Table Model: Create</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>SQL Model: Create</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Import Model: Full import mode</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Import Model: Append import mode</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>No</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Import Model: Incremental import mode</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Import Model: Upsert import mode</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Persistence: Full mode</b></td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Persistence: Append mode</b></td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Persistence: Incremental mode</b></td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Persistence: Upsert mode</b></td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Persistence: Delete persistence</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Modeling: Define Relationship</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Modeling: Create Custom Dimension</b></td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Modeling: Create Measure</b></td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Dataset: Single-model Dataset</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Dataset: Dynamic models Dataset</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Create Dataset-based report</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>On the Roadmap</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Create SQL-based report</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Use 3.0 filters (all data types)</b></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+    </tbody>
+  </StickyTable>
+</table>
 
 ## Support for spreadsheets sources
 
