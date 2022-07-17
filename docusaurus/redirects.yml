@@ -671,6 +671,5 @@ redirects:
 
   - src: /guides/what-is-data-modeling
     dst: /docs/modeling
-
   - src: /guides/model-data
     dst: /docs/modeling
