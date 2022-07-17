@@ -23,7 +23,7 @@ module.exports = {
       appId:  'BH4D9OD16A',
       apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
       indexName: 'holistics',
-      startURLs: ['https://docs.holistics.io/docs/'],
+      startUrls: ['https://docs.holistics.io/docs/'],
       searchParameters: {},
     },
     navbar: {
