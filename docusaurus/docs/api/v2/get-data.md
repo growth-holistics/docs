@@ -19,7 +19,6 @@ Since Holistics uses a async job queuing system to process job, you can't make a
 
 **API Endpoints used:**
 - [Export a Dashboard Widget](https://docs.holistics.io/api/v2/#operation/DashboardWidgetsSubmitExport)
-- [Retrieve Job info](https://docs.holistics.io/api/v2/#operation/JobsGet)
 - [Download an exported job](https://docs.holistics.io/api/v2/#operation/ExportsDownload)
 
 ## Steps
@@ -45,13 +44,71 @@ class HolisticsAPI
 end
 ```
 
-### 3. Submit widget export request
+### 3. (Optional) Preparation step to include Filters in your Dashboard Export 
+
+If you want to include **Filters** in your export, follow these steps:
+
+**1. Get your Dashboard ID**
+
+The Dashboard ID can be retrieved by looking at its URL in the browser. In this sample URL below, the Dashboard ID would be 16076.
+
+<img src="https://cdn.holistics.io/docs/dynamic-filter/dashboard.png" width="500" height="500"/>
+
+**2. Get Filter ID**
+
+Supposed that your dashboard has a sets of filters like the one below. Let's get the ID of the **Date filter** to include it in our export.
+
+<img src="https://cdn.holistics.io/docs/dynamic-filter/filters.png"/>
+
+We will use [Get Dashboard API](http://localhost:3000/api/v2#operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.
+
+```ruby
+curl --location --request GET 'https://secure.holistics.io/api/v2/dashboards/{your_dashboard_id}' \
+--header 'X-Holistics-Key: your_API_key' \
+--header 'Content-Type: application/json' \
+```
+The response would be quite lengthy, but you just need to find the **dynamic_filters** field to get the **Filter ID**.
+
+<img src="https://cdn.holistics.io/docs/dynamic-filter/api-response.png" width="500" height="500"/>
+
+You can then use this Filter ID in the next step. 
+
+
+### 4. Submit widget export request
 
 Make sure you have the DashboardWidget ID in hand. The widget ID can be retrieved by opening up the widget in the dashboard, and look at the `_e` parameter in the URL. For example, 4175 is the widget ID of the below.
 
 ```
 https://secure.holistics.io/dashboards/v3/12345-some-dashboard/?_e=4175
 ```
+:::info (Optional) Include filter conditions in your export 
+If you wish to include a filter condition in your export, first refer to [step 3](#3-optional-include-filters-in-your-dashboard-export) to get your desired **Filter ID**. 
+
+Then, append **dashboard_filter_conditions** in your request body. 
+
+- **dynamic_filter_id** is the Filter ID from step 3.
+- **condition:**
+    - **operator:** refer to [Data Modeling Condition]([https://docs.holistics.io/api/v2#section/DataModelingCondition](https://docs.holistics.io/api/v2#section/DataModelingCondition)) for all available operators.
+    - **values:** is an array of strings or integers that go with the operator.
+
+For example, assuming that you have completed step 3, to apply a **Date Filter** that filters data from 2 months ago to the export, simply include this snippet to your request.
+
+```ruby
+{
+  "dashboard_filter_conditions": [
+    {
+      "dynamic_filter_id": 2335,
+      "condition": {
+        "operator": "matches",
+        "values": [
+          "2 months ago"
+        ]
+      }
+    }
+  ]
+}
+```
+:::
 
 Then we make the call to submit widget export:
 
@@ -78,7 +135,7 @@ end
 
 If successful, this method returns the job ID of the job created.
 
-### 4. Waiting for job to complete
+### 5. Waiting for job to complete
 
 The job will the go to the queue system waiting to be processed. This method below will continuously poll the job's metadata until it is either success, or failure.
 
@@ -110,7 +167,7 @@ class HolisticsAPI
 end
 ```
 
-### 5. Downloading the results
+### 6. Downloading the results
 
 Once the job finishes, we make one final API call to 
 
@@ -130,7 +187,7 @@ end
 
 ```
 
-### 6. Putting things together
+### 7. Putting things together
 
 Once the above class is defined, let's put in a short code to perform all 3 steps to get the data.
 
