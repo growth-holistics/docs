@@ -44,9 +44,9 @@ class HolisticsAPI
 end
 ```
 
-### 3. (Optional) Preparation step to include Filters in your Dashboard Export 
+### 3. (Optional) Get Filters ID for your Dashboard Export 
 
-If you want to include **Filters** in your export, follow these steps:
+If you want to include **Filters** in your export, you will need to get their Filter IDs. Please follow these steps to obtain them:
 
 **1. Get your Dashboard ID**
 
