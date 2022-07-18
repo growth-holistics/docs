@@ -673,3 +673,7 @@ redirects:
     dst: /docs/modeling
   - src: /guides/model-data
     dst: /docs/modeling
+  - src: /guides/add-metadata-on-top-of-physical-tables
+    dst: /docs/add-metadata
+  - src: /docs/persist-model
+    dst: /docs/storage-settings
