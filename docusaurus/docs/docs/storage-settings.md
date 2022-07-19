@@ -13,6 +13,12 @@ We think it would be best if you have a clear understanding of these concepts be
 
 ## Introduction
 
+:::caution Your Holistics DB credentials must have write acccess to enable Storage Settings
+
+Because Holistics will write data to your data warehouse with this setting, ensure that your DB credentials has **write access** before enabling this mode.
+
+:::
+
 In both Holistics's [Import Models](/docs/import-models.md) and [Transform Models](/docs/transform-models.md), Holistics writes data to your data warehouse to either make it available for querying, or to improve query performance. There are four writing modes supported in Holistics:
 
 <!-- ![](https://cdn.holistics.io/docs/v3/data-models/import-model-modes.png) -->
