@@ -9,7 +9,7 @@ We think it would be best if you have a clear understanding of these concepts be
 
 **User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users. 
 
-To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** -> <PersonIcon  style= {{ verticalAlign: "-6" }}>person</PersonIcon>  **Users** tab.
+To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** -> <span style= {{ verticalAlign: "middle" }} class="material-icons"> people </span>   **Users** tab.
 
 ![](https://cdn.holistics.io/docs/user-management/01.png)
 
@@ -19,11 +19,7 @@ To access the **User Management Dashboard**, navigate to your **Team Profile Dro
 There are 3 possible status for a user in the **User Management Dashboard**:
 
 1. **Active:** A user who has accepted the invitation to join your team.
-2. **Pending:** A user who has not accepted the invitation to join your team.
-
-:::info Important
-It is important to note that **pending users are still counted toward the total users allowed in your subscription plan.**
-:::
+2. **Pending:** A user who has not accepted the invitation to join your team. It is important to note that **pending users are still counted toward the total users allowed in your subscription plan.**
 3. **Deleted:** A user who has been terminated from your team.
 
 If a user’s status is **Pending** or **Deleted**, their record in the dashboard would have a label displaying the corresponding state.
