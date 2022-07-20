@@ -1,8 +1,6 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-  - src: /docs/customer-support
-    dst: /docs/support-sla
 
   - src: /docs/holistics-expression
     dst: /docs/expression
