@@ -9,8 +9,7 @@ We think it would be best if you have a clear understanding of these concepts be
 
 **User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users. 
 
-To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** > <span style= {{ verticalAlign: "middle" }} class="material-icons">
-person </span> **Users** tab.
+To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** -> <PersonIcon  style= {{ verticalAlign: "-6" }}>person</PersonIcon>  **Users** tab.
 
 ![](https://cdn.holistics.io/docs/user-management/01.png)
 
@@ -108,3 +107,19 @@ Holistics allows you to control this action for specific users when adding new u
 - Only **Admin** can edit this option
 - Only **Viewers** and **Explorers** are controllable. **Admins** and **Analysts** can still export data by default and this action cannot be adjusted.
 :::
+
+
+## Group Management
+
+### Create a new group
+
+To create a new group, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">groups</span> Groups.
+
+
+
+Click on <span style= {{ verticalAlign: "middle" }} class="material-icons">
+add </span> **New Group**. Enter your new group name and click **Submit**.
+
+![](https://cdn.holistics.io/docs/user-management/07.png)
+
