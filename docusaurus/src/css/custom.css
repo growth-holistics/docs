@@ -6,6 +6,7 @@
  */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
 
 /* You can override the default Infima variables here. */
 :root {
@@ -408,7 +409,4 @@ details {
 main {
   padding-right: calc((100% - 1480px) / 2);
 }
-
-
-
 

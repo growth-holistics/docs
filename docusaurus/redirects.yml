@@ -677,3 +677,5 @@ redirects:
     dst: /docs/add-metadata
   - src: /docs/persist-model
     dst: /docs/storage-settings
+  - src: /docs/model-dependency
+    dst: /docs/transform-models#model-dependencies
