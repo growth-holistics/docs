@@ -58,7 +58,7 @@ To see how many users being counted in your plan, go to the [billing page](https
 ![](https://cdn.holistics.io/docs/billing/user-usage.png)
 
 
-Please note that **both active and pending users** are counted towards the total users in your subscription plan. Refer to [**User Statuses**](../user-management#understand-the-user-status) for a detailed explanation on the differences between the user statuses in Holistics.
+Please note that **both Active and Pending users** are counted towards the total users in your subscription plan. **Deleted or Public users** will not be counted. Refer to [**User Statuses**](../user-management#understand-the-user-status) for a detailed explanation on the differences between the user statuses in Holistics.
 
 ## Adding Users or Objects to your Plan
 
