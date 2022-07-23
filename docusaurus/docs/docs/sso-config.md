@@ -26,5 +26,5 @@ In order to authenticate your users with SSO/SAML in your organization, you need
 
 ## Configure SSO Integrations with Third-party Identity Provider
 
-- [Setup SSO Integration with Okta](okta-setup)
-- [Setup SSO Integration with Azure Active Directory](azure-active-directory)
+- [Setup SSO Integration with Okta]( /docs/okta-setup)
+- [Setup SSO Integration with Azure Active Directory]( /docs/azure-active-directory)
