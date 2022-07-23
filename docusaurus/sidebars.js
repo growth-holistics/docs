@@ -316,6 +316,7 @@ module.exports = {
       // link: { type: 'doc', id: 'dates-and-times' },
       items: [
         'docs/datetimes/timezones',
+        'docs/datetimes/database-setup-for-timezones',
         'docs/datetimes/relative-dates',
         'docs/datetimes/week-start-day',
       ],

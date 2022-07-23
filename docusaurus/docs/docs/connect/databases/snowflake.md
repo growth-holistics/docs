@@ -119,6 +119,12 @@ GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
 
 Now you can start using Holistics to import, transform, and model data in your Snowflake data warehouse.
 
+
+### Step 3: Timezone Setup for Timezone Settings feature
+
+If you want to use [**Timezone Settings**](../../datetimes/timezones) feature in Holistics, additional configurations are needed. Head over to [**Database Setup for Timezone Settings**](../../datetimes/database-setup-for-timezones) for detailed instructions on how to do this.
+
+
 ## FAQs
 
 1. **If I have already had users for Holistics (i.e: user `TEST`), how can I set up permission for this user?**
