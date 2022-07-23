@@ -504,7 +504,16 @@ module.exports = {
           // link: { type: 'doc', id: 'docs/user-authentication' },
           items: [
             'docs/user-authentication',
-            'docs/sso-config',
+            {
+              type: 'category',
+              label: 'SAML/SSO Authentication',
+              // link: { type: 'doc', id: 'docs/user-authentication' },
+              items: [
+                'docs/sso-config',
+                'docs/okta-setup',
+                'docs/azure-active-directory'
+              ]
+            },
           ]
         },
         'docs/monitoring-dashboard',
