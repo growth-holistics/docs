@@ -97,7 +97,10 @@ To add a Custom Dimension in your Data Model:
 
 ### Important Notes
 - Custom dimensions can only refer to fields within the same model. If you need to create a cross-model dimension, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the custom dimension within the model's code or as a custom dimension.
-- You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `CAST( {{ #THIS.field_a }} AS INTEGER )`
+- You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `CAST( {{ #THIS.field_a }} AS INTEGER )`. 
+:::info What is {{ #THIS.field_a }} syntax?
+This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
+:::
 - When you use Persistence settings, Custom Dimensions will not be persisted to the database.
 
 
@@ -185,6 +188,8 @@ measure measure_name {
 - Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
 - Custom measures can only refer to fields within the same model. If you need to create a cross-model measure, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the pre-aggregate and define the measure within the model's code, or create a custom measure.
 - You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `COUNT(CAST( {{ #THIS.field_a }} AS INTEGER ))`
+:::info What is {{ #THIS.field_a }} syntax?
+This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).:::
 - When you use Persistence settings, Custom Measures will not be persisted to the database.
 :::
 
