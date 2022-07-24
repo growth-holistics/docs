@@ -189,7 +189,7 @@ measure measure_name {
 - Custom measures can only refer to fields within the same model. If you need to create a cross-model measure, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the pre-aggregate and define the measure within the model's code, or create a custom measure.
 - You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `COUNT(CAST( {{ #THIS.field_a }} AS INTEGER ))`
 :::info What is {{ #THIS.field_a }} syntax?
-This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).:::
+This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
 - When you use Persistence settings, Custom Measures will not be persisted to the database.
 :::
 
