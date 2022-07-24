@@ -25,7 +25,7 @@ Sometimes, Holistics' default visualization types may not be enough for your bus
 ![](https://cdn.holistics.io/docs/custom-chart/how-custom-chart-works.png)
 
 ### How Custom Chart syntax works
-At the heart of a **Custom Chart** is the chart definition written using [Vega-lite, a grammar of interactive graphics](https://vega.github.io/vega-lite/) combined with [Holistics syntax](../expression/intro).
+At the heart of a **Custom Chart** is the chart definition written using [Vega-lite, a grammar of interactive graphics](https://vega.github.io/vega-lite/) combined with [Holistics syntax](/docs/expression).
 
 The **Vega-lite syntax** specifies how the visualization should look. The **Holistics syntax** is to declare Holistics-specific configurations that make the chart work in **Data Exploration**.
 
