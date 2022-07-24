@@ -1,5 +1,5 @@
 ---
-title: "Syntax for Querying Models"
+title: "Model Field Expression"
 ---
 
 :::tip Knowledge Checkpoint
@@ -74,9 +74,11 @@ Behind the scenes, our query engine will parse the syntaxes into a full, valid S
 It is **recommended** that you use models all the time for consistency and ensure dependency between SQL models.
 
 
-### When Defining Fields
+### {{#THIS.field}} syntax usage
 
-When defining custom dimensions or measures, to refer to a dimension or measure in the same model, the syntax is: `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`
+When defining custom dimensions or measures, to refer to a dimension or measure in the same model, the syntax is: `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`. 
+
+`THIS` keyword is an alias to refer to the current model. 
 
 ![](https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png)
 
