@@ -13,16 +13,23 @@ title: "Custom Charts (Beta)"
 
 ## Introduction
 
-Sometimes, Holistics' default visualization types may not be enough for your business needs. You may want to create charts that we does not support yet, or create a more *customized* chart type with modifications specific to your organization. The **Custom Chart** feature is, therefore, introduced to address this need.
+Sometimes, Holistics' default visualization types may not be enough for your business needs. You may want to use charts that we does not support yet, or create a more *customized* chart type with modifications specific to your organization. The **Custom Chart** feature is, therefore, introduced to **help you create custom, reusable chart templates** that accommodate your needs.
 
 ## High-level Concept
 ### How Custom Chart feature works 
+:::info 
+Only **Admins** are authorized to create custom chart definitions.
+:::
 
-1. An **Admin** creates the **chart definition**.
+**Custom Chart** feature is designed to accommodate custom visualization needs. **Custom Chart** visualization templates that can be used by other people in your organization. 
+
+The creation of a **Custom Chart** typically follows these steps:
+
+1. An **Admin** creates the chart definition.
 2. Other users within the organization create reports from the new Custom Chart type exactly like they would with the existing chart types.
 
 
-![](https://cdn.holistics.io/docs/custom-chart/how-custom-chart-works.png)
+![](https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png)
 
 ### How Custom Chart syntax works
 At the heart of a **Custom Chart** is the chart definition written using [Vega-lite, a grammar of interactive graphics](https://vega.github.io/vega-lite/) combined with [Holistics syntax](/docs/expression).
@@ -30,6 +37,18 @@ At the heart of a **Custom Chart** is the chart definition written using [Vega-l
 The **Vega-lite syntax** specifies how the visualization should look. The **Holistics syntax** is to declare Holistics-specific configurations that make the chart work in **Data Exploration**.
 
 ![](https://cdn.holistics.io/docs/custom-chart/high-level.svg)
+
+## How to add a Custom Chart
+
+Go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">
+settings </span> Settings > Custom Chart and click on **Add a Custom Chart**.
+
+Then add your Custom Chart's name, (optional) icon and definition. Hit <span style= {{ verticalAlign: "middle" }} class="material-icons"> save </span> **Save** to save your newly-created Custom Chart.
+
+
+![](https://cdn.holistics.io/docs/custom-chart/add-custom-chart.png)
+
 
 
 ## Components of a chart definition
@@ -66,31 +85,46 @@ It is important that **string interpolation** be used to create the above compon
 :::
 
 ### 1. Field definition
-The **Field definition** is where you specify what fields will be used to create the custom charts. To learn more about the properties of `field`, visit [Custom Chart properties](custom-chart-properties).
+This is written in **Holistics Syntax**. This section is where you define configurations for the fields in your chart. Holistics will read these configurations and prepare the input boxes to drag-and-drop dataset fields in the Exploration View.
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/field_to_viz_v1.png)
+When you drag the fields into the boxes, the fields' values will be passed into the Vega-lite chart template.
+
+![](https://cdn.holistics.io/docs/custom-chart/custom-chart-01.png)
+
+
+To learn more about the properties of `field`, visit [Custom Chart properties](custom-chart-properties).
 
 ### 2. Option definition
-Option definition is where you define the styling options that users can use in the **Styles tab** in **Data Exploration** view. To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
+This is written in **Holistics Syntax**. This is where you define the styling options your chart accepts, such as tooltip visibility, goal line value or histogram bin size customization, etc. These options can be found in **Styles tab** in **Data Exploration** view. 
 
 For example, you want to give users the option to toggle on/off tooltip. Your Tooltip Option could look something like below:
 
 ![](https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz_v1.png)
 
-### 3. Template definition
-Template is **where you write the Vega specifications** that render the final visualizations. It is denoted with the `@vgl` notation.
+To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
 
-There are 03 compulsory properties for this field:
+### 3. Chart Template definition
+This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition.
+
+Normally, when you define a Vega-lite chart, it is necessary to hardcord the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#1-field-definition) like this. 
+
+```
+"field": @{fields.field_a.name}
+```
+
+This definition is denoted with the `@vgl` notation. There are 03 compulsory properties for this field:
 
 1. **Data:** determines what data will be encoded with the Vega-Lite specifications. To learn more about this property, head over to [Template definition: “data” property](custom-charts#3-template-definition-data-property).
 2. **Mark:** defines the visualization type (bar, line,…) and other customizations
 3. **Encoding:** maps your data to the visual properties of a mark.
 
-To learn more about these fields, head over to [Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/).
 
 ![](https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v2.png)
 
-## Dynamic chart definition with string interpolation
+To learn more about these fields, head over to [Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/).
+
+
+<!-- ## Dynamic chart definition with string interpolation
 
 Typically, one would hard code values inside Vega-lite specifications to render a chart. However, because **you are defining a chart template for other people to use in many use cases**, it is important that your chart definition be *dynamic*, meaning that it will allow others to input their data via the drag-and-drop interface.
 
@@ -107,16 +141,18 @@ In custom chart definition, the string interpolation to refer to the name of a `
 ```json
 //return the data type of the current field
 "field": @{fields.field_name.name}
-```
+``` -->
 
 
-### Where is string interpolation used in the chart definition?
+## How to write Vega-lite Chart Template definition
 
-#### 1. Field definition
+In order to make the Vega-lite syntaxes work with Holistics Exploration UI, i.e to pass the data generated from the drag-and-drop UI to the Vega-Lite specification, you will need to use special syntaxes as detailed below.
+
+### 1. Field definition
 
 A field can have many properties. **To dynamically refer to a field’s property**, we would use the string interpolation syntax `@{fields.field_name.field_property}`.
 
-Learn more about field’s property here: [Custom Chart properties](custom-chart-properties)
+Learn more about field’s property here: [Custom Chart properties](custom-chart-properties).
 
 For example, we have defined two fields called `field a` and `field b`:
 
@@ -138,7 +174,7 @@ We use string interpolation as below to refer to them. Now, whenever the user dr
 
 ![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def.png)
 
-#### 2. Option definition
+### 2. Option definition
 
 We can define options, then refer to them in the other parts of the code without having to copy-paste the same code over and over again.
 
@@ -146,7 +182,7 @@ To **dynamically refer an option definition**, use this syntax: `@{options.optio
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_string_interpolation.png)
 
-#### 3. Template definition: `data` property
+### 3. Template definition: `data` property
 
 It is important to **use the exact code below whenever you see the “data” property in your Template definition**.
 
