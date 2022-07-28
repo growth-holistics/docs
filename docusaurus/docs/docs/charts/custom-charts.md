@@ -55,7 +55,7 @@ The chart definition is comprised of three (03) main parts:
 
 - **[Option definition](custom-charts#option-definition-overview)**<br/>
 
-- **[Template definition](custom-charts#template-definition-overview)**
+- **[Template definition](custom-charts#chart-template-definition-overview)**
 
 
 <!-- ## Components of a chart definition -->
@@ -121,7 +121,7 @@ Normally, when you define a Vega-lite chart, it is necessary to hardcode the cha
 
 This definition is denoted with the `@vgl` notation. There are 03 compulsory properties for this field:
 
-1. **Data:** determines what data will be encoded with the Vega-Lite specifications. To learn more about this property, head over to [Template definition: “data” property](custom-charts#3-template-definition-data-property).
+1. **Data:** determines what data will be encoded with the Vega-Lite specifications. To learn more about this property, head over to [Template definition: “data” property](custom-charts#template-definition-data-property).
 2. **Mark:** defines the visualization type (bar, line,…) and other customizations.
 3. **Encoding:** maps your data to the visual properties of a mark.
 
