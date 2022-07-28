@@ -179,7 +179,8 @@ fields {
 
 We use string interpolation as below to refer to them. Now, whenever the user drags a field into section `field a` or `field b`, that field’s value will be used in x-axis or y-axis respectively.
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def.png)
+<!-- ![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def.png) -->
+![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def1.png)
 
 ### Option definition
 
@@ -187,7 +188,8 @@ We can define options, then refer to them in the other parts of the code without
 
 To **dynamically refer an option definition**, use this syntax: `@{options.option_name.value}`.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_string_interpolation.png)
+<!-- ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_string_interpolation.png) -->
+![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/string_interpolation_option_def.png)
 
 ### Template definition: `data` property
 
@@ -201,6 +203,44 @@ The string `values` is implicitly defined by Holistics to refer to the data that
 	"values": @{values}
 }
 ```
+
+## How to apply Holistics Format to your Chart fields
+
+To render your Custom Chart with the format settings specified by Data Explorers in the Exploration UI, you can dynamically pass them to the Vega-lite specification.
+
+To do so, simply add the 2 properties below to your fields in the Template definition:
+
+- `"format": @{fields.field_name.format}`
+- `"formatType": "holisticsFormat"` (a custom format type Holistics registered with Vega-Lite)
+
+For example:
+
+```json
+... 
+"encoding": {
+		"x": {
+	      "field": @{fields.a.name},
+	      "type": "nominal",
+				"axis": {
+					"format": @{fields.a.format},
+          "formatType": "holisticsFormat"
+		    }
+    },
+		"y": {
+	      "field": @{fields.b.name},
+	      "type": "quantitative",
+				"axis": {
+					"format": @{fields.b.format},
+          "formatType": "holisticsFormat"
+	      }
+    }
+}
+...
+```
+
+The example above shows how to apply Holistics format to the field’s Axis label. 
+
+You can also apply it to Legend, Header, Tooltips, etc. in the same way. Please refer to [Format | Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/format.html#formatting-axis-legend-and-header-labels) for more details.
 
 ## Acknowledgments
 
