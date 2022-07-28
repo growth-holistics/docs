@@ -284,6 +284,7 @@ module.exports = {
             label: 'Custom Charts (Beta)',
             items: [
               'docs/charts/custom-charts',
+              'docs/custom-chart-tips-and-tricks',
               'guides/create-custom-chart-from-vega-lite-lib',
               'docs/charts/custom-chart-properties',
             ],
