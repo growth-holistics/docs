@@ -15,31 +15,23 @@ title: "Custom Charts (Beta)"
 
 Sometimes, Holistics' default visualization types may not be enough for your business needs. You may want to use charts that we does not support yet, or create a more *customized* chart type with modifications specific to your organization. The **Custom Chart** feature is, therefore, introduced to **help you create custom, reusable chart templates** that accommodate your needs.
 
-## High-level Concept
-### How Custom Chart feature works 
+## How Custom Chart feature works 
 :::info 
 Only **Admins** are authorized to create custom chart definitions.
 :::
 
-**Custom Chart** feature is designed to accommodate custom visualization needs. **Custom Chart** visualization templates that can be used by other people in your organization. 
+<!-- **Custom Chart** feature is designed to accommodate custom visualization needs.  -->
+
+**Custom Chart** visualization are user-defined chart templates that can be used by other people in your organization. 
 
 The creation of a **Custom Chart** typically follows these steps:
 
-1. An **Admin** creates the chart definition.
+1. An **Admin** creates the chart definition. This chart type will then be available in the Data Exploration UI to be selected. 
 2. Other users within the organization create reports from the new Custom Chart type exactly like they would with the existing chart types.
-
 
 ![](https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png)
 
-### How Custom Chart syntax works
-At the heart of a **Custom Chart** is the chart definition written using [Vega-lite, a grammar of interactive graphics](https://vega.github.io/vega-lite/) combined with [Holistics syntax](/docs/expression).
-
-The **Vega-lite syntax** specifies how the visualization should look. The **Holistics syntax** is to declare Holistics-specific configurations that make the chart work in **Data Exploration**.
-
-![](https://cdn.holistics.io/docs/custom-chart/high-level.svg)
-
-## How to add a Custom Chart
-
+### How to add a Custom Chart
 Go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">
 settings </span> Settings > Custom Chart and click on **Add a Custom Chart**.
@@ -49,9 +41,24 @@ Then add your Custom Chart's name, (optional) icon and definition. Hit <span sty
 
 ![](https://cdn.holistics.io/docs/custom-chart/add-custom-chart.png)
 
+## How Custom Chart syntax works
+At the heart of a **Custom Chart** is the chart definition written using [Vega-lite, a grammar of interactive graphics](https://vega.github.io/vega-lite/) combined with [Holistics syntax](/docs/expression).
+
+The **Vega-lite syntax** specifies how the visualization should look. The **Holistics syntax** is to declare Holistics-specific configurations that make the chart work in **Data Exploration**.
+
+![](https://cdn.holistics.io/docs/custom-chart/break-down1.png)
 
 
-## Components of a chart definition
+The chart definition is comprised of three (03) main parts:
+
+- **[Field definition](custom-charts#1-field-definition)**<br/>
+
+- **[Option definition](custom-charts#2-option-definition)**<br/>
+
+- **[Template definition](custom-charts#3-template-definition)**
+
+
+<!-- ## Components of a chart definition -->
 
 
 
@@ -70,19 +77,19 @@ Then add your Custom Chart's name, (optional) icon and definition. Hit <span sty
 **Only Admins are authorized** to create custom chart definitions.
 ::: -->
 
-The chart definition is comprised of three (03) main parts:
+<!-- The chart definition is comprised of three (03) main parts:
 
 - **[Field definition](custom-charts#1-field-definition)**<br/>
 
 - **[Option definition](custom-charts#2-option-definition)**<br/>
 
-- **[Template definition](custom-charts#3-template-definition)**
+- **[Template definition](custom-charts#3-template-definition)** -->
 
 
 
-:::tip **Use string interpolation in your chart definition**
+<!-- :::tip **Use string interpolation in your chart definition**
 It is important that **string interpolation** be used to create the above components to make them dynamic. For more information, head over to **[Dynamic chart definition with string interpolation](custom-charts.md#where-is-string-interpolation-used-in-the-chart-definition)**.
-:::
+::: -->
 
 ### 1. Field definition
 This is written in **Holistics Syntax**. This section is where you define configurations for the fields in your chart. Holistics will read these configurations and prepare the input boxes to drag-and-drop dataset fields in the Exploration View.
@@ -106,7 +113,7 @@ To learn more about the properties of `option`, visit [Custom Chart properties](
 ### 3. Chart Template definition
 This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition.
 
-Normally, when you define a Vega-lite chart, it is necessary to hardcord the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#1-field-definition) like this. 
+Normally, when you define a Vega-lite chart, it is necessary to hardcode the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#1-field-definition) like this. 
 
 ```
 "field": @{fields.field_a.name}
@@ -209,51 +216,6 @@ Not supported in this beta:
 :::caution
 Dashboard email and Slack schedules will continue to send but there will empty spaces where Custom charts fail to render. We recommend sending tests to determine if your schedules will be adversely affected.
 :::
-
-## Tips and Tricks
-
-#### 1. Quickly know how many fields you should define
-
-To know how many fields are required for the chart, you can look at the sample data or at the “encoding” section to see how many fields are defined.
-
-In the example below, we can see that there are two fields required: “a” and “b”.
-
-![](https://cdn.holistics.io/docs/v3/custom-charts/tip_how_many_fields.png)
-
-#### 2. Avoid repetition of string interpolation statements
-
-If you need to refer to a field many times in the code, you can use “transform” property to assign a string interpolation to a constant.
-
-For example, we have two fields `x_axis` and `measure` and we don’t want to repeat writing `@{fields.x_axis.name}` and `@{fields.measure.name}` later in the code. We will assign them to “label” and “amount” respectively as below:
-
-```json
-"transform": [
-	{
-		"as": "label",
-		"calculate": "datum['@{fields.x_axis.name | raw}']"
-	},
-	{
-		"as": "amount",
-		"calculate": "datum['@{fields.measure.name | raw}']"
-		}
-]
-```
-
-#### 3. Customize the overall look of the chart
-
-Vega-lite provides plenty of pre-defined themes for your visualization.
-
-- When you view an example from the Vega-Lite library, click on "View this example in the online editor” to open the Vega editor.
-
-  ![](https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_1.png)
-
-- Navigate to the CONFIG tab, choose your preferred theme, then copy all the code displayed on the screen
-
-  ![](https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_2.png)
-
-- In your Chart definition, create a property called `"config"` at the root level of “template”. Copy and paste the code snippet of the theme into this `"config"` property. Click Submit and enjoy the result!
-
-  ![](https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_3.png)
 
 
 
