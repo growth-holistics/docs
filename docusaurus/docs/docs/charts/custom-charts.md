@@ -22,13 +22,13 @@ Only **Admins** are authorized to create custom chart definitions.
 
 <!-- **Custom Chart** feature is designed to accommodate custom visualization needs.  -->
 
-**Custom Chart** visualization are user-defined chart templates that can be used by other people in your organization. 
+**Custom Charts** are user-defined chart templates written using **Holistics** and [**Vega-lite**](https://vega.github.io/vega-lite/) syntax. Once created, it is available to everyone in your organization to use.
 
 The creation of a **Custom Chart** typically follows these steps:
 
-1. An **Admin** creates the chart definition. This chart type will then be available in the Data Exploration UI to be selected. 
-2. Other users within the organization create reports from the new Custom Chart type exactly like they would with the existing chart types.
-
+1. An **Admin** creates the chart definition. This chart type will then be available in the Data Exploration UI. 
+2. Other users within the organization can select the new chart type to build reports.
+   
 ![](https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png)
 
 ### How to add a Custom Chart
@@ -101,7 +101,7 @@ When you drag the fields into the boxes, the fields' values will be passed into 
 
 To learn more about the properties of `field`, visit [Custom Chart properties](custom-chart-properties).
 
-### Option definition overview
+### Option definition Overview
 This is written in **Holistics Syntax**. This is where you define the styling options your chart accepts, such as tooltip visibility, goal line value or histogram bin size customization, etc. These options can be found in **Styles tab** in **Data Exploration** view. 
 
 For example, you want to give users the option to toggle on/off tooltip. Your Tooltip Option could look something like below:
@@ -110,7 +110,7 @@ For example, you want to give users the option to toggle on/off tooltip. Your To
 
 To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
 
-### Chart Template definition overview
+### Chart Template definition Overview
 This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition.
 
 Normally, when you define a Vega-lite chart, it is necessary to hardcode the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#1-field-definition) like this. 
