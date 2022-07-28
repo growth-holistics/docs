@@ -201,18 +201,42 @@ Dataset general_dataset {
 
 In order to publish what you have been preparing to production and let your business users to explore and get insights from your set of data, you need to click Deploy to Production.
 
-**Step 1**: Do note that before deploying, you need to create a file called `index.aml` and include all the links to the datasets that you wish to deploy to production for your Business Users to explore.
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs defaultValue="2.0"
+values={[
+{label: "AML 1.0", value: '1.0'},
+{label: "AML 2.0", value: '2.0'},
+]}>
+
+  <TabItem value="1.0">
+
+:::caution This section below is only applicable to AML 1.0
+AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](../index-aml-file).
+::: 
+
+**Extra step for AML 1.0:** Do note that before deploying, you need to create a file called `index.aml` and include all the links to the datasets that you wish to deploy to production for your Business Users to explore.
 
 ![index.aml file example](https://i.imgur.com/Lz78ZJQ.png)
 
 In the example above, I want to publish two datasets `raw_ecommerce` and `general_dataset` and leave other datasets untouched by Business Users in Reporting. 
 
-**Step 2**: Click Deploy to Production
+  </TabItem>
+
+  <TabItem value="2.0">
+  </TabItem>
+
+</Tabs>
+
+**Step 1**: Click Deploy to Production
 
 ![Deploy to production](https://i.imgur.com/Ujtk93P.png)
 
-**Step 3**: Check your Dataset in Reporting
+**Step 2**: Check your Dataset in Reporting
 
 ![](https://i.imgur.com/62V7CSz.png)
 
 For more information about the deployment process, please refer to [Getting your changes from Development to Production](/docs/as-code/development/dev-prod-mode#getting-your-changes-from-development-to-production)
+
+>

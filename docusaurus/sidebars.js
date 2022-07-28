@@ -375,6 +375,7 @@ module.exports = {
           type: 'category',
           label: 'Development Concept',
           items: [
+            'docs/index-aml-file',
             'docs/as-code/development/project',
             'docs/as-code/development/dev-prod-mode',
           ],
