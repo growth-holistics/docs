@@ -108,15 +108,16 @@ relationships: [
 
 ### Why is my AML Datasets only available in Preview, but not in Reporting Tab?
 
-:::info
+:::caution
 
-This section is dedicated for **AML 1.0** only. In the future, we will release AML 2.0 where the use of `index.aml` is no longer necessary.
+This page is applicable to **AML 1.0** only. AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](../../index-aml-file).
 :::
 
 <!-- ![](https://cdn.holistics.io/docs/aml/issue.png) -->
 
+See [Your Dataset is able to be explored in Preview mode, but it is not available in Production](../../index-aml-file#your-dataset-is-able-to-be-explored-in-preview-mode-but-it-is-not-available-in-production) for mor information.
 
-If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
+<!-- If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
 
 To make AML Datasets available for Data Exploration, please follow these steps:
 
@@ -128,5 +129,5 @@ To make AML Datasets available for Data Exploration, please follow these steps:
 
   > **Step 4:** *Deploy to production* to make the changes live. 
 
-![](https://cdn.holistics.io/docs/aml/index.aml.png)
+![](https://cdn.holistics.io/docs/aml/index.aml.png) -->
 
