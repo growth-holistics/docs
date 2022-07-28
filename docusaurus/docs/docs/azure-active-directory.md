@@ -44,7 +44,7 @@ Depending on your [data center](data-centers#how-do-i-know-which-data-center-im-
 
 ![](https://cdn.holistics.io/docs/azure-sso/map-holistics-values-to-azure.png)
 
-1. Click **Save** to save the configuration. 
+2. Click **Save** to save the configuration. 
 
 
 ### Section 2: Attributes & Claims section
