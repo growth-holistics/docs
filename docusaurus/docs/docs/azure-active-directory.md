@@ -56,13 +56,27 @@ By default, there is an attribute name **emailaddress** in AzureAD. Change this 
 
 ### Section 3: SAML Signing Certificate 
 
-Download **Certificate (Base64)** from the section. Copy its content and paste it into the **Certificate** box of your **SSO Configurations** in **Holistics** (depending on your [data center](data-centers#how-do-i-know-which-data-center-im-on): https://your_host.holistics.io/.holistics.io/manage/settings#sso).
+Download **Certificate (Base64)** from the section. Copy its content and paste it into the **Certificate** box of your **SSO Configurations** in **Holistics**.
+
+:::info 
+Depending on your [data center](data-centers#how-do-i-know-which-data-center-im-on), your SSO Configurations URL would be:
+- EU server: https://eu.holistics.io/manage/settings#sso.
+- APAC server: https://secure.holistics.io/manage/settings#sso.
+- US server:  https://us.holistics.io/manage/settings#sso.
+:::
 
 ![](https://cdn.holistics.io/docs/azure-sso/certificate.png)
 
 ### Section 4: Set up Holistics 
 
-1. Copy the **Login URL** in the Azure section and paste it to **Identity Provider Single Sign On URL** in your **SSO Configurations** in **Holistics** (depending on your [data center](data-centers#how-do-i-know-which-data-center-im-on): https://your_host.holistics.io/.holistics.io/manage/settings#sso).
+Copy the **Login URL** in the Azure section and paste it to **Identity Provider Single Sign On URL** in your **SSO Configurations** in **Holistics**.
+
+:::info 
+Depending on your [data center](data-centers#how-do-i-know-which-data-center-im-on), your SSO Configurations URL would be:
+- EU server: https://eu.holistics.io/manage/settings#sso.
+- APAC server: https://secure.holistics.io/manage/settings#sso.
+- US server:  https://us.holistics.io/manage/settings#sso.
+:::
 
 ![](https://cdn.holistics.io/docs/azure-sso/login-url.png)
 
