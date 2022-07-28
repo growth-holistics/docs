@@ -51,11 +51,11 @@ The **Vega-lite syntax** specifies how the visualization should look. The **Holi
 
 The chart definition is comprised of three (03) main parts:
 
-- **[Field definition](custom-charts#1-field-definition)**<br/>
+- **[Field definition](custom-charts#field-definition-overview)**<br/>
 
-- **[Option definition](custom-charts#2-option-definition)**<br/>
+- **[Option definition](custom-charts#option-definition-overview)**<br/>
 
-- **[Template definition](custom-charts#3-template-definition)**
+- **[Template definition](custom-charts#template-definition-overview)**
 
 
 <!-- ## Components of a chart definition -->
@@ -111,9 +111,9 @@ For example, you want to give users the option to toggle on/off tooltip. Your To
 To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
 
 ### Chart Template definition Overview
-This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition.
+This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition, format.
 
-Normally, when you define a Vega-lite chart, it is necessary to hardcode the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#1-field-definition) like this. 
+Normally, when you define a Vega-lite chart, it is necessary to hardcode the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#field-definition-overview) like this. 
 
 ```
 "field": @{fields.field_a.name}
@@ -122,7 +122,7 @@ Normally, when you define a Vega-lite chart, it is necessary to hardcode the cha
 This definition is denoted with the `@vgl` notation. There are 03 compulsory properties for this field:
 
 1. **Data:** determines what data will be encoded with the Vega-Lite specifications. To learn more about this property, head over to [Template definition: “data” property](custom-charts#3-template-definition-data-property).
-2. **Mark:** defines the visualization type (bar, line,…) and other customizations
+2. **Mark:** defines the visualization type (bar, line,…) and other customizations.
 3. **Encoding:** maps your data to the visual properties of a mark.
 
 
@@ -186,7 +186,7 @@ We use string interpolation as below to refer to them. Now, whenever the user dr
 
 We can define options, then refer to them in the other parts of the code without having to copy-paste the same code over and over again.
 
-To **dynamically refer an option definition**, use this syntax: `@{options.option_name.value}`.
+To **dynamically refer an option definition**, use this syntax: `@{options.option_name}`.
 
 <!-- ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_string_interpolation.png) -->
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/string_interpolation_option_def.png)
