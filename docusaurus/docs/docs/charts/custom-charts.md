@@ -91,7 +91,7 @@ The chart definition is comprised of three (03) main parts:
 It is important that **string interpolation** be used to create the above components to make them dynamic. For more information, head over to **[Dynamic chart definition with string interpolation](custom-charts.md#where-is-string-interpolation-used-in-the-chart-definition)**.
 ::: -->
 
-### 1. Field definition
+### Field definition Overview
 This is written in **Holistics Syntax**. This section is where you define configurations for the fields in your chart. Holistics will read these configurations and prepare the input boxes to drag-and-drop dataset fields in the Exploration View.
 
 When you drag the fields into the boxes, the fields' values will be passed into the Vega-lite chart template.
@@ -101,7 +101,7 @@ When you drag the fields into the boxes, the fields' values will be passed into 
 
 To learn more about the properties of `field`, visit [Custom Chart properties](custom-chart-properties).
 
-### 2. Option definition
+### Option definition overview
 This is written in **Holistics Syntax**. This is where you define the styling options your chart accepts, such as tooltip visibility, goal line value or histogram bin size customization, etc. These options can be found in **Styles tab** in **Data Exploration** view. 
 
 For example, you want to give users the option to toggle on/off tooltip. Your Tooltip Option could look something like below:
@@ -110,7 +110,7 @@ For example, you want to give users the option to toggle on/off tooltip. Your To
 
 To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
 
-### 3. Chart Template definition
+### Chart Template definition overview
 This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition.
 
 Normally, when you define a Vega-lite chart, it is necessary to hardcode the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#1-field-definition) like this. 
@@ -155,7 +155,7 @@ In custom chart definition, the string interpolation to refer to the name of a `
 
 In order to make the Vega-lite syntaxes work with Holistics Exploration UI, i.e to pass the data generated from the drag-and-drop UI to the Vega-Lite specification, you will need to use special syntaxes as detailed below.
 
-### 1. Field definition
+### Field definition
 
 A field can have many properties. **To dynamically refer to a field’s property**, we would use the string interpolation syntax `@{fields.field_name.field_property}`.
 
@@ -181,7 +181,7 @@ We use string interpolation as below to refer to them. Now, whenever the user dr
 
 ![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def.png)
 
-### 2. Option definition
+### Option definition
 
 We can define options, then refer to them in the other parts of the code without having to copy-paste the same code over and over again.
 
@@ -189,7 +189,7 @@ To **dynamically refer an option definition**, use this syntax: `@{options.optio
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_string_interpolation.png)
 
-### 3. Template definition: `data` property
+### Template definition: `data` property
 
 It is important to **use the exact code below whenever you see the “data” property in your Template definition**.
 
