@@ -94,7 +94,7 @@ EXPLAIN ANALYZE on a SQL query reveals the query plan of that query. It is usefu
    
     Copy the generated SQL from step 1 and append EXPLAIN ANALYZE to it. Then, run the whole query in your DB Engine. Send it to Holistics if you are not sure on how to interpret the result.
 
-    To visualize the query plan and see which parts take up the most time, you can paste the query plan into a visualization tool like [explain.depesz.com](explain.depesz.com). 
+    To visualize the query plan and see which parts take up the most time, you can paste the query plan into a visualization tool like <a href="explain.depesz.com">explain.depesz.com</a>. 
 
 **Snowflake:**
 
