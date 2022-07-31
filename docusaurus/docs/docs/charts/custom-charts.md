@@ -91,7 +91,7 @@ The chart definition is comprised of three (03) main parts:
 It is important that **string interpolation** be used to create the above components to make them dynamic. For more information, head over to **[Dynamic chart definition with string interpolation](custom-charts.md#where-is-string-interpolation-used-in-the-chart-definition)**.
 ::: -->
 
-### Field definition Overview
+### Field definition overview
 This is written in **Holistics Syntax**. This section is where you define configurations for the fields in your chart. Holistics will read these configurations and prepare the input boxes to drag-and-drop dataset fields in the Exploration View.
 
 When you drag the fields into the boxes, the fields' values will be passed into the Vega-lite chart template.
@@ -101,7 +101,7 @@ When you drag the fields into the boxes, the fields' values will be passed into 
 
 To learn more about the properties of `field`, visit [Custom Chart properties](custom-chart-properties).
 
-### Option definition Overview
+### Option definition overview
 This is written in **Holistics Syntax**. This is where you define the styling options your chart accepts, such as tooltip visibility, goal line value or histogram bin size customization, etc. These options can be found in **Styles tab** in **Data Exploration** view. 
 
 For example, you want to give users the option to toggle on/off tooltip. Your Tooltip Option could look something like below:
@@ -110,7 +110,7 @@ For example, you want to give users the option to toggle on/off tooltip. Your To
 
 To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
 
-### Chart Template definition Overview
+### Chart Template definition overview
 This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition, format.
 
 Normally, when you define a Vega-lite chart, it is necessary to hardcode the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#field-definition-overview) like this. 
@@ -182,6 +182,43 @@ We use string interpolation as below to refer to them. Now, whenever the user dr
 <!-- ![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def.png) -->
 ![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def1.png)
 
+
+**Apply Holistics Format to the Vega-lite fields**
+
+
+To render your Custom Chart with the format settings specified by Data Explorers in the Exploration UI, you can dynamically pass them to the Vega-lite specification.
+
+To do so, simply add the 2 properties below to your fields in the Template definition:
+
+- `"format": @{fields.field_name.format}`
+- `"formatType": "holisticsFormat"` (a custom format type Holistics registered with Vega-Lite)
+
+For example, to apply Holistics format to the fields' axis labels:
+
+```json 
+"encoding": {
+	"x": {
+		"field": @{fields.a.name},
+		"type": "nominal",
+			"axis": {
+				"format": @{fields.a.format},
+				"formatType": "holisticsFormat"
+		}
+	},
+	"y": {
+		"field": @{fields.b.name},
+		"type": "quantitative",
+			"axis": {
+				"format": @{fields.b.format},
+				"formatType": "holisticsFormat"
+		}
+	}
+}
+```
+
+You can also apply it to Legend, Header, Tooltips, etc. in the same way. Please refer to [Format | Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/format.html#formatting-axis-legend-and-header-labels) for more details.
+
+
 ### Option definition
 
 We can define options, then refer to them in the other parts of the code without having to copy-paste the same code over and over again.
@@ -203,44 +240,6 @@ The string `values` is implicitly defined by Holistics to refer to the data that
 	"values": @{values}
 }
 ```
-
-## How to apply Holistics Format to your Chart fields
-
-To render your Custom Chart with the format settings specified by Data Explorers in the Exploration UI, you can dynamically pass them to the Vega-lite specification.
-
-To do so, simply add the 2 properties below to your fields in the Template definition:
-
-- `"format": @{fields.field_name.format}`
-- `"formatType": "holisticsFormat"` (a custom format type Holistics registered with Vega-Lite)
-
-For example:
-
-```json
-... 
-"encoding": {
-		"x": {
-	      "field": @{fields.a.name},
-	      "type": "nominal",
-				"axis": {
-					"format": @{fields.a.format},
-          "formatType": "holisticsFormat"
-		    }
-    },
-		"y": {
-	      "field": @{fields.b.name},
-	      "type": "quantitative",
-				"axis": {
-					"format": @{fields.b.format},
-          "formatType": "holisticsFormat"
-	      }
-    }
-}
-...
-```
-
-The example above shows how to apply Holistics format to the field’s Axis label. 
-
-You can also apply it to Legend, Header, Tooltips, etc. in the same way. Please refer to [Format | Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/format.html#formatting-axis-legend-and-header-labels) for more details.
 
 ## Acknowledgments
 
