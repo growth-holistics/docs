@@ -441,6 +441,8 @@ module.exports = {
           items: [
             'docs/report-performance',
             'guides/optimize-holistics-reporting-performance',
+            'docs/job-queue-optimization',
+            'docs/investigate-and-troubleshoot-dw-issues'
           ],
         },
         {
