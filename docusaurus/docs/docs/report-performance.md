@@ -70,13 +70,15 @@ Based on our experience, this step usually **takes the most time** in the report
 
 **How can I troubleshoot this issue?**
 
-- Check the executed query of the report, run them through profiling tools (“EXPLAIN” or “ANALYZE” query) to see the complexity breakdown.
+Head over to [Investigate and troubleshoot data warehouse issues](investigate-and-troubleshoot-dw-issues) for detailed instructions on how to deal with this issue.
+
+<!-- - Check the executed query of the report, run them through profiling tools (“EXPLAIN” or “ANALYZE” query) to see the complexity breakdown.
 - Check if underlying data tables contain a lot of records.
 - Check the workload of your data warehouse’s servers at the time of execution.
     - Some helpful metrics:
         - CPU usage
         - Memory usage
-        - Database locks (amount, duration)
+        - Database locks (amount, duration) -->
 
 ### Result set taking a long time to transfer from your database to Holistics servers or from Holistics servers to your browser
 
