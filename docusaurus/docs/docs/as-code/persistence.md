@@ -8,6 +8,9 @@ We think it would be best if you have a clear understanding of these concepts be
 - [Create Storage Settings (or Persistence) for 4.0 Query Model](../transform-models#enable-storage-settings-model-persistence-for-holistics-40)
 :::
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 :::info
  Only the Production version of your Persistence(s) will be executed. Therefore, please remember to **DEPLOY TO PRODUCTION** when you create (or modify) a Persistence for Holistics to execute it properly. 
 :::
@@ -147,7 +150,15 @@ This option is used to trigger your persistence based on a certain condition or 
 
 ### Schedule trigger
 
-Your persistence will be executed at the exact time that you have set. Schedule trigger will be defined in the `schedules.aml` file like below
+Your persistence will be executed at the exact time that you have set. Schedule trigger will be defined in the `schedules.aml` file like below.
+
+<Tabs defaultValue="2.0"
+values={[
+{label: "AML 1.0", value: '1.0'},
+{label: "AML 2.0", value: '2.0'},
+]}>
+
+  <TabItem value="1.0">
 
 ```jsx
 import './cancelled_orders.model.aml' { orders, cancelled_orders }
@@ -155,11 +166,26 @@ import './cancelled_orders.model.aml' { orders, cancelled_orders }
 const schedules = [
   // Schedule orders model to run every 10 minutes
 	Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
-	
 	// Schedule cancelled_orders model to run once an hour
 	Schedule { models: [cancelled_orders], cron: '0 * * * *' }
 ]
 ```
+  </TabItem>
+
+  <TabItem value="2.0">
+
+  ```jsx
+
+const schedules = [
+  // Schedule orders model to run every 10 minutes
+	Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
+	// Schedule cancelled_orders model to run once an hour
+	Schedule { models: [cancelled_orders], cron: '0 * * * *' }
+]
+```
+
+  </TabItem>
+</Tabs>
 
 Holistics will scan the file `schedule.aml` and rely on the model name plus its corresponding schedule to build the related persisted table at the time set.
 
