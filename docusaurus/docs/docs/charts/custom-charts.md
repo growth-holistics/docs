@@ -183,7 +183,7 @@ We use string interpolation as below to refer to them. Now, whenever the user dr
 ![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def1.png)
 
 
-**Apply Holistics Format to the Vega-lite fields**
+#### Apply Holistics Format to the Vega-lite fields
 
 
 To render your Custom Chart with the format settings specified by Data Explorers in the Exploration UI, you can dynamically pass them to the Vega-lite specification.
