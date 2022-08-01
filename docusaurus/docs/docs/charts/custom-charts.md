@@ -197,23 +197,23 @@ For example, to apply Holistics format to the fields' axis labels:
 
 ```json 
 "encoding": {
-	"x": {
+	"x":{ 
 		"field": @{fields.a.name},
 		"type": "nominal",
 			"axis": {
 				"format": @{fields.a.format},
 				"formatType": "holisticsFormat"
-		}
-	},
-	"y": {
+			}
+		},
+	"y":{
 		"field": @{fields.b.name},
 		"type": "quantitative",
 			"axis": {
 				"format": @{fields.b.format},
 				"formatType": "holisticsFormat"
+			}
 		}
 	}
-}
 ```
 
 You can also apply it to Legend, Header, Tooltips, etc. in the same way. Please refer to [Format | Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/format.html#formatting-axis-legend-and-header-labels) for more details.
