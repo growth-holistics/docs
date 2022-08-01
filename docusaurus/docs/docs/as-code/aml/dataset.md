@@ -13,7 +13,8 @@ Please note that the dataset file has the extension `.dataset.aml`. Its full nam
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
-
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 ## Dataset syntax definition 
 
@@ -76,14 +77,22 @@ models              | Specify which models will be used in the dataset
 
 ## Dataset syntax example 
 
+<Tabs defaultValue="2.0"
+values={[
+{label: "AML 1.0", value: '1.0'},
+{label: "AML 2.0", value: '2.0'},
+]}>
+
+  <TabItem value="1.0">
+
 ```jsx
 import '../models/base-model/users.model.aml' { users }
 import '../models/base-model/orders.model.aml' { orders } 
 
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
-  description: "This Dataset is about Ecommerce data nha"
-	owner: 'khai@holistics.io'
+  description: "This Dataset is about Ecommerce data"
+	owner: 'demo@holistics.io'
   
   data_source_name: 'demodb'
 
@@ -95,9 +104,36 @@ Dataset raw_ecommerce {
 relationships: [
   // define relationship between orders and users is many to one
   rel(rel_expr: orders.user_id > users.id, active: true)
-]
+  ]
 }
 ```
+  </TabItem>
+
+  <TabItem value="2.0">
+
+```jsx
+// You don't need import statements in AML 2.0
+
+Dataset raw_ecommerce {
+  label: 'Raw Ecommerce'
+  description: "This Dataset is about Ecommerce data"
+	owner: 'demo@holistics.io'
+  
+  data_source_name: 'demodb'
+
+  models: [
+    users,
+    orders
+  ]
+
+relationships: [
+  // define relationship between orders and users is many to one
+  rel(rel_expr: orders.user_id > users.id, active: true)
+  ]
+}
+```
+  </TabItem>
+</Tabs>
 
 **The output**
 
@@ -106,19 +142,18 @@ relationships: [
 
 ## FAQs
 
-### Why is my AML Datasets only available in Preview, but not in actual Data Exploration?
+### Why is my AML Datasets only available in Preview, but not in Reporting Tab?
 
-:::info
+:::caution
 
-This section is dedicated for AML 1.0 only. If you are on AML 2.0 or above and encounter this issue, 
-please reach out to Holistics at support@holistics.io. 
-
+This page is applicable to **AML 1.0** only. AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](../../index-aml-file).
 :::
 
-![](https://cdn.holistics.io/docs/aml/issue.png)
+<!-- ![](https://cdn.holistics.io/docs/aml/issue.png) -->
 
+See [Your Dataset is able to be explored in Preview mode, but it is not available in Production](../../index-aml-file#your-dataset-is-able-to-be-explored-in-preview-mode-but-it-is-not-available-in-production) for mor information.
 
-If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
+<!-- If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
 
 To make AML Datasets available for Data Exploration, please follow these steps:
 
@@ -130,5 +165,5 @@ To make AML Datasets available for Data Exploration, please follow these steps:
 
   > **Step 4:** *Deploy to production* to make the changes live. 
 
-![](https://cdn.holistics.io/docs/aml/index.aml.png)
+![](https://cdn.holistics.io/docs/aml/index.aml.png) -->
 

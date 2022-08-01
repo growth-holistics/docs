@@ -4,16 +4,32 @@ title: "How to create a Custom Chart from Vega-Lite library"
 
 Besides default visualization types, you can create and customize your own charts in Holistics using [Vega-lite - a grammar of interactive graphics](https://vega.github.io/vega-lite/). 
 
+## Quick Custom Chart Overview
+
+:::info 
+Only **Admins** are authorized to create custom chart definitions.
+:::
+
+**Custom Charts** are user-defined chart templates written using **Holistics** and [**Vega-lite**](https://vega.github.io/vega-lite/) syntax. Once created, it is available to everyone in your organization to use.
+
+The creation of a **Custom Chart** typically follows these steps:
+
+1. An **Admin** creates the chart definition. This chart type will then be available in the Data Exploration UI. 
+2. Other users within the organization can select the new chart type to build reports from it.
+
+![](https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png)
+
+
+## Step 1: Create your first Custom chart using AML
+
 This tutorial will walk you through the steps to create a Vega-Lite’s [Simple Bar Chart](https://vega.github.io/vega-lite/examples/bar.html) in Holistics. This is our expected output:
 
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/how-to/how_to_intro.png)
 
 To create this Simple Bar Chart, you need to go through 2 main steps:
 
-1. Create the Custom chart using [Holistics AML](https://docs.holistics.io/docs/as-code)
-2. Create the report
-
-## 1. Create the Custom chart using AML
+1. Create the Custom chart using [Holistics AML](https://docs.holistics.io/docs/as-code).
+2. Build your Report using the new chart.
 
 ### Step 1.1: Initial setup
 
@@ -120,7 +136,7 @@ In this example, the Vega specifications are already written by the Vega team, s
     
 - Click Submit. Now, anyone in your organization will be able to create a report with the custom chart using the drag-and-drop interface.
 
-## 2. Create the report
+## Step 2: Build a report with the new Custom Chart
 
 In the Visualization settings, choose the icon of the custom chart you want. The icon will be the first two letters of the custom chart initials.
 

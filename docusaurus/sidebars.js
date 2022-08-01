@@ -98,19 +98,6 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Modeling Best Practices',
-      link: { type: 'doc', id: 'best-practices/modeling/intro' },
-      items: [
-        'best-practices/modeling/use-base-model-relationship',
-        'best-practices/modeling/write-transform',
-        'best-practices/modeling/meaning-name',
-        'best-practices/modeling/organize-model',
-        'best-practices/modeling/use-syntax',
-        'guides/using-date-dim-model',
-      ],
-    },
-    {
-      type: 'category',
       label: 'Exploring Data',
       // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
       items: [
@@ -140,15 +127,6 @@ module.exports = {
         // 'docs/explore-data',
         'docs/query-editor',
         // 'docs/widgets',
-      ],
-    },
-
-    {
-      type: 'category',
-      label: 'Dataset Best Practices',
-      // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
-      items: [
-        'guides/dataset-best-practices'
       ],
     },
     {
@@ -212,15 +190,6 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Reporting Best Practices',
-      link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
-      items: [
-        'docs/report-performance',
-        'guides/optimize-holistics-reporting-performance',
-      ],
-    },
-    {
-      type: 'category',
       label: 'Sharing Data Externally',
       // link: { type: 'doc', id: 'docs/delivery/export-data' },
       items: [
@@ -244,8 +213,9 @@ module.exports = {
         {
           type: 'category',
           label: 'Holistics Expression',
-          link: { type: 'doc', id: 'docs/expression/intro' },
+          // link: { type: 'doc', id: 'docs/expression/intro' },
           items: [
+            'docs/expression/intro',
             'docs/expression/aggregator-functions',
             'docs/expression/logical-functions',
             'docs/expression/functions-that-handle-null-or-zero-value',
@@ -255,6 +225,7 @@ module.exports = {
         },
         'docs/modeling/query-syntax',
         'docs/modeling/non-additive-measures',
+        'guides/handle-nested-json',
         'docs/how-holistics-handles-joins'
       ],
     },
@@ -286,22 +257,24 @@ module.exports = {
             'docs/charts/cohort-retention',
             'docs/charts/conversion-funnel',
             'docs/charts/gauge-chart',
-            {
-              type: 'category',
-              label: 'Geo Map',
-              items: [
-              'docs/charts/map',
-              'guides/map/create-filled-map',
-              'guides/map/create-point-map',
-              'guides/map/create-custom-map',
-              'guides/map/create-heatmap',
-              'guides/map/improve-map-precision',
-              ],
-            },
+            
             'docs/charts/metric-kpi',
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
             'docs/charts/word-cloud',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Geo Map',
+          items: [
+            'docs/charts/map',
+            'guides/map/create-filled-map',
+            'guides/map/create-point-map',
+            'guides/map/create-custom-map',
+            'guides/map/create-heatmap',
+            'guides/map/improve-map-precision',
+            'docs/supported-location-formats',
           ],
         },
         'docs/reporting/period-over-period',
@@ -311,6 +284,7 @@ module.exports = {
             label: 'Custom Charts (Beta)',
             items: [
               'docs/charts/custom-charts',
+              'docs/custom-chart-tips-and-tricks',
               'guides/create-custom-chart-from-vega-lite-lib',
               'docs/charts/custom-chart-properties',
             ],
@@ -331,8 +305,6 @@ module.exports = {
           type: 'category',
           items: [
             'docs/data-format',
-            'docs/supported-location-formats',
-
           ],
         },
         'docs/data-sort',
@@ -345,6 +317,7 @@ module.exports = {
       // link: { type: 'doc', id: 'dates-and-times' },
       items: [
         'docs/datetimes/timezones',
+        'docs/datetimes/database-setup-for-timezones',
         'docs/datetimes/relative-dates',
         'docs/datetimes/week-start-day',
       ],
@@ -402,6 +375,7 @@ module.exports = {
           type: 'category',
           label: 'Development Concept',
           items: [
+            'docs/index-aml-file',
             'docs/as-code/development/project',
             'docs/as-code/development/dev-prod-mode',
           ],
@@ -443,7 +417,52 @@ module.exports = {
         'docs/dbt-integration',
       ],
     },
-
+    {
+      type: 'category',
+      label: 'Best Practices when working with Holistics',
+      items:[
+        {
+          type: 'category',
+          label: 'Modeling Best Practices',
+          link: { type: 'doc', id: 'best-practices/modeling/intro' },
+          items: [
+            'best-practices/modeling/use-base-model-relationship',
+            'best-practices/modeling/write-transform',
+            'best-practices/modeling/meaning-name',
+            'best-practices/modeling/organize-model',
+            'best-practices/modeling/use-syntax',
+            'guides/using-date-dim-model',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Reporting Best Practices',
+          link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
+          items: [
+            'docs/report-performance',
+            'guides/optimize-holistics-reporting-performance',
+            'docs/job-queue-optimization',
+            'docs/investigate-and-troubleshoot-dw-issues'
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Dataset Best Practices',
+          // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
+          items: [
+            'guides/dataset-best-practices'
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Dashboard Best Practices',
+          // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
+          items: [
+            'best-practices/dashboard',
+          ],
+        },
+      ],   
+    },
     {
       type: 'category',
       label: 'Internal Mechanism',
@@ -490,7 +509,16 @@ module.exports = {
           // link: { type: 'doc', id: 'docs/user-authentication' },
           items: [
             'docs/user-authentication',
-            'docs/sso-config',
+            {
+              type: 'category',
+              label: 'SAML/SSO Authentication',
+              // link: { type: 'doc', id: 'docs/user-authentication' },
+              items: [
+                'docs/sso-config',
+                'docs/okta-setup',
+                'docs/azure-active-directory'
+              ]
+            },
           ]
         },
         'docs/monitoring-dashboard',
@@ -507,6 +535,7 @@ module.exports = {
         'docs/support-sla',
         'docs/support-tips',
         'docs/support-impersonation',
+        'docs/share-usage-data',
       ],
     },
     {

@@ -29,15 +29,15 @@ slug: /docs/filters/
 
 ## What is a dashboard filter?
 
-A dashboard filter will let the viewers restrict the dashboard’s results to only the data the viewer is interested in. Behind the scene, when interacting with a dashboard filter (selecting operators, filter values...), an appropriate WHERE condition will be applied to the widgets that use the filter.
+A dashboard filter will let the viewers restrict the dashboard’s results to only the data the viewer is interested in. When interacting with a dashboard filter (selecting operators, filter values...), an appropriate WHERE condition will be applied to the widgets that use the filter.
 
 Dashboard filters can apply to all widgets on a dashboard, or to a few widgets based on your settings. Any field in your dataset can become a filter.
 
-The following example creates a filter called `Country` that can take the value of a field (`country_name`) from the dataset (`Ecommerce`). Then, we map the filter with the corresponding field of 2 reports `GMV` and `Registered User`. 
+The following example creates a filter called `Country` and maps the filter with the field of 2 reports `GMV` and `Registered User`. 
 
-![Filter Example](https://cdn.holistics.io/docs/filter/filter_example.jpg)
+Behind the scene, the filter `Country` will be attached to the model field `countries.country_name`. Now, when applying a filter with a condition such as `country="Indonesia"`, the WHERE condition will be applied to that model field (`countries.country_name="Indonesia"`). Then, the reports built from that data model like `GMV` and `Registered User` will be changed correspondingly, only showing the numbers of Indonesia.
 
-Now, when applying a filter with a condition such as `country="Indonesia"`, the dashboard will be refreshed to only show the result of the orders in "Indonesia".
+![Filter Example](https://cdn.holistics.io/docs/filter/filter_example_v2.jpg)
 
 >***Note:***
 You also don’t necessarily need to add a field to your results to filter on it. For example, you can create a query that filters the Order Country in Indonesia, even though your results only show **Register Users** and **Number of Orders.** 

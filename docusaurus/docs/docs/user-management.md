@@ -9,23 +9,19 @@ We think it would be best if you have a clear understanding of these concepts be
 
 **User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users. 
 
-To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** > <span style= {{ verticalAlign: "middle" }} class="material-icons">
-person </span> **Users** tab.
+To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** -> <span style= {{ verticalAlign: "middle" }} class="material-icons"> people </span>   **Users** tab.
 
 ![](https://cdn.holistics.io/docs/user-management/01.png)
 
 
 ## Understand the User Status
 
-There are 3 possible status for a user in the **User Management Dashboard**:
+There are 4 possible status for a user in the **User Management Dashboard**:
 
 1. **Active:** A user who has accepted the invitation to join your team.
-2. **Pending:** A user who has not accepted the invitation to join your team.
-
-:::info Important
-It is important to note that **pending users are still counted toward the total users allowed in your subscription plan.**
-:::
+2. **Pending:** A user who has not accepted the invitation to join your team. It is important to note that **pending users are still counted toward the total users allowed in your subscription plan.**
 3. **Deleted:** A user who has been terminated from your team.
+4. **Public:** A special type of user created for **Embedded Analytics** dashboard and **Shareable Links**. This user can only view them and are not able to access Holistics functionalities.
 
 If a user’s status is **Pending** or **Deleted**, their record in the dashboard would have a label displaying the corresponding state.
 
@@ -108,3 +104,19 @@ Holistics allows you to control this action for specific users when adding new u
 - Only **Admin** can edit this option
 - Only **Viewers** and **Explorers** are controllable. **Admins** and **Analysts** can still export data by default and this action cannot be adjusted.
 :::
+
+
+## Group Management
+
+### Create a new group
+
+To create a new group, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">groups</span> Groups.
+
+
+
+Click on <span style= {{ verticalAlign: "middle" }} class="material-icons">
+add </span> **New Group**. Enter your new group name and click **Submit**.
+
+![](https://cdn.holistics.io/docs/user-management/07.png)
+

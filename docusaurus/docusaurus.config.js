@@ -16,6 +16,10 @@ module.exports = {
     "https://fonts.googleapis.com/icon?family=Material+Icons",
   ],
   themeConfig: {
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 6,
+    },
     prism: {
       additionalLanguages: ['ruby'],
     },
@@ -23,6 +27,7 @@ module.exports = {
       appId:  'BH4D9OD16A',
       apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
       indexName: 'holistics',
+      startUrls: ['https://docs.holistics.io/docs'],
       searchParameters: {},
     },
     navbar: {
@@ -78,6 +83,7 @@ module.exports = {
         },
       ],
     },
+
     // googleAnalytics: {
     //   trackingID: 'UA-47899822-3',
     // },

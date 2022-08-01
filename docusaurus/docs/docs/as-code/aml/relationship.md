@@ -9,6 +9,9 @@ We think it would be best if you have a clear understanding of these concepts be
 - [Create a 4.0 Relationship](../../relationships#create-40-relationship)
 :::
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 ## Relationship Syntax Definition
@@ -46,9 +49,9 @@ Dataset ecommerce_test {
   relationships: [
     RelationshipConfig {
       rel: Relationship {
-      type: 'many_to_one'
-      from: ref('ecommerce_cities','country_code')
-      to: ref('ecommerce_countries','code')
+        type: 'many_to_one'
+        from: ref('ecommerce_cities','country_code')
+        to: ref('ecommerce_countries','code')
       }
       active: true
     }
@@ -56,8 +59,26 @@ Dataset ecommerce_test {
 }
 
 ```
-In this example, the relationship being defined is “from” the model `ecommerce_cities` to the model `ecommerce_countries` with the type `'many_to_one`. We’re saying here that there could be many `cities` for one `country`. The `active:true` means that the current relationship is active in the data set `ecommerce_test`.
-![many_to_one](https://cdn.holistics.io/docs/as-code/many_to_one.jpg)
+- **Relationship {}** is used to define a relationship between two model fields using model name and field name, which is equivalent to this
+    
+![relationship](https://cdn.holistics.io/docs/as-code/relationship/relationship.png)
+    
+- **RelationshipConfig {}** is a function used to define the configuration of the relationship in a dataset, which is equivalent to this
+    
+![relationship config](https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png)
+    
+```jsx
+ RelationshipConfig {
+    rel: rel
+    active: true|false
+  }
+```
+    
+  In that, `rel:` declares relationships we could have in the dataset,  `active` is the status of each relationship in the dataset. The `active:true` means that the defined relationship is enabled in the data set `ecommerce_test`
+
+- The output will be:
+
+![relationship n-1](https://cdn.holistics.io/docs/as-code/relationship/output.png)
 
 ### Short-form
 
@@ -182,6 +203,13 @@ RelationshipConfig {
 :::-->
 
 ### Relationship defined in model file
+<Tabs defaultValue="2.0"
+values={[
+{label: "AML 1.0", value: '1.0'},
+{label: "AML 2.0", value: '2.0'},
+]}>
+
+  <TabItem value="1.0">
 
 ```jsx
 //Relationship defined in model file: ecommerce_order_items.model.aml
@@ -193,7 +221,33 @@ Relationship rel_category {
   to: ref('ecommerce_products','category_code')
 }
 ```
+
+</TabItem>
+  <TabItem value = "2.0">
+
+```jsx
+//Relationship defined in model file: ecommerce_order_items.model.aml
+
+Model ecommerce_order_items{....}
+Relationship rel_category {
+  type: 'many_to_one'
+  from: ref('ecommerce_order_items','category_id')
+  to: ref('ecommerce_products','category_code')
+}
+```
+
+  </TabItem>
+</Tabs>
+
 ### Import relationship from model file to dataset file
+
+<Tabs defaultValue="2.0"
+values={[
+{label: "AML 1.0", value: '1.0'},
+{label: "AML 2.0", value: '2.0'},
+]}>
+
+  <TabItem value="1.0">
 
 ```jsx
 import '../models/base-model/ecommerce_order_items.model.aml' { rel_category}
@@ -211,7 +265,31 @@ Dataset ecommerce_orders {
   ]
 }
 ```
-:::note Note:
+
+  </TabItem>
+
+  <TabItem value="2.0">
+
+```jsx
+Dataset ecommerce_orders {
+	data_source_name: 'demodb'
+  models: [
+    model__ecommerce_order_items,
+    model__ecommerce_products
+  ]
+  relationships: [
+    RelationshipConfig {
+      rel: rel_category
+      active: true
+    }
+  ]
+}
+```
+  </TabItem>
+
+</Tabs>
+
+:::tip Note
 Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the model file to look up it.
 :::
 

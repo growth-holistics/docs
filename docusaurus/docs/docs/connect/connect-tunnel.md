@@ -108,15 +108,19 @@ At the point when the script tells you to return to the browser, it starts waiti
 
 ### Troubleshooting
 
-:::info 
+:::caution 
 
 Note that these are **Linux** commands. If you are using a different OS, please substitute these with your OS's native equivalent ones.
-
 :::
+
 When there is an error with the Data Source that you connected using the automated script, please perform these checks:
 1. Check on the proxy server whether it can connect to Holistics tunnel server at port 50022
     - With netcat: `nc -w 10 tunnel.holistics.io 50022 && echo 'success' || echo 'fail'`
     - Or with telnet: `telnet tunnel.holistics.io 50022`
+
+    <br/>
+
+    :::info Possible responses
 
     <Tabs>
     <TabItem value="success" label="✔️ Example of a success response" default>
@@ -142,9 +146,12 @@ When there is an error with the Data Source that you connected using the automat
 
     </TabItem>
     </Tabs>
+    :::
     
-
-2. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running
+2. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running.
+    
+    
+    :::info Possible responses
 
     <Tabs>
     <TabItem value="success" label="✔️ Example of a success response" default>
@@ -160,10 +167,13 @@ When there is an error with the Data Source that you connected using the automat
 
     </TabItem>
     </Tabs>
+    :::
 
 
 3. Check if the tunnel process is actually running using `sudo ps aux | grep tunnel.holistics.io`. Alternatively, use `sudo ps aux | grep tunnel.holistics.io | grep -v grep` to exclude grep from the search result. 
-   
+    
+    :::info Possible responses
+
     <Tabs>
     <TabItem value="success" label="✔️ Example of a success response" default>
 
@@ -179,10 +189,16 @@ When there is an error with the Data Source that you connected using the automat
     </TabItem>
     </Tabs>
 
+    :::
+
 
 4. Check if your proxy server can connect to the database successfully using:
     - `telnet <database_host_ip> <database_port>`
-    - A database CLI. For example, using `mysql`: `mysql -h <database_host_ip> -P <database_port> -u <db_username> -p`
+    - A database CLI. For example, using `mysql`: `mysql -h <database_host_ip> -P <database_port> -u <db_username> -p`.
+    
+    <br/>
+
+    :::info Possible responses
 
     <Tabs>
     <TabItem value="success" label="✔️ Example of a success response" default>
@@ -202,6 +218,7 @@ When there is an error with the Data Source that you connected using the automat
         
     </TabItem>
     </Tabs>
+    :::
 
 If all the above checks return successful results, please send the output of the above commands to [support@holistics.io](mailto:support@holistics.io) and we will help you with further troubleshooting.
 

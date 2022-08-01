@@ -13,7 +13,7 @@ As of Q2 2022, we are actively pursuing a SOC2 certification.
 
 We have engaged a US security vendor to provide a **live, up-to-date report to demonstrate our compliance progress**. The report explains and measures how compliant we are with each of the SOC2 standards at all times. You can read it to see how we safeguard your data.
 
-Please reach out to support@holistics.io to get access to the live report.
+Please [contact us](https://www.holistics.io/contact-us/) to get access to the live report.
 
 ## Where are Holistics' servers located?
 
@@ -52,7 +52,7 @@ First, **when we first retrieve the query result from your database.** You can c
 Second, when someone uses **the Report Export feature (export to Excel/CSV file)**, we will generate the file and store it on our storage server. We then generate a secure download link for the end-users to download. 
 
 - The exported files stored on our cloud storage (using AWS S3) are encrypted and automatically removed after 24 hours.
-- You can request to have the exported files stored on your S3 cloud storage instead of ours. As this feature is available on our Enterprise plan, please contact us at [support@holistics.io](mailto:support@holistics.io) if you want this implemented.
+- You can request to have the exported files stored on your S3 cloud storage instead of ours. As this feature is available on our Enterprise plan, please have your account admin(s) send a support ticket in-app if you want this implemented.
 
 ### When I persist my SQL data model into a physical table, where is the table stored?
 

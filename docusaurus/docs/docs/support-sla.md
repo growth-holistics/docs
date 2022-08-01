@@ -5,7 +5,7 @@ description: "How to reach support, support hours & SLA"
 
 ## How to reach our Support team
 
-Reach us via the **Contact Support** form within application, or drop us an email at [support@holistics.io](mailto:support@holistics.io).
+Reach us via the **Contact Support** form within application.
 
 ![](https://cdn.holistics.io/docs/v3/customer-support/contact-support.png)
 

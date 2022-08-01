@@ -39,7 +39,7 @@ import '../models/base-model/orders.model.aml' { orders }
 
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
-  description: "This Dataset is about Ecommerce data nha"
+  description: "This Dataset is about Ecommerce data"
 	owner: 'khai@holistics.io'
   
   data_source_name: 'demodb'

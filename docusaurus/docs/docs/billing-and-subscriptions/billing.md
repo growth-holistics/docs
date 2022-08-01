@@ -40,9 +40,25 @@ At the moment, this is not yet self-service accessible. Please contact your acco
 
 ## Checking your Usage
 
-To see how your objects are being counted, go to the [billing page](https://secure.holistics.io/manage/billing) and click on 'Usage Details' under 'Usage Limit'.
+### Object Usage  
+
+To see how many objects being counted in your plan, go to the [billing page](https://secure.holistics.io/manage/billing) and look under the **Usage Limit** panel.
+
+![](https://cdn.holistics.io/docs/billing/objects-usage.png)
+
+
+For a detailed breakdown on how your objects are being counted, click on **Usage Details**.
 
 ![](https://cdn.holistics.io/docs/billing.png)
+
+### User Usage
+
+To see how many users being counted in your plan, go to the [billing page](https://secure.holistics.io/manage/billing) and look under the **Usage Limit** panel.
+
+![](https://cdn.holistics.io/docs/billing/user-usage.png)
+
+
+Please note that **both Active and Pending users** are counted towards the total users in your subscription plan. **Deleted or Public users** will not be counted. Refer to [**User Statuses**](../user-management#understand-the-user-status) for a detailed explanation on the differences between the user statuses in Holistics.
 
 ## Adding Users or Objects to your Plan
 
