@@ -225,7 +225,7 @@ Relationship rel_category {
 </TabItem>
   <TabItem value = "2.0">
 
-  ```jsx
+```jsx
 //Relationship defined in model file: ecommerce_order_items.model.aml
 
 Model ecommerce_order_items{....}
