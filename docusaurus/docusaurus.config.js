@@ -16,6 +16,10 @@ module.exports = {
     "https://fonts.googleapis.com/icon?family=Material+Icons",
   ],
   themeConfig: {
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 6,
+    },
     prism: {
       additionalLanguages: ['ruby'],
     },
@@ -79,6 +83,7 @@ module.exports = {
         },
       ],
     },
+
     // googleAnalytics: {
     //   trackingID: 'UA-47899822-3',
     // },
