@@ -7,11 +7,12 @@ We think it would be best if you have a clear understanding of these concepts be
 - [Report Performance](report-performance)
 :::
 
-This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjuction with [Report Performance](report-performance) for the best results.
 
 :::caution
 Note that we do not cover **SQL Optimization** in this guide. Head over to [Best practices to improve Holistics reporting performance](/guides/optimize-holistics-reporting-performance) for optimization tips.
 :::
+
+This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjuction with [Report Performance](report-performance) for the best results.
 
 ## Investigation Methods
 ### Identify long-running jobs in Job Monitoring
@@ -20,15 +21,16 @@ See [Cancel long-running jobs](job-queue-optimization#cancel-running-jobs).
 
 ### Check if there are many failed jobs with the same errors
 
-**Description:** If you have multiple failed jobs within a short timeframe, it may be because there has been a systemic failure from a common cause, most likely in the data warehouse layer. Some common issues are: 
+#### Description
+If you have multiple failed jobs within a short timeframe, it may be because there has been a systemic failure from a common cause, most likely in the data warehouse layer. Some common issues are: 
 
 - DB fails to write Persisted Models
 - DB out of Memory
 - DB connection refused
 - DB connection timed out
 - ...
-
-**Instructions:**
+- 
+#### Instructions
 
 1. Open [Job Monitoring Dashboard](monitoring-dashboard#how-to-access-job-monitoring-dashboard).
 2. Check if there are many jobs failed with the same failures. For example, these jobs below failed because of issues from the Data Warehouse's side.
@@ -46,7 +48,8 @@ Not every data warehouse offers CPU Utilization monitoring tools. If yours does 
 
 :::
 
-**Description:** If your database’s CPU Utilization is high, SQL queries may take a long time to process. Commands such as [**cancelling job**](job-queue-optimization#cancel-running-jobs) are unable to be executed due to the database being unresponsive. 
+#### Description
+If your database’s CPU Utilization is high, SQL queries may take a long time to process. Commands such as [**cancelling job**](job-queue-optimization#cancel-running-jobs) are unable to be executed due to the database being unresponsive. 
 
 Common causes for high CPU Utilization in data warehouses are:
 
@@ -58,7 +61,7 @@ Common causes for high CPU Utilization in data warehouses are:
 
 If your data warehouse has high CPU Utilization usage, it is necessary to identify what queries are causing this issue.
 
-**Instructions:**
+#### Instructions
 
 1. Depending on your data warehouse, you can select the appropriate guide to check the CPU Utilization metric:
     - [Use AWS CloudWatch to monitor CPU Utilization of AWS RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/monitoring-cloudwatch.html)
@@ -74,13 +77,13 @@ If your data warehouse has high CPU Utilization usage, it is necessary to identi
 ### Run EXPLAIN ANALYZE on slow/suspected queries
 
 
-**Description:**
+#### Description
 
 EXPLAIN ANALYZE on a SQL query reveals the query plan of that query. It is useful to identify the bottlenecks of the query, i.e which parts take up a long time to complete. 
 
-**Instructions:**
+#### Instructions
 
-**General Instructions:**
+##### General Instructions
 
 1. **In Holistics, get the generated SQL of your slow job**
     
@@ -96,7 +99,7 @@ EXPLAIN ANALYZE on a SQL query reveals the query plan of that query. It is usefu
 
     To visualize the query plan and see which parts take up the most time, you can paste the query plan into a visualization tool like <a href="https://explain.depesz.com">explain.depesz.com</a>. 
 
-**Snowflake:**
+##### Snowflake-specific Instructions
 
 1. Follow the same instruction as step 1 of the **General Instructions**.
 2. Then, find the full query in **Snowflake UI**. 
@@ -129,11 +132,11 @@ See [Cancel long-running jobs](job-queue-optimization#cancel-running-jobs).
 
 ### Manually cancel jobs in your data warehouse
 
-**Description**
+#### Description
 
 For the jobs that cannot be [cancelled using Job Monitoring Dashboard](job-queue-optimization#cancel-running-jobs) (i.e field suggestion jobs), you can cancel them manually from within your data warehouse.
 
-**Instructions**
+#### Instructions
 
 1. Get the pid of the long-running processes. Please make sure to check the **query** column of the returned processes:
 
@@ -156,11 +159,11 @@ select pg_cancel_backend(the_pid_collected_from_step_1)
 
 ### Add table indexes/clustering keys where relevant
 
-**Description:**
+#### Description
 
 Indices can greatly improve query speed and reduce high CPU Usage issue in your data warehouse.
 
-**Instructions:**
+#### Instructions
 1. Add the indexes where necessary based on the [Query Plan](#run-explain-analyze-on-slowsuspected-queries).
    - [Add indexes in PostgreSQL databases](https://www.postgresql.org/docs/current/sql-createindex.html)
    - [Add clustering keys for Snowflake](https://docs.snowflake.com/en/user-guide/tables-clustering-keys.html#defining-a-clustering-key-for-a-table) 
