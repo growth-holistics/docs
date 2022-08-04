@@ -12,8 +12,8 @@ module.exports = function (context, options) {
             fallback: {
               fs: false,
               http: require.resolve('stream-http'),
-              https: require.resolve('https-browserify'),
-              os: require.resolve('os-browserify/browser'),
+              // https: require.resolve('https-browserify'),
+              // os: require.resolve('os-browserify/browser'),
             },
           },
         };
