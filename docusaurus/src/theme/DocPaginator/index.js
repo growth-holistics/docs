@@ -15,10 +15,10 @@ export default function DocPaginatorWrapper(props) {
 
       <Divider light style={{ marginTop: '10px', marginBotton: '10px' }} />
       <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginTop: '10px', gap: '5px' }}>
-        <Button variant="outlined" size="small" style={{ backgroundColor: '#009f6f'}} data-tip data-for="feedback-prompt" onClick={() => {
+        <Button variant="outlined" size="small" style={{ backgroundColor: '#009f6f' }} data-tip data-for="feedback-prompt" onClick={() => {
           javascript: void (window.open('https://form.jotform.com/203208444780049?url=' + window.location.href, 'blank', 'scrollbars=yes, toolbar=no, width=500, height=508,top={window.outerHeight / 2 + window.screenY - ( window.outerH / 2)}'))
         }}>
-          <span style={{ textTransform: 'none', color:'#ffffff', fontSize: '15px'}}>Send us feedback ►</span>
+          <span style={{ textTransform: 'none', color: '#ffffff', fontSize: '15px' }}>Send us feedback ►</span>
         </Button>
 
         <ReactTooltip id="feedback-prompt">
