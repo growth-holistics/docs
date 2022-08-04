@@ -64,7 +64,7 @@ If you wish to migrate your account, please read the following sections.
 When logging into Holistics, it is important to choose the correct data center.
 
 
-<img src="https://cdn.holistics.io/docs/data-center-3.png" width="400" height="450"   style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/docs/login.png" width="400" height="450"   style={{ display: 'block', margin: "0 auto" }} />
 
 
 ## Migrating to another Region
