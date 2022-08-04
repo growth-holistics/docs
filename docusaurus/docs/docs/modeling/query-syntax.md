@@ -74,37 +74,33 @@ Behind the scenes, our query engine will parse the syntaxes into a full, valid S
 It is **recommended** that you use models all the time for consistency and ensure dependency between SQL models.
 
 
-### {{#THIS.field}}/{{#SOURCE.field}} syntax usage
+### {{#THIS.field}} syntax usage
 
-
-<Tabs defaultValue="3.0"
-values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
-]}>
-  <TabItem value="3.0">
-
-  
 When defining custom dimensions or measures, to refer to a dimension or measure in the same model, the syntax is: `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`. 
 
 `THIS` keyword is an alias to refer to the current model. 
 
 ![](https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png)
 
-  </TabItem>
+### {{#SOURCE.column_name }} syntax usage
 
-  <TabItem value="4.0">
+:::info
+This syntax is mostly used to create [4.0 Field definitions](../as-code/aml/field). 
+:::
 
+`{{ #SOURCE.column_name }}` references a column in the table that is connected to the table model you’re working on.
 
-When defining custom dimensions or measures, to refer to a dimension or measure in the same model, the syntax is: `{{ #SOURCE.field_name }}` or `{{ #SOURCE.measure_name }}`. Alternatively, you can use `{{ field_name }}` also.
+`SOURCE` keyword is an alias to refer to the current table underlying the model.
 
-`SOURCE` keyword is an alias to refer to the current model. 
-
-![](https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png)
-
-  </TabItem>
-</Tabs>
-
+```json
+// AML Syntax
+dimension email {
+  label: 'email
+  type: 'text'
+  // refer to the email column in your underlying table
+  definition: @sql {{#SOURCE.email}};;
+}
+```
 
 ## Using model syntax for better query performance
 
