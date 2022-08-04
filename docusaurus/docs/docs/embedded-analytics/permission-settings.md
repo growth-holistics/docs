@@ -28,11 +28,15 @@ By applying the RLP on the `country name` field of the model `country`, whenever
 permissions = {
   "row_based": [
     {
-      "path": "data_set_name.data_model_name.field_name",
+      "path": {
+        "dataset": "dataset_name"
+        "model": "model_name"
+        "field": "field_name"
+      },
       "operator": "expected_operator",
       "modifier": null,
       "values": [
-      "your_expected_value"
+        "your_expected_value"
       ]
     }
   ]
@@ -81,12 +85,20 @@ if (current_user().email == "vn_manager@ecommerce.com") {
 permissions = {
     row_based: [
     {
-        path: "ecommerce.ecommerce_countries.country_name",
+        path: {
+          "dataset": "ecommerce"
+          "model": "ecommerce_countries"
+          "field": "country_name"
+        },
         operator: 'is',
         values: country
     },
     {
-        path: "ecommerce.ecommerce_countries.city_name",
+        path: {
+          "dataset": "ecommerce"
+          "model": "ecommerce_cities"
+          "field": "city_name"
+        },
         operator: 'is',
         values: cities
     },
