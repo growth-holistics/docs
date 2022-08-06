@@ -56,19 +56,19 @@ By doing this, my default destination when performing data loading is persisted_
 Please note that if your Data Source does not have the schema (for example, MySQL, you don't have to specify it and feel free to skip this section.
 
 
-### Interact with your Data Source
+## Interact with your Data Source
 
-#### 1. Set Default
+### Set a data source as default
 
 You could set a **Data Source** as **Default** so that everytime you add new **Adhoc Query Report**, you will by default **query from your Default Data Source** unless you manually change it inside your Query Report Editor
 
 Please also note that you **cannot set** any **non-relational data source** (e.g. MongoDB) or **third parties source** (Google Analytics, Google AdWords or Pipedrive) **as Default** since you **cannot directly query from them** in Query Report Editor
 
-#### 2. Edit
+### Edit a data source
 
 **Edit** your **Data Source configuration** if there is something wrong with it or you want to change the config.
 
-#### 3. Share
+### Share a data source
 
 After successfully connecting your Data Source to Holistics, you could **share** it with **specific users** or **user groups** so that they **could be able to create reports/dashboards from that Data Source**.
 
@@ -76,9 +76,17 @@ After successfully connecting your Data Source to Holistics, you could **share**
 
 You could actually choose to Share the Data Source with all analysts in your tenant 
 
-#### 4. Delete
+### Delete a data source
 
-Please also note the data source cannot be deleted if:
+To delete a data source/database connection:
+1. Go to the **Data Source Management** page. 
+2. Then, navigation to your data source and select **Delete**.
+3. Confirm your selection.
+
+![](https://cdn.holistics.io/docs/data-source/delete-data-source.png)
+
+
+Please note a **data source cannot be deleted** if:
   * There are any **Data Models** created in or from that **Data Source** 
   * These sources are being **used in Data Import or Data Transform**.
   * There are **any reports or filters have been queried** from that **Data Source**
