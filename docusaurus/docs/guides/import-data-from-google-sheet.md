@@ -141,7 +141,7 @@ You can follow the instruction below:
 
 ## Troubleshooting
 
-### ERROR: "failedPrecondition: this operation is not supported for this document"
+#### ERROR: "failedPrecondition: this operation is not supported for this document"
 When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter this error: 
 `failedPrecondition: this operation is not supported for this document`?
 
