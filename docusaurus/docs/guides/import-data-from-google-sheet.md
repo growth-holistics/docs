@@ -137,9 +137,18 @@ You can follow the instruction below:
     
     You will need to either use Full/Append import mode or if you want still to do incremental/upsert import, you could do it via other external tools like Fivetran or Stitch.
     
-- There is currently no way to import several tabs at once. If your ****Google Sheet has multiple sheets/ tabs, we recommend importing each tab individually.
+- There is currently no way to import several tabs at once. If your Google Sheet has multiple sheets/ tabs, we recommend importing each tab individually.
 
 ## Troubleshooting
+
+#### ERROR: "failedPrecondition: this operation is not supported for this document"
+When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter this error: 
+`failedPrecondition: this operation is not supported for this document`?
+
+This error happens normally because the file was saved in .xlsx extension and you need to converted it to Google Sheet format by choosing the option "Save as Google Sheets".
+
+![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/save_as_ggs.png)
+
 
 #### To avoid causing any harm to our data, I want to grant Holistics READ-ONLY access to the database but still be able to import data to it
 
