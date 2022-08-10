@@ -98,6 +98,11 @@ LIMIT 500
 
 
 ### What have we done to solve the issue
+
+:::note Note:
+Holistics would auto-resolve this fan-out issue for the Aggregations and Business Calculation in our Dataset exploration UI or measure defined using AML (only in 4.0). However, we do not support solving the fan-out problems when using measures created in the 3.0 Data Model layer.
+:::
+
 In order to solve this issue, Holistics has modified the underlying query to get the distinct value when the fan-out issue happens.
 
 Specifically, when the measure/aggregation is on the dimension model instead of the fact model, we will calculate the measure first inside the dimension model before executing the join.
@@ -165,12 +170,15 @@ With total_delivery_attemps as (
 ```
 
 
-### Notes
-Please remember that we have handled the fan-out issues from our side only if we know the aggregated function of your measure. With that being said, for now if your measure is an only basic calculation (COUNT, SUM, AVG,...), you can use our **aggregation in our dataset exploration** interface. 
+### How to avoid fan-out issue in your report
 
-On the contrary, if your **measure is created inside model**, there will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
-![](https://cdn.holistics.io/docs/readme/6566064-measure.png)
+In Holistics, the fan-out warning should only appear when you're using a custom measure, because we only auto-handle fan-out for measures with an explicit aggregation type. If your measure is created inside modeling layer using SQL, there will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
 
+There are some solutions to avoid the error in this situation:
+- Use Aggregation or Business calculation on the Dataset Exploration
+- Using AML syntax (only in 4.0)
+
+You could find more detail [here](/faqs/fan-out-issue)
 
 ## Handling Referential Integrity Violations
 

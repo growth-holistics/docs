@@ -33,6 +33,7 @@ LIMIT 500
 
 
 ## What have we done to solve the issue
+
 :::note Note:
 Holistics would auto-resolve this fan-out issue for the Aggregations and Business Calculation in our Dataset exploration UI or measure defined using AML (only in 4.0). However, we do not support solving the fan-out problems when using measures created in the 3.0 Data Model layer.
 :::
@@ -148,7 +149,7 @@ By using our aggregation_type (`'count' | 'count distinct' | 'sum' | 'avg' | 'ma
 ![Handle fan-out issue using AML syntax](https://cdn.holistics.io/docs/faqs/fanout/handle-fan-out-using-AML.png)
 
 In case you want to use composite measure, as a workaround, you can use field **@aml**
- instead of **@sql.** Please refer to the example below with the use case in that you would like to ****divide one measure by another measure:
+ instead of **@sql**. Please refer to the example below with the use case in that you would like to divide one measure by another measure:
 
 ![Handle fan-out issue using AML field](https://cdn.holistics.io/docs/faqs/fanout/handle-fan-out-using-AML-field.png)
 
