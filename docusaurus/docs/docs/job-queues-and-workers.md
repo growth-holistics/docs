@@ -112,7 +112,7 @@ Furthermore, depending on the nature of the job, it will be classified into diff
 </tbody>
 </table>
 
-If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
+
 
 
 
@@ -221,7 +221,7 @@ Below is the current list of queues and their default worker count for each acco
 </table>
 
 
-
+If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
 
 Your account’s configuration might be different from the default above. Please contact us by sending an email to support@holistics.io to find out your current setup.
 

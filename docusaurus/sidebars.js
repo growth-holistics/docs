@@ -532,10 +532,10 @@ module.exports = {
       label: 'Customer Support',
       // link: { type: 'doc', id: 'docs/support-sla' },
       items: [
-        'docs/support-sla',
-        'docs/support-tips',
-        'docs/support-impersonation',
-        'docs/share-usage-data',
+        'docs/customer-support/support-sla',
+        'docs/customer-support/support-tips',
+        'docs/customer-support/support-impersonation',
+        'docs/customer-support/share-usage-data',
       ],
     },
     {
