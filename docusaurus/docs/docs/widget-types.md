@@ -5,7 +5,7 @@ id: 'widget-types'
 
 In Holistics's dashboard, there are two types of widgets: **Report widget** and **Text widget**.
 
-## Report widget 
+## Report widget
 **Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data:
 
 ![](https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif)
@@ -41,5 +41,13 @@ Here is an example code of how to add an image/video into Holistics dashboard:
 ```
 
 <!--![](https://cdn.holistics.io/docs/readme/057f9b7-text_wg.png)-->
+#### Markdown inside HTML block
+Since our markdown engine follow the CommonMark convention if the content has markdown inside an HTML block you need to specify HTML (followed by start condition and end condition as described [here](https://spec.commonmark.org/0.28/#html-blocks)) to ensure the content renders correctly.
 
+Here is an example of text widget content that has markdown inside HTML:
+```
+<div style="width: 500px; height: 500px; background-color: pink">;
 
+# Heading level 1
+</div>
+```
