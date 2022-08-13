@@ -1,5 +1,5 @@
 ---
-title: Report Performance in Holistics
+title: Troubleshoot slow-loading reports
 ---
 
 Are you experiencing performance problems with your Holistics dashboards?
