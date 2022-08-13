@@ -131,7 +131,7 @@ You can choose to allow password-based login and/ or (just) Google login by sele
 
 ### Allow Support Impersonation
 
-Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation](support-impersonation) doc.
+Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation](customer-support/support-impersonation) doc.
 
 
 ## Single Sign On 

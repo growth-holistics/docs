@@ -419,11 +419,11 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Best Practices when working with Holistics',
+      label: 'Best Practices',
       items:[
         {
           type: 'category',
-          label: 'Modeling Best Practices',
+          label: 'Modeling best practices',
           link: { type: 'doc', id: 'best-practices/modeling/intro' },
           items: [
             'best-practices/modeling/use-base-model-relationship',
@@ -436,7 +436,7 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'Reporting Best Practices',
+          label: 'Reporting best practices',
           link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
           items: [
             'docs/report-performance',
@@ -447,7 +447,7 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'Dataset Best Practices',
+          label: 'Dataset best practices',
           // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
           items: [
             'guides/dataset-best-practices'
@@ -455,7 +455,7 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'Dashboard Best Practices',
+          label: 'Dashboard best practices',
           // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
           items: [
             'best-practices/dashboard',
