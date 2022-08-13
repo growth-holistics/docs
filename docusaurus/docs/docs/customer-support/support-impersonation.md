@@ -7,7 +7,7 @@ description: This documentation describes the Support Impersonation mode in Holi
 
 Support Impersonation mode allows Holistics agents to interact with your resources on your behalf. 
 
-For more information on Impersonation feature, please refer to [Log In As Another User](log-in-as-another-user).
+For more information on Impersonation feature, please refer to [Log In As Another User](../impersonation-mode).
 
 ## Why Support Impersonation is necessary
 
