@@ -1,5 +1,5 @@
 ---
-title: "Best practices to improve Holistics reporting performance"
+title: "Tips to improve reporting performance"
 ---
 
 Since Holistics runs all of the calculations against your database, your reports' performance largely depends on the processing power of your database and data warehouse. 

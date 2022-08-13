@@ -1,10 +1,10 @@
 ---
-title: "Investigate and troubleshoot data warehouse issues"
+title: "Troubleshoot data warehouse issues"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
 - [Job Monitoring Dashboard](monitoring-dashboard)
-- [Report Performance](report-performance)
+- [Troubleshoot slow-loading reports](report-performance)
 :::
 
 
@@ -12,7 +12,7 @@ We think it would be best if you have a clear understanding of these concepts be
 Note that we do not cover **SQL Optimization** in this guide. Head over to [Best practices to improve Holistics reporting performance](/guides/optimize-holistics-reporting-performance) for optimization tips.
 :::
 
-This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjuction with [Report Performance](report-performance) for the best results.
+This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjuction with [Troubleshoot slow-loading reports](report-performance) for the best results.
 
 ## Investigation Methods
 ### Identify long-running jobs in Job Monitoring
