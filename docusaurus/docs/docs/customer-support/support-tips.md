@@ -32,7 +32,7 @@ in your support email. Here is a list of suggested information:
 
 ![](https://cdn.holistics.io/docs/job-monitoring)
 
-Holistics has built-in monitoring tools that are helpful to find more information related to your incident. They are **Job Monitoring dashboard** and **Activity Log dashboard**. You can read more about them in [Monitoring Dashboard](../docs/monitoring-dashboard.md).
+Holistics has built-in monitoring tools that are helpful to find more information related to your incident. They are **Job Monitoring dashboard** and **Activity Log dashboard**. You can read more about them in [Monitoring Dashboard](../monitoring-dashboard).
 
 The **Job Monitoring dashboard** will give you details on: 
 
