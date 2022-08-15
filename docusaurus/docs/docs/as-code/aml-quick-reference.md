@@ -2,6 +2,9 @@
 title: "AML Quick Reference"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 ## Introduction
 
 This page serves as a quick lookup for common AML syntaxes to be used with Holistics 4.0. 
@@ -33,6 +36,14 @@ This page serves as a quick lookup for common AML syntaxes to be used with Holis
 
 ### Dataset Syntax Example
 
+<Tabs defaultValue="4.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
+
 ```jsx
 import '../models/base-model/users.model.aml' { users }
 import '../models/base-model/orders.model.aml' { orders } 
@@ -54,6 +65,75 @@ relationships: [
   rel(rel_expr: orders.user_id > users.id, active: true)
 ]
 }
+```
+
+</TabItem>
+
+<TabItem value="4.0">
+
+```jsx
+Dataset raw_ecommerce {
+  label: 'Raw Ecommerce'
+  description: "This Dataset is about Ecommerce data"
+	owner: 'khai@holistics.io'
+  
+  data_source_name: 'demodb'
+
+  models: [
+    users,
+    orders
+  ]
+
+relationships: [
+  // define relationship between orders and users is many to one
+  rel(rel_expr: orders.user_id > users.id, active: true)
+]
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+## Field File
+
+### Measure Syntax Example 
+
+```jsx
+measure total_orders {
+  label: 'Total Orders'
+  type: 'number'
+  definition: @sql {{ id }};;
+  aggregation_type: 'count'
+}
+
+ measure total_users {
+  label: 'Total Users'
+  type: 'number'
+  definition: @sql count({{#SOURCE.id}});;
+  aggregation_type: 'custom'
+}
+```
+
+
+```jsx
+
+Dataset raw_ecommerce {
+  label: 'Raw Ecommerce'
+  description: "This Dataset is about Ecommerce data"
+	owner: 'khai@holistics.io'
+  
+  data_source_name: 'demodb'
+
+  models: [
+    users,
+    orders
+  ]
+
+relationships: [
+  // define relationship between orders and users is many to one
+  rel(rel_expr: orders.user_id > users.id, active: true)
+]}
 ```
 ## Field File
 
@@ -77,9 +157,7 @@ measure total_orders {
 
 ### Dimension Syntax Example 
 
-```jsx
- 
-
+```jsx  
   // This is a simple dimension. Holistics automatically assume there is a `created_at` column in your 
   // underlying table
   dimension created_at {
@@ -139,7 +217,6 @@ measure total_orders {
 
 ### Table Model Syntax Example 
 
-
 ```jsx
 Model users {
   type: 'table'
@@ -168,7 +245,17 @@ Model users {
 }
 ```
 
+
+
 ### Query Model Syntax Example 
+
+<Tabs defaultValue="4.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
 
 ```jsx
 // import cities model and countries model to this file 
@@ -219,6 +306,57 @@ Model location {
 
 }
 ```
+  </TabItem>
+
+  <TabItem value="4.0">
+
+```jsx
+
+Model location {
+  type: 'query'
+  label: 'Location'
+  data_source_name: 'demodb'
+  models: [cities, countries]
+  
+  query: @sql 
+    select {{ #ci.id }} as city_id
+        , {{ #ci.name }} as city_name
+        , {{ #co.code }} as country_code
+        , {{ #co.name }} as country_name
+        , {{ #co.continent_name }}
+    from {{ #cities as ci }}
+      left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
+
+  
+  dimension city_id {
+    label: 'City Id'
+    type: 'number'
+  }
+
+  dimension city_name {
+    label: 'City Name'
+    type: 'text'
+  }
+
+  dimension country_code {
+    label: 'Country Code'
+    type: 'text'
+  }
+
+  dimension country_name {
+    label: 'Country Name'
+    type: 'text'
+  }
+
+  dimension continent_name {
+    label: 'Continent Name'
+    type: 'text'
+  }
+
+}
+```
+  </TabItem>
+</Tabs>
 
 ## Relationship File
 
