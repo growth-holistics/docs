@@ -3,7 +3,7 @@ title: 'Billing / Invoicing / Subscriptions'
 description: "This guide contains instructions for billing operations for Holistics customers"
 ---
 
-## Billing and Invoicing Matters
+# Billing and Invoicing Matters
 Billing and invoicing in Holistics is done via our [external billing portal](https://billing.holistics.io/). Do note that this is a separate access from your Holistics account and as such has a separate login and password from your Holistics login.
 
 ### What is a primary billing contact?
@@ -74,7 +74,7 @@ Please remind your secondary billing contacts to check their email inbox for the
 If your primary billing contact is not currently an active user of Holistics, they can reach us via the public [Contact Us Form](https://www.holistics.io/contact-us/) and classify it as 'Billing and Commercial Issues'.
 
 
-## Subscription Matters
+# Subscription Matters
 ## Checking your Usage
 
 ### Object Usage  
