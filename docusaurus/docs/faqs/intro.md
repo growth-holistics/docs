@@ -12,7 +12,7 @@ Please refer to [this documentation](../docs/data-security#does-holistics-store-
 ## Is Holistics a cloud-based or on-premise solution?
 
 Holistics is a fully cloud-based solution that connects with your SQL database.
-There is currently no on-premise version of Holistics.
+There is currently no on-premise version of Holistics. If on-premise deployment is necessary for your BI solution, please indicate your interest [here](https://form.jotform.com/222271659101045) and we will reach out if there are any developments on this front or if we have any questions for you.
 
 
 ## I work for a big enterprise. How difficult is it for me to plan and budget for what I need?
