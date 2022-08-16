@@ -11,7 +11,8 @@ Please refer to [this documentation](../docs/data-security#does-holistics-store-
 
 ## Is Holistics a cloud-based or on-premise solution?
 
-Holistics is a fully cloud-based one-stop business intelligence and extract, transform and load (ETL) software solution, which allows you to move, merge and query your marketing, operations, customer data and more, straight from your reporting database using SQL.
+Holistics is a fully cloud-based solution that connects with your SQL database.
+There is currently no on-premise version of Holistics.
 
 
 ## I work for a big enterprise. How difficult is it for me to plan and budget for what I need?
