@@ -1,7 +1,6 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-
   - src: /docs/holistics-expression
     dst: /docs/expression
 
@@ -679,3 +678,6 @@ redirects:
     dst: /docs/transform-models#model-dependencies
   - src: /docs/query-syntax
     dst: https://docs-v2.holistics.io/docs/query-syntax
+
+  - src: /docs/azure-active-directory
+    dst: /docs/sso-integration-with-azure
