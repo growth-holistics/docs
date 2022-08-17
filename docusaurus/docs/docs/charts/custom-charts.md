@@ -15,47 +15,36 @@ title: "Custom Charts (Beta)"
 
 Sometimes, Holistics' default visualization types may not be enough for your business needs. You may want to use charts that we does not support yet, or create a more *customized* chart type with modifications specific to your organization. The **Custom Chart** feature is, therefore, introduced to **help you create custom, reusable chart templates** that accommodate your needs.
 
-## How Custom Chart feature works 
-:::info 
-Only **Admins** are authorized to create custom chart definitions.
-:::
+## High-level mechanism
 
 <!-- **Custom Chart** feature is designed to accommodate custom visualization needs.  -->
-
 **Custom Charts** are user-defined chart templates written using **Holistics** and [**Vega-lite**](https://vega.github.io/vega-lite/) syntax. Once created, it is available to everyone in your organization to use.
 
 The creation of a **Custom Chart** typically follows these steps:
 
-1. An **Admin** creates the chart definition. This chart type will then be available in the Data Exploration UI. 
+1. An **Admin** creates the chart definition. 
 2. Other users within the organization can select the new chart type to build reports.
    
 ![](https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png)
 
-### How to add a Custom Chart
-Go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">
-settings </span> Settings > Custom Chart and click on **Add a Custom Chart**.
+### Structure of Custom Chart syntax 
 
-Then add your Custom Chart's name, (optional) icon and definition. Hit <span style= {{ verticalAlign: "middle" }} class="material-icons"> save </span> **Save** to save your newly-created Custom Chart.
-
-
-![](https://cdn.holistics.io/docs/custom-chart/add-custom-chart.png)
-
-## How Custom Chart syntax works
 At the heart of a **Custom Chart** is the chart definition written using [Vega-lite, a grammar of interactive graphics](https://vega.github.io/vega-lite/) combined with [Holistics syntax](/docs/expression).
 
 The **Vega-lite syntax** specifies how the visualization should look. The **Holistics syntax** is to declare Holistics-specific configurations that make the chart work in **Data Exploration**.
 
-![](https://cdn.holistics.io/docs/custom-chart/break-down1.png)
-
-
-The chart definition is comprised of three (03) main parts:
+The chart definition typically is comprised of three (03) main parts:
 
 - **[Field definition](custom-charts#field-definition-overview)**<br/>
 
 - **[Option definition](custom-charts#option-definition-overview)**<br/>
 
 - **[Template definition](custom-charts#chart-template-definition-overview)**
+
+You can refer to the mapping below to visualize the responsibility of the template's sections.
+
+![](https://cdn.holistics.io/docs/custom-chart/break-down1.png)
+
 
 
 <!-- ## Components of a chart definition -->
@@ -90,6 +79,24 @@ The chart definition is comprised of three (03) main parts:
 <!-- :::tip **Use string interpolation in your chart definition**
 It is important that **string interpolation** be used to create the above components to make them dynamic. For more information, head over to **[Dynamic chart definition with string interpolation](custom-charts.md#where-is-string-interpolation-used-in-the-chart-definition)**.
 ::: -->
+
+
+## How to add a Custom Chart
+
+:::info 
+Only **Admins** are authorized to create custom chart definitions.
+:::
+
+Go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">
+settings </span> Settings > Custom Chart and click on **Add a Custom Chart**.
+
+Then add your Custom Chart's name, (optional) icon and definition. Hit <span style= {{ verticalAlign: "middle" }} class="material-icons"> save </span> **Save** to save your newly-created Custom Chart.
+
+
+![](https://cdn.holistics.io/docs/custom-chart/add-custom-chart.png)
+
+## Custom Chart syntax overview
 
 ### Field definition overview
 This is written in **Holistics Syntax**. This section is where you define configurations for the fields in your chart. Holistics will read these configurations and prepare the input boxes to drag-and-drop dataset fields in the Exploration View.
@@ -240,6 +247,7 @@ The string `values` is implicitly defined by Holistics to refer to the data that
 	"values": @{values}
 }
 ```
+
 
 ## Acknowledgments
 

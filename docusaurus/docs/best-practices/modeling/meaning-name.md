@@ -1,5 +1,5 @@
 ---
-title: "Provide Users with Meaningful Names"
+title: "Provide users with meaningful names"
 ---
 
 ## Models & Datasets naming
