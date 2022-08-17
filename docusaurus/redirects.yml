@@ -681,3 +681,6 @@ redirects:
 
   - src: /docs/azure-active-directory
     dst: /docs/sso-integration-with-azure
+
+  - src: /guides/use-datasets-to-explore-data
+    dst: /docs/datasets#explore-a-dataset
