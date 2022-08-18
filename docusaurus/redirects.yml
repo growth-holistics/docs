@@ -682,9 +682,9 @@ redirects:
   - src: /docs/azure-active-directory
     dst: /docs/sso-integration-with-azure
 
-- src: /guides/use-datasets-to-explore-data
-  dst: /docs/datasets#explore-a-dataset
+  - src: /guides/use-datasets-to-explore-data
+    dst: /docs/datasets#explore-a-dataset
 
 
-- src: /report-filters
-  dst: https://docs-v2.holistics.io/docs/adding-filters-to-your-report-legacy
+  - src: /report-filters
+    dst: https://docs-v2.holistics.io/docs/adding-filters-to-your-report-legacy
