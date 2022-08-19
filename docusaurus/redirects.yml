@@ -5,7 +5,7 @@ redirects:
     dst: /docs/expression
 
   - src: /docs/support-request
-    dst: /docs/support-sla
+    dst: /docs/customer-support/support-sla
 
   - src: /guides/connect-aws-db
     dst: /docs/connect
@@ -685,6 +685,8 @@ redirects:
   - src: /guides/use-datasets-to-explore-data
     dst: /docs/datasets#explore-a-dataset
 
-
   - src: /report-filters
     dst: https://docs-v2.holistics.io/docs/adding-filters-to-your-report-legacy
+
+  - src: /docs/support-sla
+    dst: /docs/customer-support/support-sla
