@@ -690,3 +690,9 @@ redirects:
 
   - src: /docs/support-sla
     dst: /docs/customer-support/support-sla
+
+  - src: /docs/support-tips
+    dst: /docs/customer-support/support-tips
+
+  - src: /docs/support-impersonation
+    dst: /docs/customer-support/support-impersonation
