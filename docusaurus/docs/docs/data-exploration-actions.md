@@ -14,6 +14,8 @@ You can **explore your Dataset in many ways with Holistics**. The topics below d
 
 - [Filtering & Limiting data](filter-data)
 
+- [Show items with no data](show-items-with-no-data)
+
 - [Save your data exploration](save-data-exploration)
 
 And more...!
