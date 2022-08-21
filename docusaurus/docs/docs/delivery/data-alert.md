@@ -75,16 +75,23 @@ In Alert Condition, users can specify which channel they want to receive the ale
 - Support attachment files with format: PDF, PNG, CSV, Excel
 
 ## FAQ
-**1. Which role can add or edit a Data Alert?**
+### 1. Which role can add or edit a Data Alert?
 Users with Admin and Analyst role can add or edit any Data Alerts
 
-**2. Can I edit/remove the Data Alert created by another person?**
+### 2. Can I edit/remove the Data Alert created by another person?
 Yes, if your role in Holistics is Admin or Analyst, you can do that.
 
-**3. When to use Dashboard filters?**
+### 3. When to use Dashboard filters?
 It's best to use Dashboard filters when you want to limit the widget results before Holistics checks if that result meets the Alert condition.
 
 Also, you might consider using Dashboard filters as an alternative to Alert Conditions when the field you want to set as Alert Conditions does not exist in the widget settings.
+
+### 4.How many data alerts can I setup for a particular widget?
+Actually, you can freely create data alerts in Holistics as many as possible. However, to normally run the alerts, you need to ensure the total object usage of your account does not exceed the usage quota of your pricing plan. *For example:*
+
+- Your pricing plan provides you with total 200 objects
+- You currently have total 5 reports. Each report is equal to 4 object. So you have used total 4x5 = 20 objects.
+- Since 1 data alert = 5 objects, you can create maximum (200-20)/5 = 36 alerts.
 
 ## Note
 Since this feature is in beta, you might experience some unexpected bugs. If you have any feedback about the feature, please reach out to us via support@holistics.io.
