@@ -107,7 +107,13 @@ With total_delivery_attemps as (
 
 ## How to avoid fan-out issue in your report
 
-In Holistics, the fan-out warning should only appear when you're using a custom measure, because we only auto-handle fan-out for measures with an explicit aggregation type. If your measure is created inside modeling layer using SQL, there will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
+Please remember that we have handled the fan-out issues from our side only if we know the aggregated function of your measure. With that being said, for now if your measure is an only basic calculation (COUNT, SUM, AVG,...), you can use our **aggregation in our dataset exploration** interface.
+
+![](https://cdn.holistics.io/docs/readme/6566064-measure.png)
+
+On the contrary, if you **measure is created inside the model**, there will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
+
+<!--In Holistics, the fan-out warning should only appear when you're using a custom measure, because we only auto-handle fan-out for measures with an explicit aggregation type. If your measure is created inside modeling layer using SQL, there will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
 
 There are some solutions to avoid the error in this situation:
 
@@ -153,4 +159,4 @@ In case you want to use composite measure, as a workaround, you can use field *
 
 ![Handle fan-out issue using AML field](https://cdn.holistics.io/docs/faqs/fanout/handle-fan-out-using-AML-field.png)
 
-However, do note that we have not supported `aml` field in the UI mode so, at the moment, you should not edit the `measure a_b` in the UI mode.
+However, do note that we have not supported `aml` field in the UI mode so, at the moment, you should not edit the `measure a_b` in the UI mode.-->

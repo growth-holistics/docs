@@ -120,6 +120,7 @@ module.exports = {
             'docs/aggregate-data',
             'docs/visualizing-formatting',
             'docs/filter-data',
+            'docs/show-items-with-no-data',
             'docs/save-data-exploration'
           ]
         },
