@@ -87,7 +87,7 @@ It's best to use Dashboard filters when you want to limit the widget results bef
 Also, you might consider using Dashboard filters as an alternative to Alert Conditions when the field you want to set as Alert Conditions does not exist in the widget settings.
 
 ### 4.How many data alerts can I setup for a particular widget?
-Actually, you can freely create data alerts in Holistics as many as possible. However, to normally run the alerts, you need to ensure the total object usage of your account does not exceed the usage quota of your pricing plan. *For example*:
+Actually, you can freely create data alerts in Holistics as many as possible. However, to normally run the alerts, you need to ensure the total object usage of your account does not exceed the usage quota of your pricing plan. *For example:*
 
 - Your pricing plan provides you with total 200 objects
 - You currently have total 5 reports. Each report is equal to 4 object. So you have used total 4x5 = 20 objects.
