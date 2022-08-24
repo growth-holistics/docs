@@ -12,7 +12,7 @@ Sign the Holistics Data Processing Agreement at: https://r.holistics.io/signdpa
 
 ## Holistics Data Processing Agreement
 
-_Last Updated: 15 March 2022_
+_Last Updated: 24 August 2022_
 
 **Definitions**
 
@@ -543,38 +543,46 @@ Holistics has implemented tools to
 
 &quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([http://r.holistics.io/dpa](http://r.holistics.io/dpa)).
 
-**Sub-processors For Customer Database**
+### Sub-processors For Customer Database
 
-**1. Amazon Web Services, Inc.**
-**Entity Country** : USA
+***1. Amazon Web Services, Inc.***
 
-**Purpose** : Amazon S3, Redshift, RDS and/or other AWS services
+**Entity Headquarter Country**: USA
 
-**GDPR** : [https://aws.amazon.com/compliance/gdpr-center/](https://aws.amazon.com/compliance/gdpr-center/)
+**Purpose**: Amazon S3, Redshift, RDS and/or other AWS services
 
-**2. DigitalOcean, Inc**
+**Locations of Servers**: USA, Germany, Singapore
 
-**Entity Country** : USA
+**GDPR**: [https://aws.amazon.com/compliance/gdpr-center/](https://aws.amazon.com/compliance/gdpr-center/)
 
-**Server Country** : Singapore
 
-**Purpose** : Infrastructure Hosting
+***2. DigitalOcean, Inc***
 
-**GDPR** : [https://www.digitalocean.com/security/gdpr/](https://www.digitalocean.com/security/gdpr/)
+**Entity Headquarter Country**: USA
 
-**3. Mailgun, Inc**
+**Locations of Servers**: USA, Germany, Singapore
 
-**Entity Country** : USA
+**Purpose**: Infrastructure Hosting
 
-**Purpose** : Transactional Emails
+**GDPR**: [https://www.digitalocean.com/security/gdpr/](https://www.digitalocean.com/security/gdpr/)
 
-**GDPR** : [https://www.mailgun.com/gdpr](https://www.mailgun.com/gdpr)
 
-**Sub-processors For Holistics Usage and Metadata**
+***3. Mailgun, Inc***
+
+**Entity Headquarter Country**: USA
+
+**Locations of Servers**: USA, Germany, Singapore
+
+**Purpose**: Transactional Emails
+
+**GDPR**: [https://www.mailgun.com/gdpr](https://www.mailgun.com/gdpr)
+
+
+### Sub-processors For Holistics Usage and Metadata
 
 The below sub-processors will process users and usage data from (or added by) Holistics users who are direct customers of Holistics (Customer End Users).
 
-**1. Google, Inc.**
+***1. Google, Inc.***
 
 **Entity Country** : USA
 
@@ -586,7 +594,8 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Email** : [redacted]
 
-**2. AppCues**
+
+***2. AppCues***
 
 **Entity Country** : USA
 
@@ -598,7 +607,8 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Email** : [redacted]
 
-**3. FullStory**
+
+***3. FullStory***
 
 **Entity Country** : USA
 
@@ -612,7 +622,8 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Email** : [redacted]
 
-**4. HubSpot**
+
+***4. HubSpot***
 
 **Entity Country** : USA
 
@@ -624,7 +635,8 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Email** : [redacted]
 
-**5. JotForm**
+
+***5. JotForm***
 
 **Entity Country** : USA
 
@@ -636,7 +648,8 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Email** : [redacted]
 
-**6. Pipedrive**
+
+***6. Pipedrive***
 
 **Entity Country** : USA
 
@@ -647,7 +660,8 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Email** : [redacted]
 
-**7. Slack**
+
+***7. Slack***
 
 **Entity Country** : USA
 
@@ -655,31 +669,39 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **GDPR** : [https://slack.com/gdpr](https://slack.com/gdpr)
 
-**8. Zapier**
+
+***8. Zapier***
 
 **Entity Country** : USA
 
 **Purpose** : Task Automation
+
 **GDPR** : [https://zapier.com/help/gdpr/](https://zapier.com/help/gdpr/)
 
 <!-- **Email** : [contact@zapier.com](mailto:contact@zapier.com) -->
 
 **Email** : [redacted]
 
-**9. Zendesk**
+
+***9. Zendesk***
 
 **Applications Used** : Chat, Support
+
 **Entity Country** : USA
+
 **Purpose** : Product Support and Helpdesk
+
 **GDPR:** [https://help.zendesk.com/hc/en-us/articles/360000586767-Complying-with-GDPR-in-Zendesk-products](https://help.zendesk.com/hc/en-us/articles/360000586767-Complying-with-GDPR-in-Zendesk-products)
 
-**10. Notion**
+
+***10. Notion***
 
 **Entity Country** : USA
 
 **Purpose** : Company KnowledgeBase of Customer End Users
 
 **GDPR** : https://www.notion.so/GDPR-at-Notion-8952f065d96f4c18abf22fc3c85e272e
+
 
 | Signature:                 | Signature:     |
 | -------------------------- | -------------- |
