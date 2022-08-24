@@ -545,7 +545,7 @@ Holistics has implemented tools to
 
 ### Sub-processors For Customer Database
 
-#### 1. Amazon Web Services, Inc
+***1. Amazon Web Services, Inc.***
 
 **Entity Headquarter Country**: USA
 
@@ -556,7 +556,7 @@ Holistics has implemented tools to
 **GDPR**: [https://aws.amazon.com/compliance/gdpr-center/](https://aws.amazon.com/compliance/gdpr-center/)
 
 
-#### 2. DigitalOcean, Inc*
+***2. DigitalOcean, Inc***
 
 **Entity Headquarter Country**: USA
 
@@ -567,7 +567,7 @@ Holistics has implemented tools to
 **GDPR**: [https://www.digitalocean.com/security/gdpr/](https://www.digitalocean.com/security/gdpr/)
 
 
-#### 3. Mailgun, Inc
+***3. Mailgun, Inc***
 
 **Entity Headquarter Country**: USA
 
@@ -675,6 +675,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Entity Country** : USA
 
 **Purpose** : Task Automation
+
 **GDPR** : [https://zapier.com/help/gdpr/](https://zapier.com/help/gdpr/)
 
 <!-- **Email** : [contact@zapier.com](mailto:contact@zapier.com) -->
@@ -685,8 +686,11 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **9. Zendesk**
 
 **Applications Used** : Chat, Support
+
 **Entity Country** : USA
+
 **Purpose** : Product Support and Helpdesk
+
 **GDPR:** [https://help.zendesk.com/hc/en-us/articles/360000586767-Complying-with-GDPR-in-Zendesk-products](https://help.zendesk.com/hc/en-us/articles/360000586767-Complying-with-GDPR-in-Zendesk-products)
 
 
