@@ -81,12 +81,12 @@ RelationshipConfig {
 
 // Relationship short form defined in dataset file, relationship type > is many_to_one
 relationships:[
-  relationship(model_a.field_name > model_b.field_name, true)
+  relationship(model_a.field_name > model_b.field_name, true|false)
 ]
 
 // Relationship short form defined in dataset file, relationship type - is one_to_one
 relationships:[
-  relationship(model_a.field_name - model_b.field_name, true)
+  relationship(model_a.field_name - model_b.field_name, true|false)
 ]
 
 // Relationship defined in relationship file
