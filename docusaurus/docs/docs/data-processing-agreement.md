@@ -553,7 +553,7 @@ Holistics has implemented tools to
 
 **Locations of Servers**: USA, Germany, Singapore
 
-**GDPR**: [https://aws.amazon.com/compliance/gdpr-center/](https://aws.amazon.com/compliance/gdpr-center/)
+**GDPR**: [https://aws.amazon.com/compliance/gdpr-center/](https://aws.amazon.com/compliance/gdpr-center/)<br>
 
 
 **2. DigitalOcean, Inc**
@@ -564,7 +564,7 @@ Holistics has implemented tools to
 
 **Purpose**: Infrastructure Hosting
 
-**GDPR**: [https://www.digitalocean.com/security/gdpr/](https://www.digitalocean.com/security/gdpr/)
+**GDPR**: [https://www.digitalocean.com/security/gdpr/](https://www.digitalocean.com/security/gdpr/)<br>
 
 
 **3. Mailgun, Inc**
@@ -575,7 +575,7 @@ Holistics has implemented tools to
 
 **Purpose**: Transactional Emails
 
-**GDPR**: [https://www.mailgun.com/gdpr](https://www.mailgun.com/gdpr)
+**GDPR**: [https://www.mailgun.com/gdpr](https://www.mailgun.com/gdpr)<br>
 
 
 ### Sub-processors For Holistics Usage and Metadata
@@ -592,7 +592,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 <!-- **Email** : [https://cloud.google.com/contact/](https://cloud.google.com/contact/) -->
 
-**Email** : [redacted]
+**Email** : [redacted]<br>
 
 
 **2. AppCues**
@@ -605,7 +605,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 <!-- **Email** : [gdpr@appcues.com](mailto:gdpr@appcues.com) -->
 
-**Email** : [redacted]
+**Email** : [redacted]<br>
 
 
 **3. FullStory**
