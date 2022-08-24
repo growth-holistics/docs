@@ -582,7 +582,7 @@ Holistics has implemented tools to
 
 The below sub-processors will process users and usage data from (or added by) Holistics users who are direct customers of Holistics (Customer End Users).
 
-**1. Google, Inc.**
+***1. Google, Inc.***
 
 **Entity Country** : USA
 
@@ -595,7 +595,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Email** : [redacted]
 
 
-**2. AppCues**
+***2. AppCues***
 
 **Entity Country** : USA
 
@@ -608,7 +608,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Email** : [redacted]
 
 
-**3. FullStory**
+***3. FullStory***
 
 **Entity Country** : USA
 
@@ -623,7 +623,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Email** : [redacted]
 
 
-**4. HubSpot**
+***4. HubSpot***
 
 **Entity Country** : USA
 
@@ -636,7 +636,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Email** : [redacted]
 
 
-**5. JotForm**
+***5. JotForm***
 
 **Entity Country** : USA
 
@@ -649,7 +649,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Email** : [redacted]
 
 
-**6. Pipedrive**
+***6. Pipedrive***
 
 **Entity Country** : USA
 
@@ -661,7 +661,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Email** : [redacted]
 
 
-**7. Slack**
+***7. Slack***
 
 **Entity Country** : USA
 
@@ -670,7 +670,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **GDPR** : [https://slack.com/gdpr](https://slack.com/gdpr)
 
 
-**8. Zapier**
+***8. Zapier***
 
 **Entity Country** : USA
 
@@ -683,7 +683,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Email** : [redacted]
 
 
-**9. Zendesk**
+***9. Zendesk***
 
 **Applications Used** : Chat, Support
 
@@ -694,7 +694,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **GDPR:** [https://help.zendesk.com/hc/en-us/articles/360000586767-Complying-with-GDPR-in-Zendesk-products](https://help.zendesk.com/hc/en-us/articles/360000586767-Complying-with-GDPR-in-Zendesk-products)
 
 
-**10. Notion**
+***10. Notion***
 
 **Entity Country** : USA
 
