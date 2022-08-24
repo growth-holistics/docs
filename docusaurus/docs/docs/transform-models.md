@@ -94,7 +94,7 @@ Holistics will compile the query into valid SQL syntax of your database. For mor
   </Admonition>
 
 
-  To create a Transform Model (or Query Model) in Holistics 4.0:
+  Go to **Modeling 4.0** tab to create a Transform Model (or Query Model) in Holistics 4.0:
 
   1. Create a new model `my_query_model.model.aml` in your AML project.
   2. Create the model definition using Query Model syntax. 

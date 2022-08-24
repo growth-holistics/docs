@@ -55,7 +55,7 @@ The model structure will reflect the table structure:
         <p>  Please refer to <a href="as-code/aml/table-model">AML Table Model Reference</a> to learn more about all available parameters and their example usage.</p>
   </Admonition>
 
-4.0 Tables can only be created in "Development Mode". Your AML Table Model file will typically have the format `my_table_model.model.aml.`. 
+Go to **Modeling 4.0** tab and create a new table model in your AML project. Your AML Table Model file will typically have the format `my_table_model.model.aml.`. 
 
 
 #### Table Model Syntax

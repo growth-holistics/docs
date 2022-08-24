@@ -76,6 +76,8 @@ You also have the option to create a Dataset directly from Data Models to explor
     <p>  Please refer to <a href="as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available parameters and their example usage.</p>
   </Admonition>
 
+Go to **Modeling 4.0** tab and create a new dataset in your AML project. 
+
 Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`. 
 
 

@@ -16,7 +16,7 @@ _(This feature is currently in active development. Please reach out if you want 
 
 ## Relationship Syntax Definition
 
-Relationship syntax defines relationships among related Data models. The relationship can be defined inside a model file or directly inside the dataset file.
+Relationship syntax defines relationships among related Data models. The relationship can be defined inside a relationship file or directly inside the dataset file.
 
 To define relationship, you need to specify:
 
@@ -182,7 +182,7 @@ Using this approach, you can just conveniently include the relationships’ logi
 ## Defining Reusable Relationship
 Defining relationships directly in the dataset has a drawback: reusability. The result is only for that specific dataset (*ad-hoc relationship*).
 
-Another way is to define the relationship in the model file and reuse it in the dataset. By this way, the relationship could be shared or reused in many datasets.
+Another way is to define the relationship in the relationship file with the format `relationships.aml` and reuse it in the dataset. By this way, the relationship could be shared or reused in many datasets.
 
 <!--
 ```jsx
@@ -202,7 +202,7 @@ RelationshipConfig {
 ```
 :::-->
 
-### Relationship defined in model file
+### Relationship defined in relationship file
 <Tabs defaultValue="2.0"
 values={[
 {label: "AML 1.0", value: '1.0'},
@@ -212,13 +212,19 @@ values={[
   <TabItem value="1.0">
 
 ```jsx
-//Relationship defined in model file: ecommerce_order_items.model.aml
+//Relationship defined in relationship file: relationships.aml
 import '../models/base-model/ecommerce_products.model.aml' { ecommerce_products}
-Model ecommerce_order_items{....}
-Relationship rel_category {
+import '../models/base-model/ecommerce_order_items.model.aml' { ecommerce_order_items}
+Relationship order_items_products {
   type: 'many_to_one'
-  from: ref('ecommerce_order_items','category_id')
-  to: ref('ecommerce_products','category_code')
+  from: FieldRef {
+    model: 'ecommerce_order_items'
+    field: 'category_id'
+  }
+  to: FieldRef {
+    model: 'ecommerce_products'
+    field: 'category_code'
+  }
 }
 ```
 
@@ -226,13 +232,18 @@ Relationship rel_category {
   <TabItem value = "2.0">
 
 ```jsx
-//Relationship defined in model file: ecommerce_order_items.model.aml
+//Relationship defined in relationship file: relationships.aml
 
-Model ecommerce_order_items{....}
-Relationship rel_category {
+Relationship order_items_products {
   type: 'many_to_one'
-  from: ref('ecommerce_order_items','category_id')
-  to: ref('ecommerce_products','category_code')
+  from: FieldRef {
+    model: 'ecommerce_order_items'
+    field: 'category_id'
+  }
+  to: FieldRef {
+    model: 'ecommerce_products'
+    field: 'category_code'
+  }
 }
 ```
 
@@ -250,7 +261,7 @@ values={[
   <TabItem value="1.0">
 
 ```jsx
-import '../models/base-model/ecommerce_order_items.model.aml' { rel_category}
+import '../models/base-model/relationships.aml' { order_items_products}
 Dataset ecommerce_orders {
 	data_source_name: 'demodb'
   models: [
@@ -258,10 +269,7 @@ Dataset ecommerce_orders {
     model__ecommerce_products
   ]
   relationships: [
-    RelationshipConfig {
-      rel: rel_category
-      active: true
-    }
+    relationship(order_items_products,true)
   ]
 }
 ```
@@ -278,10 +286,7 @@ Dataset ecommerce_orders {
     model__ecommerce_products
   ]
   relationships: [
-    RelationshipConfig {
-      rel: rel_category
-      active: true
-    }
+    relationship(order_items_products,true)
   ]
 }
 ```
@@ -290,7 +295,7 @@ Dataset ecommerce_orders {
 </Tabs>
 
 :::tip Note
-Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the model file to look up it.
+Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the relationship file to look up it.
 :::
 
 ## Parameter Definition
