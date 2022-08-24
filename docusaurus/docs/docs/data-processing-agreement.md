@@ -545,24 +545,36 @@ Holistics has implemented tools to
 
 ### Sub-processors For Customer Database
 
-**1. Amazon Web Services, Inc.**
+#### 1. Amazon Web Services, Inc
+
 **Entity Headquarter Country**: USA
+
 **Purpose**: Amazon S3, Redshift, RDS and/or other AWS services
+
 **Locations of Servers**: USA, Germany, Singapore
+
 **GDPR**: [https://aws.amazon.com/compliance/gdpr-center/](https://aws.amazon.com/compliance/gdpr-center/)
 
 
-**2. DigitalOcean, Inc**
+#### 2. DigitalOcean, Inc*
+
 **Entity Headquarter Country**: USA
+
 **Locations of Servers**: USA, Germany, Singapore
+
 **Purpose**: Infrastructure Hosting
+
 **GDPR**: [https://www.digitalocean.com/security/gdpr/](https://www.digitalocean.com/security/gdpr/)
 
 
-**3. Mailgun, Inc**
+#### 3. Mailgun, Inc
+
 **Entity Headquarter Country**: USA
+
 **Locations of Servers**: USA, Germany, Singapore
+
 **Purpose**: Transactional Emails
+
 **GDPR**: [https://www.mailgun.com/gdpr](https://www.mailgun.com/gdpr)
 
 
