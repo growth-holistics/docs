@@ -236,7 +236,7 @@ In some cases, you will see we apply SELECT DISTINCT in the underlying query for
 
 First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](/faqs/fan-out-issue.md)
 
-Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data. -->
+Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data. 
 
 ## Show items with no data
 
@@ -250,5 +250,5 @@ In order to include items with no data, you can toggle on the option `Show rows 
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls></video>
-</figure> 
+</figure> -->
 

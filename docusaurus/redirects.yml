@@ -696,3 +696,6 @@ redirects:
 
   - src: /docs/support-impersonation
     dst: /docs/customer-support/support-impersonation
+
+  - src: /docs/datasets#show-items-with-no-data
+    dst: /docs/show-items-with-no-data
