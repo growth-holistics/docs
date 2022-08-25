@@ -24,10 +24,9 @@ module.exports = {
       additionalLanguages: ['ruby'],
     },
     algolia: {
-      appId:  'BH4D9OD16A',
+      appId:  'PP5H9OTYSP',
       apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
       indexName: 'holistics',
-      contextualSearch: true,
       // startUrls: ['https://docs.holistics.io/docs'],
       searchParameters: {},
     },
