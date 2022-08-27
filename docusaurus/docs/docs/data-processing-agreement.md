@@ -654,6 +654,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 **Entity Country** : USA
 
 **Purpose** : Sales Management
+
 **GDPR** : [https://support.pipedrive.com/hc/en-us/articles/360000335129-Pipedrive-and-GDPR](https://support.pipedrive.com/hc/en-us/articles/360000335129-Pipedrive-and-GDPR)
 
 <!-- **Email** : [support@pipedrive.com](mailto:support@pipedrive.com) -->
