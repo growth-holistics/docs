@@ -19,6 +19,24 @@ Next, map the filter to the widgets that you want to control. Widgets created fr
 
 ![](https://cdn.holistics.io/docs/v3/filters/filter-auto-map.gif)
 
+### Choose Input Type for your Filter
+
+If the **Field value** for your Field Filter is either **Boolean** or **Text**, you can configure your Filter to accept a single value or multiple values by selecting **Single-select List** or **Multi-operator Input**, respectively.
+
+![](https://cdn.holistics.io/docs/filter/input-type.png)
+
+#### Single-select List
+
+If you choose **Single-select List**, your Filter can only accepts one value. 
+
+<img src="https://cdn.holistics.io/docs/filter/single-select-list.png" width="500" height="450" style={{ display: 'block', margin: "0 auto" }} />
+
+
+#### Multi-operator Input
+
+If you choose **Multi-operator Input**, your Filter is able to accept a combination of multiple filter values. 
+
+<img src="https://cdn.holistics.io/docs/filter/multi-operator-input.png" width="500" height="450" style={{ display: 'block', margin: "0 auto" }} />
 
 ## Field filters's properties
 
