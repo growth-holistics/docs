@@ -29,14 +29,14 @@ If the **Field value** for your Field Filter is either **Boolean** or **Text**, 
 
 If you choose **Single-select List**, your Filter can only accepts one value. 
 
-<img src="https://cdn.holistics.io/docs/filter/single-select-list.png" width="500" height="450" style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/docs/filter/single-select.png" width="300" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
 
 #### Multi-operator Input
 
 If you choose **Multi-operator Input**, your Filter is able to accept a combination of multiple filter values. 
 
-<img src="https://cdn.holistics.io/docs/filter/multi-operator-input.png" width="500" height="450" style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/docs/filter/multi-operator.png" width="300" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
 ## Field filters's properties
 

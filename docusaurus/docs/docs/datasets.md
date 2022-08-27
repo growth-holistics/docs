@@ -78,6 +78,9 @@ You also have the option to create a Dataset directly from Data Models to explor
 
 Go to **Modeling 4.0** tab and create a new dataset in your AML project. 
 
+![](https://cdn.holistics.io/docs/best-practices-dataset/add-new-dataset-4.0.png)
+
+
 Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`. 
 
 
