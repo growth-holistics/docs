@@ -11,7 +11,7 @@ We think it would be best if you have a clear understanding of these concepts be
 With [Admin](permission-system#roles-and-resource-permissions-matrix) role, there are multiple Holistics tools that you can utilize to monitor operations on your resources.
 
 :::info
-Enterprise clients can get more specific and detailed reports on a regular basis. Please contact us for more information.
+Enterprise clients can get more specific and detailed reports on a regular basis. Please contact support@holistics.io for more information.
 :::
 
 ## Activity Monitoring
