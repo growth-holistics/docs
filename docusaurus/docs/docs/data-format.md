@@ -102,6 +102,12 @@ In Holistics, you can set a field’s data format in the **Visualization setting
 
 ### Data format in Visualization settings
 
+:::caution
+
+This option is only available if the underlyingtypes of your Fields (in the database) is either **date** or **number**. 
+
+:::
+
 You can format your data right from the visualization settings.
 
 This is useful if you want to replace the default format set in the [Data Modeling](#data-format-in-data-modeling), or if you want to format your business calculation fields.

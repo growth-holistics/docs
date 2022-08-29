@@ -1,5 +1,5 @@
 ---
-title: Troubleshoot slow-loading reports
+title: Troubleshoot slow reports
 ---
 
 Are you experiencing performance problems with your Holistics dashboards?
@@ -24,8 +24,6 @@ When a user opens a report in Holistics, it will typically go through these step
 7. **Visualize the result set on user's browser:** The visualizations are rendered from the result set on the user's browser. 
 
 
-
-
 ![](https://cdn.holistics.io/docs/report-performance/01.png)
 
 
@@ -41,6 +39,8 @@ Below are common factors that contribute to the long execution time of a Holisti
 Holistics uses a [job queue system](https://docs.holistics.io/docs/job-queues-and-workers) to manage incoming report requests. There are a finite number of workers (to process jobs) in a queue.
 
 As a result, if there are many jobs filing to the system at the same time (more than your current job queue size can handle), new jobs will likely wait for a long time to be processed.
+
+![](https://cdn.holistics.io/docs/job-queue-management/job-queue-indicator.png)
 
 To troubleshoot, go to your [Jobs Monitoring](monitoring-dashboard#job-monitoring) dashboard and use the [Status Filter](monitoring-dashboard#job-status-filter) `All unfinished statuses` and check the jobs which fall under that category.
 
