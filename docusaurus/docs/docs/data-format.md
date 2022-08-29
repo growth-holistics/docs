@@ -118,7 +118,7 @@ In visualization settings, go to FORMAT. Here you can specify the data type and 
 ### Data format in Data modeling
 
 :::caution
-This option is only available if the underlyingtypes of your Fields (in the database) is either **date** or **number**. 
+This option is only available if the underlying types of your Fields (in the database) is either **date** or **number**. 
 :::
 
 You will be able to reuse the same data format of a field across all reports if you define its format in the data modeling layer. This is the global format setting of any field.
