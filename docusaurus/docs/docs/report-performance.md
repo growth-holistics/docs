@@ -40,7 +40,7 @@ Holistics uses a [job queue system](https://docs.holistics.io/docs/job-queues-an
 
 As a result, if there are many jobs filing to the system at the same time (more than your current job queue size can handle), new jobs will likely wait for a long time to be processed.
 
-![](https://cdn.holistics.io/docs/job-queue-management/job-queue-indicator.png)
+![](https://cdn.holistics.io/job-queue-management/job-queue-indicator.png)
 
 To troubleshoot, go to your [Jobs Monitoring](monitoring-dashboard#job-monitoring) dashboard and use the [Status Filter](monitoring-dashboard#job-status-filter) `All unfinished statuses` and check the jobs which fall under that category.
 
