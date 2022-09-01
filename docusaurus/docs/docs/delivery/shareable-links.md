@@ -69,7 +69,9 @@ And vòila, when viewing the Shareable Link, only data in Vietnam is presented
 
 ![](https://cdn.holistics.io/docs/readme/ea61fe2-rlp-dashboard.png) -->
 
-## Default Filter Settings
+## Filter Settings
+
+### Default Filter Settings
 If you want to set the default values for the filters, you can just do that in Shareable Link Settings.
 
 Let's say, for example, you want your dashboard viewers to see the data within the last 3 months first when opening the Link, then you can just set the default value for the Order Date filter under Filter Settings.
@@ -84,3 +86,8 @@ When you have many shareable links and need to keep track of every sharing, you 
 
 ![](https://cdn.holistics.io/docs/readme/0b7158f-manage-shareable-links.png)
 
+## Common gotchas
+
+### Drill-through feature is disabled
+
+Please note that [Drill-through feature](../drill-through) is disabled with dashboards from Shareable Links.
