@@ -24,12 +24,12 @@ module.exports = {
       additionalLanguages: ['ruby'],
     },
     algolia: {
-      appId:  'BH4D9OD16A',
-      // appId:  'PP5H9OTYSP',
-      apiKey: 'af37b14f4ddd956fde0d0a90b37d6cff',
+      // appId:  'BH4D9OD16A',
+      appId:  'PP5H9OTYSP',
+      apiKey: '4eb1529cca2ee74cfd5533fa0a7026f0',
       indexName: 'holistics',
       // contextualSearch: true
-      // startUrls: ['https://docs.holistics.io/docs'],
+      startUrls: ['https://docs.holistics.io/docs'],
       searchParameters: {},
     },
     navbar: {
