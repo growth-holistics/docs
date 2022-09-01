@@ -64,7 +64,7 @@ Holistics will attempt to respond to the support email incidents and requests ba
 
 Holistics may revise the priority level upward or downward and modify the order, classifications and method of responding to and/or addressing such issues, if any, at any time.
 
-### Suggested Support Information
+## Suggested Support Information
 
 Providing the below information in your support email will help to speed up investigation and problem resolution. Holistics may also need to get more information from you to resolve the issue.
 
