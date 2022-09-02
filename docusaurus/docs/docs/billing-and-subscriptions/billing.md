@@ -11,7 +11,7 @@ Billing and invoicing in Holistics is done via our [external billing portal](htt
 
 ### Is the Billing Portal separate from the main website?
 
-Yes, the billing portal is external to Holistics. Therefore, you will need to have different login credentials for it.
+Yes, the billing portal is external to Holistics. Therefore, you will need to create and use separate login credentials for it.
 
 ### What is a primary billing contact?
 Primary billing contacts are the main point of contact for all billing and invoicing purposes. Each company account can only have a single primary billing contact.
