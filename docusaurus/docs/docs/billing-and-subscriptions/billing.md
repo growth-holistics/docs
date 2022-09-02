@@ -3,13 +3,13 @@ title: 'Billing / Invoicing / Subscriptions'
 description: "This guide contains instructions for billing operations for Holistics customers"
 ---
 
-# Billing and Invoicing Matters
+## Billing and Invoicing Matters
 
-## Where can I manage Holistics and Billing? 
+### Where can I manage Holistics and Billing? 
 
 Billing and invoicing in Holistics is done via our [external billing portal](https://billing.holistics.io/). Do note that this is a separate access from your Holistics account and as such has a separate login and password from your Holistics login.
 
-## Is the Billing Portal separate from the main website?
+### Is the Billing Portal separate from the main website?
 
 Yes, the billing portal is external to Holistics. Therefore, you will need to have different login credentials for it.
 
