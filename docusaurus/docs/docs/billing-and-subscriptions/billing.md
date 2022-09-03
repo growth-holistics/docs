@@ -7,11 +7,21 @@ description: "This guide contains instructions for billing operations for Holist
 
 ### Where can I manage Holistics and Billing? 
 
-Billing and invoicing in Holistics is done via our [external billing portal](https://billing.holistics.io/). Do note that this is a separate access from your Holistics account and as such has a separate login and password from your Holistics login.
+Billing and invoicing in Holistics is done via our [external Billing Portal](https://billing.holistics.io/). Do note that this is a separate access from your Holistics account and as such has a separate login and password from your Holistics login.
 
-### Is the Billing Portal separate from the main website?
+### I can't log in to the Billing Portal using my Holistics credentials
 
-Yes, the billing portal is external to Holistics. Therefore, you will need to create and use separate login credentials for it.
+Since the Billing Portal is independent from the rest of Holistics, **login credentials for Holistics application and the billing portal may be different** for the same email address.
+
+To troubleshoot your login issues:
+1. Ensure that you have access to the Billing Portal. If you don't, you will need to request access first.
+2. If you forget your billing login information, reset your password by clicking on **Forgot Password?** in the Billing Portal page.
+
+<!-- ### I don't have access to Billing Portal. How can I request access?
+
+To gain access to the Billing Portal, you will need invitation from Holistics. There are 2 ways to request :
+
+### I have forgotten my Billing Portal password. How do I reset my Billing Portal password? -->
 
 ### What is a primary billing contact?
 Primary billing contacts are the main point of contact for all billing and invoicing purposes. Each company account can only have a single primary billing contact.
