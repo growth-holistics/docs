@@ -11,7 +11,7 @@ Billing and invoicing in Holistics is done via our [external Billing Portal](htt
 
 ### I can't log in to the Billing Portal using my Holistics credentials
 
-Since the Billing Portal is independent from the rest of Holistics, **login credentials for Holistics application and the billing portal may be different** for the same email address.
+Since the Billing Portal is independent from the rest of Holistics, **login credentials for Holistics application and the Billing Portal is different**.
 
 To troubleshoot your login issues:
 1. Ensure that you have access to the Billing Portal. If you don't, you will need to request access first.
