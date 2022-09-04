@@ -23,6 +23,7 @@ To gain access to the Billing Portal, you will need invitation from Holistics. T
 
 ### I have forgotten my Billing Portal password. How do I reset my Billing Portal password? -->
 
+
 ### What is a primary billing contact?
 Primary billing contacts are the main point of contact for all billing and invoicing purposes. Each company account can only have a single primary billing contact.
 
@@ -48,6 +49,12 @@ edit </span> to edit the existing credit card.
 :::info 
 If you are unable to see the '**Billing Details**' section you are not your company's primary billing contact.
 :::
+
+### Why can't I update the credit card information in Billing Portal?
+
+**Only the primary billing contact is able to edit/update the credit card information** in the Billing Portal. To troubleshoot this issue, ensure that you have logged in using the primary billing contact credentials.
+
+To change/update the primary billing contact information, head over to: [How do we change our primary billing contact?](#how-do-we-change-our-primary-billing-contact).
 
 
 ### Can I add a secondary credit card?
