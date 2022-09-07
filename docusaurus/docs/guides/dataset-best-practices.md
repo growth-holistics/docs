@@ -35,13 +35,30 @@ There is no hard-and-fast rule to develop datasets effectively in Holistics, but
 - Don't worry about duplicating datasets (there's no harm in having the same data model fields for different teams) - Focus on accessibility and building purpose
 - Make it clear when datasets are not meant to be explored (Group into folder)
 
-### Make multiple small datasets instead of a single big one
+### Start small then expand the dataset
+
+There seems to be 2 common use cases:
+
+- Building "small" datasets with only a few models that allow users to deep dive into one aspect of the business
+- Building “large” datasets that can be used for complex exploration
+
+The best advice we can give is to keep multiple small datasets for "low-requirement" business users and also create large datasets for the more analytics-savvy users to do more complex things and ad-hoc exploration. 
+
+#### Start out with small datasets which answer specific questions
 
 - Design each dataset to answer a specific set of questions. Anticipate your end users’ questions, and build your dataset around that. Only include the models relevant to the questions.
-- It is advisable to have 4-5 models joined together per one dataset, and 6–7 is the absolute upper limit. If you find yourself needing more, you probably need to model the underlying data more effectively.
+- It is advisable to have 4-5 models joined together per one small dataset, and 6–7 is the absolute upper limit. If you find yourself needing more, you probably need to model the underlying data more effectively.
 - This is because:
     - Too many models will confuse end-users
     - Too many models will more likely generate complicated & non-optimal joins
+
+#### Create large datasets for more complex requirements or ad-hoc exploration
+
+- When the company grows, so should the datasets in order to answer more questions that business users might have. That's why datasets will naturally grow as there are more questions from the business. Continue to include many models in one dataset as long as business users become more confident with data exploration.
+- One typical way is creating large datasets related to each business activity like (‘inventory’, ‘sales’, ‘marketing’, ‘risk’), and joining 10-15 tables (or more) one each dataset. On the user navigation end, it’s very simplified, sales users know where to find sales data, and marketing user knows where to find marketing data.
+- However, there is a **trade-off between dataset flexibility and performance** and sometimes, there are many incompatible fields which makes it frustrating to figure out what fields can be used together, or not. Here are a few notes to control these large datasets:
+    - Self-explanatory naming for data models and fields
+    - Enrich Data models and Fields with metadata
 
 ### Avoid complex join paths
 
