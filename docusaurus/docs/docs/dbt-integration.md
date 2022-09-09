@@ -61,7 +61,7 @@ Please follow [this doc](https://docs.holistics.io/docs/holistics-cli) to set up
 Depending on your situation, use an appropriate DBT command to generate your `manifest.json` file:
 
 :::info What dbt command should I use to generate manifest.json?
-- If this is the first time and you have not run your dbt projects to materialize dbt models, you can use `dbt run` or `dbt build` to generate `manifest.json` file.
+- If this is the first time running the project, and your dbt models have not been materialized, use `dbt run` or `dbt build`.
 
 - If you have just made a change to your dbt project, use `dbt run` or `dbt build`. 
 
