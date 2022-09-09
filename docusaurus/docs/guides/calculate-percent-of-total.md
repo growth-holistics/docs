@@ -19,7 +19,7 @@ Table orders {
   field order_created_date datetime
   field category varchar
   field parent_category varchar
-	field country_name varchar
+  field country_name varchar
   field quantity integer
 }
 ```
