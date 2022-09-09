@@ -72,7 +72,7 @@ When logging into Holistics, it is important to choose the correct data center.
 :::info Important!
 
 Please note that we **do not** support: 
-- migrating non-APAC server (US/EU).
+- migrating between EU and US server.
 - migrating from US/EU server back to APAC server. 
 :::
 
