@@ -80,7 +80,7 @@ Not all features in 2.0 are available in 3.0 yet. These are features **not yet**
 - **Data Sources**: Oracle, Druid
 - **Data Imports Limitations:** Post Import Query and Apply Conditions, New Column Source Expression
 - **Data Transform Limitations:** New Adhoc Column; Post Transform Query, Suffix Options for Create Table
-- **Cache Settings:**  [Cache Auto Preload configurations](https://docs-v2.holistics.io/docs/data-caching#auto-preload) for dashboards and widgets.
+- **Cache Settings: Auto Preload**  [Cache Auto Preload](https://docs-v2.holistics.io/docs/data-caching#auto-preload) for dashboards and widgets.
 
 ## How do I check my current Holistics version?
 You can click on the 'Help' button within Holistics and view the current version in the dropdown menu.
