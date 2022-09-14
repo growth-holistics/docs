@@ -316,7 +316,7 @@ template: @vgl {
 
 **Context Menu** contains several interactive features in Holistics, including Explore, Date-drill, Drill-through, etc. The menu will be shown when you right-click on the chart inside a widget/report.
 
-If you enable **Context Menu**, [Explore](../how-data-exploration-works#explore-data-from-a-dataset) and [Date drill](../date-dril) will be ready to use without further configurations.
+If you enable **Context Menu**, [Explore](../how-data-exploration-works#explore-data-from-a-dataset) and [Date drill](../date-drill) will be ready to use without further configurations.
 
 [Drill-through](../drill-through) feature, however, requires users to select a data point(s) from the chart. Therefore, to enable **Drill-through** for your Custom Chart, it is necessary to declare user selections so that your chart can listen for them.
 
@@ -348,7 +348,7 @@ template: @vgl {
 ```
 With the code above, your Custom Chart now listens for hover interactions. On a hover then right click, user can open the Context Menu. If they select Drill-through functionality, the input data would be the data point that they are hovering on.
 
-##### Best practices
+##### Which interaction should I use?
 
 We highly recommend using the interactions below for each type:
 - Click selection (as known as [point selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `crossFilterSignals` (used in [this example code](#crossfiltersignals)).
