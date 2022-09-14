@@ -285,11 +285,20 @@ module.exports = {
             label: 'Custom Charts',
             items: [
               'docs/charts/custom-charts',
-              'docs/custom-chart-tips-and-tricks',
-              'guides/create-custom-chart-from-vega-lite-lib',
               'docs/charts/custom-chart-properties',
+              {
+                type: 'category',
+                label: 'Custom Chart tutorials',
+                
+                items:[
+                  'docs/create-interactive-custom-charts',
+                  'guides/create-custom-chart-from-vega-lite-lib',
+                ]
+              },  
+              'docs/custom-chart-tips-and-tricks',      
             ],
           },
+          
         // {
         //   label: 'Working with Geo Maps',
         //   type: 'category',
