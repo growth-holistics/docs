@@ -352,7 +352,9 @@ With the code above, your Custom Chart now listens for hover interactions. On a 
 
 We highly recommend using the interactions below for each type:
 - Click selection (as known as [point selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `crossFilterSignals` (used in [this example code](#crossfiltersignals)).
-- Hover selection (as known as [interval selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `contextMenuSignals` (used in [this example code](#contextmenusignals)).
+- Hover selection (as known as [point-on-hover-selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `contextMenuSignals` (used in [this example code](#contextmenusignals)).
+
+For more information regarding the selection types, please see [Custom chart's selection types](../create-interactive-custom-charts#selection-types).
 
 
 ## Acknowledgments
