@@ -67,7 +67,7 @@ If you set the Alert Frequency to be Daily at 8:00 AM, Holistics will start chec
 
 #### 3. Alert Destination
 
-In Alert Condition, users can specify which channel they want to receive the alert. Holistics supports 2 channels: Slack and Email (Webhook is coming soon)
+In Alert Condition, users can specify which channel they want to receive the alert. Holistics supports 2 channels: Slack and Email.
 
 ## Upcoming
 
