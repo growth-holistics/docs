@@ -370,13 +370,6 @@ Not supported in this beta:
 - Multi-view charts (example: Trellis chart)
 - Adding more fields or more axes to the Custom charts
 
-
-:::caution
-Dashboard email and Slack schedules will continue to send but there will empty spaces where Custom charts fail to render. We recommend sending tests to determine if your schedules will be adversely affected.
-:::
-
-
-
 ## Related materials
 
 - [Custom Chart properties:](custom-chart-properties) This is a reference documentation on available Custom Chart properties.
