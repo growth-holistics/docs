@@ -235,11 +235,13 @@ To **dynamically refer an option definition**, use this syntax: `@{options.optio
 <!-- ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_string_interpolation.png) -->
 ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/string_interpolation_option_def.png)
 
-### Template definition: `data` property
+### Template definition
+
+#### `data` property
 
 It is important to **use the exact code below whenever you see the “data” property in your Template definition**.
 
-The string `values` is implicitly defined by Holistics to refer to the data that end users drag-and-drop into the visualization settings.
+`values` is implicitly defined by Holistics to refer to the data that end users drag-and-drop into the visualization settings.
 
 ```json
 // copy and paste the exact code whenever you see "data" mentioned in the Vega-Lite JSON Specifications
@@ -248,8 +250,118 @@ The string `values` is implicitly defined by Holistics to refer to the data that
 }
 ```
 
+#### `params` property
+
+:::info
+💡 `params` is a part of Vega-lite official syntax. You can read more about it here: [https://vega.github.io/vega-lite/docs/parameter.html](https://vega.github.io/vega-lite/docs/parameter.html)
+:::
+
+Use `params` to **declare user interactions that your chart accepts**. It takes in an **Array** of user interaction declarations.
+
+A valid user interaction declaration consists of: 
+
+- `"name":` This field accepts a String. This is the name of your user interaction declaration.
+- `"select":` This field accepts a String. Optionally, you can pass more options into it. This is the type of your user interaction.
+
+A valid params declaration may look like this:
+
+```json
+template: @vgl {
+	"params:" [
+		// Different types of user interaction declaration
+		// 1. A simple Point selection declaration. The name of the selection is "pointSelection",
+		// and the type of select is "point". 
+		{ "name": "pointSelection", "select": "point" },
+		// 2. More advanced Point selection declaration. The name of the selection is
+		// "hightlight" and the select is "point" only on when user hovers over the chart. 
+		{ "name": "highlight", "select": {"type": "point", "on": "mouseover"} }
+	]
+}
+```
+
+On its own, `params` declaration does not do much, but it lays the foundation so that you can create interesting interactive effects with your chart. 
+
+Head over to **[Tutorial: Create Interactive Custom Charts](https://github.com/holistics/custom-chart-library)** to learn more.
+
+
+#### `holisticsConfig` property
+
+Use `holisticsConfig` to enable interactive chart features like Cross Filter or Drill-through to be triggered on user’s interactions.
+
+##### crossFilterSignals
+
+Takes in an **Array** of valid user selections as input. This configuration enables your chart to listen for declared user selections, and trigger **Cross Filter** on those interactions.
+
+If you are not sure on how to declare a user selection for your chart, head over to [params](#params-property). 
+
+When a user creates a selection whose type matches the input declaration, [Cross Filtering](../cross-filtering) feature is automatically triggered.
+
+```json
+template: @vgl {
+		...
+  "params": [
+		// 1. Point selection is declared here
+    {"name": "myPointSelection", "select": "point"}
+  ],
+		...
+	"holisticsConfig": {
+		// 2. Point selection now triggers cross filter on your chart
+	    "crossFilterSignals": ["myPointSelection"],
+	 }
+}
+```
+##### contextMenuSignals
+
+:::info What is Context Menu?
+
+**Context Menu** contains several interactive features in Holistics, including Explore, Date-drill, Drill-through, etc. The menu will be shown when you right-click on the chart inside a widget/report.
+
+If you enable **Context Menu**, [Explore](../how-data-exploration-works#explore-data-from-a-dataset) and [Date drill](../date-drill) will be ready to use without further configurations.
+
+[Drill-through](../drill-through) feature, however, requires users to select a data point(s) from the chart. Therefore, to enable **Drill-through** for your Custom Chart, it is necessary to declare user selections so that your chart can listen for them.
+
+![](https://cdn.holistics.io/docs/custom-chart/context-menu.png)
+
+:::
+
+Accepts an **Array** of valid user selections as input. This configuration enables your chart to listen for declared user selections, and trigger **Context Menu** on those interactions.
+
+If you are not sure on how to declare a user selection for your chart, head over to [params](#params-property). 
+
+When a user creates a selection whose type matches the input declaration, the selected data will become the input params for the Drill-through feature.
+
+```json
+template: @vgl {
+		...
+  "params": [
+		// 1. Point-hover selection is declared here
+    { "name": "myHoverSelection",
+			"select": { "type": "point", "on": "mouseover" }
+      },
+  ],
+		...
+	"holisticsConfig": {
+		// 2. You can trigger Context Menu on hover selection
+	    "contextMenuSignals": ["myHoverSelection"],
+	 }
+}
+```
+With the code above, your Custom Chart now listens for hover interactions. On a hover then right click, user can open the Context Menu. If they select Drill-through functionality, the input data would be the data point that they are hovering on.
+
+##### Which interaction should I use?
+
+We highly recommend using the interactions below for each type:
+- Click selection (as known as [point selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `crossFilterSignals` (used in [this example code](#crossfiltersignals)).
+- Hover selection (as known as [interval selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `contextMenuSignals` (used in [this example code](#contextmenusignals)).
+
 
 ## Acknowledgments
+
+### Supported Features
+
+- Holistics’s Interactive features (Explore, Date-drill, Cross-filter, Drill-through, etc.)
+- Data Alert and Data schedules for reports
+- Export reports to PNG/PDF/Excel/CSV
 
 ### Limitation Acknowledgments
 
