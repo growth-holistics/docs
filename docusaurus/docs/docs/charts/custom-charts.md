@@ -1,5 +1,5 @@
 ---
-title: "Custom Charts (Beta)"
+title: "Custom Charts"
 ---
 
 :::info
@@ -369,8 +369,7 @@ Not supported in this beta:
 
 - Multi-view charts (example: Trellis chart)
 - Adding more fields or more axes to the Custom charts
-- Export reports with Custom chart to PNG/PDF/Excel/CSV
-- Data Alert and data schedules for reports with Custom chart
+
 
 :::caution
 Dashboard email and Slack schedules will continue to send but there will empty spaces where Custom charts fail to render. We recommend sending tests to determine if your schedules will be adversely affected.
