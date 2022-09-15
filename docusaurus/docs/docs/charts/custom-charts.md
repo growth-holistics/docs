@@ -6,7 +6,7 @@ title: "Custom Charts"
 
 - Step-by-step tutorial to create a custom chart: [How to create a custom chart from Vega-Lite library](../../guides/create-custom-chart-from-vega-lite-lib.md)
 
-- Visit [Holistics Custom Chart Library](https://holistics.notion.site/Public-doc-Holistics-Custom-Chart-Library-5e6da84580034c74bd28cf314a84e1e0)  for example codes
+- Visit [Holistics Custom Chart Library](https://github.com/holistics/custom-chart-library/tree/main)  for example codes
 
 - Custom Chart is currently in beta. Contact us at product@holistics.io to join the beta today!
 :::
