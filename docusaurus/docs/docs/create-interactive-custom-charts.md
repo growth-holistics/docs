@@ -164,7 +164,7 @@ Cross filtering creates shared filters that are applied to all report widgets in
 
 When a user selects a data range on your chart, a cross filter containing the selected range would be applied to all report widgets in your dashboard. 
 
-<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
+<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can <a href="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4">download it</a>
   and watch it with your favorite video player!
@@ -216,7 +216,7 @@ for the full code example.
 
 When a user creates an interval selection (by holding Left Click then dragging it across your chosen values) on your chart, a cross filter would be applied to all report widgets in your dashboard. 
 
-<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
+<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can <a href="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4">download it</a>
   and watch it with your favorite video player!
@@ -268,7 +268,7 @@ for the full code example.
 
 #### Outcome
 
-<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
+<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can <a href="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4">download it</a>
   and watch it with your favorite video player!
@@ -314,7 +314,7 @@ template: @vgl {
 
 3. Try creating a cross-filter on your dashboard and see if your sub-chart changes accordingly. 
 
-#### Fullcode example
+#### Full code example
 
 Visit [Enable Cross Filter for all sub-charts in a Mixed Chart](https://github.com/holistics/custom-chart-library/blob/main/Interactive%20Custom%20Charts/Enable%20Cross%20Filter%20on%20sub-charts%20for%20Mixed%20Chart.md)
 for the full code example.
