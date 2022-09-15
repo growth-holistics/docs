@@ -98,14 +98,14 @@ $\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨�
 
 ### Building the chart
 
-#### Displaying using Pivot Table
+#### Using Pivot Table
 Drag your `category` to "Rows" and `percentage_of_total_raw.quantity` to "Values" with setting to Sum.
 
 Add the calculation `% per category` to "Values".
 
 Go to "Styles" to enable your Column Totals and Sub Total. Now you have all your percent of total per category as the [out put](/guides/calculate-percent-of-total#context) we showned in Context part.
 
-#### Displaying using Pie/Donut Chart
+#### Using Pie/Donut Chart
 
 To display a set of categories’ proportions or percentages of the total per **one attribute**, you can just simply use a pie chart or donut chart. There is no need to use the transform model to first work out the percentage of the pie chart that each category should occupy. You can just let the visualization do the percent of total calculation by itself.
 
