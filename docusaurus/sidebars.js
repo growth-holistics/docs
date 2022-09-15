@@ -289,10 +289,9 @@ module.exports = {
               {
                 type: 'category',
                 label: 'Custom Chart tutorials',
-                
                 items:[
-                  'docs/create-interactive-custom-charts',
                   'guides/create-custom-chart-from-vega-lite-lib',
+                  'docs/create-interactive-custom-charts',
                 ]
               },  
               'docs/custom-chart-tips-and-tricks',      
