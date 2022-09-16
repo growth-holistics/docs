@@ -241,7 +241,7 @@ To **dynamically refer an option definition**, use this syntax: `@{options.optio
 
 It is important to **use the exact code below whenever you see the “data” property in your Template definition**.
 
-`values` is implicitly defined by Holistics to refer to the data that end users drag-and-drop into the visualization settings.
+The placeholder `@{values` is implicitly defined by Holistics to refer to the data that end users drag-and-drop into the visualization settings.
 
 ```json
 // copy and paste the exact code whenever you see "data" mentioned in the Vega-Lite JSON Specifications
