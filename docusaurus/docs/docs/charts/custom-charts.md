@@ -367,7 +367,7 @@ For more information regarding the selection types, please see [Custom chart's s
 
 ### Limitation Acknowledgments
 
-Not supported in this beta:
+Not supported yet:
 
 - Multi-view charts (example: Trellis chart)
 - Adding more fields or more axes to the Custom charts
