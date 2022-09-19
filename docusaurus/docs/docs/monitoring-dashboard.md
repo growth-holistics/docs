@@ -269,9 +269,9 @@ This filter is useful to discover all jobs that have been fired by a particular 
 
 
 
-## Monitoring Log Retention Period
+## Data Retention Period
 
-Refer to this table below for Holistics log retention period policy.
+Refer to this table below for Holistics monitoring log retention period policy.
 
 | Dashboard Type &nbsp &nbsp &nbsp | Retention Period (months) |
 | -------------------------------- | ------------------------- |
