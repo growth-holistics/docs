@@ -84,11 +84,13 @@ No. Each schedule will export data from a single chart widget into a single shee
 
 ### I face “Google Authentication Permission Error”, what should I do?
 
-If you encounter any permission issues (For example: `forbidden: the caller does not have permission` error which means you do not have permission to access to the google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the [**Edit**](#editdeletepauserun-your-schedule) schedule dialog and **refresh the token.**
+If you encounter any permission issues (For example: `forbidden: the caller does not have permission` error which means you do not have permission to access to the google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the [**Edit**](#editdeletepauserun-your-schedule) schedule dialog and click **refresh the token.**
 ![](https://cdn.holistics.io/docs/delivery/export-ggs/faq.gif)
 
 :::info Note
-You only need to refresh the token one time for all schedules are created by one account.
+- You only need to refresh the token one time for all schedules are created by one account.
+
+- Make sure that your browser is ***allowing third-party cookies***. If you are using Chrome, you should be able to find the settings under chrome://settings/cookies.
 :::
 
 ### Can other Holistics' users use my Google authentication credentials?
