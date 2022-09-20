@@ -43,7 +43,7 @@ In order to solve this issue, Holistics has modified the underlying query to get
 
 Specifically, when the measure/aggregation is on the dimension model instead of the fact model, we will calculate the measure first inside the dimension model before executing the join.
 
-For example, let take the example above, when we count the `user.id`, this query will run first inside `user` ****model to calculate total `user` for each `user_id`. Let's call this Set A
+For example, let take the example above, when we count the `user.id`, this query will run first inside `user` model to calculate total `user` for each `user_id`. Let's call this Set A
 ```sql
 SELECT
   T0."id" AS "user_id",
@@ -69,7 +69,7 @@ WHERE
 ```
 
 
-Finally, we will execute Inner Join Set A and Set B, select `user_id` from Set B and `total_user` from Set A. By doing this, the `**user_id**` will be unique and fan-out issue no longer exists.
+Finally, we will execute Inner Join Set A and Set B, select `user_id` from Set B and `total_user` from Set A. By doing this, the `user_id` will be unique and fan-out issue no longer exists.
 
 The final query will be:
 ```sql
@@ -97,7 +97,7 @@ WITH total_actived_users AS (
  
  SELECT
  		T1."user_id",
- 		T0."total_users")
+ 		T0."total_users"
  FROM
  		total_actived_users T0
  INNER JOIN 
@@ -110,13 +110,13 @@ WITH total_actived_users AS (
 
 In Holistics, the fan-out issue should **only appear when you're using a custom measure** that is created inside the modeling layer using SQL. There will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
 
-Fortunately, Holistics would **auto-resolve** the fan-out issue if you use Aggregations and Business Calculation defined in our Dataset exploration UI or measure defined using AML (only in 4.0). By using these functions, we know that there could be a fan-out and handle the issue from our side (see details in the next section) and therefore, the query is generated correctly.
+Holistics would **auto-resolve** the fan-out issue if you use Aggregations and Business Calculation defined in our Dataset exploration UI or measure defined using AML (only in 4.0). By using these functions, we know that there could be a fan-out and handle the issue from our side (see details in the above section) and therefore, the query is generated correctly.
 
 Let’s deep dive into our solutions to protect yourself from the fan-out issues.
 
-### Use Aggregation or Business calculation on the Dataset Exploration instead of creating a custom measure in the modeling layer
+### Use Aggregation or Business calculation on the Dataset Exploration UI
 
-- If your measure is only a ***basic calculation*** (COUNT, SUM, AVG,...), you can use our **Aggregation in our dataset exploration**
+- If your measure is only a ***basic calculation*** (COUNT, SUM, AVG,...), you can use our **Aggregation in our dataset exploration** instead of creating a custom measure in the modeling layer.
 
 ![](https://cdn.holistics.io/docs/readme/6566064-measure.png)
 
