@@ -1,5 +1,5 @@
 ---
-title: "Data usage requests"
+title: "Data Usage Requests"
 ---
 
 This guide will give insights into what information would generally be useful to Holistics support agents when sending sharing usage data requests.
