@@ -108,21 +108,21 @@ WITH total_actived_users AS (
 
 ## Why do you still encounter this fan-out issue? How to solve?
 
-In Holistics, the fan-out issue should **only appear when you're using a custom measure** that is created inside the modeling layer using SQL. There will be high possibility that we cannot guess our aggregation function thus causing the fan-out issues.
+In Holistics, the fan-out issue happens **when your custom measure is defined by your own SQL logic**, and (for now) we're unable to analyze the SQL semantic (of your measure) to handle the fan-out issue.
 
-Holistics would **auto-resolve** the fan-out issue if you use Aggregations and Business Calculation defined in our Dataset exploration UI or measure defined using AML (only in 4.0). By using these functions, we know that there could be a fan-out and handle the issue from our side (see details in the above section) and therefore, the query is generated correctly.
+If you use either **Aggregation Function** or **Business Calculation** in our Dataset explore or **defining measure using AML** (only in 4.0), the issue will be solved.
 
 Let’s deep dive into our solutions to protect yourself from the fan-out issues.
 
 ### Use Aggregation or Business calculation on the Dataset Exploration UI
 
-- If your measure is only a ***basic calculation*** (COUNT, SUM, AVG,...), you can use our **Aggregation in our dataset exploration** instead of creating a custom measure in the modeling layer.
+- If your measure is only a **basic calculation** (COUNT, SUM, AVG,...), you can use our **Aggregation in our dataset exploration** instead of creating a custom measure in the modeling layer.
 
 ![](https://cdn.holistics.io/docs/readme/6566064-measure.png)
 
 Just drag whatever field was originally nested in your custom measure definition, and place that field in the y-axis field. Holistics will naturally assign an aggregation to that field, most likely a `count`. You can then proceed to click on the drop-down icon on the right side of the field box to select a different aggregation.
 
-- For ***composite measure***, we advise that you use **Business calculation.** For example, when you need to divide one measure by another measure or need to use `case...when`
+- For **composite measure**, we advise that you use **Business calculation.** For example, when you need to divide one measure by another measure or need to use `case...when`
 ```sql
 safe_divide(
   sum(
