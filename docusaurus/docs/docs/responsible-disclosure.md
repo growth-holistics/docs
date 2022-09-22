@@ -10,7 +10,7 @@ Data security is a top priority for Holistics, and we believe that working with 
 
 ## Disclosure/Bug Bounty Policy
 
-* If you believe you’ve discovered a potential vulnerability, please let us know by submitting a report at [https://form.jotform.com/220754023813044](https://form.jotform.com/220754023813044). We will acknowledge your submission within one week.
+* If you believe you’ve discovered a potential vulnerability, please let us know by [submitting a report](https://form.jotform.com/220754023813044). We will acknowledge your submission within one week.
 * Provide us with a reasonable amount of time to resolve the issue before disclosing it to the public or a third party. We aim to resolve critical issues within five business days of disclosure.
 * Make a good faith effort to avoid violating privacy, destroying data, or interrupting or degrading the Holistics Software service. Please only interact with accounts you own or for which you have explicit permission from the account holder.
 * Depending on the severity of the vulnerability reported, we will consider paying you to compensate for your effort.
@@ -50,9 +50,9 @@ Thank you for helping to keep Holistics Software and our users safe!
 
 ## Changes
 
-We may revise these guidelines from time to time. The most current version of the guidelines will be available at [https://docs.holistics.io/docs/responsible-disclosure](responsible-disclosure.md).
+We may revise these guidelines from time to time. The most current version of the guidelines will be available [here](responsible-disclosure.md).
 
 ## Contact
 
-* Please submit the vulnerability report at [https://form.jotform.com/220754023813044](https://form.jotform.com/220754023813044). We will acknowledge your submission within one week.
+* Please submit the [vulnerability report](https://form.jotform.com/220754023813044). We will acknowledge your submission within one week.
 * Holistics Software is always open to feedback, questions, and suggestions. If you would like to talk to us, please feel free to email us at support@holistics.io.
