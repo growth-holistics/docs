@@ -51,7 +51,7 @@ Let’s fill in the required information for your Schedule Export.
 
 **1. Spreadsheet**: Select a spreadsheet to which you want to export data.
 
-**2. Exported widget**: Select the widget(s) and the sheet page(s) that you want to export your widget to the spreadsheet. Please note that **we support exporting multiple widgets** in the same data delivery, and **each widget must have its own sheet page**.
+**2. Exported widget**: Select the widget(s) and the worksheet page(s) that you want to export your widget to the spreadsheet. Please note that **we support exporting multiple widgets** in the same data delivery, and **each widget must have its own worksheet page**.
 
 **3. Frequency**: Either choose a specific time of the day or an interval such as *"Every 6 hours"*
 
