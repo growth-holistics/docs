@@ -6,19 +6,23 @@ sidebar_label: "Push to Google Sheets"
 
 In Holistics, Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet.
 
-This is useful when you want to push raw data from your database into google sheets, so that you can perform further reporting calculation within Google Sheets itself.
+This is useful when you want to push raw data from your database into Google Sheets, so that you can perform further reporting calculation within Google Sheets itself.
 
-![](https://cdn.holistics.io/docs/delivery/export-ggs/export-ggs.gif)
+<video src="https://cdn.holistics.io/docs/data-delivery/google-export-demo.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/data-delivery/google-export-demo.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ## How to Setup
 ### 1. Create a scheduled Google Spreadsheet export
 
 In the dashboard view page, click on **Export > <span class="material-icons">date_range</span> Schedule Export** and select **Google Spreadsheet** under **Destination**.
 
-![](https://cdn.holistics.io/docs/delivery/export-ggs/step1.png)
+![](https://cdn.holistics.io/docs/data-delivery/step1.png)
 
 :::info Note
-You can access Schedule Export if you have a default role of "Admin" or "Analyst”. For more information about default roles, see [Permission System](https://docs.holistics.io/docs/permission-system).
+You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](https://docs.holistics.io/docs/permission-system).
 :::
 
 ### 2. Authorizing Holistics to Export to your Google Account
@@ -38,14 +42,20 @@ Make sure that the account you use in the login popup is the account that you lo
 
 When scheduling a Google Sheet export you will be presented with this dialog.
 
-![](https://cdn.holistics.io/docs/delivery/export-ggs/step3.png)
+<img src="https://cdn.holistics.io/docs/data-delivery/step3.png"  width="610" height="400"   style={{ display: 'block', margin: "0 auto" }} />
 
-Let’s fill in the required information below for your Schedule Export:
+<br/>
+Let’s fill in the required information for your Schedule Export.
+<br/>
+<br/>
 
-- **Spreadsheet**: Select a spreadsheet and specific worksheet to which you want to export data.
-- **Exported widget**: Select the widget that you want to export to the spreadsheet.
-- **Frequency**: Either choose a specific time of the day or an interval such as *"Every 6 hours"*
-- **Filter**: Set the filter values for the report.
+**1. Spreadsheet**: Select a spreadsheet to which you want to export data.
+
+**2. Exported widget**: Select the widget(s) and the worksheet page(s) that you want to export your widget to the spreadsheet. Please note that **we support exporting multiple widgets** in the same data delivery, and **each widget must have its own worksheet page**.
+
+**3. Frequency**: Either choose a specific time of the day or an interval such as *"Every 6 hours"*
+
+**4. Filter**: Set the filter values for the report.
 
 Finally, click **Save** and you have scheduled an export of data from Holistics to Google Sheets.
 
