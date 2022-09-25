@@ -22,7 +22,7 @@ Type CustomChart {
     option (multiple) {
       label (optional): String
       type: 'input' | 'number-input' | 'toggle' | 'radio' | 'select' | 'color-picker'
-      options (optional): List
+      options (optional): Any
       default_value (optional): String | Number | Boolean
     }
   }
@@ -35,53 +35,175 @@ Type CustomChart {
 
 ### Field definition properties
 
-#### `field <field_name>`
+**Syntax:** `field <field_name>`
 
-- **`type`** **(string) (required)**
+#### `type` (string) 
 
-	Value: “dimension”, “measure”
+**Description:** Specify if the field is a dimension or measure. If you set “measure”, any field dragged in this section will be aggregated.
 
-	Specify if the field is a dimension or measure. If you set “measure”, any field dragged in this section will be aggregated.
+This is a **required** field. 
 
-	**Note**: Example charts from Vega-Lite library usually define aggregation within their codes, therefore you do not need to aggregate once more in Holistics. If you reuse those codes, it’s recommended to use the `type` “dimension” for all fields.
+All valid values for `type` are: “dimension” || “measure”.
 
-- **`label`** **(string) (optional)**
+**Note**: Example charts from Vega-Lite library usually define aggregation within their codes, therefore you do not need to aggregate once more in Holistics. If you reuse those codes, it’s recommended to use the `type` “dimension” for all fields.
 
-	The field name, displayed in visualization settings to help users understand what it means.
+##### `label`(string)
 
-- **`sort`** **(string) (optional)**
+**Description:** The field name, displayed in visualization settings to help users understand what it means.
 
-	`sort` has two properties:
+This is an **optional** field.
 
-	- `direction`: Specify the direction that the field should be sorted.
-	- `apply_order`: Specify the order that the field should be sorted, relative to other fields
 
-- **`data_type`** **(string) (optional)**
+##### `sort` (field)
 
-	Value: “string”, ”number”, “boolean”, “date”
+**Description:** `sort` has two properties:
 
-	Limit the type of data that users can drag into in the exploration screen.
+- `direction`: Specify the direction that the field should be sorted. All valid values for `direction` are: "asc" || "desc".
+- `apply_order`: Specify the order that the field should be sorted relative to other fields. Accepts a numeric value. 
+
+This is an **optional** field.
+
+
+##### `data_type` (string)
+
+**Description:** Limit the type of data that users can drag into in the exploration screen.
+
+This is an **optional** field.
+
+All valid values for `type` are: “string” || ”number” || “boolean” || “date”.
+
 
 ### Option definition properties
 
-#### `option <option_name>`
+**Syntax:** `option <option_name>`
 
-- **`type`** **(string) (required)**
+#### `type` (string) (required)
 
-	Value: "input", "number-input", "toggle", "radio", "select", "color-picker"
-	This property also determines how the option will be displayed in the STYLE tab.
+**Description:** This property determines how the option will be displayed in the STYLES tab. 
 
-- **`options`** **(string) (optional/required)**
+All valid values for `types` are: "input" || "number-input" || "toggle" ||  "radio" || "select" || "color-picker". 
 
-	If you set `type` as “select”, you are required to specify the option values users can choose from by this property. Otherwise this property is optional.
+##### "input" type
+**Description:** This type of option renders a text input in the **Settings** section, and will accept a text input from users.
 
-- **`label`** **(string) (optional)**
+![](https://cdn.holistics.io/docs/custom-chart/types.png)
 
-	The option name, displayed in visualization settings to help users understand what it means
+**Sample code:**
 
-- **`default_value`** **(string/number/boolean) (optional)**
+```
+option my_text_input_option{
+	type: 'input',
+	default_value: 'Some default value here'
+}
+```
+**Notes:** 
+- After defining this option, you can access its value using this syntax:
 
-	The value the option will take by default
+  ``` 
+  @{{ options.my_text_input_option.value }}
+  ```
+
+
+##### "number-input" type
+
+**Description:** Similar to "input" option, but only renders/accepts a numeric value.
+
+![](https://cdn.holistics.io/docs/custom-chart/types1.png)
+
+**Sample code:**
+
+```
+option my_number_input_option{
+	type: 'number-input',
+	default_value: 1
+}
+```
+
+**Notes:** 
+- After defining this option, you can access its value using this syntax: 
+	```
+	@{{ options.my_number_input_option.value }}
+	```
+
+##### "option" type
+
+**Description:** This option type renders a toggle element, and accepts a Boolean value (true/false).
+![](https://cdn.holistics.io/docs/custom-chart/types2.png)
+
+
+**Sample code:**
+
+```
+option my_toggle_option{
+	type: 'toggle',
+	default_value: false
+}
+```
+
+**Notes:** 
+- After defining this option, you can access its value using this syntax:
+	```
+	@{{ options.my_toggle_option.value }}
+	```
+
+##### "radio" type
+
+**Description:** This option type renders a radio list, and accepts a value from a predefined list.
+![](https://cdn.holistics.io/docs/custom-chart/types3.png)
+
+
+**Sample code:**
+
+```
+option my_radio_option{
+	type: 'radio',
+	options: ['option 1', 'option 2', 'option 3', 'option 4'] // list all your options here
+	default_value: 'option 1'
+}
+```
+
+**Notes:** 
+- After defining this option, you can access its value using this syntax:
+	```
+	@{{ options.my_radio_option.value }}
+	```
+##### "select" type
+
+**Description:** Similar to radio option, but renders a select box instead.
+
+![](https://cdn.holistics.io/docs/custom-chart/types4.png)
+
+**Sample code:**
+
+```
+option my_select_option{
+	type: 'select',
+	options: ['option 1', 'option 2', 'option 3', 'option 4'] // list all your options here
+	default_value: 'option 1'
+}
+```
+
+**Notes:** 
+- After defining this option, you can access its value using this syntax:
+	```
+	@{{ options.my_select_option.value }}
+	```
+
+#### `options` (string)
+
+If you set `type` as “select” or "radio", **you are required** to specify the option values users can choose from by this property. **Otherwise, this property is optional**.
+
+#### `label` (string) 
+
+**Description:** It specifies the label to be displayed in Visualization settings for the Option.
+
+This is an **optional** field. 
+
+
+#### `default_value` (string/number/boolean)
+**Description:** This defines the value the option will take by default.
+
+This is an **optional** field. 
 
 ## Runtime data
 
