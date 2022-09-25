@@ -11,8 +11,8 @@ Type CustomChart {
       label (optional): String
       type: 'dimension' | 'measure'
       sort (optional) {
-			  apply_order (optional): Number
-        direction: 'asc' | 'desc'
+			apply_order (optional): Number
+			direction: 'asc' | 'desc'
 	      }
       data_type (optional): 'string' | 'number' | 'boolean' | 'date'
     }
