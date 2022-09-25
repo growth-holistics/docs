@@ -47,14 +47,14 @@ All valid values for `type` are: “dimension” || “measure”.
 
 **Note**: Example charts from Vega-Lite library usually define aggregation within their codes, therefore you do not need to aggregate once more in Holistics. If you reuse those codes, it’s recommended to use the `type` “dimension” for all fields.
 
-##### `label`(string)
+#### `label`(string)
 
 **Description:** The field name, displayed in visualization settings to help users understand what it means.
 
 This is an **optional** field.
 
 
-##### `sort` (field)
+#### `sort` (field)
 
 **Description:** `sort` has two properties:
 
@@ -64,7 +64,7 @@ This is an **optional** field.
 This is an **optional** field.
 
 
-##### `data_type` (string)
+#### `data_type` (string)
 
 **Description:** Limit the type of data that users can drag into in the exploration screen.
 
@@ -188,6 +188,33 @@ option my_select_option{
 	```
 	@{{ options.my_select_option.value }}
 	```
+
+##### "color-picker" type
+
+**Description:** This option type renders a color picker, and resolves the selected color hex code.
+
+![Color-picker type](https://cdn.holistics.io/docs/custom-chart/color-picker.png)
+
+**Sample code:**
+
+```
+option bar_color {
+	type: 'color-picker'
+	label: 'Bar color'
+	default_value: 'cyan'
+}
+```
+
+Then to reference it in the Vega Lite JSON encoding. Sample as below:
+
+```
+"mark": {
+	"type": "bar",
+	"width": 20,
+	"tooltip": @{options.tooltip.value},
+	"color": @{options.bar_color.value}
+}
+```
 
 #### `options` (string)
 
