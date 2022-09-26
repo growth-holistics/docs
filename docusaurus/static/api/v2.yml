@@ -37,17 +37,17 @@ info:
 
     <SecurityDefinition />
 
-    ### Allow user API access
+    <h3> Allow user API access </h3>
 
     In order for a user to use API key, they must be allowed to use API access
     in [User Management](https://secure.holistics.io/manage/users). Edit the
-    User and tick the checkbox **Allow API access**:
+    User and tick the checkbox <strong>Allow API access</strong>:
 
     <video style="width: 100%;" autoplay loop>
       <source src="https://cdn.holistics.io/docs/user_api_management.mp4" type="video/mp4">
     </video>
 
-    ### API Key
+    <h3> API Key </h3>
 
     The allowed user can then visit [user
     settings](https://secure.holistics.io/users/settings) and generate a new API
@@ -1543,6 +1543,12 @@ components:
       required: true
       schema:
         type: integer
+    SearchTerm:
+      name: search_term
+      in: query
+      description: search records by its name, title...
+      schema:
+        type: string
   responses:
     UnauthorizedError:
       description: Unauthorized access or invalid credential was used.
@@ -2019,170 +2025,7 @@ paths:
                 format: binary
         '422':
           $ref: '#/components/responses/ExportJobNotReady'
-  /data_alerts:
-    get:
-      operationId: DataAlerts_List
-      summary: List Data Alert
-      tags:
-        - Data Alerts
-      parameters:
-        - $ref: '#/components/parameters/Before'
-        - $ref: '#/components/parameters/After'
-        - $ref: '#/components/parameters/Limit'
-        - name: dest_type
-          in: query
-          description: Filter by destination type
-          schema:
-            type: string
-            enum:
-              - EmailDest
-              - SlackDest
-        - name: source_id
-          in: query
-          description: Filter by source id
-          schema:
-            type: integer
-        - name: source_type
-          in: query
-          description: Filter by source type
-          schema:
-            type: string
-            enum:
-              - DashboardWidget
-      responses:
-        '200':
-          description: List of Data Alerts
-          content:
-            application/json:
-              schema:
-                type: object
-                allOf:
-                  - type: object
-                    properties:
-                      data_alerts:
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/DataAlert'
-                  - $ref: '#/components/schemas/PaginationCursor'
-                required:
-                  - data_alerts
-        '401':
-          $ref: '#/components/responses/UnauthorizedError'
-    post:
-      operationId: DataAlerts_Create
-      summary: Create Data Alerts
-      tags:
-        - Data Alerts
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data_alert:
-                  $ref: '#/components/schemas/DataAlert'
-              required:
-                - data_alert
-      responses:
-        '201':
-          description: Data alert was created successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data_alert:
-                    $ref: '#/components/schemas/DataAlert'
-                required:
-                  - data_alert
-        '400':
-          $ref: '#/components/responses/InvalidParametersError'
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '422':
-          $ref: '#/components/responses/InvalidOperationError'
-  /data_alerts/{id}:
-    parameters:
-      - $ref: '#/components/parameters/ResourceId'
-    get:
-      operationId: DataAlerts_Get
-      summary: Get a Data Alert
-      tags:
-        - Data Alerts
-      responses:
-        '200':
-          description: A Data Alerts
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data_alert:
-                    $ref: '#/components/schemas/DataAlert'
-                required:
-                  - data_alert
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '404':
-          $ref: '#/components/responses/NotFoundError'
-    put:
-      operationId: DataAlerts_Update
-      summary: Update a Data Alert
-      tags:
-        - Data Alerts
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data_alert:
-                  $ref: '#/components/schemas/DataAlert'
-              required:
-                - data_alert
-      responses:
-        '200':
-          description: Data Alert was updated successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data_alert:
-                    $ref: '#/components/schemas/DataAlert'
-                required:
-                  - data_alert
-    delete:
-      operationId: DataAlerts_Delete
-      summary: Delete a Data Alert
-      tags:
-        - Data Alerts
-      responses:
-        '200':
-          description: Data alert was deleted successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Message'
-    post:
-      operationId: DataAlerts_SubmitExecute
-      summary: Execute a Data Alert
-      tags:
-        - Data Alerts
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data_alert:
-                  $ref: '#/components/schemas/DataAlert'
-              required:
-                - data_alert
-      responses:
-        '200':
-          $ref: '#/components/responses/AsyncResult'
-          description: Submit execute response
+  /data_alerts: {}
   /data_sources/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
@@ -2272,28 +2115,6 @@ paths:
   /data_sets/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
-    delete:
-      operationId: DataSets_Delete
-      summary: Delete a Data Set.
-      description: >-
-        We do not support deleting data set created from AML yet, try deleting
-        it from AML Studio. Send your request to support@holistics.io if you
-        have any concern.
-      tags:
-        - Data Sets
-      responses:
-        '200':
-          description: Data set was deleted successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Message'
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '404':
-          $ref: '#/components/responses/NotFoundError'
-        '422':
-          $ref: '#/components/responses/InvalidOperationError'
     get:
       operationId: DataSets_Get
       summary: Get a DataSet
@@ -2340,6 +2161,28 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+    delete:
+      operationId: DataSets_Delete
+      summary: Delete a Data Set
+      description: >-
+        We do not support deleting data set created from AML yet, try deleting
+        it from AML Studio. Send your request to support@holistics.io if you
+        have any concern.
+      tags:
+        - Data Sets
+      responses:
+        '200':
+          description: Data set was deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /data_models/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
@@ -2423,113 +2266,6 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
-  /users:
-    get:
-      operationId: Users_List
-      summary: List Users
-      tags:
-        - Users
-      parameters:
-        - $ref: '#/components/parameters/Before'
-        - $ref: '#/components/parameters/After'
-        - $ref: '#/components/parameters/Limit'
-        - name: search_term
-          in: query
-          description: Search by user `email`, `name`, `initials` or user group names.
-          schema:
-            type: string
-        - name: status
-          in: query
-          description: Filter by user status.
-          schema:
-            type: string
-            enum:
-              - active
-              - deleted
-              - pending
-        - name: role
-          in: query
-          description: Filter by user `role`.
-          schema:
-            type: string
-            enum:
-              - user
-              - explorer
-              - analyst
-              - admin
-              - growth_admin
-              - it_admin
-        - name: has_api_key
-          in: query
-          description: >
-            Whether or not to include users who have API key.
-
-
-            *Note:* the result also includes users even when their API access
-            has been revoked.
-          schema:
-            type: boolean
-        - name: exclude_deleted
-          in: query
-          description: Whether or not to exclude deleted users.
-          schema:
-            type: boolean
-        - name: sort
-          in: query
-          description: >
-            Sort the users according to the specified sort order.
-
-
-            If multiple records have the same value, the corresponding order of
-            user `id` will be applied to assure consistent result.
-          schema:
-            type: string
-            enum:
-              - natural
-              - id_asc
-              - id_desc
-              - name_asc
-              - name_desc
-              - initials_asc
-              - initials_desc
-            default: natural
-      responses:
-        '200':
-          description: List of Users
-          content:
-            application/json:
-              schema:
-                type: object
-                allOf:
-                  - type: object
-                    properties:
-                      counters:
-                        $ref: '#/components/schemas/UsersCounters'
-                      users:
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/User'
-                      groups:
-                        type: object
-                        description: >-
-                          An object containing group ids as keys with their
-                          corressponding group
-                        additionalProperties:
-                          type: object
-                          $ref: '#/components/schemas/Group'
-                        example:
-                          '1':
-                            id: 1
-                            name: string
-                          '2':
-                            id: 2
-                            name: string
-                    required:
-                      - counters
-                      - users
-                  - $ref: '#/components/schemas/PaginationCursor'
-        '401':
-          $ref: '#/components/responses/UnauthorizedError'
   /dependencies/downstream_dependencies:
     get:
       operationId: Dependencies_DownstreamDependencies
@@ -2646,12 +2382,12 @@ tags:
       <SchemaDefinition schemaRef="#/components/schemas/_RecordError" />
   - name: Rate-Limiting
     description: >
-      # Introduction
+      ## Overview
 
-      To prevent DDoS attack, every API request should go through our rate limit
-      layer which will throttle request if a user exceed limit quotas. Rate
-      limit is based on user and endpoint, quotas (per 60 second) are devided by
-      levels as the table below:
+      To prevent DDoS attacks, every API request should go through our rate
+      limit layer which will throttle the request if a user exceeds limit
+      quotas. The rate limit is based on user and endpoint, quotas (per 60
+      seconds) are divided by levels as the table below:
 
 
       |    Level      |  Quota   |                
@@ -2669,7 +2405,7 @@ tags:
       resources    |
 
 
-      # Return Header And Status Code
+      ## Return Header And Status Code
 
 
       If a request is blocked because of it exceed the limit quota, status code
@@ -2683,7 +2419,7 @@ tags:
       <em>your_limit_quota_of_endpoint</em><br>
 
       <span style="color:red">RateLimit-Remaining</span>:
-      <em>remaing_requests_until_reset</em><br>
+      <em>remaining_requests_until_reset</em><br>
 
       <span style="color:red">RateLimit-Reset</span>:
       <em>next_reset_time</em><br>
@@ -2705,9 +2441,6 @@ tags:
     description: Reporting Dashboard Widgets
   - name: Data Schedules
     description: Data delivery using automated schedules
-  - name: Users
-    description: Users management
-    x-holistics-internal: true
   - name: Exports
   - name: Data Modeling
     description: >-
@@ -2718,3 +2451,9 @@ tags:
 
       <SchemaDefinition schemaRef="#/components/schemas/_DataModelingCondition"
       />
+  - name: Dependencies
+    description: >-
+      ## Downstream dependencies
+
+      Get ids of objects which are dependent on the object you input. The
+      response schema varies based on the input type and its current dependants.
