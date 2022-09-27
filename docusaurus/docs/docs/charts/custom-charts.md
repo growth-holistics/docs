@@ -190,41 +190,6 @@ We use string interpolation as below to refer to them. Now, whenever the user dr
 ![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def1.png)
 
 
-#### Apply Holistics Format to the Vega-lite fields
-
-
-To render your Custom Chart with the format settings specified by Data Explorers in the Exploration UI, you can dynamically pass them to the Vega-lite specification.
-
-To do so, simply add the 2 properties below to your fields in the Template definition:
-
-- `"format": @{fields.field_name.format}`
-- `"formatType": "holisticsFormat"` (a custom format type Holistics registered with Vega-Lite)
-
-For example, to apply Holistics format to the fields' axis labels:
-
-```json 
-"encoding": {
-	"x":{ 
-		"field": @{fields.a.name},
-		"type": "nominal",
-			"axis": {
-				"format": @{fields.a.format},
-				"formatType": "holisticsFormat"
-			}
-		},
-	"y":{
-		"field": @{fields.b.name},
-		"type": "quantitative",
-			"axis": {
-				"format": @{fields.b.format},
-				"formatType": "holisticsFormat"
-			}
-		}
-	}
-```
-
-You can also apply it to Legend, Header, Tooltips, etc. in the same way. Please refer to [Format | Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/format.html#formatting-axis-legend-and-header-labels) for more details.
-
 
 ### Option definition
 
@@ -355,6 +320,42 @@ We highly recommend using the interactions below for each type:
 - Hover selection (as known as [point-on-hover-selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `contextMenuSignals` (used in [this example code](#contextmenusignals)).
 
 For more information regarding the selection types, please see [Custom chart's selection types](../create-interactive-custom-charts#selection-types).
+
+
+#### Apply Holistics Format to the Vega-lite fields
+
+
+To render your Custom Chart with the format settings specified by Data Explorers in the Exploration UI, you can dynamically pass them to the Vega-lite specification.
+
+To do so, simply add the 2 properties below to your fields of `encoding` property in the Template definition:
+
+- `"format": @{fields.field_name.format}`
+- `"formatType": "holisticsFormat"` (a custom format type Holistics registered with Vega-Lite)
+
+For example, to apply Holistics format to the fields' axis labels:
+
+```json 
+"encoding": {
+	"x":{ 
+		"field": @{fields.a.name},
+		"type": "nominal",
+			"axis": {
+				"format": @{fields.a.format},
+				"formatType": "holisticsFormat"
+			}
+		},
+	"y":{
+		"field": @{fields.b.name},
+		"type": "quantitative",
+			"axis": {
+				"format": @{fields.b.format},
+				"formatType": "holisticsFormat"
+			}
+		}
+	}
+```
+
+You can also apply it to Legend, Header, Tooltips, etc. in the same way. Please refer to [Format | Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/format.html#formatting-axis-legend-and-header-labels) for more details.
 
 
 ## Acknowledgments
