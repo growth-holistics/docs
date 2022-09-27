@@ -182,7 +182,14 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td data-tip data-for="CRUD">CRUD Schedules and Shareable Links</td>
+            <td data-tip data-for="CRUD">CRUD Data Schedules and Shareable Links</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+          <tr>
+            <td data-tip data-for="CRUD">CRUD Data Alerts</td>
             <td >❌</td>
             <td >❌</td>
             <td >✅</td>
@@ -224,6 +231,16 @@ All permissions of each role are listed below to help you decide which role to a
             <td >❌</td>
             <td >❌</td>
             <td >❌</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Holistics As-code (4.0)</b></td>
+         </tr>
+          <tr>
+            <td> Access Data Modeling layer</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅All Analysts</td>
             <td >✅</td>
          </tr>
       </tbody>
