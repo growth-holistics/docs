@@ -10,7 +10,7 @@ slug: /guides/
 
 Welcome to Holistics Guides! These are use-case specific guides to help you achieve certain outcomes.
 
-With Holistics, you get a self-service & data modeling platform covering each each step of the data value chain. From **Data Reporting**, **Data Modeling**, **Data Integration** to **Data Delivery**, Holistics lets you easily manage analytics from your databases and data systems, **giving you full control of your raw data**.
+With Holistics, you get a self-service & data modeling platform covering each step of the data value chain. From **Data Reporting**, **Data Modeling**, **Data Integration** to **Data Delivery**, Holistics lets you easily manage analytics from your databases and data systems, **giving you full control of your raw data**.
 
 **You connect your data sources, we'll provide the software solution**. Holistics does not store your data, and instead connects to and uses your databases. This allows you to **scale up your data infrastructure whenever you require**.
 
