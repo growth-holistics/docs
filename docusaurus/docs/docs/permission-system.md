@@ -234,13 +234,20 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
+            <td ><a href="log-in-as-another-user">Log in as another user (Impersonation)</a></td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅ <a href="log-in-as-another-user#impersonation-mode-as-admin-view-and-edit-as-other-users"> See usage notes for more details.</a></td>
+            <td >✅ <a href="log-in-as-another-user#impersonation-mode-as-analyst"> See usage notes for more details.</a></td>
+         </tr>
+         <tr>
             <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Holistics As-code (4.0)</b></td>
          </tr>
           <tr>
             <td> Access Data Modeling layer</td>
             <td >❌</td>
             <td >❌</td>
-            <td >✅All Analysts</td>
+            <td >✅ All Analysts</td>
             <td >✅</td>
          </tr>
       </tbody>
