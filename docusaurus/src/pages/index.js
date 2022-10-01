@@ -7,8 +7,8 @@ function Home() {
   return(
     <div>
 
-    <MySEO></MySEO>
-    <Redirect to="/docs/" />
+      <MySEO></MySEO>
+      <Redirect to="/docs/" />
 
     </div>
     
@@ -18,6 +18,8 @@ function Home() {
 
 const MySEO = () => (
   <Head>
+    <meta property="og:image" content="https://cdn.holistics.io/docs/logo.png"></meta>
+    <meta property="og:type" content="website"></meta>
     <meta property="og:description" content="Learn how to use Holistics to allow everyone in your organization to get the business data they need without bothering technical teams." />
   </Head>
 );
