@@ -20,6 +20,7 @@ module.exports = {
       minHeadingLevel: 2,
       maxHeadingLevel: 6,
     },
+    metadata: [{name: 'Holistics Docs', title: 'Holistics Docs Page'}],
     prism: {
       additionalLanguages: ['ruby'],
     },
