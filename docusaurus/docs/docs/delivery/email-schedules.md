@@ -8,7 +8,7 @@ We think it would be best if you have a clear understanding of these concepts be
 - [Holistics Dashboard concept](../dashboard-intro)
 :::
 
-Email Schedules allow admins/analysts to schedule a report/dashboard to be send to a group of recipients via email. The feature can apply to multiple use cases such as:
+Email Schedules allow admins/analysts to schedule a report/dashboard to be sent to a group of recipients via email. The feature can apply to multiple use cases such as:
 * **Daily summary metrics** email to send to management team every morning.
 * **Weekly export of data via email to multiple external partners** outside of your company (with each partner only see their own data).
 * **Email alert** so you get email notification when something wrong happens.
