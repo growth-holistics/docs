@@ -134,5 +134,5 @@ On the [billing page within Holistics](https://secure.holistics.io/manage/billin
 Do note that the price shown within the Holistics billing page is what you will have to pay monthly inclusive of the base plan price, not just the new add-ons. It will be reflected correctly when you make payment on the external billing portal.
 
 
-### Swiitching to Monthly or Annual Subscription
+### Switching to Monthly or Annual Subscription
 At the moment, this is not yet self-service accessible. Please contact your account manager or any of your admins can send an in-app support ticket with the Subcription/Billing ticket type and request to switch to a monthly or annual subscription.
