@@ -215,10 +215,10 @@ Upsert mode in Transform Models shares the limitation with the Incremental mode:
 
 Therefore, Upsert mode in Transform Models is still potentially costly.
 
+
 ## Delete persisted model's underlying table 
 
-To delete the underlying table of a persisted model, access **Storage Settings Management modal** > **More** > **Reset Storage Settings**. 
-
+To delete the underlying table of a persisted model, access **Storage Settings Management modal** > **More** > **Reset Storage Settings**. Then, tick in the box **Delete underlying table in your database**. 
 
 
 <video src="https://cdn.holistics.io/docs/storage-settings-delete.mp4" width="100%" autoplay="autoplay" muted loop controls>
