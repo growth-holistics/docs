@@ -46,7 +46,7 @@ To create a Transform Model in Holistics 3.0:
 1. Go to **Data Modeling** page and navigate to a folder that you want to place your model in.
 2. Click the **(+) button** next to the folder's name on the left panel, or click **Create** on the top right corner of the screen.
 3. Select **Add Data Model from → Data Transform,** and the SQL editor will appear. From here you can start writing your transformation SQL.
-4. After finishing your SQL, **Run & Validate** to preview your transformed data, then lick **Save** to finish the process.
+4. After finishing your SQL, **Run & Validate** to preview your transformed data, then click **Save** to finish the process.
 
 For example, I'm writing a model to combine **order_items**, **orders** and **products** models into a master model so I can calculate metrics like GMV, NMV... later:
 
