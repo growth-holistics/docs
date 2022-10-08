@@ -2,11 +2,10 @@
 title: "Holistics CLI"
 ---
 :::tip Note
-The current Holistics CLI version is: 0.4.0
+The current Holistics CLI version is: 0.4.0.
 
 Requirements:
   -  Ruby 2.7
-
 :::
 
 
@@ -16,13 +15,11 @@ Holistics CLI is an interface to Holistics Data Preparation module (like data tr
 ## Setting Up
 
 ### Linux/Mac OSX
- If you are using Linux/Mac OSX, we suggest you install it with RVM:
+If you are using Linux/Mac OSX, we suggest you install Ruby with a **Ruby Version Manager** such as [rbenv](https://github.com/rbenv/rbenv) or [asdf](https://asdf-vm.com/guide/getting-started.html). 
 
-```bash
-curl -sSL https://get.rvm.io | bash -s stable --ruby
-```
-
-The above command would install rvm (a Ruby Version Manager), and the latest stable Ruby version to your device. 
+Please follow the instructions in your RVM of choice to **install Ruby 2.7.4**:
+- rbenv: https://github.com/rbenv/rbenv#installation. 
+- asdf: https://asdf-vm.com/guide/getting-started.html.
 
 After you have Ruby installed on your computer, run:
 
@@ -31,7 +28,7 @@ gem install holistics -v 0.4.0
 ```
 
 ### Windows
-Or, if you are using Windows, head over to: [Official Ruby Download Page](https://rubyinstaller.org/downloads).
+If you are using Windows, head over to: [Official Ruby Download Page](https://rubyinstaller.org/downloads).
 
 And download Ruby 2.7.4 installer. Remember to select the `Devkit` option for your installer so that you 
 can run the `gem install` command in the next step from your command line. 
