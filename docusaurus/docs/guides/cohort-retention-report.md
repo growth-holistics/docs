@@ -57,9 +57,30 @@ As it's not a simple transformation, we break them down into multiple steps with
 
 ### Step 1: Defining Cohort
 
-We want to group our cohorts based on the month in which they made their first purchase and store them into `cohort_dfn (user_id, cohort_month)`
+We want to group our cohorts based on the month in which they made their first purchase and store them into `cohort_dfn (user_id, cohort_month)` model.
 
 That means: For each user with `user_id`, which monthly cohort `cohort_month` does s/he belong to.
+
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
+
+![](https://cdn.holistics.io/docs/guides/cohort-retention/step1.png)
+
+```sql
+select
+  {{#o.user_id}},
+  date_trunc('month', min({{#o.created_at}}))::date as cohort_month
+from {{ #orders as o}}
+group by 1
+```
+</TabItem>
+
+<TabItem value="4.0">
 
 ```sql
 // Cohort defined by first order => Output: user_id, cohort_month
@@ -81,10 +102,34 @@ Model cohort_dfn {
 	;;
  }
 ```
+</TabItem>
+
+</Tabs>
 
 ### Step 2: Calculating Cohort Size for each cohort
 
-We build `cohort_size (cohort_month, total_users)` which is simply how many users are in each cohort:
+We build `cohort_size (cohort_month, total_users)` model which is simply how many users are in each cohort:
+
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
+
+![](https://cdn.holistics.io/docs/guides/cohort-retention/step2.png)
+
+```sql
+select 
+    {{#c.cohort_month}},
+    count(distinct({{ #c.user_id }})) as total_users
+ from {{#cohort_dfn as c}}
+ group by 1
+```
+</TabItem>
+
+<TabItem value="4.0">
 
 ```sql
 // Cohort size defined by number of users in the cohort
@@ -99,13 +144,17 @@ Model cohort_size {
      type: 'number'
    }
    query: @sql
-     select {{#c.cohort_month}
+     select {{#c.cohort_month}}
 		        , count(distinct({{ #c.user_id }})) as total_users
      from {{#cohort_dfn as c}}
      group by 1
    ;;
  }
 ```
+
+</TabItem>
+
+</Tabs>
 
 ### Step 3: Calculate if user X makes purchases in month Y
 
@@ -131,6 +180,29 @@ A sample table would look like:
 
 The query:
 
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
+
+![](https://cdn.holistics.io/docs/guides/cohort-retention/step3.png)
+
+```sql
+select
+  {{#o.user_id}},
+  ((date_part('year', {{#o.created_at}}::date) - date_part('year', {{#c.cohort_month}}::date)) * 12 +
+    (date_part('month', {{#o.created_at}}::date) - date_part('month', {{#c.cohort_month}}::date))) as month_number
+from {{#orders as o}}
+    left join {{#cohort_dfn as c}} on {{#o.user_id}} = {{#c.user_id}}
+```
+
+</TabItem>
+
+<TabItem value="4.0">
+
 ```sql
 // Months between the user’s acquisition date and their order date
 // Output: user_id, month_number
@@ -153,6 +225,9 @@ Model retention_by_user_by_month {
 	;;
 }
 ```
+</TabItem>
+
+</Tabs>
 
 ### Step 4: Putting them together
 
@@ -161,6 +236,28 @@ From the data in step 3, we aggregate them and build `cohort_retention (cohort_m
 ![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_outputdata.png)
 
 Query below. We use `count distinct` to calculate number of users in each group `(cohort_month, month_number)` and assign it to dimension `num_users`.
+
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
+
+![](https://cdn.holistics.io/docs/guides/cohort-retention/step4.png)
+
+```sql
+select {{#c.cohort_month}}
+    , concat('Month ', to_char({{#r.month_number}}, 'fm00')) as month_number
+    , count(distinct({{#r.user_id}})) as num_users
+from {{#retention_by_user_by_month as r}}
+    left join {{#cohort_dfn as c}} on {{#r.user_id}} = {{#c.user_id}}
+    group by 1,2
+```
+</TabItem>
+
+<TabItem value="4.0">
 
 ```sql
 // cohort_month, month_number, num_users
@@ -186,10 +283,34 @@ Model cohort_retention {
 		;;
 }
 ```
+</TabItem>
+
+</Tabs>
 
 ### Step 5: Create Dataset
 
-Finally, we create a dataset `cohort` which contains 2 models `cohort_size` and `cohort_retention`. This is necessary to create the visualization.
+Finally, we create a dataset `cohort` which contains 2 models `cohort_size` and `cohort_retention` with 1-n relationship. This is necessary to create the visualization.
+![Cohort models relationship](https://cdn.holistics.io/docs/guides/cohort-retention/relationship.png)
+
+<Tabs defaultValue="3.0"
+values={[
+{label: '3.0', value: '3.0'},
+{label: '4.0', value: '4.0'},
+]}>
+
+<TabItem value="3.0">
+
+Create the relationship between 2 models `cohort_size` and `cohort_retention`; then, add them to the dataset.
+
+![](https://cdn.holistics.io/docs/guides/cohort-retention/add_relationship.png)
+
+Business users can now drag and drop to explore the data.
+
+![](https://cdn.holistics.io/docs/guides/cohort-retention/dataset.png)
+
+</TabItem>
+
+<TabItem value="4.0">
 
 ```sql
 import '../models/cohort/cohort_retention.model.aml' {
@@ -208,6 +329,9 @@ Dataset cohort {
   ]
 }
 ```
+</TabItem>
+
+</Tabs>
 
 ### Final Step: Building the chart
 
