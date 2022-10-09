@@ -2,6 +2,10 @@
 title: "Build Cohort Retention Chart using Holistics"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Admonition from '@theme/Admonition';
+
 ## Introduction
 
 Cohort retention report is a type of report that allows you to track how different groups of users engage with your platform over time. This tutorial will show you how to build a cohort retention report in Holistics.
@@ -158,7 +162,7 @@ Model cohort_size {
 
 ### Step 3: Calculate if user X makes purchases in month Y
 
-We build `(user_id, month_number)` that indicates if user X has made a purchase in month Y.
+We build `retention_by_user_by_month (user_id, month_number)` model that indicates if user X has made a purchase in month Y.
 
 Note that `month_number` is a integer value, denoting number of months since user's cohort month.
 
@@ -231,7 +235,7 @@ Model retention_by_user_by_month {
 
 ### Step 4: Putting them together
 
-From the data in step 3, we aggregate them and build `cohort_retention (cohort_month, month_number, num_users)`. This indicates how many users in cohort X make purchases in month number Y.
+From the data in step 3, we aggregate them and build `cohort_retention (cohort_month, month_number, num_users)` model. This indicates how many users in cohort X make purchases in month number Y.
 
 ![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_outputdata.png)
 
@@ -300,7 +304,7 @@ values={[
 
 <TabItem value="3.0">
 
-Create the relationship between 2 models `cohort_size` and `cohort_retention`; then, add them to the dataset.
+Create the relationship between 2 models `cohort_size` and `cohort_retention`; then, add them to the new dataset called `cohort`.
 
 ![](https://cdn.holistics.io/docs/guides/cohort-retention/add_relationship.png)
 
