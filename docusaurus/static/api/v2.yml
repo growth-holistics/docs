@@ -40,24 +40,26 @@ info:
     <h3> Allow user API access </h3>
 
     In order for a user to use API key, they must be allowed to use API access
-    in [User Management](https://secure.holistics.io/manage/users). Edit the
-    User and tick the checkbox <strong>Allow API access</strong>:
+    in <a href="https://secure.holistics.io/manage/users"> User Management</a>.
+    Edit the User and tick the checkbox <strong>Allow API access</strong>:
 
-    <video style="width: 100%;" autoplay loop>
-      <source src="https://cdn.holistics.io/docs/user_api_management.mp4" type="video/mp4">
+    <video style="width: 100%;" autoplay controls muted>
+      <source src="https://cdn.holistics.io/docs/api/enable-user-api-access.mp4" type="video/mp4">
     </video>
+
 
     <h3> API Key </h3>
 
-    The allowed user can then visit [user
-    settings](https://secure.holistics.io/users/settings) and generate a new API
-    key.
+    The allowed user can then visit <a href=
+    "https://secure.holistics.io/users/settings">User Settings</a> and generate
+    a new API key.
 
 
     ![Retrieve API key](https://cdn.holistics.io/docs-images/new_api_key.png)
 
 
-    Then you can set the API key in the request header when calling our APIs.
+    Then, they can set the API key in the request header when calling Holistics
+    APIs.
 
     ### API Request Authorization
 
@@ -1428,17 +1430,22 @@ components:
       type: object
       properties:
         total:
-          type: number
+          description: Total number of (filtered) users.
+          type: integer
         by_role:
+          description: An object containing the user counters for each user role.
           type: object
           additionalProperties:
-            type: number
+            type: integer
           example:
             viewer: 0
             explorer: 0
             analyst: 0
             admin: 0
             growth_admin: 0
+      required:
+        - total
+        - by_role
     User:
       type: object
       properties:
@@ -1457,9 +1464,9 @@ components:
           type: boolean
         is_activated:
           type: boolean
-        has_api_key:
+        has_authentication_token:
           type: boolean
-        allow_api_access:
+        allow_authentication_token:
           type: boolean
         enable_export_data:
           type: boolean
@@ -1474,17 +1481,27 @@ components:
         created_at:
           type: string
           format: date-time
-        group_ids:
-          type: array
-          items:
-            type: integer
+      required:
+        - id
+        - email
+        - initials
+        - role
+        - is_deleted
+        - is_activated
+        - has_authentication_token
+        - allow_authentication_token
+        - enable_export_data
+        - created_at
     Group:
       type: object
       properties:
         id:
-          type: number
+          type: integer
         name:
           type: string
+      required:
+        - id
+        - name
     RecordError:
       type: object
       description: Error when saving a record
