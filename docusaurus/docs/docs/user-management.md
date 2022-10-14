@@ -21,7 +21,7 @@ There are 4 possible status for a user in the **User Management Dashboard**:
 1. **Active:** A user who has accepted the invitation to join your team.
 2. **Pending:** A user who has not accepted the invitation to join your team. It is important to note that **pending users are still counted toward the total users allowed in your subscription plan.**
 3. **Deleted:** A user who has been terminated from your team.
-4. **Public:** A special type of user created for **Embedded Analytics** dashboard and **Shareable Links**. This user can only view them and are not able to access Holistics functionalities.
+4. **Public:** A special type of user created for **Embedded Analytics** dashboard and **Shareable Links**. This user can only view them and are not able to access Holistics functionalities. They are not functional users that can be accessed by persons. Public users do not count as paid users in your subscription plan.
 
 If a user’s status is **Pending** or **Deleted**, their record in the dashboard would have a label displaying the corresponding state.
 
