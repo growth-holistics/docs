@@ -1,5 +1,5 @@
 ---
-title: "Custom Charts"
+title: "Custom Charts (Beta)"
 ---
 
 :::info
