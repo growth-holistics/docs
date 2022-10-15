@@ -281,6 +281,34 @@ Here is the general rule of thumb to help you decide whether to turn on [Storage
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
 
+### Reset Storage Settings 
+
+**Reset Storage Settings** lets you delete the Storage Settings of a given **Transform Model**. 
+
+To use this feature: 
+
+- Step 1: Navigate to your **Transform Model** > **Storage Settings**.
+- Step 2: Click **Manage.**
+- Step 3: Click **More > Reset**.
+- Step 4: Click **Confirm**.
+
+<video src="http://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="http://cdn.holistics.io/docs/storage-settings/storage-settings-reset">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+### Delete persisted model's underlying table 
+
+To delete the underlying table of a persisted model, go to **Storage Settings Management** > **More** > **Reset Storage Settings**. Then, choose **Delete underlying table in your database**. 
+
+
+
+<video src="https://cdn.holistics.io/docs/storage-settings-delete.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/storage-settings-delete.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ## Model Dependencies 
 

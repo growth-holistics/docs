@@ -215,20 +215,20 @@ Upsert mode in Transform Models shares the limitation with the Incremental mode:
 
 Therefore, Upsert mode in Transform Models is still potentially costly.
 
+## FAQs
 
-## Delete persisted model's underlying table 
+### I migrated the destination tables in the data warehouse. The persisted models that use these tables encounter errors when I query them.
 
-To delete the underlying table of a persisted model, access **Storage Settings Management modal** > **More** > **Reset Storage Settings**. Then, choose **Delete underlying table in your database**. 
+You will need to **reset the storage settings** of persisted models if you have made changes to the schema of the destination table in your data warehouse. 
 
+For example, your **Transform/Import Models**' [destination tables](https://docs.holistics.io/docs/transform-models#enable-storage-settings-for-holistics-30) reside in *schema A* of your data warehouse. You then relocate these tables from *schema A* to *schema B* in your data warehouse. When this happens, Holistics **will not able to to detect the new schema** of the destination tables. Subsequently, all queries that use these persisted models will fail as they would use the old schema. 
 
-<video src="https://cdn.holistics.io/docs/storage-settings-delete.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/storage-settings-delete.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+To resolve this issue, you will need to change the schema of your persisted models:
+- To reset the schema of **Transform Models**, you will need to [Reset Storage Settings](transform-models#reset-storage-settings), then [create a new Storage Setting](transform-models#enable-storage-settings-for-holistics-30) with the new schema.  
 
+- To reset the schema of **Import Models**, go to [**Advanced Settings**](import-models#advanced-settings) > **Destination Settings** and edit your schema. 
 
-## What if I still want to do incremental transform?
+### What if I still want to do incremental transform?
 
 As stated in [Transform Models docs](/docs/transform-models.md), we do not intend to make this feature a full-fledged ETL solution. Normally for more advanced data transformation use cases, we recommend our customers to checkout dedicated transformation tools like [dbt](https://www.getdbt.com/) or [Dataform](https://dataform.co/).
 
