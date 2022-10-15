@@ -217,7 +217,7 @@ Therefore, Upsert mode in Transform Models is still potentially costly.
 
 ## FAQs
 
-### I migrated the destination tables in the data warehouse. The persisted models that use these tables encounter errors when I use them in my queries.
+### I migrated the destination tables in my data warehouse. The persisted models that use these tables encounter errors when I use them in my queries.
 
 You will need to **reset the storage settings** of persisted models if you have made changes to the schema of the destination table in your data warehouse. 
 
