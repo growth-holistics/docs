@@ -17,7 +17,7 @@ We think it would be best if you have a clear understanding of these concepts be
 
 ## Introduction
 
-In Holistics, Drillthrough allows viewers to explore additional data related to one or more data in the original report.
+In Holistics, Drill-through allows viewers to explore additional data related to one or more data in the original report.
 
 For example, we are looking at the total revenue of the T-shirt in New York. We might wonder what the customer demographic and their contact info are. With drill-through, we can easily navigate to that data with a click.
 
