@@ -125,3 +125,7 @@ Restart sshd service
 ```bash
 service sshd restart
 ```
+
+## FAQs
+### Could I use FTP instead of SFTP for scheduled deliveries?
+No. To ensure your data security, Holistics only supports SFTP instead of FTP.
