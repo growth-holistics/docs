@@ -1,11 +1,14 @@
 ---
-title: "Google Analytics Setup"
+title: "[Deprecated] Import Data from Google Analytics"
 id: google-analytics-setup
 ---
 
 :::warning Deprecation
-Since December 2021, we are no longer supporting the new version of importing data from Google Analytics. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
+Please note that **support for new version of importing data from Google Analytics has ended since December 2021.** Check out the announcement and suggested solutions [here](https://docs.holistics.io/faqs/el-deprecation). 
 
+This also means that: 
+- New customers **will not be able to** see/select Google Analytics as an Import option in Import Model. 
+- Existing customers who are using the (legacy) Google Analystics **will still be able to** see/select Google Analytics connection, which is accompanied by a deprecation notice for unsuspecting customers.
 :::
 
 The **Google Analytics Data Model** lets you load your GA data into your relational databases via the <a href="https://developers.google.com/analytics/devguides/reporting/core/v4/" target="_blank">Google Analytics Reporting API</a>.
@@ -13,7 +16,7 @@ The **Google Analytics Data Model** lets you load your GA data into your relatio
 ![](https://cdn.holistics.io/docs/readme/2d65c6f-GA_integration.png)
 
 
-# Model your Google Analytics data
+## Model your Google Analytics data
 
 
 ![](https://cdn.holistics.io/docs/readme/4993d17-release_-_3rd_party_dm_-_ga.gif)
@@ -23,7 +26,6 @@ The **Google Analytics Data Model** lets you load your GA data into your relatio
 Please note that you need a SQL database to load your Google Analytics data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
 :::
 
-## 1. Go to Data Modeling page
 At this step, you must already have a modeling-support source. Select the source that you want to load your Google Analytics into.
 
 ![](https://cdn.holistics.io/docs/readme/89eb400-choose-dw.png)

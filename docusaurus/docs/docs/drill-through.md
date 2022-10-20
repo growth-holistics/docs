@@ -112,7 +112,7 @@ A drill option menu will show up. Click on any option to navigate to the target 
 ![](https://cdn.holistics.io/docs/readme/d6f0ead-drill_menu.png)
 
 After we navigate to the target dashboard, we can continue to drill through to another target dashboard (if any) or explore the current data.
-- If we drill through to another target dashboard, use the left/right arrow icon on the top right to go back and forth between dashboards.
+- If we drill-through to another target dashboard, use the left/right arrow icon on the top right to go back and forth between dashboards.
 - Also, we can share, download, or go to the main dashboard view to edit it by clicking on the corresponding icons.
 
 

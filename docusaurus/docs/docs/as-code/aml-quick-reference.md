@@ -60,10 +60,10 @@ Dataset raw_ecommerce {
     orders
   ]
 
-relationships: [
-  // define relationship between orders and users is many to one
-  rel(rel_expr: orders.user_id > users.id, active: true)
-]
+  relationships: [
+    // define relationship between orders and users is many to one
+    rel(rel_expr: orders.user_id > users.id, active: true)
+  ]
 }
 ```
 
@@ -84,10 +84,11 @@ Dataset raw_ecommerce {
     orders
   ]
 
-relationships: [
+  relationships: [
   // define relationship between orders and users is many to one
-  rel(rel_expr: orders.user_id > users.id, active: true)
-]}
+    rel(rel_expr: orders.user_id > users.id, active: true)
+  ]
+}
 ```
 
 </TabItem>
@@ -129,10 +130,11 @@ Dataset raw_ecommerce {
     orders
   ]
 
-relationships: [
-  // define relationship between orders and users is many to one
-  rel(rel_expr: orders.user_id > users.id, active: true)
-]}
+  relationships: [
+    // define relationship between orders and users is many to one
+    rel(rel_expr: orders.user_id > users.id, active: true)
+  ]
+}
 ```
 ## Field File
 
@@ -351,7 +353,6 @@ Model location {
     label: 'Continent Name'
     type: 'text'
   }
-
 }
 ```
   </TabItem>

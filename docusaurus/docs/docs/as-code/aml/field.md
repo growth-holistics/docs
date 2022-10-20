@@ -28,8 +28,8 @@ dimension dimension_name {
 ```
 ### Dimension Syntax Example
 
-  ```
-  Model orders {
+```jsx
+Model orders {
   type: 'table'
   label: "Orders"
   table_name: 'ecommerce.orders'
@@ -55,8 +55,7 @@ dimension dimension_name {
     definition: @sql extract(year from{{ created_at }});;
   }
 }
-
-  ```
+```
 ### SQL Definition of Dimension
 
 The sql definition for dimensions can generally take any valid SQL that would go into a single column of a SELECT statement which rely on Holistics operation. There are two forms of the operation:

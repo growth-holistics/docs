@@ -120,7 +120,7 @@ filters = {
   }
 }
 
-# Enable Drill Through for your Embedded Dashboard
+# Enable Drill-Through for your Embedded Dashboard
 drillthroughs = {
   "destination_dashboard_id_1": {
     # other settings of this destination dashboard go here
