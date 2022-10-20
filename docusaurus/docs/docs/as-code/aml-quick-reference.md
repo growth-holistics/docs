@@ -36,13 +36,13 @@ This page serves as a quick lookup for common AML syntaxes to be used with Holis
 
 ### Dataset Syntax Example
 
-<Tabs defaultValue="4.0"
+<Tabs defaultValue="AML 2.0"
 values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
+{label: 'AML 1.0', value: 'AML 1.0'},
+{label: 'AML 2.0', value: 'AML 2.0'},
 ]}>
 
-<TabItem value="3.0">
+<TabItem value="AML 1.0">
 
 ```jsx
 import '../models/base-model/users.model.aml' { users }
@@ -69,7 +69,7 @@ relationships: [
 
 </TabItem>
 
-<TabItem value="4.0">
+<TabItem value="AML 2.0">
 
 ```jsx
 Dataset raw_ecommerce {
@@ -87,8 +87,7 @@ Dataset raw_ecommerce {
 relationships: [
   // define relationship between orders and users is many to one
   rel(rel_expr: orders.user_id > users.id, active: true)
-]
-}
+]}
 ```
 
 </TabItem>
@@ -249,13 +248,13 @@ Model users {
 
 ### Query Model Syntax Example 
 
-<Tabs defaultValue="4.0"
+<Tabs defaultValue="AML 2.0"
 values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
+{label: 'AML 1.0', value: 'AML 1.0'},
+{label: 'AML 2.0', value: 'AML 2.0'},
 ]}>
 
-<TabItem value="3.0">
+<TabItem value="AML 1.0">
 
 ```jsx
 // import cities model and countries model to this file 
@@ -308,7 +307,7 @@ Model location {
 ```
   </TabItem>
 
-  <TabItem value="4.0">
+  <TabItem value="AML 2.0">
 
 ```jsx
 

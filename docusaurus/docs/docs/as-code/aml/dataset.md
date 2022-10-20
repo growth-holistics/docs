@@ -101,9 +101,9 @@ Dataset raw_ecommerce {
     orders
   ]
 
-relationships: [
-  // define relationship between orders and users is many to one
-  relationship(orders.user_id > users.id, true)
+  relationships: [
+    // define relationship between orders and users is many to one
+    relationship(orders.user_id > users.id, true)
   ]
 }
 ```
@@ -126,9 +126,9 @@ Dataset raw_ecommerce {
     orders
   ]
 
-relationships: [
-  // define relationship between orders and users is many to one
-  relationship(orders.user_id > users.id, true)
+  relationships: [
+    // define relationship between orders and users is many to one
+    relationship(orders.user_id > users.id, true)
   ]
 }
 ```
