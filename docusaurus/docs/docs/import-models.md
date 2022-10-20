@@ -102,7 +102,7 @@ For example, you want to import data from SQL Server and your destination Data W
 
 ![](https://cdn.holistics.io/docs/readme/3afe710-Data_Type_Mapping.png)
 
-Please refer to [the Data Type Mappings section](import-data.md#data-type-mappings) for more details.
+Please refer to [the Data Type Mappings section](#data-type-mapping) for more details.
 
 In most cases, Holistics can interpret the data being loaded in and map your fields to data types supported by the destination database. However, in more complicated cases you can manually map data types by using the **Custom type** selection:
 
@@ -121,7 +121,7 @@ By default, all the columns in Sync Configuration will be Nullable
 If you want to exclude any columns from being loaded to the Destination, you can remove them here.
 Currently, this option is not available for no-SQL Data Sources (Spreadsheet, CSV,...)
 
-## Data Type Mappings
+## Data Type Mapping
 
 ### Source Data Types and corresponding Generic Data Types
 <table>
