@@ -33,6 +33,31 @@ info:
     2.7 and 3.0.
 
 
+    # Data center regions
+
+    API data is limited to specific regions. For example, if your want to access
+    data from the US region, you need to use the subdomain
+    https://us.holistics.io.
+
+    Below is the API subdomain corresponding with data center's region.
+
+
+    |Region                | URL                                | 
+
+    |----------------------|------------------------------------|
+
+    |Asia-Pacific (APAC)   | https://secure.holistics.io/api/v2 |
+
+    |Europe (EU)           | https://eu.holistics.io/api/v2     |
+
+    |United States (US)    | https://us.holistics.io/api/v2     |
+
+
+    If you do not know which data center your Holistics' account is currently
+    on, check out this
+    [docs](https://docs.holistics.io/docs/data-centers#how-do-i-know-which-data-center-im-on).
+
+
     # Authentication
 
     <SecurityDefinition />
