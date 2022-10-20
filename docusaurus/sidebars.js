@@ -662,6 +662,7 @@ module.exports = {
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
         'guides/import-data-from-google-sheet',
+        'docs/google-analytics-setup'
       ],
     },
     {
