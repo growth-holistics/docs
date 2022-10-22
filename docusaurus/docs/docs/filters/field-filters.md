@@ -38,7 +38,7 @@ If you choose **Multi-operator Input**, your Filter is able to accept a combinat
 
 <img src="https://cdn.holistics.io/docs/filter/multi-operator.png" width="300" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
-## Field filters's properties
+## Field Filters's Properties
 
 Field filters have some neat properties:
 
@@ -51,7 +51,10 @@ Field filters have some neat properties:
   For more details on the properties of filters on each data type, please visit the individual pages.
 
 - **Suggest filter values:** If the source field is of Text type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your own values. 
-  By default, Holistics will fetch 100K distinct values of the field and cache the result. Any [permission rules](/docs/permission-system.md) for the user would be applied as well.
+
+:::info Note
+  By default, Holistics will fetch 100K distinct values of the field and cache the result for 8 hours. Any [permission rules](/docs/permission-system.md) for the user would be applied as well.
+:::
 
   ![](https://cdn.holistics.io/docs/v3/filters/filter-value-suggestion.png)
 
