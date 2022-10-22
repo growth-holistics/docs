@@ -30,6 +30,11 @@ The exact de-duplication behavior may vary according to your version of Holistic
 ## What to do when encountering slow jobs
 
 ### Limit Number of Report Jobs Run Per User
+
+:::info Maintenance Notice
+This feature is currently not supported in Holistics 3.0 and above, but we are planning to develop it soon.
+:::
+
 Since the max concurrent jobs are being capped per queue, when a user A purposely or accidentally farms multiple jobs, these jobs quickly take up all the available slots in the queue, causing other users unable to use the system.
 To prevent this from happening, admins can set a limit on how many report jobs each user can run **concurrently**. This is done in the Admin, Settings page.
 
