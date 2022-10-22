@@ -38,11 +38,13 @@ If you choose **Multi-operator Input**, your Filter is able to accept a combinat
 
 <img src="https://cdn.holistics.io/docs/filter/multi-operator.png" width="300" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
-## Field Filters's Properties
+## Field Filters' Properties
 
 Field filters have some neat properties:
 
-- **Take on the source field's data type:** For example, if the source field is of Date type, the filter will also have Date type, and so on.
+### Field Filters take on the source field's data type
+
+For example, if the source field is of Date type, the filter will also have Date type, and so on.
 
   ![](https://cdn.holistics.io/docs/v3/filters/filter-map-same-type.png)
 
@@ -50,19 +52,24 @@ Field filters have some neat properties:
 
   For more details on the properties of filters on each data type, please visit the individual pages.
 
-- **Suggest filter values:** If the source field is of Text type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your own values. 
+### Holistics will suggest the value of field filters based on your source field's values
 
-:::info Note
-  By default, Holistics will fetch 100K distinct values of the field and cache the result for 8 hours. Any [permission rules](/docs/permission-system.md) for the user would be applied as well.
-:::
+If the source field is of **Text** type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your own values. 
 
-  ![](https://cdn.holistics.io/docs/v3/filters/filter-value-suggestion.png)
+![](https://cdn.holistics.io/docs/v3/filters/filter-value-suggestion.png)
 
-- **Automatically map to widgets:** 
+
+### Holistics will fetch 100K distinct values of the filter and cache them for 8 hours
+
+By default, Holistics will fetch the first **100K distinct values of the field** and **cache the result for 8 hours**. Any [permission rules](/docs/permission-system.md) for the user would be applied as well.
+
+
+### They are automatically mapped to widgets
   - If the filter is created from a field of dataset A, it will be automatically mapped to all widgets created from dataset A. 
   - When you add a **new widget** to a dashboard, if it is also created from dataset A, the filter will also be **automatically mapped to the new widget**
 
 
-**Notes:** 
+:::info Note
   - Since the mapping is automated, please make sure that the mapping is exactly what you need. You may want to map the filter to a different field of the widget.
   - It is **not required** to map the field filter to the exact same field in the widget. You can **map it to any fields** of the same data type.
+:::

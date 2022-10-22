@@ -21,7 +21,7 @@ There are 4 possible status for a user in the **User Management Dashboard**:
 1. **Active:** A user who has accepted the invitation to join your team.
 2. **Pending:** A user who has not accepted the invitation to join your team. It is important to note that **pending users are still counted toward the total users allowed in your subscription plan.**
 3. **Deleted:** A user who has been terminated from your team.
-4. **Public:** A special type of user created for **Embedded Analytics** dashboard and **Shareable Links**. This user can only view them and are not able to access Holistics functionalities. They are not functional users that can be accessed by persons. Public users do not count as paid users in your subscription plan.
+4. **Public:** A special type of user created for **Embedded Analytics** dashboard and **Shareable Links**. This user can only view them and are not able to access Holistics functionalities. They are not functional users that can be accessed by persons. **Public users do not count as paid users in your subscription plan.**
 
 If a user’s status is **Pending** or **Deleted**, their record in the dashboard would have a label displaying the corresponding state.
 
@@ -34,19 +34,19 @@ The dashboard does not display a status label for **Active** users.
 
 ### Invite new users to your team
 
-To create an invitation for a new member, from **User Management Dashboard:**
-
-![](https://cdn.holistics.io/docs/user-management/03.png)
-
+To create an invitation for one or more new member(s), from **User Management Dashboard:**
 
 1. Click *Invite User*. 
-2. Fill in the **Invite User** prompt with the following information of the new member:
-    - Name and Email.
-    - Role - If you are unsure of the differences between Holistics roles, please refer to [this document](https://docs.holistics.io/docs/permission-system#roles-and-resource-permissions-matrix).
-    - Whether the new member is authorised to have API access. For more information on this feature, please refer to [this document](https://docs.holistics.io/docs/holistics-cli).
-    - Whether the new member is authorised to export data. For more information on this feature, please refer to [this document](https://docs.holistics.io/docs/manage-users#allowdisallow-exporting-data-enterprise-feature).
-    - An optional custom welcome message with the invitation email.
+2. Fill in the **Invite User** prompt with the following information of the new member(s):
+    - **Email Addreses**: You are allowed to invite at most **50** new members by adding their emails into this field.
+    - **Role:** If you are unsure of the differences between Holistics roles, please refer to [this document](https://docs.holistics.io/docs/permission-system#roles-and-resource-permissions-matrix).
+    - **Allow API access:** Whether the new member is authorised to have API access. For more information on this feature, please refer to [this document](https://docs.holistics.io/docs/holistics-cli).
+    - **Allow export data:** Whether the new member is authorised to export data. For more information on this feature, please refer to [this document](https://docs.holistics.io/docs/manage-users#allowdisallow-exporting-data-enterprise-feature).
+    - **Custom Message:** An optional custom welcome message with the invitation email.
 3. Click *Submit*.
+
+![](https://cdn.holistics.io/docs/user-management/invite-new-users.png)
+
 
 An invitation email with a link to join Holistics would be delivered to the new member. They would need to click on Accept the invitation to activate their account. 
 
