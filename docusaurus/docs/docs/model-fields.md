@@ -240,6 +240,7 @@ If your base data doesn't include all of the fields you need to answer your ques
 :::info What is {{ #SOURCE.field_a }} syntax?
 This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{SOURCE.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
 ::: 
+
     - To perform the calculation at the row level of the data source (e.g `field_a + field_b`)
     
     ```sql
@@ -256,8 +257,11 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
 - Some common scenarios you might use custom measures include:
     - To aggregate data
     - To calculate ratios or a value based on several other measures. For example, if you need to show a profit for an order, you might create a formula similar to the following: 
-    `SUM (`Sales`) - SUM (`Cost`)`.
 
+    ```sql
+    SUM (Sales) - SUM (Cost)
+    ```
+    
 - Custom measures do not accept pre-defined `GROUP BY` clauses.
     
     Our thinking behind custom measures is to allow for a global definition of the desired aggregation on column fields that can be reused across a variety of use cases. When you drag a measure into the visualization combined with a dimension, Holistics automatically applies an aggregation to that measure (by default) grouping by the dimension. 
