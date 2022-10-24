@@ -232,6 +232,12 @@ If your base data doesn't include all of the fields you need to answer your ques
         ELSE 'The quantity is under 30'
     END
     ```
+
+    - To perform the calculation at the row level of the data source (e.g `field_a + field_b`)
+    
+    ```sql
+    {{ #THIS.price }} - {{ #THIS.discount }}
+    ```
     
     - To convert the data type of a field, such as converting a string to a date.
         
@@ -241,11 +247,6 @@ If your base data doesn't include all of the fields you need to answer your ques
 This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{SOURCE.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
 ::: 
 
-    - To perform the calculation at the row level of the data source (e.g `field_a + field_b`)
-    
-    ```sql
-    {{ #THIS.price }} - {{ #THIS.discount }}
-    ```
     
 
 ### Best practices for creating Custom Measure
@@ -261,7 +262,7 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
     ```sql
     SUM (Sales) - SUM (Cost)
     ```
-    
+
 - Custom measures do not accept pre-defined `GROUP BY` clauses.
     
     Our thinking behind custom measures is to allow for a global definition of the desired aggregation on column fields that can be reused across a variety of use cases. When you drag a measure into the visualization combined with a dimension, Holistics automatically applies an aggregation to that measure (by default) grouping by the dimension. 
