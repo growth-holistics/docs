@@ -21,7 +21,8 @@ Both **[custom dimensions or custom measures](/docs/model-fields)** created can 
     dimension 1: age= NOW() - {{self.birth_date}};
     dimension 2: age_group = CASE WHEN {{age}}  .... END;
     ```
-    
+
+***For a detailed article on Creating Dimensions & Measures, please visit our insightful guide on [this topic.](/docs/model-fields#getting-the-best-out-of-holistics-custom-measures-and-dimensions)***
 
 ## Build relationships across data models where possible
 
@@ -33,3 +34,37 @@ Both **[custom dimensions or custom measures](/docs/model-fields)** created can 
 
 - Add [metadata](/docs/add-metadata) (table description, field description, etc...) to important models as you need.
 - This provides the basis for your data context (eg when someone asks a question about the context of a data field) and reduces communication overheads.
+
+## Hide fields that are not needed (only in 4.0)
+
+Hiding a field (dimension or measure) means that it’s still loaded into the data model and can be used in calculations. When you hide a field, it’s only hidden from the Exploration interface of Dataset and Report but can still be seen in the Data Model view.
+
+### How to hide a field?
+
+By using the `hidden` parameter on [dimensions](/docs/as-code/aml/field#parameter-definition) or [measures](/docs/as-code/aml/field#parameter-definition-1), you can hide a field that will never be used in your Exploration to avoid confusion.
+
+### How to decide which fields you should hide?
+
+Below are our guidelines for when it is usually better to hide them or leave them visible.
+
+<StickyTable> 
+   <table>
+      <thead style={{ background: "#009F6F", color: "white" }}>
+         <tr>
+            <th>HIDE</th>
+            <th>DON’T HIDE</th>
+         </tr>
+      </thead>
+      <tbody>
+         <tr>
+            <td >
+            <li>Join Keys/IDs and compound primary keys</li>
+            <li>Field used to sort other fields</li>
+            <li>Field is purely technical and is only created for some calculations</li>
+            <li>Have you created a measure that shows the same result as the actual value field? (i.e. The field Revenue can be hidden once you have a measure that calculates the revenue)</li>
+            </td>
+            <td >The field is used in a visual</td>
+         </tr>
+      </tbody>
+   </table>
+</StickyTable>
