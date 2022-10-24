@@ -41,15 +41,30 @@ Hiding a field (dimension or measure) means that it’s still loaded into the da
 
 ### How to hide a field?
 
-By using the `hidden` parameter on dimensions or measures, you can hide a field that will never be used in your Exploration to avoid confusion.
+By using the `hidden` parameter on [dimensions](/docs/as-code/aml/field#parameter-definition) or [measures](/docs/as-code/aml/field#parameter-definition-1), you can hide a field that will never be used in your Exploration to avoid confusion.
 
 ### How to decide which fields you should hide?
 
 Below are our guidelines for when it is usually better to hide them or leave them visible.
 
-| HIDE | DON’T HIDE |
-| --- | --- |
-| - Join Keys/IDs and compound primary keys
-- Field used to sort other fields
-- Field is purely technical and is only created for some calculations
-- Have you created a measure that shows the same result as the actual value field? (i.e. The field Revenue can be hidden once you have a measure that calculates the revenue) | - The field is used in a visual |
+<StickyTable> 
+   <table>
+      <thead style={{ background: "#009F6F", color: "white" }}>
+         <tr>
+            <th>HIDE</th>
+            <th>DON’T HIDE</th>
+         </tr>
+      </thead>
+      <tbody>
+         <tr>
+            <td >
+            <li>Join Keys/IDs and compound primary keys</li>
+            <li>Field used to sort other fields</li>
+            <li>Field is purely technical and is only created for some calculations</li>
+            <li>Have you created a measure that shows the same result as the actual value field? (i.e. The field Revenue can be hidden once you have a measure that calculates the revenue)</li>
+            </td>
+            <td >The field is used in a visual</td>
+         </tr>
+      </tbody>
+   </table>
+</StickyTable>
