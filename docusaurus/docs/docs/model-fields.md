@@ -24,7 +24,7 @@ Base Dimensions are the "original" dimensions that you got when you first create
 Base dimensions can only be hidden, and cannot be removed via the UI.
 
 
-## Adding Custom Dimensions to data model
+## Adding Custom Dimensions to Data Model
 
 <Tabs defaultValue="3.0"
 values={[
@@ -117,7 +117,7 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
 </Tabs>
 
 
-## Adding Measures to data model
+## Adding Measures to Data Model
 
 Measures are similar to Custom Dimensions, except that they're created using aggregate functions/operations. 
 
