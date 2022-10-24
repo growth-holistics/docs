@@ -237,9 +237,9 @@ If your base data doesn't include all of the fields you need to answer your ques
         
         You can use your SQL DB's equivalent of the `CAST()` operation in a custom dimension to create a new field with the new data type. e.g. `COUNT(CAST( {{ #THIS.field_a }} AS INTEGER ))`
         
-        :::info What is {{ #THIS.field_a }} syntax?
-        This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
-        :::
+:::info What is {{ #SOURCE.field_a }} syntax?
+This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{SOURCE.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
+::: 
     - To perform the calculation at the row level of the data source (e.g `field_a + field_b`)
     
     ```sql
@@ -256,7 +256,7 @@ If your base data doesn't include all of the fields you need to answer your ques
 - Some common scenarios you might use custom measures include:
     - To aggregate data
     - To calculate ratios or a value based on several other measures. For example, if you need to show a profit for an order, you might create a formula similar to the following: 
-    SUM (`Sales`) - SUM (`Cost`).
+    `SUM (`Sales`) - SUM (`Cost`)`.
 
 - Custom measures do not accept pre-defined `GROUP BY` clauses.
     
@@ -294,6 +294,6 @@ COUNT(
 
 ### Important Notes
 
-- Custom fields can only refer to fields within the same model. If you need to create a cross-model field, you can create a [transform (SQL) model](https://docs.holistics.io/docs/transform-models) to join the related models first, then create the custom fields within the model's code or as a custom field.
-- If you want to do complex transformation, pre-aggregation, or some window functions, we suggest using [transform models](https://docs.holistics.io/docs/transform-models) instead of custom fields.
+- Custom fields can only refer to fields within the same model. If you need to create a cross-model field, you can create a [transform (SQL) model](/docs/transform-models) to join the related models first, then create the custom fields within the model's code or as a custom field.
+- If you want to do complex transformation, pre-aggregation, or some window functions, we suggest using [transform models](/docs/transform-models) instead of custom fields.
 - When you use Persistence settings, Custom Fields will not be persisted to the database.
