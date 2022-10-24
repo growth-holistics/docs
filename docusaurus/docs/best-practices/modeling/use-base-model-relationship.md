@@ -22,7 +22,7 @@ Both **[custom dimensions or custom measures](/docs/model-fields)** created can 
     dimension 2: age_group = CASE WHEN {{age}}  .... END;
     ```
 
-***For a detailed article on Creating Dimensions & Measures, please visit our insightful guide on [this topic.](/model-fields#getting-the-best-out-of-holistics-custom-measures-and-dimensions)***
+***For a detailed article on Creating Dimensions & Measures, please visit our insightful guide on [this topic.](/docs/model-fields#getting-the-best-out-of-holistics-custom-measures-and-dimensions)***
 
 ## Build relationships across data models where possible
 
