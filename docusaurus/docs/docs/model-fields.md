@@ -58,14 +58,14 @@ I can also make use of my aforementioned fields by creating another field named 
   <video src="https://cdn.holistics.io/docs/model-fields/create-measure-2.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
-### Important Notes
+<!--### Important Notes
 
 - Custom dimensions can only refer to fields within the same model. If you need to create a cross-model dimension, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the custom dimension within the model's code or as a custom dimension.
 - You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `CAST( {{ #THIS.field_a }} AS INTEGER )`.
 :::info What is {{ #THIS.field_a }} syntax?
 This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{ THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
 :::
-- When you use Persistence settings, Custom Dimensions will not be persisted to the database.
+- When you use Persistence settings, Custom Dimensions will not be persisted to the database.-->
 
 
   </TabItem>
@@ -102,14 +102,14 @@ To add a Custom Dimension in your Data Model:
   }
   ```
 
-### Important Notes
+<!-- ### Important Notes
 
 - Custom dimensions can only refer to fields within the same model. If you need to create a cross-model dimension, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the custom dimension within the model's code or as a custom dimension.
 - You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `CAST( {{ #SOURCE.field_a }} AS INTEGER )` or `CAST( {{ field_a }} AS INTEGER )`.
-<!-- :::info What is {{ #SOURCE.field_a }} syntax?
+ :::info What is {{ #SOURCE.field_a }} syntax?
 This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{SOURCE.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
-::: -->
-- When you use Persistence settings, Custom Dimensions will not be persisted to the database.
+::: 
+- When you use Persistence settings, Custom Dimensions will not be persisted to the database. -->
 
 
 
@@ -150,7 +150,7 @@ Or something more interesting, like the average gift value of young winners (thi
   <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model-2.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
-<!-- ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures") -->
+<!-- ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures") 
 
 ### Important Notes
 - Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
@@ -159,7 +159,7 @@ Or something more interesting, like the average gift value of young winners (thi
 :::info What is {{ #THIS.field_a }} syntax?
 This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
 - When you use Persistence settings, Custom Measures will not be persisted to the database.
-:::
+:::-->
 
 
 
@@ -205,16 +205,6 @@ measure measure_name {
 ```
 
 
-### Important Notes
-- Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
-- Custom measures can only refer to fields within the same model. If you need to create a cross-model measure, you can create a transform(SQL) model that joins the related models and includes the necessary fields, then create the pre-aggregate and define the measure within the model's code, or create a custom measure.
-- You can use your SQL DB's equivalent of the `CAST()` operation in a custom field to create a new field with the new datatype. e.g. `COUNT(CAST( {{ #SOURCE.field_a }} AS INTEGER ))` or `COUNT(CAST( {{ field_a }} AS INTEGER ))`.
-<!-- :::info What is {{ #SOURCE.field_a }} syntax?
-This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{SOURCE.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage). -->
-- When you use Persistence settings, Custom Measures will not be persisted to the database.
-:::
-
-
   </TabItem>
 
 </Tabs>
@@ -224,3 +214,86 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
 <!-- ## Using custom dimension to change datatypes
 
 Custom dimensions can also be used to convert datatypes. Simply use your SQL DB's equivalent of the `CAST()` operation on the field that needs to be modified and a new field with the new datatype will be created. You can also hide the original field in the Data Model so users will only see the new field when creating reports. -->
+
+## Getting the best out of Holistics Custom Measures and Dimensions
+
+If your base data doesn't include all of the fields you need to answer your questions, you can create custom fields in Holistics and then re-use them easily across all reports with central definitions.
+
+### Best practices for creating Custom Dimension
+
+- Use custom dimension that transforms existing model fields when the new field is created from **non-aggregate** functions.
+- Some common scenarios you might use custom dimensions include:
+    - To segment or categorize data
+    
+    ```sql
+    CASE
+        WHEN {{ #THIS.quantity }} > 30 then 'The quantity is greater than 30'
+        WHEN {{ #THIS.quantity }} = 30 then 'The quantity is 30'
+        ELSE 'The quantity is under 30'
+    END
+    ```
+    
+    - To convert the data type of a field, such as converting a string to a date.
+        
+        You can use your SQL DB's equivalent of the `CAST()` operation in a custom dimension to create a new field with the new data type. e.g. `COUNT(CAST( {{ #THIS.field_a }} AS INTEGER ))`
+        
+        :::info What is {{ #THIS.field_a }} syntax?
+        This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
+        :::
+    - To perform the calculation at the row level of the data source (e.g `field_a + field_b`)
+    
+    ```sql
+    {{ #THIS.price }} - {{ #THIS.discount }}
+    ```
+    
+
+### Best practices for creating Custom Measure
+
+- Use custom measure when the new field is created from Basic Aggregation functions likes SUM, COUNT, MIN, MAX… that summarizes your data across some dimensions.
+    
+    Basic aggregations are provided in Holistics's Data Exploration UI, but with **Custom Measure**,  you can specify more complicated calculations like `conditional SUM`
+    
+- Some common scenarios you might use custom measures include:
+    - To aggregate data
+    - To calculate ratios or a value based on several other measures. For example, if you need to show a profit for an order, you might create a formula similar to the following: 
+    SUM (`Sales`) - SUM (`Cost`).
+
+- Custom measures do not accept pre-defined `GROUP BY` clauses.
+    
+    Our thinking behind custom measures is to allow for a global definition of the desired aggregation on column fields that can be reused across a variety of use cases. When you drag a measure into the visualization combined with a dimension, Holistics automatically applies an aggregation to that measure (by default) grouping by the dimension. 
+    
+
+#### How to convert a SQL statement to a custom measure?
+
+Holistics also has the **SQL Editor** to run SQL queries for ad-hoc analysis. After perfectly executing SQL queries to do a calculation, you want to put it into a custom measure. Please see how to do it via the below example:
+
+**Use-case:** You want to create a custom measure to find the total number of rows created in the last 30 days from a specific table.
+
+Here's the SQL query written and executes perfectly,
+
+```sql
+SELECT COUNT(*) FROM company_checklists 
+WHERE created_at between (NOW() - INTERVAL 1 MONTH) AND NOW()
+```
+
+But when putting it into a **custom measure** (without the SELECT word) gives you an error:
+
+![](https://cdn.holistics.io/docs/best-practices/modeling/create_measure.png)
+
+**Solution**: 
+
+The Custom Measure can only be **an expression** that will be put in the SELECT ****clause of the Model's query. Therefore, you should use this expression:
+
+```sql
+COUNT(
+  CASE {{ #THIS.created_at }} BETWEEN (NOW() - INTERVAL '1 MONTH') AND NOW()
+  WHEN TRUE THEN 1
+  ELSE NULL END  
+)
+```
+
+### Important Notes
+
+- Custom fields can only refer to fields within the same model. If you need to create a cross-model field, you can create a [transform (SQL) model](https://docs.holistics.io/docs/transform-models) to join the related models first, then create the custom fields within the model's code or as a custom field.
+- If you want to do complex transformation, pre-aggregation, or some window functions, we suggest using [transform models](https://docs.holistics.io/docs/transform-models) instead of custom fields.
+- When you use Persistence settings, Custom Fields will not be persisted to the database.
