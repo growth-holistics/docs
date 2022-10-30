@@ -5,7 +5,7 @@ title: "Embedded: Filter Display Settings"
 
 ## What is Filter Display Settings in Embedded dashboard
 
-This Setting is used to override the default filters' value when your users view the dashboard via embed link.
+This setting is used to override the default filters' value when your users view the dashboard via embed link.
 
 <figure class='video-container'>
   <iframe src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -15,7 +15,7 @@ This Setting is used to override the default filters' value when your users view
 
 ### General structure of Filter Display Settings
 
-Holistics Filter Display Setting syntax includes: filter name, hidden, default value and modifier
+Holistics Filter Display Setting syntax includes: filter name, hidden, default value and modifier.
 
 ```jsx
 filters = {
@@ -42,13 +42,22 @@ filters = {
 
 ### Adding Filter Display Settings
 
+Filter Display Settings is a useful functionality to override the default filter values of your dashboards. 
+
+:::danger Use Permission Settings to restrict data access
+
+**The Filter Display Settings values can be modified by your viewers**. Therefore, **do not use this setting for access control purposes**. Instead, please use [**Permission Settings**](permission-settings) to control data access for your embedded dashboards.
+
+Read more about this at [FAQs: What are the differences between the Permission Settings and Filter Display Settings?](faqs#what-are-the-differences-between-the-permission-settings-and-filter-display-settings).
+:::
+
 ![Filter in Dashboard](https://i.imgur.com/9XTZZgl.png)
 
-Let's say you want your embedded dashboard by default to present data in the last 6 months, the Filter Display Setting will do the job
+Let's say you want your embedded dashboard by default to present data in the last 6 months, the Filter Display Setting will do the job.
 
 ![Filter value](https://i.imgur.com/xtHCp1o.png)
 
-To make your dashboard nicer, you can change the `hidden` property to `true`
+To make your dashboard nicer, you can change the `hidden` property to `true`. 
 
 The sample code shows below:
 
