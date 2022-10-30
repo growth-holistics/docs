@@ -29,11 +29,11 @@ Enabling Slack integration to deliver scheduled reports/dashboards to your Slack
 
 To manage your Slack connections, please visit [Integrations Page](https://secure.holistics.io/manage/integrations)
 
-[Slack Integration](https://cdn.holistics.io/docs/data-delivery/slack/integration_page.png)
+![Slack Integration](https://cdn.holistics.io/docs/data-delivery/slack/integration_page.png)
 
 Just Click **Connect to Slack** and you will be redirected to Slack authorization page and asked for a Slack team you want to send to. This authorization process is required for any user since Holistics can only post to Slack channels which user has access to.
 
-[Slack authorization](https://cdn.holistics.io/docs/data-delivery/slack/slack_authorization.png)
+![Slack authorization](https://cdn.holistics.io/docs/data-delivery/slack/slack_authorization.png)
 
 <!--![](https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-button.png)-->
 
@@ -43,7 +43,7 @@ Just Click **Connect to Slack** and you will be redirected to Slack authorizatio
 ### Selecting Team
 The first authorization with Slack requires an **admin role**. This authorization determines the Slack team connecting to the Holistics tenant. A Holistics tenant can connect to only 1 Slack team at a time.
 
-[Chose Slack team](https://cdn.holistics.io/docs/data-delivery/slack/slack_team.png)
+![Chose Slack team](https://cdn.holistics.io/docs/data-delivery/slack/slack_team.png)
 
 <!--![](https://cdn.holistics.io/docs-images/integrations/slack/slack-team.png)-->
 
@@ -56,13 +56,13 @@ This feature allows scheduling reports and sending the result to Slack channel.
 
 From the Report you want to set Slack Schedule, select **Schedules > New Slack Schedules**
 
-[](https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_button.png)
+![](https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_button.png)
 
 You will be presented with the Slack schedule form. Choose public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
 
-[](https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_form1.png)
+![](https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_form1.png)
 
-[](https://cdn.holistics.io/docs/data-delivery/slack/slack_preview.png)
+![](https://cdn.holistics.io/docs/data-delivery/slack/slack_preview.png)
 
 <!--![](https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-form-1.png)
 
@@ -72,13 +72,13 @@ You will be presented with the Slack schedule form. Choose public channels you w
 ## Slack Schedule for Dashboard
 From the Dashboard you want to set Slack Schedule, select **Export > Send to Slack**
 
-[](https://cdn.holistics.io/docs/data-delivery/slack/send_to_slack.png)
+![](https://cdn.holistics.io/docs/data-delivery/slack/send_to_slack.png)
 
 <!--![](https://cdn.holistics.io/docs/readme/ee813fc-Screen_Shot_2020-03-04_at_4.16.42_PM.png)-->
 
 After selecting **Channel, Frequency, Filters** and **Message**, click **Save** to submit your Slack Schedules. 
 
-[](https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_form2.png)
+![](https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_form2.png)
 
 <!--![](https://cdn.holistics.io/docs/readme/20a7d81-Screen_Shot_2020-03-04_at_4.53.42_PM.png)-->
 
