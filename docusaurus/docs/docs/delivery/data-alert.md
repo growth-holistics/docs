@@ -51,7 +51,7 @@ Holistics Data Alert comprises of three main components:
 
 #### 1. Alert Conditions
 
-Alert Conditions are the criteria that the data must meet in order for the alert to be triggered. It contains a field, an operator, and a value.
+Alert Conditions are the criteria that the data must meet in order for the alert to be triggered. It contains a field (including **Business Calculations fields**), an operator, and a value.
 The fields that you can select are limited to fields used in the widgets settings.
 
 > If a field is removed from the widget settings, it will also be removed from the Alert Condition and displayed as "Invalid field". The alert will still run, but it will fail and will notify you via email.
@@ -73,7 +73,6 @@ Webhook is coming soon, so please share your suggestions via this [link](https:/
 
 ## Upcoming
 
-- Support Business Calculations fields for Alert Conditions
 - Support attachment files with format: PDF, PNG, CSV, Excel
 
 ## FAQ
