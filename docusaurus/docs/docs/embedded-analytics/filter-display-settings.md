@@ -46,7 +46,7 @@ Filter Display Settings is a useful functionality to override the default filter
 
 :::danger Use Permission Settings to restrict data access
 
-**The Filter Display Settings values can be modified by your viewers**. Therefore, **do not use this setting for access control purposes**. Instead, please use [**Permission Settings**](permission-settings) to control data access for your embedded dashboards.
+**The Filter Display Settings values can be modified by malicious viewers**. Therefore, **do not use this setting for access control purposes**. Instead, please use [**Permission Settings**](permission-settings) to control data access for your embedded dashboards.
 
 Read more about this at [FAQs: What are the differences between the Permission Settings and Filter Display Settings?](faqs#what-are-the-differences-between-the-permission-settings-and-filter-display-settings).
 :::
