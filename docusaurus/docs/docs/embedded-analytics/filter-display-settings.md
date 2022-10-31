@@ -40,15 +40,16 @@ filters = {
 
 **Modifier** (optional): only available for some of the operators in Date filter (for example, next, last X days/months/years.
 
-### Adding Filter Display Settings
+### Adding Filter Display Setting
 
-Filter Display Settings is a useful functionality to override the default filter values of your dashboards. 
+**Filter Display Setting** is a useful functionality to override the default filter values and hide existing filters for your embedded dashboards. 
 
-:::danger Use Permission Settings to restrict data access
+:::danger Should I use Permission Settings or Filter Display Settings?
 
-**The Filter Display Settings values can be modified by malicious viewers**. Therefore, **do not use this setting for access control purposes**. Instead, please use [**Permission Settings**](permission-settings) to control data access for your embedded dashboards.
+- [**Permission Settings**](permission-settings) should be used if you want to enforce data access restriction on your embedded analytics viewers so that they can only view a subset of your data. **Generally, you'd want to configure this by default as a security best practice.**
+- **Filter Display Settings** should be used to as a convenience method to set up new default values for your embedded dasboard. It helps you override existing dashboard filters' default values, as well as hide the filters of choice. **Note that although we do not provide the UI for the embedded viewers to modify this settings' values, it is still possible for them to do so on their ends.**
 
-Read more about this at [FAQs: What are the differences between the Permission Settings and Filter Display Settings?](faqs#what-are-the-differences-between-the-permission-settings-and-filter-display-settings).
+Read more about the distinctions between the two settings [here](faqs#what-are-the-differences-between-the-permission-settings-and-filter-display-settings).
 :::
 
 ![Filter in Dashboard](https://i.imgur.com/9XTZZgl.png)
