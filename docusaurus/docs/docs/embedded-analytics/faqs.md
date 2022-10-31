@@ -7,16 +7,17 @@ sidebar_label: "FAQs"
 
 We do understand that there is confusion between Permission Settings and Filter Display Settings since you can use Filter Display Settings to hard-set certain values to your dashboard viewers and function the same as permission.
 
-However, these 2 settings serve 2 totally different intentions:
+However, these settings serve completely different purposes:
 
 - Permission settings allow users to **apply data access restriction (at dataset level)**. This is very strict, you should use this when you want to restrict data access.
-- Filter display settings only help you to **override the default filter values of your dashboard**. Your viewers can still change the values to see more data.
+- Filter display settings, on the other hand, only **provides a convenient way to set the default filter values of your embedded dashboard**. These setting values are susceptible to tampering by malicious viewers to access unauthorized data. 
+
 
 When the Permission is set, it's also applied to the related filters. For example, your dashboard has countries. If you set the RLP for country_name to Vietnam, your country filter will only show the value Vietnam and it will return no value if you try to change the filter value to another value other than Vietnam.
 
 ![Filter vs Permission](https://i.imgur.com/rgDKrql.png)
 
-Furthermore, please note that **hiding the filter display** (`"hidden": true`) will only make your dashboard nicer and cleaner. It should not be used to restrict data scope
+Furthermore, please note that **hiding the filter display** (`"hidden": true`) will only make your dashboard nicer and cleaner. It should not be used to restrict data scope.
 
 ### Why so complicated, all this JWT and extra code?
 
