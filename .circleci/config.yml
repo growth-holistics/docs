@@ -24,7 +24,7 @@ jobs:
           working_directory: ~/docs/docusaurus
   lint:
     docker:
-      - image: python:3
+      - image: python:3.10.8
     working_directory: ~/docs
     resource_class: small
     steps:
@@ -40,13 +40,13 @@ jobs:
     resource_class: small
     docker:
       - image: cimg/base:2022.04
-    steps: 
-      - checkout 
-      - run: 
+    steps:
+      - checkout
+      - run:
           command: bash ./docusaurus/script/check_http_string.sh
   deploy:
     docker:
-      - image: python:3
+      - image: python:3.10.8
     resource_class: small
     steps:
       - run:
