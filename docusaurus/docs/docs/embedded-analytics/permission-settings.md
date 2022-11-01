@@ -7,6 +7,8 @@ sidebar_label: "Permission Settings"
 
 **Row-level Permission (RLP)** is one of the three types of permission control that Holistics supports. RLP allows you to control which record users can retrieve from the database. **Our Embedded Analytics support RLP**.
 
+Note that when **Permission Setting** is set, the data restriction rules are also applied to the related filters. 
+
 ## Why do you need RLP?
 
 When your embedded (or application) users visit your embedded dashboard, without RLP or any data restriction, they can see all the data which potentially leads to data leakage.
