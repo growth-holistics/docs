@@ -44,10 +44,9 @@ filters = {
 
 **Filter Display Setting** is a useful functionality to override the default filter values and hide existing filters for your embedded dashboards. 
 
-:::danger Should I use Permission Settings or Filter Display Settings?
+:::danger Do not use this setting for data restriction purposes
 
-- [**Permission Settings**](permission-settings) should be used if you want to enforce data access restriction on your embedded analytics viewers so that they can only view a subset of your data. **Generally, you'd want to configure this by default as a security best practice.**
-- **Filter Display Settings** should be used to as a convenience method to set up new default values for your embedded dasboard. It helps you override existing dashboard filters' default values, as well as hide the filters of choice. **Note that although we do not provide the UI for the embedded viewers to modify this settings' values, it is still possible for them to do so on their ends.**
+If you want to enforce data access restriction so that your embedded viewers would not able to view unauthorized data, use [**Permission Settings**](permission-settings) instead of **Filter Display Settings**. 
 
 Read more about the distinctions between the two settings [here](faqs#what-are-the-differences-between-the-permission-settings-and-filter-display-settings).
 :::
