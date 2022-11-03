@@ -84,15 +84,17 @@ For example, your business operates in both Singapore (headquarter) and Vietnam,
 
 ## Supported Databases
 
-Below you will find all databases that Holistics supports Timezone Settings up to now. Please note that some of them **require an additional setup for timezone information** to use this feature:
-- PostgreSQL
-- Redshift
-- BigQuery
+We support **almost all DBs** for this feature. Below details the database-specific notes:
+
+**DBs that have version constraint:**
+- Microsoft SQL Server (from version 2016)
+
+**DBs that require additional setup:**
 - [Snowflake](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#snowflake) 
 - [MySQL](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#mysql)
-- Microsoft SQL Server
 
-Coming soon: 
+
+**Coming soon:** 
 - ClickHouse: in Nov 2022
 
 ## FAQs 
