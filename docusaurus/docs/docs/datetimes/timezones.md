@@ -90,10 +90,10 @@ Below you will find all databases that Holistics supports Timezone Settings up t
 - BigQuery
 - [Snowflake](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#snowflake) 
 - [MySQL](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#mysql)
+- Microsoft SQL Server
 
 Coming soon: 
-- Microsoft SQL Server (Mar 2022)
-- Others: Q2 2022
+- ClickHouse: in Nov 2022
 
 ## FAQs 
 ### 1. What happens if I use the database that Holistics does not support Timezone Settings?
