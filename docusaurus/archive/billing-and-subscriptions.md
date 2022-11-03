@@ -22,13 +22,15 @@ On the [billing page](https://secure.holistics.io/manage/billing):
 3. Check the GST box if you are registered as or paying via a Singapore entity/address.
 4. Click 'Proceed to Payment'
 
-![](https://cdn.holistics.io/docs/v3/faqs/billing/subscribe.PNG)
+![](https://cdn.holistics.io/docs/billing/billing.png)
 
-This will bring you to our external billing portal where you can key in your company information and enter your credit card information. Your credit card information is stored and processed by Stripe, not by Holistics.
+This will bring you to our external billing portal where you can key in your company information and enter your credit card information. Your credit card information is stored and processed by **Stripe**, not by **Holistics**.
 
 
 Once this is complete, your subscription will be activated and you will also receive an email invite to the external billing portal so you can view and download all past and future invoices.
-Do note that your external billing portal login is separate from your Holistics login.
+
+
+Do note that your external billing portal login is **separate** from your Holistics login.
 
 ## Changing Billing Frequency
 At the moment, this is not yet self-service accessible. Please contact your account manager or hi@holistics.io.
