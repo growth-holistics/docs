@@ -699,3 +699,6 @@ redirects:
 
   - src: /docs/datasets#show-items-with-no-data
     dst: /docs/show-items-with-no-data
+
+  - src: /docs/import-data
+    dst: /docs/import-models
