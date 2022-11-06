@@ -28,7 +28,7 @@ values={[
 
 ### Create 3.0 Relationship
 
-To create a relationship:
+In **Holistics 3.0**, a relationship is defined on the Data Model level. To create a relationship:
 1. Go to the model view
 2. At a Dimension field, click on Context Menu -> Add Relationship
 3. Choose the destination model and field you want to link it to.
@@ -54,19 +54,33 @@ Once you define the relationships, Holistics shows you how the models are linked
 ### Create 4.0 Relationship
 
  <Admonition type="info">
-        <p>  Please refer to <a href="as-code/aml/relationship">AML Relationship Reference</a> to learn more about all available parameters and their example usage.</p>
+        <p>  Please refer to <a href="as-code/aml/relationship">AML Relationship</a> to learn more about all available parameters and their example usage.</p>
   </Admonition>
 
-Go to **Modeling 4.0** tab, then, you can define the relationship inside a relationship file or directly inside the dataset file. 
 
-To define relationship, you need to specify:
+In **Holistics 4.0**, a relationship is defined on the Dataset level. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax. 
 
-- Relationship type
-- The dimension used as join field between two related models
+- **Using the interactive UI to define Relationship:**
+<video src="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4v">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+
+- **Using AML syntax to define Relationship programmatically:**
   
-Additionally, to make relationships functional in AML dataset, you need to also specify the configuration of the relationship (active status).
+  Go to **Modeling 4.0** tab, then, you can [define the relationship inside a relationship file](as-code/aml/relationship#defining-reusable-relationship) or [directly inside the dataset file](as-code/aml/relationship#defining-the-relationship-inside-the-dataset-file). 
 
-#### Relationship Syntax
+  To define relationship, you need to specify:
+
+  - Relationship type
+  - The dimension used as join field between two related models
+  - Status of the relationship (active/inactive)
+
+  Learn more about Relationship AML syntax by visiting [AML Relationship](as-code/aml/relationship).
+
+<!-- #### Relationship Syntax {#4.0-relationship-syntax}
 
 ```jsx
 // Relationship full form defined in dataset file
@@ -107,10 +121,9 @@ import '../path/to/file/store/relationships.aml' { relationship_name }
 relationship: [
   relationship(relationship_name, true|false)
 ]
-```
-
+``` -->
+  
 </TabItem>
-
 
 </Tabs>
 
