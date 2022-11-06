@@ -163,7 +163,7 @@ There are [many factors that affect report performance](report-performance#commo
 
 For example, let's say your query takes 10 seconds, with data transfer to SGP takes 2 seconds, and data transfer to EU takes 1 second. Migrating to EU data center would reduce the total loading time from 12 seconds to 11 seconds, which is an 8.3% improvement. However, if your query takes 100 seconds, the migration would only give a 0.83% improvement.
 
-Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](report-performance#common-reasons-that-make-your-report-job-slow). **Migrating decision for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
+Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](report-performance#common-reasons-that-make-your-report-job-slow). **Migration decision for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
 
 
 
