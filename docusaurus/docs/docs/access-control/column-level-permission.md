@@ -67,14 +67,6 @@ Add all manager-level users to this group.
 
 Go to your `orders` model (`orders` is the model that contains list of transactions)), and create a custom field `customer_email_pii`, use AML syntax and enter the following:
 
-<Tabs defaultValue="3.0"
-values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
-]}>
-
-  <TabItem value="3.0">
-
 ```jsx
 case(
   when:
@@ -85,27 +77,6 @@ case(
 ```
 
 ![Create dimension using AML](https://cdn.holistics.io/docs/aml/custom_dim_aml.png)
-
-  </TabItem>
-
-  <TabItem value="4.0">
-  Use AML syntax with **`@aml`** definition:
-  
-```jsx
-dimension customer_email_pii {
-	label: 'Customer Email PII'
-	type: 'text'
-	definition: @aml 
-	  case( 
-	    when: H.current_user.pii_access,
-	    then: orders.customer_email,
-			else: '(redacted)'
-	  )
-	;;
-}
-```
-  </TabItem>
-</Tabs>
 
 
 Also go ahead and Hide the original `customer_email` so that it won't appear in the Dataset.
