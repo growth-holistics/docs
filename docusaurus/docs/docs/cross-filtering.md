@@ -91,6 +91,21 @@ The following visualization types will not be supported, because they are not cr
 
 ## Notes
 
+### Cross filtering cannot work well with timestamps if your account does not use our new timezone mechanism.
+
+Our cross filtering feature cannot work well with timestamps if your account does not use **our new timezone** mechanism. For more information, you can read our doc [here](https://docs.holistics.io/docs/datetimes/timezones).
+
+Therefore, if you apply cross filtering by a timestamp fields, the result would show the error that "cannot find a match”.
+
+There are some possible **solutions** for this case:
+
+1. Allow us to enable the new timezone feature on your end
+2. Truncate the timestamp field to Date
+
+In case you do not want to try our new timezone feature, we you can truncate the `created_at` field to Date as follows:
+
+![](https://cdn.holistics.io/docs/cross-filtering/cross-filter-note.png)
+
 Since this feature is in beta, you might experience some bugs and unexpected operations.
 
 If you have any concern or feedback about the feature, please fill in the form below, and we'll reach out to you!
