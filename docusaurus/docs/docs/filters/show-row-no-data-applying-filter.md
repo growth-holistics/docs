@@ -4,7 +4,7 @@ title: Show rows with no data when applying filters
 
 In some cases, when exploring you apply a filter “not null” and it returns a column with a null/empty value that cannot be filtered out.
 
-![Context](https://cdn.holistics.io/docs/filter/no_data.png)
+![Context](https://cdn.holistics.io/docs/filter/context_no_data.png)
 
 This is due to the behavior of applying both the “Filter” and “Show rows with no data” feature.
 
@@ -29,13 +29,13 @@ The actual result is the below image. In there, D1 has data, D2 and M1 have null
 
 In your expected result, D2 should have data as the condition instead of showing null.
 
-![Context](https://cdn.holistics.io/docs/filter/no_data.png)
+![Context](https://cdn.holistics.io/docs/filter/context_no_data.png)
 
 ## Why did this happen?
 
 When enabling “Show item with no data”, D2 will have values (”Calvin Klein Jeans”, “Guess Jeans”…) as applied in condition.
 
-This happens because when having the filter in your exploration, we will apply the condition from [the dimension on the left to the dimension on the right](/docs/filters/#filtering-order-of-operations.md) (D1 first, then D2), and apply on the measure (M1) in the last. Therefore, when you applied the condition on D2 (`product_name`), then only D2 and measure (M1) will be affected.
+This happens because when having the filter in your exploration, we will apply the condition from the dimension on the left to the dimension on the right (D1 first, then D2), and apply on the measure (M1) in the last (*Check out [Filtering Order of Operations](/docs/filters/#filtering-order-of-operations.md) doc for more explanation*). Therefore, when you applied the condition on D2 (`product_name`), then only D2 and measure (M1) will be affected.
 
 With that being said, when enabling `Show rows with no data:`
 
