@@ -166,6 +166,7 @@ module.exports = {
             },
             'docs/top-bottom-n-filter',
             'docs/filters/parent-child',
+            'docs/filters/show-row-no-data-applying-filter',
           ]
         },
         'docs/interact-with-dashboard',
