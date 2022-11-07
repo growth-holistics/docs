@@ -92,7 +92,7 @@ case(
   
   ```jsx
   dimension customer_email_pii {
-    label: 'Customer Email PII'
+    label: "Customer Email PII"
     type: 'text'
     definition: @aml 
       case( 
