@@ -115,6 +115,6 @@ For example, you’re exploring 2 dimensions (D1: `product_name`, D2: `merchant_
 ![Filter Order Explanation](https://cdn.holistics.io/docs/filter/filter_order.png)
 
 - When you applied the condition on D1 (`product_name= 'Sofa 2'`), then D2, M1, M2 will be affected.
-- But if you applied the condition on D2(`merchant_name` is in value `("Anderson-Bednar", "Auer Group")`, then only D2 and 2 measures (M1, M2) will be affected. As you can see in the below image, the value in D2 will be filtered to show values `"Anderson-Bednar", "Auer Group"`, and all other values other than `"Anderson-Bednar", "Auer Group"` will be shown as null. This is the current behavior of our dataset exploration when applying both the “**filter**” and the “**Show item with no data**” feature, check out this guide for more explanation.
+- But if you applied the condition on D2(`merchant_name` is in value `("Anderson-Bednar", "Auer Group")`, then only D2 and 2 measures (M1, M2) will be affected. As you can see in the below image, the value in D2 will be filtered to show values `"Anderson-Bednar", "Auer Group"`, and all other values other than `"Anderson-Bednar", "Auer Group"` will be shown as null. This is the current behavior of our dataset exploration when applying both the “**filter**” and the “**Show item with no data**” feature, check out [this guide](/docs/filters/show-row-no-data-applying-filter.md) for more explanation.
 
 ![Filter Order Example](https://cdn.holistics.io/docs/filter/filter_order_example.png)
