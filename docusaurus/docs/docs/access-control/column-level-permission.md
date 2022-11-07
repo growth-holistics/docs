@@ -89,6 +89,7 @@ case(
   </TabItem>
 
   <TabItem value="4.0">
+  Use AML syntax with **`@aml`** definition:
   
   ```jsx
   dimension customer_email_pii {
