@@ -91,19 +91,19 @@ case(
   <TabItem value="4.0">
   Use AML syntax with **`@aml`** definition:
   
-  ```jsx
-  dimension customer_email_pii {
-    label: 'Customer Email PII'
-    type: 'text'
-    definition: @aml 
-      case( 
-        when: H.current_user.pii_access,
-        then: orders.customer_email,
-        else: '(redacted)'
-      )
-    ;;
-  }
-  ```
+```jsx
+dimension customer_email_pii {
+	label: 'Customer Email PII'
+	type: 'text'
+	definition: @aml 
+	  case( 
+	    when: H.current_user.pii_access,
+	    then: orders.customer_email,
+			else: '(redacted)'
+	  )
+	;;
+}
+```
   </TabItem>
 </Tabs>
 
