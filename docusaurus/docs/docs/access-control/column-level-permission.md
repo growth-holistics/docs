@@ -65,7 +65,7 @@ Add all manager-level users to this group.
 
 ### 3. Create custom field with PII-aware logic
 
-Go to your orders model, and create a custom field `customer_email_pii`, use AML syntax and enter the following:
+Go to your `orders` model (`orders` is the model that contains list of transactions)), and create a custom field `customer_email_pii`, use AML syntax and enter the following:
 
 ```jsx
 case(
@@ -76,7 +76,8 @@ case(
 )
 ```
 
-(orders is the model that contains list of transactions).
+![Create dimension using AML](https://cdn.holistics.io/docs/aml/custom_dim_aml.png)
+
 
 Also go ahead and Hide the original `customer_email` so that it won't appear in the Dataset.
 

@@ -11,6 +11,8 @@ This type of function is used to process date/time value and support both approa
 Currently, Holistics only supports `epoch` funtion. Other functions are **not available**.
 :::
 
+
+
 ---
 ## epoch()				
     epoch(date)
@@ -47,7 +49,7 @@ The result would be:
 
 **Description**	
 
-Truncate a TIMESTAMP on secific date part
+Truncate a TIMESTAMP on specific date part
 
 
 **Return type**
