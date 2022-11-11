@@ -228,7 +228,7 @@ This option allows you to select a **custom separator** **for your integer value
 **Syntax:**
 
 ```json
-format: {
+format: FullNumberFormat {
   pattern: "#,###"
   groupSeparator: ","
 }
@@ -254,7 +254,7 @@ This option allows you to select a **custom separator** **for your decimal value
 **Syntax:**
 
 ```json
-format: {
+format: FullNumberFormat {
   pattern: "0.00"
   decimalSeparator: "."
 }
