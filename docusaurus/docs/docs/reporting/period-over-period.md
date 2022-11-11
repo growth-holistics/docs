@@ -100,4 +100,5 @@ For example, when comparing weekly Revenue of January  2021 and February 2021 wi
 
 ## Note
 
-Since this feature is in beta, you might experience some bugs and unexpected operations. If you have any concern or feedback about the feature, please reach out to us via support@holistics.io.
+- Due to the limitations in Clickhouse's JOIN operations, we cannot support Period-over-Period for data models created from Clickhouse database.
+- Since this feature is in beta, you might experience some bugs and unexpected operations. If you have any concern or feedback about the feature, please reach out to us via support@holistics.io.
