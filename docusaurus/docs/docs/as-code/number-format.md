@@ -48,7 +48,7 @@ dimension price {
     label: "price"
     type: "number"
     description: "This dimension is using the full number format syntax"
-    format: {
+    format: FullNumberFormat {
         pattern: '[$$]#,###0.00,,"\M"'
         // There are more options to choose from!
         groupSeparator: " "
