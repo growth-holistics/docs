@@ -69,7 +69,7 @@ You will be presented with the Slack schedule form. Choose public channels you w
 
 ![](https://cdn.holistics.io/docs-images/integrations/slack/slack-message-preview.png)-->
 
-## Slack Schedule for Dashboard
+### Slack Schedule for Dashboard
 From the Dashboard you want to set Slack Schedule, select **Export > Send to Slack**
 
 ![](https://cdn.holistics.io/docs/data-delivery/slack/send_to_slack.png)
@@ -104,3 +104,16 @@ If you would love to upload the image directly to Slack, please contact support@
 
 
 Note that you may need to re-authorize the Slack in Holistics in order to grant the image uploading permission. Visit [Integration Settings](https://secure.holistics.io/manage/integrations) page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
+
+## Managing all Holistics Slack authorizations of your team
+
+In order to view and manage all Holistics Slack authorizations of your team, please follow these steps:
+
+1. Visit [Holistics on Slack App Directory](https://holistics.slack.com/apps/A8KKGBABX-holistics) 
+2. Make sure you have selected the correct Slack workspace in the top-right corner
+    
+![Slack App Directory](https://cdn.holistics.io/docs/data-delivery/slack/slack-app-directory.png)
+    
+3. Go to the **Configuration** tab and manage the authorizations of your team.
+
+![Slack App Configuration](https://cdn.holistics.io/docs/data-delivery/slack/slack-app-configuration.png)
