@@ -185,7 +185,7 @@ module.exports = {
     //   path.resolve(__dirname, 'plugins', 'docusaurus-get-feedback'),
     //   {}
     // ],
-    require.resolve('./docusaurusWebpack5Config'),
+    // require.resolve('./docusaurusWebpack5Config'),
   ],
   stylesheets: [
     {
