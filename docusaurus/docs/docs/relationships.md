@@ -58,9 +58,12 @@ Once you define the relationships, Holistics shows you how the models are linked
   </Admonition>
 
 
-In **Holistics 4.0**, a relationship is defined on the Dataset level. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax. 
+In **Holistics 4.0**, a relationship can be defined **in a dataset**, **in a model** or **as separate relationship files**. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax. 
 
 - **Using the interactive UI to define Relationship:**
+
+  Note that the current UI only supports defining dataset-level relationships, so this UI will only appear in dataset files, i.e files ending with `.dataset.aml`.
+
 <video src="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can <a href="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4v">download it</a>
@@ -70,13 +73,7 @@ In **Holistics 4.0**, a relationship is defined on the Dataset level. You can ei
 
 - **Using AML syntax to define Relationship programmatically:**
   
-  Go to **Modeling 4.0** tab, then, you can [define the relationship inside a relationship file](as-code/aml/relationship#defining-reusable-relationship) or [directly inside the dataset file](as-code/aml/relationship#defining-the-relationship-inside-the-dataset-file). 
-
-  To define relationship, you need to specify:
-
-  - Relationship type
-  - The dimension used as join field between two related models
-  - Status of the relationship (active/inactive)
+  You can define the relationship in a model file, or [define the relationship as a separate file](as-code/aml/relationship#defining-reusable-relationship) or [directly inside the dataset file](as-code/aml/relationship#defining-the-relationship-inside-the-dataset-file). 
 
   Learn more about Relationship AML syntax by visiting [AML Relationship](as-code/aml/relationship).
 
