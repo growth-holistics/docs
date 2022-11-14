@@ -85,9 +85,15 @@ Note: Total Sales of **Jeans** is a measure, so it is not used as the filter val
 
 ## Supported visualization types
 
-The following visualization types are supported for cross-filtering: Table, Pivot Table, Area chart, Line chart, Bar chart, Column chart, Combination chart, Pie chart.
+The following visualization types are supported for cross-filtering: 
+- Table
+- Pivot Table
+- Line chart family: Line/Bar/Column/Area/Combination chart
+- Pie chart family: Pie/Funnel/Pyramid chart
+- Custom charts (with proper setup following this [guide](/docs/create-interactive-custom-charts)
 
-The following visualization types will not be supported, because they are not created by dimensions: Metric KPI, Solid Gauge, Heatmap
+All other charts are not supported.
+<!-- The following visualization types will not be supported, because they are not created by dimensions: Metric KPI, Solid Gauge, Heatmap -->
 
 ## Notes
 
