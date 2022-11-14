@@ -125,6 +125,6 @@ The following visualization types are supported for cross-filtering:
 - Pivot Table
 - Line chart family: Line/Bar/Column/Area/Combination chart
 - Pie chart family: Pie/Funnel/Pyramid chart
-- Custom charts (with proper setup following this [guide](/docs/create-interactive-custom-charts)
+- Custom charts (with proper setup following this [guide](/docs/create-interactive-custom-charts))
 
 All other charts are not supported.
