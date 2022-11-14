@@ -117,3 +117,14 @@ After we navigate to the target dashboard, we can continue to drill through to a
 
 
 ![](https://cdn.holistics.io/docs/readme/54b034c-drill-last-2.gif)
+
+## Supported visualization types
+
+The following visualization types are supported for cross-filtering: 
+- Table
+- Pivot Table
+- Line chart family: Line/Bar/Column/Area/Combination chart
+- Pie chart family: Pie/Funnel/Pyramid chart
+- Custom charts (with proper setup following this [guide](/docs/create-interactive-custom-charts))
+
+All other charts are not supported.
