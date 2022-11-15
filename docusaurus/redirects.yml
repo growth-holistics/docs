@@ -702,3 +702,6 @@ redirects:
 
   - src: /docs/import-data
     dst: /docs/import-models
+
+  - src: /docs/limit-data
+    dst: /docs/default-configurations
