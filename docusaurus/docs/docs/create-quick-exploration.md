@@ -17,7 +17,9 @@ Sometimes, to speed up the process of exploring data, you only want to see a sub
 
 ![](https://cdn.holistics.io/docs/row_limit.png)
 
-Without a set row limit, Holistics supports up to 1,000,000 rows for Data Exploration / Report Creation and 100,000 rows for Data Modeling Preview. When you set a row limit, Holistics will only display up to the number of rows you have set, and let you know about your incomplete results. 
+Without a set row limit, Holistics will apply the [default limit configurations](default-configurations#data-exploration--export) for **Data Exploration, Report Export** and **Data Modeling Preview**. 
+
+When you set a row limit, Holistics will only display up to the number of rows you have set, and let you know about your incomplete results. 
 
 :::caution
 - The Row Limit is directly applied on your query. 

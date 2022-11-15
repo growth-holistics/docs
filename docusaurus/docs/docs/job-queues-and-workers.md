@@ -122,10 +122,10 @@ Furthermore, depending on the nature of the job, it will be classified into diff
 
 ## Default slots for specific job queues
 
-Below is the current list of queues and their default worker count for each account.
+Refer to this [docs](default-configurations#job-queue-workers) for the detailed list of queues and their default worker count for each account.
 
 
-### Normal Queue
+<!-- ### Normal Queue
 
 <table>
 <thead>
@@ -218,14 +218,10 @@ Below is the current list of queues and their default worker count for each acco
     </td>
   </tr>
 </tbody>
-</table>
+</table> -->
 
 
-If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
 
-Your account’s configuration might be different from the default above. Please contact us by sending an email to support@holistics.io to find out your current setup.
-
-Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
 
 
 
