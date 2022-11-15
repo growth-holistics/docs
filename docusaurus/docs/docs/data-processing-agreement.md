@@ -974,7 +974,7 @@ under Clause 14(a).
  ccount the nature of processing and the information available to the
 data importer.
 
-*8.7 Sensitive data**
+**8.7 Sensitive data**
 
 Where the transfer involves personal data revealing racial or ethnic
 origin, political opinions, religious or philosophical beliefs, or trade
