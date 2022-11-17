@@ -5,31 +5,31 @@ id: text-filters
 ## What is Text Filter?
 Text Filter is one of the manual-input filter types that allows you to limit your data with a text value.
 
-![](https://cdn.holistics.io/docs/readme/0693df4-Selection_189.png)
+<!-- ![](https://cdn.holistics.io/docs/readme/0693df4-Selection_189.png) -->
+
+
+<video src="http://cdn.holistics.io/docs/filter/start-with.mp4" width="100%" autoplay="autoplay" muted loop controls>
+    Sorry, your browser doesn't support embedded videos, 
+    but don't worry, you can <a href="http://cdn.holistics.io/docs/filter/start-with.mp4">download it</a>
+    and watch it with your favorite video player!
+</video>
 
 ## Available operators
+
+:::info
+All of the operators are **case-insensitive**.
+:::
 
 - is
 - is not
 - contains
 - does not contain
+- starts with
+- ends with 
 - is null
 - is not null
 
-- starts with
 
-    Used to filter values that start with a text input from user. This is **case-insensitive**. 
-
-    <video src="http://cdn.holistics.io/docs/filter/start-with.mp4" width="100%" autoplay="autoplay" muted loop controls>
-        Sorry, your browser doesn't support embedded videos, 
-        but don't worry, you can <a href="http://cdn.holistics.io/docs/filter/start-with.mp4">download it</a>
-        and watch it with your favorite video player!
-    </video>
-
-
-- ends with 
-
-    Used to filter values that end with a text input from use. This is **case-insensitive**. 
 
 ## Creating a Text Filters
 You can create a Text filter in two ways:
