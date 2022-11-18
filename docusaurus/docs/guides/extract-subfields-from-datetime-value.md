@@ -17,6 +17,23 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
 
 ### hour_of_day
 
+<table>
+  <tr>
+    <td>Function</td>
+    <td>extract(hour from timestamp_field)</td>
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>get the hour of the timestamp (0-23)</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td><p>extract(hour from timestamp '2001-02-16 20:38:40')
+Result: <i>20</i></p>
+    </td>
+  </tr>
+</table>
+
 ![hour_of_day](https://cdn.holistics.io/docs/datetime/hour_of_day.png)
 
 ### day_of_week
