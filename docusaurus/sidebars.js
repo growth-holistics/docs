@@ -615,6 +615,7 @@ module.exports = {
       type: 'category',
       collapsed: false,
       items: [
+        'guides/extract-subfields-from-datetime-value',
         'guides/how-to-rename-field',
         'guides/filter-by-measure',
         'guides/build-period-over-period-metrics',
