@@ -97,7 +97,7 @@ When selecting these operators, you can specify a number of time units (day, wee
 - Last 1 year
 
 #### Important Notes
-#### **1. The filtering time period defaults to be a complete period according to the time unit**
+#### 1. The filtering time period defaults to be a complete period according to the time unit
 
 For example, **last 2 months** will be resolved into "2 complete past months", which:
 
@@ -109,7 +109,7 @@ For example, **last 2 months** will be resolved into "2 complete past months",
 For example, here we filter `last 3 months`: If today is June 15th, you will get data of March, April, May, and **no data of June**.
   ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png)
 
-#### 2. **But, you have an option to include the current partial (incomplete) period for `last` operator**
+#### 2. But, you have an option to include the current partial (incomplete) period for `last` operator
 - For “minutes” & “hours”: The option **“Up to now”** extends the end point of your selected time range up to this very second.
 - For “days”, “weeks” or longer: The option “**Up to today**” extends the end point of your selected time range up to the end of today.
 
@@ -229,6 +229,12 @@ Both absolute and relative date values are acceptable.
 <td>
 </td>
 <td><p>1 day ago, 2 days ago</p>
+</td></tr>
+<tr><td><p><code>beginning </code></p>
+</td>
+<td><p>This equal to “1970-01-01” which is the earliest day for our system</p>
+</td>
+<td>
 </td></tr>
   </tbody>
 </table>
