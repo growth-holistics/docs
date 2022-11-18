@@ -28,7 +28,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>extract(hour from timestamp '2001-02-16 20:38:40'). <i>Result</i>: 20</p>
+    <td><p>extract(hour from timestamp '2001-02-16 20:38:40'). <i>Result:</i> 20</p>
     </td>
   </tr>
 </table>
@@ -48,7 +48,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>to_char(date '2022-01-01','day'). <i>Result</i>: ‘saturday’</p>
+    <td><p>to_char(date '2022-01-01','day'). <i>Result:</i> ‘saturday’</p>
     </td>
   </tr>
 </table>
@@ -77,7 +77,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>extract(isodow from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 5</p>
+    <td><p>extract(isodow from timestamp '2001-02-17 20:38:40'). <i>Result:</i> 5</p>
     </td>
   </tr>
 </table>
@@ -95,7 +95,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>extract(day from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 17</p>
+    <td><p>extract(day from timestamp '2001-02-17 20:38:40'). <i>Result:</i> 17</p>
     </td>
   </tr>
 </table>
@@ -113,7 +113,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>extract(doy from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 48</p>
+    <td><p>extract(doy from timestamp '2001-02-17 20:38:40'). <i>Result:</i> 48</p>
     </td>
   </tr>
 </table>
@@ -131,7 +131,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>extract(week from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 7</p>
+    <td><p>extract(week from timestamp '2001-02-17 20:38:40'). <i>Result:</i> 7</p>
     </td>
   </tr>
   <tr>
@@ -155,17 +155,12 @@ Because of this, it is possible for early January dates to be part of the 52nd o
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>extract(month from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 2</p>
+    <td><p>extract(month from timestamp '2001-02-17 20:38:40'). <i>Result:</i> 2</p>
     </td>
   </tr>
 </table>
 
 ### quarter_of_year
-
-
-| Funtion | extract(quarter from `timestamp_field`) |
-| Definition | get the quarter of the year (1 - 4) that the day is in (for `timestamp` values only)|
-| Example | extract(quarter from timestamp '2001-02-17 20:38:40'). *Result*: 1|
 
 <table>
   <tr>
@@ -178,7 +173,7 @@ Because of this, it is possible for early January dates to be part of the 52nd o
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>extract(quarter from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 1</p>
+    <td><p>extract(quarter from timestamp '2001-02-17 20:38:40'). <i>Result:</i> 1</p>
     </td>
   </tr>
 </table>
