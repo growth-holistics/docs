@@ -28,8 +28,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
   <tr>
     <td>Example</td>
-    <td><p>extract(hour from timestamp '2001-02-16 20:38:40')
-Result: <i>20</i></p>
+    <td><p>extract(hour from timestamp '2001-02-16 20:38:40'). <i>Result</i>: 20</p>
     </td>
   </tr>
 </table>
@@ -37,6 +36,22 @@ Result: <i>20</i></p>
 ![hour_of_day](https://cdn.holistics.io/docs/datetime/hour_of_day.png)
 
 ### day_of_week
+
+<table>
+  <tr>
+    <td>Function</td>
+    <td>to_char (date_field, 'day')</td>
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>get the <b>Day name (Mon, Tue, Wed,…)</b> from the original day</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td><p>to_char(date '2022-01-01','day'). <i>Result</i>: ‘saturday’</p>
+    </td>
+  </tr>
+</table>
 
 ![day_of_week](https://cdn.holistics.io/docs/datetime/day_of_week.png)
 
@@ -50,35 +65,100 @@ Result: <i>20</i></p>
 
 ### day_of_week_number
 
-| Funtion | extract(isodow from `timestamp_field`) |
-| Definition | get the day of week number (0 - 6; Sunday is 0) (for `timestamp` values only)|
-| Example | extract(isodow from timestamp '2001-02-17 20:38:40'). *Result*: 5|
+
+<table>
+  <tr>
+    <td>Function</td>
+    <td>extract(isodow from timestamp_field)</td>
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>get the day of week number (0 - 6; Sunday is 0) (for <i>timestamp</i> values only)</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td><p>extract(isodow from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 5</p>
+    </td>
+  </tr>
+</table>
 
 ### day_of_month
 
-| Funtion | extract(day from `timestamp_field`) |
-| Definition | get the day of the month field (1-31)|
-| Example | extract(day from timestamp '2001-02-17 20:38:40'). *Result*: 17|
+<table>
+  <tr>
+    <td>Function</td>
+    <td>extract(day from timestamp_field)</td>
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>get the day of the month field (1-31)</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td><p>extract(day from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 17</p>
+    </td>
+  </tr>
+</table>
 
 ### day_of_year
 
-| Funtion | extract(doy from `timestamp_field`) |
-| Definition | get the day of the year (1-365/366) (for `timestamp` values only)|
-| Example | extract(doy from timestamp '2001-02-17 20:38:40'). *Result*: 48|
+<table>
+  <tr>
+    <td>Function</td>
+    <td>extract(doy from timestamp_field)</td>
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>get the day of the year (1-365/366) (for <i>timestamp</i> values only)</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td><p>extract(doy from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 48</p>
+    </td>
+  </tr>
+</table>
 
 ### week_of_year
 
-| Funtion | extract(week from `timestamp_field`) |
-| Definition | get the number of the week of the year that the day is in|
-| Example | extract(week from timestamp '2001-02-17 20:38:40'). *Result*: 7|
-| Note | By definition (ISO 8601), the first week of a year contains January 4 of that year. (The ISO-8601 week starts on Monday.) In other words, the first Thursday of a year is in week 1 of that year. (for `timestamp` values only).
-Because of this, it is possible for early January dates to be part of the 52nd or 53rd week of the previous year.|
+<table>
+  <tr>
+    <td>Function</td>
+    <td>extract(week from timestamp_field)</td>
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>get the number of the week of the year that the day is in</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td><p>extract(week from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 7</p>
+    </td>
+  </tr>
+  <tr>
+    <td>Note</td>
+    <td><p>By definition (ISO 8601), the first week of a year contains January 4 of that year. (The ISO-8601 week starts on Monday.) In other words, the first Thursday of a year is in week 1 of that year. (for <i>timestamp</i> values only).
+Because of this, it is possible for early January dates to be part of the 52nd or 53rd week of the previous year.</p>
+    </td>
+  </tr>
+</table>
 
 ### month_of_year
 
-| Funtion | extract(month from `timestamp_field`) |
-| Definition | get the number of the month within the year (1-12)|
-| Example | extract(month from timestamp '2001-02-17 20:38:40'). *Result*: 2|
+<table>
+  <tr>
+    <td>Function</td>
+    <td>extract(month from timestamp_field)</td>
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>get the number of the month within the year (1-12)</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td><p>extract(month from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 2</p>
+    </td>
+  </tr>
+</table>
 
 ### quarter_of_year
 
@@ -86,6 +166,22 @@ Because of this, it is possible for early January dates to be part of the 52nd o
 | Funtion | extract(quarter from `timestamp_field`) |
 | Definition | get the quarter of the year (1 - 4) that the day is in (for `timestamp` values only)|
 | Example | extract(quarter from timestamp '2001-02-17 20:38:40'). *Result*: 1|
+
+<table>
+  <tr>
+    <td>Function</td>
+    <td>extract(quarter from timestamp_field)</td>
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>get the quarter of the year (1 - 4) that the day is in (for <i>timestamp</i> values only)</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td><p>extract(quarter from timestamp '2001-02-17 20:38:40'). <i>Result</i>: 1</p>
+    </td>
+  </tr>
+</table>
 
 ## Tips: How to use day-of-week as the Axis title that shows the names of the day in chronological order?
 
