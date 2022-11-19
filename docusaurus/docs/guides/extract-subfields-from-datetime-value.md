@@ -2,7 +2,11 @@
 title: "Extract subfields from date/datetime values"
 ---
 
-Currently, there are no [Time intelligence functions available](/docs/expression/time-intelligence-functions) (exclude `epoch`). Below are workarounds for some typical date/time functions that get subfields from date/datetime values.
+In a time-series report, you might want to group data by different time intervals such as (Day of Week, Day of Month, Month of Year, Hour of Day,…).
+
+Currently, Holistics only support date-aggregation by Year, Quarter, Month, Week, Day, Hour, and Minute. Unfortunately, there are no [Holistics Expression functions](/docs/expression/time-intelligence-functions) to calculate datetime values, so you can’t extract subfields from date fields. 
+
+Here are workarounds for some typical date/time functions that get subfields from date/datetime values.
 
 ## Overall solution
 
