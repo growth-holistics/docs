@@ -84,7 +84,7 @@ For example, your business operates in both Singapore (headquarter) and Vietnam,
 
 ## Supported Databases
 
-We support **almost all DBs** for this feature. Below details the database-specific notes:
+We support **all DBs** for this feature. Below details the database-specific notes:
 
 **DBs that have version constraint:**
 - Microsoft SQL Server (from version 2016)
@@ -93,9 +93,6 @@ We support **almost all DBs** for this feature. Below details the database-speci
 - [Snowflake](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#snowflake) 
 - [MySQL](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#mysql)
 
-
-**Coming soon:** 
-- ClickHouse: in Nov 2022
 
 ## FAQs 
 ### 1. What happens if I use the database that Holistics does not support Timezone Settings?
@@ -130,9 +127,9 @@ In case Holistics has not supported Timezone Settings for your database yet, ple
 </table>
 
 ### 2. What should I do if I want to be the beta tester of timezone feature?
-You can request to join our beta test via [support@holistics.io](mailto:support@holistics.io.) if: 
-- You are using our supported databases (Postgres, Redshift, BigQuery, Snowflake and MySQL); **and**
-- You don't manually convert timezone in your data models. In case you already have timezone conversion logic, please contact us for further support.
+You can request to join our beta test via support@holistics.io if:
+- Your database is [supported](#supported-databases); and
+- You don’t manually convert timezone in your data models. In case you have already had timezone conversion logic, please contact us for further support.
 
 ### 3. Is this feature supported for all Holistics versions? 
-Due to the difference in working mechanism, we only support new Timezone Setting for Holistics version 3.0 onwards
+Due to the difference in working mechanism, we only support new Timezone Setting for Holistics version 3.0 onwards.
