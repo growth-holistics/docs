@@ -33,7 +33,7 @@ In your expected result, D2 should have data as the condition instead of showing
 
 ## Why did this happen?
 
-This happens because when having the filter in your exploration, we will apply the condition from the dimension on the top to the dimension on the bottom (D1 first, then D2), and apply on the measure (M1) last (*Check out [Filtering Order of Operations](/docs/filters/#filtering-order-of-operations.md) doc for more explanation*). Therefore, when you apply the condition on D2 (`product_name`), then only D2 and measure (M1) will be affected.
+This happens because when having the filter in your exploration, we will apply the condition from the dimension on the top to the dimension on the bottom (D1 first, then D2), and apply on the measure (M1) last. Therefore, when you apply the condition on D2 (`product_name`), then only D2 and measure (M1) will be affected.
 
 With that being said, when enabling `Show rows with no data:`
 
