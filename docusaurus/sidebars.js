@@ -727,7 +727,10 @@ module.exports = {
     {
       label: 'PostgreSQL',
       type: 'category',
-      items: ['faqs/postgresql-cancelling-statement-conflict-recovery'],
+      items: [
+        'faqs/postgresql-cancelling-statement-conflict-recovery',
+        'faqs/postgresql-use-materialized-views',
+      ],
     },
     {
       label: 'Redshift',
