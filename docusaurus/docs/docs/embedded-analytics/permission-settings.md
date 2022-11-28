@@ -117,3 +117,13 @@ Do note that the sample code above is only for you to understand the basic conce
 ### Continue with the rest of your setup
 
 After done setting up Row-level Permission, you can continue with other setups to embed the dashboard into your application. For more information, please refer to [this doc](/docs/embedded-analytics/index.md#embed-your-dashboard-in-your-application)
+
+## FAQ
+**Question**: Why do permissions have different datasets from what we originally selected?
+
+![Embedded Permision Settings](https://cdn.holistics.io/docs/permissions/embed_permission.jpg)
+
+**Answer:** This happens because the dataset was renamed.
+
+- The UI on the left displays the title of the dataset that has been renamed. The code on the right uses the Dataset’s unique name.
+- The Dataset’s unique name is auto-generated when the dataset is created. we don't update Dataset’s unique name to avoid breaking existing embed payloads.

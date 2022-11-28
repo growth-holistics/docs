@@ -27,7 +27,9 @@ Now, whenever the user views a dashboard or explores a dataset, the permission r
 
 ![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-mechanism.png)
 
-
+:::info 
+Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
+:::
 
 ## Implementation
 
@@ -56,7 +58,7 @@ Compared with the view of the CEO on the same dashboard. S/he can see data from 
 
 We define a user attribute called 'country_access', and set this value to the relevant country managers. So something like:
 
-You can do this by going to "Manage Users" and click on "Attributes" next to your user.
+You can do this by going to ["Manage Users"](http://secure.holistics.io/manage/users) and click on "Attributes" next to your user.
 
 ![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-set-user-attribute.png)
 
@@ -78,7 +80,9 @@ Do note a few things:
 
 ### 2. Setting up Permission Rule in Dataset
 
-Navigate to the **Dataset** you want to setup permission settings**,** open **Permission Settings** modal. Click **Add permission** to create a new permission rule.
+Navigate to the **Dataset** you want to setup permission settings, open <span class="material-icons">more_horiz</span>**>Permission Settings** modal. Click **Add permission** to create a new permission rule.
+
+![Permision Settings](https://cdn.holistics.io/docs/permissions/permission_setting.jpg)
 
 Map ``Country Code`` from Data Model **Countries** to User Attribute `country_access`.
 
@@ -95,7 +99,7 @@ Please note that **Permission Rules** can be only applied to explorers and busin
 From now on, when users log in to Holistics, data from all dashboards and widgets that are created from this dataset will always be restricted with the value they are allowed to see from the setup above.
 
 
-To make sure your permission rules work properly, use Impersonation feature(**View and edit as**) under App Settings to test with each account.
+To make sure your permission rules work properly, go to "**Organization Settings > View and Edit as**" under App Settings to test with each account.
 
 ![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif)
 
@@ -156,6 +160,18 @@ employees.email matches <user_attributes>.h_email
 ![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-email.png)
 
 Once that is set up, now every time the dataset is viewed, the data will be filtered down exactly to that user only.
+
+## FAQ
+
+### Do I have to set up Row Level Permission (RLP) for each model in the same dashboard?
+
+No, the Permission Rule is set up 1 time at the dataset level and will be applied to all models belonged that dataset. 
+
+After setting it correctly, all the reports created from the dataset that you have set up the permission will function as expected.
+
+### How do multiple permission rules apply to your dataset?
+
+Multiple permission rules are combined by **AND** logic.
 
 
 <!--
