@@ -1,12 +1,12 @@
 ---
-title: 'Show items with no data'
+title: 'Show rows with no data'
 ---
 
 By default, Holistics will not present items with no data when exploring the dataset. 
 
 *For example*, you have 2 models `users` and `orders`, the relationship between them is 1 to many. If you want to understand how many orders each user has, you will add in 2 fields: `users.name` and `count(orders.id)`. However, we will exclude users that have not made any purchases.
 
-The **Show items with no data** feature let you include data rows and columns that don't contain measure data (blank measure values).
+The **Show rows with no data** feature let you include data rows and columns that don't contain measure data (blank measure values).
 
 ![Show Items With No Data](https://cdn.holistics.io/docs/dataset/show-items-with-no-data.png)
 
