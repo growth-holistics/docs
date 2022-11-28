@@ -704,6 +704,11 @@ module.exports = {
     'faqs/troubleshoot-reporting',
     'faqs/view-options',
     {
+      label: 'Looker',
+      type: 'category',
+      items: ['faqs/migrate-from-looker-faq'],
+    },
+    {
       label: 'MySQL',
       type: 'category',
       items: ['faqs/unicode-character-display-error-with-mysql'],
