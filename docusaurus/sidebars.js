@@ -419,6 +419,7 @@ module.exports = {
             'docs/as-code/aml/dataset',
             'docs/as-code/aml/relationship',
             'docs/as-code/persistence',
+            'docs/as-code/aml/module',
           ],
         },
         'docs/git-version-control',
