@@ -216,7 +216,7 @@ As you saw, in this guide we have shown you how to do a simple cumulative report
 - Avoid empty-row days with generated date ranges
 - The accumulating sums don't only sum for the selected date period. It also takes into account the running total from the beginning of time.
 
-## What's Ahead
+<!-- ## What's Ahead
 
 Holistics is developing its own language which can be used in conjunction with SQL to simplify many business operations. For example, when our language is developed, an analyst will simply need to use this expression to create a running total column:
 
@@ -226,4 +226,4 @@ Model orders {
 }
 ```
 
-Until then, Holistics continues to cut down on an analysts' workload by modularization of queries and auto-generating complicated queries for the business user who only has to drag, drop, and play with filters.
+Until then, Holistics continues to cut down on an analysts' workload by modularization of queries and auto-generating complicated queries for the business user who only has to drag, drop, and play with filters.-->

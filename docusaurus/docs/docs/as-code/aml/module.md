@@ -109,7 +109,7 @@ use utils { date_time }
 use utils.region // bring all the objects in the module utils.region into this file
 ```
 
-## **Object names are unique within the module scope**
+## Object names are unique within the module scope
 
 - An AML module must be explicitly named or named after the contained directory name by default
 - **The name of an AML object must be unique within a single module**, except the objects within its nested modules.
