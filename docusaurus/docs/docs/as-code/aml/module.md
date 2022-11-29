@@ -25,9 +25,16 @@ For example, the **ecommerce** module will be `modules/ecommerce/file.aml`
 
 ### Refer to objects in submodules
 
-- Syntax: `<submodule>.<object-name>`
+- **Syntax:**
 
 ```tsx
+<submodule>.<object-name>
+```
+
+- **Example:**
+
+```tsx
+//AML project
 |-- datasets
 |    |-- datasets.aml
 |-- models
@@ -74,10 +81,16 @@ Dataset customer_details_aml {
 ### Import AML modules with the `use` keyword
 
 - Users can bring module items into the current file’s scope by using the `use` statement (these items are **only visible in the current file only**, not in the whole current module)
-- Syntax: `use <module-name> { <object-name>(: <alias-name>)? }`
+- Syntax:
+
+```tsx
+use <module-name> { <object-name>(: <alias-name>)? }
+```
+
+- Example:
 
 ```rust
-|-- index.aml
+// AML project
 |-- modules
 |    |-- cohort
 |    |   |-- retention_table.aml
