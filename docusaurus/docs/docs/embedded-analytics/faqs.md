@@ -29,6 +29,16 @@ In short, the additional coding effort is there to ensure:
 - Multi-tenancy data permission: Making sure each of your customers will see data related to themselves only.
 - The URL will expire at some point in the future, preventing anyone having access to the URL to pull the data.
 
+## I cannot embed Holistics within my localhost site
+**Symptoms**: You are trying to embed a Holistics dashboard in your localhost, but receive the following error
+* Chrome: `holistics.io refused to connect`
+* Firefox: `website will not allow Firefox to display the page` [reference](https://support.mozilla.org/en-US/kb/xframe-neterror-page)
+
+**Explanation**: Holistics has a [CSP (Content Security Policy)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) rule that only allows embedding Holistics dashboards in **HTTPS** websites. This is to ensure your data security.
+
+**Solution**: Run your localhost site with **HTTPS**.  
+_We at Holistics understand that this is a bit of a hassle, so we are working on a better solution to improve your developer experience._
+
 ### InvalidAuthenticityToken error
 
 *Sometimes you'll receive this error:
