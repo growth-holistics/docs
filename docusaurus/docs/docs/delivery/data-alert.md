@@ -94,5 +94,4 @@ Actually, you can freely create data alerts in Holistics as many as possible. Ho
 - You currently have total 5 reports. Each report is equal to 4 object. So you have used total 4x5 = 20 objects.
 - Since 1 data alert = 5 objects, you can create maximum (200-20)/5 = 36 alerts.
 
-## Note
-Since this feature is in beta, you might experience some unexpected bugs. If you have any feedback about the feature, please reach out to us via support@holistics.io.
+
