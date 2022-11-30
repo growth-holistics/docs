@@ -14,7 +14,7 @@ Period-over-Period Comparison (PoP) enables non-technical users to visually comp
 
 The general steps are as follows:
 
-1. Select fields from dataset
+1. Select (at least) an aggregrated field or measure from dataset
 2. Enable PoP in Visualization Settings
 3. Select a date field used for period comparison
 4. Select compare period
