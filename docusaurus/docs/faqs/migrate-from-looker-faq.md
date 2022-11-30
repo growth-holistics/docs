@@ -6,7 +6,7 @@ title: Migrate from Looker - Common FAQs
 
 This document aims to smoothen to the transition for existing Looker customers to Holistics by showing how you can achieve common Looker use cases using Holistics features.
 
-### Looker's Merged Result
+## Looker's Merged Result
 
 [Looker’s Merge Result](https://cloud.google.com/looker/docs/merged-result) lets you view results from different datasets even if relationships haven’t been set up among them. 
 
