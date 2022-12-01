@@ -48,14 +48,6 @@ For non-time-series charts, you need to set a filter on the PoP Date Field to na
 
 ![](https://cdn.holistics.io/docs/v3/pop/pop_filter_mechanism.png)
 
-## Roadmap
-
-- Compare two arbitrary ranges
-- Select preceding period
-- Compare more than two periods
-- Select Delta, Growth Rate, etc, between two values
-
-The order above is not our prioritized order. Feel free to reach out to us at support@holistics.io if you have any suggestions for improvement.
 
 ## FAQs
 
@@ -98,6 +90,17 @@ For example, when comparing weekly Revenue of January  2021 and February 2021 wi
 
 ![](https://cdn.holistics.io/docs/v3/pop/yoy_by_week.png)
 
-## Note
+## Important Notes
 
 - Due to the limitations in Clickhouse's JOIN operations, we cannot support Period-over-Period for data models created from Clickhouse database.
+
+## On the Roadmap
+
+Below is the list of features that are to be implemented in the future:
+
+- Compare two arbitrary ranges
+- Select preceding period
+- Compare more than two periods
+- Select Delta, Growth Rate, etc, between two values
+
+The order above is not our prioritized order. Feel free to reach out to us at support@holistics.io if you have any suggestions for improvement.
