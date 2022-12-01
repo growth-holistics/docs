@@ -17,7 +17,7 @@ After you have set up this dedicated user, you can connect it to Holistics.
 There are 2 methods to connect SQL database to Holistics:
 
 * **[Direct Connection](connect-direct.md)**: this is the easiest method as it simply requires you to whitelist Holistics IPs.
-* **[Reverse SSH Tunnel](connect-tunnel.md)**: If your database is behind a firewall/closed network you don't want to modify any firewall rules, you can consider setting up a reverse SSH tunnel.
+* **[Reverse SSH Tunnel](connect-tunnel.md)**: If your database is behind a firewall/closed network/VPN you don't want to modify any firewall rules, you can consider setting up a reverse SSH tunnel.
 
 
 ## Supported Databases
