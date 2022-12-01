@@ -27,9 +27,10 @@ Here we're going to share the **Ecommerce Dashboard** with a particular user or 
 
 ![](https://res.cloudinary.com/holistics/image/upload/v1586849175/1_rptfa6.gif)
 
-In contrast, if you want to publish my dashboard to all users, just simply toggle on Publish mode: 
+In contrast, if you want to publish my dashboard to all users, you can add **All users** tag as follows: 
 
-![](https://res.cloudinary.com/holistics/image/upload/v1586849344/2_ec04fi.png)
+<!--![](https://res.cloudinary.com/holistics/image/upload/v1586849344/2_ec04fi.png)-->
+![Publish my dashboard to all users](https://cdn.holistics.io/docs/permission/dashboard_permission.png)
 
 
 ## Roles and Resource Permissions Matrix
