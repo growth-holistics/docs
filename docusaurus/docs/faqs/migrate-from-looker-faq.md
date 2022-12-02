@@ -8,7 +8,7 @@ This document aims to smoothen to the transition for existing Looker customers t
 
 ## Looker's Merged Result
 
-[Looker’s Merge Result](https://cloud.google.com/looker/docs/merged-result) lets you view results from different datasets even if relationships haven’t been set up among them. 
+[Looker’s Merge Result](https://cloud.google.com/looker/docs/merged-results) lets you view results from different datasets even if relationships haven’t been set up among them. 
 
 In Holistics, you can replicate the same effect with [Date Dimension model](https://docs.holistics.io/guides/using-date-dim-model). By using date as the common dimension, you would be able to create a unified view that combines result from different datasets. 
 
