@@ -73,3 +73,8 @@ To solve this problem, please embed the iframe inside a webpage that is served w
 ## Would the embedded dashboards be mobile-friendly (responsive) when viewed outside of Holistics? 
 
 Yes. You can view our release note here: [New Feature: Mobile Responsive View](https://releases.holistics.io/jz4h92/new-feature-mobile-responsive-view)
+
+## I received an error: "To protect your security, us.holistics.io will not allow Firefox Developer Edition to display the page if another site has embedded it. To see this page, you need to open it in a new window." 
+
+Currently, Holistics Embedded Analytics can only be embedded within HTTPS sites to ensure your data security. Therefore, please prepend your address with `https://` or open the embedded dashboard in a new window. 
+
