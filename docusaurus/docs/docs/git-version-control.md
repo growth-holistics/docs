@@ -11,7 +11,7 @@ With all of analytics logic being described as code using AML, it is natural to 
 
 With Holistics's Git Integration, your Holistics codebase is now powered by Git. You can track every change, perform code branching, change reviews for a better analytics development workflow.
 
-![](https://cdn.holistics.io/docs/git/git-intro.png)
+![](https://cdn.holistics.io/docs/aml/40-homescreen.png)
 
 **Benefits:**
 
