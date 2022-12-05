@@ -247,6 +247,7 @@ module.exports = {
             'docs/charts/bar-chart',
             'docs/charts/column-chart',
             'docs/charts/pie-chart-donut-chart',
+            'docs/charts/pyramid-chart-funnel-chart',
             'docs/charts/scatter-chart',
             'docs/charts/bubble-chart',
             'docs/charts/combination-chart'
