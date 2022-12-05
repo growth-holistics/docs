@@ -424,8 +424,15 @@ module.exports = {
         'docs/git-version-control',
         'docs/as-code/external-git',
         'docs/as-code/reporting-validation',
-        // 'docs/setup-dbt-integration',
-        'docs/dbt-integration',
+        {
+          type: 'category',
+          label: 'dbt Integration',
+          items: [
+            // 'docs/dbt-cloud-integration',
+            'docs/dbt-cli-integration',
+          ]
+        },
+        
       ],
     },
     {
