@@ -1,6 +1,6 @@
 ---
-title: "Integrate dbt with Holistics"
-sidebar_label: dbt integration  
+title: "dbt CLI Integration"
+sidebar_label: dbt CLI integration  
 description: "Integrate Holistics and dbt so that metadata in dbt can exposed into Holistics BI layer"
 ---
 
