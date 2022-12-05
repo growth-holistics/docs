@@ -10,7 +10,7 @@ This article explains how to work with dashboard filters.
 
 <video src="https://cdn.holistics.io/docs/filter/filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/as-code/Development-Mode.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -67,6 +67,18 @@ Please follow the links to the docs page for detailed information about each fil
 - **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years.
 
 ![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
+
+### Mass input of filter values
+
+To filter on a large set of values, you could copy and paste a list of values into the Dashboard filter from a spreadsheet or clipboard.
+
+Filter types that support Mass input: **Field filter** (coming soon), **Text filter**, and **Number filter**.
+
+<video src="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ## How to add dashboard filters?
 
