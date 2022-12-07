@@ -35,12 +35,11 @@ Remember to copy the Service Token that you have generated!
 
 - Go to Holistics Settings > Integrations > dbt Integration.
 
+![](https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-integration-job.png)
+
 - Add dbt Cloud connection.
   - Add Service Account Token that you have created in step 1 
   - Add Account ID (can be retrieved in the URL `https://cloud.getdbt.com/next/settings/accounts/{{account_id}}`.
-
-![](https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-integration-job.png)
-
 - Add dbt Integration job.
     - Add the dbt Job ID that you want to sync dbt metadata with Holistics 
         - There could be multiple Job IDs that run on different environments and target different data sources / schemas. So you need to choose which Job ID you want to sync with Holistics
