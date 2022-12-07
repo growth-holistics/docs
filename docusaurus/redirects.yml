@@ -705,6 +705,3 @@ redirects:
 
   - src: /docs/limit-data
     dst: /docs/default-configurations
-
-  - src: /docs/dbt-integration
-    dst: /docs/dbt-cli-integration
