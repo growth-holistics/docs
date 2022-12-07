@@ -428,7 +428,8 @@ module.exports = {
           type: 'category',
           label: 'dbt Integration',
           items: [
-            // 'docs/dbt-cloud-integration',
+            'docs/dbt-integration',
+            'docs/dbt-cloud-integration',
             'docs/dbt-cli-integration',
           ]
         },
