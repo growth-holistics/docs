@@ -1,5 +1,5 @@
 ---
-title: "dbt Cloud integration"
+title: "dbt Cloud Integration"
 ---
 
 ## Introduction
