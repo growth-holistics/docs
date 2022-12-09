@@ -33,13 +33,34 @@ In your expected result, D2 should have data as the condition instead of showing
 
 ## Why did this happen?
 
-This happens because when having the filter in your exploration, we will apply the condition from the dimension on the top to the dimension on the bottom (D1 first, then D2), and apply on the measure (M1) last (*Check out [Filtering Order of Operations](/docs/filters/#filtering-order-of-operations.md) doc for more explanation*). Therefore, when you apply the condition on D2 (`product_name`), then only D2 and measure (M1) will be affected.
+With normal exploration, Holistics only runs **one** query **(1)** with all dimensions, measures, and filters. So, the exploration won’t include dimension combination with “empty results” because “not null” filter removed the “no data” rows.
 
-With that being said, when enabling `Show rows with no data:`
+But when enabling the “**Show rows with no data**” feature, Holistics will run 2 more queries (**(2)** and **(3)**) to fetch the dimension combination with “**empty results**”. These queries only use the filter that is directly applied to them.
 
-- The value in D2 will be filtered to show values containing “Jeans” and all other values not containing “Jeans” will be shown as null.
-- It is the same with M1 which shows values when D2 has values and shows “null” when D2 is “null”
-- The condition doesn’t affect D1. Therefore, D1 has values (not null)
+![Queries when enabling the Show rows with no data feature](https://cdn.holistics.io/docs/filter/query.jpg)
+
+As you can see, we have 3 joined queries:
+
+**(1)** to get `users.id` - `products.name` - `count(orders.id)`
+
+**(2)** to get `users.id` - `products.name` 
+
+**(3)** to get `users.id`
+
+And then a big join to gather results of (1), (2), (3).
+
+![show rows with no data when having filter](https://cdn.holistics.io/docs/filter/show_rows_with_no_data_when_having_filter.jpg)
+
+Let's see how “**Show rows with no data**”+ “**Filter**” affects 3 queries:
+
+- Query 1 will include all filters. Therefore, the results of Query 1 contain rows that have “Jeans” purchases and have **no “empty results”**.
+- For Query 2, the filter "**non-null**" applies (`products.name` contains ”Jeans”), thus it clears out the null values that are generated from the "**Show rows with no data**". The filter is applied because this query includes D2 `products.name`, which is the field that contains the filter itself.
+- For Query 3, the filter condition on D2 **doesn’t affect** D1. Therefore, it would include users that have not made any “Jeans” purchases.
+
+**To summarize**: If both **"Show rows with no data" + "Filter on Products"** are enabled
+
+- Empty rows on the `products.name` -related joins are cleared
+- Empty rows on the `users.id` that don't have relevant purchases still appear. Therefore, the final result may still show users that have not made any “Jeans” purchases and have **null** product names although we’ve already had a "**non-null**" filter on `products.name`.
 
 ## How to solve it?
 

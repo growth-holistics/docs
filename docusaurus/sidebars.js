@@ -247,6 +247,7 @@ module.exports = {
             'docs/charts/bar-chart',
             'docs/charts/column-chart',
             'docs/charts/pie-chart-donut-chart',
+            'docs/charts/pyramid-chart-funnel-chart',
             'docs/charts/scatter-chart',
             'docs/charts/bubble-chart',
             'docs/charts/combination-chart'
@@ -419,6 +420,7 @@ module.exports = {
             'docs/as-code/aml/dataset',
             'docs/as-code/aml/relationship',
             'docs/as-code/persistence',
+            'docs/as-code/aml/module',
           ],
         },
         'docs/git-version-control',
@@ -741,7 +743,10 @@ module.exports = {
     {
       label: 'PostgreSQL',
       type: 'category',
-      items: ['faqs/postgresql-cancelling-statement-conflict-recovery'],
+      items: [
+        'faqs/postgresql-cancelling-statement-conflict-recovery',
+        'faqs/postgresql-use-materialized-views',
+      ],
     },
     {
       label: 'Redshift',

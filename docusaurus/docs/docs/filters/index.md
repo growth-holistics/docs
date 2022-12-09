@@ -10,7 +10,7 @@ This article explains how to work with dashboard filters.
 
 <video src="https://cdn.holistics.io/docs/filter/filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/as-code/Development-Mode.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -68,6 +68,18 @@ Please follow the links to the docs page for detailed information about each fil
 
 ![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
 
+### Mass input of filter values
+
+To filter on a large set of values, you could copy and paste a list of values into the Dashboard filter from a spreadsheet or clipboard.
+
+Filter types that support Mass input: **Field filter** (coming soon), **Text filter**, and **Number filter**.
+
+<video src="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
 ## How to add dashboard filters?
 
 1. From the dashboard page click **Add → Add Filter**.
@@ -95,30 +107,3 @@ Widget filter is a filtering condition pre-applied to a widget. It will not be o
 To know which conditions are applied on a widget, you can hover on the filter icon next to the widget's name:
 
 ![](https://cdn.holistics.io/docs/v3/filters/filter-tooltip.png)
-
-## Filtering Order of Operations
-
-If there are filters in the exploration, they are executed in the following order:
-
-1. Filters on dimensions 
-
-  Holistics will apply the filter condition from the dimension on the top to the dimension on the bottom of the Table Fields section (Dimension 1(*D1*) first, then Dimension 2(*D2*), then Dimension 3(*D3*),…, then Dimension n(*Dn*)).
-    
-2. Filters on measures.
-
-This means that if the report is filtered by Dimension 2, then only Dimension 3, .., Dimension n, measures will be affected.
-
-![Filter Order Mechanism](https://cdn.holistics.io/docs/filter/filter_order_mechanism.jpg)
-
-For example, you’re exploring 2 dimensions (D1: `product_name`, D2: `merchant_name`) and 2 measures (M1: `order_count`, M2: `revenue`). The filters will be applied in this order: D1 first, then D2, then measures (M1, M2).
-
-![Filter Order Explanation](https://cdn.holistics.io/docs/filter/filter_order.png)
-
-- When you apply the condition on D1 (`product_name= 'Sofa 2'`), then D2, M1, M2 will be affected.
-- But if you applythe condition on D2(`merchant_name` is in value `("Anderson-Bednar", "Auer Group")`, then only D2 and 2 measures (M1, M2) will be affected. 
-
-  As you can see in the below image, the value in D2 will be filtered to show values `"Anderson-Bednar", "Auer Group"`, and all other values other than `"Anderson-Bednar", "Auer Group"` will be shown as null. 
-  
-  Why this happen when you have applied “not null” values to D2? This dues to our current behavior of our dataset exploration when applying both the “**filter**” and the “**Show item with no data**” feature, check out [this guide](/docs/filters/show-row-no-data-applying-filter.md) for more explanation.
-
-![Filter Order Example](https://cdn.holistics.io/docs/filter/filter_order_example.png)
