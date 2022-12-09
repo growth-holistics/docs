@@ -21,7 +21,7 @@ module.exports = {
       maxHeadingLevel: 6,
     },
     prism: {
-      additionalLanguages: ['ruby'],
+      theme: require('prism-react-renderer/themes/shadesOfPurple'),
     },
     algolia: {
       // appId:  'BH4D9OD16A',
@@ -180,12 +180,8 @@ module.exports = {
       {
         selector: '.markdown img'
       }
-    ],
-    // [
-    //   path.resolve(__dirname, 'plugins', 'docusaurus-get-feedback'),
-    //   {}
-    // ],
-    // require.resolve('./docusaurusWebpack5Config'),
+    ]
+
   ],
   stylesheets: [
     {

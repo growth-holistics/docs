@@ -213,11 +213,7 @@ The Transform Model will now be backed by a physical table in your data warehous
 When you refer to a persisted model in another transformation, you will be querying from the table instead of rerunning the whole transformation sequence. The final query will look like this:
 
 ```sql
-select
-  field_1
-  , field_2
-  , calculation_1
-from persisted_model_a
+select field_1, field_2, calculation_1 from persisted_model_a
 ```
 
 <!-- - **Pros: ** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
@@ -320,7 +316,6 @@ For example, when you run the following query, Holistics knows that model `order
 with base as (
   select 
     {{ #o.user_id }}
-  
     , {{ #oi.orders_count }} as total_orders_count
     , {{ #oi.delivered_orders_count }}  as delivered_orders_count
     , {{ #oi.gmv }} as gmv
