@@ -1,5 +1,5 @@
 ---
-title: "Data Alert (Beta)"
+title: "Data Alert"
 ---
 
 ## Introduction

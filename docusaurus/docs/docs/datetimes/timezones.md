@@ -3,9 +3,7 @@ title: Timezone Settings
 description: "Automatically change your data's timezone to the one your business is operating in"
 ---
 
-:::info
-_(This feature is currently in beta release. Please read our [FAQs](#2-what-should-i-do-if-i-want-to-be-the-beta-tester-of-timezone-feature) if you want to become beta testers)_
-:::
+
 
 ## Introduction
 
@@ -88,6 +86,7 @@ We support **all DBs** for this feature. Below details the database-specific not
 
 **DBs that have version constraint:**
 - Microsoft SQL Server (from version 2016)
+- Clickhouse (from version 1.1.54362, released on 2018-03-11)
 
 **DBs that require additional setup:**
 - [Snowflake](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#snowflake) 
@@ -126,10 +125,6 @@ In case Holistics has not supported Timezone Settings for your database yet, ple
   </tbody>
 </table>
 
-### 2. What should I do if I want to be the beta tester of timezone feature?
-You can request to join our beta test via support@holistics.io if:
-- Your database is [supported](#supported-databases); and
-- You don’t manually convert timezone in your data models. In case you have already had timezone conversion logic, please contact us for further support.
 
-### 3. Is this feature supported for all Holistics versions? 
+### 2. Is this feature supported for all Holistics versions? 
 Due to the difference in working mechanism, we only support new Timezone Setting for Holistics version 3.0 onwards.
