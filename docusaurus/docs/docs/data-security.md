@@ -11,7 +11,8 @@ Yes we are. Please see our [GDPR page](/docs/gdpr.md) for more information.
 
 Holistics is SOC2 Type 2 compliant. We acquired our SOC2 report in December 2022. We’ve achieved our SOC 2 Report by partnering with Prescient Assurance, an independent auditor, and Vanta - the leading automated security platform - for continuous SOC2 compliance monitoring.
 
-Please [contact us](https://www.holistics.io/contact-us/) to get access to our SOC2 report.
+You can read the [official blog post](https://www.holistics.io/blog/holistics-is-soc2-compliant/) or [community post](https://community.holistics.io/t/its-official-holistics-is-now-soc2-type-ii-compliant/1328 for more information. Please [contact us](https://www.holistics.io/contact-us/) to get access to our SOC2 report. 
+
 
 ## Where are Holistics' servers located?
 
