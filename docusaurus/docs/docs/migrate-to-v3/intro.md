@@ -3,6 +3,10 @@ title: "Migrating to new Holistics (2.7, 3.0)"
 slug: /docs/migrate-to-v3/
 ---
 
+:::info 
+To request an upgrade to **Holistics 3.0**, please fill in this [form](https://form.jotform.com/210551703814448).
+:::
+
 ## Why am I here?
 
 You're here because:
@@ -42,7 +46,7 @@ With Holistics 3.0, you will get:
 
 ## Ok I'm interested. How can I upgrade to this new version of Holistics?
 
-In order to upgrade to the new version of Holistics, please fill up this [form](https://docs.google.com/forms/d/1O310P4Sqwy_BXlUhIOnqwy525cvPu-PAw-OsuAvyYq4/)
+In order to upgrade to the new version of Holistics, please fill in this [form](https://form.jotform.com/210551703814448).
 
 After we received your request, we will enable Holistics 2.7 for you within a day.
 
