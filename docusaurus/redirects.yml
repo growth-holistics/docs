@@ -705,5 +705,6 @@ redirects:
 
   - src: /docs/limit-data
     dst: /docs/default-configurations
+    
   - src: /docs/monitoring-dashboard
-    src: /docs/monitoring-dashboard-intro
+    dst: /docs/monitoring-dashboard-intro
