@@ -542,7 +542,17 @@ module.exports = {
             },
           ]
         },
-        'docs/monitoring-dashboard',
+        {
+          type: 'category',
+          label: 'Monitoring',
+          // link: { type: 'doc', id: 'docs/user-authentication' },
+          items: [
+            'docs/monitoring-dashboard-intro',
+            'docs/activity-logs',
+            'docs/job-monitoring',
+            'docs/usage-monitoring'
+          ]
+        },
         'docs/impersonation-mode',
         'docs/data-source-management',
         'docs/enterprise-features',
