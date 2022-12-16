@@ -36,13 +36,13 @@ Below are common factors that contribute to the long execution time of a Holisti
 
 ### Job waiting in the Queue for a long time
 
-Holistics uses a [job queue system](https://docs.holistics.io/docs/job-queues-and-workers) to manage incoming report requests. There are a finite number of workers (to process jobs) in a queue.
+Holistics uses a [job queue system](job-queues-and-workers) to manage incoming report requests. There are a finite number of workers (to process jobs) in a queue.
 
 As a result, if there are many jobs filing to the system at the same time (more than your current job queue size can handle), new jobs will likely wait for a long time to be processed.
 
 ![](https://cdn.holistics.io/job-queue-management/job-queue-indicator.png)
 
-To troubleshoot, go to your [Jobs Monitoring](monitoring-dashboard#job-monitoring) dashboard and use the [Status Filter](monitoring-dashboard#job-status-filter) `All unfinished statuses` and check the jobs which fall under that category.
+To troubleshoot, go to your [Jobs Monitoring](job-monitoring) dashboard and use the [Status Filter](job-monitoring#job-status-filter). `All unfinished statuses` and check the jobs which fall under that category.
 
 
 :::info 
@@ -110,5 +110,5 @@ Nevertheless, Holistics team does not take this for granted. We acknowledge the 
 - Consult the [Best Practices to improve Reporting Performance](../guides/optimize-holistics-reporting-performance.md). 
   
 - If you have applied all of our best practices but are still unsatisfied with the performance, please help us:
-    - Collect jobs that you find underperforming on the [Job Monitoring page](monitoring-dashboard#job-monitoring).
+    - Collect jobs that you find underperforming on the [Job Monitoring page](job-monitoring).
     - Then, share it with us via support@holistics.io with [these details](job-queue-optimization#reporting-slow-running-jobs-to-holistics-support). Our Support team is happy to assist you with your case.

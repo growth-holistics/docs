@@ -4,7 +4,7 @@ id: job-queue-management
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
-- [Job Monitoring Dashboard](monitoring-dashboard)
+- [Job Monitoring Dashboard](../docs/docs/monitoring-dashboard-intro)
 :::
 
 
