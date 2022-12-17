@@ -3,7 +3,7 @@ title: "Running Total"
 ---
 
 :::info
-Running Total is not supported for ClickHouse database in Holistics
+**Running Total** is not supported for ClickHouse database in Holistics.
 :::
 
 ## Introduction
