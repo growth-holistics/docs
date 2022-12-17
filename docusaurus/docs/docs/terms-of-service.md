@@ -132,9 +132,9 @@ Holistics reserve the right to revise prices by providing written notice to the 
 ## 13. Limitation of Liability
 
 1. Neither party shall be liable under this TOS for any of the following losses suffered or incurred by the other party (whether or not such losses were within the contemplation of the parties at the date of this TOS):
-  1. loss of actual or anticipated profits (including loss of profits on contracts);
-  2. loss of anticipated savings;
-  3. loss of business opportunity;
-  4. loss of reputation or damage to goodwill; and
-  5. special, indirect or consequential losses.
-2. Each party's liability under this TOS in relation to liability arising from any given event or series of connected events shall be limited to the total amount paid by Customer in the twelve (12) months immediately preceding the month in which the event (or first in a series of connected events) occurred.
+2. loss of actual or anticipated profits (including loss of profits on contracts);
+3. loss of anticipated savings;
+4. loss of business opportunity;
+5. loss of reputation or damage to goodwill; and
+6. special, indirect or consequential losses.
+7. Each party's liability under this TOS in relation to liability arising from any given event or series of connected events shall be limited to the total amount paid by Customer in the twelve (12) months immediately preceding the month in which the event (or first in a series of connected events) occurred.
