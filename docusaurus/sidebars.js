@@ -785,6 +785,11 @@ module.exports = {
       type: 'category',
       items: ['faqs/catalogue-must-be-specified-error-with-presto'],
     },
+    {
+      label: 'Clickhouse',
+      type: 'category',
+      items: ['faqs/clickhouse-limitations'],
+    },
   ],
   api: [
     'api/index',
