@@ -22,12 +22,11 @@ The dashboard consists of various widgets that present different usage metrics, 
 
 ### Dashboard Usage
 
-1. Total dashboards count
-2. Total widgets count
-3. Total views on Dashboards
-4. Views of dashboard 
-5. Count of dashboard viewed 
-6. Top Dashboard: list of viewed dashboards, sorted by their (1st) last view date & (2nd) view count
+1. Total Views on dashboards
+2. Total Dashboards count
+3. Views of dashboard 
+4. Count of dashboard viewed 
+5. Top Dashboard: list of viewed dashboards, sorted by their (1st) last view date & (2nd) view count
 
 ### User Activities
 
@@ -64,5 +63,5 @@ You can download the data of Usage Monitoring dashboard & its widgets.
 
 ## Acknowledgements
 
-- At the moment, this dashboard only contains usage data of Dashboard, Widget, Query Report (2.0). Other objects such as Dataset and Model are not included.
+- At the moment, this dashboard only contains usage data of Dashboard. Other objects such as Dataset and Model are not included.
 - If you have any requests of other usage metrics, please reach out to us via Usage Monitoring dashboard’s Feedback form or Support tickets.
