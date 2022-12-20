@@ -3,7 +3,7 @@ title: "Log In As Another User"
 slug: "log-in-as-another-user"
 ---
 
-You may need to *impersonate* other users on various occasions, for examples:
+You may need to *impersonate* other users on various occasions, for example:
 
 - When you want to check you have correctly implemented some permission controls.
 - When you cannot reproduce a reporting problem that your end-user was facing.
@@ -24,7 +24,7 @@ Select a user, and you will be able to view Holistics reports/dashboards as if y
 
 ## Impersonation mode as Admin
 
-If **Admins** uses Impersonation mode to impersonate other users, they **can do anything as if they were the impersonatees** (with all of their privileges and abilities), including editing the private workspace.
+If **Admins** use Impersonation mode to impersonate other users, they **can do anything as if they were the impersonatees** (with all of their privileges and abilities), including editing the private workspace.
 
 :::info Note 
 Admins are **unable** to impersonate other admin users. 
@@ -46,11 +46,11 @@ Select a user, and you will be able to view Holistics reports/dashboards as if y
 
 If the impersonators are **Analysts**, their permissions in the impersonatees’ accounts will be **the intersection of their original permissions and the impersonatees’ permissions**.
 
-For example, if Analyst A is not allowed to view report X but the Explorer B is, although Analyst A impersonates the account of Explorer B, Analyst A is still unable to view report X.
+For example, if Analyst A is not allowed to view report X but Explorer B is, although Analyst A impersonates the account of Explorer B, Analyst A is still unable to view report X.
 
 ## FAQ
 
-### Why an Admin account have full access to all objects but can’t access some of the dashboards & reports?
+### Why an Admin account has full access to all objects but can’t access some of the dashboards & reports?
 
 This is because the dashboards & reports that you’re visiting is a private dashboard that belongs to other Admin user. 
 
