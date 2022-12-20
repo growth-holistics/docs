@@ -50,7 +50,7 @@ For example, if Analyst A is not allowed to view report X but the Explorer B is,
 
 ## FAQ
 
-### Why an Admin account uses Impersonation mode to impersonate other users but can’t access some of the dashboards & reports?
+### Why an Admin account have full access to all objects but can’t access some of the dashboards & reports?
 
 This is because the dashboards & reports that you’re visiting is a private dashboard that belongs to other Admin user. 
 
