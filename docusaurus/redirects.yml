@@ -711,5 +711,3 @@ redirects:
 
   - src: /docs/dbt-cli-integration
     dst: /docs/dbt-core-intergration
-
-    
