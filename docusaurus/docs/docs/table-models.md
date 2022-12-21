@@ -8,7 +8,7 @@ import Admonition from '@theme/Admonition';
 
 ## Definition
 
-Table Model is a data model **created directly from an existing database table**. This is like an abstract representation of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures. Withi Table Models, you can extend on the original data without affecting the physical table.
+Table Model is a data model **created directly from an existing database table**. This is like an abstract representation of your underlying table which you can easily manipulate, annotate, add custom dimensions and measures. With Table Models, you can extend on the original data without affecting the physical table.
 
 The goal of creating table models is to make an existing SQL table available in the Holistics modeling layer.
 

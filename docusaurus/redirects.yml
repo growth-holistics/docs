@@ -708,3 +708,8 @@ redirects:
 
   - src: /docs/monitoring-dashboard
     dst: /docs/monitoring-dashboard-intro
+
+  - src: /docs/dbt-cli-integration
+    dst: /docs/dbt-core-intergration
+
+    
