@@ -1,6 +1,7 @@
 ---
-title: "dbt CLI Integration"
-sidebar_label: dbt CLI integration  
+title: "dbt Core Integration"
+slug: "dbt-core-integration"
+sidebar_label: dbt Core Integration  
 ---
 
 
