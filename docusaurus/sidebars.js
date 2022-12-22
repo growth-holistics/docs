@@ -432,7 +432,7 @@ module.exports = {
           items: [
             'docs/dbt-integration',
             'docs/dbt-cloud-integration',
-            'docs/dbt-cli-integration',
+            'docs/dbt-core-integration',
           ]
         },
         
