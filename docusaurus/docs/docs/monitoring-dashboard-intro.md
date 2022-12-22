@@ -1,0 +1,23 @@
+---
+title: 'Introduction'
+description: This page describes Holistics monitoring tools that can be used to track users' activities on the platform
+---
+
+:::tip Note
+**Enterprise clients** can get more specific and detailed reports on a regular basis. Please contact support@holistics.io for more information.
+:::
+
+
+With [Admin](permission-system#roles-and-resource-permissions-matrix) role, there are several Holistics tools that you can utilize to monitor operations on your resources.
+
+There are **03** types of monitoring dashboards:
+
+- [**Activity Logs**](activity-logs): This tool tracks all operations that your users have carried out in a specific period of time. 
+
+- [**Usage Monitoring dashboard**](usage-monitoring): This dashboard provides high-level usage metrics of how your users are using your dashboards. 
+
+- [**Job Monitoring dashboard**](job-monitoring): This tool records every job executed against your resources, timestamp of dates and times, status and the user who triggered the jobs.
+
+## Data Retention Period
+
+Refer to this [docs](data-retention-period) on data retention policy for monitoring dashboards.

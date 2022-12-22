@@ -12,9 +12,9 @@ _Updated: 2 June 2020_
 
 1. "Holistics" refers to Holistics Software Pte Ltd, a private company limited by shares in Singapore.
 2. "Subscription Service" or "Service" refers to the cloud business intelligence software, professional services and technical support services provided by Holistics at the website (https://www.holistics.io/), consisting of
-  1. all proprietary technology (software, hardware, processes, algorithms, user interfaces, know-how, techniques, templates, designs and other tangible or intangible technical material or information) of Holistics,
-  2. licensors and service providers used by Holistics to provide the Subscription Services;
-  3. Holistics Virtual Analyst Professional Services and Customer Support
+    1. all proprietary technology (software, hardware, processes, algorithms, user interfaces, know-how, techniques, templates, designs and other tangible or intangible technical material or information) of Holistics,
+    2. licensors and service providers used by Holistics to provide the Subscription Services;
+    3. Holistics Virtual Analyst Professional Services and Customer Support
 3.  "Order Form" refers to the purchase confirmation of Holistics Service from Customer,from a document identifying the Subscription Service, Pricing Metrics and Price signed by a duly authorized representative of the Customer and made available by Holistics pursuant to this TOS.
 4. "Pricing Metrics" refers to the value metrics that Holistics charges for the users and usage of the Subscription Service described in the Order Form or Pricing Page
 5. "Party" refers to the business entity of either Holistics or the Customer.
@@ -62,8 +62,8 @@ Holistics reserve the right to revise prices by providing written notice to the 
 ## 6. Invoice Payment Methods
 
 1. Invoice Payment Modes will only be applicable for Customers
-  1. On the Enterprise Subscription plan
-  2. Billed on an annual subscription
+    1. On the Enterprise Subscription plan
+    2. Billed on an annual subscription
 3. Customer understands that an admin charge (specified in the Order Form) will apply for each invoice sent to Customers not on (a).
 4. All Subscription Services fees will be invoiced in advance as set forth in the applicable Order Form.
 5. Except as otherwise set forth in the applicable Order Form, Customer agrees to pay all invoiced amounts within the stipulated payment terms period on the invoice.
@@ -78,8 +78,8 @@ Holistics reserve the right to revise prices by providing written notice to the 
 2. Customer shall be solely responsible for the accuracy, quality, integrity, legality, reliability, appropriateness, and intellectual property ownership or right to use all Customer Data, and Holistics shall not be responsible or liable for the deletion, correction, destruction, damage, loss or failure to store any Customer Data.
 3. Customer may provide Holistics with feedback, suggestions, and ideas, if Customer chooses, about the Service ("Feedback").
 4. Customer agrees that the Feedback submitted to Holistics
-  1. Does not contain confidential or proprietary information and does not bind Holistics to any obligation of confidentiality, express or implied
-  2. May be used by Holistics to reproduce, modify, create derivative works from, distribute, or disclose (or choose not to use or disclose) such Feedback for any purpose, in any way, in any media worldwide without any obligation to provide attribution or compensation to Customer or any third party.;
+    1. Does not contain confidential or proprietary information and does not bind Holistics to any obligation of confidentiality, express or implied
+    2. May be used by Holistics to reproduce, modify, create derivative works from, distribute, or disclose (or choose not to use or disclose) such Feedback for any purpose, in any way, in any media worldwide without any obligation to provide attribution or compensation to Customer or any third party.;
 5. Holistics may monitor Customer’s use of the Services and use data related to Customer’s use in an aggregate and anonymous manner ("Metadata"), including to compile statistical and performance information related to the provision and operation of the Services. Holistics retains all intellectual property rights in such Metadata.
 6. Customer agrees that Holistics may make the Metadata publicly available, provided that such information does not incorporate any Customer Data and/or identify Customer or its Confidential Information.
 
@@ -111,9 +111,9 @@ Holistics reserve the right to revise prices by providing written notice to the 
 ## 11. Termination
 
 1. Either party may terminate this TOS (including all related Order Forms) if the other party:
-  1. fails to cure any material breach of this TOS within thirty (30) days after written notice of such breach;
-  2. ceases operation without a successor; or
-  3. seeks protection under any bankruptcy, receivership, trust deed, creditors arrangement, composition or comparable proceeding, or if any such proceeding is instituted against such party (and not dismissed within sixty (60) days)).
+    1. fails to cure any material breach of this TOS within thirty (30) days after written notice of such breach;
+    2. ceases operation without a successor; or
+    3. seeks protection under any bankruptcy, receivership, trust deed, creditors arrangement, composition or comparable proceeding, or if any such proceeding is instituted against such party (and not dismissed within sixty (60) days)).
 2. Termination is not an exclusive remedy and the exercise by either party of any remedy under this TOS will be without prejudice to any other remedies it may have under this TOS, by law, or otherwise.
 3. Customer is responsible for disconnecting all data sources connected to Holistics upon termination of the service. Holistics will not be liable for any security breach of any data leaked if Customer terminated this subscription without disconnecting their data source.
 4. All Customer Data on the Service (if any) may be permanently deleted by Holistics upon termination.
@@ -132,9 +132,9 @@ Holistics reserve the right to revise prices by providing written notice to the 
 ## 13. Limitation of Liability
 
 1. Neither party shall be liable under this TOS for any of the following losses suffered or incurred by the other party (whether or not such losses were within the contemplation of the parties at the date of this TOS):
-  1. loss of actual or anticipated profits (including loss of profits on contracts);
-  2. loss of anticipated savings;
-  3. loss of business opportunity;
-  4. loss of reputation or damage to goodwill; and
-  5. special, indirect or consequential losses.
+   1. loss of actual or anticipated profits (including loss of profits on contracts);
+   2. loss of anticipated savings;
+   3. loss of business opportunity;
+   4. loss of reputation or damage to goodwill; and
+   5. special, indirect or consequential losses.
 2. Each party's liability under this TOS in relation to liability arising from any given event or series of connected events shall be limited to the total amount paid by Customer in the twelve (12) months immediately preceding the month in which the event (or first in a series of connected events) occurred.

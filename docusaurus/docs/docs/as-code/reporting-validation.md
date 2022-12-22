@@ -36,11 +36,11 @@ If any widget (report and filter) in reporting references deleted/renamed datase
 Changes that might cause this error:
 
 - Alter the dataset name in Data Modeling
-
-:::caution This error below is only applicable to AML 1.0
+<!--:::caution This error below is only applicable to AML 1.0
 AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](../index-aml-file).
-:::
--  Remove one of the existing datasets in the `index.aml` file. 
+:::-->
+- (AML 1.0) Remove one of the existing datasets in the `index.aml` file. 
+- (AML 2.0) Remove one of the existing datasets in the Modeling 4.0.
 
 For example, I change my dataset name from `ecommerce` to `ecommerce_khai` in my dataset file and index.aml file.
 

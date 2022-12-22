@@ -705,3 +705,9 @@ redirects:
 
   - src: /docs/limit-data
     dst: /docs/default-configurations
+
+  - src: /docs/monitoring-dashboard
+    dst: /docs/monitoring-dashboard-intro
+
+  - src: /docs/dbt-cli-integration
+    dst: /docs/dbt-core-intergration

@@ -55,7 +55,7 @@ Then, follow these steps:
 
 Advance Settings section gives you more granular control of your data import:
 
-![](https://cdn.holistics.io/docs/readme/8318519-advanced_settings.png)
+![](https://cdn.holistics.io/docs/import-model/import-model.png)
 
 ### Destination Settings
 

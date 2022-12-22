@@ -7,14 +7,15 @@ This page describes Holistics data retention policy.
 
 ## For Current Customers
 
-### Monitoring Log
+### Monitoring Logs
 
-Refer to this table below for Holistics [monitoring log](monitoring-dashboard) retention period.
+Refer to this table below for Holistics [monitoring log](monitoring-dashboard-intro) retention period.
 
-| Dashboard Type &nbsp &nbsp &nbsp | Retention Period (months) |
+| Dashboard Type &nbsp &nbsp &nbsp | Retention Period |
 | -------------------------------- | ------------------------- |
-| Activity Logs                    | <center>6</center>        |
-| Jobs Monitoring                  | <center>3</center>        |
+| Activity Logs                    | <center>6 months</center>        |
+| Jobs Monitoring                  | <center>3 months</center>        |
+| Usage Monitoring                  | <center>180 days</center>        |
 
 
 ## For Deactivated Customers
