@@ -1,5 +1,5 @@
 ---
-title: 'Usage Monitoring'
+title: 'Usage Monitoring (Beta)'
 ---
 
 ## What is Usage Monitoring dashboard
