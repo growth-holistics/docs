@@ -34,3 +34,14 @@ The corresponding colors above will be used automatically when your Pie Chart ha
 
 ![](https://cdn.holistics.io/docs/readme/fb41199-pie-chart.png)
 
+## FAQs
+
+### Will changing the default color scheme affect existing charts using the previous default scheme?
+
+Yes. If the default color scheme is changed, existing charts using the default setting will be updated to use the new default color scheme.
+
+
+### Can I delete the default color scheme?
+
+You **cannot** delete the default color scheme unless you have set another palette as your default option.
+
