@@ -50,6 +50,13 @@ To create an invitation for one or more new member(s), from **User Management Da
 
 An invitation email with a link to join Holistics would be delivered to the new member. They would need to click on Accept the invitation to activate their account. 
 
+
+:::info
+
+Please be aware that the invitation link **does not** have an expiration date.
+
+:::
+
 <figure>
     <img src="https://cdn.holistics.io/docs/user-management/05.png" width="600" height="550" style={{ display: 'block', margin: "0 auto" }} />
     <br/>
