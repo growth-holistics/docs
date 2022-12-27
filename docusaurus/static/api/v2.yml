@@ -673,6 +673,7 @@ components:
             - InternalHolisticsError
             - RateLimitExceedError
             - InvalidOperationError
+            - InvalidEmailsInvitationError
         message:
           type: string
         details:
@@ -1097,15 +1098,21 @@ components:
           type: integer
           description: Unique viz condition identifier
         field_path:
-          type: object
-          properties:
-            field_name:
-              type: string
-            model_id:
-              type: object
-              oneOf:
-                - type: string
-                - type: integer
+          anyOf:
+            - type: object
+              properties:
+                field_name:
+                  type: string
+                model_id:
+                  type: integer
+                  nullable: true
+            - type: object
+              properties:
+                field_name:
+                  type: string
+                model_id:
+                  type: string
+                  nullable: true
         aggregation:
           type: string
           nullable: true
@@ -1182,6 +1189,7 @@ components:
           type: boolean
     DbtManifestLog:
       type: object
+      x-holistics-internal: true
       properties:
         id:
           type: integer
@@ -1199,6 +1207,23 @@ components:
       required:
         - filename
         - source_id
+    DbtIntegration:
+      type: object
+      x-holistics-internal: true
+      properties:
+        id:
+          type: integer
+          description: Unique dbt integration identifier
+        uploader:
+          type: string
+        upload_method:
+          type: string
+        data_source_name:
+          type: string
+        data_source_type:
+          type: string
+        updated_date:
+          type: string
     AggregationType:
       type: string
       enum:
@@ -1451,6 +1476,16 @@ components:
         project_id:
           type: integer
           nullable: true
+    UserRole:
+      description: User role.
+      type: string
+      enum:
+        - user
+        - explorer
+        - analyst
+        - admin
+        - growth_admin
+        - it_admin
     UsersCounters:
       type: object
       properties:
@@ -1484,7 +1519,7 @@ components:
         initials:
           type: string
         role:
-          type: string
+          $ref: '#/components/schemas/UserRole'
         is_deleted:
           type: boolean
         is_activated:
@@ -1527,6 +1562,25 @@ components:
       required:
         - id
         - name
+    InvalidEmailsInvitationError:
+      description: Some emails are invalid when inviting users.
+      type: object
+      allOf:
+        - type: object
+          properties:
+            data:
+              description: A list of emails with their invalid reasons.
+              type: array
+              items:
+                type: object
+                properties:
+                  email:
+                    type: string
+                  reason:
+                    type: string
+        - $ref: '#/components/schemas/BaseError'
+      required:
+        - data
     RecordError:
       type: object
       description: Error when saving a record
@@ -1649,6 +1703,12 @@ components:
             oneOf:
               - $ref: '#/components/schemas/AsyncResult'
               - $ref: '#/components/schemas/Message'
+    InvalidEmailsInvitationError:
+      description: Some emails are invalid when inviting users.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/InvalidEmailsInvitationError'
   examples:
     DataScheduleEmailDest:
       value:
@@ -1873,6 +1933,44 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/AsyncResult'
+  /dashboards:
+    get:
+      operationId: Dashboards_List
+      summary: List Dashboards
+      tags:
+        - Dashboards
+      parameters:
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+        - name: sort
+          in: query
+          description: |
+            Sort dashboards according to the specified sort order.
+          schema:
+            type: string
+            enum:
+              - natural
+              - id_asc
+              - id_desc
+            default: natural
+      responses:
+        '200':
+          description: List of Dashboards
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      dashboards:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Dashboard'
+                    required:
+                      - dashboards
+                  - $ref: '#/components/schemas/PaginationCursor'
   /dashboards/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
@@ -2136,24 +2234,6 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
-  /data_sources/dbt_manifest_logs:
-    get:
-      operationId: DataSources_DbtManifestLogs
-      summary: List current integration's connection list
-      tags:
-        - Data Sources
-      responses:
-        '200':
-          description: List of Dbt's manifest log
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  dbt_manifest_logs:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/DbtManifestLog'
   /data_sets/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
@@ -2308,6 +2388,10 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /users/invite: {}
+  /users/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
   /dependencies/downstream_dependencies:
     get:
       operationId: Dependencies_DownstreamDependencies
@@ -2417,9 +2501,12 @@ tags:
 
       ### Base Error (All errors inherit from this):
 
+
       <SchemaDefinition schemaRef="#/components/schemas/_BaseError" />
 
+
       ### Record Error:
+
 
       <SchemaDefinition schemaRef="#/components/schemas/_RecordError" />
   - name: Rate-Limiting
@@ -2499,3 +2586,6 @@ tags:
 
       Get ids of objects which are dependent on the object you input. The
       response schema varies based on the input type and its current dependants.
+  - name: Billing
+    description: Billing for Holistics
+  - name: Accounts
