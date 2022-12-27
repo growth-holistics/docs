@@ -21,7 +21,7 @@ You can manage email schedules 2 ways:
 
 * **Individual Dashboard:** In the dashboard view page, click on **Export > Schedule Exports** <span class="material-icons">date_range</span>. This includes all types of export schedules. 
 <!-- ![](https://cdn.holistics.io/docs/delivery/export-email-schedule.png) -->
-![](https://cdn.holistics.io/docs/delivery/export-2.png)
+![](https://cdn.holistics.io/docs/delivery/export-2.jpg)
 You can also go to **Dashboard Preferences > Schedules** then select **Send All** to immediately send all email schedules, or **New Schedule** to create new email schedule.
 ![](https://cdn.holistics.io/docs/delivery/export1-2.png)
 
@@ -42,7 +42,7 @@ To setup email schedule for a dashboard, in the dashboard view page, click on **
 <!-- ![](https://cdn.holistics.io/docs/readme/2741f7f-Screen_Shot_2020-03-04_at_3.54.32_PM.png) -->
 <!-- ![](https://cdn.holistics.io/docs/delivery/export-3.png) -->
 
-![](https://cdn.holistics.io/docs/delivery/export-2.png)
+![](https://cdn.holistics.io/docs/delivery/export-2.jpg)
 
 You'll see the following form: 
 
@@ -52,6 +52,7 @@ You'll see the following form:
 In order to set up your email schedule, you need fulfill these following information:
 
 * **Recipients:** List of email addresses (separated by commas ,)
+* **Exported Widget:** Click on the drop-down box, and choose specific widgets that you want to export or choose **All** to export the whole dashboard.
 * **Frequency:** Select your scheduling frequency here (every X hours, daily, weekly, monthly, etc)
 * **Attachments:** You can attach your dashboards as PNG/PDF/CSV/Excel (.xlsx)/Inline widgets.
 * **Filters:** You can modify the filter conditions prior to sending out each email. You can only modify filters that have been created for the dashboard. Modifying the filter conditions will not affect the main dashboard.

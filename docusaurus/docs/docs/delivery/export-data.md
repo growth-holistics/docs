@@ -6,9 +6,9 @@ Occasionally, you might find something interesting and want to export report/das
 * Download as a local file 
 * Export to Email / Slack / Google Sheet  
 
-## Export your Report
+## Download your Report/Widget
 
-You can save your Report as a **PDF file** or do an ad-hoc export data from your chart to **Excel/CSV/Google Sheets** by clicking on **Export > Select file type** that you want to export:
+You can save your Report/Widget as a **PDF file** or do an ad-hoc export data from your chart to **Excel/CSV/Google Sheets** by clicking on **Export > Select file type** that you want to export:
 
 ![export report](https://cdn.holistics.io/docs/data-delivery/export-report.png)
 
@@ -20,9 +20,6 @@ You can save your dashboard as a **PNG** or **PDF** by clicking on **Export > Se
 
 <!-- ![adhoc export data](https://cdn.holistics.io/docs/adhoc-export/adhoc-export.gif "adhoc export data") -->
 ![adhoc export data](https://cdn.holistics.io/docs/data-delivery/download-dashboard.png)
-#### Disable data download
-
-We understand that data security is always a top-priority concern, especially for large organizations. With Holistics, you can prevent users from download data. As this is an Enterprise feature, please contact us at [support@holistics.io](mailto:support@holistics.io) to implement this.
 
 ### Export to Email / Slack / Google Sheet 
 
@@ -35,6 +32,9 @@ In Holistics, you are allowed to do an adhoc export or schedule it by simply cli
 
 After configuring required fields, click **Send** to export data to your preferred channels. 
 
+## Disable data download
+
+We understand that data security is always a top-priority concern, especially for large organizations. With Holistics, you can prevent users from download data. As this is an Enterprise feature, please contact us at [support@holistics.io](mailto:support@holistics.io) to implement this.
 
 ## Row limits on export operations
 
