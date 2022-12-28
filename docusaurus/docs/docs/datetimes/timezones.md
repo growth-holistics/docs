@@ -3,8 +3,6 @@ title: Timezone Settings
 description: "Automatically change your data's timezone to the one your business is operating in"
 ---
 
-
-
 ## Introduction
 
 Timezones are a complicated beast that many BI tools are fighting with (and so do we). This document explains how we handle Timezone calculations. 

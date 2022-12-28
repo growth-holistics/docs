@@ -1,6 +1,7 @@
 ---
 sidebar_label: "Filter Display Settings"
 title: "Embedded: Filter Display Settings"
+description: "Customize your embedded dashboard filters with Filter Display Settings"
 ---
 
 ## What is Filter Display Settings in Embedded dashboard

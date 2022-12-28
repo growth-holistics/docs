@@ -1,5 +1,6 @@
 ---
 title: "Column-level Permission"
+description: ""Restrict access control at the column level with Holistics' Column-level Permission feature"
 ---
 
 _(Or restricting user access control at the column level)_

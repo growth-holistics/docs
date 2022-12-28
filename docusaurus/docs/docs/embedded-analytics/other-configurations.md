@@ -1,5 +1,8 @@
 ---
 title: "Other Configurations"
+
+description: "Configure export settings fpr your Embedded Analytics"
+
 ---
 
 At this moment, our embedded analytics support an option to enable/disable the ability to export data in embedded dashboard.

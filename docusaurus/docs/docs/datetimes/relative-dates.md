@@ -1,5 +1,6 @@
 ---
 title: "Relative Date Syntax"
+description: "Relative Date Syntax helps you translate the text your input to a time range."
 ---
 
 Using NLP, matches operator can smartly translate the text you input to a time range. Usually it works in the [Date Filter](/docs/filters/date-filters.md).
