@@ -1,6 +1,7 @@
 ---
 title: "Metric Sheets"
 id: metric-sheets
+description: Metric Sheets brings all of your key metrics into a spreadsheet-like view, allowing you to easily track and compare performance across time periods and within hierarchies. Get a bird's-eye view of your organization's performance and customize to fit your needs.
 ---
 Tired of collating your key metrics from different dashboards or charts to create an executive report? Fret no more - Holistics's Metric Sheets brings all of your key metrics into a spreadsheet, gives you a bird's-eye view of your organization's performance and allows simple yet powerful customizations.
 

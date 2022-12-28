@@ -1,6 +1,7 @@
 ---
 title: "Geo Map"
 id: map
+description: "Explore your data with Holistics' Geo Map visualization"
 ---
 ## Map concept
 

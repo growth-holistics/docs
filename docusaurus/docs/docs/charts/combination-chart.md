@@ -1,5 +1,6 @@
 ---
 title: "Combination Chart"
+description: Easily compare multiple measures on a single chart with Combination Chart
 ---
 Combination Chart allows you to combine different chart types in one visualization. Currently, we support combinations of **Area Chart, Line Chart, Bar Chart and Column Chart.**
 
