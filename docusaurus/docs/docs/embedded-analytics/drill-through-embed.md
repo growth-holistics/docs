@@ -1,6 +1,7 @@
 ---
 sidebar_label: "Embed Drill-Through"
 title: "Drill-Through in Embedded Dashboard"
+description: "Explore deeper insights with drill-through in Embedded Analytics"
 ---
 
 ## What is Drill-Through in Embed

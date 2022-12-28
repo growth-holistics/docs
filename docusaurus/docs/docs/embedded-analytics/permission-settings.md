@@ -1,6 +1,7 @@
 ---
 title: "Embedded: Permission Settings"
 sidebar_label: "Permission Settings"
+description: ""Enforce data access restrictions and override default filter values with Permission Settings in Embedded Analytics"
 ---
 
 ## Definition

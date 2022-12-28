@@ -1,6 +1,7 @@
 ---
 sidebar_label: "Integrate Into Your Application"
 title: "Embedded: Integrate Into Your Application"
+description: "How to integrate Embedded Analytics into your application"
 ---
 
 ## Generate Embed Tokens

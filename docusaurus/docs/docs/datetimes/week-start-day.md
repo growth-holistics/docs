@@ -1,5 +1,6 @@
 ---
 title: Week Start Day
+description: "Customize your organization's definition of the week with Week Start Day Setting"
 ---
 
 ## Introduction

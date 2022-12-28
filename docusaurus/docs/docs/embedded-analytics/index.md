@@ -1,6 +1,7 @@
 ---
 title: "Embedded Analytics"
 slug: /docs/embedded-analytics/
+description: "Learn how to use Embedded Analytics to create Holistics dashboards in your web application for customized data visualization and access control"
 ---
 
 ## Definition

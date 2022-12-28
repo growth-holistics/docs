@@ -1,6 +1,7 @@
 ---
 title: "Embedded: FAQs"
 sidebar_label: "FAQs"
+description: "Embedded Analytics frequently asked questions"
 ---
 
 ### What are the differences between the Permission Settings and Filter Display Settings? 
