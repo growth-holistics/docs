@@ -1,5 +1,6 @@
 ---
 title: "Custom Chart properties"
+description: "A reference of available Custom Chart properties"
 ---
 
 ## Chart definition properties

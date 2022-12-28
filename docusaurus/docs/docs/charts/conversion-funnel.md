@@ -1,5 +1,6 @@
 ---
 title: "Conversion Funnel"
+description: Visualize and optimize your business processes with Conversion Funnel - a powerful tool to track and improve conversion rates.
 ---
 
 ## Introduction

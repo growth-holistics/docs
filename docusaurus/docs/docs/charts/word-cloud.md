@@ -1,5 +1,6 @@
 ---
 title: "Word Cloud"
+description: "Quickly compare and style your data with the Word Cloud visualization in Holistics"
 ---
 Word Cloud represents your text data as a cluster of words, where the importance of the words is shown with font size and color.
 

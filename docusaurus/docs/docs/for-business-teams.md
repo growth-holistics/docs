@@ -1,7 +1,7 @@
 ---
 title: What Data Consumers can do with Holistics?
 sidebar_label: For Business Teams
-
+description: "Learn about the features and benefits of Holistics for business teams as data consumers"
 ---
 If you are a sales, marketing, product... team member/leader, there is a high chance that you are a **data consumer** that uses data to make well-informed decisions daily, but are less technical-inclined. In Holistics, data consumers can be assigned **Explorer** or **Viewer** role.
 

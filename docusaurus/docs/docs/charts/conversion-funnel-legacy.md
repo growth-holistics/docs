@@ -1,6 +1,7 @@
 ---
 title: "Conversion Funnel (Legacy)"
 id: conversion-funnel-legacy
+description: Visualize and optimize your business processes with Conversion Funnel - a powerful tool to track and improve conversion rates.
 ---
 
 >If you signed up after 7th December 2020, please refer to [this document](/docs/charts/conversion-funnel) for the newer version of Conversion Funnel.

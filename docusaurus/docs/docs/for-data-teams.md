@@ -1,6 +1,8 @@
 ---
 title: What Data Builders can do with Holistics
 sidebar_label: For Data Teams
+description: "Learn about the features and benefits of Holistics for data teams"
+
 ---
 If you are a data analyst, data engineer or data leader, you are **data builders** who can make full use of Holistics's functions and abilities. In Holistics, data builders' can be assigned **Admin** and **Analyst** roles. Here are what data builders can achieve with Holistics:
 
