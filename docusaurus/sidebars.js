@@ -384,7 +384,7 @@ module.exports = {
         'docs/as-code/get-started',
         {
           type: 'category',
-          label: 'Development Concept',
+          label: 'Development Concepts',
           items: [
             'docs/index-aml-file',
             'docs/as-code/development/project',
@@ -423,8 +423,16 @@ module.exports = {
             'docs/as-code/aml/module',
           ],
         },
-        'docs/git-version-control',
-        'docs/as-code/external-git',
+        {
+          type: 'category',
+          label: 'Version Control',
+          items: [
+            'docs/git-version-control',
+            'docs/as-code/external-git',
+          ]
+
+        },
+        'docs/as-code/refresh-model',
         'docs/as-code/reporting-validation',
         {
           type: 'category',
