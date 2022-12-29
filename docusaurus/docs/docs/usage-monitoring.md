@@ -56,7 +56,7 @@ You can utilize the [Date-drill](https://docs.holistics.io/docs/date-drill) feat
 You can download the data of Usage Monitoring dashboard & its widgets.
 
 :::info Important notes
-- During the **Beta** phase, we will enable Exporting data of the Usage Monitoring dashboard & its widgets for all Beta testers.
+- During the **Beta** phase, we will enable Data Export for the Usage Monitoring dashboard & its widgets for all beta testers.
 - However, after the feature is officially released, the **Export ability is exclusive to certain pricing plans**. Please see more details at [Holistics Pricing](https://www.holistics.io/pricing/).
 :::
 
