@@ -17,13 +17,13 @@ _(This feature is currently in active development. Please reach out if you want 
 
 
 ## How to connect to your External Git repository
-1. Create an empty **Git** repository (without a README) hosted at **GitHub** or **GitLab**.
+1. Create an **empty Git repository** (without a README) on **GitHub**, **GitLab** or any Git-based version control platform of choice.
    <details><summary><b>If you use Github to initialize a new repository</b></summary>
     <p>
 
-    Be careful not to select these options to create default files when initializing a new repository in <b>Github</b>:
+    When initializing a new repository in <b>Github</b>, be careful **not to select the options to generate default files**.
 
-    <img src="https://cdn.holistics.io/docs/01.png" width="500" height="500"    />
+    <img src="https://cdn.holistics.io/docs/as-code/github-option.png" width="500" height="500"    />
     </p>
     </details>
 2. Navigate to the **Version Control Settings** page.
@@ -32,7 +32,7 @@ _(This feature is currently in active development. Please reach out if you want 
 4. Paste the SSH URL into the “SSH URL” field on the **Version Control Settings** page.
 5. Copy the **Deploy Key** which Holistics provides on the **Version Control Settings** page and paste it into the Settings for the repository:
     ![](https://cdn.holistics.io/docs/v4/git-integration/git-deploy.png)
-    - Be sure to select the Allow write access option because Holistics requires this setting in order to make and deploy changes.
+    - Be sure to select **Allow write access** option because Holistics requires this setting in order to make and deploy changes.
     ![](https://cdn.holistics.io/docs/v4/git-integration/allow-write.png)
 6. Navigate back to the **Version Control Settings** page and click *Test connection*.
 7. Once the connection is successfully established, a new `master` branch appears in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the **Production** branch. 
