@@ -5,10 +5,11 @@ description: "How to reach support, support hours & SLA"
 
 ## How to reach our Support team
 
-Reach us via the **Contact Support** form within application.
+Holistics offers email support only. Reach us via the **Contact Support** form within application.
 
 ![](https://cdn.holistics.io/docs/v3/customer-support/contact-support.png)
 
+Holistics will only initiate video calls with our support team when there is a critical bug requiring our engineers to diagnose it live. Otherwise, we will keep to email communications only.
 
 ## Uptime Monitoring
 
