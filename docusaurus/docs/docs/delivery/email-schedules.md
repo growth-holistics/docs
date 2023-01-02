@@ -15,6 +15,12 @@ Email Schedules allow admins/analysts to schedule a report/dashboard to be sent 
 
 ![](https://cdn.holistics.io/landing/features/email-schedules/email-schedule.gif)
 
+
+:::info Note
+Email Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
+:::
+
+
 ## Managing Email Schedules
 
 You can manage email schedules 2 ways:
@@ -93,23 +99,3 @@ We support 2 variables `{{$today}}`, `{{$yesterday}}` that you can pass in the e
 ## Setting Sender Name & Email Address
 
 We allow customizing sender name and address of these scheduled email. You can find this in [*Admin Settings*](docs/settings.md#email-schedule-settings). 
- 
-## Failure Notification
-
-If for some reason, the email schedule fails to run and deliver, the schedule owner and the report/dashboard owner will be notified via email on the failure.
-
-
-![](https://cdn.holistics.io/docs/readme/223f807-failure-email-notif.png)
-
-If you want to add your Data team or other teams' mailing list to the group, you can set the *Email Failure Recipients List* option (in Admin Settings)
-
-![](http://cdn.holistics.io/docs/email-schedules/failure-recipients.png)
-
-:::info Note
-Email Schedule always runs a fresh query and uses updated data from the user's database (does not fetch cached data).
-:::
-
-***Tips:***
-
-Sharing from Holistics' experience, you could use a non-personal email (an email group) to receive those notification failures.
-This would prevent overwhelming a personal email, plus, multiple people can log in to that email group to help handle these failures (instead of a single person).

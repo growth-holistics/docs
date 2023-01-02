@@ -196,12 +196,19 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/delivery/export-data' },
       items: [
         'docs/delivery/export-data',
+        {
+          type: 'category',
+          label: 'Scheduled deliveries',
+          items: [
+            'docs/delivery/email-schedules',
+            'docs/delivery/sftp-schedules',
+            'docs/delivery/slack-schedules',
+            'docs/delivery/google-sheets',
+            'docs/delivery/azure-blob-schedules',
+            'docs/delivery/notify-failed-deliveries'
+          ]
+        },
         'docs/delivery/shareable-links',
-        'docs/delivery/email-schedules',
-        'docs/delivery/sftp-schedules',
-        'docs/delivery/slack-schedules',
-        'docs/delivery/google-sheets',
-        'docs/delivery/azure-blob-schedules',
         'docs/delivery/data-alert',
       ],
     },

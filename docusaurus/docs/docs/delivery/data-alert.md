@@ -1,5 +1,5 @@
 ---
-title: "Data Alert"
+title: "Data alert"
 ---
 
 ## Introduction

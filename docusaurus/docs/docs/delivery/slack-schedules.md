@@ -4,6 +4,11 @@ sidebar_label: "Push to Slack"
 
 ---
 
+:::info Note
+Slack Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
+:::
+
+
 Enabling Slack integration to deliver scheduled reports/dashboards to your Slack team. This helps your team keeps in touch with the latest data change as well as starts discussing data questions instantly from Slack.
 
 <figure class='video-container'>
@@ -86,9 +91,6 @@ After selecting **Channel, Frequency, Filters** and **Message**, click **Save** 
 ## Formatting Message
 
 Please refer to the following Slack documentation: https://api.slack.com/messaging/composing/formatting
-:::info Note
-Slack Schedule always uses updated data from the user's database (does not fetch data from our cache).
-:::
 
 ## Report Expiration
 :::info Note

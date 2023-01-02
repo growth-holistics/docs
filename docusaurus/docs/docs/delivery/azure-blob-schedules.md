@@ -76,7 +76,7 @@ The variables you can use are:
 - `$source_title`: Title of the report, in lowercase and has its special characters
 replaced by underscores. E.g. 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table'
 
-## **Azure Blob** Schedule Execution Flow
+## Azure Blob Schedule Execution Flow
 
 An **Azure Blob** Schedule execution follows these steps:
 
