@@ -1,5 +1,6 @@
 ---
 title: "Data Reporting Troubleshoot"
+description: "Troubleshoot common issues with data reporting."
 ---
 
 
