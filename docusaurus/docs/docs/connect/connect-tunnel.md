@@ -220,6 +220,13 @@ When there is an error with the Data Source that you connected using the automat
     </Tabs>
     :::
 
+5. Check if you are using snap-installed `autossh`. Holistics users have experienced some issues with snap-installed `autossh`. Thus, we would recommend against using snap-installed `autossh`.
+    1. Check where is `autossh` installed:
+        * For example, you can use `which autossh` or `command -v autossh`
+            * If the result is something like `/snap/bin/autossh` then it's installed via snap
+    2. Uninstall `autossh` in snap: `sudo snap remove autossh`
+    3. Recreate a new Data Source. Holistics script will automatically re-install the appropriate version of `autossh`
+
 If all the above checks return successful results, please send the output of the above commands to [support@holistics.io](mailto:support@holistics.io) and we will help you with further troubleshooting.
 
 ### Other Notes
