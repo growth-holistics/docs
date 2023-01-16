@@ -11,7 +11,7 @@ We use **SAML (Security Assertion Markup Language)**, a standard that permits id
 
 :::info Note
 
-SAML SSO is only available for companies on our Professional Plan. [Contact sales to learn more →](https://www.jotform.com/form/201282106053441)
+SAML/SSO Authentication is only available for companies on our Custom Plans. [Contact sales to learn more →](https://www.jotform.com/form/222891687756070)
 
 :::
 
