@@ -135,7 +135,7 @@ Do note that the price shown within the Holistics billing page is what you will 
 
 ### My usage page is empty / I cannot find my account's usage
 
-You account may have an custom deal with Holistics, please contact our support team (support@holistics.io) for any inquiry.
+You account may have a custom deal with Holistics, please contact our support team at support@holistics.io for more details.
 
 ### Switching to Monthly or Annual Subscription
 At the moment, this is not yet self-service accessible. Please contact your account manager or any of your admins can send an in-app support ticket with the Subcription/Billing ticket type and request to switch to a monthly or annual subscription.
