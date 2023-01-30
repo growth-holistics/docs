@@ -1,5 +1,6 @@
 ---
 title: "Download & export data"
+description: Export your Holistics reports and dashboards with ease
 ---
 
 Occasionally, you might find something interesting and want to export report/dashboards for a meeting or for sharing with others. Holistics provides a few ways for you to make an export:

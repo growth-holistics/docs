@@ -713,4 +713,4 @@ redirects:
     dst: /docs/dbt-core-intergration
 
   - src: /docs/data-schedules
-    dst: /docs/delivery
+    dst: /docs/delivery/export-data
