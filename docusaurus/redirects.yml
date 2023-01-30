@@ -711,3 +711,6 @@ redirects:
 
   - src: /docs/dbt-cli-integration
     dst: /docs/dbt-core-intergration
+    
+  - src: /docs/data-schedules
+    dst: /docs/delivery
