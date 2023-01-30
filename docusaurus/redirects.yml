@@ -714,3 +714,6 @@ redirects:
 
   - src: /docs/data-schedules
     dst: /docs/delivery/export-data
+
+  - src: /docs/delivery
+    dst: /docs/delivery/export-data
