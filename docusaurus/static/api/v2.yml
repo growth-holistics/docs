@@ -42,7 +42,7 @@ info:
     Below is the API subdomain corresponding with data center's region.
 
 
-    |Region                | URL                                | 
+    |Region                | URL                                |
 
     |----------------------|------------------------------------|
 
@@ -1672,10 +1672,10 @@ components:
             $ref: '#/components/schemas/BaseError'
     AsyncResult:
       description: >-
-        Async result.  
+        Async result.
 
         The operation will be executed asynchronously in a Job. You can check
-        Job status using [Jobs APIs](#tag/Jobs) 
+        Job status using [Jobs APIs](#tag/Jobs)
       content:
         application/json:
           schema:
@@ -2157,7 +2157,7 @@ paths:
           description: >2-
              Successful Response. You will be redirected to the exported file's secured URL on Amazon S3.
             Note that the response content type depends on your exported file.
-            `text/csv` below is just an example. 
+            `text/csv` below is just an example.
           content:
             text/csv:
               schema:
@@ -2166,6 +2166,18 @@ paths:
         '422':
           $ref: '#/components/responses/ExportJobNotReady'
   /data_alerts: {}
+  /data_alerts/{id}/submit_execute:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    post:
+      operationId: DataAlerts_SubmitExecute
+      summary: Execute a Data Alert
+      tags:
+        - Data Alerts
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+          description: Submit execute response
   /data_sources/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
@@ -2519,7 +2531,7 @@ tags:
       seconds) are divided by levels as the table below:
 
 
-      |    Level      |  Quota   |                
+      |    Level      |  Quota   |
       Note                                    |
 
       |---------------|----------|---------------------------------------------------------|
@@ -2558,18 +2570,22 @@ tags:
   - name: Jobs
     description: >-
       Async (asynchronous) operations are operations that are executed within a
-      background Job.  
+      background Job.
 
       If an API endpoint triggers an async operation, it will return an
-      AsyncResult response containing the background Job info.  
+      AsyncResult response containing the background Job info.
 
-      You can use the bellow APIs to poll for the updated Job status.  
+      You can use the bellow APIs to poll for the updated Job status.
   - name: Dashboards
     description: Reporting Dashboards
   - name: Dashboard Widgets
     description: Reporting Dashboard Widgets
   - name: Data Schedules
     description: Data delivery using automated schedules
+  - name: Data Alerts
+    description: >-
+      Send automatic notification to you and your team when the data meets
+      certain conditions
   - name: Exports
   - name: Data Modeling
     description: >-
