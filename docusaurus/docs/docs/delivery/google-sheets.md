@@ -1,10 +1,10 @@
 ---
 title: "Export Reports to Google Sheets"
 sidebar_label: "Push to Google Sheets"
+description: "Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet."
 ---
 
-
-In Holistics, Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet.
+Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet.
 
 This is useful when you want to push raw data from your database into Google Sheets, so that you can perform further reporting calculation within Google Sheets itself.
 
