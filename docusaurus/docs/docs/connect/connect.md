@@ -50,7 +50,7 @@ You can check out our [Data Security](/docs/data-security.md) policy for more in
 
 ### Can I connect to a local SQL database (for testing purpose)?
 
-Since Holistics is a cloud-based appplication, you will either need a public accessible IP or use a [SSH reverse tunnel](/docs/connect/connect-tunnel.md) to connect your localhost to Holistics app.
+Since Holistics is a cloud-based application, you will either need a public accessible IP or use a [SSH reverse tunnel](/docs/connect/connect-tunnel.md) to connect your localhost to Holistics app.
 
 Or you can consider using something like [ngrok](https://ngrok.com/) for testing purpose.
 
