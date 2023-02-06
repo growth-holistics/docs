@@ -66,7 +66,7 @@ Please make sure that Holistics's popup is allowed in your browser for the authe
 - Then just paste the URL and click Validate again. The pop-up will show to ask you to reconnect.
 
 :::info Note
-Please note that the old imports might be failed if the new account does not have permission to access them.
+Please note that the old imports might fail if the new account does not have permission to access them.
 :::
 
 ### 4. Advanced Settings
