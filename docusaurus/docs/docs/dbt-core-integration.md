@@ -132,7 +132,7 @@ We recommend that you should set up a re-sync strategy from your side so the fil
 Check out [this guide](dbt-cloud-integration) to integrate dbt Cloud with Holistics.
 
 
-### Why my metadata from dbt is not populated in Holistics, altouhh I have set up dbt integration successfully
+### Why my metadata from dbt is not populated in Holistics, although I have set up dbt integration successfully
 
 Sometimes, when you have done setting up the dbt integration, your dbt descriptions and lineage diagram are not populated in the related Holistics model.
 
