@@ -109,17 +109,6 @@ Model users_summary {
 
 ## FAQs
 
-### If I update my model's metadata in Holistics, will it propagate back to dbt docs?
-
-No. The direction is only one way (from dbt docs → Holistics).
-
-### What is the relationship between the dbt model and Holistics' table model for the same underlying database table?
-
-No direct relationship. Remember that there are 2 different concepts:
-
-- dbt model: A SQL query that gets persisted into a database table.
-- Holistics' Table Model: An abstraction on top of an existing database table.
-
 ### I have updated the dbt's metadata, will they automatically sync with Holistics?
 
 No. Currently, we don't support this yet.

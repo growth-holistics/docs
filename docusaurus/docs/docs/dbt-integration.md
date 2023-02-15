@@ -50,3 +50,16 @@ Currently, Holistics dbt integration only supports "connected metadata" function
 Holistics supports two ways to integrate with dbt. These are:
 - [dbt Cloud Integration](dbt-cloud-integration)
 - [dbt Core Integration](/docs/dbt-core-integration)
+
+## FAQs
+
+### If I update my model's metadata in Holistics, will it propagate back to dbt docs?
+
+No. The direction is only one way (from dbt docs → Holistics).
+
+### What is the relationship between the dbt model and Holistics' table model for the same underlying database table?
+
+No direct relationship. Remember that there are 2 different concepts:
+
+- dbt model: A SQL query that gets persisted into a database table.
+- Holistics' Table Model: An abstraction on top of an existing database table.
