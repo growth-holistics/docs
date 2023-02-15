@@ -138,7 +138,7 @@ Sometimes, when you have done setting up the dbt integration, your dbt descripti
 
 This is probably because your **targeted schema** when executing dbt run is different from the schema of the Holistics Model.
 
-This issue happens quite frequently when you have 2 table with the same name but in different schema in your Database (for e.g, `prod.users` table and `dev.users` table). And then when creating Holistics, you have accidentally select the users table in `dev` schema, while your dbt model has targeted to `prod` schema.
+This issue happens quite frequently when you have 2 tables with the same name but in different schema in your Database (for e.g, `prod.users` table and `dev.users` table). And then when creating Holistics, you have accidentally selected the users table in `dev` schema, while your dbt model has targeted to `prod` schema.
 
 ![dbt target schema incorrectly](https://cdn.holistics.io/docs/dbt-integration/dbt-metadata-schema.png)
 
