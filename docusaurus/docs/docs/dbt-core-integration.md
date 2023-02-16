@@ -143,3 +143,5 @@ This issue happens quite frequently when you have 2 table with the same name but
 ![dbt target schema incorrectly](https://cdn.holistics.io/docs/dbt-integration/dbt-metadata-schema.png)
 
 Since we detect the metadata from dbt by mapping our models with dbt models via schema and database name, you would need to ensure that the schema (table name) and database name match between dbt model and Holistics model.
+
+/Users/quynhethereal/Holistics/holistics/spec/integration/dashboard/dashboards_spec.rb

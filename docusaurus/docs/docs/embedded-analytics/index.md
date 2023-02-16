@@ -91,7 +91,7 @@ permissions = {
     {
       "path": "data_set_name.data_model_name.field_name",
       "operator": "expected_operator",
-      "modifier": null,
+      "modifier": nil,
       "values": [
       "your_expected_value"
       ]
@@ -101,7 +101,7 @@ permissions = {
     {
       "path": "data_set_name.data_model_name.field_name",
       "operator": "expected_operator",
-      "modifier": null,
+      "modifier": nil,
       "values": [
       "your_expected_value"
       ]
@@ -112,12 +112,13 @@ permissions = {
 
 # Filter Display Settings
 filters = {
-  "your_filter_name": {
-    "hidden": false/true,
-    "default_condition": {
-      "operator": "THE_OPERATOR",
-      "values": ["your default value"],
-      "modifier": "THE_MODIFIER"
+    "your_filter_name": {
+      "hidden": false/true,
+      "default_condition": {
+        "operator": "THE_OPERATOR",
+        "values": ["your default value"],
+        "modifier": "THE_MODIFIER"
+    }
   }
 }
 
