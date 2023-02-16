@@ -9,7 +9,7 @@ At this moment, our embedded analytics support an option to enable/disable the a
 
 If you don't want your users to download data, just simply set `"enable_export_data": false`. 
 
-```rb
+```ruby
 settings = {
   "enable_export_data": false
 }
@@ -38,6 +38,7 @@ permissions = {
 
 filters = {
   # filter display settings go here
+}
 
 drillthroughs = {
   # drill through settings go here
