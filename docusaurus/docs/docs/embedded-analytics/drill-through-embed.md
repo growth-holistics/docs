@@ -59,7 +59,7 @@ drillthroughs = {
 ```
 
 :::info Note
-In order to get the **id** of your destination dashboard, you could refer to the **its URL**.
+In order to get the **id** of your destination dashboard, you could refer to **its URL**.
 :::
 
 ![get dashboard id](https://cdn.holistics.io/v3/embedded-analytics/drill-through/get-url.png)
