@@ -16,6 +16,12 @@ description: "Create custom, reusable chart templates with Holistics' Custom Cha
 
 Sometimes, Holistics' default visualization types may not be enough for your business needs. You may want to use charts that we do not support yet, or create a more *customized* chart type with modifications specific to your organization. The **Custom Chart** feature is, therefore, introduced to **help you create custom, reusable chart templates** that accommodate your needs.
 
+## Video tutorial
+
+<figure class='video-container'>
+	<iframe width="100%" src="https://www.youtube-nocookie.com/embed/GKsga_fLNq8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</figure>
+
 ## High-level mechanism
 
 <!-- **Custom Chart** feature is designed to accommodate custom visualization needs.  -->
