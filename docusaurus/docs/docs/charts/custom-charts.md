@@ -18,6 +18,11 @@ Sometimes, Holistics' default visualization types may not be enough for your bus
 
 ## Video tutorial
 
+Below is a video tutorial of custom charts. The video covers:
+- What Custom chart is, and when you will need it
+- A quick look into how Custom chart works
+- A hands-on example of building a Custom chart from scratch.
+
 <figure class='video-container'>
 	<iframe width="100%" src="https://www.youtube-nocookie.com/embed/GKsga_fLNq8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </figure>
