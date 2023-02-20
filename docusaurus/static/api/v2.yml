@@ -42,7 +42,7 @@ info:
     Below is the API subdomain corresponding with data center's region.
 
 
-    |Region                | URL                                |
+    |Region                | URL                                | 
 
     |----------------------|------------------------------------|
 
@@ -1071,13 +1071,11 @@ components:
           properties:
             title:
               type: string
-              description: >-
-                Email subject. In default, source title will be used if title is
-                not available. Dynamic title:
-                https://docs.holistics.io/docs/delivery/email-schedules/#dynamic-variables
+              description: Slack message title
             message:
               type: string
             slack_channels:
+              description: Destination Slack channels where the Data Alert will be sent to
               type: array
               items:
                 type: object
@@ -1085,8 +1083,6 @@ components:
                   id:
                     type: string
                   name:
-                    type: string
-                  type:
                     type: string
         - $ref: '#/components/schemas/DataAlertDest'
       required:
@@ -1114,11 +1110,41 @@ components:
                   type: string
                   nullable: true
         aggregation:
+          description: >-
+            the aggregation that will be applied on the field when processing
+            the condition.
           type: string
           nullable: true
+          enum:
+            - sum
+            - avg
+            - max
+            - min
+            - running sum
+            - running avg
+            - running max
+            - running min
+            - count
+            - count distinct
+            - median
+            - stdev
+            - stdevp
+            - var
+            - varp
         transformation:
+          description: >-
+            the transformation that will be applied on the field when processing
+            the condition.
           type: string
           nullable: true
+          enum:
+            - datetrunc year
+            - datetrunc quarter
+            - datetrunc month
+            - datetrunc week
+            - datetrunc day
+            - datetrunc hour
+            - datetrunc minute
         condition:
           $ref: '#/components/schemas/Condition'
       required:
@@ -1148,7 +1174,13 @@ components:
             mapping:
               EmailDest: '#/components/schemas/DataAlertEmailDest'
               SlackDest: '#/components/schemas/DataAlertSlackDest'
+        dynamic_filter_presets:
+          type: array
+          items:
+            $ref: '#/components/schemas/DynamicFilterPreset'
         viz_conditions:
+          description: alert conditions for data alert.
+          nullable: true
           type: array
           items:
             $ref: '#/components/schemas/VizCondition'
@@ -1159,6 +1191,7 @@ components:
         - source_id
         - dest
         - schedule
+        - dynamic_filter_presets
     DataSource:
       type: object
       properties:
@@ -1672,10 +1705,10 @@ components:
             $ref: '#/components/schemas/BaseError'
     AsyncResult:
       description: >-
-        Async result.
+        Async result.  
 
         The operation will be executed asynchronously in a Job. You can check
-        Job status using [Jobs APIs](#tag/Jobs)
+        Job status using [Jobs APIs](#tag/Jobs) 
       content:
         application/json:
           schema:
@@ -1688,6 +1721,12 @@ components:
             $ref: '#/components/schemas/BaseError'
     InvalidOperationError:
       description: Invalid Operation.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BaseError'
+    RateLimitExceedError:
+      description: Rate Limit Exceed.
       content:
         application/json:
           schema:
@@ -2157,7 +2196,7 @@ paths:
           description: >2-
              Successful Response. You will be redirected to the exported file's secured URL on Amazon S3.
             Note that the response content type depends on your exported file.
-            `text/csv` below is just an example.
+            `text/csv` below is just an example. 
           content:
             text/csv:
               schema:
@@ -2165,7 +2204,172 @@ paths:
                 format: binary
         '422':
           $ref: '#/components/responses/ExportJobNotReady'
-  /data_alerts: {}
+  /data_alerts:
+    get:
+      operationId: DataAlerts_List
+      summary: List Data Alert
+      tags:
+        - Data Alerts
+      parameters:
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/SearchTerm'
+        - name: dest_type
+          in: query
+          description: Filter by destination type
+          schema:
+            type: string
+            enum:
+              - EmailDest
+              - SlackDest
+        - name: source_id
+          in: query
+          description: Filter by source id
+          schema:
+            type: integer
+        - name: source_type
+          in: query
+          description: Filter by source type
+          schema:
+            type: string
+            enum:
+              - DashboardWidget
+      responses:
+        '200':
+          description: List of Data Alerts
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      data_alerts:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/DataAlert'
+                  - $ref: '#/components/schemas/PaginationCursor'
+                required:
+                  - data_alerts
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+    post:
+      operationId: DataAlerts_Create
+      summary: Create Data Alerts
+      tags:
+        - Data Alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data_alert:
+                  $ref: '#/components/schemas/DataAlert'
+              required:
+                - data_alert
+      responses:
+        '201':
+          description: Data alert was created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data_alert:
+                    $ref: '#/components/schemas/DataAlert'
+                required:
+                  - data_alert
+        '400':
+          $ref: '#/components/responses/InvalidParametersError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
+  /data_alerts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    get:
+      operationId: DataAlerts_Get
+      summary: Get a Data Alert
+      tags:
+        - Data Alerts
+      responses:
+        '200':
+          description: A Data Alerts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data_alert:
+                    $ref: '#/components/schemas/DataAlert'
+                required:
+                  - data_alert
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    put:
+      operationId: DataAlerts_Update
+      summary: Update a Data Alert
+      tags:
+        - Data Alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data_alert:
+                  $ref: '#/components/schemas/DataAlert'
+              required:
+                - data_alert
+      responses:
+        '200':
+          description: Data Alert was updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data_alert:
+                    $ref: '#/components/schemas/DataAlert'
+                required:
+                  - data_alert
+    delete:
+      operationId: DataAlerts_Delete
+      summary: Delete a Data Alert
+      tags:
+        - Data Alerts
+      responses:
+        '200':
+          description: Data alert was deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+  /data_alerts/submit_execute:
+    post:
+      operationId: DataAlerts_SubmitExecuteTest
+      summary: Execute a Test Data Alert
+      tags:
+        - Data Alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                test_data_alert:
+                  $ref: '#/components/schemas/DataAlert'
+              required:
+                - test_data_alert
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+          description: Submit execute response
   /data_alerts/{id}/submit_execute:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
@@ -2214,6 +2418,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Message'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /data_sources/upload_dbt_manifest:
     post:
       operationId: DataSources_UploadDbtManifest
@@ -2295,6 +2501,8 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+        '429':
+          $ref: '#/components/responses/RateLimitExceedError'
     delete:
       operationId: DataSets_Delete
       summary: Delete a Data Set
@@ -2521,6 +2729,8 @@ tags:
 
 
       <SchemaDefinition schemaRef="#/components/schemas/_RecordError" />
+  - name: AML Studio
+    description: AML Studio APIs
   - name: Rate-Limiting
     description: >
       ## Overview
@@ -2531,7 +2741,7 @@ tags:
       seconds) are divided by levels as the table below:
 
 
-      |    Level      |  Quota   |
+      |    Level      |  Quota   |                
       Note                                    |
 
       |---------------|----------|---------------------------------------------------------|
@@ -2567,15 +2777,17 @@ tags:
 
       <span style="color:red">Retry-After</span>: <em>next_reset_time(only
       available when status code is 429)</em><br>
+  - name: Tutorials
+    description: "# Create Data Alerts using API\n\n\n\n## Introduction\n\n---\n\nIn Holistics, you can set up a system that sends you automatic notifications when data meets certain criteria, allowing you to make timely and strategic business decisions. This concept is called as <a href=\"https://docs.holistics.io/docs/delivery/data-alert\" target=\"_blank\"> **Data Alert.** </a>\n\nHolistics offers a\_[set of public API endpoints](https://docs.holistics.io/api/v2#tag/Data-Alerts)\_allowing clients to work with Data Alert. This tutorial shows you how to programmatically create these data alerts using the API.\n\n## The Use case\n\n---\n\nAssuming you are an e-commerce company that wants to track the number and status of orders placed on your platform. You can set up data alerts that trigger notifications when certain conditions are met, such as:\n\n1. **A number of orders placed in a specific time period exceed a certain threshold.**\n2. **A certain percentage of orders are canceled or marked as \"canceled\".**\n\nYou can receive these alerts through email or slack, and they can use this information to quickly respond to any issues or to make informed decisions about adjusting inventory or shipping processes.\n\nLet's walk through how we can create a data alert to **track your number of orders using Holistics API**.\n\n## High-level Approach\n\n---\n\nWe will use the API to create email data alerts. Specifically, we'll send a POST request to\_[Holistics create data alert API](https://docs.holistics.io/api/v2#operation/DataAlerts_Create).\n\nBefore that, we need to prepare the following:\n\n- A dashboard widget with relevant report\n- Holistics API Key: We need to setup the API key. Refer to\_[this guide](https://docs.holistics.io/api/v2#section/Authentication)\_for more info.\n\n## How to create a data alert via API\n\n---\n\n### Step **1. Preparing the dashboard widget**\n\nYou will need to create a dashboard widget containing the data of interest to you. In this example, I used this simple report that counts the total number of orders.\n\n![Untitled](https://cdn.holistics.io/docs/dashboards/dashboard.png)\n\n### Step 2: Making the API Call\n\nWe'll be using the following [endpoint](https://docs.holistics.io/api/v2#tag/Data-Alerts/operation/DataAlerts_Create):\n\n```jsx\nPOST https://secure.holistics.io/api/v2/data_alerts\n```\n\nThere are some notable configuration options in this request:\n\n- `schedule`: Specify how frequently the email schedule should be\n- `viz_conditions`: Specify what alert condition should be check on the report result. By configuring this, we can customize the alert for each alerting use case.\n- `dest`: Specify configurations regarding the alert delivery destination, e.g. the recipients' information.\n- `dynamic_filter_presets`: Specify what dynamic filters should be applied to the report. By configuring this, we can customize the report for each recipient.\n\nBelow is a sample request body. Refer to\_[Holistics API docs](https://docs.holistics.io/api/v2#tag/Data-Alerts/operation/DataAlerts_Create)\_for more information on these fields.\n\n![Untitled](https://cdn.holistics.io/docs/data-alert/samplereq.png)\n\n#### Dest field\n\n- `dest`:  Specify configurations regarding recipients' information\n    - `title`\_(string): Note that Holistics support\_[dynamic variables](https://docs.holistics.io/docs/delivery/email-schedules#dynamic-variables-support)\_in email title. For example, the title\_`Sales report for {{$today}}`\_sent on 29/09/2021 will be rendered as\_`Sales report for 2021-09-29 Wed`.\n    - `type`: This tells Holistics you want to receive notification via email: `EmailDest`  or Slack: `SlackDest`\n        - If you choose `SlackDest`, you will need to [get the id and the name of your slack channel](https://help.socialintents.com/article/148-how-to-find-your-slack-team-id-and-slack-channel-id#:~:text=the%20Team%20ID.-,Open%20any%20web%20browser%20and%20log%20in%20to%20your%20Slack,represents%20your%20Slack%20Channel%20ID.) for the `slack_channels` field\n\n#### Viz conditions\n\n- `viz_conditions`: Coming to the core of the alert, the condition to set data alert\n    - `field_path`: This is used to extract from a specific data model\n        - `field_name`: field name of the field in the data model you want to apply the condition.\n        - `model_id`: The id of the data model associated with the `field_name`\n        - You can get the `field_name` and `model_id` by following these steps\n            - From the widget id → [Get a dashboard widget](https://docs.holistics.io/api/v2#tag/Dashboard-Widgets/operation/DashboardWidgets_Get) (include_report=true) then extract `query_report.viz_settings.fields`, you can find the field you want to add condition then extract path`_hash` to get `model_id` and `field_name`\n    - `aggregation`: the aggregation that will be applied on the field when processing the condition.\n    - `transformation`: the transformation that will be applied on the field when processing the condition.\n    - `condition`: be applied on the Data Modeling layer to filter your data. Check out our document [here](https://docs.holistics.io/api/v2#section/DataModelingCondition) for more details.\n    - Example: you have a field `id` and want to check whether the number of it is greater than 35000\n\n      ```json\n      {\n        \"field_path\": {\n          \"field_name\": \"id\",\n          \"model_id\": 1\n        },\n        \"aggregation\": \"count\",\n        \"transformation\": null,\n        \"condition\": {\n          \"operator\": \"greater_than\",\n          \"modifier\": null,\n          \"values\": [35000],\n        },\n      }\n\n      ```\n\n\n#### Schedule\n\n`schedule`:\_This field is used to specify the schedule for your email schedule.\n\n`repeat`\_(string): You will need to input a\_`[crontab expression](https://crontab.guru/)` to let Holistics know how frequently you want your email schedule to run.\n\n#### Dashboard Filters\n\n`dynamic-filter-presets`\_is where you define your filter presets.\n\n`dynamic_filter_id`: To get your\_`filter_id`, send a request to\_[Dashboards#Get API](https://docs.holistics.io/api/v2#operation/Dashboards_Get)\_to get the dashboard info.\n\n`preset_conditions`: Let's go through our example to better illustrate this field.\n\nWe want to set a value for the filter by setting a preset condition.\_**A preset condition consists of an operator and a list of values.**\_Holistics supports various operators and provides several examples\_[here](https://docs.holistics.io/api/v2#section/DataModelingCondition).\n\nIn this case, we want to use operator\_`is`\_and set values to\_`customer_id`. By this, we mean the filter's default value equals exactly to\_`customer_id`.\n\nFinally, we also want to set up another dynamic filter preset to filter data to the whole of last week. Fortunately, Holistics allows a list of dynamic filter presets. For the Date Range filter, we similarly want to use operator\_`is`\_and set values to\_`\"last 7 days\"`.\n\nOur final\_`dynamic_filter_presets`\_object will look like this.\n\n```js\ndynamic_filter_presets = [\n  {\n    \"dynamic_filter_id\": MY_CUSTOMER_FILTER_ID,\n    \"preset_condition\": {\n      \"operator\": \"is\",\n      \"values\": [\n        customer_id\n      ]\n    }\n  },\n  {\n    \"dynamic_filter_id\": MY_DATE_RANGE_FILTER_ID,\n    \"preset_condition\": {\n      \"operator\": \"is\",\n      \"values\": [\n        \"last 7 days\"\n      ]\n    }\n  }\n]\n\n```\n\n\n### **Step 3: Verify to see if your data alert is created[](https://docs.holistics.io/api/v2/create-data-schedule#step-3-double-check-to-see-if-your-email-schedule-is-created)**\n\nThe request should now be ready. After sending it to Holistics, the server will respond with a\_[HTTP status response code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)\_to indicate whether the request was successful / failed.\n\nLastly, be sure to head over to the Holistics page to see if your data alert is created.\n\n![Untitled](https://cdn.holistics.io/docs/data-alert/doublecheck.png)\n\n### **Example script[](https://docs.holistics.io/api/v2/create-data-schedule#example-script)**\n\n---\n\nAn example script to send requests written in Ruby is available here:\n\n```ruby\n# install the neccessary dependencies for this script to work\nrequire \"bundler/inline\"\nrequire \"net/http\"\nrequire \"json\"\n\ngemfile do\n  source \"https://rubygems.org\"\n  gem \"net-http\"\nend\n\n# this the Holisitics API endpoint that we need to send our POST request to\nDATA_ALERT_ENDPOINT = URI(\"https://secure.holistics.io/api/v2/data_alerts\")\n\n# Step 1: Create a POST request to the endpoint below\nrequest = Net::HTTP::Post.new(DATA_ALERT_ENDPOINT)\n\n# Step 2: Provide your authentication information\nrequest[\"X-Holistics-Key\"] = \"mysecretAPIkey\"\n\n# Step 2.1: This line helps the system know that we are sending a JSON request\nrequest.content_type = \"application/json\"\n\n# Step 3: Provide information for your data alert in the request body\nrequest.body = {\n  \"data_alert\": {\n    \"title\": \"Tracking number of orders\",\n    \"source_id\": 41,\n    \"source_type\": \"DashboardWidget\",\n    # Conditions for the Alert to be Triggered\n    \"viz_conditions\": [\n      {\n        \"field_path\": {\n          \"field_name\": \"id\",\n          \"model_id\": 12\n        },\n        \"aggregation\": \"count\",\n        \"transformation\": null,\n        \"condition\": {\n          \"operator\": \"greater_than\",\n          \"modifier\": null,\n          \"values\": [35000]\n        }\n      }\n    ],\n    # Destination for the Alert\n    \"dest\": {\n      \"type\": \"EmailDest\",\n      \"title\": \"The number of orders has just exceeded than 35000\",\n      \"recipients\": [\n        \"admin@domain.com\"\n      ],\n      \"options\": {\n        \"body_text\": null\n      }\n    },\n    # Schedule for the Alert to be Triggered\n    \"schedule\": {\n      # Repeat Everyday at 7:00 AM\n      \"repeat\": \"0 7 * * *\",\n      \"paused\": false\n    },\n    # Dynamic Filter Presets for the Alert\n    \"dynamic_filter_presets\": [\n      {\n        \"preset_condition\": {\n          \"operator\": \"is\",\n          \"modifier\": null,\n          \"values\": [\"VN\", \"SG\"],\n        },\n        \"dynamic_filter_id\": 1\n      },\n      {\n        \"preset_condition\": {\n          \"operator\": \"is\",\n          \"modifier\": null,\n          \"values\": [\n              \"Male\"\n          ],\n        },\n        \"dynamic_filter_id\": 2\n      }\n    ]\n  }\n}.to_json\n\n# Step 4: Send the request to Holistics!\nresponse = Net::HTTP.start(\n  DATA_ALERT_ENDPOINT.hostname,\n  DATA_ALERT_ENDPOINT.port,\n  :use_ssl => DATA_ALERxT_ENDPOINT.scheme == \"https\",\n) do |https|\n  https.request(request)\nend\n\n# Optional: Output the result into the terminal\nputs [response.code,response.message].join(' ')\n```"
   - name: Jobs
     description: >-
       Async (asynchronous) operations are operations that are executed within a
-      background Job.
+      background Job.  
 
       If an API endpoint triggers an async operation, it will return an
-      AsyncResult response containing the background Job info.
+      AsyncResult response containing the background Job info.  
 
-      You can use the bellow APIs to poll for the updated Job status.
+      You can use the bellow APIs to poll for the updated Job status.  
   - name: Dashboards
     description: Reporting Dashboards
   - name: Dashboard Widgets
