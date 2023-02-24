@@ -1,6 +1,6 @@
 ---
 title: 'Data Retention Period'
-description: This page describes Holistics data retention period
+description: "What kind of data Holistics holds and what's the retention period of those data."
 ---
 
 This page describes Holistics data retention policy.
