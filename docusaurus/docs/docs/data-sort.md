@@ -48,15 +48,43 @@ Holistics allows viewers to quickly sort tables and pivot tables when viewing th
 
 ## Sort mechanism
 
-### Sort and row limit
+### Visualization types that support Sort
 
-The sort mechanism differs between tabular and non-tabular visualizations.
+- Tabular visualization:
+  - Table
+  - Pivot table
 
-- In tables and pivot tables, the sort will be applied before row limit is applied.
-- In other visualization types, the sort will be applied after row limit is applied.
+- Non-tabular visualization:
+  - Area chart
+  - Line chart
+  - Column chart
+  - Bar chart
+  - Combination chart
+  - Pie chart
+  - Pyramid chart
+  - Funnel chart
 
+### Sort and row limit execution order
+
+By default, in both tabular and non-tabular visualizations, the sort will be applied **AFTER** row limit is applied
+
+If you want to override the default behavior i.e having the sort be applied **BEFORE** row limit, please reach out to us at `support@holistics.io`. At this time, only the sort-limit order in tabular visualizations can be overridden.
+
+Therefore, after being overridden:
+
+- Tabular visualizations: The sort is applied before row limit
+- Non-tabular visualizations: The sort is applied after row limit (same as before)
 
 > Note: If you are sorting a business calculation field, the sort will be applied after the row limit is applied.
+
+### Explanation for the default sort-limit order
+You might find the default behavior counter-intuitive, especially if you are familiar with the SQL execution order.
+
+By default, Holistics limits the number of rows by adding a LIMIT clause to the query that is sent to the database. After that, when you use the sorting function in Visualization Settings, the sort is applied directly to the chart without adding an ORDER BY clause to the generated SQL.
+
+This also explains the caution in [Limiting data](https://docs.holistics.io/docs/filter-data#limiting-data) section of the docs
+
+![Sort-limit-order](https://cdn.holistics.io/docs/v3/sort/sort-limit-execution-order.png)
 
 ### Sort direction
 
@@ -78,20 +106,12 @@ The sort order determines the sequence the data is sorted. For example: you want
 
 The vertical order of the fields in the **Sort** section in Visualization Settings indicates the sort order applied in the underlying query. In particular, the field with the upper position will be sorted first.
 
-### Visualization types that support Sort
-
-- Table
-- Pivot table
-- Area chart
-- Line chart
-- Column chart
-- Bar chart
-- Combination chart
-- Pie chart
-- Pyramid chart
-- Funnel chart
-
 ## FAQs
+
+### Can I use ORDER BY clause in Query Model to override the default row-limit order?
+**No**, you can not use ORDER BY in Query Model to override the default row-limit order.
+
+The reason is because when Holistics build Query Model, SQL query inside the model is wrapped as a subquery. Depending on the database logic, **ORDER BY clause in a subquery may not be respected in the outer query**, which could lead to an unexpected result.
 
 ### Can I find the top/bottom N items using the sorting function?
 
