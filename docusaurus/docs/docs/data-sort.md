@@ -1,5 +1,6 @@
 ---
 title: "Sorting Data in your Visualization"
+description: "How to sorting data in your visualization to present it in a more meaningful way"
 ---
 
 ## Introduction
@@ -78,11 +79,9 @@ Therefore, after being overridden:
 > Note: If you are sorting a business calculation field, the sort will be applied after the row limit is applied.
 
 ### Explanation for the default sort-limit order
-You might find the default behavior counter-intuitive, especially if you are familiar with the SQL execution order.
-
 By default, Holistics limits the number of rows by adding a LIMIT clause to the query that is sent to the database. After that, when you use the sorting function in Visualization Settings, the sort is applied directly to the chart without adding an ORDER BY clause to the generated SQL.
 
-This also explains the caution in [Limiting data](https://docs.holistics.io/docs/filter-data#limiting-data) section of the docs
+This also explains the caution in [Limiting data](filter-data.md#limiting-data) section of the docs.
 
 ![Sort-limit-order](https://cdn.holistics.io/docs/v3/sort/sort-limit-execution-order.png)
 
@@ -109,7 +108,7 @@ The vertical order of the fields in the **Sort** section in Visualization Settin
 ## FAQs
 
 ### Can I use ORDER BY clause in Query Model to override the default row-limit order?
-**No**, you can not use ORDER BY in Query Model to override the default row-limit order.
+**No**, you cannot use ORDER BY in Query Model to override the default row-limit order.
 
 The reason is because when Holistics build Query Model, SQL query inside the model is wrapped as a subquery. Depending on the database logic, **ORDER BY clause in a subquery may not be respected in the outer query**, which could lead to an unexpected result.
 
