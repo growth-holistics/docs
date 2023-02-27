@@ -1,6 +1,6 @@
 ---
 title: "Sorting Data in your Visualization"
-description: "How to sorting data in your visualization to present it in a more meaningful way"
+description: "How to sort data in your visualization to present it in a more meaningful way"
 ---
 
 ## Introduction
