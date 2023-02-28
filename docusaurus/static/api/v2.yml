@@ -200,7 +200,6 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/ConditionValue'
-              minItems: 1
           example:
             operator: is
             values:
@@ -2608,10 +2607,104 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
-  /users/invite: {}
+  /users/invite:
+    post:
+      operationId: Users_Invite
+      summary: Invite Multiple Users
+      tags:
+        - Users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                emails:
+                  description: List of user emails to invite.
+                  type: array
+                  items:
+                    type: string
+                role:
+                  description: Role that will be applied to specified users.
+                  allOf:
+                    - $ref: '#/components/schemas/UserRole'
+                allow_authentication_token:
+                  description: Allow users to have API access.
+                  type: boolean
+                enable_export_data:
+                  description: >-
+                    [(Enterprise feature) Allow/disallow exporting
+                    data](https://docs.holistics.io/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
+                  type: boolean
+                group_ids:
+                  description: List of group ids that the users will be assigned to.
+                  type: array
+                  items:
+                    type: integer
+                message:
+                  description: Greeting message that will be sent to all user emails.
+                  type: string
+              required:
+                - emails
+                - role
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidEmailsInvitationError'
   /users/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
+    put:
+      operationId: Users_Update
+      summary: Update User
+      tags:
+        - Users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user:
+                  type: object
+                  properties:
+                    email:
+                      description: User email.
+                      type: string
+                    password:
+                      description: User password.
+                      type: string
+                    name:
+                      description: User name.
+                      type: string
+                    role:
+                      allOf:
+                        - $ref: '#/components/schemas/UserRole'
+                    allow_authentication_token:
+                      description: Allow user to have API access.
+                      type: boolean
+                    enable_export_data:
+                      description: >-
+                        [(Enterprise feature) Allow/disallow exporting
+                        data](https://docs.holistics.io/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
+                      type: boolean
+                    group_ids:
+                      description: List of new group ids that the user will be assigned to.
+                      type: array
+                      items:
+                        type: integer
+      responses:
+        '200':
+          description: The updated user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /dependencies/downstream_dependencies:
     get:
       operationId: Dependencies_DownstreamDependencies
@@ -2814,6 +2907,8 @@ tags:
 
       Get ids of objects which are dependent on the object you input. The
       response schema varies based on the input type and its current dependants.
+  - name: Users
+    description: Users management
   - name: Billing
     description: Billing for Holistics
   - name: Accounts
