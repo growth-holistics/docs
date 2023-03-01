@@ -1,6 +1,12 @@
 ---
 title: "Import Model"
+description: "Data model created when you import when loading data from other sources using Holistics"
 ---
+
+:::caution
+Since Holistics 4.0 [does not support Extract & Load use cases](3.0-vs-4.0.md#notes), Import Model will not be available in Holistics 4.0.
+::: 
+
 ## Definition
 
 In Holistics, Import Model is a data model created when you want to **import data from other data source into SQL database** (EL in ELT).
