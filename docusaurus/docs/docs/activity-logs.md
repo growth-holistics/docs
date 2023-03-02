@@ -1,5 +1,6 @@
 ---
 title: "Actitivity Logs"
+description: "The Activity Logs Dashboard is a realtime audit trail that documents each user’s activities, including what resources they have viewed/ made changes to, timestamp of dates and times and even their IP addresses."
 ---
 
 ## What is the Activity Monitoring Dashboard?
@@ -153,3 +154,7 @@ Below is the list of all target classes in Holistics.
     </tr>
 </table>
 </div>
+
+## Data Retention Period
+
+Please refer to our [Data Retention Policy](data-retention-period) for more information.

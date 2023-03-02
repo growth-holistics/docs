@@ -1,5 +1,6 @@
 ---
 title: 'Usage Monitoring (Beta)'
+description: "Usage Monitoring is a real-time tool that displays internal monitoring metrics related to the usage and activities of your organization’s dashboards."
 ---
 
 ## What is Usage Monitoring dashboard
@@ -65,3 +66,8 @@ You can download the data of Usage Monitoring dashboard & its widgets.
 
 - At the moment, this dashboard only contains usage data of Dashboard. Other objects such as Dataset and Model are not included.
 - If you have any requests of other usage metrics, please reach out to us via Usage Monitoring dashboard’s Feedback form or Support tickets.
+
+
+## Data Retention Period
+
+Please refer to our [Data Retention Policy](data-retention-period) for more information.
