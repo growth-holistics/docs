@@ -104,3 +104,8 @@ This filter is useful to discover all jobs that have been fired by a particular 
 </table>
 </div>
 
+
+## Data Retention Period
+
+Please refer to our [Data Retention Policy](data-retention-period) for more information.
+
