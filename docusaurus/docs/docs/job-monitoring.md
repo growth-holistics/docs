@@ -1,6 +1,12 @@
 ---
 title: "Job Monitoring"
+description: "Job Monitoring Dashboard records in realtime every job executed against your resources, timestamp of dates and times, status and the user who triggered the jobs."
 ---
+
+:::tip Knowledge Checkpoint
+We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+- [Job Queues and Workers](job-queues-and-workers)
+:::
 
 
 ## What is the Job Monitoring Dashboard?
