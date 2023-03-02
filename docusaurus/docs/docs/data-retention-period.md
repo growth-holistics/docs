@@ -1,6 +1,6 @@
 ---
 title: 'Data Retention Period'
-description: "What kind of data Holistics holds and what's the retention period of those data."
+description: "On this page, you can find information about the types of data that Holistics stores and how long it retains them."
 ---
 
 This page describes Holistics data retention policy.
@@ -13,9 +13,9 @@ Refer to this table below for Holistics [monitoring log](monitoring-dashboard-in
 
 | Dashboard Type &nbsp &nbsp &nbsp | Retention Period |
 | -------------------------------- | ------------------------- |
-| Activity Logs                    | <center>6 months</center>        |
-| Jobs Monitoring                  | <center>3 months</center>        |
-| Usage Monitoring                  | <center>180 days</center>        |
+| [Activity Logs](activity-logs)                    | <center>6 months</center>        |
+| [Jobs Monitoring](job-monitoring)                  | <center>3 months</center>        |
+| [Usage Monitoring](usage-monitoring)                  | <center>180 days</center>        |
 
 
 ## For Deactivated Customers
