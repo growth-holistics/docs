@@ -55,5 +55,5 @@ Once you are happy with your changes in Development, you can Deploy to Productio
 
 There are some notes about Holistics deployment 
 
-- **[Only applicable to AML 1.0]** Do remember to include the dataset you want to deploy in the `index.aml` file. For more information regarding this file, refer to [the index.aml file](../../index-aml-file).
+- **[Only applicable to AML 1.0]** Do remember to include the dataset you want to deploy in the `index.aml` file. For more information regarding this file, refer to [the index.aml file](index-aml-file.md).
 - If you do not integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), while the project is being deployed, other people cannot save their changes.

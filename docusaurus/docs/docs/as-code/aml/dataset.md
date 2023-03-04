@@ -146,12 +146,12 @@ Dataset raw_ecommerce {
 
 :::caution
 
-This page is applicable to **AML 1.0** only. AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](../../index-aml-file).
+This page is applicable to **AML 1.0** only. AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](../development/index-aml-file.md).
 :::
 
 <!-- ![](https://cdn.holistics.io/docs/aml/issue.png) -->
 
-See [Your Dataset is able to be explored in Preview mode, but it is not available in Production](../../index-aml-file#your-dataset-is-able-to-be-explored-in-preview-mode-but-it-is-not-available-in-production) for mor information.
+See [Your Dataset is able to be explored in Preview mode, but it is not available in Production](../development/index-aml-file.md#your-dataset-is-able-to-be-explored-in-preview-mode-but-it-is-not-available-in-production) for mor information.
 
 <!-- If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
 

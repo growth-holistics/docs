@@ -213,7 +213,7 @@ values={[
   <TabItem value="1.0">
 
 :::caution This section below is only applicable to AML 1.0
-AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](../index-aml-file).
+AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](development/index-aml-file).
 ::: 
 
 **Extra step for AML 1.0:** Do note that before deploying, you need to create a file called `index.aml` and include all the links to the datasets that you wish to deploy to production for your Business Users to explore.

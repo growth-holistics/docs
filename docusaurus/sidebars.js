@@ -702,7 +702,7 @@ module.exports = {
         // 'guides/third-party-models',
         'guides/consolidate-data-from-different-sources',
         'guides/import-data-from-google-sheet',
-        'docs/google-analytics-setup'
+        // 'docs/google-analytics-setup'
       ],
     },
     {
@@ -787,7 +787,7 @@ module.exports = {
     },
 
     {
-      label: 'Quobe',
+      label: 'Qubole',
       type: 'category',
       items: ['faqs/quobe-query-errors'],
     },
