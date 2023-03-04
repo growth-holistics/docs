@@ -3,6 +3,10 @@ title: "AMQL"
 description: "Enable data analysts to define analytics logic in code. Designed for anyone who works with analytics queries and want better reusability, composability, development productivity than currently possible."
 ---
 
+:::info
+AMQL is still in active development. If you're interested in trying out, please reach out to your Holistics account manager.
+:::
+
 ## What is AMQL?
 
 AMQL (Analytics Modeling & Querying Language) is **an integrated set of 2 analytics-as-code languages** designed by Holistics to enable data analysts to define analytics logic in code:
