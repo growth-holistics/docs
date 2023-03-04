@@ -1,6 +1,11 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+
+  - src: /docs/index-aml-file
+    dst: /docs/as-code/development/index-aml-file
+
+
   - src: /docs/holistics-expression
     dst: /docs/expression
 
