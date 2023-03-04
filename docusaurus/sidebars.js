@@ -785,12 +785,11 @@ module.exports = {
       type: 'category',
       items: ['faqs/flow-based-scheduling-with-airflow'],
     },
-
-    {
-      label: 'Qubole',
-      type: 'category',
-      items: ['faqs/quobe-query-errors'],
-    },
+    // {
+    //   label: 'Qubole',
+    //   type: 'category',
+    //   items: ['faqs/quobe-query-errors'],
+    // },
     {
       label: 'Google Spreadsheets',
       type: 'category',
