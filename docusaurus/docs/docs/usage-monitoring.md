@@ -3,6 +3,10 @@ title: 'Usage Monitoring (Beta)'
 description: "Usage Monitoring is a real-time tool that displays internal monitoring metrics related to the usage and activities of your organization’s dashboards."
 ---
 
+:::tip Resource
+Usage Monitoring dashboard is currently **in beta**. Kindly submit this [**Beta Early Interest form**](https://form.jotform.com/230511857392457?betaFeature=Usage%20Monitoring) to join the beta today!
+:::
+
 ## What is Usage Monitoring dashboard
 
 Usage Monitoring is a real-time tool that displays internal monitoring metrics related to the usage and activities of your organization’s dashboards. 
