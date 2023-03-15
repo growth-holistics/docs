@@ -53,7 +53,8 @@ Furthermore, depending on the nature of the job, it will be classified into diff
 
 :::info New Job Statuses
 We are rolling out new Job Statuses to make them more intuitive.  
-Please refer to this [Community post](https://community.holistics.io/t/survey-on-new-holistics-job-statuses/1269) for more details.
+Please refer to this [Community post](https://community.holistics.io/t/survey-on-new-holistics-job-statuses/1269) for more details.  
+Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>created</i> and <i>queued</i>).
 :::
 
 <table>
@@ -69,7 +70,7 @@ Please refer to this [Community post](https://community.holistics.io/t/survey-on
 <tbody>
   <tr>
     <td><b>created</b></td>
-    <td>When a job is first triggered (whenever you click <i>Submit</i> or <i>Create</i> button), it will have <b>created</b> status.
+    <td><s>When a job is first triggered (whenever you click <i>Submit</i> or <i>Create</i> button), it will have <b>created</b> status.</s>
     </td>
     <td><i><b>pending</b></i></td>
     <td><i>This job is waiting for an available job worker in your workspace.</i></td>
@@ -77,7 +78,7 @@ Please refer to this [Community post](https://community.holistics.io/t/survey-on
 
   <tr>
     <td><b>queued</b></td>
-    <td> Depend on the default slot limit of <b>a specific queue</b> in your tenant/company, if the slot is currently <b>not fully occupied</b>, the <b>created</b> job will be <b>queued</b>.
+    <td><s> Depend on the default slot limit of <b>a specific queue</b> in your tenant/company, if the slot is currently <b>not fully occupied</b>, the <b>created</b> job will be <b>queued</b>.</s>
     </td>
     <td><i><b>starting</b></i></td>
     <td><i>This job is being picked up/started by an available job worker and is going to be executed shortly.</i></td>
@@ -85,7 +86,7 @@ Please refer to this [Community post](https://community.holistics.io/t/survey-on
 
   <tr>
     <td><b>running</b></td>
-    <td>  Depend on the available slots of our concurrent running workers, Holistics will then <b>execute/run</b> jobs which are currently being <b>queued</b>.
+    <td><s>  Depend on the available slots of our concurrent running workers, Holistics will then <b>execute/run</b> jobs which are currently being <b>queued</b>.</s>
     </td>
     <td><i><b>running</b></i></td>
     <td><i>This job is being executed by a job worker.</i></td>
