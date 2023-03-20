@@ -1,5 +1,6 @@
 ---
 title: "Aggregating data"
+description: "Aggregate dimensions in Holistics to create new temporary measure field"
 ---
 In Holistics, you can aggregate dimensions. When you aggregate a dimension, you create a new temporary measure field. The type of aggregation applied varies depending on the context of the report.
 There are three ways to aggregate your data:
