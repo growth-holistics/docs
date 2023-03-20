@@ -16,17 +16,14 @@ You can check this [official docs from Google](https://cloud.google.com/iam/docs
 
 ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq-service-account-permissions.png)
 
-Holistics only need some of these permissions to run on your BigQuery data warehouse. For a quick start, we recommend you to create a Google service account with the **BigQuery User** role.
+Holistics needs some of these permissions to run on your BigQuery data warehouse. For a quick start, we recommend you to create a Google service account with **BigQuery User**, **BigQuery Job User**, and **BigQuery Data Viewer** roles.
+- **BigQuery User** (to provide permissions to run jobs)
+- **BigQuery Job User** (to execute queries)
+- **BigQuery Data Viewer** (to get table metadata)
 
-If you want to have finer control of what Holistics can do on your BigQuery, here are some other alternatives:
+Or you can create a custom role that includes the following permissions: `bigquery.tables.getData`, `bigquery.jobs.create`, and `bigquery.tables.get`.
 
-- If you want Holistics to **only read from BigQuery**, the Google service account must have at least:
-  - **BigQuery Job User** (to execute queries)
-  - **BigQuery Data Viewer** (to get data from tables)
-
-  Or any role which has: `bigquery.tables.getData` and `bigquery.jobs.create` permissions.
-
-- If you only want to import, transform data/persist your models to your BigQuery, Holistics will need **permission to create/edit tables**. One of these roles will suffice:
+- If you also want to import, transform data/persist your models to your BigQuery, Holistics will need **permission to create/edit tables**. One of these roles will suffice:
   - **BigQuery Data Editor**
   - **BigQuery Data Owner**
 

@@ -1,6 +1,6 @@
 ---
 title: "Data Centers"
-description: "Holistics offers three reliable data centers, located in Singapore, Frankfurt, and San Francisco. Find out more about data center migration, logging in to a different data center, and how to prepare for migration on your website"
+description: "Manage your data centers with Holistics. Learn how to setup, configure, and migrate your data sources"
 ---
 
 ## Holistics’ Data Centers

@@ -1,5 +1,6 @@
 ---
 title: "Data Types"
+description: "Learn about various data types in Holistics, and how they are used in data analysis and visualization"
 ---
 
 ## Holistics's Generic Data Types

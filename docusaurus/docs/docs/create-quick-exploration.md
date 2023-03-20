@@ -1,5 +1,6 @@
 ---
 title: "Creating an exploration"
+description: ""
 ---
 
 ## Start exploring by dragging fields

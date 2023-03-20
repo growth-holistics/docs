@@ -1,6 +1,6 @@
 ---
 title: "Create a Dashboard"
-description: "Creating a dashboard in Holistics"
+description: "Learn how to create a dashboard in Holistics"
 id: 'create-dashboard'
 ---
 

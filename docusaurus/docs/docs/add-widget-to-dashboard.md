@@ -1,7 +1,7 @@
 ---
 title: "Add Widgets to Dashboard"
 id: 'add-widget'
-description: "Adding widgets or saving exploration results for quick access and enhance your data analysis experience"
+description: "Discover how to add widgets to dashboard for insightful and unique data representation"
 ---
 
 After creating a dashboard, you can start adding widgets directly from the dashboard page, or save your data exploration results into the dashboard.
