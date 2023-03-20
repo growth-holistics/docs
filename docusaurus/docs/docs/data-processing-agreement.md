@@ -1,5 +1,6 @@
 ---
 title: 'Data Processing Agreement'
+description: "You can find information about the Data Processing Agreement in Holistics here"
 ---
 
 <head>

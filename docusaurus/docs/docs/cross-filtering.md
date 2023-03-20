@@ -1,5 +1,6 @@
 ---
 title: Cross-filtering
+description: "Cross-filtering in Holistics helps improve data exploration and simplifies interaction with dashboard data"
 slug: /docs/cross-filtering
 ---
 

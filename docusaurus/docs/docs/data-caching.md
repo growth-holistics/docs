@@ -1,5 +1,6 @@
 ---
 title: "Caching Mechanism (Cache)"
+description: "Holistics'caching mechanism optimizes dashboard performance and reduces costs by storing frequently-accessed query data to speed up user interactions and minimize database usage"
 ---
 ## Introduction 
 

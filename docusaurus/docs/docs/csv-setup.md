@@ -1,5 +1,6 @@
 ---
 title: "CSV Setup"
+description: "This page describes how to set up CSV in Holistics"
 id: csv-setup
 ---
 # Model your CSV data

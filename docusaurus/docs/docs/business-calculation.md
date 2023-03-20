@@ -1,5 +1,6 @@
 ---
 title: "Business Calculation"
+description: "Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities"
 id: business-calculation
 ---
 
