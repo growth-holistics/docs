@@ -1,5 +1,6 @@
 ---
 title: "Concurrent Workers"
+description: "Understand the power of Concurrent Workers in Holistics - the job queueing function that controls concurrent database queries for smooth SQL processing"
 ---
 ## What is a Concurrent Worker?
 

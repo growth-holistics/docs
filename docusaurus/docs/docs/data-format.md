@@ -1,6 +1,6 @@
 ---
 title: "Data Formats"
-description: "Holistics provides users with a variety of formatting options to suit their display needs. Users can set a field's data format in either the visualization settings or the data modeling layer, allowing for flexibility and customization in the presentation of data"
+description: "Holistics offers formatting options for custom display needs. Users set data format in visualization or data modeling layer for flexible data presentation"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:

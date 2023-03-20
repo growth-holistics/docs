@@ -1,6 +1,6 @@
 ---
 title: "Enriching Models with Metadata"
-description: "Holistics' models enhance the comprehensibility of database tables and columns by adding metadata, providing more context to tables and fields for improved understanding across an entire organization."
+description: "Holistics helps enhance the comprehensibility of database tables and columns by adding metadata, providing more context to tables and fields"
 ---
 
 Normally database tables and columns are not end-user friendly. Their names can be incomprehensible to business users, and there is no context about what kind of information a table/column holds. With Holistics's models, you can freely add metadata to give more context to tables and fields, so everyone in your organization can better understand your data.
