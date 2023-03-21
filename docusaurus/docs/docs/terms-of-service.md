@@ -16,7 +16,7 @@ _Last Updated: 20 March 2023 (from 02 June 2020)_
 1. "Holistics" refers to Holistics Software Pte Ltd, a private company limited by shares in Singapore.
 2. "Subscription Service" or "Service" refers to the software, professional services and technical support services consisting of either (or all of)
     1. Holistics Software
-        * Holistics Cloud Business Intelligenc (www.holistics.io)
+        * Holistics Cloud Business Intelligence (www.holistics.io)
         * dbdiagram (https://dbdiagram.io/) 
         * dbdocs (https://dbdocs.io/)
     2. All proprietary technology (software, hardware, processes, algorithms, user interfaces, know-how, techniques, templates, designs and other tangible or intangible technical material or information) of Holistics
@@ -25,7 +25,7 @@ _Last Updated: 20 March 2023 (from 02 June 2020)_
 3.  "Order Form" refers to the purchase confirmation of Holistics Service from Customer,from a document identifying the Subscription Service, Pricing Metrics and Price signed by a duly authorized representative of the Customer and made available by Holistics pursuant to this TOS.
 4. "Pricing Metrics" refers to the value metrics that Holistics charges for the users and usage of the Subscription Service described in the Order Form or Pricing Page
 5. "Party" refers to the business entity of either Holistics or the Customer.
-6. "Customer Database" refers to the business data records stored in the customer database that is successfully connected to Holistics software, which will be classified as confidential information.
+6. "Customer Database" refers to the business data records stored in the customer database that is successfully connected to Holistics software, which will be classified as confidential information.
 
 
 ## 2. General Terms of Service
