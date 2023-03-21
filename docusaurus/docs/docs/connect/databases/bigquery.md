@@ -16,7 +16,7 @@ You can check this [official docs from Google](https://cloud.google.com/iam/docs
 
 ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq-service-account-permissions.png)
 
-Holistics needs some of these permissions to run on your BigQuery data warehouse. For a quick start, we recommend you to create a Google service account with **BigQuery User**, **BigQuery Job User**, and **BigQuery Data Viewer** roles.
+Holistics needs some of these permissions to run on your BigQuery data warehouse. For a quick start, we recommend you to create a Google service account with the following roles:
 - **BigQuery User** (to provide permissions to run jobs)
 - **BigQuery Job User** (to execute queries)
 - **BigQuery Data Viewer** (to get table metadata)

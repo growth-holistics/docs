@@ -6,15 +6,22 @@ title: Terms of Service
 To download our Terms of Service, visit:  https://r.holistics.io/terms. Click on **File >** <span style= {{ verticalAlign: "middle" }} class="material-icons">download </span> **Download As** then select your preferred format.  
 :::
 
-_Updated: 2 June 2020_
+_Last Updated: 20 March 2023 (from 02 June 20220)_
+- Section 1 (Definitions): Included dbdiagram and dbdocs into definition of subscription service.
+- Section 6 (Invoiced Payment Method): Removed Section 6(7) as it is already addressed in Section 4(5).
+
 
 ## 1. Definitions
 
 1. "Holistics" refers to Holistics Software Pte Ltd, a private company limited by shares in Singapore.
-2. "Subscription Service" or "Service" refers to the cloud business intelligence software, professional services and technical support services provided by Holistics at the website (https://www.holistics.io/), consisting of
-    1. all proprietary technology (software, hardware, processes, algorithms, user interfaces, know-how, techniques, templates, designs and other tangible or intangible technical material or information) of Holistics,
-    2. licensors and service providers used by Holistics to provide the Subscription Services;
-    3. Holistics Virtual Analyst Professional Services and Customer Support
+2. "Subscription Service" or "Service" refers to the software, professional services and technical support services consisting of either (or all of)
+    1. Holistics Software
+        * Holistics Cloud Business Intelligenc (www.holistics.io)
+        * dbdiagram (https://dbdiagram.io/) 
+        * dbdocs (https://dbdocs.io/)
+    2. All proprietary technology (software, hardware, processes, algorithms, user interfaces, know-how, techniques, templates, designs and other tangible or intangible technical material or information) of Holistics
+    3. Licensors and service providers used by Holistics to provide the Subscription Services;
+    4. Holistics Virtual Analyst Professional Services and Customer Support
 3.  "Order Form" refers to the purchase confirmation of Holistics Service from Customer,from a document identifying the Subscription Service, Pricing Metrics and Price signed by a duly authorized representative of the Customer and made available by Holistics pursuant to this TOS.
 4. "Pricing Metrics" refers to the value metrics that Holistics charges for the users and usage of the Subscription Service described in the Order Form or Pricing Page
 5. "Party" refers to the business entity of either Holistics or the Customer.
@@ -64,12 +71,12 @@ Holistics reserve the right to revise prices by providing written notice to the 
 1. Invoice Payment Modes will only be applicable for Customers
     1. On the Enterprise Subscription plan
     2. Billed on an annual subscription
-3. Customer understands that an admin charge (specified in the Order Form) will apply for each invoice sent to Customers not on (a).
-4. All Subscription Services fees will be invoiced in advance as set forth in the applicable Order Form.
-5. Except as otherwise set forth in the applicable Order Form, Customer agrees to pay all invoiced amounts within the stipulated payment terms period on the invoice.
-6. For international telegraphic transfers, Customer and Holistics will be responsible for the transaction fees for each other’s own respective banks or financial institution.
-7. Late payments made to the service are subject to a penalty of an extra 1.5% of the subscription price as per the latest currency exchange rate from the date of default by the user, per month of active subscription.
-8. If any amounts owed by Customer for the Service are overdue for at least thirty (30) days, Holistics may, without limiting Holistics’ other rights and remedies, suspend Customer’s access to the Services until such amounts are paid in full.
+2. Customer understands that an admin charge (specified in the Order Form) will apply for each invoice sent to Customers not on (a).
+3. All Subscription Services fees will be invoiced in advance as set forth in the applicable Order Form.
+4. Except as otherwise set forth in the applicable Order Form, Customer agrees to pay all invoiced amounts within the stipulated payment terms period on the invoice.
+5. For international telegraphic transfers, Customer and Holistics will be responsible for the transaction fees for each other’s own respective banks or financial institution.
+6. Late payments made to the service are subject to a penalty of an extra 1.5% of the subscription price as per the latest currency exchange rate from the date of default by the user, per month of active subscription.
+
 
 
 ## 7. Customer Data, Feedback and Metadata
