@@ -1,5 +1,6 @@
 ---
 title: "Default Configurations"
+description: "This highlights Holistics's default configurations for data modeling preview, data exploration/export limits, job queue workers"
 ---
 
 ## Introduction

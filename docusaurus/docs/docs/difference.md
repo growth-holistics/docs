@@ -1,5 +1,6 @@
 ---
 title: "What makes Holistics different?"
+description: "Holistics empowers organizations to achieve data-driven outcomes with self-service data access"
 ---
 
 Unlike other business intelligence tools, Holistics is *obsessed* with **helping your organization achieve self-service**.
