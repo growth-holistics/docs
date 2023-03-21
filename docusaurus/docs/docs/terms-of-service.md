@@ -6,7 +6,7 @@ title: Terms of Service
 To download our Terms of Service, visit:  https://r.holistics.io/terms. Click on **File >** <span style= {{ verticalAlign: "middle" }} class="material-icons">download </span> **Download As** then select your preferred format.  
 :::
 
-_Last Updated: 20 March 2023 (from 02 June 20220)_
+_Last Updated: 20 March 2023 (from 02 June 2020)_
 - Section 1 (Definitions): Included dbdiagram and dbdocs into definition of subscription service.
 - Section 6 (Invoiced Payment Method): Removed Section 6(7) as it is already addressed in Section 4(5).
 

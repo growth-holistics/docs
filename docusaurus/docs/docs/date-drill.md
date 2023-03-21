@@ -1,5 +1,6 @@
 ---
 title: "Date Drill"
+description: "Simplify your data analysis with Date Drill. Learn how to filter and analyze data by date and time period with ease"
 ---
 
 :::tip Knowledge Checkpoint

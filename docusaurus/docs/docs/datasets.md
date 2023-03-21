@@ -1,6 +1,6 @@
 ---
 title: 'Dataset'
-description: ""
+description: "Learn how to create, explore and share datasets with ease in Holistics"
 ---
 
 import Tabs from '@theme/Tabs';
