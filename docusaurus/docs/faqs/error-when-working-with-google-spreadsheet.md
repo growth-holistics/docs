@@ -1,5 +1,6 @@
 ---
 title: 'ERROR: "failedPrecondition: this operation is not supported for this document"'
+description: 'Learn how to resolve the "failedPrecondition" error that may occur while working with Presto in Holistics'
 ---
 
 When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter this error: 

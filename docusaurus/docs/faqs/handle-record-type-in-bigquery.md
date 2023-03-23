@@ -1,5 +1,6 @@
 ---
 title: 'Handle RECORD type in BigQuery'
+description: "Check out our Holistics FAQ on working with nested and repeated fields in Holistics with BigQuery"
 ---
 
 I have connected my BigQuery data source in which most of the tables we have nested field structure of type record. I'm not able to see/use nested fields to create the visualizations.

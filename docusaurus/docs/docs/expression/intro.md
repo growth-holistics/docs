@@ -1,11 +1,12 @@
 ---
 title: "Holistics Expression"
+description: "Learn how to define data, perform transformations, and make calculations with Holistics Expressions. Simplify SQL dialects and focus on your data logic"
 slug: '/docs/expression'
 ---
 
 ## Definition
 
-Holistics Expression is our propriety language that allows you to specify data definition, transformation, calculations,... in a database-agnostic way. In other words, it abstracts away the little differences between SQL flavors and lets you focus on what really matters: your data logic.
+Holistics Expression is our propriety language that allows you to define data, perform transformations, and make calculations, etc. in a database-agnostic way. Essentially, it eliminates the nuances between different SQL dialects, allowing you to concentrate on your data logic.
 
 ## Why Holistics Expression is necessary
 

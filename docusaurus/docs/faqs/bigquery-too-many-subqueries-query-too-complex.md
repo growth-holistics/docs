@@ -1,5 +1,6 @@
 ---
 title: "BigQuery: too many subqueries or query is too complex"
+description: 'This docs helps answer what to do when encountering the "too many subqueries" or "query too complex" error while working with BigQuery in Holistics'
 ---
 
 ## Question

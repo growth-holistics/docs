@@ -75,6 +75,8 @@ Then you can build report, view results, and make charts.
 **Note**: In AWS Athena Schema and Data source are the same thing (https://docs.aws.amazon.com/athena/latest/ug/create-database.html). If you don't specify the schema in your query, the query will be executed on the default schema.
 
 ## FAQ
+### Does Holistics support connecting to AWS Athena using temporary credentials?
+No. Holistics does not support the ability to connect to AWS Athena using temporary credentials
 
 ### ATHENA_NAME_ERROR
 
