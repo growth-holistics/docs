@@ -1,5 +1,6 @@
 ---
 title: "How Holistics works"
+description: "This page provides an overview of how Holistics works, including its architecture, data modeling, and report building features"
 ---
 
 This page gives a quick high-level understanding of how Holistics works, what are different components and how they interact with each other.

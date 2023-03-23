@@ -1,5 +1,6 @@
 ---
 title: "How Exploration works"
+description: "Holistics offers two ways to explore data: drag-and-drop interface and SQL Editor. Learn more about the behind-the-scenes process"
 ---
 
 :::tip Knowledge Checkpoint

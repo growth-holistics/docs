@@ -1,5 +1,6 @@
 ---
 title: "Friendly Loading Messages"
+description: "Friendly Loading Messages will be showed when you load a dashboard, widget or report in Holistics"
 id: friendly-loading-messages
 ---
 
@@ -8,7 +9,7 @@ id: friendly-loading-messages
 
 # What is Friendly Loading Messages
 
-Funny Loading Message will be showed when you load a Dashboard, Widget or Report
+Friendly Loading Message will be showed when you load a Dashboard, Widget or Report
 
 ![](https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif)
 
