@@ -1,5 +1,6 @@
 ---
 title: "Tutorial: How to Embed your Holistics Dashboard"
+description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
 ---
 <!--StartFragment-->
 

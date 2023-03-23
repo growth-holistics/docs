@@ -1,5 +1,6 @@
 ---
 title: "How Holistics fits in your data stack"
+description: "Holistics is a BI tool that fits in the Visualization component of a data stack. We also offers transformation capabilities and strong integrations"
 ---
 
 :::info
