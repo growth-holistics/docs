@@ -4,6 +4,8 @@ title: "Tutorial: Create a Custom Chart from Vega-Lite library"
 
 Besides default visualization types, you can create and customize your own charts in Holistics using [Vega-lite - a grammar of interactive graphics](https://vega.github.io/vega-lite/). 
 
+- We also have a [Holistics Custom Chart Library](https://github.com/holistics/custom-chart-library/tree/main) for example codes of commonly requested charts.
+
 ## Quick Custom Chart Overview
 
 :::info 
