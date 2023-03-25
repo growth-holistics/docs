@@ -1,5 +1,6 @@
 ---
 title: "Troubleshoot data warehouse issues"
+description: "This page provides information on how to identify and resolve errors for optimal data reliability in Holistics"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
