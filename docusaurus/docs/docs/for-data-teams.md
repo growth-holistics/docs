@@ -10,7 +10,7 @@ If you are a data analyst, data engineer or data leader, you are **data builders
 
 ![consolidate data](https://res.cloudinary.com/holistics/image/upload/v1586856005/sources_consolidation_o3tfut.svg "consolidate data")
 
-Holistics lets you unify and model your data from different sources, using SQL-based data models to generate analytics. You can just directly pull data from various data sources, such as **CSV, Google Analytics, Google Spreadsheet** or **production data**, etc. into your **SQL database** to start analyzing.
+Holistics lets you unify and model your data from different sources, using SQL-based data models to generate analytics. You can just directly pull data from various data sources, such as **CSV, Google Analytics, Google Spreadsheet** or **production data**, etc. into your **SQL database** to start analyzing.
 
 ## Map business logic to data logic
 
