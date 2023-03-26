@@ -1,5 +1,6 @@
 ---
 title: "Table Model"
+description: "Discover how to create a Table Model in Holistics, a data model that makes SQL tables available in the modeling layer for easier analysis"
 ---
 
 import Tabs from '@theme/Tabs';

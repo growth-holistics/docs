@@ -1,5 +1,6 @@
 ---
 title: Terms of Service
+descriptions: "Learn about Holistics's Terms of Service"
 ---
 
 :::tip Note
