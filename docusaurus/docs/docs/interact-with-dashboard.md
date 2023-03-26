@@ -1,6 +1,5 @@
 ---
 title: "Interact with your Dashboard"
-description: "Maximine your business insights with Holistics's dashboards. Learn how to access and utilize data that drives growth."
 ---
 
 ## Create a Dashboard

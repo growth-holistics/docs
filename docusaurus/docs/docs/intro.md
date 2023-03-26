@@ -1,6 +1,5 @@
 ---
 title: "Holistics Docs"
-description: "A modern BI platform that aims to enable self-service data access for your organization. Get documentation on all our features, integrations, and more."
 slug: /docs/
 sidebar_label: 'Introduction'
 ---
