@@ -1,5 +1,6 @@
 ---
 title: Top/Bottom N Filters
+description: "This feature in Holistics allows you to filter and rank data. Learn how to use this to focus on key insights and trends in our guide"
 ---
 
 > Top N Filter is available in Holistics since 26th January 2021.

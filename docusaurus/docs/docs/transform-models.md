@@ -1,7 +1,6 @@
 ---
 title: "Transform Model"
-description: "This document contains information on Holistics transform model type, which includes 
-transform model definition, use case for transform models and how to create them in Holistics"
+description: "This document contains information on Holistics transform model type, which includes transform model definition, use case for transform models and how to create them in Holistics"
 ---
 
 import Tabs from '@theme/Tabs';
