@@ -1,7 +1,6 @@
 ---
 title: "Model Storage Settings"
-description: "This document contains information on Holistics data models' persistence modes (or 
-Storage Settings)"
+description: "This document contains information on Holistics data models' persistence modes (or Storage Settings)"
 ---
 
 :::tip Knowledge Checkpoint
