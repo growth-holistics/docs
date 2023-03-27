@@ -72,7 +72,7 @@ Holistics reserve the right to revise prices by providing written notice to the 
 1. Invoice Payment Modes will only be applicable for Customers
     1. On the Enterprise Subscription plan
     2. Billed on an annual subscription
-2. Customer understands that an admin charge (specified in the Order Form) will apply for each invoice sent to Customers not on (a).
+2. Customer understands that an admin charge (specified in the Order Form) will apply for each invoice sent to Customers not on (1).
 3. All Subscription Services fees will be invoiced in advance as set forth in the applicable Order Form.
 4. Except as otherwise set forth in the applicable Order Form, Customer agrees to pay all invoiced amounts within the stipulated payment terms period on the invoice.
 5. For international telegraphic transfers, Customer and Holistics will be responsible for the transaction fees for each other’s own respective banks or financial institution.
@@ -104,8 +104,8 @@ Holistics reserve the right to revise prices by providing written notice to the 
 1. Customer may direct Holistics to retrieve certain information maintained online by third party providers that has a customer-vendor relationship with the Customer.
 2. Holistics may require the Customer to provide the login information necessary to access Customer account with third party providers that the Customer have a customer relationship with.
 3. By using the Service and providing Customer Access Information, Customer expressly authorize Holistics to access and use Customer Account Information maintained by identified third parties, on Customer behalf as Customer agent.
-4. Customer represent and warrant that neither the foregoing (or anything else in this TOS) nor Customer use of the Services will violate any agreement or terms to which Customer are subject, including without limitation, those with respect to any third party site.
-5. Customer acknowledge and agree that when Holistics accesses and retrieves account information from third party sites, holistics is acting as customer agent, and not as the agent of or on behalf of the third party.
+4. Customer represents and warrants that neither the foregoing (or anything else in this TOS) nor Customer use of the Services will violate any agreement or terms to which Customer are subject, including without limitation, those with respect to any third party site.
+5. Customer acknowledges and agrees that when Holistics accesses and retrieves account information from third party sites, holistics is acting as customer agent, and not as the agent of or on behalf of the third party.
 6. As such, Holistics is not liable for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such third party services.
 7. Holistics does not guarantee that any such third party services will continue to be made available within the Service, and such services may be removed or disabled by Holistics at any time without notice to you. You acknowledge and agree that the Service may not be sponsored or endorsed by the third party services accessible through the Service.
 
@@ -134,7 +134,7 @@ Holistics reserve the right to revise prices by providing written notice to the 
 
 1. Customer, not Holistics, shall be solely responsibility for the accuracy, quality, integrity, legality, reliability, appropriateness, and intellectual property ownership or right to use all Customer Data, and Holistics shall not be responsible or liable for the deletion, correction, destruction, damage, loss or failure to store any Customer Data.
 2. Customer will defend, indemnify and hold harmless Holistics, its suppliers and licensors, and its respective subsidiaries, affiliates, officers, agents, employees, representatives, and assigns, from any costs, damages, expenses, and liability caused by Customer’s use of the Service, Customer’s violation of this TOS, or Customer’s violation of any rights of a third party through use of the Service.
-3. Customer agree to indemnify and hold Holistics harmless from and against any loss, cost, damage and expense, including but not limited to attorney’s fees and court costs, arising directly or indirectly from use of the Holistics Service and/or Customer’s breach of any representation, warranty or restriction contained in this TOS.
+3. Customer agrees to indemnify and hold Holistics harmless from and against any loss, cost, damage and expense, including but not limited to attorney’s fees and court costs, arising directly or indirectly from use of the Holistics Service and/or Customer’s breach of any representation, warranty or restriction contained in this TOS.
 
 
 ## 13. Limitation of Liability
