@@ -45,8 +45,8 @@ As you scale your business, you will have increasing simultaneous dashboard view
 Embed Workers can be toggled and increased from the Embedded Analytics Manager ([link](https://secure.holistics.io/tools/embed))  The minimum number Embed Workers required for our Embedded Analytics featured is 3 with a (current) maximum of 9. 
 
 :::caution Note:
-- Embed worker is quite different from other internal workers, just impact the job for external embedded analytics.
-- Internal worker has a range of different workers which cannot be manually increased by user while embedded analytics has its own set of embed workers that can be activated and increased by the user.
+- The Embed worker functions differently from other internal workers, as it only impacts external embedded analytics.
+- Unlike internal workers, which cannot be manually increased by users, embed workers in embedded analytics can be activated and increased by the user.
 ::: 
 
 If you wish to find out more about Embedded Analytics, feel free to head to our documentation page ([link](https://docs.holistics.io/docs/embedded-analytics)). For  a quick overview, you can watch our short 4mins video guide:
