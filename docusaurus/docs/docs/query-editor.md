@@ -1,5 +1,6 @@
 ---
 title: "SQL Editor"
+description: "Streamline your data analysis workflow with Holistics's SQL Editor. Explore how to write and execute SQL queries within our platform"
 ---
 
 <!-- ## Introduction -->

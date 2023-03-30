@@ -1,5 +1,6 @@
 ---
 title: "SSO Integration with Okta"
+description: "Learn how to integrate Okta with Holistics to simplify user authentication and management"
 ---
 
 These are instructions for setting up Holistics SAML SSO with Okta. If you use a different identity provider and need assistance with configuration, please [contact our support team](mailto:support@holistics.io).

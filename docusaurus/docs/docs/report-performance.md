@@ -1,5 +1,6 @@
 ---
 title: Troubleshoot slow reports
+description: "Learn how to improve your dashboard's performance in Holistics"
 ---
 
 Are you experiencing performance problems with your Holistics dashboards?
