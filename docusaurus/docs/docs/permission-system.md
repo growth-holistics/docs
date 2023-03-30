@@ -1,5 +1,6 @@
 ---
 title: "Permission System"
+description: "Holistics's Permission System allows you to easily manage permission control at Data Source and Dashboard Level. Learn how to use this feature to improve your data management"
 ---
 
 import ReactTooltip from 'react-tooltip';

@@ -1,6 +1,6 @@
 ---
 title: "User Attributes"
-description: "Learn how to use User Attributes in Holistics to control data access with Dataset's Row-level Permission. Check out our comprehensive guide"
+description: "Learn how to use User Attributes in Holistics to control data access with Dataset's Row-level Permission"
 ---
 
 ## What is User Attribute?
