@@ -1,6 +1,6 @@
 ---
 title: "Workspace"
-description: "Optimize your team's productivity in Holistics. Learn how to manage your team's data access, share reports, and track progress with Holistics's workspace"
+description: "Learn how to manage your team's data access, share reports, and track progress with Holistics's workspace"
 ---
 ## Components of a Workspace
 Every user when login to Holistics will have a Private Workspace and Shared With Me section alongside with Public Workspace.

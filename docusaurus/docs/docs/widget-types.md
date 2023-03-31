@@ -1,6 +1,6 @@
 ---
 title: "Dashboard Widget Types"
-description: "Holistics offers various widget types, including the Text widget, which allows you to render HTML for beautiful, informative dashboards"
+description: "Holistics offers various widget types to help you visualize your data. Discover the benefits of each type in our documentation."
 id: 'widget-types'
 ---
 
