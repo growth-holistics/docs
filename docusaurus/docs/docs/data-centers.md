@@ -47,7 +47,7 @@ Your data center corresponds to your Holistics subdomain:
 Alternatively, while in-app, you can click on the <span style= {{ verticalAlign: "middle" }} class="material-icons">
 help_outline</span> icon to find information about your data center.
 
-<img src="https://cdn.holistics.io/docs/data-center-1.png"  width="610" height="400"   style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/check-center-1.png"  width="610" height="400"   style={{ display: 'block', margin: "0 auto" }} />
 
 
 ## How do I choose a data center for my account?
