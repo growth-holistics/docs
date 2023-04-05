@@ -1,5 +1,6 @@
 ---
 title: "Security and Compliance"
+description: "Learn about Holistics's commitment to security and compliance, and access documentations related to our policies and practices"
 ---
 
 In this section, you will find documents related to **Security** and **Compliance** matters:
