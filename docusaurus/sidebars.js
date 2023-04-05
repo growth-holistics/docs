@@ -291,7 +291,7 @@ module.exports = {
           'docs/running-total',
           {
             type: 'category',
-            label: 'Custom Charts (Beta)',
+            label: 'Custom Charts',
             items: [
               'docs/charts/custom-charts',
               'docs/charts/custom-chart-properties',
