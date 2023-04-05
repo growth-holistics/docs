@@ -25,7 +25,7 @@ Email Schedule always uses **updated data** from the user's database and bypasse
 
 ### Monthly Reports
 * If you plan to send monthly reports at the end of each month (i.e. 30th or 31st of every month), the email schedule will not trigger on months without that date (e.g. email scheduled for the 31st of each month will never send in February)
-* We instead recommend that you send such reports on the 1st of each month and set the date filter to “last month begin" to "last month end" .
+* We instead recommend that you send such reports on the 1st of each month and set the date filter to `last month begin to last month end`.
 ## Managing Email Schedules
 
 You can manage email schedules 2 ways:
