@@ -2,15 +2,18 @@
 title: "Download & export data"
 description: "Export your Holistics reports and dashboards with ease"
 ---
-
-Occasionally, you might find something interesting and want to export report/dashboards for a meeting or for sharing with others. Holistics provides a few ways for you to make an export:
+At times, you may come across important information that you would like to share with others or present at a meeting. Holistics offers various options to help you export reports and dashboards seamlessly:
 * Download as a local file 
 * Export to Email / Slack / Google Sheet  
 
+<!-- Occasionally, you might find something interesting and want to export report/dashboards for a meeting or for sharing with others. Holistics provides a few ways for you to make an export:
+* Download as a local file 
+* Export to Email / Slack / Google Sheet  
+-->
 
-:::info 
+## Data Freshness
 This feature will use **cached** dashboard data when available.
-:::
+
 
 ## Download your Report/Widget
 
