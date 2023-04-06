@@ -60,7 +60,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="5"><b>Data source</b></td>
          </tr>
          <tr>
-            <td >View, edit, and manage data sources (access, connection credentials, etc.)</td>
+            <td >CRUD and manage data sources (access, connection credentials, etc.)</td>
             <td >❌</td>
             <td >❌</td>
             <td >❌</td>
@@ -89,7 +89,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td  >✅</td>
          </tr>
          <tr>
-            <td >Edit and manage Datasets (including managing data models, relationships, user access and row-level permission rules)</td>
+            <td >CRUD and manage datasets (including managing data models, relationships, user access and row-level permission rules)</td>
             <td >❌</td>
             <td >❌</td>
             <td >✅ if its data source is shared</td>
@@ -113,7 +113,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td >Edit this folder and its child folders/reports/dashboards</td>
+            <td >CRUD folder and its child folders/reports/dashboards</td>
             <td >❌</td>
             <td >❌</td>
             <td >✅</td>
@@ -124,6 +124,13 @@ All permissions of each role are listed below to help you decide which role to a
             <td colspan="5"style={{ background: "#77dd77", textAlign: "center" }}><b>Dashboard</b></td>
          </tr>
          <tr>
+            <td> Create dashboard</td>
+            <td> ❌ </td>
+            <td> ✅ in private workspace only</td>
+            <td> ✅</td>
+            <td> ✅</td>
+         </tr>
+         <tr>
             <td>
             <li>View any dashboard in team workspace</li>
             <li>Interact with Dashboard (Filter, Cross-filter, Drill, be drilled to)</li>
@@ -131,7 +138,7 @@ All permissions of each role are listed below to help you decide which role to a
             </td>
             <td>✅ if the dashboard is shared</td>
             <td>✅ if the dashboard is shared</td>
-            <td>✅ but can't see the widget data if its data source is not shared with them</td>
+            <td>✅ but they can only see the widget data if its data source or dataset is shared with them </td>
             <td>✅</td>
          </tr>
          <tr>
