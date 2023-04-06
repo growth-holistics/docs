@@ -4,11 +4,6 @@ sidebar_label: "Push to Slack"
 
 ---
 
-:::info Note
-Slack Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
-:::
-
-
 Enabling Slack integration to deliver scheduled reports/dashboards to your Slack team. This helps your team keeps in touch with the latest data change as well as starts discussing data questions instantly from Slack.
 
 <figure class='video-container'>
@@ -27,6 +22,8 @@ Enabling Slack integration to deliver scheduled reports/dashboards to your Slack
     and watch it with your favorite video player!
   </video>
 </figure>-->
+## Data Freshness
+Slack Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
 
 ## How to Setup
 

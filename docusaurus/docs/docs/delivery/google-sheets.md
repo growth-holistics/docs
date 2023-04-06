@@ -14,9 +14,9 @@ This is useful when you want to push raw data from your database into Google She
   and watch it with your favorite video player!
 </video>
 
-:::info Note
+## Data Freshness
 Google Sheets Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
-:::
+
 
 
 ## How to Setup
