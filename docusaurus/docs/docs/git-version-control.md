@@ -1,6 +1,6 @@
 ---
-title: "Introduction to Git Version Control"
-description: With Holistics's Git Integration, your Holistics codebase is now powered by Git. You can track every change, perform code branching, change reviews for a better analytics development workflow."
+title: "Version Control with Git"
+description: "Power your Holistics codebase with Git. Track every change, perform code branching, change reviews for a better analytics development workflow."
 ---
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
