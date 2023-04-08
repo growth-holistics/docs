@@ -1,7 +1,6 @@
 ---
-title: "Work with an external Git repository"
-sidebar_label: Work with an external Git Repository
-description: Connect your AML project with an external Git repository for secure and collaborative analytics development
+title: "Connect External Git Repository"
+description: "Link your own Git repository to your Holistics analytics project."
 ---
 
 :::warning
