@@ -215,10 +215,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Advanced Modeling',
-      link: { type: 'doc', id: 'docs/advanced-modeling' },
       items: [
-        // 'docs/model-fields',
-
         {
           type: 'category',
           label: 'Holistics Expression',
