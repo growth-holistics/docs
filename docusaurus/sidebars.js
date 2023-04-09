@@ -384,21 +384,21 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
-        'docs/as-code/amql',
         'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
+        'docs/as-code/amql',
         {
           type: 'category',
           label: 'Development Concepts',
           items: [
-            'docs/as-code/development/index-aml-file',
             'docs/as-code/development/project',
             'docs/as-code/development/dev-prod-mode',
+            'docs/as-code/development/index-aml-file',
           ],
         },
         {
           type: 'category',
-          label: 'AML Syntax Reference',
+          label: 'AML Syntax',
           link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
           items: [
             // 'docs/as-code/aml-quick-reference',
