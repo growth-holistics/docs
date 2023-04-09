@@ -503,7 +503,6 @@ module.exports = {
     {
       type: 'category',
       label: 'Internal Mechanism',
-      link: { type: 'doc', id: 'docs/internal-mechanisms' },
       items: [
         'docs/data-centers',
         'docs/data-caching',
