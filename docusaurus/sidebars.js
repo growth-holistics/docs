@@ -389,10 +389,12 @@ module.exports = {
         'docs/as-code/amql',
         {
           type: 'category',
-          label: 'Development Concepts',
+          label: 'Development Workflow',
           items: [
             'docs/as-code/development/project',
             'docs/as-code/development/dev-prod-mode',
+            'docs/as-code/refresh-model',
+            'docs/as-code/reporting-validation',
             'docs/as-code/development/index-aml-file',
           ],
         },
@@ -428,8 +430,6 @@ module.exports = {
             'docs/as-code/aml/module',
           ],
         },
-        'docs/as-code/refresh-model',
-        'docs/as-code/reporting-validation',
       ],
     },
     {
