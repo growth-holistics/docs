@@ -428,28 +428,26 @@ module.exports = {
             'docs/as-code/aml/module',
           ],
         },
-        {
-          type: 'category',
-          label: 'Version Control',
-          items: [
-            'docs/git-version-control',
-            'docs/as-code/external-git',
-          ]
-
-        },
         'docs/as-code/refresh-model',
         'docs/as-code/reporting-validation',
-        {
-          type: 'category',
-          label: 'dbt Integration',
-          items: [
-            'docs/dbt-integration',
-            'docs/dbt-cloud-integration',
-            'docs/dbt-core-integration',
-          ]
-        },
-        
       ],
+    },
+    {
+      type: 'category',
+      label: 'dbt Integration',
+      items: [
+        'docs/dbt-integration',
+        'docs/dbt-cloud-integration',
+        'docs/dbt-core-integration',
+      ]
+    },    
+    {
+      type: 'category',
+      label: 'Version Control',
+      items: [
+        'docs/git-version-control',
+        'docs/as-code/external-git',
+      ]
     },
     {
       type: 'category',

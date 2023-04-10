@@ -3,8 +3,9 @@ title: "Version Control with Git"
 description: "Power your Holistics codebase with Git. Track every change, perform code branching, change reviews for a better analytics development workflow."
 ---
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
-
+:::info
+This feature is in beta and currently only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
+:::
 
 ## Introduction
 
