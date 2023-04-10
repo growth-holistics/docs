@@ -31,9 +31,8 @@ module.exports = {
           ],
         },
         'docs/connect/connect-tunnel',
-        'docs/connect/databases-supported',
-        'docs/connect/dont-have-sql-database',
         'docs/connect/create-db-user',
+        'docs/connect/databases-supported',
         {
           type: 'category',
           label: 'Guides by DBs',
@@ -53,6 +52,7 @@ module.exports = {
             'docs/connect/query-timeout',
           ],
         },
+        'docs/connect/dont-have-sql-database',
         // 'docs/data-source-management',
         // 'docs/connection-timeout-setting',
         // {
