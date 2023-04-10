@@ -1,5 +1,6 @@
 ---
 title: "Themes and Colors"
+description: "Customize the color palettes on your reports and dashboards with Holistics to tailor your data analysis experience to your preferences"
 id: themes-and-colors
 ---
 Holistics app allows users to create custom color palettes to be applied to your reports and dashboards.

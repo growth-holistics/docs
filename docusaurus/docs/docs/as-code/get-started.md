@@ -5,9 +5,9 @@ sidebar_label: Getting Started with As-Code
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
-- [Dimension and Measure concept](/docs/model-fields)
-- [Data Model concept](/docs/data-model)
-- [Dataset concept](/docs/datasets)
+- [Dimension and Measure](/docs/model-fields)
+- [Data Model](/docs/data-model)
+- [Dataset](/docs/datasets)
 :::
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_

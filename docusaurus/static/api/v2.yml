@@ -1746,9 +1746,6 @@ components:
         title:
           type: string
           nullable: true
-        password_enabled:
-          type: boolean
-          nullable: false
         password:
           nullable: true
         expired_at:

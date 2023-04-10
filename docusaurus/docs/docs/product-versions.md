@@ -1,5 +1,6 @@
 ---
 title: "Product Versions"
+description: "This documentation helps you stay current with the latest product updates and releases"
 ---
 This document aims to give an overview of all active product versions in Holistics. 
 

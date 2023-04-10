@@ -1,5 +1,6 @@
 ---
 title: Drill-through
+description: "Dive deeper into your data and uncover hidden patterns with Holistics's Drill-through. Learn how to setup here"
 ---
 
 :::tip Knowledge Checkpoint

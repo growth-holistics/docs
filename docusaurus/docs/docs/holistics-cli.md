@@ -1,5 +1,6 @@
 ---
 title: "Holistics CLI"
+description: "This page will guide you through setting up Holistics CLI - an interface to Holistics Data Preparation module (data transport, data transform, import)"
 ---
 :::tip Note
 The current Holistics CLI version is: 0.4.0.

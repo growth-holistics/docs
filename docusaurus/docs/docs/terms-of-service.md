@@ -1,24 +1,32 @@
 ---
 title: Terms of Service
+descriptions: "Learn about Holistics's Terms of Service"
 ---
 
 :::tip Note
 To download our Terms of Service, visit:  https://r.holistics.io/terms. Click on **File >** <span style= {{ verticalAlign: "middle" }} class="material-icons">download </span> **Download As** then select your preferred format.  
 :::
 
-_Updated: 2 June 2020_
+_Last Updated: 20 March 2023 (from 02 June 2020)_
+- Section 1 (Definitions): Included dbdiagram and dbdocs into definition of subscription service.
+- Section 6 (Invoiced Payment Method): Removed Section 6(7) as it is already addressed in Section 4(5).
+
 
 ## 1. Definitions
 
 1. "Holistics" refers to Holistics Software Pte Ltd, a private company limited by shares in Singapore.
-2. "Subscription Service" or "Service" refers to the cloud business intelligence software, professional services and technical support services provided by Holistics at the website (https://www.holistics.io/), consisting of
-    1. all proprietary technology (software, hardware, processes, algorithms, user interfaces, know-how, techniques, templates, designs and other tangible or intangible technical material or information) of Holistics,
-    2. licensors and service providers used by Holistics to provide the Subscription Services;
-    3. Holistics Virtual Analyst Professional Services and Customer Support
+2. "Subscription Service" or "Service" refers to the software, professional services and technical support services consisting of either (or all of)
+    1. Holistics Software
+        * Holistics Cloud Business Intelligence (www.holistics.io)
+        * dbdiagram (https://dbdiagram.io/) 
+        * dbdocs (https://dbdocs.io/)
+    2. All proprietary technology (software, hardware, processes, algorithms, user interfaces, know-how, techniques, templates, designs and other tangible or intangible technical material or information) of Holistics
+    3. Licensors and service providers used by Holistics to provide the Subscription Services;
+    4. Holistics Virtual Analyst Professional Services and Customer Support
 3.  "Order Form" refers to the purchase confirmation of Holistics Service from Customer,from a document identifying the Subscription Service, Pricing Metrics and Price signed by a duly authorized representative of the Customer and made available by Holistics pursuant to this TOS.
 4. "Pricing Metrics" refers to the value metrics that Holistics charges for the users and usage of the Subscription Service described in the Order Form or Pricing Page
 5. "Party" refers to the business entity of either Holistics or the Customer.
-6. "Customer Database" refers to the business data records stored in the customer database that is successfully connected to Holistics software, which will be classified as confidential information.
+6. "Customer Database" refers to the business data records stored in the customer database that is successfully connected to Holistics software, which will be classified as confidential information.
 
 
 ## 2. General Terms of Service
@@ -64,12 +72,12 @@ Holistics reserve the right to revise prices by providing written notice to the 
 1. Invoice Payment Modes will only be applicable for Customers
     1. On the Enterprise Subscription plan
     2. Billed on an annual subscription
-3. Customer understands that an admin charge (specified in the Order Form) will apply for each invoice sent to Customers not on (a).
-4. All Subscription Services fees will be invoiced in advance as set forth in the applicable Order Form.
-5. Except as otherwise set forth in the applicable Order Form, Customer agrees to pay all invoiced amounts within the stipulated payment terms period on the invoice.
-6. For international telegraphic transfers, Customer and Holistics will be responsible for the transaction fees for each other’s own respective banks or financial institution.
-7. Late payments made to the service are subject to a penalty of an extra 1.5% of the subscription price as per the latest currency exchange rate from the date of default by the user, per month of active subscription.
-8. If any amounts owed by Customer for the Service are overdue for at least thirty (30) days, Holistics may, without limiting Holistics’ other rights and remedies, suspend Customer’s access to the Services until such amounts are paid in full.
+2. Customer understands that an admin charge (specified in the Order Form) will apply for each invoice sent to Customers not on (1).
+3. All Subscription Services fees will be invoiced in advance as set forth in the applicable Order Form.
+4. Except as otherwise set forth in the applicable Order Form, Customer agrees to pay all invoiced amounts within the stipulated payment terms period on the invoice.
+5. For international telegraphic transfers, Customer and Holistics will be responsible for the transaction fees for each other’s own respective banks or financial institution.
+6. Late payments made to the service are subject to a penalty of an extra 1.5% of the subscription price as per the latest currency exchange rate from the date of default by the user, per month of active subscription.
+
 
 
 ## 7. Customer Data, Feedback and Metadata
@@ -96,8 +104,8 @@ Holistics reserve the right to revise prices by providing written notice to the 
 1. Customer may direct Holistics to retrieve certain information maintained online by third party providers that has a customer-vendor relationship with the Customer.
 2. Holistics may require the Customer to provide the login information necessary to access Customer account with third party providers that the Customer have a customer relationship with.
 3. By using the Service and providing Customer Access Information, Customer expressly authorize Holistics to access and use Customer Account Information maintained by identified third parties, on Customer behalf as Customer agent.
-4. Customer represent and warrant that neither the foregoing (or anything else in this TOS) nor Customer use of the Services will violate any agreement or terms to which Customer are subject, including without limitation, those with respect to any third party site.
-5. Customer acknowledge and agree that when Holistics accesses and retrieves account information from third party sites, holistics is acting as customer agent, and not as the agent of or on behalf of the third party.
+4. Customer represents and warrants that neither the foregoing (or anything else in this TOS) nor Customer use of the Services will violate any agreement or terms to which Customer are subject, including without limitation, those with respect to any third party site.
+5. Customer acknowledges and agrees that when Holistics accesses and retrieves account information from third party sites, holistics is acting as customer agent, and not as the agent of or on behalf of the third party.
 6. As such, Holistics is not liable for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such third party services.
 7. Holistics does not guarantee that any such third party services will continue to be made available within the Service, and such services may be removed or disabled by Holistics at any time without notice to you. You acknowledge and agree that the Service may not be sponsored or endorsed by the third party services accessible through the Service.
 
@@ -126,7 +134,7 @@ Holistics reserve the right to revise prices by providing written notice to the 
 
 1. Customer, not Holistics, shall be solely responsibility for the accuracy, quality, integrity, legality, reliability, appropriateness, and intellectual property ownership or right to use all Customer Data, and Holistics shall not be responsible or liable for the deletion, correction, destruction, damage, loss or failure to store any Customer Data.
 2. Customer will defend, indemnify and hold harmless Holistics, its suppliers and licensors, and its respective subsidiaries, affiliates, officers, agents, employees, representatives, and assigns, from any costs, damages, expenses, and liability caused by Customer’s use of the Service, Customer’s violation of this TOS, or Customer’s violation of any rights of a third party through use of the Service.
-3. Customer agree to indemnify and hold Holistics harmless from and against any loss, cost, damage and expense, including but not limited to attorney’s fees and court costs, arising directly or indirectly from use of the Holistics Service and/or Customer’s breach of any representation, warranty or restriction contained in this TOS.
+3. Customer agrees to indemnify and hold Holistics harmless from and against any loss, cost, damage and expense, including but not limited to attorney’s fees and court costs, arising directly or indirectly from use of the Holistics Service and/or Customer’s breach of any representation, warranty or restriction contained in this TOS.
 
 
 ## 13. Limitation of Liability

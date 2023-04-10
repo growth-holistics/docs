@@ -1,5 +1,6 @@
 ---
 title: "User Management"
+description: "With Holistics's User Management Dashboard, learn to efficiently manage user access for seamless collaboration"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:

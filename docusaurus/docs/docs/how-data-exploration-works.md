@@ -1,10 +1,11 @@
 ---
 title: "How Exploration works"
+description: "Holistics offers two ways to explore data: drag-and-drop interface and SQL Editor. Learn more about the behind-the-scenes process"
 ---
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
-- [Dataset concept in Holistics](datasets)
+- [Dataset concept](datasets)
 :::
 
 There are two ways you can explore the data: the first is exploring data from a dataset, and the second is using SQL editor.

@@ -1,5 +1,6 @@
 ---
 title: GDPR Statement
+description: "Find out about General Data Protection Regulation (GDPR) in Holistics"
 ---
 
 _Updated: 6 July 2022_

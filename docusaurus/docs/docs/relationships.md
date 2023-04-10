@@ -1,5 +1,6 @@
 ---
 title: "Model Relationship"
+description: "Holistics's Relationships feature visualizes connections between your data. Learn how to use this feature to gain valuable insights"
 ---
 
 :::tip Knowledge Checkpoint

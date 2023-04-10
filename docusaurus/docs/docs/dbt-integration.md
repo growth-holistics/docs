@@ -1,10 +1,10 @@
 ---
-title: "dbt Integration Overview"
+title: "dbt Integration"
 sidebar_label: Overview
 description: "Integrate Holistics and dbt so that metadata in dbt can exposed into Holistics BI layer"
 ---
 :::info
-This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want early access to Holistics 4.0.
+This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
 :::
 
 

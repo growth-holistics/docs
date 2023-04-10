@@ -1,5 +1,6 @@
 ---
 title: "dbt Cloud Integration"
+description: "Set up automatic metadata synchronization between dbt Cloud and Holistics using dbt Integration"
 ---
 
 ## Introduction

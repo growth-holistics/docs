@@ -1,6 +1,6 @@
 ---
 title: "Actitivity Logs"
-description: "The Activity Logs Dashboard is a realtime audit trail that documents each user’s activities, including what resources they have viewed/ made changes to, timestamp of dates and times and even their IP addresses."
+description: "Learn how to gain better insights into user behaviour with Activity Logs Dashboard"
 ---
 
 ## What is the Activity Monitoring Dashboard?

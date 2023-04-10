@@ -1,5 +1,6 @@
 ---
 title: "Supported Location Formats"
+description: "Holistics supports a range of location formats for accurate data analysis. Discover which formats are supported in our comprehensive guide"
 id: supported-location-formats
 ---
 When your location data matches Holistics' map data, both in terms of name and format, Holistics will display your location data correctly. 

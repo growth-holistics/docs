@@ -1,5 +1,6 @@
 ---
 title: "Data Connection Management"
+description: "Manage your data connection in Holistics with easy setup, status monitoring, sharing, and edit features"
 id: data-source-management
 ---
 
@@ -7,7 +8,6 @@ id: data-source-management
 
 <p>If you want to access and manage your Data Connections in Holistics, go to <a href="https://secure.holistics.io/manage/data_sources" target="_blank">Setting > Data Sources</a>
 </p>
-
 
 
 

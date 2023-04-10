@@ -31,9 +31,8 @@ module.exports = {
           ],
         },
         'docs/connect/connect-tunnel',
-        'docs/connect/databases-supported',
-        'docs/connect/dont-have-sql-database',
         'docs/connect/create-db-user',
+        'docs/connect/databases-supported',
         {
           type: 'category',
           label: 'Guides by DBs',
@@ -53,6 +52,7 @@ module.exports = {
             'docs/connect/query-timeout',
           ],
         },
+        'docs/connect/dont-have-sql-database',
         // 'docs/data-source-management',
         // 'docs/connection-timeout-setting',
         // {
@@ -215,10 +215,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Advanced Modeling',
-      link: { type: 'doc', id: 'docs/advanced-modeling' },
       items: [
-        // 'docs/model-fields',
-
         {
           type: 'category',
           label: 'Holistics Expression',
@@ -291,7 +288,7 @@ module.exports = {
           'docs/running-total',
           {
             type: 'category',
-            label: 'Custom Charts (Beta)',
+            label: 'Custom Charts',
             items: [
               'docs/charts/custom-charts',
               'docs/charts/custom-chart-properties',
@@ -387,21 +384,21 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
-        'docs/as-code/amql',
         'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
+        'docs/as-code/amql',
         {
           type: 'category',
           label: 'Development Concepts',
           items: [
-            'docs/as-code/development/index-aml-file',
             'docs/as-code/development/project',
             'docs/as-code/development/dev-prod-mode',
+            'docs/as-code/development/index-aml-file',
           ],
         },
         {
           type: 'category',
-          label: 'AML Syntax Reference',
+          label: 'AML Syntax',
           link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
           items: [
             // 'docs/as-code/aml-quick-reference',
@@ -503,7 +500,6 @@ module.exports = {
     {
       type: 'category',
       label: 'Internal Mechanism',
-      link: { type: 'doc', id: 'docs/internal-mechanisms' },
       items: [
         'docs/data-centers',
         'docs/data-caching',

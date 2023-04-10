@@ -1,5 +1,6 @@
 ---
 title: "How Holistics handles joins"
+description: "Learn how data joins work and their use cases in Holistics. This page also offers tips to avoid fan-out issues"
 ---
 ## Introduction
 

@@ -1,5 +1,6 @@
 ---
 title: 'Show rows with no data'
+description: "Highlight gaps in your data with Holistics's Shows rows with no data feature"
 ---
 
 By default, Holistics will not present items with no data when exploring the dataset. 
