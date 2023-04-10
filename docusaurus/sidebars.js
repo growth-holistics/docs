@@ -380,7 +380,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'As-Code (Holistics 4.0)',
+      label: 'As-Code',
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
