@@ -215,7 +215,6 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/ConditionValue'
-              minItems: 1
           example:
             operator: is_not
             values:
@@ -751,7 +750,9 @@ components:
         field_name:
           type: string
         model_id:
-          type: integer
+          anyOf:
+            - type: string
+            - type: integer
         data_set_id:
           type: integer
           nullable: true
@@ -842,6 +843,8 @@ components:
       type: object
       properties:
         id:
+          type: integer
+        owner_id:
           type: integer
         title:
           type: string
@@ -1027,6 +1030,108 @@ components:
           type: string
           format: date-time
           x-faker: date.recent
+    WithData:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - success
+        error:
+          type: 'null'
+        result:
+          type: object
+          discriminator:
+            propertyName: type
+            mapping:
+              SubmitDeployJobResult: '#/components/schemas/SubmitDeployResult'
+          oneOf:
+            - $ref: '#/components/schemas/SubmitDeployResult'
+    EmptyData:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - created
+            - queued
+            - running
+            - failure
+            - cancelled
+            - cancelling
+            - already_existed
+        error:
+          type: string
+          nullable: true
+        result:
+          type: 'null'
+    SuccessDeploy:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - success
+        preparing_production_job:
+          type: object
+          allOf:
+            - type: object
+              properties:
+                job_id:
+                  type: integer
+            - $ref: '#/components/schemas/JobStatus'
+    FailedDeploy:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - failed
+        error:
+          type: string
+        is_orphaned:
+          type: boolean
+        orphaned_dataset:
+          type: array
+          items:
+            type: object
+        deploying_dataset:
+          type: array
+          items:
+            type: object
+    SubmitDeployResult:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - SubmitDeployJobResult
+        data:
+          type: object
+          discriminator:
+            propertyName: status
+            mapping:
+              success: '#/components/schemas/SuccessDeploy'
+              failed: '#/components/schemas/FailedDeploy'
+          oneOf:
+            - $ref: '#/components/schemas/FailedDeploy'
+            - $ref: '#/components/schemas/SuccessDeploy'
+    JobResult:
+      type: object
+      discriminator:
+        propertyName: status
+        mapping:
+          success: '#/components/schemas/WithData'
+          created: '#/components/schemas/EmptyData'
+          queued: '#/components/schemas/EmptyData'
+          running: '#/components/schemas/EmptyData'
+          failure: '#/components/schemas/EmptyData'
+          cancelled: '#/components/schemas/EmptyData'
+          cancelling: '#/components/schemas/EmptyData'
+          already_existed: '#/components/schemas/EmptyData'
+      oneOf:
+        - $ref: '#/components/schemas/WithData'
+        - $ref: '#/components/schemas/EmptyData'
     DataAlertDest:
       type: object
       properties:
@@ -1130,6 +1235,7 @@ components:
             - stdevp
             - var
             - varp
+            - custom
         transformation:
           description: >-
             the transformation that will be applied on the field when processing
@@ -1573,6 +1679,12 @@ components:
         created_at:
           type: string
           format: date-time
+        title:
+          type: string
+          nullable: true
+        job_title:
+          type: string
+          nullable: true
       required:
         - id
         - email
@@ -1613,6 +1725,49 @@ components:
         - $ref: '#/components/schemas/BaseError'
       required:
         - data
+    RowBasedPermissionRule:
+      type: object
+      properties:
+        condition:
+          type: object
+          $ref: '#/components/schemas/Condition'
+        field_path:
+          type: object
+          $ref: '#/components/schemas/FieldPath'
+    ShareableLink:
+      type: object
+      properties:
+        resource_type:
+          type: string
+          enum:
+            - Dashboard
+        resource_id:
+          type: number
+        title:
+          type: string
+          nullable: true
+        password_enabled:
+          type: boolean
+          nullable: false
+        password:
+          nullable: true
+        expired_at:
+          type: string
+          nullable: true
+        dynamic_filter_presets:
+          type: array
+          items:
+            $ref: '#/components/schemas/DynamicFilterPreset'
+        permission_rules:
+          type: object
+          properties:
+            row_based:
+              type: array
+              items:
+                $ref: '#/components/schemas/RowBasedPermissionRule'
+      required:
+        - resource_type
+        - resource_id
     RecordError:
       type: object
       description: Error when saving a record
@@ -1712,14 +1867,20 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/AsyncResult'
-    ExportJobNotReady:
-      description: Job is not successful or not ready to be downloaded yet.
+    JobResult:
+      description: Job result.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/JobResult'
+    InvalidOperationError:
+      description: Invalid Operation.
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/BaseError'
-    InvalidOperationError:
-      description: Invalid Operation.
+    ExportJobNotReady:
+      description: Job is not successful or not ready to be downloaded yet.
       content:
         application/json:
           schema:
@@ -2177,6 +2338,9 @@ paths:
                       $ref: '#/components/schemas/JobLog'
                 required:
                   - job_logs
+  /jobs/{id}/result:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
   /exports/download:
     get:
       operationId: Exports_Download
@@ -2796,6 +2960,14 @@ paths:
                     name:
                       description: User name.
                       type: string
+                    title:
+                      description: User title.
+                      type: string
+                      nullable: true
+                    job_title:
+                      description: User job title.
+                      type: string
+                      nullable: true
                     role:
                       allOf:
                         - $ref: '#/components/schemas/UserRole'
@@ -2872,6 +3044,159 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /shareable_links:
+    get:
+      operationId: ShareableLinks_List
+      summary: List of Shareable Links
+      tags:
+        - Shareable Links
+      parameters:
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+        - name: sort
+          in: query
+          description: |
+            Sort dashboards according to the specified sort order.
+          schema:
+            type: string
+            enum:
+              - natural
+              - id_asc
+              - id_desc
+            default: natural
+        - name: resource_type
+          in: query
+          description: Filter by resource type
+          schema:
+            type: string
+            enum:
+              - Dashboard
+        - name: resource_id
+          in: query
+          description: Filter by resource ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of Shareable Links
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      shareable_links:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ShareableLink'
+                    required:
+                      - shareable_links
+                  - $ref: '#/components/schemas/PaginationCursor'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+    post:
+      operationId: ShareableLinks_Create
+      summary: Create a Shareable Link
+      tags:
+        - Shareable Links
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shareable_link:
+                  $ref: '#/components/schemas/ShareableLink'
+              required:
+                - shareable_link
+      responses:
+        '201':
+          description: Shareable Link created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shareable_link:
+                    $ref: '#/components/schemas/ShareableLink'
+                required:
+                  - shareable_link
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidParametersError'
+  /shareable_links/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    get:
+      operationId: ShareableLinks_Get
+      summary: Get a Shareable Link
+      tags:
+        - Shareable Links
+      responses:
+        '200':
+          description: Get a Shareable Link
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shareable_link:
+                    $ref: '#/components/schemas/ShareableLink'
+                required:
+                  - shareable_link
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    put:
+      operationId: ShareableLinks_Update
+      summary: Update a Shareable Link
+      tags:
+        - Shareable Links
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shareable_link:
+                  $ref: '#/components/schemas/ShareableLink'
+              required:
+                - shareable_link
+      responses:
+        '200':
+          description: Shareable Link updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shareable_link:
+                    $ref: '#/components/schemas/ShareableLink'
+                required:
+                  - shareable_link
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidParametersError'
+    delete:
+      operationId: ShareableLinks_Delete
+      summary: Delete a Shareable Link
+      tags:
+        - Shareable Links
+      responses:
+        '200':
+          description: Shareable Link deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '403':
+          description: User doesn't have permission to delete Shareable Link
+          $ref: '#/components/responses/PermissionDeniedError'
 tags:
   - name: Errors
     description: >
@@ -2946,8 +3271,9 @@ tags:
 
       To prevent DDoS attacks, every API request should go through our rate
       limit layer which will throttle the request if a user exceeds limit
-      quotas. The rate limit is based on user and endpoint, quotas (per 60
-      seconds) are divided by levels as the table below:
+      quotas. The rate limit is based on user and endpoint, quotas (per time
+      frame) which maybe different for each endpoint are divided by levels as
+      the table below:
 
 
       |    Level      |  Quota   |                
@@ -3025,6 +3351,3 @@ tags:
       response schema varies based on the input type and its current dependants.
   - name: Users
     description: Users management
-  - name: Billing
-    description: Billing for Holistics
-  - name: Accounts
