@@ -1,6 +1,5 @@
 ---
 title: "dbt Core Integration"
-slug: "dbt-core-integration"
 sidebar_label: dbt Core Integration  
 description: "This page explains the high level mechanism of dbt integration in Holistics"
 ---

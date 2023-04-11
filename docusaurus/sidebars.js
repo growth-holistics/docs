@@ -436,9 +436,9 @@ module.exports = {
       type: 'category',
       label: 'dbt Integration',
       items: [
-        'docs/dbt-integration',
-        'docs/dbt-cloud-integration',
-        'docs/dbt-core-integration',
+        'docs/dbt-integration/index',
+        'docs/dbt-integration/core',
+        'docs/dbt-integration/cloud',
       ]
     },    
     {

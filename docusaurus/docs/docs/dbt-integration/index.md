@@ -1,6 +1,7 @@
 ---
 title: "dbt Integration"
 sidebar_label: Overview
+slug: '/docs/dbt-integration/'
 description: "Integrate Holistics and dbt so that metadata in dbt can exposed into Holistics BI layer"
 ---
 :::info

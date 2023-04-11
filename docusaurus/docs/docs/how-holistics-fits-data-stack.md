@@ -25,7 +25,7 @@ A modern data stack is built on the foundation of four main components:
 
 Being a BI tool, Holistics handles (4) in the above diagram.
 
-Holistics also provides certain capabilities of (3) (Transformation) in case you don't use a dedicated Transformation tool (like dbt or Dataform). Holistics also support [strong integration](/docs/dbt-integration.md) with these tools.
+Holistics also provides certain capabilities of (3) (Transformation) in case you don't use a dedicated Transformation tool (like dbt or Dataform). Holistics also support [strong integration](/docs/dbt-integration/index.md) with these tools.
 
 In short, your data stack will contain:
 
