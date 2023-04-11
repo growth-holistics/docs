@@ -443,7 +443,7 @@ module.exports = {
     },    
     {
       type: 'category',
-      label: 'Version Control',
+      label: 'Git Version Control',
       items: [
         'docs/git-version-control',
         'docs/as-code/external-git',

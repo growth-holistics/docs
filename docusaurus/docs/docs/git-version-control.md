@@ -1,5 +1,5 @@
 ---
-title: "Version Control with Git"
+title: "Git Version Control"
 description: "Power your Holistics codebase with Git. Track every change, perform code branching, change reviews for a better analytics development workflow."
 ---
 
