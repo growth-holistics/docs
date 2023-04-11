@@ -93,7 +93,7 @@ By default, your first MongoDB integration in the list will be selected. If you 
 ![](https://cdn.holistics.io/docs/readme/c2928dd-mongo_connect.png)
 
 ### 4. Advanced Settings
-From [Advanced Settings](/docs/import-data.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details. --> -->
+From [Advanced Settings](/docs/import-models.md) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details. -->
 
 <!-- ## Working with nested fields & nested arrays
 
