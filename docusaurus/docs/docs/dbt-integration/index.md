@@ -49,8 +49,8 @@ Currently, Holistics dbt integration only supports "connected metadata" function
 ## Getting started
 
 Holistics supports two ways to integrate with dbt. These are:
-- [dbt Cloud Integration](dbt-cloud-integration)
-- [dbt Core Integration](/docs/dbt-core-integration)
+- [dbt Cloud Integration](cloud)
+- [dbt Core Integration](core)
 
 ## FAQs
 

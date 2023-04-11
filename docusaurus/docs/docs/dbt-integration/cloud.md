@@ -47,6 +47,6 @@ Remember to copy the Service Token that you have generated!
         - You can get the dbt Cloud job by going to that Job in dbt Cloud and checking via the URL `https://cloud.getdbt.com/next/deploy/{{account_id}}/projects/{{project_id}}/jobs/{{job_id}}` 
 - Link that dbt Integration Job with a Data Source that you have already connected in Holistics. 
 - Connect and Execute. 
-- After the dbt Integration Job executes successfully, all the metadata (descriptions, dependencies graph) in dbt will be synced automatically with related **Holistics Table Models** via the **Data Source name** (done in step 5.2) and **Source Table Name**. This is the same with [dbt CLI integration](/docs/dbt-core-integration).
+- After the dbt Integration Job executes successfully, all the metadata (descriptions, dependencies graph) in dbt will be synced automatically with related **Holistics Table Models** via the **Data Source name** (done in step 5.2) and **Source Table Name**. This is the same with [dbt CLI integration](core).
 
 ![](https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-sync.png)

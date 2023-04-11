@@ -128,7 +128,7 @@ We recommend that you should set up a re-sync strategy from your side so the fil
 
 ### I am using dbt Cloud, how can I integrate with Holistics?
 
-Check out [this guide](dbt-cloud-integration) to integrate dbt Cloud with Holistics.
+Check out [this guide](cloud) to integrate dbt Cloud with Holistics.
 
 
 ### Why my metadata from dbt is not populated in Holistics, although I have set up dbt integration successfully
