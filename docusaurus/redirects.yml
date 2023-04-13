@@ -1,6 +1,11 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+
+  - src: /docs/as-code/external-git
+    dst: /docs/git-version-control/external-git
+
+
   - src: /docs/dbt-core-integration
     dst: /docs/dbt-integration/core
   - src: /docs/dbt-cloud-integration

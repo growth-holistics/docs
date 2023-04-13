@@ -445,8 +445,8 @@ module.exports = {
       type: 'category',
       label: 'Git Version Control',
       items: [
-        'docs/git-version-control',
-        'docs/as-code/external-git',
+        'docs/git-version-control/index',
+        'docs/git-version-control/external-git',
       ]
     },
     {

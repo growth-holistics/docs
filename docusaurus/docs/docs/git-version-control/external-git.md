@@ -42,7 +42,7 @@ _(This feature is currently in active development. Please reach out if you want 
 - Any changes merged into the `master` branch in **Git** will be reflected in the Holistics. However, **it won't affect your production directly**. You will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can click *Deploy to production*. 
 
 ## The workflow when using AML studio with External Git repository
-Besides 3 simple [steps](/docs/git-version-control#how-it-works) when using Holistics' default repository, the workflow should include a manually enforced Pull Request (PR) process in External Git Repository. 
+Besides 3 simple [steps](/docs/git-version-control/index.md#how-it-works) when using Holistics' default repository, the workflow should include a manually enforced Pull Request (PR) process in External Git Repository. 
 
 ![The workflow when using AML studio with External Git repository](https://cdn.holistics.io/docs/as-code/aml_wf_with_git.jpg)
 
