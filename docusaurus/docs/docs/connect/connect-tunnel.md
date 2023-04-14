@@ -268,14 +268,14 @@ If you already have a key pair, please ensure your private key is only readable 
 chmod 400 <path_to_your_private_key_file>
 ```
 
-##### Send Us Your Public Key
+#### 2. Send Us Your Public Key (and receive your authorized tunnel ports)
 
 After that, send us the public key (file `~/.ssh/id_rsa.pub`) at [support@holistics.io](mailto:support@holistics.io) so we can add it to our tunnel server. In the mail, please also include the reason why you would like to set up the tunnel manually instead of using our automated script.
 
-We will confirm with you after we have installed your public key and send you the available secured ports to connect to. Make sure you receive the confirmation from us before you continue with the steps below, otherwise the commands will fail.
+We will confirm with you after we have authorized your public key and send you the available secured ports to connect to. Make sure you receive the confirmation from us before you continue with the steps below, otherwise the commands will fail.
 
 
-#### 2. Set Up Tunnel
+#### 3. Set Up Tunnel
 
 Install `autossh`:
 
@@ -317,14 +317,8 @@ autossh -M 0 -N -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" \
 In the above example:
 
 - Your DB host is: `db.somehost.com`, port `5432` (PostgreSQL)
-- The tunnel port you choose is: `20032`
+- The tunnel port you choose is: `20032` (this must be one of the authorized ports you received in [step 2](#2-send-us-your-public-key-and-receive-your-authorized-tunnel-ports))
 
-:::note 
-
-- `[tunnel_port]` is the port we will use when connecting to `tunnel.holistics.io`. We have opened up the range `20000:20100` for tunneling purposes, so if you create a second tunnel, **please pick a port in this range**.
-- We have restricted traffic for `tunnel.holistics.io` port `20000:20100` to only the Holistics web server, so connecting to these ports from other computers will not be allowed.
-
-:::
 **About GNU screen:**
 
 - To exit the screen: `Ctrl-a d`
@@ -360,6 +354,7 @@ You should be good to go.
 
 7. Send the public key to Holistics Support at support@holistics.io, and then receive the port range
 8. Fill in the **Server** and **Authentication** sections as in the above screenshot
+    - For **Server**, please make sure you are inputing the correct [Tunnel Server](#tunnel-servers) according to your region
 9. In the tab **Options,** disable everything in **On Login** section
 10. Go to **S2C** tab, add a new rule:
     - Listen Interface: 127.0.0.1
@@ -379,3 +374,14 @@ In Server Authentication, choose SQL Server and Windows Authentication Mode -> O
 
 ![](https://cdn.holistics.io/docs/readme/7cb6b80-Screenshot_11.png)
 
+### FAQs
+#### I cannot connect to `tunnel.holistics.io:[my_tunnel_port]` directly to test my connection
+The tunnel ports are restricted to be directly accessible from Holistics servers only,
+hence you cannot connect to `tunnel.holistics.io:[my_tunnel_port]` directly from your side.
+
+Instead, you can
+* Test the full connection using [Holistics UI](#3-add-new-data-source)
+* Check the ssh tunnel process
+* Check the connection from your bastion server to your database
+
+You can also reference the [Automated Tunnel's Troubleshooting guide](#troubleshooting), but please ignore number 2 which checks the `h_autossh` service.
