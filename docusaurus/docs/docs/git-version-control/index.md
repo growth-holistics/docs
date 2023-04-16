@@ -1,10 +1,12 @@
 ---
-title: "Introduction to Git Version Control"
-description: With Holistics's Git Integration, your Holistics codebase is now powered by Git. You can track every change, perform code branching, change reviews for a better analytics development workflow."
+title: "Git Version Control"
+slug: '/docs/git-version-control/'
+description: "Power your Holistics codebase with Git. Track every change, perform code branching, change reviews for a better analytics development workflow."
 ---
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
-
+:::info
+This feature is in beta and currently only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
+:::
 
 ## Introduction
 
@@ -31,7 +33,7 @@ There are 3 different Git repository concepts with Git Integration:
 - **User Repository**: Holistics-managed repository for each user.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
-You can either use Holistics' default repository, or [connect to your own external Git repository](as-code/external-git): 
+You can either use Holistics' default repository, or [connect to your own external Git repository](external-git): 
 
 <details open><summary><b>Without External Git repository</b></summary>
 <p>
@@ -83,7 +85,7 @@ Development Mode is where you do your analytics development. You will need to ch
 
 You can toggle between Production mode and Development mode, or different branches within Development Mode for browsing purpose. It is similar to branch switching in Git. -->
 
-Please refer to [this document](as-code/development/dev-prod-mode) to learn more about the difference between the two modes.
+Please refer to [this document](/docs/as-code/development/dev-prod-mode) to learn more about the difference between the two modes.
 
 ## Managing branches for Development Mode
 
@@ -177,7 +179,7 @@ To revert an AML project to a previous version, you will need to go through thes
    
 Run Git `pull` command to pull the code from the production branch to your local machine. 
 
-Typically, you will have either `master` or `main` branch as your [production branch](https://docs.holistics.io/docs/git-version-control#managing-branches-for-development-mode). 
+Typically, you will have either `master` or `main` branch as your [production branch](/docs/git-version-control/index.md#managing-branches-for-development-mode). 
 
 ```json
 git pull origin <your_production_branch_name_here>

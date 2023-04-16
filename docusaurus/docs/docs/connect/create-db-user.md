@@ -1,6 +1,6 @@
 ---
-title: "Creating dedicated DB user to connect Holistics"
-sidebar_label: "Create Dedicated DB User"
+title: "Creating Dedicated Database User for Holistics"
+sidebar_label: "Create Database User"
 ---
 
 It is recommended that you create a new database user/credential to connect to Holistics. This makes it easy to control permission that you want to grant Holistics.

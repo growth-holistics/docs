@@ -31,9 +31,8 @@ module.exports = {
           ],
         },
         'docs/connect/connect-tunnel',
-        'docs/connect/databases-supported',
-        'docs/connect/dont-have-sql-database',
         'docs/connect/create-db-user',
+        'docs/connect/databases-supported',
         {
           type: 'category',
           label: 'Guides by DBs',
@@ -53,6 +52,7 @@ module.exports = {
             'docs/connect/query-timeout',
           ],
         },
+        'docs/connect/dont-have-sql-database',
         // 'docs/data-source-management',
         // 'docs/connection-timeout-setting',
         // {
@@ -215,10 +215,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Advanced Modeling',
-      link: { type: 'doc', id: 'docs/advanced-modeling' },
       items: [
-        // 'docs/model-fields',
-
         {
           type: 'category',
           label: 'Holistics Expression',
@@ -383,25 +380,27 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'As-Code (Holistics 4.0)',
+      label: 'As-Code',
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
-        'docs/as-code/amql',
         'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
+        'docs/as-code/amql',
         {
           type: 'category',
-          label: 'Development Concepts',
+          label: 'Development Workflow',
           items: [
-            'docs/as-code/development/index-aml-file',
             'docs/as-code/development/project',
             'docs/as-code/development/dev-prod-mode',
+            'docs/as-code/refresh-model',
+            'docs/as-code/reporting-validation',
+            'docs/as-code/development/index-aml-file',
           ],
         },
         {
           type: 'category',
-          label: 'AML Syntax Reference',
+          label: 'AML Syntax',
           link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
           items: [
             // 'docs/as-code/aml-quick-reference',
@@ -431,28 +430,24 @@ module.exports = {
             'docs/as-code/aml/module',
           ],
         },
-        {
-          type: 'category',
-          label: 'Version Control',
-          items: [
-            'docs/git-version-control',
-            'docs/as-code/external-git',
-          ]
-
-        },
-        'docs/as-code/refresh-model',
-        'docs/as-code/reporting-validation',
-        {
-          type: 'category',
-          label: 'dbt Integration',
-          items: [
-            'docs/dbt-integration',
-            'docs/dbt-cloud-integration',
-            'docs/dbt-core-integration',
-          ]
-        },
-        
       ],
+    },
+    {
+      type: 'category',
+      label: 'dbt Integration',
+      items: [
+        'docs/dbt-integration/index',
+        'docs/dbt-integration/core',
+        'docs/dbt-integration/cloud',
+      ]
+    },    
+    {
+      type: 'category',
+      label: 'Git Version Control',
+      items: [
+        'docs/git-version-control/index',
+        'docs/git-version-control/external-git',
+      ]
     },
     {
       type: 'category',
@@ -503,7 +498,6 @@ module.exports = {
     {
       type: 'category',
       label: 'Internal Mechanism',
-      link: { type: 'doc', id: 'docs/internal-mechanisms' },
       items: [
         'docs/data-centers',
         'docs/data-caching',
