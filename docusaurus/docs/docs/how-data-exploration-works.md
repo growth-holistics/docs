@@ -5,7 +5,7 @@ description: "Holistics offers two ways to explore data: drag-and-drop interface
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
-- [Dataset concept](datasets)
+- [Dataset](datasets)
 :::
 
 There are two ways you can explore the data: the first is exploring data from a dataset, and the second is using SQL editor.

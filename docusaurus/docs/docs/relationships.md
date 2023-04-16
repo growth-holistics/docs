@@ -5,7 +5,7 @@ description: "Holistics's Relationships feature visualizes connections between y
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
-- [Data Model concept in Holistics](data-model)
+- [Data Model in Holistics](data-model)
 - [Dimensions and Measures of a Data Model](model-fields)
 :::
 

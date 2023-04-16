@@ -5,7 +5,7 @@ title: 'Relationship'
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
 
-- [Relationship Concept](../../relationships)
+- [Relationship](../../relationships)
 - [Create a 4.0 Relationship](../../relationships#create-40-relationship)
 :::
 
