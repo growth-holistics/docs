@@ -155,6 +155,7 @@ measure total_users {
 
 ```
 
+
 Or if we wanted to calculate our total profit, we might use:
 
 ```jsx
