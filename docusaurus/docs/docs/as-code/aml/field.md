@@ -133,7 +133,7 @@ type                | Specifies the data type you want to apply to the measure (
 description         | Add measure description
 hidden              | Hides measure from the Exploration interface of Dataset and Report
 definition          | Determines how the measure will be define or calculate
-aggregation_type    | Specify the aggregate function of the measure (sum/count/count_distinct/avg/...)
+aggregation_type    | Specify the aggregate function of the measure (sum/count/count distinct/avg/...)
 
 
 ### SQL Definition of Measure
