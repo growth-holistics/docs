@@ -4,7 +4,7 @@ sidebar_label: "Dimension & Measure"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Dimensions & Measure Concept](../../model-fields)
+- [Dimensions & Measure](../../model-fields)
 - [Create an AML Dimension](../../model-fields#adding-40-dimension-to-data-model)
 - [Create an AML Measure](../../model-fields#adding-40-measure-to-data-model)
 :::
@@ -154,6 +154,7 @@ measure total_users {
  }
 
 ```
+
 
 Or if we wanted to calculate our total profit, we might use:
 
