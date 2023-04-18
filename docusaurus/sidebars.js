@@ -566,7 +566,8 @@ module.exports = {
         'docs/impersonation-mode',
         'docs/data-source-management',
         'docs/enterprise-features',
-        'docs/default-configurations'
+        'docs/default-configurations',
+        'docs/account-setting'
       ],
     },
     {
