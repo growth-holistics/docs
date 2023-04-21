@@ -30,7 +30,7 @@ A data model consists of:
 There are 3 types of data models in Holistics:
 
 - **[Table models](table-models.md):** Models created from existing tables in the database. 
-- **[Import models](import-models.md):** Models created from data coming from other sources (Google Sheet, CSV...)
+- **[Import models](import-models.md):** Models created from data coming from other sources (Google Sheet, CSV...). However, Import Model is **not available in Holistics 4.0** as we no longer support Extract & Load use cases.
 - **[Transform models](transform-models.md):** Models created by writing SQL to select from tables or other SQL models
 
 To learn more about each Data Model type, click on the corresponding link.
