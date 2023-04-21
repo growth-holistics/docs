@@ -96,33 +96,30 @@ The syntax of Dataset includes 4 main components:
 
 ```jsx
 
-// 1. Import relevant AML model files to your dataset
-import 'path/to/model_a.model.aml' { model_a }
-import 'path/to/model_b.model.aml' { model_b }
-
-// 2. Define your dataset's metadata
+// 1. Define your dataset's metadata
 Dataset dataset_name {
   label: 'Dataset Label'
   description: "Dataset description here"
   owner: 'your_email@domain.com'
-
   data_source_name: 'data_source_name'
 
-// 3. Define your Dataset's models
+// 2. Define your Dataset's models
   models: [
     model_a,
     model_b
   ]
 
-  // 4. Define your Dataset's relationships
+  // 3. Define your Dataset's relationships
   relationships: [
-    // Relationship syntax go here
+    // Syntax: relationship(parameter_1, parameter_2)
+    // Note that parameter_2 specifies the status of the relationship (as a boolean value); 
+    // you don't need to use the word "active" explicitly.
+  
+    // If the relationship between model_a and model_b is many to one, use '>'
+    relationship(model_a.field_name > model_b.field_name, active: true)
 
-    // relationship between model_a and model_b is many to one
-    rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
-
-    // relationship between model_a and model_b is one to one
-    rel(rel_expr: model_a.field_name - model_b.field_name, active: true)
+    // If the relationship between model_a and model_b is one to one, use '-'
+    relationship(model_a.field_name - model_b.field_name, active: true)
   ]
 }
 ```
