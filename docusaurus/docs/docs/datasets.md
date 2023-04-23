@@ -93,10 +93,42 @@ The syntax of Dataset includes 4 main components:
 - Data Source reference: users' exploration activities will use this source
 - Data models included
 - Relationship
-
+##### AML 1.0
 ```jsx
+// 1. Import relevant AML model files to your dataset
+import 'path/to/model_a.model.aml' { model_a }
+import 'path/to/model_b.model.aml' { model_b }
 
-// 1. Define your dataset's metadata
+// 2. Define your Dataset's metadata
+Dataset dataset_name {
+  label: 'Dataset Label'
+  description: "Dataset description here"
+  owner: 'your_email@domain.com'
+  data_source_name: 'data_source_name'
+
+// 3. Define your Dataset's models
+  models: [
+    model_a,
+    model_b
+  ]
+
+// 4. Define your Dataset's relationships
+  relationships: [
+    // Syntax: relationship(parameter_1, parameter_2)
+    // relationship between model_a and model_b is many to one
+
+    rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
+
+    // relationship between model_a and model_b is many to one
+
+    rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
+  ]
+}
+```
+##### AML 2.0
+```jsx
+// You do not need import statements in AML 2.0
+// 1. Define your Dataset's metadata
 Dataset dataset_name {
   label: 'Dataset Label'
   description: "Dataset description here"
