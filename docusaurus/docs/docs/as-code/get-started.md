@@ -41,8 +41,12 @@ In order to check which database Holistics supports natively and how to connect,
 Each project has two modes (development and production). Development mode allows for changes without affecting end-users, while Production mode is the finalized version of datasets for end-users.
 
 For more information about Project Mode, you can refer to [Development Mode, Production Mode and Deploy](https://docs.holistics.io/docs/as-code/development/dev-prod-mode)
+<video src="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4" width="100%" autoplay="autoplay" muted loop controls>
 
-![Production-enabling](https://cdn.holistics.io/docs/get-started/produc-enabling.mp4)
+ Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ## Develop Data Model
 
@@ -172,7 +176,12 @@ Model location {
   <TabItem value="2.0">
 
 ### Table Model (GUI-view)
-![](https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4)
+<video src="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4" width="100%" autoplay="autoplay" muted loop controls>
+
+ Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
   **Step 1**: Click the “Add (+)” button to add Table Model. Alternatively, you can select the “Add” button located under the folder where you want to organize your Data Models
    
@@ -311,7 +320,12 @@ Finally, to have your prepared data available for exploration and insights in Re
 If you have not connected to an external Git repository, you can **skip step 1 and 2**. You only need to `Save changes` and then select `Deploy to Production`. Learn how to connect to an external Git repository [here](https://docs.holistics.io/docs/git-version-control/external-git)
 :::
 
-![](https://cdn.holistics.io/docs/get-started/deploy.mp4)
+<video src="https://cdn.holistics.io/docs/get-started/deploy.mp4" width="100%" autoplay="autoplay" muted loop controls>
+
+ Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can go to <a href="https://https://cdn.holistics.io/docs/get-started/deploy.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ## Explore the dataset in Reporting tab
 After your dataset has been successfully deployed to our Reporting tab, you can now begin exploring and analyzing your data.
