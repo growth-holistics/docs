@@ -2,15 +2,8 @@
 title: Holistics API
 slug: /api/
 sidebar_label: Introduction
+description: "With Holistics API, you can integrate Holistics into your workflow, enabling data retrieval, schedule management, job triggering, and user provisioning"
 ---
-
-:::caution
-Please note that **Holistics API version does not correlate with Holistics feature version**. For example, Holistics API v2 can support operations on Holistics 2.0, 2.7 and 3.0. 
-
-The latest API version is API v2. 
-
-API v1 and below is considered legacy API. Legacy API is functional but is not in active development/ maintenance anymore.
-:::
 
 ## Introduction
 
@@ -18,13 +11,15 @@ At Holistics, we treat API interface as a first-class citizen. Our goal is to al
 
 We do this by trying to design an extensive, easy to use API coupled with readily available libraries.
 
+:::caution
+**Holistics API version does not correlate with Holistics feature version**. For example, Holistics API v2 can support operations on Holistics 2.0, 2.7 and 3.0. 
 
-:::info
-Our API is currently work-in-progress, so some of the use cases/features might not be available. If you have an API use case you want to support/prioritize, please reach out to our Support.
+The latest API version is API v2. 
+
+API v1 and below is considered legacy API. Legacy API is functional but is not in active development/ maintenance anymore.
 :::
 
 ## Use Cases
-
 While there are many possible ideas, these are some common use cases that you could use our API for:
 
 - **Get Report Data:** Use API to programmatically retrieve CSV, Excel data from any Holistics dashboard/chart. Useful if you need to pass live data to your other applications.
@@ -32,7 +27,9 @@ While there are many possible ideas, these are some common use cases that you co
 - **Manage/CRUD of Dashboard Schedules:** Set up email report delivery to your customers when a new customer onboards.
 - **User Management** (upcoming): Automatic provision/deprovision of users via our API.
 
-
+:::info
+Our API is currently work-in-progress, so some of the use cases/features might not be available. If you have an API use case you want to support/prioritize, please reach out to our Support.
+:::
 
 ## Setup: Enable API Access
 
