@@ -34,7 +34,7 @@ ORDER BY 2 DESC
 
 ## Ambiguity in join paths
 
-Sometimes, based on the relationships metadata, there are more-than-once possible paths to combine fields between two models.
+Sometimes, based on the relationships metadata, there are more than one possible paths to combine fields between two models.
 
 **Example:** you have some models with relationships as below
 
@@ -48,14 +48,14 @@ To answer the question *"Total order values placed by countries",*  you drag in 
 Each JOIN path will produce a different result with different meanings (total values by users' countries vs. by merchant's origin countries.)
 
 
-To prevent this, when creating datasets, Holistics automatically detects and disable relationships that introduce **ambiguity** in the JOIN paths. However, you could also browse the Relationship list and adjust your active relationship as your needs.
+To prevent ambiguity, when creating datasets, Holistics automatically detects and disables ambiguous relationships in the JOIN paths. However, you could also browse the list of relationships and adjust your active relationship according to your needs.
 
 ![](https://cdn.holistics.io/docs/readme/0c4fc65-docs_-_rel_path.gif)
 
 
 ![](https://cdn.holistics.io/docs/readme/587bbe6-disabled.png)
 
-**Duplicating into 2 different models:** In these situation, it is also recommended that you duplicate Cities and Countries models into dedicated models for Users and Merchants. This makes your dataset clearer to the end-user:
+**Duplicating into 2 different models:** In these situations, it is also recommended that you duplicate Cities and Countries models into dedicated models for Users and Merchants. This makes your dataset more clear to the end-user:
 
 ![](https://cdn.holistics.io/docs/readme/c2cb672-Selection_566.png)
 
