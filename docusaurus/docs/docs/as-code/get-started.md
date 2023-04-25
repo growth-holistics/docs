@@ -12,9 +12,9 @@ We think it would be best if you have a clear understanding of these concepts be
 - [Dataset](/docs/datasets)
 :::
 ## Introduction
-In Holistics 4.0, the major update is the capability to implement software engineering best practices in the analytics workflow, which also known as As-code. This approach allows user to perform analytics tasks using Holistics’s code language (AQL).
+In Holistics 4.0, the major update is the capability to implement software engineering best practices in the analytics workflow, which also known as As-code.
 
-This documentation aims to provide you aim to guide you through the process of getting started with As-code, using tutorials for both the code-based interface and the GUI.
+This documentation aims to guide you through the process of getting started with As-code, using tutorials for both the code-based interface and the GUI.
 
 Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
 
