@@ -31,13 +31,13 @@ The dashboard consists of various widgets that present different usage metrics, 
 2. Total Dashboards count
 3. Views of dashboard 
 4. Count of dashboard viewed 
-5. Top Dashboard: list of viewed dashboards, sorted by their (1st) last view date & (2nd) view count
+5. Active Dashboards listing: list of viewed dashboards, sorted by their (1st) last view date & (2nd) view count
 
 ### User Activities
 
 1. Total Users count by User role 
 2. Count of Viewers of Dashboards 
-3. Top Viewers (Table): list of dashboard viewers, sorted by their (1st) last view date & (2nd) view count
+3. Active Viewers listing: list of dashboard viewers, sorted by their (1st) last view date & (2nd) view count
 
 
 ## Interact with the dashboard
