@@ -38,7 +38,7 @@ Please visit the following pages to find out more about our supported visualizat
 - [Radar Chart](charts/radar-chart.md)
 - [Word Cloud](charts/word-cloud.md)
 - [Gauge Chart](charts/gauge-chart.md)
-- Pyramid Chart
+- [Pyramid Chart](charts/pyramid-chart-funnel-chart)
 
 <!-- 
 ## Visualization Settings
