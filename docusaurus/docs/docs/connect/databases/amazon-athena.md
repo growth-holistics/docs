@@ -66,7 +66,7 @@ Visit (https://secure.holistics.io/data_sources) and add a new data source. Sele
 
 ### Step 3: Setup your Athena Instance for Querying
 
-First, you need to create Athena table to be used as schema-on-read during query execution (Please refer to [AWS Athena docs](https://docs.aws.amazon.com/athena/latest/ug/what-is.html#understanding-tables-databases-and-the-data-catalog) for more details). Remember to enable Non-select Queries.
+First, you need to create Athena table to be used as schema-on-read during query execution (Please refer to [AWS Athena docs](https://docs.aws.amazon.com/athena/latest/ug/understanding-tables-databases-and-the-data-catalog.html) for more details). Remember to enable Non-select Queries.
 
 ![](https://cdn.holistics.io/docs/readme/a3ff2d1-new_table_athena.png)
 
