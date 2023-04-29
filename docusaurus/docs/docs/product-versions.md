@@ -99,13 +99,6 @@ To differentiate these three main versions in details, please take a glance at t
 <td><ul>
   <li>Admin</li>
   <li>Analyst</li>
-  <li>Explorer (Optional)</li>
-  <li>Viewer</li>
-</ul>
-</td>
-<td><ul>
-  <li>Admin</li>
-  <li>Analyst</li>
   <li>Explorer</li>
   <li>Viewer</li>
 </ul>
