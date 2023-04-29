@@ -370,12 +370,23 @@ module.exports = {
     },
     {
       type: 'category',
-      label: '2.0 to 3.0 Migration',
-      link: { type: 'doc', id: 'docs/migrate-to-v3/intro' },
+      label: 'Product Versions',
       items: [
-        'docs/migrate-to-v3/check-product-version',
-        'faqs/holistics-2.7',
         'docs/product-versions',
+        {
+          type: 'category',
+          label: 'Migration',
+          items: [
+            {
+              type: 'category',
+              label: '2.0 to 3.0 Migration',
+              items: [
+                'docs/migrate-to-v3/intro',
+                'faqs/holistics-2.7',                
+              ],
+            },
+          ],
+        },  
       ],
     },
     {
@@ -384,7 +395,6 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
-        'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
         'docs/as-code/amql',
         {
