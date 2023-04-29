@@ -19,6 +19,8 @@ Unlike other common BI tools where it allows you to write and run a SQL query an
 
 Holistics Modeling is an abstract layer that stores the **mapping between business logics and the physical data warehouse**. Based on these logic mappings, when a non-technical user accesses certain metrics, Holistics uses them to construct SQL queries against your data warehouse.
 
+With Holistics' latest version (4.0), data teams can do even more, such as defining models using code through Holistics’ **analytics-as-code languages** (AMQL) and utilizing **Git version control** systems to manage code changes. Moreover, data teams can **integrate with dbt** for streamlining their data transformations.
+
 ## Non-technical users explore data and build reports by themselves
 
 Because of the above logic mapping, non-technical users can now explore data and build reports **without having to learn SQL or relying on data teams**.
