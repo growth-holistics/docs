@@ -81,85 +81,127 @@ values={[
   <TabItem value = "1.0">
 
 ### Table Model (Code-based)
-  **Step 1**: Add a model object in the model file and name it (simply type `Model your_model_name { }`)
-
-  **Step 2**: Inside the curly brackets `{ }`, define model's metadata (type, label. description, ...)
-
+  **Step 1**: Add a model object in the model file and name it
+  ```jsx
+  Model users { }
+  ```
+  **Step 2**: Inside the curly brackets `{ }`, define model's metadata
+  ```jsx
+  type: 'table'
+  label: 'Users'
+  description: ''
+  data_source_name: 'demodb'
+  owner: 'thy.nh@holistics.io'
+  table_name: '"ecommerce"."users"'
+  ```
   **Step 3**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
+  ```jsx
+   dimension id {
+    label: 'Id'
+    type: 'number'
+  }
+  dimension sign_up_date {
+    label: 'Sign Up Date'
+    type: 'date'
+  }
+  dimension sign_up_at {
+    label: 'Sign Up At'
+    type: 'datetime'
+  }
+  dimension first_name {
+    label: 'First Name'
+    type: 'text'
+  }
+  dimension last_name {
+    label: 'Last Name'
+    type: 'text'
+  }
+  ```
 
-  ![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/tablemodel.png)
+  ![](https://cdn.holistics.io/docs/get-started/table-model-code.png)
 
   **Example**:
 ```jsx
 Model users {
 
   type: 'table'
-  label: "Users"
-  description: ""
-  owner: 'khai@holistics.io'
-  table_name: '"ecommerce"."users"'
+  label: 'Users'
+  description: ''
   data_source_name: 'demodb'
+  owner: 'thy.nh@holistics.io'
+  table_name: '"ecommerce"."users"'
   
   dimension id {
     label: 'Id'
     type: 'number'
   }
-
+  dimension sign_up_date {
+    label: 'Sign Up Date'
+    type: 'date'
+  }
+  dimension sign_up_at {
+    label: 'Sign Up At'
+    type: 'datetime'
+  }
   dimension first_name {
     label: 'First Name'
     type: 'text'
   }
-
-  dimension email {
-    label: 'Email'
+  dimension last_name {
+    label: 'Last Name'
     type: 'text'
   }
-
-  dimension birth_date {
-    label: 'Birth Date'
-    type: 'date'
-  }
-
 }
+
 ```
 ### SQL/Query Model (Code-based)
 
-- **Step 1**: Import all the files that store the models you want to include in your model's query (simply add `import 'path/to/model_a_file' {model_a}`)
-- **Step 2**: Add a model object in the model file and name it (simply type `Model your_model_name { }`)
+**Step 1**: Import all the files that store the models you want to include in your model's query. Please **skip this step** if you are using **AML 2.0**
+``` jsx
+import 'path/to/model_a_file' {model_a}
+import 'path/to/model_a_file' {model_a}
+```
 
+**Step 2**: Add a model object in the model file and name it
+```jsx
+Model location{ }
+```
 Then inside the curly brackets `{ }` of model object
 
-- **Step 3**: Define model's metadata (type, label. description, ...)
-- **Step 4**: Insert model name which will be then used inside the query (simply add models `models: [model_a, model_b]`)
-- **Step 5**: define the query of the model
-- **Step 6**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
+**Step 3**: Define model's metadata
 
-![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/sql-model.png)
-
-**Example**:
 ```jsx
-import '../base-model/cities.model.aml' {cities}
-import '../base-model/countries.model.aml' {countries}
+type: 'query'
+label: 'Location'
+description: ''
+data_source_name: 'demodb'
+owner: 'thy.nh@holistics.io'
+```
 
+**Step 4**: Insert model name which will be then used inside the query
+```jsx
+  models: [
+    ecommerce_cities,
+    ecommerce_countries
+  ]
+```
 
-Model location {
+**Step 5**: define the query of the model
+```jsx
+//These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries", 
+//and combine them to show the name of each city and its corresponding country.
+query: @sql
+      SELECT {{ #ci.name }} as city_name,
+             {{ #co.name }} as country_name
+      FROM {{ #ecommerce_cities as ci }}
+      LEFT JOIN {{ #ecommerce_countries as co }} 
+      ON {{ #co.code }} = {{ #ci.country_code }}
+:::
+```
 
-  type: 'query'
-  label: 'Location'
-  owner: "khai@holistics.io"
-  description: ""
-  data_source_name: 'demodb'
-
-  models: [cities, countries]
-  
-  query: @sql 
-            SELECT {{ #ci.name }} as city_name,
-                {{ #co.name }} as country_name
-            FROM {{ #cities as ci }}
-                LEFT JOIN {{ #countries as co }} ON {{ #co.code }} = {{ #ci.country_code }} 
-            ;;
-
-  dimension city_name {
+**Step 6**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
+```jsx
+ dimension city_name {
     label: 'City Name'
     type: 'text'
   }
@@ -169,6 +211,41 @@ Model location {
     type: 'text'
   }
 
+```
+![](https://cdn.holistics.io/docs/get-started/query-model-code.png)
+
+
+**Example**:
+```jsx
+//Skip this step if you are using AML 2.0
+import '../path/to/cities.model.aml' {cities}
+import '../path/to/countries.model.aml' {countries}
+
+Model location {
+  type: 'query'
+  label: 'Location'
+  description: ''
+  data_source_name: 'demodb'
+  owner: 'thy.nh@holistics.io'
+
+  models: [
+    ecommerce_cities,
+    ecommerce_countries
+  ]
+  query: @sql
+          SELECT {{ #ci.name }} as city_name,
+              {{ #co.name }} as country_name
+          FROM {{ #ecommerce_cities as ci }}
+          LEFT JOIN {{ #ecommerce_countries as co }} ON {{ #co.code }} = {{ #ci.country_code }} 
+  ;;
+  dimension city_name {
+    label: 'City Name'
+    type: 'text'
+  }
+  dimension country_name {
+    label: 'Country Name'
+    type: 'text'
+  }
 }
 ```
 
