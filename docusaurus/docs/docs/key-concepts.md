@@ -27,7 +27,7 @@ Each data model contains fields (similar to the data table and their respective 
 - **Custom Dimension**: created by using **non-aggregate functions** to transform one or multiple dimensions.
 - **Custom Measure**: A field that returns the result of a Metric, created by using **aggregate functions** (SUM, COUNT, etc)
 
-## [As-code (Holistics 4.0)](/docs/as-code.md)
+## [As-code (Holistics 4.0)](/docs/as-code/get-started.md)
 As-code allows teams to manage their data system using Holistics’s code languages (AMQL). Data teams can treat their entire data stack as code, enabling easier management and more efficient automation of their data workflows.
 
 ## [Git Integration (Holistics 4.0)](/docs/git-version-control/index.md)
