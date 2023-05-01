@@ -1,11 +1,11 @@
 ---
 title: "Key Concepts"
 ---
-
+<!-->
 This page defines frequently used terms and concepts in Holistics. The diagram below illustrates the main concepts in Holistics and the objects associated with them.
 
 ![Holistics Workflow](https://cdn.holistics.io/docs/Intro/key_concepts.jpeg)
-
+-->
 
 ## [Data Source](/docs/connect/connect.md)
 A data source is a connection to your SQL database. This is the first thing you need to set up in Holistics.
