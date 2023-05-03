@@ -53,14 +53,7 @@ For more information about Project Mode, you can refer to [Development Mode, Pr
 :::info
 For more information, please refer to [Model Syntax](/docs/as-code/aml/model.md) doc
 :::
-
-There are two types of model (Table Model and Query Model). 
-
-- **Table Model**: to make an existing SQL table available in Holistics modeling layer.
-
-- **Query Model**: centralizes SQL logic and data transformations from multiple tables or models into a single, reusable model, enabling the reusability of business logic across reports and analyses. This helps to reduce duplicate SQL queries and improve query performance.
-
-Both of them consist of this metadata:
+<!-- Both of them consist of this metadata:
 ``` jsx
 Model name { //name of the model
 	model_type: //"table" or "query"
@@ -71,6 +64,11 @@ Model name { //name of the model
 }
 ```
 ![](https://cdn.holistics.io/docs/get-started/metadata.png)
+-->
+There are two types of data model in version 4.0: Table Model and Query Model. 
+
+### Table Model
+To make an existing SQL table available in Holistics modeling layer.
 
 <Tabs defaultValue="2.0"
 values={[
@@ -80,7 +78,6 @@ values={[
 
   <TabItem value = "1.0">
 
-### Table Model (Code-based)
   **Step 1**: Add a model object in the model file and name it
   ```jsx
   Model users { }
@@ -104,18 +101,7 @@ values={[
     label: 'Sign Up Date'
     type: 'date'
   }
-  dimension sign_up_at {
-    label: 'Sign Up At'
-    type: 'datetime'
-  }
-  dimension first_name {
-    label: 'First Name'
-    type: 'text'
-  }
-  dimension last_name {
-    label: 'Last Name'
-    type: 'text'
-  }
+
   ```
 
   ![](https://cdn.holistics.io/docs/get-started/table-model-code.png)
@@ -154,7 +140,39 @@ Model users {
 }
 
 ```
-### SQL/Query Model (Code-based)
+  </TabItem>
+  <TabItem value = "2.0">
+<video src="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4" width="100%" autoplay="autoplay" muted loop controls>
+
+ Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+  **Step 1**: Click the “Add (+)” button to add Table Model. Alternatively, you can select the “Add” button located under the folder where you want to organize your Data Models
+   
+  **Step 2**: Choose a Data Source that contains the model you want to use.
+  
+  **Step 3**: From the list of available models within the dataset, select the model that you would like to use
+  
+  **Step 4**: Finally, select `CREATE`
+![](https://cdn.holistics.io/docs/get-started/table-model.png)
+
+  </TabItem>
+</Tabs>
+
+
+### Query Model
+ 
+To centralize SQL logic and data transformations from multiple tables or models into a single, reusable model, enabling the reusability of business logic across reports and analyses. This helps reduce duplicate SQL queries and improve query performance.
+
+<Tabs defaultValue="2.0"
+values={[
+{label: "By code-based", value: '1.0'},
+{label: "By GUI", value: '2.0'},
+]}>
+
+  <TabItem value = "1.0">
 
 **Step 1**: Import all the files that store the models you want to include in your model's query. Please **skip this step** if you are using **AML 2.0**
 ``` jsx
@@ -250,26 +268,9 @@ Model location {
 ```
 
   </TabItem>
+
   <TabItem value="2.0">
 
-### Table Model (GUI-view)
-<video src="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4" width="100%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
-
-  **Step 1**: Click the “Add (+)” button to add Table Model. Alternatively, you can select the “Add” button located under the folder where you want to organize your Data Models
-   
-  **Step 2**: Choose a Data Source that contains the model you want to use.
-  
-  **Step 3**: From the list of available models within the dataset, select the model that you would like to use
-  
-  **Step 4**: Finally, select `CREATE`
-![](https://cdn.holistics.io/docs/get-started/table-model.png)
-
-### Query Model (GUI-view)
   **Step 1**: Click the “Add (+)” button to add Query Model. Alternatively, you can select “Add” button located under the folder where you want to organize your Data Models
   
   **Step 2**: Choose a Data Source that contains the model you want to use (We choose “demodb” in this walk-through)
@@ -287,8 +288,7 @@ Model location {
   FROM {{ #ecommerce_cities as ci }}
   LEFT JOIN {{ #ecommerce_countries as co }} ON {{ #co.code }} = {{ #ci.country_code }}
   ```
-
-  </TabItem> 
+  </TabItem>
 </Tabs>
 
 ## Develop Dataset
@@ -304,47 +304,68 @@ values={[
 For more information, please refer to [Dataset Syntax](/docs/as-code/aml/dataset.md) doc
 :::
 
-A dataset object is defined in a dataset file. You can create a dataset file  by adding a new file with the extension `.dataset.aml` (its full form is `dataset_name.dataset.aml`). A dataset component includes its metadata, models used in the dataset, and the relationship among these models.  
+A dataset object is defined in a dataset file. You can create a dataset file by **adding a new file with the extension `.dataset.aml`** (its full form is `dataset_name.dataset.aml`). 
 
-Steps to create a dataset
+A dataset component includes its metadata, models used in the dataset, and the relationship among these models.  
 
-- **Step 1**: Import all the files that store the models you want to include in the dataset (add `import 'path/to/model_a' {model_a}`)
-- **Step 2**: Add dataset object in the dataset file and name it (simply type `Dataset dataset_name { }`)
+**Step 1**: Import all the files that store the models you want to include in the dataset. 
+
+**Skip this step** if you are using AML 2.0
+```jsx
+import 'path/to/model_a' {model_a}`
+```
+**Step 2**: Add dataset object in the dataset file and name it
+```jsx
+Dataset dataset_name { }
+```
 
 Then inside the curly brackets `{ }` of dataset object
 
-- **Step 3**: Define Dataset metadata (label, description, owner)
-- **Step 4**: Specify the database that Holistics will execute the generated query against (`data_source_name: 'your_data_source'`)
-- **Step 5**: Include all the models in the dataset
-- **Step 6**: Define the [relationship](/docs/as-code/aml/relationship.md) among those models added in **step 5**.
+**Step 3**: Define Dataset metadata
+```jsx
+label: "General Dataset"
+description: "Short Descritpion"
+data_source_name: 'your_data_source'
+```
+**Step 4**: Include all the models in the dataset
+```jsx
+models: [model_a, model_b, model_c]
+```
+**Step 5**: Define the [relationship](/docs/as-code/aml/relationship.md) among those models added in **step 4**.
+```jsx
+relationships: [
+    // define many-to-one relationship
+    relationship(model_a.field_name > model_c.field_name, true),
 
-![](https://cdn.holistics.io/docs/v3/aml-studio/get-started/dataset.png)
+    //define one-to-one relationship
+    relationship(model_a.field_name - model_c.field_name, true)
+  ]
+```
+
+![](https://cdn.holistics.io/docs/get-started/dataset_code.png)
 
 **Example**:
 ```jsx
-import '../models/base-model/users.model.aml' { users }
-import '../models/base-model/cities.model.aml' {cities}
-import '../models/base-model/countries.model.aml' {countries}
+//Skip the import step if you use AML 2.0
+import '../path/to/users.model.aml' { users }
+import '../path/to/cities.model.aml' {cities}
+import '../path/to/countries.model.aml' {countries}
 
-Dataset general_dataset {
-  
-  label: "General Dataset"
-  description: "Short Descritpion"
-
+Dataset demo_dataset {
+  label: 'Demo Dataset'
+  description: ''
   data_source_name: 'demodb'
   
   models: [
-    users,
-    cities,
-    countries
+    ecommerce_users,
+    ecommerce_countries,
+    ecommerce_cities,
   ]
 
-  relationships: [
-    // define relationship between users and cities is many to one
-    rel(rel_expr: users.city_id > cities.id, active: true),
 
-    // define relationship between cities and countries is many to one
-    rel(rel_expr: cities.country_code > countries.code, active: true)
+relationships: [
+    relationship(users.city_id > cities.id, true),
+    relationship(cities.country_code - countries.code, true)
   ]
 }
 ```
