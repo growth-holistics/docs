@@ -4,7 +4,7 @@ title: "Key Concepts"
 
 This page defines frequently used terms and concepts in Holistics. The diagram below illustrates the main concepts in Holistics.
 
-![Holistics Workflow](https://cdn.holistics.io/docs/Intro/new-key-concepts.png)
+![Holistics Workflow](https://cdn.holistics.io/docs/Intro/4.0-key-concepts.png)
 
 
 ## [Data Source](/docs/connect/connect.md)
