@@ -75,7 +75,7 @@ To differentiate these three main versions in details, please take a glance at t
   </tr>
   <tr>
     <td><p><strong>Git Version Control</strong></p></td>
-    <td>Holistics' code base now runs on Git, enabling users to track changes, create branches, and review code</td>
+    <td>Utilizes Git for code management, allowing users to track changes, create branches, and review code for quality and collaboration.</td>
     <td>❌</td>
     <td>❌</td>
     <td>✅</td>
