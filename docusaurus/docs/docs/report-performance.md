@@ -50,11 +50,13 @@ To troubleshoot, go to your [Jobs Monitoring](job-monitoring) dashboard and use 
 
  **All unfinished statuses** filter includes jobs that have one of these statuses:
 
-- Queued
-- Created
+- Pending
+- Starting
 - Running
 
 :::
+
+See [Life Cycle of a Job](job-queues-and-workers#life-cycle-of-a-job) for more info about Job statuses.
 
 
 ### Query taking a long time to run on your database
