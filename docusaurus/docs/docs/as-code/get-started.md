@@ -30,7 +30,8 @@ If you set up Holistics the first time, simply follow the in-app guide.
 
 If you're adding additional SQL connection, go to `Settings` ⇒ `Data Sources` ⇒ `New Data Source` and fill in your connection details.
 
-![](https://cdn.holistics.io/docs/get-started/datasource-setup.png)
+<img src="https://cdn.holistics.io/docs/get-started/datasource-setup.png" width="500" height="500"></img>
+
 
 
 In order to check which database Holistics supports natively and how to connect, you can refer to our document about [Connect Database](/docs/connect/connect.md).
@@ -41,7 +42,7 @@ In order to check which database Holistics supports natively and how to connect,
 Each project has two modes (development and production). Development mode allows for changes without affecting end-users, while Production mode is the finalized version of datasets for end-users.
 
 For more information about Project Mode, you can refer to [Development Mode, Production Mode and Deploy](https://docs.holistics.io/docs/as-code/development/dev-prod-mode)
-<video src="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4" width="100%" autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4" width="600" autoplay="autoplay" muted loop controls>
 
  Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4">download it</a>
@@ -104,7 +105,7 @@ values={[
 
   ```
 
-  ![](https://cdn.holistics.io/docs/get-started/table-model-code.png)
+<img src="https://cdn.holistics.io/docs/get-started/table-model-code.png" width="700" height="400"></img>
 
   **Example**:
 ```jsx
@@ -142,7 +143,7 @@ Model users {
 ```
   </TabItem>
   <TabItem value = "2.0">
-<video src="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4" width="100%" autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4" width="80%" autoplay="autoplay" muted loop controls>
 
  Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4">download it</a>
@@ -156,7 +157,9 @@ Model users {
   **Step 3**: From the list of available models within the dataset, select the model that you would like to use
   
   **Step 4**: Finally, select `CREATE`
-![](https://cdn.holistics.io/docs/get-started/table-model.png)
+<img src="https://cdn.holistics.io/docs/get-started/table-model.png" width="500" height="400"></img>
+
+<!-- ![](https://cdn.holistics.io/docs/get-started/table-model.png) -->
 
   </TabItem>
 </Tabs>
@@ -230,7 +233,8 @@ query: @sql
   }
 
 ```
-![](https://cdn.holistics.io/docs/get-started/query-model-code.png)
+
+<img src="https://cdn.holistics.io/docs/get-started/query-model-code.png" width="80%"></img>
 
 
 **Example**:
@@ -274,8 +278,8 @@ Model location {
   **Step 1**: Click the “Add (+)” button to add Query Model. Alternatively, you can select “Add” button located under the folder where you want to organize your Data Models
   
   **Step 2**: Choose a Data Source that contains the model you want to use (We choose “demodb” in this walk-through)
-  
-![](https://cdn.holistics.io/docs/get-started/query-model.png)
+
+<img src="https://cdn.holistics.io/docs/get-started/query-model.png" width="50%"></img>  
 
   **Step 3**: Fill out the`Model name` and define the query of the model
 
@@ -342,7 +346,7 @@ relationships: [
   ]
 ```
 
-![](https://cdn.holistics.io/docs/get-started/dataset_code.png)
+<img src="https://cdn.holistics.io/docs/get-started/dataset_code.png" width="80%"></img>
 
 **Example**:
 ```jsx
@@ -384,7 +388,8 @@ relationships: [
   
   **Step 5**: Finally, select `Create Dataset`
 
-![](https://cdn.holistics.io/docs/get-started/dataset.png)
+<img src="https://cdn.holistics.io/docs/get-started/dataset.png" width="80%"></img>
+
 
 Once you’ve created a dataset, you’ll  have the option to create a relationship between fields from different data models you select.
 
@@ -402,7 +407,7 @@ At the moment, we do not have the option to set-up multiple relationships at onc
 ### Save changes
 During your development workflow, please remember to `Save changes` upon making changes to your data models and dataset files. 
 
-![](https://cdn.holistics.io/docs/get-started/save-changes.png)
+<img src="https://cdn.holistics.io/docs/get-started/save-changes.png" width="80%"></img>
 
 ### Deploy to Production
 
@@ -418,7 +423,7 @@ Finally, to have your prepared data available for exploration and insights in Re
 If you have not connected to an external Git repository, you can **skip step 1 and 2**. You only need to `Save changes` and then select `Deploy to Production`. Learn how to connect to an external Git repository [here](https://docs.holistics.io/docs/git-version-control/external-git)
 :::
 
-<video src="https://cdn.holistics.io/docs/get-started/deploy.mp4" width="100%" autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/get-started/deploy.mp4" width="85%" autoplay="autoplay" muted loop controls>
 
  Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can go to <a href="https://https://cdn.holistics.io/docs/get-started/deploy.mp4">download it</a>
@@ -427,8 +432,8 @@ If you have not connected to an external Git repository, you can **skip step 1 a
 
 ## Explore the dataset in Reporting tab
 After your dataset has been successfully deployed to our Reporting tab, you can now begin exploring and analyzing your data.
+<img src="https://cdn.holistics.io/docs/get-started/endresult.png" width="400" height="400"></img>
 
-![](https://cdn.holistics.io/docs/get-started/endresult.png)
 
 To learn about what you can do further with your dataset, refer to:
 
