@@ -10,6 +10,7 @@ module.exports = {
         'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
+        'docs/product-versions',
         // 'docs/data-security',
         // 'docs/data-processing-agreement'
         // 'docs/philosophy',
@@ -370,9 +371,8 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Product Versions',
+      label: 'Migration',
       items: [
-        'docs/product-versions',
         {
           type: 'category',
           label: '2.0 to 3.0 Migration',
