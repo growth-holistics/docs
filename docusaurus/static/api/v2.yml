@@ -1408,6 +1408,7 @@ components:
       enum:
         - sql
         - aml
+        - ''
     DataModelField:
       type: object
       properties:
@@ -1472,6 +1473,10 @@ components:
           items:
             $ref: '#/components/schemas/DataModelField'
         measures:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataModelField'
+        params:
           type: array
           items:
             $ref: '#/components/schemas/DataModelField'
@@ -1746,6 +1751,9 @@ components:
         title:
           type: string
           nullable: true
+        password_enabled:
+          type: boolean
+          nullable: false
         password:
           nullable: true
         expired_at:
@@ -2580,38 +2588,7 @@ paths:
                 $ref: '#/components/schemas/Message'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
-  /data_sources/upload_dbt_manifest:
-    post:
-      operationId: DataSources_UploadDbtManifest
-      summary: Upload dbt's manifest.json file
-      tags:
-        - Data Sources
-      requestBody:
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              properties:
-                data_source_name:
-                  type: string
-                file:
-                  type: string
-                  format: binary
-              required:
-                - file
-      responses:
-        '200':
-          description: manifest.json file was uploaded successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Message'
-        '400':
-          $ref: '#/components/responses/InvalidParametersError'
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '404':
-          $ref: '#/components/responses/NotFoundError'
+  /data_sources/upload_dbt_manifest: {}
   /data_sets/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
