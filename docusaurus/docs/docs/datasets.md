@@ -84,8 +84,11 @@ Go to **Modeling 4.0** tab and create a new dataset in your AML project.
 
 Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`. 
 
+  </TabItem>
 
-#### Dataset syntax
+</Tabs>
+
+## Dataset syntax
 
 The syntax of Dataset includes 4 main components:
 
@@ -93,7 +96,16 @@ The syntax of Dataset includes 4 main components:
 - Data Source reference: users' exploration activities will use this source
 - Data models included
 - Relationship
-##### AML 1.0
+
+<Tabs defaultValue="3.0"
+values={[
+{label: 'AML 1.0', value: '3.0'},
+{label: 'AML 2.0', value: '4.0'},
+]}>
+
+  <TabItem value="3.0">
+
+
 ```jsx
 // 1. Import relevant AML model files to your dataset
 import 'path/to/model_a.model.aml' { model_a }
@@ -114,18 +126,20 @@ Dataset dataset_name {
 
 // 4. Define your Dataset's relationships
   relationships: [
-    // Syntax: relationship(parameter_1, parameter_2)
-    // relationship between model_a and model_b is many to one
+    
+    // define many-to-one relationship
+    relationship(model_a.field_name > model_b.field_name, true)
 
-    rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
-
-    // relationship between model_a and model_b is many to one
-
-    rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
+    // define one-to-one relationship
+    relationship(model_a.field_name - model_b.field_name, true)
   ]
 }
 ```
-##### AML 2.0
+  </TabItem>
+
+  <TabItem value = "4.0">
+
+
 ```jsx
 // You do not need import statements in AML 2.0
 // 1. Define your Dataset's metadata
@@ -142,24 +156,19 @@ Dataset dataset_name {
   ]
 
   // 3. Define your Dataset's relationships
-  relationships: [
-    // Syntax: relationship(parameter_1, parameter_2)
-    // Note that parameter_2 specifies the status of the relationship (as a boolean value); 
-    // you don't need to use the word "active" explicitly.
-  
-    // If the relationship between model_a and model_b is many to one, use '>'
-    relationship(model_a.field_name > model_b.field_name, active: true)
+  relationships: [ 
+    // Define many-to-one relationship
+    relationship(model_a.field_name > model_b.field_name, true)
 
-    // If the relationship between model_a and model_b is one to one, use '-'
-    relationship(model_a.field_name - model_b.field_name, active: true)
+    // Define one-to-one relationship
+    relationship(model_a.field_name - model_b.field_name, true)
   ]
 }
 ```
 
-For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md).
+For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md)
 
   </TabItem>
-
 </Tabs>
 
 <!-- To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.

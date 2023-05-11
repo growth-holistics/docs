@@ -171,3 +171,11 @@ Indices can greatly improve query speed and reduce high CPU Usage issue in your 
 2. Run EXPLAIN ANALYZE again to see if the indexes have been properly applied.
 
 Please consider carefully before adding indexes. It will boost READ operations speed, but slow down INSERT operations. There is also a need for additional disk space to store them. For more information, refer to [this article](https://www.scaler.com/topics/sql/advantages-and-disadvantages-of-indexing-in-sql/#disadvantages-of-indexes-in-sql). 
+
+### Increase Data Warehouse computing resources
+Depending on the Data Warehouse (DW) that you are using, there will be a variety of methods to scale the DW up and increase its computing resources (CPU, memory, etc.).  
+
+Here are a few of the methods:
+* **Redshift**:
+    * [Resizing clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-operations.html#rs-resize-tutorial)
+    * [Concurrency scaling](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-operations.html#rs-resize-tutorial)

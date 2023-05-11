@@ -33,7 +33,7 @@ There are 3 different Git repository concepts with Git Integration:
 - **User Repository**: Holistics-managed repository for each user.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
-You can either use Holistics' default repository, or [connect to your own external Git repository](external-git): 
+You can either use Holistics' default repository, or [connect to your own external Git repository](./external-git): 
 
 <details open><summary><b>Without External Git repository</b></summary>
 <p>

@@ -36,7 +36,7 @@ The table can be sorted along a column that was already dragged in. You can eith
 
 ### Aggregation
 
-- Total Row: Display a row with columns' totals
+- Sum Row: Display a row with columns' sums
 - Average Row: Display a row with columns' averages
 
 ### Conditional Formatting
