@@ -373,6 +373,7 @@ module.exports = {
       type: 'category',
       label: 'Migration',
       items: [
+        'docs/check-product-version',
         {
           type: 'category',
           label: '2.0 to 3.0 Migration',
