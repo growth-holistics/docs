@@ -18,6 +18,7 @@ This documentation aims to guide you through the process of getting started with
 
 Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
 
+![](https://cdn.holistics.io/docs/get-started/5-step-diagram.png) 
 <!-- You can toggle between AML Syntax/ SQL syntax when creating a new dimension/ measure. 
 
 ![](https://cdn.holistics.io/docs/as-code/aml-toggle.png) -->
