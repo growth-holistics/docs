@@ -390,6 +390,7 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
+        'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
         'docs/as-code/amql',
         {

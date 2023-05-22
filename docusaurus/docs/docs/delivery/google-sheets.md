@@ -64,21 +64,6 @@ Let’s fill in the required information for your Schedule Export.
 
 Finally, click **Save** and you have scheduled an export of data from Holistics to Google Sheets.
 
-## Edit/Delete/Pause/Run your Schedule
-
-You can open an existing scheduled report for editing/deleting by these steps:
-
-1. Open Schedules modal: **Export** → **Manage Schedules**
-2. Click the <span class="material-icons">more_horiz</span>**>**  to the right of the schedule you would like to make changes and choose one of 4 options:
-    - **Run Schedule**: send a scheduled report immediately.
-    - **Pause**: disable a scheduled report.
-    - **Edit**
-    - **Delete**
-    
-![](https://cdn.holistics.io/docs/delivery/export-ggs/step4.png)
-    
-3. Make your desired changes and **Save**.
-
 ## Caveats
 
 - The maximum number of records that are pushed to Google Sheet is 15,000 per execution. This is a limit imposed to prevent timeout and over-exceeding quota on Google Sheets API.
