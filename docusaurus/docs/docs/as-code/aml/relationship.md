@@ -1,5 +1,6 @@
 ---
 title: 'Relationship'
+description: 'Learn syntaxes to define Relationship in Holistics 4.0'
 ---
 
 :::tip Knowledge Checkpoint
