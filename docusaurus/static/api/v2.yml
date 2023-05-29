@@ -42,7 +42,7 @@ info:
     Below is the API subdomain corresponding with data center's region.
 
 
-    |Region                | URL                                | 
+    |Region                | URL                                |
 
     |----------------------|------------------------------------|
 
@@ -1408,6 +1408,7 @@ components:
       enum:
         - sql
         - aml
+        - ''
     DataModelField:
       type: object
       properties:
@@ -1472,6 +1473,10 @@ components:
           items:
             $ref: '#/components/schemas/DataModelField'
         measures:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataModelField'
+        params:
           type: array
           items:
             $ref: '#/components/schemas/DataModelField'
@@ -1746,6 +1751,9 @@ components:
         title:
           type: string
           nullable: true
+        password_enabled:
+          type: boolean
+          nullable: false
         password:
           nullable: true
         expired_at:
@@ -1829,6 +1837,12 @@ components:
       description: search records by its name, title...
       schema:
         type: string
+    EmailAttribute:
+      name: email
+      in: query
+      description: Query parameter for email attribute
+      schema:
+        type: string
   responses:
     UnauthorizedError:
       description: Unauthorized access or invalid credential was used.
@@ -1856,10 +1870,10 @@ components:
             $ref: '#/components/schemas/BaseError'
     AsyncResult:
       description: >-
-        Async result.  
+        Async result.
 
         The operation will be executed asynchronously in a Job. You can check
-        Job status using [Jobs APIs](#tag/Jobs) 
+        Job status using [Jobs APIs](#tag/Jobs)
       content:
         application/json:
           schema:
@@ -2356,7 +2370,7 @@ paths:
           description: >2-
              Successful Response. You will be redirected to the exported file's secured URL on Amazon S3.
             Note that the response content type depends on your exported file.
-            `text/csv` below is just an example. 
+            `text/csv` below is just an example.
           content:
             text/csv:
               schema:
@@ -2580,6 +2594,37 @@ paths:
                 $ref: '#/components/schemas/Message'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
+    put:
+      operationId: DataSources_Update
+      summary: Update a DataSource
+      tags:
+        - Data Sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data_source:
+                  $ref: '#/components/schemas/DataSource'
+              required:
+                - data_source
+      responses:
+        '200':
+          description: A DataSource
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data_source:
+                    $ref: '#/components/schemas/DataSource'
+                required:
+                  - data_source
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
   /data_sources/upload_dbt_manifest: {}
   /data_sets/{id}:
     parameters:
@@ -2900,6 +2945,50 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '422':
           $ref: '#/components/responses/InvalidEmailsInvitationError'
+  /users/{id}/restore:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    post:
+      operationId: Users_Restore
+      summary: Restore a deleted user
+      tags:
+        - Users
+      responses:
+        '200':
+          description: User was restored successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '403':
+          description: You don't have permission to restore user
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          description: User not found
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          description: User is not deleted
+          $ref: '#/components/responses/InvalidOperationError'
+  /users/{id}/resend_invite:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    post:
+      operationId: Users_ResendInvite
+      summary: Resend invitation to user
+      tags:
+        - Users
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          description: You don't have permission to resend invite user
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          description: User not found
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          description: Unable to locate invitation
+          $ref: '#/components/responses/InvalidOperationError'
   /users/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
@@ -2959,6 +3048,49 @@ paths:
                 $ref: '#/components/schemas/User'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
+    delete:
+      operationId: Users_Delete
+      summary: Delete a user. That user still retains ownership of their resources.
+      tags:
+        - Users
+      responses:
+        '200':
+          description: User was deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '403':
+          description: You don't have permission to delete user
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          description: User not found
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          description: User not permitted to self-destruction
+          $ref: '#/components/responses/InvalidParametersError'
+  /users/check_holistics_user:
+    parameters:
+      - $ref: '#/components/parameters/EmailAttribute'
+    get:
+      operationId: Users_CheckHolisticsUser
+      summary: >-
+        Check whether an email address is already used for a user in your
+        Holistics workspace
+      tags:
+        - Users
+      responses:
+        '200':
+          description: Returning a Boolean Variable 'is_already_user'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  is_already_user:
+                    type: boolean
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
   /dependencies/downstream_dependencies:
     get:
       operationId: Dependencies_DownstreamDependencies
@@ -3242,7 +3374,7 @@ tags:
       the table below:
 
 
-      |    Level      |  Quota   |                
+      |    Level      |  Quota   |
       Note                                    |
 
       |---------------|----------|---------------------------------------------------------|
@@ -3283,12 +3415,12 @@ tags:
   - name: Jobs
     description: >-
       Async (asynchronous) operations are operations that are executed within a
-      background Job.  
+      background Job.
 
       If an API endpoint triggers an async operation, it will return an
-      AsyncResult response containing the background Job info.  
+      AsyncResult response containing the background Job info.
 
-      You can use the bellow APIs to poll for the updated Job status.  
+      You can use the bellow APIs to poll for the updated Job status.
   - name: Dashboards
     description: Reporting Dashboards
   - name: Dashboard Widgets
