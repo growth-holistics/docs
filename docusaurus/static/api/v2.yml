@@ -2594,37 +2594,6 @@ paths:
                 $ref: '#/components/schemas/Message'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
-    put:
-      operationId: DataSources_Update
-      summary: Update a DataSource
-      tags:
-        - Data Sources
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data_source:
-                  $ref: '#/components/schemas/DataSource'
-              required:
-                - data_source
-      responses:
-        '200':
-          description: A DataSource
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data_source:
-                    $ref: '#/components/schemas/DataSource'
-                required:
-                  - data_source
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '404':
-          $ref: '#/components/responses/NotFoundError'
   /data_sources/upload_dbt_manifest: {}
   /data_sets/{id}:
     parameters:
