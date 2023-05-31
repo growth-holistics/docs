@@ -20,7 +20,7 @@ When your query reaches the timeout limit, an error will be raised:
 * In **Microsoft SQL Server**: `Adaptive Server connection timed out`
 
 Notes:
-* Other timeout settings on your database server and database user may also raise these errors. So if you are debugging these errors, make sure to check the settings on both Holistics and on your database.
+* Other timeout settings on your database server and database user may also raise the above errors. Thus, if you are debugging these errors, make sure to check the settings on both Holistics and on your database.
 
 Currently, this feature is only available for
 * **PostgreSQL**
