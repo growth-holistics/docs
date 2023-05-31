@@ -17,7 +17,7 @@ When your query reaches the timeout limit, an error will be raised:
 - In **PostgreSQL**: `ERROR: canceling statement due to statement timeout`
 - In **RedShift**: `ERROR: Query canceled on user's request`
 - In **MySQL**: `ERROR: Query execution was interrupted, maximum statement execution time exceeded`
-* In **Microsoft SQL Server**: `Adaptive Server connection timed out
+* In **Microsoft SQL Server**: `Adaptive Server connection timed out`
 
 Notes:
 * Other timeout settings on your database server and database user may also raise these errors. So if you are debugging these errors, make sure to check the settings on both Holistics and on your database.
