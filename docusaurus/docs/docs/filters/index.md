@@ -72,7 +72,7 @@ Please follow the links to the docs page for detailed information about each fil
 
 To filter on a large set of values, you could copy and paste a list of values into the Dashboard filter from a spreadsheet or clipboard.
 
-Filter types that support Mass input: **Field filter** (coming soon), **Text filter**, and **Number filter**.
+Filter types that support Mass input: **Field filter**, **Text filter**, and **Number filter**.
 
 <video src="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
