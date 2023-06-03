@@ -987,6 +987,94 @@ components:
           $ref: '#/components/schemas/Dashboard'
         query_report:
           $ref: '#/components/schemas/QueryReport'
+    UserRole:
+      description: User role.
+      type: string
+      enum:
+        - user
+        - explorer
+        - analyst
+        - admin
+        - growth_admin
+        - it_admin
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+          nullable: true
+        initials:
+          type: string
+        role:
+          $ref: '#/components/schemas/UserRole'
+        is_deleted:
+          type: boolean
+        is_activated:
+          type: boolean
+        has_authentication_token:
+          type: boolean
+        allow_authentication_token:
+          type: boolean
+        enable_export_data:
+          type: boolean
+        current_sign_in_at:
+          type: string
+          format: date-time
+          nullable: true
+        last_sign_in_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        title:
+          type: string
+          nullable: true
+        job_title:
+          type: string
+          nullable: true
+      required:
+        - id
+        - email
+        - initials
+        - role
+        - is_deleted
+        - is_activated
+        - has_authentication_token
+        - allow_authentication_token
+        - enable_export_data
+        - created_at
+    DashboardStats:
+      type: object
+      x-holistics-internal: true
+      properties:
+        id:
+          type: integer
+        description:
+          type: string
+        created_at:
+          type: string
+        created_user:
+          $ref: '#/components/schemas/User'
+        last_edited_at:
+          type: string
+        last_edited_user:
+          $ref: '#/components/schemas/User'
+        frequent_viewers:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        favourites_count:
+          type: integer
+          description: The total favourities of dashboard.
+        views_count:
+          type: integer
+          description: The total views of dashboard.
     DynamicFilterCondition:
       type: object
       description: Selected Condition on a DynamicFilter.
@@ -1325,6 +1413,41 @@ components:
           type: boolean
         is_default:
           type: boolean
+    name:
+      type: string
+    settings:
+      type: object
+      properties:
+        require_ssl:
+          type: boolean
+        query_timeout:
+          type: integer
+          nullable: true
+        enable_schema_info:
+          type: boolean
+        use_connection_str:
+          type: boolean
+        timezone:
+          type: string
+          description: Timezone name from the IANA database
+    dbconfig:
+      type: object
+      properties:
+        database:
+          type: string
+          nullable: true
+        host:
+          type: string
+          nullable: true
+        port:
+          type: string
+          nullable: true
+        username:
+          type: string
+          nullable: true
+        password:
+          type: string
+          nullable: true
     DbtManifestLog:
       type: object
       x-holistics-internal: true
@@ -1619,16 +1742,6 @@ components:
         project_id:
           type: integer
           nullable: true
-    UserRole:
-      description: User role.
-      type: string
-      enum:
-        - user
-        - explorer
-        - analyst
-        - admin
-        - growth_admin
-        - it_admin
     UsersCounters:
       type: object
       properties:
@@ -1649,58 +1762,6 @@ components:
       required:
         - total
         - by_role
-    User:
-      type: object
-      properties:
-        id:
-          type: integer
-        email:
-          type: string
-        name:
-          type: string
-          nullable: true
-        initials:
-          type: string
-        role:
-          $ref: '#/components/schemas/UserRole'
-        is_deleted:
-          type: boolean
-        is_activated:
-          type: boolean
-        has_authentication_token:
-          type: boolean
-        allow_authentication_token:
-          type: boolean
-        enable_export_data:
-          type: boolean
-        current_sign_in_at:
-          type: string
-          format: date-time
-          nullable: true
-        last_sign_in_at:
-          type: string
-          format: date-time
-          nullable: true
-        created_at:
-          type: string
-          format: date-time
-        title:
-          type: string
-          nullable: true
-        job_title:
-          type: string
-          nullable: true
-      required:
-        - id
-        - email
-        - initials
-        - role
-        - is_deleted
-        - is_activated
-        - has_authentication_token
-        - allow_authentication_token
-        - enable_export_data
-        - created_at
     Group:
       type: object
       properties:
@@ -2594,6 +2655,47 @@ paths:
                 $ref: '#/components/schemas/Message'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
+    put:
+      operationId: DataSources_Update
+      summary: Update a DataSource
+      tags:
+        - Data Sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data_source:
+                  type: object
+                  properties:
+                    name:
+                      $ref: '#/components/schemas/name'
+                      nullable: true
+                    settings:
+                      $ref: '#/components/schemas/settings'
+                      nullable: true
+                    dbconfig:
+                      $ref: '#/components/schemas/dbconfig'
+                      nullable: true
+              required:
+                - data_source
+      responses:
+        '200':
+          description: A DataSource
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data_source:
+                    $ref: '#/components/schemas/DataSource'
+                required:
+                  - data_source
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
   /data_sources/upload_dbt_manifest: {}
   /data_sets/{id}:
     parameters:
