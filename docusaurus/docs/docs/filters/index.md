@@ -67,12 +67,66 @@ Please follow the links to the docs page for detailed information about each fil
 - **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years.
 
 ![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
+### Supported Field Types and Operators
+<table>
+  <thead>
+    <tr>
+      <th>Field type</th>
+      <th>Supported operators</th>
+      <th>Multiple values supported</th>
+      <th>Mass input supported</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Text</td>
+      <td>is, is not</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>contains, does not contain, starts with, ends with, is null, is not null</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Number</td>
+      <td>equal, not equal</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>less than, greater than, between, is null, is not null</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Date</td>
+      <td>(all operators)</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>True/False</td>
+      <td>(all operators)</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Mass input of filter values
 
-To filter on a large set of values, you could copy and paste a list of values into the Dashboard filter from a spreadsheet or clipboard.
+To filter on a large set of values, you can copy and paste a list of values into the Dashboard filter directly from a spreadsheet or clipboard.
 
-Filter types that support Mass input: **Field filter**, **Text filter**, and **Number filter**.
+Our mass input feature supports lists seperated by: `,` `enter` `tab`.
+This allows you to copy and paste a list of up to 2000 values.
+This feature is available for the following filters:
+- <a href= "/docs/filters/index"> Field filter </a>
+- <a href= "/docs/filters/text-filters"> Text filter </a> 
+- <a href= "/docs/filters/number-filters"> Number filter </a>
 
 <video src="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
