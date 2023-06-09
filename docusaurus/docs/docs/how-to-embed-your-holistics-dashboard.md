@@ -304,7 +304,7 @@ After that, render an iframe pointing to the embed link, with the token baked in
 
 ```html
 <!-- Embedded Ruby(erb) template -->
-<iframe src="https://staging.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
+<iframe src="https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
   style="width: 100%; height: 600px;"
   frameborder="0"
   allowfullscreen>
