@@ -130,7 +130,7 @@ This feature is available for the following filters:
 
 <video src="https://cdn.holistics.io/assets/videos/Mass+input+for+Filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/filter/mass_input_filter.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/assets/videos/Mass+input+for+Filter.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
