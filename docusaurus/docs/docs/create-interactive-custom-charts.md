@@ -147,7 +147,7 @@ template: @vgl {
 
 #### Full code example
 
-Visit [Create highlight/stroke effect on point selection](https://github.com/holistics/custom-chart-library/blob/main/Advanced%20Charts/Interactive%20Features/Tutorial:%20Highlight-Stroke%20Effect%20on%20Point%20Selection.md) for the full code example.
+Visit [Create highlight/stroke effect on point selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/highlight_stroke_effect_on_point_selection.md) for the full code example.
 
 
 ### Enable Cross Filtering on point selection
@@ -206,7 +206,7 @@ On these actions, a cross filter should be created and applied to other reports 
 
 #### Full code example
 
-Visit [Enable Cross Filter on point selection](https://github.com/holistics/custom-chart-library/blob/main/Advanced%20Charts/Interactive%20Features/Tutorial:%20Enable%20Cross%20Filter%20on%20interval%20selection.md)
+Visit [Enable Cross Filter on point selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_point_selection.md)
 for the full code example.
 
 ### Enable Cross Filtering on interval selection
@@ -258,7 +258,7 @@ A cross filter should be created and applied to other reports in your dashboard.
 
 #### Full code example
 
-Visit [Enable Cross Filter on interval selection](https://github.com/holistics/custom-chart-library/blob/main/Advanced%20Charts/Interactive%20Features Tutorial:%20Enable%20Cross%20Filter%20on%20interval%20selection.md) for the full code example.
+Visit [Enable Cross Filter on interval selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_interval_selection.md) for the full code example.
 
 
 
@@ -275,7 +275,7 @@ Visit [Enable Cross Filter on interval selection](https://github.com/holistics/c
 
 #### Prerequisite
 
-For instructions on how to build a mixed chart, see: [Tutorial: Create a Combo Chart](https://github.com/holistics/custom-chart-library/blob/main/Advanced%20Charts/Combo%20Chart/Tutorial:%20Create%20a%20combo%20chart.md) . 
+For instructions on how to build a mixed chart, see: [Tutorial: Create a Combo Chart](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_subcharts_combo_chart.md) . 
 
 #### Step-by-step instruction
 
@@ -314,4 +314,4 @@ template: @vgl {
 
 #### Full code example
 
-Visit [Enable Cross Filter for all sub-charts in a Combo Chart](https://github.com/holistics/custom-chart-library/blob/main/Advanced%20Charts/Interactive%20Features/Tutorial%3A%20Enable%20Cross%20Filter%20on%20sub-charts%20for%20Combo%20Chart.md) for the full code example.
+Visit [Enable Cross Filter for all sub-charts in a Combo Chart](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_subcharts_combo_chart.md) for the full code example.
