@@ -124,7 +124,7 @@ To filter on a large set of values, you can copy and paste a list of values into
 Our mass input feature supports lists seperated by: `,` `enter` `tab`.
 This allows you to copy and paste a list of up to 2000 values.
 This feature is available for the following filters:
-- <a href= "/docs/filters/index"> Field filter </a>
+- <a href= "/docs/filters/field-filters"> Field filter </a>
 - <a href= "/docs/filters/text-filters"> Text filter </a> 
 - <a href= "/docs/filters/number-filters"> Number filter </a>
 
