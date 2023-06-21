@@ -3,66 +3,14 @@ title: How to create a Filled Map?
 ---
 ## What is a Filled Map?
 
-Filled Maps are maps that have polygon shapes defined by the geographical borders (i.e. country's border, state's border), and each shape will contain a different color based on the value it carries.
+A Filled Map is a type of map that displays polygon shapes corresponding to geographical borders, such as country borders or state borders. Each shape on the map is filled with a distinct color based on the value it represents.
 
 ![Number of COVID-19 cases in the US - Data source: The New York Times](https://res.cloudinary.com/holistics/image/upload/v1601547754/Tuan/Map%20/map-new-official_mf5m8d.png "Number of COVID-19 cases in the US - Data source: The New York Times")
 
-Follow the example below to learn how to set up a Filled map.
+## Types of Filled Map
 
-## Sample data
-
-* For demonstration purposes, we will try to visualize the number of COVID-19 cases in the US by states. We will use real data from [The New York Times' article](https://www.nytimes.com/interactive/2020/us/coronavirus-us-cases.html).
-* We have already downloaded the data and uploaded it to this [Google Sheet link](https://docs.google.com/spreadsheets/d/1FuCFuaGMGGqnvMA3BRhl5Zf5KDrW62o3uvfW3_6uMJ0/edit?usp=sharing) (updated 27th July 2020)
-* Import data from the Google Sheet link into Holistics. For more information, see [How to import data](https://docs.holistics.io/docs/import-data).
-
-## Creating a Filled Map
-
-To create a Filled Map, select the filled map icon from the visualizations pane.
-
-![Visualization icons ](https://res.cloudinary.com/holistics/image/upload/v1601548619/Tuan/Map%20/doc-map-icon_jpvvgb.png "Select the map icon with \\\\\\\\\"Beta\\\\\\\\\" text ")
-
-In the Viz settings, drag and drop your location field into **Location.** Right after you drag the field inside, a dropdown will expand, asking you to assign a specific location type for that field. This is not optional. However, we recommend you doing that to improve the precision of the map. Read more here: [How to improve map precision in Holistics](/guides/map/improve-map-precision.md).
-
-In our example, we'll select **State/Province** for our field **State**.
-
-![Visualization settings](https://res.cloudinary.com/holistics/image/upload/v1601548974/Tuan/Map%20/docs-viz-settings-map_h11no3.png "Visualization settings ")
-
-Your location data should be in the form of full-text country names or abbreviation. For more information, see [Supported location formats](https://docs.holistics.io/docs/supported-location-formats).
-
-If you click on **Get results**, you will see that all the locations are colored light orange by default.
-
-![](https://res.cloudinary.com/holistics/image/upload/v1601549689/Tuan/Map%20/doc-map-plain_fphsau.png)
-
-If you want to change the global color or set another color to each location, go to **Styles**, select your location field, click on the square colored box beside each location to change it.
-
-![Location colors](https://res.cloudinary.com/holistics/image/upload/v1597121740/Tuan/Map%20/location_color_qvelyz.gif)
-
-Depending on what you do next, you will be able to generate two different types of maps:
-
-* If you put a value into the **Value** field, you'll generate a choropleth map.
-* If you put a dimension into the **Legend** field, you'll generate a distribution map.
-
-### Choropleth Map (Beta)
-
-Choropleth Maps are Filled maps but the regions are colored based on a numerical value, most typically ratio data like per-capita income or population density.
-
-To generate a Choropleth Map, you need to input your location data into the **Location** field, then a value into the **Value** field. Then click **Get results**.
-
-![Create a choropleth map in Holistics](https://res.cloudinary.com/holistics/image/upload/v1601550373/Tuan/Map%20/location_value-map-doc_uafa4i.gif "Create a choropleth map in Holistics")
-
-If you want to change the color scale (make it smooth, change min-max values, change the number of steps), navigate to **Styles**, select **Color formatting,** and configure here.
-
-![Holistics map color formatting](https://res.cloudinary.com/holistics/image/upload/v1597121912/Tuan/Map%20/conditional_formating_hp4rt8.gif "Holistics map color formatting")
-
-**Color formatting options**
-
-**Set color by...**: Select a field to color your map. After you have selected a field, the following options will appear.
-
-* **Style**: Click on the color scale to change the color style of the map. Choose **Smooth** to generate a color gradient for both the map and the scale. Choosing **Steps** to explicitly divide the color scale into color blocks, each of which will contain a range of values. For example, if our data ranges from 0-100, and we set 5 steps, there will be 5 corresponding blocks of color: 0-20, 20-40...
-* **Min - Mid - Max**: by default, these fields' values will be set to **Auto**. However, you can select from the drop-down list to the left of the input field to change to **Number** or **Percent**. Then, you can type your own data and the changes will be applied immediately to the color scale in **Style**.
-
-Note: If your input data in **min**-**max** is out of range (i.e. your data range is 1-100 but you input 101 in **min**), Holistics will choose the max color as the displaying color. If your input data in **mid** is out of range (i.e. you put 1000 in **mid**), Holistics will not make any change to the color scale.
-
+### Choropleth Map
+Choropleth Map is a type of Filled maps where regions are colored based on a numerical value, typically ratio data such as per-capita income or population density.
 ### Distribution Map (Coming soon)
 
 Distribution Maps are Filled maps but the regions are colored based on a string value, most typically a subject such as an animal, religion, or political parties.
@@ -73,8 +21,83 @@ Custom Maps are designed to support dataset that contains geographical data type
 
 [Learn how to create custom map](/guides/map/create-custom-map.md) like the map of Alabama's counties' population below.
 
-![Custom map of Alabama counties' population](https://cdn.holistics.io/docs/v3/custom-map-generated.png)
 
+## Types of Fields
+
+- **Location (required)**: This field indicates the specific geographic positions where the data points are located.
+- **Legend**: The legend field provides additional information or categories to distinguish and classify the data points on the map. It can be used to assign colors, symbols, or labels to represent different groups or types of data.
+- **Value**: The value field represents a numerical or quantitative attribute associated with each data point.
+- **Conditions**: The condition field allows for the application of filters to selectively view data points based on specific criteria or requirements.
+
+![](https://cdn.holistics.io/docs/geo-map/filled-map-fields.png)
+
+## Creating a Filled Map
+:memo: **Goal**: Following these steps to visualize the number of COVID-19 cases in the US by states:
+### Sample Data
+* Dataset: [Google Sheet link](https://docs.google.com/spreadsheets/d/1FuCFuaGMGGqnvMA3BRhl5Zf5KDrW62o3uvfW3_6uMJ0/edit?usp=sharing) (updated 27th July 2020)
+* For more information on importing data from the Google Sheet link into Holistics., see [How to import data](https://docs.holistics.io/docs/import-data).
+
+
+**Step 1**: Select the filled map icon from the visualizations pane.
+
+![Visualization icons ](https://res.cloudinary.com/holistics/image/upload/v1601548619/Tuan/Map%20/doc-map-icon_jpvvgb.png "Select the map icon with \\\\\\\\\"Beta\\\\\\\\\" text ")
+
+**Step 2**: In the Viz settings, **drag and drop** your desired location field into the **`Location`** section.
+
+Once you drag the field, a dropdown will appear, asking you to assign a specific location type for that field. This step is **NOT optional,** we recommend doing it to enhance the precision of the map. You can learn more about improving map precision in Holistics **[here](/guides/map/improve-map-precision)**.
+
+For example, if your field is named **State**, you can select **State/Province** from the dropdown.
+
+![Visualization settings](https://res.cloudinary.com/holistics/image/upload/v1601548974/Tuan/Map%20/docs-viz-settings-map_h11no3.png "Visualization settings ")
+
+:::tip
+Your location data should be in the form of full-text country names or abbreviation. For more information, see [Supported location formats](https://docs.holistics.io/docs/supported-location-formats).
+:::
+
+**Step 3**: Click on **`Get Results`** to view the map. By default, all locations will be colored light orange.
+
+![](https://res.cloudinary.com/holistics/image/upload/v1601549689/Tuan/Map%20/doc-map-plain_fphsau.png)
+
+**Step 4 (Optional)**: If you want to change the global color or assign different colors to each location, navigate to the **`Styles`** section. Select your location field and click on the colored box next to each location to modify its color.
+
+![Location colors](https://res.cloudinary.com/holistics/image/upload/v1597121740/Tuan/Map%20/location_color_qvelyz.gif)
+
+
+:memo: **Next**: Now that your Filled Map can visualize all the states in the US, let's highlight the **cumulative number of COVID cases across all states**. This is where [Choropleth Map](/guides/map/create-filled-map#choropleth-map) comes in.
+
+
+To generate a Choropleth Map, follow these steps:
+
+**Step 1**: Input your location data into the **`Location`** field
+
+**Step 2**: Then, input a numerical value into the **`Value`** field. 
+
+**Step 3**: Click **`Get results`**.
+
+![Create a choropleth map in Holistics](https://res.cloudinary.com/holistics/image/upload/v1601550373/Tuan/Map%20/location_value-map-doc_uafa4i.gif "Create a choropleth map in Holistics")
+
+## Color Formatting Options
+
+![Holistics map color formatting](https://res.cloudinary.com/holistics/image/upload/v1597121912/Tuan/Map%20/conditional_formating_hp4rt8.gif "Holistics map color formatting")
+
+To customize the map's formatting, navigate to the **`Styles`** tab and follow these options:
+
+- Click on **`Set Color By…`** to choose a field to apply color to your map. Once you've selected a field, you'll see the following options:
+    - Click on the color scale in **`Style`** to change the color scheme of the map.
+        - Select **`Smooth`** to generate a color gradient for both the map and the scale.
+        - Choose **`Steps`** to divide the color scale into blocks, each representing a range of values. 
+        For example, if the data ranges from 0-100 and you set 5 steps, there will be 5 corresponding color blocks: 0-20, 20-40…
+
+        ![](https://cdn.holistics.io/docs/geo-map/filled-map-style.png)
+    
+    - **`Min`** - **`Mid`** - **`Max`**: By default, these fields are set to Auto, but you can change them to Number or Percent from the drop-down list on the left of the input field. Once changed, enter your own values, and the color scale in the Style section will immediately reflect the updates.
+
+    ![](https://cdn.holistics.io/docs/geo-map/filled-map-color.png)
+
+    
+:::info Note
+If your input data for min or max is out of range (e.g., your data range is 1-100, but you input 101 in min), Holistics will use the maximum color as the displayed color. If your input data for mid is out of range (e.g., you enter 1000 in mid), Holistics will not make any changes to the color scale.
+:::
 ## Improving map precision
 
 Sometimes, Holistics will not recognize one or more of the location names in your data.
