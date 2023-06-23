@@ -41,7 +41,7 @@ The dashboard consists of various widgets that present different usage metrics, 
 
 1. Total Users count by User role 
 2. Count of Viewers of Dashboards over time
-3. Active Viewers listing: list of dashboard viewers, sorted by their (1st) last view date & (2nd) view count
+3. Active Viewers listing: list of dashboard viewers, sorted by (1st) last view date & (2nd) view count
 4. Users with no dashboard view activity: list of Users making no view within the filtered time range
 
 
@@ -58,15 +58,16 @@ According to our [**Data Rentention Policy**](data-retention-period), Holistics 
 - You can also use [**Cross-filtering**](https://docs.holistics.io/docs/cross-filtering) feature to interact with the data points.
 
 ### Date-drill 
-*Date-drill is available in Standard Plan & above*.
 
 You can utilize the [Date-drill](https://docs.holistics.io/docs/date-drill) feature to quickly change the time granularity of Usage data as well.
 
+*Date-drill is available in Standard Plan & above.*
+
 ## Export widget data
-*Exporting widget data is available in Standard Plan & above*
 
 You can download the data (Excel, CSV) of Usage Monitoring dashboard & its widgets.
 
+*Exporting widget data is available in Standard Plan & above.*
 
 ## Acknowledgements
 
