@@ -6,7 +6,7 @@ redirects:
 
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
-  
+
   - src: /docs/as-code/external-git
     dst: /docs/git-version-control/external-git
 
