@@ -1,5 +1,6 @@
 ---
 title: "Query Parameter"
+description: "Learn how to use Query Parameter in Holistics"
 ---
 
 ## Concept
@@ -19,11 +20,11 @@ Model orders_listing {
     WITH orders_partitioned AS (
       SELECT *
       FROM orders
-      WHERE 
+      WHERE
         order.created_at > '2023-01-01'   <-- we want to make this dynamic
       GROUP BY 1
     )
-    SELECT * 
+    SELECT *
     FROM orders_partitioned
   ;;
 
@@ -44,7 +45,7 @@ Within your model, define a field called `param`similar to how you define a dime
 
 For example:
 ```jsx
-param created_at_param { 
+param created_at_param {
 	label: 'Created At'
 	type: 'date'
 }
@@ -80,11 +81,11 @@ The complete query will look like this:
 WITH orders_partitioned AS (
   SELECT *
   FROM orders
-  WHERE 
+  WHERE
 		{% filter(created_at_param) %} order.created_at {% end %}
   GROUP BY 1
 )
-SELECT * 
+SELECT *
 FROM orders_partitioned
 ```
 
@@ -158,8 +159,8 @@ Example: The suggestion list is derived from the "Product" dimension, and the ch
 This use case is currently under development. Please reach out to us for updates on its progress.
 ### How can I use multiple values for the filter?
 
-The **`{% filter %}`** syntax automatically supports multiple values selection. 
-    
+The **`{% filter %}`** syntax automatically supports multiple values selection.
+
 For example:
 <table>
     <tr>
