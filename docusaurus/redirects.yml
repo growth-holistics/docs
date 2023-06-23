@@ -1,12 +1,13 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+
   - src: /docs/charts/geo-heatmap
     dst: /guides/map/create-heatmap
 
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
-  
+
   - src: /docs/as-code/external-git
     dst: /docs/git-version-control/external-git
 
