@@ -32,15 +32,15 @@ The dashboard consists of various widgets that present different usage metrics, 
 
 1. Total Views on dashboards
 2. Total Dashboards count
-3. Views of dashboard (in Time series)
-4. Count of dashboard viewed (in Time series)
+3. Views of dashboard over time
+4. Count of dashboard viewed over time
 5. Active Dashboards listing: list of viewed dashboards, sorted by their (1st) last view date & (2nd) view count
 6. Dashboards with no view: list of dashboards having no view within the filtered time range
 
 ### User Activities
 
 1. Total Users count by User role 
-2. Count of Viewers of Dashboards (in Time series)
+2. Count of Viewers of Dashboards over time
 3. Active Viewers listing: list of dashboard viewers, sorted by their (1st) last view date & (2nd) view count
 4. Users with no dashboard view activity: list of Users making no view within the filtered time range
 
