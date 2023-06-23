@@ -25,7 +25,6 @@ redirects:
   - src: /docs/index-aml-file
     dst: /docs/as-code/development/index-aml-file
 
-
   - src: /docs/holistics-expression
     dst: /docs/expression
 
