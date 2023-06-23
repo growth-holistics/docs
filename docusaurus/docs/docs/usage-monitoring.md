@@ -5,9 +5,9 @@ description: "Usage Monitoring is a real-time tool that displays internal monito
 
 :::caution Note 
 - Usage Monitoring dashboard is available to **all customers** 
-- However, certain extra features in Usage Monitoring will be available in **Standard Plan and above** only.
+- However, certain extra features in Usage Monitoring will be available in **Standard Plan and above** only
     - These extra features include: **Export of Widget data** (Excel, CSV) and **Date-drill**
-- For customers who are eligible for these extra features but cannot find it in-app, or customers in Entry Plan and would like to give them a spin, please let us know via this form:  <a href="https://form.jotform.com/230850524458053"> Holistics's New Features - Enquiry Form</a>
+    - For customers who are eligible for these extra features but cannot find it in-app, or customers in Entry Plan and would like to give them a spin, please let us know via this form:  <a href="https://form.jotform.com/230850524458053"> Holistics's New Features - Enquiry Form</a>.
 :::
 
 ## What is Usage Monitoring dashboard
