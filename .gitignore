@@ -8,6 +8,7 @@ docusaurus/build
 # Generated files
 .docusaurus
 .cache-loader
+.eslintrc.yml
 
 # IDE
 .idea
