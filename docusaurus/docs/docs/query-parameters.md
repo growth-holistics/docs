@@ -1,17 +1,16 @@
 ---
-title: "Query Parameter"
-description: "Learn how to use Query Parameter in Holistics"
+title: "Query Parameters"
+description: "Learn how to use Query Parameters in Holistics"
 ---
 
 ## Concept
 
 When creating analytics queries, we often want the SQL query to be more dynamic based on user input. This allows for building complex analytics queries, reusing queries, and improving query performance.
 
-Holistics now offers a "**Query Parameter**" feature that supports this functionality. A Query Parameter allows business users or end-users to apply values to a dashboard filter, which are then passed into the SQL definition of a model at runtime.
+Holistics now offers the "**Query Parameters**" feature that supports this functionality. Query Parameters allow business users or end-users to apply values to a dashboard filter, which are then passed into the SQL definition of a model at runtime.
 
 ![](https://cdn.holistics.io/docs/query-param/query-param.png)
-## How to set up Query Parameter
-
+## How to set up Query Parameters
 Assume you have a model called `orders_listing` with a fixed condition on the `created_at` column, as shown below:
 
 ```jsx
@@ -33,7 +32,7 @@ Model orders_listing {
 }
 ```
 
-### Step 1: Define a Parameter in the Model
+### Step 1: Define Parameters in the Model
 
 Within your model, define a field called `param`similar to how you define a dimension or measure. The param can be one of the following types:
 
@@ -51,7 +50,7 @@ param created_at_param {
 }
 ```
 
-### Step 2: Modify your Query to use the Parameter
+### Step 2: Modify your Query to use Parameters
 
 Incorporate the parameter into your query using the following syntax:
 ```jsx
@@ -89,7 +88,7 @@ SELECT *
 FROM orders_partitioned
 ```
 
-### Step 3: Use the Parameter via a Dashboard Filter
+### Step 3: Use Parameters via a Dashboard Filter
 
 The final step involve:
 
@@ -140,7 +139,7 @@ In the last case, if the user does not select any filter value, Holistics remove
 The filter tag `{% filter %}` is designed to be optional. If no filter values are provided, it will entirely skip the filter instead of requiring a value.
 :::
 
-## How to set up Suggestion Values for a Parameter?
+## How to set up Suggestion Values for Parameters?
 
 When creating a parameter, you might notice that the parameter does not have any suggested values. To provide a list of suggestions, you need to set up suggestion values at the dashboard-filter level.
 
