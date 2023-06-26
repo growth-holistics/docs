@@ -782,6 +782,14 @@ components:
             - string
             - date
             - boolean
+        input_type:
+          type: string
+          nullable: true
+          enum:
+            - single_select
+            - multi_operator
+            - single_select_with_empty_value
+            - null
         is_sharable:
           type: boolean
         filter_source:
@@ -2265,7 +2273,7 @@ paths:
                   - dashboard
     delete:
       operationId: Dashboards_Delete
-      summary: Delete a Dashboards
+      summary: Delete a Dashboard
       tags:
         - Dashboards
       responses:
