@@ -2,6 +2,9 @@
 title: "Query Parameters"
 description: "Learn how to use Query Parameters in Holistics"
 ---
+:::info
+This feature is in beta and currently only available on Holistics 4.0 (Analytics As-Code). If you're interested in gaining access to Holistics 4.0, please don't hesitate to [contact us](https://form.jotform.com/210530864627455).
+:::
 
 ## Concept
 

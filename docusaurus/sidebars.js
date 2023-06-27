@@ -48,7 +48,7 @@ module.exports = {
         {
           type: 'category',
           label: 'Advanced Settings',
-          
+
           items: [
             'docs/connect/query-timeout',
           ],
@@ -151,7 +151,7 @@ module.exports = {
         {
           type: 'category',
           label: 'Working with Filters',
-          // link: { type: 'doc', id: 'docs/filters/index' }, 
+          // link: { type: 'doc', id: 'docs/filters/index' },
           items: [
             'docs/filters/index',
             'docs/filters/field-filters',
@@ -265,7 +265,7 @@ module.exports = {
             'docs/charts/cohort-retention',
             'docs/charts/conversion-funnel',
             'docs/charts/gauge-chart',
-            
+
             'docs/charts/metric-kpi',
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
@@ -300,11 +300,11 @@ module.exports = {
                   'guides/create-custom-chart-from-vega-lite-lib',
                   'docs/create-interactive-custom-charts',
                 ]
-              },  
-              'docs/custom-chart-tips-and-tricks',      
+              },
+              'docs/custom-chart-tips-and-tricks',
             ],
           },
-          
+
         // {
         //   label: 'Working with Geo Maps',
         //   type: 'category',
@@ -379,9 +379,9 @@ module.exports = {
           label: '2.0 to 3.0 Migration',
           items: [
                 'docs/migrate-to-v3/intro',
-                'faqs/holistics-2.7',                
-          ],          
-        },  
+                'faqs/holistics-2.7',
+          ],
+        },
       ],
     },
     {
@@ -436,6 +436,7 @@ module.exports = {
             'docs/as-code/aml/module',
           ],
         },
+        'docs/query-parameters',
       ],
     },
     {
@@ -446,7 +447,7 @@ module.exports = {
         'docs/dbt-integration/core',
         'docs/dbt-integration/cloud',
       ]
-    },    
+    },
     {
       type: 'category',
       label: 'Git Version Control',
@@ -499,7 +500,7 @@ module.exports = {
             'best-practices/dashboard',
           ],
         },
-      ],   
+      ],
     },
     {
       type: 'category',
