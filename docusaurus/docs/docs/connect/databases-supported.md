@@ -11,7 +11,7 @@ import StickyTable from "react-sticky-table-thead"
 
 Holistics currently support the following SQL databases/ data sources:
 
-- PostgreSQL
+- PostgreSQL (version 9.3 or above recommended)
 - MySQL
 - Microsoft SQL Server
   - Azure DB via Microsoft SQL Server
@@ -22,6 +22,9 @@ Holistics currently support the following SQL databases/ data sources:
 - Clickhouse
 - Amazon Athena
 
+:::info
+Please note that while you can connect to PostgreSQL versions older than 9.3, we cannot guarantee full backward compatibility in those cases.
+:::
 Since each database has their own unique features, not all functionalities in Holistics are supported across all databases. Below is the matrix table of what we support for each database.
 
 <!-- ![](https://cdn.holistics.io/docs/v3/connect/supported-database.png) -->
@@ -40,7 +43,7 @@ Since each database has their own unique features, not all functionalities in Ho
         <th>Snowflake</th>
         <th>AWS Athena</th>
         <th>Clickhouse</th>
-      </tr>	</thead>	
+      </tr>	</thead>
       <tbody>
         <tr>
           <td colspan="2"><b>Table Model: Create</b></td>
