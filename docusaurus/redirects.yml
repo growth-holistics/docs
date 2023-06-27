@@ -5,6 +5,9 @@ redirects:
   - src: /docs/charts/geo-heatmap
     dst: /guides/map/create-heatmap
 
+  - src: /docs/query-parameter
+    dst: /docs/query-parameters
+
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
 
