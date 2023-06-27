@@ -386,7 +386,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'As-Code',
+      label: 'As-Code (4.0)',
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
