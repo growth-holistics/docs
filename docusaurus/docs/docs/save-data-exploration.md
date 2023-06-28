@@ -1,5 +1,5 @@
 ---
-title: "Save your data exploration"
+title: "Save your Data Exploration"
 ---
 
 When you are done with exploration, you can save the result as a report on a dashboard. Simply click on **Save** on the top right corner, enter the report title and search for a destination dashboard.

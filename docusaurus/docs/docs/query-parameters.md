@@ -3,7 +3,7 @@ title: "Query Parameters"
 description: "Learn how to use Query Parameters in Holistics"
 ---
 :::info
-This feature is in beta and currently only available on Holistics 4.0 (Analytics As-Code). If you're interested in trying it out, please don't hesitate to [contact us](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter).
+This feature is in beta and currently only available on Holistics 4.0 (Analytics As-Code). If you're interested in trying it out, sign up [here](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter).
 :::
 
 ## Concept
@@ -18,7 +18,7 @@ Assume you have a model called `orders_listing` with a fixed condition on the `c
 
 ```jsx
 Model orders_listing {
-	query: @sql
+  query: @sql
     WITH orders_partitioned AS (
       SELECT *
       FROM orders
@@ -48,8 +48,8 @@ Within your model, define a field called `param`similar to how you define a dime
 For example:
 ```jsx
 param created_at_param {
-	label: 'Created At'
-	type: 'date'
+  label: 'Created At'
+  type: 'date'
 }
 ```
 

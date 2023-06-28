@@ -1,5 +1,5 @@
 ---
-title: "Notify delivery failures"
+title: "Notify Delivery Failures"
 description: "Stay informed of any delivery failures, and get notified along with your team."
 ---
 

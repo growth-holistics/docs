@@ -1,12 +1,12 @@
 ---
-sidebar_label: "Integrate Into Your Application"
-title: "Embedded: Integrate Into Your Application"
+sidebar_label: "Integrate Into your Application"
+title: "Embedded: Integrate Into your Application"
 description: "How to integrate Embedded Analytics into your application"
 ---
 
 ## Generate Embed Tokens
 
-After generating `permissions`, `filters`, and `settings` you need to generate a token. The payload of the token should contain the **permissions**, **filters**, **settings** (which we had already generated above), and `expired time`, which specifies a time to expire your issued token. 
+After generating `permissions`, `filters`, and `settings` you need to generate a token. The payload of the token should contain the **permissions**, **filters**, **settings** (which we had already generated above), and `expired time`, which specifies a time to expire your issued token.
 
 Note that: permissions, filters and settings must be in JSON type.
 
@@ -53,9 +53,9 @@ Finally, simply include an iframe with that URL in your application:
 
 ```jsx
 <!-- Below code uses Embedded Ruby(erb) template -->
-<iframe src="<%= embed_url %>" 
-  frameborder="0" 
-  style="width: 100%;height: 600px" 
+<iframe src="<%= embed_url %>"
+  frameborder="0"
+  style="width: 100%;height: 600px"
   allowfullscreen>
 </iframe>
 ```
