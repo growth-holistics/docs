@@ -382,6 +382,7 @@ module.exports = {
                 'faqs/holistics-2.7',
           ],
         },
+        'docs/3.0-to-4.0-migration',
       ],
     },
     {
