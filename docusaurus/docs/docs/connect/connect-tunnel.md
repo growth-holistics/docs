@@ -108,7 +108,7 @@ At the point when the script tells you to return to the browser, it starts waiti
 
 ### Troubleshooting
 
-:::caution 
+:::caution
 
 Note that these are **Linux** commands. If you are using a different OS, please substitute these with your OS's native equivalent ones.
 :::
@@ -129,14 +129,14 @@ When there is an error with the Data Source that you connected using the automat
 
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/01.png)
 
-    - **With telnet approach**, a **successful** response should look like this. 
+    - **With telnet approach**, a **successful** response should look like this.
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/02.png)
-        
+
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
     - **With netcat approach**, it should output **failure** to your console.
-    - **With telnet approach**, a **failure** response would contain one of these following messages: 
+    - **With telnet approach**, a **failure** response would contain one of these following messages:
 
         ```
         telnet: Unable to connect to remote host: Connection timed out
@@ -147,10 +147,10 @@ When there is an error with the Data Source that you connected using the automat
     </TabItem>
     </Tabs>
     :::
-    
+
 2. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running.
-    
-    
+
+
     :::info Possible responses
 
     <Tabs>
@@ -158,7 +158,7 @@ When there is an error with the Data Source that you connected using the automat
 
     - A **success** response tells you that the **h_autossh** service is running.
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/03.png)
-        
+
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
@@ -170,8 +170,8 @@ When there is an error with the Data Source that you connected using the automat
     :::
 
 
-3. Check if the tunnel process is actually running using `sudo ps aux | grep tunnel.holistics.io`. Alternatively, use `sudo ps aux | grep tunnel.holistics.io | grep -v grep` to exclude grep from the search result. 
-    
+3. Check if the tunnel process is actually running using `sudo ps aux | grep tunnel.holistics.io`. Alternatively, use `sudo ps aux | grep tunnel.holistics.io | grep -v grep` to exclude grep from the search result.
+
     :::info Possible responses
 
     <Tabs>
@@ -179,13 +179,13 @@ When there is an error with the Data Source that you connected using the automat
 
     - A **success** response will list out running tunnel processes.
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/05.png)
-    
+
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
     - A **failure** response will return 0 result (or 1 result if you don't exclude the grep result).
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/10.png)
-        
+
     </TabItem>
     </Tabs>
 
@@ -195,7 +195,7 @@ When there is an error with the Data Source that you connected using the automat
 4. Check if your proxy server can connect to the database successfully using:
     - `telnet <database_host_ip> <database_port>`
     - A database CLI. For example, using `mysql`: `mysql -h <database_host_ip> -P <database_port> -u <db_username> -p`.
-    
+
     <br/>
 
     :::info Possible responses
@@ -207,7 +207,7 @@ When there is an error with the Data Source that you connected using the automat
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/06.png)
     - If you are using Telnet, its **success** response should look like this.
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/09.png)
-    
+
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
@@ -215,7 +215,7 @@ When there is an error with the Data Source that you connected using the automat
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/07.png)
     - A **failure** response from Telnet should look like this.
       ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/08.png)
-        
+
     </TabItem>
     </Tabs>
     :::
@@ -358,7 +358,7 @@ You should be good to go.
 9. In the tab **Options,** disable everything in **On Login** section
 10. Go to **S2C** tab, add a new rule:
     - Listen Interface: 127.0.0.1
-    - List. Port: one of the ports received in step 6. Later you should input this port in Holistics Data Source form (step 13)
+    - List. Port: one of the ports received in step 7. Later you should input this port in Holistics Data Source form (step 13)
     - Destination Host: host of SQLServer
     - Dest. Port: listening port of SQLServer (default is 1433)
 11. Save Profile
