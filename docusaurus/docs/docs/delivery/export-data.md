@@ -1,9 +1,9 @@
 ---
-title: "Export & Deliver options"
+title: "Export & Delivery Options"
 description: "Learn how to export and scheduled delivery your Holistics reports and dashboards with ease"
 ---
 At times, you may come across important information that you would like to share with others or present at a meeting. Holistics offers various options to help you export and send scheduled reports and dashboards seamlessly:
-* Download as a local file 
+* Download as a local file
 * Export to Email / Slack / Google Sheet / SFPT
 * Scheduled delivery
 
@@ -65,7 +65,7 @@ Beside downloading dashboard as a local file, you can also have them delivered t
   <video src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
-After configuring the required fields, click **Send** to export data to your preferred channels. 
+After configuring the required fields, click **Send** to export data to your preferred channels.
 
 ## Scheduled Delivery
 Scheduled deliveries can also be set up to automatically send reports or dashboards to specified recipients via **Email, Slack, Google Sheets, or SFTP**.
@@ -81,9 +81,9 @@ You can open an existing scheduled report for editing or deleting by following t
     - **Pause**: disable a scheduled report.
     - **Edit**
     - **Delete**
-    
+
 ![](https://cdn.holistics.io/docs/data-delivery/edit-schedule.png)
-    
+
 3. Make your desired changes and click **Save**.
 
 
@@ -93,4 +93,4 @@ We understand that data security is always a top-priority concern, especially fo
 
 ## Row limits on export operations
 
-Please refer to this [docs](../default-configurations#data-exploration--export) to know the maximum number of rows you can export. 
+Please refer to this [docs](../default-configurations#data-exploration--export) to know the maximum number of rows you can export.

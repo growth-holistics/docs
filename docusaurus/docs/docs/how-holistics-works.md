@@ -1,5 +1,5 @@
 ---
-title: "How Holistics works"
+title: "How Holistics Works"
 description: "This page provides an overview of how Holistics works, including its architecture, data modeling, and report building features"
 ---
 

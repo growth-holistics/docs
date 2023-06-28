@@ -199,7 +199,7 @@ module.exports = {
         'docs/delivery/export-data',
         {
           type: 'category',
-          label: 'Scheduled deliveries',
+          label: 'Scheduled Deliveries',
           items: [
             'docs/delivery/email-schedules',
             'docs/delivery/sftp-schedules',

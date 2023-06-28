@@ -1,5 +1,5 @@
 ---
-title: "Visualizing & Formatting data"
+title: "Visualizing & Formatting Data"
 ---
 
 ## Visualizing data
