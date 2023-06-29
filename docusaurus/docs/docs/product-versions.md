@@ -1,17 +1,10 @@
 ---
 title: "Product Versions"
-description: "This documentation helps you stay current with the latest product updates and releases"
+description: "Understand the different active versions currently available in Holistics, and a high-level comparison between them."
 ---
+
 This document aims to give an overview of all active product versions in Holistics. 
 
-<!-- Our latest version is Holistics 3.0 which evolves around the Data Modeling Layer, emphasizing on maintainability, reusability, and scalability of an analytics tool. It not only gives data teams more control on their analytics stack but also enables self-service exploration for non-technical teams. 
-
-## Why did Holistics decide to make a move to version 3.0?  
-Since we realized that creating reports directly from SQL can cause report sprawl scenario. Although they are seemingly quick and easy to generate, SQL-based reports are non-reusable and hard to manage, especially when your team has to deal with a huge amount of data. That's why we came up with version 3.0.
-
-As we mentioned above, the core value of our latest version is [Data Modeling Layer](/docs/modeling): 
-- If you are a Data Analyst, our semantic layer can help you match your organization’s physical data with business logic, build reusable Data Models for future complex analyses and reports, or share them with the business teams to explore. 
-- If you are a non-technical person with keen eyes for numbers, you might want to explore data yourself without relying too much on data analysts, but are still intimidated by SQL. In that case, our [Datasets](/docs/datasets.md) and [Explore Data feature](/docs/explore-data) will be most useful for you. -->
 
 ## How many versions are there in Holistics?  
 In brief, there are three main versions.
