@@ -1,12 +1,33 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+
+  - src: /docs/charts/geo-heatmap
+    dst: /guides/map/create-heatmap
+
+  - src: /docs/query-parameter
+    dst: /docs/query-parameters
+
+  - src: /guides/map/create-geo-heat-map
+    dst: /guides/map/create-heatmap
+
+  - src: /docs/as-code/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /docs/dbt-core-integration
+    dst: /docs/dbt-integration/core
+
+  - src: /docs/dbt-cloud-integration
+    dst: /docs/dbt-integration/cloud
+
   - src: /docs/migrate-to-v4/check-product-version
-    dst: /docs/migrate-to-v3/check-product-version
+    dst: /docs/check-product-version
+
+  - src: /docs/migrate-to-v3/check-product-version
+    dst: /docs/check-product-version
 
   - src: /docs/index-aml-file
     dst: /docs/as-code/development/index-aml-file
-
 
   - src: /docs/holistics-expression
     dst: /docs/expression

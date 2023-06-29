@@ -10,6 +10,7 @@ module.exports = {
         'docs/how-holistics-works',
         'docs/how-holistics-fits-data-stack',
         'docs/key-concepts',
+        'docs/product-versions',
         // 'docs/data-security',
         // 'docs/data-processing-agreement'
         // 'docs/philosophy',
@@ -31,9 +32,8 @@ module.exports = {
           ],
         },
         'docs/connect/connect-tunnel',
-        'docs/connect/databases-supported',
-        'docs/connect/dont-have-sql-database',
         'docs/connect/create-db-user',
+        'docs/connect/databases-supported',
         {
           type: 'category',
           label: 'Guides by DBs',
@@ -48,11 +48,12 @@ module.exports = {
         {
           type: 'category',
           label: 'Advanced Settings',
-          
+
           items: [
             'docs/connect/query-timeout',
           ],
         },
+        'docs/connect/dont-have-sql-database',
         // 'docs/data-source-management',
         // 'docs/connection-timeout-setting',
         // {
@@ -150,7 +151,7 @@ module.exports = {
         {
           type: 'category',
           label: 'Working with Filters',
-          // link: { type: 'doc', id: 'docs/filters/index' }, 
+          // link: { type: 'doc', id: 'docs/filters/index' },
           items: [
             'docs/filters/index',
             'docs/filters/field-filters',
@@ -198,7 +199,7 @@ module.exports = {
         'docs/delivery/export-data',
         {
           type: 'category',
-          label: 'Scheduled deliveries',
+          label: 'Scheduled Deliveries',
           items: [
             'docs/delivery/email-schedules',
             'docs/delivery/sftp-schedules',
@@ -215,10 +216,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Advanced Modeling',
-      link: { type: 'doc', id: 'docs/advanced-modeling' },
       items: [
-        // 'docs/model-fields',
-
         {
           type: 'category',
           label: 'Holistics Expression',
@@ -267,7 +265,7 @@ module.exports = {
             'docs/charts/cohort-retention',
             'docs/charts/conversion-funnel',
             'docs/charts/gauge-chart',
-            
+
             'docs/charts/metric-kpi',
             'docs/charts/metric-sheets',
             'docs/charts/radar-chart',
@@ -291,7 +289,7 @@ module.exports = {
           'docs/running-total',
           {
             type: 'category',
-            label: 'Custom Charts (Beta)',
+            label: 'Custom Charts',
             items: [
               'docs/charts/custom-charts',
               'docs/charts/custom-chart-properties',
@@ -302,11 +300,11 @@ module.exports = {
                   'guides/create-custom-chart-from-vega-lite-lib',
                   'docs/create-interactive-custom-charts',
                 ]
-              },  
-              'docs/custom-chart-tips-and-tricks',      
+              },
+              'docs/custom-chart-tips-and-tricks',
             ],
           },
-          
+
         // {
         //   label: 'Working with Geo Maps',
         //   type: 'category',
@@ -373,35 +371,43 @@ module.exports = {
     },
     {
       type: 'category',
-      label: '2.0 to 3.0 Migration',
-      link: { type: 'doc', id: 'docs/migrate-to-v3/intro' },
+      label: 'Migration',
       items: [
-        'docs/migrate-to-v3/check-product-version',
-        'faqs/holistics-2.7',
-        'docs/product-versions',
+        'docs/check-product-version',
+        {
+          type: 'category',
+          label: '2.0 to 3.0 Migration',
+          items: [
+                'docs/migrate-to-v3/intro',
+                'faqs/holistics-2.7',
+          ],
+        },
+        'docs/3.0-to-4.0-migration',
       ],
     },
     {
       type: 'category',
-      label: 'As-Code (Holistics 4.0)',
+      label: 'As-Code (4.0)',
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
-        'docs/as-code/amql',
         'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
+        'docs/as-code/amql',
         {
           type: 'category',
-          label: 'Development Concepts',
+          label: 'Development Workflow',
           items: [
-            'docs/as-code/development/index-aml-file',
             'docs/as-code/development/project',
             'docs/as-code/development/dev-prod-mode',
+            'docs/as-code/refresh-model',
+            'docs/as-code/reporting-validation',
+            'docs/as-code/development/index-aml-file',
           ],
         },
         {
           type: 'category',
-          label: 'AML Syntax Reference',
+          label: 'AML Syntax',
           link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
           items: [
             // 'docs/as-code/aml-quick-reference',
@@ -431,28 +437,25 @@ module.exports = {
             'docs/as-code/aml/module',
           ],
         },
-        {
-          type: 'category',
-          label: 'Version Control',
-          items: [
-            'docs/git-version-control',
-            'docs/as-code/external-git',
-          ]
-
-        },
-        'docs/as-code/refresh-model',
-        'docs/as-code/reporting-validation',
-        {
-          type: 'category',
-          label: 'dbt Integration',
-          items: [
-            'docs/dbt-integration',
-            'docs/dbt-cloud-integration',
-            'docs/dbt-core-integration',
-          ]
-        },
-        
+        'docs/query-parameters',
       ],
+    },
+    {
+      type: 'category',
+      label: 'dbt Integration',
+      items: [
+        'docs/dbt-integration/index',
+        'docs/dbt-integration/core',
+        'docs/dbt-integration/cloud',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Git Version Control',
+      items: [
+        'docs/git-version-control/index',
+        'docs/git-version-control/external-git',
+      ]
     },
     {
       type: 'category',
@@ -498,12 +501,11 @@ module.exports = {
             'best-practices/dashboard',
           ],
         },
-      ],   
+      ],
     },
     {
       type: 'category',
       label: 'Internal Mechanism',
-      link: { type: 'doc', id: 'docs/internal-mechanisms' },
       items: [
         'docs/data-centers',
         'docs/data-caching',
@@ -572,7 +574,8 @@ module.exports = {
         'docs/impersonation-mode',
         'docs/data-source-management',
         'docs/enterprise-features',
-        'docs/default-configurations'
+        'docs/default-configurations',
+        'docs/account-setting'
       ],
     },
     {

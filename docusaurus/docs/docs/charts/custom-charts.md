@@ -1,5 +1,5 @@
 ---
-title: "Custom Charts (Beta)"
+title: "Custom Charts"
 description: "Create custom, reusable chart templates with Holistics' Custom Charts feature using Vega-Lite and Holistics syntax."
 ---
 
@@ -9,7 +9,11 @@ description: "Create custom, reusable chart templates with Holistics' Custom Cha
 
 -  <span ><img style={{  width: "20px", height: "20px" }} class="manImg" src="https://cdn.holistics.io/docs/icon/github-mark.png"></img></span> Visit <a href="https://github.com/holistics/custom-chart-library/tree/main"> Holistics Custom Chart Library</a> for example codes.
 
-- Custom Chart is currently **in beta**. Contact us at product@holistics.io to join the beta today!
+:::
+
+:::caution Note 
+- Custom Chart feature is available to all customers in **Standard Plan and above**
+* For customers who are eligible for this feature but cannot find it in-app, or customers in **Entry Plan** and would like to give this feature a spin, please let us know via this form:  <a href="https://form.jotform.com/230850524458053"> Holistics's New Features - Enquiry Form</a>
 :::
 
 ## Introduction

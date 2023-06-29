@@ -108,7 +108,7 @@ At the point when the script tells you to return to the browser, it starts waiti
 
 ### Troubleshooting
 
-:::caution 
+:::caution
 
 Note that these are **Linux** commands. If you are using a different OS, please substitute these with your OS's native equivalent ones.
 :::
@@ -129,14 +129,14 @@ When there is an error with the Data Source that you connected using the automat
 
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/01.png)
 
-    - **With telnet approach**, a **successful** response should look like this. 
+    - **With telnet approach**, a **successful** response should look like this.
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/02.png)
-        
+
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
     - **With netcat approach**, it should output **failure** to your console.
-    - **With telnet approach**, a **failure** response would contain one of these following messages: 
+    - **With telnet approach**, a **failure** response would contain one of these following messages:
 
         ```
         telnet: Unable to connect to remote host: Connection timed out
@@ -147,10 +147,10 @@ When there is an error with the Data Source that you connected using the automat
     </TabItem>
     </Tabs>
     :::
-    
+
 2. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running.
-    
-    
+
+
     :::info Possible responses
 
     <Tabs>
@@ -158,7 +158,7 @@ When there is an error with the Data Source that you connected using the automat
 
     - A **success** response tells you that the **h_autossh** service is running.
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/03.png)
-        
+
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
@@ -170,8 +170,8 @@ When there is an error with the Data Source that you connected using the automat
     :::
 
 
-3. Check if the tunnel process is actually running using `sudo ps aux | grep tunnel.holistics.io`. Alternatively, use `sudo ps aux | grep tunnel.holistics.io | grep -v grep` to exclude grep from the search result. 
-    
+3. Check if the tunnel process is actually running using `sudo ps aux | grep tunnel.holistics.io`. Alternatively, use `sudo ps aux | grep tunnel.holistics.io | grep -v grep` to exclude grep from the search result.
+
     :::info Possible responses
 
     <Tabs>
@@ -179,13 +179,13 @@ When there is an error with the Data Source that you connected using the automat
 
     - A **success** response will list out running tunnel processes.
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/05.png)
-    
+
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
     - A **failure** response will return 0 result (or 1 result if you don't exclude the grep result).
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/10.png)
-        
+
     </TabItem>
     </Tabs>
 
@@ -195,7 +195,7 @@ When there is an error with the Data Source that you connected using the automat
 4. Check if your proxy server can connect to the database successfully using:
     - `telnet <database_host_ip> <database_port>`
     - A database CLI. For example, using `mysql`: `mysql -h <database_host_ip> -P <database_port> -u <db_username> -p`.
-    
+
     <br/>
 
     :::info Possible responses
@@ -207,7 +207,7 @@ When there is an error with the Data Source that you connected using the automat
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/06.png)
     - If you are using Telnet, its **success** response should look like this.
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/09.png)
-    
+
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
@@ -215,7 +215,7 @@ When there is an error with the Data Source that you connected using the automat
         ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/07.png)
     - A **failure** response from Telnet should look like this.
       ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/08.png)
-        
+
     </TabItem>
     </Tabs>
     :::
@@ -268,14 +268,14 @@ If you already have a key pair, please ensure your private key is only readable 
 chmod 400 <path_to_your_private_key_file>
 ```
 
-##### Send Us Your Public Key
+#### 2. Send Us Your Public Key (and receive your authorized tunnel ports)
 
 After that, send us the public key (file `~/.ssh/id_rsa.pub`) at [support@holistics.io](mailto:support@holistics.io) so we can add it to our tunnel server. In the mail, please also include the reason why you would like to set up the tunnel manually instead of using our automated script.
 
-We will confirm with you after we have installed your public key and send you the available secured ports to connect to. Make sure you receive the confirmation from us before you continue with the steps below, otherwise the commands will fail.
+We will confirm with you after we have authorized your public key and send you the available secured ports to connect to. Make sure you receive the confirmation from us before you continue with the steps below, otherwise the commands will fail.
 
 
-#### 2. Set Up Tunnel
+#### 3. Set Up Tunnel
 
 Install `autossh`:
 
@@ -317,14 +317,8 @@ autossh -M 0 -N -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" \
 In the above example:
 
 - Your DB host is: `db.somehost.com`, port `5432` (PostgreSQL)
-- The tunnel port you choose is: `20032`
+- The tunnel port you choose is: `20032` (this must be one of the authorized ports you received in [step 2](#2-send-us-your-public-key-and-receive-your-authorized-tunnel-ports))
 
-:::note 
-
-- `[tunnel_port]` is the port we will use when connecting to `tunnel.holistics.io`. We have opened up the range `20000:20100` for tunneling purposes, so if you create a second tunnel, **please pick a port in this range**.
-- We have restricted traffic for `tunnel.holistics.io` port `20000:20100` to only the Holistics web server, so connecting to these ports from other computers will not be allowed.
-
-:::
 **About GNU screen:**
 
 - To exit the screen: `Ctrl-a d`
@@ -360,10 +354,11 @@ You should be good to go.
 
 7. Send the public key to Holistics Support at support@holistics.io, and then receive the port range
 8. Fill in the **Server** and **Authentication** sections as in the above screenshot
+    - For **Server**, please make sure you are inputing the correct [Tunnel Server](#tunnel-servers) according to your region
 9. In the tab **Options,** disable everything in **On Login** section
 10. Go to **S2C** tab, add a new rule:
     - Listen Interface: 127.0.0.1
-    - List. Port: one of the ports received in step 6. Later you should input this port in Holistics Data Source form (step 13)
+    - List. Port: one of the ports received in step 7. Later you should input this port in Holistics Data Source form (step 13)
     - Destination Host: host of SQLServer
     - Dest. Port: listening port of SQLServer (default is 1433)
 11. Save Profile
@@ -379,3 +374,14 @@ In Server Authentication, choose SQL Server and Windows Authentication Mode -> O
 
 ![](https://cdn.holistics.io/docs/readme/7cb6b80-Screenshot_11.png)
 
+### FAQs
+#### I cannot connect to `tunnel.holistics.io:[my_tunnel_port]` directly to test my connection
+The tunnel ports are restricted to be directly accessible from Holistics servers only,
+hence you cannot connect to `tunnel.holistics.io:[my_tunnel_port]` directly from your side.
+
+Instead, you can
+* Test the full connection using [Holistics UI](#3-add-new-data-source)
+* Check the ssh tunnel process
+* Check the connection from your bastion server to your database
+
+You can also reference the [Automated Tunnel's Troubleshooting guide](#troubleshooting), but please ignore number 2 which checks the `h_autossh` service.

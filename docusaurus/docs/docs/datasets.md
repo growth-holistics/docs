@@ -10,7 +10,7 @@ import Admonition from '@theme/Admonition';
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
 
-- [Data Model concept in Holistics](data-model)
+- [Data Model in Holistics](data-model)
 - [Create Relationships between Data Models](relationships)
 :::
 
@@ -84,8 +84,11 @@ Go to **Modeling 4.0** tab and create a new dataset in your AML project.
 
 Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`. 
 
+  </TabItem>
 
-#### Dataset syntax
+</Tabs>
+
+## Dataset syntax
 
 The syntax of Dataset includes 4 main components:
 
@@ -94,18 +97,25 @@ The syntax of Dataset includes 4 main components:
 - Data models included
 - Relationship
 
-```jsx
+<Tabs defaultValue="3.0"
+values={[
+{label: 'AML 1.0', value: '3.0'},
+{label: 'AML 2.0', value: '4.0'},
+]}>
 
+  <TabItem value="3.0">
+
+
+```jsx
 // 1. Import relevant AML model files to your dataset
 import 'path/to/model_a.model.aml' { model_a }
 import 'path/to/model_b.model.aml' { model_b }
 
-// 2. Define your dataset's metadata
+// 2. Define your Dataset's metadata
 Dataset dataset_name {
   label: 'Dataset Label'
   description: "Dataset description here"
   owner: 'your_email@domain.com'
-
   data_source_name: 'data_source_name'
 
 // 3. Define your Dataset's models
@@ -114,23 +124,51 @@ Dataset dataset_name {
     model_b
   ]
 
-  // 4. Define your Dataset's relationships
+// 4. Define your Dataset's relationships
   relationships: [
-    // Relationship syntax go here
+    
+    // define many-to-one relationship
+    relationship(model_a.field_name > model_b.field_name, true)
 
-    // relationship between model_a and model_b is many to one
-    rel(rel_expr: model_a.field_name > model_b.field_name, active: true)
+    // define one-to-one relationship
+    relationship(model_a.field_name - model_b.field_name, true)
+  ]
+}
+```
+  </TabItem>
 
-    // relationship between model_a and model_b is one to one
-    rel(rel_expr: model_a.field_name - model_b.field_name, active: true)
+  <TabItem value = "4.0">
+
+
+```jsx
+// You do not need import statements in AML 2.0
+// 1. Define your Dataset's metadata
+Dataset dataset_name {
+  label: 'Dataset Label'
+  description: "Dataset description here"
+  owner: 'your_email@domain.com'
+  data_source_name: 'data_source_name'
+
+// 2. Define your Dataset's models
+  models: [
+    model_a,
+    model_b
+  ]
+
+  // 3. Define your Dataset's relationships
+  relationships: [ 
+    // Define many-to-one relationship
+    relationship(model_a.field_name > model_b.field_name, true)
+
+    // Define one-to-one relationship
+    relationship(model_a.field_name - model_b.field_name, true)
   ]
 }
 ```
 
-For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md).
+For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md)
 
   </TabItem>
-
 </Tabs>
 
 <!-- To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.

@@ -3,37 +3,28 @@ title: "Geo Map"
 id: map
 description: "Explore your data with Holistics' Geo Map visualization"
 ---
-## Map concept
+## Map Concept
 
-A map is the best way to analyze your data geographically and answer spatial questions.
+A Map is an effective tool for analyzing data geographically and gaining insights into spatial relationships.
 
-You might want to resort to a map when you're asking: "What's the landscape like near the stores with the highest revenue?" or "Which states of the US have the highest number of COVID-19 cases?"
-
+You may consider using a Geo Map when seeking answers to questions like: "What is the geographical distribution of stores with the highest revenue?" or "Which states in the US have the highest number of COVID-19 cases?”
 ![](https://cdn.holistics.io/docs/readme/d15d11f-doc_-_concept_-_total_case.png)
 
-## Holistics map components
+## Holistics Map Components
 
-In Holistics, a map comprises of 2 components:
-- **A base map**: A base map is a layer with basic geographical information (streets, lakes, buildings...)  that serves as a background setting for your analytical data. The base map alone does not provide any analytical information. Holistics uses [OpenStreetMap](https://www.openstreetmap.org/) as our base map.
-- **A data layer:** A data layer is the visualization of your raw data that sits on top of the base map and creates a full picture to answer your spatial questions. For example, we have the world map below as the base map, and each country has a different color based on its population (those with population >50m will be red). The colored shape (that aligns the country border) is the data layer in this case. Holistics uses [LeafletJS](https://leafletjs.com/) to draw these data layers.
+In Holistics, a map comprises of two components:
+- **A base map**: Providing geographical information and serves as the background for your analytical data. The base map doesn't provide any analytical information. Holistics uses [OpenStreetMap](https://www.openstreetmap.org/) as our base map provider.
+- **A data layer:** Visualizing your raw data on top of the base map. It helps answer spatial questions by presenting a comprehensive picture. Holistics uses [LeafletJS](https://leafletjs.com/) to draw these data layers.
 
-## Required and optional fields
+## Types of Fields
 
-To create a map, the compulsory field is the **Location field**. This field will accept your location field's value as input.
+- **Location**:  This field indicates the specific geographic positions where the data points are located.
+- **Legend**: The legend field provides additional information or categories to distinguish and classify the data points on the map. It can be used to assign colors, symbols, or labels to represent different groups or types of data.
+- **Latitude/Longitude**: represent the geographical coordinates of each location.
+- **Value**: The value field represents a numerical or quantitative attribute associated with each data point.
+- **Conditions**: The condition field allows for the application of filters to selectively view data points based on specific criteria or requirements.
 
-Your location data can be in the form of full name or code (read more: [Supported location formats](/docs/supported-location-formats.md)).
-
-When you drag or type in a location field to **Location**, Holistics will automatically expand a dropdown for you to choose the Location type for that field. This will help Holistics better detect and locate each location on the map. Read more: [How to improve map precision in Holistics](/guides/map/improve-map-precision/)
-
-
-![](https://cdn.holistics.io/docs/readme/7de7fb1-doc-map-dropdown.png)
-
-Other fields are required or optional based on the type of map you are setting:
-- **Legend** (only required for [Distribution map](/docs/charts/map.md#distribution-map-coming-soon)): Provide more dimensional information for a location. Legend accepts a dimension's value as its input. The best scenario is when your dataset has one unique legend per location. If your dataset has more legends per location, consider using Point Map to fully visualize the information.
-- **Value** (only required for [Choropleth map](/guides/map/improve-map-precision.md)): Provide a statistical meaning to your map. Value accepts a measure's value as its input.
-- **Condition** (optional): Help you filter your data and only see the locations that match the conditions (i.e. only see countries from continent Europe). Please remember that our Conditions only work with non-aggregated results.
-
-![](https://cdn.holistics.io/docs/readme/3c54d75-viz_settings.png)
+![](https://cdn.holistics.io/docs/geo-map/map-fields.png)
 
 ## Types of Geo Map that Holistics supports
 
@@ -41,7 +32,7 @@ Other fields are required or optional based on the type of map you are setting:
 In Holistics we support these types of Geo Map:
 
 - [Filled Map](../../guides/map/create-filled-map)
-- [Choropleth Map (Beta)](../../guides/map/create-filled-map#choropleth-map-beta)
+- [Choropleth Map](../../guides/map/create-filled-map#choropleth-map-beta)
 - [Distribution Map (Incoming)](../../guides/map/create-filled-map#distribution-map-coming-soon)
 - [Point Map](../../guides/map/create-point-map.md)
 - [Heatmap](geo-heatmap.md)

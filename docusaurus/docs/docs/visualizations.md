@@ -5,8 +5,8 @@ id: visualizations
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Data Exploration concept](how-data-exploration-works)
+We think it would be best if you have a clear understanding of these concepts before reading this documenation:
+- [Data Exploration](how-data-exploration-works)
 :::
 
 Visualization is the representation of your raw data in graphical form.
@@ -38,7 +38,7 @@ Please visit the following pages to find out more about our supported visualizat
 - [Radar Chart](charts/radar-chart.md)
 - [Word Cloud](charts/word-cloud.md)
 - [Gauge Chart](charts/gauge-chart.md)
-- Pyramid Chart
+- [Pyramid Chart](charts/pyramid-chart-funnel-chart)
 
 <!-- 
 ## Visualization Settings

@@ -153,12 +153,13 @@ With `is on` operator, you will get the data of the exact date that you selected
 
 ![](https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif)
 
-`matches` is a special operator that can smartly translate time expressions in natural language to exact date ranges. Do note that the `matches` operator resolves condition values at runtime, not when saving the report.
+`matches` is a special operator that can smartly translate time expressions in natural language to exact date ranges. Note that the `matches` operator resolves condition values at runtime, not when saving the report.
 
 Examples of valid syntax:
 - yesterday
 - monday last week
 - last 2 months
+- last 3 months - today
 - 3 weeks ago till today
 - 300 days ago - 7 days ago
 - next 3 years in the future

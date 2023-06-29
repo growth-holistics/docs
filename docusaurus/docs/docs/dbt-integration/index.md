@@ -1,10 +1,11 @@
 ---
-title: "dbt Integration Overview"
+title: "dbt Integration"
 sidebar_label: Overview
+slug: '/docs/dbt-integration/'
 description: "Integrate Holistics and dbt so that metadata in dbt can exposed into Holistics BI layer"
 ---
 :::info
-This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want early access to Holistics 4.0.
+This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
 :::
 
 
@@ -48,8 +49,8 @@ Currently, Holistics dbt integration only supports "connected metadata" function
 ## Getting started
 
 Holistics supports two ways to integrate with dbt. These are:
-- [dbt Cloud Integration](dbt-cloud-integration)
-- [dbt Core Integration](/docs/dbt-core-integration)
+- [dbt Cloud Integration](/docs/dbt-integration/cloud)
+- [dbt Core Integration](/docs/dbt-integration/core)
 
 ## FAQs
 

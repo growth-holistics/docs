@@ -4,7 +4,7 @@ title: "Working with Non-additive Measures"
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Data Measure Concept](../model-fields)
+- [Data Measure](../model-fields)
 - [Holistics Modeling Layer](../modeling/)
 :::
 

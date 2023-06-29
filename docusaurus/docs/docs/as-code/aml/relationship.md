@@ -1,11 +1,12 @@
 ---
 title: 'Relationship'
+description: 'Learn syntaxes to define Relationship in Holistics 4.0'
 ---
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
 
-- [Relationship Concept](../../relationships)
+- [Relationship](../../relationships)
 - [Create a 4.0 Relationship](../../relationships#create-40-relationship)
 :::
 
@@ -263,7 +264,7 @@ values={[
 ```jsx
 import '../models/base-model/relationships.aml' { order_items_products}
 Dataset ecommerce_orders {
-	data_source_name: 'demodb'
+  data_source_name: 'demodb'
   models: [
     model__ecommerce_order_items,
     model__ecommerce_products
@@ -280,7 +281,7 @@ Dataset ecommerce_orders {
 
 ```jsx
 Dataset ecommerce_orders {
-	data_source_name: 'demodb'
+  data_source_name: 'demodb'
   models: [
     model__ecommerce_order_items,
     model__ecommerce_products

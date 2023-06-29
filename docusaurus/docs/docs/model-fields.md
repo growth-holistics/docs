@@ -88,7 +88,7 @@ To add a Custom Dimension in your Data Model:
   4. Click *Save*.
   5. Click *Deploy to production* to make your new dimension live.
    
-![](https://cdn.holistics.io/docs/aml/add_new_dimension.png)
+![](https://cdn.holistics.io/docs/aml/datamodel.png)
 
   #### Dimension Syntax 
 

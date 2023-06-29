@@ -83,6 +83,12 @@ Both absolute and relative date values are acceptable.
 </td>
 <td><p>1 day ago, 2 days ago</p>
 </td></tr>
+<tr><td><p><code>beginning </code></p>
+</td>
+<td><p>This equal to “1970-01-01” which is the earliest day for our system</p>
+</td>
+<td>
+</td></tr>
   </tbody>
 </table>
 

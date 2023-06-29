@@ -1,42 +1,91 @@
 ---
-title: "Download & export data"
-description: "Export your Holistics reports and dashboards with ease"
+title: "Export & Delivery Options"
+description: "Learn how to export and scheduled delivery your Holistics reports and dashboards with ease"
 ---
+At times, you may come across important information that you would like to share with others or present at a meeting. Holistics offers various options to help you export and send scheduled reports and dashboards seamlessly:
+* Download as a local file
+* Export to Email / Slack / Google Sheet / SFPT
+* Scheduled delivery
 
-Occasionally, you might find something interesting and want to export report/dashboards for a meeting or for sharing with others. Holistics provides a few ways for you to make an export:
-* Download as a local file 
-* Export to Email / Slack / Google Sheet  
+<table>
+<tr>
+<th></th>
+<th>Delivery options</th>
+<th>Destination options</th>
+<th>Supported file formats</th>
+</tr>
+<tr>
+<td>Exploration</td>
+<td>Export</td>
+<td>Local</td>
+<td>Excel, CSV</td>
+</tr>
+<tr>
+<td>Report widget</td>
+<td>Export</td>
+<td>Local, Email, Slack, Google Sheet, SFPT</td>
+<td>PDF, PNG, Excel, CSV</td>
+</tr>
+<tr>
+<td></td>
+<td>Scheduled delivery</td>
+<td>Email, Slack, Google Sheet, SFPT</td>
+<td>PDF, PNG, Excel, CSV</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Export</td>
+<td>Local, Email, Slack</td>
+<td>PDF, PNG, Excel, CSV</td>
+</tr>
+<tr>
+<td></td>
+<td>Scheduled delivery</td>
+<td>Email, Slack, Google Sheet, SFPT</td>
+<td>PDF, PNG, Excel, CSV</td>
+</tr>
+</table>
 
+## Data Freshness
+When exporting, Holistics will use **cached** dashboard data when available.
 
-:::info 
-This feature will use **cached** dashboard data when available.
-:::
+While, Scheduled delivery always uses **updated data** from the user's database. It **does not** fetch data from our cache.
 
-## Download your Report/Widget
+## Export to a Local File
 
-You can save your Report/Widget as a **PDF file** or do an ad-hoc export data from your chart to **Excel/CSV/Google Sheets** by clicking on **Export > Select file type** that you want to export:
+You can save your dashboard as a **PDF** or **PNG** file
 
-![export report](https://cdn.holistics.io/docs/data-delivery/export-report.png)
+![adhoc export data](https://cdn.holistics.io/docs/data-delivery/export-screen.png)
 
-## Download and Export your Dashboard
+## Export to Email / Slack / Google Sheet / SFTP
 
-### Download your Dashboard
-
-You can save your dashboard as a **PNG** or **PDF** by clicking on **Export > Select file type** that you want to export:
-
-<!-- ![adhoc export data](https://cdn.holistics.io/docs/adhoc-export/adhoc-export.gif "adhoc export data") -->
-![adhoc export data](https://cdn.holistics.io/docs/data-delivery/download-dashboard.png)
-
-### Export to Email / Slack / Google Sheet 
-
-Beside downloading dashboard as a local file, you can also get a dashboard delivered to your colleagues or clients via Email/Slack/Google Sheet. 
-In Holistics, you are allowed to do an adhoc export or schedule it by simply click on **Export > Select export channel**:
+Beside downloading dashboard as a local file, you can also have them delivered to your colleagues or clients via **Email, Slack, Google Sheet, or SFTP**.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/adhoc-export/adhoc_export_video.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" autoplay="autoplay" muted loop controls></video>
 </figure>
 
-After configuring required fields, click **Send** to export data to your preferred channels. 
+After configuring the required fields, click **Send** to export data to your preferred channels.
+
+## Scheduled Delivery
+Scheduled deliveries can also be set up to automatically send reports or dashboards to specified recipients via **Email, Slack, Google Sheets, or SFTP**.
+![](https://cdn.holistics.io/docs/data-delivery/schedule-export.png)
+
+### Edit/Delete/Pause/Run your Schedule
+
+You can open an existing scheduled report for editing or deleting by following these steps:
+
+1. Open Schedules modal: **Export** → **Manage Schedules**
+2. Click the <span class="material-icons">more_horiz</span> icon to the right of the schedule you would like to make changes to and select one of four options:
+    - **Run Schedule**: send a scheduled report immediately.
+    - **Pause**: disable a scheduled report.
+    - **Edit**
+    - **Delete**
+
+![](https://cdn.holistics.io/docs/data-delivery/edit-schedule.png)
+
+3. Make your desired changes and click **Save**.
+
 
 ## Disable data download
 
@@ -44,4 +93,4 @@ We understand that data security is always a top-priority concern, especially fo
 
 ## Row limits on export operations
 
-Please refer to this [docs](../default-configurations#data-exploration--export) to know the maximum number of rows you can export. 
+Please refer to this [docs](../default-configurations#data-exploration--export) to know the maximum number of rows you can export.

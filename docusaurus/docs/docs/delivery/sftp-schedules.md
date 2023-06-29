@@ -10,9 +10,9 @@ Using SFTP schedules to setup report/dashboard to be sent to your SFTP folders e
 * Backup report data periodically to an SFTP server
 * Deliver data regularly to your partners' servers
 
-:::info Note
+## Data Freshness
 SFTP Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
-:::
+
 
 ## How to Setup 
 This section describes how you can set up Holistics to export report data to your SFTP server.

@@ -1,5 +1,5 @@
 ---
-title: "How Holistics works"
+title: "How Holistics Works"
 description: "This page provides an overview of how Holistics works, including its architecture, data modeling, and report building features"
 ---
 
@@ -18,6 +18,8 @@ Because of this, Holistics also **[does not store or process your raw data](/doc
 Unlike other common BI tools where it allows you to write and run a SQL query and turn the result into a chart (aka [SQL-to-chart BI tools](/faqs/create-reports-from-sql.md)), Holistics introduces a **modeling layer** where metrics and data logics are being defined.
 
 Holistics Modeling is an abstract layer that stores the **mapping between business logics and the physical data warehouse**. Based on these logic mappings, when a non-technical user accesses certain metrics, Holistics uses them to construct SQL queries against your data warehouse.
+
+With Holistics' latest version (4.0), data teams can do even more, such as defining models using code through Holistics’ **analytics-as-code languages** (AMQL) and utilizing **Git version control** systems to manage code changes. Moreover, data teams can **integrate with dbt** for streamlining their data transformations.
 
 ## Non-technical users explore data and build reports by themselves
 

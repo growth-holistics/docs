@@ -5,7 +5,7 @@ description: "Simplify your data analysis with Date Drill. Learn how to filter a
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Dashboard Report Widget concept](widget-types#report-widget)
+- [Dashboard Report Widget](widget-types#report-widget)
 - [Dataset field types: Dimensions and Measures](fields-calculation)
 :::
 

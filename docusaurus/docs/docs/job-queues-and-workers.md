@@ -49,7 +49,7 @@ Furthermore, depending on the nature of the job, it will be classified into diff
 
 
 ## Life Cycle of a Job
-![](https://cdn.holistics.io/docs/job-queue-system/04.png)
+![](https://cdn.holistics.io/docs/job-queue-system/job-statuses.png)
 
 :::info New Job Statuses
 We are rolling out new Job Statuses to make them more intuitive.  

@@ -50,11 +50,13 @@ To troubleshoot, go to your [Jobs Monitoring](job-monitoring) dashboard and use 
 
  **All unfinished statuses** filter includes jobs that have one of these statuses:
 
-- Queued
-- Created
+- Pending
+- Starting
 - Running
 
 :::
+
+See [Life Cycle of a Job](job-queues-and-workers#life-cycle-of-a-job) for more info about Job statuses.
 
 
 ### Query taking a long time to run on your database
@@ -68,6 +70,9 @@ Based on our experience, this step usually **takes the most time** in the report
 - Complex SQL queries (usually involve many joins)
 - Querying tables with a large amount of records
 - Your database is experiencing a high workload.
+- Show-rows-with-no-data is enabled
+    
+    ⇒ Enabling this option may slow down report performance because Holistics needs to **execute additional queries** to display rows with no corresponding data.
 
 **How can I troubleshoot this issue?**
 
@@ -105,6 +110,33 @@ Because Holistics is a **Business Intelligence** tool with complex business and 
 Because of these operations, Holistics may appear to be not as fast as other (more) simplistic SQL/querying tools whose features are limited to only executing queries and displaying the raw queries’ results. However, they are crucial for Holistics to serve as a dynamic, powerful, and all-round **Business Intelligence** application.  
 
 Nevertheless, Holistics team does not take this for granted. We acknowledge the performance overhead as a trade-off and are constantly working to enhance the experience.
+
+
+<!-- https://holistics.slack.com/archives/CUVFL836F/p1687333707408429
+### Common issues when using CASE-WHEN
+
+#### Redundant CASE-WHEN in dimension
+When using **`CASE-WHEN`** clause to convert a field for display purposes, such as converting **`public`** to **`external viewer`** :
+
+```jsx
+dimension role {
+	label: 'Role'
+	type: 'text'
+	definition: @sql
+		case
+			when {{ #SOURCE.role }} = 'user' then 'viewer'
+			when {{ #SOURCE.role }} = 'public' then 'external viewer'
+			else {{ #SOURCE.role }}
+		end;
+}
+```
+
+It’s important to consider its impact on your dashboard performance. The clause runs every time the field is used, including when a **`user_role`** filter is applied to all widgets. This can potentially slow down the dashboard.
+#### Incorrect filter set-up
+When using **`CASE-WHEN`**, always double-check the filter set-up and ensure that it accurately reflects the desired conditions.
+
+Consider the <a href="/docs/report-performance#redundant-case-when-in-dimension"> provided example above </a>, where the **`user_role`** is converted from **`public`** to **`external user`**, avoid mistakenly setting the filter as **`user_role == "public"`** instead of **`user_role == "external user"`**. This prevents unnecessary field display and potential slowdown of the dashboard.
+-->
 
 ## What should I do next?
 

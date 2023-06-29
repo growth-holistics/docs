@@ -55,4 +55,4 @@ In Okta's `Assignments` tab, you can now assign users to Holistics. At this mome
 
 ![setup-instruction](https://cdn.holistics.io/v3/SSO/7-setup-instruction.png)
 
-- **Enforce SSO** (Optional): In case you want anyone with an email on the domains configured can only use SAML SSO to log in, you can enable `Enforce SSO`. However, please note that by **enforcing SSO/SAML**, your users who have currently **logged in by Email or Google** will be **forced to log out**. Make sure all of the current works have been saved and tested carefully before proceeding.
+

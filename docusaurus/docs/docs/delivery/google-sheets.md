@@ -14,9 +14,9 @@ This is useful when you want to push raw data from your database into Google She
   and watch it with your favorite video player!
 </video>
 
-:::info Note
+## Data Freshness
 Google Sheets Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
-:::
+
 
 
 ## How to Setup
@@ -63,21 +63,6 @@ Let’s fill in the required information for your Schedule Export.
 **4. Filter**: Set the filter values for the report.
 
 Finally, click **Save** and you have scheduled an export of data from Holistics to Google Sheets.
-
-## Edit/Delete/Pause/Run your Schedule
-
-You can open an existing scheduled report for editing/deleting by these steps:
-
-1. Open Schedules modal: **Export** → **Manage Schedules**
-2. Click the <span class="material-icons">more_horiz</span>**>**  to the right of the schedule you would like to make changes and choose one of 4 options:
-    - **Run Schedule**: send a scheduled report immediately.
-    - **Pause**: disable a scheduled report.
-    - **Edit**
-    - **Delete**
-    
-![](https://cdn.holistics.io/docs/delivery/export-ggs/step4.png)
-    
-3. Make your desired changes and **Save**.
 
 ## Caveats
 

@@ -4,7 +4,7 @@ sidebar_label: "Dimension & Measure"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Dimensions & Measure Concept](../../model-fields)
+- [Dimensions & Measure](../../model-fields)
 - [Create an AML Dimension](../../model-fields#adding-40-dimension-to-data-model)
 - [Create an AML Measure](../../model-fields#adding-40-measure-to-data-model)
 :::
@@ -133,7 +133,7 @@ type                | Specifies the data type you want to apply to the measure (
 description         | Add measure description
 hidden              | Hides measure from the Exploration interface of Dataset and Report
 definition          | Determines how the measure will be define or calculate
-aggregation_type    | Specify the aggregate function of the measure (sum/count/count_distinct/avg/...)
+aggregation_type    | Specify the aggregate function of the measure (sum/count/count distinct/avg/...)
 
 
 ### SQL Definition of Measure
@@ -154,6 +154,7 @@ measure total_users {
  }
 
 ```
+
 
 Or if we wanted to calculate our total profit, we might use:
 
