@@ -81,27 +81,15 @@ To differentiate these three main versions in details, please take a glance at t
     <td>✅</td>
   </tr>
   <tr>
-    <td><p><strong>User Role</strong></p></td>
+    <td><p><strong>User Roles</strong></p></td>
     <td><p><a href="https://docs.holistics.io/docs/manage-users#user-roles">Learn more about User Roles in Holistics</a></p></td>
-<td><ul>
-  <li>Admin</li>
-  <li>Analyst</li>
-  <li>Viewer / Business User</li>
-</ul>
+<td>
+  Admin, Analyst, Viewer
 </td>
-<td><ul>
-  <li>Admin</li>
-  <li>Analyst</li>
-  <li>Explorer</li>
-  <li>Viewer</li>
-</ul>
+<td>Added: Explorer
 </td>
-<td><ul>
-  <li>Admin</li>
-  <li>Analyst</li>
-  <li>Explorer</li>
-  <li>Viewer</li>
-</ul>
+<td>
+  Added: Explorer
 </td>
   </tr>
 </table>
@@ -116,3 +104,7 @@ In the past, Holistics developed the two transitional versions to provide a stab
 :::info
 Both of our transitional versions are **no longer being actively developed**. To request an upgrade to **Holistics 3.0**, please fill in this [form](https://form.jotform.com/210551703814448).
 :::
+
+## What's my current version?
+
+Learn how to [check your current version](/docs/check-product-version).
