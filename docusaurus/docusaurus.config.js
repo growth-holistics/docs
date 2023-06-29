@@ -33,7 +33,7 @@ module.exports = {
       searchParameters: {},
     },
     navbar: {
-      title: 'Holistics Docs (3.0)',
+      title: 'Holistics Docs',
       logo: {
         alt: 'Holistics',
         src: 'img/logo.png',
