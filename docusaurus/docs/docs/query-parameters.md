@@ -3,7 +3,7 @@ title: "Query Parameters"
 description: "Learn how to use Query Parameters in Holistics"
 ---
 :::info
-This feature is in beta and currently only available on Holistics 4.0 (Analytics As-Code). If you're interested in trying it out, sign up [here](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter).
+This feature is currently in beta; if you're interested in trying it out, [sign up here](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter). Note that it is only available in Holistics 4.0.
 :::
 
 ## Concept
