@@ -101,9 +101,7 @@ In the past, Holistics developed the two transitional versions to provide a stab
 - **Version 2.5**: A combination of 2.0 and 3.0 where you can both keep the old way to create reports from SQL and experience our Data Modeling Layer.
 - **Version 2.7:** A more stable and upgraded version than Holistics 2.5, where 2.0 and 3.0 features are used and managed separately. Hence, it provides 2.0 customers a clearer migration path to 3.0 version.
 
-:::info
-Both of our transitional versions are **no longer being actively developed**. To request an upgrade to **Holistics 3.0**, please fill in this [form](https://form.jotform.com/210551703814448).
-:::
+Both of our transitional versions are **no longer active** and **not stable long-term**. If you're on one of these plans, to request an upgrade to **Holistics 3.0**, please fill in this [form](https://form.jotform.com/210551703814448).
 
 ## What's my current version?
 
