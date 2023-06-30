@@ -2294,7 +2294,7 @@ paths:
       operationId: Dashboards_BuildUrl
       summary: Build a Dashboard URL with preset filter states
       tags:
-        - Dashboard
+        - Dashboards
       requestBody:
         content:
           application/json:
