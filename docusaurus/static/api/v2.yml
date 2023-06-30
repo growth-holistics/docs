@@ -2287,6 +2287,85 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
+  /dashboards/{id}/build_url:
+    post:
+      operationId: Dashboards_BuildUrl
+      summary: Build a Dashboard URL with preset filter states
+      tags:
+        - Dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                filter_states:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/DynamicFilterCondition'
+      responses:
+        '200':
+          description: A Dashboard
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dashboard_url:
+                    type: string
+                  fstate_hash:
+                    description: >-
+                      The hash key representing the filter states data. Note: It
+                      is null when there are no submitted filter_states
+                    type: string
+                    nullable: true
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+  /dashboards/{id}/submit_preload:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    post:
+      operationId: Dashboards_SubmitPreload
+      summary: Preload a Dashboard
+      description: >-
+        Preload a Dashboard by executing its widgets (using the submitted filter
+        conditions, or default filter conditions if not submitted) and storing
+        the widgets' results into Holistics cache. Read more about Data Caching
+        at https://docs.holistics.io/docs/data-caching
+      tags:
+        - Dashboards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                dashboard_filter_conditions:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/DynamicFilterCondition'
+                bust_cache:
+                  type: boolean
+                  description: >-
+                    If set to True, ignore existing cache and always execute the
+                    widgets. Otherwise, do not execute the widgets that are
+                    already cached.
+                  default: false
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
   /dashboard_widgets/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
