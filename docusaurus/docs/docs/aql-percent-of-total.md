@@ -1,10 +1,11 @@
 ---
 title: "How to Calculate Percent of Total using AQL"
-description: "abc"
+description: "A detailed walkthrough on how to calculate the distirbution of a measure using AQL, broken down by single-model and cross-model scenarios."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+## Introduction
 Percent of Total allows you to calculate the distribution percentage of a measure, disaggregated by one or multiple dimensions. In this guide, I will provide a detailed walkthrough on how to calculate the percentage of a value in relation to the total.
 
 ## Context
@@ -13,7 +14,7 @@ Suppose you want to analyze the products sold by Company A and determine the per
 ![](https://cdn.holistics.io/docs/guides/percent-of-total/intro.png)
 
 ## Use Case 1: Single-Model
-:memo: **Goal**: Let’s say we have this table/model called `line_items`:
+:memo: **Goal**: Say we have this single-model called `line_items`. Let's calculate the percentage of total sales for each product.
 ```jsx
 Model line_items {
   dimension id
@@ -24,7 +25,7 @@ Model line_items {
 }
 ```
 ### Method 1: Using Single-line Query
-#### Basic Syntax:
+#### Basic Syntax
 ```jsx
 (sum(value) * 1.0) / ( sum(value) | exclude(line_items) )
 ```
@@ -34,14 +35,15 @@ Model line_items {
 
 **line_items** - definition here
 
-By leveraging AQL's concise syntax, you can use one line to find the percent of total:
+By leveraging AQL's concise syntax, you can find the percent of total in a single line:
+
 ```jsx
 measure percent_per_total {
 	label: 'Percent of Total'
 	definition: @aql (sum(value) * 1.0) / ( sum(value) | exclude(line_items) ) ;;
 }
 ```
-#### Query Composition
+### Method 2: Query Composition (Step-by-Step Breakdown)
 
 ##### Step 1: Calculate the total sales value for each product
 First, we want to calculate the total sales value for each product by defining a measure called `total_sales_each_product`
@@ -188,11 +190,12 @@ CROSS JOIN total
 ## Use Case 2: Cross-Model
 Now, let's dive into the next example where AQL can effectively address a more complex use-case.
 
-:memo: **Goal**: Imagine a diagram comprising three models: `Orders`, `Order Items`, and `Products`. In this example, we will illustrate how you can utilize AQL to determine the Percent of Total.
+:memo: **Goal**: In this example, we will illustrate how you can utilize AQL to determine the percent of total across the three models: `Orders`, `Order Items`, and `Products`.
 
 ![](https://cdn.holistics.io/guides/aql-pot/cross-model-diagram.png)
 
-### Query Composition
+### Method 1: Query Composition (Full Code)
+Presenting the complete code composing a query in the cross-model scenario
 ```jsx
 measure total_value {
   label: 'Total Value'
@@ -210,7 +213,8 @@ measure percent_per_total {
   definition: @aql products.product_charge / products.total_charge ;;
 }
 ```
-### Using Single-line Query
+### Method 2: Using Single-line Query
+Calculate the percent of total using a single-line query in the cross-model scenario:
 <Tabs defaultValue="2.0"
 values={[
 {label: "AQL", value: '1.0'},
