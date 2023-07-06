@@ -15,8 +15,6 @@ AMQL (Analytics Modeling & Querying Language) is **an integrated set of 2 analyt
 
 AMQL is designed for data engineers, data analysts, analyst engineers, or anyone who works with analytics queries and want **better reusability, composability, development productivity** than currently possible with existing tools.
 
-AMQL is a part of Holistics Lite offering, our open source self-service BI tool.
-
 AMQL also comes with a VSCode extension and open source parser, type checker and interpreter.
 
 ## Why we built AMQL?
