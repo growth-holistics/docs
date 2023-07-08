@@ -63,11 +63,11 @@ For more information, please refer to [Model Syntax](/docs/as-code/aml/model.md)
 <!-- Both of them consist of this metadata:
 ``` jsx
 Model name { //name of the model
-	model_type: //"table" or "query"
-	label: //"label of the model"
-	description: //"description of the model"
-	model_owner: //"the owner's email"
-	data_source_name: //"name of the data source"
+  model_type: //"table" or "query"
+  label: //"label of the model"
+  description: //"description of the model"
+  model_owner: //"the owner's email"
+  data_source_name: //"name of the data source"
 }
 ```
 ![](https://cdn.holistics.io/docs/get-started/metadata.png)
@@ -100,7 +100,7 @@ values={[
   ```
   **Step 3**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
   ```jsx
-   dimension id {
+  dimension id {
     label: 'Id'
     type: 'number'
   }
@@ -108,7 +108,6 @@ values={[
     label: 'Sign Up Date'
     type: 'date'
   }
-
   ```
 
 <img src="https://cdn.holistics.io/docs/get-started/table-model-code.png" width="700" height="400"></img>
@@ -116,7 +115,6 @@ values={[
   **Example**:
 ```jsx
 Model users {
-
   type: 'table'
   label: 'Users'
   description: ''
@@ -145,7 +143,6 @@ Model users {
     type: 'text'
   }
 }
-
 ```
   </TabItem>
   <TabItem value = "2.0">
@@ -207,10 +204,10 @@ owner: 'thy.nh@holistics.io'
 
 **Step 4**: Insert model name which will be then used inside the query
 ```jsx
-  models: [
-    ecommerce_cities,
-    ecommerce_countries
-  ]
+models: [
+  ecommerce_cities,
+  ecommerce_countries
+]
 ```
 
 **Step 5**: define the query of the model
@@ -228,16 +225,14 @@ query: @sql
 
 **Step 6**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
 ```jsx
- dimension city_name {
-    label: 'City Name'
-    type: 'text'
-  }
-
-  dimension country_name {
-    label: 'Country Name'
-    type: 'text'
-  }
-
+dimension city_name {
+  label: 'City Name'
+  type: 'text'
+}
+dimension country_name {
+  label: 'Country Name'
+  type: 'text'
+}
 ```
 
 <img src="https://cdn.holistics.io/docs/get-started/query-model-code.png" width="80%"></img>
@@ -344,12 +339,12 @@ models: [model_a, model_b, model_c]
 **Step 5**: Define the [relationship](/docs/as-code/aml/relationship.md) among those models added in **step 4**.
 ```jsx
 relationships: [
-    // define many-to-one relationship
-    relationship(model_a.field_name > model_c.field_name, true),
+  // define many-to-one relationship
+  relationship(model_a.field_name > model_c.field_name, true),
 
-    //define one-to-one relationship
-    relationship(model_a.field_name - model_c.field_name, true)
-  ]
+  //define one-to-one relationship
+  relationship(model_a.field_name - model_c.field_name, true)
+]
 ```
 
 <img src="https://cdn.holistics.io/docs/get-started/dataset_code.png" width="80%"></img>
@@ -371,12 +366,10 @@ Dataset demo_dataset {
     ecommerce_countries,
     ecommerce_cities,
   ]
-
-
-relationships: [
+  relationships: [
     relationship(users.city_id > cities.id, true),
     relationship(cities.country_code - countries.code, true)
-  ]
+ ]
 }
 ```
 
