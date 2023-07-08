@@ -1,5 +1,6 @@
 ---
 title: "Getting Started with As-Code"
+description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
 sidebar_label: Getting Started with As-Code
 ---
 import Tabs from '@theme/Tabs';
@@ -16,9 +17,13 @@ In Holistics 4.0, the major update is the capability to implement software engin
 
 This documentation aims to guide you through the process of getting started with As-code, using tutorials for both the code-based interface and the GUI.
 
+![](https://cdn.holistics.io/docs/get-started/5-step-diagram.png)
+
 Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
 
-![](https://cdn.holistics.io/docs/get-started/5-step-diagram.png)
+## Holistics 4.0 Demo Environment
+If you only want to try out Holistics 4.0 demo environment, please click [here](https://demo4.holistics.io/demo) or visit: https://demo4.holistics.io/demo
+
 <!-- You can toggle between AML Syntax/ SQL syntax when creating a new dimension/ measure.
 
 ![](https://cdn.holistics.io/docs/as-code/aml-toggle.png) -->
