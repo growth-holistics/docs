@@ -1,8 +1,7 @@
 ---
 title: Import Data from Other Sources into Your SQL Database
 intro: Unifying External Data Sources In Your SQL Database
-description: Unify and model your data from different sources, using SQL-based
-  data models to generate analytics.
+description: Unify and model your data from different sources, using SQL-based data models to generate analytics.
 youtube_code: iOyVAb3YTis
 ---
 
