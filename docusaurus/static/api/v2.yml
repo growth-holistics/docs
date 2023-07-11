@@ -2307,18 +2307,21 @@ paths:
                     $ref: '#/components/schemas/DynamicFilterCondition'
       responses:
         '200':
-          description: A Dashboard
+          description: A Dashboard URL
           content:
             application/json:
               schema:
                 type: object
                 properties:
                   dashboard_url:
+                    description: >-
+                      The full Dashboard URL with preset filter states. This URL
+                      already includes the fstate_hash.
                     type: string
                   fstate_hash:
                     description: >-
                       The hash key representing the filter states data. Note: It
-                      is null when there are no submitted filter_states
+                      is null when there are no submitted filter_states.
                     type: string
                     nullable: true
         '403':
