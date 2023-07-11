@@ -1,5 +1,7 @@
 ---
+slug: "/amql/"
 title: "AMQL"
+sidebar_label: "AMQL"
 description: "Enable data analysts to define analytics logic in code. Designed for anyone who works with analytics queries and want better reusability, composability, development productivity than currently possible."
 ---
 

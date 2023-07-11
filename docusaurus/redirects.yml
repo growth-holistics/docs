@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/as-code/amql
+    dst: /amql/
+
   - src: /docs/charts/geo-heatmap
     dst: /guides/map/create-heatmap
 

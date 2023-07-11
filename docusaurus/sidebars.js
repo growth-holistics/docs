@@ -394,7 +394,6 @@ module.exports = {
         'docs/as-code/intro',
         'docs/3.0-vs-4.0',
         'docs/as-code/get-started',
-        'docs/as-code/amql',
         {
           type: 'category',
           label: 'Development Workflow',
@@ -607,6 +606,9 @@ module.exports = {
         'docs/responsible-disclosure'
       ],
     },
+  ],
+  amql: [
+    'amql/index',
   ],
   guides: [
     {

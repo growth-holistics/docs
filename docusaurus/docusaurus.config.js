@@ -58,6 +58,12 @@ module.exports = {
           position: 'left',
         },
         {
+          to: '/amql/',
+          label: 'AMQL',
+          activeBasePath: 'amql',
+          position: 'left',
+        },
+        {
           to: '/api/',
           label: 'API',
           activeBasePath: 'api',
