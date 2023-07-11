@@ -57,7 +57,7 @@ param created_at_param {
 
 Incorporate the parameter into your query using the following syntax:
 ```jsx
-{% filter(param) %} column name {% end % }
+{% filter(param) %} column name {% end %}
 ```
 
 Then replace the `param` and `column name` with your:
