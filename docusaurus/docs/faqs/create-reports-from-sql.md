@@ -1,5 +1,6 @@
 ---
 title: Creating reports directly from SQL?
+description: "Holistics does not support creating reports directly from SQL. Here are why, and some workarounds."
 ---
 
 ## Introduction
