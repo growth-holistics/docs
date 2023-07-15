@@ -1,6 +1,6 @@
 ---
 title: "Percent of Total"
-description: "A detailed walkthrough on how to calculate the distribution of a measure using AQL, broken down by single-model and cross-model scenarios."
+description: "A detailed walkthrough on how to calculate the distribution of a measure using AQL."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
