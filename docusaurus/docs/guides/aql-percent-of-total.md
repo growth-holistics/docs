@@ -1,5 +1,5 @@
 ---
-title: "How to Calculate Percent of Total using AQL"
+title: "Percent of Total"
 description: "A detailed walkthrough on how to calculate the distribution of a measure using AQL, broken down by single-model and cross-model scenarios."
 ---
 import Tabs from '@theme/Tabs';
@@ -20,8 +20,8 @@ To illustrate the calculation using AQL, we’ll explore two different ways of p
 
 ---
 
-First, we want to calculate the total sales value for each product by defining  measure **`total_amount`** :
-<Tabs defaultValue="2.0"
+First, we calculate the total sales value for each product by defining the measure **`total_sales`**
+<Tabs defaultValue="1.0"
 values={[
 {label: "AQL", value: '1.0'},
 {label: "Result", value: '2.0'},
@@ -30,8 +30,8 @@ values={[
   <TabItem value = "1.0">
 
 ```jsx
-measure total_amount {
-  label: 'Total Amount'
+measure total_sales {
+  label: 'Total Sales each Product'
   definition: @aql sum(amount) ;;
 }
 ```
@@ -42,8 +42,8 @@ measure total_amount {
   </TabItem>
 </Tabs>
 
-Next, we calculate the total sales of all line items by using **`of_all()`**
-<Tabs defaultValue="2.0"
+Next, we calculate the total sales of all line items by using **`of_all()`** function
+<Tabs defaultValue="1.0"
 values={[
 {label: "AQL", value: '1.0'},
 {label: "Result", value: '2.0'},
@@ -52,6 +52,10 @@ values={[
   <TabItem value = "1.0">
 
 ```jsx
+measure total_sales {
+  label: 'Total Sales each Product'
+  definition: @aql sum(amount) ;;
+}
 measure total_line_items_amount {
   label: 'Total Line Items Amount'
   definition: @aql sum(value) | of_all(line_items) ;;
@@ -66,8 +70,8 @@ measure total_line_items_amount {
   </TabItem>
 </Tabs>
 
-Then, to perform **the percent of total sales amount for each product,** we need to divide the `total_amount` value of each product by the `total_line_items_amount`
-<Tabs defaultValue="2.0"
+Then, to determine the percent of total sales for each product, we divide the **`total_sales`** value of each product by **`total_line_items_amount`**
+<Tabs defaultValue="1.0"
 values={[
 {label: "AQL", value: '1.0'},
 {label: "Result", value: '2.0'},
@@ -76,6 +80,15 @@ values={[
   <TabItem value = "1.0">
 
 ```jsx
+measure total_sales {
+  label: 'Total Sales each Product'
+  definition: @aql sum(amount) ;;
+}
+
+measure total_sales_of_all {
+  label: 'Total Sales of All'
+  definition: @aql sum(amount) | of_all(line_items) ;;
+}
 measure percent_per_total {
   label: "Percent per Total"
   definition: @aql products.product_charge / products.total_charge ;;
@@ -91,7 +104,7 @@ measure percent_per_total {
 
 If you need something concise and straightforward solution for percent of total calculation, with AQL, you can also achieve this easily with just **one line** of query.
 
-<Tabs defaultValue="2.0"
+<Tabs defaultValue="1.0"
 values={[
 {label: "AQL", value: '1.0'},
 {label: "SQL", value: '2.0'},

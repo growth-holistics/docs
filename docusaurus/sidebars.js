@@ -699,6 +699,13 @@ module.exports = {
     // // },
     {
       type: 'category',
+      label: 'AQL Use Case Guides',
+      items: [
+        'guides/aql-percent-of-total',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Combining Data',
       items: [
         // 'guides/connect-to-data-warehouse',
