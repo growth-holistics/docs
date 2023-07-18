@@ -92,9 +92,9 @@ For example, when comparing weekly Revenue of January  2021 and February 2021 wi
 
 ## Important Notes
 
-### This feature is unsupported for Clickhouse DB
+### This feature is in Beta for Clickhouse DB
 
-- Due to the limitations in Clickhouse's JOIN operations, we cannot support Period-over-Period for data models created from Clickhouse database.
+- Due to the limitations in Clickhouse's JOIN operations, Period-over-Period for data models created from Clickhouse database is currently a beta feature
 
 ## On the Roadmap
 
