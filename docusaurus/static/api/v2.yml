@@ -2433,9 +2433,9 @@ paths:
       summary: Export a Dashboard Widget
       description: >-
         See more details on how to export a widget at [Get
-        Data](#tag/Tutorials/Get-Reporting-Data-via-API). When the Job is
+        Data](#section/Get-Reporting-Data-via-API). When the Job is
         finished, you can download the exported file using the [download export
-        API](#operation/ExportsDownload),
+        API](#tag/Exports/operation/Exports_Download),
       tags:
         - Dashboard Widgets
       parameters:
