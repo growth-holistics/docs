@@ -1,6 +1,6 @@
 ---
 title: "Query Parameters"
-description: "Learn how to use Query Parameters in Holistics"
+description: "Query Parameters: allowing end-users to input filter values dynamically with custom AQL queries"
 ---
 :::info
 This feature is currently in beta; if you're interested in trying it out, [sign up here](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter). Note that it is only available in Holistics 4.0.
@@ -14,6 +14,9 @@ Holistics now offers the "**Query Parameters**" feature that supports this funct
 
 ![](https://cdn.holistics.io/docs/query-param/query-param.png)
 ## How to set up Query Parameters
+:::info Importance Notice
+Query Parameters cannot currently be used in **`SQL definitions`** or **`Dimensions and Measures`**.
+:::
 Assume you have a model called `orders_listing` with a fixed condition on the `created_at` column, as shown below:
 
 ```jsx
@@ -37,7 +40,7 @@ Model orders_listing {
 
 ### Step 1: Define Parameters in the Model
 
-Within your model, define a field called `param`similar to how you define a dimension or measure. The param can be one of the following types:
+Within your model, define a field called `param` similar to how you define a dimension or measure. The param can be one of the following types:
 
 - Text
 - Number
