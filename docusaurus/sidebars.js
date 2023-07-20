@@ -137,6 +137,7 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/dashboard-intro' },
       items: [
         'docs/dashboard-intro',
+        'docs/dashboard-pop',
         // 'docs/reporting',
         // 'docs/dashboards',
         {
@@ -174,7 +175,7 @@ module.exports = {
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drill',
-        'docs/dashboard-faqs'
+        'docs/dashboard-faqs',
         // {
         //   type: 'category',
         //   label: 'Interact with the Dashboard',
