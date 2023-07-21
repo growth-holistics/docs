@@ -49,6 +49,83 @@ Holistics requires below actions to be allowed for all operations working proper
 - `glue:CreateTable`
 - `glue:DeleteTable`
 
+Example policy JSON:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Athena",
+      "Effect": "Allow",
+      "Action": [
+        "athena:StartQueryExecution",
+        "athena:ListDatabases",
+        "athena:StopQueryExecution",
+        "athena:GetQueryExecution",
+        "athena:GetQueryResults"
+      ],
+      "Resource": [
+        "arn:aws:athena:ap-southeast-1:*:workgroup/primary",
+        "arn:aws:athena:ap-southeast-1:*:datacatalog/AwsDataCatalog"
+      ]
+    },
+    {
+      "Sid": "ListSourceS3Buckets",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::aws-athena-source-data-bucket"
+    },
+    {
+      "Sid": "ReadSourceS3BucketData",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::aws-athena-source-data-bucket/data/*"
+    },
+    {
+      "Sid": "WriteResultS3Bucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:ListBucketMultipartUploads",
+        "s3:AbortMultipartUpload",
+        "s3:ListBucket",
+        "s3:DeleteObject",
+        "s3:GetBucketLocation",
+        "s3:ListMultipartUploadParts"
+      ],
+      "Resource": [
+        "arn:aws:s3:::aws-athena-query-results-bucket",
+        "arn:aws:s3:::aws-athena-query-results-bucket/*"
+      ]
+    },
+    {
+      "Sid": "Glue",
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetDatabase",
+        "glue:GetDatabases",
+        "glue:CreateTable",
+        "glue:DeleteTable",
+        "glue:GetTables",
+        "glue:GetTable"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+Notes:
+* `aws-athena-source-data-bucket` is the S3 bucket where Athena **queries data from**
+* `aws-athena-query-results-bucket` is the S3 bucket that will be used to **store Holistics query results**
+
+:::caution Warning
+This is only the example policy.  
+While all the Actions in the example are required,
+please refer to AWS (Athena) documentations to
+securedly allow those Actions on the **appropriate Resources only**.
+:::
+
 ### Step 2: Add AWS Athena Data Source
 
 Create an Athena database using [AWS Athena Console](https://console.aws.amazon.com/athena/home).
