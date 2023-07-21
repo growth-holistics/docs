@@ -137,7 +137,7 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/dashboard-intro' },
       items: [
         'docs/dashboard-intro',
-        'docs/dashboard-pop',
+        'docs/dashboard-period-over-period',
         // 'docs/reporting',
         // 'docs/dashboards',
         {
