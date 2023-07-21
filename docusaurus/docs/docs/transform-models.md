@@ -22,7 +22,6 @@ In Holistics, a Transform Model (or SQL Model) is a data model created from a SQ
 
 ![](https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png)
 
-At the moment, you can create Transform Models using SQL. In the future, you'll be able to do this with Python or other languages.
 
 **Does the results of the query store back to my database?** By default it doesn't store the query results into your database. However, you can turn on **Persistence mode** and it will be written into your database table.
 
