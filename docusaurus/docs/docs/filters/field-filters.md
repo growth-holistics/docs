@@ -27,9 +27,16 @@ If the **Field value** for your Field Filter is either **Boolean** or **Text**, 
 
 #### Single-select List
 
-If you choose **Single-select List**, your Filter can only accepts one value. 
+If you choose **Single-select List**, your Filter can accept no more than one value. 
 
 <img src="https://cdn.holistics.io/docs/filter/single-select.png" width="300" height="350" style={{ display: 'block', margin: "0 auto" }} />
+
+
+You can also configure Single-select List to either:
+- accept exactly one value
+- or accept one value, but also allow leaving the value field empty
+
+<img src="https://cdn.holistics.io/docs/filter/single-select-settings.png" style={{ display: 'block', margin: "0 auto" }} />
 
 
 #### Multi-operator Input
