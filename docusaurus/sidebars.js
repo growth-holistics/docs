@@ -372,7 +372,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Migration',
+      label: 'Version Migrations',
       items: [
         'docs/check-product-version',
         {
@@ -388,7 +388,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'As-Code (4.0)',
+      label: 'Holistics 4.0 (As-Code)',
       // link: { type: 'doc', id: 'docs/as-code/intro' },
       items: [
         'docs/as-code/intro',
@@ -456,52 +456,6 @@ module.exports = {
         'docs/git-version-control/index',
         'docs/git-version-control/external-git',
       ]
-    },
-    {
-      type: 'category',
-      label: 'Best Practices',
-      items:[
-        {
-          type: 'category',
-          label: 'Modeling best practices',
-          link: { type: 'doc', id: 'best-practices/modeling/intro' },
-          items: [
-            'best-practices/modeling/use-base-model-relationship',
-            'best-practices/modeling/write-transform',
-            'best-practices/modeling/meaning-name',
-            'best-practices/modeling/organize-model',
-            'best-practices/modeling/use-syntax',
-            'guides/using-date-dim-model',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Reporting best practices',
-          link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
-          items: [
-            'docs/report-performance',
-            'guides/optimize-holistics-reporting-performance',
-            'docs/job-queue-optimization',
-            'docs/investigate-and-troubleshoot-dw-issues'
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Dataset best practices',
-          // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
-          items: [
-            'guides/dataset-best-practices'
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Dashboard best practices',
-          // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
-          items: [
-            'best-practices/dashboard',
-          ],
-        },
-      ],
     },
     {
       type: 'category',
@@ -699,7 +653,52 @@ module.exports = {
         },
       ],
     },
-
+    {
+      type: 'category',
+      label: 'Best Practices',
+      items:[
+        {
+          type: 'category',
+          label: 'Modeling best practices',
+          link: { type: 'doc', id: 'best-practices/modeling/intro' },
+          items: [
+            'best-practices/modeling/use-base-model-relationship',
+            'best-practices/modeling/write-transform',
+            'best-practices/modeling/meaning-name',
+            'best-practices/modeling/organize-model',
+            'best-practices/modeling/use-syntax',
+            'guides/using-date-dim-model',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Reporting best practices',
+          link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
+          items: [
+            'docs/report-performance',
+            'guides/optimize-holistics-reporting-performance',
+            'docs/job-queue-optimization',
+            'docs/investigate-and-troubleshoot-dw-issues'
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Dataset best practices',
+          // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
+          items: [
+            'guides/dataset-best-practices'
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Dashboard best practices',
+          // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
+          items: [
+            'best-practices/dashboard',
+          ],
+        },
+      ],
+    },
     {
       label: 'Reporting',
       type: 'category',

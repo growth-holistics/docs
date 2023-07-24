@@ -1,5 +1,5 @@
 ---
-title: "Date Drill"
+title: "Date Drills"
 description: "Simplify your data analysis with Date Drill. Learn how to filter and analyze data by date and time period with ease"
 ---
 
@@ -11,7 +11,7 @@ We think it would be best if you have a clear understanding of these concepts be
 
 ## Introduction
 
-Date Drill allows viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports.
+Date Drills allow viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports.
 
 This feature is helpful in helping you zoom out of the details to identify a trend, or look closely at day-to-day operations.
 
