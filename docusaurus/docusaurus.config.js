@@ -46,21 +46,15 @@ module.exports = {
           position: 'left',
         },
         {
+          to: '/docs/as-code/',
+          label: 'v4.0 (As-Code)',
+          // activeBasePath: 'v4',
+          position: 'left',
+        },
+        {
           to: '/guides/',
           label: 'Guides',
           activeBasePath: 'guides',
-          position: 'left',
-        },
-        // {
-        //   to: '/faqs/',
-        //   label: 'FAQs',
-        //   activeBasePath: 'faqs',
-        //   position: 'left',
-        // },
-        {
-          to: '/amql/',
-          label: 'AMQL',
-          activeBasePath: 'amql',
           position: 'left',
         },
         {

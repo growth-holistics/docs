@@ -386,60 +386,7 @@ module.exports = {
         'docs/3.0-to-4.0-migration',
       ],
     },
-    {
-      type: 'category',
-      label: 'Holistics 4.0 (As-Code)',
-      // link: { type: 'doc', id: 'docs/as-code/intro' },
-      items: [
-        'docs/as-code/intro',
-        'docs/3.0-vs-4.0',
-        'docs/as-code/get-started',
-        {
-          type: 'category',
-          label: 'Development Workflow',
-          items: [
-            'docs/as-code/development/project',
-            'docs/as-code/development/dev-prod-mode',
-            'docs/as-code/refresh-model',
-            'docs/as-code/reporting-validation',
-            'docs/as-code/development/index-aml-file',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'AML Syntax',
-          link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
-          items: [
-            // 'docs/as-code/aml-quick-reference',
-            {
-              type: 'category',
-              label: 'Data Model',
-              link: { type: 'doc', id: 'docs/as-code/aml/model' },
-              items: [
-                // 'docs/as-code/aml/model',
-                'docs/as-code/aml/table-model',
-                'docs/as-code/aml/query-model',
-              ]
-            },
-            'docs/as-code/aml/field',
-            {
-              type: 'category',
-              label: 'Data Format',
-              items: [
-                'docs/as-code/data-format',
-                'docs/as-code/date-format',
-                'docs/as-code/number-format',
-              ]
-            },
-            'docs/as-code/aml/dataset',
-            'docs/as-code/aml/relationship',
-            'docs/as-code/persistence',
-            'docs/as-code/aml/module',
-          ],
-        },
-        'docs/query-parameters',
-      ],
-    },
+    
     {
       type: 'category',
       label: 'dbt Integration',
@@ -561,24 +508,79 @@ module.exports = {
       ],
     },
   ],
-  amql: [
+  v4: [
     {
       type: 'category',
-      label: 'About AMQL',
+      label: 'About Holistics 4.0',
+      collapsed: false,
+      items: [
+        'docs/as-code/intro',
+        'docs/3.0-vs-4.0',
+        'docs/as-code/get-started',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Development Workflow',
+      items: [
+        'docs/as-code/development/project',
+        'docs/as-code/development/dev-prod-mode',
+        'docs/as-code/refresh-model',
+        'docs/as-code/reporting-validation',
+        'docs/as-code/development/index-aml-file',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'AML Syntax',
+      link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
+      items: [
+        // 'docs/as-code/aml-quick-reference',
+        {
+          type: 'category',
+          label: 'Data Model',
+          link: { type: 'doc', id: 'docs/as-code/aml/model' },
+          items: [
+            // 'docs/as-code/aml/model',
+            'docs/as-code/aml/table-model',
+            'docs/as-code/aml/query-model',
+          ]
+        },
+        'docs/as-code/aml/field',
+        {
+          type: 'category',
+          label: 'Data Format',
+          items: [
+            'docs/as-code/data-format',
+            'docs/as-code/date-format',
+            'docs/as-code/number-format',
+          ]
+        },
+        'docs/as-code/aml/dataset',
+        'docs/as-code/aml/relationship',
+        'docs/as-code/persistence',
+        'docs/as-code/aml/module',
+      ],
+    },
+    'docs/query-parameters',
+    {
+      type: 'category',
+      label: 'AMQL',
       collapsed: false,
       items: [
         'amql/index',
         'amql/design-principles',
+        {
+          type: 'category',
+          label: 'Common Use Cases',
+          collapsed: false,
+          items: [
+            'guides/aql-percent-of-total',
+          ],
+        },
       ],
     },
-    {
-      type: 'category',
-      label: 'Common Use Cases',
-      collapsed: false,
-      items: [
-        'guides/aql-percent-of-total',
-      ],
-    },
+
     // {
     //   type: 'category',
     //   label: 'Concepts & References',
