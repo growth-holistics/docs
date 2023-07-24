@@ -44,3 +44,6 @@ Don't just learn from us Holistics, learn from other Holistics users too :). Che
 * **Ask** other users on how to do a certain things.
 * **Learn** new tips and tricks on using Holistics
 
+## Using older version of Holistics?
+
+This documentation site covers Holistics 3.0 and above. If you're using Holistics 2.0, please go to [Docs for Holistics 2.0](https://docs-v2.holistics.io).
