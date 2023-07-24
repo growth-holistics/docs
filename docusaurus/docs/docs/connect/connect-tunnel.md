@@ -1,5 +1,6 @@
 ---
 title: "Tunnel Connection"
+description: "Use a reverse SSH tunnel to connect your database to Holistics when your database is behind a firewall/closed network and you don't want to modify any firewall rules."
 ---
 
 import Tabs from '@theme/Tabs';
