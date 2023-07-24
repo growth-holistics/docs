@@ -2,6 +2,9 @@
 ---
 redirects:
 
+  - src: /docs/as-code/
+    dst: /as-code/
+
   - src: /docs/as-code/amql
     dst: /amql/
 

@@ -488,7 +488,7 @@ module.exports = {
       type: 'category',
       label: 'About Holistics 4.0',
       items: [
-        'docs/as-code/intro',
+        'as-code/intro',
         'docs/3.0-vs-4.0',
         'docs/3.0-to-4.0-migration',
       ]

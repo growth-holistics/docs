@@ -30,7 +30,7 @@ This tutorial will walk you through the steps to create a Vega-Lite’s [Simple 
 
 To create this Simple Bar Chart, you need to go through 2 main steps:
 
-1. Create the Custom chart using [Holistics AML](https://docs.holistics.io/docs/as-code).
+1. Create the Custom chart using [Holistics AML](/as-code/).
 2. Build your Report using the new chart.
 
 ### Step 1.1: Initial setup

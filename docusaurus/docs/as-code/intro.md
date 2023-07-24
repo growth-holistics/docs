@@ -1,6 +1,6 @@
 ---
 title: "Holistics 4.0 (Analytics As-Code)"
-slug: /docs/as-code
+slug: /as-code/
 sidebar_label: Introduction
 description: "Define your BI logic as code. Go through proper review process. Check into Git version control."
 ---

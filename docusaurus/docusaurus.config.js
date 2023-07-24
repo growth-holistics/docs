@@ -46,9 +46,9 @@ module.exports = {
           position: 'left',
         },
         {
-          to: '/docs/as-code/',
+          to: '/as-code/',
           label: 'v4.0 (as-code)',
-          // activeBasePath: 'v4',
+          activeBasePath: 'as-code',
           position: 'left',
         },
         {
