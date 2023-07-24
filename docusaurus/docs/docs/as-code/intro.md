@@ -1,15 +1,15 @@
 ---
-title: "Holistics As-Code"
+title: "Holistics 4.0 (Analytics As-Code)"
 slug: /docs/as-code
 sidebar_label: Introduction
 description: "Define your BI logic as code. Go through proper review process. Check into Git version control."
 ---
 
 :::info
-This version is currently in active development, please [reach out](https://holistics.io/as-code) if you want to become beta user.
+This version is currently in public beta. If you're an existing 3.0 customer, please read our [migration guide](/docs/3.0-to-4.0-migration).
 :::
 
-## What is Holistics As-Code?
+## What is Holistics 4.0 (As-Code)?
 
 Holistics As-Code (or Holistics 4.0) is the latest update of Holistics.
 

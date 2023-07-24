@@ -1,7 +1,7 @@
 ---
-title: "Getting Started with As-Code"
+title: "Getting started with Holistics 4.0"
 description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
-sidebar_label: Getting Started with As-Code
+sidebar_label: Getting started
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

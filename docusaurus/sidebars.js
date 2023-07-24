@@ -383,26 +383,7 @@ module.exports = {
             'faqs/holistics-2.7',
           ],
         },
-        'docs/3.0-to-4.0-migration',
       ],
-    },
-    
-    {
-      type: 'category',
-      label: 'dbt Integration',
-      items: [
-        'docs/dbt-integration/index',
-        'docs/dbt-integration/core',
-        'docs/dbt-integration/cloud',
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Git Version Control',
-      items: [
-        'docs/git-version-control/index',
-        'docs/git-version-control/external-git',
-      ]
     },
     {
       type: 'category',
@@ -512,30 +493,48 @@ module.exports = {
     {
       type: 'category',
       label: 'About Holistics 4.0',
-      collapsed: false,
       items: [
         'docs/as-code/intro',
         'docs/3.0-vs-4.0',
-        'docs/as-code/get-started',
+        'docs/3.0-to-4.0-migration',
       ]
     },
     {
       type: 'category',
       label: 'Development Workflow',
       items: [
+        'docs/as-code/get-started',
         'docs/as-code/development/project',
         'docs/as-code/development/dev-prod-mode',
         'docs/as-code/refresh-model',
         'docs/as-code/reporting-validation',
         'docs/as-code/development/index-aml-file',
+        'docs/query-parameters',
       ],
     },
     {
       type: 'category',
-      label: 'AML Syntax',
-      link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
+      label: 'Git Version Control',
       items: [
-        // 'docs/as-code/aml-quick-reference',
+        'docs/git-version-control/index',
+        'docs/git-version-control/external-git',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'dbt Integration',
+      items: [
+        'docs/dbt-integration/index',
+        'docs/dbt-integration/core',
+        'docs/dbt-integration/cloud',
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Language References',
+      // link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
+      items: [
+        'docs/as-code/aml-quick-reference',
         {
           type: 'category',
           label: 'Data Model',
@@ -562,22 +561,19 @@ module.exports = {
         'docs/as-code/aml/module',
       ],
     },
-    'docs/query-parameters',
+    {
+      type: 'category',
+      label: 'Common Patterns',
+      items: [
+        'guides/aql-percent-of-total',
+      ],
+    },
     {
       type: 'category',
       label: 'AMQL',
-      collapsed: false,
       items: [
         'amql/index',
-        'amql/design-principles',
-        {
-          type: 'category',
-          label: 'Common Use Cases',
-          collapsed: false,
-          items: [
-            'guides/aql-percent-of-total',
-          ],
-        },
+        // 'amql/design-principles',
       ],
     },
 
