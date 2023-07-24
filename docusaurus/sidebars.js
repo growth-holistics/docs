@@ -610,7 +610,7 @@ module.exports = {
   amql: [
     {
       type: 'category',
-      label: 'The Basics',
+      label: 'About AMQL',
       collapsed: false,
       items: [
         'amql/index',

@@ -11,13 +11,25 @@ AMQL is still in active development. If you're interested in trying out, please 
 
 ## What is AMQL?
 
-AMQL (Analytics Modeling & Querying Language) is **an integrated set of 2 analytics-as-code languages** designed by Holistics to enable data analysts to define analytics logic in code:
-- **AML**: a declarative language used to describe data semantic model and analytics objects such as database tables, their relationship, and visualization
-- **AQL**: a query language that leverages data semantic model defined in AML to query SQL databases in a higher abstraction manner, especially composing and reusing metric-based queries
+AMQL is an analytical language centered around metrics. Using AMQL, analysts define analytics logic in our **centralized metrics layer**, and query them using our **metrics-centric query language**. AMQL is designed to be business-friendly, easy to use and highly reusable.
 
-AMQL is designed for data engineers, data analysts, analyst engineers, or anyone who works with analytics queries and want **better reusability, composability, development productivity** than currently possible with existing tools.
+AMQL consists of 2 inter-connected components:
 
-AMQL also comes with a VSCode extension and open source parser, type checker and interpreter.
+- A metrics / data semantic layer (AML): a declarative language used to describe data semantic model and business metrics.
+- A query language (AQL) that leverages data semantic model defined to query SQL databases in a higher abstraction manner, especially composing and reusing metric-based queries.
+
+AMQL is designed for data engineers, data analysts, analytics engineers, or anyone who works with analytics queries and want **better reusability, composability, development productivity** than currently possible with existing tools.
+
+AMQL allows you to quickly implement analytics use cases that are typically complicated in SQL. Things like Percent of Total, Nested Aggregations, Level of Details, among other things.
+
+## Metric-centric Thinking
+
+AMQL follows “metrics-centric thinking” paradigm. AMQL allows users to query data at a higher abstraction level, closer to how business users operate. This makes AMQL more accessible to non-technical users compared to SQL.
+
+A query in AMQL revolves around metrics and dimensions. These metrics and dimensions are defined beforehand by analytics team.
+
+Check out [Metrics-centric Thinking](https://community.holistics.io/t/the-ideal-semantic-layer-and-metric-centric-paradigm-blog-post/1507) for a more detailed writeup.
+
 
 ## Why we built AMQL?
 
@@ -29,3 +41,6 @@ Secondly, we also believe there is a need for a **new query language that can le
 
 Thus, in order to realize this vision, we created AMQL to be a complete analytics-as-code language.
 
+## Installation
+
+AMQL is currently only available in Holistics Cloud. Support for self-hosted installation will come in future versions.
