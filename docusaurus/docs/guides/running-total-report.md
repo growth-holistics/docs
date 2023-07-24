@@ -1,6 +1,6 @@
 ---
-title: "Calculate Running Total (Cumulative Total) using Holistics"
-description: "This page explains how to use the Holistics software to calculate the running or cumulative total of a particular set of data. This involves adding up a series of numbers or sums over a period of time, such as a budget or sales figures, to determine the total amount or value at any given point. The page provides instructions and information on using the Holistics platform's tools and functions to perform this type of calculation, allowing users to easily track and understand the cumulative total of their data over time."
+title: "Calculate Running Total (Cumulative Total)"
+description: "How to use the Holistics software to calculate the running or cumulative total of a particular set of data. This involves adding up a series of numbers or sums over a period of time, such as a budget or sales figures, to determine the total amount or value at any given point. The page provides instructions and information on using the Holistics platform's tools and functions to perform this type of calculation, allowing users to easily track and understand the cumulative total of their data over time."
 ---
 
 :::info

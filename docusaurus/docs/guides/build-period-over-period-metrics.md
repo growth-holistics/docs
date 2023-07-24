@@ -1,5 +1,5 @@
 ---
-title: "How to build period-over-period metrics"
+title: "Build period-over-period metrics"
 ---
 
 In this guide, I will walk you through detailed steps on how to calculate period-over-period metrics with Holistics modeling.

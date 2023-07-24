@@ -1,5 +1,5 @@
 ---
-title: "How to Calculate Dynamic Point-In-Time Metrics in Holistics"
+title: "Calculate Dynamic Point-In-Time Metrics"
 ---
 
 ## What is a Point-in-Time Metric?

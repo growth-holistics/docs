@@ -1,5 +1,5 @@
 ---
-title: "Build Cohort Retention Chart using Holistics"
+title: "Build Cohort Retention Chart"
 ---
 
 import Tabs from '@theme/Tabs';
