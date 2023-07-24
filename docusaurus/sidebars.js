@@ -36,7 +36,7 @@ module.exports = {
         'docs/connect/databases-supported',
         {
           type: 'category',
-          label: 'Guides by DBs',
+          label: 'By DBs',
           items: [
             'docs/connect/databases/amazon-athena',
             'docs/connect/databases/bigquery',
