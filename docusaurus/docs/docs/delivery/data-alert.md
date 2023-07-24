@@ -1,9 +1,9 @@
 ---
-title: "Data Alert"
+title: "Data Alerts"
 ---
 
 ## Introduction
-Data Alert allows users to receive automatic notifications when the data meets certain conditions, so they can make timely and strategic decisions for their business.
+Data Alerts allow users to receive automatic notifications when the data meets certain conditions, so they can make timely and strategic decisions for their business.
 
 ![Example of an email alert](https://cdn.holistics.io/docs/v3/data-alert/data-alert-message.png)
 

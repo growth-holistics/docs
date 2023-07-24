@@ -77,11 +77,6 @@ module.exports = {
         {
           href: 'https://community.holistics.io',
           label: 'Community',
-          position: 'left',
-        },
-        {
-          href: 'https://docs-v2.holistics.io',
-          label: '(To 2.0 Docs)',
           position: 'right',
         },
         {
