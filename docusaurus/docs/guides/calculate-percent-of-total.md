@@ -1,6 +1,10 @@
 ---
-title: "Calculate The Percent of Total in Holistics"
+title: "Calculate Percent of Total"
 ---
+
+:::info
+Use AQL to do this simpler and faster: [Percent of Total](/guides/aql-percent-of-total)
+:::
 
 Percent of Total enables you to find the percent distribution of a measure, broken down by one or many dimensions. 
 In this guide, I will walk you through the detailed steps on how to find the percentage of a value in the total with Holistics modeling.
