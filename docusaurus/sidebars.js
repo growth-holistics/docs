@@ -379,8 +379,8 @@ module.exports = {
           type: 'category',
           label: '2.0 to 3.0 Migration',
           items: [
-                'docs/migrate-to-v3/intro',
-                'faqs/holistics-2.7',
+            'docs/migrate-to-v3/intro',
+            'faqs/holistics-2.7',
           ],
         },
         'docs/3.0-to-4.0-migration',
@@ -784,80 +784,84 @@ module.exports = {
       ],
     },
     'guides/using-user-attributes-in-aml',
-  ],
-  faqs: [
-    'faqs/intro',
-    // 'faqs/billing-and-subscriptions',
-    'faqs/create-reports-from-sql',
-    'faqs/fan-out-issue',
-    'faqs/troubleshoot-modeling',
-    'faqs/troubleshoot-reporting',
-    'faqs/view-options',
     {
-      label: 'Looker',
-      type: 'category',
-      items: ['faqs/migrate-from-looker-faq'],
-    },
-    {
-      label: 'MySQL',
-      type: 'category',
-      items: ['faqs/unicode-character-display-error-with-mysql'],
-    },
-    {
-      label: 'BigQuery',
+      label: 'FAQs',
       type: 'category',
       items: [
-        'faqs/bigquery-too-many-subqueries-query-too-complex',
-        'faqs/bigquery-date-sharded-table',
-        'faqs/handle-record-type-in-bigquery'
-      ],
-    },
-    {
-      label: 'Snowflake',
-      type: 'category',
-      items: [
-        'faqs/snowflake-query-multiple-databases',
-      ],
-    },
-    {
-      label: 'PostgreSQL',
-      type: 'category',
-      items: [
-        'faqs/postgresql-cancelling-statement-conflict-recovery',
-        'faqs/postgresql-use-materialized-views',
-      ],
-    },
-    {
-      label: 'Redshift',
-      type: 'category',
-      items: ['faqs/redshift-avg-function-rounds-results'],
-    },
-
-    {
-      label: 'Airflow',
-      type: 'category',
-      items: ['faqs/flow-based-scheduling-with-airflow'],
-    },
-    // {
-    //   label: 'Qubole',
-    //   type: 'category',
-    //   items: ['faqs/quobe-query-errors'],
-    // },
-    {
-      label: 'Google Spreadsheets',
-      type: 'category',
-      items: ['faqs/error-when-working-with-google-spreadsheet'],
-    },
-    {
-      label: 'Presto',
-      type: 'category',
-      items: ['faqs/catalogue-must-be-specified-error-with-presto'],
-    },
-    {
-      label: 'Clickhouse',
-      type: 'category',
-      items: ['faqs/clickhouse-limitations'],
-    },
+        'faqs/intro',
+        // 'faqs/billing-and-subscriptions',
+        'faqs/create-reports-from-sql',
+        'faqs/fan-out-issue',
+        'faqs/troubleshoot-modeling',
+        'faqs/troubleshoot-reporting',
+        'faqs/view-options',
+        {
+          label: 'Looker',
+          type: 'category',
+          items: ['faqs/migrate-from-looker-faq'],
+        },
+        {
+          label: 'MySQL',
+          type: 'category',
+          items: ['faqs/unicode-character-display-error-with-mysql'],
+        },
+        {
+          label: 'BigQuery',
+          type: 'category',
+          items: [
+            'faqs/bigquery-too-many-subqueries-query-too-complex',
+            'faqs/bigquery-date-sharded-table',
+            'faqs/handle-record-type-in-bigquery'
+          ],
+        },
+        {
+          label: 'Snowflake',
+          type: 'category',
+          items: [
+            'faqs/snowflake-query-multiple-databases',
+          ],
+        },
+        {
+          label: 'PostgreSQL',
+          type: 'category',
+          items: [
+            'faqs/postgresql-cancelling-statement-conflict-recovery',
+            'faqs/postgresql-use-materialized-views',
+          ],
+        },
+        {
+          label: 'Redshift',
+          type: 'category',
+          items: ['faqs/redshift-avg-function-rounds-results'],
+        },
+    
+        {
+          label: 'Airflow',
+          type: 'category',
+          items: ['faqs/flow-based-scheduling-with-airflow'],
+        },
+        // {
+        //   label: 'Qubole',
+        //   type: 'category',
+        //   items: ['faqs/quobe-query-errors'],
+        // },
+        {
+          label: 'Google Spreadsheets',
+          type: 'category',
+          items: ['faqs/error-when-working-with-google-spreadsheet'],
+        },
+        {
+          label: 'Presto',
+          type: 'category',
+          items: ['faqs/catalogue-must-be-specified-error-with-presto'],
+        },
+        {
+          label: 'Clickhouse',
+          type: 'category',
+          items: ['faqs/clickhouse-limitations'],
+        },
+      ]
+    }
   ],
   api: [
     'api/index',

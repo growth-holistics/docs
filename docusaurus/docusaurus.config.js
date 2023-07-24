@@ -51,12 +51,12 @@ module.exports = {
           activeBasePath: 'guides',
           position: 'left',
         },
-        {
-          to: '/faqs/',
-          label: 'FAQs',
-          activeBasePath: 'faqs',
-          position: 'left',
-        },
+        // {
+        //   to: '/faqs/',
+        //   label: 'FAQs',
+        //   activeBasePath: 'faqs',
+        //   position: 'left',
+        // },
         {
           to: '/amql/',
           label: 'AMQL',
