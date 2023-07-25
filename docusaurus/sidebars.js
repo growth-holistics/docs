@@ -567,7 +567,7 @@ module.exports = {
       label: 'AMQL',
       items: [
         'amql/index',
-        // 'amql/design-principles',
+        'amql/design-principles',
       ],
     },
 
