@@ -16,7 +16,7 @@ _(This feature is currently in active development. Please reach out if you want 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Dataset syntax definition 
+## Dataset syntax definition
 
 Dataset syntax defines the Dataset inside a project which will be then deployed to production as Ready-to-explore Dataset for end users to explore and get insights.
 
@@ -37,7 +37,7 @@ Dataset dataset_name {
   label: 'Dataset Label'
   description: "Dataset description here"
   owner: 'your_email@domain.com'
-  
+
   data_source_name: 'data_source_name'
 
   models: [
@@ -69,13 +69,14 @@ Parameter name      | Description
 import              | Add other files to the current dataset file
 dataset             | Create Dataset
 label               | Specifies how the dataset will appear in the Ready-to-explore Dataset
-description         | Add dataset description 
+description         | Add dataset description
 owner               | Define who should be in charge of managing the current dataset
 data_source_name    | Specify the database that Holistics will execute the generated query against (in dataset)
 relationships       | Specify relationship and their configuration among added models
 models              | Specify which models will be used in the dataset
+view                | Define how models and fields are displayed in Preview / Dataset Exploration
 
-## Dataset syntax example 
+## Dataset syntax example
 
 <Tabs defaultValue="2.0"
 values={[
@@ -87,13 +88,13 @@ values={[
 
 ```jsx
 import '../models/base-model/users.model.aml' { users }
-import '../models/base-model/orders.model.aml' { orders } 
+import '../models/base-model/orders.model.aml' { orders }
 
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
   description: "This Dataset is about Ecommerce data"
 	owner: 'demo@holistics.io'
-  
+
   data_source_name: 'demodb'
 
   models: [
@@ -118,7 +119,7 @@ Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
   description: "This Dataset is about Ecommerce data"
 	owner: 'demo@holistics.io'
-  
+
   data_source_name: 'demodb'
 
   models: [
@@ -139,6 +140,34 @@ Dataset raw_ecommerce {
 
 ![dataset-aml](https://cdn.holistics.io/docs/v3/aml-studio/ds-output.png)
 
+## Dataset view example
+```jsx
+Dataset raw_ecommerce {
+  label: 'Raw Ecommerce'
+  description: "This Dataset is about Ecommerce data"
+  owner: 'demo@holistics.io'
+  data_source_name: 'demodb'
+
+  models: [users, orders]
+  relationships: [relationship(orders.user_id > users.id, true)]
+
+	view {
+		model orders // Display all fields from model orders. Put model orders first
+		model users {
+			field first_name
+			field last_name
+			field full_name
+			field id
+			field sign_up_at
+			field acquisition_cohort
+			field number_of_orders
+		}
+	}
+}
+```
+**The output**
+
+![](https://cdn.holistics.io/docs/dataset-view/dataset-view-result.png)
 
 ## FAQs
 
@@ -153,17 +182,17 @@ This page is applicable to **AML 1.0** only. AML 2.0 deprecates the use of `inde
 
 See [Your Dataset is able to be explored in Preview mode, but it is not available in Production](../development/index-aml-file.md#your-dataset-is-able-to-be-explored-in-preview-mode-but-it-is-not-available-in-production) for mor information.
 
-<!-- If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**. 
+<!-- If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**.
 
 To make AML Datasets available for Data Exploration, please follow these steps:
 
-  > **Step 1:** If you do not have an `index.aml` file in your AML project, create one. 
+  > **Step 1:** If you do not have an `index.aml` file in your AML project, create one.
 
-  > **Step 2:** Include your AML Dataset paths in the `index.aml` file. 
+  > **Step 2:** Include your AML Dataset paths in the `index.aml` file.
 
-  > **Step 3:** *Save* your changes. 
+  > **Step 3:** *Save* your changes.
 
-  > **Step 4:** *Deploy to production* to make the changes live. 
+  > **Step 4:** *Deploy to production* to make the changes live.
 
 ![](https://cdn.holistics.io/docs/aml/index.aml.png) -->
 
