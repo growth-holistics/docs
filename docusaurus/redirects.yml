@@ -23,6 +23,9 @@ redirects:
   - src: /docs/as-code/external-git
     dst: /docs/git-version-control/external-git
 
+  - src: /docs/external-git
+    dst: /docs/git-version-control/external-git
+
   - src: /docs/dbt-core-integration
     dst: /docs/dbt-integration/core
 
