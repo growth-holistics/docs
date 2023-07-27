@@ -19,7 +19,9 @@ When your query reaches the timeout limit, an error will be raised:
 - In **MySQL**: `ERROR: Query execution was interrupted, maximum statement execution time exceeded`
 * In **Microsoft SQL Server**: `Adaptive Server connection timed out`
 * In **ClickHouse**: `Code: 159. DB::Exception: Timeout exceeded`
-* In **Snowflake**: `Error when executing SQL: (snowflake-sdk code: 000630) Statement reached its statement or warehouse timeout of x second(s) and was canceled.`
+* In **Snowflake**: `Error when executing SQL: (snowflake-sdk code: 000630) Statement reached its statement or warehouse timeout of <timeout_value> second(s) and was canceled.`
+* In **AWS Athena**: `Query <query_id> exceeded the query timeout of <timeout_value>ms`
+* In **BigQuery**: `execution expired`
 
 Notes:
 * Other timeout settings on your database server and database user may also raise the above errors. Thus, if you are debugging these errors, make sure to check the settings on both Holistics and on your database.
@@ -31,6 +33,8 @@ Currently, this feature is only available for
 * **Microsoft SQL Server**
 * **ClickHouse**
 * **Snowflake**
+* **AWS Athena**
+* **BigQuery**
 
 <video src="https://cdn.holistics.io/docs/release_note_clips/query_timeout.mov" width="100%" loop controls>
   Sorry, your browser doesn't support embedded videos,
