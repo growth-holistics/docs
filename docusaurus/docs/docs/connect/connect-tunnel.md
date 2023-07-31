@@ -151,23 +151,25 @@ When there is an error with the Data Source that you connected using the automat
 
 2. Run `sudo service h_autossh status` on the proxy server to see whether the reverse tunnel service is running.
 
-
     :::info Possible responses
 
     <Tabs>
     <TabItem value="success" label="✔️ Example of a success response" default>
 
     - A **success** response tells you that the **h_autossh** service is running.
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/03.png)
+
+    ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/03.png)
 
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
     - A **failure** response tells you that it cannot find **h_autossh** service.
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/04.png)
+
+    ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/04.png)
 
     </TabItem>
     </Tabs>
+
     :::
 
 

@@ -3,7 +3,9 @@ title: "Query Parameters"
 description: "Query Parameters: allowing end-users to input filter values dynamically with custom AQL queries"
 ---
 :::info
-This feature is currently in beta; if you're interested in trying it out, [sign up here](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter). Note that it is only available in Holistics 4.0.
+This feature is currently in beta. [Sign up for beta access](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter).
+
+[Discuss in community](https://community.holistics.io/t/upcoming-launch-dynamic-models-aka-query-parameters/1341).
 :::
 
 ## Concept
@@ -11,6 +13,8 @@ This feature is currently in beta; if you're interested in trying it out, [sign 
 When creating analytics queries, we often want the SQL query to be more dynamic based on user input. This allows for building complex analytics queries, reusing queries, and improving query performance.
 
 Holistics now offers the "**Query Parameters**" feature that supports this functionality. Query Parameters allow business users or end-users to apply values to a dashboard filter, which are then passed into the SQL definition of a model at runtime.
+
+This feature is only available in Holistics 4.0.
 
 ![](https://cdn.holistics.io/docs/query-param/query-param.png)
 ## How to set up Query Parameters
