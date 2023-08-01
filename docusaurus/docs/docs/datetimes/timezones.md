@@ -39,9 +39,9 @@ Behind the scene, Holistics converts all timestamps and relative dates to the sp
 :::
 
 ### How to change Organization Timezone
-To change this setting, go to Admin Settings > General Settings > Organization Timezone:
+To change this setting, go to More Settings > General Settings > Timezone:
 
-![](https://cdn.holistics.io/timezone/org_timezone.png)
+![](https://cdn.holistics.io/docs/timezone/org-timezone.png)
 
 :::caution  
 Changing Organization Timezone will likely affect reports results across the board.
