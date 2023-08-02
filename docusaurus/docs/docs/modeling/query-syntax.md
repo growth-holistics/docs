@@ -76,6 +76,10 @@ It is **recommended** that you use models all the time for consistency and ensur
 
 ### {{#THIS.field}} syntax usage
 
+:::info
+This syntax is only available in Holistics 3.0.
+:::
+
 When defining custom dimensions or measures, to refer to a dimension or measure in the same model, the syntax is: `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`. 
 
 `THIS` keyword is an alias to refer to the current model. 
