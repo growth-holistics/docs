@@ -2,14 +2,19 @@
 title: Support Hours & SLA
 description: "How to reach support, support hours & SLA"
 ---
+:::tip Need help outside of our platform?
 
-## How to reach our Support team
+Contact us at support@holistics.io or fill out this [form](https://submit.jotform.com/201562151159045)
+:::
+## Reach our Support Team within our Platform
 
-Holistics offers email support only. Reach us via the **Contact Support** form within application.
+At Holistics, we are committed to providing top-notch support for our users. To get the assistance you need, follow these simple steps to access our **`Contact Support`** form within our platform.
 
-![](https://cdn.holistics.io/docs/v3/customer-support/contact-support.png)
+<img src="https://cdn.holistics.io/docs/support/contact-support.png" width="500" height="500"></img>
 
-Holistics will only initiate video calls with our support team when there is a critical bug requiring our engineers to diagnose it live. Otherwise, we will keep to email communications only.
+:::info
+Please note that we primarily offer email support. However, in case of critical bugs that require live diagnosis by our engineers, we may intitate video calls. Rest assured, we will keep you informed about the support method to be used.
+:::
 
 ## Uptime Monitoring
 
