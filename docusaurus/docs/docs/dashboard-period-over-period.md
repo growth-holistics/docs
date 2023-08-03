@@ -28,6 +28,7 @@ Dashboard PoP supports two types of comparison:
 
 :::info 
 The Custom period comparison type is currently in Beta. 
+At the moment is only available for the following databases: PostgreSQL, Google BigQuery, Amazon Athena, Snowflake, Presto, Amazon Redshift.
 Please contact support@holistics.io if you would like to give this functionality a spin.
 :::
 
@@ -90,3 +91,7 @@ You can set up a Dashboard POP following these steps:
         - More information in: [Period-over-Period | Applying date filter for non-time-series charts](https://docs.holistics.io/docs/reporting/period-over-period#applying-date-filter-for-non-time-series-charts).
     - Custom period Comparison
         - You can perform PoP Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
+
+## On the roadmap
+
+- Custom period Comparison for more databases: MySQL, Microsoft SQL Server, Clickhouse.
