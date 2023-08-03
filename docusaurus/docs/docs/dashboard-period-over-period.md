@@ -34,11 +34,13 @@ Please contact support@holistics.io if you would like to give this functionality
 #### 1. Previous period Comparison
 
 Similar to Widget-level PoP’s [mechanism](https://docs.holistics.io/docs/reporting/period-over-period#mechanism), Dashboard PoP will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other in the chart.
+
 ![](https://cdn.holistics.io/docs/dashboard-pop/pop-comparison-mech.png)
 
 #### 2. Custom period Comparison (Beta)
 
 Dashboard PoP will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
+
 ![](https://cdn.holistics.io/docs/dashboard-pop/custom-period-mechanism.png)
 
 ### Mapping to a widget(s)
