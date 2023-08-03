@@ -50,8 +50,8 @@ Once enabled for a widget(s), Dashboard PoP will apply its comparison mechanism 
 ![](https://cdn.holistics.io/docs/dashboard-pop/pop-mapping-mech.png)
 
 *Example:*
-- *You map a Previous period Comparison of `2 months ago` to two widgets - A and B. Widget A's original timeframe is `Aug 2023`, while widget B's original timeframe is `May 2023`*
-- *After applying the PoP, there will be a comparison timeframe of `Jun 2023` for widget A, and `Mar 2023` for widdget B.*
+- *You map a Previous period Comparison of `2 months ago` to two widgets - A and B. Widget A's original period is filtered to `08/2023`, while widget B's period is filtered to `05/2023`*
+- *After applying the PoP, the comparison period will be `06/2023` for widget A, and `03/2023` for widget B.*
 
 ## Tutorial
 
