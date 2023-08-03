@@ -22,6 +22,10 @@ As Dashboard PoP operates on the dashboard level, it offers certain flexibilitie
 
 ### Comparison mechanism: Previous period & Custom period
 
+Dashboard PoP supports two types of comparison:
+- Previous period: a relative time shift from the original timeframe (*Example: compare with **2 months ago***)
+- Custom period: an absolute timeframe chosen by you (*Example: compare with range **2022-05-24 to 2022-08-11***)
+
 #### 1. Previous period Comparison
 
 Similar to Widget-level PoP’s [mechanism](https://docs.holistics.io/docs/reporting/period-over-period#mechanism), Dashboard PoP will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other in the chart.
@@ -29,14 +33,18 @@ Similar to Widget-level PoP’s [mechanism](https://docs.holistics.io/docs/repor
 
 #### 2. Custom period Comparison
 
-Dashboard PoP will generate another data series from the chosen arbitrary time range, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
+Dashboard PoP will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
 ![](https://cdn.holistics.io/docs/dashboard-pop/custom-period-mechanism.png)
 
 ### Mapping to a widget(s)
 
-Once enabled for a widget(s), Dashboard PoP will apply the time shift mechanism to any Date fields it is mapped to. Thus, it will update the comparison period according to the original period in each widget.
+Once enabled for a widget(s), Dashboard PoP will apply its comparison mechanism to any Date fields it is mapped to. Thus, it will update the comparison period according to the original period in each widget.
 
 ![](https://cdn.holistics.io/docs/dashboard-pop/pop-mapping-mech.png)
+
+*Example:*
+- *You map a Previous period Comparison of `2 months ago` to two widgets - A and B. Widget A's original timeframe is `Aug 2023`, while widget B's original timeframe is `May 2023`*
+- *After applying the PoP, there will be a comparison timeframe of `Jun 2023` for widget A, and `Mar 2023` for widdget B.*
 
 ## Tutorial
 
