@@ -24,14 +24,19 @@ As Dashboard PoP operates on the dashboard level, it offers certain flexibilitie
 
 Dashboard PoP supports two types of comparison:
 - Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
-- Custom period: an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
+- Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
+
+:::info 
+The Custom period comparison type is currently in Beta. 
+Please contact support@holistics.io if you would like to give this functionality a spin.
+:::
 
 #### 1. Previous period Comparison
 
 Similar to Widget-level PoP’s [mechanism](https://docs.holistics.io/docs/reporting/period-over-period#mechanism), Dashboard PoP will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other in the chart.
 ![](https://cdn.holistics.io/docs/dashboard-pop/pop-comparison-mech.png)
 
-#### 2. Custom period Comparison
+#### 2. Custom period Comparison (Beta)
 
 Dashboard PoP will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
 ![](https://cdn.holistics.io/docs/dashboard-pop/custom-period-mechanism.png)
