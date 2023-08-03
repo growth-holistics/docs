@@ -88,15 +88,15 @@ info:
 
     ### API Request Authorization
 
-    Set the custom `X-Holistics-Key` header to your API key. Example:
+    Set the HTTP header `X-Holistics-Key` to your API key. Example:
 
     ```bash
 
     curl -X POST \
       -H "Accept:application/json" \
       -H "Content-Type:application/json" \
-      -H "X-Holistics-Key:api_key" \
-      https://secure.holistics.io/api/v2/data_schedules/1/execute.yml
+      -H "X-Holistics-Key:$your_api_key" \
+      https://secure.holistics.io/api/v2/users/me
     ```
   contact:
     name: Holistics Support
@@ -188,6 +188,9 @@ components:
           before: '#/components/schemas/Before'
           after: '#/components/schemas/After'
           matches: '#/components/schemas/Matches'
+          transform_pop_relative: '#/components/schemas/TransformPopRelative'
+          transform_pop_absolute: '#/components/schemas/TransformPopAbsolute'
+          transform_pop_none: '#/components/schemas/TransformPopNone'
       required:
         - operator
         - values
@@ -473,6 +476,58 @@ components:
             values:
               - last 3 days
         - $ref: '#/components/schemas/Condition'
+    TransformPopRelative:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            values:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
+              minItems: 1
+              maxItems: 1
+            modifier:
+              $ref: '#/components/schemas/DateTime'
+          example:
+            operator: transform_pop_relative
+            values:
+              - 1
+            modifier: year
+        - $ref: '#/components/schemas/Condition'
+    TransformPopAbsolute:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            values:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
+              minItems: 2
+              maxItems: 2
+          example:
+            operator: transform_pop_absolute
+            values:
+              - 2020-07-05
+              - 2021-02-19
+            modifier: year
+        - $ref: '#/components/schemas/Condition'
+    TransformPopNone:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            values:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
+              minItems: 0
+              maxItems: 0
+          example:
+            operator: transform_pop_none
+            values: null
+        - $ref: '#/components/schemas/Condition'
     DynamicFilterPreset:
       type: object
       properties:
@@ -585,6 +640,7 @@ components:
         - xlsx
         - pdf
         - png
+        - excel_dashboard
     DataScheduleDest:
       type: object
       properties:
@@ -1071,8 +1127,12 @@ components:
           $ref: '#/components/schemas/User'
         last_edited_at:
           type: string
+          nullable: true
         last_edited_user:
-          $ref: '#/components/schemas/User'
+          anyOf:
+            - type: object
+              nullable: true
+            - $ref: '#/components/schemas/User'
         frequent_viewers:
           type: array
           items:
@@ -1111,6 +1171,10 @@ components:
               nullable: true
             cancellable:
               type: boolean
+            last_error_log:
+              description: The last ERROR-level log of the Job.
+              type: string
+              nullable: true
         - $ref: '#/components/schemas/JobStatus'
     JobLog:
       type: object
@@ -1539,6 +1603,7 @@ components:
       enum:
         - sql
         - aml
+        - aql
         - ''
     DataModelField:
       type: object
@@ -1948,18 +2013,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/AsyncResult'
-    JobResult:
-      description: Job result.
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/JobResult'
     InvalidOperationError:
       description: Invalid Operation.
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/BaseError'
+    JobResult:
+      description: Job result.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/JobResult'
     ExportJobNotReady:
       description: Job is not successful or not ready to be downloaded yet.
       content:
@@ -2433,9 +2498,9 @@ paths:
       summary: Export a Dashboard Widget
       description: >-
         See more details on how to export a widget at [Get
-        Data](#section/Get-Reporting-Data-via-API). When the Job is
-        finished, you can download the exported file using the [download export
-        API](#tag/Exports/operation/Exports_Download),
+        Data](#section/Get-Reporting-Data-via-API). When the Job is finished,
+        you can download the exported file using the [download export
+        API](#tag/Exports/operation/Exports_Download)
       tags:
         - Dashboard Widgets
       parameters:
@@ -2447,6 +2512,7 @@ paths:
             enum:
               - csv
               - xlsx
+              - pdf
           required: true
       requestBody:
         content:
@@ -3255,6 +3321,24 @@ paths:
                     type: boolean
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
+  /users/me:
+    get:
+      operationId: Users_Me
+      summary: Get info of the currently authorized user
+      tags:
+        - Users
+      responses:
+        '200':
+          description: Info of the currently authorized user
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
   /dependencies/downstream_dependencies:
     get:
       operationId: Dependencies_DownstreamDependencies
