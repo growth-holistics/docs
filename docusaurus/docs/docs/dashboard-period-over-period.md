@@ -27,9 +27,9 @@ Dashboard PoP supports two types of comparison:
 - Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
 
 :::info 
-The Custom period comparison type is currently in Beta. 
-At the moment is only available for the following databases: PostgreSQL, Google BigQuery, Amazon Athena, Snowflake, Presto, Amazon Redshift.
-Please contact support@holistics.io if you would like to give this functionality a spin.
+The Custom period comparison type is currently in Beta
+- At the moment it is only available for the following databases: PostgreSQL, Google BigQuery, Amazon Athena, Snowflake, Presto, Amazon Redshift
+- Please contact support@holistics.io if you would like to give this functionality a spin.
 :::
 
 #### 1. Previous period Comparison
