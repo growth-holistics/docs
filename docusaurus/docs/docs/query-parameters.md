@@ -1,6 +1,6 @@
 ---
 title: "Query Parameters"
-description: "Query Parameters: allowing end-users to input filter values dynamically with custom AQL queries"
+description: "Query Parameters allow passing user inputs directly into modeling layer (model's SQL) at runtime. This enables analysts to build more flexible and powerful reports."
 ---
 :::info
 This feature is currently in beta. [Sign up for beta access](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter).
