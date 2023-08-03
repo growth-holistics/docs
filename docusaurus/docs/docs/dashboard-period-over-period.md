@@ -23,8 +23,8 @@ As Dashboard PoP operates on the dashboard level, it offers certain flexibilitie
 ### Comparison mechanism: Previous period & Custom period
 
 Dashboard PoP supports two types of comparison:
-- Previous period: a relative time shift from the original timeframe (*Example: compare with **2 months ago***)
-- Custom period: an absolute timeframe chosen by you (*Example: compare with range **2022-05-24 to 2022-08-11***)
+- Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
+- Custom period: an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
 
 #### 1. Previous period Comparison
 
