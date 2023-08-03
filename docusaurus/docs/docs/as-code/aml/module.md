@@ -1,13 +1,13 @@
 ---
 title: "Module"
-sidebar_label: "Module"
+description: "Use Module to group similar AMQL objects and functions together. Enable better structuring and future code reusability."
 ---
 
 ## Introduction
 
 An AML module is a directory containing similar AML objects and functions together. The files can be arbitrarily nested. 
 
-For example, they could be **a set of objects type** (models, dataset) **or functions** (cohort, mrr, recurring, etc) **that you can reuse** throughout your AML project.
+For example, they could be **a set of objects type** (models, dataset) **or functions** (cohort, mrr, recurring, etc) **that you can reuse** throughout your AML project.
 
 An AML module can contain sub-modules, these modules must be placed within  `modules` directory in the project's root path.
 

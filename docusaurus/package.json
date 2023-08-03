@@ -22,6 +22,7 @@
     "browserify-zlib": "^0.2.0",
     "buffer": "^6.0.3",
     "clsx": "^1.1.1",
+    "docusaurus-plugin-hubspot": "^1.0.1",
     "hast-util-is-element": "1.1.0",
     "process": "^0.11.10",
     "react": "^16.8.4",

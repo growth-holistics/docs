@@ -31,9 +31,9 @@ The dashboard does not display a status label for **Active** users.
 
 ![](https://cdn.holistics.io/docs/user-management/02.png)
 
-## Interact with the dashboard
+## Interact with the Dashboard
 
-### Invite new users to your team
+### Invite New Users to Your Team
 
 To create an invitation for one or more new member(s), from **User Management Dashboard:**
 
@@ -65,7 +65,7 @@ Please be aware that the invitation link **does not** have an expiration date.
 </figure>
 
 
-### Delete/ Terminate a user 
+### Delete/ Terminate a User 
 To delete a user, from **User Management Dashboard**:
 
 
@@ -73,7 +73,7 @@ To delete a user, from **User Management Dashboard**:
 
 
 1. Click *Delete*. 
-2. Confirm your decision in the delete modal. 
+2. Confirm your decision in the *Delete User* modal. 
 
 :::caution  
 
@@ -86,6 +86,14 @@ It is important to note that **after terminating a member:**
       - If a schedule involves Google Sheet import/ export, its jobs may fail due to authentication expiration.
 :::
 
+### Restore a User
+If you have previously deleted a user and now wish to reinstate them on the platform, you can easily restore their account instead of sending another invitation. Please note that re-sending an invitation is unnecessary, as the user’s information is still retained in your Holistics system.
+
+To restore a user, follow these steps in the **User Management** Settings:
+
+1. Click *Restore* button next to the user you want to reinstate.
+2. Confirm your decision in the *Restore User* modal.
+![](https://cdn.holistics.io/user-access-management/restore-users.png)
 
 ### Allow API Access 
 
@@ -99,7 +107,7 @@ To enable API Access for a user, from **User Management Dashboard**:
 1. Tick *Allow API access*. 
 2. Click *Submit*. 
 
-### (Enterprise Feature) Allow/disallow exporting data 
+### (Enterprise Feature) Allow/Disallow Exporting Data 
 
 By default, your explorers and viewers can export data as CSV or Excel when viewing the dashboard or exploring a dataset. It raises concerns about data leakage for several companies.
 
@@ -116,7 +124,7 @@ Holistics allows you to control this action for specific users when adding new u
 
 ## Group Management
 
-### Create a new group
+### Create a New Group
 
 To create a new group, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">groups</span> Groups.

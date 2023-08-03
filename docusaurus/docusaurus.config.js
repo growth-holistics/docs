@@ -16,6 +16,9 @@ module.exports = {
     "https://fonts.googleapis.com/icon?family=Material+Icons",
   ],
   themeConfig: {
+    hubspot: {
+      accountId: 7231626,
+    },
     tableOfContents: {
       minHeadingLevel: 2,
       maxHeadingLevel: 6,
@@ -164,6 +167,7 @@ module.exports = {
     ],
   ],
   plugins: [
+    'docusaurus-plugin-hubspot',
     [
       path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'),
       {

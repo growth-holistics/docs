@@ -3,14 +3,15 @@ title: "Field Types: Dimensions, Measures"
 description: "Holistics uses two field types for exploring and creating charts: Dimensions (non-aggregated) and Measures (aggregated)"
 ---
 
-The basic structure for every report is made of dimension and measure fields. In Holistcs, you will also be interacting with two types of field to explore and create charts:
-- **Dimensions** are non-aggregated data fields displayed in black. Dimensions can be of any data type.
-- **Measures** are displayed in blue with a sigma icon, and they are used to aggregate your data (for example, counting, summing, averaging...). Measures always return a numerical result.
+The basic structure for every report consists of dimension and measure fields. In Holistics, you will interact with two types of fields to explore and create charts:
 
-When opening a dataset, a list of dimensions and measures from its component data models will be displayed on the left. You use these fields to create report widget to present the data.
+- **Dimensions** are non-aggregated data fields displayed in black. Dimensions can be of any data type.
+- **Measures** are aggregated data fields (counting, summing, averaging, etc.). Measures always return a numerical result and are displayed in blue along with a sigma icon.
 
-![](https://cdn.holistics.io/docs/v3/datasets/dimensions-measures.png)
+<img src="https://cdn.holistics.io/docs/fields-calculation/field-types.png" width="600" height="600"></img>
 
-On top of that, you can also use [Business Calculation](/docs/business-calculation.md) to derive new dimensions and measures from the available ones. To learn more about this feature, please refer to the documentation page.
+Additionally, you can also **Add Business Calculation** to create custom fields from the available dimensions and measures.
 
-![](https://cdn.holistics.io/docs/v3/datasets/business-calculation.png)
+To learn more about this Business Calculation, please refer to this [documentation page](https://docs.holistics.io/docs/business-calculation).
+
+<img src="https://cdn.holistics.io/docs/fields-calculation/business-cal.png" width="600" height="600"></img>

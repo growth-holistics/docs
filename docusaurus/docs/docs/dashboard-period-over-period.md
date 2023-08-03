@@ -19,10 +19,18 @@ As Dashboard PoP operates on the dashboard level, it offers certain flexibilitie
 - Dashboard viewers can change the comparison period
 
 ## High-level Mechanism
-### Comparison between 2 periods
 
-Similar to Widget-level PoP’s [mechanism](https://docs.holistics.io/docs/reporting/period-over-period#mechanism), Dashboard PoP will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other.
+### Comparison mechanism: Previous period & Custom period
+
+#### 1. Previous period Comparison
+
+Similar to Widget-level PoP’s [mechanism](https://docs.holistics.io/docs/reporting/period-over-period#mechanism), Dashboard PoP will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other in the chart.
 ![](https://cdn.holistics.io/docs/dashboard-pop/pop-comparison-mech.png)
+
+#### 2. Custom period Comparison
+
+Dashboard PoP will generate another data series from the chosen arbitrary time range, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
+![](https://cdn.holistics.io/docs/dashboard-pop/custom-period-mechanism.png)
 
 ### Mapping to a widget(s)
 
@@ -37,7 +45,7 @@ You can set up a Dashboard POP following these steps:
 1. **On Widget’s Settings**: Select at least one aggregated field (or measure) from the dataset
 2. **On Dashboard**: Click on the “Add Control” button, and choose “Period-over-Period Comparison” from the drop-down menu
 3. **On the “Add Period-over-Period” modal**:
-    - Select the period to compare
+    - Select the Comparison type & Period to compare
     - Enable the widgets you want to map to
     - Choose a date field for comparison in each enabled widget
 
@@ -61,9 +69,9 @@ You can set up a Dashboard POP following these steps:
 
 ### Dashboard PoP for non-time-series (categorical) chart
 
-- As non-time-series chart visualizes a sequence of data points without timestamps, PoP cannot determine a period for comparison. You will need to set a filter on the PoP Date Field to narrow down the range.
-- More information in: [Period-over-Period | Applying date filter for non-time-series charts](https://docs.holistics.io/docs/reporting/period-over-period#applying-date-filter-for-non-time-series-charts).
-
-## On the roadmap
-
-- Compare two arbitrary (or custom) date ranges
+- Dashboard PoP for non-time-series (categorical) chart
+    - Previous period Comparison
+        - As non-time-series chart visualizes a sequence of data points without timestamps, PoP cannot determine a period for comparison. You will need to set a filter on the PoP Date Field to narrow down the range.
+        - More information in: [Period-over-Period | Applying date filter for non-time-series charts](https://docs.holistics.io/docs/reporting/period-over-period#applying-date-filter-for-non-time-series-charts).
+    - Custom period Comparison
+        - You can perform PoP Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
