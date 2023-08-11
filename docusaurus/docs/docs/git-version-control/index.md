@@ -33,7 +33,7 @@ There are 3 different Git repository concepts with Git Integration:
 - **User Repository**: Holistics-managed repository for each user.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
-You can either use Holistics' default repository, or [connect to your own external Git repository](./external-git): 
+You can either use Holistics' default repository, or [connect to your own external Git repository](./external-git):
 
 <details open><summary><b>Without External Git repository</b></summary>
 <p>
@@ -45,14 +45,14 @@ You can either use Holistics' default repository, or [connect to your own extern
 </p>
 </details>
 
-With an external Git repository, you can choose between **work on your local machine** using a text editor of choice (i.e VS Code), and **work on Holistics Cloud Editor**: 
+With an external Git repository, you can choose between **work on your local machine** using a text editor of choice (i.e VS Code), and **work on Holistics Cloud Editor**:
 
 <details open><summary><b>With External Git repository - Work on your local machine  </b></summary>
 <p>
 
 
 ![](https://cdn.holistics.io/docs/git/git-local-machine-diagram.png)
- 
+
 </p>
 </details>
 
@@ -61,7 +61,7 @@ With an external Git repository, you can choose between **work on your local mac
 
 
 ![](https://cdn.holistics.io/docs/git/git-cloud-editor.png)
- 
+
 </p>
 </details>
 
@@ -85,7 +85,7 @@ Development Mode is where you do your analytics development. You will need to ch
 
 You can toggle between Production mode and Development mode, or different branches within Development Mode for browsing purpose. It is similar to branch switching in Git. -->
 
-Please refer to [this document](/docs/as-code/development/dev-prod-mode) to learn more about the difference between the two modes.
+Please refer to [this document](as-code/development/dev-prod-mode) to learn more about the difference between the two modes.
 
 ## Managing branches for Development Mode
 
@@ -117,7 +117,7 @@ If there are branches that are no longer useful for development and you want to 
 
 However, do note that even if you delete a branch, if that branch still exists in another repository of another user and he (or she) pushes it back to System repository, it will be once again presented to your branch list.
 
-The reason for this is that you can only delete branches in your user repository and system repository, you will be unable to touch other people's repository. 
+The reason for this is that you can only delete branches in your user repository and system repository, you will be unable to touch other people's repository.
 
 ## Deploying to Production (Go Live)
 
@@ -144,9 +144,9 @@ The merge cannot be executed automatically since **Git** cannot determine what c
 ![](https://cdn.holistics.io/docs/aml/merge-conflicts.png)
 
 To resolve a merge conflict, follow these steps:
-1. **Select which changes you want to keep**: their branches, your branches or both. If you want to discard a change, simply delete the corresponding code section. 
-2. **Delete** the conflict markers. 
-3. **Commit** your changes. 
+1. **Select which changes you want to keep**: their branches, your branches or both. If you want to discard a change, simply delete the corresponding code section.
+2. **Delete** the conflict markers.
+3. **Commit** your changes.
 
 
 ## Syncing with External Repository
@@ -165,7 +165,7 @@ Holistics supports syncing from System repository into your own external Git rep
 
 ## Reverting to a previous version
 
-:::info 
+:::info
 
 The following section is a **workaround** as Holistics 4.0 does not support revert feature natively. You should preferably have basic Git proficiency before following this guide.
 :::
@@ -176,24 +176,24 @@ The following section is a **workaround** as Holistics 4.0 does not support reve
 To revert an AML project to a previous version, you will need to go through these steps:
 
 ### Step 1: Pull the production branch from the remote host to your local machine
-   
-Run Git `pull` command to pull the code from the production branch to your local machine. 
 
-Typically, you will have either `master` or `main` branch as your [production branch](/docs/git-version-control/index.md#managing-branches-for-development-mode). 
+Run Git `pull` command to pull the code from the production branch to your local machine.
+
+Typically, you will have either `master` or `main` branch as your [production branch](/docs/git-version-control/index.md#managing-branches-for-development-mode).
 
 ```json
 git pull origin <your_production_branch_name_here>
 ```
 ### Step 2: Revert the code to the desired version using Git
 
-First, check Git history to find the SHA-1 hash of the version you would like to revert. You can use Git `log` command to do this. 
+First, check Git history to find the SHA-1 hash of the version you would like to revert. You can use Git `log` command to do this.
 
 ```json
 // in your local AML folder
 git log
 ```
 
-Then, you can use either Git `revert` or `reset` to revert the code. 
+Then, you can use either Git `revert` or `reset` to revert the code.
 
 ```json
 git revert $commit_hash OR git reset HEAD~$commit_head
@@ -210,24 +210,24 @@ Below are the fundamental differences between the two commands:
 Because of their differences, we would advise that:
 
 - **You should use `git revert $commit_hash` if you have found some “bad” commits in your code and want to remove them without affecting other commits.**
-    
+
     For example, if your working tree looks like this:
-    
+
     ```json
-    commit A -> B -> C -> D 
+    commit A -> B -> C -> D
     ```
-    
+
     Let’s say the production branch is pointing to commit D. You have decided that commit A is bad. Executing `git revert commit_A` will create another commit to undo the changes made in commit A, while keeping B, C, D intact.
-    
+
 - **You should use `git reset --hard HEAD~$commit_hash` if you want to undo all the changes up to a particular version.**
-    
+
     For example, if your working tree looks like this:
-    
+
     ```json
-    commit A -> B -> C -> D 
+    commit A -> B -> C -> D
     ```
-    
-    Let’s say the production branch is pointing to commit D. You have decided that commit B,C,D is wrong, and you want to reset everything back to commit A. Executing `git reset --hard HEAD~commit_A` will reset the code back to where it was at commit A, and remove B, C, D in the process. Additionally, the HEAD would now be pointed at commit A. 
+
+    Let’s say the production branch is pointing to commit D. You have decided that commit B,C,D is wrong, and you want to reset everything back to commit A. Executing `git reset --hard HEAD~commit_A` will reset the code back to where it was at commit A, and remove B, C, D in the process. Additionally, the HEAD would now be pointed at commit A.
 
     We can see that `git reset` is more “dangerous” than `git revert`, and have the potential to remove other people’s works from the project if we aren’t careful. Therefore, please use it responsibly!
 
@@ -241,7 +241,7 @@ git push origin <your_production_branch_name_here>
 ```
 ### Step 4: In Holistics, pull the new code from the remote host
 
-After you have made changes to your **External Repository**, the **System Repository** in Holistics will detect the changes and prompt you to pull the new changes to keep the two repository in sync. 
+After you have made changes to your **External Repository**, the **System Repository** in Holistics will detect the changes and prompt you to pull the new changes to keep the two repository in sync.
 
 To fetch the new code, click **Pull changes from remote** to sync the new code to your working repository.
 
