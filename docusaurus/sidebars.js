@@ -489,20 +489,20 @@ module.exports = {
       label: 'About Holistics 4.0',
       items: [
         'as-code/intro',
-        'docs/3.0-vs-4.0',
-        'docs/3.0-to-4.0-migration',
+        'as-code/3.0-vs-4.0',
+        'as-code/3.0-to-4.0-migration',
       ]
     },
     {
       type: 'category',
       label: 'Development Workflow',
       items: [
-        'docs/as-code/get-started',
-        'docs/as-code/development/project',
-        'docs/as-code/development/dev-prod-mode',
+        'as-code/get-started',
+        'as-code/development/project',
+        'as-code/development/dev-prod-mode',
         'docs/as-code/refresh-model',
         'docs/as-code/reporting-validation',
-        'docs/as-code/development/index-aml-file',
+        'as-code/development/index-aml-file',
         'docs/query-parameters',
       ],
     },
@@ -825,7 +825,7 @@ module.exports = {
           type: 'category',
           items: ['faqs/redshift-avg-function-rounds-results'],
         },
-    
+
         {
           label: 'Airflow',
           type: 'category',

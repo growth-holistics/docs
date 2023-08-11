@@ -37,7 +37,7 @@ In **Production Mode**, you have access to the finalized version of your data mo
   and watch it with your favorite video player!
 </video>
 
-In Development Mode, you can see the effects of your modeling changes in the Reporting layer while developing. 
+In Development Mode, you can see the effects of your modeling changes in the Reporting layer while developing.
 
 Once you're happy with your changes, you can save and deploy them into production, where they then will be viewable by everyone.
 
@@ -51,9 +51,9 @@ However, while you are in the Development, you cannot modify any Reporting Items
 
 ## Getting your changes from Development to Production
 
-Once you are happy with your changes in Development, you can Deploy to Production and allowing your Business Users to explore and get insights from the Ready-to-use Dataset in the Reporting layer. 
+Once you are happy with your changes in Development, you can Deploy to Production and allowing your Business Users to explore and get insights from the Ready-to-use Dataset in the Reporting layer.
 
-There are some notes about Holistics deployment 
+There are some notes about Holistics deployment
 
-- **[Only applicable to AML 1.0]** Do remember to include the dataset you want to deploy in the `index.aml` file. For more information regarding this file, refer to [the index.aml file](index-aml-file.md).
+- **[Only applicable to AML 1.0]** Do remember to include the dataset you want to deploy in the `index.aml` file. For more information regarding this file, refer to [the index.aml file](/as-code/development/index-aml-file).
 - If you do not integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), while the project is being deployed, other people cannot save their changes.

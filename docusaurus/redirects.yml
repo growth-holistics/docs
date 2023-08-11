@@ -8,6 +8,24 @@ redirects:
   - src: /docs/as-code/
     dst: /as-code/
 
+  - src: /docs/3.0-vs-4.0
+    dst: /as-code/3.0-vs-4.0
+
+  - src: /docs/3.0-vs-4.0-migration
+    dst: /as-code/3.0-vs-4.0-migration
+
+  - src: /docs/as-code/get-started
+    dst: /as-code/get-started
+
+  - src: /docs/as-code/development/dev-prod-mode
+    dst: /as-code/development/dev-prod-mode
+
+  - src: /docs/as-code/development/index-aml-file
+    dst: /as-code/development/index-aml-file
+
+  - src: /docs/as-code/development/project
+    dst: /as-code/development/project
+
   - src: /docs/as-code/amql
     dst: /amql/
 
