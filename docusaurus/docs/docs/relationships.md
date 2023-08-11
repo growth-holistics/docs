@@ -4,7 +4,7 @@ description: "Holistics's Relationships feature visualizes connections between y
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+We think it would be best if you have a clear understanding of these concepts before reading this documentation:
 - [Data Model in Holistics](data-model)
 - [Dimensions and Measures of a Data Model](model-fields)
 :::
@@ -13,7 +13,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Admonition from '@theme/Admonition';
 
-Once you've created your data models, you can specify **how they should be joined together** by setting up Relationships. 
+Once you've created your data models, you can specify **how they should be joined together** by setting up Relationships.
 
 This step is needed for Holistics to build the right SQL query when you combine fields from different models to create a report.
 
@@ -22,7 +22,7 @@ This step is needed for Holistics to build the right SQL query when you combine 
 ![](https://cdn.holistics.io/docs/relationship/differences.png)
 
 
-For both versions, relationship is used to specify how data models are joined together. However: 
+For both versions, relationship is used to specify how data models are joined together. However:
 
 - In **Holistics 3.0**, relationship is **dependent** on the data models. It cannot exist without predefined data models.
 
@@ -36,15 +36,15 @@ For both versions, relationship is used to specify how data models are joined to
         —
         model my_model {
          ...
-        } 
-        relationship my_relationship { 
+        }
+        relationship my_relationship {
          ...
-        } 
+        }
 
       // ---------------------
       // Approach 2: Relationship defined in a Dataset file
       // File ecommerce.dataset.aml
-      dataset abc { 
+      dataset abc {
         models: [model_1, model_2]
         relationships: [ relationship_config ]
       }
@@ -52,7 +52,7 @@ For both versions, relationship is used to specify how data models are joined to
       // ---------------------
       // Approach 3: Relationship defined in a separated file
       // File relationship.aml
-      relationship aa { 
+      relationship aa {
         ...
       }
       ```
@@ -100,22 +100,22 @@ Once you define the relationships, Holistics shows you how the models are linked
   </Admonition>
 
 
-In **Holistics 4.0**, a relationship can be defined **in a dataset**, **in a model** or **as separate relationship files**. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax. 
+In **Holistics 4.0**, a relationship can be defined **in a dataset**, **in a model** or **as separate relationship files**. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax.
 
 - **Using the interactive UI to define Relationship:**
 
   Note that the current UI only supports defining dataset-level relationships, so this UI will only appear in dataset files, i.e files ending with `.dataset.aml`.
 
 <video src="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
+  Sorry, your browser doesn't support embedded videos,
   but don't worry, you can <a href="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4v">download it</a>
   and watch it with your favorite video player!
 </video>
 
 
 - **Using AML syntax to define Relationship programmatically:**
-  
-  You can define the relationship in a model file, or [define the relationship as a separate file](as-code/aml/relationship#defining-reusable-relationship) or [directly inside the dataset file](as-code/aml/relationship#defining-the-relationship-inside-the-dataset-file). 
+
+  You can define the relationship in a model file, or [define the relationship as a separate file](as-code/aml/relationship#defining-reusable-relationship) or [directly inside the dataset file](as-code/aml/relationship#defining-the-relationship-inside-the-dataset-file).
 
   Learn more about Relationship AML syntax by visiting [AML Relationship](as-code/aml/relationship).
 
@@ -124,10 +124,10 @@ In **Holistics 4.0**, a relationship can be defined **in a dataset**, **in a mod
 ```jsx
 // Relationship full form defined in dataset file
 RelationshipConfig {
-  rel: Relationship { 
+  rel: Relationship {
     type: 'many_to_one | one_to_one'
     from: ref('model_name','dimension_name')
-    to: ref('model_name','dimension_name') 
+    to: ref('model_name','dimension_name')
   }
   active: true | false
 }
@@ -161,7 +161,7 @@ relationship: [
   relationship(relationship_name, true|false)
 ]
 ``` -->
-  
+
 </TabItem>
 
 </Tabs>
@@ -170,7 +170,7 @@ relationship: [
 
 In some databases where foreign key constraints are already implemented, Holistics will automatically detect these constraints and turn them into relationships.
 
-Currently, this feature is available for the following databases: 
+Currently, this feature is available for the following databases:
 - PostgreSQL
 - MySQL
 - Microsoft SQL Server
@@ -191,7 +191,7 @@ select
     , sales_this_year
     , sales_last_year
 from this_year ty
-join last_year ly 
+join last_year ly
     on ty.city = ly.city and ty.month = ly.month -- using two keys
 ```
 
@@ -207,7 +207,7 @@ select
     , sales_this_year
     , sales_last_year
 from this_year ty
-join last_year ly 
+join last_year ly
     on concat(ty.city, ty.month) = concat(ly.city, ly.month) -- using one compound key
 ```
 
@@ -225,7 +225,7 @@ To join these two models, you will need a `products_merchants` junction model:
 
 After that, you are good to explore datasets with those 3 data models.
 
-<!-- 
+<!--
 The query for this junction model would look like this:
 ```sql
 select
@@ -253,15 +253,15 @@ If you create table models from those tables, we will rely on the foreign keys (
 
 :::info Note
 
-This issue will not occur if you define your model measures using [Holistics AML](/docs/as-code/get-started#table-model)
+This issue will not occur if you define your model measures using [Holistics AML](as-code/get-started#table-model)
 
 :::
 
 When you set relationships between models (many-to-one or one-to-one ), we assume that the fields at the "one" end is already unique.
 
-If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows. 
+If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows.
 
-This would result in the `fan-out error` in the Data Exploration window. 
+This would result in the `fan-out error` in the Data Exploration window.
 
 ![](https://cdn.holistics.io/docs/explore_data/fan-out.png)
 

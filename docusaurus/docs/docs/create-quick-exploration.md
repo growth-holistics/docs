@@ -33,7 +33,7 @@ When you set a row limit, Holistics will only display up to the number of rows y
 
 :::info Note
 
-This issue will not occur if you define your model measures using [Holistics AML](/docs/as-code/get-started#table-model)
+This issue will not occur if you define your model measures using [Holistics AML](as-code/get-started#table-model)
 
 :::
 

@@ -4,26 +4,26 @@ description: "Data model created when you import when loading data from other so
 ---
 
 :::caution
-Since Holistics 4.0 [does not support Extract & Load use cases](3.0-vs-4.0.md#notes), Import Model will not be available in Holistics 4.0.
-::: 
+Since Holistics 4.0 [does not support Extract & Load use cases](/as-code/3.0-vs-4.0.md#notes), Import Model will not be available in Holistics 4.0.
+:::
 
 ## Definition
 
 In Holistics, Import Model is a data model created when you want to **import data from other data source into SQL database** (EL in ELT).
 
-Under the hood, an Import Model is a data model coupled with an Extract-Load mechanism to help you load data from other data sources (CSV, Google Sheets, etc). 
+Under the hood, an Import Model is a data model coupled with an Extract-Load mechanism to help you load data from other data sources (CSV, Google Sheets, etc).
 
 ![Definition of Import model](https://cdn.holistics.io/docs/data_import/import-model/definition.png)
 
-> **Note:** Holistics's Import Model is designed for you to quickly get started with your reporting needs, and do not intend to replace full-fledged data integration solutions. 
+> **Note:** Holistics's Import Model is designed for you to quickly get started with your reporting needs, and do not intend to replace full-fledged data integration solutions.
 
 ## How It Works
 
 When creating an Import Model, this is what happens behind the scene:
 
 1. Holistics connects to your third-party source via its API and extracts the requested data.
-2. The downloaded data is then inserted into a destination table in your data warehouse.  
-3. When loading data into data warehouse, you can create a new table or append to or overwrite an existing table. 
+2. The downloaded data is then inserted into a destination table in your data warehouse.
+3. When loading data into data warehouse, you can create a new table or append to or overwrite an existing table.
 4. That table is then exposed as a data model in the Holistics modeling layer.
 
 ![Import model mechanism](https://cdn.holistics.io/docs/data_import/import-model/mechanism.png)
@@ -41,11 +41,11 @@ Import Model currently supports the following data sources:
 First, make sure your SQL data warehouse has [write permission](/docs/connect/create-db-user#read-only-or-write-permission), so that Holistics can write the data into the DW.
 
 Then, follow these steps:
-1. Go to **Data Modeling** page, click **Create -> Add Import Model**, or click the **(+)** next to the folder that you want to put your Import Model in. 
+1. Go to **Data Modeling** page, click **Create -> Add Import Model**, or click the **(+)** next to the folder that you want to put your Import Model in.
 2. Select a data source type. If there is no available data source of that type, you will be prompted to connect a relevant source (visit [Data Sources](connect/#supported-databases) for more details)
 3. Select the data you want to import.
 4. Change Destination Settings and Sync Configuration to your liking.
-5. Click **Create** to finish the process. 
+5. Click **Create** to finish the process.
 
 :::note Note:
  We do not support loading multiple flat files into one data model, each file will create a new import model
@@ -67,16 +67,16 @@ Advance Settings section gives you more granular control of your data import:
 
 ![](https://cdn.holistics.io/docs/readme/64ea528-Destination.png)
 
-#### Table Destination 
+#### Table Destination
 Here you can specify the schema and the table name to write your data to.
 
-- The Schema Name will default to the Default Schema that you selected when you first connected your data source. 
+- The Schema Name will default to the Default Schema that you selected when you first connected your data source.
 - The Table Name by default will be prefixed with `persisted_` . If a table with the same name already existed in the schema, the new name will be suffixed with a random number to differentiate it. However, you can choose to overwrite the existed table.
 
 For example, your Source `Table name` is **Users** and the `Default Schema` in your Destination is **public**, then your corresponding table in the destination will be **public.persisted_users**.
 
 #### Refresh Schedule
- 
+
 By setting the Refresh Schedule, the persisted table can be automatically updated with new data. The default option is `Daily at 7:00`.
 
 ### Import Modes
@@ -90,14 +90,14 @@ Currently Holistics support Full, Append and Incremental/Upsert modes. For more 
 
 #### Destination Column Name
 
-Source Column names could be arbitrary if the data source is not a standardized one (for example CSV files, or Google Sheets). By default, Holistics will normalize the source column names (use all lowercase alpha-numeric characters and underscores). However, users should still pay attention to the different naming conventions supported by databases and make changes accordingly. 
+Source Column names could be arbitrary if the data source is not a standardized one (for example CSV files, or Google Sheets). By default, Holistics will normalize the source column names (use all lowercase alpha-numeric characters and underscores). However, users should still pay attention to the different naming conventions supported by databases and make changes accordingly.
 
 ![](https://cdn.holistics.io/docs/readme/1e38da2-Selection_806.png)
 
 #### Destination Data Type
 
 To best assist users when importing data, Holistics will:
-- Map your data to one of the Generic Data Types first (Whole Number, Decimal, TrueFalse, Date, DataTime, Text) 
+- Map your data to one of the Generic Data Types first (Whole Number, Decimal, TrueFalse, Date, DataTime, Text)
 - Then select the suitable data type in your destination database.
 
 For example, you want to import data from SQL Server and your destination Data Warehouse is Google BigQuery. The source table in SQL Server has columns in `BIGINT`, `INT`, `SMALLINT`, `TINYINT`. What will happen in Holistics:
@@ -118,7 +118,7 @@ In most cases, Holistics can interpret the data being loaded in and map your fie
 
 ![](https://cdn.holistics.io/docs/readme/9da5dba-nulldelete.png)
 
-**Nullable** 
+**Nullable**
 If this is checked, the column is allowed to have NULL. If unchecked, the loading operation will fail if there is a row in the column with no value. This particularly is useful when you want to validate your data logic.
 
 By default, all the columns in Sync Configuration will be Nullable
@@ -320,7 +320,7 @@ Currently, this option is not available for no-SQL Data Sources (Spreadsheet, CS
 :::
 
 ## Editing Import Model
-After creating the import model, you can still adjust its settings (destination and sync configuration). 
+After creating the import model, you can still adjust its settings (destination and sync configuration).
 
 You tend to edit the import model whenever:
 - You have set a field's Data Type incorrectly and the import job fails
@@ -334,9 +334,9 @@ In those cases, click on **Edit** in **Import Settings** and the Import Model 
 ## Refresh Source Structure of Import Model
 When your sources' structure has some changes (columns are added, deleted or renamed...):
 
-- In the case of  **Google Spreadsheet imports**, we do not automatically update the Source structure for you - you will need to click on the Re-validate button to get the updated structure. Note that this will also revert all of the column names and data types to default. 
+- In the case of  **Google Spreadsheet imports**, we do not automatically update the Source structure for you - you will need to click on the Re-validate button to get the updated structure. Note that this will also revert all of the column names and data types to default.
 
-- In the cases of **Database Table imports** (from PostgreSQL, MySQL, SQL Server, BigQuery), we will automatically update the Source structure for you. If there are new columns in your Source, they will appear in the Sync Configuration's field list but are not enabled. To include them in the sync, you will need to toggle them on. 
+- In the cases of **Database Table imports** (from PostgreSQL, MySQL, SQL Server, BigQuery), we will automatically update the Source structure for you. If there are new columns in your Source, they will appear in the Sync Configuration's field list but are not enabled. To include them in the sync, you will need to toggle them on.
 
 ![](https://cdn.holistics.io/docs/v3/data-models/import-models-restore-field.png)
 

@@ -4,7 +4,7 @@ description: "Holistics allows you to import data from Google Sheets into your d
 ---
 
 :::caution Important
-Please note that this feature is currently not supported for **Holistics 4.0**. See note 1 in [Feature Comparison docs](../docs/3.0-vs-4.0) for more information.
+Please note that this feature is currently not supported for **Holistics 4.0**. See note 1 in [Feature Comparison docs](/as-code/3.0-vs-4.0) for more information.
 :::
 
 ## Introduction
@@ -112,7 +112,7 @@ In order to successfully import dates to Holistics, the date formats need to be 
 
 If you are using specific Date formats in Google Sheets that are not formatted in a way that works with Holistics, there are two approaches to deal with this case:
 
-1. Change the date format of your date column to `YYYY-MM-dd` or `MM-dd-YYYY` from your Google Sheet file. 
+1. Change the date format of your date column to `YYYY-MM-dd` or `MM-dd-YYYY` from your Google Sheet file.
 2. Save your date column as String and when each time query you need to `cast` that value to Date with the right format to be read by Holistics.
 
 ### Refresh source
@@ -139,15 +139,15 @@ You can follow the instruction below:
 ## Limitation
 
 - Currently, Holistics doesn't support [incremental/upsert mode](https://docs.holistics.io/docs/storage-settings#incremental-mode) for Google Spreadsheet.
-    
+
     You will need to either use Full/Append import mode or if you want still to do incremental/upsert import, you could do it via other external tools like Fivetran or Stitch.
-    
+
 - There is currently no way to import several tabs at once. If your Google Sheet has multiple sheets/ tabs, we recommend importing each tab individually.
 
 ## Troubleshooting
 
 #### ERROR: "failedPrecondition: this operation is not supported for this document"
-When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter this error: 
+When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter this error:
 `failedPrecondition: this operation is not supported for this document`?
 
 This error happens normally because the file was saved in .xlsx extension and you need to converted it to Google Sheet format by choosing the option "Save as Google Sheets".
@@ -157,7 +157,7 @@ This error happens normally because the file was saved in .xlsx extension and yo
 
 #### To avoid causing any harm to our data, I want to grant Holistics READ-ONLY access to the database but still be able to import data to it
 
-Our recommended course of action is to create a designated schema in this database replica that does allow for WRITE access so you can specify that Holistics writes the Google Sheet to only this schema. 
+Our recommended course of action is to create a designated schema in this database replica that does allow for WRITE access so you can specify that Holistics writes the Google Sheet to only this schema.
 
 If your team gives [WRITE access](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission) only for this schema and keeps other schema access as READ-ONLY, Holistics will only be allowed to import tables and store transform model tables in this schema, and the operation fails if it attempts to select any other schema for the table destination.
 
@@ -165,7 +165,7 @@ Otherwise, your team needs to set up their own Extract-Load (EL) on your end to 
 
 #### (Redshift Only) I get the error 'stl_load_errors' when loading the sheet into the database
 
-The most likely reason is that your original Google Sheet data is not clean and some value does not match the data type specified. However, the exact error will need to be observed from the `stl_load_errors` table. 
+The most likely reason is that your original Google Sheet data is not clean and some value does not match the data type specified. However, the exact error will need to be observed from the `stl_load_errors` table.
 
 For more details, you can also run this simple query on your end:
 
