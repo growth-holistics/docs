@@ -23,8 +23,17 @@ redirects:
   - src: /docs/as-code/development/index-aml-file
     dst: /as-code/development/index-aml-file
 
+  - src: /docs/index-aml-file
+    dst: as-code/development/index-aml-file
+
   - src: /docs/as-code/development/project
     dst: /as-code/development/project
+
+  - src: /docs/as-code/refresh-model
+    dst: /as-code/refresh-model
+
+  - src: /docs/as-code/reporting-validation
+    dst: /as-code/reporting-validation
 
   - src: /docs/as-code/amql
     dst: /amql/
@@ -33,31 +42,43 @@ redirects:
     dst: /guides/map/create-heatmap
 
   - src: /docs/query-parameter
-    dst: /docs/query-parameters
+    dst: /as-code/query-parameters
+
+  - src: /docs/query-parameters
+    dst: /as-code/query-parameters
 
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
 
   - src: /docs/as-code/external-git
-    dst: /docs/git-version-control/external-git
+    dst: /as-code/git-version-control/external-git
 
   - src: /docs/external-git
-    dst: /docs/git-version-control/external-git
+    dst: /as-code/git-version-control/external-git
+
+  - src: /docs/dbt-cli-integration
+    dst: /as-code/dbt-intergration/core
 
   - src: /docs/dbt-core-integration
-    dst: /docs/dbt-integration/core
+    dst: /as-code/dbt-integration/core
+
+  - src: /docs/dbt-integration/core
+    dst: /as-code/dbt-integration/core
 
   - src: /docs/dbt-cloud-integration
-    dst: /docs/dbt-integration/cloud
+    dst: /as-code/dbt-integration/cloud
+
+  - src: /docs/dbt-integration/cloud
+    dst: /as-code/dbt-integration/cloud
+
+  - src: /docs/aml/dbt-integration
+    dst: /as-code/dbt-integration
 
   - src: /docs/migrate-to-v4/check-product-version
     dst: /docs/check-product-version
 
   - src: /docs/migrate-to-v3/check-product-version
     dst: /docs/check-product-version
-
-  - src: /docs/index-aml-file
-    dst: /docs/as-code/development/index-aml-file
 
   - src: /docs/holistics-expression
     dst: /docs/expression
@@ -79,9 +100,6 @@ redirects:
 
   - src: /docs/aml/getting-started#deploy-to-production
     dst: /docs/as-code/get-started#deploy-to-production
-
-  - src: /docs/aml/dbt-integration
-    dst: /docs/dbt-integration
 
   - src: /docs/custom-dimensions-measures
     dst: /docs/model-fields
@@ -766,9 +784,6 @@ redirects:
 
   - src: /docs/monitoring-dashboard
     dst: /docs/monitoring-dashboard-intro
-
-  - src: /docs/dbt-cli-integration
-    dst: /docs/dbt-core-intergration
 
   - src: /docs/data-schedules
     dst: /docs/delivery/export-data

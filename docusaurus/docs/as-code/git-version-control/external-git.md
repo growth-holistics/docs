@@ -4,7 +4,7 @@ description: "Link your own Git repository to your Holistics analytics project."
 ---
 
 :::warning
-Ensure that your external Git repository must be **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc. 
+Ensure that your external Git repository must be **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc.
 :::
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
@@ -13,7 +13,7 @@ _(This feature is currently in active development. Please reach out if you want 
 
 - You can have a backup version of the analytics code.
 - You can apply proper data governance and quality control protocols by enforcing review (i.e [pull requests/merge requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)) before someone click *Deploy to production*.
-- You can leverage your own local editor (i.e VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently. 
+- You can leverage your own local editor (i.e VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently.
 
 
 ## How to connect to your External Git repository
@@ -35,14 +35,14 @@ _(This feature is currently in active development. Please reach out if you want 
     - Be sure to select **Allow write access** option because Holistics requires this setting in order to make and deploy changes.
     ![](https://cdn.holistics.io/docs/v4/git-integration/allow-write.png)
 6. Navigate back to the **Version Control Settings** page and click *Test connection*.
-7. Once the connection is successfully established, a new `master` branch appears in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the **Production** branch. 
+7. Once the connection is successfully established, a new `master` branch appears in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the **Production** branch.
 
 ### Important Notes
 - Any changes made in Holistics will be synced to the **External Repository** at the corresponding branches
-- Any changes merged into the `master` branch in **Git** will be reflected in the Holistics. However, **it won't affect your production directly**. You will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can click *Deploy to production*. 
+- Any changes merged into the `master` branch in **Git** will be reflected in the Holistics. However, **it won't affect your production directly**. You will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can click *Deploy to production*.
 
 ## The workflow when using AML studio with External Git repository
-Besides 3 simple [steps](/docs/git-version-control/index.md#how-it-works) when using Holistics' default repository, the workflow should include a manually enforced Pull Request (PR) process in External Git Repository. 
+Besides 3 simple [steps](/as-code/git-version-control/index.md#how-it-works) when using Holistics' default repository, the workflow should include a manually enforced Pull Request (PR) process in External Git Repository.
 
 ![The workflow when using AML studio with External Git repository](https://cdn.holistics.io/docs/as-code/aml_wf_with_git.jpg)
 

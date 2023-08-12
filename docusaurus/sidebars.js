@@ -500,27 +500,27 @@ module.exports = {
         'as-code/get-started',
         'as-code/development/project',
         'as-code/development/dev-prod-mode',
-        'docs/as-code/refresh-model',
-        'docs/as-code/reporting-validation',
+        'as-code/refresh-model',
+        'as-code/reporting-validation',
         'as-code/development/index-aml-file',
-        'docs/query-parameters',
+        'as-code/query-parameters',
       ],
     },
     {
       type: 'category',
       label: 'Git Version Control',
       items: [
-        'docs/git-version-control/index',
-        'docs/git-version-control/external-git',
+        'as-code/git-version-control/index',
+        'as-code/git-version-control/external-git',
       ]
     },
     {
       type: 'category',
       label: 'dbt Integration',
       items: [
-        'docs/dbt-integration/index',
-        'docs/dbt-integration/core',
-        'docs/dbt-integration/cloud',
+        'as-code/dbt-integration/index',
+        'as-code/dbt-integration/core',
+        'as-code/dbt-integration/cloud',
       ]
     },
     {
