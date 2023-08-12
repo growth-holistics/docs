@@ -4,15 +4,15 @@ sidebar_label: Persistence Query Model
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Storage Settings (or Persistence)](../storage-settings)
-- [Create Storage Settings (or Persistence) for 4.0 Query Model](../transform-models#enable-storage-settings-model-persistence-for-holistics-40)
+- [Storage Settings (or Persistence)](/docs/storage-settings)
+- [Create Storage Settings (or Persistence) for 4.0 Query Model](/docs/transform-models#enable-storage-settings-model-persistence-for-holistics-40)
 :::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 :::info
- Only the Production version of your Persistence(s) will be executed. Therefore, please remember to **DEPLOY TO PRODUCTION** when you create (or modify) a Persistence for Holistics to execute it properly. 
+ Only the Production version of your Persistence(s) will be executed. Therefore, please remember to **DEPLOY TO PRODUCTION** when you create (or modify) a Persistence for Holistics to execute it properly.
 :::
 
 ## What is Persistence?
@@ -51,7 +51,7 @@ Full Persistence is the process of rebuilding the whole persisted table each tim
 
 In order to execute Full Persistence, just simply add a `FullPersistence` config after persistence param
 
-The FullPersistence config includes 
+The FullPersistence config includes
 
 - `schema`: schema name that the persisted table will be written into
 - `view_name` (optional): allow Holistics to create a view table (in addition to the `persisted_table`) with a consistent name in your database’s schema, so that you can reliably query it via SQL from outside of Holistics
@@ -108,7 +108,7 @@ Model cancelled_orders {
 
   // Dependent models
   models: [orders]
-  query: @sql 
+  query: @sql
     SELECT {{ #orders.* }} FROM {{ #orders }}
     WHERE {{ #orders.status }} = 'cancelled'
   ;;
@@ -241,7 +241,7 @@ By setting the `on_cascade` key to ‘**rebuild**’, the persisted table of the
 
 #### Reuse cascade
 
-By setting the `on_cascade` key to ‘**reuse**’, the persisted table of the current model will be reused in the downstream persistence models. Do note that if the Persistence is triggered by a schedule (in `schedule.aml` file), it will be rebuilt and disregarded `on_cascade` setting. 
+By setting the `on_cascade` key to ‘**reuse**’, the persisted table of the current model will be reused in the downstream persistence models. Do note that if the Persistence is triggered by a schedule (in `schedule.aml` file), it will be rebuilt and disregarded `on_cascade` setting.
 
 For the most part, you should only use 'reuse' in these two scenarios:
 

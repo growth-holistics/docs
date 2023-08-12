@@ -5,7 +5,7 @@ description: "Set up automatic metadata synchronization between dbt Cloud and Ho
 
 ## Introduction
 
-This document provides information on how to use **dbt integration feature** to setup automatic metadata sync between dbt Cloud and Holistics. 
+This document provides information on how to use **dbt integration feature** to setup automatic metadata sync between dbt Cloud and Holistics.
 
 ## Pre-requisites
 
@@ -24,9 +24,9 @@ This document provides information on how to use **dbt integration feature** to 
 
 ### Step 1: Generate dbt Cloud Service Token with read-only permissions
 
-<video src="http://cdn.holistics.io/docs/dbt-cloud-integration/generate-service-token.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/dbt-cloud-integration/generate-service-token.mp4">download it</a>
+<video src="https://cdn.holistics.io/docs/dbt-cloud-integration/generate-service-token.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/dbt-cloud-integration/generate-service-token.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -39,14 +39,14 @@ Remember to copy the Service Token that you have generated!
 ![](https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-integration-job.png)
 
 - Add dbt Cloud connection.
-  - Add Service Account Token that you have created in step 1 
+  - Add Service Account Token that you have created in step 1
   - Add Account ID (can be retrieved in the URL `https://cloud.getdbt.com/next/settings/accounts/{{account_id}}`.
 - Add dbt Integration job.
-    - Add the dbt Job ID that you want to sync dbt metadata with Holistics 
+    - Add the dbt Job ID that you want to sync dbt metadata with Holistics
         - There could be multiple Job IDs that run on different environments and target different data sources / schemas. So you need to choose which Job ID you want to sync with Holistics
-        - You can get the dbt Cloud job by going to that Job in dbt Cloud and checking via the URL `https://cloud.getdbt.com/next/deploy/{{account_id}}/projects/{{project_id}}/jobs/{{job_id}}` 
-- Link that dbt Integration Job with a Data Source that you have already connected in Holistics. 
-- Connect and Execute. 
+        - You can get the dbt Cloud job by going to that Job in dbt Cloud and checking via the URL `https://cloud.getdbt.com/next/deploy/{{account_id}}/projects/{{project_id}}/jobs/{{job_id}}`
+- Link that dbt Integration Job with a Data Source that you have already connected in Holistics.
+- Connect and Execute.
 - After the dbt Integration Job executes successfully, all the metadata (descriptions, dependencies graph) in dbt will be synced automatically with related **Holistics Table Models** via the **Data Source name** (done in step 5.2) and **Source Table Name**. This is the same with [dbt CLI integration](core).
 
 ![](https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-sync.png)

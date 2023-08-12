@@ -61,7 +61,7 @@ with val as (
   from {{#ecommerce_order_items oi}}
   left join {{#ecommerce_products p}} on {{ #oi.product_id }} = {{ #p.id }}
 )
-    
+
 select
   {{ #o.* }}
   , val.total_value
@@ -80,16 +80,16 @@ It is **recommended** that you use models all the time for consistency and ensur
 This syntax is only available in Holistics 3.0.
 :::
 
-When defining custom dimensions or measures, to refer to a dimension or measure in the same model, the syntax is: `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`. 
+When defining custom dimensions or measures, to refer to a dimension or measure in the same model, the syntax is: `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`.
 
-`THIS` keyword is an alias to refer to the current model. 
+`THIS` keyword is an alias to refer to the current model.
 
 ![](https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png)
 
 ### {{#SOURCE.column_name }} syntax usage
 
 :::info
-This syntax is mostly used to create [4.0 Field definitions](../as-code/aml/field). 
+This syntax is mostly used to create [4.0 Field definitions](/as-code/aml/field).
 :::
 
 `{{ #SOURCE.column_name }}` references a column in the table that is connected to the table model you’re working on.
@@ -108,13 +108,13 @@ dimension email {
 
 ## Using model syntax for better query performance
 
-When you are selecting from a [Table Model](/docs/table-models.md), or a persisted [Transform Model](/docs/transform-models.md), if you use Holistics's field reference syntax, Holistics will be able to select only the necessary fields to be inserted into the CTE. 
+When you are selecting from a [Table Model](/docs/table-models.md), or a persisted [Transform Model](/docs/transform-models.md), if you use Holistics's field reference syntax, Holistics will be able to select only the necessary fields to be inserted into the CTE.
 If normal SQL syntax is used, the engine will need to insert **all the fields in the base table** into the CTE.
 
 For example, selecting from a Table Model created from a table with more than 20 fields, using normal SQL syntax:
 
 ```sql
-select 
+select
   id
   , name
   , property_type
@@ -129,7 +129,7 @@ The resulting query will include all the fields:
 If you use Holistics's syntax:
 
 ```sql
-select 
+select
   {{#l.id}}
   , {{#l.name}}
   , {{#l.property_type}}

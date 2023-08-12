@@ -55,11 +55,11 @@ values={[
   <TabItem value="3.0">
 
   ### Creating 3.0 Dataset
-  
+
   To create a Dataset, you can go to <b>Datasets</b> section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
 
   First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
-  
+
 ![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
 
 In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models.
@@ -77,12 +77,12 @@ You also have the option to create a Dataset directly from Data Models to explor
     <p>  Please refer to <a href="as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available parameters and their example usage.</p>
   </Admonition>
 
-Go to **Modeling 4.0** tab and create a new dataset in your AML project. 
+Go to **Modeling 4.0** tab and create a new dataset in your AML project.
 
 ![](https://cdn.holistics.io/docs/best-practices-dataset/add-new-dataset-4.0.png)
 
 
-Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`. 
+Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`.
 
   </TabItem>
 
@@ -126,7 +126,7 @@ Dataset dataset_name {
 
 // 4. Define your Dataset's relationships
   relationships: [
-    
+
     // define many-to-one relationship
     relationship(model_a.field_name > model_b.field_name, true)
 
@@ -156,7 +156,7 @@ Dataset dataset_name {
   ]
 
   // 3. Define your Dataset's relationships
-  relationships: [ 
+  relationships: [
     // Define many-to-one relationship
     relationship(model_a.field_name > model_b.field_name, true)
 
@@ -166,7 +166,7 @@ Dataset dataset_name {
 }
 ```
 
-For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md)
+For more information about **relationship syntax**, please go to this [doc](/as-code/aml/relationship.md)
 
   </TabItem>
 </Tabs>
@@ -278,7 +278,7 @@ In some cases, you will see we apply SELECT DISTINCT in the underlying query for
 
 First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](/faqs/fan-out-issue.md)
 
-Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data. 
+Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data.
 
 ## Show items with no data
 

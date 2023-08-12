@@ -3,10 +3,10 @@ title: "Calculate Percent of Total"
 ---
 
 :::info
-Use AQL to do this simpler and faster: [Percent of Total](/guides/aql-percent-of-total)
+Use AQL to do this simpler and faster: [Percent of Total](/as-code/guides/aql-percent-of-total)
 :::
 
-Percent of Total enables you to find the percent distribution of a measure, broken down by one or many dimensions. 
+Percent of Total enables you to find the percent distribution of a measure, broken down by one or many dimensions.
 In this guide, I will walk you through the detailed steps on how to find the percentage of a value in the total with Holistics modeling.
 
 ![](https://cdn.holistics.io/docs/guides/percent-of-total/intro.png)
@@ -63,42 +63,42 @@ $\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨�
 ### Using transform model
 
 1. First, we build the `percent_of_total_per_category (category, total_by_cate, total)` model where `total_by_cate` measures how many quantities are in each category, and `total` is the total sales of all categories in the denominator.
-    
-    We do that by creating two subqueries to calculate the numerator `total_by_cate` and the denominator `total` and then, join them **ON TRUE** 
-    
+
+    We do that by creating two subqueries to calculate the numerator `total_by_cate` and the denominator `total` and then, join them **ON TRUE**
+
     ```sql
     with pt_all as (
-      select 
+      select
         sum(quantity) as total
       from
         {{ #percentage_of_total_raw t1}}
         ) -- to calculate denominator (total)
     ,
     pt_sale_by_cate as (
-      select 
+      select
         category,
         sum(quantity) as total_by_cate
       from
-        {{ #percentage_of_total_raw }} 
+        {{ #percentage_of_total_raw }}
       group by 1
         ) -- to calculate numerator (total_by_cate)
-        
-    select 
+
+    select
       pt_sale_by_cate.category,
       pt_sale_by_cate.total_by_cate ,
-      pt_all.total 
+      pt_all.total
     from pt_all join pt_sale_by_cate on true
     ```
-    
+
 2. Put the data model in a data set and calculate percentage with business calculation
-    
+
     To get the **percent of total per category**, we will create a new measure called **% per category** which divides **`total_by_cate`** by **`total`**
-    
+
     ```sql
     sum(total_by_cate) / max(total)
-    
+
     ```
-    
+
 
 ### Building the chart
 
@@ -119,7 +119,7 @@ The percentages will be listed in the legend, alongside the records to which the
 
 > ***Note:***
 A pie chart is often used to compare each group’s contribution to the whole, as opposed to comparing groups to each other.
-> 
+>
 
 ## Use case 2: The percent of total per category and country for each day
 
@@ -135,33 +135,33 @@ $\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨�
 
 ### Overall data transformation
 
-Using the base model `percentage_of_total_raw`, you can simply measure the numerator using **aggregate function `SUM`** in the exploration UI. 
+Using the base model `percentage_of_total_raw`, you can simply measure the numerator using **aggregate function `SUM`** in the exploration UI.
 
 You will need an `orders_total_not_broke_down_by_category` model to calculate the total sales of all categories on each day in the denominator.
 
-In order to get the single entry point for 2 models, you need a date dimension model (`date_dim` model) and join it with `percentage_of_total_raw` and `orders_total_not_broke_down_by_category` using a created common `date` field in all 3 models 
+In order to get the single entry point for 2 models, you need a date dimension model (`date_dim` model) and join it with `percentage_of_total_raw` and `orders_total_not_broke_down_by_category` using a created common `date` field in all 3 models
 
 ![](https://cdn.holistics.io/docs/guides/percent-of-total/usecase2.png)
 
 > ***Note:***
 In this case, the denominator number is the total sum grouped by each date. That's why we chose `date_dim` model as a junction model. In other quarters, we use `date_dim` model to compare metrics from different models by date.
-> 
+>
 
 ### Create Orders Total Not Broken Down By Category model
 
 ```sql
-select 
+select
 	{{ #t1.order_created_date }},
 	{{ #t1.country_name }},
 	-- **We remove the category column here** {{ #t1.category }},
 	sum({{ #t1.quantity }}) as quantity
-from {{ #percentage_of_total_raw t1}} 
+from {{ #percentage_of_total_raw t1}}
 group by 1,2
 ```
 
 ### Joining the models
 
-To add the `orders_total_not_broke_down_by_category` model to the same exploration with `percentage_of_total_raw`, we have to link them somehow. 
+To add the `orders_total_not_broke_down_by_category` model to the same exploration with `percentage_of_total_raw`, we have to link them somehow.
 
 An experienced modeler might notice that we can create a ‘1 - n’ relationship from  `orders_total_not_broke_down_by_category` to `percentage_of_total_raw` by creating a `join_key` to both the original model and the total model like `country_name || '-' || CAST(date as text)`. The problem with that approach is that only the total from countries that exist in a category would show up.
 
@@ -176,9 +176,9 @@ The recommended way to deal with this is to create a `[date_dim` model](https://
 `date_dim` - a created common model to be the base of JOIN operations
 
 ```sql
-select 
-  generate_series( min({{ #a.order_created_date }}), max({{ #a.order_created_date }}),'1d')::date as dates 
-from 
+select
+  generate_series( min({{ #a.order_created_date }}), max({{ #a.order_created_date }}),'1d')::date as dates
+from
   {{ #percentage_of_total_raw a}}
 ```
 
@@ -222,7 +222,7 @@ Here is an example to show how the chart looks and acts using Column chart with 
 
 ### Displaying using Pivot Tables
 
-Drag your  `category` to "Rows", **Day** `order_created_date` to "Columns"  and `percentage_of_total_raw.quantity` , `orders_total_not_broke_down_by_category.quantity` to "Values" set to Sum. 
+Drag your  `category` to "Rows", **Day** `order_created_date` to "Columns"  and `percentage_of_total_raw.quantity` , `orders_total_not_broke_down_by_category.quantity` to "Values" set to Sum.
 
 Add the calculation `% for each day` to "Values".
 
@@ -232,7 +232,7 @@ Go to "Styles" to enable your Column Totals and Sub Total. Now you have all your
 
 ### Dashboard filters
 
-Right now, the filter can only be mapped to one field in one data model of the dataset so you'll have to create two filters, one to filter the numerator, one to filter the denominator. 
+Right now, the filter can only be mapped to one field in one data model of the dataset so you'll have to create two filters, one to filter the numerator, one to filter the denominator.
 
 ## Other Notes
 
@@ -244,14 +244,14 @@ For example, in use case 2, each measure on the table is expressed as a percenta
 
 ### Preserve “Percent of Total” when using dashboard filter
 
-If you want to filter out one or more of your dimensions, the ‘percent of total figure’ changes because the ‘total’ which is used in the denominator computation changes too to reflect the loss of the dimension members. 
+If you want to filter out one or more of your dimensions, the ‘percent of total figure’ changes because the ‘total’ which is used in the denominator computation changes too to reflect the loss of the dimension members.
 
 In some cases, you will want to keep the original percentage (of the whole underlying data) while just displaying the dimension members you are interested in.
-or example, we have a table for Sales per category. 
+or example, we have a table for Sales per category.
 
 ![](https://cdn.holistics.io/docs/guides/percent-of-total/intro.png)
 
-When we set a dashboard filter to only show Category = Category1, then the percent will be changed to 100%, as all other categories were excluded from the total. 
+When we set a dashboard filter to only show Category = Category1, then the percent will be changed to 100%, as all other categories were excluded from the total.
 
 Suppose that you want to keep the original percent of Category1 (25%).
 

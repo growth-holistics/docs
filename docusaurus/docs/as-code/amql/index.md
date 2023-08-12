@@ -1,5 +1,5 @@
 ---
-slug: "/amql/"
+slug: "/as-code/amql/"
 title: "About AMQL"
 # sidebar_label: "What is AMQL"
 description: "Enable data analysts to define analytics logic in code. Designed for anyone who works with analytics queries and want better reusability, composability, development productivity than currently possible."

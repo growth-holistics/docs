@@ -5,8 +5,8 @@ sidebar_label: 'Table Model'
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Table Model](../../table-models)
-- [Create an AML Table Model](../../table-models#creating-a-40-table-model)
+- [Table Model](/docs/table-models)
+- [Create an AML Table Model](/docs/table-models#creating-a-40-table-model)
 :::
 
 <!-- ## Intro
@@ -22,7 +22,7 @@ Model model_name {
   description: ""
   owner: 'user@your-domain.com'
   data_source_name: 'data_source_name'
-  
+
   table_name: '"schema"."table_name"'
 
   dimension dimension_name_1 {
@@ -57,7 +57,7 @@ import              | Add files to a model
 models              | Add models to be used in the querying
 type                | Model type (whether it is Table model or SQL model)
 label               | Specifies how the model will appear in the Ready-to-explore Dataset
-description         | Add model description 
+description         | Add model description
 owner               | Define who should be in charge of managing the current model
 table_name          | Changes the SQL table on which a model is based
 data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)
