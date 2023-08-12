@@ -560,6 +560,7 @@ module.exports = {
       label: 'Common Patterns',
       items: [
         'as-code/guides/aql-percent-of-total',
+        'guides/aql-acquisition-cohort', 
       ],
     },
     {
