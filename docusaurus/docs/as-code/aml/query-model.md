@@ -5,8 +5,8 @@ sidebar_label: 'Query Model'
 
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Transform Model (Query Model) concept](../../transform-models)
-- [Create a 4.0 Transform Model (Query Model)](../../transform-models#create-40-transform-model)
+- [Transform Model (Query Model)](/docs/transform-models)
+- [Create a 4.0 Transform Model (Query Model)](/docs/transform-models#create-40-transform-model)
 :::
 
 import Tabs from '@theme/Tabs';
@@ -37,10 +37,10 @@ Model model_name {
   description: ""
   owner: 'user@your-domain.com'
   data_source_name: 'data_source_name'
-  
+
   models: [model_a, model_b]
   query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
-  
+
   dimension dimension_name_1 {
     // dimension 1 definition
     label: 'Dimension Label 1'
@@ -77,10 +77,10 @@ Model model_name {
   description: ""
   owner: 'user@your-domain.com'
   data_source_name: 'data_source_name'
-  
+
   models: [model_a, model_b]
   query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
-  
+
   dimension dimension_name_1 {
     // dimension 1 definition
     label: 'Dimension Label 1'
@@ -120,7 +120,7 @@ values={[
   <TabItem value="1.0">
 
 ```jsx
-// import cities model and countries model to this file 
+// import cities model and countries model to this file
 
 import '../base-model/cities.model.aml' {cities}
 import '../base-model/countries.model.aml' {countries}
@@ -130,8 +130,8 @@ Model location {
   label: 'Location'
   data_source_name: 'demodb'
   models: [cities, countries]
-  
-  query: @sql 
+
+  query: @sql
     select {{ #ci.id }} as city_id
         , {{ #ci.name }} as city_name
         , {{ #co.code }} as country_code
@@ -140,7 +140,7 @@ Model location {
     from {{ #cities as ci }}
       left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
 
-  
+
   dimension city_id {
     label: 'City Id'
     type: 'number'
@@ -180,8 +180,8 @@ Model location {
   label: 'Location'
   data_source_name: 'demodb'
   models: [cities, countries]
-  
-  query: @sql 
+
+  query: @sql
     select {{ #ci.id }} as city_id
         , {{ #ci.name }} as city_name
         , {{ #co.code }} as country_code
@@ -190,7 +190,7 @@ Model location {
     from {{ #cities as ci }}
       left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
 
-  
+
   dimension city_id {
     label: 'City Id'
     type: 'number'
@@ -230,7 +230,7 @@ import              | Add files to a model
 models              | Add models to be used in the querying
 type                | Model type (whether it is Table model or SQL model)
 label               | Specifies how the model will appear in the Ready-to-explore Dataset
-description         | Add model description 
+description         | Add model description
 owner               | Define who should be in charge of managing the current model
 table_name          | Changes the SQL table on which a model is based
 data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)

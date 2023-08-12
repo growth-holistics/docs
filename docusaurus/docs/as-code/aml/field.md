@@ -4,9 +4,9 @@ sidebar_label: "Dimension & Measure"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Dimensions & Measure](../../model-fields)
-- [Create an AML Dimension](../../model-fields#adding-40-dimension-to-data-model)
-- [Create an AML Measure](../../model-fields#adding-40-measure-to-data-model)
+- [Dimensions & Measure](/docs/model-fields)
+- [Create an AML Dimension](/docs/model-fields#adding-40-dimension-to-data-model)
+- [Create an AML Measure](/docs/model-fields#adding-40-measure-to-data-model)
 :::
 
 _(This feature is currently in active development. Please reach out if you want to become beta tester)_
@@ -39,7 +39,7 @@ Model orders {
     dimension status {
       label: 'Status'
       type: 'text'
-      // If you don't include this line, Holistics will automatically use the table's column that bear the 
+      // If you don't include this line, Holistics will automatically use the table's column that bear the
       // same name with the dimension (i.e status).
       definition: @sql {{ #SOURCE.status }};;
   }
@@ -140,7 +140,7 @@ aggregation_type    | Specify the aggregate function of the measure (sum/count/c
 
 The SQL definition for measures takes one of two forms:
 
-- Performing aggregate function (sum, count, count_distinct, avg, etc.) using our operation as described in [dimension section](/docs/as-code/aml/field#sql-definition-of-dimension) above
+- Performing aggregate function (sum, count, count_distinct, avg, etc.) using our operation as described in [dimension section](/as-code/aml/field#sql-definition-of-dimension) above
 - A value which is calculated based on several other measures
 
 For example, if we wanted to calculate the total users:

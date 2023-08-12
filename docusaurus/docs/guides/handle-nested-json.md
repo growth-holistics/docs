@@ -33,7 +33,7 @@ If you are **dealing with a JSON array**, the solution is to unnest the array in
 **With with non-array JSON**, we can either:
 
 - Create **Custom Field** that extracts specific values from the JSON object, or
-- Flatten the nested object into a separate model using **[Holistics SQL Transform Model](../docs/transform-models)**.
+- Flatten the nested object into a separate model using **[Holistics SQL Transform Model](/docs/transform-models)**.
 
 ![](https://cdn.holistics.io/docs/handle-nested-json/high-level.png)
 
@@ -72,7 +72,7 @@ Given the column **info** that contains JSON objects storing order information. 
 { "customer": "Raju Kumar", "items": {"product": "coffee", "qty": 6}}
 ```
 
-1. **(Optional)** Create a [Table Model](../docs/as-code/aml/table-model) from your table.
+1. **(Optional)** Create a [Table Model](/as-code/aml/table-model) from your table.
 
   ![](https://cdn.holistics.io/docs/handle-nested-json/01.png)
 
@@ -182,13 +182,13 @@ from {{ #inventories_proper inv }}
 
 
 
-Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **order_info** column into a separate **[Query Model (Transform Model)](../docs/as-code/aml/query-model)**, **order_info**.
+Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **order_info** column into a separate **[Query Model (Transform Model)](/as-code/aml/query-model)**, **order_info**.
 
 <img src="https://cdn.holistics.io/docs/handle-nested-json/table.png" width="200" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
 <br/>
 
-1. Create a [Table Model](../docs/as-code/aml/table-model) from your table if you haven't already.
+1. Create a [Table Model](/as-code/aml/table-model) from your table if you haven't already.
 
   ![](https://cdn.holistics.io/docs/handle-nested-json/01.png)
 
@@ -196,7 +196,7 @@ Given that your **orders** table contains a column **info** that is of JSON type
 
   ![](https://cdn.holistics.io/docs/handle-nested-json/03.png)
 
-3. Let's build a [Query Model (Transform Model)](../docs/as-code/aml/query-model) from this **Table Model**. The syntax for this model is as below.
+3. Let's build a [Query Model (Transform Model)](/as-code/aml/query-model) from this **Table Model**. The syntax for this model is as below.
 
   ```sql
   select
@@ -320,7 +320,7 @@ Here's the full animated video of the steps:
   ```
   Note that this JSON has a `tags` field that contains a JSON array. Let's transform the data so that we can answer the question: *"How many blog posts there are for each tag?"*.
 
-  1. Create a [Table Model](../docs/as-code/aml/table-model) from your table if you haven't already.
+  1. Create a [Table Model](/as-code/aml/table-model) from your table if you haven't already.
 
     ![Create your AML Table Model](https://cdn.holistics.io/docs/handle-nested-json/07.png)
   2. **(Important)** By default, the auto-generated **JSON** field will have the type **composite**. As **Holistics 4.0** does not support this data type at the moment, change the type of your **JSON** field into **text**.
@@ -339,7 +339,7 @@ Here's the full animated video of the steps:
         ({{ #SOURCE.info }} -> 'tags') as tags;;
     }
   ```
-  4. Let's build a [Query Model (Transform Model)](../docs/as-code/aml/query-model) to unnested the values in the JSON array of the newly-created dimension above. The syntax for this model is as below.
+  4. Let's build a [Query Model (Transform Model)](/as-code/aml/query-model) to unnested the values in the JSON array of the newly-created dimension above. The syntax for this model is as below.
 
     ```sql
       select
@@ -353,7 +353,7 @@ Here's the full animated video of the steps:
 
   5. Finally, create a **Dataset** that contains the **Query Model** created in step 5 `post_info_unnested.model.aml` and the original **Table Model** in step 1 `public_posts.model.aml`.
 
-  Then, set-up the relationship between `posts.id` and `posts_info_unnested.post_id` to be **many to one** by adding this [RelationshipConfig](../docs/as-code/aml/relationship#relationship-config) into the **Dataset** definition.
+  Then, set-up the relationship between `posts.id` and `posts_info_unnested.post_id` to be **many to one** by adding this [RelationshipConfig](/as-code/aml/relationship#relationship-config) into the **Dataset** definition.
 
    ![Create a Dataset from the two Models](https://cdn.holistics.io/docs/handle-nested-json/create_dataset.png)
 

@@ -5,6 +5,51 @@ redirects:
   - src: /docs/data-manager/
     dst: https://docs-v2.holistics.io/docs/data-manager
 
+  - src: /amql/
+    dst: /as-code/amql/
+
+  - src: /amql/design-principles
+    dst: /as-code/amql/design-principles
+
+  - src: /guides/aql-percent-of-total
+    dst: /as-code/guides/aql-percent-of-total
+
+  - src: /docs/as-code/aml-quick-reference
+    dst: /as-code/aml-quick-reference
+
+  - src: /docs/as-code/aml/model
+    dst: /as-code/aml/model
+
+  - src: /docs/as-code/aml/table-model
+    dst: /as-code/aml/table-model
+
+  - src: /docs/as-code/aml/query-model
+    dst: /as-code/aml/query-model
+
+  - src: /docs/as-code/aml/field
+    dst: /as-code/aml/field
+
+  - src: /docs/as-code/data-format
+    dst: /as-code/data-format
+
+  - src: /docs/as-code/date-format
+    dst: /as-code/date-format
+
+  - src: /docs/as-code/number-format
+    dst: /as-code/number-format
+
+  - src: /docs/as-code/aml/dataset
+    dst: /as-code/aml/dataset
+
+  - src: /docs/as-code/aml/relationship
+    dst: /as-code/aml/relationship
+
+  - src: /docs/as-code/persistence
+    dst: /as-code/persistence
+
+  - src: /docs/as-code/aml/module
+    dst: /as-code/aml/module
+
   - src: /docs/as-code/
     dst: /as-code/
 
@@ -50,10 +95,19 @@ redirects:
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
 
+  - src: /docs/as-code/git-version-control
+    dst: /as-code/git-version-control/
+
+  - src: /docs/git-version-control
+    dst: /as-code/git-version-control/
+
   - src: /docs/as-code/external-git
     dst: /as-code/git-version-control/external-git
 
   - src: /docs/external-git
+    dst: /as-code/git-version-control/external-git
+
+  - src: /docs/git-version-control/external-git
     dst: /as-code/git-version-control/external-git
 
   - src: /docs/dbt-cli-integration
@@ -70,6 +124,9 @@ redirects:
 
   - src: /docs/dbt-integration/cloud
     dst: /as-code/dbt-integration/cloud
+
+  - src: /docs/dbt-integration
+    dst: /as-code/dbt-integration
 
   - src: /docs/aml/dbt-integration
     dst: /as-code/dbt-integration

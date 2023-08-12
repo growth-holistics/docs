@@ -6,8 +6,8 @@ description: 'Learn syntaxes to define Relationship in Holistics 4.0'
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
 
-- [Relationship](../../relationships)
-- [Create a 4.0 Relationship](../../relationships#create-40-relationship)
+- [Relationship](/docs/relationships)
+- [Create a 4.0 Relationship](/docs/relationships#create-40-relationship)
 :::
 
 import Tabs from '@theme/Tabs';
@@ -26,9 +26,9 @@ To define relationship, you need to specify:
 
 For the relationship to be functional in the dataset, you need to also specify the configuration of the relationship (active status)
 <!--
-:::warning Important 
+:::warning Important
 
-Note that `filter_direction` is not supported yet. 
+Note that `filter_direction` is not supported yet.
 :::-->
 
 ## Defining the relationship inside the dataset file
@@ -61,20 +61,20 @@ Dataset ecommerce_test {
 
 ```
 - **Relationship {}** is used to define a relationship between two model fields using model name and field name, which is equivalent to this
-    
+
 ![relationship](https://cdn.holistics.io/docs/as-code/relationship/relationship.png)
-    
+
 - **RelationshipConfig {}** is a function used to define the configuration of the relationship in a dataset, which is equivalent to this
-    
+
 ![relationship config](https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png)
-    
+
 ```jsx
  RelationshipConfig {
     rel: rel
     active: true|false
   }
 ```
-    
+
   In that, `rel:` declares relationships we could have in the dataset,  `active` is the status of each relationship in the dataset. The `active:true` means that the defined relationship is enabled in the data set `ecommerce_test`
 
 - The output will be:

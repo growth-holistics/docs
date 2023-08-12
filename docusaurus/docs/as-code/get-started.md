@@ -58,7 +58,7 @@ For more information about Project Mode, you can refer to [Development Mode, Pr
 ## Develop Data Model
 
 :::info
-For more information, please refer to [Model Syntax](/docs/as-code/aml/model.md) doc
+For more information, please refer to [Model Syntax](/as-code/aml/model.md) doc
 :::
 <!-- Both of them consist of this metadata:
 ``` jsx
@@ -98,7 +98,7 @@ values={[
   owner: 'thy.nh@holistics.io'
   table_name: '"ecommerce"."users"'
   ```
-  **Step 3**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
+  **Step 3**:  Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model.
   ```jsx
   dimension id {
     label: 'Id'
@@ -223,7 +223,7 @@ query: @sql
 :::
 ```
 
-**Step 6**:  Specify which [dimensions and measures](/docs/as-code/aml/field.md) you want to include in the model.
+**Step 6**:  Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model.
 ```jsx
 dimension city_name {
   label: 'City Name'
@@ -306,7 +306,7 @@ values={[
   <TabItem value="1.0">
 
 :::info
-For more information, please refer to [Dataset Syntax](/docs/as-code/aml/dataset.md) doc
+For more information, please refer to [Dataset Syntax](/as-code/aml/dataset.md) doc
 :::
 
 A dataset object is defined in a dataset file. You can create a dataset file by **adding a new file with the extension `.dataset.aml`** (its full form is `dataset_name.dataset.aml`).
@@ -336,7 +336,7 @@ data_source_name: 'your_data_source'
 ```jsx
 models: [model_a, model_b, model_c]
 ```
-**Step 5**: Define the [relationship](/docs/as-code/aml/relationship.md) among those models added in **step 4**.
+**Step 5**: Define the [relationship](/as-code/aml/relationship.md) among those models added in **step 4**.
 ```jsx
 relationships: [
   // define many-to-one relationship

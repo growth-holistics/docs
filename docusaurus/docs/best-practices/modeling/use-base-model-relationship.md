@@ -14,9 +14,9 @@ Both **[custom dimensions or custom measures](/docs/model-fields)** created can 
 - Only use **custom measures** when basic aggregations in the Data Exploration UI won’t suffice, like `conditional SUM`
 - Instead of building a pre-aggregated table in the modeling layer (with hardcode), you could use **custom measures** to automatically apply `GROUP BY` clauses based on the reports you build.
 - Build **recursive dimensions** on existing custom dimensions.
-    
+
     For example, we figure out someone's age by subtracting the birth date from the current date. Then, we enter a series of CASE... WHEN... to group people into different groups:
-    
+
     ```
     dimension 1: age= NOW() - {{self.birth_date}};
     dimension 2: age_group = CASE WHEN {{age}}  .... END;
@@ -41,13 +41,13 @@ Hiding a field (dimension or measure) means that it’s still loaded into the da
 
 ### How to hide a field?
 
-By using the `hidden` parameter on [dimensions](/docs/as-code/aml/field#parameter-definition) or [measures](/docs/as-code/aml/field#parameter-definition-1), you can hide a field that will never be used in your Exploration to avoid confusion.
+By using the `hidden` parameter on [dimensions](/as-code/aml/field#parameter-definition) or [measures](/as-code/aml/field#parameter-definition-1), you can hide a field that will never be used in your Exploration to avoid confusion.
 
 ### How to decide which fields you should hide?
 
 Below are our guidelines for when it is usually better to hide them or leave them visible.
 
-<StickyTable> 
+<StickyTable>
    <table>
       <thead style={{ background: "#009F6F", color: "white" }}>
          <tr>

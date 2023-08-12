@@ -3,8 +3,8 @@ title: "Dataset"
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation:
-- [Dataset](../../datasets)
-- [Create an AML Dataset](../../datasets#creating-40-dataset)
+- [Dataset](/docs/datasets)
+- [Create an AML Dataset](/docs/datasets#creating-40-dataset)
 :::
 
 :::info

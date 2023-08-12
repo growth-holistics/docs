@@ -528,38 +528,38 @@ module.exports = {
       label: 'Language References',
       // link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
       items: [
-        'docs/as-code/aml-quick-reference',
+        'as-code/aml-quick-reference',
         {
           type: 'category',
           label: 'Data Model',
-          link: { type: 'doc', id: 'docs/as-code/aml/model' },
+          link: { type: 'doc', id: 'as-code/aml/model' },
           items: [
             // 'docs/as-code/aml/model',
-            'docs/as-code/aml/table-model',
-            'docs/as-code/aml/query-model',
+            'as-code/aml/table-model',
+            'as-code/aml/query-model',
           ]
         },
-        'docs/as-code/aml/field',
+        'as-code/aml/field',
         {
           type: 'category',
           label: 'Data Format',
           items: [
-            'docs/as-code/data-format',
-            'docs/as-code/date-format',
-            'docs/as-code/number-format',
+            'as-code/data-format',
+            'as-code/date-format',
+            'as-code/number-format',
           ]
         },
-        'docs/as-code/aml/dataset',
-        'docs/as-code/aml/relationship',
-        'docs/as-code/persistence',
-        'docs/as-code/aml/module',
+        'as-code/aml/dataset',
+        'as-code/aml/relationship',
+        'as-code/persistence',
+        'as-code/aml/module',
       ],
     },
     {
       type: 'category',
       label: 'Common Patterns',
       items: [
-        'guides/aql-percent-of-total',
+        'as-code/guides/aql-percent-of-total',
         'guides/aql-acquisition-cohort', 
       ],
     },
@@ -567,8 +567,8 @@ module.exports = {
       type: 'category',
       label: 'AMQL',
       items: [
-        'amql/index',
-        'amql/design-principles',
+        'as-code/amql/index',
+        'as-code/amql/design-principles',
       ],
     },
 

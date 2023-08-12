@@ -11,7 +11,7 @@ Fan-out happens when you **LEFT JOIN** two data models with **one-to-many** 
 
 *For example*, you are working on an ecommerce dataset that contains two data models `users` and `orders` with **one-to-many** relationship as below diagram.
 
-Let's say when exploring this set of Data, if you use any field from `orders` with a measure from `users`, the fan-out issue occurs. For example, you want to know total users have activities (`orders.status` is not null) on your ecommerce platform. 
+Let's say when exploring this set of Data, if you use any field from `orders` with a measure from `users`, the fan-out issue occurs. For example, you want to know total users have activities (`orders.status` is not null) on your ecommerce platform.
 
 ![Fan Out Issue](https://cdn.holistics.io/docs/faqs/fanout/fan-out-issue.jpg)
 
@@ -89,20 +89,20 @@ WITH total_actived_users AS (
   		DISTINCT T0."id" AS "user_id"
    FROM
    		"ecommerce"."users" T0
-   LEFT JOIN 
+   LEFT JOIN
    		"ecommerce"."orders" T1 ON T0."id" = T1."user_id"
    WHERE
    		T0."id" < 2200 AND T1."status" IS NOT NULL
  )
- 
+
  SELECT
  		T1."user_id",
  		T0."total_users"
  FROM
  		total_actived_users T0
- INNER JOIN 
+ INNER JOIN
  		distinct_user_id T1 ON T0."order_id" = T1."order_id"
- 
+
 ```
 
 
@@ -143,7 +143,7 @@ safe_divide(
 
 ### Writing the measure using AML syntax (only in 4.0)
 
-If writing the [measure using AML](/docs/as-code/aml/field#measure), we have a mechanism to cope with fan-out.
+If writing the [measure using AML](/as-code/aml/field#measure), we have a mechanism to cope with fan-out.
 
 By using our aggregation_type (`'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min’`), we can easily detect the aggregation type of a field and prevent fanout issues.
 
