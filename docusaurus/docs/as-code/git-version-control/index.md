@@ -1,6 +1,6 @@
 ---
 title: "Git Version Control"
-slug: '/docs/git-version-control/'
+slug: '/as-code/git-version-control/'
 description: "Power your Holistics codebase with Git. Track every change, perform code branching, change reviews for a better analytics development workflow."
 ---
 
@@ -33,7 +33,7 @@ There are 3 different Git repository concepts with Git Integration:
 - **User Repository**: Holistics-managed repository for each user.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
-You can either use Holistics' default repository, or [connect to your own external Git repository](./external-git):
+You can either use Holistics' default repository, or [connect to your own external Git repository](/as-code/git-version-control/external-git):
 
 <details open><summary><b>Without External Git repository</b></summary>
 <p>
@@ -179,7 +179,7 @@ To revert an AML project to a previous version, you will need to go through thes
 
 Run Git `pull` command to pull the code from the production branch to your local machine.
 
-Typically, you will have either `master` or `main` branch as your [production branch](/docs/git-version-control/index.md#managing-branches-for-development-mode).
+Typically, you will have either `master` or `main` branch as your [production branch](/as-code/git-version-control/index.md#managing-branches-for-development-mode).
 
 ```json
 git pull origin <your_production_branch_name_here>

@@ -30,7 +30,7 @@ Each data model contains fields (similar to the data table and their respective 
 ## [As-code (Holistics 4.0)](/docs/as-code/get-started.md)
 As-code allows teams to manage their data system using Holistics’s code languages (AMQL). Data teams can treat their entire data stack as code, enabling easier management and more efficient automation of their data workflows.
 
-## [Git Integration (Holistics 4.0)](/docs/git-version-control/index.md)
+## [Git Integration (Holistics 4.0)](/as-code/git-version-control/index.md)
 Your Holistics code base is now powered by Git, a version control system that allows users to track every change, create separate branches for development, and conduct code reviews.
 
 ## [Data Exploration](/docs/how-data-exploration-works)
@@ -53,7 +53,7 @@ In Holistics, there are two types of widgets: Report widget and Text widget.
 - A [report widget](https://docs.holistics.io/docs/visualizations) or a chart is a dynamic visualization of data, is created by exploring a dataset.
 - Text widgets are used to provide additional instructions, context, warnings... directly in your dashboard
 
-#### [Dashboard Filter](/docs/filters/index.md) 
+#### [Dashboard Filter](/docs/filters/index.md)
 A component to add to dashboard to let viewers control/restrict the data being displayed based on certain conditions.
 
 
