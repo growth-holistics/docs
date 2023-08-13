@@ -8,8 +8,14 @@ redirects:
   - src: /guides/aql-acquisition-cohort
     dst: /as-code/guides/aql-acquisition-cohort
 
+  - src: /docs/as-code/amql
+    dst: /as-code/amql
+
   - src: /amql/
-    dst: /as-code/amql/
+    dst: /as-code/amql
+
+  - src: /docs/amql/
+    dst: /as-code/amql
 
   - src: /amql/design-principles
     dst: /as-code/amql/design-principles
