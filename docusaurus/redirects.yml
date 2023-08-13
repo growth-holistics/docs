@@ -62,6 +62,9 @@ redirects:
   - src: /docs/as-code/
     dst: /as-code/
 
+  - src: /docs/3.0-to-4.0-migration
+    dst: /as-code/3.0-to-4.0-migration
+
   - src: /docs/3.0-vs-4.0
     dst: /as-code/3.0-vs-4.0
 
