@@ -85,7 +85,7 @@ Below is the default list of job queues and their default worker count. This is 
     <td>Executing schedule (Email, Slack, SFTP, Google Sheet)</td>
   </tr>
   <tr>
-    <td>Data Import</td>
+    <td>Data Import (Version 3.0 and below)</td>
     <td>2</td>
     <td>Executing Data Import</td>
   </tr>
