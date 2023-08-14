@@ -1,6 +1,6 @@
 ---
 title: "Acquisition Cohort"
-description: "A detailed walkthrough on how to calculate the distribution of a measure using AQL."
+description: "This step-by-step tutorial helps you understand and apply AQL for solving the Acquisition Cohort use case"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -18,7 +18,7 @@ Fortunately, AQL offers a solution to this migraine, allowing you to store your 
 :::
 
 ## Introduction
-**Acquisition Cohort** refers to a group of users who signed up or made their first purchase during a specific time period. This type of analysis is a powerful tool to help businesses gain insights into their customer revenue distribution, retention, and lifetime value. 
+**Acquisition Cohort** refers to a group of users who signed up or made their first purchase during a specific time period. This type of analysis is a powerful tool to help businesses gain insights into their customer revenue distribution, retention, and lifetime value.
 
 In this tutorial, let’s build a report to show revenue and acquired customers for each yearly acquisition cohort
 ![](https://cdn.holistics.io/guides/aql-acquisition-cohort/introduction-preview-chart.png)
@@ -44,7 +44,7 @@ We will be using  `Orders` and `Users` table, and calculating how much of the to
 
 First, let’s find the earliest order date for each user and decide the time frame for the period. In this example, we’ll choose to analyze the cohort on a **yearly basis**
 
-Since  `created_at` field in `orders` model is involved to determine the earliest order date, we will need to declare `orders` before performing any further calculations in order to join `users`. `exact_grains()` is also applied to fix the minimum year of the first order for each `user_id`.  
+Since  `created_at` field in `orders` model is involved to determine the earliest order date, we will need to declare `orders` before performing any further calculations in order to join `users`. `exact_grains()` is also applied to fix the minimum year of the first order for each `user_id`.
 
 ```jsx
 Model users {
@@ -53,7 +53,7 @@ Model users {
 	dimension acquisition_year_cohort {
 	  type: 'datetime'
 		label: 'Acquisition Year Cohort'
-	  definition: @aql 
+	  definition: @aql
 		  orders
 		    | min(orders.created_at | year())
 		    | exact_grains(users.id)
@@ -70,11 +70,11 @@ Then we create measures for *total users* and *total sales revenue*. Note that t
 
 ```jsx
 Model users {
-	dimension ... 
+	dimension ...
 	dimension acquisition_year_cohort {
     label: 'Acquisition Year Cohort'
 	  type: 'datetime'
-	  definition: @aql 
+	  definition: @aql
 			orders |  min(orders.created_at | month) | exact_grains(users.id)
 		 ;;
 	}
@@ -82,12 +82,12 @@ Model users {
 
 Model orders {
   dimension ...
-	
+
 	measure sum_sales {
 		label: 'Total Sales Revenue'
 	  definition: @aql sum(amount);;
 	}
-	
+
 	measure count_users {
 		label: 'Total Users'
 		definition: @aql count(user_id);;
@@ -102,9 +102,9 @@ Model orders {
 Let’s create a time series to show how our acquisitions change over years
 
 1. Select Line Chart
-2. Drag `Acquisition Year Cohort` to X-Axis 
+2. Drag `Acquisition Year Cohort` to X-Axis
 3. Drag `Total Users` to Y-Axis
-<img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/implementation-step3-line-chart.png" width="700" height="700"></img>    
+<img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/implementation-step3-line-chart.png" width="700" height="700"></img>
 
 To demonstrate how much each acquisition cohort generates revenue for each year, we will create a stacked Bar Chart
 
@@ -112,8 +112,8 @@ To demonstrate how much each acquisition cohort generates revenue for each year,
 2. Drag `Created At` to X-Axis, and change the granularity to `Year`
 3. Drag `Acquisition Year Cohort` to Legend
 4. Drag `Total Sales Revenue` to Y-Axis, and relabel as `Cohort` for a more meaningful label in this context
-    
-<img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/implementation-step3-bar-chart.png" width="700" height="700"></img>    
+
+<img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/implementation-step3-bar-chart.png" width="700" height="700"></img>
 
 ---
 
