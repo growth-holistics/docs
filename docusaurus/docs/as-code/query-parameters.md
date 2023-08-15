@@ -19,7 +19,7 @@ This feature is only available in Holistics 4.0.
 ![](https://cdn.holistics.io/docs/query-param/query-param.png)
 ## How to set up Query Parameters
 :::info Importance Notice
-Query Parameters cannot currently be used in **`SQL definitions`** or **`Dimensions and Measures`**.
+Query Parameters cannot currently be used in **`SQL definitions of Dimensions and Measures`**.
 :::
 Assume you have a model called `orders_listing` with a fixed condition on the `created_at` column, as shown below:
 
