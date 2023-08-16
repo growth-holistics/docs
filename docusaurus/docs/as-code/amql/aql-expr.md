@@ -53,12 +53,12 @@ Dataset ecommerce_aql {
 
   // Define AQL Metrics here
   metric aql_metrics {
-	  label: 'AQL Metrics Label'
-	  type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
-	  description: 'AQL Metrics description'
-	  definition: @aql
-	    // AQL definition here
-	  ;;
+    label: 'AQL Metrics Label'
+    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
+    description: 'AQL Metrics description'
+    definition: @aql
+      // AQL definition here
+    ;;
   }
 }
 ```
