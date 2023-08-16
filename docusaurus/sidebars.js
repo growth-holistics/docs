@@ -569,6 +569,7 @@ module.exports = {
       items: [
         'as-code/amql/index',
         'as-code/amql/design-principles',
+        'as-code/amql/aql-expr',
       ],
     },
 
