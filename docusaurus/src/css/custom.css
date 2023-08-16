@@ -397,6 +397,9 @@ aside.theme-doc-sidebar-container {
   aside.theme-doc-sidebar-container {
     min-width: 300px;
   }
+  details {
+    max-width: 100%
+  }
 }
 
 /* for dark theme */
