@@ -46,14 +46,14 @@ Dataset ecommerce_aql {
   
 	// Define AQL Dimensions here
 	dimension aql_dimension {
-    model: model_of_dimension 
-    label: 'AQL Dimesion Label'
-    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
-    description: 'AQL Dimension description'
-    definition: @aql 
-      // AQL definition here
-     ;;
-  }
+		model: model_of_dimension 
+		label: 'AQL Dimesion Label'
+		type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
+		description: 'AQL Dimension description'
+		definition: @aql 
+			// AQL definition here
+			;;
+	}
 
 	// Define AQL Metrics here
 	metric aql_metrics {
@@ -61,8 +61,8 @@ Dataset ecommerce_aql {
 		type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
 		description: 'AQL Metrics description'
 	    definition: @aql 
-	    // AQL definition here
-	   ;;
+	    	// AQL definition here
+	   		;;
 	}
 
 }
@@ -127,7 +127,7 @@ metric aql_metrics {
 	description: 'AQL Metrics description'
     definition: @aql 
         // AQL definition here
-   ;;
+   	;;
 }
 ```
 
