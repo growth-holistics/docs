@@ -9,7 +9,7 @@ module.exports = {
   url: 'https://docs.holistics.io',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/holistics-new-icon.svg', //Tab Logo
   organizationName: 'holistics', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
   stylesheets: [
