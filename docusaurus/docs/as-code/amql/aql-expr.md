@@ -131,10 +131,10 @@ metric aql_metrics {
 }
 ```
 
-In Holistics, both Measures and Metrics return a single value. However, they differ in their scope and complexity. 
+In Holistics, both [Measures](/docs/as-code/aml/field#measure) and Metrics return a single value. However, they differ in their scope and complexity. 
 
 - Metrics allow cross-model calculations and can be used at the Dataset level, providing broader and more complex analyses.
-- In contrast, Measures are defined at the Model level and support only single-model calculations, making them suitable for simpler, model-specific computations.
+- In contrast, [Measures](/docs/as-code/aml/field#measure) are defined at the Model level and support only single-model calculations, making them suitable for simpler, model-specific computations.
 
 | Parameter name | Description |
 | --- | --- |
@@ -170,7 +170,7 @@ dimension aql_dimension {
 In Holistics, AQL Dimensions can be defined at both the Model and Dataset levels. However, there are key differences:
 
 - When defining a Dimension in a Dataset, you enable cross-model calculations. This approach requires specification of the model that will house the dimension.
-- Conversely, defining a Dimension within a Model limits calculations to that single model and doesn't necessitate specifying a storage model, as it's inherently linked to the model where it's defined.
+- Conversely, defining a [Dimension](/docs/as-code/aml/field#dimension) within a Model limits calculations to that single model and doesn't necessitate specifying a storage model, as it's inherently linked to the model where it's defined.
 
 | Parameter name | Description |
 | --- | --- |
