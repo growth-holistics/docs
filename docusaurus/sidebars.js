@@ -549,6 +549,16 @@ module.exports = {
             'as-code/number-format',
           ]
         },
+        {
+          type: 'category',
+          label: 'Function',
+          items: [
+            'as-code/reference/select',
+            'as-code/reference/filter',
+            'as-code/reference/group',
+          ]
+        },
+        'as-code/aml/dataset',
         'as-code/aml/dataset',
         'as-code/aml/relationship',
         'as-code/persistence',
