@@ -33,8 +33,7 @@ Use `group()` to calculate a measure of *Maximum of the Average Sales per Repres
 measure max_avg_sales_per_rep {
 	label: 'Max Average Sales Per Rep'
 	type: 'number'
-	definition: @aql 
-		group(deals, deals.rep)| max(avg(deals.value))
+	definition: @aql group(deals, deals.rep)| max(avg(deals.value))
 ;;
 }
 ```
@@ -51,8 +50,7 @@ measure avg_deals_value {
 measure max_avg_sales_per_rep {
 	label: 'Max Average Sales Per Rep'
 	type: 'number'
-	definition: @aql 
-		group(deals, deals.rep)| max(avg_deals_value)
+	definition: @aql group(deals, deals.rep)| max(avg_deals_value)
 ;;
 }
 ```
