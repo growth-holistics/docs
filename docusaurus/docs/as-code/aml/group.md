@@ -1,0 +1,52 @@
+:::info
+This is part of our beta expression language AQL. 
+[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). 
+[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
+:::
+
+---
+
+```jsx
+group(table_expression, select_expression [,...])
+```
+
+ `group()` helps group data into one or multiple dimensions. It is a powerful tool to calculate nested aggregation when you combine `group()` with other aggregation functions. This is also a recommended way to use `group()` effectively. E.g. *Maximum of Average Sales per Rep* (see example below) 
+
+*Parameters*:
+- **table_expression**: Indicates a model reference or the returned value of a  `table_expression`  from a previous expression. This can also be passed using pipe `|` 
+- **select_expression**: Indicates a field that you want to retrieve from, it can be either `field_reference` or `named_column_definition`
+
+*Returns*: `table_expression`
+
+---
+*Examples*:
+
+Use `group()` to calculate a measure of *Maximum of the Average Sales per Representative*. In exploration, you can slice and dice across other dimensions with this measure to achieve more complex analytical results.
+
+```jsx
+measure max_avg_sales_per_rep {
+	label: 'Max Average Sales Per Rep'
+	type: 'number'
+	definition: @aql 
+		group(deals, deals.rep)| max(avg(deals.value))
+;;
+}
+```
+
+To enhance code reusability and modularity, you can also pre-define the inner measure `avg(deals.amount)` and refer to it within your nested aggregation
+
+```jsx
+measure avg_deals_value {
+	label: 'Average Deals Value'
+	type: 'number'
+	definition: @aql avg(deals.value)
+}
+
+measure max_avg_sales_per_rep {
+	label: 'Max Average Sales Per Rep'
+	type: 'number'
+	definition: @aql 
+		group(deals, deals.rep)| max(avg_deals_value)
+;;
+}
+```
