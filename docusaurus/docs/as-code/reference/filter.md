@@ -16,7 +16,7 @@ filter(table_expression, condition_clause [,...])
 Apply one or multiple condition clauses on a `table_expression` and return another `table_expression` to extract the records that match the specified conditions. `filter()` can be placed before or after a transformation 
 
 :::warning
-`filter()` cannot be applied directly on scalar values. Scalar values refer to metrics or measures that have been defined, or aggregations that result in a single value. Instead, consider using `where()` to filter scalar values or defined measure. 
+When dealing with aggregation expressions or measures that result in single scalar values upon rendering, it is important to note that `filter()` cannot be directly applied. In such cases, a recommended approach is to use `where()` to modify the original aggregation expression
 :::
 
 
