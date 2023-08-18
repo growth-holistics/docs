@@ -16,7 +16,7 @@ This is part of our beta expression language AQL.
 group(table_expression, select_expression [,...])
 ```
 
- `group()` helps group data into one or multiple dimensions. The recommended way to use `group()` is to combine it with other aggregation functions to calculate nested aggregation. This is a powerful tool to compute complex analytic results. In SQL, achieving these type of computations typically involves a set of [CTE](https://www.postgresql.org/docs/current/queries-with.html) 
+ Group data into one or multiple dimensions. The recommended way to use `group()` is to combine it with other aggregation functions to calculate nested aggregation. This is a powerful tool to compute complex analytic results. In SQL, achieving these type of computations typically involves a set of [CTE](https://www.postgresql.org/docs/current/queries-with.html) 
 
 *Parameters*:
 - **table_expression**: Indicates a model reference or the returned value of a  `table_expression`  from a previous expression. This can also be passed using pipe `|` 
