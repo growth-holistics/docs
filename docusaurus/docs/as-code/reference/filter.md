@@ -1,3 +1,8 @@
+---
+title: 'filter'
+description: 'AQL Syntax: Extract the records that match the conditions'
+---
+
 :::info
 This is part of our beta expression language AQL. 
 [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). 
@@ -8,7 +13,7 @@ This is part of our beta expression language AQL.
 filter(table_expression, condition_clause [,...])
 ```
 
-Apply one or multiple condition clauses on a `table_expression` and produce another `table_expression` to extract the records that match the specified conditions. `filter()` can be placed before or after a transformation 
+Apply one or multiple condition clauses on a `table_expression` and return another `table_expression` to extract the records that match the specified conditions. `filter()` can be placed before or after a transformation 
 
 :::warning
 `filter()` cannot be applied directly on scalar values. Scalar values refer to metrics or measures that have been defined, or aggregations that result in a single value. Instead, consider using `where()` to filter scalar values or defined measure. 

@@ -1,3 +1,9 @@
+---
+title: 'group'
+description: 'AQL Syntax: Group data into one or multiple dimensions'
+---
+
+
 :::info
 This is part of our beta expression language AQL. 
 [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). 
@@ -10,7 +16,7 @@ This is part of our beta expression language AQL.
 group(table_expression, select_expression [,...])
 ```
 
- `group()` helps group data into one or multiple dimensions. It is a powerful tool to calculate nested aggregation when you combine `group()` with other aggregation functions. This is also a recommended way to use `group()` effectively. E.g. *Maximum of Average Sales per Rep* (see example below) 
+ `group()` helps group data into one or multiple dimensions. The recommended way to use `group()` is to combine it with other aggregation functions to calculate nested aggregation. This is a powerful tool to compute complex analytic results. In SQL, achieving these type of computations typically involves a set of [CTE](https://www.postgresql.org/docs/current/queries-with.html) 
 
 *Parameters*:
 - **table_expression**: Indicates a model reference or the returned value of a  `table_expression`  from a previous expression. This can also be passed using pipe `|` 
