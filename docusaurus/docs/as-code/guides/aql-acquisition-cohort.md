@@ -64,7 +64,7 @@ Model users {
 
 ![](https://cdn.holistics.io/guides/aql-acquisition-cohort/implementation-step1.png)
 
-### 2. **Define the Measures**
+### 2. Define the Measures
 
 Then we create measures for *total users* and *total sales revenue*. Note that these measures can also be defined directly on the reporting layer
 
@@ -99,7 +99,7 @@ Model orders {
 
 ![](https://cdn.holistics.io/guides/aql-acquisition-cohort/implementation-step2.png)
 
-### 3. **Bring it together**
+### 3. Bring it together
 
 Let’s create a time series to show how our acquisitions change over years
 
