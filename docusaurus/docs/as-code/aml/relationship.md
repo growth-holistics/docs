@@ -69,10 +69,10 @@ Dataset ecommerce_test {
 ![relationship config](https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png)
 
 ```jsx
- RelationshipConfig {
-    rel: rel
-    active: true|false
-  }
+RelationshipConfig {
+  rel: rel
+  active: true|false
+}
 ```
 
   In that, `rel:` declares relationships we could have in the dataset,  `active` is the status of each relationship in the dataset. The `active:true` means that the defined relationship is enabled in the data set `ecommerce_test`
@@ -97,7 +97,6 @@ Dataset ecommerce_test {
     relationship(ecommerce_cities.country_code > ecommerce_countries.code, true)
   ]
 }
-
 ```
 <!--
 ### Syntax

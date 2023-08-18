@@ -1,6 +1,6 @@
 ---
 title: "dbt Core Integration"
-sidebar_label: dbt Core Integration  
+sidebar_label: dbt Core Integration
 description: "This page explains the high level mechanism of dbt integration in Holistics"
 ---
 
@@ -17,7 +17,7 @@ Some of the metadata from dbt that can be presented in Holistics includes Tables
 
 <!-- ![dbt-high-level-mechanism](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-high-level-mechanism.png) -->
 <!-- older version pic link: https://cdn.holistics.io/docs/dbt-integration/dbt.jpg -->
-![dbt-high-level-mechanism](https://cdn.holistics.io/docs/dbt-integration/core/core-high-level-concept.png)    
+![dbt-high-level-mechanism](https://cdn.holistics.io/docs/dbt-integration/core/core-high-level-concept.png)
 
 ## Setting up
 
@@ -36,7 +36,7 @@ Depending on your situation, use an appropriate DBT command to generate your `ma
 :::info What dbt command should I use to generate manifest.json?
 - If this is the first time running the project, and your dbt models have not been materialized, use `dbt run` or `dbt build`.
 
-- If you have just made a change to your dbt project, use `dbt run` or `dbt build`. 
+- If you have just made a change to your dbt project, use `dbt run` or `dbt build`.
 
 - If you have run your dbt project, materialized dbt models and **there is nothing you want to change**, use `dbt compile`.
 :::
@@ -69,7 +69,7 @@ Consider the following `users_summary` Holistics model that sits on top of `user
 
 ```jsx
 Model users_summary {
-	data_source: ''
+  data_source: ''
   table: 'bi.users_summary'
 
   dimension id {

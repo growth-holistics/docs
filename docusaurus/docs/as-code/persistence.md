@@ -68,11 +68,8 @@ Model orders {
   // Fully regenerate the persisted table
   // everytime the persistence was triggered
   persistence: FullPersistence {
-		// persisted table will be written into this schema
-    schema: 'scratch'
-
-		// Optional
-    view_name: 'pqm_orders'
+    schema: 'scratch' // persisted table will be written into this schema
+    view_name: 'pqm_orders' //Optional
   }
 
   dimension id {
@@ -165,22 +162,21 @@ import './cancelled_orders.model.aml' { orders, cancelled_orders }
 
 const schedules = [
   // Schedule orders model to run every 10 minutes
-	Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
-	// Schedule cancelled_orders model to run once an hour
-	Schedule { models: [cancelled_orders], cron: '0 * * * *' }
+  Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
+  // Schedule cancelled_orders model to run once an hour
+  Schedule { models: [cancelled_orders], cron: '0 * * * *' }
 ]
 ```
   </TabItem>
 
   <TabItem value="2.0">
 
-  ```jsx
-
+```jsx
 const schedules = [
   // Schedule orders model to run every 10 minutes
-	Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
-	// Schedule cancelled_orders model to run once an hour
-	Schedule { models: [cancelled_orders], cron: '0 * * * *' }
+  Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
+  // Schedule cancelled_orders model to run once an hour
+  Schedule { models: [cancelled_orders], cron: '0 * * * *' }
 ]
 ```
 
@@ -217,19 +213,17 @@ There are cases where your persisted model refers to other persisted models whic
 Let’s say you have the above set of SQL models that have references with each other. You now enable Persistence in all 4 models. In order to run Persistence in Model D, you can either choose to rebuild or reuse the Persistence in Model B, C, or A.
 
 ```jsx
-  persistence: FullPersistence {
-		// persisted table will be written into this schema
-    schema: 'scratch'
+persistence: FullPersistence {
+  // persisted table will be written into this schema
+  schema: 'scratch'
+  view_name: 'pqm_orders' // Optional
 
-		// Optional
-    view_name: 'pqm_orders'
-
-    // What to do when a downstream persistence cascade to the current one
-		// Available options:
-    //   'rebuild' (default)
-    //   'reuse' Reuse the last persisted table if available
-    **on_cascade: 'reuse' | 'rebuild'**
-  }
+  // What to do when a downstream persistence cascade to the current one
+  // Available options:
+  //   'rebuild' (default)
+  //   'reuse' Reuse the last persisted table if available
+  on_cascade: 'reuse' | 'rebuild'
+}
 
 ```
 

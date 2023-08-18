@@ -47,24 +47,24 @@ Model orders {
   data_source_name: 'mydemodb'
   description: "This is the AML Orders Model"
 
-    dimension status {
-      label: 'Status'
-      type: 'text'
-	  //to reference the "status" column in the source table
-      definition: @sql {{ #SOURCE.status }};;
-    }
+  dimension status {
+    label: 'Status'
+    type: 'text'
+    //to reference the "status" column in the source table
+    definition: @sql {{ #SOURCE.status }};;
+  }
 
-    dimension created_at {
-      label: 'Created At'
-      type: 'datetime'
-    }
+  dimension created_at {
+    label: 'Created At'
+    type: 'datetime'
+  }
 
-    dimension created_at_year {
-      label: 'Created At Year'
-      type: 'number'
-	  //to calculate the year from the "created_at" dimension
-      definition: @sql extract(year from{{ created_at }});;
-    }
+  dimension created_at_year {
+    label: 'Created At Year'
+    type: 'number'
+    //to calculate the year from the "created_at" dimension
+    definition: @sql extract(year from{{ created_at }});;
+  }
 }
 ```
 
@@ -173,8 +173,8 @@ Model users {
 
 ### How should I define aggregate functions for measures, and what are the important considerations?
 
-- Choose between  using `aggregation_type` parameter or embedding them directly within `definition: @sql {{ }};;` parameter. It’s important to note that you **should not** define an aggregate function in both parameters.
-    - If you define an aggregate function using the `aggregation_type`, the `definition: @sql {{ }};;` parameter **must not contain** any aggregate functions.
+- Choose between using `aggregation_type` parameter or using aggregation functions from the database within `definition: @sql ;;` parameter. It’s important to note that you **should not** define an aggregate function in both parameters.
+    - If you define an aggregate function using the `aggregation_type`, the `definition: @sql ;;` parameter **must not contain** any aggregate functions.
 
         ```jsx
         //What you should write:
@@ -192,7 +192,7 @@ Model users {
         }
         ```
 
-    - If you define the aggregate function within the `definition: @sql {{ }};;` parameter, make sure to set the `aggregation_type` to `custom`.
+    - If you define the aggregate function within the `definition: @sql ;;` parameter, make sure to set the `aggregation_type` to `custom`.
 
         ```jsx
         //What you should write:
