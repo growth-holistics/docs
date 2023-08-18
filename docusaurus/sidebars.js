@@ -559,7 +559,6 @@ module.exports = {
           ]
         },
         'as-code/aml/dataset',
-        'as-code/aml/dataset',
         'as-code/aml/relationship',
         'as-code/persistence',
         'as-code/aml/module',
