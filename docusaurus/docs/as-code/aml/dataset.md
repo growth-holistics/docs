@@ -93,8 +93,7 @@ import '../models/base-model/orders.model.aml' { orders }
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
   description: "This Dataset is about Ecommerce data"
-	owner: 'demo@holistics.io'
-
+  owner: 'demo@holistics.io'
   data_source_name: 'demodb'
 
   models: [
@@ -118,8 +117,7 @@ Dataset raw_ecommerce {
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
   description: "This Dataset is about Ecommerce data"
-	owner: 'demo@holistics.io'
-
+  owner: 'demo@holistics.io'
   data_source_name: 'demodb'
 
   models: [
@@ -151,23 +149,24 @@ Dataset raw_ecommerce {
   models: [users, orders]
   relationships: [relationship(orders.user_id > users.id, true)]
 
-	view {
-		model orders // Display all fields from model orders. Put model orders first
-		model users {
-			field first_name
-			field last_name
-			field full_name
-			field id
-			field sign_up_at
-			field acquisition_cohort
-			field number_of_orders
-		}
-	}
+  view {
+    model orders // Display all fields from model orders. Put model orders first
+
+    model users {
+      field first_name
+      field last_name
+      field full_name
+      field id
+      field sign_up_at
+      field acquisition_cohort
+      field number_of_orders
+    }
+  }
 }
 ```
 **The output**
 
-![](https://cdn.holistics.io/docs/dataset-view/dataset-view-result.png)
+![](https://cdn.holistics.io/docs/dataset-view/dataset-view.png)
 
 ## FAQs
 

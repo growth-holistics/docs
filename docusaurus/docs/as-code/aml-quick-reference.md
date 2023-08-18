@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-This page serves as a quick lookup for common AML syntaxes to be used with Holistics 4.0. 
+This page serves as a quick lookup for common AML syntaxes to be used with Holistics 4.0.
 
 <table align="center" class="aml_quick_reference_table">
     <tr>
@@ -46,13 +46,12 @@ values={[
 
 ```jsx
 import '../models/base-model/users.model.aml' { users }
-import '../models/base-model/orders.model.aml' { orders } 
+import '../models/base-model/orders.model.aml' { orders }
 
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
   description: "This Dataset is about Ecommerce data"
-	owner: 'khai@holistics.io'
-  
+  owner: 'khai@holistics.io'
   data_source_name: 'demodb'
 
   models: [
@@ -75,8 +74,7 @@ Dataset raw_ecommerce {
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
   description: "This Dataset is about Ecommerce data"
-	owner: 'khai@holistics.io'
-  
+  owner: 'khai@holistics.io'
   data_source_name: 'demodb'
 
   models: [
@@ -97,7 +95,7 @@ Dataset raw_ecommerce {
 
 ## Field File
 
-### Measure Syntax Example 
+### Measure Syntax Example
 
 ```jsx
 measure total_orders {
@@ -107,7 +105,7 @@ measure total_orders {
   aggregation_type: 'count'
 }
 
- measure total_users {
+measure total_users {
   label: 'Total Users'
   type: 'number'
   definition: @sql count({{#SOURCE.id}});;
@@ -121,8 +119,7 @@ measure total_orders {
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
   description: "This Dataset is about Ecommerce data"
-	owner: 'khai@holistics.io'
-  
+  owner: 'khai@holistics.io'
   data_source_name: 'demodb'
 
   models: [
@@ -138,7 +135,7 @@ Dataset raw_ecommerce {
 ```
 ## Field File
 
-### Measure Syntax Example 
+### Measure Syntax Example
 
 ```jsx
 measure total_orders {
@@ -148,7 +145,7 @@ measure total_orders {
   aggregation_type: 'count'
 }
 
- measure total_users {
+measure total_users {
   label: 'Total Users'
   type: 'number'
   definition: @sql count({{#SOURCE.id}});;
@@ -156,67 +153,70 @@ measure total_orders {
 }
 ```
 
-### Dimension Syntax Example 
+### Dimension Syntax Example
 
-```jsx  
-  // This is a simple dimension. Holistics automatically assume there is a `created_at` column in your 
-  // underlying table
-  dimension created_at {
-    label: 'Created At'
-    type: 'datetime'
-  }
+```jsx
+// This is a simple dimension. Holistics automatically assume there is a `created_at` column in your
+// underlying table
+dimension created_at {
+  label: 'Created At'
+  type: 'datetime'
+}
 
-  // This is a derived dimension based on the dimension above. A custom SQL is applied to extract the 
-  // year part of the timestamp.
-  dimension created_at_year {
-    label: 'Created At Year'
-    type: 'number'
-    definition: @sql extract(year from{{ created_at }});;
-  }
+// This is a derived dimension based on the dimension above. A custom SQL is applied to extract the
+// year part of the timestamp.
+dimension created_at_year {
+  label: 'Created At Year'
+  type: 'number'
+  definition: @sql extract(year from{{ created_at }});;
+}
 
-  // This is a simple dimension, with explicitly defined column name. 
-  dimension status {
-      label: 'Status'
-      type: 'text'
-      // If you don't include this line, Holistics will automatically use the table's column that bear the 
-      // same name with the dimension (i.e status).
-      definition: @sql {{ #SOURCE.status }};;
-  }  
+// This is a simple dimension, with explicitly defined column name.
+dimension status {
+  label: 'Status'
+  type: 'text'
+  // If you don't include this line, Holistics will automatically use the table's column that bear the
+  // same name with the dimension (i.e status).
+  definition: @sql {{ #SOURCE.status }};;
+}
 
-  // This is a dimension which uses case-when syntax. 
-  dimension age_group {
-    label: 'User Age Group'
-    description: "'Under 18', '18 - 22', '23 - 30', '31 - 40', 'Over 40'"
-    type: 'text'
-    hidden: false
-    definition: @sql
-      case 
-          when {{ age }} < 18 then 'Under 18 .'
-          when {{ age }} >= 18 and {{ age }} < 23 then '18 - 22'
-          when {{ age }} >= 23 and {{ age }} < 31 then '23 - 30'
-          when {{ age }} >= 31 and {{ age }} < 41 then '31 - 40'
-        else 'Over 40'
-      end;;
-  }
+// This is a dimension which uses case-when syntax.
+dimension age_group {
+  label: 'User Age Group'
+  description: "'Under 18', '18 - 22', '23 - 30', '31 - 40', 'Over 40'"
+  type: 'text'
+  hidden: false
+  definition: @sql
+    case
+      when {{ age }} < 18 then 'Under 18'
+      when {{ age }} >= 18 and {{ age }} < 23 then '18 - 22'
+      when {{ age }} >= 23 and {{ age }} < 31 then '23 - 30'
+      when {{ age }} >= 31 and {{ age }} < 41 then '31 - 40'
+      else 'Over 40'
+    end
+  ;;
+}
 
-  // This is a dimension to extract month's name from the base dimension `created_at`.
-  dimension month_name {
-    label: 'Month Name'
-    type: 'text'
-    description: ''
-    definition: @sql
-      CONCAT(
-        EXTRACT(MONTH FROM TO_DATE(TO_CHAR({{ order_created_at }}, 'Month'), 'Month'))
-        ,' - '
-        , TO_CHAR({{ order_created_at }}, 'Month')
-      );;
-    hidden: false
+
+// This is a dimension to extract month's name from the base dimension `created_at`.
+dimension month_name {
+  label: 'Month Name'
+  type: 'text'
+  description: ''
+  definition: @sql
+    CONCAT(
+      EXTRACT(MONTH FROM TO_DATE(TO_CHAR({{ order_created_at }}, 'Month'), 'Month')),
+      ' - ',
+      TO_CHAR({{ order_created_at }}, 'Month')
+    )
+  ;;
+  hidden: false
 }
 ```
 
-## Model File 
+## Model File
 
-### Table Model Syntax Example 
+### Table Model Syntax Example
 
 ```jsx
 Model users {
@@ -248,7 +248,7 @@ Model users {
 
 
 
-### Query Model Syntax Example 
+### Query Model Syntax Example
 
 <Tabs defaultValue="AML 2.0"
 values={[
@@ -259,7 +259,7 @@ values={[
 <TabItem value="AML 1.0">
 
 ```jsx
-// import cities model and countries model to this file 
+// import cities model and countries model to this file
 
 import '../base-model/cities.model.aml' {cities}
 import '../base-model/countries.model.aml' {countries}
@@ -269,8 +269,8 @@ Model location {
   label: 'Location'
   data_source_name: 'demodb'
   models: [cities, countries]
-  
-  query: @sql 
+
+  query: @sql
     select {{ #ci.id }} as city_id
         , {{ #ci.name }} as city_name
         , {{ #co.code }} as country_code
@@ -279,7 +279,7 @@ Model location {
     from {{ #cities as ci }}
       left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
 
-  
+
   dimension city_id {
     label: 'City Id'
     type: 'number'
@@ -318,8 +318,8 @@ Model location {
   label: 'Location'
   data_source_name: 'demodb'
   models: [cities, countries]
-  
-  query: @sql 
+
+  query: @sql
     select {{ #ci.id }} as city_id
         , {{ #ci.name }} as city_name
         , {{ #co.code }} as country_code
@@ -328,7 +328,7 @@ Model location {
     from {{ #cities as ci }}
       left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
 
-  
+
   dimension city_id {
     label: 'City Id'
     type: 'number'
@@ -368,12 +368,12 @@ Model location {
 
 // Relationship full form defined in dataset file
 RelationshipConfig {
-    rel: Relationship { 
+  rel: Relationship {
     type: 'many_to_one'
     from: ref('products','merchant_id')
-    to: ref('merchants','id') 
-    }
-    active: true
+    to: ref('merchants','id')
+  }
+  active: true
 },
 
 // Relationship defined in model file

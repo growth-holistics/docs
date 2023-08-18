@@ -50,15 +50,15 @@ Since  `created_at` field in `orders` model is involved to determine the earlies
 Model users {
   dimension ...
 
-	dimension acquisition_year_cohort {
-	  type: 'datetime'
-		label: 'Acquisition Year Cohort'
-	  definition: @aql
-		  orders
-		    | min(orders.created_at | year())
-		    | exact_grains(users.id)
-		 ;;
-	}
+  dimension acquisition_year_cohort {
+	type: 'datetime'
+	label: 'Acquisition Year Cohort'
+	definition: @aql
+	  orders
+	  | min(orders.created_at | year())
+	  | exact_grains(users.id)
+	;;
+  }
 }
 ```
 
@@ -70,28 +70,30 @@ Then we create measures for *total users* and *total sales revenue*. Note that t
 
 ```jsx
 Model users {
-	dimension ...
-	dimension acquisition_year_cohort {
+  dimension ...
+
+  dimension acquisition_year_cohort {
     label: 'Acquisition Year Cohort'
-	  type: 'datetime'
-	  definition: @aql
-			orders |  min(orders.created_at | month) | exact_grains(users.id)
-		 ;;
-	}
+	type: 'datetime'
+	definition: @aql
+	  orders
+	  | min(orders.created_at | month)
+	  | exact_grains(users.id)
+	;;
+  }
 }
 
 Model orders {
   dimension ...
+  measure sum_sales {
+	label: 'Total Sales Revenue'
+	definition: @aql sum(amount);;
+  }
 
-	measure sum_sales {
-		label: 'Total Sales Revenue'
-	  definition: @aql sum(amount);;
-	}
-
-	measure count_users {
-		label: 'Total Users'
-		definition: @aql count(user_id);;
-	}
+  measure count_users {
+    label: 'Total Users'
+	definition: @aql count(user_id);;
+  }
 }
 ```
 

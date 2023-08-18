@@ -5,7 +5,7 @@ description: "Use Module to group similar AMQL objects and functions together. E
 
 ## Introduction
 
-An AML module is a directory containing similar AML objects and functions together. The files can be arbitrarily nested. 
+An AML module is a directory containing similar AML objects and functions together. The files can be arbitrarily nested.
 
 For example, they could be **a set of objects type** (models, dataset) **or functions** (cohort, mrr, recurring, etc) **that you can reuse** throughout your AML project.
 
@@ -19,7 +19,7 @@ Using modules, you would be able to follow Modular Data Modeling’s best practi
 
 All AML modules are defined under the directory **modules**. For each sub-module, users need to create a new directory under `modules/`. The name of the module will be the name of the directory.
 
-For example, the **ecommerce** module will be `modules/ecommerce/file.aml`  
+For example, the **ecommerce** module will be `modules/ecommerce/file.aml`
 
 ## How to use AML modules
 
@@ -53,13 +53,13 @@ For example, the **ecommerce** module will be `modules/ecommerce/file.aml`
 Dataset can refer to models in the same module or refer to models in the sub-module like this:
 
 ```tsx
-// models/base/customers.model.aml: 
+// models/base/customers.model.aml:
 Model customers {
   ...
 }
 // modules/cohort/cohort.aml:
 Model retetion_table {
-	...
+  ...
 }
 
 // datasets/datasets.aml:
@@ -69,10 +69,10 @@ Dataset customer_details_aml {
   data_source_name: 'bigquerydw'
   models: [
     customers,  // refer to customers model in the same module
-		cohort.retention_table // refer to retention_table model in cohort submodule
+    cohort.retention_table // refer to retention_table model in cohort submodule
   ]
   relationships: [
-		...
+    ...
   ]
   owner: 'ha.pham+internal@holistics.io'
 }

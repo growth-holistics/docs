@@ -31,10 +31,10 @@ Normally, you would use the shorthand version, which is represented as a string 
 
  ```json
 dimension price {
-    label: "price"
-    type: "number"
-    description: "This dimension is using the shorthand format syntax"
-    format: "[$$]#,###"
+   label: "price"
+   type: "number"
+   description: "This dimension is using the shorthand format syntax"
+   format: "[$$]#,###"
 }
 ```
 </p>
@@ -45,21 +45,21 @@ dimension price {
 
 ```json
 dimension price {
-    label: "price"
-    type: "number"
-    description: "This dimension is using the full number format syntax"
-    format: FullNumberFormat {
-        pattern: '[$$]#,###0.00,,"\M"'
-        // There are more options to choose from!
-        groupSeparator: " "
-        decimalSeparator: "."
-    }
+  label: "price"
+  type: "number"
+  description: "This dimension is using the full number format syntax"
+  format: FullNumberFormat {
+    pattern: '[$$]#,###0.00,,"\M"'
+    // There are more options to choose from!
+    groupSeparator: " "
+    decimalSeparator: "."
+  }
 }
 ```
 </p>
 </details>
 
-  
+
 
 ## Order for Number Format
 
@@ -78,7 +78,7 @@ abbreviation/currency **cannot be used with** percentage.
 
 **Syntax:**
 ```json
- [$<currency code>] 
+ [$<currency code>]
 ```
 
 **Description:**
@@ -87,7 +87,7 @@ abbreviation/currency **cannot be used with** percentage.
     - **At the beginning** of the string pattern.
     - **At the end** of the string pattern.
 - Currently, we only support these currency types:
-    
+
     ```tsx
     '$' //'($) US Dollar / MEX Peso'
     '€' //'(€) Euro'
@@ -117,10 +117,10 @@ abbreviation/currency **cannot be used with** percentage.
     'VND' //'(VND) VN Dong'
     'Tk' //'(Tk) BGD Taka'
     ```
-        
+
 **Example:**
-    
-    
+
+
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
 | 54 | [$$]#,### | $54 |
@@ -143,9 +143,9 @@ abbreviation/currency **cannot be used with** percentage.
 **Description:**
 - Use this pattern to specify **a group separator** for your integer values. Currently, we only support **thousands separator**.
 - The default separator is a comma (`,`). To specify another separator, refer to [Full Format: Custom Group Separator](#groupseparator).
-  
+
 **Example:**
-    
+
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
 | 586347 | #,### | 586,347 |
@@ -184,7 +184,7 @@ abbreviation/currency **cannot be used with** percentage.
   - `%` converts a number to percentage format **by multiplying the original value** by 100.
   - `\\%` converts a number to percentage format **without modifying the original value**.
 **Example:**
-    
+
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
 | 12.3456 | #,###0.0% | 1,234.6% |
@@ -209,9 +209,9 @@ abbreviation/currency **cannot be used with** percentage.
       - `,"K"` for thousand
       - `,,"M"` for million
       - `,,,"B"` for billion
-  
+
 **Example:**
-    
+
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
 | 124412.4 | '#,###0.000,,"M"' | 0.124M |
@@ -223,7 +223,7 @@ To use these options, specify your Number Format in [Full Syntax form](data-form
 
 ### groupSeparator
 
-This option allows you to select a **custom separator** **for your integer values**. 
+This option allows you to select a **custom separator** **for your integer values**.
 
 **Syntax:**
 
@@ -241,7 +241,7 @@ format: FullNumberFormat {
   - `" "`: space separator
   - `"."`: dot separator
 **Example:**
-    
+
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
 | 543213 | groupSeparator: “ “ | 534 213  |
@@ -249,7 +249,7 @@ format: FullNumberFormat {
 
 ### decimalSeparator
 
-This option allows you to select a **custom separator** **for your decimal values**. 
+This option allows you to select a **custom separator** **for your decimal values**.
 
 **Syntax:**
 
@@ -265,9 +265,9 @@ format: FullNumberFormat {
 - **Selectable separators** include:
   - `"."`: dot separator (default)
   - `","`: comma separator
-  
+
 **Example:**
-    
+
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
 | 54,123 | decimalSeparator: “.“ | 54.123 |

@@ -14,15 +14,15 @@ To format your date fields, add a **format** property with a string pattern repr
 
 ```json
 dimension order_created_at_raw {
-    label: "Order Created At Raw"
-    type: "date"
-    format: "dd-LL-yyyy"
+  label: "Order Created At Raw"
+  type: "date"
+  format: "dd-LL-yyyy"
 }
 
 dimension order_created_at {
-    label: "Order Created At"
-    type: "date"
-    format: "dd LLL, yyyy"
+  label: "Order Created At"
+  type: "date"
+  format: "dd LLL, yyyy"
 }
 ```
 
