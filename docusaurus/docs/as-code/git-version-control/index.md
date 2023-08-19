@@ -5,7 +5,7 @@ description: "Power your Holistics codebase with Git. Track every change, perfor
 ---
 
 :::info
-This feature is in beta and currently only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
+This feature is only available on Holistics 4.0 (Analytics As-Code)
 :::
 
 ## Introduction
