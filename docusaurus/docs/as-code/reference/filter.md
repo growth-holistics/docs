@@ -4,8 +4,8 @@ description: 'AQL Syntax: Extract the records that match the conditions'
 ---
 
 :::info
-This is part of our beta expression language AQL. 
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). 
+This is part of our beta expression language AQL.
+[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 ---
@@ -13,16 +13,16 @@ This is part of our beta expression language AQL.
 filter(table_expression, condition_clause [,...])
 ```
 
-Apply one or multiple condition clauses on a `table_expression` and return another `table_expression` to extract the records that match the specified conditions. `filter()` can be placed before or after a transformation 
+Apply one or multiple condition clauses on a `table_expression` and return another `table_expression` to extract the records that match the specified conditions. `filter()` can be placed before or after a transformation
 
-:::warning
+:::warning NOTE
 When dealing with aggregation expressions or measures that result in single scalar values upon rendering, it is important to note that `filter()` cannot be directly applied. In such cases, a recommended approach is to use `where()` to modify the original aggregation expression
 :::
 
 
-*Parameters*: 
+*Parameters*:
 
-- **table_expression**: Indicates a model reference or the returned value of a  `table_expression`  from a previous expression. This can also be passed using pipe `|` 
+- **table_expression**: Indicates a model reference or the returned value of a  `table_expression`  from a previous expression. This can also be passed using pipe `|`
 - **condition_clause**: An `operator` expression to filter out undesired records
 
 *Returns*: `table_expression`
@@ -35,8 +35,8 @@ Calculate total orders in Vietnam
 ```jsx
 measure total_sales_in_vietnam {
   type: 'number'
-	definition: @aql
-    orders 
+  definition: @aql
+    orders
       | filter(country.name == 'Viet Nam')
       | select(orders.amount)
       | sum()
@@ -48,9 +48,9 @@ measure total_sales_in_vietnam {
 
 ```jsx
 measure total_sales_in_vietnam {
-	type: 'number'  
-	definition: @aql
-    orders 
+  type: 'number'
+  definition: @aql
+    orders
       | select(orders.amount)
       | filter(country.name == 'Viet Nam')
       | sum()
