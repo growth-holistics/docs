@@ -109,6 +109,7 @@ module.exports = {
           link: { type: 'doc', id: 'docs/datasets' },
           items: [
             'docs/relationships-in-dataset',
+            'docs/dataset-view',
           ]
         },
         {
