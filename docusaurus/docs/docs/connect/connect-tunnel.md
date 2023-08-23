@@ -45,7 +45,7 @@ With our automated bash script, connecting Holistics to your data source using a
 
 ![](https://cdn.holistics.io/docs/readme/a2ca237-reverse_tunnel_command_4.png)
 
-5. Copy the command and execute it on your proxy/bastion server. Note that you should not prepend the command with sudo, because some packages will be installed for current user only. You will be asked for superuser privileges to install packages and set up system services **later**. See this [section](#e-script-operations-automated) to know all the actions that the script carries out.
+5. Copy the command and execute it on your proxy/bastion server. Note that you should not prepend the command with sudo, because some packages will be installed for current user only. You will be asked for superuser privileges to install packages and set up system services **later**. See this [section](#script-operations-automated) to know all the actions that the script carries out.
 
 ![](https://cdn.holistics.io/docs/readme/ebe5a30-run_reverse_tunnel_command_3.png)
 
