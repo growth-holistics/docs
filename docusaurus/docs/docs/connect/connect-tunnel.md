@@ -236,7 +236,7 @@ If all the above checks return successful results, please send the output of the
 
 #### Running automated script on MacOS
 
-The script should work fine up until the last step of setting up automated service `h_autossh` (see this [section](#e-script-operations-automated) for info about `h_autossh`), because it has not supported MacOS services.
+The script should work fine up until the last step of setting up automated service `h_autossh` (see this [section](#script-operations-automated) for info about `h_autossh`), because it has not supported MacOS services.
 Thus, if you are using MacOS, after your data source has been created successfully on Holistics and the script has finished, you will need to run and manage the tunnel manually :
 1. In the terminal output of our automated script, you should see an ssh command right after `Running temporary tunnel`. It should be something like: `sudo su <user> -c 'ssh -f -M -S <socket_path> -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
 2. (Optional) Remove `-f` in the command to run the command in foreground, so that you can use `Ctrl-C` to stop the tunnel
