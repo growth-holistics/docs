@@ -95,6 +95,10 @@ When AQL Expressions are defined ad-hoc during Dataset Exploration, they're only
 
 This ad-hoc approach is beneficial for quick calculations or when users, who don't have access to the modeling layer, need to conduct quick analysis.
 
+<figure class='video-container'>
+    <video src="https://cdn.holistics.io/docs/v4/amql/demo_aql_adhoc_metrics.mp4" width="100%" controls autoplay loop> Your browser doesn’t support embedded videos. <a href="https://cdn.holistics.io/docs/v4/amql/demo_aql_adhoc_metrics.mp4">Download the video</a> sample here. </video>
+</figure>
+
 
 ## Types of AQL Fields
 
