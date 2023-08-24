@@ -552,11 +552,18 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'Function',
+          label: 'Expression',
+          link: { type: 'doc', id: 'as-code/reference/expression' },
           items: [
-            'as-code/reference/select',
-            'as-code/reference/filter',
-            'as-code/reference/group',
+            {
+              type: 'category',
+              label: 'Common Function',
+              items: [
+                'as-code/reference/select',
+                'as-code/reference/filter',
+                'as-code/reference/group',
+              ]
+            },
           ]
         },
         'as-code/aml/dataset',
