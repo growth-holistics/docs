@@ -82,7 +82,8 @@ Model model_name {
 
   measure measure_name {
 	label: 'Measure Name'
-	type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'	definition: @aql
+	type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'	
+  definition: @aql
       //aql_expressions_here
     ;;
   }
