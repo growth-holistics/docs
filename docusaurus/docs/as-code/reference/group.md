@@ -13,16 +13,16 @@ This is part of our beta expression language AQL.
 ---
 
 ```jsx
-group(table_expression, select_expression [,...])
+group(table_expr, select_expr [,...])
 ```
 
  Group data into one or multiple dimensions. The recommended way to use `group()` is to combine it with other aggregation functions to calculate nested aggregation. This is a powerful tool to compute complex analytic results. In SQL, achieving these type of computations typically involves a set of [CTE](https://www.postgresql.org/docs/current/queries-with.html)
 
 *Parameters*:
-- **table_expression**: Indicates a model reference or the returned value of a  `table_expression`  from a previous expression. This can also be passed using pipe `|`
-- **select_expression**: Indicates a field that you want to retrieve from, it can be either `field_reference` or `named_column_definition`
+- **table_expr**: Indicates a model reference or the returned value of a  `table_expr`  from a previous expression. This can also be passed using pipe `|`
+- **select_expr**: Indicates a field that you want to retrieve from, it can be either `field_reference` or `named_column_definition`
 
-*Returns*: `table_expression`
+*Returns*: `table_expr`
 
 ---
 *Examples*:

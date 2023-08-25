@@ -6,15 +6,15 @@ title: 'Expression'
 ### Common Functions
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| [select](/docs/as-code/reference/select.md)  | `select(table_expression, field_expression [,..])` | Selects the fields to be returned in the query result. |
-| [group](/docs/as-code/reference/group.md)  | `group(table_expression, field_expression [,..])` | Groups the result set by the specified field(s). |
-| [filter](/docs/as-code/reference/filter.md)  | `filter(table_expression, condition_clause [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
+| [select](/docs/as-code/reference/select.md)  | `select(table_expr, field_expr [,..])` | Selects the fields to be returned in the query result. |
+| [group](/docs/as-code/reference/group.md)  | `group(table_expr, field_expr [,..])` | Groups the result set by the specified field(s). |
+| [filter](/docs/as-code/reference/filter.md)  | `filter(table_expr, condition [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
 | [unique](/docs/as-code/refernece/unique.md) | `unique(field_reference [,..])` | Returns the unique values of the specified field(s). |
 
 ### Macros
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| where | `where(table_expression, condition_clause [,...])` | Embed `filter` into the original expression to filter out rows|
+| where | `where(table_expr, condition [,...])` | Embed `filter` into the original expression to filter out rows|
 | eval | `eval(expression, context_modifier [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
 | keep_grains | `keep_grains(expression, granularity)` | Evaluate an expression while keeping the defined grain(s) within the newly created context. |
 | exclude_grains, of_all  | `exclude_grains(expression, granularity)`<br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |

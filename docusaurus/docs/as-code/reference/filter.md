@@ -10,10 +10,10 @@ This is part of our beta expression language AQL.
 :::
 ---
 ```jsx
-filter(table_expression, condition_clause [,...])
+filter(table_expr, condition [,...])
 ```
 
-Apply one or multiple condition clauses on a `table_expression` and return another `table_expression` to extract the records that match the specified conditions. `filter()` can be placed before or after a transformation
+Apply one or multiple condition clauses on a `table_expr` and return another `table_expr` to extract the records that match the specified conditions. `filter()` can be placed before or after a transformation
 
 :::warning NOTE
 When dealing with aggregation expressions or measures that result in single scalar values upon rendering, it is important to note that `filter()` cannot be directly applied. In such cases, a recommended approach is to use `where()` to modify the original aggregation expression
@@ -22,10 +22,10 @@ When dealing with aggregation expressions or measures that result in single scal
 
 *Parameters*:
 
-- **table_expression**: Indicates a model reference or the returned value of a  `table_expression`  from a previous expression. This can also be passed using pipe `|`
+- **table_expr**: Indicates a model reference or the returned value of a  `table_expr`  from a previous expression. This can also be passed using pipe `|`
 - **condition_clause**: An `operator` expression to filter out undesired records
 
-*Returns*: `table_expression`
+*Returns*: `table_expr`
 
 ---
 *Examples*:
