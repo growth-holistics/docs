@@ -50,7 +50,7 @@ In this Privacy Policy, we will refer to the Holistics Data Platform and related
 
 ## Description of Users and Acceptance of Terms
 
-This Privacy Policy applies to visitors to the Site (“www.holistics.io”), who view only publicly-available content (the “Visitors”) and subscribers (the “Subscribers”) who have signed up to access and use our platform (the “Platform”).
+This Privacy Policy applies to visitors to the Site ([“www.holistics.io”](https://www.holistics.io)), who view only publicly-available content (the “Visitors”) and subscribers (the “Subscribers”) who have signed up to access and use our platform (the “Platform”).
 
 By visiting our Site, Visitors are agreeing to the terms of this Privacy Policy and the accompanying Website Terms of Service. By signing up, accessing, and/or using the Platform, each Subscriber is agreeing to the terms of this Privacy Policy and the accompanying Terms of Service (“TOS”)
 

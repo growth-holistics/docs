@@ -44,7 +44,7 @@ class HolisticsAPI
 end
 ```
 
-### 3. (Optional) Get Filters ID for your Dashboard Export 
+### 3. (Optional) Get Filters ID for your Dashboard Export
 
 If you want to include **Filters** in your export, you will need to get their Filter IDs. Please follow these steps to obtain them:
 
@@ -60,7 +60,7 @@ Supposed that your dashboard has a sets of filters like the one below. Let's get
 
 <img src="https://cdn.holistics.io/docs/dynamic-filter/filters.png"/>
 
-We will use [Get Dashboard API](http://localhost:3000/api/v2#operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.
+We will use [Get Dashboard API](https://docs.holistics.io/api/v2#tag/Dashboards/operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.
 
 ```ruby
 curl --location --request GET 'https://secure.holistics.io/api/v2/dashboards/{your_dashboard_id}' \
@@ -71,7 +71,7 @@ The response would be quite lengthy, but you just need to find the **dynamic_fil
 
 <img src="https://cdn.holistics.io/docs/dynamic-filter/api-response.png" width="500" height="500"/>
 
-You can then use this Filter ID in the next step. 
+You can then use this Filter ID in the next step.
 
 
 ### 4. Submit widget export request
@@ -81,10 +81,10 @@ Make sure you have the DashboardWidget ID in hand. The widget ID can be retrieve
 ```
 https://secure.holistics.io/dashboards/v3/12345-some-dashboard/?_e=4175
 ```
-:::info (Optional) Include filter conditions in your export 
-If you wish to include a filter condition in your export, first refer to [step 3](#3-optional-include-filters-in-your-dashboard-export) to get your desired **Filter ID**. 
+:::info (Optional) Include filter conditions in your export
+If you wish to include a filter condition in your export, first refer to [step 3](#3-optional-include-filters-in-your-dashboard-export) to get your desired **Filter ID**.
 
-Then, append **dashboard_filter_conditions** in your request body. 
+Then, append **dashboard_filter_conditions** in your request body.
 
 - **dynamic_filter_id** is the Filter ID from step 3.
 - **condition:**
@@ -169,7 +169,7 @@ end
 
 ### 6. Downloading the results
 
-Once the job finishes, we make one final API call to 
+Once the job finishes, we make one final API call to
 
 ```ruby
 class HolisticsAPI
