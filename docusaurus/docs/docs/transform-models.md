@@ -63,12 +63,12 @@ The syntax depends on your database's SQL flavor (in the example above, we used 
 In your SQL query, it is recommended that you should reference directly to other data models, instead of querying the physical table. Doing this will:
 
 <!-- ```
-select 
+select
     {{ #o.user_id }}
     , {{ #oi.orders_count }} as total_orders_count
     , {{ #oi.aov }} as average_order_value
     , min( {{ #o.order_created_date }} ) as first_order_date
-  from {{ #orders_master oi }}  
+  from {{ #orders_master oi }}
   left join {{ #ecommerce_orders o }} on {{ #o.id }} = {{ #oi.order_id }}
   group by 1
 ``` -->
@@ -85,7 +85,7 @@ Holistics will compile the query into valid SQL syntax of your database. For mor
 
   <TabItem value="4.0">
 
-  ### Create 4.0 Transform Model 
+  ### Create 4.0 Transform Model
 
   <Admonition type="info">
       <p>  Please refer to <a href="as-code/aml/query-model">AML Query Model Reference</a> to learn more about all available parameters and example usage.</p>
@@ -95,15 +95,15 @@ Holistics will compile the query into valid SQL syntax of your database. For mor
   Go to **Modeling 4.0** tab to create a Transform Model (or Query Model) in Holistics 4.0:
 
   1. Create a new model `my_query_model.model.aml` in your AML project.
-  2. Create the model definition using Query Model syntax. 
-  3. (Optional) Click *Preview* to enter Preview mode. This is useful to verify that your Transform Model behaves correctly. 
+  2. Create the model definition using Query Model syntax.
+  3. (Optional) Click *Preview* to enter Preview mode. This is useful to verify that your Transform Model behaves correctly.
   4. Click *Save*.
   5. Click *Deploy to production* to make your new model live.
 
 ![](https://cdn.holistics.io/docs/aml/add_query_model.png)
 
 
-  #### Query Model Syntax 
+  #### Query Model Syntax
 
   ```jsx
 
@@ -113,10 +113,10 @@ Holistics will compile the query into valid SQL syntax of your database. For mor
     description: ""
     owner: 'user@your-domain.com'
     data_source_name: 'data_source_name'
-    
+
     models: [model_a, model_b]
     query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
-    
+
     dimension dimension_name_1 {
       // dimension 1 definition
       label: 'Dimension Label 1'
@@ -136,7 +136,7 @@ Holistics will compile the query into valid SQL syntax of your database. For mor
 
   }
   ```
-   
+
   </TabItem>
 </Tabs>
 
@@ -198,13 +198,13 @@ values={[
 
 <!-- ![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png) -->
 
-This is **not** an option that you should enable by default, but you should base the decision on the nature of your model. 
+This is **not** an option that you should enable by default, but you should base the decision on the nature of your model.
 
-Refer to the sections below for the differences if you choose to turn on/off this setting. 
+Refer to the sections below for the differences if you choose to turn on/off this setting.
 
 ### If you choose to turn on Storage Settings
 
-The Transform Model will now be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases. 
+The Transform Model will now be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases.
 
 When you refer to a persisted model in another transformation, you will be querying from the table instead of rerunning the whole transformation sequence. The final query will look like this:
 
@@ -215,7 +215,7 @@ select field_1, field_2, calculation_1 from persisted_model_a
 <!-- - **Pros: ** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
 - **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future) -->
 
-:::info 
+:::info
 - **Pros:** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
 - **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
 :::
@@ -252,7 +252,7 @@ from model_a
 
 
 :::info
-- **Pros:** Have visibility of the whole transformation sequence 
+- **Pros:** Have visibility of the whole transformation sequence
 - **Cons:** Possible higher load to your database, and slower query.
 :::
 
@@ -263,9 +263,9 @@ from model_a
 
 ### When should I enable Storage Settings for my Transform Models?
 
-Here is the general rule of thumb to help you decide whether to turn on [Storage Settings](storage-settings) for your models: 
+Here is the general rule of thumb to help you decide whether to turn on [Storage Settings](storage-settings) for your models:
 
-✔️ You *should* turn it on when: 
+✔️ You *should* turn it on when:
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
 - It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
 
@@ -273,11 +273,11 @@ Here is the general rule of thumb to help you decide whether to turn on [Storage
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
 
-### Reset Storage Settings 
+### Reset Storage Settings
 
-**Reset Storage Settings** lets you delete the Storage Settings of a given **Transform Model**. 
+**Reset Storage Settings** lets you delete the Storage Settings of a given **Transform Model**.
 
-To use this feature: 
+To use this feature:
 
 - Step 1: Navigate to your **Transform Model** > **Storage Settings**.
 - Step 2: Click **Manage.**
@@ -285,24 +285,24 @@ To use this feature:
 - Step 4: Click **Confirm**.
 
 <video src="http://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4" width="100%" autoPlay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/storage-settings/storage-settings-reset">download it</a>
+  Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can <a href="http://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
-### Delete persisted model's underlying table 
+### Delete persisted model's underlying table
 
-To delete the underlying table of a persisted model, go to **Storage Settings Management** > **More** > **Reset Storage Settings**. Then, choose **Delete underlying table in your database**. 
+To delete the underlying table of a persisted model, go to **Storage Settings Management** > **More** > **Reset Storage Settings**. Then, choose **Delete underlying table in your database**.
 
 
 
 <video src="https://cdn.holistics.io/docs/storage-settings-delete.mp4" width="100%" autoPlay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
+  Sorry, your browser doesn't support embedded videos,
   but don't worry, you can <a href="https://cdn.holistics.io/docs/storage-settings-delete.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
-## Model Dependencies 
+## Model Dependencies
 
 Holistics uses the modeling syntax to know the dependencies between SQL models and determine the sequence of transformation.
 
@@ -310,7 +310,7 @@ For example, when you run the following query, Holistics knows that model `order
 
 ```js
 with base as (
-  select 
+  select
     {{ #o.user_id }}
     , {{ #oi.orders_count }} as total_orders_count
     , {{ #oi.delivered_orders_count }}  as delivered_orders_count
@@ -319,7 +319,7 @@ with base as (
     , min( {{ #o.order_created_date }} ) as first_order_date
     , max( {{ #o.order_created_date }}) as last_order_date
     , current_date - max( {{ #o.order_created_date }}) as days_from_last_order
-  from {{ #orders_master oi }}  
+  from {{ #orders_master oi }}
   left join {{ #ecommerce_orders o }} on {{ #o.id }} = {{ #oi.order_id }}
   group by 1
 )
@@ -333,7 +333,7 @@ select
     , first_order_date
     , last_order_date
     , days_from_last_order
-    
+
 from {{ #ecommerce_users u }}
 left join base on {{ #u.id }} = base.user_id
 ```
@@ -375,7 +375,7 @@ Holistics's SQL generation engine will parse the field and measure reference, an
 
 Calculated Fields/Measures reference in your query is a very powerful tool, especially when you want to reuse your logic and improve your analytics code readability. In this article, we only briefly see what it can do. -->
 
-## Troubleshooting 
+## Troubleshooting
 
 ### Effects when changing model structure
 

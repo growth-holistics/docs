@@ -10,7 +10,7 @@ Holistics Expression is our propriety language that allows you to define data, p
 
 ## Why Holistics Expression is necessary
 
-Firstly, in comparison to SQL, Holistics Expression serves more complex business use cases. For example, you can: 
+Firstly, in comparison to SQL, Holistics Expression serves more complex business use cases. For example, you can:
 
 - Create a period-over-period growth percentage
 - Analyze cumulative sum from the selected range
@@ -22,7 +22,7 @@ Next, if you are working with multiple databases with different SQL dialects, Ho
 
 ## Where to use Holistics Expression
 
-Holistics Expression aims to support both Data Analysts and Explorers to efficiently create calculations thus fulfilling their analytics needs. However, while Analysts work primarily in the modeling layer and prepare reusable measures/calculations, Explorers, on the other hand, view prepared reports and only explore or create calculations on-demand, so that Holistics has introduced two places where Holistics Expression can be created and used. 
+Holistics Expression aims to support both Data Analysts and Explorers to efficiently create calculations thus fulfilling their analytics needs. However, while Analysts work primarily in the modeling layer and prepare reusable measures/calculations, Explorers, on the other hand, view prepared reports and only explore or create calculations on-demand, so that Holistics has introduced two places where Holistics Expression can be created and used.
 
 ### Business Calculation
 
@@ -36,7 +36,7 @@ In contrast, **Model Field Expression** can only be created in a specific model 
 
 ## How Holistics Expression works
 
-Holistics Expression provides a unified syntax against different SQL dialects for defining any measure (metric) on top of a set of models inside a dataset. For a simple measure which only involves a single model, a measure expression work just like an aggregate function in SQL. Behind the scene, when you use a measure in a dataset, it's translated to a simple SQL expression and put into the final query. 
+Holistics Expression provides a unified syntax against different SQL dialects for defining any measure (metric) on top of a set of models inside a dataset. For a simple measure which only involves a single model, a measure expression work just like an aggregate function in SQL. Behind the scene, when you use a measure in a dataset, it's translated to a simple SQL expression and put into the final query.
 
 With more complicated measures that involve more models, since we know what you are computing, which models and relationships are involved, we can dynamically prepare these dependencies in different parts of the final query with respect to correctness and performance.
 
@@ -63,7 +63,7 @@ The functions can be divided into a few basic categories:
 | [stdevp](/docs/expression/aggregator-functions.md#stdevp) | stdevp(field) | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
 | [var](/docs/expression/aggregator-functions.md#var) | var(field) | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
 | [varp](/docs/expression/aggregator-functions.md#varp) | varp(field) | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
-| [running total](docs/running-total) |  | Shows how a metric has changed over time. This function can only be used in Dataset Exploration UI. |
+| [running total](/docs/running-total) |  | Shows how a metric has changed over time. This function can only be used in Dataset Exploration UI. |
 
 ### [Logical Funtions](/docs/expression/logical-functions.md)
 | Funtions | Syntax | Purpose |
@@ -83,7 +83,7 @@ The functions can be divided into a few basic categories:
 | [safe_divide](/docs/expression/functions-that-handle-null-or-zero-value#safe_divide) | safe_divide(val1, val2) | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 
 ### [Time Intelligence Functions](/docs/expression/time-intelligence-functions.md)
-:::warning 
+:::warning
 Currently, Holistics only supports `epoch` funtion. Other functions are not available.
 :::
 
@@ -103,7 +103,7 @@ Currently, Holistics only supports `epoch` funtion. Other functions are not avai
 | [week_num](/docs/expression/time-intelligence-functions#week_num) | week_num() | Return the week number of a specific date (within a year) |
 
 Please refer to **Reference** section on the left for more information.
-<!-- 
+<!--
 ### Aggregators
 
 Aggregators are functions that group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...).
@@ -235,7 +235,7 @@ Currently available functions:
 The CASE statement goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). So, once a condition is true, it will stop reading and return the result. If no conditions are true, it returns the value in the ELSE clause.
 
 Syntax
-``` 
+```
 case(when: condition_expression, then: value_expression, else: value_expression)
 ```
 
@@ -250,7 +250,7 @@ else: 'others'
 
 SQL output
 ```
-Case 
+Case
   When users.gender = 'm' then 'male'
   When users.gender = 'f' then 'female'
   Else 'others'
@@ -475,7 +475,7 @@ Return
 </tbody>
 </table>
 
-### Functions to deal with null and zero 
+### Functions to deal with null and zero
 
 Currently available functions:
 <table>
@@ -524,7 +524,7 @@ Return
 | ----- | -------------- | ----------------- | --------------- | ------------------ |
 | Alice | 70.00          | NULL              | NULL            | 70.00              |
 | Billy | NULL           | 35.00             | NULL            | 35.00              |
-| Conte | NULL           | NULL              | 6.00            | 6.00               | 
+| Conte | NULL           | NULL              | 6.00            | 6.00               |
 
 #### nullif()
 `nullif` This function returns NULL if two expressions are equal, otherwise it returns the first expression.
@@ -567,7 +567,7 @@ Return
 | --- | --- | ----------- | --------------- |
 | 10  | 5   | 2           | 2               |
 | 5   | 0   | null        | ERROR           |
-| 11  | 2   | 5.5         | 5.5             | 
+| 11  | 2   | 5.5         | 5.5             |
 
 
 ### Filter Functions (Coming Soon)
@@ -673,8 +673,8 @@ epoch(created_at)
 Return
 
 |      created_at      | epoch(created_at)|
-| -------------------- | ---------------- | 
-| 2018-06-12 09:26:49  |     1528795609   | 
+| -------------------- | ---------------- |
+| 2018-06-12 09:26:49  |     1528795609   |
 | 2018-06-12           |     1528795600   |  -->
 
 ## FAQs

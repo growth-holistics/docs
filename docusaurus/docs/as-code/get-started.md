@@ -425,7 +425,7 @@ If you have not connected to an external Git repository, you can **skip step 1 a
 <video src="https://cdn.holistics.io/docs/get-started/deploy-to-prod.mp4" width="85%" autoplay="autoplay" muted loop controls>
 
  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://https://cdn.holistics.io/docs/get-started/deploy-to-prod.mp4">download it</a>
+  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/deploy-to-prod.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 

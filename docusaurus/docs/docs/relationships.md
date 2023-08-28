@@ -108,7 +108,7 @@ In **Holistics 4.0**, a relationship can be defined **in a dataset**, **in a mod
 
 <video src="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4v">download it</a>
+  but don't worry, you can <a href="http://cdn.holistics.io/docs/relationship/add-relationship-40.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 

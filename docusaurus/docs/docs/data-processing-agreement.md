@@ -213,7 +213,7 @@ _Last Updated: 24 August 2022_
   </ol>
   </li>
   <li>Legacy MCCs: The SCCs will, as of the Transition Date, supersede and terminate any Model Contract Clauses approved under Directive 95/46/EC and previously entered into by Customer and Holistics. The Transition Date means October 27, 2021 if (a) Customer&#39;s billing address is outside EMEA, and (b) the processing of Customer Personal Data is subject to European Data Protection Law. If both (a) and (b) do not apply, the Transition Date is September 27, 2021.</li>
-  <li> Data Protection Impact Assessments and Consultation with Supervisory Authorities: Holistics will (taking into account the nature of the processing and the information available to Holistics) assist Customer in ensuring compliance with its (or, where Customer is a processor, the relevant controller&#39;s) obligations under Articles 35 and 36 of the GDPR, by: 
+  <li> Data Protection Impact Assessments and Consultation with Supervisory Authorities: Holistics will (taking into account the nature of the processing and the information available to Holistics) assist Customer in ensuring compliance with its (or, where Customer is a processor, the relevant controller&#39;s) obligations under Articles 35 and 36 of the GDPR, by:
    <ol type="a">
       <li>Providing and updating our public documentation on technical security measures (https://docs.holistics.io/docs/data-security)</li>
       <li>Providing public documentation on how Holistics caching and job queuing mechanism work (https://docs.holistics.io/docs/data-caching)</li>
@@ -221,10 +221,10 @@ _Last Updated: 24 August 2022_
       <li>if the above subsections are insufficient for Customer (or the relevant controller) to comply with such obligations, upon Customer&#39;s request, providing Customer with additional reasonable cooperation and assistance.</li>
    </ol>
   </li>
-  <li> Transfer Mechanism for Data Transfers: 
+  <li> Transfer Mechanism for Data Transfers:
   <ol type="a">
       <li> Permitted Transfers. The parties acknowledge that European Data Protection Law does not require SCCs or an Alternative Transfer Solution in order for Customer Personal Data to be processed in or transferred to an Adequate Country (&quot;Permitted Transfers&quot;). </li>
-      <li> Restricted Transfers. If the processing of Customer Personal Data is not processed in an Adequate Country, and European Data Protection Law applies to those transfers, then 
+      <li> Restricted Transfers. If the processing of Customer Personal Data is not processed in an Adequate Country, and European Data Protection Law applies to those transfers, then
          <ol type="a">
           <li>The EU SCCs (EU Controller-to-Processor) will apply with respect to Restricted Transfers between Customer and Holistics that are subject to the EU GDPR and/or the Swiss FDPA; and</li>
           <li> the UK SCCs (UK Controller-to-Processor) will apply (regardless of whether Customer is a controller and/or processor) with respect to Restricted Transfers between Customer and Holistics that are subject to the UK GDPR. </li>
@@ -232,7 +232,7 @@ _Last Updated: 24 August 2022_
           <li> Although Holistics does not rely on the Singapore Personal Data Protection Act 2012 (&quot;PDPA&quot;) as a legal basis for transfers of Personal Data, Holistics will inform Customer if it is unable to comply with this requirement if any conflicts arise. </li>
         </ol>
       </li>
-      <li> The parties agree that for the purposes of the Standard Contractual Clauses, 
+      <li> The parties agree that for the purposes of the Standard Contractual Clauses,
          <ol type="a">
          <li>Holistics will be the &quot;data importer&quot; and Customer will be the &quot;data exporter&quot; (on behalf of itself and Permitted Affiliates);</li>
          <li>the Annexes of the Standard Contractual Clauses shall be populated with the relevant information set out in Annex 1 and Annex 2 of this DPA;</li>
@@ -244,7 +244,7 @@ _Last Updated: 24 August 2022_
    </li>
 
    <li>
-     Demonstration of Compliance 
+     Demonstration of Compliance
        <ol type="a">
       <li>Holistics will make all information reasonably necessary to demonstrate compliance with this DPA available to Customer and allow for and contribute to audits, including inspections conducted by or an auditor appointed by Customer in order to assess compliance with this DPA.</li>
       <li>Customer acknowledges and agree to exercise audit rights under this DPA and Clause 8 of the Standard Contractual Clauses by instructing Holistics to comply with the audit measures described in this &#39;Demonstration of Compliance&#39; section.</li>
@@ -311,7 +311,7 @@ _Last Updated: 24 August 2022_
 Selective Annex(es) where applicable to Customer
 
 - Annex 4A: EU SCC Module 2 (Controller to Processor)
-- Annex 4B: EU SCC Module 3 (Processor to Processor) 
+- Annex 4B: EU SCC Module 3 (Processor to Processor)
 - Annex 5: UK SCC (Controller to Processor)
 
 | Signature:                 | Signature:     |
@@ -602,7 +602,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Purpose** : Onboarding Flow (For New Trial Users or New Releases)
 
-**GDPR** : [https://docs.appcues.com/article/318-gdpr-information](https://docs.appcues.com/article/318-gdpr-information)
+**GDPR** : https://trust.appcues.com
 
 <!-- **Email** : [gdpr@appcues.com](mailto:gdpr@appcues.com) -->
 
@@ -617,7 +617,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Remarks** : Assist for new free trial users (only) onboarding. Turned off for European residents and active paying customers.
 
-**GDPR** : [https://help.fullstory.com/general-data-protection-regulation/gdpr](https://help.fullstory.com/general-data-protection-regulation/gdpr)
+**GDPR** : [https://help.fullstory.com/general-data-protection-regulation/gdpr](https://help.fullstory.com/hc/en-us/sections/360003790713-General-Data-Protection-Regulation-GDPR-)
 
 <!-- **Email** : [privacy@fullstory.com](mailto:privacy@fullstory.com) -->
 
@@ -678,7 +678,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Purpose** : Task Automation
 
-**GDPR** : [https://zapier.com/help/gdpr/](https://zapier.com/help/gdpr/)
+**GDPR** : https://zapier.com/legal/data-privacy
 
 <!-- **Email** : [contact@zapier.com](mailto:contact@zapier.com) -->
 
@@ -702,7 +702,7 @@ The below sub-processors will process users and usage data from (or added by) Ho
 
 **Purpose** : Company KnowledgeBase of Customer End Users
 
-**GDPR** : https://www.notion.so/GDPR-at-Notion-8952f065d96f4c18abf22fc3c85e272e
+**GDPR** : https://www.notion.so/help/gdpr-at-notion
 
 
 | Signature:                 | Signature:     |
@@ -1482,7 +1482,7 @@ courts.
 
 ## Annex 4B: EU SCC Module 3 (Processor to Processor)
 
-**Note:** If there are actual differences between the official EU SCC Module and this version below, the official EU SCC Module prevails. 
+**Note:** If there are actual differences between the official EU SCC Module and this version below, the official EU SCC Module prevails.
 
 ---
 
@@ -1529,7 +1529,7 @@ have agreed to these standard contractual clauses (hereinafter: ‘Clauses’).
 
 (i)	Clause 1, Clause 2, Clause 3, Clause 6, Clause 7;
 
-(ii)	Clause 8.1(a), (c) and (d) and Clause 8.9(a), (c), (d), (e), (f) and (g); 
+(ii)	Clause 8.1(a), (c) and (d) and Clause 8.9(a), (c), (d), (e), (f) and (g);
 
 (iii)	Clause 9(a), (c), (d) and (e);
 
@@ -1729,7 +1729,7 @@ OPTION 2: GENERAL WRITTEN AUTHORISATION The data importer has the controller’s
 
 [Where the data exporter is not established in an EU Member State, but falls within the territorial scope of application of Regulation (EU) 2016/679 in accordance with its Article 3(2) and has appointed a representative pursuant to Article 27(1) of Regulation (EU) 2016/679:] The supervisory authority of the Member State in which the representative within the meaning of Article 27(1) of Regulation (EU) 2016/679 is established, as indicated in Annex I.C, shall act as competent supervisory authority.
 
-[Where the data exporter is not established in an EU Member State, but falls within the territorial scope of application of Regulation (EU) 2016/679 in accordance with its Article 3(2) without however having to appoint a representative pursuant to Article 27(2) of Regulation (EU) 2016/679:] The supervisory authority of one of the Member States in which the data subjects whose personal data is transferred under these Clauses in relation to the offering of goods or services to them, or whose behaviour is monitored, are located, as indicated in Annex I.C, shall act as competent supervisory authority. 
+[Where the data exporter is not established in an EU Member State, but falls within the territorial scope of application of Regulation (EU) 2016/679 in accordance with its Article 3(2) without however having to appoint a representative pursuant to Article 27(2) of Regulation (EU) 2016/679:] The supervisory authority of one of the Member States in which the data subjects whose personal data is transferred under these Clauses in relation to the offering of goods or services to them, or whose behaviour is monitored, are located, as indicated in Annex I.C, shall act as competent supervisory authority.
 
 (b)	The data importer agrees to submit itself to the jurisdiction of and cooperate with the competent supervisory authority in any procedures aimed at ensuring compliance with these Clauses. In particular, the data importer agrees to respond to enquiries, submit to audits and comply with the measures adopted by the supervisory authority, including remedial and compensatory measures. It shall provide the supervisory authority with written confirmation that the necessary actions have been taken.
 

@@ -85,7 +85,7 @@ Development Mode is where you do your analytics development. You will need to ch
 
 You can toggle between Production mode and Development mode, or different branches within Development Mode for browsing purpose. It is similar to branch switching in Git. -->
 
-Please refer to [this document](as-code/development/dev-prod-mode) to learn more about the difference between the two modes.
+Please refer to [this document](/as-code/development/dev-prod-mode) to learn more about the difference between the two modes.
 
 ## Managing branches for Development Mode
 

@@ -3,10 +3,10 @@ title: "Product Versions"
 description: "Understand the different active versions currently available in Holistics, and a high-level comparison between them."
 ---
 
-This document aims to give an overview of all active product versions in Holistics. 
+This document aims to give an overview of all active product versions in Holistics.
 
 
-## How many versions are there in Holistics?  
+## How many versions are there in Holistics?
 In brief, there are three main versions.
 
 ### Main Versions
@@ -82,7 +82,7 @@ To differentiate these three main versions in details, please take a glance at t
   </tr>
   <tr>
     <td><p><strong>User Roles</strong></p></td>
-    <td><p><a href="https://docs.holistics.io/docs/manage-users#user-roles">Learn more about User Roles in Holistics</a></p></td>
+    <td><p><a href="https://docs.holistics.io/docs/user-types">Learn more about User Roles in Holistics</a></p></td>
 <td>
   Admin, Analyst, Viewer
 </td>
