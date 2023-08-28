@@ -562,6 +562,7 @@ module.exports = {
                 'as-code/reference/select',
                 'as-code/reference/filter',
                 'as-code/reference/group',
+                'as-code/reference/unique',
               ]
             },
           ]
