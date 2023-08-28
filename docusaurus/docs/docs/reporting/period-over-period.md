@@ -29,8 +29,6 @@ The general steps are as follows:
 
 Period-over-Period Comparison supports two types of comparison:
 
-![]()
-
 - Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
 - Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
 
@@ -61,14 +59,24 @@ In general, there are two main kinds of charts when comparing date period:
 1. ***Time-series*** chart
 2. ***Non-time-series*** (categorical) chart
 
-Time-series chart visualizes a sequence of data points indexed in time order. While non-time-series chart visualizes a sequence of data points without timestamps. [Metric KPI](https://docs.holistics.io/docs/charts/metric-kpi) is a non-time-series chart.
+Time-series chart visualizes a sequence of data points indexed in time order.
+While non-time-series chart visualizes a sequence of data points without timestamps. [Metric KPI](https://docs.holistics.io/docs/charts/metric-kpi) is a non-time-series chart.
 
 ![](https://cdn.holistics.io/docs/v3/pop/pop_time_series_2.png)
 
-For non-time-series charts, you need to set a filter on the PoP Date Field to narrow down the range. Without a filtering condition, two periods will return the same result.
+For non-time-series charts, each Comparison type of PoP behaves differently:
+
+### 1. Previous period Comparison
+
+As non-time-series chart visualizes a sequence of data points without timestamps, PoP cannot determine a period for comparison. You will need to set a filter on the PoP Date Field to narrow down the range. 
+
+Without a filtering condition, two periods will return the same result.
 
 ![](https://cdn.holistics.io/docs/v3/pop/pop_filter_mechanism.png)
 
+### 2. Custom period Comparison (Beta)
+
+You can perform PoP Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
 
 ## FAQs
 

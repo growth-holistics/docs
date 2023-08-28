@@ -81,6 +81,7 @@ You can set up a Dashboard POP following these steps:
 - Map & Override Behavior:
     - Each widget can be mapped to only one Dashboard PoP at the same time
     - If a widget already has PoP in its settings, Dashboard PoP will override it
+- Visualization types that support Dashboard PoP: More information in [Period-over-Period | Visualization types that support Period-over-Period Comparison](https://docs.holistics.io/docs/reporting/period-over-period#visualization-types-that-support-period-over-period-comparison)
 - This feature is not supported for Clickhouse DB
 - When you save an exploration as a dashboard widget, any Dashboard PoP at the moment will be retained as Widget PoP. See more in [Save your Data Exploration](https://docs.holistics.io/docs/save-data-exploration).
 
@@ -88,12 +89,11 @@ You can set up a Dashboard POP following these steps:
 
 ### Dashboard PoP for non-time-series (categorical) chart
 
-- Dashboard PoP for non-time-series (categorical) chart
-    - Previous period Comparison
-        - As non-time-series chart visualizes a sequence of data points without timestamps, PoP cannot determine a period for comparison. You will need to set a filter on the PoP Date Field to narrow down the range.
-        - More information in: [Period-over-Period | Applying date filter for non-time-series charts](https://docs.holistics.io/docs/reporting/period-over-period#applying-date-filter-for-non-time-series-charts).
-    - Custom period Comparison
-        - You can perform PoP Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
+- Previous period Comparison
+    - For non-time-series charts, you need to set a filter on the PoP Date Field to narrow down the range. Without a filtering condition, two periods will return the same result.
+    - More information in: [Period-over-Period | Applying date filter for non-time-series charts](https://docs.holistics.io/docs/reporting/period-over-period#applying-date-filter-for-non-time-series-charts).
+- Custom period Comparison
+    - You can perform PoP Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
 
 ## On the roadmap
 
