@@ -30,13 +30,13 @@ De-duplicate records from a large transaction table before performing aggregatio
 
 ```jsx
 measure total_sales {
-	label: 'Total Sales'
-	type: 'number'
-	definition: @aql  
-      unique(order_items, id) 
-      | select(order_items, quantity * price) 
-      | sum() 
-	;;
+  label: 'Total Sales'
+  type: 'number'
+  definition: @aql
+    unique(order_items, id)
+    | select(order_items, quantity * price)
+    | sum()
+  ;;
 }
 ```
 
@@ -44,8 +44,8 @@ Count unique combinations of product and country
 
 ```jsx
 measure count_country_product {
-	label: 'Count Country Product'
-	type: 'number'
-	definition: @aql unique(order_items, country_id, product_id) | count() ;;
+  label: 'Count Country Product'
+  type: 'number'
+  definition: @aql unique(order_items, country_id, product_id) | count() ;;
 }
 ```
