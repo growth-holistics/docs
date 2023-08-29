@@ -34,8 +34,7 @@ Period-over-Period Comparison supports two types of comparison:
 
 :::info 
 The Custom period comparison type is currently in Beta
-- At the moment it is only available for the following databases: PostgreSQL, Google BigQuery, Amazon Athena, Snowflake, Presto, Amazon Redshift
-- Please contact support@holistics.io if you would like to give this functionality a spin.
+- At the moment it is only available for the following databases: PostgreSQL, Google BigQuery, Amazon Athena, Snowflake, Presto, Amazon Redshift.
 :::
 
 ### 1. Previous period Comparison
