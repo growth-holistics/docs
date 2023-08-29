@@ -80,7 +80,8 @@ You can set up a Dashboard POP following these steps:
 - Map & Override Behavior:
     - Each widget can be mapped to only one Dashboard PoP at the same time
     - If a widget already has PoP in its settings, Dashboard PoP will override it
-- Visualization types that support Dashboard PoP: More information in [Period-over-Period | Visualization types that support Period-over-Period Comparison](https://docs.holistics.io/docs/reporting/period-over-period#visualization-types-that-support-period-over-period-comparison)
+- Visualization types that support Dashboard PoP:
+    - More information in [Period-over-Period | Visualization types that support Period-over-Period Comparison](https://docs.holistics.io/docs/reporting/period-over-period#visualization-types-that-support-period-over-period-comparison)
 - This feature is not supported for Clickhouse DB
 - When you save an exploration as a dashboard widget, any Dashboard PoP at the moment will be retained as Widget PoP. See more in [Save your Data Exploration](https://docs.holistics.io/docs/save-data-exploration).
 
