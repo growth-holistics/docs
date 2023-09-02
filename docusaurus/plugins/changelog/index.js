@@ -45,7 +45,6 @@ async function ChangelogPlugin(context, options) {
           ]);
         });
       }
-      console.log(content)
       return content;
     },
     configureWebpack(...args) {
@@ -57,10 +56,8 @@ async function ChangelogPlugin(context, options) {
         // the path from createData for each MDX.
         const aliasedPath = aliasedSitePath(mdxPath, context.siteDir);
 
-        console.log(path.join(pluginDataDirRoot, `${docuHash(aliasedPath)}.json`));
         return path.join(pluginDataDirRoot, `${docuHash(aliasedPath)}.json`);
       };
-      console.log(config)
       return config;
     },
     getThemePath() {
