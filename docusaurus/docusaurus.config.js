@@ -66,11 +66,7 @@ module.exports = {
           activeBasePath: 'api',
           position: 'left',
         },
-        {
-          href: 'https://releases.holistics.io',
-          label: 'Release Notes',
-          position: 'left',
-        },
+          // { to: '/release-notes', label: 'Release Notes', position: 'left' },
         {
           href: 'https://community.holistics.io',
           label: 'Community',
@@ -132,6 +128,7 @@ module.exports = {
   presets: [
     [
       '@docusaurus/preset-classic',
+      // /** @type {import('@docusaurus/preset-classic').Options} */
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
@@ -167,6 +164,25 @@ module.exports = {
     ],
   ],
   plugins: [
+    [
+      require.resolve('./plugins/changelog/index.js'),
+      {
+        blogDescription: 'Release Notes of dbdiagram.io',
+        blogSidebarCount: 'ALL',
+        blogSidebarTitle: 'Release Notes',
+        routeBasePath: 'release-notes',
+        showReadingTime: false,
+        postsPerPage: 2,
+        archiveBasePath: null,
+        feedOptions: {
+          type: 'all',
+          title: 'Release Notes',
+          description: 'Release Notes of dbdiagram.io',
+          copyright: `Copyright © ${new Date().getFullYear()} Holistics Software. All rights reserved.`,
+          language: 'en',
+        },
+      },
+    ],
     'docusaurus-plugin-hubspot',
     [
       path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'),
@@ -179,8 +195,7 @@ module.exports = {
       {
         selector: '.markdown img'
       }
-    ]
-
+    ],
   ],
   stylesheets: [
     {
