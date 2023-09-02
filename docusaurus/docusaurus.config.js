@@ -66,7 +66,11 @@ module.exports = {
           activeBasePath: 'api',
           position: 'left',
         },
-          // { to: '/release-notes', label: 'Release Notes', position: 'left' },
+        { 
+          to: '/release-notes',
+          label: 'Release Notes',
+          position: 'left' 
+        },
         {
           href: 'https://community.holistics.io',
           label: 'Community',
@@ -128,7 +132,6 @@ module.exports = {
   presets: [
     [
       '@docusaurus/preset-classic',
-      // /** @type {import('@docusaurus/preset-classic').Options} */
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
@@ -167,7 +170,7 @@ module.exports = {
     [
       require.resolve('./plugins/changelog/index.js'),
       {
-        blogDescription: 'Release Notes of dbdiagram.io',
+        blogDescription: 'Release Notes of Holistics.io',
         blogSidebarCount: 'ALL',
         blogSidebarTitle: 'Release Notes',
         routeBasePath: 'release-notes',
@@ -177,7 +180,7 @@ module.exports = {
         feedOptions: {
           type: 'all',
           title: 'Release Notes',
-          description: 'Release Notes of dbdiagram.io',
+          description: 'Release Notes of Holistics.io',
           copyright: `Copyright © ${new Date().getFullYear()} Holistics Software. All rights reserved.`,
           language: 'en',
         },
