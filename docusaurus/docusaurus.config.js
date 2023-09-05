@@ -175,7 +175,7 @@ module.exports = {
         blogSidebarTitle: 'Release Notes',
         routeBasePath: 'release-notes',
         showReadingTime: false,
-        postsPerPage: 2,
+        postsPerPage: 'ALL',
         archiveBasePath: null,
         feedOptions: {
           type: 'all',

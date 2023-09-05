@@ -11,6 +11,7 @@ export default function ChangelogItem({children}: Props): JSX.Element {
     <BlogPostItemContainer className={styles.changelogItemContainer}>
       <ChangelogItemHeader />
       <BlogPostItemContent>{children}</BlogPostItemContent>
+      <hr/>
     </BlogPostItemContainer>
   );
 }

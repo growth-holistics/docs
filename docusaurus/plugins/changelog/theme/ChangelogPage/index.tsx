@@ -18,7 +18,7 @@ function BackToIndexLink() {
   const {listPageLink} = metadata;
   return (
     <Link to={listPageLink}>
-      <Translate id="changelog.backLink">← Back to index page</Translate>
+      <Translate id="changelog.backLink">← View all release notes </Translate>
     </Link>
   );
 }
