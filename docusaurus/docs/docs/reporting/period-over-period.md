@@ -122,17 +122,14 @@ For example, when comparing weekly Revenue of January  2021 and February 2021 wi
 
 ### Visualization types that support Period-over-Period Comparison
 
-- Tabular visualization:
-  - Table
-  - Pivot table
+The following visualization types support PoP:
 
-- Non-tabular visualization:
-  - Area chart
-  - Line chart
-  - Column chart
-  - Bar chart
-  - Combination chart
-  - Metric KPI
+- Table
+- Pivot Table
+- Line Chart family: Line/Bar/Column/Area/Combination chart
+- Metric KPI
+
+All other charts do not support PoP.
 
 ### This feature is in Beta for Clickhouse DB
 
