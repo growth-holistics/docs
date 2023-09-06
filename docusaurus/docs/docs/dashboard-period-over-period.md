@@ -1,5 +1,5 @@
 ---
-title: "Dashboard Period-over-Period"
+title: "Dashboard Period-over-Period Comparison"
 ---
 
 ## Introduction
