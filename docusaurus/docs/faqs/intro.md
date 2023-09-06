@@ -1,7 +1,7 @@
 ---
-title: 'FAQs'
+title: 'Holistics FAQs'
 slug: /faqs/
-sidebar_label: 'FAQs'
+sidebar_label: 'Holistics'
 ---
 
 ## Does Holistics store my data?
@@ -23,10 +23,10 @@ We understand as we have worked with enterprises before. Contact us and we will 
 ## Does Holistics offer white label analytics and OEM embedded dashboards?
 
 Yes. You can [contact us here](https://www.holistics.io/contact-us/), to discuss how that can be done.
- 
+
 
 <!-- ## Qubole queries do not work
- 
+
 Running query on Qubole data source, I encounter error <pre><code>ERROR: extra data after last expected column</code></pre>
 
 My data might have tab characters.
@@ -108,7 +108,7 @@ Please make sure database name (for Presto means catalog) is set properly in you
 
 <!-- ## Got the error with Google Spreadsheet
 
-When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter this error: 
+When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter this error:
 `failedPrecondition: this operation is not supported for this document`?
 
 
