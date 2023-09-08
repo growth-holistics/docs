@@ -43,8 +43,8 @@ Let's take our previous example again: when we calculate the running sum of quan
 
 ![](https://cdn.holistics.io/docs/v3/running-total/running-total-running-dimension.png)
 
-:::note
-In this beta version, Holistics auto-selects all the date dimensions as the running dimensions and sorts by the most granular date dimension.
+:::info
+Holistics auto-selects all the date dimensions as the running dimensions and sorts by the most granular date dimension.
 :::
 
 #### Grouping
@@ -67,8 +67,8 @@ The direction of each running dimension determines whether Holistics will calcul
 
 ![](https://cdn.holistics.io/docs/v3/running-total/running-total-direction.png)
 
-:::note
-In this beta version, Holistics calculates the Running Total in ascending order of all date dimensions in the report. Contact us if you want to change the direction of each running dimension.
+:::info
+Holistics calculates the Running Total in ascending order of all date dimensions in the report. Contact us if you want to change the direction of each running dimension.
 :::
 
 ## On our roadmap
