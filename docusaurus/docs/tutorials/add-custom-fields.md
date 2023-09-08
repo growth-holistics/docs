@@ -2,20 +2,20 @@
 title: "Add Custom Dimensions and Measures"
 ---
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Data Model concept](../docs/data-model)
-- [Data Model: Dimension and Measure](../docs/model-fields) 
+- [Data Model: Dimension and Measure](../docs/model-fields)
 :::
 
-This is where things start to get interesting. in Holistics, you can create [Custom Dimensions and Measures](../docs/model-fields) to assist your data exploration. 
+This is where things start to get interesting. in Holistics, you can create [Custom Dimensions and Measures](../docs/model-fields) to assist your data exploration.
 
-**Custom Dimensions** are created from **non-aggregate** functions that transform existing model fields, and **Custom Measures** are **aggregate** functions like `SUM`, `AVG`, `MIN`, `MAX`... that summarize your data across some dimensions. 
+**Custom Dimensions** are created from **non-aggregate** functions that transform existing model fields, and **Custom Measures** are **aggregate** functions like `SUM`, `AVG`, `MIN`, `MAX`... that summarize your data across some dimensions.
 
 Basic aggregations are provided in Holistics's Data Exploration UI, but with **Custom Measures** you can specify more complicated calculations like `conditional SUM`.
 
 <!-- To learn more about **Custom Dimensions** and **Custom Measures** concepts in Holistics, be sure to check out [Model Custom Fields](../docs/model-fields).  -->
 
-Without further ado, let's dive right in! 
+Without further ado, let's dive right in!
 
 1. Navigate to `movies_metadata` model, and click **Add field**
 
@@ -49,7 +49,7 @@ Without further ado, let's dive right in!
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-02.png)
 
-3. Click **Add field → Measure** to create a simple `all_movies_count` measures that count all movies available in the dataset. 
+3. Click **Add field → Measure** to create a simple `all_movies_count` measures that count all movies available in the dataset.
 
     This is equivalent to choosing COUNT aggregation on the Movie ID field in the Exploration UI.
 

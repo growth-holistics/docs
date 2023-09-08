@@ -4,7 +4,7 @@ description: "Dive deeper into your data and uncover hidden patterns with Holist
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+A grasp of these concepts will help you understand this documentation better:
 - [Dashboard Report Widget](widget-types#report-widget)
 - [Dashboard Filter](/docs/filters/index.md)
 :::
@@ -26,7 +26,7 @@ For example, we are looking at the total revenue of the T-shirt in New York. We 
 
 ## Mechanism
 
-In Holistics, drill-through is the process of linking many **source dashboard [S]** to one **target dashboard [T]** that contains information relevant to all the sources. 
+In Holistics, drill-through is the process of linking many **source dashboard [S]** to one **target dashboard [T]** that contains information relevant to all the sources.
 
 - **Source dashboard**: the dashboard that contains the generic data that we want to explore further. In our example, the `Category analysis` dashboard is the source dashboard, the generic data is the revenue of New York.
 - **Target dashboard**: the dashboard that contains more specific information that provides us with a more detailed understanding. In our example, the `Customer Demographics` dashboard is the target dashboard, the customer emails, age groups, and gender distribution are detailed information.
@@ -121,7 +121,7 @@ After we navigate to the target dashboard, we can continue to drill through to a
 
 ## Supported visualization types
 
-The following visualization types are supported for cross-filtering: 
+The following visualization types are supported for cross-filtering:
 - Table
 - Pivot Table
 - Line chart family: Line/Bar/Column/Area/Combination chart

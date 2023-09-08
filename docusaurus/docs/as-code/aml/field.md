@@ -4,7 +4,7 @@ description: "This documentation helps you understand the basic syntax of Dimens
 sidebar_label: "Dimension & Measure"
 ---
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Dimensions & Measure](/docs/model-fields)
 - [Create an AML Dimension](/docs/model-fields#adding-40-dimension-to-data-model)
 - [Create an AML Measure](/docs/model-fields#adding-40-measure-to-data-model)

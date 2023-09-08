@@ -4,7 +4,7 @@ description: 'Learn syntaxes to define Relationship in Holistics 4.0'
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 
 - [Relationship](/docs/relationships)
 - [Create a 4.0 Relationship](/docs/relationships#create-40-relationship)

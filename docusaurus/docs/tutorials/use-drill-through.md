@@ -4,7 +4,7 @@ slug: use-drill-through
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Holistics Dashboard concept](../docs/dashboard-intro)
 - [Dashboard component: Report Widgets](../docs/widget-types#report-widget)
 - [Dashboard component: Filters](../docs/filters)
@@ -12,7 +12,7 @@ We think it would be best if you have a clear understanding of these concepts be
 
 In the previous tutorials, we have created the `Movies Statistics Overview` dashboard which gives an overview of the whole movie industry.
 
-While looking at the big picture, it is natural for dashboard viewers to want to explore more on things that they find interesting. Let's set up a [drill-through](docs/drill-through) so that they can learn about, say  `Warner Bros`, who is the top perfomer in the industry while viewing our report. 
+While looking at the big picture, it is natural for dashboard viewers to want to explore more on things that they find interesting. Let's set up a [drill-through](docs/drill-through) so that they can learn about, say  `Warner Bros`, who is the top perfomer in the industry while viewing our report.
 
 ![](https://cdn.holistics.io/docs/v3/tutorials/drill-through-00.png)
 
@@ -38,7 +38,7 @@ Let's go over the steps to do that!
 
     Now when viewing any widget that use the same **Movies Analysis → Production Companies → Company name** field, you can drill to this dashboard.
 
-3. To test the setup, go back to the Movies Statistics Overview dashboard. Right click on the cell that contains `Warner Bros.` value, you will see a new option available in the menu. 
+3. To test the setup, go back to the Movies Statistics Overview dashboard. Right click on the cell that contains `Warner Bros.` value, you will see a new option available in the menu.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/drill-through-05.png)
 

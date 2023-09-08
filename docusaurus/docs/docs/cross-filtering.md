@@ -5,7 +5,7 @@ slug: /docs/cross-filtering
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+A grasp of these concepts will help you understand this documentation better:
 - [Dashboard](dashboard-intro)
 - [Dashboard Filter](/docs/filters/index.md)
 :::
@@ -86,7 +86,7 @@ Note: Total Sales of **Jeans** is a measure, so it is not used as the filter val
 
 ## Supported visualization types
 
-The following visualization types are supported for cross-filtering: 
+The following visualization types are supported for cross-filtering:
 - Table
 - Pivot Table
 - Line chart family: Line/Bar/Column/Area/Combination chart

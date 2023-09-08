@@ -4,7 +4,7 @@ sidebar_label: 'Query Model'
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Transform Model (Query Model)](/docs/transform-models)
 - [Create a 4.0 Transform Model (Query Model)](/docs/transform-models#create-40-transform-model)
 :::

@@ -3,7 +3,7 @@ title: "Persistence Query Model"
 sidebar_label: Persistence Query Model
 ---
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Storage Settings (or Persistence)](/docs/storage-settings)
 - [Create Storage Settings (or Persistence) for 4.0 Query Model](/docs/transform-models#enable-storage-settings-model-persistence-for-holistics-40)
 :::

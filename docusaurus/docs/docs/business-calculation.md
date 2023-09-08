@@ -5,7 +5,7 @@ id: business-calculation
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+A grasp of these concepts will help you understand this documentation better:
 - [Dataset field types: Dimensions and Measures](fields-calculation)
 - [Holistics Expression](/docs/expression/intro.md)
 :::
@@ -20,7 +20,7 @@ Business Calculation is one type of the custom fields in Holistics computed on t
 
 When you create a Business Calculation, you are essentially creating a new field (or column) in your current report, the values of which are determined by a calculation that you control. This new field is saved to your report and can be used to create more robust visualizations. But don't worry: your data in the original data warehouse and modeling layer remains untouched.
 
-Business Calculation is based on the mechanism and concept of [Holistics Expression](/docs/expression/intro.md). Please refer to the doc for more information.  
+Business Calculation is based on the mechanism and concept of [Holistics Expression](/docs/expression/intro.md). Please refer to the doc for more information.
 
 You can use calculated fields for many, many reasons. Some examples might include:
 
@@ -51,6 +51,6 @@ After that, you need to fill in Field Label and the Syntax/Expression to create 
 
 Business Calculation currently does not support cross model calculation unless fields used in the syntax are aggregated
 
-For example: 
-- We support `sum(model1.field_a) + sum(model2.field_b)` 
+For example:
+- We support `sum(model1.field_a) + sum(model2.field_b)`
 - But DO NOT support `sum(model1.field_a + model2.field_b)`

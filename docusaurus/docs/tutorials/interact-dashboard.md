@@ -3,7 +3,7 @@ title: "Interact with the Dashboard"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Holistics Dashboard concept](../docs/dashboard-intro)
 - [Dashboard component: Widgets](../docs/widget-types)
 :::
@@ -73,7 +73,7 @@ When viewing a dashboard, you can also open an Exploration screen of a widget to
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-10.png)
 
-7. Remove **Release Date last 20 years** condition since we will not need it. **Get Result**, then click on the **v** icon on top of **Movies Count** → **Sort Descending.** 
+7. Remove **Release Date last 20 years** condition since we will not need it. **Get Result**, then click on the **v** icon on top of **Movies Count** → **Sort Descending.**
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/interact-dashboard-11.png)
 

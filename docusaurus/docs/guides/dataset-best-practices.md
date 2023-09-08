@@ -2,12 +2,12 @@
 title: Best practices when working with datasets
 ---
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concept before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 
 - [Dataset](../docs/datasets)
 :::
 
-Dataset is the product of the data builder, and it is the interface that end-users will analyze data. Therefore, you must pay **extra care** when building the dataset. 
+Dataset is the product of the data builder, and it is the interface that end-users will analyze data. Therefore, you must pay **extra care** when building the dataset.
 
 ## What makes a good dataset
 
@@ -28,10 +28,10 @@ There is no hard-and-fast rule to develop datasets effectively in Holistics, but
 - Here are some typical ways of organizing the dataset:
     - Master Datasets: group by entity type (customers, inventory, product). Goal is **completeness**
     - Department Datasets. Goal is **relevance**. Ask yourself these questions before building a dataset:
-        
+
       - *“If I'm from this department, how can I find my data quickly?*
       - *"Is there a dataset folder that my department will access frequently?”*
-        
+
 - Don't worry about duplicating datasets (there's no harm in having the same data model fields for different teams) - Focus on accessibility and building purpose
 - Make it clear when datasets are not meant to be explored (Group into folder)
 
@@ -42,7 +42,7 @@ There seems to be 2 common use cases:
 - Building "small" datasets with only a few models that allow users to deep dive into one aspect of the business
 - Building “large” datasets that can be used for complex exploration
 
-The best advice we can give is to keep multiple small datasets for "low-requirement" business users and also create large datasets for the more analytics-savvy users to do more complex things and ad-hoc exploration. 
+The best advice we can give is to keep multiple small datasets for "low-requirement" business users and also create large datasets for the more analytics-savvy users to do more complex things and ad-hoc exploration.
 
 #### Start out with small datasets which answer specific questions
 
@@ -67,7 +67,7 @@ The best advice we can give is to keep multiple small datasets for "low-requirem
 ![](https://cdn.holistics.io/docs/best-practices-dataset/01.png)
 
 - Avoid **“snowflake-schema like” datasets, because** in snowflake schema, additional information about an entity/dimension is separated in their own tables → More models to include in the dataset → more joins are needed to get complete information about a certain entity
-    
+
 ![](https://cdn.holistics.io/docs/best-practices-dataset/02.png)
 
 - Ideally, set up your models so that the dimensions you need and the measures are only **one JOIN away.** A join chain that is too long will not be performant.
