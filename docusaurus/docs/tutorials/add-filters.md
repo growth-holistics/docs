@@ -3,7 +3,7 @@ title: "Add Filters to Dashboard"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Holistics Dashboard concept](../docs/dashboard-intro)
 - [Dashboard component: Filters](docs/filters/index.md)
 :::
@@ -13,11 +13,11 @@ A static dashboard may be good for a quick overview of the matter, but **it is n
 <!-- comment this out as I'm not sure what this pic do -->
 <!-- ![](https://cdn.holistics.io/docs/v3/tutorials/add-filters-00.png) -->
 
-In Holistics, there are two filter categories: **[Field Filters](../docs/filters/field-filters.md)**, and **Manual Filters** **([Text](../docs/filters/text-filters.md), [Number](../docs/filters/number-filters.md), [Date](../docs/filters/date-filters), [True/False](../docs/filters/truefalse-filters.md)).** 
+In Holistics, there are two filter categories: **[Field Filters](../docs/filters/field-filters.md)**, and **Manual Filters** **([Text](../docs/filters/text-filters.md), [Number](../docs/filters/number-filters.md), [Date](../docs/filters/date-filters), [True/False](../docs/filters/truefalse-filters.md)).**
 
-- **[Field Filter](../docs/filters/field-filters.md)** works in a streamlined way: it gets filter values from a field in a Dataset, on the data type of that field, and automatically map to widgets using that Dataset. 
+- **[Field Filter](../docs/filters/field-filters.md)** works in a streamlined way: it gets filter values from a field in a Dataset, on the data type of that field, and automatically map to widgets using that Dataset.
 
-- On the other hand, with **Manual Filter**, we specify the filter data type manually, and have to manually map it to the desired widgets. 
+- On the other hand, with **Manual Filter**, we specify the filter data type manually, and have to manually map it to the desired widgets.
 
 :::info Field Filters or Manual Filters?
 Field Filter works best when your dashboard has multiple widgets created from the same Dataset, while Manual Filter suits the situation when you have widgets coming from different Datasets.
@@ -29,9 +29,9 @@ Field Filter works best when your dashboard has multiple widgets created from th
 <!-- comment this out as I'm not sure what this pic do -->
 <!-- ![](https://cdn.holistics.io/docs/v3/tutorials/add-filters-01.png) -->
 
-Without further ado, let's try adding a `Release Date filter` to our dashboard! 
+Without further ado, let's try adding a `Release Date filter` to our dashboard!
 
-1. From the dashboard page click **Add → Add Filter**. 
+1. From the dashboard page click **Add → Add Filter**.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-filters-02.png)
 
@@ -41,7 +41,7 @@ Without further ado, let's try adding a `Release Date filter` to our dashboard!
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-filters-03.png)
 
-3. The field **Release Date** is in the **Metadata** model, so we will select that. 
+3. The field **Release Date** is in the **Metadata** model, so we will select that.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-filters-04.png)
 

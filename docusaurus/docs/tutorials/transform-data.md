@@ -3,7 +3,7 @@ title: "Transform your data"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Data Model: Transform Model](../docs/transform-models.md)
 - [Holistics Expression](/docs/expression/intro.md)
 :::
@@ -29,7 +29,7 @@ To make this data ready for exploration, we will need to normalized the nested a
       , (cast_members ->> 'id')::integer as id
       , (cast_members ->> 'cast_id')::integer as cast_id
       , cast_members ->> 'name' as name
-      , case (cast_members ->> 'gender')::integer 
+      , case (cast_members ->> 'gender')::integer
           when 1 then 'female'
           when 2 then 'male'
           when 0 then 'unknown'
@@ -62,7 +62,7 @@ To make this data ready for exploration, we will need to normalized the nested a
       , (crew_members ->> 'id')::integer as id
       , crew_members ->> 'job' as job
       , crew_members ->> 'name' as name
-      , case (crew_members ->> 'gender')::integer 
+      , case (crew_members ->> 'gender')::integer
           when 1 then 'female'
           when 2 then 'male'
           when 0 then 'unknown'
@@ -106,7 +106,7 @@ To make this data ready for exploration, we will need to normalized the nested a
 
     In other words, every you explore this new model, the whole SQL will be executed. Our underlying `credits` table is relatively small so this is still OK, but in cases when the table is large, you will want to materialize (**persist**) the transformation result to a physical table to improve query performance.
 
-    Go back to the `movies_cast_members` model, you will see the **Storage settings** section. This is where you set up the persistence. 
+    Go back to the `movies_cast_members` model, you will see the **Storage settings** section. This is where you set up the persistence.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/transform-data-12.png)
 
@@ -123,4 +123,4 @@ To make this data ready for exploration, we will need to normalized the nested a
     ![](https://cdn.holistics.io/docs/v3/tutorials/transform-data-15.png)
 
 
-And that's it! You have gone through the basic steps to work with Transform Models in Holistics. With this new ability, you can answer even more complex analytics questions provided that you are well-versed in SQL. 
+And that's it! You have gone through the basic steps to work with Transform Models in Holistics. With this new ability, you can answer even more complex analytics questions provided that you are well-versed in SQL.

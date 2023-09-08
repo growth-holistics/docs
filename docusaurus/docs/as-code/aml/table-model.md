@@ -4,7 +4,7 @@ sidebar_label: 'Table Model'
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Table Model](/docs/table-models)
 - [Create an AML Table Model](/docs/table-models#creating-a-40-table-model)
 :::

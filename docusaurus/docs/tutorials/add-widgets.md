@@ -3,7 +3,7 @@ title: "Add Report Widget to Dashboard"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Holistics Dashboard concept](../docs/dashboard-intro)
 - [Dashboard component: Widgets](../docs/widget-types)
 :::
@@ -16,7 +16,7 @@ In [Create a dashboard](create-a-dashboard.md) tutorial, we have added our widge
 
 Let's quickly go through the steps!
 
-1. Click **Add → Add New Report**. 
+1. Click **Add → Add New Report**.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-00.png)
 
@@ -28,7 +28,7 @@ Let's quickly go through the steps!
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-02.png)
 
-3. Select **Column Chart.** 
+3. Select **Column Chart.**
     - At the **X Axis** field, select **Release Date** and choose Year transformation.
     - At the Y Axis field, select the **All Movies Count** measure that we created previously
     - Click **Get Result** to view the resulted visualization

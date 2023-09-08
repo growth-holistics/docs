@@ -4,14 +4,14 @@ description: "Job Monitoring Dashboard records in realtime every job executed ag
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
+A grasp of these concepts will help you understand this documentation better:
 - [Job Queues and Workers](job-queues-and-workers)
 :::
 
 
 ## What is the Job Monitoring Dashboard?
 
-The Job Monitoring Dashboard records in realtime every job executed against your: 
+The Job Monitoring Dashboard records in realtime every job executed against your:
 
 - Resources
 - Timestamp of dates and times
@@ -21,7 +21,7 @@ The Job Monitoring Dashboard records in realtime every job executed against your
 
 There is also a built-in filter to help you query the records you need.
 
-## How to access 
+## How to access
 
 To access Job Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
@@ -30,7 +30,7 @@ menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-
 
 ## Filtering jobs
 
-The built-in filter allows you to narrow down jobs that fit your pre-defined set of criteria in the Job Monitoring Dashboard. 
+The built-in filter allows you to narrow down jobs that fit your pre-defined set of criteria in the Job Monitoring Dashboard.
 
 ### Job Status Filter
 
@@ -48,7 +48,7 @@ We also offer **two additional filters** for common job status:
 This filter is useful to discover all jobs that have been fired by a particular type of resources.
 ![](https://cdn.holistics.io/docs/job-monitoring/source-type.png)
 
- Below is the list of all possible source types. 
+ Below is the list of all possible source types.
 
 <div style={{overflowY:"scroll",height:'200px',}}>
     <table style={{width:"100%"}}>

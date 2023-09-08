@@ -5,7 +5,7 @@ id: visualizations
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documenation:
+A grasp of these concepts will help you understand this documentation better:
 - [Data Exploration](how-data-exploration-works)
 :::
 
@@ -20,7 +20,7 @@ Please visit the following pages to find out more about our supported visualizat
 - [Table](charts/table.md)
 - [Pivot Table](charts/pivot-table.md)
 - [KPI Metric](charts/metric-kpi.md)
-- [Metric Sheets](charts/metric-sheets.md) 
+- [Metric Sheets](charts/metric-sheets.md)
 - [Line Chart](charts/line-chart.md)
 - [Area Chart](charts/area-chart.md)
 - [Column Chart](charts/column-chart.md)
@@ -40,7 +40,7 @@ Please visit the following pages to find out more about our supported visualizat
 - [Gauge Chart](charts/gauge-chart.md)
 - [Pyramid Chart](charts/pyramid-chart-funnel-chart)
 
-<!-- 
+<!--
 ## Visualization Settings
 
 ### Visualization select panel

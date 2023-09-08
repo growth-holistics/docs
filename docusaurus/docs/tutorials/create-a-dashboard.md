@@ -3,7 +3,7 @@ title: "Create a dashboard"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Holistics Dashboard concept](../docs/dashboard-intro)
 :::
 
@@ -13,7 +13,7 @@ In the [Add Relationships](add-relationships.md) tutorial, we were exploring the
 
 Now, let's create our dashboard!
 
-1. Click on the **Save** button on top of the exploration screen. 
+1. Click on the **Save** button on top of the exploration screen.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/create-a-dashboard-00.png)
 

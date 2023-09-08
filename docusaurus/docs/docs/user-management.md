@@ -3,12 +3,12 @@ title: "User Management"
 description: "With Holistics's User Management Dashboard, learn to efficiently manage user access for seamless collaboration"
 ---
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [User Roles](user-types)
 - [User Attributes](user-attributes)
 :::
 
-**User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users. 
+**User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users.
 
 To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** -> <span style= {{ verticalAlign: "middle" }} class="material-icons"> people </span>   **Users** tab.
 
@@ -37,7 +37,7 @@ The dashboard does not display a status label for **Active** users.
 
 To create an invitation for one or more new member(s), from **User Management Dashboard:**
 
-1. Click *Invite User*. 
+1. Click *Invite User*.
 2. Fill in the **Invite User** prompt with the following information of the new member(s):
     - **Email Addreses**: You are allowed to invite at most **50** new members by adding their emails into this field.
     - **Role:** If you are unsure of the differences between Holistics roles, please refer to [this document](https://docs.holistics.io/docs/permission-system#roles-and-resource-permissions-matrix).
@@ -49,7 +49,7 @@ To create an invitation for one or more new member(s), from **User Management Da
 ![](https://cdn.holistics.io/docs/user-management/invite-new-users.png)
 
 
-An invitation email with a link to join Holistics would be delivered to the new member. They would need to click on Accept the invitation to activate their account. 
+An invitation email with a link to join Holistics would be delivered to the new member. They would need to click on Accept the invitation to activate their account.
 
 
 :::info
@@ -65,24 +65,24 @@ Please be aware that the invitation link **does not** have an expiration date.
 </figure>
 
 
-### Delete/ Terminate a User 
+### Delete/ Terminate a User
 To delete a user, from **User Management Dashboard**:
 
 
 ![](https://cdn.holistics.io/docs/user-management/06.png)
 
 
-1. Click *Delete*. 
-2. Confirm your decision in the *Delete User* modal. 
+1. Click *Delete*.
+2. Confirm your decision in the *Delete User* modal.
 
-:::caution  
+:::caution
 
-It is important to note that **after terminating a member:** 
-    
- - The resources that they have created would not be deleted. They would retain ownership of those resources.  
- 
- - If the terminated members are the owners of important import/ export schedules, we recommend you to contact us at support@holistics.io to re-assign ownership because: 
-      - In the case that a schedule fails to run, failure alerts would only be sent to the schedule owner. 
+It is important to note that **after terminating a member:**
+
+ - The resources that they have created would not be deleted. They would retain ownership of those resources.
+
+ - If the terminated members are the owners of important import/ export schedules, we recommend you to contact us at support@holistics.io to re-assign ownership because:
+      - In the case that a schedule fails to run, failure alerts would only be sent to the schedule owner.
       - If a schedule involves Google Sheet import/ export, its jobs may fail due to authentication expiration.
 :::
 
@@ -95,7 +95,7 @@ To restore a user, follow these steps in the **User Management** Settings:
 2. Confirm your decision in the *Restore User* modal.
 ![](https://cdn.holistics.io/user-access-management/restore-users.png)
 
-### Allow API Access 
+### Allow API Access
 
 API Access allows a user to use Holistics APIs to programmatically work with Holistics.
 
@@ -104,10 +104,10 @@ To enable API Access for a user, from **User Management Dashboard**:
 
 ![](https://cdn.holistics.io/user-access-management/02.png)
 
-1. Tick *Allow API access*. 
-2. Click *Submit*. 
+1. Tick *Allow API access*.
+2. Click *Submit*.
 
-### (Enterprise Feature) Allow/Disallow Exporting Data 
+### (Enterprise Feature) Allow/Disallow Exporting Data
 
 By default, your explorers and viewers can export data as CSV or Excel when viewing the dashboard or exploring a dataset. It raises concerns about data leakage for several companies.
 
@@ -115,8 +115,8 @@ Holistics allows you to control this action for specific users when adding new u
 
 ![](https://cdn.holistics.io/user-access-management/01.png)
 
-:::info Please note that: 
-- In order to have this Action Permission Control, you need to upgrade to Enterprise. Please contact us via [support@holistics.io](mailto:support@holistics.io) for more details. 
+:::info Please note that:
+- In order to have this Action Permission Control, you need to upgrade to Enterprise. Please contact us via [support@holistics.io](mailto:support@holistics.io) for more details.
 - Only **Admin** can edit this option
 - Only **Viewers** and **Explorers** are controllable. **Admins** and **Analysts** can still export data by default and this action cannot be adjusted.
 :::

@@ -3,9 +3,9 @@ title: "Add Relationships"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Data Model concept](../docs/data-model)
-- [Data Model: Dimension and Measure](../docs/model-fields) 
+- [Data Model: Dimension and Measure](../docs/model-fields)
 - [Data Model Relationship](../docs/relationships)
 :::
 
@@ -17,7 +17,7 @@ The name of production companies are not in the `movies_metadata` model, but the
 
 <!-- To learn more about relationship between models in Holistics, refer to [Model Relationship](../docs/relationships).  -->
 
-Let's go through the steps to create relationship between our two models! 
+Let's go through the steps to create relationship between our two models!
 
 1. Go back to the Data Modeling page, open the `movies_jproduction_companies` model
 2. Click on **...** symbol on the `movie_id` field → **Add relationship**
@@ -32,7 +32,7 @@ Let's go through the steps to create relationship between our two models!
 
     Click **Add** to finish
 
-4. Go back to the **Movies Analysis** dataset. Click on **... → Add & Edit Models**. 
+4. Go back to the **Movies Analysis** dataset. Click on **... → Add & Edit Models**.
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-relationships-03.png)
 
@@ -58,7 +58,7 @@ Let's go through the steps to create relationship between our two models!
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/add-relationships-09.png)
 
-10. Since not all movies have revenue figures published, we should filter out the ones without this value. 
+10. Since not all movies have revenue figures published, we should filter out the ones without this value.
 
     In **Conditions**, search for the **Revenue** field and select `is not null` operator. Click Apply
 

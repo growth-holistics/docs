@@ -2,7 +2,7 @@
 title: "Dataset"
 ---
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Dataset](/docs/datasets)
 - [Create an AML Dataset](/docs/datasets#creating-40-dataset)
 :::

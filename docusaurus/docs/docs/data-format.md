@@ -3,7 +3,7 @@ title: "Data Formats"
 description: "Holistics offers formatting options for custom display needs. Users set data format in visualization or data modeling layer for flexible data presentation"
 ---
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Data Exploration](how-data-exploration-works)
 :::
 ## What is a data format?
@@ -119,7 +119,7 @@ In visualization settings, go to FORMAT. Here you can specify the data type and 
 ### Data format in Data modeling
 
 :::caution
-This option is only available if the underlying types of your Fields (in the database) is either **date** or **number**. 
+This option is only available if the underlying types of your Fields (in the database) is either **date** or **number**.
 :::
 
 You will be able to reuse the same data format of a field across all reports if you define its format in the data modeling layer. This is the global format setting of any field.

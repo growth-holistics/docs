@@ -4,7 +4,7 @@ sidebar_label: "Push to Emails"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Holistics Dashboard concept](../dashboard-intro)
 :::
 
@@ -30,7 +30,7 @@ Email Schedule always uses **updated data** from the user's database and bypasse
 
 You can manage email schedules 2 ways:
 
-* **Individual Dashboard:** In the dashboard view page, click on **Export > Schedule Exports** <span class="material-icons">date_range</span>. This includes all types of export schedules. 
+* **Individual Dashboard:** In the dashboard view page, click on **Export > Schedule Exports** <span class="material-icons">date_range</span>. This includes all types of export schedules.
 <!-- ![](https://cdn.holistics.io/docs/delivery/export-email-schedule.png) -->
 ![](https://cdn.holistics.io/docs/delivery/export-2.jpg)
 You can also go to **Dashboard Preferences > Schedules** then select **Send All** to immediately send all email schedules, or **New Schedule** to create new email schedule.
@@ -55,7 +55,7 @@ To setup email schedule for a dashboard, in the dashboard view page, click on **
 
 ![](https://cdn.holistics.io/docs/delivery/export-2.jpg)
 
-You'll see the following form: 
+You'll see the following form:
 
 ![](https://cdn.holistics.io/docs/delivery/form-1.png)
 
@@ -91,4 +91,4 @@ We support 2 variables `{{$today}}`, `{{$yesterday}}` that you can pass in the e
 
 ## Setting Sender Name & Email Address
 
-We allow customizing sender name and address of these scheduled email. You can find this in [*Admin Settings*](docs/settings.md#email-schedule-settings). 
+We allow customizing sender name and address of these scheduled email. You can find this in [*Admin Settings*](docs/settings.md#email-schedule-settings).

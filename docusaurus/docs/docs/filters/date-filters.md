@@ -3,7 +3,7 @@ title: "Date Filters"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concepts before reading this documentation:
+A grasp of these concepts will help you understand this documentation better:
 - [Relative Date Syntax](../datetimes/relative-dates)
 :::
 
