@@ -567,6 +567,7 @@ module.exports = {
             },
           ]
         },
+        'as-code/reference/operator',
         'as-code/aml/dataset',
         'as-code/aml/relationship',
         'as-code/persistence',
