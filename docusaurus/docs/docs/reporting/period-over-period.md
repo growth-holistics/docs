@@ -17,7 +17,7 @@ The general steps are as follows:
 1. Select (at least) an aggregrated field or measure from dataset
 2. Enable PoP in Visualization Settings
 3. Select a date field used for period comparison
-4. Select compare period
+4. Select Comparison Type & Period to compare
 5. Filter the PoP Date Field (optional): Require if you're using a non-time-series chart. Read below to learn more about this case.
 
 <figure class='video-container'>
@@ -27,11 +27,29 @@ The general steps are as follows:
 
 ## Mechanism
 
-Period-over-Period Comparison measures metrics in the present and compares them to a comparable period of time in the past. The goal is to adjust the slice of the past you are looking at, so the same amount of time has passed in the two periods you are comparing.
+Period-over-Period Comparison supports two types of comparison:
+
+- Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
+- Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
+
+:::info 
+The Custom period comparison type is currently in Beta
+- At the moment it is only available for the following databases: PostgreSQL, Google BigQuery, Amazon Athena, Snowflake, Presto, Amazon Redshift.
+:::
+
+### 1. Previous period Comparison
+
+PoP measures metrics in the present and compares them to a comparable period of time in the past. The goal is to adjust the slice of the past you are looking at, so the same amount of time has passed in the two periods you are comparing.
 
 For each metric, PoP will generate an additional data series whose data points are shifted by a certain time. Then two series will be overlaid on top of each other.
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_mechanism.png)
+![](https://cdn.holistics.io/docs/v3/pop/pop_previous_period_mechanism.png)
+
+### 2. Custom period Comparison (Beta)
+
+PoP will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
+
+![](https://cdn.holistics.io/docs/v3/pop/custom-period-mechanism.png)
 
 ## Applying date filter for non-time-series charts
 
@@ -40,14 +58,24 @@ In general, there are two main kinds of charts when comparing date period:
 1. ***Time-series*** chart
 2. ***Non-time-series*** (categorical) chart
 
-Time-series chart visualizes a sequence of data points indexed in time order. While non-time-series chart visualizes a sequence of data points without timestamps. [Metric KPI](https://docs.holistics.io/docs/charts/metric-kpi) is a non-time-series chart.
+Time-series chart visualizes a sequence of data points indexed in time order.
+While non-time-series chart visualizes a sequence of data points without timestamps. [Metric KPI](https://docs.holistics.io/docs/charts/metric-kpi) is a non-time-series chart.
 
 ![](https://cdn.holistics.io/docs/v3/pop/pop_time_series_2.png)
 
-For non-time-series charts, you need to set a filter on the PoP Date Field to narrow down the range. Without a filtering condition, two periods will return the same result.
+For non-time-series charts, each Comparison type of PoP behaves differently:
+
+### 1. Previous period Comparison
+
+As non-time-series chart visualizes a sequence of data points without timestamps, PoP cannot determine a period for comparison. You will need to set a filter on the PoP Date Field to narrow down the range. 
+
+Without a filtering condition, two periods will return the same result.
 
 ![](https://cdn.holistics.io/docs/v3/pop/pop_filter_mechanism.png)
 
+### 2. Custom period Comparison (Beta)
+
+You can perform PoP Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
 
 ## FAQs
 
@@ -92,6 +120,17 @@ For example, when comparing weekly Revenue of January  2021 and February 2021 wi
 
 ## Important Notes
 
+### Visualization types that support Period-over-Period Comparison
+
+The following visualization types support PoP:
+
+- Table
+- Pivot Table
+- Line Chart family: Line/Bar/Column/Area/Combination chart
+- Metric KPI
+
+All other charts do not support PoP.
+
 ### This feature is in Beta for Clickhouse DB
 
 - Due to the limitations in Clickhouse's JOIN operations, Period-over-Period for data models created from Clickhouse database is currently a beta feature.
@@ -100,7 +139,6 @@ For example, when comparing weekly Revenue of January  2021 and February 2021 wi
 
 Below is the list of features that are to be implemented in the future:
 
-- Compare two arbitrary ranges
 - Select preceding period
 - Compare more than two periods
 - Select Delta, Growth Rate, etc, between two values

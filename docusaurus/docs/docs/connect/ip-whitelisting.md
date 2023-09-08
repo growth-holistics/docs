@@ -5,18 +5,18 @@ title: "IP Whitelisting"
 
 If you're using [Direct Connection](connect-direct.md) method, you might need to whitelist Holistics' IP addresses in order to connect properly.
 
-:::warning
+:::warning NOTE
 Please consult with your SysOps, DBA to help you to whitelist our IP addresses. Doing so ensures that only specific, trusted hosts can have access to your database.
 :::
 
 ## IP Addresses to whitelist
 
-You can find the 2 IP addresses in your **Data Source Connection Form**. Or, you can check your Data Center and then whitelist the compatible IPs: 
+You can find the 2 IP addresses in your **Data Source Connection Form**. Or, you can check your Data Center and then whitelist the compatible IPs:
 
-* **APAC**: 
+* **APAC**:
     * 188.166.198.14
     * 188.166.196.151
-* **EU**: 
+* **EU**:
     * 157.245.16.185
     * 157.245.16.186
 * **US**:

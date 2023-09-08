@@ -138,7 +138,6 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/dashboard-intro' },
       items: [
         'docs/dashboard-intro',
-        'docs/dashboard-period-over-period',
         // 'docs/reporting',
         // 'docs/dashboards',
         {
@@ -172,6 +171,7 @@ module.exports = {
             'docs/filters/show-row-no-data-applying-filter',
           ]
         },
+        'docs/dashboard-period-over-period',
         'docs/interact-with-dashboard',
         'docs/cross-filtering',
         'docs/drill-through',
