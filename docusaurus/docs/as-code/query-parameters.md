@@ -30,7 +30,7 @@ Model orders_listing {
       SELECT *
       FROM orders
       WHERE
-        order.created_at > '2023-01-01'   <-- we want to make this dynamic
+        orders.created_at > '2023-01-01'   <-- we want to make this dynamic
       GROUP BY 1
     )
     SELECT *
@@ -75,13 +75,13 @@ Then replace the `param` and `column name` with your:
 For example, the orginal query:
 
 ```jsx
-WHERE order.created_at > '2023-01-01'
+WHERE orders.created_at > '2023-01-01'
 ```
 
 will be rewritten as:
 
 ```jsx
-WHERE {% filter(created_at_param) %} order.created_at {% end %}
+WHERE {% filter(created_at_param) %} orders.created_at {% end %}
 ```
 
 The complete query will look like this:
@@ -91,7 +91,7 @@ WITH orders_partitioned AS (
   SELECT *
   FROM orders
   WHERE
-		{% filter(created_at_param) %} order.created_at {% end %}
+		{% filter(created_at_param) %} orders.created_at {% end %}
   GROUP BY 1
 )
 SELECT *
@@ -108,7 +108,7 @@ The final step involve:
 
 ![](https://cdn.holistics.io/docs/query-param/add-filter-1.png)
 
-Example: The “**Created At**” param in the “Order Listing” report is mapped using this filter
+Example: The “**Created At**” param in the “Orders Listing” report is mapped using this filter
 
 The final result is a filtered report with the value "July 2023”
 
