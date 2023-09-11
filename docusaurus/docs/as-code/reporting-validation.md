@@ -29,6 +29,20 @@ You can also use Reporting Validation to search and replace names for models, da
 
 ## How to use Reporting Validation
 
+To verify the integrity of your Reporting Layer, and identify any elements that may be broken or potentially compromised, please navigate to the **Reporting Validation** tab located in the bottom panel.
+
+<figure class='video-container'>
+    <video src="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4" width="100%" controls autoplay loop> Your browser doesn’t support embedded videos. <a href="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4">Download the video</a> sample here. </video>
+</figure>
+
+Upon selecting the **Validate Reporting Items** button, a list will be displayed, outlining Reports, Dashboard Filters, Data Alerts, and more that may be impacted by modifications in the Modeling layer.
+
+There are three types of Validation Results shown when users use Reporting Validation: Error, Warning, and Fixed:
+
+- **Error**: This indicates that issues exist in the references, even before any changes are made within the Modeling Layer.
+- **Warning**: A warning signifies that dependencies might break when modifications are made and deployed to the Reporting Layer. It serves as an early alert for possible issues.
+- **Fixed**: Any prior errors made will be corrected when you deploy your changes to Production
+
 ### Dataset mapping
 
 If any widget (report and filter) in reporting references deleted/renamed datasets, the error will be raised and you will need to fix the error before continuing with the deployment.
