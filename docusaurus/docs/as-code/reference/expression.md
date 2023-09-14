@@ -2,6 +2,7 @@
 title: 'Expression'
 ---
 
+AQL expression is a structured combination of data types, operators, and functions, allowing you to perform calculations, comparisons, and transformations. It provides a high-level and precise syntax for expressing calculations and operations which are designed for analytical purposes on your data 
 
 ### Common Functions
 | Functions | Syntax | Purpose |
@@ -21,54 +22,54 @@ title: 'Expression'
 | exact_grains | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
 
 
-### [Aggregator Functions](docs/expression/aggregator-functions.md)
+### [Aggregator Functions](/as-code/reference/aggregator-functions)
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| [count](docs/expression/aggregator-functions.md#count) | `count(field)` | Counts the total number of items in a group, not including NULL values |
-| [count_distinct](docs/expression/aggregator-functions.md#countdistinct) | `count_distinct(field)` | Counts the total number of distinct items in a group, not including NULL values. |
-| [average](docs/expression/aggregator-functions.md#average) | `average(field)` | Averages the values of items in a group, not including NULL values. |
-| [min](docs/expression/aggregator-functions.md#min) | `min(field)` | Computes the item in the group with the smallest numeric value. |
-| [max](/docs/expression/aggregator-functions.md#max) | `max(field)` | Computes the item in the group with the largest numeric value. |
-| [sum](/docs/expression/aggregator-functions.md#sum) | `sum(field)` | Sums the total number of items in a group, not including NULL values. |
-| [median](/docs/expression/aggregator-functions.md#median) | `median(field)` | Computes the median of an expression, which is the value that the values in the expression are below 50% of the time. |
-| [stdev](/docs/expression/aggregator-functions.md#stdev) | `stdev(field)` | Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list. |
-| [stdevp](/docs/expression/aggregator-functions.md#stdevp) | `stdevp(field)` | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
-| [var](/docs/expression/aggregator-functions.md#var) | `var(field)` | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
-| [varp](/docs/expression/aggregator-functions.md#varp) | `varp(field)` | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
+| [count](/as-code/reference/aggregator-functions#count) | `count(field)` | Counts the total number of items in a group, not including NULL values |
+| [count_distinct](/as-code/reference/aggregator-functions#countdistinct) | `count_distinct(field)` | Counts the total number of distinct items in a group, not including NULL values. |
+| [average](/as-code/reference/aggregator-functions#average) | `average(field)` | Averages the values of items in a group, not including NULL values. |
+| [min](/as-code/reference/aggregator-functions#min) | `min(field)` | Computes the item in the group with the smallest numeric value. |
+| [max](//as-code/reference/aggregator-functions#max) | `max(field)` | Computes the item in the group with the largest numeric value. |
+| [sum](//as-code/reference/aggregator-functions#sum) | `sum(field)` | Sums the total number of items in a group, not including NULL values. |
+| [median](//as-code/reference/aggregator-functions#median) | `median(field)` | Computes the median of an expression, which is the value that the values in the expression are below 50% of the time. |
+| [stdev](//as-code/reference/aggregator-functions#stdev) | `stdev(field)` | Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list. |
+| [stdevp](//as-code/reference/aggregator-functions#stdevp) | `stdevp(field)` | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
+| [var](//as-code/reference/aggregator-functions#var) | `var(field)` | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
+| [varp](//as-code/reference/aggregator-functions#varp) | `varp(field)` | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
 
-### [Logical Funtions](/docs/expression/logical-functions.md)
+### [Logical Funtions](/as-code/reference/logical-functions)
 | Funtions | Syntax | Purpose |
 | --- | --- | --- |
-| [case when](/docs/expression/logical-functions#case-when) | `case(when: condition_expression, then: value_expression, else: value_expression)` | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
-| [and](/docs/expression/logical-functions#and) | `and(condition_expression, ...)` | compares between two Booleans as expression and returns true when both expressions are true. |
-| [or](/docs/expression/logical-functions#or) | `or(condition_expression, ...)` | compares two Booleans as expression and returns true when one of the expressions is true. |
-| [not](/docs/expression/logical-functions#not) | `not(field_expression)` | takes a single Boolean as an argument and invert it. |
-| [is](/docs/expression/logical-functions#is) | `is(field_expression)` | evaluates the given statement and return either True or False. |
-| [in](/docs/expression/logical-functions#in) | `in(field_expression, value_expression, value...)` | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
+| [case when](/as-code/reference/logical-functions#case-when) | `case(when: condition_expression, then: value_expression, else: value_expression)` | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
+| [and](/as-code/reference/logical-functions#and) | `and(condition_expression, ...)` | compares between two Booleans as expression and returns true when both expressions are true. |
+| [or](/as-code/reference/logical-functions#or) | `or(condition_expression, ...)` | compares two Booleans as expression and returns true when one of the expressions is true. |
+| [not](/as-code/reference/logical-functions#not) | `not(field_expression)` | takes a single Boolean as an argument and invert it. |
+| [is](/as-code/reference/logical-functions#is) | `is(field_expression)` | evaluates the given statement and return either True or False. |
+| [in](/as-code/reference/logical-functions#in) | `in(field_expression, value_expression, value...)` | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
 
-### [Dealing with Nulls and Zeros Functions](/docs/expression/functions-that-handle-null-or-zero-value.md)
+### [Dealing with Nulls and Zeros Functions](/as-code/reference/null-and-zero-functions)
 | Funtions | Syntax | Purpose |
 | --- | --- | --- |
-| [coalesce](/docs/expression/functions-that-handle-null-or-zero-value#coalesce) | `coalesce(val1, val2, ...., val_n)` | returns the first non-null value in a list |
-| [nullif](/docs/expression/functions-that-handle-null-or-zero-value#nullif) | `nullif(expr1, expr2)` | returns NULL if two expressions are equal, otherwise it returns the first expression. |
-| [safe_divide](/docs/expression/functions-that-handle-null-or-zero-value#safe_divide) | `safe_divide(val1, val2)` | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
+| [coalesce](/as-code/reference/null-and-zero-functions#coalesce) | `coalesce(val1, val2, ...., val_n)` | returns the first non-null value in a list |
+| [nullif](/as-code/reference/null-and-zero-functions#nullif) | `nullif(expr1, expr2)` | returns NULL if two expressions are equal, otherwise it returns the first expression. |
+| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(val1, val2)` | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 
-### [Time Intelligence Functions](/docs/expression/time-intelligence-functions.md)
+### [Time Intelligence Functions](/as-code/reference/time-intelligence-functions)
 :::warning
 Currently, Holistics only supports `epoch` funtion. Other functions are not available.
 :::
 
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| [epoch](/docs/expression/time-intelligence-functions#epoch) | `epoch(date); epoch(datetime)` | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
-| [date_trunc](/docs/expression/time-intelligence-functions#date_trunc) | `date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute')` | Truncate a TIMESTAMP on secific date part |
-| [now](/docs/expression/time-intelligence-functions#now) | `now()` | Returns current timestamp |
-| [day](/docs/expression/time-intelligence-functions#day) | `day()` | Extract the day from a given timestamp |
-| [month](/docs/expression/time-intelligence-functions#month) | `month()` | Extract the month from a given timestamp |
-| [year](/docs/expression/time-intelligence-functions#year) | `year()` | Extract the year from a given timestamp |
-| [quarter](/docs/expression/time-intelligence-functions#quarter) | `quarter()` | Extract the quarter from a given timestamp |
-| [week](/docs/expression/time-intelligence-functions#week) | `week()` | Extract the week from a given timestamp |
-| [hour](/docs/expression/time-intelligence-functions#hour) | `hour()` | Extract the hour from a given timestamp |
-| [minute](/docs/expression/time-intelligence-functions#nminute) | `minute()` | Extract the minute from a given timestamp |
-| [week_day](/docs/expression/time-intelligence-functions#week_day) | `week_day()` | Return the day number of a specific date (within a week) |
-| [week_num](/docs/expression/time-intelligence-functions#week_num) | `week_num()` | Return the week number of a specific date (within a year) |
+| [epoch](/as-code/reference/time-intelligence-functions#epoch) | `epoch(date); epoch(datetime)` | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
+| [date_trunc](/as-code/reference/time-intelligence-functions#date_trunc) | `date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute')` | Truncate a TIMESTAMP on secific date part |
+| [now](/as-code/reference/time-intelligence-functions#now) | `now()` | Returns current timestamp |
+| [day](/as-code/reference/time-intelligence-functions#day) | `day()` | Extract the day from a given timestamp |
+| [month](/as-code/reference/time-intelligence-functions#month) | `month()` | Extract the month from a given timestamp |
+| [year](/as-code/reference/time-intelligence-functions#year) | `year()` | Extract the year from a given timestamp |
+| [quarter](/as-code/reference/time-intelligence-functions#quarter) | `quarter()` | Extract the quarter from a given timestamp |
+| [week](/as-code/reference/time-intelligence-functions#week) | `week()` | Extract the week from a given timestamp |
+| [hour](/as-code/reference/time-intelligence-functions#hour) | `hour()` | Extract the hour from a given timestamp |
+| [minute](/as-code/reference/time-intelligence-functions#nminute) | `minute()` | Extract the minute from a given timestamp |
+| [week_day](/as-code/reference/time-intelligence-functions#week_day) | `week_day()` | Return the day number of a specific date (within a week) |
+| [week_num](/as-code/reference/time-intelligence-functions#week_num) | `week_num()` | Return the week number of a specific date (within a year) |

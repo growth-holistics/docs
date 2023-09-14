@@ -2,7 +2,7 @@
 title: 'Operator'
 ---
 
-
+A key component of AQL's query syntax involves the utilization of operators to generate more precise metrics. These operators serve to compare values and yield a `truefalse` result.  Operators can be used in the `where()` and `filter()` 
 ### Text
 | Operator | Example | Description |
 | --- | --- | --- |
