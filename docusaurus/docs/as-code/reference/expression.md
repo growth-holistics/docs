@@ -2,6 +2,7 @@
 title: 'Expression'
 ---
 
+AQL expression is a structured combination of data types, operators, and functions, allowing you to perform calculations, comparisons, and transformations. It provides a high-level and precise syntax for expressing calculations and operations which are designed for analytical purposes on your data 
 
 ### Common Functions
 | Functions | Syntax | Purpose |
