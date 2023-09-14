@@ -526,60 +526,6 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Language References',
-      // link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
-      items: [
-        'as-code/aml-quick-reference',
-        {
-          type: 'category',
-          label: 'Data Model',
-          link: { type: 'doc', id: 'as-code/aml/model' },
-          items: [
-            // 'docs/as-code/aml/model',
-            'as-code/aml/table-model',
-            'as-code/aml/query-model',
-          ]
-        },
-        'as-code/aml/field',
-        {
-          type: 'category',
-          label: 'Data Format',
-          items: [
-            'as-code/data-format',
-            'as-code/date-format',
-            'as-code/number-format',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Expression',
-          link: { type: 'doc', id: 'as-code/reference/expression' },
-          items: [
-            {
-              type: 'category',
-              label: 'Common Function',
-              items: [
-                'as-code/reference/select',
-                'as-code/reference/filter',
-                'as-code/reference/group',
-                'as-code/reference/unique',
-              ]
-            },
-            'as-code/reference/aggregator-functions',
-            'as-code/reference/logical-functions',
-            'as-code/reference/null-and-zero-functions',
-            'as-code/reference/time-intelligence-functions',
-          ]
-        },
-        'as-code/reference/operator',
-        'as-code/aml/dataset',
-        'as-code/aml/relationship',
-        'as-code/persistence',
-        'as-code/aml/module',
-      ],
-    },
-    {
-      type: 'category',
       label: 'Common Patterns',
       items: [
         'as-code/guides/aql-percent-of-total',
@@ -591,6 +537,60 @@ module.exports = {
       label: 'AMQL',
       items: [
         'as-code/amql/index',
+        {
+          type: 'category',
+          label: 'Language References',
+          // link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
+          items: [
+            'as-code/aml-quick-reference',
+            {
+              type: 'category',
+              label: 'Data Model',
+              link: { type: 'doc', id: 'as-code/aml/model' },
+              items: [
+                // 'docs/as-code/aml/model',
+                'as-code/aml/table-model',
+                'as-code/aml/query-model',
+              ]
+            },
+            'as-code/aml/field',
+            {
+              type: 'category',
+              label: 'Data Format',
+              items: [
+                'as-code/data-format',
+                'as-code/date-format',
+                'as-code/number-format',
+              ]
+            },
+            {
+              type: 'category',
+              label: 'Expression',
+              link: { type: 'doc', id: 'as-code/reference/expression' },
+              items: [
+                {
+                  type: 'category',
+                  label: 'Common Function',
+                  items: [
+                    'as-code/reference/select',
+                    'as-code/reference/filter',
+                    'as-code/reference/group',
+                    'as-code/reference/unique',
+                  ]
+                },
+                'as-code/reference/aggregator-functions',
+                'as-code/reference/logical-functions',
+                'as-code/reference/null-and-zero-functions',
+                'as-code/reference/time-intelligence-functions',
+              ]
+            },
+            'as-code/reference/operator',
+            'as-code/aml/dataset',
+            'as-code/aml/relationship',
+            'as-code/persistence',
+            'as-code/aml/module',
+          ],
+        },
         'as-code/amql/design-principles',
         'as-code/amql/aql-expr',
       ],
