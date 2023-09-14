@@ -565,6 +565,10 @@ module.exports = {
                 'as-code/reference/unique',
               ]
             },
+            'as-code/reference/aggregator-functions',
+            'as-code/reference/logical-functions',
+            'as-code/reference/null-and-zero-functions',
+            'as-code/reference/time-intelligence-functions',
           ]
         },
         'as-code/reference/operator',
