@@ -191,6 +191,7 @@ components:
           transform_pop_relative: '#/components/schemas/TransformPopRelative'
           transform_pop_absolute: '#/components/schemas/TransformPopAbsolute'
           transform_pop_none: '#/components/schemas/TransformPopNone'
+          none: '#/components/schemas/None'
       required:
         - operator
         - values
@@ -528,6 +529,28 @@ components:
             operator: transform_pop_none
             values: null
         - $ref: '#/components/schemas/Condition'
+    None:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            values:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
+              minItems: 0
+              maxItems: 0
+          example:
+            operator: none
+            values: []
+        - type: object
+          properties:
+            operator:
+              type: string
+              description: >-
+                None condition applied. This Condition will be skipped and have
+                no effect on the exploration.
+        - $ref: '#/components/schemas/Condition'
     DynamicFilterPreset:
       type: object
       properties:
@@ -855,6 +878,9 @@ components:
             - $ref: '#/components/schemas/DmFieldFilterSource'
           discriminator:
             propertyName: source_type
+        contraints:
+          type: object
+          nullable: true
     DynamicFilterMapping:
       type: object
       properties:
@@ -919,6 +945,7 @@ components:
           enum:
             - 1
             - 3
+            - 4
         dynamic_filters:
           type: array
           items:
@@ -1051,6 +1078,217 @@ components:
           $ref: '#/components/schemas/Dashboard'
         query_report:
           $ref: '#/components/schemas/QueryReport'
+    Viz:
+      type: object
+      properties:
+        dataset_id:
+          type: number
+        viz_setting:
+          $ref: '#/components/schemas/VizSetting'
+      required:
+        - dataset_id
+        - viz_setting
+    VizBlock:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - VizBlock
+        uname:
+          type: string
+        label:
+          nullable: true
+          type: string
+        description:
+          nullable: true
+          type: string
+        viz:
+          $ref: '#/components/schemas/Viz'
+    label:
+      type: string
+    filter_type:
+      type: string
+      enum:
+        - number
+        - string
+        - date
+        - boolean
+    input_type:
+      type: string
+      nullable: true
+      enum:
+        - single_select
+        - multi_operator
+        - single_select_with_empty_value
+        - null
+    filter_source:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/ManualFilterSource'
+        - $ref: '#/components/schemas/DmFieldFilterSource'
+      discriminator:
+        propertyName: source_type
+    contraints:
+      type: object
+      nullable: true
+    AsCodeDynamicFilterDefinition:
+      type: object
+      properties:
+        label:
+          nullable: true
+          $ref: '#/components/schemas/label'
+        default_condition:
+          type: object
+          nullable: true
+        filter_type:
+          $ref: '#/components/schemas/filter_type'
+        input_type:
+          nullable: true
+          $ref: '#/components/schemas/input_type'
+        is_sharable:
+          type: boolean
+        filter_source:
+          type: object
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/filter_source'
+        contraints:
+          $ref: '#/components/schemas/contraints'
+    FilterBlock:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - FilterBlock
+        uname:
+          type: string
+        label:
+          nullable: true
+          type: string
+        filter:
+          $ref: '#/components/schemas/AsCodeDynamicFilterDefinition'
+    TextBlock:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - TextBlock
+        uname:
+          type: string
+        content:
+          type: string
+    Position:
+      type: object
+      properties:
+        x:
+          type: number
+        'y':
+          type: number
+        w:
+          type: number
+        h:
+          type: number
+    BlockPosition:
+      type: object
+      properties:
+        position:
+          $ref: '#/components/schemas/Position'
+        layer:
+          type: number
+    CanvasLayout:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - CanvasLayout
+        uname:
+          type: string
+        label:
+          nullable: true
+          type: string
+        width:
+          nullable: true
+          type: number
+        height:
+          nullable: true
+          type: number
+        margin:
+          nullable: true
+          type: number
+        blocks:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/BlockPosition'
+    LinearLayout:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - LinearLayout
+        uname:
+          type: string
+        label:
+          nullable: true
+          type: string
+    FilterInteraction:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - FilterInteraction
+        from:
+          type: string
+        to:
+          type: string
+        field_path:
+          $ref: '#/components/schemas/FieldPath'
+    CrossFilterInteraction:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - CrossFilterInteraction
+        from:
+          type: string
+        to:
+          type: string
+    DashboardDefinition:
+      type: object
+      x-holistics-internal: true
+      nullable: true
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        owner:
+          type: string
+        blocks:
+          type: array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/VizBlock'
+              - $ref: '#/components/schemas/FilterBlock'
+              - $ref: '#/components/schemas/TextBlock'
+        views:
+          type: array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/CanvasLayout'
+              - $ref: '#/components/schemas/LinearLayout'
+        interactions:
+          type: array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/FilterInteraction'
+              - $ref: '#/components/schemas/CrossFilterInteraction'
     UserRole:
       description: User role.
       type: string
@@ -1557,6 +1795,133 @@ components:
           type: string
         updated_date:
           type: string
+    Join:
+      type: object
+      description: join data
+      properties:
+        id:
+          type: integer
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        link_type:
+          type: string
+          nullable: true
+        join_on:
+          type: string
+          nullable: true
+        data_source_id:
+          type: integer
+        source_model:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: integer
+              nullable: true
+            name:
+              type: string
+        dest_model:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: integer
+              nullable: true
+            name:
+              type: string
+        missing_source_fields:
+          description: fields that is in join but not available in the source model.
+          type: array
+          nullable: true
+          items:
+            type: string
+        missing_dest_fields:
+          description: fields that is in join but not available in the dest model.
+          type: array
+          nullable: true
+          items:
+            type: string
+    JoinConfig:
+      type: object
+      properties:
+        id:
+          type: integer
+          nullable: true
+        data_set_id:
+          type: integer
+          nullable: true
+        join_id:
+          type: integer
+          nullable: true
+        active:
+          type: boolean
+        direction:
+          type: string
+        join:
+          type: object
+          nullable: true
+          properties:
+            name:
+              type: string
+              nullable: true
+            source_model:
+              type: string
+            dest_model:
+              type: string
+            link_type:
+              type: string
+            join_on:
+              type: string
+              nullable: true
+    DataSet:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        label:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        owner_id:
+          type: integer
+          nullable: true
+        tenant_id:
+          type: integer
+        data_source_id:
+          type: integer
+        category_id:
+          type: integer
+          nullable: true
+        related_joins:
+          type: array
+          description: list of join data
+          items:
+            $ref: '#/components/schemas/Join'
+        join_configs:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/JoinConfig'
+        permission:
+          type: object
+          properties:
+            can_crud:
+              type: boolean
+            can_read:
+              type: boolean
+        uname:
+          type: string
+        from_aml:
+          type: boolean
+        project_id:
+          type: integer
+          nullable: true
     AggregationType:
       type: string
       enum:
@@ -1687,133 +2052,6 @@ components:
           nullable: true
         table_name:
           type: string
-          nullable: true
-    Join:
-      type: object
-      description: join data
-      properties:
-        id:
-          type: integer
-          nullable: true
-        name:
-          type: string
-          nullable: true
-        link_type:
-          type: string
-          nullable: true
-        join_on:
-          type: string
-          nullable: true
-        data_source_id:
-          type: integer
-        source_model:
-          type: object
-          nullable: true
-          properties:
-            id:
-              type: integer
-              nullable: true
-            name:
-              type: string
-        dest_model:
-          type: object
-          nullable: true
-          properties:
-            id:
-              type: integer
-              nullable: true
-            name:
-              type: string
-        missing_source_fields:
-          description: fields that is in join but not available in the source model.
-          type: array
-          nullable: true
-          items:
-            type: string
-        missing_dest_fields:
-          description: fields that is in join but not available in the dest model.
-          type: array
-          nullable: true
-          items:
-            type: string
-    JoinConfig:
-      type: object
-      properties:
-        id:
-          type: integer
-          nullable: true
-        data_set_id:
-          type: integer
-          nullable: true
-        join_id:
-          type: integer
-          nullable: true
-        active:
-          type: boolean
-        direction:
-          type: string
-        join:
-          type: object
-          nullable: true
-          properties:
-            name:
-              type: string
-              nullable: true
-            source_model:
-              type: string
-            dest_model:
-              type: string
-            link_type:
-              type: string
-            join_on:
-              type: string
-              nullable: true
-    DataSet:
-      type: object
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        label:
-          type: string
-          nullable: true
-        description:
-          type: string
-          nullable: true
-        owner_id:
-          type: integer
-          nullable: true
-        tenant_id:
-          type: integer
-        data_source_id:
-          type: integer
-        category_id:
-          type: integer
-          nullable: true
-        related_joins:
-          type: array
-          description: list of join data
-          items:
-            $ref: '#/components/schemas/Join'
-        join_configs:
-          type: array
-          items:
-            type: object
-            $ref: '#/components/schemas/JoinConfig'
-        permission:
-          type: object
-          properties:
-            can_crud:
-              type: boolean
-            can_read:
-              type: boolean
-        uname:
-          type: string
-        from_aml:
-          type: boolean
-        project_id:
-          type: integer
           nullable: true
     UsersCounters:
       type: object
@@ -2406,8 +2644,10 @@ paths:
       description: >-
         Preload a Dashboard by executing its widgets (using the submitted filter
         conditions, or default filter conditions if not submitted) and storing
-        the widgets' results into Holistics cache. Read more about Data Caching
-        at https://docs.holistics.io/docs/data-caching
+        the widgets' results into Holistics cache.
+
+        <br>Read more about Data Caching at
+        https://docs.holistics.io/docs/data-caching.
       tags:
         - Dashboards
       requestBody:
@@ -2427,6 +2667,30 @@ paths:
                     widgets. Otherwise, do not execute the widgets that are
                     already cached.
                   default: false
+            examples:
+              Use all default filter conditions:
+                value: {}
+              Specify some filters and use default conditions for the rest:
+                value:
+                  dashboard_filter_conditions:
+                    - dynamic_filter_id: 101
+                      condition:
+                        operator: matches
+                        values:
+                          - last week
+                    - dynamic_filter_id: 201
+                      condition:
+                        operator: is
+                        values:
+                          - alice
+                          - bob
+              Skipping specific default filters:
+                value:
+                  dashboard_filter_conditions:
+                    - dynamic_filter_id: 301
+                      condition:
+                        operator: none
+                        values: []
       responses:
         '200':
           $ref: '#/components/responses/AsyncResult'
