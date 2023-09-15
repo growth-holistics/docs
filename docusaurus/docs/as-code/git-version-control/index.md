@@ -1,7 +1,7 @@
 ---
 title: "Git Version Control"
 slug: '/as-code/git-version-control/'
-description: "Power your Holistics codebase with Git. Track every change, perform code branching, change reviews for a better analytics development workflow."
+description: "Empower your Holistics codebase with Git. Perform code branching and conduct change reviews for a more effective analytics development workflow."
 ---
 
 :::info
@@ -18,22 +18,22 @@ With Holistics's Git Integration, your Holistics codebase is now powered by Git.
 
 **Benefits:**
 
-- **Version Control**: Track and manage every analytics logic change.
-- **Isolated Environment:** Develop your work in a branch to avoid affecting other people. Deploy only when you're confident.
+- **Version Control**: Track and manage every change in your analytics logic.
+- **Isolated Environment:** Develop your work in a branch to avoid affecting other people. Deploy only when you are confident with your changes.
 - **Code Review (Merge Request)**: Have someone else double check your code before deploying to production.
-- **Code Backup:** Back up your analytics logic into a seperate repository for backup purpose.
+- **Code Backup:** Back up your analytics logic into a separate repository for backup purposes.
 
 ## High-level Mechanism
 
-Behind the scene, Holistics maintains Git repositories to host the code changes. Holistics also exposes a Git-friendly UI interface for users to commit changes and deploy to production.
+Behind the scenes, Holistics maintains Git repositories to host the code changes. Holistics also exposes a Git-friendly UI interface for users to commit changes and deploy to production.
 
-There are 3 different Git repository concepts with Git Integration:
+There are three different Git repository concepts with Git Integration:
 
 - **System Repository**: Git repository that Holistics maintains internally on the server for the analytics code.
 - **User Repository**: Holistics-managed repository for each user.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
-You can either use Holistics' default repository, or [connect to your own external Git repository](/as-code/git-version-control/external-git):
+You have the option to either use Holistics' default repository, or [connect to your own external Git repository](/as-code/git-version-control/external-git):
 
 <details open><summary><b>Without External Git repository</b></summary>
 <p>
@@ -45,9 +45,9 @@ You can either use Holistics' default repository, or [connect to your own extern
 </p>
 </details>
 
-With an external Git repository, you can choose between **work on your local machine** using a text editor of choice (i.e VS Code), and **work on Holistics Cloud Editor**:
+With an external Git repository, you have the option to **work on your local machine** using a text editor of your choice (e.g., VS Code), or **use Holistics Cloud Editor**:
 
-<details open><summary><b>With External Git repository - Work on your local machine  </b></summary>
+<details open><summary><b>With External Git repository - Local Machine  </b></summary>
 <p>
 
 
@@ -56,7 +56,7 @@ With an external Git repository, you can choose between **work on your local mac
 </p>
 </details>
 
-<details open><summary><b>With External Git repository - Work on Holistics Cloud Editor </b></summary>
+<details open><summary><b>With External Git repository - Holistics Cloud Editor </b></summary>
 <p>
 
 
@@ -68,7 +68,7 @@ With an external Git repository, you can choose between **work on your local mac
 
 ## How it works
 
-From the user's perspective, the workflow follows a simple 3 steps:
+From the user's perspective, the workflow follows a simple three-step process:
 
 - **Create branch:** User creates a new branch (in their User Repository) to start their development.
 - **Make changes & commit:** User makes their code changes and commit (to User Repository). It is then pushed automatically to System Repository.
@@ -105,7 +105,7 @@ Notes before creating a new branch:
 
 Once you're in a new branch, go about making your changes using Holistics's Cloud IDE. Once you're happy with it, commit your changes.
 
-You can make as many commits as you want. Similar to software development, it's recommended that you break your changes into multiple atomic, meaningful commits instead of a big one.
+You can make as many commits as you want. Similar to software development, it's recommended that you break your changes into multiple small, meaningful commits rather than a single large one.
 
 ![](https://cdn.holistics.io/docs/git/git-commit.png)
 
@@ -137,43 +137,43 @@ A **merge conflict** arises when two Analysts make changes in the same line in a
 
 :::
 
-When you pull changes from other branches, there is bound to be merge conflicts. Should this happen, Holistics will use the standard Git syntax conflict markers ([Learn more](https://git-scm.com/docs/gitattributes#Documentation/gitattributes.txt-text)) to display conflicts during merging.
+There are bound to be merge conflicts when you pull changes from other branches. Should this happen, Holistics will use the standard Git syntax conflict markers ([Learn more](https://git-scm.com/docs/gitattributes#Documentation/gitattributes.txt-text)) to display conflicts during merging.
 
-The merge cannot be executed automatically since **Git** cannot determine what changes to keep so you will have to resolve the conflicts manually.
+The merge cannot be executed automatically because **Git** cannot determine which changes to keep, so you will need to resolve the conflicts manually.
 
 ![](https://cdn.holistics.io/docs/aml/merge-conflicts.png)
 
 To resolve a merge conflict, follow these steps:
 1. **Select which changes you want to keep**: their branches, your branches or both. If you want to discard a change, simply delete the corresponding code section.
-2. **Delete** the conflict markers.
+2. Then, **Delete** the conflict markers.
 3. **Commit** your changes.
 
 
 ## Syncing with External Repository
 
 :::info
-💡 **This feature is** **not supported yet** in the Beta version. It should be supported eventually when Git Integration comes out of Beta.
+💡 **This feature is not supported yet** in the Beta version of Holistics. It should be supported eventually when Git Integration comes out of Beta.
 :::
 
 Holistics supports syncing from System repository into your own external Git repository stored in Github or Gitlab. The syncing will be two ways:
 
-- You can push from System Repository to External Repository for backup and external viewing purpose.
+- You can push from System Repository to External Repository for backup and external viewing purposes.
 - You can make your own commits to External Repository, and push to System Repository to "deploy production"
 
-**Using your own IDE editor:** Once support for syncing with External Repository is released, you can use your own code editors (e.g VS Code) to do analytics development on your local environment, and deploy by simply pushing to System Repository.
+**Using your own IDE editor:** Once support for syncing with External Repository is released, you can use your own code editors (e.g., VS Code) to do analytics development on your local environment, and deploy by simply pushing to System Repository.
 
 
-## Reverting to a previous version
+## Reverting to a Previous Version
 
 :::info
 
-The following section is a **workaround** as Holistics 4.0 does not support revert feature natively. You should preferably have basic Git proficiency before following this guide.
+The following section is a **workaround** as Holistics 4.0 does not support **revert feature natively**. It's preferable to have a basic understanding of Git before following this guide.
 :::
 
 ![](https://cdn.holistics.io/docs/aml/high-level.png)
 
 
-To revert an AML project to a previous version, you will need to go through these steps:
+To revert an AML project to a previous version, follow these steps:
 
 ### Step 1: Pull the production branch from the remote host to your local machine
 
@@ -193,7 +193,7 @@ First, check Git history to find the SHA-1 hash of the version you would like to
 git log
 ```
 
-Then, you can use either Git `revert` or `reset` to revert the code.
+Then, you can use either Git `revert` or Git `reset` to revert the code.
 
 ```json
 git revert $commit_hash OR git reset HEAD~$commit_head
@@ -229,7 +229,7 @@ Because of their differences, we would advise that:
 
     Let’s say the production branch is pointing to commit D. You have decided that commit B,C,D is wrong, and you want to reset everything back to commit A. Executing `git reset --hard HEAD~commit_A` will reset the code back to where it was at commit A, and remove B, C, D in the process. Additionally, the HEAD would now be pointed at commit A.
 
-    We can see that `git reset` is more “dangerous” than `git revert`, and have the potential to remove other people’s works from the project if we aren’t careful. Therefore, please use it responsibly!
+    We can see that `git reset` is more “dangerous” than `git revert`, and have the potential to remove other people’s works from the project if we aren’t careful. Please use it responsibly to avoid unintended consequences.
 
 :::
 

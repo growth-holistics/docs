@@ -8,7 +8,7 @@ title: "Running Total"
 
 ## Introduction
 
-A Running Total is a common calculation method that shows how a metric has changed over time. In Holistics, we use the word "Total" in its boarder sense, which includes: Sum, Average, Min, Max, etc.
+A Running Total is a common calculation method that shows how a metric has changed over time. In Holistics, we use the word "Total" in its broader sense, which includes: Sum, Average, Min, Max, etc.
 
 For example, you might want to use a **running sum** to calculate the accumulated amount of goods sold up to a specific quarter.
 
@@ -17,7 +17,7 @@ For example, you might want to use a **running sum** to calculate the accumulate
 ## How to create a Running Total
 
 - Drag or type the field's name into the Visualization Settings
-- Click on it to display the [aggregation drop-down](https://docs.holistics.io/docs/holistics-expression#aggregators). Here you can choose among 4 currently supported types of Running Total: Sum, Average, Min, Max.
+- Click on it to display the [aggregation drop-down](https://docs.holistics.io/docs/holistics-expression#aggregators). Here you can choose among four currently supported types of Running Total: Sum, Average, Min, Max.
 - Click Get Result.
 
 <figure class='video-container'>
@@ -29,22 +29,22 @@ For example, you might want to use a **running sum** to calculate the accumulate
 
 A Running Total consists of two main components:
 
-- Running dimensions: The dimensions that the total will “run along” with. Each running direction will have a direction of its own.
+- Running Dimensions: The dimensions that the total will “run along” with. Each running direction will have a direction of its own.
 - Measures: The measures that you want to calculate the running total.
 
-The following part will give you a detailed look into Running dimensions.
+The following part will give you a detailed look into running dimensions.
 
-### Running dimensions
+### Running Dimensions
 #### Definition
 
 The running dimensions are the dimensions based on which the measures are aggregated.
 
-Let's take our previous example again: when we calculate the running sum of quantity of goods sold up to a specific quarter, the quarter is the running dimension. It means Holistics will stack up the quantity of goods sold from one quarter to another.
+Let's take our previous example again: when we calculate the running sum of quantity of goods sold up to a specific quarter, the quarter is the Running Dimension. It means Holistics will stack up the quantity of goods sold from one quarter to another.
 
 ![](https://cdn.holistics.io/docs/v3/running-total/running-total-running-dimension.png)
 
 :::info
-Holistics auto-selects all the date dimensions as the running dimensions and sorts by the most granular date dimension.
+Holistics automatically selects all the date dimensions as the running dimensions and sorts by the most granular date dimension.
 :::
 
 #### Grouping
@@ -57,7 +57,7 @@ Let's say you have a date field, a category field and a running sum of quantity 
 
 #### Running dimensions and filter
 
-The running total is re-calculated after the filter/condition is applied to the running dimensions.
+The running total is recalculated after the filter/condition is applied to the running dimensions.
 
 ![](https://cdn.holistics.io/docs/v3/running-total/running-total-filter-and-no-filter.png)
 
@@ -73,10 +73,10 @@ Holistics calculates the Running Total in ascending order of all date dimensions
 
 ## On our roadmap
 
-To cater to more advanced use-cases, we have the following features under our plan:
+To cater to more advanced use-cases, we have the following features in our plans:
 
 - Ability to choose your preferred running dimensions
 - Ability to choose the order of running dimensions
 - Ability to change the direction of each running dimension
 
-If you happen to need one of the aforementioned features, please share with us your use-case in <a href="https://community.holistics.io/">our community</a> so we can increase its priority in our backlog.
+If you need one of the aforementioned features, please share with us your use-case in <a href="https://community.holistics.io/">our community</a> so we can prioritize it in our backlog.

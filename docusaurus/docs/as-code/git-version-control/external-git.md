@@ -4,10 +4,10 @@ description: "Link your own Git repository to your Holistics analytics project."
 ---
 
 :::warning
-Ensure that your external Git repository must be **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc.
+Ensure that your external Git repository is **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc.
 :::
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+_(Please note that this feature is currently in active development. If you would like to become a beta tester, please reach out to us.)_
 
 ## Why you should connect to an external Git repository
 
@@ -16,7 +16,7 @@ _(This feature is currently in active development. Please reach out if you want 
 - You can leverage your own local editor (i.e VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently.
 
 
-## How to connect to your External Git repository
+## How to connect to your External Git Repository
 1. Create an **empty Git repository** (without a README) on **GitHub**, **GitLab** or any Git-based version control platform of choice.
    <details><summary><b>If you use Github to initialize a new repository</b></summary>
     <p>
@@ -32,10 +32,10 @@ _(This feature is currently in active development. Please reach out if you want 
 4. Paste the SSH URL into the “SSH URL” field on the **Version Control Settings** page.
 5. Copy the **Deploy Key** which Holistics provides on the **Version Control Settings** page and paste it into the Settings for the repository:
     ![](https://cdn.holistics.io/docs/v4/git-integration/git-deploy.png)
-    - Be sure to select **Allow write access** option because Holistics requires this setting in order to make and deploy changes.
+    - Be sure to select the **Allow write access** option because Holistics requires this setting in order to make and deploy changes.
     ![](https://cdn.holistics.io/docs/v4/git-integration/allow-write.png)
 6. Navigate back to the **Version Control Settings** page and click *Test connection*.
-7. Once the connection is successfully established, a new `master` branch appears in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the **Production** branch.
+7. Once the connection is successfully established, a new `master` branch will appear in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the **Production** branch.
 
 ### Important Notes
 - Any changes made in Holistics will be synced to the **External Repository** at the corresponding branches
@@ -48,7 +48,7 @@ Besides 3 simple [steps](/as-code/git-version-control/index.md#how-it-works) whe
 
 ⚠️ ***IMPORTANT***: After pushing, do not click ***Deploy*** right away.
 
-Instead, go to the external Git repository, and create a PR. Ask for review from another team members.
+Instead, go to the external Git repository, and create a Pull Request (PR). Ask for a review from another team member.
 
-- If the PR is approved, merge the PR to master. Then go back to Holistics AML studio and Deploy.
-- If the reviewer request some changes, go back to AML studio, add more changes, and push. Repeat the review process.
+- If the PR is approved, merge the PR to master. Then go back to Holistics AML studio and *Deploy*.
+- If the reviewer requests some changes, go back to AML studio, add more changes, and push. Repeat the review process.
