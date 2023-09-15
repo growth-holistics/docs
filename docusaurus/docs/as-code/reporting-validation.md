@@ -67,7 +67,3 @@ You will need to either Fix the error or Cancel the Deployment to continue.
 By clicking on Update, you will be able to update your widgets and point them to another dataset listed in the file `index.aml`.
 
 ![replace-dataset](https://cdn.holistics.io/docs/v4/reporting-validation/replace-ds.png)
-
-### Run Reporting Validation
-
-Currently, **this option is not supported yet** but in the future, we will allow you to fix errors at the field and model level.
