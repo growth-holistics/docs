@@ -1,47 +1,38 @@
 ---
 title: "Reporting Validation"
 sidebar_label: Reporting Validation
+description: "Validate reporting items impacted by Modeling Layer changes with Reporting Validation"
 ---
 
 :::info
-Currently, we only support "[dataset mapping](reporting-validation#dataset-mapping)" functionality. Other functions of reporting validation including fix model and field's error will be supported in the future.
+Currently, we only support **[dataset mapping](reporting-validation#dataset-mapping)** functionality. Other reporting validation functions will be added in the future.
 :::
 
 ## Introduction
 
-Reporting validation is the process of searching and validating your reporting items (dashboard, widgets, datasets) that are currently referring to the AML models and Datasets in Data Modeling.
+In AML, the Modeling and Reporting Layers are vital for data modeling and reporting. Changes in the Modeling Layer can impact report functionality and accuracy.
 
-This is necessary for you to validate your AML reference thus fixing errors or updating the name of your AML reference across your project
+To address this, you can use **Reporting Validation** to locate and validate reporting items linked to models and datasets, ensuring reference accuracy during and after changes in your project.
 
-## Use cases and benefits
-
-### Fix errors after a deployment
-
-You can use Reporting validation to find and fix errors caused by changes in your modeling layer. 
-
-For example, you change the model name from `turnover` to `revenue`, all the reports, filters in Reporting that included fields of `turnover` model will be no longer functional.
-
-Reporting validation will help you to find these errors and fix them before or right after deploying.
-
-### Find and replace names of fields, models, or datasets
-
-You can also use Reporting Validation to search and replace names for models, datasets, and fields. 
+## When to use Reporting Validation
+- **Fix errors after deployment**: Identify and fix the broken reporting items caused by changes in the Modeling Layer.
+- **Find and replace names of fields, models, or datasets**: If you want to change the naming convention of your fields, models, or datasets, Reporting Validation can help you locate all instances where they are referenced and replace them with the new names.
 
 ## How to use Reporting Validation
-
-To verify the integrity of your Reporting Layer, and identify any elements that may be broken or potentially compromised, please navigate to the **Reporting Validation** tab located in the bottom panel.
 
 <figure class='video-container'>
     <video src="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4" width="100%" controls autoplay loop> Your browser doesn’t support embedded videos. <a href="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4">Download the video</a> sample here. </video>
 </figure>
+To ensure the integrity of your Reporting Layer and identify potential issues or compromises, follow these steps:
 
-Upon selecting the **Validate Reporting Items** button, a list will be displayed, outlining Reports, Dashboard Filters, Data Alerts, and more that may be impacted by modifications in the Modeling layer.
+- **Step 1**: Navigate to the Reporting Validation tab, located in the bottom panel.
+- **Step 2**: Click the `Validate Reporting Items` button. This action will generate a list that highlights Reports, Dashboard Filters, Data Alerts, and other components that may be affected by changes in the Modeling Layer.
 
-There are three types of Validation Results shown when users use Reporting Validation: Error, Warning, and Fixed:
+When using Reporting Validation, you'll encounter three types of Validation Results:
 
 - **Error**: This indicates that issues exist in the references, even before any changes are made within the Modeling Layer.
 - **Warning**: A warning signifies that dependencies might break when modifications are made and deployed to the Reporting Layer. It serves as an early alert for possible issues.
-- **Fixed**: Any prior errors made will be corrected when you deploy your changes to Production
+- **Fixed**: Any prior errors made will be corrected when you deploy your changes to Production.
 
 ### Dataset mapping
 
@@ -53,7 +44,7 @@ Changes that might cause this error:
 <!--:::caution This error below is only applicable to AML 1.0
 AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](development/index-aml-file).
 :::-->
-- (AML 1.0) Remove one of the existing datasets in the `index.aml` file. 
+- (AML 1.0) Remove one of the existing datasets in the `index.aml` file.
 - (AML 2.0) Remove one of the existing datasets in the Modeling 4.0.
 
 For example, I change my dataset name from `ecommerce` to `ecommerce_khai` in my dataset file and index.aml file.
@@ -67,3 +58,19 @@ You will need to either Fix the error or Cancel the Deployment to continue.
 By clicking on Update, you will be able to update your widgets and point them to another dataset listed in the file `index.aml`.
 
 ![replace-dataset](https://cdn.holistics.io/docs/v4/reporting-validation/replace-ds.png)
+
+## Best Practices When Using Reporting Validation
+
+- Use Reporting Validation before and after you make any changes in the Modeling Layer. This will help you prevent errors from happening and fix them quickly if they do.
+- Carefully review validation results, focusing on Errors and Warnings indicating issues, and check Fixed results for corrections.
+- Use Reporting Validation to ensure consistent naming conventions by finding and replacing names in all related reporting items.
+
+## FAQs
+
+### Does Holistics provide error validation at field and model levels?
+
+Holistics **currently does not** provide error validation at the field and model levels.
+
+
+
+
