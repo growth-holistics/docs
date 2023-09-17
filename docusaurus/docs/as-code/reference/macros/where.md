@@ -12,7 +12,7 @@ This is part of our beta expression language AQL.
 ```jsx
 where(measure, condition1, condition2 [,...]) -> Measure
 ```
-You can use `where` macro to apply a filtering conditions to a **measure.**
+You can use `where()` macro to apply a filtering conditions to a **measure.**
 
 *Parameters*:
 - **measure**: the macro receives a measure as the first argument. The measure must be pre-defined in the modeling layer.
@@ -25,7 +25,7 @@ A table, or a measure with filtering condition applied on.
 ---
 ### Examples
 
-#### Using `where` on a pre-defined measure
+#### Using `where()` on a pre-defined measure
 
 Let’s say in the `orders` model, you have created a measure called `total_orders`, and now you want to count only the delivered orders. 
 
@@ -44,7 +44,7 @@ orders.total_orders
 This expression will evaluate the `orders_count` measure with the filter, and output the number of orders delivered.
 
 
-#### Using `where` along with other functions
+#### Using `where()` along with other functions
 
 Let’s say you want to calculate the **average number of female users signed up monthly**, following these steps**:**
 
@@ -63,6 +63,6 @@ users
 | avg(count_users)
 ```
 
-## `where` vs. `filter`
+## `where()` vs. `filter()`
 
 To understand when should you use `where()` or `filter()` to apply filtering condition to a transformation, please visit this document: [where vs filter](/as-code/reference/macros/where-vs-filter)

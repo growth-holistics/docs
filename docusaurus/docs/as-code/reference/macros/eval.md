@@ -19,7 +19,7 @@ This document assumes you are familiar with the following concepts:
 eval(expression, context modifier(s)) -> expression
 ```
 
-`eval` function will create a new **context** with the **context modifier(s)** applied, and then evaluate the **expression** within the newly created context.
+`eval()` function will create a new **context** with the **context modifier(s)** applied, and then evaluate the **expression** within the newly created context.
 
 *Parameters*:
 - expression: a valid AQL expression
@@ -49,11 +49,11 @@ measure percent_of_total {
 }
 ```
 
-Technically, the `eval` function will create a new aggregation context for the `sum(orders.order_value)` expression. This new context excludes `orders.country` dimension, which allows the sum to be calculated over all countries.
+Technically, the `eval()` function will create a new aggregation context for the `sum(orders.order_value)` expression. This new context excludes `orders.country` dimension, which allows the sum to be calculated over all countries.
 
 For more information about context modifiers, you can refer to the following docs: 
 
 - [keep, keep_grains](/as-code/reference/macros/keep)
 - [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude)
 
-For a detailed example of how to use `eval` in a real use case, please check out the [Percent of Total](/as-code/guides/aql-percent-of-total) guide.
+For a detailed example of how to use `eval()` in a real use case, please check out the [Percent of Total](/as-code/guides/aql-percent-of-total) guide.
