@@ -578,6 +578,16 @@ module.exports = {
                     'as-code/reference/unique',
                   ]
                 },
+                {
+                  type: 'category',
+                  label: 'Macros ',
+                  link: {type: 'doc', id: 'as-code/reference/macros/macros'},
+                  items: [
+                    'as-code/reference/macros/where',
+                    'as-code/reference/macros/eval',
+                    'as-code/reference/macros/where-vs-filter',
+                  ]
+                },
                 'as-code/reference/aggregator-functions',
                 'as-code/reference/logical-functions',
                 'as-code/reference/null-and-zero-functions',
