@@ -10,6 +10,11 @@ A key component of AQL's query syntax involves the utilization of operators to g
 | `!=` <br /> <br /> `is not`| `products.name != 'Rock'` <br /> <br />  `products.name is not 'Rock'`| Not equal | 
 
 
+### Truefalse
+| Operator | Example | Description |
+| --- | --- | --- 
+| `is` | `orders.is_paid is true` | Is |
+| `is_not` | `orders.is_paid is not true` | Is not|
 
 ### Number
 | Operator | Example | Description |
