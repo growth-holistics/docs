@@ -20,6 +20,8 @@ To address this, you can use **Reporting Validation** to locate and validate rep
 
 ## How to use Reporting Validation
 
+### Run Reporting Validation
+
 <figure class='video-container'>
     <video src="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4" width="100%" controls autoplay loop> Your browser doesn’t support embedded videos. <a href="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4">Download the video</a> sample here. </video>
 </figure>
@@ -33,6 +35,21 @@ When using Reporting Validation, you'll encounter three types of Validation Resu
 - **Error**: This indicates that issues exist in the references, even before any changes are made within the Modeling Layer.
 - **Warning**: A warning signifies that dependencies might break when modifications are made and deployed to the Reporting Layer. It serves as an early alert for possible issues.
 - **Fixed**: Any prior errors made will be corrected when you deploy your changes to Production.
+
+### Addressing Issues with Broken Items
+
+After executing Reporting Validation, if there are existing or potential issues related to broken reporting items, we propose two possible solutions:
+
+**Option 1**: Modify the object names in the Modeling layer based on errors identified from the Reporting Validation results:
+- Correct the names of your dataset, model, or field (dimension/measure) objects.
+- This supports continued interaction between the Reporting Items and the reference name in the Modeling layer.
+
+**Option 2**: Replace fields post-project deployment if option 1 is not desirable:
+- After deploying the project, navigate to the problematic reporting items.
+- Edit these items by replacing the broken fields with valid fields.
+- Save your changes once completed.
+
+Please note: This approach may cause some downtime for your reporting items. It's crucial to inform your Dashboard users beforehand.
 
 ### Dataset mapping
 
