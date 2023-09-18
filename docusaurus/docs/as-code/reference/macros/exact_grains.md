@@ -11,9 +11,8 @@ This is part of our beta expression language AQL.
 
 :::tip Knowledge Checkpoint
 This document assumes you are familiar with the following concepts:
-- [expressions](https/as-code/reference/expression)
+- [Expressions](https/as-code/reference/expression)
 :::
-
 
 ```jsx
 exact_grains(expression, Dimension, Dimension, ...) -> expression
