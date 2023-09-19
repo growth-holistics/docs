@@ -1,5 +1,5 @@
 ---
-title: 'Text Type'
+title: 'Text'
 ---
 
 

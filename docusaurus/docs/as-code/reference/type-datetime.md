@@ -1,5 +1,5 @@
 ---
-title: 'Datetime Type'
+title: 'Datetime'
 ---
 
 

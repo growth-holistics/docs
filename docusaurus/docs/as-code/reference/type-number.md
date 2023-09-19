@@ -1,5 +1,5 @@
 ---
-title: 'Number Type'
+title: 'Number'
 ---
 
 

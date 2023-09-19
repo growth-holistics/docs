@@ -1,5 +1,5 @@
 ---
-title: 'Truefalse Type'
+title: 'Truefalse'
 ---
 
 
