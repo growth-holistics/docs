@@ -28,11 +28,51 @@ A key component of AQL's query syntax involves the utilization of operators to g
 ### Datetime
 Right hand side of datetime operator takes a [datetime scalar type](/docs/as-code/date-format.md) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or [relative datetime](/docs/datetimes/relative-dates.md)
 
-| Operator | Example | Meaning | Description |
-| --- | --- | --- | --- |
-| `==` | `orders.created_at == @2022` <br /> `orders.created_at == @(last 7 days)`|- `orders.created_at` equal to `2022-01-01 00:00:00` <br /> - `orders_created_at` equal to the first timestamp of the last 7 days | Convert the condition input to an absolute timestamp, and include data that match this condition|
-| `is` <br /> `matches`<br />`match` | `orders.created_at is @2022` <br /> `orders.created_at match @(last 7 days)` | - `orders.created_at` is in the period of the year `2022` <br /> - `order.created_at` is in the period of the last 7 days| Convert the condition input to a time period, and include data  that match this condition| 
-| `!=` | `orders.created_at != @2022-01` | - `orders.created_at` is not equal to `2022-01-01 00:00:00` | Convert the condition input to an absolute timestamp, and exclude data that match this condition| 
-| `is not` | `orders.created_at is not @2022-01` | - `orders.created_at` is not in the period of `2022-01`  | Convert the condition input to a time period, and exclude data  that match this condition| 
-| `>` | `orders.created_at > @(yesterday)` |  - `orders.created_at` is after yesterday|  Include data that are after a specific time period| 
-| `<` | `orders.created_at < @2022` |  - `orders.created_at` is before the year 2022 | Include data that are before a specific time period| 
+<table>
+  <thead>
+    <tr>
+      <th>Operator</th>
+      <th>Example</th>
+      <th>Meaning</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>==</code></td>
+      <td><code>orders.created_at == @2022<br />orders.created_at == @(last 7 days)</code></td>
+      <td>- <code>orders.created_at</code> equal to <code>2022-01-01 00:00:00</code><br />- <code>orders_created_at</code> equal to the first timestamp of the last 7 days</td>
+      <td>Convert the condition input to an absolute timestamp, and include data that match this condition</td>
+    </tr>
+    <tr>
+      <td><code>is</code><br /><code>matches</code><br /><code>match</code></td>
+      <td><code>orders.created_at is @2022<br />orders.created_at match @(last 7 days)</code></td>
+      <td>- <code>orders.created_at</code> is in the period of the year <code>2022</code><br />- <code>order.created_at</code> is in the period of the last 7 days</td>
+      <td>Convert the condition input to a time period, and include data that match this condition</td>
+    </tr>
+    <tr>
+      <td><code>!=</code></td>
+      <td><code>orders.created_at != @2022-01</code></td>
+      <td>- <code>orders.created_at</code> is not equal to <code>2022-01-01 00:00:00</code></td>
+      <td>Convert the condition input to an absolute timestamp, and exclude data that match this condition</td>
+    </tr>
+    <tr>
+      <td><code>is not</code></td>
+      <td><code>orders.created_at is not @2022-01</code></td>
+      <td>- <code>orders.created_at</code> is not in the period of <code>2022-01</code></td>
+      <td>Convert the condition input to a time period, and exclude data that match this condition</td>
+    </tr>
+    <tr>
+      <td><code>&gt;</code></td>
+      <td><code>orders.created_at &gt; @(yesterday)</code></td>
+      <td>- <code>orders.created_at</code> is after yesterday</td>
+      <td>Include data that are after a specific time period</td>
+    </tr>
+    <tr>
+      <td><code>&lt;</code></td>
+      <td><code>orders.created_at &lt; @2022</code></td>
+      <td>- <code>orders.created_at</code> is before the year 2022</td>
+      <td>Include data that are before a specific time period</td>
+    </tr>
+  </tbody>
+</table>
