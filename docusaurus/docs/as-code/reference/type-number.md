@@ -240,7 +240,7 @@ abbreviation/currency **cannot be used with** percentage.
 
 ## Additional options for Full Syntax Number Format
 
-To use these options, specify your Number Format in [Full Syntax form](data-format#shorthand-syntax-vs-full-syntax).
+To use these options, specify your Number Format in [Full Syntax form](/as-code/data-format#shorthand-syntax-vs-full-syntax).
 
 ### groupSeparator
 
