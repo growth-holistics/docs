@@ -554,7 +554,7 @@ module.exports = {
               ]
             },
             'as-code/aml/field',
-            'as-code/references/pipe',
+            'as-code/reference/pipe',
             {
               type: 'category',
               label: 'Data Format',
@@ -587,7 +587,7 @@ module.exports = {
                     'as-code/reference/macros/where',
                     'as-code/reference/macros/where-vs-filter',
                     'as-code/reference/macros/eval',
-                    'as-code/reference/macros/keep',
+                    // 'as-code/reference/macros/keep', // Not publish for now
                     'as-code/reference/macros/exclude',
                     'as-code/reference/macros/exact_grains',
                   ]

@@ -9,10 +9,10 @@ This is part of our beta expression language AQL.
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 
-::tip Knowledge Checkpoint
+:::tip Knowledge Checkpoint
 This document assumes you are familiar with the following concepts:
 - [Expressions](https/as-code/reference/expression)
-::
+:::
 
 ```jsx
 table_expression | expression_1 | expression_2

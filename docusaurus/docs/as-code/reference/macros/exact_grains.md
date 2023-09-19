@@ -1,6 +1,6 @@
 ---
 title: 'exact_grains'
-description: 'AQL Syntax: always evaluate an expression using certain grains'
+description: 'AQL Syntax: always evaluate an expression using certain grains; Dimensionalized Measure'
 ---
 
 :::info
@@ -18,9 +18,9 @@ This document assumes you are familiar with the following concepts:
 exact_grains(expression, Dimension, Dimension, ...) -> expression
 ```
 
-The `exact_grains()` function is used when you want an expression to always be evaluated against some specific grains, and not any other grains. For example, if you have a metric called **User’s total historical spending** which is calculated as the **sum of order values grouped by user’s ID**, then you would want the sum to be grouped by exactly those dimensions.
+The `exact_grains()` function is used when you want to create a Dimension by aggregating some values (for example, create a **User’s total spending** dimension by summing all of their order values). The aggregation expression can be an aggregating function (like `sum()`, `count()`), or a pre-defined measure.
+In other words, `exact_grains()` is used when you want to **dimensionalize a measure**.
 
-This function is typically used to create **Dimensionalized Measures**.
 
 *Parameters*:
 
