@@ -77,7 +77,7 @@ Model users {
 	type: 'datetime'
 	definition: @aql
 	  orders
-	  | min(orders.created_at | month)
+	  | min(orders.created_at | year)
 	  | exact_grains(users.id)
 	;;
   }
