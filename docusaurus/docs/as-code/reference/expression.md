@@ -38,6 +38,9 @@ AQL expression is a structured combination of data types, operators, and functio
 | [varp](//as-code/reference/aggregator-functions#varp) | `varp(field)` | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
 
 ### [Logical Funtions](/as-code/reference/logical-functions)
+:::info
+Except for `case when` function, the rest of the logical functions are only available in [**Business Calculation**](/docs/business-calculation.md) due to legacy usage. Logical slice-and-dice can also be achieved by using [**AQL Operator**](/as-code/reference/operator.md)
+:::
 | Funtions | Syntax | Purpose |
 | --- | --- | --- |
 | [case when](/as-code/reference/logical-functions#case-when) | `case(when: condition_expression, then: value_expression, else: value_expression)` | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
