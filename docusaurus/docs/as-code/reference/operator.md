@@ -3,29 +3,42 @@ title: 'Operator'
 ---
 
 A key component of AQL's query syntax involves the utilization of operators to generate more precise metrics. These operators serve to compare values and yield a `truefalse` result.  Operators can be used in the `where()` and `filter()` 
-### Text
+## Text
 | Operator | Example | Description |
 | --- | --- | --- |
-| `==` <br /> <br /> `is`| `products.name == 'Dandelion'` <br /> <br /> `products.name is 'Dandelion'` | Equal |
-| `!=` <br /> <br /> `is not`| `products.name != 'Rock'` <br /> <br />  `products.name is not 'Rock'`| Not equal | 
+| `==` <br /> <br /> `is`| `products.name == 'Dandelion'` <br /> <br /> `products.name is 'Dandelion'` | Include if equal to |
+| `!=` <br /> <br /> `is not`| `products.name != 'Rock'` <br /> <br />  `products.name is not 'Rock'`| Exclude if equal to | 
+| `like` | `products.name like '%Dan'` | Include if match the pattern specified |
+| `not like` | `products.name not like '%Dan'` | Exclude if match the pattern specified |
+| `ilike` | `products.name ilike '%dan'` | Include if match the pattern specified, case insensitive |
+| `not ilike` | `products.name not ilike '%dan'` | Exclude if match the pattern specified, case insensitive |
+| `is null` | `products.name is null` | Include if the value is null |
+| `not null` | `products.name not null` | Exclude if the value is null |
+| `in` | `products.name in ['Dandelion', 'Rock']` | Include if the value is in the list |
+| `not in` | `products.name not in ['Dandelion', 'Rock']` | Exclude if the value is in the list |
 
 
-### Truefalse
+
+## Truefalse
 | Operator | Example | Description |
 | --- | --- | --- 
-| `is` | `orders.is_paid is true` | Is |
-| `is_not` | `orders.is_paid is not true` | Is not|
+| `is` | `orders.is_paid is true` | Include if match |
+| `is_not` | `orders.is_paid is not true` | Exlucde if match|
+| `is null` | `orders.is_paid is null` | Include if null |
+| `not null` | `orders.is_paid not null` | Exclude ifnull |
 
-### Number
+## Number
 | Operator | Example | Description |
 | --- | --- | --- |
-| `==` <br /> <br /> `is`| `order_items.discount == 0.5`<br /> <br />  `order_items.discount is 0.5`| Equal |
-| `!=`<br /> <br /> `is not`| `order_items.discount != 1`<br /> <br /> `order_items.discount is not 1`| Not equal | 
-| `>` | `order_items.discount > 0.5` | Greater than | 
-| `<` | `order_items.discount < 0.5` | Greater than | 
+| `==` <br /> <br /> `is`| `order_items.discount == 0.5`<br /> <br />  `order_items.discount is 0.5`| Include if equal|
+| `!=`<br /> <br /> `is not`| `order_items.discount != 1`<br /> <br /> `order_items.discount is not 1`| Exclude if equal| 
+| `>` | `order_items.discount > 0.5` | Include if greater than | 
+| `<` | `order_items.discount < 0.5` | Exclude if less than | 
+| `is null` | `order_items.discount is null| Include if null |
+| `not null` | `order_items.discount not null| Exclude if null |
 
 
-### Datetime
+## Datetime
 Right hand side of datetime operator takes a [datetime scalar type](/docs/as-code/date-format.md) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or [relative datetime](/docs/datetimes/relative-dates.md)
 
 <table>
