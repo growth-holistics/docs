@@ -578,7 +578,15 @@ module.exports = {
                     'as-code/reference/type-datetime',
                     'as-code/reference/type-truefalse',
                   ]
-                }
+                },
+                {
+                  type: 'category',
+                  label: 'Field Type',
+                  items: [
+                    'as-code/reference/type-dimension',
+                    'as-code/reference/type-measure',
+                  ]
+                },
               ]
             },
             {
