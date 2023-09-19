@@ -565,6 +565,24 @@ module.exports = {
             },
             {
               type: 'category',
+              label: 'Types',
+              items: [
+                {
+                  type: 'category',
+                  label: 'Scalar Type',
+                  link: { type: 'doc', id: 'as-code/reference/type-scalar'},
+                  items: [
+                    'as-code/reference/type-text',
+                    'as-code/reference/type-number',
+                    'as-code/reference/type-date',
+                    'as-code/reference/type-datetime',
+                    'as-code/reference/type-truefalse',
+                  ]
+                }
+              ]
+            },
+            {
+              type: 'category',
               label: 'Expression',
               link: { type: 'doc', id: 'as-code/reference/expression' },
               items: [
