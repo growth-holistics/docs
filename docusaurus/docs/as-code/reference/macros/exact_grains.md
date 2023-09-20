@@ -11,7 +11,7 @@ This is part of our beta expression language AQL.
 
 :::tip Knowledge Checkpoint
 This document assumes you are familiar with the following concepts:
-- [Expressions](https/as-code/reference/expression)
+- [Expressions](/as-code/reference/expression)
 :::
 
 ```jsx

@@ -539,6 +539,15 @@ module.exports = {
         'as-code/amql/index',
         {
           type: 'category',
+          label: 'AQL Basic Concepts',
+          link: { type: 'doc', id: 'as-code/amql/aql-basic-concepts' },
+          items: [
+            'as-code/amql/aql-concepts-context',
+            'as-code/amql/aql-concepts-origin'
+          ]
+        },
+        {
+          type: 'category',
           label: 'Language References',
           // link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
           items: [
@@ -567,11 +576,11 @@ module.exports = {
             {
               type: 'category',
               label: 'Types',
+              link: { type: 'doc', id: 'as-code/reference/type-index'},
               items: [
                 {
                   type: 'category',
                   label: 'Scalar Type',
-                  link: { type: 'doc', id: 'as-code/reference/type-scalar'},
                   items: [
                     'as-code/reference/type-text',
                     'as-code/reference/type-number',
@@ -580,9 +589,11 @@ module.exports = {
                     'as-code/reference/type-truefalse',
                   ]
                 },
+                'as-code/reference/type-table',
                 {
                   type: 'category',
                   label: 'Field Type',
+                  // link: { type: 'doc', id: 'as-code/reference/type-field'},
                   items: [
                     'as-code/reference/type-dimension',
                     'as-code/reference/type-measure',

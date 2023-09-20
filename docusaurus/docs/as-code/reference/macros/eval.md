@@ -11,8 +11,8 @@ This is part of our beta expression language AQL.
 
 :::tip Knowledge Checkpoint
 This document assumes you are familiar with the following concepts:
-- [Expression](as-code/reference/expression)
-- Context
+- [Expression](/as-code/reference/expression)
+- [Context](/as-code/amql/aql-concepts-context)
 :::
 
 ```jsx

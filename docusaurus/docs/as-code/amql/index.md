@@ -15,8 +15,8 @@ AMQL is an analytical language centered around metrics. Using AMQL, analysts def
 
 AMQL consists of 2 inter-connected components:
 
-- A metrics / data semantic layer (AML): a declarative language used to describe data semantic model and business metrics.
-- A query language (AQL) that leverages data semantic model defined to query SQL databases in a higher abstraction manner, especially composing and reusing metric-based queries.
+- A metrics / data semantic layer (**AML**): a declarative language used to describe data semantic model and business metrics.
+- A query language (**AQL**) that leverages data semantic model defined to query SQL databases in a higher abstraction manner, especially composing and reusing metric-based queries.
 
 AMQL is designed for data engineers, data analysts, analytics engineers, or anyone who works with analytics queries and want **better reusability, composability, development productivity** than currently possible with existing tools.
 
