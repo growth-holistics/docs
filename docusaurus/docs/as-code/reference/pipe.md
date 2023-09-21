@@ -1,5 +1,5 @@
 ---
-title: 'Pipeline'
+title: 'Pipe'
 description: 'AQL Syntax: chain expressions together'
 ---
 
