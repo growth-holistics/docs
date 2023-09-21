@@ -181,6 +181,8 @@ components:
           matches_user_attribute: '#/components/schemas/MatchesUserAttribute'
           contains: '#/components/schemas/Contains'
           does_not_contain: '#/components/schemas/DoesNotContain'
+          starts_with: '#/components/schemas/StartsWith'
+          ends_with: '#/components/schemas/EndsWith'
           is_true: '#/components/schemas/IsTrue'
           is_false: '#/components/schemas/IsFalse'
           last: '#/components/schemas/Last'
@@ -347,6 +349,38 @@ components:
               minItems: 1
           example:
             operator: does_not_contain
+            values:
+              - a
+              - b
+        - $ref: '#/components/schemas/Condition'
+    StartsWith:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            values:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
+              minItems: 1
+          example:
+            operator: starts_with
+            values:
+              - a
+              - b
+        - $ref: '#/components/schemas/Condition'
+    EndsWith:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            values:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
+              minItems: 1
+          example:
+            operator: ends_with
             values:
               - a
               - b
@@ -745,7 +779,7 @@ components:
             - InvalidParameterError
             - AuthError
             - MaintenanceError
-            - TrialExpiredError
+            - SubscriptionError
             - PermissionDeniedError
             - InternalHolisticsError
             - RateLimitExceedError
@@ -1875,53 +1909,6 @@ components:
             join_on:
               type: string
               nullable: true
-    DataSet:
-      type: object
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        label:
-          type: string
-          nullable: true
-        description:
-          type: string
-          nullable: true
-        owner_id:
-          type: integer
-          nullable: true
-        tenant_id:
-          type: integer
-        data_source_id:
-          type: integer
-        category_id:
-          type: integer
-          nullable: true
-        related_joins:
-          type: array
-          description: list of join data
-          items:
-            $ref: '#/components/schemas/Join'
-        join_configs:
-          type: array
-          items:
-            type: object
-            $ref: '#/components/schemas/JoinConfig'
-        permission:
-          type: object
-          properties:
-            can_crud:
-              type: boolean
-            can_read:
-              type: boolean
-        uname:
-          type: string
-        from_aml:
-          type: boolean
-        project_id:
-          type: integer
-          nullable: true
     AggregationType:
       type: string
       enum:
@@ -1994,6 +1981,7 @@ components:
           type: string
         model:
           type: object
+          nullable: true
           properties:
             id:
               oneOf:
@@ -2053,6 +2041,74 @@ components:
         table_name:
           type: string
           nullable: true
+    DataSet:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        label:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        owner_id:
+          type: integer
+          nullable: true
+        tenant_id:
+          type: integer
+        data_source_id:
+          type: integer
+        category_id:
+          type: integer
+          nullable: true
+        related_joins:
+          type: array
+          description: list of join data
+          items:
+            $ref: '#/components/schemas/Join'
+        join_configs:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/JoinConfig'
+        data_models:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataModel'
+        permission:
+          type: object
+          properties:
+            can_crud:
+              type: boolean
+            can_read:
+              type: boolean
+        uname:
+          type: string
+        from_aml:
+          type: boolean
+        project_id:
+          type: integer
+          nullable: true
+    AMLDataSet:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            version:
+              type: string
+            version_timestamp:
+              type: string
+            is_frontend_cached:
+              type: boolean
+            data_models:
+              type: array
+              items:
+                $ref: '#/components/schemas/DataModel'
+              nullable: true
+        - $ref: '#/components/schemas/DataSet'
     UsersCounters:
       type: object
       properties:
@@ -3119,6 +3175,25 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /data_sources/{id}/bust_exploration_cache:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    post:
+      operationId: DataSources_BustExplorationCache
+      summary: Bust all exploration cache entries of a data source
+      description: >-
+        Bust (invalidate) all exploration/report cache. The caching mechanism is
+        explained <a href="https://docs.holistics.io/docs/data-caching"> here
+        </a>.
+      tags:
+        - Data Sources
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
   /data_sources/upload_dbt_manifest: {}
   /data_sets/{id}:
     parameters:
@@ -3509,6 +3584,7 @@ paths:
                     name:
                       description: User name.
                       type: string
+                      nullable: true
                     title:
                       description: User title.
                       type: string
@@ -4119,7 +4195,8 @@ tags:
 
       |MaintenanceError|Your admins has set Holistics to Maintenance mode|
 
-      |TrialExpiredError|Your Holistics trial has expired|
+      |SubscriptionError|The subscription of the tenant does not have permission
+      to access the resource. |
 
       |PermissionDeniedError|The API Key owner does not have permission to
       access a resource.|
