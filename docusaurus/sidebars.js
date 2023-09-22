@@ -541,9 +541,9 @@ module.exports = {
         {
           type: 'category',
           label: 'AML',
+          
+          link: { type: 'doc', id: 'as-code/aml-quick-reference'}, 
           items: [
-            //index,
-            'as-code/aml-quick-reference',
             {
               type: 'category',
               label: 'Data Model',
