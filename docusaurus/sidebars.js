@@ -546,7 +546,7 @@ module.exports = {
           items: [
             {
               type: 'category',
-              label: 'Data Model',
+              label: 'AML Data Model',
               link: { type: 'doc', id: 'as-code/aml/model' },
               items: [
                 // 'docs/as-code/aml/model',
@@ -561,9 +561,9 @@ module.exports = {
             'as-code/aml/module',
             {
               type: 'category',
-              label: 'Data Format',
+              label: 'AML Data Format',
+              link: { type: 'doc', id: 'as-code/data-format' },
               items: [
-                'as-code/data-format',
                 'as-code/date-format',
                 'as-code/number-format',
               ]

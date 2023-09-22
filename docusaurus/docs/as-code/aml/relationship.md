@@ -1,5 +1,5 @@
 ---
-title: 'Relationship'
+title: 'AML Relationship'
 description: 'Learn syntaxes to define Relationship in Holistics 4.0'
 ---
 
