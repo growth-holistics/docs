@@ -3180,11 +3180,16 @@ paths:
       - $ref: '#/components/parameters/ResourceId'
     post:
       operationId: DataSources_BustExplorationCache
-      summary: Bust all exploration cache entries of a data source
+      summary: Bust Exploration Cache (Beta)
       description: >-
-        Bust (invalidate) all exploration/report cache. The caching mechanism is
-        explained <a href="https://docs.holistics.io/docs/data-caching"> here
-        </a>.
+        <i>This feature is currently in Beta.</i> </br> </br> Bust (invalidate)
+        all exploration/report cache of the specified Data Source. After a
+        successful busting, all <b>explorations/reports</b> running on the
+        <b>specified Data Source</b> will return <b>fresh</b> data.</br> </br>
+        Please note that this does <b>not</b> bust or trigger the Data Source's
+        [Model Storages](https://docs.holistics.io/docs/storage-settings).
+        Hence, even after calling this API, the explorations/reports can only be
+        as fresh as the data persisted in the Model Storages.
       tags:
         - Data Sources
       responses:
