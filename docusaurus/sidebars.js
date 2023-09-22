@@ -585,10 +585,45 @@ module.exports = {
                 'as-code/amql/aql-concepts-origin'
               ]
             }, 
+            {
+              type: 'category',
+              label: 'AQL Expressions',
+              link: { type: 'doc', id: 'as-code/reference/expression' },
+              items: [
+                {
+                  type: 'category',
+                  label: 'Macros ',
+                  link: {type: 'doc', id: 'as-code/reference/macros/macros'},
+                  items: [
+                    'as-code/reference/macros/where',
+                    'as-code/reference/macros/where-vs-filter',
+                    'as-code/reference/macros/eval',
+                    // 'as-code/reference/macros/keep', // Not publish for now
+                    'as-code/reference/macros/exclude',
+                    'as-code/reference/macros/exact_grains',
+                  ]
+                },
+                {
+                  type: 'category',
+                  label: "General Functions",
+                  items: [
+                    'as-code/reference/select',
+                    'as-code/reference/filter',
+                    'as-code/reference/group',
+                    'as-code/reference/unique',
+                  ]
+                },
+                'as-code/reference/aggregator-functions',
+                'as-code/reference/logical-functions',
+                'as-code/reference/time-intelligence-functions',
+                'as-code/reference/null-and-zero-functions',
+              ]
+            },
+            'as-code/reference/operator',
             'as-code/reference/pipe',
             {
               type: 'category',
-              label: 'Types',
+              label: 'AQL Types',
               link: { type: 'doc', id: 'as-code/reference/type-index'},
               items: [
                 {
@@ -613,44 +648,10 @@ module.exports = {
                   ]
                 },
               ]
-              },
-              {
-                type: 'category',
-                label: 'Expression',
-                link: { type: 'doc', id: 'as-code/reference/expression' },
-                items: [
-                  {
-                    type: 'category',
-                    label: 'Macros ',
-                    link: {type: 'doc', id: 'as-code/reference/macros/macros'},
-                    items: [
-                      'as-code/reference/macros/where',
-                      'as-code/reference/macros/where-vs-filter',
-                      'as-code/reference/macros/eval',
-                      // 'as-code/reference/macros/keep', // Not publish for now
-                      'as-code/reference/macros/exclude',
-                      'as-code/reference/macros/exact_grains',
-                    ]
-                  },
-                  {
-                    type: 'category',
-                    label: "General Functions",
-                    items: [
-                      'as-code/reference/select',
-                      'as-code/reference/filter',
-                      'as-code/reference/group',
-                      'as-code/reference/unique',
-                    ]
-                  },
-                  'as-code/reference/aggregator-functions',
-                  'as-code/reference/logical-functions',
-                  'as-code/reference/time-intelligence-functions',
-                  'as-code/reference/null-and-zero-functions',
-                ]
-              },
-              'as-code/reference/operator',
+            },
             ]
-        },
+          },
+          
       ],
     },
     
