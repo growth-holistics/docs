@@ -535,8 +535,8 @@ module.exports = {
     {
       type: 'category',
       label: 'AMQL',
+      link: { type: 'doc', id: 'as-code/amql/index' },
       items: [
-        'as-code/amql/index',
         'as-code/amql/design-principles',
         {
           type: 'category',
@@ -621,20 +621,6 @@ module.exports = {
                 items: [
                   {
                     type: 'category',
-                    label: 'Common Function',
-                    items: [
-                      'as-code/reference/select',
-                      'as-code/reference/filter',
-                      'as-code/reference/group',
-                      'as-code/reference/unique',
-                    ]
-                  },
-                  'as-code/reference/aggregator-functions',
-                  'as-code/reference/logical-functions',
-                  'as-code/reference/time-intelligence-functions',
-                  'as-code/reference/null-and-zero-functions',
-                  {
-                    type: 'category',
                     label: 'Macros ',
                     link: {type: 'doc', id: 'as-code/reference/macros/macros'},
                     items: [
@@ -646,6 +632,20 @@ module.exports = {
                       'as-code/reference/macros/exact_grains',
                     ]
                   },
+                  {
+                    type: 'category',
+                    label: "General Functions",
+                    items: [
+                      'as-code/reference/select',
+                      'as-code/reference/filter',
+                      'as-code/reference/group',
+                      'as-code/reference/unique',
+                    ]
+                  },
+                  'as-code/reference/aggregator-functions',
+                  'as-code/reference/logical-functions',
+                  'as-code/reference/time-intelligence-functions',
+                  'as-code/reference/null-and-zero-functions',
                 ]
               },
               'as-code/reference/operator',
