@@ -1,5 +1,5 @@
 ---
-title: "Dealing with Nulls and Zeros"
+title: "Null/Zero Functions"
 ---
 
 ## coalesce				

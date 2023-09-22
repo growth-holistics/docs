@@ -535,22 +535,14 @@ module.exports = {
     {
       type: 'category',
       label: 'AMQL',
+      link: { type: 'doc', id: 'as-code/amql/index' },
       items: [
-        'as-code/amql/index',
+        'as-code/amql/design-principles',
         {
           type: 'category',
-          label: 'AQL Basic Concepts',
-          link: { type: 'doc', id: 'as-code/amql/aql-basic-concepts' },
+          label: 'About AML',
           items: [
-            'as-code/amql/aql-concepts-context',
-            'as-code/amql/aql-concepts-origin'
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Language References',
-          // link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
-          items: [
+            //index,
             'as-code/aml-quick-reference',
             {
               type: 'category',
@@ -562,8 +554,11 @@ module.exports = {
                 'as-code/aml/query-model',
               ]
             },
-            'as-code/aml/field',
-            'as-code/reference/pipe',
+            'as-code/aml/field',  
+            'as-code/aml/dataset',
+            'as-code/aml/relationship',
+            'as-code/persistence',
+            'as-code/aml/module',
             {
               type: 'category',
               label: 'Data Format',
@@ -573,6 +568,24 @@ module.exports = {
                 'as-code/number-format',
               ]
             },
+          ]
+        },
+        {
+          type: 'category',
+          label: 'About AQL',
+          link: { type: 'doc', id: 'as-code/amql/aql-expr'},
+          items: [
+            // Cheatsheet,
+            {
+              type: 'category',
+              label: 'AQL Basic Concepts',
+              link: { type: 'doc', id: 'as-code/amql/aql-basic-concepts' },
+              items: [
+                'as-code/amql/aql-concepts-context',
+                'as-code/amql/aql-concepts-origin'
+              ]
+            }, 
+            'as-code/reference/pipe',
             {
               type: 'category',
               label: 'Types',
@@ -600,53 +613,54 @@ module.exports = {
                   ]
                 },
               ]
-            },
-            {
-              type: 'category',
-              label: 'Expression',
-              link: { type: 'doc', id: 'as-code/reference/expression' },
-              items: [
-                {
-                  type: 'category',
-                  label: 'Common Function',
-                  items: [
-                    'as-code/reference/select',
-                    'as-code/reference/filter',
-                    'as-code/reference/group',
-                    'as-code/reference/unique',
-                  ]
-                },
-                {
-                  type: 'category',
-                  label: 'Macros ',
-                  link: {type: 'doc', id: 'as-code/reference/macros/macros'},
-                  items: [
-                    'as-code/reference/macros/where',
-                    'as-code/reference/macros/where-vs-filter',
-                    'as-code/reference/macros/eval',
-                    // 'as-code/reference/macros/keep', // Not publish for now
-                    'as-code/reference/macros/exclude',
-                    'as-code/reference/macros/exact_grains',
-                  ]
-                },
-                'as-code/reference/aggregator-functions',
-                'as-code/reference/logical-functions',
-                'as-code/reference/null-and-zero-functions',
-                'as-code/reference/time-intelligence-functions',
-              ]
-            },
-            'as-code/reference/operator',
-            'as-code/aml/dataset',
-            'as-code/aml/relationship',
-            'as-code/persistence',
-            'as-code/aml/module',
-          ],
+              },
+              {
+                type: 'category',
+                label: 'Expression',
+                link: { type: 'doc', id: 'as-code/reference/expression' },
+                items: [
+                  {
+                    type: 'category',
+                    label: 'Macros ',
+                    link: {type: 'doc', id: 'as-code/reference/macros/macros'},
+                    items: [
+                      'as-code/reference/macros/where',
+                      'as-code/reference/macros/where-vs-filter',
+                      'as-code/reference/macros/eval',
+                      // 'as-code/reference/macros/keep', // Not publish for now
+                      'as-code/reference/macros/exclude',
+                      'as-code/reference/macros/exact_grains',
+                    ]
+                  },
+                  {
+                    type: 'category',
+                    label: "General Functions",
+                    items: [
+                      'as-code/reference/select',
+                      'as-code/reference/filter',
+                      'as-code/reference/group',
+                      'as-code/reference/unique',
+                    ]
+                  },
+                  'as-code/reference/aggregator-functions',
+                  'as-code/reference/logical-functions',
+                  'as-code/reference/time-intelligence-functions',
+                  'as-code/reference/null-and-zero-functions',
+                ]
+              },
+              'as-code/reference/operator',
+            ]
         },
-        'as-code/amql/design-principles',
-        'as-code/amql/aql-expr',
       ],
     },
-
+    
+    // {
+    //   type: 'category',
+    //   label: 'Language References',
+    //   // link: { type: 'doc', id: 'docs/as-code/aml-quick-reference' },
+    //   items: [
+    //   ],
+    // },
     // {
     //   type: 'category',
     //   label: 'Concepts & References',
