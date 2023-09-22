@@ -534,13 +534,13 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'AMQL',
+      label: 'AMQL Reference',
       link: { type: 'doc', id: 'as-code/amql/index' },
       items: [
         'as-code/amql/design-principles',
         {
           type: 'category',
-          label: 'About AML',
+          label: 'AML',
           items: [
             //index,
             'as-code/aml-quick-reference',
@@ -572,7 +572,7 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'About AQL',
+          label: 'AQL',
           link: { type: 'doc', id: 'as-code/amql/aql-expr'},
           items: [
             // Cheatsheet,
