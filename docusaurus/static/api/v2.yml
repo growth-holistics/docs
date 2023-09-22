@@ -3183,13 +3183,16 @@ paths:
       summary: Bust Exploration Cache (Beta)
       description: >-
         <i>This feature is currently in Beta.</i> </br> </br> Bust (invalidate)
-        all exploration/report cache of the specified Data Source. After a
+        all exploration/report <a
+        href='https://docs.holistics.io/docs/data-caching'
+        target='_blank'>cache</a> of the specified Data Source. After a
         successful busting, all <b>explorations/reports</b> running on the
         <b>specified Data Source</b> will return <b>fresh</b> data.</br> </br>
         Please note that this does <b>not</b> bust or trigger the Data Source's
-        [Model Storages](https://docs.holistics.io/docs/storage-settings).
-        Hence, even after calling this API, the explorations/reports can only be
-        as fresh as the data persisted in the Model Storages.
+        <a href='https://docs.holistics.io/docs/storage-settings'
+        target='_blank'>Model Storages</a>. Hence, even after calling this API,
+        the explorations/reports can only be as fresh as the data persisted in
+        the Model Storages.
       tags:
         - Data Sources
       responses:
