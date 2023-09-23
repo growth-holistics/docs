@@ -526,7 +526,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Analytics Use Case',
+      label: 'Analytics Use Cases',
       items: [
         'as-code/guides/aql-percent-of-total',
         'as-code/guides/aql-acquisition-cohort',
