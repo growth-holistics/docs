@@ -4,7 +4,7 @@ title: 'Expression'
 
 AQL expression is a structured combination of data types, operators, and functions, allowing you to perform calculations, comparisons, and transformations. It provides a high-level and precise syntax for expressing calculations and operations which are designed for analytical purposes on your data 
 
-### Common Functions
+### General Functions
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
 | [select](/as-code/reference/select.md)  | `select(table_expr, field_expr [,..])` | Selects the fields to be returned in the query result. |
@@ -15,11 +15,11 @@ AQL expression is a structured combination of data types, operators, and functio
 ### Macros
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| where | `where(table_expr, condition [,...])` | Embed `filter` into the original expression to filter out rows|
-| eval | `eval(expression, context_modifier [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
-| keep_grains | `keep_grains(expression, granularity)` | Evaluate an expression while keeping the defined grain(s) within the newly created context. |
-| exclude_grains, of_all  | `exclude_grains(expression, granularity)`<br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
-| exact_grains | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
+| [where](/as-code/reference/macros/where.md) | `where(table_expr, condition [,...])` | Embed `filter` into the original expression to filter out rows|
+| [eval](/as-code/reference/macros/eval.md) | `eval(expression, context_modifier [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
+| keep_grains, keep | `keep_grains(expression, granularity)` | Evaluate an expression while keeping the defined grain(s) within the newly created context. |
+| [exclude, exclude_grains, of_all,](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
+| [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
 
 
 ### [Aggregator Functions](/as-code/reference/aggregator-functions)

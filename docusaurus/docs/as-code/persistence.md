@@ -1,6 +1,6 @@
 ---
 title: "Persistence Query Model"
-sidebar_label: Persistence Query Model
+sidebar_label: AML Persistence
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:

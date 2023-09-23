@@ -1,7 +1,7 @@
 ---
-title: "Dimension & Measure"
+title: "AML Dimension & Measure"
 description: "This documentation helps you understand the basic syntax of Dimensions and Measures used in Holistics 4.0"
-sidebar_label: "Dimension & Measure"
+sidebar_label: "AML Dimension & Measure"
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:

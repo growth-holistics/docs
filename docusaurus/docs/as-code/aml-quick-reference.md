@@ -1,5 +1,5 @@
 ---
-title: "Quick Reference"
+title: "AML Quick Reference"
 ---
 
 import Tabs from '@theme/Tabs';

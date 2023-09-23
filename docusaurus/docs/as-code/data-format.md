@@ -1,5 +1,5 @@
 ---
-title: 'Introduction'
+title: 'Data Format'
 ---
 
 You can format AML fields to **improve readability** for your reports. This section will help you define a **Data-Format-As-Code** using AML. 

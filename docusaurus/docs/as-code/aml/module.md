@@ -1,5 +1,5 @@
 ---
-title: "Module"
+title: "AML Module"
 description: "Use Module to group similar AMQL objects and functions together. Enable better structuring and future code reusability."
 ---
 
