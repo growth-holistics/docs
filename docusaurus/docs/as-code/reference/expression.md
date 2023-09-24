@@ -1,5 +1,5 @@
 ---
-title: 'Expression'
+title: 'Expressions'
 ---
 
 AQL expression is a structured combination of data types, operators, and functions, allowing you to perform calculations, comparisons, and transformations. It provides a high-level and precise syntax for expressing calculations and operations which are designed for analytical purposes on your data 
@@ -11,6 +11,7 @@ AQL expression is a structured combination of data types, operators, and functio
 | [group](/as-code/reference/group.md)  | `group(table_expr, field_expr [,..])` | Groups the result set by the specified field(s). |
 | [filter](/as-code/reference/filter.md)  | `filter(table_expr, condition [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
 | [unique](/as-code/reference/unique.md) | `unique(field_reference [,..])` | Returns the unique values of the specified field(s). |
+| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, ...)` | Specifies  existing relationships that are used to calculate a specific measure  |
 
 ### Macros
 | Functions | Syntax | Purpose |
