@@ -32,7 +32,7 @@ This function comes into handy when you have 2 tables that are linked by more th
 Consider the scenario where we have two facts models `order_items` and `shippings`, both connected to the dimension models `products`, `orders`, and `countries`. In order to avoid ambiguous paths, for `order_items` relationships, we can only activate one link between `order_items` and `products`, and deactivate the other links. 
 
 ```jsx
-Dataset e-commerce {
+Dataset e_commerce {
   (...)
   
   relationships: [
