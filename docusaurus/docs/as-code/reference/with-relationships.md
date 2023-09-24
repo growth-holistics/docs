@@ -59,9 +59,9 @@ measure total_sales {
     sum(order_items.revenue) | 
     with_relatonships(
       // You can omit the first relationship as it is already activated in the dataset
-      // order_items.product_id = products.id,
-      order_items.order_id = orders.id,
-      order_items.country_id = countries.id,
+      // order_items.product_id > products.id,
+      order_items.order_id > orders.id,
+      order_items.country_id > countries.id,
     )
   ;;
 }
