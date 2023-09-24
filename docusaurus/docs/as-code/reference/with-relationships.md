@@ -8,7 +8,6 @@ This is part of our beta expression language AQL.
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 
----
 ## Definition
 
 ```jsx
@@ -23,7 +22,7 @@ This function comes into handy when you have 2 tables that are linked by more th
  Param | Definition | 
 | --- | --- | 
 | `measure` | A measure that you want to override the relationships. |
-| `relationship1, relationship2, ...` | The defined relationship(s) to be retrieved. |
+| `relationship` | The defined relationship(s) to be retrieved. |
 
 ## Return values
 `measure` with the specified relationships.

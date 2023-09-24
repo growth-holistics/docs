@@ -8,22 +8,39 @@ This is part of our beta expression language AQL.
 [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
----
+
+## Definition
 ```jsx
-unique(table_expr, select_expr [,...])
+unique(table, field1, field2, ...)
 ```
 
 Return a set of unique values
 
-*Parameters*:
+## Parameter
 
-- **table_expr**: Indicates a model reference or the returned value of a  `table_expression`  from a previous expression. This can also be passed using pipe `|`
-- **select_expr**: Indicates a field that you want to retrieve from, it can be either `field_reference` or `named_column_definition
+<table>
+  <thead>
+    <tr>
+      <th>Param</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>table</td>
+      <td>Indicates a model reference or the returned value from a previous expression. This can also be passed using pipe <code>|</code></td>
+    </tr>
+    <tr>
+      <td>field</td>
+      <td>Field to be retrieved from model reference or from previous expression</td>
+    </tr>
+  </tbody>
+</table>
 
-*Returns*: `table_expr`
+## Return values
+A `Table` object with unique values
 
----
-*Examples*:
+## Examples
 
 De-duplicate records from a large transaction table before performing aggregation
 
