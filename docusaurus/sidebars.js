@@ -592,6 +592,18 @@ module.exports = {
               items: [
                 {
                   type: 'category',
+                  label: "General Functions",
+                  items: [
+                    'as-code/reference/select',
+                    'as-code/reference/filter',
+                    'as-code/reference/group',
+                    'as-code/reference/unique',
+                    'as-code/reference/with-relationships',
+                    
+                  ]
+                },
+                {
+                  type: 'category',
                   label: 'Macros ',
                   link: {type: 'doc', id: 'as-code/reference/macros/macros'},
                   items: [
@@ -601,18 +613,6 @@ module.exports = {
                     // 'as-code/reference/macros/keep', // Not publish for now
                     'as-code/reference/macros/exclude',
                     'as-code/reference/macros/exact_grains',
-                  ]
-                },
-                {
-                  type: 'category',
-                  label: "General Functions",
-                  items: [
-                    'as-code/reference/select',
-                    'as-code/reference/filter',
-                    'as-code/reference/group',
-                    'as-code/reference/unique',
-                    'as-code/reference/with-relationships',
-
                   ]
                 },
                 'as-code/reference/aggregator-functions',
