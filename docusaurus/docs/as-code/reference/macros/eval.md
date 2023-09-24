@@ -10,7 +10,7 @@ This is part of our beta expression language AQL.
 :::
 
 :::tip Knowledge Checkpoint
-This document assumes you are familiar with the following concepts:
+This documentation assumes you are familiar with the following concepts:
 - [Expression](/as-code/reference/expression)
 - [Context](/as-code/amql/aql-concepts-context)
 :::
@@ -51,7 +51,7 @@ measure percent_of_total {
 
 Technically, the `eval()` function will create a new aggregation context for the `sum(orders.order_value)` expression. This new context excludes `orders.country` dimension, which allows the sum to be calculated over all countries.
 
-For more information about context modifiers, you can refer to the following docs: 
+For more information about context modifiers, you can refer to the following docs:
 
 - [keep, keep_grains](/as-code/reference/macros/keep)
 - [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude)

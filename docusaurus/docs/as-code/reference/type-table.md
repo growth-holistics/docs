@@ -9,7 +9,7 @@ This is part of our beta expression language AQL.
 :::
 
 :::tip Knowledge Checkpoint
-This document assumes you are somewhat familiar with the following concepts:
+This documentation assumes you are somewhat familiar with the following concepts:
 - [Types](/as-code/amql/aql-basic-concepts#types)
 - [Model](/as-code/amql/aql-basic-concepts#model)
 - [Origin Model](/as-code/amql/aql-basic-concepts#tables-origin-model)
@@ -24,9 +24,9 @@ Suppose that you have defined an `orders` model in the AML layer:
 
 ```jsx
 Model orders {
-	dimension id {}
-	dimension status {}
-	dimension value {}
+  dimension id {}
+  dimension status {}
+  dimension value {}
 }
 ```
 
@@ -50,7 +50,7 @@ However, after aggregations, you may receive a Table or a Scalar value:
 
 ```jsx
 orders
-| group(status) 
+| group(status)
 | select(count: count(orders.id)) // <- a table with the column `count`
 
 orders | count(orders.id) // <- a scalar value
@@ -65,7 +65,7 @@ orders // <- a table contains all fields inside the orders model
 | select(orders.status, orders.user_id) // <- a table contains status and user_id
 | filter(orders.status in ['cancelled', 'finished']) // <- same table type
 
-// This still works. Since info about the origin model is 
+// This still works. Since info about the origin model is
 // still retained, you can access orders' fields.
 | select(orders.status, orders.user_id)
 ```
