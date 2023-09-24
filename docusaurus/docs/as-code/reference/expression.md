@@ -7,19 +7,19 @@ AQL expression is a structured combination of data types, operators, and functio
 ### General Functions
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| [select](/as-code/reference/select.md)  | `select(table_expr, field_expr [,..])` | Selects the fields to be returned in the query result. |
-| [group](/as-code/reference/group.md)  | `group(table_expr, field_expr [,..])` | Groups the result set by the specified field(s). |
-| [filter](/as-code/reference/filter.md)  | `filter(table_expr, condition [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
-| [unique](/as-code/reference/unique.md) | `unique(field_reference [,..])` | Returns the unique values of the specified field(s). |
+| [select](/as-code/reference/select.md)  | `select(table, field1, field2, ...)` | Selects the fields to be returned in the query result. |
+| [group](/as-code/reference/group.md)  | `group(table, field1, field2, ...)` | Groups the result set by the specified field(s). |
+| [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, ...)` | Filters the result set to include only rows that satisfy the specified conditions |
+| [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, ...)` | Returns the unique values of the specified field(s). |
 | [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, ...)` | Specifies  existing relationships that are used to calculate a specific measure  |
 
 ### Macros
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| [where](/as-code/reference/macros/where.md) | `where(table_expr, condition [,...])` | Embed `filter` into the original expression to filter out rows|
-| [eval](/as-code/reference/macros/eval.md) | `eval(expression, context_modifier [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
+| [where](/as-code/reference/macros/where.md) | `where(table, condition1, condition2, ...)` | Embed `filter` into the original expression to filter out rows|
+| [eval](/as-code/reference/macros/eval.md) | `eval(expression, context1, context2)` | Apply the context modifier(s) and then evaluate expression within the newly created context |
 | keep_grains, keep | `keep_grains(expression, granularity)` | Evaluate an expression while keeping the defined grain(s) within the newly created context. |
-| [exclude, exclude_grains, of_all,](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
+| [exclude, exclude_grains, of_all,](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
 | [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
 
 
