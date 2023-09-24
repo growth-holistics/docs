@@ -10,7 +10,7 @@ This is part of our beta expression language AQL.
 :::
 
 :::tip Knowledge Checkpoint
-This document assumes you are familiar with the following concepts:
+This documentation assumes you are familiar with the following concepts:
 - [expressions](/as-code/reference/expression)
 - [Dimensions & Measures](/docs/model-fields)
 :::
@@ -18,7 +18,7 @@ This document assumes you are familiar with the following concepts:
 
 
 ```jsx
-exclude(expression, Dimension | Model, Dimension | Model, ...) -> expression 
+exclude(expression, Dimension | Model, Dimension | Model, ...) -> expression
 (aliases: exclude_grains, of_all)
 ```
 
@@ -48,7 +48,7 @@ Model order_items {
 	dimension order_value {
 		definition: @aql order_items.price * order_items.quantity
 	}
-	
+
 	measures total_amount {
 		definition: @aql sum(order_items.order_value) ;;
 	}
@@ -64,7 +64,7 @@ The definition of that metric will be as follows:
 ```jsx
 Dataset ecommerce {
 	models: [order_items]
-	
+
 	metric percent_of_total {
 		definition: @aql order_items.total_amount / (order_items.total_amount | exclude(order_items)) ;;
 	}

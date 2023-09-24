@@ -1,10 +1,10 @@
 ---
-title: 'where vs. filter'
-description: 'compare the where macro and the filter function'
+title: "where vs. filter"
+description: "Compare the differences between 'where' macro and the 'filter' function in this documentation"
 ---
 
 :::tip Knowledge Checkpoint
-This document assumes that you are familiar with the following functions:
+This documentation assumes that you are familiar with the following functions:
 - [where](/as-code/reference/macros/where)
 - [filter](/as-code/reference/filter)
 :::
@@ -80,7 +80,7 @@ By definition, `filter()` cannot be used here.
 `filter()` is used when you want to apply filtering condition on an aggregation expression. For example, you want to know which country has at least 100,000 users who have placed at least 1 order:
 
 ```jsx
-orders 
+orders
 | group(orders.country)
 | select(orders.country, users_count: count_distinct(orders.user_id))
 | filter(users_count >= 100000) // where here will be invalid

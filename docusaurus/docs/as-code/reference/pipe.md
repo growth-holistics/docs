@@ -10,7 +10,7 @@ This is part of our beta expression language AQL.
 :::
 
 :::tip Knowledge Checkpoint
-This document assumes you are familiar with the following concepts:
+This documentation assumes you are familiar with the following concepts:
 - [Expressions](/as-code/reference/expression)
 :::
 
@@ -29,12 +29,12 @@ Suppose we have a dataset with the following model:
 
 ```jsx
 Dataset ecommerce {
-	models: [orders]
+  models: [orders]
 }
 
 Model orders {
-	dimension country {}
-	dimension total_value {}
+  dimension country {}
+  dimension total_value {}
 }
 ```
 
@@ -45,7 +45,7 @@ filter(table_expr, filter condition) -> table_expr
 sum(table_expr, field_ref) -> expr
 ```
 
-These two functions accept a `Table` as their first argument. 
+These two functions accept a `Table` as their first argument.
 
 and write a pipeline to calculate the number above:
 

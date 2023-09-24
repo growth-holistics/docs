@@ -9,21 +9,21 @@ This is part of our beta expression language AQL.
 :::
 
 
-In AQL, when you apply transformations on a Table or a Field (like `select` or `filter`), it outputs a new Table or a Field object that still retains information about the first model that you used. 
+In AQL, when you apply transformations on a Table or a Field (like `select` or `filter`), it outputs a new Table or a Field object that still retains information about the first model that you used.
 
 For example, in the AML layer you have defined a model called `order_items`, and then you apply some transformations to it:
 
 ```jsx
 Model order_items {
-    dimension item_id {}
-    dimension order_id
-    dimension product_id {}
-    dimension quantity {}
+  dimension item_id {}
+  dimension order_id
+  dimension product_id {}
+  dimension quantity {}
 }
 
 Model products {
-    dimension id {}
-    dimension price {}
+  dimension id {}
+  dimension price {}
 }
 ```
 
@@ -62,7 +62,7 @@ order_items | select(item_value: order_items.quantity * products.price)
 However, the new table still retains the information about `order_items`. In this case, `order_items` is the origin model of the new `order_items_transformed` table. After the transformation, you can still access information of `order_items`:
 
 ```jsx
-order_items 
+order_items
 | select(item_value: order_items.quantity * products.price)
 | select(order_items.order_id, order_items.item_id, item_value)
 ```

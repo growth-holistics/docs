@@ -15,15 +15,15 @@ For example, considering the following model:
 
 ```jsx
 Model orders {
-    dimension id {type: 'number'}
-    dimension total_value {type: 'number'}
-    dimension status {type: 'text'}
-    
-    measure orders_count {
-        type: 'number'
-        description: 'Count all orders, regardless of status'
-        definition: @aql count(orders.id) ;;
-    }	
+  dimension id {type: 'number'}
+  dimension total_value {type: 'number'}
+  dimension status {type: 'text'}
+
+  measure orders_count {
+    type: 'number'
+    description: 'Count all orders, regardless of status'
+    definition: @aql count(orders.id) ;;
+  }
 }
 ```
 

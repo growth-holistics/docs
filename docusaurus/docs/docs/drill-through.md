@@ -121,7 +121,7 @@ After we navigate to the target dashboard, we can continue to drill through to a
 
 ## Supported visualization types
 
-The following visualization types are supported for cross-filtering:
+The following visualization types are supported for drill-through:
 - Table
 - Pivot Table
 - Line chart family: Line/Bar/Column/Area/Combination chart

@@ -3,8 +3,7 @@ title: "Best practices for building dashboards"
 ---
 
 :::tip Knowledge Checkpoint
-We think it would be best if you have a clear understanding of these concept before reading this documentation:
-
+A grasp of these concepts will help you understand this documentation better:
 - [Working with Dashboard](../docs/dashboard-intro)
 :::
 
@@ -39,7 +38,7 @@ The information you are displaying on your dashboard should be organized logical
 
 ### Chose the right charts for the job
 
-To help you choose the right representation of your data, here’s our short summary to choose the correct types of data visualization for your report. 
+To help you choose the right representation of your data, here’s our short summary to choose the correct types of data visualization for your report.
 
 ![Holistics taxonomy of charts](https://cdn.holistics.io/docs/best-practices/dashboard/dashboard_bestpractice.jpg)
 
@@ -59,7 +58,7 @@ Moreover, Holistics provides some visualization types by default for common anal
 
 ### Tune your BI dashboard for speed
 
-We wrote an article on Best practices to [improve Holistics reporting performance](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-widgets-in-a-dashboard), but it’s worth reiterating here. The easiest way to make dashboards load faster is to ask for less data. 
+We wrote an article on Best practices to [improve Holistics reporting performance](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-widgets-in-a-dashboard), but it’s worth reiterating here. The easiest way to make dashboards load faster is to ask for less data.
 
 - You could also break up a dashboard into multiple dashboards to reduce the number of items that need to load on a single one. It is advisable to have a **maximum of 10 - 15 widgets** per dashboard for better report performance.
 - If a user wants to dive deeper into the details related to a certain section of a dashboard, they should be able to easily navigate to a new page or dashboard with that data using [Drill Through](/docs/drill-through) and [Cross-filtering](/docs/cross-filtering).

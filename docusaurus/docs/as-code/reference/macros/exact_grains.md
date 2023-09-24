@@ -10,7 +10,7 @@ This is part of our beta expression language AQL.
 :::
 
 :::tip Knowledge Checkpoint
-This document assumes you are familiar with the following concepts:
+This documentation assumes you are familiar with the following concepts:
 - [Expressions](/as-code/reference/expression)
 :::
 
@@ -40,7 +40,7 @@ Model order_items {
 	dimension user_id {}
 	dimension quantity {}
 	dimension price {}
-	
+
 	dimension order_value {
 		definition: @aql order_items.price * order_items.quantity
 	}
