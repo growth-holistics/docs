@@ -94,15 +94,19 @@ Here are settings for each User Attribute:
     - **Number**: To specify an array of number values, for example, User ID, Store ID...
     - **Date:** To specify a date or date range
 
-### Edit User Attributes
+### Edit User Attributes values
 
 After setting up User Attributes, you can set values of each User Attribute in **Edit User Attributes values** view.
 
 There are 3 input types: **Inherit from Groups, Manual Input, All.**
 
+:::info
+- When setting User Attribute values for **a specific User**, choosing any type other than **Inherit from Groups** means **overriding Group values**.
+:::
+
 #### Inherit from Groups
 
-**Inherit from Groups** combines all the attribute values of all the Groups a user belongs to. This is a default type of all User Attribute, and if the user doesn't belong to any group, the value will be empty.
+**Inherit from Groups** combines all the attribute values of all the Groups a user belongs to. This is the default type of all User Attributes. If the user doesn't belong to any group, the value will be empty.
 
 For example, you have a User Attribute `country` and a list of Europe managers. Instead of adding each country in Europe to each manager's `country`, you can create a group called `Europe` which its `country` attribute contains all the countries in Europe, and add all managers to that group.
 
@@ -119,7 +123,7 @@ For example, you have a User Attribute `country` and a list of Europe managers. 
 Manual Input allows you to manually set the values of an Attribute for the User.
 
 :::info
-- You can only input the values that their types match the type of the User Attribute.
+- You can only input the values whose types match the type of their corresponding User Attribute.
 - Empty value means the User doesn't have any values for this Attribute.
 :::
 
@@ -128,7 +132,7 @@ Manual Input allows you to manually set the values of an Attribute for the User.
 
 ![](https://cdn.holistics.io/docs/readme/99373bd-all-attributes.gif)
 
-If you want to get all available values of a Dataset's field, you can leverage the **ALL** input type. With this type**,** the user will not be restricted by permission controls tied to that Attribute.
+If you want to get all available values of a Dataset's field, you can leverage the **ALL** input type. With this type, the user will not be restricted by permission controls tied to that Attribute.
 
 For instance, if you have a CEO who manage all merchants and department of all countries, you only need to change his User Attribute's values to **All**.
 
