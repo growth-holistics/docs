@@ -5,7 +5,7 @@ description: "Learn how to use User Attributes in Holistics to control data acce
 
 ## What is User Attribute?
 
-User Attributes are users' metadata that can be used by admins to control what data each user can access in Dataset's Row-level Permission. 
+User Attributes are users' metadata that can be used by admins to control what data each user can access in Dataset's Row-level Permission.
 
 Once defined, a User Attribute will be created globally for all Users and User Groups. These User Attribute values can be assigned to Dataset fields as filter values to restrict the data retrieved from that Dataset.
 
@@ -25,9 +25,11 @@ Let's say each store manager has an account in Holistics. You can set up permiss
 
 ![](https://cdn.holistics.io/docs/readme/53ae041-email-rlp-settings.png)
 
-**Customize Dimension / Measure / Label each user can see (coming soon)**
+**Customize Dimension / Measure / Label each user can see**
 
 You can add User Attributes into your expression to control data returned from queries.
+
+Please navigate to **[Column Level Permission](/docs/access-control/column-level-permission.md)** to understand more on how it works.
 ```javascript
 // AML
 case(
@@ -36,7 +38,7 @@ case(
 )
 ```
 
-**Filtering in Email Schedules (coming soon)**
+**Filtering in Email Schedules**
 
 For recipients who have Holistics accounts, you can also control what data they see by using User Attributes as filter values.
 
@@ -54,7 +56,7 @@ There are two types of User Attributes.
 
 ### System User Attributes
 
-System User Attributes are provided by Holistics, prefixed with `h_` and cannot be modified by any users. 
+System User Attributes are provided by Holistics, prefixed with `h_` and cannot be modified by any users.
 
 Here is the list of System Attributes we currently support
 
@@ -84,7 +86,7 @@ To create a new attribute, click **Add or manage User Attributes** button at the
 
 ![](https://cdn.holistics.io/docs/readme/d12f2e8-add-new-attribute.gif)
 
-Here are settings for each User Attribute: 
+Here are settings for each User Attribute:
 
 - **Name**: must be standardized and unique within an organization's scope, as this will be used across Holistics AML. **Attribute's name can only contain lowercase letters, numbers, underscores, and cannot start with a number.**
 - **Label**: a user-friendly way to display the Attribute name.
