@@ -87,23 +87,27 @@ values={[
   <TabItem value="1.0">
 
 ```jsx
-import '../models/base-model/users.model.aml' { users }
-import '../models/base-model/orders.model.aml' { orders }
+import 'path/to/model_a.model.aml' { model_a }
+import 'path/to/model_b.model.aml' { model_b }
 
-Dataset raw_ecommerce {
-  label: 'Raw Ecommerce'
-  description: "This Dataset is about Ecommerce data"
-  owner: 'demo@holistics.io'
+Dataset demo_ecommerce {
+  label: '[Demo] Ecommerce (Official)'
+  description: "Official dataset for demoing E-commerce use cases test"
+  owner: "demo@holistics.io"
   data_source_name: 'demodb'
 
   models: [
-    users,
-    orders
+    order_master,
+    ecommerce_orders,
+    ecommerce_users,
+    ecommerce_products,
+    ecommerce_merchants,
+    ecommerce_cities,
+    ecommerce_countries
   ]
-
   relationships: [
     // define relationship between orders and users is many to one
-    relationship(orders.user_id > users.id, true)
+    relationship(ecommerce_cities_ecommerce_countries, true)
   ]
 }
 ```
@@ -114,20 +118,24 @@ Dataset raw_ecommerce {
 ```jsx
 // You don't need import statements in AML 2.0
 
-Dataset raw_ecommerce {
-  label: 'Raw Ecommerce'
-  description: "This Dataset is about Ecommerce data"
-  owner: 'demo@holistics.io'
+Dataset demo_ecommerce {
+  label: '[Demo] Ecommerce (Official)'
+  description: "Official dataset for demoing E-commerce use cases test"
+  owner: "demo@holistics.io"
   data_source_name: 'demodb'
 
   models: [
-    users,
-    orders
+    order_master,
+    ecommerce_orders,
+    ecommerce_users,
+    ecommerce_products,
+    ecommerce_merchants,
+    ecommerce_cities,
+    ecommerce_countries
   ]
-
   relationships: [
     // define relationship between orders and users is many to one
-    relationship(orders.user_id > users.id, true)
+    relationship(ecommerce_cities_ecommerce_countries, true)
   ]
 }
 ```
@@ -136,7 +144,7 @@ Dataset raw_ecommerce {
 
 **The output**
 
-![dataset-aml](https://cdn.holistics.io/docs/v3/aml-studio/ds-output.png)
+![dataset-aml](https://cdn.holistics.io/docs/dataset/dataset-aml.png)
 
 ## Dataset view example
 ```jsx
