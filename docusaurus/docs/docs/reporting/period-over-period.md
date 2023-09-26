@@ -32,11 +32,6 @@ Period-over-Period Comparison supports two types of comparison:
 - Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
 - Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
 
-:::info 
-The Custom period comparison type is currently in Beta
-- At the moment it is only available for the following databases: PostgreSQL, Google BigQuery, Amazon Athena, Snowflake, Presto, Amazon Redshift.
-:::
-
 ### 1. Previous period Comparison
 
 PoP measures metrics in the present and compares them to a comparable period of time in the past. The goal is to adjust the slice of the past you are looking at, so the same amount of time has passed in the two periods you are comparing.
@@ -46,6 +41,10 @@ For each metric, PoP will generate an additional data series whose data points a
 ![](https://cdn.holistics.io/docs/v3/pop/pop_previous_period_mechanism.png)
 
 ### 2. Custom period Comparison (Beta)
+
+:::info 
+The Custom period comparison type is currently in Beta.
+:::
 
 PoP will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
 
@@ -131,9 +130,19 @@ The following visualization types support PoP:
 
 All other charts do not support PoP.
 
-### This feature is in Beta for Clickhouse DB
+### Databases that support Period-over-Period Comparison
 
-- Due to the limitations in Clickhouse's JOIN operations, Period-over-Period for data models created from Clickhouse database is currently a beta feature.
+The following databases support PoP:
+- PostgreSQL
+- Google BigQuery
+- Amazon Athena
+- Snowflake
+- Presto
+- Amazon Redshift
+- MySQL
+- Microsoft SQL Server
+- Clickhouse
+  - *Note: PoP for models created from Clickhouse database is currently a beta feature. It's still under development, due to the limitations in Clickhouse's JOIN operations.*
 
 ## On the Roadmap
 
