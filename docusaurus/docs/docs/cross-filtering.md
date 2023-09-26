@@ -69,7 +69,7 @@ If two widgets are generated from data models that have a relationship, the data
 
 However, if two widgets generated from data models that do not have any relationship with each other, the destination widget can't be cross-filtered.
 
-### Example
+### Examples
 
 Let's say you have a Sales Overview dashboard, which contains 3 reports: `Product overview`, `Customer Profile`, and `Revenue by Country`
 

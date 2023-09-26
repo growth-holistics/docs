@@ -257,7 +257,7 @@ Runtime data is the data generated while the code is running. It is not possible
 
 	Refer to the current option with all of its pre-defined properties
 
-## Example
+## Examples
 
 Suppose we have a Custom Chart definition as below:
 

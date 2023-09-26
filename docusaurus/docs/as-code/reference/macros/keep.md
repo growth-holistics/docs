@@ -19,6 +19,7 @@ This document assumes you are familiar with the following concepts:
 - [Context](/as-code/amql/aql-concepts-context)
 :::
 
+### Definition
 
 ```jsx
 keep(expression, Dimension | Model, Dimension | Model, ...) -> expression

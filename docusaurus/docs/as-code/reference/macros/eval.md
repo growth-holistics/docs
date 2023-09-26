@@ -15,6 +15,8 @@ This documentation assumes you are familiar with the following concepts:
 - [Context](/as-code/amql/aql-concepts-context)
 :::
 
+### Definition
+
 ```jsx
 eval(expression, context modifier(s)) -> expression
 ```
@@ -29,7 +31,7 @@ eval(expression, context modifier(s)) -> expression
 A new expression
 
 ---
-### Example
+### Examples
 
 Let’s say you want to calculate the percentage of sales contributed by each country in your E-commerce business.
 

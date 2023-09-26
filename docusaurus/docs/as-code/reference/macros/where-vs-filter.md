@@ -11,7 +11,7 @@ This documentation assumes that you are familiar with the following functions:
 
 In AQL, we have the `where()` and the `filter()` functions that perform roughly the same function (apply a filtering condition onto an object), so you may wonder which one to use in a particular situation. In this document, we will explain when and where you should use which function.
 
-### Compare `where()` and `filter()`
+### Quick comparison
 
 A quick rule-of-thumb to follow when deciding between `where()` and `filter()`:
 <table>

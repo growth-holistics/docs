@@ -15,7 +15,7 @@ This documentation assumes you are familiar with the following concepts:
 - [Dimensions & Measures](/docs/model-fields)
 :::
 
-
+### Definition
 
 ```jsx
 exclude(expression, Dimension | Model, Dimension | Model, ...) -> expression

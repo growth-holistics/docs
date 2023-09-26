@@ -14,6 +14,8 @@ This documentation assumes you are familiar with the following concepts:
 - [Expressions](/as-code/reference/expression)
 :::
 
+### Definition
+
 ```jsx
 exact_grains(expression, Dimension, Dimension, ...) -> expression
 ```
