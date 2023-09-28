@@ -1,0 +1,9 @@
+.changelogItemTitleList {
+  font-size: 2rem;
+}
+
+h1 {
+  font-weight: 600;
+  line-height: 1.25;
+  font-size: 2rem !important;
+}
