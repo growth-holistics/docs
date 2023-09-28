@@ -64,6 +64,3 @@ dimension order_shipped_at {
     </tr>
   </tbody>
 </table>
-
-## Datetime Format 
-To ensure the correct datetime dimension format is used while using AQL, please refer to [AML Date Format](/as-code/date-format.md)
