@@ -13,7 +13,7 @@ dimension order_shipped_at {
 }
 ```
 
-## Date Operator
+## Datetime Operator
 <table>
   <thead>
     <tr>

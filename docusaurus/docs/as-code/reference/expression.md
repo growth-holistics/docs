@@ -7,17 +7,17 @@ AQL expression is a structured combination of data types, operators, and functio
 ### General Functions
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| [select](/as-code/reference/select.md)  | `select(table, field1, field2, ...)` | Selects the fields to be returned in the query result. |
-| [group](/as-code/reference/group.md)  | `group(table, field1, field2, ...)` | Groups the result set by the specified field(s). |
-| [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, ...)` | Filters the result set to include only rows that satisfy the specified conditions |
-| [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, ...)` | Returns the unique values of the specified field(s). |
-| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, ...)` | Specifies  existing relationships that are used to calculate a specific measure  |
+| [select](/as-code/reference/select.md)  | `select(table, field1, field2, [,...])` | Selects the fields to be returned in the query result. |
+| [group](/as-code/reference/group.md)  | `group(table, field1, field2, [,...])` | Groups the result set by the specified field(s). |
+| [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
+| [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, [,...])` | Returns the unique values of the specified field(s). |
+| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, [,...])` | Specifies  existing relationships that are used to calculate a specific measure  |
 
 ### Macros
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
-| [where](/as-code/reference/macros/where.md) | `where(table, condition1, condition2, ...)` | Embed `filter` into the original expression to filter out rows|
-| [eval](/as-code/reference/macros/eval.md) | `eval(expression, context1, context2)` | Apply the context modifier(s) and then evaluate expression within the newly created context |
+| [where](/as-code/reference/macros/where.md) | `where(table, condition1, condition2, [,...])` | Embed `filter` into the original expression to filter out rows|
+| [eval](/as-code/reference/macros/eval.md) | `eval(expression, context1, context2, [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
 | keep_grains, keep | `keep_grains(expression, granularity)` | Evaluate an expression while keeping the defined grain(s) within the newly created context. |
 | [exclude, exclude_grains, of_all,](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
 | [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
@@ -44,19 +44,19 @@ Except for `case when` function, the rest of the logical functions are only avai
 :::
 | Funtions | Syntax | Purpose |
 | --- | --- | --- |
-| [case when](/as-code/reference/logical-functions#case-when) | `case(when: condition_expression, then: value_expression, else: value_expression)` | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
-| [and](/as-code/reference/logical-functions#and) | `and(condition_expression, ...)` | compares between two Booleans as expression and returns true when both expressions are true. |
-| [or](/as-code/reference/logical-functions#or) | `or(condition_expression, ...)` | compares two Booleans as expression and returns true when one of the expressions is true. |
-| [not](/as-code/reference/logical-functions#not) | `not(field_expression)` | takes a single Boolean as an argument and invert it. |
-| [is](/as-code/reference/logical-functions#is) | `is(field_expression)` | evaluates the given statement and return either True or False. |
-| [in](/as-code/reference/logical-functions#in) | `in(field_expression, value_expression, value...)` | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
+| [case when](/as-code/reference/logical-functions#case-when) | `case(when: condition, then: value, else: value)` | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
+| [and](/as-code/reference/logical-functions#and) | `and(condition1, condition2, [,...])` | compares between two Booleans as expression and returns true when both expressions are true. |
+| [or](/as-code/reference/logical-functions#or) | `or(condition1, condition2, [,...])` | compares two Booleans as expression and returns true when one of the expressions is true. |
+| [not](/as-code/reference/logical-functions#not) | `not(field)` | takes a single Boolean as an argument and invert it. |
+| [is](/as-code/reference/logical-functions#is) | `is(field)` | evaluates the given statement and return either True or False. |
+| [in](/as-code/reference/logical-functions#in) | `in(field, value1, value2, [,...])` | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
 
 ### [Dealing with Nulls and Zeros Functions](/as-code/reference/null-and-zero-functions)
 | Funtions | Syntax | Purpose |
 | --- | --- | --- |
-| [coalesce](/as-code/reference/null-and-zero-functions#coalesce) | `coalesce(val1, val2, ...., val_n)` | returns the first non-null value in a list |
+| [coalesce](/as-code/reference/null-and-zero-functions#coalesce) | `coalesce(value1, value2, [,...])` | returns the first non-null value in a list |
 | [nullif](/as-code/reference/null-and-zero-functions#nullif) | `nullif(expr1, expr2)` | returns NULL if two expressions are equal, otherwise it returns the first expression. |
-| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(val1, val2)` | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
+| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)` | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 
 ### [Time Intelligence Functions](/as-code/reference/time-intelligence-functions)
 :::warning
