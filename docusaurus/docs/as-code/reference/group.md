@@ -12,7 +12,7 @@ This is part of our beta expression language AQL.
 
 ## Definition
 ```jsx
-group(table, field1, field2, ...)
+group(table, field1, field2, [,...])
 ```
 
  Group data into one or multiple dimensions. The recommended way to use `group()` is to combine it with other aggregation functions to calculate nested aggregation. This is a powerful tool to compute complex analytic results. In SQL, achieving these type of computations typically involves a set of [CTE](https://www.postgresql.org/docs/current/queries-with.html)

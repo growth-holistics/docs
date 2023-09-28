@@ -11,7 +11,7 @@ This is part of our beta expression language AQL.
 
 ## Definition
 ```jsx
-select(table, field1, field2, ...)
+select(table, field1, field2, [,...])
 ```
 
 Retrieves one or multiple fields selected from a model. In AQL, the `select()` function serves as an intermediate step for subsequent transformations. For example, it can be combined with an aggregation function to define a measure
