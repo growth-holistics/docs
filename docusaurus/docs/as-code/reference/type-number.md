@@ -26,8 +26,8 @@ measure revenue {
 | `!=`<br /> <br /> `is not`| `order_items.discount != 1`<br /> <br /> `order_items.discount is not 1`| Not equal to| 
 | `>` | `order_items.discount > 0.5` | Greater than | 
 | `<` | `order_items.discount < 0.5` | Less than | 
-| `is null` | `order_items.discount is null| Include if null |
-| `not null` | `order_items.discount not null| Include if not null |
+| `is null` | `order_items.discount is null` | Include if null |
+| `not null` | `order_items.discount not null` | Include if not null |
 
 ## Number Format
 For the number formating in the dimension/measure defintion, please refer to [AML Number Format](/as-code/number-format.md)
