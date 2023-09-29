@@ -103,7 +103,7 @@ To ensure message integrity and security, both the webhook provider and client w
 
 ## FAQs
 ### Do you have any tutorials for setting up with third-party tools?
-Currently, we only support Zapier and Make (Integromat). Here are some resources to help you get started:
+Currently, we support Zapier and Make (Integromat). Here are some resources to help you get started:
 
 - [Webhooks by Zapier](https://zapier.com/apps/webhook/help)
 - [Make (Integromat)’s webhooks](https://www.make.com/en/help/tools/webhooks)
