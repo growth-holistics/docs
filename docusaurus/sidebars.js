@@ -208,11 +208,12 @@ module.exports = {
             'docs/delivery/slack-schedules',
             'docs/delivery/google-sheets',
             'docs/delivery/azure-blob-schedules',
-            'docs/delivery/notify-failed-deliveries'
+            'docs/delivery/notify-failed-deliveries',
           ]
         },
         'docs/delivery/shareable-links',
         'docs/delivery/data-alert',
+        'docs/delivery/webhook',
       ],
     },
     {
@@ -541,8 +542,8 @@ module.exports = {
         {
           type: 'category',
           label: 'AML',
-          
-          link: { type: 'doc', id: 'as-code/aml-quick-reference'}, 
+
+          link: { type: 'doc', id: 'as-code/aml-quick-reference'},
           items: [
             {
               type: 'category',
@@ -554,7 +555,7 @@ module.exports = {
                 'as-code/aml/query-model',
               ]
             },
-            'as-code/aml/field',  
+            'as-code/aml/field',
             'as-code/aml/dataset',
             'as-code/aml/relationship',
             'as-code/persistence',
@@ -584,7 +585,7 @@ module.exports = {
                 'as-code/amql/aql-concepts-context',
                 'as-code/amql/aql-concepts-origin'
               ]
-            }, 
+            },
             {
               type: 'category',
               label: 'AQL Expressions',
@@ -599,7 +600,7 @@ module.exports = {
                     'as-code/reference/group',
                     'as-code/reference/unique',
                     'as-code/reference/with-relationships',
-                    
+
                   ]
                 },
                 {
@@ -653,10 +654,10 @@ module.exports = {
             },
             ]
           },
-          
+
       ],
     },
-    
+
     // {
     //   type: 'category',
     //   label: 'Language References',
