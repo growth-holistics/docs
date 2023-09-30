@@ -19,6 +19,8 @@ For more details, please check out the [Expressions](/as-code/reference/expressi
 ### Model
 An abstract layer on top of your physical database tables that is defined in a `.model.aml` file in the AML modeling layer. A model contains information about the source type (table, or query), its dimensions, measures, and other meta-data like model documents, owners…
 
+For more details, please check out the [AML Data Model](/as-code/aml/model) page.
+
 ### Iterate
 In AQL, “iterate” on a table means going through all rows of that table, and apply the same operation on each row.
     
