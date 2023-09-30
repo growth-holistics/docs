@@ -644,7 +644,7 @@ module.exports = {
                 {
                   type: 'category',
                   label: 'Field Type',
-                  // link: { type: 'doc', id: 'as-code/reference/type-field'},
+                  link: { type: 'doc', id: 'as-code/reference/type-field'},
                   items: [
                     'as-code/reference/type-dimension',
                     'as-code/reference/type-measure',
