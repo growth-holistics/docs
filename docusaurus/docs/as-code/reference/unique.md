@@ -11,7 +11,7 @@ This is part of our beta expression language AQL.
 
 ## Definition
 ```jsx
-unique(table, field1, field2, ...)
+unique(table, field1, field2, [,...])
 ```
 
 Return a set of unique values

@@ -66,10 +66,10 @@ module.exports = {
           activeBasePath: 'api',
           position: 'left',
         },
-        {
-          href: 'https://releases.holistics.io',
+        { 
+          to: '/release-notes',
           label: 'Release Notes',
-          position: 'left',
+          position: 'left' 
         },
         {
           href: 'https://community.holistics.io',
@@ -167,6 +167,25 @@ module.exports = {
     ],
   ],
   plugins: [
+    [
+      require.resolve('./plugins/changelog/index.js'),
+      {
+        blogDescription: 'Release Notes of Holistics.io',
+        blogSidebarCount: 'ALL',
+        blogSidebarTitle: 'Release Notes',
+        routeBasePath: 'release-notes',
+        showReadingTime: false,
+        postsPerPage: 'ALL',
+        archiveBasePath: null,
+        feedOptions: {
+          type: 'all',
+          title: 'Release Notes',
+          description: 'Release Notes of Holistics.io',
+          copyright: `Copyright © ${new Date().getFullYear()} Holistics Software. All rights reserved.`,
+          language: 'en',
+        },
+      },
+    ],
     'docusaurus-plugin-hubspot',
     [
       path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'),
@@ -179,8 +198,7 @@ module.exports = {
       {
         selector: '.markdown img'
       }
-    ]
-
+    ],
   ],
   stylesheets: [
     {

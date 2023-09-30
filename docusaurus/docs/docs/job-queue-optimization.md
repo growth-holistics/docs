@@ -3,6 +3,10 @@ title: "Job Queue Optimization"
 ---
 This page describes the techniques that Holistics employs to optimize its Job Queue and what you can do to optimize your Job Queue. 
 
+:::tip Knowledge Checkpoint
+To understand how Holistics Job System works, please refer to this [documentation](docs/job-queues-and-workers).
+:::
+
 ## Holistics's internal mechanisms to optimize Job Queues
 ### Caching
 
@@ -28,6 +32,12 @@ The exact de-duplication behavior may vary according to your version of Holistic
 :::
 
 ## What to do when encountering slow jobs
+### Optimize slow queries/reports
+Slow queries/reports are often the biggest culprit that occupies and blocks your Job Workers.  
+Thus, optimizing the slow queries/reports will help your Job Queue performance tremendously.  
+Please refer to our documentations on optimizing reports:
+1. [Optimizing database execution](report-performance#query-taking-a-long-time-to-run-on-your-database)
+2. [Tips to improve reporting performance](guides/optimize-holistics-reporting-performance)
 
 ### Limit Number of Report Jobs Run Per User
 

@@ -77,7 +77,7 @@ There are two types of data model in version 4.0: Table Model and Query Model.
 ### Table Model
 To make an existing SQL table available in Holistics modeling layer.
 
-<Tabs defaultValue="2.0"
+<Tabs defaultValue="1.0"
 values={[
 {label: "By code-based", value: '1.0'},
 {label: "By GUI", value: '2.0'},
@@ -172,7 +172,7 @@ Model users {
 
 To centralize SQL logic and data transformations from multiple tables or models into a single, reusable model, enabling the reusability of business logic across reports and analyses. This helps reduce duplicate SQL queries and improve query performance.
 
-<Tabs defaultValue="2.0"
+<Tabs defaultValue="1.0"
 values={[
 {label: "By code-based", value: '1.0'},
 {label: "By GUI", value: '2.0'},
@@ -297,7 +297,7 @@ Model location {
 </Tabs>
 
 ## Develop Dataset
-<Tabs defaultValue="2.0"
+<Tabs defaultValue="1.0"
 values={[
 {label: "By code-based", value: '1.0'},
 {label: "By GUI", value: '2.0'},

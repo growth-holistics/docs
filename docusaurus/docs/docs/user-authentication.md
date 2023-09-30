@@ -78,5 +78,10 @@ These resources may come in handy for you:
 
 Please note that Holistics does not support 2FA for Password-based Authentication.
 
+## FAQs
 
+### Are there limitations on simultaneous signed-in sessions?
+A: No, there are no limitations. You can have multiple active sessions concurrently without restrictions.
 
+### Is there an automatic session timeout, and if so, what's the duration?
+A: Yes, for security, there's a 30-minute inactivity timeout. Users are logged out automatically after this period. Remember to save your work or refresh your session during extended inactivity to avoid interruptions.

@@ -12,7 +12,7 @@ This is part of our beta expression language AQL.
 
 ## Definition 
 ```jsx
-filter(table, condition1, condition2, ...)
+filter(table, condition1, condition2, [,...])
 ```
 
 Apply one or multiple condition clauses on a `table_expr` and return another `table_expr` to extract the records that match the specified conditions. `filter()` can be placed before or after a transformation

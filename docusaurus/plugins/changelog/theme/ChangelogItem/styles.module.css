@@ -1,0 +1,17 @@
+@import "../../../../src/css/custom.css";
+
+hr {
+  background-color: #ddd;
+  margin: 32px 0;
+}
+
+time {
+  color: var(--docsearch-muted-color);
+}
+
+h1 {
+  margin-top: 8px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-size: 2rem !important;
+}

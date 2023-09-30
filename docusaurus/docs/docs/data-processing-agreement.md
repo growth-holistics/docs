@@ -1,5 +1,5 @@
 ---
-title: 'Data Processing Agreement'
+title: 'Data Processing Agreement (DPA)'
 description: "Learn more about Data Processing Agreement in Holistics here"
 ---
 
@@ -11,7 +11,7 @@ description: "Learn more about Data Processing Agreement in Holistics here"
 Sign the Holistics Data Processing Agreement at: https://r.holistics.io/signdpa
 :::
 
-## Holistics Data Processing Agreement
+## Holistics Data Processing Agreement (DPA)
 
 _Last Updated: 24 August 2022_
 

@@ -11,7 +11,7 @@ This is part of our beta expression language AQL.
 ## Definition
 
 ```jsx
-with_relationships(measure, relationship1, relationship2, ...)
+with_relationships(measure, relationship1, relationship2, [,...])
 ```
 
 Specifies  existing relationships that are used to calculate a specific measure. 

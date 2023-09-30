@@ -29,11 +29,6 @@ Dashboard PoP supports two types of comparison:
 - Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
 - Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
 
-:::info 
-The Custom period comparison type is currently in Beta
-- At the moment it is only available for the following databases: PostgreSQL, Google BigQuery, Amazon Athena, Snowflake, Presto, Amazon Redshift.
-:::
-
 #### 1. Previous period Comparison
 
 Similar to Widget-level PoP’s [mechanism](https://docs.holistics.io/docs/reporting/period-over-period#mechanism), Dashboard PoP will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other in the chart.
@@ -41,6 +36,10 @@ Similar to Widget-level PoP’s [mechanism](https://docs.holistics.io/docs/repor
 ![](https://cdn.holistics.io/docs/dashboard-pop/pop-comparison-mech.png)
 
 #### 2. Custom period Comparison (Beta)
+
+:::info 
+The Custom period comparison type is currently in Beta.
+:::
 
 Dashboard PoP will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
 
@@ -80,9 +79,8 @@ You can set up a Dashboard POP following these steps:
 - Map & Override Behavior:
     - Each widget can be mapped to only one Dashboard PoP at the same time
     - If a widget already has PoP in its settings, Dashboard PoP will override it
-- Visualization types that support Dashboard PoP:
-    - More information in [Period-over-Period | Visualization types that support Period-over-Period Comparison](https://docs.holistics.io/docs/reporting/period-over-period#visualization-types-that-support-period-over-period-comparison)
-- This feature is not supported for Clickhouse DB
+- Databases & Visualization types that Dashboard PoP is supported for:
+    - More information in [Period-over-Period Comparison](https://docs.holistics.io/docs/reporting/period-over-period#important-notes)
 - When you save an exploration as a dashboard widget, any Dashboard PoP at the moment will be retained as Widget PoP. See more in [Save your Data Exploration](https://docs.holistics.io/docs/save-data-exploration).
 
 ## FAQ
