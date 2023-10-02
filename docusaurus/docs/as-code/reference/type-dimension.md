@@ -29,7 +29,7 @@ The concept of `definition: @sql {{ }};;` refers to the way you specify how each
 **Default Behavior**: If the SQL definition for a dimension is **not explicitly provided**, Holistics assumes that there is a column in the underlying table with the same name as the dimension. This is useful for cases where the dimension's name matches a column name, and you want to use that column as the dimension's source.
 
 
-## Example
+## Examples
 ```jsx
 Model orders {
   type: 'table'

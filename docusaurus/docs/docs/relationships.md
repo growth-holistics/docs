@@ -95,10 +95,9 @@ Once you define the relationships, Holistics shows you how the models are linked
 
 ### Create 4.0 Relationship
 
- <Admonition type="info">
-        <p>  Please refer to <a href="as-code/aml/relationship">AML Relationship</a> to learn more about all available parameters and their example usage.</p>
-  </Admonition>
-
+:::info
+Please refer to [AML Relationship](/as-code/aml/relationship) to learn more about all available parameters and their example usage.
+:::
 
 In **Holistics 4.0**, a relationship can be defined **in a dataset**, **in a model** or **as separate relationship files**. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax.
 

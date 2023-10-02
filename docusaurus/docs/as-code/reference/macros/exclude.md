@@ -15,20 +15,23 @@ This documentation assumes you are familiar with the following concepts:
 - [Dimensions & Measures](/docs/model-fields)
 :::
 
-
+### Definition
 
 ```jsx
-exclude(expression, Dimension | Model, Dimension | Model, ...) -> expression
-(aliases: exclude_grains, of_all)
+exclude(expression, grain, grain,...)
 ```
 
 The macro `exclude()` is used when you want your measure to **not be evaluated against certain dimensions/grains**, even when that dimension/grain is present during exploration. All filters applied on the excluded dimensions are also ignored.
 
 This is useful when you mix an aggregation of a lower grain with a higher grain, like when calculating [Percent of Total](/as-code/guides/aql-percent-of-total)
 
+:::info
+`exclude_grains()`, `of_all()` are aliases of `exclude()`
+:::
+
 *Parameters*:
 - **expression**: an expression that you want to evaluate
-- **Dimension | Model**: the dimension or the model that represents the grain that you want to exclude when evaluating the expression.
+- **grain**: a Dimension or a Model that represents the grain that you want to exclude when evaluating the expression. Multiple grains can be specified and separated using commas.
     - If the grain is a Dimension, it must be written as a field reference (like `orders.status`)
     - If the grain is a Model, AQL will exclude all dimensions in that model, as well as all dimensions related to that model through an n-1 relationship. For example, if `orders` and `users` has n-1 relationship, then `orders.total_value | exclude(orders)` will exclude all dimensions in `orders`` and `users`.
 

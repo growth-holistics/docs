@@ -9,6 +9,8 @@ This is part of our beta expression language AQL.
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 
+### Definition
+
 ```jsx
 where(measure, condition1, condition2 [,...]) -> Measure
 ```

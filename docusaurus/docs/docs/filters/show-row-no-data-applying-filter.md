@@ -10,7 +10,7 @@ This is due to the behavior of applying both the “Filter” and “Show rows w
 
 Let us explain how it works with the below example.
 
-## Example
+## Examples
 
 We have 3 models: `Users`, `Orders` and `Products`.
 

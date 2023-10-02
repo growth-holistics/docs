@@ -118,7 +118,7 @@ relationship(model_a.field_name > model_b.field_name, true)
 relationship(model_a.field_name - model_b.field_name, true)
 ```
 
-#### Example
+#### Examples
 
 <details><summary><b>Relationship full form defined in dataset file</b></summary>
 <p>

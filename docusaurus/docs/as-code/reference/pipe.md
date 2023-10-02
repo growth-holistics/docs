@@ -14,6 +14,8 @@ This documentation assumes you are familiar with the following concepts:
 - [Expressions](/as-code/reference/expression)
 :::
 
+### Definition
+
 ```jsx
 table_expression | expression_1 | expression_2
 ```

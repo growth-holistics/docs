@@ -88,7 +88,7 @@ definition          | Determines how the measure will be defined or calculated b
     ```
 
 
-## Example
+## Examples
 ```jsx
 Model users {
   type: 'table'
