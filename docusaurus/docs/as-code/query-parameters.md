@@ -8,6 +8,13 @@ This feature is currently in beta. [Sign up for beta access](https://form.jotfor
 [Discuss in community](https://community.holistics.io/t/upcoming-launch-dynamic-models-aka-query-parameters/1341).
 :::
 
+<video src="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4" width="85%" autoplay="autoplay" muted loop controls>
+
+ Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
 ## Concept
 
 When creating analytics queries, we often want the SQL query to be more dynamic based on user input. This allows for building complex analytics queries, reusing queries, and improving query performance.
@@ -16,7 +23,6 @@ Holistics now offers the "**Query Parameters**" feature that supports this funct
 
 This feature is only available in Holistics 4.0.
 
-![](https://cdn.holistics.io/docs/query-param/query-param.png)
 ## How to set up Query Parameters
 :::info Importance Notice
 Query Parameters cannot currently be used in **`SQL definitions of Dimensions and Measures`**.
