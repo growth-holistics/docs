@@ -14,7 +14,7 @@ This is part of our beta expression language AQL.
 :::
 
 :::tip Knowledge Checkpoint
-This document assumes you are familiar with the following concepts:
+This documentation assumes you are familiar with the following concepts:
 - [Expressions](/as-code/reference/expression)
 - [Context](/as-code/amql/aql-concepts-context)
 :::
