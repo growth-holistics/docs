@@ -33,6 +33,10 @@ Below is a video tutorial of Custom Charts. The video covers:
 
 ## High-level mechanism
 
+:::tip Did you know?
+Custom charts can also be created using [**Vega**](https://vega.github.io/vega/) syntax within our Custom Chart feature. While we don't have a specific Vega tutorial yet, it's worth noting that Vega and Vega-Lite share the same mechanism for custom chart creation.
+:::
+
 <!-- **Custom Chart** feature is designed to accommodate custom visualization needs.  -->
 **Custom Charts** are user-defined chart templates written using **Holistics** and [**Vega-lite**](https://vega.github.io/vega-lite/) syntax. Once created, it is available to everyone in your organization to use.
 

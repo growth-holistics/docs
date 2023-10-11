@@ -20,19 +20,21 @@ Webhook Endpoint (required field): Your webhook URL (must be https). Holistics w
 </video>
 
 ## Payload
-The term “payload” in the context of Holistics’ webhooks refers to the data or information transmitted during a webhook event. This payload includes the following key components:
+In the context of Holistics' webhooks, "payload" refers to the transmitted data during a webhook event, including the following key components:
 
 - metadata (object)
     - data_alert_id (string)
     - data_alert_title (string)
     - report_title (string)
     - dashboard_url (string)
-- matched_conditions (array): this describes the conditions that triggered the alert
-    - field info: field path, aggregation, transformations
-    - condition info: For further information, please refer to this [link](https://docs.holistics.io/api/v2#section/DataModelingCondition)
-- matched_data: this contains information about the data that matched the alert conditions
-    - fields (array): An array of column or field names within the matched data, serving as keys within each `matched_data.records` item.
-    - records (array): The matched data itself, is presented as a collection of objects, each representing a distinct data row.
+- matched_conditions (array): Describing triggering conditions. Each item will include:
+    - field_info: Details on field usage within conditions, including field path, dataset, and model info.
+    - condition: Specifies the current condition with operator, modifier, values, and options.
+    - aggregation: Indicates any aggregation applied to this field.
+    - transformation: Indicates any transformation applied to this field.
+- matched_data: Contains data that matched alert conditions
+    - fields (array): Column or field names within matched data, serving as keys in each `matched_data.records` item.
+    - records (array): The matched data are presented as objects, each representing a distinct data row.
 ```json
 {
   "metadata": {
@@ -73,19 +75,9 @@ The term “payload” in the context of Holistics’ webhooks refers to the dat
 ```
 
 ## Security
-Webhook requests are plain HTTP, potentially exposing sensitive information; to secure data transmission, ensure your webhook destination (URL) uses HTTPS, which encrypts the communication.
+To secure webhook data transmission, make sure to use HTTPS for the destination URL. This encrypts communication and protects sensitive information.
 
-To verify events come from Holistics, check the source IP addresses to avoid any malicious requests from unverified sources. Holistics IPs are:
-
-- **APAC**:
-    - 188.166.198.14
-    - 188.166.196.151
-- **EU**:
-    - 157.245.16.185
-    - 157.245.16.186
-- **US**:
-    - 143.244.210.106
-    - 143.244.209.90
+For Holistics event verification, please refer to this [documentation](/docs/connect/ip-whitelisting#ip-addresses-to-whitelist) for the list of authorized IP addresses. This ensures that only valid requests are processed, preventing potential security risks.
 
 :::info
 For instructions on setting up IP Whitelisting in Make (Integromat) and Zapier, please visit this [section](#how-to-set-up-ipwhitelist-in-zapier-and-make-integromat).
