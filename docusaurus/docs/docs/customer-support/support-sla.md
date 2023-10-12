@@ -18,7 +18,7 @@ Please note that we primarily offer email support. However, in case of critical 
 
 ## Status Page
 
-You can visit our uptime monitoring tool at https://status.holistics.io for Holistics' current status.
+You can visit our Status Page at https://status.holistics.io for Holistics's current status.
 
 ## Support Hours
 
