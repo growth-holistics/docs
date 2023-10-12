@@ -16,10 +16,9 @@ At Holistics, we are committed to providing top-notch support for our users. To 
 Please note that we primarily offer email support. However, in case of critical bugs that require live diagnosis by our engineers, we may intitate video calls. Rest assured, we will keep you informed about the support method to be used.
 :::
 
-## Uptime Monitoring
+## Status Page
 
-You can visit our uptime monitoring tool at http://uptime.holistics.io/ for Holistics' current status.
-
+You can visit our uptime monitoring tool at https://status.holistics.io for Holistics' current status.
 
 ## Support Hours
 
