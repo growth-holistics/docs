@@ -5,7 +5,9 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 ## Introduction
-A webhook is a dedicated gateway for relaying alerts to third-party applications, enabling various capabilities like sending SMS, making calls, and integrating with APIs for data updates.
+Webhook for Data Alert simplifies the process of delivering data alerts, allowing you to relay notifications to third-party applications via SMS, phone calls, and API integration. With this feature, automated alerts are assured, keeping you consistently well-informed.
+
+<img src="https://cdn.holistics.io/docs/webhook/webhook.png" width="80%"></img>
 
 ## How to Setup
 To use Webhook, you have to setup Webhook’s destination:
@@ -20,8 +22,7 @@ Webhook Endpoint (required field): Your webhook URL (must be https). Holistics w
 </video>
 
 ## Payload
-In the context of Holistics' webhooks, "payload" refers to the transmitted data during a webhook event, including the following key components:
-
+In Holistics’ webhooks, the payload consists of these key details:
 - metadata (object)
     - data_alert_id (string)
     - data_alert_title (string)
