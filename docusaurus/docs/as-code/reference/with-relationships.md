@@ -51,19 +51,45 @@ Dataset e_commerce {
 
 Then override the deactivated relationships in the measure definition using `with_relationships`. We can also omit the link from `order-items`-`products` since we already activate it in the dataset. 
 
-```jsx
-measure total_sales {
-  label: 'Total Sales'
-  type: 'number'
-  definition: @aql 
-    sum(order_items.revenue) | 
-    with_relatonships(
-      // You can omit the first relationship as it is already activated in the dataset
-      // order_items.product_id > products.id,
-      order_items.order_id > orders.id,
-      order_items.country_id > countries.id,
-    )
-  ;;
-}
-```
+- _Option 1: Define measure with `with_relationships` in model_
+  ```jsx
+  Model order_items {
+    (...)
+    
+    measure total_sales {
+      label: 'Total Sales'
+      type: 'number'
+      definition: @aql 
+        sum(order_items.revenue) | 
+        with_relatonships(
+          // You can omit the first relationship as it is already activated in the dataset
+          // order_items.product_id > products.id,
+          order_items.order_id > orders.id,
+          order_items.country_id > countries.id,
+        )
+      ;;
+    }
+  }
+  ```
+
+- _Option 2: Define metric with `with_relationships` in dataset_
+  ```jsx
+  Dataset e_commerce {
+    (...)
+
+    metric total_sales {
+      label: 'Total Sales'
+      type: 'number'
+      definition: @aql 
+        sum(order_items.revenue) | 
+        with_relatonships(
+          // You can omit the first relationship as it is already activated in the dataset
+          // order_items.product_id > products.id,
+          order_items.order_id > orders.id,
+          order_items.country_id > countries.id,
+        )
+      ;;
+    }
+  }
+  ```
 
