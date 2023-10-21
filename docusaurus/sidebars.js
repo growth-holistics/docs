@@ -110,20 +110,7 @@ module.exports = {
           items: [
             'docs/relationships-in-dataset',
             'docs/dataset-view',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Dataset Exploration',
-          link: { type: 'doc', id: 'docs/data-exploration-actions' },
-          items: [
-            'docs/fields-calculation',
-            'docs/create-quick-exploration',
-            'docs/aggregate-data',
-            'docs/visualizing-formatting',
-            'docs/filter-data',
-            'docs/show-items-with-no-data',
-            'docs/save-data-exploration'
+            'docs/data-exploration-actions',
           ]
         },
         'docs/business-calculation',
