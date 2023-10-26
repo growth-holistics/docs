@@ -4,10 +4,6 @@ sidebar_label: Reporting Validation
 description: "Validate reporting items impacted by Modeling Layer changes with Reporting Validation"
 ---
 
-:::info
-Currently, we only support **[dataset mapping](reporting-validation#dataset-mapping)** functionality. Other reporting validation functions will be added in the future.
-:::
-
 ## Introduction
 
 In AML, the Modeling and Reporting Layers are vital for data modeling and reporting. Changes in the Modeling Layer can impact report functionality and accuracy.
@@ -52,6 +48,10 @@ After executing Reporting Validation, if there are existing or potential issues 
 Please note: This approach may cause some downtime for your reporting items. It's crucial to inform your Dashboard users beforehand.
 
 ### Dataset mapping
+
+:::info
+Currently, we only support **[dataset mapping](reporting-validation#dataset-mapping)** functionality. Other reporting validation functions will be added in the future.
+:::
 
 If any widget (report and filter) in reporting references deleted/renamed datasets, the error will be raised and you will need to fix the error before continuing with the deployment.
 
