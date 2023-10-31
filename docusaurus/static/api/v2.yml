@@ -2159,6 +2159,124 @@ components:
         - $ref: '#/components/schemas/BaseError'
       required:
         - data
+    UserAttribute:
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+          nullable: false
+        attribute_type:
+          type: string
+          nullable: false
+        label:
+          type: string
+          nullable: false
+        description:
+          type: string
+        is_system_attribute:
+          type: boolean
+          example: false
+      required:
+        - name
+        - attribute_type
+        - label
+    UserAttributeInput:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: false
+        attribute_type:
+          type: string
+          nullable: false
+        label:
+          type: string
+          nullable: false
+        description:
+          type: string
+      required:
+        - name
+        - attribute_type
+        - label
+    UserAttributeEntry:
+      type: object
+      properties:
+        id:
+          type: number
+          nullable: true
+        user_attribute_id:
+          type: number
+        entry_type:
+          type: string
+          enum:
+            - manual
+            - inherit
+            - all
+        values:
+          type: array
+          items:
+            type: string
+          nullable: true
+        subject_type:
+          type: string
+          enum:
+            - User
+            - Group
+        subject_id:
+          type: number
+      required:
+        - user_attribute_id
+        - values
+        - subject_type
+        - subject_id
+    UserAttributeEntryInput:
+      type: object
+      properties:
+        user_attribute_entries:
+          type: array
+          description: >-
+            The number of entries that can be processed at once is limited to
+            100
+          items:
+            type: object
+            allOf:
+              - properties:
+                  entry_type:
+                    type: string
+                    enum:
+                      - manual
+                      - inherit
+                      - all
+                  values:
+                    type: array
+                    items:
+                      type: string
+                  subject_type:
+                    type: string
+                    enum:
+                      - User
+                      - Group
+                  subject_id:
+                    type: number
+              - anyOf:
+                  - title: with User Attribute name
+                    properties:
+                      user_attribute_id:
+                        type: integer
+                  - title: with User Attribute ID
+                    properties:
+                      user_attribute_name:
+                        type: string
+            required:
+              - user_attribute_id
+              - user_attribute_name
+              - values
+              - subject_type
+              - subject_id
+      required:
+        - user_attribute_entries
     RowBasedPermissionRule:
       type: object
       properties:
@@ -2348,6 +2466,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/InvalidEmailsInvitationError'
+    RecordError:
+      description: Record was not valid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/RecordError'
+    BaseError:
+      description: Base error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BaseError'
   examples:
     DataScheduleEmailDest:
       value:
@@ -3687,6 +3817,202 @@ paths:
                     $ref: '#/components/schemas/User'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+  /user_attributes:
+    get:
+      operationId: UserAttributes_List
+      summary: List User Attributes include System Attributes
+      tags:
+        - User Attributes
+      parameters:
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: User Attribute listing response
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      user_attributes:
+                        description: List of user attributes, include system attributes.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/UserAttribute'
+                    required:
+                      - user_attributes
+                  - $ref: '#/components/schemas/PaginationCursor'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+    post:
+      operationId: UserAttributes_Create
+      summary: Create a User Attribute
+      tags:
+        - User Attributes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_attribute:
+                  $ref: '#/components/schemas/UserAttributeInput'
+              required:
+                - user_attribute
+      responses:
+        '200':
+          description: User Attribute created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_attribute:
+                    $ref: '#/components/schemas/UserAttribute'
+                  status:
+                    type: string
+                    enum:
+                      - created
+                required:
+                  - user_attribute
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '422':
+          $ref: '#/components/responses/InvalidParametersError'
+  /user_attributes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    put:
+      operationId: UserAttributes_Update
+      summary: Update a User Attribute
+      tags:
+        - User Attributes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_attribute:
+                  $ref: '#/components/schemas/UserAttributeInput'
+              required:
+                - user_attribute
+      responses:
+        '200':
+          description: User Attribute updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_attribute:
+                    $ref: '#/components/schemas/UserAttribute'
+                required:
+                  - user_attribute
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/RecordError'
+    delete:
+      operationId: UserAttributes_Delete
+      summary: Delete a User Attribute
+      tags:
+        - User Attributes
+      responses:
+        '200':
+          description: User Attribute was deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          description: You don't have permission to delete User Attribute
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          description: User Attribute wasn't found
+          $ref: '#/components/responses/NotFoundError'
+  /user_attribute_entries:
+    get:
+      operationId: UserAttributeEntries_List
+      summary: List of User Attribute Entries, include System Attribute Entries
+      tags:
+        - User Attribute Entries
+      parameters:
+        - name: subject_type
+          in: query
+          description: Subject type
+          schema:
+            type: string
+            enum:
+              - User
+              - Group
+          required: true
+        - name: subject_id
+          in: query
+          description: Subject Id
+          schema:
+            type: number
+          required: true
+      responses:
+        '200':
+          description: List of User Attribute Entries
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      user_attribute_entries:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/UserAttributeEntry'
+                  - $ref: '#/components/schemas/PaginationCursor'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+  /user_attribute_entries/upsert:
+    put:
+      operationId: UserAttributeEntries_Upsert
+      summary: Upsert User Attribute Entries
+      tags:
+        - User Attribute Entries
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserAttributeEntryInput'
+      responses:
+        '200':
+          description: Upsert User Attribute Entries Successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_attribute_entries:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/UserAttributeEntry'
+        '400':
+          $ref: '#/components/responses/InvalidParametersError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/BaseError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /dependencies/downstream_dependencies:
     get:
       operationId: Dependencies_DownstreamDependencies
