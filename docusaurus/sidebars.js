@@ -158,6 +158,7 @@ module.exports = {
             'docs/filters/show-row-no-data-applying-filter',
           ]
         },
+        'docs/dashboards/reusable-components',
         'docs/dashboard-period-over-period',
         'docs/interact-with-dashboard',
         'docs/cross-filtering',
