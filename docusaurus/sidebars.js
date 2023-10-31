@@ -523,8 +523,8 @@ module.exports = {
     {
       type: 'category',
       label: 'AMQL Reference',
-      link: { type: 'doc', id: 'as-code/amql/index' },
       items: [
+        'as-code/amql/index',
         'as-code/amql/design-principles',
         {
           type: 'category',
