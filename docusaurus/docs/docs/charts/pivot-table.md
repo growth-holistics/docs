@@ -1,8 +1,9 @@
 ---
 title: "Pivot Table"
-description: "This documentation contains information on what a pivot table is, when to use pivot table  visualization, and how to create a pivot table in Holistics"
+description: "How to use the powerful pivot table in Holistics"
 ---
-**Pivot Table**, which is similar to Excel Pivot, is a visualization type that aggregates data in a meaningful way by combinations of dimensions and measures. <br/>
+**Pivot Table**, which is similar to Excel Pivot, is a visualization type that aggregates data in a meaningful way by combinations of dimensions and measures.
+
 It is particularly useful if you still want to present your data in table form, but with more meaningful aggregations like sum, average, min, max...
 
 ![](https://cdn.holistics.io/docs/pivots/pivot_1.png)
