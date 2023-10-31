@@ -3,9 +3,12 @@ title: Timezone Settings
 description: "Automatically change your data's timezone to the one your business is operating in"
 ---
 
+![](https://cdn.holistics.io/product-newsletter/may23/timezone.png)
+
+
 ## Introduction
 
-Timezones are a complicated beast that many BI tools are fighting with (and so do we). This document explains how we handle Timezone calculations. 
+This document explains how we handle timezone calculations.
 
 **The Problem:** Your database stores timestamp under a specific timezone (normally UTC). However, this might not be the same timezone that you want to process your data in.
 
