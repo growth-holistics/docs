@@ -1,5 +1,5 @@
 ---
-title: Timezone Settings
+title: "🌎 Timezone Settings"
 description: "Automatically change your data's timezone to the one your business is operating in"
 ---
 
