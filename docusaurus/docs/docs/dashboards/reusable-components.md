@@ -1,6 +1,6 @@
 ---
-title: "Reusing Components in Dashboard"
-description: "With Dashboards As Code, you can define and reuse dashboard components."
+title: "Reusable Visuals in Dashboard"
+description: "With Dashboards As Code, you can define and reuse visuals in dashboard like charts and filters."
 ---
 
 ## Introduction
