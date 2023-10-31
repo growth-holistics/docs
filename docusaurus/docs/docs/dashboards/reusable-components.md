@@ -33,15 +33,6 @@ Dashboard {
     }
   }
 
-  block f2: FilterBlock {
-    type: 'field'
-    label: 'Signed up at'
-    source: FieldFilterSource {
-      dataset: 'tenant_user'
-      field: ref('public_users', 'created_at')
-    }
-  }
-
   block v1: VizBlock {
     label: 'A pie chart'
     viz: PieChart {
@@ -56,59 +47,6 @@ Dashboard {
     }
   }
 
-  block v2: VizBlock {
-    label: 'A line chart'
-    viz: LineChart {
-      dataset: 'tenant_user'
-      x_axis {
-        ref: ref('public_users', 'created_at')
-        transformation: 'datetrunc month'
-      }
-      legend: ref('public_users', 'role')
-      y_axis {
-        series {
-          field {
-            ref: ref('public_users', 'id')
-            aggregation: 'count'
-          }
-        }
-      }
-      settings {
-        show_data_points: true
-      }
-    }
-  }
-
-  block v3: VizBlock {
-    label: 'Raw data'
-    viz: DataTable {
-      dataset: 'tenant_user'
-      fields: [
-        ref('public_users', 'id'),
-        ref('public_users', 'email'),
-        ref('public_users', 'role'),
-        ref('public_users', 'deleted_at'),
-        ref('public_users', 'created_at'),
-        ref('public_users', 'updated_at'),
-      ]
-      settings {
-        row_height: 'single_line'
-      }
-    }
-  }
-
-  // interactions
-  interactions: [
-    FilterInteraction {
-      from: 'f1'
-      to: ['v1', 'v2', 'v3', 'v4']
-    },
-		CrossFilterInteraction {
-      from: 'v1'
-      to: 'v2'
-    }
-  ]
-
   // layout
   layout: CanvasLayout {
     width: 1200
@@ -117,17 +55,8 @@ Dashboard {
     block f1 {
       position: pos(600, 0, 300, 70)
     }
-    // block f2 {
-    //   position: pos(600, 720, 400, 80)
-    // }
     block v1 {
       position: pos(0, 70, 600, 600)
-    }
-    block v2 {
-      position: pos(200, 250, 200, 200)
-    }
-    block v3 {
-      position: pos(600, 70, 600, 600)
     }
   }
 }
