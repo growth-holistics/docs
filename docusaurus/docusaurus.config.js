@@ -170,6 +170,7 @@ module.exports = {
     [
       require.resolve('./plugins/changelog/index.js'),
       {
+        blogTitle: 'Release Notes',
         blogDescription: 'Release Notes of Holistics.io',
         blogSidebarCount: 'ALL',
         blogSidebarTitle: 'Release Notes',
