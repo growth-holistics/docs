@@ -84,7 +84,7 @@ Model order_items {
   <img src="https://cdn.holistics.io/guides/aql-pot/step3.png" width="800" height="800"></img>
 
 ---
-For a more straightforward syntax, the entire steps describe above can be condensed into this single-line expression.
+For a more straightforward syntax, the entire steps described above can be condensed into this single-line expression.
 
 <Tabs defaultValue="1.0"
 values={[
