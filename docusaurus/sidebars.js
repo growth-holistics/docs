@@ -587,8 +587,6 @@ module.exports = {
                     'as-code/reference/filter',
                     'as-code/reference/group',
                     'as-code/reference/unique',
-                    'as-code/reference/with-relationships',
-
                   ]
                 },
                 {
@@ -597,11 +595,12 @@ module.exports = {
                   link: {type: 'doc', id: 'as-code/reference/macros/macros'},
                   items: [
                     'as-code/reference/macros/where',
-                    'as-code/reference/macros/where-vs-filter',
-                    'as-code/reference/macros/eval',
-                    // 'as-code/reference/macros/keep', // Not publish for now
+                    'as-code/reference/with-relationships',
                     'as-code/reference/macros/exclude',
+                    // 'as-code/reference/macros/keep', // Not publish for now
                     'as-code/reference/macros/exact_grains',
+                    'as-code/reference/macros/eval',
+                    'as-code/reference/macros/where-vs-filter',
                   ]
                 },
                 'as-code/reference/aggregator-functions',
