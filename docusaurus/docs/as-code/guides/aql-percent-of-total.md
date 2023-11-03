@@ -14,7 +14,7 @@ The Percent of Total analysis is a commonly used reporting technique that helps 
 
 In SQL, you have to divide your calculation into multiple CTEs (Common Table Expressions) and then cross-join those together to perform Percent of Total. Whereas with AQL, you can achieve this calculation in a more concise and reusable way by focusing on the business logic rather than the technical semantics.
 
-## Examples
+## High-level Flow
 
 Suppose we want to see how each product’s sales contribute to global sales.
 
@@ -22,56 +22,69 @@ Suppose we want to see how each product’s sales contribute to global sales.
 
 To illustrate the calculation using AQL, we’ll explore two different ways of performing it. First, we will break down the calculation into manageable steps or components. Then, we'll demonstrate how to write it as a single-line query.
 
+## Setup
+To make it simple, we'll be working on the `order_items` modeling definition only with the following fields.
+``` jsx
+Model order_items {
+  dimension id {...}
+  dimension product {...}
+  dimension amount {...}
+  ...
+}
+```
+
+
+## Implementation
+1. Calculate the total sales value for each product by defining the measure `total_sales`
+
+  ```jsx
+  Model order_items {
+    ...
+    
+    measure total_sales {
+      label: 'Total Sales'
+      definition: @aql sum(order_items.amount) ;;
+    }
+  }
+  ```
+  <img src="https://cdn.holistics.io/guides/aql-pot/step1.png" width="700" height="700"></img>
+
+
+2. Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/docs/as-code/reference/macros/exclude.md) macro. 
+
+  This macro calculates `sum(amount)` on all order items while preserving the granularity when this measure is reused for further calculations. We'll get into how "_preserving granularity_" looks like at the very next step
+  ```jsx
+  Model order_items {
+    ...
+    measure total_sales {...}
+
+    measure _total_sales_all_items {
+      label: 'Total Sales of All Items'
+      definition: @aql sum(order_items.amount) | of_all(order_items.id) ;;
+    }
+  }
+  ```
+
+  <img src="https://cdn.holistics.io/guides/aql-pot/step2.png" width="700" height="700"></img>
+  
+
+3. Finally, the Percent of Total is determined by dividing the `total_sales` by `total_sales_all_items`
+  ```jsx
+  Model order_items {
+    measure total_sales {...}
+    measure _total_sales_of_all {...}
+
+    measure percent_of_total {
+      label: "Percent of Total"
+      definition: @aql order_items.total_sales / order_items._total_sales_of_all ;;
+    }
+  }
+  ```
+  The final result will look like below
+  <img src="https://cdn.holistics.io/guides/aql-pot/step3.png" width="800" height="800"></img>
+
 ---
-
-First, we calculate the total sales value for each product by defining the measure **`total_sales`**
-
-```jsx
-measure total_sales {
-  label: 'Total Sales each Product'
-  definition: @aql sum(amount) ;;
-}
-```
-<img src="https://cdn.holistics.io/guides/aql-pot/step1.png" width="700" height="700"></img>
-
-
-Next, we calculate the total sales of all line items by using **`of_all()`** function
-
-```jsx
-measure total_sales {
-  label: 'Total Sales each Product'
-  definition: @aql sum(amount) ;;
-}
-measure total_line_items_amount {
-  label: 'Total Line Items Amount'
-  definition: @aql sum(value) | of_all(line_items) ;;
-}
-```
-
-<img src="https://cdn.holistics.io/guides/aql-pot/step2.png" width="700" height="700"></img>
-
-
-Then, to determine the percent of total sales for each product, we divide the **`total_sales`** value of each product by **`total_line_items_amount`**
-```jsx
-measure total_sales {
-  label: 'Total Sales each Product'
-  definition: @aql sum(amount) ;;
-}
-
-measure total_sales_of_all {
-  label: 'Total Sales of All'
-  definition: @aql sum(amount) | of_all(line_items) ;;
-}
-measure percent_per_total {
-  label: "Percent per Total"
-  definition: @aql products.product_charge / products.total_charge ;;
-}
-```
-Here is the final result:
-<img src="https://cdn.holistics.io/guides/aql-pot/step3.png" width="800" height="800"></img>
-
-
-If you need something concise and straightforward solution for percent of total calculation, with AQL, you can also achieve this easily with just **one line** of query.
+For a more straightforward syntax, the entire steps describe above can be condensed into this single-line expression.
 
 <Tabs defaultValue="1.0"
 values={[
@@ -84,7 +97,7 @@ values={[
 ```jsx
 Model line_items {
   measure pct {
-    definition: @aql (sum(amount) * 1.0 / (sum(amount) | of_all(line_items));;
+    definition: @aql (sum(amount) * 1.0) / (sum(amount) | of_all(line_items));;
   }
 }
 ```
@@ -114,3 +127,5 @@ CROSS JOIN total
 
   </TabItem>
 </Tabs>
+
+_To maintain the decimal format for the percent of total measure, multiplying by 1.0 explicitly casts the left side to decimal._
