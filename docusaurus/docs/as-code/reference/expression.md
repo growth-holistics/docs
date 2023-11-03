@@ -11,7 +11,6 @@ AQL expression is a structured combination of data types, operators, and functio
 | [group](/as-code/reference/group.md)  | `group(table, field1, field2, [,...])` | Groups the result set by the specified field(s). |
 | [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
 | [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, [,...])` | Returns the unique values of the specified field(s). |
-| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, [,...])` | Specifies  existing relationships that are used to calculate a specific measure  |
 
 ### Macros
 | Function | Syntax | Purpose |
@@ -21,6 +20,7 @@ AQL expression is a structured combination of data types, operators, and functio
 | keep_grains, keep | `keep_grains(expression, granularity)` | Evaluate an expression while keeping the defined grain(s) within the newly created context. |
 | [exclude, exclude_grains, of_all,](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
 | [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
+| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, [,...])` | Specifies  existing relationships that are used to calculate a specific measure  |
 
 
 ### [Aggregator Function](/as-code/reference/aggregator-functions)
