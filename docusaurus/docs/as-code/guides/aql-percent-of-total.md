@@ -52,7 +52,7 @@ Model order_items {
 
 2. Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/docs/as-code/reference/macros/exclude.md) macro. 
 
-  This macro calculates `sum(amount)` on all order items while preserving the granularity when this measure is reused for further calculations. We'll get into how "_preserving granularity_" looks like at the very next step
+  This macro calculates `sum(amount)` on all order items while remainaining constant when this measure is reused for further calculations. We'll get into how "_remain constant" looks like at the very next step
   ```jsx
   Model order_items {
     ...
@@ -68,7 +68,7 @@ Model order_items {
   <img src="https://cdn.holistics.io/guides/aql-pot/step2.png" width="700" height="700"></img>
   
 
-3. Finally, the Percent of Total is determined by dividing the `total_sales` by `total_sales_all_items`
+3. Finally, the Percent of Total is determined by dividing the `total_sales` by `total_sales_of_all`. Since `total_sales_of_all` remains constant, the percent of total will adjust according to `total_sales` measure and its corresponding dimension 
   ```jsx
   Model order_items {
     measure total_sales {...}
