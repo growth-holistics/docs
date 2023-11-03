@@ -52,7 +52,7 @@ Model order_items {
 
 2. Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/docs/as-code/reference/macros/exclude.md) macro. 
 
-  This macro calculates `sum(amount)` on all order items while remainaining constant when this measure is reused for further calculations. We'll get into how "_remain constant" looks like at the very next step
+  This macro calculates `sum(amount)` on all order items while remainaining constant when this measure is reused for further calculations. We'll get into how "_remain constant_" looks like at the very next step
   ```jsx
   Model order_items {
     ...
