@@ -13,10 +13,12 @@ This is part of our beta expression language AQL.
 ```jsx
 with_relationships(measure, relationship1, relationship2, [,...])
 ```
-
+:::note
+`with_relationships` can only received the relationships that are already defined in the dataset.
+:::
 Specifies  existing relationships that are used to calculate a specific measure. 
 
-This function comes into handy when you have 2 tables that are linked by more than one relationship, and you could only activate one of them to avoid [ambiguous path](/docs/relationships-in-dataset.md#ambiguity-in-join-paths). In such cases, you can use `with_relationships` to decide which relationships to activate for the join paths. 
+This function comes into handy when you have 2 tables that are linked by more than one relationship, and only one of them can be activated to avoid [ambiguous path](/docs/relationships-in-dataset.md#ambiguity-in-join-paths). In such cases, `with_relationships` can be used to decide which relationships to activate during the execution
 
 ## Parameters
  Param | Definition | 
@@ -29,7 +31,14 @@ This function comes into handy when you have 2 tables that are linked by more th
 
 ---
 ## Examples
-Consider the scenario where we have two facts models `order_items` and `shippings`, both connected to the dimension models `products`, `orders`, and `countries`. In order to avoid ambiguous paths, for `order_items` relationships, we can only activate one link between `order_items` and `products`, and deactivate the other links. 
+Consider the scenario where we have two facts models `order_items` and `shippings`, both connected to the dimension models `products`, `orders`, and `countries`. 
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/relationship/with_relationships_example.png" width="700" height="560"></img>
+</div>
+
+
+In order to avoid ambiguous paths, for `order_items` relationships, we can only activate one link between `order_items` and `products`, and deactivate the other links.  While deactivating these relationships, we still need to keep those definitions in order to reuse it in `with_relationships`. 
 
 ```jsx
 Dataset e_commerce {
@@ -49,35 +58,13 @@ Dataset e_commerce {
 }
 ```
 
-Then override the deactivated relationships in the measure definition using `with_relationships`. We can also omit the link from `order-items`-`products` since we already activate it in the dataset. 
+Then override the deactivated relationships in the measure/metric definition using `with_relationships`. We can also omit the link from `order-items`-`products` since we already activate it in the dataset. 
 
-- _Option 1: Define measure with `with_relationships` in model_
   ```jsx
   Model order_items {
     (...)
     
     measure total_sales {
-      label: 'Total Sales'
-      type: 'number'
-      definition: @aql 
-        sum(order_items.revenue) | 
-        with_relatonships(
-          // You can omit the first relationship as it is already activated in the dataset
-          // order_items.product_id > products.id,
-          order_items.order_id > orders.id,
-          order_items.country_id > countries.id,
-        )
-      ;;
-    }
-  }
-  ```
-
-- _Option 2: Define metric with `with_relationships` in dataset_
-  ```jsx
-  Dataset e_commerce {
-    (...)
-
-    metric total_sales {
       label: 'Total Sales'
       type: 'number'
       definition: @aql 
