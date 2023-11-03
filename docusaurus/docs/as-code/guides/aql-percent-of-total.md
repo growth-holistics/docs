@@ -97,7 +97,7 @@ values={[
 ```jsx
 Model line_items {
   measure pct {
-    definition: @aql (sum(amount) * 1.0) / (sum(amount) | of_all(line_items));;
+    definition: @aql (sum(order_items.amount) * 1.0) / (sum(order_items.amount) | of_all(order_items.id));;
   }
 }
 ```
