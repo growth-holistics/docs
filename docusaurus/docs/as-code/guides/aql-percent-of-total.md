@@ -95,7 +95,7 @@ values={[
   <TabItem value = "1.0">
 
 ```jsx
-Model line_items {
+Model order_items {
   measure pct {
     definition: @aql (sum(order_items.amount) * 1.0) / (sum(order_items.amount) | of_all(order_items.id));;
   }
@@ -109,13 +109,13 @@ WITH
 total AS (
   SELECT
 	  SUM(value) AS total
-  FROM line_items
+  FROM order_items
 ),
 product AS (
   SELECT
 	product,
 	SUM(value) AS value
-	FROM line_items
+	FROM order_items
 )
 SELECT
   product.product,
