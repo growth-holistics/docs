@@ -948,14 +948,6 @@ module.exports = {
     //
     'docs/holistics-cli',
     {
-      type: 'category',
-      label: 'API V1 Docs',
-      items: [
-        'api/v1/user-api',
-        'api/v1/group-api'
-      ]
-    },
-    {
       type: 'link',
       label: 'API V2 Docs',
       href: '/api/v2',
@@ -968,6 +960,14 @@ module.exports = {
         'api/v2/get-data',
         'api/v2/create-data-schedule',
       ],
+    },
+    {
+      type: 'category',
+      label: 'API V1 Docs (Deprecated)',
+      items: [
+        'api/v1/user-api',
+        'api/v1/group-api'
+      ]
     },
   ],
 };
