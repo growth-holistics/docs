@@ -1,21 +1,75 @@
 ---
-title: "Overview"
+title: "Explore Your Dataset"
+description: "Explore datasets with ease in Holistics. This documentation outlines user-friendly features for data exploration"
 ---
-<!-- this doc is refactored from explore-data.md -->
-You can **explore your Dataset in many ways with Holistics**. The topics below describes the various features at your disposal and tasks related to exploring data and building charts in Holistics.
 
-- [Field Types: Dimensions, Measures](fields-calculation)
+## Field Types: Dimensions, Measures
+The basic structure for every report consists of dimension and measure fields. Holistics offers two types of fields for data exploration and chart creation:
 
-- [Creating a quick exploration](create-quick-exploration)
+- **Dimensions** are non-aggregated data fields displayed in black. Dimensions can be of any data type.
+- **Measures** are aggregated data fields (counting, summing, averaging, etc.). Measures always return a numerical result and are displayed in blue along with a sigma icon.
 
-- [Aggregating data](aggregate-data)
+<img src="https://cdn.holistics.io/docs/fields-calculation/field-types.png" width="600" height="600"></img>
 
-- [Visualizing & Formatting data](visualizing-formatting)
+Additionally, you can also Add Business Calculation to create custom fields from the available dimensions and measures.
 
-- [Filtering & Limiting data](filter-data)
+To learn more about this Business Calculation, please refer to this [documentation](https://docs.holistics.io/docs/business-calculation) page.
 
-- [Show items with no data](show-items-with-no-data)
+<img src="https://cdn.holistics.io/docs/fields-calculation/business-cal.png" width="600" height="600"></img>
 
-- [Save your data exploration](save-data-exploration)
+## Filtering & Limiting Data
+### Filtering Data
+To filter your data while exploring, drag a field into the **Conditions** area, select a comparison operator, and specify the value to apply.
 
-And more...!
+![](https://cdn.holistics.io/docs/v3/filters/apply-condition.png)
+
+Different field types will have different sets of operators, for example, conditions using a Date field will have operators that are specific for date comparison:
+
+![](https://cdn.holistics.io/docs/v3/filters/date-operators.png)
+
+For more on basic filtering operations in Holistics, visit the [Filters](/docs/filters/index.md) documentation page
+
+You can also check out the following for more advanced features:
+- [Top/Bottom N filter](/docs/top-bottom-n-filter.md)
+- [How to filter on an aggregation](/guides/filter-by-measure.md)
+
+### Limiting data
+
+Sometimes, to speed up the process of exploring data, you only want to see a subset of your complete results from your query. You can do this in Holistics by using our **Row Limit** feature:
+
+![](https://cdn.holistics.io/docs/row_limit.png)
+
+Without a set row limit, Holistics supports up to 1,000,000 rows for Data Exploration / Report Creation and 100,000 rows for Data Modeling Preview. When you apply a row limit, Holistics displays the specified number of rows, notifying you of incomplete results.
+
+:::caution
+- The Row Limit is directly applied on your query.
+- Our sort order is important in these situations: Holistics will first applies the limit, and then applies the sort. For more detail, please refer [Sorting data](data-sort) page.
+:::
+
+
+## Show Items with No Data
+
+By default, Holistics will not present items with no data when exploring the dataset.
+
+For example, you have 2 models users and orders, the relationship between them is 1 to many. If you want to understand how many orders each user has, you will add in 2 fields: users.name and count(orders.id). However, we will exclude users that have not made any purchases.
+
+The Show rows with no data feature let you include data rows and columns that don't contain measure data (blank measure values).
+![Show Items With No Data](https://cdn.holistics.io/docs/dataset/show-items-with-no-data.png)
+
+### How to set up?
+
+In order to include items with no data, you can toggle on the option `Show rows with no data`
+ under `STYLE` > `Others` in our Visualization Settings. Please refer to the video below:
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" autoplay="autoplay" muted loop controls></video>
+</figure>
+
+<!--<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls></video>
+</figure> -->
+
+
+:::tip TIP
+You might also want to check out how to show rows with no data when applying filter. Please refer to this [documentation](/docs/filters/show-row-no-data-applying-filter.md).
+:::

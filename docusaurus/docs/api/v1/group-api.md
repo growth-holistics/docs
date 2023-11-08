@@ -2,7 +2,7 @@
 title: "Group API"
 ---
 :::caution Warning
-This is a **legacy API**. It is still functional but is not in active development/ maintenance anymore. 
+This is a **legacy API**. It is still functional but is **not in active development/ maintenance** anymore. 
 :::
 
 These API endpoints allows the admin to manage their groups programmatically. 

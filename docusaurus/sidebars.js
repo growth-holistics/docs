@@ -110,20 +110,7 @@ module.exports = {
           items: [
             'docs/relationships-in-dataset',
             'docs/dataset-view',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Dataset Exploration',
-          link: { type: 'doc', id: 'docs/data-exploration-actions' },
-          items: [
-            'docs/fields-calculation',
-            'docs/create-quick-exploration',
-            'docs/aggregate-data',
-            'docs/visualizing-formatting',
-            'docs/filter-data',
-            'docs/show-items-with-no-data',
-            'docs/save-data-exploration'
+            'docs/data-exploration-actions',
           ]
         },
         'docs/business-calculation',
@@ -171,6 +158,7 @@ module.exports = {
             'docs/filters/show-row-no-data-applying-filter',
           ]
         },
+        'docs/dashboards/reusable-components',
         'docs/dashboard-period-over-period',
         'docs/interact-with-dashboard',
         'docs/cross-filtering',
@@ -536,8 +524,8 @@ module.exports = {
     {
       type: 'category',
       label: 'AMQL Reference',
-      link: { type: 'doc', id: 'as-code/amql/index' },
       items: [
+        'as-code/amql/index',
         'as-code/amql/design-principles',
         {
           type: 'category',
@@ -599,8 +587,6 @@ module.exports = {
                     'as-code/reference/filter',
                     'as-code/reference/group',
                     'as-code/reference/unique',
-                    'as-code/reference/with-relationships',
-
                   ]
                 },
                 {
@@ -609,11 +595,12 @@ module.exports = {
                   link: {type: 'doc', id: 'as-code/reference/macros/macros'},
                   items: [
                     'as-code/reference/macros/where',
-                    'as-code/reference/macros/where-vs-filter',
-                    'as-code/reference/macros/eval',
-                    // 'as-code/reference/macros/keep', // Not publish for now
+                    'as-code/reference/with-relationships',
                     'as-code/reference/macros/exclude',
+                    // 'as-code/reference/macros/keep', // Not publish for now
                     'as-code/reference/macros/exact_grains',
+                    'as-code/reference/macros/eval',
+                    'as-code/reference/macros/where-vs-filter',
                   ]
                 },
                 'as-code/reference/aggregator-functions',
@@ -961,14 +948,6 @@ module.exports = {
     //
     'docs/holistics-cli',
     {
-      type: 'category',
-      label: 'API V1 Docs',
-      items: [
-        'api/v1/user-api',
-        'api/v1/group-api'
-      ]
-    },
-    {
       type: 'link',
       label: 'API V2 Docs',
       href: '/api/v2',
@@ -981,6 +960,14 @@ module.exports = {
         'api/v2/get-data',
         'api/v2/create-data-schedule',
       ],
+    },
+    {
+      type: 'category',
+      label: 'API V1 Docs (Deprecated)',
+      items: [
+        'api/v1/user-api',
+        'api/v1/group-api'
+      ]
     },
   ],
 };
