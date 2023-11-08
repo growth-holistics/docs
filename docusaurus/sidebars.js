@@ -571,7 +571,8 @@ module.exports = {
               link: { type: 'doc', id: 'as-code/amql/aql-basic-concepts' },
               items: [
                 'as-code/amql/aql-concepts-context',
-                'as-code/amql/aql-concepts-origin'
+                'as-code/amql/aql-concepts-origin',
+                'as-code/amql/level-of-detail'
               ]
             },
             {
