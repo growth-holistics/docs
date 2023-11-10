@@ -23,126 +23,116 @@ Be assured that we have supported all of these functionalities API in V2.
 Next steps, you will need to manually update your applications that are utilizing V1 to switch them to V2.
 
 ## Equivalent functions between API V1 & API V2
+
 <table>
-<thead>
-<tr>
-
-<td><b> API V1</b></td>
-<td><b> API V2</b></td>
-<td><b> Changes</b></td>
-
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td> [User] Get all users in a tenant with full information </td>
-<td> GET - List users </td>
-<td>
-<ul> 
-<li> Groups are in a different list, not included in each user </li>
-<li> V2 applies pagination, you have to query page by page </li>
-<li> V2 has user counter information </li> </ul>
-</td>
-</tr>
-
-<tr>
-<td> [User] Invite a new user to Holistics </td>
-<td> POST - Invite Multiple Users </td>
-<td> V2 allows inviting multiple emails with additional user settings, including API usage, group IDs, and data export permissions </td>
-</tr>
-
-<tr>
-<td> [User] Resend invitation to user </td>
-<td> POST - Resend invitation to user </td>
-<td> <ul> <li> We introduced inviting multiple users API in API V2 </li>
-<li> In order to make invite multiple users and resend invitation user consistent, we return the job info of created job </li> </ul> </td>
-</tr>
-
-<tr> 
-<td> [User] Soft-delete a user </td>
-<td> DEL - Delete a user </td>
-<td> </td>
-</tr>
-
-<tr>
-<td> [User] Restore a deleted user </td>
-<td> POST - Restore a deleted user </td>
-<td> </td>
-</tr>
-
-<tr>
-<td> [User] Allow/ Revoke a user's API access </td>
-<td> PUT - Update user </td>
-<td> By setting attribute: allow_authentication_token: boolean </td>
-</tr>
-
-<tr>
-<td> [User] Revoke Authentication Token from a user (Upcoming) </td>
-<td> PUT - Update user </td>
-<td> </td>
-</tr>
-
-<tr>
-<td> [User] Check whether email address is already used for a user in Holistics </td>
-<td> GET - Check whether an email address is already used for a user in your Holistics workspace </td>
-<td> </td>
-</tr>
-
-<tr>
-<td> [User] Change user role in Holistics </td>
-<td> PUT - Update user </td>
-<td> By setting attribute: “role”: enum
-remove_groups: passing empty group_ids </td>
-</tr>
-
-<tr>
-<td> [User] Find user by email address </td>
-<td> </td>
-<td> </td>
-</tr>
-
-<tr>
-<td> [Group] Get all groups in a tenant </td>
-<td> GET - List Groups </td>
-<td><ul>
-<li> V2 applies pagination, you have to query page by page </li>
-<li> V2 includes all users’s id instead of num_user in V1 </li>
-<li>V2 supports include_users </li>
-</ul> </td>
-</tr>
-
-<tr>
-<td> [Group] Create a new group </td>
-<td> POST - Create Group </td>
-<td> Response’s structure change </td>
-</tr>
-
-<tr>
-<td> [Group] Update information of an existing group </td>
-<td> PUT - Update a Group </td>
-<td> Now included user_ids in groups </td>
-</tr>
-
-<tr>
-<td> [Group] Delete an existing group </td>
-<td> DEL - Delete a Group </td>
-<td> </td>
-</tr>
-
-<tr>
-<td> [Group] Add a user into a group </td>
-<td> POST - Add User to Group </td>
-<td> </td>
-</tr>
-
-<tr>
-<td> [Group] Remove a user from a group </td>
-<td> POST - Remove User from Group </td>
-<td> </td>
-</tr>
-</tbody>
+    <thead>
+        <tr>
+            <td><b>API V1</b></td>
+            <td><b>API V2</b></td>
+            <td><b>Changes</b></td>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#get-all-users-in-a-tenant-with-full-information"> [User] Get all users in a tenant with full information</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_List">GET - List users</a></td>
+            <td>
+                <ul>
+                    <li>Groups are in a different list, not included in each user</li>
+                    <li>V2 applies pagination, you have to query page by page</li>
+                    <li>V2 has user counter information</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#invite-a-new-user-to-holistics">[User] Invite a new user to Holistics</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_Invite">POST - Invite Multiple Users</a></td>
+            <td>V2 allows inviting multiple emails with additional user settings, including API usage, group IDs, and data export permissions</td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#resend-invitation-to-user">[User] Resend invitation to user</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_ResendInvite">POST - Resend invitation to user</a></td>
+            <td>
+                <ul>
+                    <li>We introduced inviting multiple users API in API V2</li>
+                    <li>In order to make invite multiple users and resend invitation user consistent, we return the job info of created job</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#soft-delete-a-user">[User] Soft-delete a user</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_Delete">DEL - Delete a user</a></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#restore-a-deleted-user">[User] Restore a deleted user</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_Restore">POST - Restore a deleted user</a></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#allow-revoke-a-users-api-access">[User] Allow/ Revoke a user's API access</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_Update">PUT - Update user</a></td>
+            <td>By setting attribute: allow_authentication_token: boolean</td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#revoke-authentication-token-from-a-user">[User] Revoke Authentication Token from a user (Upcoming)</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_Update">PUT - Update user</a></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#check-whether-email-address-is-already-used-for-a-user-in-holistics">[User] Check whether email address is already used for a user in Holistics</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_CheckHolisticsUser">GET - Check whether an email address is already used for a user in your Holistics workspace</a></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#change-user-role-in-holistics">[User] Change user role in Holistics</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_Update">PUT - Update user</a></td>
+            <td>By setting attribute: “role”: enum remove_groups: passing empty group_ids</td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#find-user-by-email-address">[User] Find user by email address</a></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/group-api#get-all-groups-in-a-tenant">[Group] Get all groups in a tenant</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Groups/operation/Groups_List">GET - List Groups</a></td>
+            <td>
+                <ul>
+                    <li>V2 applies pagination, you have to query page by page</li>
+                    <li>V2 includes all users’s id instead of num_user in V1</li>
+                    <li>V2 supports include_users</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/group-api#create-a-new-group">[Group] Create a new group</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Groups/operation/Groups_Create">POST - Create Group</a></td>
+            <td>Response’s structure change</td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/group-api#update-information-of-an-existing-group">[Group] Update information of an existing group</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Groups/operation/Groups_Update">PUT - Update a Group</a></td>
+            <td>Now included user_ids in groups</td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/group-api#delete-an-existing-group">[Group] Delete an existing group</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Groups/operation/Groups_Delete">DEL - Delete a Group</a></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/group-api#add-a-user-into-a-group">[Group] Add a user into a group</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Groups/operation/Groups_AddUser">POST - Add User to Group</a></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="https://docs.holistics.io/api/v1/group-api#remove-a-user-from-a-group">[Group] Remove a user from a group</a></td>
+            <td><a href="https://docs.holistics.io/api/v2#tag/Groups/operation/Groups_RemoveUser">POST - Remove User from Group</a></td>
+            <td></td>
+        </tr>
+    </tbody>
 </table>
+
 
 ## FAQ
 ### How will the migration affect existing applications that are utilizing API V1?
