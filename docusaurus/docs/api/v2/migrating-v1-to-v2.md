@@ -78,8 +78,10 @@ Next steps, you will need to manually update your applications that are utilizin
             <td>By setting attribute: allow_authentication_token: boolean</td>
         </tr>
         <tr>
-            <td><a href="https://docs.holistics.io/api/v1/user-api#revoke-authentication-token-from-a-user">[User] Revoke Authentication Token from a user (Upcoming)</a></td>
-            <td><a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_Update">PUT - Update user</a></td>
+            <td><a href="https://docs.holistics.io/api/v1/user-api#revoke-authentication-token-from-a-user">[User] Revoke Authentication Token from a user</a></td>
+            <td><p>PUT - Update user (Upcoming)</p>
+            <!-- <a href="https://docs.holistics.io/api/v2#tag/Users/operation/Users_Update">PUT - Update user (Upcoming)</a> -->
+            </td>
             <td></td>
         </tr>
         <tr>
