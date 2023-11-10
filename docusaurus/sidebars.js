@@ -947,6 +947,7 @@ module.exports = {
     // },
     //
     'docs/holistics-cli',
+    'api/v2/migrating-v1-to-v2',
     {
       type: 'link',
       label: 'API V2 Docs',
