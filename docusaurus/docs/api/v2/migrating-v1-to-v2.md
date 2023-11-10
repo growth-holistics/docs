@@ -4,17 +4,17 @@ description: "Learn how to migrate from Holistics's API V1 to the newest API V2"
 ---
 
 ## Introduction
-This documentation guides you through the process of switching from API V1 to the new API V2. It also provides information about the migration plan and outlines what you can expect in our new API version. Our primary goal is to help you achieve a smooth and successful transition to Holistics’s latest API version.
+This documentation will guide you through the process of transitioning from API V1 to the new API V2. It will also provide information about the migration plan and outline what you can expect in our new API version. Our primary goal is to assist you in achieving a smooth and successful transition to Holistics’s latest API version.
 
 ## Why it is time to move to API V2
-For the past few months, API V1 has been considered our legacy API. While still functional, it is not actively maintained. Meanwhile, we have been developing API V2 as a more powerful, flexible, and well-structured version of V1.
+For the past few months, we have considered API V1 as our legacy API. While it is still functional, it is not actively maintained. Meanwhile, we have been developing API V2 as a more powerful, flexible, and well-structured version of V1.
 
-Now that API V2 has surpassed its predecessor in both functionality and experience, we feel that it’s high time we deprecated V1 & helped you migrate your applications to V2.
+Now that API V2 has surpassed its predecessor in both functionality and experience, we are deprecating V1 and are here to assist you in migrating your applications to V2.
 
 ## Our deprecation plan for API V1
 
 :::info
-The entire API v1 will cease to function by **November 20th, 2023**.
+The entire API V1 will cease to function by **November 20th, 2023**.
 :::
 This deprecation includes all functionalities available in these two V1 kits:
 
@@ -139,7 +139,7 @@ Next steps, you will need to manually update your applications that are utilizin
 - However, since there will be some differences in the data schema (or response structure) between the two versions, you would need to follow our documents to set up precisely
 
 ### Should I do anything prior to this migration?
-We suggest you check which applications will be affected by such an update, and inform your team that they will not be available during that time
+We suggest you check which applications will be affected by such an update, and inform your team that they will not be available during that time.
 
 ### What do I do if I encounter unexpected issues?
 We are committed to providing support throughout the migration. If you encounter any problems, please reach out to us at support@holistics.io for assistance.
