@@ -936,7 +936,6 @@ module.exports = {
     }
   ],
   api: [
-    'api/index',
     // {
     //   type: 'category',
     //   collapsed: false,
@@ -947,7 +946,6 @@ module.exports = {
     // },
     //
     'docs/holistics-cli',
-    'api/v2/migrating-v1-to-v2',
     {
       type: 'link',
       label: 'API V2 Docs',
@@ -955,19 +953,12 @@ module.exports = {
     },
     {
       type: 'category',
-      collapsed: false,
-      label: 'Tutorials',
-      items: [
-        'api/v2/get-data',
-        'api/v2/create-data-schedule',
-      ],
-    },
-    {
-      type: 'category',
       label: 'API V1 Docs (Deprecated)',
       items: [
+        'api/index',
+        'api/v2/migrating-v1-to-v2',
         'api/v1/user-api',
-        'api/v1/group-api'
+        'api/v1/group-api',
       ]
     },
   ],
