@@ -65,7 +65,7 @@ In this section, we will work on a hypothetical Ecommerce dataset with the follo
 ![](https://cdn.holistics.io/docs/lod-00.png) 
 
 
-### Use case 1: Calculations with a lower level of detail
+### Use case 1: Involving a lower LoD - `of_all()` function
 
 To answer the question “What is the order contribution of each country toward the total orders count of the company?”, we will need to perform the following steps:
 
@@ -127,7 +127,7 @@ orders
 For a more detailed guide of how to use `of_all()` , please check out the [Percent of Total](/as-code/guides/aql-percent-of-total) guide.
 
 
-### Use case 2: Calculation with higher level of detail
+### Use case 2: Involving a higher LoD - Nested Aggregation
 
 To answer the question “What is the maximum AOV of a customer in a particular country?”, we will need to perform the following calculations:
 
@@ -140,7 +140,7 @@ To answer the question “What is the maximum AOV of a customer in a particular 
 <figcaption>Map of countries and their highest possible customer AOV. AOV is a metric aggregated to the customer grain.</figcaption>
 </figure>
 
-Here we have to work with the metric AOV at different LoD: **lower LoD in 1, and higher LoD in 2**. (opposite to Use case 1). To solve this in AQL, we will use the Nested Aggregation feature:
+Here we have to work with the metric AOV at different LoD: **lower LoD in 1, and higher LoD in 2**. (opposite to Use case 1). To solve this in AQL, we will use the **Nested Aggregation** feature:
 
 In the `users` model, you can create an `aov` measure:
 
@@ -202,7 +202,7 @@ order_items
 
 <!-- TODO: Nested Aggregation docs -->
 
-## Use case 3: Dimensionalize measure
+### Use case 3: Dimensionalize measure - `exact_grains()`
 
 There are cases when you have a metric that will always be calculated against some specific dimensions, no matter what other dimensions you may include in the visualization. You may want to use that metric as a dimension, or as a “property” of a certain grain. For example:
 
@@ -210,7 +210,7 @@ There are cases when you have a metric that will always be calculated against so
 - The last-three-month return rate of a certain product
 - The “cohort size”, or the number of users registered in a particular month in a cohort analysis
 
-To achieve these effects, you can use the `exact_grain()` function to turn a measure into a dimension. 
+To achieve these effects, you can use the `exact_grains()` function to turn a measure into a dimension. 
 
 In **Use case 2**, we have defined `aov` as a measure in the `users` model. We can also turn it into a dimension:
 
@@ -247,4 +247,19 @@ Dataset ecommerce {
 This is the result:
 ![](https://cdn.holistics.io/docs/lod-07.png) 
 
-<!-- TODO: Dimensionalized docs -->
+Although the result of the **dimensionalized measure** and the **nested measure** looks similar, actually they are not the same. They will be affected by measures in different ways. 
+
+For example, if we add a "orders.created_at matches 'last month'" filter condition:
+
+![](https://cdn.holistics.io/docs/lod-08.png) 
+
+These are the different effects of the filter:
+- The measure **Max of (AOV Measure)** returns the maximum AOV calculated on **the orders that were placed last month.**. 
+- The measure **Max of (AOV Dimension)** returns the maximum AOV calculated on **all orders (of all time) that belongs to users having placed an order last month**.
+
+## Choosing between Nested Aggregation and `exact_grains()`
+
+As we can see in the example above, on the surface Nested Aggregation and Dimensionalized Measure can produce similar result, but their actual behaviors are very different. So, here are rules of thumb when to use what feature: 
+
+- You should use `exact_grains()` when you want to re-use the measure as a dimension that can be further aggregated.
+- Other than that, it is better and more intuitive to stick to Nested Aggregation.
