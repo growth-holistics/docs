@@ -202,7 +202,7 @@ order_items
 
 <!-- TODO: Nested Aggregation docs -->
 
-### Use case 3: Dimensionalize measure - `exact_grains()`
+### Use case 3: Involving a fixed LoD - `exact_grains()`
 
 There are cases when you have a metric that will always be calculated against some specific dimensions, no matter what other dimensions you may include in the visualization. You may want to use that metric as a dimension, or as a “property” of a certain grain. For example:
 
@@ -261,5 +261,5 @@ These are the different effects of the filter:
 
 As we can see in the example above, on the surface Nested Aggregation and Dimensionalized Measure can produce similar result, but their actual behaviors are very different. So, here are rules of thumb when to use what feature: 
 
-- You should use `exact_grains()` when you want to re-use the measure as a dimension that can be further aggregated.
+- You should use `exact_grains()` when you want to use the measure as a group-able dimension. This is particularly useful in use cases creating bins in histograms, doing cohort analysis...
 - Other than that, it is better and more intuitive to stick to Nested Aggregation.
