@@ -588,7 +588,7 @@ module.exports = {
                     'as-code/reference/filter',
                     'as-code/reference/group',
                     'as-code/reference/unique',
-                    'as-code/reference/running-total',
+                    'as-code/reference/running_total',
                   ]
                 },
                 {
