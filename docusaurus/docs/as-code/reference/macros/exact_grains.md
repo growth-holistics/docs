@@ -21,7 +21,7 @@ exact_grains(expression, Dimension, Dimension, ...) -> expression
 ```
 
 The `exact_grains()` function is used when you want to create a Dimension by aggregating some values (for example, create a **User’s total spending** dimension by summing all of their order values). The aggregation expression can be an aggregating function (like `sum()`, `count()`), or a pre-defined measure.
-In other words, `exact_grains()` is used when you want to **dimensionalize a measure**.
+In other words, `exact_grains()` is used when you want to **dimensionalize a measure**. 
 
 
 *Parameters*:
@@ -39,23 +39,23 @@ Let’s say we want to categorize users based on their spending levels. We have 
 
 ```jsx
 Model order_items {
-	dimension user_id {}
-	dimension quantity {}
-	dimension price {}
+  dimension user_id {}
+  dimension quantity {}
+  dimension price {}
 
-	dimension order_value {
-		definition: @aql order_items.price * order_items.quantity
-	}
+  dimension order_value {
+	definition: @aql order_items.price * order_items.quantity
+  }
 
-	measure total_amount {
-		definition: @aql sum(order_items.order_value);;
-	}
+  measure total_amount {
+  	definition: @aql sum(order_items.order_value);;
+  }
 }
 
 Model users {
-	dimension user_id {}
-	dimension name {}
-	dimension gender {}
+  dimension user_id {}
+  dimension name {}
+  dimension gender {}
 }
 ```
 
@@ -65,20 +65,19 @@ In the `users` model, we will create a `total_spent` measure to calculate the us
 Model users {
   ...
 
-	measure total_spent {
+  measure total_spent {
     definition: @aql order_items.total_amount;;
-    }
+  }
 
-    // exact_grain() in case-when
-	dimension bin_user_spending {
-        definition: @aql
-        case(
-            when: users.total_spent > 1000, then: 'High Value',
-            when: users.total_spent > 500, then: 'Medium Value',
-            else: 'Low Value'
-        ) | exact_grains(users.id)
-        ;;
-    }
+  // exact_grain() in case-when
+  dimension bin_user_spending {
+    definition: @aql
+      case(
+        when: users.total_spent > 1000, then: 'High Value',
+        when: users.total_spent > 500, then: 'Medium Value',
+        else: 'Low Value'
+      ) | exact_grains(users.id);;
+  }
 }
 ```
 
@@ -88,18 +87,18 @@ A different way is to use `exact_grains()` to dimensionalize the `total_spent` m
 Model users {
   ...
 
-    // use exact_grain() to dimensionalize a measure
-	dimension total_spent {
-        definition: @aql order_items.total_amount | exact_grains(users.id) ;;
-    }
+  // use exact_grain() to dimensionalize a measure
+  dimension total_spent {
+      definition: @aql order_items.total_amount | exact_grains(users.id) ;;
+  }  
 
-	dimension bin_user_spending {
-        definition: @aql
-        case(
-            when: users.total_spent > 1000, then: 'High Value',
-            when: users.total_spent > 500, then: 'Medium Value',
-            else: 'Low Value'
-        ) ;;
-    }
+  dimension bin_user_spending {
+    definition: @aql
+      case(
+        when: users.total_spent > 1000, then: 'High Value',
+        when: users.total_spent > 500, then: 'Medium Value',
+        else: 'Low Value'
+      );;
+  }
 }
 ```

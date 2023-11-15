@@ -567,11 +567,12 @@ module.exports = {
             // Cheatsheet,
             {
               type: 'category',
-              label: 'AQL Basic Concepts',
+              label: 'AQL Concepts',
               link: { type: 'doc', id: 'as-code/amql/aql-basic-concepts' },
               items: [
                 'as-code/amql/aql-concepts-context',
-                'as-code/amql/aql-concepts-origin'
+                'as-code/amql/aql-concepts-origin',
+                'as-code/amql/level-of-detail'
               ]
             },
             {
@@ -587,6 +588,7 @@ module.exports = {
                     'as-code/reference/filter',
                     'as-code/reference/group',
                     'as-code/reference/unique',
+                    'as-code/reference/running_total',
                   ]
                 },
                 {

@@ -48,7 +48,7 @@ with order_items_transformed as (
 
 // Invalid
 select
-    order_items.order_it
+    order_items.order_id
 from order_items_transformed
 ```
 

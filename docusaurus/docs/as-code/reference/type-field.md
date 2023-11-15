@@ -10,7 +10,7 @@ This is part of our beta expression language AQL.
 
 
 :::tip Knowledge Checkpoint
-This document assumes you are familiar with the following concepts:
+This documentation assumes you are familiar with the following concepts:
 - [Table Type](/as-code/reference/type-table)
 - [Origin Model](/as-code/amql/aql-concepts-origin)
 :::
