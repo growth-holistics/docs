@@ -61,7 +61,7 @@ Model orders {
 	}
 }
 ```
-For all the examples below, the filter on reporting is set as `orders.created_at last 1 month up to day`
+For all the examples below, the filter on reporting is set as `orders.created_at last 1 month`
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-1.png" / >
@@ -69,11 +69,13 @@ For all the examples below, the filter on reporting is set as `orders.created_at
 
 <br /> 
 
-Compare `total_orders` from this month with the previous month. 
 
+Define `total_orders` measure with relative period of the preceding month
 ```jsx
 count(orders.id) | relative_period(orders.created_at, interval(-1 month))
 ```
+
+Compare `total_orders` from with the preceding month
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-2.png" / >

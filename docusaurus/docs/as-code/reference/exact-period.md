@@ -51,6 +51,7 @@ For more examples on the differences between the two use cases, please check the
 
 :::tip
 Use filtering in reporting to apply your time condition, then use `exact_period()` to compare period-over-period
+For all the examples below, the filter on reporting is set as `orders.created_at last 3 months`
 :::
 
 Let’s say we want to compare total orders from an arbitrary period to the back-to-school season (from July to September). 
