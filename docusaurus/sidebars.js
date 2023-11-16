@@ -590,7 +590,7 @@ module.exports = {
                     'as-code/reference/unique',
                     'as-code/reference/exact-period',
                     'as-code/reference/relative-period',
-                    'as-code/reference/running_total',
+                    'as-code/reference/running-total',
                   ]
                 },
                 {
