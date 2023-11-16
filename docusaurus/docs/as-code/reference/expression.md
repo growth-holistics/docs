@@ -26,7 +26,7 @@ AQL expression is a structured combination of data types, operators, and functio
 | [running_total](as-code/reference/running-total) | `running_total(expression, running_dimension_1, running_dimension_2, [,...])`| Returns a running total measure|
 
 
-### [Aggregation Function](/as-code/reference/aggregator-functions)
+### [Aggregation Functions](/as-code/reference/aggregator-functions)
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [count](/as-code/reference/aggregator-functions#count) | `count(field)` | Counts the total number of items in a group, not including NULL values |
@@ -41,7 +41,7 @@ AQL expression is a structured combination of data types, operators, and functio
 | [var](//as-code/reference/aggregator-functions#var) | `var(field)` | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
 | [varp](//as-code/reference/aggregator-functions#varp) | `varp(field)` | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
 
-### [Logical Function](/as-code/reference/logical-functions)
+### [Logical Functions](/as-code/reference/logical-functions)
 :::info
 Except for `case when` function, the rest of the logical functions are only available in [**Business Calculation**](/docs/business-calculation.md) due to legacy usage. Logical slice-and-dice can also be achieved by using [**AQL Operator**](/as-code/reference/operator.md)
 :::
@@ -54,14 +54,14 @@ Except for `case when` function, the rest of the logical functions are only avai
 | [is](/as-code/reference/logical-functions#is) | `is(field)` | evaluates the given statement and returns either True or False. |
 | [in](/as-code/reference/logical-functions#in) | `in(field, value1, value2, [,...])` | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
 
-### [Dealing with Nulls and Zeros Function](/as-code/reference/null-and-zero-functions)
+### [Null/Zero Functions](/as-code/reference/null-and-zero-functions)
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [coalesce](/as-code/reference/null-and-zero-functions#coalesce) | `coalesce(value1, value2, [,...])` | returns the first non-null value in a list |
 | [nullif](/as-code/reference/null-and-zero-functions#nullif) | `nullif(expr1, expr2)` | returns NULL if two expressions are equal, otherwise, it returns the first expression. |
 | [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)` | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 
-### [Time Intelligence Function](/as-code/reference/time-intelligence-functions)
+### [Time Intelligence Functions](/as-code/reference/time-intelligence-functions)
 :::warning
 Currently, Holistics only supports `epoch` function. Other functions are not available.
 :::
