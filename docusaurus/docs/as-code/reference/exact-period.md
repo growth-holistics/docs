@@ -1,0 +1,91 @@
+---
+title: "exact_period"
+---
+
+:::tip
+  Holistics has also supported Period-over-Period on UI via [dashboard-level PoP](/docs/dashboard-period-over-period) and [widget-level PoP](/docs/reporting/period-over-period) which use `exact_period()` and `relative_period()` behind the scene
+:::
+
+## Definition
+
+
+```jsx
+exact_period(measure, time_dimension, time_range) 
+```
+
+Takes one measure and calculates it within a custom period. `exact_period()`  can be used to compare with the same measure in the reporting layer which has a time condition
+
+## Parameters
+
+| Parameter | Description| 
+| --- | --- |
+| measure | A measure that is pre-defined in the preceding expression or the modeling layer |
+| time_dimension | A pre-defined datetime/date dimension that is used for shifting |
+| time_range | A datetime literal that specifies an exact time range for shifting. E.g. `@2022-04-01`, `@2022`, `@(last 2 weeks)` |
+
+## Return value
+
+The same measure calculated in a custom period.
+
+## Combine with dimension
+
+**Categorical dimension**
+
+Similar to other measures, when combining with categorical dimension, `exact_period()` works by calculating the measure for each dimension and add to the result
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-3.png" / >
+</div>
+
+**Time dimension**
+
+Similar to [Dashboard custom period comparison](/docs/dashboard-period-over-period#2-custom-period-comparison-beta), when combining with another time dimension, `exact_period()` will add the equivalent period specified  in `time_range` argument alongside to the other measures of that time dimension
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" / >
+</div>
+
+For more examples on the differences between the two use cases, please check the _Examples_ section below. 
+
+## Examples
+
+:::tip
+Use filtering in reporting to apply your time condition, then use `exact_period()` to compare period-over-period
+For all the examples below, the filter on reporting is set as `orders.created_at last 3 months`
+:::
+
+Let’s say we want to compare total orders from an arbitrary period to the back-to-school season (from July to September). 
+
+First, creating measure `count(orders.id)` with custom period from `2022-07-01` to `2022-09-01`
+
+```jsx
+count(orders.id) | exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
+```
+
+### On time-series dimension
+
+Compare week-by-week the last 3 months of count orders to the back-to-school season in 
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" / >
+</div>
+
+Plot as line chart
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-2.png" / >
+</div>
+
+### On categorical dimension
+
+Compare the last 3 months of count orders to the back-to-school season for each continent
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-3.png" / >
+</div>
+
+Plot as bar chart
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-4.png" / >
+</div>

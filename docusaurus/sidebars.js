@@ -588,7 +588,9 @@ module.exports = {
                     'as-code/reference/filter',
                     'as-code/reference/group',
                     'as-code/reference/unique',
-                    'as-code/reference/running_total',
+                    'as-code/reference/exact-period',
+                    'as-code/reference/relative-period',
+                    'as-code/reference/running-total',
                   ]
                 },
                 {

@@ -25,7 +25,26 @@ Use filtering in reporting to apply your time condition for one measure, then us
 
 ## Return value
 
-The same measure with shifting time
+The same measure calculated with shifting time
+
+## Combine with dimension
+
+**Categorical dimension**
+
+Similar to other measures, when combining with categorical dimension, `relative_period()` works by calculating the measure for each dimension and add to the result
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-4.png" / >
+</div>
+
+**Time dimension**
+
+Similar to [Dashboard custom period comparison](/docs/dashboard-period-over-period#2-custom-period-comparison-beta), when combining with another time dimension, `relative_period()` will add the equivalent period specified  in `time_interval` argument alongside to the other measures of that time dimension
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-3.png" / >
+</div>
+
 
 ## Example
 
@@ -41,25 +60,37 @@ Model orders {
 		definition: @aql count(orders.id) ;; 	
 	}
 }
-
 ```
+For all the examples below, the filter on reporting is set as `orders.created_at last 1 month`
 
-Compare `total_orders` during the holiday season period of 2021 with the corresponding period of the previous month
-
-```jsx
-count(orders.id) | relative_period(orders.created_at, interval(-1 month))
-```
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-1.png" / >
 </div>
 
-<br />
+<br /> 
 
-Compare `total_orders` during the holiday season period of 2021 with the corresponding period of the following year 
 
+Define `total_orders` measure with relative period of the preceding month
 ```jsx
-count(orders.id) | relative_period(orders.created_at, interval(1 year))
+count(orders.id) | relative_period(orders.created_at, interval(-1 month))
 ```
+
+Compare `total_orders` from with the preceding month
+
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-2.png" / >
+</div>
+
+<br />
+
+Compare `total_orders` week-by-week with the previous month 
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-3.png" / >
+</div>
+
+Compare `total_orders` with the previous month for each continent
+
+<div style={{textAlign: 'center'}}>
+  <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-4.png" / >
 </div>
