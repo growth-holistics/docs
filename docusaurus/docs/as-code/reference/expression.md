@@ -26,7 +26,7 @@ AQL expression is a structured combination of data types, operators, and functio
 | [running_total](as-code/reference/running-total) | `running_total(expression, running_dimension_1, running_dimension_2, [,...])`| Returns a running total measure|
 
 
-### [Aggregator Function](/as-code/reference/aggregator-functions)
+### [Aggregation Function](/as-code/reference/aggregator-functions)
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [count](/as-code/reference/aggregator-functions#count) | `count(field)` | Counts the total number of items in a group, not including NULL values |

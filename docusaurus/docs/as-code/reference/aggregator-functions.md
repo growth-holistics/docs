@@ -1,5 +1,5 @@
 ---
-title: "Aggregator Functions"
+title: "Aggregation Functions"
 ---
 
 
