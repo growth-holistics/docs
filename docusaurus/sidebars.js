@@ -593,7 +593,7 @@ module.exports = {
                 {
                   type: 'category',
                   label: 'Metric Functions',
-                  link: {type: 'doc', id: 'as-code/reference/macros/macros'},
+                  // link: {type: 'doc', id: 'as-code/reference/macros/macros'},
                   items: [
                     'as-code/reference/with-relationships',
                     'as-code/reference/macros/exclude',

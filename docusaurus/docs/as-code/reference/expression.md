@@ -23,7 +23,7 @@ AQL expression is a structured combination of data types, operators, and functio
 | [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, [,...])` | Specifies  existing relationships that are used to calculate a specific measure  |
 | [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
 | [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
-| [running_total](as-code/reference/running-total) | `running_total(expression, running_dimension_1, running_dimension_2,...)` | Returns a running total measure|
+| [running_total](as-code/reference/running-total) | `running_total(expression, running_dimension_1, running_dimension_2, [,...])`| Returns a running total measure|
 
 
 ### [Aggregator Function](/as-code/reference/aggregator-functions)
