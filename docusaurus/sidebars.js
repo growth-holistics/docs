@@ -582,28 +582,28 @@ module.exports = {
               items: [
                 {
                   type: 'category',
-                  label: "General Functions",
+                  label: "Table Functions",
                   items: [
                     'as-code/reference/select',
                     'as-code/reference/filter',
                     'as-code/reference/group',
                     'as-code/reference/unique',
-                    'as-code/reference/exact-period',
-                    'as-code/reference/relative-period',
-                    'as-code/reference/running-total',
                   ]
                 },
                 {
                   type: 'category',
-                  label: 'Macros ',
+                  label: 'Metric Functions',
                   link: {type: 'doc', id: 'as-code/reference/macros/macros'},
                   items: [
-                    'as-code/reference/macros/where',
                     'as-code/reference/with-relationships',
                     'as-code/reference/macros/exclude',
                     // 'as-code/reference/macros/keep', // Not publish for now
                     'as-code/reference/macros/exact_grains',
                     'as-code/reference/macros/eval',
+                    'as-code/reference/exact-period',
+                    'as-code/reference/relative-period',
+                    'as-code/reference/running-total',
+                    'as-code/reference/macros/where',
                     'as-code/reference/macros/where-vs-filter',
                   ]
                 },

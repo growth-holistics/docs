@@ -4,26 +4,26 @@ title: 'Expressions'
 
 AQL expression is a structured combination of data types, operators, and functions, allowing you to perform calculations, comparisons, and transformations. It provides a high-level and precise syntax for expressing calculations and operations that are designed for analytical purposes on your data 
 
-### General Function
+### Table Functions
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [select](/as-code/reference/select.md)  | `select(table, field1, field2, [,...])` | Selects the fields to be returned in the query result. |
 | [group](/as-code/reference/group.md)  | `group(table, field1, field2, [,...])` | Groups the result set by the specified field(s). |
 | [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
 | [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, [,...])` | Returns the unique values of the specified field(s). |
-| [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
-| [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
-| [running_total](as-code/reference/running-total.md) | `running_total(expression, running_dimension_1, running_dimension_2,...)` | Returns a running total measure|
 
 
-### Macros
+### Metric Functions
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [where](/as-code/reference/macros/where.md) | `where(table, condition1, condition2, [,...])` | Embed `filter` into the original expression to filter out rows|
 | [eval](/as-code/reference/macros/eval.md) | `eval(expression, context1, context2, [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
-| [exclude, exclude_grains, of_all,](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
+| [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
 | [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
 | [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, [,...])` | Specifies  existing relationships that are used to calculate a specific measure  |
+| [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
+| [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
+| [running_total](as-code/reference/running-total) | `running_total(expression, running_dimension_1, running_dimension_2,...)` | Returns a running total measure|
 
 
 ### [Aggregator Function](/as-code/reference/aggregator-functions)
