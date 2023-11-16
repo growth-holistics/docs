@@ -13,7 +13,7 @@ AQL expression is a structured combination of data types, operators, and functio
 | [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, [,...])` | Returns the unique values of the specified field(s). |
 | [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
 | [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
-| [running_total]('as-code/reference/running-total.md) | `running_total(expression, running_dimension_1, running_dimension_2,...)` | Returns a running total measure|
+| [running_total](as-code/reference/running-total.md) | `running_total(expression, running_dimension_1, running_dimension_2,...)` | Returns a running total measure|
 
 
 ### Macros
