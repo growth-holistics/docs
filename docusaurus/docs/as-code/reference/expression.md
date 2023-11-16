@@ -11,6 +11,10 @@ AQL expression is a structured combination of data types, operators, and functio
 | [group](/as-code/reference/group.md)  | `group(table, field1, field2, [,...])` | Groups the result set by the specified field(s). |
 | [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
 | [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, [,...])` | Returns the unique values of the specified field(s). |
+| [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
+| [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
+| [running_total]('as-code/reference/running_total) | `running_total(expression, running_dimension_1, running_dimension_2,...)` | Returns a running total measure|
+
 
 ### Macros
 | Function | Syntax | Purpose |
