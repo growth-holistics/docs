@@ -48,7 +48,7 @@ The `select()` function can be utilized in several ways. The simplest form of `s
 measure total_sales {
   label: 'Total Sales'
   type: 'number'
-  definition: @aql select(order_items, quantity * price) | sum() ;;
+  definition: @aql select(order_items, value: quantity * price) | sum(value) ;;
 }
 ```
 
@@ -58,6 +58,6 @@ You also have the option to passing the first argument of `select()` by using pi
 measure total_sales {
   label: 'Total Sales'
   type: 'number'
-  definition: @aql order_items | select(quantity * price) | sum() ;;
+  definition: @aql order_items | select(value: quantity * price) | sum(value) ;;
 }
 ```
