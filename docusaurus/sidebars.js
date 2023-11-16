@@ -567,9 +567,10 @@ module.exports = {
             // Cheatsheet,
             {
               type: 'category',
-              label: 'AQL Concepts',
+              label: 'AQL Learn',
               link: { type: 'doc', id: 'as-code/amql/aql-basic-concepts' },
               items: [
+                'as-code/amql/aql-learn-in-30-minutes',
                 'as-code/amql/aql-concepts-context',
                 'as-code/amql/aql-concepts-origin',
                 'as-code/amql/level-of-detail'
