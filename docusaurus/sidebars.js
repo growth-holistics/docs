@@ -583,6 +583,7 @@ module.exports = {
               items: [
                 'as-code/reference/table-expression',
                 'as-code/reference/metric-expression',
+                'as-code/reference/datetime-expression',
               ]
 
             },
