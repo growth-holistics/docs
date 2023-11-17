@@ -1,0 +1,108 @@
+---
+title: 'AQL Functions'
+---
+
+AQL functions are the main building blocks of an AQL expression. **They transform an input into an output based on specified arguments**. They are typically combined using the [AQL pipe operator](/as-code/reference/pipe).
+
+Here are the main function types of AQL:
+
+| Function Type | Purpose |
+| --- | --- |
+| Table Functions | Transform an input table expression into an output table result |
+| Metric Functions | Transform an input metric expression into another metric expression |
+| Aggregation Functions | Group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...). |
+| Logical Functions | Return value based on some logical conditions such as and, or, not, in, etc. |
+| Time Intelligence Functions | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
+| Null/Zero Handling Functions | Make working with null and zero values easier |
+
+
+
+### Table Functions
+Table functions transform an input table expression into an output table result.
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [select](/as-code/reference/select.md)  | `select(table, field1, field2, [,...])` | Selects the fields to be returned in the query result. |
+| [group](/as-code/reference/group.md)  | `group(table, field1, field2, [,...])` | Groups the result set by the specified field(s). |
+| [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
+| [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, [,...])` | Returns the unique values of the specified field(s). |
+
+
+### Metric Functions
+Metric functions transform an input metric expression into another metric expression.
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [where](/as-code/reference/macros/where.md) | `where(table, condition1, condition2, [,...])` | Embed `filter` into the original expression to filter out rows|
+| [eval](/as-code/reference/macros/eval.md) | `eval(expression, context1, context2, [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
+| [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
+| [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
+| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, [,...])` | Specifies  existing relationships that are used to calculate a specific measure  |
+| [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
+| [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
+| [running_total](as-code/reference/running-total) | `running_total(expression, running_dimension_1, running_dimension_2, [,...])`| Returns a running total measure|
+
+
+### [Aggregation Functions](/as-code/reference/aggregator-functions)
+Aggregation functions group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...).
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [count](/as-code/reference/aggregator-functions#count) | `count(field)` | Counts the total number of items in a group, not including NULL values |
+| [count_distinct](/as-code/reference/aggregator-functions#countdistinct) | `count_distinct(field)` | Counts the total number of distinct items in a group, not including NULL values. |
+| [average](/as-code/reference/aggregator-functions#average) | `average(field)` | Averages the values of items in a group, not including NULL values. |
+| [min](/as-code/reference/aggregator-functions#min) | `min(field)` | Computes the item in the group with the smallest numeric value. |
+| [max](//as-code/reference/aggregator-functions#max) | `max(field)` | Computes the item in the group with the largest numeric value. |
+| [sum](//as-code/reference/aggregator-functions#sum) | `sum(field)` | Sums the total number of items in a group, not including NULL values. |
+| [median](//as-code/reference/aggregator-functions#median) | `median(field)` | Computes the median of an expression, which is the value that the values in the expression are below 50% of the time. |
+| [stdev](//as-code/reference/aggregator-functions#stdev) | `stdev(field)` | Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list. |
+| [stdevp](//as-code/reference/aggregator-functions#stdevp) | `stdevp(field)` | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
+| [var](//as-code/reference/aggregator-functions#var) | `var(field)` | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
+| [varp](//as-code/reference/aggregator-functions#varp) | `varp(field)` | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
+
+### [Logical Functions](/as-code/reference/logical-functions)
+Logical Functions return value based on some logical conditions such as and, or, not, in, etc.
+
+:::info
+Except for `case when` function, the rest of the logical functions are only available in [**Business Calculation**](/docs/business-calculation.md) due to legacy usage. Logical slice-and-dice can also be achieved by using [**AQL Operator**](/as-code/reference/operator.md)
+:::
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [case when](/as-code/reference/logical-functions#case-when) | `case(when: condition, then: value, else: value)` | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
+| [and](/as-code/reference/logical-functions#and) | `and(condition1, condition2, [,...])` | compares between two Booleans as expression and returns true when both expressions are true. |
+| [or](/as-code/reference/logical-functions#or) | `or(condition1, condition2, [,...])` | compares two Booleans as expression and returns true when one of the expressions is true. |
+| [not](/as-code/reference/logical-functions#not) | `not(field)` | takes a single Boolean as an argument and invert it. |
+| [is](/as-code/reference/logical-functions#is) | `is(field)` | evaluates the given statement and returns either True or False. |
+| [in](/as-code/reference/logical-functions#in) | `in(field, value1, value2, [,...])` | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
+
+### [Time Intelligence Functions](/as-code/reference/time-intelligence-functions)
+Time intelligence functions process date/time value such as truncating a timestamp or extracting a subfield from a date or time value.
+
+:::warning
+Currently, Holistics only supports `epoch` function. Other functions are not available.
+:::
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [epoch](/as-code/reference/time-intelligence-functions#epoch) | `epoch(date); epoch(datetime)` | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
+| [date_trunc](/as-code/reference/time-intelligence-functions#date_trunc) | `date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute')` | Truncate a TIMESTAMP on secific date part |
+| [now](/as-code/reference/time-intelligence-functions#now) | `now()` | Returns current timestamp |
+| [day](/as-code/reference/time-intelligence-functions#day) | `day()` | Extract the day from a given timestamp |
+| [month](/as-code/reference/time-intelligence-functions#month) | `month()` | Extract the month from a given timestamp |
+| [year](/as-code/reference/time-intelligence-functions#year) | `year()` | Extract the year from a given timestamp |
+| [quarter](/as-code/reference/time-intelligence-functions#quarter) | `quarter()` | Extract the quarter from a given timestamp |
+| [week](/as-code/reference/time-intelligence-functions#week) | `week()` | Extract the week from a given timestamp |
+| [hour](/as-code/reference/time-intelligence-functions#hour) | `hour()` | Extract the hour from a given timestamp |
+| [minute](/as-code/reference/time-intelligence-functions#nminute) | `minute()` | Extract the minute from a given timestamp |
+| [week_day](/as-code/reference/time-intelligence-functions#week_day) | `week_day()` | Return the day number of a specific date (within a week) |
+| [week_num](/as-code/reference/time-intelligence-functions#week_num) | `week_num()` | Return the week number of a specific date (within a year) |
+
+### [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions)
+Null/Zero handling functions make working with null and zero values easier.
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [coalesce](/as-code/reference/null-and-zero-functions#coalesce) | `coalesce(value1, value2, [,...])` | returns the first non-null value in a list |
+| [nullif](/as-code/reference/null-and-zero-functions#nullif) | `nullif(expr1, expr2)` | returns NULL if two expressions are equal, otherwise, it returns the first expression. |
+| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)` | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
+

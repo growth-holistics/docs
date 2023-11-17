@@ -576,10 +576,11 @@ module.exports = {
                 'as-code/amql/level-of-detail'
               ]
             },
+            'as-code/reference/expression',
             {
               type: 'category',
-              label: 'AQL Expressions',
-              link: { type: 'doc', id: 'as-code/reference/expression' },
+              label: 'AQL Functions',
+              link: { type: 'doc', id: 'as-code/reference/function' },
               items: [
                 {
                   type: 'category',
