@@ -399,7 +399,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Adminstration Settings',
+      label: 'Administration Settings',
       // link: { type: 'doc', id: 'docs/settings' },
       items: [
         'docs/settings',
