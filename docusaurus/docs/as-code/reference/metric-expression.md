@@ -1,0 +1,29 @@
+---
+title: 'Metric Expressions'
+---
+
+Metric expressions are expressions that represent a reusable metric.
+
+### Structure
+A metric expression needs to contain at least one [aggregation function](/as-code/reference/aggregator-functions) combined with optional [context](/as-code/amql/aql-concepts-context), which are usually a combination of [metric functions](/as-code/reference/function#metric-functions).
+
+### Examples
+Count number of users:
+```jsx
+count(users.id)
+```
+
+Count number of male users with [where](/as-code/reference/macros/where):
+```jsx
+count(users.id) | where()
+```
+
+Cross-model metric:
+```jsx
+sum(order_items.price * order_items.quantity)
+```
+
+Total order values, regardless of dimensions, leveraging LOD functions:
+```jsx
+sum(order_items.price * order_items.quantity) | exclude(order_items)
+```
