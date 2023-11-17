@@ -596,16 +596,40 @@ module.exports = {
                   label: 'Metric Functions',
                   // link: {type: 'doc', id: 'as-code/reference/macros/macros'},
                   items: [
-                    'as-code/reference/with-relationships',
-                    'as-code/reference/macros/exclude',
-                    // 'as-code/reference/macros/keep', // Not publish for now
-                    'as-code/reference/macros/exact_grains',
-                    'as-code/reference/macros/eval',
-                    'as-code/reference/exact-period',
-                    'as-code/reference/relative-period',
-                    'as-code/reference/running-total',
-                    'as-code/reference/macros/where',
-                    'as-code/reference/macros/where-vs-filter',
+                    {
+                      type: 'category',
+                      label: 'Condition Functions',
+                      items: [
+                        'as-code/reference/macros/where',
+                        'as-code/reference/macros/where-vs-filter',
+                      ]
+                    },
+                    {
+                      type: 'category',
+                      label: 'Relationship Functions',
+                      items: [
+                        'as-code/reference/with-relationships',
+                      ]
+                    },
+                    {
+                      type: 'category',
+                      label: 'LOD Functions',
+                      items: [
+                        'as-code/reference/macros/exclude',
+                        // 'as-code/reference/macros/keep', // Not publish for now
+                        'as-code/reference/macros/exact_grains',
+                        'as-code/reference/macros/eval',
+                      ]
+                    },
+                    {
+                      type: 'category',
+                      label: 'Window Functions',
+                      items: [
+                        'as-code/reference/running-total',
+                        'as-code/reference/exact-period',
+                        'as-code/reference/relative-period',
+                      ]
+                    },
                   ]
                 },
                 'as-code/reference/aggregator-functions',
