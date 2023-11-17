@@ -299,6 +299,6 @@ COUNT(
 
 ### Important Notes
 
-- Custom fields can only refer to fields within the same model. If you need to create a cross-model field, you can create a [transform (SQL) model](/docs/transform-models) to join the related models first, then create the custom fields within the model's code or as a custom field.
-- If you want to do complex transformation, pre-aggregation, or some window functions, we suggest using [transform models](/docs/transform-models) instead of custom fields.
+- SQL based custom fields can only refer to fields within the same model. If you need to create a cross-model field, you can create a [transform (SQL) model](/docs/transform-models) to join the related models first, then create the custom fields within the model's code or as a custom field.
+- If you want to do complex transformation, pre-aggregation, or some window functions, we suggest using [transform models](/docs/transform-models) and [AQL](/as-code/amql/aql-expressions)
 - When you use Persistence settings, Custom Fields will not be persisted to the database.

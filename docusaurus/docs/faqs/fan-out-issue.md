@@ -101,7 +101,7 @@ WITH total_actived_users AS (
  FROM
  		total_actived_users T0
  INNER JOIN
- 		distinct_user_id T1 ON T0."order_id" = T1."order_id"
+ 		distinct_user_id T1 ON T0."user_id" = T1."user_id"
 
 ```
 
