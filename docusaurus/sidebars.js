@@ -399,7 +399,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Adminstration Settings',
+      label: 'Administration Settings',
       // link: { type: 'doc', id: 'docs/settings' },
       items: [
         'docs/settings',
@@ -579,7 +579,18 @@ module.exports = {
             {
               type: 'category',
               label: 'AQL Expressions',
-              link: { type: 'doc', id: 'as-code/reference/expression' },
+              link: { type: 'doc', id: 'as-code/reference/expression'},
+              items: [
+                'as-code/reference/table-expression',
+                'as-code/reference/metric-expression',
+                'as-code/reference/datetime-expression',
+              ]
+
+            },
+            {
+              type: 'category',
+              label: 'AQL Functions',
+              link: { type: 'doc', id: 'as-code/reference/function' },
               items: [
                 {
                   type: 'category',
@@ -596,16 +607,40 @@ module.exports = {
                   label: 'Metric Functions',
                   // link: {type: 'doc', id: 'as-code/reference/macros/macros'},
                   items: [
-                    'as-code/reference/with-relationships',
-                    'as-code/reference/macros/exclude',
-                    // 'as-code/reference/macros/keep', // Not publish for now
-                    'as-code/reference/macros/exact_grains',
-                    'as-code/reference/macros/eval',
-                    'as-code/reference/exact-period',
-                    'as-code/reference/relative-period',
-                    'as-code/reference/running-total',
-                    'as-code/reference/macros/where',
-                    'as-code/reference/macros/where-vs-filter',
+                    {
+                      type: 'category',
+                      label: 'Condition Functions',
+                      items: [
+                        'as-code/reference/macros/where',
+                        'as-code/reference/macros/where-vs-filter',
+                      ]
+                    },
+                    {
+                      type: 'category',
+                      label: 'Relationship Functions',
+                      items: [
+                        'as-code/reference/with-relationships',
+                      ]
+                    },
+                    {
+                      type: 'category',
+                      label: 'LOD Functions',
+                      items: [
+                        'as-code/reference/macros/exclude',
+                        // 'as-code/reference/macros/keep', // Not publish for now
+                        'as-code/reference/macros/exact_grains',
+                        'as-code/reference/macros/eval',
+                      ]
+                    },
+                    {
+                      type: 'category',
+                      label: 'Window Functions',
+                      items: [
+                        'as-code/reference/running-total',
+                        'as-code/reference/exact-period',
+                        'as-code/reference/relative-period',
+                      ]
+                    },
                   ]
                 },
                 'as-code/reference/aggregator-functions',

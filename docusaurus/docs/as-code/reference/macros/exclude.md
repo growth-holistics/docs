@@ -13,6 +13,7 @@ This is part of our beta expression language AQL.
 This documentation assumes you are familiar with the following concepts:
 - [expressions](/as-code/reference/expression)
 - [Dimensions & Measures](/docs/model-fields)
+- [Level of Details](/as-code/amql/level-of-detail)
 :::
 
 ### Definition
