@@ -185,7 +185,7 @@ Can you see the benefits? By pushing the logic into the reused measure definitio
 ### What is a metric
 A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/as-code/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/as-code/amql/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
 
-There are other functions that allow you to manipulate the context of a metric. In the next part we will discuss another type of context modifier called **Level of Detail**.
+There are [other functions](/as-code/reference/metric-function) that allow you to manipulate the context of a metric. You can change the condition, the relationship, adding window logic to a metrics with these functions. In the next part we will discuss another type of context modifier called **Level of Detail**.
 
 ### Level of Detail
 A metric by itself is basically just an a piece of aggregation calculation logic and can't returns data. Only when used in the context of a query with accompanying `group` and `select` that we can get a table data result. When we allow  defining an independent metric with metric expression, however, sometimes it makes sense to add a fixed "grouping" to  that metrics, which we call "grains". 
