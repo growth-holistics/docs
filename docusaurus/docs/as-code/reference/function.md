@@ -8,12 +8,12 @@ Here are the main function types of AQL:
 
 | Function Type | Purpose |
 | --- | --- |
-| Table Functions | Transform an input table expression into an output table result |
-| Metric Functions | Transform an input metric expression into another metric expression |
-| Aggregation Functions | Group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...). |
-| Logical Functions | Return value based on some logical conditions such as and, or, not, in, etc. |
-| Time Intelligence Functions | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
-| Null/Zero Handling Functions | Make working with null and zero values easier |
+| [Table Functions](/as-code/reference/table-function) | Transform an input table expression into an output table result |
+| [Metric Functions](/as-code/reference/metric-function) | Transform an input metric expression into another metric expression |
+| [Aggregation Functions](/as-code/reference/aggregator-functions) | Group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...). |
+| [Logical Functions](/as-code/reference/logical-functions) | Return value based on some logical conditions such as and, or, not, in, etc. |
+| [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
+| [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions) | Make working with null and zero values easier |
 
 
 
