@@ -595,6 +595,7 @@ module.exports = {
                 {
                   type: 'category',
                   label: "Table Functions",
+                  link: { type: 'doc', id: 'as-code/reference/table-function'},
                   items: [
                     'as-code/reference/select',
                     'as-code/reference/filter',
@@ -605,7 +606,7 @@ module.exports = {
                 {
                   type: 'category',
                   label: 'Metric Functions',
-                  // link: {type: 'doc', id: 'as-code/reference/macros/macros'},
+                  link: { type: 'doc', id: 'as-code/reference/metric-function'},
                   items: [
                     {
                       type: 'category',
