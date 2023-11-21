@@ -5,7 +5,7 @@ description: 'This feature enables users to curate personalized dataset views by
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Dataset](datasets)
+- [AML Dataset](/as-code/aml/dataset)
 :::
 
 :::info
