@@ -16,7 +16,7 @@ To cancel your subscription, follow these steps:
 6. Finally, click the **Cancel Subscription** button to complete the process.
 
 :::info Note
-If your admins cannot access plan details on the Billing & Usage page, it is possible you are on a legacy plan without in-app cancellation support. To manage or cancel your plan, submit a support ticket to support@holistics.io.
+If your admins cannot access plan details on the Billing & Usage page, it is possible you are on a legacy plan without in-app cancellation support. To manage or cancel your plan, please submit a support ticket via the in-app form.
 :::
 
 ## Pause a Subscription
@@ -25,12 +25,12 @@ At Holistics, we understand that plans may change. Rather than canceling your su
 
 To pause your subscription, follow these simple steps:
 
-1. **Contact Us:** Reach out to our support team at [support@holistics.io](mailto:support@holistics.io) to initiate the subscription pause process.
+1. **Contact Us:** Reach out to our support team via the in-app form to initiate the subscription pause process.
 2. **Specify Duration:** Let us know how long you want to pause. We will work with you to accommodate your needs.
 
 ## What happens with my data if I cancel/pause my subscription?
 
-After you unsubscribe, or when your trial is expired, Holistics will retain your data for **180 days**. After that, the data would be removed from the system.
+After you unsubscribe, or when your trial has expired, Holistics will retain your data for **180 days**. After that, the data would be removed from the system.
 
 ## How does the pricing plan change upon resuming a paused subscription?
 
