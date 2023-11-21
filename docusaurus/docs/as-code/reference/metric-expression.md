@@ -15,7 +15,7 @@ count(users.id)
 
 Count number of male users with [where](/as-code/reference/macros/where):
 ```jsx
-count(users.id) | where()
+count(users.id) | where(users.gender == 'Male')
 ```
 
 Cross-model metric:

@@ -1,5 +1,5 @@
 ---
-title: 'AQL Basic Concepts'
+title: 'Basic Concepts'
 ---
 
 :::info
