@@ -147,6 +147,7 @@ Dataset demo_ecommerce {
 ![dataset-aml](https://cdn.holistics.io/docs/dataset/dataset-aml.png)
 
 ## Dataset view example
+Holistics provides the capability to break down your datasets into smaller groups, curate specific fields and models, and present them using [Dataset view](/as-code/dataset-view)
 ```jsx
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'

@@ -109,7 +109,6 @@ module.exports = {
           link: { type: 'doc', id: 'docs/datasets' },
           items: [
             'docs/relationships-in-dataset',
-            'docs/dataset-view',
             'docs/data-exploration-actions',
           ]
         },
@@ -494,6 +493,7 @@ module.exports = {
         'as-code/reporting-validation',
         'as-code/development/index-aml-file',
         'as-code/query-parameters',
+        'as-code/dataset-view',
       ],
     },
     {
