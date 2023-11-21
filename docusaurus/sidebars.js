@@ -493,6 +493,7 @@ module.exports = {
         'as-code/reporting-validation',
         'as-code/development/index-aml-file',
         'as-code/query-parameters',
+        'as-code/dataset-view',
       ],
     },
     {
