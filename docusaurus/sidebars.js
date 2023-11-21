@@ -392,7 +392,7 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/billing-and-subscriptions/subscribe-to-a-plan' },
       items: [
         'docs/billing-and-subscriptions/subscribe-to-a-plan',
-        'docs/billing-and-subscriptions/cancel-a-subscription',
+        'docs/billing-and-subscriptions/manage-subscription',
         'docs/billing-and-subscriptions/billing',
       ]
     },

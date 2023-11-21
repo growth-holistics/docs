@@ -144,7 +144,8 @@ You can switch between monthly and annual subscriptions directly from the in-app
 Plese keep in the mind the following important points:
 - **Renewal Date Change**: Switching your subscription will change the renewal date to the current date.
 
-- **Pro-Rated Credits**qq: The previous subscription will be pro-rated, and the remaining value will be applied as credits toward the new subscription.
+- **Pro-Rated Credits**: The previous subscription will be pro-rated, and the remaining value will be applied as credits toward the new subscription.
 
 
 For assistance or specific requests, contact your account manager or submit a support ticket in-app under the Subscription/Billing category.
+
