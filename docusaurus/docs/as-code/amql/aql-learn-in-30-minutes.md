@@ -1,9 +1,8 @@
 ---
-title: 'Learn AQL in 30 minutes'
+title: 'AQL in 30 minutes'
 ---
 
-AQL is a metrics-centric query language that both allows users to query to get a data table output like SQL,
-and defining independent metrics (aggregation definitions) to be reused in later table queries. In this short tutorial, we will go through a few examples that give you a sense of what AQL is and how to use it.
+AQL is a **metrics-centric query language** that both allows users to **query to get a data table output** like SQL, and **defining independent metrics (aggregation definitions)** to be reused in later table queries. In this short tutorial, we will go through a few examples that give you a sense of what AQL is and how to use it.
 
 
 ### Prerequisites
@@ -203,7 +202,7 @@ users
   )
 ```
 
-2 notable things from above example:
+Notice 2 things from the above example:
 * We can create a new metric by creating a ratio of two metrics
 * [`of_all`](/as-code/reference/macros/exclude) is a [metric function](/as-code/reference/metric-function) that allow a metric to "ignore" all the grouping/filtering part of the query. In this case, it allows the users count to be calculated across all countries and makes percentage calculation possible.
 
