@@ -16,7 +16,7 @@ This feature is currently only available on Holistics 4.0 (Analytics As-Code). P
 
 ## Concept
 
-When designing new datasets, it can be quite challenging to strike the right balance between **"comprehensiveness"** and **"usability"**.
+When designing new datasets, it can be quite challenging to strike the right balance between comprehensiveness and usability
 
 - **Comprehensiveness:** It’s important that the dataset involves a wide range of relevant information to provide a comprehensive view.
 - **Usability:** The dataset should also be user-friendly, allowing users to quickly find the information they need. A usable dataset should be well-organized and easy to navigate.
