@@ -1,9 +1,8 @@
 ---
-title: 'Learn AQL in 30 minutes'
+title: 'AQL in 30 minutes'
 ---
 
-AQL is a metrics-centric query language that both allows users to query to get a data table output like SQL,
-and defining independent metrics (aggregation definitions) to be reused in later table queries. In this short tutorial, we will go through a few examples that give you a sense of what AQL is and how to use it.
+AQL is a **metrics-centric query language** that both allows users to **query to get a data table output** like SQL, and **defining independent metrics (aggregation definitions)** to be reused in later table queries. In this short tutorial, we will go through a few examples that give you a sense of what AQL is and how to use it.
 
 
 ### Prerequisites
@@ -185,7 +184,7 @@ Can you see the benefits? By pushing the logic into the reused measure definitio
 ### What is a metric
 A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/as-code/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/as-code/amql/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
 
-There are other functions that allow you to manipulate the context of a metric. In the next part we will discuss another type of context modifier called **Level of Detail**.
+There are [other functions](/as-code/reference/metric-function) that allow you to manipulate the context of a metric. You can change the condition, the relationship, adding window logic to a metrics with these functions. In the next part we will discuss another type of context modifier called **Level of Detail**.
 
 ### Level of Detail
 A metric by itself is basically just an a piece of aggregation calculation logic and can't returns data. Only when used in the context of a query with accompanying `group` and `select` that we can get a table data result. When we allow  defining an independent metric with metric expression, however, sometimes it makes sense to add a fixed "grouping" to  that metrics, which we call "grains". 
@@ -203,7 +202,7 @@ users
   )
 ```
 
-2 notable things from above example:
+Notice 2 things from the above example:
 * We can create a new metric by creating a ratio of two metrics
 * [`of_all`](/as-code/reference/macros/exclude) is a [metric function](/as-code/reference/metric-function) that allow a metric to "ignore" all the grouping/filtering part of the query. In this case, it allows the users count to be calculated across all countries and makes percentage calculation possible.
 

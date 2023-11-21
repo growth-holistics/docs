@@ -567,10 +567,19 @@ module.exports = {
             // Cheatsheet,
             {
               type: 'category',
+              label: 'Getting Started',
+              link: { type: 'doc', id: 'as-code/amql/aql-getting-started' },
+              items: [
+                'as-code/amql/enabling-aql',
+                'as-code/amql/defining-aql',
+                'as-code/amql/aql-learn-in-30-minutes',
+              ]
+            },
+            {
+              type: 'category',
               label: 'AQL Learn',
               link: { type: 'doc', id: 'as-code/amql/aql-basic-concepts' },
               items: [
-                'as-code/amql/aql-learn-in-30-minutes',
                 'as-code/amql/aql-concepts-context',
                 'as-code/amql/aql-concepts-origin',
                 'as-code/amql/level-of-detail'
