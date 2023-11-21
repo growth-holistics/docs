@@ -50,7 +50,54 @@ To create a **custom dataset view**, data analysts can define a `view` parame
 | field field_name | Specifies a dimension or a measure to be included in the dataset view. The field name must be the name of a field that is defined in the model that is included in the view. |
 
 
-### Using Custom Dataset Views in Exploration
+## Example 
+```jsx
+Dataset ecommerce {
+  ...
+
+  models: [users, products. orders, dates]
+  relationships: [
+    relationship(orders.user_id > users.id, true),
+    relationship(orders.product_id > products.id, true),
+    relationship(orders.order_date > dates.id, true)
+  ]
+  view {
+    model products { }  // Display all fields from Products
+    model users {
+      // Display selected fields from Users 
+      field id
+      field email
+      field age
+
+
+      // Create group "Customer Name" containing fields within model Users
+      group customer_name {
+        field first_name
+        field last_name
+        field full _name
+      }
+    }
+
+    // Create group "Order Master" containing two models Orders and Dates 
+    group order_master {
+      model orders {
+        field order_value
+        field id
+        field order_status
+        field order_discount
+      }
+    
+      model dates {
+        field year
+        field month name
+        field day
+        field week_number
+        field quarter
+      } 
+    }
+  }
+}
+```
 
 When a dataset has custom views, the view is displayed by default. This makes it easy for end users to get started with curated datasets. You still have the option to switch to the original field list if you prefer.
 
