@@ -32,7 +32,7 @@ The table can be sorted along a column that was already dragged in. You can eith
 
 - Pagination Size: Number of rows displayed per page of table
 - Row Number: Display the row number in front of table rows
-- Row Height: Clip (single-line) or wrap (multiple-line) long-content cell 
+- Row Height: Clip (single-line) or wrap (multiple-line) long-content cell. We recommend Single-line option for better performance 
 
 ### Aggregation
 
