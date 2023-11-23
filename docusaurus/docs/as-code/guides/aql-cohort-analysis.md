@@ -66,9 +66,11 @@ _Sample data _
 
 ### 1. Define Acquisition Cohort
 
-First, let’s find the earliest order date for each user and decide the time frame for the period. In this example, we’ll choose to analyze the cohort on a **yearly basis**
+Let’s define acquisition cohort as the year that users made their first purchase.
 
-Since  `created_at` field in `orders` model is involved to determine the earliest order date, we will need to declare `orders` before performing any further calculations in order to join `users`. `exact_grains()` is also applied to fix the minimum year of the first order for each `user_id`.
+Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/as-code/reference/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
+
+[`exact_grains()`](/as-code/reference/macros/exact_grains) is also applied to group users within the same acquisition period together
 
 ```jsx
 Model users {
