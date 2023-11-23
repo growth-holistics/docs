@@ -13,12 +13,12 @@ This is part of our beta expression language AQL. [Learn more](https://community
 ## Introduction
 **Cohort Analysis** is a methodology that involves studying and analyzing groups of users or customers who share a common characteristic or behavior. 
 
-We will provide a step-to-step walkthrough on how to build a report in Holistics that demonstrates the classic cohort analysis.
+We will provide a step-by-step walkthrough on how to build a report in Holistics that demonstrates the classic cohort analysis.
 
 ![](https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-1.png)
 
 ## Context
-In order to gain insights into life-time-value of groups of users who was acquired for each partifuclar period of time, our objective is to define and analyze Acquisition Cohorts.
+In order to gain insights into the lifetime value of groups of users who were acquired for each particular period of time, our objective is to define and analyze Acquisition Cohorts.
 
 For this tutorial, we will be using an e-commerce dataset that consists of two models: `orders` and `users`. 
 
@@ -59,14 +59,14 @@ _Sample data _
 
 1. **Define Acquisition Cohort:** Determine the period and timeframe when each customer was acquired. This period could be daily, monthly, yearly, or any other suitable duration based on your business needs.
 2. **Define the metric:** Define the metric you want to observe for each cohort
-3. **Bring it together:** Visualize the metrics with each cohort in pivot table
+3. **Bring it together:** Visualize the metrics with each cohort in the pivot table
 ![](https://cdn.holistics.io/guides/aql-acquisition-cohort/high-level-flow.png)
 
 ## Implementation
 
 ### 1. Define Acquisition Cohort
 
-Let’s define acquisition cohort as the year that users made their first purchase.
+Let’s define the acquisition cohort as the year that users made their first purchase.
 
 Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/as-code/reference/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
 
@@ -120,7 +120,7 @@ Dataset e_commerce {
 </div>
 
 ### 3. Bring it together
-We will look for how each `Acquision Cohort` performs over the years. `Revenue` and `Percent of Revenue` metrics will be used to measure their performance
+We will look at how each `Acquision Cohort` performs over the years. `Revenue` and `Percent of Revenue` metrics will be used to measure their performance
 <video controls width="100%" height="50%" autoplay="autoplay" muted loops controls>
   <source src="https://cdn.holistics.io/guides/aql-acquisition-cohort/cohort-analysis-pivot.mov"/>
 </video>
