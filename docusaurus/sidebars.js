@@ -691,6 +691,7 @@ module.exports = {
                 },
               ]
             },
+            'as-code/reference/aql-error',
             ]
           },
 

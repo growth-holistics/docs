@@ -4,6 +4,14 @@ title: 'Table Expressions'
 
 Table expressions are expressions that represent a query that returns a table output, similar to SQL. They are typically [Table Functions](/as-code/reference/function#table-functions) combined using the [AQL pipe operator](/as-code/reference/pipe).
 
+### Structure
+```jsx
+model_name 
+| table_function1 (optional)
+| table_function2 (optional)
+| ...
+```
+
 ### Examples
 
 This table expresion is equivalent to `select * from users` in SQL:
