@@ -129,10 +129,9 @@ module.exports = {
         {
           type: 'category',
           label: 'Dashboard Widgets',
-          link: { type: 'doc', id: 'docs/widget-types' },
           items: [
+            'docs/widget-types',
             'docs/add-widget',
-            'docs/other-widget-operations'
           ]
         },
         {
