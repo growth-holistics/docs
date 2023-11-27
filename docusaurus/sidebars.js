@@ -594,6 +594,7 @@ module.exports = {
                 'as-code/reference/table-expression',
                 'as-code/reference/metric-expression',
                 'as-code/reference/datetime-expression',
+                'as-code/reference/explore-expression',
               ]
 
             },
