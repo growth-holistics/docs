@@ -24,7 +24,7 @@ Table functions transform an input table expression into an output table result.
 | --- | --- | --- |
 | [select](/as-code/reference/select.md)  | `select(table, field1, field2, [,...])` | Selects the fields to be returned in the query result. |
 | [group](/as-code/reference/group.md)  | `group(table, field1, field2, [,...])` | Groups the result set by the specified field(s). |
-| [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, [,...])` | Filters the result set to include only rows that satisfy the specified conditions |
+| [filter](/as-code/reference/filter.md)  | `filter(table, condition1, condition2, [,...])` | Filters and return the results that satisfy the conditions |
 | [unique](/as-code/reference/unique.md) | `unique(table, field1, field2, [,...])` | Returns the unique values of the specified field(s). |
 
 
@@ -33,14 +33,14 @@ Metric functions transform an input metric expression into another metric expres
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [where](/as-code/reference/macros/where.md) | `where(table, condition1, condition2, [,...])` | Embed `filter` into the original expression to filter out rows|
-| [eval](/as-code/reference/macros/eval.md) | `eval(expression, context1, context2, [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
-| [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
-| [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
-| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, [,...])` | Specifies  existing relationships that are used to calculate a specific measure  |
+| [where](/as-code/reference/macros/where.md) | `where(measure, condition1, condition2, [,...])` | Apply condition(s) to original measure|
+| [eval](/as-code/reference/macros/eval.md) | `eval(measure, context1, context2, [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
+| [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude.md)  | `exclude_grains(measure, granularity)`<br /> <br />`of_all(expression, granularity)`  | Exclude dimension(s) from a measure calculation|
+| [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(measure, granularity)` | Choose exact dimension(s) for this measure calculation |
+| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship1, relationship2, [,...])` | Specifies what existing relationship(s) to used for this measure calculation |
 | [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
 | [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
-| [running_total](as-code/reference/running-total) | `running_total(expression, running_dimension_1, running_dimension_2, [,...])`| Returns a running total measure|
+| [running_total](as-code/reference/running-total) | `running_total(measure, running_dimension_1, running_dimension_2, [,...])`| Returns a running total measure|
 
 
 ### [Aggregation Functions](/as-code/reference/aggregator-functions)
