@@ -4,6 +4,9 @@ title: 'Explore Expressions'
 
 Explore expressions are expressions that represent a Holistics [Explore](/docs/how-data-exploration-works).
 
+Explore Expressions are designed to be used as an intermediate representation of the Explore, which can be used to generate the final SQL query to be executed. When a user drag-and-drop a dimension or measure into the Explore, Holistics will generate an Explore expression and then use it to generate the final SQL query.
+
+
 ### Structure
 ```jsx
 explore {
@@ -29,6 +32,29 @@ explore {
     }
 }
 ```
+
+### Explore vs Table Expressions
+You can think of an Explore expression as a semi-automated version of a Table expression. The key difference is the fact that the Explore expression will automatically choose the right tables to query from based on the dimensions and measures you have defined.
+
+For example, given the following Explore expression:
+```jsx
+explore {
+    dimensions {
+        users.name
+    }
+    measures {
+        count_orders: count(orders.id)
+    }
+}
+```
+It is equivalent to the following Table expression:
+```jsx
+users
+| group(users.name)
+| select(users.name, count_orders: count(orders.id))
+```
+
+Notice that in the Table expression, we have to manually specify the `users` table to query from. In the Explore expression, you don't have to do that as Holistics will automatically choose the right tables to query from based on the dimensions and measures you have chosen.
 
 ### Examples
 
