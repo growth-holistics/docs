@@ -581,9 +581,17 @@ module.exports = {
               link: { type: 'doc', id: 'as-code/amql/aql-learning' },
               items: [
                 'as-code/amql/aql-basic-concepts',
-                'as-code/amql/aql-concepts-context',
+                {
+                  type: 'category',
+                  label: 'AQL Metrics',
+                  link: { type: 'doc', id: 'as-code/amql/aql-metric'},
+                  items: [
+                    'as-code/amql/metrics-by-example',
+                    'as-code/amql/aql-concepts-context',
+                    'as-code/amql/level-of-detail'
+                  ]
+                },
                 'as-code/amql/aql-concepts-origin',
-                'as-code/amql/level-of-detail'
               ]
             },
             {
