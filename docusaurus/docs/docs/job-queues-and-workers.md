@@ -240,3 +240,8 @@ If you want to enabled our Embedded Analytics feature, please refer to our doc a
 Your account’s configuration might be different from the default above. Please contact us by sending an email to support@holistics.io to find out your current setup.
 
 Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
+
+## Monitoring
+:::info
+To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](job-monitoring).
+:::
