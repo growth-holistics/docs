@@ -19,7 +19,7 @@ order_items | select(value: quantity * price) | sum(value)
 
 A metric that returns the running total of number of orders in 2023:
 ```jsx
-orders.total_orders 
+count(orders.id)
 | where(orders.created_at is @2023)
 | running_total(run: orders.created_at | month())
 ```
