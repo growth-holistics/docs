@@ -39,15 +39,6 @@ Think of workers as the staff behind the counters when you visit a bank: You que
 *Each Holistics customer (tenant) has a fixed number of workers* that can be adjusted/purchased. The more concurrent workers a tenant has, the higher volume of concurrent queries one can run.
 
 
-## Type of Job Queues
-
-*Each Holistics customer has their own job queue and workers*. This ensures one customer overloading the job queue will have zero to little effect to other customers’ system.
-
-Furthermore, depending on the nature of the job, it will be classified into different queues (or pools). For example, a **Report job** runs in a different queue than a **Data Transform job.**
-
-<img src="https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png" width="500" height="500"    />
-
-
 ## Life Cycle of a Job
 ![](https://cdn.holistics.io/docs/job-queue-system/job-statuses.png)
 
@@ -126,11 +117,13 @@ Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>creat
 </table>
 
 
+## Type of Job Queues
 
+*Each Holistics customer has their own job queue and workers*. This ensures one customer overloading the job queue will have zero to little effect to other customers’ system.
 
+Furthermore, depending on the nature of the job, it will be classified into different queues (or pools). For example, a **Report job** runs in a different queue than a **Data Transform job.**
 
-
-
+<img src="https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png" width="500" height="500"    />
 
 
 ## Default slots for specific job queues
