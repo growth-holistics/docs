@@ -4,7 +4,7 @@ title: 'Explore Expressions'
 
 Explore expressions are expressions that represent a Holistics [Explore](/docs/how-data-exploration-works).
 
-Explore Expressions are designed to be used as an intermediate representation of the Explore, which can be used to generate the final SQL query to be executed. When a user drag-and-drop a dimension or measure into the Explore, Holistics will generate an Explore expression and then use it to generate the final SQL query.
+Explore Expressions are designed to be used as an **intermediate representation of the Explore**, which can be used to generate the final SQL query to be executed. When a user drag-and-drops dimensions and/or measures into the Explore, Holistics will generate an Explore expression and then use it to generate the final SQL query.
 
 
 ### Structure
@@ -17,7 +17,7 @@ explore {
     }
     measures {
         measure1,
-        measure2
+        measure_name2: measure2 // you can also specify a custom name for the measure
         ...
     }
     filters { //optional
