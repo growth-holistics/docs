@@ -9,35 +9,27 @@ This is part of our beta expression language AQL.
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 
-:::tip Knowledge Checkpoint
-This documentation assumes you are familiar with the following concepts:
-- [expressions](/as-code/reference/expression)
-- [Dimensions & Measures](/docs/model-fields)
-- [Level of Details](/as-code/amql/level-of-detail)
-:::
-
-### Definition
-
-```jsx
-exclude(expression, grain, grain,...)
-```
-
+## Definition
 The macro `exclude()` is used when you want your measure to **not be evaluated against certain dimensions/grains**, even when that dimension/grain is present during exploration. All filters applied on the excluded dimensions are also ignored.
 
 This is useful when you mix an aggregation of a lower grain with a higher grain, like when calculating [Percent of Total](/as-code/guides/aql-percent-of-total)
 
-:::info
+**Syntax**
+:::tip
 `exclude_grains()`, `of_all()` are aliases of `exclude()`
 :::
+```jsx
+exclude(measure, model, dimension)
+```
 
-*Parameters*:
-- **expression**: an expression that you want to evaluate
-- **grain**: a Dimension or a Model that represents the grain that you want to exclude when evaluating the expression. Multiple grains can be specified and separated using commas.
-    - If the grain is a Dimension, it must be written as a field reference (like `orders.status`)
-    - If the grain is a Model, AQL will exclude all dimensions in that model, as well as all dimensions related to that model through an n-1 relationship. For example, if `orders` and `users` has n-1 relationship, then `orders.total_value | exclude(orders)` will exclude all dimensions in `orders`` and `users`.
+**Input**
+- *measure*: An AQL measure 
+- *model* (optional, repeated): The model that you want to exclude from the calculation, along with all dimensions within this model and related dimensions through an n-1 relationship
+- *dimension* (optional, repeated): The dimension  that you want to exclude from the calculation
 
-*Returns*:
-Expression
+**Output**
+
+A newly modified measure
 
 ## Examples
 

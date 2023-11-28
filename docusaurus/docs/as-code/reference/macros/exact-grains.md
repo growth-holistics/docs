@@ -8,7 +8,7 @@ This is part of our beta expression language AQL.
 [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
-### Definition
+## Definition
 Apply a measure to the data and group the result based on the provided dimensions, then return a new dimension. 
 
 `exact_grains` can be effectively used for [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---exact_grains) and [cohort analysis](/as-code/guides/aql-cohort-analysis) use cases
@@ -29,7 +29,7 @@ exact_grains(measure, dimension)
 A new dimension 
 
 ---
-### Examples
+## Examples
 The following example creates a dimension `customer_lifetime_value`, by dimensonalizing the measure total sales 
 ```jsx
 dimension customer_lifetime_value {
