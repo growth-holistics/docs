@@ -1,5 +1,5 @@
 ---
-title: 'The basic of Data Modeling'
+title: 'Data Modeling with AQL'
 ---
 (For doc writer) Adapted from: https://www.notion.so/holistics/AQL-Workshop-1-The-Fundamental-f123b96043a2483f9873ed55e8e56e84?pvs=4#f64b8e99ce9141038f6e6487546d5373
 

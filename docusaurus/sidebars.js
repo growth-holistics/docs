@@ -592,6 +592,13 @@ module.exports = {
                     'as-code/amql/level-of-detail'
                   ]
                 },
+              ]
+            },
+            {
+              type: 'category',
+              label: 'Internal Concepts',
+              link: { type: 'doc', id: 'as-code/amql/aql-internal-concepts'},
+              items: [
                 'as-code/amql/aql-concepts-origin',
               ]
             },
