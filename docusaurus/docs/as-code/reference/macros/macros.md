@@ -8,4 +8,4 @@ Macros are a special type of function that receives expressions instead of value
 - [eval](/as-code/reference/macros/eval)
 - [keep, keep_grains](/as-code/reference/macros/keep) 
 - [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude)
-- [exact_grains](/as-code/reference/macros/exact_grains)
+- [exact_grains](/as-code/reference/macros/exact-grains)
