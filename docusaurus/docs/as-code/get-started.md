@@ -95,7 +95,7 @@ values={[
   label: 'Users'
   description: ''
   data_source_name: 'demodb'
-  owner: 'thy.nh@holistics.io'
+  owner: 'email@holistics.io'
   table_name: '"ecommerce"."users"'
   ```
   **Step 3**:  Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model.
@@ -119,7 +119,7 @@ Model users {
   label: 'Users'
   description: ''
   data_source_name: 'demodb'
-  owner: 'thy.nh@holistics.io'
+  owner: 'email@holistics.io'
   table_name: '"ecommerce"."users"'
 
   dimension id {
@@ -199,7 +199,7 @@ type: 'query'
 label: 'Location'
 description: ''
 data_source_name: 'demodb'
-owner: 'thy.nh@holistics.io'
+owner: 'email@holistics.io'
 ```
 
 **Step 4**: Insert model name which will be then used inside the query
@@ -249,7 +249,7 @@ Model location {
   label: 'Location'
   description: ''
   data_source_name: 'demodb'
-  owner: 'thy.nh@holistics.io'
+  owner: 'email@holistics.io'
 
   models: [
     ecommerce_cities,
