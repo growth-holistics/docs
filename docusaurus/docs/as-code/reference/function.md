@@ -40,7 +40,7 @@ Metric functions transform an input metric expression into another metric expres
 | [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
 | [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
 | [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
-| [running_total](as-code/reference/running-total) | `running_total(measure, running_dimension)`| Returns a running total measure|
+| [running_total](as-code/reference/running-total.md) | `running_total(measure, running_dimension)`| Returns a running total measure|
 
 
 ### [Aggregation Functions](/as-code/reference/aggregator-functions)

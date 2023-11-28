@@ -27,6 +27,9 @@ or an arithmetic combination of aggregation expressions:
 // difference between average order value and average discount
 avg(orders.total_value) - avg(orders.discount)
 
+// average price of products
+sum(products.price) / count(products.id)
+
 // country order percentagage
 count(orders.id) * 1.0 /
   (count(orders.id) | of_all(countries))

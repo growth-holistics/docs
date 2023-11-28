@@ -1,0 +1,12 @@
+---
+title: 'AQL Metrics'
+---
+
+Metrics are the central part of AQL's design. The core objectives of AQL is to provide you with abilities to freely define, manipulate and reuse metrics with ease. This documentation section will provide you with necessary knowledge to define and use AQL metrics effectively.
+
+## Metric-centric vs Table-centric
+> Moving from table-centric thinking to metrics-centric thinking is like moving from Assembly to C, or from C to Python. You’re going up the abstraction levels, getting closer to the business logic, and leaving the technical semantics behind.
+
+## Documentation structure
+* In [Creating and Using AQL Metrics](/as-code/amql/creating-using-metrics), you will learn the general flow of how to define and use AQL metrics
+* In [Metrics by Examples](/as-code/amql/metrics-by-example), you will learn the types of metrics supported in AQL through concrete examples
