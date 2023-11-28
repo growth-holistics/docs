@@ -2,14 +2,11 @@
 title: 'AQL Metrics'
 ---
 
-## Introduction
+Metrics are the central part of AQL's design. The core objectives of AQL is to provide you with abilities to freely define, manipulate and reuse metrics with ease. This documentation section will provide you with necessary knowledge to define and use AQL metrics effectively.
 
-## Creating a metric
+## Metric-centric vs Table-centric
+> Moving from table-centric thinking to metrics-centric thinking is like moving from Assembly to C, or from C to Python. You’re going up the abstraction levels, getting closer to the business logic, and leaving the technical semantics behind.
 
-* Step 0: Identify the business question that you want to answer with the metric. For example, you want to see the average order value of each user over time and across different countries.
-* Step 1: Identify the aggregation logic that you want to represent in the metric. For example, you want to create a metric that represents the average order value of a user, which is the average of the total value of all orders placed by that user. This means you need to use the `avg` aggregation function.
-* Step 2: Identify the source table(s) that you want to aggregate from. For example, you want to aggregate from the `orders` table. This is called the [source table expression](/as-code/reference/metric-expression#source-table-expression) of the metric.
-* Step 3: Identify the additional context that you want to add to the metric. For example, you want to only consider male users, or you want to additionally calculate the percentage of total of each user's average order value across all countries.  This is called the [metric context](/as-code/reference/metric-expression#metric-context) of the metric and can be manipulated using [metric functions](/as-code/reference/metric-function).
-
-## Using the metric
-
+## Documentation structure
+* In [Creating and Using AQL Metrics](/as-code/amql/creating-using-metrics), you will learn the general flow of how to define and use AQL metrics
+* In [Metrics by Examples](/as-code/amql/metrics-by-example), you will learn the types of metrics supported in AQL through concrete examples
