@@ -8,10 +8,6 @@ This is part of our beta expression language AQL.
 [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
-:::warning NOTE
-When dealing with aggregation expressions or measures that result in single scalar values upon rendering, it is important to note that `filter()` cannot be directly applied. In such cases, a recommended approach is to use `where()` to modify the original aggregation expression
-:::
-
 
 ## Definition 
 Apply one or multiple conditions on a table and return another table
