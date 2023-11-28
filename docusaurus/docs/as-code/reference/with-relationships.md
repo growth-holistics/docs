@@ -9,25 +9,25 @@ This is part of our beta expression language AQL.
 :::
 
 ## Definition
+Specifies existing relationships to activate during calculating the measure
 
+This function comes into handy when you have 2 tables that are connected through multiple paths, where only one path can be activated to avoid [ambiguous path](/docs/relationships-in-dataset.md#ambiguity-in-join-paths).
+
+**Syntax**
 ```jsx
-with_relationships(measure, relationship1, relationship2, [,...])
+with_relationships(measure, relationship)
 ```
+
+**Input**
 :::note
 `with_relationships` can only received the relationships that are already defined in the dataset.
 :::
-Specifies  existing relationships that are used to calculate a specific measure. 
+- *measure*: A measure that you want to override the relationships
+- *relationship* (repeated): The defined relationship to be retrieved
 
-This function comes into handy when you have 2 tables that are linked by more than one relationship, and only one of them can be activated to avoid [ambiguous path](/docs/relationships-in-dataset.md#ambiguity-in-join-paths). In such cases, `with_relationships` can be used to decide which relationships to activate during the execution
+**Output**
 
-## Parameters
- Param | Definition | 
-| --- | --- | 
-| `measure` | A measure that you want to override the relationships. |
-| `relationship` | The defined relationship(s) to be retrieved. |
-
-## Return values
-`measure` with the specified relationships.
+Measure with specified relationships
 
 ---
 ## Examples

@@ -2,28 +2,25 @@
 title: "relative_period"
 ---
 
-## Definition
-
 :::tip
   Holistics has also supported Period-over-Period on UI via [dashboard-level PoP](/docs/dashboard-period-over-period) and [widget-level PoP](/docs/reporting/period-over-period) which use `exact_period()` and `relative_period()` behind the scene
 :::
-
-```jsx
-relative_period(measure, time_dimension, interval)
-```
-
+## Definition
 Takes one measure and calculates it within a relative interval from the time condition in the reporting. 
 
 Use filtering in reporting to apply your time condition for one measure, then use another measure with `relative_period()` to compare period-over-period
 
-## Parameters
-| Parameter | Description| 
-| --- | --- |
-| `measure` | A measure that is pre-defined in the preceding expression or the modeling layer |
-| `time_dimension` | A pre-defined datetime/date dimension that is used for shifting |
-| `time_interval` | A relative interval for shifting from the time condition. |
+**Syntax**
+```jsx
+relative_period(measure, time_dimension, interval)
+```
 
-## Return value
+**Input**
+- measure: A measure that is pre-defined in the preceding expression or the modeling layer
+- time_dimension: A pre-defined datetime/date dimension that is used for shifting
+- time_interval: A relative interval for shifting from the time condition. E.g. `interval(-1 month)`
+
+**Output**
 
 The same measure calculated with shifting time
 
@@ -83,12 +80,14 @@ Compare `total_orders` from with the preceding month
 
 <br />
 
+### On time-series dimension 
 Compare `total_orders` week-by-week with the previous month 
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-3.png" / >
 </div>
 
+### On categorical dimension
 Compare `total_orders` with the previous month for each continent
 
 <div style={{textAlign: 'center'}}>

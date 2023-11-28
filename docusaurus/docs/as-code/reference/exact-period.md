@@ -7,23 +7,19 @@ title: "exact_period"
 :::
 
 ## Definition
+Takes one measure and calculates it within a custom period. `exact_period()`  can be used to compare with the same measure in the reporting layer which has a time condition applied
 
-
+**Syntax**
 ```jsx
 exact_period(measure, time_dimension, time_range) 
 ```
 
-Takes one measure and calculates it within a custom period. `exact_period()`  can be used to compare with the same measure in the reporting layer which has a time condition
+**Input**
+- *measure*: A measure that is pre-defined in the preceding expression or the modeling layer 
+- *time_dimension*: A pre-defined datetime/date dimension that is used for shifting 
+- *time_range*: A datetime literal that specifies an exact time range for shifting. E.g. `@2022-04-01`, `@2022`, `@(last 2 weeks)` 
 
-## Parameters
-
-| Parameter | Description| 
-| --- | --- |
-| measure | A measure that is pre-defined in the preceding expression or the modeling layer |
-| time_dimension | A pre-defined datetime/date dimension that is used for shifting |
-| time_range | A datetime literal that specifies an exact time range for shifting. E.g. `@2022-04-01`, `@2022`, `@(last 2 weeks)` |
-
-## Return value
+**Output**
 
 The same measure calculated in a custom period.
 
