@@ -1,6 +1,11 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+  - src: /docs/other-widget-operations
+    dst: /docs/add-widget#resize-widget
+
+  - src: /docs/billing-and-subscriptions/cancel-a-subscription
+    dst: /docs/billing-and-subscriptions/manage-subscription
 
   - src: /docs/data-manager/
     dst: https://docs-v2.holistics.io/docs/data-manager

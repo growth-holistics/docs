@@ -39,9 +39,10 @@ module.exports = {
           label: 'By DBs',
           items: [
             'docs/connect/databases/amazon-athena',
-            'docs/connect/databases/bigquery',
-            'docs/connect/databases/snowflake',
             'docs/connect/databases/azure-mssql',
+            'docs/connect/databases/bigquery',
+            'docs/connect/databases/databricks',
+            'docs/connect/databases/snowflake',
             'docs/connect/databases/sql-server',
           ],
         },
@@ -109,7 +110,6 @@ module.exports = {
           link: { type: 'doc', id: 'docs/datasets' },
           items: [
             'docs/relationships-in-dataset',
-            'docs/dataset-view',
             'docs/data-exploration-actions',
           ]
         },
@@ -130,10 +130,9 @@ module.exports = {
         {
           type: 'category',
           label: 'Dashboard Widgets',
-          link: { type: 'doc', id: 'docs/widget-types' },
           items: [
+            'docs/widget-types',
             'docs/add-widget',
-            'docs/other-widget-operations'
           ]
         },
         {
@@ -393,7 +392,7 @@ module.exports = {
       // link: { type: 'doc', id: 'docs/billing-and-subscriptions/subscribe-to-a-plan' },
       items: [
         'docs/billing-and-subscriptions/subscribe-to-a-plan',
-        'docs/billing-and-subscriptions/cancel-a-subscription',
+        'docs/billing-and-subscriptions/manage-subscription',
         'docs/billing-and-subscriptions/billing',
       ]
     },
@@ -494,6 +493,7 @@ module.exports = {
         'as-code/reporting-validation',
         'as-code/development/index-aml-file',
         'as-code/query-parameters',
+        'as-code/dataset-view',
       ],
     },
     {
@@ -518,7 +518,8 @@ module.exports = {
       label: 'Analytics Use Cases',
       items: [
         'as-code/guides/aql-percent-of-total',
-        'as-code/guides/aql-acquisition-cohort',
+        'as-code/guides/aql-cohort-analysis',
+        // 'as-code/guides/aql-acquisition-cohort',
       ],
     },
     {
@@ -656,7 +657,7 @@ module.exports = {
                       items: [
                         'as-code/reference/macros/exclude',
                         // 'as-code/reference/macros/keep', // Not publish for now
-                        'as-code/reference/macros/exact_grains',
+                        'as-code/reference/macros/exact-grains',
                         'as-code/reference/macros/eval',
                       ]
                     },

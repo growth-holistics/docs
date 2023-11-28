@@ -28,7 +28,7 @@ LOD Functions modify the [Level of Detail](/as-code/amql/level-of-detail) of a m
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
-| [exact_grains](/as-code/reference/macros/exact_grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
+| [exact_grains](/as-code/reference/macros/exact-grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
 | [eval](/as-code/reference/macros/eval.md) | `eval(expression, context1, context2, [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
 
 ### Window Functions

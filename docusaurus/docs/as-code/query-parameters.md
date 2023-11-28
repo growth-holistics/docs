@@ -2,11 +2,6 @@
 title: "Query Parameters"
 description: "Query Parameters allow passing user inputs directly into modeling layer (model's SQL) at runtime. This enables analysts to build more flexible and powerful reports."
 ---
-:::info
-This feature is currently in beta. [Sign up for beta access](https://form.jotform.com/230511857392457?betaFeature=Query%20Parameter).
-
-[Discuss in community](https://community.holistics.io/t/upcoming-launch-dynamic-models-aka-query-parameters/1341).
-:::
 
 <video src="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4" width="85%" autoplay="autoplay" muted loop controls>
 

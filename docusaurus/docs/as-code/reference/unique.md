@@ -10,35 +10,21 @@ This is part of our beta expression language AQL.
 :::
 
 ## Definition
+Remove data with duplicated values 
+
+**Syntax**
 ```jsx
-unique(table, field1, field2, [,...])
+unique(table, field)
 ```
 
-Return a set of unique values
 
-## Parameter
+**Input**
+- *table*: A model reference or the returned value from a previous expression
+- *field* (repeated): Field to be retrieved from model reference or from previous expression
 
-<table>
-  <thead>
-    <tr>
-      <th>Param</th>
-      <th>Definition</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>table</td>
-      <td>Indicates a model reference or the returned value from a previous expression. This can also be passed using pipe <code>|</code></td>
-    </tr>
-    <tr>
-      <td>field</td>
-      <td>Field to be retrieved from model reference or from previous expression</td>
-    </tr>
-  </tbody>
-</table>
+**Output**
 
-## Return values
-A `Table` object with unique values
+New deduplicated table 
 
 ## Examples
 
@@ -46,23 +32,13 @@ De-duplicate records from a large transaction table before performing aggregatio
 
 
 ```jsx
-measure total_sales {
-  label: 'Total Sales'
-  type: 'number'
-  definition: @aql
-    unique(order_items, id)
-    | select(order_items, quantity * price)
-    | sum()
-  ;;
-}
+unique(order_items, id)
+| select(order_items, quantity * price)
+| sum()
 ```
 
 Count unique combinations of product and country
 
 ```jsx
-measure count_country_product {
-  label: 'Count Country Product'
-  type: 'number'
-  definition: @aql unique(order_items, country_id, product_id) | count() ;;
-}
+unique(order_items, country_id, product_id) | count()
 ```

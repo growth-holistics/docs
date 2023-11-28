@@ -11,13 +11,15 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## What is the Job Monitoring Dashboard?
 
-The Job Monitoring Dashboard records in realtime every job executed against your:
-
-- Resources
-- Timestamp of dates and times
-- Pending duration
-- Status
-- The user who triggered the jobs.
+The Job Monitoring Dashboard records in realtime every job executed in your Holistics workspace.
+It includes helpful details such as:
+- **Source** of the job
+- **Timestamps** (creation, start, end)
+- **Durations**
+  - Pending duration: How long the job waited in the queue
+  - Running duration: How long the job ran
+- **Status** of the job
+- **User** who triggered the job.
 
 There is also a built-in filter to help you query the records you need.
 

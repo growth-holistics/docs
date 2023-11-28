@@ -138,4 +138,14 @@ Do note that the price shown within the Holistics billing page is what you will 
 You account may have a custom deal with Holistics, please contact our support team at support@holistics.io for more details.
 
 ### Switching to Monthly or Annual Subscription
-At the moment, this is not yet self-service accessible. Please contact your account manager or any of your admins can send an in-app support ticket with the Subcription/Billing ticket type and request to switch to a monthly or annual subscription.
+![](https://cdn.holistics.io/docs/billing/billing-page.png)
+You can switch between monthly and annual subscriptions directly from the in-app billing page (for applicable plans). 
+
+Plese keep in the mind the following important points:
+- **Renewal Date Change**: Switching your subscription will change the renewal date to the current date.
+
+- **Pro-Rated Credits**: The previous subscription will be pro-rated, and the remaining value will be applied as credits toward the new subscription.
+
+
+For assistance or specific requests, contact your account manager or submit a support ticket in-app under the Subscription/Billing category.
+

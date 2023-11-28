@@ -58,8 +58,8 @@ Model order_items {
     ...
     measure total_sales {...}
 
-    measure _total_sales_all_items {
-      label: 'Total Sales of All Items'
+    measure _total_sales_of_all {
+      label: 'Total Sales of All'
       definition: @aql sum(order_items.amount) | of_all(order_items.id) ;;
     }
   }
@@ -68,7 +68,7 @@ Model order_items {
   <img src="https://cdn.holistics.io/guides/aql-pot/step2.png" width="700" height="700"></img>
   
 
-3. Finally, the Percent of Total is determined by dividing the `total_sales` by `total_sales_of_all`. Since `total_sales_of_all` remains constant, the percent of total will adjust according to `total_sales` measure and its corresponding dimension 
+3. Finally, the Percent of Total is determined by dividing the `total_sales` by `_total_sales_of_all`. Since `_total_sales_of_all` remains constant, the percent of total will adjust according to `total_sales` measure and its corresponding dimension 
   ```jsx
   Model order_items {
     measure total_sales {...}
@@ -84,7 +84,8 @@ Model order_items {
   <img src="https://cdn.holistics.io/guides/aql-pot/step3.png" width="800" height="800"></img>
 
 ---
-For a more straightforward syntax, the entire steps described above can be condensed into this single-line expression.
+
+The entire steps described above can also be straightforwardly condensed into one single-line expression.
 
 <Tabs defaultValue="1.0"
 values={[

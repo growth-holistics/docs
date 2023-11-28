@@ -39,15 +39,6 @@ Think of workers as the staff behind the counters when you visit a bank: You que
 *Each Holistics customer (tenant) has a fixed number of workers* that can be adjusted/purchased. The more concurrent workers a tenant has, the higher volume of concurrent queries one can run.
 
 
-## Type of Job Queues
-
-*Each Holistics customer has their own job queue and workers*. This ensures one customer overloading the job queue will have zero to little effect to other customers’ system.
-
-Furthermore, depending on the nature of the job, it will be classified into different queues (or pools). For example, a **Report job** runs in a different queue than a **Data Transform job.**
-
-<img src="https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png" width="500" height="500"    />
-
-
 ## Life Cycle of a Job
 ![](https://cdn.holistics.io/docs/job-queue-system/job-statuses.png)
 
@@ -126,93 +117,103 @@ Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>creat
 </table>
 
 
+## Type of Job Queues
 
+*Each Holistics customer has their own job queue and workers*. This ensures one customer overloading the job queue will have zero to little effect to other customers’ system.
 
+Furthermore, depending on the nature of the job, it will be classified into different queues (or pools). For example, a **Report job** runs in a different queue than a **Data Transform job.**
 
-
-
+<img src="https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png" width="500" height="500"    />
 
 
 ## Default slots for specific job queues
-
-Refer to this [docs](default-configurations#job-queue-workers) for the detailed list of queues and their default worker count for each account.
-
-
-<!-- ### Normal Queue
+Below is the default list of job queues and their default worker count. This is a soft limit, which means that it can be increased by purchasing more workers. 
 
 <table>
 <thead>
-<tr>
+  <tr>
     <th>Queue</th>
     <th>Default Slot</th>
     <th>Action included</th>
-</tr>
+  </tr>
 </thead>
 <tbody>
-<tr>
+  <tr>
     <td>Default</td>
-    <td>5</td>
+    <td>20</td>
     <td>1. Create/Update Custom Field
     <br/>2. Refresh Models and Dependant Models
-    <br/>3. Run Adhoc Query
-    <br/>4. Explore Dataset
     </td>
-</tr>
-<tr>
+  </tr>
+  <tr>
+    <td>Adhoc Query</td>
+    <td>5</td>
+    <td>1. Adhoc SQL executions
+      <br/>2. Dataset explorations
+    </td>
+  </tr>
+  <tr>
     <td>Filter</td>
     <td>3</td>
     <td>1. Filter suggestion
-    <br/> 2. Process filter in Dashboard
+      <br/> 2. Process filter in Dashboard
     </td>
-</tr>
-<tr>
+  </tr>
+  <tr>
     <td>Report</td>
-    <td>10</td>
+    <td>15</td>
     <td>Execute report/widget</td>
-</tr>
-<tr>
+  </tr>
+  <tr>
     <td>Prefetch</td>
-    <td>2</td>
-    <td>1. Synchronize Schema <br/>2. Prefetch Filter Cache  </td>
-</tr>
-<tr>
+    <td>12</td>
+    <td>1. Prefetch Filter Cache <br/>2. Preload Dashboard  </td>
+  </tr>
+  <tr>
     <td>Preview</td>
     <td>3</td>
-    <td>1. Validate Data Import <br/>2. Preview Report/Query</td>
-</tr>
-<tr>
+    <td>1. Validate Data Import <br/>2. Preview Report/Query (Holistics Version &lt; 3.0)</td>
+  </tr>
+  <tr>
     <td>Export</td>
     <td>10</td>
     <td>1. Export Dashboard <br/> 2. Export Dashboard Widget/Report</td>
-</tr>
-<tr>
+  </tr>
+  <tr>
     <td>Email Schedule</td>
     <td>2</td>
     <td>Executing schedule (Email, Slack, SFTP, Google Sheet)</td>
-</tr>
-<tr>
-    <td>Data Import</td>
+  </tr>
+  <tr>
+    <td>Data Source</td>
+    <td>15</td>
+    <td>1. Test Data Source connection
+      <br/>2. Synchronize database schema
+    </td>
+  </tr>
+  <tr>
+    <td>Data Import (Version 3.0 and below)</td>
     <td>2</td>
     <td>Executing Data Import</td>
-</tr>
-<tr>
+  </tr>
+  <tr>
     <td>Data Transform</td>
     <td>2</td>
     <td>Executing Data Transform (or Storage Settings)</td>
-</tr>
-<tr>
+  </tr>
+  <tr>
     <td>Validate</td>
     <td>5</td>
     <td>1. Validate Table Structure in Data Transform 
     <br/>2. Validate Query in Data Transform
     <br/>3. Preview Data Transform
     </td>
-</tr>
+  </tr>
 </tbody>
 </table>
 
 
-### Embed Analytics Queue
+
 <table>
 <thead>
   <tr>
@@ -231,13 +232,16 @@ Refer to this [docs](default-configurations#job-queue-workers) for the detailed 
     </td>
   </tr>
 </tbody>
-</table> -->
+</table>
 
 
+If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
 
+Your account’s configuration might be different from the default above. Please contact us by sending an email to support@holistics.io to find out your current setup.
 
+Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
 
-
-
-
-
+## Monitoring
+:::info
+To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](job-monitoring).
+:::

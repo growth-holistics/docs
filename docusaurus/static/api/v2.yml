@@ -193,6 +193,7 @@ components:
           transform_pop_relative: '#/components/schemas/TransformPopRelative'
           transform_pop_absolute: '#/components/schemas/TransformPopAbsolute'
           transform_pop_none: '#/components/schemas/TransformPopNone'
+          transform_date_drill: '#/components/schemas/TransformDateDrill'
           none: '#/components/schemas/None'
       required:
         - operator
@@ -563,6 +564,22 @@ components:
             operator: transform_pop_none
             values: null
         - $ref: '#/components/schemas/Condition'
+    TransformDateDrill:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            values:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConditionValue'
+              minItems: 1
+              maxItems: 1
+          example:
+            operator: transform_date_drill
+            values:
+              - datetrunc month
+        - $ref: '#/components/schemas/Condition'
     None:
       type: object
       allOf:
@@ -858,17 +875,33 @@ components:
                       - type: integer
         - $ref: '#/components/schemas/FilterSource'
     FieldPath:
-      type: object
-      properties:
-        field_name:
-          type: string
-        model_id:
-          anyOf:
-            - type: string
-            - type: integer
-        data_set_id:
-          type: integer
-          nullable: true
+      anyOf:
+        - type: object
+          properties:
+            field_name:
+              type: string
+            model_id:
+              type: integer
+              nullable: true
+            data_set_id:
+              type: integer
+              nullable: true
+            is_metric:
+              type: boolean
+              nullable: true
+        - type: object
+          properties:
+            field_name:
+              type: string
+            model_id:
+              type: string
+              nullable: true
+            data_set_id:
+              type: integer
+              nullable: true
+            is_metric:
+              type: boolean
+              nullable: true
     DmFieldFilterSource:
       type: object
       allOf:
@@ -1572,6 +1605,7 @@ components:
           enum:
             - EmailDest
             - SlackDest
+            - WebhookDest
       required:
         - type
     DataAlertEmailDest:
@@ -1623,6 +1657,17 @@ components:
         - $ref: '#/components/schemas/DataAlertDest'
       required:
         - slack_channels
+    DataAlertWebhookDest:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            endpoint:
+              type: string
+              description: webhook endpoint
+        - $ref: '#/components/schemas/DataAlertDest'
+      required:
+        - endpoint
     VizCondition:
       type: object
       properties:
@@ -1630,21 +1675,7 @@ components:
           type: integer
           description: Unique viz condition identifier
         field_path:
-          anyOf:
-            - type: object
-              properties:
-                field_name:
-                  type: string
-                model_id:
-                  type: integer
-                  nullable: true
-            - type: object
-              properties:
-                field_name:
-                  type: string
-                model_id:
-                  type: string
-                  nullable: true
+          $ref: '#/components/schemas/FieldPath'
         aggregation:
           description: >-
             the aggregation that will be applied on the field when processing
@@ -1706,11 +1737,13 @@ components:
           oneOf:
             - $ref: '#/components/schemas/DataAlertEmailDest'
             - $ref: '#/components/schemas/DataAlertSlackDest'
+            - $ref: '#/components/schemas/DataAlertWebhookDest'
           discriminator:
             propertyName: type
             mapping:
               EmailDest: '#/components/schemas/DataAlertEmailDest'
               SlackDest: '#/components/schemas/DataAlertSlackDest'
+              WebhookDest: '#/components/schemas/DataAlertWebhookDest'
         dynamic_filter_presets:
           type: array
           items:
@@ -2200,25 +2233,46 @@ components:
         - name
         - attribute_type
         - label
-    UserAttributeEntry:
+    RecordError:
+      type: object
+      description: Error when saving a record
+      allOf:
+        - type: object
+          properties:
+            type:
+              type: string
+              enum:
+                - RecordError
+        - type: object
+          properties:
+            record:
+              description: Detailed errors of the record being created/updated.
+              type: object
+              properties:
+                base:
+                  description: >-
+                    Overall errors of the whole record (not specific to a single
+                    field).
+                  type: array
+                  items:
+                    type: string
+              additionalProperties:
+                description: Errors of a specific field.
+                type: array
+                items:
+                  type: string
+        - $ref: '#/components/schemas/BaseError'
+    UserAttributeEntryOutput:
       type: object
       properties:
-        id:
-          type: number
-          nullable: true
         user_attribute_id:
           type: number
-        entry_type:
+        input_type:
           type: string
           enum:
             - manual
             - inherit
             - all
-        values:
-          type: array
-          items:
-            type: string
-          nullable: true
         subject_type:
           type: string
           enum:
@@ -2228,7 +2282,7 @@ components:
           type: number
       required:
         - user_attribute_id
-        - values
+        - input_type
         - subject_type
         - subject_id
     UserAttributeEntryInput:
@@ -2243,7 +2297,7 @@ components:
             type: object
             allOf:
               - properties:
-                  entry_type:
+                  input_type:
                     type: string
                     enum:
                       - manual
@@ -2272,7 +2326,6 @@ components:
             required:
               - user_attribute_id
               - user_attribute_name
-              - values
               - subject_type
               - subject_id
       required:
@@ -2320,35 +2373,22 @@ components:
       required:
         - resource_type
         - resource_id
-    RecordError:
+    JobQueue:
       type: object
-      description: Error when saving a record
-      allOf:
-        - type: object
-          properties:
-            type:
-              type: string
-              enum:
-                - RecordError
-        - type: object
-          properties:
-            record:
-              description: Detailed errors of the record being created/updated.
-              type: object
-              properties:
-                base:
-                  description: >-
-                    Overall errors of the whole record (not specific to a single
-                    field).
-                  type: array
-                  items:
-                    type: string
-              additionalProperties:
-                description: Errors of a specific field.
-                type: array
-                items:
-                  type: string
-        - $ref: '#/components/schemas/BaseError'
+      properties:
+        id:
+          type: integer
+        queue:
+          type: string
+        total_workers:
+          type: integer
+        busy_workers:
+          type: integer
+      required:
+        - id
+        - queue
+        - total_workers
+        - busy_workers
   parameters:
     Before:
       name: before
@@ -3182,6 +3222,8 @@ paths:
                     $ref: '#/components/schemas/DataAlert'
                 required:
                   - data_alert
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
     delete:
       operationId: DataAlerts_Delete
       summary: Delete a Data Alert
@@ -3696,6 +3738,29 @@ paths:
         '422':
           description: Unable to locate invitation
           $ref: '#/components/responses/InvalidOperationError'
+  /users/{id}/revoke_authentication_token:
+    parameters:
+      - $ref: '#/components/parameters/ResourceId'
+    post:
+      operationId: Users_RevokeAuthenticationToken
+      summary: >-
+        Revoke user API key. \n Admin can revoke all users' tokens. Users can
+        revoke their tokens.
+      tags:
+        - Users
+      responses:
+        '200':
+          description: User token was revoked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '403':
+          description: You don't have permission to revoke this user authentication token
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          description: User not found
+          $ref: '#/components/responses/NotFoundError'
   /users/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
@@ -3822,7 +3887,7 @@ paths:
       operationId: UserAttributes_List
       summary: List User Attributes include System Attributes
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       parameters:
         - $ref: '#/components/parameters/Before'
         - $ref: '#/components/parameters/After'
@@ -3851,7 +3916,7 @@ paths:
       operationId: UserAttributes_Create
       summary: Create a User Attribute
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       requestBody:
         content:
           application/json:
@@ -3889,7 +3954,7 @@ paths:
       operationId: UserAttributes_Update
       summary: Update a User Attribute
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       requestBody:
         content:
           application/json:
@@ -3922,7 +3987,7 @@ paths:
       operationId: UserAttributes_Delete
       summary: Delete a User Attribute
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       responses:
         '200':
           description: User Attribute was deleted successfully
@@ -3941,9 +4006,9 @@ paths:
   /user_attribute_entries:
     get:
       operationId: UserAttributeEntries_List
-      summary: List of User Attribute Entries, include System Attribute Entries
+      summary: List User Attribute Entries
       tags:
-        - User Attribute Entries
+        - User Attributes (Beta)
       parameters:
         - name: subject_type
           in: query
@@ -3973,8 +4038,52 @@ paths:
                       user_attribute_entries:
                         type: array
                         items:
-                          $ref: '#/components/schemas/UserAttributeEntry'
+                          $ref: '#/components/schemas/UserAttributeEntryOutput'
                   - $ref: '#/components/schemas/PaginationCursor'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+  /user_attribute_entries/computed_values:
+    get:
+      operationId: UserAttributeEntries_ComputedValues
+      summary: Computed User Attribute Values
+      tags:
+        - User Attributes (Beta)
+      parameters:
+        - name: subject_type
+          in: query
+          description: Subject type
+          schema:
+            type: string
+            enum:
+              - User
+              - Group
+          required: true
+        - name: subject_id
+          in: query
+          description: Subject Id
+          schema:
+            type: number
+          required: true
+      responses:
+        '200':
+          description: Computed values of user attribute
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_attribute_values:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+                    example:
+                      user_attribute_name_1:
+                        - value_1
+                        - value_2
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '403':
@@ -3984,7 +4093,7 @@ paths:
       operationId: UserAttributeEntries_Upsert
       summary: Upsert User Attribute Entries
       tags:
-        - User Attribute Entries
+        - User Attributes (Beta)
       requestBody:
         required: true
         content:
@@ -4002,7 +4111,7 @@ paths:
                   user_attribute_entries:
                     type: array
                     items:
-                      $ref: '#/components/schemas/UserAttributeEntry'
+                      $ref: '#/components/schemas/UserAttributeEntryOutput'
         '400':
           $ref: '#/components/responses/InvalidParametersError'
         '401':
@@ -4392,7 +4501,7 @@ paths:
           $ref: '#/components/responses/InvalidParametersError'
     delete:
       operationId: Groups_Delete
-      summary: Delete a Groups
+      summary: Delete a Group
       tags:
         - Groups
       responses:
@@ -4444,7 +4553,7 @@ paths:
           type: integer
     post:
       operationId: Groups_AddUser
-      summary: Add User to Group
+      summary: Add a user to a group
       tags:
         - Groups
       responses:
@@ -4485,6 +4594,32 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /job_queues:
+    get:
+      operationId: JobQueues_List
+      summary: List job queues information
+      tags:
+        - Jobs
+      responses:
+        '200':
+          description: >-
+            List job queues with their number of total workers and number of
+            busy workers.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_queues:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/JobQueue'
+                required:
+                  - job_queues
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
 tags:
   - name: Errors
     description: >

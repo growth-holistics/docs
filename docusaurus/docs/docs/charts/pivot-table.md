@@ -57,7 +57,7 @@ To enable Sub-totals for Pivot Table, you can **open the Styling tab** **> Enabl
 
 - Pagination Size: Number of rows displayed per page of table
 - Display empty cell as 0: Enable it if you want to convert your empty cell to zero 
-- Row Height: Clip (single-line) or wrap (multiple-line) long-content cell 
+- Row Height: Clip (single-line) or wrap (multiple-line) long-content cell. We recommend Single-line option for better performance 
 
 ### Conditional Formatting
 
