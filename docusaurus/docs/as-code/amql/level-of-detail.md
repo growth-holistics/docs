@@ -54,7 +54,7 @@ Currently, Holistics AQL supports the calculation on different LoD via the follo
 
 - [`of_all()` macro](/as-code/reference/macros/exclude): Used when your Calculation LoD is **lower** than Visualization LoD
 - **Nested Aggregation**: Used when your Calculation LoD is **higher** than Visualization LoD
-- [`exact_grains() macro`](/as-code/reference/macros/exact_grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
+- [`exact_grains() macro`](/as-code/reference/macros/exact-grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
 
 In the next part, we will go through the usage of each feature.
 

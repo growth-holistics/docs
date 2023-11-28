@@ -641,7 +641,7 @@ module.exports = {
                       items: [
                         'as-code/reference/macros/exclude',
                         // 'as-code/reference/macros/keep', // Not publish for now
-                        'as-code/reference/macros/exact_grains',
+                        'as-code/reference/macros/exact-grains',
                         'as-code/reference/macros/eval',
                       ]
                     },

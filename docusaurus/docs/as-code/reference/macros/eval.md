@@ -9,30 +9,24 @@ This is part of our beta expression language AQL.
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 
-:::tip Knowledge Checkpoint
-This documentation assumes you are familiar with the following concepts:
-- [Expression](/as-code/reference/expression)
-- [Context](/as-code/amql/aql-concepts-context)
-- [Level of Details](/as-code/amql/level-of-detail)
-:::
 
-### Definition
+## Definition
+Apply metric function(s) to modify the original measure 
 
+**Syntax**
 ```jsx
-eval(expression, context modifier(s)) -> expression
+eval(measure, metric_function)
 ```
 
-`eval()` function will create a new **context** with the **context modifier(s)** applied, and then evaluate the **expression** within the newly created context.
+**Input**
+- *measure*: A define AQL measure
+- *metric_function* (repeated): A [metric functions](/as-code/reference/metric-function.md) to modify the measure. E.g. `with_relationships`, `exact_grains`, etc.
 
-*Parameters*:
-- expression: a valid AQL expression
-- context modifier(s): can be `keep`, `keep_grain`, `exclude`, `exclude_grain`, `of_all`...
+**Output**
 
-*Returns:*
-A new expression
+A newly modifed measure  
 
----
-### Examples
+## Examples
 
 Let’s say you want to calculate the percentage of sales contributed by each country in your E-commerce business.
 
@@ -56,7 +50,4 @@ Technically, the `eval()` function will create a new aggregation context for the
 
 For more information about context modifiers, you can refer to the following docs:
 
-- [keep, keep_grains](/as-code/reference/macros/keep)
 - [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude)
-
-For a detailed example of how to use `eval()` in a real use case, please check out the [Percent of Total](/as-code/guides/aql-percent-of-total) guide.
