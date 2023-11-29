@@ -24,15 +24,16 @@ There are 2 methods to connect SQL database to Holistics:
 
 Holistics currently support the following SQL databases:
 
-- PostgreSQL
-- MySQL
-- Microsoft SQL Server
-- Google BigQuery
-- Amazon Redshift
-- Snowflake
-- Presto
-- Clickhouse
 - Amazon Athena
+- Amazon Redshift
+- Clickhouse
+- Databricks
+- Google BigQuery
+- Microsoft SQL Server
+- MySQL
+- PostgreSQL
+- Presto
+- Snowflake
 
 (For list of features we supported for each database, [click here](/docs/connect/databases-supported.md))
 
