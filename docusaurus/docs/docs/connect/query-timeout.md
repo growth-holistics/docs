@@ -13,28 +13,30 @@ Open the data source setting and enter the limit time in milliseconds:
 # How It Works
 
 When your query reaches the timeout limit, an error will be raised:
+- **AWS Athena**: `Query <query_id> exceeded the query timeout of <timeout_value>ms`
+- **BigQuery**: `execution expired`
+- **ClickHouse**: `Code: 159. DB::Exception: Timeout exceeded`
+- **Databricks**: `Error from server: error code: '0' error message: 'Statement has timed out after <timeout_value> seconds`
+- **Microsoft SQL Server**: `Adaptive Server connection timed out`
+- **MySQL**: `ERROR: Query execution was interrupted, maximum statement execution time exceeded`
+- **PostgreSQL**: `ERROR: canceling statement due to statement timeout`
+- **RedShift**: `ERROR: Query canceled on user's request`
+- **Snowflake**: `Error when executing SQL: (snowflake-sdk code: 000630) Statement reached its statement or warehouse timeout of <timeout_value> second(s) and was canceled.`
 
-- In **PostgreSQL**: `ERROR: canceling statement due to statement timeout`
-- In **RedShift**: `ERROR: Query canceled on user's request`
-* In **BigQuery**: `execution expired`
-* In **Snowflake**: `Error when executing SQL: (snowflake-sdk code: 000630) Statement reached its statement or warehouse timeout of <timeout_value> second(s) and was canceled.`
-- In **MySQL**: `ERROR: Query execution was interrupted, maximum statement execution time exceeded`
-* In **Microsoft SQL Server**: `Adaptive Server connection timed out`
-* In **ClickHouse**: `Code: 159. DB::Exception: Timeout exceeded`
-* In **AWS Athena**: `Query <query_id> exceeded the query timeout of <timeout_value>ms`
-
-Notes:
-* Other timeout settings on your database server and database user may also raise the above errors. Thus, if you are debugging these errors, make sure to check the settings on both Holistics and on your database.
-
+:::info NOTE
+Other timeout settings on your database server and database user may also raise the above errors. Thus, if you are debugging these errors, make sure to check the settings on both Holistics and on your database.
+:::
 Currently, this feature is available for
+* **AWS Athena**
+* **BigQuery**
+* **ClickHouse**
+* **Databricks**
+* **Microsoft SQL Server**
+* **MySQL (5.7.8 and above)**
 * **PostgreSQL**
 * **RedShift**
-* **BigQuery**
 * **Snowflake**
-* **MySQL 5.7.8 and above**
-* **Microsoft SQL Server**
-* **ClickHouse**
-* **AWS Athena**
+
 
 <video src="https://cdn.holistics.io/docs/release_note_clips/query_timeout.mov" width="100%" loop controls>
   Sorry, your browser doesn't support embedded videos,

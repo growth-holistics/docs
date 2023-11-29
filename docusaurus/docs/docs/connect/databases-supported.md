@@ -11,16 +11,17 @@ import StickyTable from "react-sticky-table-thead"
 
 Holistics currently support the following SQL databases/ data sources:
 
-- PostgreSQL (version 9.3 or above recommended)
-- MySQL
-- Microsoft SQL Server
-  - Azure DB via Microsoft SQL Server
-- Google BigQuery
-- Amazon Redshift
-- Snowflake
-- Presto
-- Clickhouse
 - Amazon Athena
+- Amazon Redshift
+- Clickhouse
+- Databricks
+- Google BigQuery
+- Microsoft SQL Server
+- Azure DB via Microsoft SQL Server
+- MySQL
+- PostgreSQL (version 9.3 or above recommended)
+- Presto
+- Snowflake
 
 :::info
 Please note that while you can connect to PostgreSQL versions older than 9.3, we cannot guarantee full backward compatibility in those cases.
@@ -43,10 +44,12 @@ Since each database has their own unique features, not all functionalities in Ho
         <th>Snowflake</th>
         <th>AWS Athena</th>
         <th>Clickhouse</th>
+        <th>Databricks</th>
       </tr>	</thead>
       <tbody>
         <tr>
           <td colspan="2"><b>Table Model: Create</b></td>
+          <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
@@ -68,9 +71,11 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
+          <td>Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Import Model: Full import mode</b></td>
+          <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
@@ -92,6 +97,7 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
+          <td>Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Import Model: Incremental import mode</b></td>
@@ -104,6 +110,7 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>On the Roadmap</td>
           <td>On the Roadmap</td>
           <td>Yes</td>
+          <td>No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Import Model: Upsert import mode</b></td>
@@ -116,6 +123,7 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>On the Roadmap</td>
           <td>On the Roadmap</td>
           <td>Yes</td>
+          <td>No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Persistence: Full mode</b></td>
@@ -128,9 +136,11 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
+          <td>No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Persistence: Append mode</b></td>
+          <td>No</td>
           <td>No</td>
           <td>No</td>
           <td>No</td>
@@ -152,6 +162,7 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>On the Roadmap</td>
           <td>On the Roadmap</td>
           <td>Yes</td>
+          <td>No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Persistence: Upsert mode</b></td>
@@ -164,6 +175,7 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>On the Roadmap</td>
           <td>On the Roadmap</td>
           <td>Yes</td>
+          <td>No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Persistence: Delete persistence</b></td>
@@ -176,9 +188,11 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
+          <td>No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Modeling: Define Relationship</b></td>
+          <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
@@ -200,6 +214,7 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
+          <td>Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Modeling: Create Measure</b></td>
@@ -212,9 +227,11 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
+          <td>Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Dataset: Single-model Dataset</b></td>
+          <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
@@ -236,12 +253,14 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
+          <td>Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Create Dataset-based report</b></td>
           <td>Yes</td>
           <td>Yes</td>
           <td>On the Roadmap</td>
+          <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
@@ -260,9 +279,11 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
+          <td>Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Use 3.0 filters (all data types)</b></td>
+          <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
