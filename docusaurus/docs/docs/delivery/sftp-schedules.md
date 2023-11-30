@@ -73,14 +73,12 @@ The above will produce filenames like:
 * `2017-05-07/sales_pivo_t_table_1614106200.xlsx`
 
 The variables you can use are:
-* `$today`, `$yesterday`: Today or yesterday in `YYYY-MM-DD`
-* `$today_underscore`, `$yesterday_underscore`: Today or Yesterday in `YYYY_MM_DD` (have the underscore `-`)
-* `$today_flatten`, `$yesterday_flatten`: Today or Yesterday in `YYYYMMDD` (don't have the dash `-`)
+* `$today`, `$yesterday`: Today or yesterday in `YYYY-MM-DD` format
+* `$today_underscore`, `$yesterday_underscore`: Today or Yesterday in `YYYY_MM_DD` format
+* `$today_flatten`, `$yesterday_flatten`: Today or Yesterday in `YYYYMMDD` format
 * `$timestamp`: Unix timestamp
-* `$source_title`: Title of the report, in lowercase and has its special characters replaced by underscores. E.g. 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table'
-* `$source_title_uppercase`: `$source_title` but in uppercase
-
-
+* `$source_title`: Title of the report in lowercase with special characters replaced by underscores (e.g., 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table').
+* `$source_title_uppercase`: Similiar to `$source_title` but in uppercase.
 
 ## How to Setup SFTP User on Your Server
 This section will give you a step-by-step instruction on setting up a new user on your SFTP server that is dedicated for SFTP purpose. The new user will be restricted to access a specific directory and use SFTP commands only.
