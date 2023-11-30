@@ -74,10 +74,11 @@ The above will produce filenames like:
 
 The variables you can use are:
 * `$today`, `$yesterday`: Today or yesterday in `YYYY-MM-DD`
+* `$today_underscore`, `$yesterday_underscore`: Today or Yesterday in `YYYY_MM_DD` (have the underscore `-`)
 * `$today_flatten`, `$yesterday_flatten`: Today or Yesterday in `YYYYMMDD` (don't have the dash `-`)
 * `$timestamp`: Unix timestamp
 * `$source_title`: Title of the report, in lowercase and has its special characters replaced by underscores. E.g. 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table'
-
+* `$source_title_uppercase`: `$source_title` but in uppercase
 
 
 
