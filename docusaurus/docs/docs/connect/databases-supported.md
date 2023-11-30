@@ -84,7 +84,7 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
-          <td>Yes</td>
+          <td>No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Import Model: Append import mode</b></td>
@@ -97,7 +97,7 @@ Since each database has their own unique features, not all functionalities in Ho
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes</td>
-          <td>Yes</td>
+          <td>No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Import Model: Incremental import mode</b></td>
