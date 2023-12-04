@@ -6,7 +6,7 @@ description: "A reference of available Custom Chart properties"
 ## Chart definition properties
 
 ```json
-Type CustomChart {
+CustomChart {
   fields {
     field (multiple) {
       label (optional): String
