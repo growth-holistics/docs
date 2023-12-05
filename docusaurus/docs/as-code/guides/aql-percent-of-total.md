@@ -24,14 +24,82 @@ To illustrate the calculation using AQL, we’ll explore two different ways of p
 
 ## Setup
 To make it simple, we'll be working on the `order_items` modeling definition only with the following fields.
-``` jsx
+
+<Tabs defaultValue="1.0"
+values={[
+{label: "Initial Setup", value: '1.0'},
+{label: "Final Setup (Resuable Components)", value: '2.0'},
+{label: "Final Setup (Single Line)", value: '3.0'},
+]}>
+  
+  <TabItem value = "1.0">
+
+```jsx
 Model order_items {
+  ...
+  
   dimension id {...}
   dimension product {...}
   dimension amount {...}
-  ...
+
 }
 ```
+
+  </TabItem>
+
+  <TabItem value = "2.0">
+
+```jsx
+Model order_items {
+  ...
+
+  dimension id {...}
+  dimension product {...}
+  dimension amount {...}
+
+  measure total_sales {
+    label: 'Total Sales'
+    type: 'number'
+    definition: @aql sum(order_items.amount) ;;
+  }
+
+  measure _total_sales_of_all {
+    label: 'Total Sales of All'
+    definition: @aql sum(order_items.amount) | of_all(order_items.id) ;;
+    hidden: true
+  }
+
+  measure percent_of_total {
+    label: "Percent of Total"
+    type: 'number'
+    definition: @aql (order_items.total_sales*1.0) / order_items._total_sales_of_all ;;
+  }
+}
+```
+
+  </TabItem>
+
+  <TabItem value = "3.0">
+
+```jsx
+Model order_items {
+  ...
+  
+  dimension id {...}
+  dimension product {...}
+  dimension amount {...}
+
+  measure percent_of_total {
+    label: "Percent of Total"
+    type: 'number'
+    definition: @aql (sum(order_items.amount) * 1.0) / (sum(order_items.amount) | of_all(order_items));;
+  }
+}
+```
+
+  </TabItem>
+
+</Tabs>
 
 
 ## Implementation
@@ -43,6 +111,7 @@ Model order_items {
     
     measure total_sales {
       label: 'Total Sales'
+      type: 'number'
       definition: @aql sum(order_items.amount) ;;
     }
   }
@@ -60,6 +129,7 @@ Model order_items {
 
     measure _total_sales_of_all {
       label: 'Total Sales of All'
+      type: 'number'
       definition: @aql sum(order_items.amount) | of_all(order_items.id) ;;
     }
   }
@@ -76,7 +146,8 @@ Model order_items {
 
     measure percent_of_total {
       label: "Percent of Total"
-      definition: @aql order_items.total_sales / order_items._total_sales_of_all ;;
+      type: 'number'
+      definition: @aql (order_items.total_sales*1.0) / order_items._total_sales_of_all ;;
     }
   }
   ```
@@ -97,7 +168,9 @@ values={[
 
 ```jsx
 Model order_items {
-  measure pct {
+  measure percent_of_total {
+    label: "Percent of Total"
+    type: 'number'
     definition: @aql (sum(order_items.amount) * 1.0) / (sum(order_items.amount) | of_all(order_items));;
   }
 }
