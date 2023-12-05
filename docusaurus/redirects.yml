@@ -17,9 +17,6 @@ redirects:
   - src: /docs/data-manager/
     dst: https://docs-v2.holistics.io/docs/data-manager
 
-  - src: /guides/aql-acquisition-cohort
-    dst: /as-code/guides/aql-acquisition-cohort
-
   - src: /docs/as-code/amql
     dst: /as-code/amql
 

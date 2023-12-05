@@ -519,7 +519,7 @@ module.exports = {
       items: [
         'as-code/guides/aql-percent-of-total',
         'as-code/guides/aql-cohort-analysis',
-        // 'as-code/guides/aql-acquisition-cohort',
+        'as-code/guides/aql-customer-order-frequency',
       ],
     },
     {
