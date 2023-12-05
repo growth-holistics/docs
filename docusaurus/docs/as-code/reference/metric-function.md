@@ -13,23 +13,23 @@ Condition Functions restrict the values to be aggregated for a metric based on s
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [where](/as-code/reference/macros/where.md) | `where(table, condition1, condition2, [,...])` | Embed `filter` into the original expression to filter out rows|
+| [where](/as-code/reference/macros/where.md) | `where(measure, condition)` | Apply condition(s) to original measure|
 
 ### Relationship Functions
 Relationship Functions change the default relationships defined at dataset level for a specific metric.
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(relationship1, relationship2, [,...])` | Specifies  existing relationships that are used to calculate a specific measure  |
+| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
 
 ### LOD Functions
 LOD Functions modify the [Level of Detail](/as-code/amql/level-of-detail) of a metric to serve specific analytics needs.
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude.md)  | `exclude_grains(expression, granularity)`<br /> <br />`of_all(expression, granularity)`  | Evaluate an expression while excluding the defined grain(s) within the newly created context. |
-| [exact_grains](/as-code/reference/macros/exact-grains.md) | `exact_grains(expression, granularity)` | Evaluate an expression while using the exact defined grain(s) within the newly created context. |
-| [eval](/as-code/reference/macros/eval.md) | `eval(expression, context1, context2, [,...])` | Apply the context modifier(s) and then evaluate expression within the newly created context |
+| [eval](/as-code/reference/macros/eval.md) | `eval(measure, metric_function)` | Apply metric function(s) to modify the original measure|
+| [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude.md)  | `exclude_grains(measure, model, dim)`<br /> <br />`of_all(expression, model, dim)`  | Exclude dimension(s) from a measure calculation|
+| [exact_grains](/as-code/reference/macros/exact-grains.md) | `exact_grains(measure, model, dim)` | Choose exact dimension(s) for this measure calculation |
 
 ### Window Functions
 Window Functions provide ways to modify an existing metric to support analytics use cases that require accumulation or comparisons across a subset of data of a given query. These are analogous to SQL window functions.
@@ -38,4 +38,4 @@ Window Functions provide ways to modify an existing metric to support analytics 
 | --- | --- | --- |
 | [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
 | [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
-| [running_total](as-code/reference/running-total) | `running_total(expression, running_dimension_1, running_dimension_2, [,...])`| Returns a running total measure|
+| [running_total](as-code/reference/running-total.md) | `running_total(measure, running_dimension)`| Returns a running total measure|
