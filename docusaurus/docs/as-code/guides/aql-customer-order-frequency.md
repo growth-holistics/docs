@@ -92,18 +92,18 @@ Dataset e_commerce {
   }
 
   metric pot_orders {
-    label: "Percent of Total Orders"
+    label: "% Orders"
     type: "number"
     definition: @aql (count_orders*1.0) / (count_orders | of_all(orders)) ;;
   }
 
   metric cumulative_percent_order_quantity {
-    label: "Cumulative % of Order Quantity"
+    label: "Cumulative % Orders"
     type: "number"
     definition: @aql orders 
-      | group(quantity_per_order)
+      | group(cohort_quantity_per_order)
       | sum(pot_orders) 
-      | running_total() 
+      | running_total(cohort_quantity_per_order) 
     ;;
   }
 }
@@ -154,7 +154,7 @@ This metric will be used for the Y-Axis bar to view the `Count Orders` of `Quant
 ```jsx
 Dataset e_commerce {
   (...)
-  dimension quantity_per_order {...}
+  dimension cohort_quantity_per_order {...}
 
   metric count_orders {
     label: "Count Orders"
@@ -175,7 +175,7 @@ Even though we don’t use [Percent of Total](/as-code/guides/aql-percent-of-tot
 ```jsx
 Dataset e_commerce {
   ...
-  dimension quantity_per_order {...}
+  dimension cohort_quantity_per_order {...}
   metric count_orders {...}
 
   metric pot_orders {
@@ -196,7 +196,7 @@ This measure will be used to draw a percentage line on our combination chart. We
 ```jsx
 Dataset e_commerce {
   ...
-  dimension quantity_per_order {...}
+  dimension cohort_quantity_per_order {...}
   metric count_orders {...}
   metric _pot_orders {...}	
 
@@ -204,9 +204,9 @@ Dataset e_commerce {
     label: "Cumulative % Orders"
     type: "number"
     definition: @aql orders 
-      | group(quantity_per_order)
+      | group(cohort_quantity_per_order)
       | sum(orders.pot_orders) 
-      | running_total(quantity_per_order) 
+      | running_total(cohort_quantity_per_order) 
     ;;
   }
 }
