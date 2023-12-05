@@ -226,6 +226,6 @@ Model users {
 You can learn more about [Level of Detail here](/as-code/amql/level-of-detail).
 
 ### Conclusion
-Hope you have a taste of AQL and its power! There are a lot more to learn about AQL. You can read more about [Table Expressions](/as-code/reference/table-expression) and [Metric Expression](/as-code/reference/metric-expression), [AQL Functions](/as-code/reference/function) to build up those expressions. You can also check out the analytic use cases such as [Percent of Total](/as-code/guides/aql-percent-of-total) or [Acquisition Cohort](/as-code/guides/aql-acquisition-cohort) to see more AQL in action.
+Hope you have a taste of AQL and its power! There are a lot more to learn about AQL. You can read more about [Table Expressions](/as-code/reference/table-expression) and [Metric Expression](/as-code/reference/metric-expression), [AQL Functions](/as-code/reference/function) to build up those expressions. You can also check out the analytic use cases such as [Percent of Total](/as-code/guides/aql-percent-of-total) or [Cohort Analysis](/as-code/guides/aql-cohort-analysis) to see more AQL in action.
 
 Cheers!
