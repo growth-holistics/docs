@@ -17,40 +17,97 @@ We will provide a step-by-step walkthrough on how to build a report in Holistics
 
 ![](https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-1.png)
 
-## Context
+## Setup
 In order to gain insights into the lifetime value of groups of users who were acquired for each particular period of time, our objective is to define and analyze Acquisition Cohorts.
 
 For this tutorial, we will be using an e-commerce dataset that consists of two models: `orders` and `users`. 
 
 Before diving into the implementation, let's take a quick look at our dataset setup. Additionally, the dataset also includes a pre-defined metric called `revenue`, which will be utilized in this tutorial for further analysis.
 
-_Dataset setup_
+
+<Tabs defaultValue="1.0"
+values={[
+{label: "Initial Setup", value: '1.0'},
+{label: "Final Setup", value: '2.0'},
+]}>
+<TabItem value = "1.0">
+
 ```jsx
 // orders.model.aml
 Model orders {
-	...
-	dimension id {...}
-	dimension user_id {}
-	dimension created_at {}
+  ...
+  dimension id {...}
+  dimension user_id {}
+  dimension created_at {}
 }
 // users.model.aml
 Model users {
-	...
-	dimension id {...}
-	dimension name {...}
+  ...
+  dimension id {...}
+  dimension name {...}
 }
 
 // e_commerce.dataset.aml
 Dataset e_commerce {
-	...
-	models: [orders, users]
-	relationships: [
-		relationship(orders.user_id > users.id, true)
-	]
+  ...
+  models: [orders, users]
+  relationships: [
+    relationship(orders.user_id > users.id, true)
+  ]
 
-	metric revenue {...}
+  metric revenue {...}
 }
 ```
+
+</TabItem>
+<TabItem value = "2.0">
+
+```jsx
+// orders.model.aml
+Model orders {
+  ...
+  dimension id {...}
+  dimension user_id {}
+  dimension created_at {}
+}
+// users.model.aml
+Model users {
+  ...
+  dimension id {...}
+  dimension name {...}
+}
+
+// e_commerce.dataset.aml
+Dataset e_commerce {
+  ...
+  models: [orders, users]
+  relationships: [
+    relationship(orders.user_id > users.id, true)
+  ]
+
+  metric revenue {...}
+	
+  dimension acquisition_year_cohort {
+    model: users 
+    type: 'date'
+    label: 'Acquisition Year Cohort'
+    definition: @aql orders
+      | min(orders.created_at | year())
+      | exact_grains(users.id) 
+    ;;
+  }
+  
+  metric percent_revenue {
+    label: 'Percent of Revenue'
+    definition: @aql (revenue*1.0) / (revenue | of_all(users.acquisition_year_cohort));;
+  }
+}
+```
+
+
+</TabItem>
+
+</Tabs>
 
 _Sample data _
 ![](https://cdn.holistics.io/guides/aql-acquisition-cohort/context-data-preview.png)
@@ -73,18 +130,20 @@ Since  `created_at` in  model `orders` is involved in the expression, `orders` i
 [`exact_grains()`](/as-code/reference/macros/exact-grains) is also applied to group users within the same acquisition period together
 
 ```jsx
-Model users {
-  dimension ...
+Dataset e_commerce {
+  (...)
 
   dimension acquisition_year_cohort {
-	type: 'date'
-	label: 'Acquisition Year Cohort'
-	definition: @aql
-	  orders
-	  | min(orders.created_at | year())
-	  | exact_grains(users.id)
-	;;
+    model: users 
+    type: 'date'
+    label: 'Acquisition Year Cohort'
+    definition: @aql orders
+      | min(orders.created_at | year())
+      | exact_grains(users.id) 
+    ;;
   }
+
+  metric revenue {...}
 }
 ```
 
@@ -97,21 +156,14 @@ Model users {
 Create a metric `percent_revenue` which is the [percent of total](/as-code/guides/aql-percent-of-total) revenue per each _acquisition cohort_. This metric can also be defined directly on the reporting layer
 
 ```jsx
-Model users {
-  ...
-  dimension acquisition_year_cohort {...}
-}
-
 Dataset e_commerce {
   ...
+  dimension acquisition_year_cohort {...}
   metric revenue {...}
 
   metric percent_revenue {
     label: 'Percent of Revenue'
-    definition: @aql 
-      (revenue*1.0) 
-      / (revenue | of_all(users.acquisition_year_cohort)) 
-    ;;
+    definition: @aql (revenue*1.0) / (revenue | of_all(users.acquisition_year_cohort));;
   }
 }
 ```
