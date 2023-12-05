@@ -162,7 +162,7 @@ module.exports = {
         'docs/interact-with-dashboard',
         'docs/cross-filtering',
         'docs/drill-through',
-        'docs/date-drill',
+        'docs/date-drills',
         'docs/dashboard-faqs',
         // {
         //   type: 'category',

@@ -6,9 +6,9 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 :::info NOTE
-Please note that this is a new feature that is only available for certain users.
+Please note that the new Dashboard Date Drill feature is only available for certain users.
 
-If you are looking for information about the legacy Dashboard Date Drill, please refer to this [documentation](https://docs.holistics.io/docs/date-drill)
+If you are looking for information about the legacy Dashboard Date Drill, please refer to this [section](https://docs.holistics.io/docs/date-drills#dashboard-date-drill-legacy)
 
 :::
 ## Introduction
@@ -33,7 +33,7 @@ values={[
 
   ### Dashboard Date Drill (New)
   
-  <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" width="600" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" width="750" autoplay="autoplay" muted loop controls>
 
   Sorry, your browser doesn't support embedded videos,
     but don't worry, you can go to <a href="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4">download it</a>
@@ -45,16 +45,17 @@ values={[
 
   1. **On Dashboard**: Click on the “Add Control” button, and choose “Date Drill” from the drop-down menu
   2. **On the “Add Date Drill” modal**: 
+        - (Optional) Choose a default time granularity for transformation 
+        - Enable the widgets you want to map to 
+        - Choose a date field for comparison in each enabled widget
 
-<li> (Optional) Choose a default time granularity for transformation </li>
-<li> Enable the widgets you want to map to </li>
-<li> Choose a date field for comparison in each enabled widget </li>
 
   #### When is Dashboard Date Drill Useful?
   As Dashboard Date Drill operates on the dashboard level, it offers certain flexibilities of a dashboard interactive feature, similar to Dashboard Filter. These include:
 
- <li>Creators can selectively map several widgets to the same Date Drill at once </li>
- <li> The Date Drill result will persist in Export files, and it can also be set up in Schedules </li>
+  - Creators can selectively map several widgets to the same Date Drill at once
+  - The Date Drill result will persist in Export files, and it can also be set up in Schedules 
+
 
   #### Mechanism
 
@@ -66,16 +67,18 @@ values={[
 
   Once enabled for a widget(s), Dashboard Date Drill will apply date transformation to any Date fields it is mapped to.
 
+
   </TabItem>
 
+
   <TabItem value = "2.0">
+
+### Dashboard Date Drill (Legacy)
 
   <figure class='video-container'>
     <video src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" autoplay="autoplay" muted loop controls>
     </video>
   </figure>
-
-  ### Dashboard Date Drill (Legacy)
 
   #### How to set up Dashboard Date Drill (Legacy)
 
