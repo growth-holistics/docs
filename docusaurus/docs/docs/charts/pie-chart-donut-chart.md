@@ -46,8 +46,8 @@ It is best to choose a low-cardinality dimension, or group small values into "Ot
 ![](https://cdn.holistics.io/docs/readme/cb84746-Selection_480.png)
 
 - **Legend**
-    - Display Label: ****Show or hide the legend
-    - Alignment: ****Decide where you want to place your legend
+    - Display Label: Show or hide the legend
+    - Alignment: Decide where you want to place your legend
 - **Donut Chart:** Toggle this on to display your pie chart as a "donut"
 
 ![](https://cdn.holistics.io/docs/readme/cd1e7c1-donut_chart.gif)

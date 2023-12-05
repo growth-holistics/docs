@@ -32,13 +32,11 @@ values={[
   <TabItem value = "1.0">
 
   ### Dashboard Date Drill (New)
-  
-  <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" width="750" autoplay="autoplay" muted loop controls>
 
-  Sorry, your browser doesn't support embedded videos,
-    but don't worry, you can go to <a href="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4">download it</a>
-    and watch it with your favorite video player!
-  </video>
+<figure class='video-container'>
+    <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls>
+    </video>
+</figure>
 
   #### How to set up Dashboard Date Drill
   Follow these steps to set up a Dashboard Date Drill:
@@ -90,22 +88,6 @@ values={[
   </video>
 </figure>
 
-#### Date Drill requirements
-
-There are two requirements for Date Drill to work:
-
-1. The report must contain a date field in the X-axis/Legend (depending on the chart type)
-2. The report must be created from one of the following visualization types:
-    - [Table](/docs/charts/table)
-    - [Pivot table](/docs/charts/pivot-table)
-    - [Area chart](/docs/charts/area-chart)
-    - [Bar chart](/docs/charts/bar-chart)
-    - [Column chart](/docs/charts/column-chart)
-    - [Combination chart](/docs/charts/combination-chart)
-    - Funnel chart
-    - [Line chart](/docs/charts/line-chart)
-    - Pyramid chart
-
 #### Mechanism
 
 When using Date Drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](fields-calculation).
@@ -151,9 +133,9 @@ There are two requirements for Date Drill to be available:
 
 1. The report must contain a date field in the X-axis/Legend (depending on the chart type)
 2. (Only for Widget Date Drill) The report must be created from one of the following visualization types:
-    - Tabular visualization: Table, Pivot table
-    - Line-family chart: Line chart, Area chart, Bar chart, Column chart, Combination chart
-    - Pie-family chart: Pie chart, Funnel chart, Pyramid chart
+    - Tabular visualization: [Table](/docs/charts/table), [Pivot table](/docs/charts/pivot-table)
+    - Line-family chart: [Line chart](/docs/charts/line-chart), [Area chart](/docs/charts/area-chart), [Bar chart](/docs/charts/bar-chart), [Column chart](/docs/charts/column-chart), [Combination chart](/docs/charts/combination-chart)
+    - Pie-family chart: [Pie chart](/docs/charts/pie-chart-donut-chart), [Pyramid chart](/docs/charts/pyramid-chart-funnel-chart#pyramid-chart), [Funnel chart](/docs/charts/pyramid-chart-funnel-chart#funnel-chart)
 
 ### Dashboard Date Drill mapping
 
