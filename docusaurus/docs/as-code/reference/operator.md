@@ -2,8 +2,12 @@
 title: 'AQL Operators'
 ---
 
-A key component of AQL's query syntax involves the utilization of operators to generate more precise metrics. These operators serve to compare values and yield a `truefalse` result.  Operators can be used in the `where()` and `filter()` 
-## Text
+A key component of AQL's query syntax involves the utilization of operators to generate more precise metrics. 
+
+## Logical Operator
+These operators serve to compare values and yield a `truefalse` result.  Operators can be used in the `where()` and `filter()` 
+
+### Text
 | Operator | Example | Description |
 | --- | --- | --- |
 | `==` <br /> <br /> `is`| `products.name == 'Dandelion'` <br /> <br /> `products.name is 'Dandelion'` | Equal to |
@@ -19,15 +23,15 @@ A key component of AQL's query syntax involves the utilization of operators to g
 
 
 
-## Truefalse
+### Truefalse
 | Operator | Example | Description |
 | --- | --- | --- 
 | `is` | `orders.is_paid is true` | Equal to |
 | `is_not` | `orders.is_paid is not true` | Not equal to|
 | `is null` | `orders.is_paid is null` | Include if null |
-| `not null` | `orders.is_paid not null` | Include inf not null |
+| `not null` | `orders.is_paid not null` | Include if not null |
 
-## Number
+### Number
 | Operator | Example | Description |
 | --- | --- | --- |
 | `==` <br /> <br /> `is`| `order_items.discount == 0.5`<br /> <br />  `order_items.discount is 0.5`| Equal to|
@@ -38,7 +42,7 @@ A key component of AQL's query syntax involves the utilization of operators to g
 | `not null` | `order_items.discount not null`| Include if not null |
 
 
-## Datetime
+### Datetime
 Right hand side of datetime operator takes a [datetime scalar type](/docs/as-code/date-format.md) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or [relative datetime](/docs/datetimes/relative-dates.md)
 
 <table>
@@ -91,3 +95,13 @@ Right hand side of datetime operator takes a [datetime scalar type](/docs/as-cod
     </tr>
   </tbody>
 </table>
+
+## Pipe Operator
+In AQL, we use the pipe `|` operator to combine multiple expressions into a pipeline in which the output of the previous expression will become the input for the next expression.
+
+_Example_:  
+```jsx
+orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
+```
+
+Check [AQL Pipe](/as-code/reference/pipe.md) for more information on using pipe
