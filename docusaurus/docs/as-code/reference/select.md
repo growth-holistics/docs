@@ -29,14 +29,21 @@ New table with selected fields
 
 ## Examples
 
-The `select()` function can be utilized in several ways. The simplest form of `select()` is to use it along with an aggregation function, such as using `sum()` to calculate the total sales on the `order_items` table.
+
+Using `select()` in [table expression](/as-code/reference/table-expression.md) return a results in table form
 
 ```jsx
-select(order_items, value: quantity * price) | sum(value)
+order_items | select(
+  country.name, 
+  product.name,
+  order_items.quantity * order_items.price
+)
 ```
 
-You also have the option to passing the first argument of `select()` by using pipe `|` operator.
+`select()` can also be used to derive a measure 
 
 ```jsx
-order_items | select(value: quantity * price) | sum(value)
+order_items | select(value: order_items.quantity * order_items.price) | sum(value)
 ```
+
+
