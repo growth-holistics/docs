@@ -38,6 +38,13 @@ values={[
     </video>
 </figure>
 
+  #### When is Dashboard Date Drill Useful?
+  As Dashboard Date Drill operates on the dashboard level, it offers certain flexibilities of a dashboard interactive feature, similar to Dashboard Filter. These include:
+
+  - Creators can selectively map several widgets to the same Date Drill at once
+  - The Date Drill result will persist in Export files, and it can also be set up in Schedules 
+
+
   #### How to set up Dashboard Date Drill
   Follow these steps to set up a Dashboard Date Drill:
 
@@ -48,19 +55,12 @@ values={[
         - Choose a date field for comparison in each enabled widget
 
 
-  #### When is Dashboard Date Drill Useful?
-  As Dashboard Date Drill operates on the dashboard level, it offers certain flexibilities of a dashboard interactive feature, similar to Dashboard Filter. These include:
-
-  - Creators can selectively map several widgets to the same Date Drill at once
-  - The Date Drill result will persist in Export files, and it can also be set up in Schedules 
-
-
   #### Mechanism
 
-  ##### Date Transformation
+  **Date Transformation**
   When using Date Drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](https://docs.holistics.io/docs/fields-calculation).
 
-  ##### Mapping to a Wiget(s)
+  **Mapping to a Wiget(s)**
   ![](https://cdn.holistics.io/docs/date-drill/datedrill-mapping-mech.png)
 
   Once enabled for a widget(s), Dashboard Date Drill will apply date transformation to any Date fields it is mapped to.
@@ -132,7 +132,7 @@ There are two ways to use Widget Date Drill:
 There are two requirements for Date Drill to be available:
 
 1. The report must contain a date field in the X-axis/Legend (depending on the chart type)
-2. (Only for Widget Date Drill) The report must be created from one of the following visualization types:
+2. (Only for Widget Date Drill & Dashboard Date Drill legacy) The report must be created from one of the following visualization types:
     - Tabular visualization: [Table](/docs/charts/table), [Pivot table](/docs/charts/pivot-table)
     - Line-family chart: [Line chart](/docs/charts/line-chart), [Area chart](/docs/charts/area-chart), [Bar chart](/docs/charts/bar-chart), [Column chart](/docs/charts/column-chart), [Combination chart](/docs/charts/combination-chart)
     - Pie-family chart: [Pie chart](/docs/charts/pie-chart-donut-chart), [Pyramid chart](/docs/charts/pyramid-chart-funnel-chart#pyramid-chart), [Funnel chart](/docs/charts/pyramid-chart-funnel-chart#funnel-chart)
@@ -147,7 +147,7 @@ Whichever Date Drill is submitted last will apply on the widget, regardless of w
 
 However, do note that only Dashboard Date-drill persists resulting in export.
 
-## Permission
+### Permission
 
 Users of all [user roles](https://docs.holistics.io/docs/user-types) can use **Dashboard Date Drill** and **Report Date Drill** on internal dashboards (signed in using their Holistics accounts), [embedded dashboards](https://docs.holistics.io/docs/embedded-analytics), or [dashboards shared via shareable links](https://docs.holistics.io/guides/user-access#share-a-dashboard).
 
