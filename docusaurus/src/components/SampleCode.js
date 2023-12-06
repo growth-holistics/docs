@@ -45,7 +45,7 @@ export default function SampleCode ({ rawResult }) {
       <CodeBlock language="jsx">{code}</CodeBlock>
       <Tabs>
         <TabItem value="Result" label="Result" default>
-          <div className="ag-theme-alpine" style={{ height: 500 }}>
+          <div className="ag-theme-alpine" style={{ height: 300 }}>
             <AgGridReact rowData={resRowData} columnDefs={resColDefs} />
           </div>
         </TabItem>
