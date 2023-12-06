@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { AgGridReact } from 'ag-grid-react';
 import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
@@ -33,20 +33,18 @@ function exploreResultToAggridData (result) {
 
 export default function SampleCode ({ rawResult }) {
   const result = JSON.parse(JSON.stringify(rawResult));
-  console.log(result);
   const { columnDefs, rowData } = exploreResultToAggridData(result);
   const executedSql = result.metadata.executed_sql;
   const code = result.metadata.aql;
-  const [resRowData, setResRowData] = useState(rowData);
-  const [resColDefs, setResColDefs] = useState(columnDefs);
+  const metadata = { url: result.metadata.playground_url }
 
   return (
     <>
-      <CodeBlock language="jsx">{code}</CodeBlock>
+      <CodeBlock language="jsx" metadata={metadata}>{code}</CodeBlock>
       <Tabs>
         <TabItem value="Result" label="Result" default>
           <div className="ag-theme-alpine" style={{ height: 300 }}>
-            <AgGridReact rowData={resRowData} columnDefs={resColDefs} />
+            <AgGridReact rowData={rowData} columnDefs={columnDefs} />
           </div>
         </TabItem>
         <TabItem value="SQL" label="SQL">
