@@ -14,7 +14,9 @@ This document describes the general flow of how to create and define AQL metrics
 ### Example
 - **Step 1: Identify the business question**
 
-  An executive would like to understand how customers are willing to pay across different countries in Asia. To address this, we'll calculate the `average customer value` metric, linked to the `country` dimension. Following discussions with business users, the Data team has defined this metric as `average(sum(sales) per customer)`
+  An executive would like to understand the distribution of revenue across all countries in Asia. To achieve this, we'll  define a `revenue` metric and include only sales from Asia. 
+  
+  Meanwhile, `country` is the dimension which we can select in exploration layer to break down the metric further, so we can exclude this component from the metric creation process.
   
   <div style={{textAlign: 'center'}}>
     <img src="https://cdn.holistics.io/docs/as-code/create-metric-1.png" / >
@@ -22,14 +24,17 @@ This document describes the general flow of how to create and define AQL metrics
 
 - **Step 2: Identify the aggregation logic**
 
-  First, we need to calculate the `sum(sales) per customer` part first. Use `sum` to get total sales and use `group()` to group that calculation to each `customer`. Then apply `avg` to calculate average of`sum(sales) per customer` 
+  The aggregation logic must be based on an agreed-upon metric definition. A simple revenue calculation can be defined as `total sales from orders`
+  
   <div style={{textAlign: 'center'}}>
     <img src="https://cdn.holistics.io/docs/as-code/create-metric-2.png" / >
   </div>
 
 - **Step 3: Identify the source table**
 
-  Since we aggregate the field `sales` from `orders`, we want to declare `orders` as [source model](/as-code/reference/metric-expression#source-table-expression)
+  As default, aggregation function will infer the [source table](/as-code/reference/metric-expression#source-table-expression) as the model of the field being aggregated. In this case, since `sales` is aggregated from `orders` model, `orders` is the source table by default. 
+  
+  If the source table differs from the field model, we need to explicitly declare the source table at the beginning of the expression (*additional examples are provided in the next section*)
 
   <div style={{textAlign: 'center'}}>
     <img src="https://cdn.holistics.io/docs/as-code/create-metric-3.png" / >
