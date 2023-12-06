@@ -58,9 +58,11 @@ values={[
   #### Mechanism
 
   **Date Transformation**
+
   When using Date Drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](https://docs.holistics.io/docs/fields-calculation).
 
   **Mapping to a Wiget(s)**
+  
   ![](https://cdn.holistics.io/docs/date-drill/datedrill-mapping-mech.png)
 
   Once enabled for a widget(s), Dashboard Date Drill will apply date transformation to any Date fields it is mapped to.
