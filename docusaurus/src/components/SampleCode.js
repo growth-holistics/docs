@@ -36,7 +36,7 @@ export default function SampleCode ({ rawResult }) {
   const { columnDefs, rowData } = exploreResultToAggridData(result);
   const executedSql = result.metadata.executed_sql;
   const code = result.metadata.aql;
-  const metadata = { url: result.metadata.playground_url }
+  const { metadata } = result;
 
   return (
     <>
