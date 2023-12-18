@@ -34,13 +34,12 @@ function exploreResultToAggridData (result) {
 export default function SampleCode ({ rawResult }) {
   const result = JSON.parse(JSON.stringify(rawResult));
   const { columnDefs, rowData } = exploreResultToAggridData(result);
-  const executedSql = result.metadata.executed_sql;
-  const code = result.metadata.aql;
   const { metadata } = result;
+  const { aql, executed_sql } = metadata;
 
   return (
     <>
-      <CodeBlock language="jsx" metadata={metadata}>{code}</CodeBlock>
+      <CodeBlock language="jsx" metadata={metadata}>{aql}</CodeBlock>
       <Tabs>
         <TabItem value="Result" label="Result" default>
           <div className="ag-theme-alpine" style={{ height: 300 }}>
@@ -48,7 +47,7 @@ export default function SampleCode ({ rawResult }) {
           </div>
         </TabItem>
         <TabItem value="SQL" label="SQL">
-          <CodeBlock language="sql">{executedSql}</CodeBlock>
+          <CodeBlock language="sql">{executed_sql}</CodeBlock>
         </TabItem>
       </Tabs>
     </>
