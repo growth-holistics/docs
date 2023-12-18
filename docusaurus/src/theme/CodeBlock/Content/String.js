@@ -16,6 +16,9 @@ import WordWrapButton from '@theme/CodeBlock/WordWrapButton';
 import Container from '@theme/CodeBlock/Container';
 
 import styles from './styles.module.css';
+
+// this component is swizzled to add the Open Link Button
+// https://docusaurus.io/docs/next/swizzling
 export default function CodeBlockString({
   children,
   className: blockClassName = '',
@@ -23,7 +26,9 @@ export default function CodeBlockString({
   title: titleProp,
   showLineNumbers: showLineNumbersProp,
   language: languageProp,
+  // begin swizzling
   metadata,
+  // end swizzling
 }) {
   const {
     prism: {defaultLanguage, magicComments},
@@ -93,7 +98,9 @@ export default function CodeBlockString({
             />
           )}
           <CopyButton className={styles.codeButton} code={code} />
+          {/* begin swizzling */}
           { metadata?.url && <OpenLinkButton className={styles.codeButton} url={metadata.url} /> }
+          {/* end swizzling */}
         </div>
       </div>
     </Container>
