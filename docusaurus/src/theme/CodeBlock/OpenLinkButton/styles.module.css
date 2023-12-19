@@ -1,18 +1,3 @@
-.openLinkButtonIcons {
-  position: relative;
-  width: 1.125rem;
-  height: 1.125rem;
-}
-
-.openLinkButtonIcon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  fill: currentColor;
-  opacity: inherit;
-  width: inherit;
-  height: inherit;
-  transition: all var(--ifm-transition-fast) ease;
-  transform: scale(0.33);
-  opacity: 0;
+.openLinkButton svg {
+  margin-left: 0;
 }

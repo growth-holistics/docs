@@ -19,8 +19,8 @@ export default function OpenLinkButton({url, className}) {
         )}
         onClick={handleOpenLink}
         data-tip data-for='open-link'>
-        <span className={styles.openLinkButtonIcons} aria-hidden="true">
-          <IconExternalLink className={styles.openLinkButtonIcon} />
+        <span aria-hidden="true">
+          <IconExternalLink width={18} height={18} />
         </span>
       </button>
 
