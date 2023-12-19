@@ -46,7 +46,9 @@ export default function SampleCode ({ rawResult }) {
           </div>
         </TabItem>
         <TabItem value="SQL" label="SQL">
-          <CodeBlock language="sql">{executed_sql}</CodeBlock>
+          <div style={{ height: 300 }}>
+            <CodeBlock language="sql">{executed_sql}</CodeBlock>
+          </div>
         </TabItem>
       </Tabs>
     </>
