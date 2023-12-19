@@ -18,8 +18,8 @@ Since Holistics uses a async job queuing system to process job, you can't make a
 
 
 **API Endpoints used:**
-- [Export a Dashboard Widget](https://docs.holistics.io/api/v2/#operation/DashboardWidgetsSubmitExport)
-- [Download an exported job](https://docs.holistics.io/api/v2/#operation/ExportsDownload)
+- [Export a Dashboard Widget](/api#tag/Dashboard-Widgets/operation/DashboardWidgets_SubmitExport)
+- [Download an exported job](/api#tag/Exports/operation/Exports_Download)
 
 ## Steps
 
@@ -60,7 +60,7 @@ Supposed that your dashboard has a sets of filters like the one below. Let's get
 
 <img src="https://cdn.holistics.io/docs/dynamic-filter/filters.png"/>
 
-We will use [Get Dashboard API](https://docs.holistics.io/api/v2#tag/Dashboards/operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.
+We will use [Get Dashboard API](/api#tag/Dashboards/operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.
 
 ```ruby
 curl --location --request GET 'https://secure.holistics.io/api/v2/dashboards/{your_dashboard_id}' \
@@ -82,13 +82,13 @@ Make sure you have the DashboardWidget ID in hand. The widget ID can be retrieve
 https://secure.holistics.io/dashboards/v3/12345-some-dashboard/?_e=4175
 ```
 :::info (Optional) Include filter conditions in your export
-If you wish to include a filter condition in your export, first refer to [step 3](#3-optional-include-filters-in-your-dashboard-export) to get your desired **Filter ID**.
+If you wish to include a filter condition in your export, first refer to [step 3](#3-optional-get-filters-id-for-your-dashboard-export) to get your desired **Filter ID**.
 
 Then, append **dashboard_filter_conditions** in your request body.
 
 - **dynamic_filter_id** is the Filter ID from step 3.
 - **condition:**
-    - **operator:** refer to [Data Modeling Condition](https://docs.holistics.io/api/v2#section/DataModelingCondition) for all available operators.
+    - **operator:** refer to [Data Modeling Condition](/api#section/DataModelingCondition) for all available operators.
     - **values:** is an array of strings or integers that go with the operator.
 
 For example, assuming that you have completed step 3, to apply a **Date Filter** that filters data from 2 months ago to the export, simply include this snippet to your request.
@@ -214,4 +214,3 @@ end
 ### 7. Profit!
 
 Save the data into CSV, convert them into array, or feed them to other applications. The potentials are limitless!
-

@@ -4,7 +4,7 @@ description: "Learn how to export and scheduled delivery your Holistics reports 
 ---
 At times, you may come across important information that you would like to share with others or present at a meeting. Holistics offers various options to help you export and send scheduled reports and dashboards seamlessly:
 * Download as a local file
-* Export to Email / Slack / Google Sheet / SFPT
+* Export to Email / Slack / Google Sheet / SFTP
 * Scheduled delivery
 
 <table>
@@ -23,13 +23,13 @@ At times, you may come across important information that you would like to share
 <tr>
 <td>Report widget</td>
 <td>Export</td>
-<td>Local, Email, Slack, Google Sheet, SFPT</td>
+<td>Local, Email, Slack, Google Sheet, SFTP</td>
 <td>PDF, PNG, Excel, CSV</td>
 </tr>
 <tr>
 <td></td>
 <td>Scheduled delivery</td>
-<td>Email, Slack, Google Sheet, SFPT</td>
+<td>Email, Slack, Google Sheet, SFTP</td>
 <td>PDF, PNG, Excel, CSV</td>
 </tr>
 <tr>
@@ -41,7 +41,7 @@ At times, you may come across important information that you would like to share
 <tr>
 <td></td>
 <td>Scheduled delivery</td>
-<td>Email, Slack, Google Sheet, SFPT</td>
+<td>Email, Slack, Google Sheet, SFTP</td>
 <td>PDF, PNG, Excel, CSV</td>
 </tr>
 </table>

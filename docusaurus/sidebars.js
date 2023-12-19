@@ -1016,11 +1016,11 @@ module.exports = {
     //   ]
     // },
     //
-    'docs/holistics-cli',
+    // 'docs/holistics-cli',
     {
       type: 'link',
       label: 'API V2 Docs',
-      href: '/api/v2',
+      href: '/api',
     },
     {
       type: 'category',

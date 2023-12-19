@@ -4,9 +4,9 @@ title: "Create Email Schedules using API"
 
 ## Introduction
 
-In Holistics, you can set up schedules sending reports or dashboards to a group of recipients via email, Slack, SFPT, or Azure Blob. This concept is called **Data Schedule**.
+In Holistics, you can set up schedules sending reports or dashboards to a group of recipients via email, Slack, SFTP, or Azure Blob. This concept is called **Data Schedule**.
 
-Holistics offers a [set of public API endpoints](https://docs.holistics.io/api/v2#tag/Data-Schedules) allowing clients to work with Data Schedule. This tutorial shows you how to use the API to create these data schedules programmatically.
+Holistics offers a [set of public API endpoints](/api#tag/Data-Schedules) allowing clients to work with Data Schedule. This tutorial shows you how to use the API to create these data schedules programmatically.
 
 ## The Use Case
 
@@ -20,13 +20,13 @@ Let's walk through how we can solve this problem using Holistics API.
 
 ## High-level Approach
 
-We will use the API to create email reports. Specifically, we'll send a POST request to [Holistics' create email schedule API](https://docs.holistics.io/api/v2#operation/DataSchedules_Create).
+We will use the API to create email reports. Specifically, we'll send a POST request to [Holistics' create email schedule API](/api#operation/DataSchedules_Create).
 
 Before that, we need to prepare the following:
 
 - A dashboard with relevant reports. This dashboard will be emailed to the customer.
 - The dashboard should have a "Customer" filter to filter down the data for a particular customer.
-- Holistics API Key: We need to setup the API key. Refer to [this guide](https://docs.holistics.io/api/v2#section/Authentication) for info.
+- Holistics API Key: We need to setup the API key. Refer to [this guide](/api#section/Authentication) for info.
 
 ## Step 1: Preparing the Dashboard
 
@@ -35,14 +35,14 @@ You will need to create a master dashboard that contains the reports you want to
 - The **Customer ID filter** accepts a customer ID,  then passes it to the report within the dashboard. The report then replaces the ID with its placeholder in a prepared SQL query, reruns the query, and fetches only data that belongs to that customer. In other words, this filter helps **filter down to the usage data of that customer only**.
 - Similarly, the **Date Range filter**'s value accepts `"last 7 days"`, `"last 14 days"`, `"last 30 days"`, or `"any time"`. This filter helps **filter usage data by a date range**. Note that this filter can be optional.
 
-If you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](https://docs.holistics.io/docs/dashboards).
+If you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](/docs/dashboard-intro).
 
 ![](https://cdn.holistics.io/docs/guides/data-schedule-API/pic1.png)
 
 
 ## Step 2: Making the API Call
 
-We'll be using the following [endpoint](https://docs.holistics.io/api/v2#operation/DataSchedules_Create):
+We'll be using the following [endpoint](/api#operation/DataSchedules_Create):
 
 ```jsx
 POST https://secure.holistics.io/api/v2/data_schedules
@@ -55,7 +55,7 @@ There are some notable configuration options in this request:
 - `dest`: Specify configurations regarding recipients' information.
     - Remember to set `dest.type` to "EmailDest"
 
-Below is a sample request body. Refer to [Holistics API docs](https://docs.holistics.io/api/v2#operation/DataSchedules_Create) for more information on these fields.
+Below is a sample request body. Refer to [Holistics API docs](/api#operation/DataSchedules_Create) for more information on these fields.
 
 ![](https://cdn.holistics.io/docs/guides/data-schedule-API/samplereq.png)
 
@@ -81,11 +81,11 @@ Below is a sample request body. Refer to [Holistics API docs](https://docs.holis
 
 `dynamic-filter-presets` is where you define your filter presets here. 
 
-`dynamic_filter_id` (integer): To get your `filter_id`, send a GET request to [Dashboards#Get API](https://docs.holistics.io/api/v2#operation/Dashboards_Get) to get the dashboard info.
+`dynamic_filter_id` (integer): To get your `filter_id`, send a GET request to [Dashboards#Get API](/api#operation/Dashboards_Get) to get the dashboard info.
 
 `preset_conditions` (object): Let's go through our example to better illustrate this field.
 
-We want to set a value for the filter by setting a preset condition. **A preset condition consists of an operator and a list of values.** Holistics supports various operators and provides several examples [here](https://docs.holistics.io/api/v2#section/DataModelingCondition).
+We want to set a value for the filter by setting a preset condition. **A preset condition consists of an operator and a list of values.** Holistics supports various operators and provides several examples [here](/api#section/DataModelingCondition).
 
 In this case, we want to use operator `is` and set values to `customer_id`. By this, we mean the filter's default value equals exactly to `customer_id`.
 

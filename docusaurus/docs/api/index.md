@@ -1,6 +1,6 @@
 ---
 title: Holistics API
-slug: /api/
+slug: /api/v1
 sidebar_label: Introduction
 description: "With Holistics API, you can integrate Holistics into your workflow, enabling data retrieval, schedule management, job triggering, and user provisioning"
 ---

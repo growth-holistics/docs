@@ -154,7 +154,7 @@ module.exports = {
       {
         specs: [
           {
-            route: "/api/v2",
+            route: "/api",
             spec: require.resolve('./static/api/v2.yml'),
           },
         ],

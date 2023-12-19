@@ -42,7 +42,7 @@ gem install holistics -v 0.4.0
 
 ## Authentication (done once)
 
-The next step is authentication. You first need to be granted permissions to have an API authentication token. If you are not sure how, visit: [API Authentication](https://docs.holistics.io/api/v2#section/Authentication).
+The next step is authentication. You first need to be granted permissions to have an API authentication token. If you are not sure how, visit: [API Authentication](/api#section/Authentication).
 
 
 Assuming that the above step is successful, you can access your token by going to  <span class="material-icons">
@@ -91,4 +91,3 @@ $ holistics help
 ```
 Here is a list of some Holistics CLI commands you can run:
 [![Holistics CLI commands](https://cdn.holistics.io/docs-images/cli-commands.png)](https://cdn.holistics.io/docs-images/cli-commands.png)
-

@@ -18,8 +18,8 @@ The entire API V1 will cease to function by **November 20th, 2023**.
 :::
 This deprecation includes all functionalities available in these two V1 kits:
 
-- [Users API](https://docs.holistics.io/api/v1/user-api)
-- [Group API](https://docs.holistics.io/api/v1/group-api)
+- [Users API](/api/v1/user-api)
+- [Group API](/api/v1/group-api)
 
 Be assured that we have supported all of these functionalities API in V2.
 
@@ -38,7 +38,7 @@ Next steps, you will need to manually update your applications that are utilizin
     <tbody>
         <tr>
             <td><a href="/api/v1/user-api#get-all-users-in-a-tenant-with-full-information"> [User] Get all users in a tenant with full information</a></td>
-            <td><a href="/api/v2#tag/Users/operation/Users_List">GET - List users</a></td>
+            <td><a href="/api#tag/Users/operation/Users_List">GET - List users</a></td>
             <td>
                 <ul>
                     <li>Groups are in a different list, not included in each user</li>
@@ -49,12 +49,12 @@ Next steps, you will need to manually update your applications that are utilizin
         </tr>
         <tr>
             <td><a href="/api/v1/user-api#invite-a-new-user-to-holistics">[User] Invite a new user to Holistics</a></td>
-            <td><a href="/api/v2#tag/Users/operation/Users_Invite">POST - Invite Multiple Users</a></td>
+            <td><a href="/api#tag/Users/operation/Users_Invite">POST - Invite Multiple Users</a></td>
             <td>V2 allows inviting multiple emails with additional user settings, including API usage, group IDs, and data export permissions</td>
         </tr>
         <tr>
             <td><a href="/api/v1/user-api#resend-invitation-to-user">[User] Resend invitation to user</a></td>
-            <td><a href="/api/v2#tag/Users/operation/Users_ResendInvite">POST - Resend invitation to user</a></td>
+            <td><a href="/api#tag/Users/operation/Users_ResendInvite">POST - Resend invitation to user</a></td>
             <td>
                 <ul>
                     <li>We introduced inviting multiple users API in API V2</li>
@@ -64,17 +64,17 @@ Next steps, you will need to manually update your applications that are utilizin
         </tr>
         <tr>
             <td><a href="/api/v1/user-api#soft-delete-a-user">[User] Soft-delete a user</a></td>
-            <td><a href="/api/v2#tag/Users/operation/Users_Delete">DEL - Delete a user</a></td>
+            <td><a href="/api#tag/Users/operation/Users_Delete">DEL - Delete a user</a></td>
             <td></td>
         </tr>
         <tr>
             <td><a href="/api/v1/user-api#restore-a-deleted-user">[User] Restore a deleted user</a></td>
-            <td><a href="/api/v2#tag/Users/operation/Users_Restore">POST - Restore a deleted user</a></td>
+            <td><a href="/api#tag/Users/operation/Users_Restore">POST - Restore a deleted user</a></td>
             <td></td>
         </tr>
         <tr>
             <td><a href="/api/v1/user-api#allow-revoke-a-users-api-access">[User] Allow/ Revoke a user's API access</a></td>
-            <td><a href="/api/v2#tag/Users/operation/Users_Update">PUT - Update user</a></td>
+            <td><a href="/api#tag/Users/operation/Users_Update">PUT - Update user</a></td>
             <td>By setting attribute: allow_authentication_token: boolean</td>
         </tr>
         <tr>
@@ -85,17 +85,17 @@ Next steps, you will need to manually update your applications that are utilizin
         </tr>
         <tr>
             <td><a href="/api/v1/user-api#check-whether-email-address-is-already-used-for-a-user-in-holistics">[User] Check whether email address is already used for a user in Holistics</a></td>
-            <td><a href="/api/v2#tag/Users/operation/Users_CheckHolisticsUser">GET - Check whether an email address is already used for a user in your Holistics workspace</a></td>
+            <td><a href="/api#tag/Users/operation/Users_CheckHolisticsUser">GET - Check whether an email address is already used for a user in your Holistics workspace</a></td>
             <td></td>
         </tr>
         <tr>
             <td><a href="/api/v1/user-api#change-user-role-in-holistics">[User] Change user role in Holistics</a></td>
-            <td><a href="/api/v2#tag/Users/operation/Users_Update">PUT - Update user</a></td>
+            <td><a href="/api#tag/Users/operation/Users_Update">PUT - Update user</a></td>
             <td>By setting attribute: “role”: enum remove_groups: passing empty group_ids</td>
         </tr>
         <tr>
             <td><a href="/api/v1/group-api#get-all-groups-in-a-tenant">[Group] Get all groups in a tenant</a></td>
-            <td><a href="/api/v2#tag/Groups/operation/Groups_List">GET - List Groups</a></td>
+            <td><a href="/api#tag/Groups/operation/Groups_List">GET - List Groups</a></td>
             <td>
                 <ul>
                     <li>V2 applies pagination, you have to query page by page</li>
@@ -106,27 +106,27 @@ Next steps, you will need to manually update your applications that are utilizin
         </tr>
         <tr>
             <td><a href="/api/v1/group-api#create-a-new-group">[Group] Create a new group</a></td>
-            <td><a href="/api/v2#tag/Groups/operation/Groups_Create">POST - Create Group</a></td>
+            <td><a href="/api#tag/Groups/operation/Groups_Create">POST - Create Group</a></td>
             <td>Response’s structure change</td>
         </tr>
         <tr>
             <td><a href="/api/v1/group-api#update-information-of-an-existing-group">[Group] Update information of an existing group</a></td>
-            <td><a href="/api/v2#tag/Groups/operation/Groups_Update">PUT - Update a Group</a></td>
+            <td><a href="/api#tag/Groups/operation/Groups_Update">PUT - Update a Group</a></td>
             <td>Now included user_ids in groups</td>
         </tr>
         <tr>
             <td><a href="/api/v1/group-api#delete-an-existing-group">[Group] Delete an existing group</a></td>
-            <td><a href="/api/v2#tag/Groups/operation/Groups_Delete">DEL - Delete a Group</a></td>
+            <td><a href="/api#tag/Groups/operation/Groups_Delete">DEL - Delete a Group</a></td>
             <td></td>
         </tr>
         <tr>
             <td><a href="/api/v1/group-api#add-a-user-into-a-group">[Group] Add a user into a group</a></td>
-            <td><a href="/api/v2#tag/Groups/operation/Groups_AddUser">POST - Add User to Group</a></td>
+            <td><a href="/api#tag/Groups/operation/Groups_AddUser">POST - Add User to Group</a></td>
             <td></td>
         </tr>
         <tr>
             <td><a href="/api/v1/group-api#remove-a-user-from-a-group">[Group] Remove a user from a group</a></td>
-            <td><a href="/api/v2#tag/Groups/operation/Groups_RemoveUser">POST - Remove User from Group</a></td>
+            <td><a href="/api#tag/Groups/operation/Groups_RemoveUser">POST - Remove User from Group</a></td>
             <td></td>
         </tr>
     </tbody>

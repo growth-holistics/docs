@@ -12,13 +12,13 @@ These API endpoints allows the admin to manage their groups programmatically.
 
 ### Obtain API Key 
 
-Before using the API, please obtain the API key by following the instructions [here](https://docs.holistics.io/api/v2#section/Authentication).
+Before using the API, please obtain the API key by following the instructions [here](/api#section/Authentication).
 
 ### Send API requests to Holistics
 
 To use these APIs, simply append Holistics' host URL `secure.holistics.io` with your chosen endpoint.
 
- For example, to call the API [Get all users in a tenant with full information](#get-all-users-in-a-tenant-with-full-information), you will have to use **GET** request with this URL: `secure.holistics.io/user.json`.
+ For example, to call the API [Get all users in a tenant with full information](/api/v1/user-api#get-all-users-in-a-tenant-with-full-information), you will have to use **GET** request with this URL: `secure.holistics.io/user.json`.
 
 
 ## Get all groups in a tenant
@@ -140,5 +140,3 @@ DELETE /groups/34/user/454
   "status": "OK"
 }
 ```
-
-

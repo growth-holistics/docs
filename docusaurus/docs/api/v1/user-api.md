@@ -13,7 +13,7 @@ These API endpoints allows the admin to manage their users programmatically.
 
 ### Obtain API Key 
 
-Before using the API, please obtain the API key by following the instructions [here](https://docs.holistics.io/api/v2#section/Authentication).
+Before using the API, please obtain the API key by following the instructions [here](/api#section/Authentication).
 
 ### Send API requests to Holistics
 
@@ -216,7 +216,7 @@ This API is used to revoke generated Authentication Tokens. Consider using this 
 - You are worried that the current token may have been leaked. 
 - You want to enforce a token refresh for security reasons. 
 
-After their token has been revoked, the user would need to re-generate a new token by following the instructions [here](https://docs.holistics.io/api/v2#section/Authentication).
+After their token has been revoked, the user would need to re-generate a new token by following the instructions [here](/api#section/Authentication).
 
 **Sample request:**
 
@@ -293,5 +293,3 @@ GET /users/get_user.json/?email={email_address}
     "title": null
 }
 ```
-
-
