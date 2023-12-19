@@ -32,9 +32,8 @@ function exploreResultToAggridData (result) {
 }
 
 export default function SampleCode ({ rawResult }) {
-  const result = JSON.parse(JSON.stringify(rawResult));
-  const { columnDefs, rowData } = exploreResultToAggridData(result);
-  const { metadata } = result;
+  const { columnDefs, rowData } = exploreResultToAggridData(rawResult);
+  const { metadata } = rawResult;
   const { aql, executed_sql } = metadata;
 
   return (
