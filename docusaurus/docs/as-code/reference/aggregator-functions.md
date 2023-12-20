@@ -20,7 +20,24 @@ Whole Number
 
 **Example**
 
- count(orders.id)
+ `count(orders.id)`
+
+---
+## count_if 
+
+    count_if(condition)
+
+**Description**	
+
+Count total rows from one table that are satisfied the condition
+
+**Return type**
+
+Whole Number	
+
+**Example**
+
+ `count_if(orders.country == 'Vietnam')`
 
 ---
 
@@ -38,7 +55,7 @@ Whole Number
 
 **Example**
 
-count_distinct(orders.id)
+`count_distinct(orders.id)`
 
 ---
 
@@ -56,7 +73,7 @@ Vary
 
 **Example**
 
-average(orders.id)
+`average(orders.id)`
 
 ---
 
@@ -74,7 +91,7 @@ Vary
 
 **Example**
 
-min(order_item.quantity)
+`min(order_item.quantity)`
 
 ---
 
@@ -92,7 +109,7 @@ Vary
 
 **Example**
 
-max(order_item.quantity)
+`max(order_item.quantity)`
 
 ---
 
@@ -109,7 +126,7 @@ Number
 
 **Example**
 
-sum(order_item.quantity)
+`sum(order_item.quantity)`
 
 ---
 
@@ -127,7 +144,7 @@ Number
 
 **Example**
 
-median(order_item.quantity)
+`median(order_item.quantity)`
 
 ---
 
