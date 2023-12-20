@@ -49,6 +49,7 @@ Aggregation functions group values of multiple rows into a single summary value.
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [count](/as-code/reference/aggregator-functions#count) | `count(field)` | Counts the total number of items in a group, not including NULL values |
+| [count_if](/as-code/reference/aggregator-functions#count) | `count_if(condition)` | Count total rows from one table that are satisfied the condition |
 | [count_distinct](/as-code/reference/aggregator-functions#countdistinct) | `count_distinct(field)` | Counts the total number of distinct items in a group, not including NULL values. |
 | [average](/as-code/reference/aggregator-functions#average) | `average(field)` | Averages the values of items in a group, not including NULL values. |
 | [min](/as-code/reference/aggregator-functions#min) | `min(field)` | Computes the item in the group with the smallest numeric value. |
