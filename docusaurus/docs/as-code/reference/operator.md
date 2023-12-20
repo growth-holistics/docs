@@ -17,7 +17,7 @@ These operators serve to compare values and yield a `truefalse` result.  Operato
 | `ilike` | `products.name ilike '%dan'` | Match the pattern specified, case insensitive |
 | `not ilike` | `products.name not ilike '%dan'` | Not match the pattern specified, case insensitive |
 | `is null` | `products.name is null` | Include if the value is null |
-| `not null` | `products.name not null` | Include if the value is not null |
+| `is not null` | `products.name is not null` | Include if the value is not null |
 | `in` | `products.name in ['Dandelion', 'Rock']` | Include if the value is in the list |
 | `not in` | `products.name not in ['Dandelion', 'Rock']` | Include if the value is not in the list |
 
@@ -29,7 +29,7 @@ These operators serve to compare values and yield a `truefalse` result.  Operato
 | `is` | `orders.is_paid is true` | Equal to |
 | `is_not` | `orders.is_paid is not true` | Not equal to|
 | `is null` | `orders.is_paid is null` | Include if null |
-| `not null` | `orders.is_paid not null` | Include if not null |
+| `is not null` | `orders.is_paid is not null` | Include if is not null |
 
 ### Number
 | Operator | Example | Description |
@@ -39,7 +39,7 @@ These operators serve to compare values and yield a `truefalse` result.  Operato
 | `>` | `order_items.discount > 0.5` | Greater than | 
 | `<` | `order_items.discount < 0.5` | Less than | 
 | `is null` | `order_items.discount is null`| Include if null |
-| `not null` | `order_items.discount not null`| Include if not null |
+| `is not null` | `order_items.discount is not null`| Include if is not null |
 
 
 ### Datetime
@@ -76,10 +76,10 @@ Right hand side of datetime operator takes a [datetime scalar type](/docs/as-cod
       <td>Convert the condition input to an absolute timestamp, and exclude data that match this condition</td>
     </tr>
     <tr>
-      <td><code>is not</code></td>
-      <td><code>orders.created_at is not @2022-01</code></td>
-      <td>- <code>orders.created_at</code> is not in the period of <code>2022-01</code></td>
-      <td>Convert the condition input to a time period, and exclude data that match this condition</td>
+      <td><code>&lt;</code></td>
+      <td><code>orders.created_at &lt; @2022</code></td>
+      <td>- <code>orders.created_at</code> is before the year 2022</td>
+      <td>Include data that are before a specific time period</td>
     </tr>
     <tr>
       <td><code>&gt;</code></td>
@@ -88,10 +88,22 @@ Right hand side of datetime operator takes a [datetime scalar type](/docs/as-cod
       <td>Include data that are after a specific time period</td>
     </tr>
     <tr>
-      <td><code>&lt;</code></td>
-      <td><code>orders.created_at &lt; @2022</code></td>
-      <td>- <code>orders.created_at</code> is before the year 2022</td>
-      <td>Include data that are before a specific time period</td>
+      <td><code>is not</code></td>
+      <td><code>orders.created_at is not @2022-01</code></td>
+      <td>- <code>orders.created_at</code> is not in the period of <code>2022-01</code></td>
+      <td>Convert the condition input to a time period, and exclude data that match this condition</td>
+    </tr>
+    <tr>
+      <td><code>is null</code></td>
+      <td><code>orders.created_at is null</code></td>
+      <td>- <code>orders.created_at</code> is not in the period of <code>2022-01</code></td>
+      <td>Include if the value is null</td>
+    </tr>
+    <tr>
+      <td><code>is not null</code></td>
+      <td><code>orders.created_at is not null</code></td>
+      <td>- <code>orders.created_at</code> is not in the period of <code>2022-01</code></td>
+      <td>Include if the value is not null</td>
     </tr>
   </tbody>
 </table>
