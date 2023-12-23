@@ -78,4 +78,36 @@ Fundamentally, a dataset is a compilation of models and their relationships. The
   <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-7.png" / >
 </div>
 
-## From SQL field to AQL field
+## From SQL to AQL
+
+<table>
+<thead>
+  <tr>
+    <th></th>
+    <th>SQL</th>
+    <th>AMQL</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><strong>Dataset</strong></td>
+    <td>SQL doesn't inherently have a concept of datasets; data is queried from tables or views.</td>
+    <td>A container holding multiple data models together for cohesive exploration. It dictates join paths for specific analytics use cases. Fundamentally, a dataset compiles models and their relationships into a graph, representing how business entities are related.</td>
+  </tr>
+  <tr>
+    <td><strong>Relationship</strong></td>
+    <td>Based on common fields from more than one table, often involving primary and foreign keys. JOIN and ON operators are used to connect 2 related tables within the query</td>
+    <td>Based on common fields from more than one table. Relationships can be established within or separately from the datasets. Relationships enable users to treat connected models as a single large model and perform dynamic joining at runtime</td>
+  </tr>
+  <tr>
+    <td><strong>Measure</strong></td>
+    <td>An aggregation that is constructued from numerical fields and is included in SELECT clause</td>
+    <td>A calculation that is constructed from numerical dimensions</td>
+  </tr>
+  <tr>
+    <td><strong>Dimension</strong></td>
+    <td>A table field which is included in SELECT and GROUP BY clause</td>
+    <td>A dimension provides context to the measure, allowing it to be viewed from different angles and levels of detail</td>
+  </tr>
+</tbody>
+</table>
