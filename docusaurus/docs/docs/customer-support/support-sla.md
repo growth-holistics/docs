@@ -10,7 +10,7 @@ Contact us at support@holistics.io or fill out this [form](https://submit.jotfor
 
 At Holistics, we are committed to providing top-notch support for our users. To get the assistance you need, follow these simple steps to access our **`Contact Support`** form within our platform.
 
-<img src="https://cdn.holistics.io/docs/support/contact-support.png" width="500" height="500"></img>
+<img src="https://cdn.holistics.io/docs/support/contact-support.png" width="200" height="150"></img>
 
 :::info
 Please note that we primarily offer email support. However, in case of critical bugs that require live diagnosis by our engineers, we may intitate video calls. Rest assured, we will keep you informed about the support method to be used.

@@ -1,22 +1,48 @@
 ---
-title: "Other Configurations"
-
-description: "Configure export settings fpr your Embedded Analytics"
-
+title: "General Settings (Embedded Analytics)"
+description: "Configure export settings for your Embedded Analytics"
 ---
 
-At this moment, our embedded analytics support an option to enable/disable the ability to export data in embedded dashboard.
+## General Settings (Embedded Analytics)
 
-If you don't want your users to download data, just simply set `"enable_export_data": false`. 
+To set up general settings for your Embedded Analytics, refer to the following:
 
-```ruby
+<figure class='video-container'>
+    <video src="https://cdn.holistics.io/docs/other-config/Hide_headerfilter.mp4" autoplay="autoplay" muted loop controls>
+    </video>
+</figure>
+
+### Export Data in Embedded Dashboard
+
+Our embedded analytics now allow option for controlling data export within dashboards.
+
+To restrict user access to data downloads, set **enable_export_data** to **false**.
+
+```jsx
 settings = {
-  "enable_export_data": false
-}
+  enable_export_data: false,
+};
 ```
 
+### Hide your Filter (Control)/Header Panel
+
+Customize your embedded dashboards by **hiding the filter (control)** or **header panel**:
+
+```jsx
+settings = {
+  ...
+  "hide_header_panel": true/false,
+  "hide_control_panel": true/false,
+  ...
+}
+
+```
+
+## Full Code
+
 Please refer to the full code example below to see where to add that configuration
-```rb
+
+```jsx
 # Example code below uses JWT for encoding
 # Execute 'gem install jwt' (or add gem 'jwt' to your GemFile) to install it first
 
@@ -27,12 +53,17 @@ secret_key = 'your_secret_key'
 expired_time = Time.now.to_i + 24 * 60 * 60
 
 settings = {
+  # To restrict user access to data downloads
   "enable_export_data": false/true
+
+  # To hide header/control panel
+  "hide_header_panel": true/false,
+  "hide_control_panel": true/false,
 }
 
 permissions = {
   "row_based": [
-    # permission rules go here   
+    # permission rules go here
   ]
 }
 
