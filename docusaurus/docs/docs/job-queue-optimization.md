@@ -4,7 +4,7 @@ title: "Job Queue Optimization"
 This page describes the techniques that Holistics employs to optimize its Job Queue and what you can do to optimize your Job Queue.
 
 :::tip Knowledge Checkpoint
-To understand how Holistics Job System works, please refer to this [documentation](docs/job-queues-and-workers).
+To understand how Holistics Job System works, please refer to this [documentation](/docs/job-queues-and-workers).
 :::
 
 ## Holistics's internal mechanisms to optimize Job Queues
