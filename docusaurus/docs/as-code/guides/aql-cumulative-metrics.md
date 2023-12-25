@@ -133,9 +133,9 @@ Dataset e_commerce {
 
 ### High-level flow
 
-1. **Create a normal aggregation metric:** In the `ecommerce` dataset, we create a simple `revenue` metric that calculate order value by summing over  `order_items.quantity`  multiplied by `products.price`.
-2. **Prepare a running dimension:** we will create a `created_at_month` dimension in the `orders` model. This will be used in the final running metric.
-3. **Create a cumulative metric:** We use the `running_total()` to run the `revenue` metric along the  dimension.
+1. **Create the normal aggregation metric:** In the `ecommerce` dataset, we create a simple `revenue` metric that calculate order value by summing over  `order_items.quantity`  multiplied by `products.price`.
+2. **Prepare the running dimension:** we will create a `created_at_month` dimension in the `orders` model. This will be used in the final running metric.
+3. **Create the cumulative metric:** We use the `running_total()` to run the `revenue` metric along the  dimension.
 
 ### Implementation
 
@@ -156,11 +156,11 @@ Dataset ecommerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/cumulative-metrics-01.png"></img>
+  <img src="https://cdn.holistics.io/docs/cumulative-metrics-01-01.png"></img>
 </div>
 
 
-#### 2. Prepare a running dimension
+#### 2. Prepare the running dimension
 
 When we first created the `orders` table model, Holistics automatically scanned the table and pre-create model fields representing the physical table columns. 
 
@@ -189,7 +189,7 @@ Model orders {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/cumulative-metrics-02.png"></img>
+  <img src="https://cdn.holistics.io/docs/cumulative-metrics-02-01.png"></img>
 </div>
 
 #### 3. Create the cumulative metric
