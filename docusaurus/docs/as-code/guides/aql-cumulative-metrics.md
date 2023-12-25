@@ -364,9 +364,9 @@ Dataset e_commerce {
 1. **Create the normal average metric:** In the `ecommerce` dataset, we create a simple `average_order_value` by dividing the previously created `revenue` metric with the `orders.count_orders` metric.
 2. **Create the cumulative metric:** We use the `running_total()` to run the `average_order_value`  metric along the `orders.created_at_month` dimension. In the final analysis, we will also include the `categories.name` dimension to see the effect.
 
-## Implementation
+### Implementation
 
-### 1. Create the normal average metric
+#### 1. Create the normal average metric
 
 In the `orders` model, we create a `total_orders` metric that count all the orders:
 
@@ -404,7 +404,7 @@ Dataset ecommerce {
   <img src="https://cdn.holistics.io/docs/cumulative-metrics-04.png"></img>
 </div>
 
-### 2. Create the cumulative metric
+#### 2. Create the cumulative metric
 
 Similar to how we created the `cumulative_revenue` metric, we use the `running_total()` function to run the `average_order_value` metric along `orders.created_at_month` dimension.
 
