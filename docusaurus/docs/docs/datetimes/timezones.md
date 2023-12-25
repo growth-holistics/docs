@@ -5,127 +5,134 @@ description: "Automatically change your data's timezone to the one your business
 
 ![](https://cdn.holistics.io/product-newsletter/may23/timezone.png)
 
-
 ## Introduction
 
-This document explains how we handle timezone calculations.
+Dealing with timezones can be a challenging task, and it's a complexity that many Business Intelligence (BI) tools grapple with, including our own. This document provides a comprehensive overview of how we manage timezone calculations.
 
-**The Problem:** Your database stores timestamp under a specific timezone (normally UTC). However, this might not be the same timezone that you want to process your data in.
+**The Problem:** Your database typically records timestamps in a specific timezone, often in UTC. However, there might be a need to process data in a different timezone, such as the one your business operates in.
 
 Let's walk through a few examples where this discrepancy might impact your reporting system.
 
-### Impact: Aggregating Timestamp Into Daily Metrics
-Consider the below example where we want to perform a timestamp ⇒ day aggregation to calculate "Daily Orders". Using a UTC+0 timezone and UTC+7 time reference will yield 2 different results:
-- Your e-commerce business operates in Vietnam (UTC+7)
-- An order placed at `2020-01-02 23:00:00 UTC` should belong to `2020-01-03` for your business, as it happens at 6 am the next day UTC+7.
-- When aggregating daily orders, that order should count towards `2020-01-03` instead of `2020-01-02`.
+### Problem 1: Aggregating Timestamp Into Daily Metrics
+
+In a scenario where we aim to aggregate timestamps to calculate "Daily Orders," and given that your e-commerce business operates in Vietnam (UTC+7), the use of a UTC+0 timezone and UTC+7 time reference will yield two different results:
+
 ![](https://cdn.holistics.io/timezone/aggregation.png)
 
-### Impact: Resolving relative dates
+- An order placed at `2020-01-02 23:00:00 UTC` should belong to `2020-01-03` for your business, as it happens at 6 am the next day UTC+7.
+- When aggregating daily orders, that order should count towards `2020-01-03` instead of `2020-01-02`.
 
-Using Holistics' [Relative Date Syntax](https://docs.holistics.io/docs/datetimes/relative-dates), users can type texts like `yesterday`, `1 week ago` and Holistics will resolve them into proper exact dates. In the below diagram with the timezone at UTC+7, `today` will resolve to `n+1`, and `yesterday` will resolve to `n`.
+### Problem 2: Resolving Relative Dates
 
-This is especially important when you send daily [email reports](https://docs.holistics.io/docs/delivery/email-schedules) with relative date syntax.
+Users can use [Relative Date Syntax](https://docs.holistics.io/docs/datetimes/relative-dates) to input expressions like `yesterday` or `1 week ago`, and Holistic will translate them into precise dates.
+
+However, if you are in timezone UTC+7, the expression `today` resolves to `n+1`, and `yesterday` resolves to `n`.
 
 ![](https://cdn.holistics.io/timezone/datetime.png)
 
-## Solution: Organization Timezone
+## Solution: Holistics’s Timezone Settings
 
-Holistics solves this by allowing you to adjust a setting called **"Organization Timezone"**. This indicates the timezone that the business operates in.
+Holistics converts timestamps and relative dates to the specified timezone by detecting the database timezone and rewriting SQL queries accordingly. The underlying data remains unchanged, and the query results are adjusted using Holistics's timezone settings, providing a tailored and reliable experience with a variety of timezone options.
 
-Behind the scene, Holistics converts all timestamps and relative dates to the specified timezone before going with the calculation. Holistics does that by detecting the timezone used by your databases and rewriting the SQL queries to convert to the Organization Timezone.
-:::caution
-- Some special databases require an additional setup for timezone information. [Read more](#supported-databases).  
-- Our Timezone Settings are not applied to **Adhoc Query** and **Transform Model Creation View:**
-	- We keep your original query untouched to ensure that the data result matches the query logic. It not only enables the users to access raw data with minor modification but also allows them to define any query logic without interfering with Holistics logic.
-	- However, the settings still affect all of your reports although they are built from transform models.
-:::
+### 1. Organization Timezone
 
-### How to change Organization Timezone
-To change this setting, go to More Settings > General Settings > Timezone:
+To change the default timezone for all explorations and reports, go to Admin Settings > General Settings > Organization Timezone:
 
 ![](https://cdn.holistics.io/docs/timezone/org-timezone.png)
 
-:::caution  
-Changing Organization Timezone will likely affect reports results across the board.
-:::
+### 2. Dashboard Timezone
 
-### Table columns affected by Timezone
+For companies with teams in different countries, the Dashboard Timezone feature allows each team to view data in their local timezones, overriding the Organization Timezone at the dashboard level.
 
-Only fields whose types contain time elements (`datetime`, `timestamp`, `timestamp without time zone`, etc) will be under effect of our smart Timezone adjustment.
+This enables tailored dashboards, such as creating one for Vietnamese teams with their local timezone (UTC+07:00) while other reports and dashboards maintain the default Organization Timezone (UTC+08:00).
 
-Fields with `date` type will not be affected.
+![](https://cdn.holistics.io/docs/timezone/dashboard-fixed-timezone.png)
 
-### Where Timezone affects your Reporting System
+#### Dynamic Dashboard Timezone
 
-Timezone can affect how your data is processed, more specifically in these cases:
-- Aggregation: Aggregating records by date.
-- Condition: Applying conditions to limit by dates or date ranges.
-- Relative Date Resolution: Resolving text like `today`, `yesterday` into absolute dates.
+You can enable viewers to flexibly change the timezone when viewing a dashboard by toggling the switch below.
 
-### Timezone displayed when viewing data
+To prevent unnecessary dashboard loading when users initially open it, we advise [turning off the Dashboard Auto-load function](https://community.holistics.io/t/dashboard-lazy-loading-do-not-run-dashboard-on-first-load/839/9).
 
-When viewing any dashboards, viewers can see the timezone where this dashboard is processed at the top right corner:
+![](https://cdn.holistics.io/docs/timezone/dashboard-timezone.png)
 
-![](https://cdn.holistics.io/timezone/dashboard-timezone.png)
+### 3. Embedded Analytics Timezone
 
-## Multiple Timezones for Different Business Units (upcoming)
+Similarly, you can also set the default timezone for an embedded dashboard, and allow viewers to flexibly change the timezone as follows:
 
-*(This feature is still under development)*
-
-What if your company has multiple teams in different countries, and each team needs to view their data in their own timezones? 
-
-Specifically, you run a regional e-commerce website with operations in multiple countries. Each country has its own independent business team. All countries operate in a single website with the same backend database, but each country wants to report data in its own timezone. 
-
-For this problem, we introduce **Dashboard-level Timezone.** This allows you to override the Organization Timezone at the dashboard level.
-
-For example, your business operates in both Singapore (headquarter) and Vietnam, and you already configured Singapore time (UTC+08:00) as Organization Timezone. If you want to build a separate dashboard for Vietnamese teams at their local timezone, you only need to change its Dashboard Timezone to Vietnam time (UTC+07:00). As a result, this dashboard will default to run in UTC+07:00, while other reports/dashboards still run in UTC+08:00.
+<figure class='video-container'>
+    <video src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" autoplay="autoplay" muted loop controls>
+    </video>
+</figure>
 
 ## Supported Databases
 
 We support **all DBs** for this feature. Below details the database-specific notes:
 
-**DBs that have version constraint:**
+### DBs that have version constraint
+
 - Microsoft SQL Server (from version 2016)
 - Clickhouse (from version 1.1.54362, released on 2018-03-11)
 
-**DBs that require additional setup:**
-- [Snowflake](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#snowflake) 
+### DBs that require additional setup
+
+- [Snowflake](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#snowflake)
 - [MySQL](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#mysql)
 
+### Differences between Supported and Unsupported Databases
 
-## FAQs 
-### 1. What happens if I use the database that Holistics does not support Timezone Settings?
-
-In case Holistics has not supported Timezone Settings for your database yet, please take note of the main technical differences compared to supported ones:  
 <table>
   <thead>
-    <th>Item</th>
-<th><a href="https://docs.holistics.io/docs/datetimes/timezones#supported-databases">Supported Databases</a></th>
-<th>Unsupported Databases</th>
+    <th></th>
+    <th>Date Filter</th>
+    <th>Query Processing</th>
+    <th>Holistics Internal Processing</th>
   </thead>
   <tbody>
-	<tr><td><p><strong>Query Processing</strong></p>
-		</td>
-		<td><p>Use your Organization Timezone</p>
-		</td>
-		<td><p>Use your default database timezone</p>
-		</td></tr>
-	<tr><td><p><strong>Holistics Internal Processing</strong></p>
-		</td>
-		<td><p>Use your Organization Timezone</p>
-		</td>
-		<td><p>Use UTC</p>
-		</td></tr>  
-	<tr><td><p><strong>Date Filter</strong></p>
-		</td>
-		<td><p>Use your Organization Timezone</p>
-		</td>
-		<td><p>Use your Organization Timezone</p>
-		</td></tr>    
+    <tr>
+      <td>
+        <p><strong>Supported Databases</strong></p>
+      </td>
+      <td>
+        <p>Use your Organization Timezone</p>
+      </td>
+      <td>
+        <p>Use your Organization Timezone</p>
+      </td>
+      <td>
+        <p>Use your Organization Timezone</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p><strong>Unsupported Databases</strong></p>
+      </td>
+      <td>
+        <p>Use your Organization Timezone</p>
+      </td>
+      <td>
+        <p>Use your default Database Timezone</p>
+      </td>
+      <td>
+        <p>Use UTC</p>
+      </td>
+    </tr>
   </tbody>
 </table>
 
+## FAQs
 
-### 2. Is this feature supported for all Holistics versions? 
-Due to the difference in working mechanism, we only support new Timezone Setting for Holistics version 3.0 onwards.
+### I want to skip the timezone conversion for specific columns, what should I do?
+
+Currently, Holistics automatically converts all your time-based data, but we are working on a feature that will allow you to skip the conversion for certain columns. Stay tuned for updates!
+
+### Is this feature supported for all Holistics versions (2.0 / 2.5 / 2.7 / 3.0 / 4.0)?
+
+Due to differences in the working mechanism, we only support the new Timezone Setting for Holistics version 3.0 onwards.
+
+### I am on version 3.0+, but I cannot see this feature available on my end. What should I do?
+
+This feature might be disabled for the following reasons:
+
+1. You are using unsupported database versions, or haven’t set up your database yet: [Supported Databases](https://docs.holistics.io/docs/datetimes/timezones#supported-databases).
+2. Your team already converted the timezone outside Holistics and asked us to skip this feature for your account.
