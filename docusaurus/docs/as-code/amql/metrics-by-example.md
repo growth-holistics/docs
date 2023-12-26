@@ -48,7 +48,7 @@ order_items
 sum(orders.value) | running_total()
 
 // Aggregation with window function
-sum(orders.value) | running_total() | where(continents.name == 'Asia') / sum(orders.value) | running_total()
+(sum(orders.value) | running_total() | where(continents.name == 'Asia')) / (sum(orders.value) | running_total())
 ```
 
 ### Metrics with multiple aggregation levels
