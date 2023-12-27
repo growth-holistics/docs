@@ -42,7 +42,7 @@ Apply `where()` with multiple conditions
 ```jsx
 orders.count_orders | where(
     orders.status == 'delivered',
-    orders.created_at match @(last 7 days)
+    orders.created_at match @(last 7 days),
     country.continent == 'Asia', 
   )
 ```
