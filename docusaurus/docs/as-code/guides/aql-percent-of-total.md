@@ -38,7 +38,6 @@ values={[
 ```jsx
 Model order_items {
   ...
-  
   dimension id {...}
   dimension product {...}
   dimension amount {...}
@@ -53,7 +52,6 @@ Model order_items {
 ```jsx
 Model order_items {
   ...
-
   dimension id {...}
   dimension product {...}
   dimension amount {...}
@@ -110,16 +108,27 @@ Calculate the total sales value for each product by defining the measure `total_
 
 ```jsx
 Model order_items {
-...
+  ...
 
-measure total_sales {
-    label: 'Total Sales'
-    type: 'number'
-    definition: @aql sum(order_items.amount) ;;
-}
+  measure total_sales {
+      label: 'Total Sales'
+      type: 'number'
+      definition: @aql sum(order_items.amount) ;;
+  }
 }
 ```
-  
+
+export const step_1_sql = `SELECT
+  products.name as "products->name"
+  sum(order_items.amount) as "order_items->total_sales"
+FROM 
+  order_items
+LEFT JOIN 
+  products 
+ON order_items.product_id = products.id
+GROUP BY 1
+`
+
 export const step_1 = {
     "fields": [
         "Product",
@@ -243,7 +252,7 @@ export const step_1 = {
 }
 
 
-<SampleCode rawResult={step_1} />
+<SampleCode rawResult={step_1} sql={step_1_sql}/>
 
 export const step_2 =  {
     "fields": [
@@ -418,9 +427,33 @@ export const step_2 =  {
 
 **2. Define the aggregation with coarser level-of-detail**
 
-Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/docs/as-code/reference/macros/exclude.md) macro. 
 
-This macro calculates `total_sales` on all order items while remainaining constant when this measure is reused for further calculations
+export const step_2_sql = `WITH aql__1 AS (
+  SELECT
+    products.name AS "products->name"
+    SUM(order_items.amount) AS "sum_order_items->amount"
+  FROM 
+    order_items
+  LEFT JOIN 
+    products 
+  ON order_items.product_id = products.id
+  GROUP BY 1
+),\n
+aql__2 AS (
+  SELECT
+    SUM(order_items.amount) AS "sum_order_items->amount"
+)\n
+SELECT
+  aql__1."products->name" as "products->name",
+  aql__1."sum_order_items->amount" as "total_sales",
+  aql__2."sum_order_items->amount" as "_total_sales_of_all"
+FROM 
+  aql__1
+CROSS JOIN aql__2
+`
+
+Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/docs/as-code/reference/macros/exclude.md) metric function.
+
   ```jsx
   Model order_items {
     ...
@@ -432,8 +465,9 @@ This macro calculates `total_sales` on all order items while remainaining consta
       definition: @aql order_items.total_sales | of_all(order_items) ;;
     }
   }
-  ```  
-<SampleCode rawResult={step_2}/>
+  ``` 
+
+<SampleCode rawResult={step_2} sql={step_2_sql}/>
 
 
 export const step_3_sql = `WITH 
@@ -462,6 +496,7 @@ Finally, the Percent of Total is determined by dividing the `total_sales` by `_t
   
   ```jsx
   Model order_items {
+    ...
     measure total_sales {...}
     measure _total_sales_of_all {...}
 
@@ -854,6 +889,7 @@ The entire steps described above can also be straightforwardly condensed into on
 
 ```jsx
 Model order_items {
+  ...
   measure percent_of_total {
     label: "Percent of Total"
     type: 'number'
