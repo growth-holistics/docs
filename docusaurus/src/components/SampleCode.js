@@ -47,7 +47,7 @@ export default function SampleCode ({ rawResult, sql }) {
         </TabItem>
         <TabItem value="AQL" label="AQL">
           <div style={{ height: 300 }}>
-            <CodeBlock>{aql}</CodeBlock>
+            <CodeBlock language="jsx" metadata={metadata}>{aql}</CodeBlock>
           </div>
         </TabItem>
         <TabItem value="SQL" label="SQL">
