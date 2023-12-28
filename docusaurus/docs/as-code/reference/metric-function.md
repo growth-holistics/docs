@@ -39,3 +39,4 @@ Window Functions provide ways to modify an existing metric to support analytics 
 | [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
 | [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
 | [running_total](as-code/reference/running-total.md) | `running_total(measure, running_dimension)`| Returns a running total measure|
+| [rank](as-code/reference/rank.md) | `rank(order, partition)`| Returns a rank measure|
