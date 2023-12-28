@@ -3,6 +3,7 @@
   /* rtl:ignore */
   direction: ltr;
   border-radius: inherit;
+  border: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .codeBlockTitle {
