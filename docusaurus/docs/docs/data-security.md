@@ -11,23 +11,21 @@ Yes we are. Please see our [GDPR page](/docs/gdpr.md) for more information.
 
 Holistics is SOC2 Type 2 compliant. We acquired our SOC2 report in December 2022. We’ve achieved our SOC 2 Report by partnering with Prescient Assurance, an independent auditor, and Vanta - the leading automated security platform - for continuous SOC2 compliance monitoring.
 
-You can read the [official blog post](https://www.holistics.io/blog/holistics-is-soc2-compliant/) or [community post](https://community.holistics.io/t/its-official-holistics-is-now-soc2-type-ii-compliant/1328) for more information. Please fill out [this form](http://r.holistics.io/soc2report) to get access to our SOC2 report. 
-
+You can read the [official blog post](https://www.holistics.io/blog/holistics-is-soc2-compliant/) or [community post](https://community.holistics.io/t/its-official-holistics-is-now-soc2-type-ii-compliant/1328) for more information. Please fill out [this form](http://r.holistics.io/soc2report) to get access to our SOC2 report.
 
 ## Where are Holistics' servers located?
 
 All of our servers are hosted with reputable data center providers:
 
-* Our Asia-Pacific servers are located in Singapore
-* Our Europe servers are located in Frankfurt, Germany
-* Our US servers are located in San Francisco
+- Our Asia-Pacific servers are located in Singapore
+- Our Europe servers are located in Frankfurt, Germany
+- Our US servers are located in San Francisco
 
 ## Does Holistics store my data?
 
 Holistics **does not** **store** your raw data in our servers. This means that your data sits securely within your system at all times. You retain full ownership and control over your data.
 
 When a user runs a report or explores a dataset, Holistics will generate and send an SQL query to your database for processing. Once the query completes, Holistics will display the results on your browser.
-
 
 ![](https://cdn.holistics.io/docs/readme/e795915-How_Holistics_works_-_beautiful.png)
 
@@ -42,22 +40,20 @@ The cache layer only stores the **query results** (not the raw data of your data
 
 ### When exactly does your cache store the data, and for how long?
 
-There are two occasions when we store your query result on our cache server.
+Our cache server stores your query results in two instances:
 
-First, **when we first retrieve the query result from your database.** You can configure the duration we cache data from the Settings tab of the report.
+1. **Initial Retrieval**: When we first fetch the query result from your database, you can set the data caching duration in the Settings tab of the report.
 
 ![](https://cdn.holistics.io/docs/readme/05c111b-cache-duration.png)
 
-Second, when someone uses **the Report Export feature (export to Excel/CSV file)**, we will generate the file and store it on our storage server. We then generate a secure download link for the end-users to download. 
-
-- The exported files stored on our cloud storage (using AWS S3) are encrypted and automatically removed after 24 hours.
-- You can request to have the exported files stored on your S3 cloud storage instead of ours. As this feature is available on our Enterprise plan, please have your account admin(s) send a support ticket in-app if you want this implemented.
+2. **Report Export**: When someone exports a report to Excel/CSV, we generate and store the file on our AWS S3 server. The encrypted files are automatically removed after 24 hours.
+   For personalized storage on your S3 cloud, available in the Enterprise plan, please request this through your account admin(s) via an in-app support ticket.
 
 ### When I persist my SQL data model into a physical table, where is the table stored?
 
-As shared in your docs about [Storage Settings](../docs/storage-settings.md), if you want to speed up your SQL model load time, you can turn the result set of that SQL into a physical table **in your database.** 
+As outlined in the documentation on [Storage Settings](../docs/storage-settings.md), optimizing the load time of your SQL model involves transforming the result set of the SQL query into a physical table **within your database**.
 
-Just like with reports, dashboards, filters, etc., what is stored in Holistics is only the model's metadata (SQL, model description, custom field formula...)
+Similar to reports, dashboards, filters, and other elements, Holistics only stores the metadata of the model (including SQL, model description, custom field formulas, etc.).
 
 ## My database is behind a private firewall. How do I give access to Holistics?
 
