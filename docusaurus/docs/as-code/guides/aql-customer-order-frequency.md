@@ -81,7 +81,7 @@ Dataset e_commerce {
     type: "number"
     definition: @aql order_items 
       | sum(order_items.quantity) 
-      | exact_grain(orders.id)
+      | exact_grains(orders.id)
     ;;
   }
 
@@ -138,7 +138,7 @@ Dataset e_commerce {
     type: "number"
     definition: @aql order_items 
       | sum(order_items.quantity) 
-      | exact_grain(orders.id)
+      | exact_grains(orders.id)
     ;;
   }
 }
