@@ -3,6 +3,8 @@ const webpack = require('webpack');
 const math = require('remark-math');
 const katex = require('rehype-katex');
 
+const PrismLight = require('./src/utils/prismLight');
+
 module.exports = {
   title: 'Holistics Docs',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
@@ -24,7 +26,18 @@ module.exports = {
       maxHeadingLevel: 6,
     },
     prism: {
-      theme: require('prism-react-renderer/themes/shadesOfPurple'),
+      magicComments: [
+        {
+          className: 'theme-code-block-highlighted-line',
+          line: 'highlight-next-line',
+          block: {start: 'highlight-start', end: 'highlight-end'},
+        },
+        {
+          className: 'code-block-error-line',
+          line: 'This will error',
+        },
+      ],
+      theme: PrismLight,
     },
     algolia: {
       // appId:  'BH4D9OD16A',
