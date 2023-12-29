@@ -4,7 +4,7 @@ description: "At Holistics, we take your privacy seriously. Read our Privacy Pol
 ---
 
 
-_Updated: 25 May 2018_
+_Updated: 29 Dec 2023_
 
 Holistics understands you care how information about you is collected and used. Holistics is committed to protecting the privacy of individuals who interact with us. This Holistics Privacy Policy (“Privacy Policy”) describes Holistics Software Pte Ltd and its affiliated entities (collectively “Holistics”) privacy practices for our websites, services, and apps that link to this policy. This policy also details our privacy practices related to Holistics marketing, advertising, and company events.
 
@@ -148,29 +148,33 @@ so you will not have to enter it each time you use the Service).
 * Enhance, improve and further develop the Service (such as, creating new features or
 functions, refining the user experience, increasing Service technical performance,
 etc.).
-* Enable advertising delivered to you to be more relevant
-* Email you periodically (intervals of months) to to explore if you like to re-evaluate our
-Services if you have previously tried us.
+* Email you periodically (intervals of months) to to explore if you like to re-evaluate our Services if you have previously tried us.
+* Enable advertising delivered to you to be more relevant.
 * For other purposes about which we notify you.
 
 From time to time, we may provide information to our customers and potential customers in the form of electronic or print newsletters. When you subscribe to our newsletter you may be added to our mailing list and will receive announcements and information about Holistics. It will be emailed or mailed to the address that you provide when you subscribe.
 
 Holistics’ third-party service providers serve ads on our behalf across the Internet. Some of these ads may be personalized for you based on information collected from your use of the Site.
 
+### Google User Data
+* Holistics restricts its data access exclusively to the files you supply within the application configuration. A cached version of these files may be retained. We refrain from downloading or storing any files from your Google account that were not expressly provided within the application.
+* We do not share or sell any of your files with any third parties.
+* We reserve the right to review the data you provide solely as required for the upkeep, provision, and enhancement of the Service, or to address a support request initiated by you. Additionally, we may examine this data in the aggregate and on an anonymous basis to gain insights into the usage patterns of Holistics.
+
 ## Personal Information Sharing
 
 In certain circumstances, Holistics may share your Personal Information with third-party service providers that provide the below services for Holisics:
 
 * Email communications (operational, marketing).
-* Customer Relationship Management
+* Customer Relationship Management.
 * Data management.
 * Database hosting.
 * Payment card processing.
-* Helpdesk services
+* Helpdesk services.
 * Shipping services.
-* Collaboration services
+* Collaboration services.
 * Cloud services.
-* Online Advertisements
+* Online Advertisements. For Google User data, we do not transfer or disclose or sell your information to third parties services providers that provide Online Advertisements service.
 
 We will only pass your data on to third parties without your express consent if we are obliged to do so by statutory law or an instruction by a public authority or court.
 
@@ -179,6 +183,8 @@ We will only pass your data on to third parties without your express consent if 
 We understand that the security of your Personal Information is important. We implement reasonable administrative, technical, and physical security controls designed to protect your Personal Information from loss, misuse, unauthorized access, disclosure, alteration, or destruction. However, despite our efforts, no security controls are completely effective and we cannot ensure or warrant the security of your Personal Information.
 
 Your Personal Information and data files are stored on our servers and the servers of our affiliated companies and companies we hire to provide services to us.
+
+In respect to any data originating from Google's platforms that Holistics may access, utilize, or retain, please be advised that we implement suitable security measures commensurate with the nature of said data. Such protections include, but are not limited to, cryptographic encryption and other procedural safeguards designed to preserve the confidentiality and integrity of your information.
 
 ## Cross-border data transfers
 
