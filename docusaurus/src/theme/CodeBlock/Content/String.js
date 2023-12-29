@@ -56,6 +56,7 @@ export default function CodeBlockString({
         language &&
           !blockClassName.includes(`language-${language}`) &&
           `language-${language}`,
+        styles.codeBlockWrapper,
       )}>
       {title && <div className={styles.codeBlockTitle}>{title}</div>}
       <div className={styles.codeBlockContent}>

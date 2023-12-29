@@ -5,37 +5,38 @@ title: 'Metrics By Examples'
 ### Simple aggregation
 Simple aggregation works by taking a table and an expression to evaluate over each row of that table.
 
-*Total Price of all Products after Discount*
-```jsx
-// `products` source table expression can be o  omitted
+```js title="Total Price of all Products after Discount"
+// `products` source table expression can be omitted
 products | sum(products.price * products.discount)
 ```
 
-*Average Ordered Quantity of Order Items*
-```jsx
-order_items | avg(order_items.quantity)
+```js title="Average Ordered Quantity of Order Items"
+avg(order_items.quantity)
 ```
 
-*Average Ordered Quantity of Order Items over the Last 3 Months*
-```jsx
-order_items | avg(order_items.quantity) | where(order_items.created_at matches @(last 3 months))
+```js title="Average Ordered Quantity of Order Items over the Last 3 Months"
+avg(order_items.quantity) | where(order_items.created_at matches @(last 3 months))
 ```
 
 ### Aggregation with scalar functions
-```jsx
+```js title="Average Price of Product"
 sum(products.price) / count(products.id)
-
-products | sum(products.price * 2)
 ```
 
-### Metrics that require joins
+```js title="Total Actual Product Price"
+products | sum(products.price * products.discount)
+```
 
-```jsx
+### Metrics that involve multiple models
+
+```js title="Gross Merchandise Value (GMV)"
 order_items | select(order_items.quantity * products.price) | sum()
 
 // or more succinctly
 order_items | sum(order_items.quantity * products.price)
+```
 
+```js title="GMV of refunded orders"
 // Same metric but only on refunded orders
 order_items 
 | sum(order_items.quantity * products.price)
@@ -43,16 +44,16 @@ order_items
 ```
 
 ### Metrics with window functions
-```jsx
-// Cumulative sum 
+```js title="Cumulative Sum of GMV"
+// orders.value = order_items | sum(order_items.quantity * products.price)
 sum(orders.value) | running_total()
+```
 
-// Aggregation with window function
+```js title="Running Percentage of Asia GMV over global GMV"
 (sum(orders.value) | running_total() | where(continents.name == 'Asia')) / (sum(orders.value) | running_total())
 ```
 
 ### Metrics with multiple aggregation levels
-```jsx
-// Average order value per customer 
+```js title="Average GMV per Customer"
 orders | group(users.id) | sum(orders.value) | avg()
 ```
