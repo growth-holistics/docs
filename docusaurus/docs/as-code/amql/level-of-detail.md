@@ -84,7 +84,7 @@ Model orders {
   dimension id {}
     ...
 
-	measure total_orders {
+  measure total_orders {
     label: 'Total Orders'
     type: 'number'
     definition: @aql count(orders.id) ;;
@@ -146,10 +146,10 @@ In the `users` model, you can create an `aov` measure:
 
 ```jsx
 Model users {
-	label: 'Users'
-	...
+  label: 'Users'
+  ...
 
-	measure aov {
+  measure aov {
     label: 'Customer AOV'
     type: 'number'
     definition: @aql 
@@ -163,10 +163,10 @@ And in the Ecommerce dataset, you create a `max_user_aov` metric that has the me
 
 ```jsx
 Dataset ecommerce {
-	label: 'Ecommerce'
-	...
-	
-metric max_user_aov {
+  label: 'Ecommerce'
+  ...
+
+  metric max_user_aov {
     label: 'Max User AOV'
     type: 'number'
     definition: @aql users | group(users.id) | select(user_aov: users.aov) | max() ;;
@@ -196,8 +196,8 @@ order_items
             aov: sum(order_items, order_items.quantity * products.price) * 1.0 
                 / count_distinct(order_items, order_items.order_id)
           )
-	    )
-	)
+      )
+  )
 ```
 
 <!-- TODO: Nested Aggregation docs -->
@@ -223,8 +223,9 @@ Model users {
     label: 'Customer AOV'
     type: 'number'
     definition: @aql 
-	  sum(order_items, order_items.quantity * products.price) * 1.0 
-	  / count_distinct(orders.id) | exact_grains(users.id);;
+      sum(order_items, order_items.quantity * products.price) * 1.0
+        / count_distinct(orders.id) | exact_grains(users.id)
+    ;;
   }
 }
 ```
@@ -235,7 +236,7 @@ And then, in the dataset the `max_user_aov` metric can be greatly simplified:
 Dataset ecommerce {
   label: 'Ecommerce'
   ...
-	
+
   metric max_user_aov {
     label: 'Max User AOV'
     type: 'number'

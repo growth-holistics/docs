@@ -28,6 +28,7 @@ export default function CodeBlockString({
   language: languageProp,
   // begin swizzling
   metadata,
+  rounded = true,
   // end swizzling
 }) {
   const {
@@ -57,9 +58,10 @@ export default function CodeBlockString({
           !blockClassName.includes(`language-${language}`) &&
           `language-${language}`,
         styles.codeBlockWrapper,
+        !rounded && styles.notRounded,
       )}>
       {title && <div className={styles.codeBlockTitle}>{title}</div>}
-      <div className={styles.codeBlockContent}>
+      <div className={clsx(styles.codeBlockContent)}>
         <Highlight
           {...defaultProps}
           theme={prismTheme}

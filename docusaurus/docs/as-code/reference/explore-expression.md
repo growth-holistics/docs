@@ -10,26 +10,26 @@ Explore Expressions are designed to be used as an **intermediate representation 
 ### Structure
 ```jsx
 explore {
-    dimensions {
-        dimension1,
-        dimension2
-        ...
-    }
-    measures {
-        measure1,
-        measure_name2: measure2 // you can also specify a custom name for the measure
-        ...
-    }
-    filters { //optional
-        logical_expression1,
-        logical_expression2
-        ...
-    }
-    relationships { // optional
-        relationship1,
-        relationship2
-        ...
-    }
+  dimensions {
+    dimension1,
+    dimension2
+    ...
+  }
+  measures {
+    measure1,
+    measure_name2: measure2 // you can also specify a custom name for the measure
+    ...
+  }
+  filters { //optional
+    logical_expression1,
+    logical_expression2
+    ...
+  }
+  relationships { // optional
+    relationship1,
+    relationship2
+    ...
+  }
 }
 ```
 
@@ -39,38 +39,39 @@ You can think of an Explore expression as a semi-automated version of a Table ex
 For example, given the following Explore expression:
 ```jsx
 explore {
-    dimensions {
-        users.name
-    }
-    measures {
-        count_orders: count(orders.id)
-    }
+  dimensions {
+    users.name
+  }
+  measures {
+    count_orders: count(orders.id)
+  }
 }
 ```
 It is equivalent to the following Table expression:
 ```jsx
-users
+orders
 | group(users.name)
 | select(users.name, count_orders: count(orders.id))
 ```
 
-Notice that in the Table expression, we have to manually specify the `users` table to query from. In the Explore expression, you don't have to do that as Holistics will automatically choose the right tables to query from based on the dimensions and measures you have chosen.
+Notice that in the Table expression, we have to manually specify the `orders` table to query from. In the Explore expression, you don't have to do that as Holistics will automatically choose the right tables to query from based on the dimensions and measures you have chosen.
 
 ### Examples
 
 ```jsx
 explore {
-    dimensions {
-        merchants.name
-    }
+  dimensions {
+    merchants.name
+  }
 
-    measures {
-        count_merchants_products: count(products.id) | with_relationships(products.merchant_id > merchants.id),
-        count_products_bought: count(products.id)
-    }
+  measures {
+    count_merchants_products: count(products.id)
+      | with_relationships(products.merchant_id > merchants.id),
+    count_products_bought: count(products.id)
+  }
 
-    filters {
-        merchants.name == "John"
-    }
+  filters {
+    merchants.name == "John"
+  }
 }
 ```

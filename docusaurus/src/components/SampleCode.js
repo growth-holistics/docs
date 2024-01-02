@@ -6,6 +6,8 @@ import TabItem from '@theme/TabItem';
 import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-alpine.css";
 
+import styles from './styles.module.css';
+
 function exploreResultToAggridData (result) {
   const columnDefs = [];
   const rowData = [];
@@ -31,31 +33,50 @@ function exploreResultToAggridData (result) {
   };
 }
 
-export default function SampleCode ({ rawResult, sql }) {
+export default function SampleCode ({
+  title,
+  rawResult,
+  sql,
+}) {
   const { columnDefs, rowData } = exploreResultToAggridData(rawResult);
   const { metadata } = rawResult;
   const aql = metadata['aql'] ;
   const executed_sql = sql ? sql : metadata['executed_sql'];
+  const autoHeight = rowData.length < 10;
 
   return (
     <>
-      <Tabs>
-        <TabItem value="Result" label="Result" default>
-          <div className="ag-theme-alpine" style={{ height: 300 }}>
-            <AgGridReact rowData={rowData} columnDefs={columnDefs} />
-          </div>
-        </TabItem>
-        <TabItem value="AQL" label="AQL">
-          <div style={{ height: 300 }}>
-            <CodeBlock language="jsx" metadata={metadata}>{aql}</CodeBlock>
-          </div>
-        </TabItem>
-        <TabItem value="SQL" label="SQL">
-          <div style={{ height: 300 }}>
-            <CodeBlock language="sql">{executed_sql}</CodeBlock>
-          </div>
-        </TabItem>
-      </Tabs>
+      <CodeBlock
+        title={title}
+        language="jsx"
+        metadata={metadata}
+      >
+        {aql}
+      </CodeBlock>
+      <div className={styles.aqlResult}>
+        <Tabs className={styles.tabs}>
+          <TabItem value="Result" label="Result" default>
+            <div
+              className="ag-theme-alpine"
+              style={{
+                maxHeight: 300,
+                ...!autoHeight && { height: 300 },
+              }}
+            >
+              <AgGridReact
+                rowData={rowData}
+                columnDefs={columnDefs}
+      domLayout={autoHeight ? 'autoHeight' : 'normal'}
+              />
+            </div>
+          </TabItem>
+          <TabItem value="SQL" label="SQL">
+            <CodeBlock language="sql" rounded={false}>
+              {executed_sql}
+            </CodeBlock>
+          </TabItem>
+        </Tabs>
+      </div>
     </>
   );
 }
