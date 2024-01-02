@@ -9,6 +9,10 @@
   border-radius: inherit;
 }
 
+.notRounded {
+  border-radius: 0 !important;
+}
+
 .codeBlockTitle {
   border-bottom: 1px solid var(--ifm-color-emphasis-300);
   font-size: var(--ifm-code-font-size);
@@ -23,7 +27,7 @@
   margin: 0;
   padding: 0;
   /* begin swizzling */
-  max-height: 300px;
+  max-height: 500px;
   /* end swizzling */
 }
 

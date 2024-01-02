@@ -2,6 +2,7 @@
 title: 'select'
 description: 'AQL Syntax: Retrieves one or multiple fields'
 ---
+import SampleCode from '@site/src/components/SampleCode';
 
 :::info
 This is part of our beta expression language AQL.
@@ -9,41 +10,55 @@ This is part of our beta expression language AQL.
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 
-## Definition
-Retrieves one or multiple fields selected from a model. In AQL, the `select()` function serves as an intermediate step for subsequent transformations
+### Definition
+Run one expression or multiple expression over each row of a table and use the output to return a new table with the same number of row. In AQL, the [select](#) function serves as an intermediate step for subsequent transformations.
 
 **Syntax**
 ```jsx
-select(table, field)
+select(table, expr)
 ```
 
+```jsx title="Examples"
+select(orders, orders.id) // -> Table(orders.id)
+select(orders, orders.id, orders.status) // -> Table(orders.id, orders.status)
+
+// with pipe
+orders | select(orders.id, orders.status) | select(orders.id) // -> Table(orders.id)
+
+// named column
+orders | select(orders.status, formatted_status: concat('Status: ', orders.status))
+```
 
 **Input**
 
-- *table*: A model reference or the returned value from a previous expression
-- *field* (repeated): Field to be retrieved from model reference or from previous expression
+- `table`: A model reference or the returned value from a previous expression
+- `expr` (**repeated**): An expression to evaluate for each row of *table*.
+:::info
+Expression has clear fully-qualified column name (e.g. `orders.id`) can be used directly and reference as-is in the output table. Otherwise, you need to name the column in the output table (e.g. `formatted_status: concat('Status: ', orders.status)`).
+:::
 
 **Output**
 
-New table with selected fields
+A table with the same number of rows as the input table, but with only the specified columns. E.g. `select(orders, orders.id, formatted_status: concat('Status: ', orders.status)` will return a table with 2 columns: `orders.id` and `formatted_status`.
 
-## Examples
+| orders.status | formatted_status |
+|---------------|------------------|
+| pending       | Status: pending  |
+| cancelled     | Status: cancelled|
+| pending       | Status: pending  |
 
+### Sample Usages
 
-Using `select()` in [table expression](/as-code/reference/table-expression.md) return a results in table form
+import { example1 } from './select.js';
 
-```jsx
-order_items | select(
-  country.name, 
-  product.name,
-  order_items.quantity * order_items.price
-)
-```
+<SampleCode
+  title="List all order items and their value"
+  rawResult={example1}
+/>
 
-`select()` can also be used to derive a measure 
+import { example2 } from './select.js';
 
-```jsx
-order_items | select(value: order_items.quantity * order_items.price) | sum(value)
-```
-
-
+<SampleCode
+  title="Use select to create an intermediate table for a metric"
+  rawResult={example2}
+/>
