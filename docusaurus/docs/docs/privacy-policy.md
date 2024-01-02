@@ -130,8 +130,7 @@ You can provide read-only connection to access the minimum amount of data needed
 You may also leverage on the Holistics cache, which speeds up your dashboard/report access time by preloading your query results at scheduled intervals of your choosing. This cache is set to automatically expire at your preferred duration, and can be turned off on a per report basis. You can choose to remove the cache data at any time for your query.
 
 ## How We Use Personal Information
-
-Holistics may uses your Personal Information to:
+In relation to any Personal Information obtained from Google, please refer to the designated [Google User Data](#google-user-data) section outlined below. For all other scenarios, Holistics may employ your Personal Information in order to:
 
 * Provide you with Holistics website content, the features, functions and benefits of the Service.
 * Respond to your requests for information, products, or services, and to provide customer service and support.
@@ -157,7 +156,8 @@ From time to time, we may provide information to our customers and potential cus
 Holistics’ third-party service providers serve ads on our behalf across the Internet. Some of these ads may be personalized for you based on information collected from your use of the Site.
 
 ### Google User Data
-* Holistics restricts its data access exclusively to the files you supply within the application configuration. A cached version of these files may be retained. We refrain from downloading or storing any files from your Google account that were not expressly provided within the application.
+* Holistics restricts its data access exclusively to the files you supply within the application configuration. A cached version of these files may be retained. We refrain from downloading or storing any files from your Google account that were not expressly provided within the application. 
+* Holistics accesses and reads data from files (including CSV, Sheet, and Excel formats) on your Google Drive, as an integral component of our Data Import feature. Subsequently, we process this data and import it into the data warehouse you have configured. Furthermore, we may generate new files or alter existing ones for the purpose of exporting data via our Scheduled Deliveries feature, which transfers data to Google Sheets.
 * We do not share or sell any of your files with any third parties.
 * We reserve the right to review the data you provide solely as required for the upkeep, provision, and enhancement of the Service, or to address a support request initiated by you. Additionally, we may examine this data in the aggregate and on an anonymous basis to gain insights into the usage patterns of Holistics.
 
