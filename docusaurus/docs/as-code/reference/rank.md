@@ -13,8 +13,8 @@ This is part of our beta expression language AQL.
 A window function that returns the rank of rows within a partition of a table.
 :::caution
 Since `rank` ranks rows within the same table, it is only allowed to be used in a Row-Level Context, such as:
-- [Dimension](/as-code/reference/dimension) definition. Which rank against all rows in the model.
-- [Measure](/as-code/reference/measure) in an exploration. Which rank against all rows in the exploration.
+- [Dimension](/as-code/reference/type-dimension) definition. Which rank against all rows in the model.
+- [Measure](/as-code/reference/type-measure) in an exploration. Which rank against all rows in the exploration.
 - Inside functions that evaluate your expression against each row of a table, such as [select()](/as-code/reference/select), [filter()](/as-code/reference/filter), etc.
 :::
 
