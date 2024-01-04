@@ -14,20 +14,30 @@ Modify a measure into a running measure that accumulates values over one or mult
 
 **Syntax**
 ```jsx
-running_total(measure, running_dimension)
+running_total(measure)
+running_total(measure, running_dimension, ...)
 ```
 
+```jsx title="Examples"
+running_total(orders.total_orders, orders.created_at)
+
+// with pipe
+orders.total_orders | running_total(orders.created_at | year())
+
+// with multiple running dimensions
+running_total(orders.total_orders, orders.created_at, orders.status)
+```
 
 **Input**
 
-- *measure*: The measure that you want to turn into a running measure. 
-- *running_dimension* (optional, repeated): The dimension you want your aggregation to run along. If not specified, the returned measure will run along any dimension that is included in the exploration
+- `measure`: The measure that you want to turn into a running measure.
+- `running_dimension` (**optional**, **repeatable**): The dimension you want your aggregation to run along. If not specified, the returned measure will run along all dimensions that in your exploration
 
 **Output**
 
-New measure with running total
+New measure that runs along the specified dimension(s)
 
-## Examples
+## Sample Usages
 
 In the following examples, let’s assume that we have an `orders` model with the following fields
 
@@ -37,7 +47,7 @@ Model orders {
   dimension created_at {}
 
   measure total_orders {
-	  definition: @aql count(orders.id);;
+    definition: @aql count(orders.id);;
   }
 }
 ```

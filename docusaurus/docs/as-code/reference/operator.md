@@ -5,7 +5,7 @@ title: 'AQL Operators'
 A key component of AQL's query syntax involves the utilization of operators to generate more precise metrics. 
 
 ## Logical Operator
-These operators serve to compare values and yield a `truefalse` result.  Operators can be used in the `where()` and `filter()` 
+These operators serve to compare values and yield a [truefalse](/as-code/reference/type-truefalse) result.
 
 ### Text
 | Operator | Example | Description |
@@ -27,7 +27,7 @@ These operators serve to compare values and yield a `truefalse` result.  Operato
 | Operator | Example | Description |
 | --- | --- | --- 
 | `is` | `orders.is_paid is true` | Equal to |
-| `is_not` | `orders.is_paid is not true` | Not equal to|
+| `is not` | `orders.is_paid is not true` | Not equal to|
 | `is null` | `orders.is_paid is null` | Include if null |
 | `is not null` | `orders.is_paid is not null` | Include if is not null |
 

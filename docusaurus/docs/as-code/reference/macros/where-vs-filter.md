@@ -14,26 +14,12 @@ In AQL, we have the `where()` and the `filter()` functions that perform roughly 
 ### Quick comparison
 
 A quick rule-of-thumb to follow when deciding between `where()` and `filter()`:
-<table>
-  <tr>
-    <th align="left"><b>Function</b></th>
-    <th align="left" width="200"><b>Valid filtering target</b></th>
-    <th align="left"><b>Valid filtering condition</b></th>
-    <th align="left"><b>When to use</b></th>
-  </tr>
-  <tr>
-    <td align="left">where()</td>
-    <td align="left">Measure fields (not Table)</td>
-    <td align="left">A logical comparison between Dimension - Dimension, or between a Dimension - scalar value.<br />The Dimension must be <b>pre-defined</b> in a Model</td>
-    <td align="left">Use to apply filters to a Measure field</td>
-  </tr>
-  <tr>
-    <td align="left">filter()</td>
-    <td align="left">Table (not Fields)</td>
-    <td align="left">A logical comparison between Dimension - Dimension, Dimension - scalar value, or Measure - scalar value.<br/>The Dimensions and Measures are not necessarily pre-defined</td>
-    <td align="left">Use to apply filters to a Table when writing transformations</td>
-  </tr>
-</table>
+
+| Function | <div width="200">Target</div> | Valid filtering condition | When to use |
+| :------- | :--------------------- | :------------------------ | :---------- |
+| where() | Measure | <ul class=""><li><code>dimension operator value</code>. E.g. <code>orders.status == 'delivered'</code>, <code>orders.created_at matches @(last 7 days)</code></li><li><code>dimension in [value1, value2, ...]</code>. E.g. <code>orders.status in ['delivered', 'cancelled']</code></li><li><code>dimension in table</code>. E.g. <code>orders.status in unique(orders.status)</code></li><li><code>dimension operator measure</code>. E.g. <code>users.age &gt; avg(users.age)</code></li></ul> | Apply filters to a Measure |
+| filter() | Table | Any expression that returns [truefalse](/as-code/reference/type-truefalse) and is valid in the context of the table row | Filter a Table
+
 
 ### Examples
 
@@ -41,11 +27,11 @@ Suppose that you have an Ecommerce dataset with the following models:
 
 ```jsx
 Model orders {
-	dimension: id {}
-	dimension: status {}
-	dimension: country {}
-	dimension: user_id {}
-	dimension: value {}
+	dimension id {}
+	dimension status {}
+	dimension country {}
+	dimension user_id {}
+	dimension value {}
 }
 ```
 
@@ -70,6 +56,7 @@ Now you want to calculate **“the total orders which are delivered.”** You ca
 ```jsx
 orders.total_orders | where(orders.status == 'delivered') // valid expression
 
+// This will error
 orders.total_orders | filter(orders.status == 'delivered') // invalid expression
 ```
 
@@ -77,12 +64,13 @@ By definition, `filter()` cannot be used here.
 
 #### Only `filter()` can be used
 
-`filter()` is used when you want to apply filtering condition on an aggregation expression. For example, you want to know which country has at least 100,000 users who have placed at least 1 order:
+`filter()` can be used when you want to filter by arbitrary expression that haven't been defined as a dimension yet. For example, you want to know which country has at least 100,000 users who have placed at least 1 order:
 
 ```jsx
 orders
 | group(orders.country)
 | select(orders.country, users_count: count_distinct(orders.user_id))
+// highlight-next-line
 | filter(users_count >= 100000) // where here will be invalid
 ```
 

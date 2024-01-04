@@ -9,36 +9,59 @@ This is part of our beta expression language AQL.
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 
-## Definition 
-Apply one or multiple conditions on a table and return another table
+### Definition
+Get a subset of rows from `table` that match one or more `condition`.
 
 **Syntax**
 ```jsx
-filter(table, condition)
+filter(table, condition, condition, ...)
 ```
 
+```jsx title="Examples"
+filter(orders, orders.status == 'refunded') //-> Table(orders.id, orders.status, ...)
+filter(orders, orders.is_cancelled) // -> Table(orders.id, orders.status, ...)
 
+// with pipe
+orders | filter(orders.status == 'refunded') //-> Table(orders.id, orders.status, ...)
+orders
+| select(orders.id, orders.status)
+| filter(orders.status == 'refunded') //-> Table(orders.id, orders.status)
+
+// multiple conditions
+orders
+| filter(orders.status == 'refunded', orders.is_cancelled)
+| select(orders.id) //-> Table(orders.id)
+```
 
 **Input**
-- *table*: A model reference or the returned value from a previous expression
-- *condition* (repeated): A logical expression to filter out undesired data
+- `table`: A model reference or the returned table from a previous expression.
+- `condition` (**repeatable**): A formula returning a [truefalse](/as-code/reference/type-truefalse) value. Each `condition` is evaluated over each row of `table`:
+  - If the `condition` evaluates to true, the row is included in the output table.
+  - If the `condition` evaluates to false, the row is excluded from the output table.
+
+  :::info
+  If multiple `condition` are provided, they are evaluated as a logical AND. For example, `filter(orders, orders.status == refunded', orders.is_cancelled)` is equivalent to `filter(orders, and(orders.status == refunded', orders.is_cancelled))`.
+  :::
 
 **Output**
 
-New table with filter(s) applied 
+A new table that contains all rows in `table` that match the `condition`.
 
-## Examples
+### Sample Usages
 
-Calculate total orders in Vietnam
+import SampleCode from '@site/src/components/SampleCode';
 
-```jsx
-measure total_sales_in_vietnam {
-  type: 'number'
-  definition: @aql
-    orders
-      | filter(country.name == 'Viet Nam')
-      | select(orders.amount)
-      | sum()
-  ;;
-}
-```
+import { example1 } from './filter.js';
+
+<SampleCode
+  title="List all orders from Viet Nam created in August 2022"
+  rawResult={example1}
+/>
+
+import { example2 } from './filter.js';
+
+Any expression that can be used in [select](/as-code/reference/select) column, can be used in [filter](/as-code/reference/filter) condition.
+<SampleCode
+  title="List Order Status with more than 1000 orders"
+  rawResult={example2}
+/>

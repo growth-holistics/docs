@@ -56,29 +56,29 @@ orders
 orders | count(orders.id) // <- a scalar value
 ```
 
-### Origin model is preserved after transformations
+<!-- ### Origin model is preserved after transformations -->
 
-In the example above, when you apply table transformations, the information about the table’s **origin model is preserved as long as the output is still a Table:**
+<!-- In the example above, when you apply table transformations, the information about the table’s **origin model is preserved as long as the output is still a Table:** -->
 
-```jsx
-orders // <- a table contains all fields inside the orders model
-| select(orders.status, orders.user_id) // <- a table contains status and user_id
-| filter(orders.status in ['cancelled', 'finished']) // <- same table type
+<!-- ```jsx -->
+<!-- orders // <- a table contains all fields inside the orders model -->
+<!-- | select(orders.status, orders.user_id) // <- a table contains status and user_id -->
+<!-- | filter(orders.status in ['cancelled', 'finished']) // <- same table type -->
 
-// This still works. Since info about the origin model is
-// still retained, you can access orders' fields.
-| select(orders.status, orders.user_id)
-```
+<!-- // This still works. Since info about the origin model is -->
+<!-- // still retained, you can access orders' fields. -->
+<!-- | select(orders.status, orders.user_id) -->
+<!-- ``` -->
 
-However, the origin model of the Table will be lost if you aggregate it to a Scalar value:
+<!-- However, the origin model of the Table will be lost if you aggregate it to a Scalar value: -->
 
-```jsx
-orders // <- a table contains all fields inside the model of the order
-| count(orders.id)
+<!-- ```jsx -->
+<!-- orders // <- a table contains all fields inside the model of the order -->
+<!-- | count(orders.id) -->
 
-// This will not work. Since the output of Count is a Scalar Value
-// which won't have any origin information.
-| select(orders.status, orders.user_id)
-```
+<!-- // This will not work. Since the output of Count is a Scalar Value -->
+<!-- // which won't have any origin information. -->
+<!-- | select(orders.status, orders.user_id) -->
+<!-- ``` -->
 
-Please check out the doc on [Origin Model](/as-code/amql/aql-basic-concepts#tables-origin-model) for more information about this concept.
+<!-- Please check out the doc on [Origin Model](/as-code/amql/aql-basic-concepts#tables-origin-model) for more information about this concept. -->

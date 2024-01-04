@@ -1,6 +1,6 @@
 ---
 title: 'exclude'
-description: 'AQL syntax: evaluate expression without certain dimensions or grains'
+description: 'AQL syntax: evaluate expression without certain dimensions or grains. Aliases: of_all, exclude_grains'
 ---
 
 :::info
@@ -16,22 +16,28 @@ This is useful when you mix an aggregation of a lower grain with a higher grain,
 
 **Syntax**
 :::tip
-`exclude_grains()`, `of_all()` are aliases of `exclude()`
+`exclude_grains()`, `of_all()` are aliases of `exclude()`. It may be more intuitive to use `of_all()` when writing metrics to express your intent more clearly. E.g. `orders.total_orders | of_all(orders)` reads more naturally than `orders.total_orders | exclude(orders)`
 :::
 ```jsx
-exclude(measure, model, dimension)
+exclude(measure, model, ..., dimension, ...)
+```
+```jsx title="Examples"
+orders.total_orders | exclude(orders) // -> Total orders of all orders
+orders.total_orders | of_all(orders) // -> Total orders of all orders
+
+orders.total_orders | of_all(orders.status) // -> Total orders of all order statuses
 ```
 
 **Input**
-- *measure*: An AQL measure 
-- *model* (optional, repeated): The model that you want to exclude from the calculation, along with all dimensions within this model and related dimensions through an n-1 relationship
-- *dimension* (optional, repeated): The dimension  that you want to exclude from the calculation
+- `measure`: An AQL measure
+- `model` (**optional**, **repeatable**): The model that you want to exclude from the calculation, along with all dimensions within this model and related dimensions through an n-1 relationship
+- `dimension` (**optional**, **repeatable**): The dimension that you want to exclude from the calculation
 
 **Output**
 
-A newly modified measure
+A modified measure with the specified dimensions excluded from their Level of Detail (LoD) context.
 
-## Examples
+## Sample Usages
 
 Suppose you have an Ecommerce dataset that contains information about order items, and you want to calculate the percentage of sales contribution by each country:
 
@@ -59,12 +65,13 @@ The definition of that metric will be as follows:
 
 ```jsx
 Dataset ecommerce {
-	models: [order_items]
+  models: [order_items]
 
-	metric percent_of_total {
-		definition: @aql order_items.total_amount / (order_items.total_amount | exclude(order_items)) ;;
-	}
-
+  metric percent_of_total {
+    definition: @aql
+      order_items.total_amount / (order_items.total_amount | exclude(order_items))
+    ;;
+  }
 }
 ```
 

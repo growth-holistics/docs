@@ -14,10 +14,17 @@ Takes one measure and calculates it within a custom period. `exact_period()`  ca
 exact_period(measure, time_dimension, time_range) 
 ```
 
+```jsx title="Examples"
+exact_period(orders.total_orders, orders.created_at, @2022-07-01 - 2022-09-01)
+
+// with pipe
+orders.total_orders | exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
+```
+
 **Input**
-- *measure*: A measure that is pre-defined in the preceding expression or the modeling layer 
-- *time_dimension*: A pre-defined datetime/date dimension that is used for shifting 
-- *time_range*: A datetime literal that specifies an exact time range for shifting. E.g. `@2022-04-01`, `@2022`, `@(last 2 weeks)` 
+- `measure`: A measure that you want to calculate within a custom period
+- `time_dimension`: A pre-defined datetime/date dimension that is used for shifting
+- `time_range`: A datetime literal that specifies an exact time range for shifting. E.g. `@2022-04-01`, `@2022`, `@(last 2 weeks)` (see [Datetime Literals](/as-code/reference/datetime-literal) for more details)
 
 **Output**
 
@@ -41,9 +48,9 @@ Similar to [Dashboard custom period comparison](/docs/dashboard-period-over-peri
   <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" / >
 </div>
 
-For more examples on the differences between the two use cases, please check the _Examples_ section below. 
+For more examples on the differences between the two use cases, please check the _Sample Usages_ section below.
 
-## Examples
+## Sample Usages
 
 :::tip
 Use filtering in reporting to apply your time condition, then use `exact_period()` to compare period-over-period

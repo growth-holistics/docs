@@ -48,12 +48,12 @@ For example, suppose we have the following `users` model:
 
 ```jsx
 Model users {
-	dimension id {}
-	dimension first_name {}
-	dimension last_name {}
-	dimension email {}
-	dimension delivered_orders {}
-	dimension cancelled_orders {}
+  dimension id {}
+  dimension first_name {}
+  dimension last_name {}
+  dimension email {}
+  dimension delivered_orders {}
+  dimension cancelled_orders {}
 }
 ```
 
@@ -62,11 +62,11 @@ When writing an exploration from the `users` model, we create a new field called
 ```jsx
 users 
 | select(
-		email,
-		delivered_orders,
-		cancelled_orders,
-		total_orders: users.delivered_orders + users.cancelled_orders
-	)
+    email,
+    delivered_orders,
+    cancelled_orders,
+    total_orders: users.delivered_orders + users.cancelled_orders
+  )
 ```
 
 Will produce a new Table object with the following fields:

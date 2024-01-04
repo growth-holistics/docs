@@ -2,39 +2,31 @@
 title: "Time Intelligence Functions"
 ---
 
-This type of function is used to process date/time value and support both approaches:
-
-- Truncate a TIMESTAMP or an INTERVAL value based on a specified date part e.g., hour, week, or month
-- Extracts a subfield from a date or time value
-
-:::warning 
-Currently, Holistics only supports `epoch` funtion. Other functions are **not available**.
-
-Please visit [**this guide**](/guides/extract-subfields-from-datetime-value) as our workaround for extracting a subfield from a date or time value.
-:::
-
-
+This type of function is used to process date/datetime value.
 
 ---
-## epoch				
-    epoch(date)
-    epoch(datetime)
+### epoch
 
-**Description**	
+```jsx
+epoch(date)
+epoch(datetime)
+```
+
+**Description**
 
 `epoch` returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC.
 
-You can use this function to return a Unix timestamp based on the current date/time or another specified date/time.
+You can use this function to return a Unix timestamp based on the current date/datetime or another specified date/datetime.
 
 **Return type**
 
-Vary	
+Number
 
 **Example**
 
-Given a Holistics expression as below:
-```
-epoch(created_at)
+Given an AQL expression as below:
+```jsx
+epoch(orders.created_at)
 ```
 
 The result would be:  
@@ -46,152 +38,36 @@ The result would be:
 
 --- 
 
-## date_trunc				
-    date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute')
+### date_trunc
+```jsx
+date_trunc(datetime, datetime_part)
+```
 
-**Description**	
+```jsx title="Examples"
+date_trunc(orders.created_at, 'day')
+date_trunc(orders.created_at, 'month')
+date_trunc(orders.created_at, 'year')
+date_trunc(orders.created_at, 'quarter')
+date_trunc(orders.created_at, 'week')
+date_trunc(orders.created_at, 'hour')
+date_trunc(orders.created_at, 'minute')
+```
 
-Truncate a TIMESTAMP on specific date part
+**Description**
 
+Truncate a date/datetime value to a specified part. The supported parts are: 'day', 'month', 'year', 'quarter', 'week', 'hour', 'minute'.
 
-**Return type**
-
-datetime		
-
----
-
-## now				
-    now()
-
-**Description**	
-
-Function that returns current time
-
-
-**Return type**
-
-datetime		
-
----
-
-## day					
-    day()
-
-**Description**	
-
-Extract the day from a given timestamp
-
+:::tip
+All date part has a corresponding short-hand truncate function. Examples below will use the short-hand version.
+- `day(orders.created_at)` or `orders.created_at | day()`
+- `month(orders.created_at)` or `orders.created_at | month()`
+- `year(orders.created_at)` or `orders.created_at | year()`
+- `quarter(orders.created_at)` or `orders.created_at | quarter()`
+- `week(orders.created_at)` or `orders.created_at | week()`
+- `hour(orders.created_at)` or `orders.created_at | hour()`
+- `minute(orders.created_at)` or `orders.created_at | minute()`
+:::
 
 **Return type**
 
-number			
-
----
-
-
-## month					
-    month()	
-
-**Description**	
-
-Extract the month from a given timestamp
-
-**Return type**
-
-number			
-
-
----
-
-
-## year						
-    year()	
-
-**Description**	
-
-Extract the year from a given timestamp
-
-**Return type**
-
-number			
-
----
-
-## quarter							
-    quarter()		
-
-**Description**	
-
-Extract the quarter from a given timestamp
-
-**Return type**
-
-number			
-
----
-
-## week								
-    week()			
-
-**Description**	
-
-Extract the week from a given timestamp
-
-**Return type**
-
-number			
-
----
-
-
-## hour									
-    hour()				
-
-**Description**	
-
-Extract the hour from a given timestamp
-
-**Return type**
-
-number			
-
----
-
-## minute										
-    minute()					
-
-**Description**	
-
-Extract the minute from a given timestamp
-
-**Return type**
-
-number			
-
----
-
-## week_day											
-    minute()					
-
-**Description**	
-
-Return the day number of a specific date (within a week)
-
-**Return type**
-
-number			
-
----
-
-## week_num											
-    week_num()						
-
-**Description**	
-
-Return the week number of a specific date (within a year)
-
-**Return type**
-
-number			
-
-
+`date` or `datetime` depending on the input type.
