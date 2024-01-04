@@ -17,7 +17,7 @@ In traditional data analysis, calculations might be affected by the complexity o
 
 
 ## Setup
-Before perform cross-model calculation, you need have 3 components setup in prior:
+Before performing cross-model calculations, you need to have the following 3 components set up beforehand
 
 1. _Data models_ 
 2. _Data set_ that includes the (1) data models
