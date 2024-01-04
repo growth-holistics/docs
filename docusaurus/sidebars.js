@@ -610,7 +610,7 @@ module.exports = {
               items: [
                 'as-code/reference/table-expression',
                 'as-code/reference/metric-expression',
-                'as-code/reference/datetime-expression',
+                'as-code/reference/datetime-literal',
                 'as-code/reference/explore-expression',
               ]
 
@@ -658,7 +658,7 @@ module.exports = {
                         'as-code/reference/macros/exclude',
                         // 'as-code/reference/macros/keep', // Not publish for now
                         'as-code/reference/macros/exact-grains',
-                        'as-code/reference/macros/eval',
+                        // 'as-code/reference/macros/eval',
                       ]
                     },
                     {

@@ -16,13 +16,13 @@ This documentation assumes you are familiar with the following concepts:
 
 ### Definition
 
-```jsx
-table_expression | expression_1 | expression_2
+```jsx title="Syntax"
+expression | function_call()
 ```
 
-In AQL, we use the **pipe** `|` operator to combine multiple expressions into a pipeline in which the **output** of the previous expression will become the **input** for the next expression.
+Pipe works like this: `users | avg(users.age)` is equivalent to `avg(users, users.age)`. In general, this means the part before the pipe is fed into the function behind the pipe as the first argument.
 
-The pipe operator enables a workflow that follows the train of thought of the analyst. You can freely chain transformation expressions until you arrive at a desired outcome.
+Unlike SQL, where the whole query requires to be a fixed pattern (select...from...where...group by...), AQL allows a query to be broken down into smaller components joined by the "pipe operator". We believe this syntax allows for a more natural way to map user's mental model to the resulting query.
 
 ---
 ### Example
@@ -40,11 +40,11 @@ Model orders {
 }
 ```
 
-And we want to calculate the **total sales of Singapore.** We will use the two functions, `filter()` and `sum()` :
+And we want to calculate the **total sales of Singapore.** We will use the two functions, `filter()` and `sum()`
 
 ```jsx
-filter(table_expr, filter condition) -> table_expr
-sum(table_expr, field_ref) -> expr
+filter(table_expr, filter condition) // -> Table
+sum(table_expr, field_ref) // -> Number
 ```
 
 These two functions accept a `Table` as their first argument.

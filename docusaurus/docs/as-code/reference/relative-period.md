@@ -6,19 +6,28 @@ title: "relative_period"
   Holistics has also supported Period-over-Period on UI via [dashboard-level PoP](/docs/dashboard-period-over-period) and [widget-level PoP](/docs/reporting/period-over-period) which use `exact_period()` and `relative_period()` behind the scene
 :::
 ## Definition
-Takes one measure and calculates it within a relative interval from the time condition in the reporting. 
+Takes one measure and calculates it within a relative interval to the active time-period in the current row. Usually, the active time-period is the time condition applied in the reporting layer, or the current period in the active time-series dimension.
 
+:::tip
 Use filtering in reporting to apply your time condition for one measure, then use another measure with `relative_period()` to compare period-over-period
+:::
 
 **Syntax**
 ```jsx
 relative_period(measure, time_dimension, interval)
 ```
 
+```jsx title="Examples"
+relative_period(orders.total_orders, orders.created_at, interval(-1 month))
+
+// with pipe
+orders.total_orders | relative_period(orders.created_at, interval(-1 month))
+```
+
 **Input**
-- measure: A measure that is pre-defined in the preceding expression or the modeling layer
-- time_dimension: A pre-defined datetime/date dimension that is used for shifting
-- time_interval: A relative interval for shifting from the time condition. E.g. `interval(-1 month)`
+- `measure`: A measure that you want to calculate within a relative interval
+- `time_dimension`: A pre-defined datetime/date dimension that is used for shifting
+- `time_interval`: A relative interval for shifting from the time condition. E.g. `interval(-1 month)`
 
 **Output**
 
@@ -43,19 +52,19 @@ Similar to [Dashboard custom period comparison](/docs/dashboard-period-over-peri
 </div>
 
 
-## Example
+## Sample Usage s
 
 We’ll implement a quick Period-over-Period analysis on the `total_orders` measure which is defined as below
 
 ```jsx
 Model orders {
-	(...)	
+  (...)
 
-	measure total_orders {
-		label: "Total Orders"
-		type: "number"
-		definition: @aql count(orders.id) ;; 	
-	}
+  measure total_orders {
+    label: "Total Orders"
+    type: "number"
+    definition: @aql count(orders.id) ;;
+  }
 }
 ```
 For all the examples below, the filter on reporting is set as `orders.created_at last 1 month`

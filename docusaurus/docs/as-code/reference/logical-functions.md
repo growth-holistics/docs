@@ -5,10 +5,22 @@ title: "Logical Functions"
 Logical functions return value based on some logical conditions.
 
 
-## case when
-    case(when: condition_expression, then: value_expression, else: value_expression)			
+### case when
+```jsx
+case(when: condition_expression, then: value_expression, else: value_expression)
+```
 
-**Description**	
+```jsx title="Examples"
+case(when: users.gender == 'm', then: 'male') // else: null
+
+case(
+  when: users.gender == 'm', then: 'male',
+  when: users.gender == 'f', then: 'female',
+  else: 'others'
+)
+```
+
+**Description**
 
 The CASE statement goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement).
 
@@ -16,30 +28,19 @@ The CASE statement goes through conditions and returns a value when the first co
 
 Vary
 
-**Example**
+**Sample Usages**
 
-Given a Holistics expression as below:
+Given an AQL expression as below:
 
-```
+```jsx
 case(
-when: users.gender == 'm', then: 'male',
-when: users.gender == 'f', then: 'female',
-else: 'others'
+  when: users.gender == 'm', then: 'male',
+  when: users.gender == 'f', then: 'female',
+  else: 'others'
 )
 ```
 
-The SQL output would be: 
-
-```
-Case 
-  When users.gender = 'm' then 'male'
-  When users.gender = 'f' then 'female'
-  Else 'others'
-End
-
-```
-
-And the result would be:  
+And the result would be:
 
 | gender | case   |
 | ------ | ------ |
@@ -49,33 +50,31 @@ And the result would be:
 
 ---
 
-## and
-    and(condition_expression, ...)			
+### and
+```jsx
+  and(condition_expression, ...)
+```
 
-**Description**	
+```jsx title="Examples"
+and(products.id >= 2, products.id <= 8)
+and(products.id >= 2, products.id <= 8, products.id != 5)
+```
 
-Logical AND compares between two Booleans as expression and returns true when both expressions are true.
+
+**Description**
+
+Logical AND compares between multiple [Truefalse](/as-code/reference/type-truefalse) expressions and returns true when all expressions are true.
 
 **Return type**
 
-Boolean	
+Truefalse
 
 **Example**
 
-Given a Holistics expression as below:
+Given an AQL expression as below:
 
-```
-and(
-    products.id >= 2,
-    products.id <= 8
-  )
-```
-
-The SQL output would be: 
-```
-(
-(products.id >= 2.0) AND (products.id <= 8.0)
-)
+```jsx
+and(products.id >= 2, products.id <= 8)
 ```
 
 And the result would be:  
@@ -90,31 +89,31 @@ And the result would be:
 
 --- 
 
-## or		
-    or(condition_expression, ...)		
+### or
 
-**Description**	
-
-Logical OR compares two Booleans as expression and returns true when one of the expressions is true.
-
-**Return type**
-
-Boolean	
-
-**Example**
-
-Given a Holistics expression as below:
-
-```
+```jsx
 or(condition_expression, ...)
 ```
 
-The SQL output would be: 
+```jsx title="Examples"
+or(products.id <= 2, products.id >= 8)
+or(products.id <= 2, products.id >= 8, products.id != 5)
 ```
-or(
-    products.id <= 2,
-    products.id >= 8
-  )
+
+**Description**
+
+Logical OR compares between multiple [Truefalse](/as-code/reference/type-truefalse) expressions and returns true when at least one expression is true.
+
+**Return type**
+
+Truefalse
+
+**Sample Usages**
+
+Given an AQL expression as below:
+
+```
+or(products.id <= 2, products.id >= 8)
 ```
 
 And the result would be:  
@@ -128,31 +127,33 @@ And the result would be:
 
 ---
 
-## not			
-    not(field_expression)		
+### not
 
-**Description**	
+```jsx
+not(condition_expression)
+```
 
-Logical NOT takes a single Boolean as an argument and invert it.
+```jsx title="Examples"
+not(products.id <= 2)
+```
+
+**Description**
+
+Logical NOT takes a single [Truefalse](/as-code/reference/type-truefalse) expression and returns true when the expression is false.
 
 **Return type**
 
-Boolean	
+Truefalse
 
-**Example**
+**Sample Usages**
 
-Given a Holistics expression as below:
+Given an AQL expression as below:
 
 ```
 not(is(products.id, null))
 ```
 
-The SQL output would be: 
-```
-NOT (products.id IS NULL)
-```
-
-And the result would be:  
+And the result would be:
 
 | id  | not   |
 | --- | ----- |
@@ -163,31 +164,36 @@ And the result would be:
 
 --- 
 
-## is			
-    is(field_expression)		
+### is
+:::warning
+This function was deprecated in favor of the [is](/as-code/reference/operator) operator and only kept for backward compatibility with [Business Calculation](/docs/business-calculation). Please use the operator instead.
+:::
 
-**Description**	
+```jsx
+is(field_expression, value_expression)
+```
+
+```jsx title="Examples"
+is(products.id, null)
+```
+
+**Description**
 
 Logical IS evaluates the given statement and return either `true` or `false`. 
 
 **Return type**
 
-Boolean	
+Truefalse
 
-**Example**
+**Sample Usages**
 
-Given a Holistics expression as below:
+Given an AQL expression as below:
 
 ```
 is(products.id, null)
 ```
 
-The SQL output would be: 
-```
-(products.id IS NULL)
-```
-
-And the result would be:  
+And the result would be:
 
 | id  | not   |
 | --- | ----- |
@@ -199,33 +205,37 @@ And the result would be:
 --- 
 
 
+### in
 
+:::warning
+This function was deprecated in favor of the [in](/as-code/reference/operator) operator and only kept for backward compatibility with [Business Calculation](/docs/business-calculation). Please use the operator instead.
+:::
 
-## in			
-    in(field_expression, value_expression, value...)	
+```jsx
+in(field_expression, value_expression, value...)
+```
 
-**Description**	
+```jsx title="Examples"
+in(users.name, 'bob', 'alice', 'jack)
+```
+
+**Description**
 
 `in` operator takes a field expression and a list of values. Return true if that list of values contains the value of that field expression.
 
 **Return type**
 
-Boolean	
+Boolean
 
-**Example**
+**Sample Usages**
 
-Given a Holistics expression as below:
+Given an AQL expression as below:
 
 ```
 in(users.name, 'bob', 'alice', 'jack)
 ```
 
-The SQL output would be: 
-```
-user.name in ('bob', 'alice', 'jack)
-```
-
-And the result would be:  
+And the result would be:
 
 | name  | in    |
 | ----- | ----- |

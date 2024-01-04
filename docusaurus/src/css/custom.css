@@ -460,3 +460,19 @@ h4 {
 body[data-rh] .redocusaurus {
   display: block;
 }
+
+.code-block-error-line {
+  background-color: #ff000020;
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  border-left: 3px solid #ff000080;
+}
+
+.theme-code-block-highlighted-line {
+  background-color: #009f6f30 !important;
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  border-left: 3px solid #009f6f80 !important;
+}

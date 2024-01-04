@@ -15,11 +15,11 @@ Run one expression or multiple expression over each row of a table and use the o
 
 **Syntax**
 ```jsx
-select(table, expr)
+select(table, expr1, expr2, ...)
+select(table, col_name: expr1, ...)
 ```
 
 ```jsx title="Examples"
-select(orders, orders.id) // -> Table(orders.id)
 select(orders, orders.id, orders.status) // -> Table(orders.id, orders.status)
 
 // with pipe
@@ -31,10 +31,10 @@ orders | select(orders.status, formatted_status: concat('Status: ', orders.statu
 
 **Input**
 
-- `table`: A model reference or the returned value from a previous expression
-- `expr` (**repeated**): An expression to evaluate for each row of *table*.
-:::info
-Expression has clear fully-qualified column name (e.g. `orders.id`) can be used directly and reference as-is in the output table. Otherwise, you need to name the column in the output table (e.g. `formatted_status: concat('Status: ', orders.status)`).
+- `table`: A model reference or the returned table from a previous expression.
+- `expr` (**repeatable**): An expression to evaluate for each row of `table`.
+:::caution
+You need to name the column in the output table (e.g. `formatted_status: concat('Status: ', orders.status)`). Only expression that has clear fully-qualified column name (e.g. `orders.id`) can be used directly and reference as-is in the output table.
 :::
 
 **Output**

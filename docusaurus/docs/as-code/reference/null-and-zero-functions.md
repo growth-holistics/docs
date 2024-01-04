@@ -2,22 +2,28 @@
 title: "Null/Zero Functions"
 ---
 
-## coalesce				
-    
-    coalesce(val1, val2, ...., val_n)
+### coalesce
 
-**Description**	
+```jsx
+coalesce(val1, val2, ...)
+```
+
+```jsx title="Examples"
+coalesce(users.yearly_payment, users.quarterly_payment, 0)
+```
+
+**Description**
 
 This function returns the first non-null value in a list
 
 **Return type**
 
-Vary	
+Vary
 
-**Example**
+**Sample Usages**
 
-Given a Holistics expression as below:
-```
+Given an AQL expression as below:
+```jsx
 coalesce(yearly_payment, quarterly_payment, monthly_payment)
 ```
 
@@ -32,21 +38,28 @@ The result would be:
 
 ---
 
-## nullif		
-    nullif(expr1, expr2)
+### nullif
 
-**Description**	
+```jsx
+nullif(val1, val2)
+```
+
+```jsx title="Examples"
+nullif(sales_target, sales_current)
+```
+
+**Description**
 
 This function returns NULL if two expressions are equal, otherwise it returns the first expression.
 
 **Return type**
 
-Vary	
+Vary
 
-**Example**
+**Sample Usages**
 
-Given a Holistics expression as below:
-```
+Given an AQL expression as below:
+```jsx
 nullif(sales_target, sales_current)
 ```
 
@@ -61,28 +74,20 @@ The result would be:
 
 ---
 
-## safe_divide				
-    safe_divide(val1, val2)
+### safe_divide
 
-**Description**	
+```jsx
+safe_divide(dividend, divisor)
+```
 
-Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error.
+```jsx title="Examples"
+safe_divide(total_sales, count_orders)
+```
+
+**Description**
+
+Equivalent to the division operator (X / Y), but returns NULL if divisor is 0.
 
 **Return type**
 
-Vary	
-
-**Example**
-
-Given a Holistics expression as below:
-```
-safe_divide(X, Y)
-```
-
-The result would be:  
-
-| X   | Y   | safe_divide | normal_division |
-| --- | --- | ----------- | --------------- |
-| 10  | 5   | 2           | 2               |
-| 5   | 0   | null        | ERROR           |
-| 11  | 2   | 5.5         | 5.5             |
+Vary

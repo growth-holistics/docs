@@ -6,167 +6,97 @@ title: "Aggregation Functions"
 Aggregators are functions that group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...).
 
 ---
-## count
+### count
 
-    count(field)
+```jsx
+count(field)
+count(table, field)
+```
 
-**Description**	
+```jsx title="Examples"
+count(orders.id)
+count(orders, orders.id)
 
-Counts the total number of items in a group, not including NULL values.	
+// with pipe
+orders | count(orders.id)
+```
 
-**Return type**
+**Description**
 
-Whole Number	
-
-**Example**
-
- `count(orders.id)`
-
----
-## count_if 
-
-    count_if(condition)
-
-**Description**	
-
-Count total rows from one table that are satisfied the condition
+Counts the total number of items in a group, not including NULL values.
 
 **Return type**
 
-Whole Number	
-
-**Example**
-
- `count_if(orders.country == 'Vietnam')`
+Whole number
 
 ---
+### count_if
 
-## count_distinct
+```jsx
+count_if(truefalse_field)
+count_if(table, condition)
+```
 
-    count_distinct(field)
+```jsx title="Examples"
+count_if(orders.country == 'Vietnam')
 
-**Description**	
+// with pipe
+orders | count_if(orders.country == 'Vietnam')
+```
 
-Counts the total number of distinct items in a group, not including NULL values.	
+**Description**
+
+Counts total rows from one table that satisfy the given condition.
 
 **Return type**
 
-Whole Number	
-
-**Example**
-
-`count_distinct(orders.id)`
+Whole number
 
 ---
 
-## average
+### count_distinct
 
-    average(field)	
+```jsx
+count_distinct(field)
+count_distinct(table, field)
+```
 
-**Description**	
+```jsx title="Examples"
+count_distinct(orders.id)
+count_distinct(orders, orders.id)
 
-Averages the values of items in a group, not including NULL values.	
+// with pipe
+orders | count_distinct(orders.id)
+```
+
+**Description**
+
+Counts the total number of distinct items in a group, not including NULL values.
 
 **Return type**
 
-Vary	
-
-**Example**
-
-`average(orders.id)`
+Whole number
 
 ---
 
-## min
+### average
 
-    min(field)		
+```jsx
+average(field)
+average(table, field)
+```
 
-**Description**	
+```jsx
+average(orders.value)
+average(orders, orders.value)
 
-Computes the item in the group with the smallest numeric value.	
+// with pipe
+orders | average(orders.value)
+```
 
-**Return type**
+**Description**
 
-Vary	
-
-**Example**
-
-`min(order_item.quantity)`
-
----
-
-## max
-
-    max(field)	
-
-**Description**	
-
-Computes the item in the group with the largest numeric value.	
-
-**Return type**
-
-Vary	
-
-**Example**
-
-`max(order_item.quantity)`
-
----
-
-## sum
-    sum(field)	
-
-**Description**	
-
-Sums the total number of items in a group, not including NULL values.	
-
-**Return type**
-
-Number	
-
-**Example**
-
-`sum(order_item.quantity)`
-
----
-
-
-## median
-    median(field)	
-
-**Description**	
-
-Computes the median of an expression, which is the value that the values in the expression are below 50% of the time.	
-
-**Return type**
-
-Number	
-
-**Example**
-
-`median(order_item.quantity)`
-
----
-
-## stdev
-    stdev(field)		
-
-**Description**	
-
-Returns the standard deviation (sample) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (sample) of each list.	.	
-
-**Return type**
-
-Number	
-
----
-
-## stdevp
-    stdevp(field)		
-
-**Description**	
-
-Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list.	
+Averages the values of items in a group, not including NULL values.
 
 **Return type**
 
@@ -174,13 +104,74 @@ Number
 
 ---
 
-## var
-    var(field)			
+### min
 
-**Description**	
+```jsx
+min(field)
+min(table, field)
+```
 
-Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list.	
+```jsx title="Examples"
+min(orders.quantity)
+min(orders, orders.quantity)
 
+// with pipe
+orders | min(orders.quantity)
+```
+
+**Description**
+
+Return the item in the group with the smallest value, not including NULL values.
+
+**Return type**
+
+Vary
+
+---
+
+### max
+
+```jsx
+max(field)
+max(table, field)
+```
+
+```jsx
+max(order_item.quantity)
+max(orders, order_item.quantity)
+
+// with pipe
+orders | max(order_item.quantity)
+```
+
+**Description**
+
+Returns the item in the group with the largest value, not including NULL values.
+
+**Return type**
+
+Varies
+
+---
+
+### sum
+
+```jsx
+sum(field)
+sum(table, field)
+```
+
+```jsx
+sum(order_item.quantity)
+sum(order_items, order_item.quantity)
+
+// with pipe
+order_items | sum(order_item.quantity)
+```
+
+**Description**
+
+Sums the value in the group, not including NULL values.
 
 **Return type**
 
@@ -188,12 +179,124 @@ Number
 
 ---
 
-## varp
-    varp(field)			
+### median
 
-**Description**	
+```jsx
+median(field)
+median(table, field)
+```
 
-Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list.	
+```jsx title="Examples"
+median(orders.quantity)
+median(orders, orders.quantity)
+
+// with pipe
+orders | median(orders.quantity)
+```
+
+**Description**
+
+Computes the median of the values in the group, not including NULL values.
+
+**Return type**
+
+Number
+
+---
+
+### stdev
+
+```jsx
+stdev(field)
+stdev(table, field)
+```
+
+```jsx title="Examples"
+stdev(orders.id)
+stdev(orders, orders.id)
+
+// with pipe
+orders | stdev(orders.id)
+```
+
+**Description**
+
+Computes the standard deviation (sample) of the values in the group, not including NULL values.
+
+**Return type**
+
+Number
+
+---
+
+### stdevp
+
+```jsx
+stdevp(field)
+stdevp(table, field)
+```
+
+```jsx title="Examples"
+stdevp(orders.id)
+stdevp(orders, orders.id)
+
+// with pipe
+orders | stdevp(orders.id)
+```
+
+**Description**
+
+Computes the standard deviation (population) of the values in the group, not including NULL values.
+
+**Return type**
+
+Number
+
+---
+
+### var
+
+```jsx
+var(field)
+var(table, field)
+```
+
+```jsx title="Examples"
+var(orders.id)
+var(orders, orders.id)
+
+// with pipe
+orders | var(orders.id)
+```
+
+**Description**
+
+Returns the variance (sample) of the values in the group, not including NULL values.
+
+**Return type**
+
+Number
+
+---
+
+### varp
+
+```jsx
+varp(field)
+varp(table, field)
+```
+
+```jsx title="Examples"
+varp(orders.id)
+varp(orders, orders.id)
+
+// with pipe
+orders | varp(orders.id)
+```
+
+**Description**
+
+Returns the variance (population) of the values in the group, not including NULL values.
 
 **Return type**
 

@@ -9,32 +9,49 @@ This is part of our beta expression language AQL.
 [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 ## Definition
-Apply a measure to the data and group the result based on the provided dimensions, then return a new dimension. 
+Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `exact_grains` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---exact_grains) and [cohort analysis](/as-code/guides/aql-cohort-analysis).
 
-`exact_grains` can be effectively used for [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---exact_grains) and [cohort analysis](/as-code/guides/aql-cohort-analysis) use cases
+:::caution
+This is only allowed in the definition of a Dimension, and not elsewhere.
+:::
+
 
 **Syntax**
 
 ```jsx
-exact_grains(measure, dimension)
+exact_grains(measure, dimension, ...)
 ```
+
+```jsx title="Examples"
+dimension order_value {
+  description: "Total order value of this user"
+  definition: @aql exact_grains(sum(order_items.order_value), users.id) ;;
+}
+
+// with pipe
+dimension order_value {
+  description: "Total order value of this user"
+  definition: @aql sum(order_items.order_value) | exact_grains(users.id) ;;
+}
+```
+
 
 **Input**
 
-- *measure*: An AQL measure you want to apply
-- *dimension* (repeated): The dimension you want to apply measure on
+- `measure`: A measure that you want to evaluate against a specific LoD context.
+- `dimension` (**repeatable**): A dimension that you want to use as the LoD context.
 
 **Returns**
 
 A new dimension 
 
 ---
-## Examples
+## Sample Usages
 The following example creates a dimension `customer_lifetime_value`, by dimensonalizing the measure total sales 
 ```jsx
 dimension customer_lifetime_value {
   ...
-  definition:@aql sum(orders.amount) | exact_grains(users.id)
+  definition: @aql sum(orders.amount) | exact_grains(users.id) ;;
 } 
 ```
 Total orders *amount* of this *user* equal to *customer lifetime value* field
@@ -48,9 +65,9 @@ We can also reuse this dimension just like other dimension to derive further ana
 
 ```jsx
 metric average_customer_value {
-    ...
-    definition: @aql  average(users.customer_lifetime_value) ;;
-  }
+  ...
+  definition: @aql  average(users.customer_lifetime_value) ;;
+}
 ```
 
 Using the above metric to find Average Customer Lifetime Value per Continent
