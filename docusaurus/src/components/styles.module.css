@@ -8,6 +8,10 @@
   overflow: hidden;
 }
 
+html[data-theme='dark'] .aqlResult {
+  background-color: var(--ifm-background-color);
+}
+
 .tabs {
   margin-bottom: 0;
 }

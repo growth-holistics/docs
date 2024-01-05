@@ -44,6 +44,21 @@ export default function SampleCode ({
   const executed_sql = sql ? sql : metadata['executed_sql'];
   const autoHeight = rowData.length < 10;
 
+  const [darkTheme, setDarkTheme] = React.useState(document.querySelector('html').dataset.theme === 'dark');
+  React.useEffect(() => {
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.type === "attributes") {
+          mutation.target.dataset.theme === 'dark' ? setDarkTheme(true) : setDarkTheme(false);
+        }
+      });
+    });
+
+    observer.observe(document.querySelector('html'), {
+      attributeFilter: ['data-theme'],
+    });
+  });
+
   return (
     <>
       <CodeBlock
@@ -57,7 +72,7 @@ export default function SampleCode ({
         <Tabs className={styles.tabs}>
           <TabItem value="Result" label="Result" default>
             <div
-              className="ag-theme-alpine"
+              className={ darkTheme ? 'ag-theme-alpine-dark' : 'ag-theme-alpine' }
               style={{
                 maxHeight: 300,
                 ...!autoHeight && { height: 300 },

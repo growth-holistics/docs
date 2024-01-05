@@ -4,6 +4,8 @@ const math = require('remark-math');
 const katex = require('rehype-katex');
 
 const PrismLight = require('./src/utils/prismLight');
+const PrismDark = require('./src/utils/prismDark');
+
 
 module.exports = {
   title: 'Holistics Docs',
@@ -38,6 +40,7 @@ module.exports = {
         },
       ],
       theme: PrismLight,
+      darkTheme: PrismDark,
     },
     algolia: {
       // appId:  'BH4D9OD16A',
