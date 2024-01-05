@@ -44,8 +44,10 @@ export default function SampleCode ({
   const executed_sql = sql ? sql : metadata['executed_sql'];
   const autoHeight = rowData.length < 10;
 
-  const [darkTheme, setDarkTheme] = React.useState(document.querySelector('html').dataset.theme === 'dark');
+  const [darkTheme, setDarkTheme] = React.useState(false);
   React.useEffect(() => {
+    setDarkTheme(document.querySelector('html').dataset.theme === 'dark');
+
     const observer = new MutationObserver(function(mutations) {
       mutations.forEach(function(mutation) {
         if (mutation.type === "attributes") {
