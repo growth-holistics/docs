@@ -10,7 +10,10 @@ This is part of our beta expression language AQL.
 :::
 
 ## Definition
-A window function that returns the rank of rows within a partition of a table.
+A window function that returns the rank of rows within a partition of a table. Tie values are assigned the same rank. The next rank in the sequence is not consecutive. E.g. 1, 1, 3, 4, 4, 6, ...
+
+To get consecutive rank, use [dense_rank](/as-code/reference/dense_rank).
+
 :::caution
 Since `rank` ranks rows within the same table, it is only allowed to be used in a Row-Level Context, such as:
 - [Dimension](/as-code/reference/type-dimension) definition. Which rank against all rows in the model.
@@ -40,7 +43,7 @@ count(orders.id) | desc())`
 
 **Output**
 
-Rank of the current row within its partition (if no partition is specified, the whole table is considered as a single partition). If two rows are tied for a rank, each tied rows receives the same rank. The next rank in the sequence is not consecutive. The rank of the first row is 1.
+Rank of the current row within its partition (if no partition is specified, the whole table is considered as a single partition). If two rows are tied for a rank, each tied rows receives the same rank. The next rank in the sequence is not consecutive. E.g. 1, 1, 3, 4, 4, 6, ...
 
 ## Sample Usages
 import SampleCode from '@site/src/components/SampleCode'
@@ -61,11 +64,13 @@ dimension ranking_by_age {
   type: 'number'
   hidden: false
   description: ''
-  definition: @aql dense_rank(order: users.age | desc()) ;;
+  definition: @aql rank(order: users.age | desc()) ;;
 }
 ```
 
 import { example3 } from './rank.js'
+
+You can see that users with the same age are assigned the same rank
 
 <SampleCode title="Rank users by Age" rawResult={example3} />
 
