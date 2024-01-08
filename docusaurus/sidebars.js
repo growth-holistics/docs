@@ -163,6 +163,7 @@ module.exports = {
         'docs/cross-filtering',
         'docs/drill-through',
         'docs/date-drills',
+        'docs/dashboards/disable-dashboard-autorun',
         'docs/dashboard-faqs',
         // {
         //   type: 'category',
