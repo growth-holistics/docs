@@ -14,7 +14,7 @@ Most often, this is the desired behavior so that the user can access the Dashboa
 In those cases, the Dashboard would unnecessarily run the widgets and:
 * Cost the **user** unnecessary **wait time**
 * Yield unnecessary **load** on your **Data Warehouse**
-* Spawn unnecessary **Jobs** that occupy your [Job Workers](job-queues-and-workers)
+* Spawn unnecessary **Jobs** that occupy your [Job Workers](/docs/job-queues-and-workers)
 
 ### Disable Dashboard Auto-run
 This is where Dashboard Auto-run Disablement comes in and help you avoid the above problems.
