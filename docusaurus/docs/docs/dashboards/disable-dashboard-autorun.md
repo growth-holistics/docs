@@ -7,6 +7,8 @@ Holistics Dashboards, by default, automatically run its widgets when a user visi
 
 Most often, this is the desired behavior so that the user can access the Dashboard contents as quickly as possible.
 
+However, in some cases, this can be quite problematic:
+
 ### Problems
 * Users might not want the default view of the Dashboard. Instead, they want to **apply some filters first**.
 * Users might just happen to be browsing around the Dashboards. They do **not actually want to run** the Dashboard.
