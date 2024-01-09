@@ -1,5 +1,5 @@
 ---
-title: "Multi Relationship Use Case"
+title: "Multi Relationship"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
