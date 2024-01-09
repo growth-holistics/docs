@@ -19,16 +19,16 @@ export default function BlogSidebarDesktop({sidebar}) {
         </div>
         <ul className={clsx(styles.sidebarItemList, 'clean-list')}>
           {/* BEGIN SWIZZLE */}
-          {sidebar.groups && sidebar.groups.map((item) => (
-            <li key={item.title} className={styles.sidebarItem}>
+          {sidebar.groups && sidebar.groups.map((group) => (
+            <div key={group.title}>
               <div
                 className={styles.sidebarItemLink}
                 style={{ color: 'var(--docsearch-muted-color)' }}
               >
-                {item.title}
+                {group.title}
               </div>
               <div style={{ paddingLeft: 16, paddingRight: 8}}>
-                {item.items.map((item) => (
+                {group.items.map((item) => (
                   <li key={item.permalink} className={styles.sidebarItem}>
                     <Link
                       isNavLink
@@ -40,7 +40,7 @@ export default function BlogSidebarDesktop({sidebar}) {
                   </li>
                 ))}
               </div>
-            </li>
+            </div>
           ))}
           {/* Only a new conditional logic is added to below block */}
           {!sidebar.groups && sidebar.items.map((item) => (

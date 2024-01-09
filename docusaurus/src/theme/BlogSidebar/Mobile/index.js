@@ -5,16 +5,16 @@ function BlogSidebarMobileSecondaryMenu({sidebar}) {
   return (
     <ul className="menu__list">
       {/* BEGIN SWIZZLE */}
-      {sidebar.groups && sidebar.groups.map((item) => (
-        <li key={item.title} className="menu__list-item">
+      {sidebar.groups && sidebar.groups.map((group) => (
+        <div key={group.title}>
           <div
             className="menu__link"
             style={{ color: 'var(--docsearch-muted-color)' }}
           >
-            {item.title}
+            {group.title}
           </div>
           <div style={{ paddingLeft: 12, paddingRight: 8}}>
-            {item.items.map((item) => (
+            {group.items.map((item) => (
               <li key={item.permalink} className="menu__list-item">
                 <Link
                   isNavLink
@@ -26,7 +26,7 @@ function BlogSidebarMobileSecondaryMenu({sidebar}) {
               </li>
             ))}
           </div>
-        </li>
+        </div>
       ))}
       {/* Only a new conditional logic is added to below block */}
       {!sidebar.groups && sidebar.items.map((item) => (
