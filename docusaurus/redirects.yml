@@ -1,9 +1,10 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-
   - src: /docs/date-drill
     dst: /docs/date-drills
+  - src: /docs/concurrent-workers
+    dst: /docs/job-queues-and-workers
 
   - src: /docs/dataset-view
     dst: /as-code/dataset-view
