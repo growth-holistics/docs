@@ -9,8 +9,6 @@ AQL Expressions can be defined at two main levels: inside Dataset Definition or 
 
 AQL Expressions, when defined within a Dataset, are visible to all end-users who have permissions to access that dataset.
 
-Defining AQL Expressions at this level is beneficial if you want to establish reusable metrics or dimensions, as it enables consistent measurements or categories across different analyses.
-
 ```tsx
 Dataset ecommerce_aql {
   __engine__: 'aql'
