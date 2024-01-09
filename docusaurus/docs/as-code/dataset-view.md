@@ -1,5 +1,5 @@
 ---
-title: 'Custom Dataset View'
+title: "Dataset's Custom Views"
 description: 'This feature enables users to curate personalized dataset views by arranging fields and models intuitively'
 ---
 :::tip Knowledge Checkpoint
@@ -9,7 +9,7 @@ A grasp of these concepts will help you understand this documentation better:
 :::
 
 :::info
-This feature is currently only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
+Only available on Holistics version 4.0 [(Analytics As Code)](/as-code/).
 
 [Discuss in community](https://community.holistics.io/t/launched-custom-dataset-views/1655)
 :::
@@ -21,7 +21,7 @@ When designing new datasets, it can be quite challenging to strike the right bal
 - **Comprehensiveness:** It’s important that the dataset involves a wide range of relevant information to provide a comprehensive view.
 - **Usability:** The dataset should also be user-friendly, allowing users to quickly find the information they need. A usable dataset should be well-organized and easy to navigate.
 
-To address this challenge, we introduce a feature called **Custom Dataset View**. This feature allows data analysts to curate the display of fields and models within datasets. With **Custom Dataset View**, analysts can:
+To address this challenge, we introduce a feature called **Dataset Custom View**. This feature allows data analysts to curate the display of fields and models within datasets. With **Dataset Custom View**, analysts can:
 
 - **Reorder** fields and models to **highlight frequently used** models and fields by putting them on top.
 - **Hide** fields and models that are **not relevant** to end users.
@@ -36,7 +36,7 @@ By default, in dataset UI:
 - **Fields** are grouped by dimensions and measures, then displayed by the order listed in model files.
 - **Models** are displayed by the order listed in dataset files.
 
-To create a **custom dataset view**, data analysts can define a `view` parameter in the dataset definition.
+To create a **dataset view**, data analysts can define a `view` parameter in the dataset definition.
 
 ![view-syntax-structure.png](https://cdn.holistics.io/docs/dataset-view/view-syntax-structure.png)
 
