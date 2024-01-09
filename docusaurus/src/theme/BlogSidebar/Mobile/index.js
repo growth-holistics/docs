@@ -13,7 +13,7 @@ function BlogSidebarMobileSecondaryMenu({sidebar}) {
           >
             {group.title}
           </div>
-          <div style={{ paddingLeft: 12, paddingRight: 8}}>
+          <div style={{ paddingLeft: 12, paddingRight: 8, marginBottom: 12 }}>
             {group.items.map((item) => (
               <li key={item.permalink} className="menu__list-item">
                 <Link

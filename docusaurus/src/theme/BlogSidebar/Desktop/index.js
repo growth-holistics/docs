@@ -27,7 +27,7 @@ export default function BlogSidebarDesktop({sidebar}) {
               >
                 {group.title}
               </div>
-              <div style={{ paddingLeft: 16, paddingRight: 8}}>
+              <div style={{ paddingLeft: 16, paddingRight: 8, marginBottom: 16 }}>
                 {group.items.map((item) => (
                   <li key={item.permalink} className={styles.sidebarItem}>
                     <Link
