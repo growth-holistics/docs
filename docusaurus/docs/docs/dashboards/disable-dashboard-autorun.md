@@ -3,13 +3,11 @@ title: "Disable Dashboard Auto-run"
 description: "Disable Auto-run to reduce unnecessary queries sent to data warehouse."
 ---
 ## Introduction
+
 Holistics Dashboards, by default, automatically run its widgets when a user visits the Dashboard.
 
-Most often, this is the desired behavior so that the user can access the Dashboard contents as quickly as possible.
+Most often, this is the desired behavior so that the user can access the Dashboard contents as quickly as possible. However, in some cases, this can be quite problematic:
 
-However, in some cases, this can be quite problematic:
-
-### Problems
 * Users might not want the default view of the Dashboard. Instead, they want to **apply some filters first**.
 * Users might just happen to be browsing around the Dashboards. They do **not actually want to run** the Dashboard.
 
@@ -18,7 +16,6 @@ In those cases, the Dashboard would unnecessarily run the widgets and:
 * Yield unnecessary **load** on your **Data Warehouse**
 * Spawn unnecessary **Jobs** that occupy your [Job Workers](/docs/job-queues-and-workers)
 
-### Disable Dashboard Auto-run
 This is where Dashboard Auto-run Disablement comes in and help you avoid the above problems.
 
 ## How to disable Dashboard Auto-run
