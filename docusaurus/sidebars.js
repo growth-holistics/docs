@@ -588,9 +588,12 @@ module.exports = {
             },
             {
               type: "category",
-              label: "Internal Concepts",
-              link: { type: "doc", id: "as-code/amql/aql-internal-concepts" },
-              items: [],
+              label: "Concepts",
+              link: { type: "doc", id: "as-code/amql/aql-concepts" },
+              items: [
+                "as-code/amql/aql-concepts-row",
+                "as-code/amql/cross-model-reference",
+              ],
             },
             {
               type: "category",

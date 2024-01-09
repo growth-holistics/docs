@@ -66,7 +66,7 @@ You can set up a Dashboard POP following these steps:
     - Enable the widgets you want to map to
     - Choose a date field for comparison in each enabled widget
 
-<video src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-tutorial.mp4" width="600" autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-tutorial.mp4" width="100%" autoplay="autoplay" muted loop controls>
 
  Sorry, your browser doesn't support embedded videos,
   but don't worry, you can go to <a href="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-tutorial.mp4">download it</a>

@@ -1,0 +1,38 @@
+---
+title: Row Concepts
+---
+
+AQL is a data query language so it operates on the same objects like SQL or Excel: tables, rows and columns. In AQL, a table is a collection of rows, and each row has multiple columns.
+
+<video src="https://cdn.holistics.io/docs/as-code/concepts/row/table.mp4" width="100%" autoplay="autoplay" muted ></video>
+
+Unlike Excel, AQL do not allow reference to a cell directly. Instead, the smallest unit of data that you can operate on is a row. When you write an AQL query, you are actually writing a query that operates on each row of a table.
+
+
+<video src="https://cdn.holistics.io/docs/as-code/concepts/row/iteration2.mp4" width="100%" autoplay="autoplay" muted loop controls></video>
+
+### Current Row {#current-row}
+This is where the concept of "Current Row" comes in:
+- When AQL is processing the first row of the `order_items` table, the current row is that first row.
+- When AQL is processing the second row of the `order_items` table, the current row is that second row.
+- And so on...
+
+In the context of a row, you can reference columns of that row directly by their names. Like in the query above, you can reference the `quantity` column of the current row by `quantity` or `order_items.quantity`.
+
+You can also reference columns from other tables, though it requires more reading to understand. See [Cross-model reference](/as-code/amql/cross-model-reference).
+
+### Iteration
+The process of going through each row of a table is called “iteration”. In AQL, there are many functions that iterate through a table, such as:
+- [select](/as-code/reference/select): iterate through a table and return a new transformed table.
+- [filter](/as-code/reference/filter): iterate through a table and return a new filtered table.
+- [sum](/as-code/reference/aggregator-functions#sum): iterate through a table and return the sum of the specified expression.
+- etc.
+
+When you call these functions, the expression passed into the function will be evaluated for each row of the table, and the result of the expression will be returned as a new table or a scalar value
+
+### Row-level expression
+A row-level expression is an expression that is evaluated in a context where the [current row](#current-row) is available. Usually, this is **the second argument** of an iteration function like [select](/as-code/reference/select) or [filter](/as-code/reference/filter), but there are other cases where your expression is evaluated in a row-level context:
+- [Dimension](/as-code/reference/type-dimension) definition, which is evaluated over each row of the your model.
+  ![dimension-definition](https://cdn.holistics.io/docs/as-code/concepts/row/dim.png)
+- [Measure](/as-code/reference/type-measure) when they are used in an exploration that contains dimensions. In this case, the measure is evaluated over each row of the exploration.
+  ![measure](https://cdn.holistics.io/docs/as-code/concepts/row/measure.png)
