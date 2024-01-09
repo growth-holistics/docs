@@ -1,5 +1,5 @@
 ---
-title: Show rows with no data when applying filters
+title: Show rows with no data when applying filter
 ---
 
 In some cases, when exploring you apply a filter “not null” and it returns a column with a null/empty value that cannot be filtered out.
@@ -18,14 +18,13 @@ The relationship between them is: Users (1) - (N) Orders (N) - (1) Products.
 
 ![](https://cdn.holistics.io/docs/filter/usecase_no_data.png)
 
-
 Suppose that you want to know how many orders each user has belong to “Jeans” products, you will add 3 fields to your exploration:
 
 - Dimension: D1: `users.id`, D2: `products.name`
 - Measure: M1: `count(orders.id)`
 - The condition here is:  `products.name` contains ”Jeans”
 
-The actual result is the below image. In there, D1 has data, D2 and M1 have null data while you’ve already set the condition that D2 not null ( contains “Jeans”). 
+The actual result is the below image. In there, D1 has data, D2 and M1 have null data while you’ve already set the condition that D2 not null ( contains “Jeans”).
 
 In your expected result, D2 should have data as the condition instead of showing null.
 
@@ -43,7 +42,7 @@ As you can see, we have 3 joined queries:
 
 **(1)** to get `users.id` - `products.name` - `count(orders.id)`
 
-**(2)** to get `users.id` - `products.name` 
+**(2)** to get `users.id` - `products.name`
 
 **(3)** to get `users.id`
 

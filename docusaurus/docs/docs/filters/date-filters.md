@@ -1,11 +1,12 @@
 ---
-title: "Date Filters"
+title: "Date Filter"
 ---
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
+
 - [Relative Date Syntax](../datetimes/relative-dates)
-:::
+  :::
 
 Holistics provides several date filtering operators that can be used with [Dashboard Filter](/docs/filters), Report Conditions, and Email Schedule Filters.
 
@@ -51,52 +52,54 @@ Holistics provides a few basic date comparison operators:
 
 - `before`
 
-    This operator selects historical data that **precedes the selected date**. If my date filter is `before 2021-07-05`, every date **that precedes**`2021-07-05` would be selected, excluding `2021-07-05`.
+  This operator selects historical data that **precedes the selected date**. If my date filter is `before 2021-07-05`, every date **that precedes**`2021-07-05` would be selected, excluding `2021-07-05`.
 
 - `after`
 
-    This operator selects future data that **comes after the selected date**. If my date filter is `after 2021-07-05`, every date that follows `2021-07-05` would be selected, excluding `2021-07-05`.
+  This operator selects future data that **comes after the selected date**. If my date filter is `after 2021-07-05`, every date that follows `2021-07-05` would be selected, excluding `2021-07-05`.
 
 - `is null`
 
-    This operator **selects all dates that are unavailable (null)**. If my date filter is `is null` on a record like below:
+  This operator **selects all dates that are unavailable (null)**. If my date filter is `is null` on a record like below:
 
-    ```markdown
-    | Sales item  | Date        |
-    | ----------- | ----------- |
-    | Shoes       | 2021-07-01  |
-    | Hats        | 2021-07-12  |
-    | Scarf       | null        |
-    ```
+  ```markdown
+  | Sales item | Date       |
+  | ---------- | ---------- |
+  | Shoes      | 2021-07-01 |
+  | Hats       | 2021-07-12 |
+  | Scarf      | null       |
+  ```
 
-    then **only the date on the last row** would be selected.
+  then **only the date on the last row** would be selected.
 
 - `is not null`
 
-    This operator **selects all dates that are available (not null)**. If my date filter is `is not null` on a record like below:
+  This operator **selects all dates that are available (not null)**. If my date filter is `is not null` on a record like below:
 
-    ```markdown
-    | Sales item  | Date        |
-    | ----------- | ----------- |
-    | Shoes       | 2021-07-01  |
-    | Hats        | 2021-07-12  |
-    | Scarf       | null        |
-    ```
+  ```markdown
+  | Sales item | Date       |
+  | ---------- | ---------- |
+  | Shoes      | 2021-07-01 |
+  | Hats       | 2021-07-12 |
+  | Scarf      | null       |
+  ```
 
-    then **every date except for the last row** would be selected.
-
+  then **every date except for the last row** would be selected.
 
 The following section describes in details the behavior of each operator on your data.
 
 > **Note:** The samples below are from a PostgreSQL database. The syntax may differ from the database you are working with.
 
 ### Last, Next
+
 When selecting these operators, you can specify a number of time units (day, week, month, year) to look back/look forward. For example:
+
 - Last 180 days
 - Last 3 months up to today
 - Last 1 year
 
 #### Important Notes
+
 #### 1. The filtering time period defaults to be a complete period according to the time unit
 
 For example, **last 2 months** will be resolved into "2 complete past months", which:
@@ -107,9 +110,10 @@ For example, **last 2 months** will be resolved into "2 complete past months",
 ![](https://cdn.holistics.io/docs/v3/filters/time-unit-whole-partial.png)
 
 For example, here we filter `last 3 months`: If today is June 15th, you will get data of March, April, May, and **no data of June**.
-  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png)
+![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png)
 
 #### 2. But, you have an option to include the current partial (incomplete) period for `last` operator
+
 - For “minutes” & “hours”: The option **“Up to now”** extends the end point of your selected time range up to this very second.
 - For “days”, “weeks” or longer: The option “**Up to today**” extends the end point of your selected time range up to the end of today.
 
@@ -123,11 +127,11 @@ For example, use `last 3 months - today` syntax to include both **data of the
 
 For example, assuming that it’s 20:01:04 on June 30 right now, if we filter `last 6 hours` with “Up to now” option, we will get data from 14:00:00 to 20:01:04 of June 30.
 
- ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-hour-utn.png)
+![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-hour-utn.png)
 
 Similarly, assuming that today is June 30, 2022, if we filter `last 3 years` with “Up to today” option, we will get data from 2019 to the end of today - June 30, 2022.
 
-  ![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-year-utt.png)
+![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-year-utt.png)
 
 ### Before, After
 
@@ -156,6 +160,7 @@ With `is on` operator, you will get the data of the exact date that you selected
 `matches` is a special operator that can smartly translate time expressions in natural language to exact date ranges. Note that the `matches` operator resolves condition values at runtime, not when saving the report.
 
 Examples of valid syntax:
+
 - yesterday
 - monday last week
 - last 2 months
@@ -172,6 +177,7 @@ The `matches` operator can be used for exact date matching and date range matchi
 ### Exact date
 
 Both absolute and relative date values are acceptable.
+
 <table>
   <thead>
     <th>Format</th>
@@ -320,4 +326,4 @@ The Date Filter can only be mapped to widget fields of Date/Datetime type:
 
 ![Mapping a Date Filter](https://cdn.holistics.io/docs/filter/date_filter.png)
 
-*Only fields of Date type are available when selecting fields to map your filters to the widgets*
+_Only fields of Date type are available when selecting fields to map your filters to the widgets_
