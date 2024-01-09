@@ -1,6 +1,5 @@
 ---
-title: "Field Filters"
-
+title: "Field Filter"
 ---
 
 ## Introduction
@@ -11,7 +10,7 @@ Field Filter gets data from a model field available in a Dataset. The filter's d
 
 ## Setting up a Field Filter
 
-When selecting Field Type as Field, you will need to specify the path to the field you want. The path is in the form: **Dataset > Data Model > Field**. 
+When selecting Field Type as Field, you will need to specify the path to the field you want. The path is in the form: **Dataset > Data Model > Field**.
 
 ![](https://cdn.holistics.io/docs/readme/622ff29-Selection_188.png)
 
@@ -27,21 +26,20 @@ If the **Field value** for your Field Filter is either **Boolean** or **Text**, 
 
 #### Single-select List
 
-If you choose **Single-select List**, your Filter can accept no more than one value. 
+If you choose **Single-select List**, your Filter can accept no more than one value.
 
 <img src="https://cdn.holistics.io/docs/filter/single-select.png" width="300" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
-
 You can also configure Single-select List to either:
+
 - accept exactly one value
 - or accept one value, but also allow leaving the value field empty
 
 <img src="https://cdn.holistics.io/docs/filter/single-select-settings.png" style={{ display: 'block', margin: "0 auto" }} />
 
-
 #### Multi-operator Input
 
-If you choose **Multi-operator Input**, your Filter is able to accept a combination of multiple filter values. 
+If you choose **Multi-operator Input**, your Filter is able to accept a combination of multiple filter values.
 
 <img src="https://cdn.holistics.io/docs/filter/multi-operator.png" width="300" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
@@ -53,18 +51,17 @@ Field filters have some neat properties:
 
 For example, if the source field is of Date type, the filter will also have Date type, and so on.
 
-  ![](https://cdn.holistics.io/docs/v3/filters/filter-map-same-type.png)
+![](https://cdn.holistics.io/docs/v3/filters/filter-map-same-type.png)
 
-  *A filter created from the **Category** field is recognized as a Text filter, and can only be mapped to Text fields*
+_A filter created from the **Category** field is recognized as a Text filter, and can only be mapped to Text fields_
 
-  For more details on the properties of filters on each data type, please visit the individual pages.
+For more details on the properties of filters on each data type, please visit the individual pages.
 
 ### Holistics will suggest the value of field filters based on your source field's values
 
-If the source field is of **Text** type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your own values. 
+If the source field is of **Text** type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your own values.
 
 ![](https://cdn.holistics.io/docs/v3/filters/filter-value-suggestion.png)
-
 
 ### Holistics will fetch 100K distinct values of the filter and cache them for 8 hours
 
@@ -73,11 +70,12 @@ By default, Holistics will fetch the first **100K distinct values of the field**
 To refresh filter values, click on the **Refresh** button at the bottom of the suggestion box.
 
 ### They are automatically mapped to widgets
-  - If the filter is created from a field of dataset A, it will be automatically mapped to all widgets created from dataset A. 
-  - When you add a **new widget** to a dashboard, if it is also created from dataset A, the filter will also be **automatically mapped to the new widget**
 
+- If the filter is created from a field of dataset A, it will be automatically mapped to all widgets created from dataset A.
+- When you add a **new widget** to a dashboard, if it is also created from dataset A, the filter will also be **automatically mapped to the new widget**
 
 :::info Note
-  - Since the mapping is automated, please make sure that the mapping is exactly what you need. You may want to map the filter to a different field of the widget.
-  - It is **not required** to map the field filter to the exact same field in the widget. You can **map it to any fields** of the same data type.
-:::
+
+- Since the mapping is automated, please make sure that the mapping is exactly what you need. You may want to map the filter to a different field of the widget.
+- It is **not required** to map the field filter to the exact same field in the widget. You can **map it to any fields** of the same data type.
+  :::
