@@ -30,10 +30,6 @@ Having a single active relationship means there is a default filter propagation 
 
 ### How to overcome this problem
 
-There are 2 possible approaches for you to handle this situation
-
-#### Approach 1: Use `with_relationship()` function to define AQL Metrics
-
 The method is to handle inactive relationship is to use a function in AQL called `with_relationship()` ([Learn more here](docs/as-code/reference/with-relationships.md)). The function literally telling Holistics that for this expression, use this relationship, even if it is inactive.
 
 Let’s say that we want to understand how many Orders have been delivered, cancelled, refunded, you can create the measure as below
@@ -107,17 +103,6 @@ explore {
 ```
 
 ![Chart Role Playing Dim](https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/chart-role-playing.png)
-
-#### Approach 2: Duplicate Date Dim model into multiple Dim Models
-
-There are limitations with the first approach (using `with_relationship()` function) 
-
-- For users who’re not familiar with AQL (especially non-technical users), they cannot solely rely on the Dataset Explore to do calculation for the inactive relationships.
-- With only 1 active relationship path between `date` and `orders`, it’s not possible to simultaneously filter `orders` by different types of dates. For example, you can’t produce a report that tells the **Total Orders** where **Created Date is in June** and the **Delivered Date is in July**.
-
-To overcome these limitations, another approach you can consider creating a dimension-type table for each role-playing instance.
-
-![Separate Date Dim](https://cdn.holistics.io/docs/v4/amql/muilti-relationships/separate-into-dim.png)
 
 ## Example 2: Fact Constellation Schema Design
 
