@@ -42,13 +42,7 @@ You have the option to either use Holistics' default repository, or [connect to 
 
 ![](https://cdn.holistics.io/docs/aml/without-external.png)
 
-</p>
-</details>
-
-With an external Git repository, you have the option to **work on your local machine** using a text editor of your choice (e.g., VS Code), or **use Holistics Cloud Editor**:
-
-<details open><summary><b>With External Git repository - Local Machine  </b></summary>
-<p>
+<br/>
 
 ![](https://cdn.holistics.io/docs/git/local-machine.png)
 
