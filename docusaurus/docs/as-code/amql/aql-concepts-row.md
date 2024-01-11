@@ -19,7 +19,7 @@ This is where the concept of "Current Row" comes in:
 
 In the context of a row, you can reference columns of that row directly by their names. Like in the query above, you can reference the `quantity` column of the current row by `quantity` or `order_items.quantity`.
 
-You can also reference columns from other tables, though it requires more reading to understand. See [Cross-model reference](/as-code/amql/cross-model-reference).
+You can also reference columns from other tables, though it requires more reading to understand. See [Cross-model Calculations](/as-code/amql/cross-model-reference).
 
 ### Iteration
 The process of going through each row of a table is called “iteration”. In AQL, there are many functions that iterate through a table, such as:
