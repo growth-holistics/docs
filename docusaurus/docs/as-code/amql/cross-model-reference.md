@@ -1,5 +1,5 @@
 ---
-title: 'Cross-Model Calculations'
+title: 'Cross-Model Calculation'
 ---
 
 :::tip Knowledge Checkpoint
@@ -13,14 +13,14 @@ AQL supports cross-model calculation, which allows you to access and operate on 
 
 ### Semantic Data Modeling Layer
 
-If you are familiar with SQL, you can think of cross-model operation as a `JOIN` operation. However, unlike SQL, AQL operates on a semantic [Data Modeling Layer](/as-code/amql/aql-basic-modeling) which encodes the relationship between data ahead of time. This allows AQL to perform cross-model reference without needing you to write a `JOIN` statement every time you need to access data from multiple models.
+If you are familiar with SQL, you can think of cross-model operation as a `JOIN` operation. However, unlike SQL, AQL operates on a semantic [Data Modeling Layer](/as-code/amql/aql-basic-modeling) which encodes the relationship between data ahead of time. This allows AQL to perform cross-model calculation without needing you to write a `JOIN` statement every time you need to access data from multiple models.
 
 <video autoplay="autoplay" muted src="https://cdn.holistics.io/docs/as-code/concepts/cross-model/modeling.mp4" width="100%"></video>
 
 At its core, this data modeling layer is an abstraction of your **business logic**. Each model represents a **business entity**, and the *relationship* between them represents *how these entities are related to each other*. For example:
 - The `order_items` model represents the items in an order, and each item belongs to exactly **one order**, and contains exactly **one product**.
 - The `orders` model represents the orders, and each order belongs to exactly **one customer**.
-- The `products` model represents the products, and each product belongs to exactly **one category**, and belongs to exactly **one merchants**.
+- The `products` model represents the products, and each product belongs to exactly **one category**, and belongs to exactly **one merchant**.
 
 ### Cross-Model Reference
 
