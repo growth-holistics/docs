@@ -57,3 +57,13 @@ import SampleCode from '@site/src/components/SampleCode';
 import { example1 } from './cross_model_reference.js';
 
 <SampleCode rawResult={example1} />
+
+### Aside: How is the `JOIN` generated?
+
+For the curious readers, who want to know how AQL generates the `JOIN` statement behide the scene, here is a simplified version of the algorithm:
+
+1. For each referenced model, AQL will find the shortest path from the source model to the target model.
+2. If this path exists and do not cause a fan-out (going from the one-side of a relationship to the many-side of a relationship) then AQL will generate a `JOIN` statement to the one-side of each relationship along the path.
+   - `many-to-one` relationship will use a `LEFT JOIN`.
+   - `one-to-one` relationship will use a `FULL JOIN`.
+3. Otherwise, AQL will throw an error.
