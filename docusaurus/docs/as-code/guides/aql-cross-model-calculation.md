@@ -11,7 +11,7 @@ This is part of our beta expression language AQL. [Learn more](https://community
 
 
 ## Overview
-In most analytic setups, data are organized across multiple [models](/as-code/aml/model). Thus, it is often necessary to perform calculations that involve data from multiple models. For example, in an e-commerce dataset, you may want to make calculations that involves data from orders, users, and products. In AQL, this is called **cross-model calculation**.
+In most analytic setups, data are organized across multiple [models](/as-code/aml/model). Thus, it is often necessary to perform calculations that involve data from multiple models. For example, in an e-commerce dataset, you may want to make calculations that involves data from orders, users, and products models. In AQL, this is called **cross-model calculation**.
 
 In this guide, you will learn how to perform cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/amql/cross-model-reference) page.
 
