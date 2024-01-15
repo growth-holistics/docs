@@ -1,5 +1,5 @@
 ---
-title: "Customer Order Frequency"
+title: "Analyze Customer Order Frequency"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

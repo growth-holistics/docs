@@ -1,5 +1,5 @@
 ---
-title: "Multi Relationship"
+title: "Manage Relationships Ambiguity in Dataset"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

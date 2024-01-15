@@ -507,7 +507,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Analytics Use Cases",
+      label: "How-to",
       items: [
         "as-code/guides/aql-percent-of-total",
         "as-code/guides/aql-cohort-analysis",

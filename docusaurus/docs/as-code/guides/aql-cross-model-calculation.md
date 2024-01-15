@@ -1,5 +1,5 @@
 ---
-title: "Cross-Model Calculation (Guide)"
+title: "Make Cross-Model Calculation"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -10,96 +10,114 @@ This is part of our beta expression language AQL. [Learn more](https://community
 :::
 
 
-## Introduction
-AMQL brings the capability to perfrom calculation across different data models or tables that are interconnected through relationships.
+## Overview
+In this guide, you will learn how to make calculation across multiple models. If you want an in-depth explanation of the concepts behind cross-model calculation, please refer to its [reference](/as-code/amql/cross-model-reference) page.
 
-In traditional data analysis, calculations might be affected by the complexity of join relationships. Cross-model calculation in AQL ensures aggregation and metric calculation stay accurate without worrying about this complexity 
-
+## Prerequisites
+This guide assumes that you have a basic understanding of the following concepts:
+- How to [define data models](/as-code/aml/model)
+- How to [define data sets](/as-code/aml/dataset)
+- How to [define relationships](/as-code/aml/relationship)
 
 ## Setup
-Before performing cross-model calculations, you need to have the following 3 components set up beforehand
+To start, visit the following AQL playground ([link](http://r.holistics.io/U6L8M)) and examine the `ecommerce` dataset. This dataset contains 4 models: `users`, `products`, `orders`, and `order_items`. The relationships between these models are defined as follows:
 
-1. _Data models_ 
-2. _Data set_ that includes the (1) data models
-3. _The relationships_ between (1) data models 
+<iframe className='aspect-ratio-16/9' src='https://dbdiagram.io/e/65a4be9cac844320aee87eb0/65a4c217ac844320aee8a95f' />
+
+You are free to modify the dataset and the models as you see fit, or using different models and relationships in your own project. But for the purpose of this guide, we will use the `ecommerce` dataset as an example.
+
+## Implementation
+
+### Defining your first cross-model dimension
+Let's say you want to create a dimension that contains the actual value of each order item in the `order_items` model with the following definition:
+
+$$
+\text{item value} = \text{item quantity} \times \text{product price}
+$$
+
+Examining the `order_items` model, you will see that it only has a `quantity` column and a `product_id` column, and does not contain the price of the product. Thus, you need to somehow access the price of the corresponding product in the `products` model.
+
+![users model and order items model with price and quantity highlighted](https://cdn.holistics.io/docs/as-code/guides/cross-model/quantity_times_price.png)
+
+In AQL, this is a simple matter of:
+1. Define a relationship between the `order_items` model and the `products` model.
+
+  ```jsx
+  Dataset ecommerce {
+    /* ... */
+
+    relationships: [
+      relationship(order_items.order_id > orders.id, true),
+      // highlight-next-line
+      relationship(order_items.product_id > products.id, true),
+      /* ... */
+    ]
+  }
+  ```
+
+2. Define the `value` dimension directly referencing `products.price` in the `order_items` model. (You can also define it at the [dataset level](/as-code/amql/defining-aql#aql-dimensions))
+
+  ```jsx
+  Model order_items {
+    /* ... */
+
+    dimension value {
+      label: 'value'
+      type: 'number'
+      // highlight-next-line
+      definition: @aql order_items.quantity * products.price ;;
+    }
+  }
+  ```
+
+import { example1 } from './aql_cross_model_calculation.js';
+
+3. Test the new dimension.
+
+  <SampleCode rawResult={example1} />
+
+### Defining your first cross-model measure
+
+Similar to the previous example, let's say you want to create a measure to calculate the total value of all order items in the `order_items` model with the following definition:
+
+$$
+\text{total value} = \sum_{\text{item} \in \text{order items}} \text{item value}
+$$
+
+This time, since you already defined the relationship between the `order_items` model and the `products` model, you can simply use the [sum](/as-code/reference/aggregator-functions#sum) function to aggregate the `value` dimension you defined in the previous example.
 
 ```jsx
-// (1) Define data models
-// users.model.aml
-Model users {
-  ...
-}
-// products.model.aml
-Model products {
-  ...
-}
-
-// order_items.model.aml
 Model order_items {
-  ...
-}
+  /* ... */
 
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-
-  // (2) Models are included in the dataset
-  models: [users, products]
-
-  // (3) Relationships between models
-  relationships: [
-    relationship(order_items.user_id > users.id, true),
-    relationship(order_items.product_id > product.id, true)
-  ]
+  measure total_value {
+    label: 'Total Value'
+    type: 'number'
+    // highlight-next-line
+    definition: @aql sum(order_items.value) ;;
+  }
 }
 ```
 
+import { example2 } from './aql_cross_model_calculation.js';
 
-## Examples
+<SampleCode rawResult={example2} />
+
+If you want, you can skip the `value` dimension and define the `total_value` measure directly.
 
 ```jsx
-Dataset e_commerce {
-  ...
+Model order_items {
+  /* ... */
 
-  // Dimension order_item's value  
-  dimension value {
-    ...
-    model: order_items
-    definition: @aql order_items.quantity * products.price;;
+  measure total_value {
+    label: 'Total Value'
+    type: 'number'
+    // highlight-next-line
+    definition: @aql sum(order_items, order_items.quantity * products.price) ;;
   }
-
-  // Metric total value 
-  metric total_value {
-    ...
-    definition: @aql sum(order_items.value) ;;
-  } 
-
-  // Metric total value with product's price condition
-  metric total_value_with_low_price {
-    ...
-    definition: @aql sum(order_items.value) | where(products.price < 50);;
-  }
-
-  // Metric count order_items with user's gender condition 
-  metric count_order_items {
-    ...
-    definition: @aql count(order_items.id) | where(users.gender == 'm') ;;
-  }
-
-  // Source table is inferred from field's model 
-  // Changing source table means changing the join direction of the expression
-  // Metric count users that have record in order_items model 
-  metric count_users_having_orders {
-    ...
-    // This expression will join from orders to users, instead of from users to order_items as default 
-    definition: @aql orders | count(users.id) ;; 
-  }
-
 }
 ```
 
-import { aql_embed } from './aql_cross_model_calculation.js';
 
-Combine all the defined cross-model metrics defined above, along with the `Sign Up Year` dimension from the `users` model. The result is rendered as shown below.
-
-<SampleCode rawResult={aql_embed}/>
+## Conclusion
+In this guide, you have learned how to make cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/amql/cross-model-reference) page.

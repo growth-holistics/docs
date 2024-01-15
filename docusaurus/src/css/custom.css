@@ -476,3 +476,18 @@ body[data-rh] .redocusaurus {
   padding: 0 var(--ifm-pre-padding);
   border-left: 3px solid #009f6f80 !important;
 }
+
+.aspect-ratio-4\/3 {
+  width: 100%;
+  aspect-ratio: 4/3;
+}
+
+.aspect-ratio-1\/1 {
+  width: 100%;
+  aspect-ratio: 1/1;
+}
+
+.aspect-ratio-16\/9 {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
