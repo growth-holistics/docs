@@ -1,5 +1,5 @@
 ---
-title: "Make Cross-Model Calculation"
+title: "Create Cross-Model Calculation"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,5 +1,5 @@
 ---
-title: "Make Cohort Analysis"
+title: "Create Cohort Analysis"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Analysis use case"
 ---
 import Tabs from '@theme/Tabs';

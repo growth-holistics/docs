@@ -1,5 +1,5 @@
 ---
-title: "Make Cumulative Metrics"
+title: "Create Cumulative Metrics"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
