@@ -13,7 +13,7 @@ AQL supports cross-model calculation, which allows you to access and operate on 
 
 ### Semantic Data Modeling Layer
 
-If you are familiar with SQL, you can think of cross-model operation as a `JOIN` operation. However, unlike SQL, AQL operates on a semantic [Data Modeling Layer](/as-code/amql/aql-basic-modeling) which encodes the relationship between data ahead of time. This allows AQL to perform cross-model calculation without needing you to write a `JOIN` statement every time you need to access data from multiple models.
+If you are familiar with SQL, you can think of cross-model operation as a `JOIN` operation. However, unlike SQL, AQL operates on a semantic [Data Modeling Layer](/as-code/amql/aql-basic-modeling) which encodes the [relationship](/as-code/aml/relationship) between data ahead of time. This allows AQL to perform cross-model calculation without needing you to write a `JOIN` statement every time you need to access data from multiple models.
 
 <video autoplay="autoplay" muted src="https://cdn.holistics.io/docs/as-code/concepts/cross-model/modeling.mp4" width="100%"></video>
 
@@ -30,7 +30,7 @@ AQL leverages the knowledge about your models to allow you to reference columns 
 
 Here AQL knows that the current `order_items` row related to exactly one `products` row, and was able to include that row in your calculation.
 
-This is not limited to just one level of relationship. You can even reference columns from models that are 2 or more levels away from the source model, as long as the transitive relationship between your source model and the target is still many-to-one or one-to-one.
+This is not limited to just one level of relationship. You can even reference columns from models that are 2 or more levels away from the source model, as long as the **transitive relationship between your source model and the target is still many-to-one or one-to-one**.
 
 <video autoplay="autoplay" muted loop src="https://cdn.holistics.io/docs/as-code/concepts/cross-model/multi-hop-relationship.mp4" width="100%"></video>
 
@@ -43,7 +43,7 @@ And in this case, since `order_items` is the root (facts table) of your Data Mod
 
 Up until now, we have only talked about referencing columns from models on the one-side of a relationship. But what if you want to reference columns from models on the many-side of a relationship?
 
-The short answer is: **you can't**. This is because the many-side of a relationship is not a single row, but a collection of rows. Therefore, it is not possible to do meaningful calculations on the many-side of a relationship. E.g. What does it means to multiply a `orders.discount` with a collection of `order_items.value`?
+The short answer is: **you can't**. This is because the many-side of a relationship is not a single row, but a collection of rows. Therefore, it is not possible to do meaningful calculations on the many-side of a relationship. E.g. What does it mean to multiply a `orders.discount` with a collection of `order_items.value`?
 
 <video autoplay="autoplay" muted loop src="https://cdn.holistics.io/docs/as-code/concepts/cross-model/one-to-many.mp4" width="100%"></video>
 
@@ -56,7 +56,7 @@ import SampleCode from '@site/src/components/SampleCode';
 
 import { example1 } from './cross_model_reference.js';
 
-<SampleCode rawResult={example1} />
+<SampleCode title="Multiply orders discount with the sum of their items' value" rawResult={example1} />
 
 ### Aside: How is the `JOIN` generated?
 
