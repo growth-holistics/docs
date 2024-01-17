@@ -33,6 +33,10 @@ The exact de-duplication behavior may vary according to your version of Holistic
 
 ## What to do when encountering slow jobs
 ### Optimize slow queries/reports
+:::tip Important
+This is often the most effective and sustainable way to optimize your Job Queue.
+:::
+
 Slow queries/reports are often the biggest culprit that occupies and blocks your Job Workers.
 Thus, optimizing the slow queries/reports will help your Job Queue performance tremendously.
 Please refer to our documentations on optimizing reports:
@@ -64,6 +68,17 @@ Holistics uses a simple, yet effective mechanism to cancel job's running queries
 This approach cannot be done from your side since this action will require our support engineer to adjust the queue size.
 
 If you think that your current default slot (2 concurrent jobs for data transforms for example) is not enough for your operation, please contact us via support@holistics.io and we will process your request.
+
+### Automatically cancel unused Jobs (Coming Soon)
+Holistics offers the **Unused Job Timeout** setting that automatically cancel unused Jobs:
+![](https://cdn.holistics.io/docs/jobs/unused-job-timeout.png)
+
+Explanation:
+* **Unused Jobs**: Jobs that are not being used by any user's browser
+    * For example: A user visits a Dashboard with 10 widgets and creates 10 Jobs, then closes their browser => Those 10 Jobs are unused.
+
+Notes:
+* This auto cancellation only applies to Jobs in `Report` and `Adhoc query` [Job Queues](job-queues-and-workers#default-slots-for-specific-job-queues).
 
 ### Contact Holistics Support
 :::info
