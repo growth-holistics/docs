@@ -443,6 +443,7 @@ module.exports = {
         "docs/customer-support/support-sla",
         "docs/customer-support/support-tips",
         "docs/customer-support/support-impersonation",
+        "docs/customer-support/training-calls",
         "docs/customer-support/share-usage-data",
         "docs/data-retention-period",
       ],
