@@ -3,7 +3,7 @@ title: "Aggregation Functions"
 ---
 
 
-Aggregators are functions that group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...).
+Aggregators are functions that group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...). For more information about how to use them, please refer to their [concept](/as-code/amql/aql-concepts-grouping) page.
 
 ---
 ### count

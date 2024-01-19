@@ -11,7 +11,7 @@ This is part of our beta expression language AQL.
 :::
 
 ### Definition
-Group data by one or multiple dimensions. In AQL, the [group](#) function serves as an intermediate step for subsequent transformations. If used by itself, [group](#) will return a new table with all unique combination of values in the specified dimensions.
+Group data by one or multiple dimensions. In AQL, the [group](#) function serves as an intermediate step for subsequent transformations. If used by itself, [group](#) will return a new table with all unique combination of values in the specified dimensions. To understand more about how [group](#) works, please refer to the [Concepts](/as-code/amql/aql-concepts-grouping) page.
 
 **Syntax**
 ```jsx
