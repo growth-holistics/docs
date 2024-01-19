@@ -9,7 +9,7 @@ A grasp of these concepts will help you understand this documentation better:
 - [Cross-Model Calculation](/as-code/amql/cross-model-reference)
 :::
 
-As you have learned in the concept page for [Cross-Model Calculation](/as-code/amql/cross-model-reference), AQL supports cross-model calculation, which allows you to access and operate on data from multiple models in a single query.
+As you have learned in [Cross-Model Calculation](/as-code/amql/cross-model-reference), AQL allows you to access and operate on data from multiple models in a single query.
 
 It works well when you only need to a single row from other models for your calculation. But what if your calculation requires **multiple rows** from other models or **even the current model**? This is where **grouping** and **aggregation** come in.
 
