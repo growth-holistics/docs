@@ -69,7 +69,11 @@ This approach cannot be done from your side since this action will require our s
 
 If you think that your current default slot (2 concurrent jobs for data transforms for example) is not enough for your operation, please contact us via support@holistics.io and we will process your request.
 
-### Automatically cancel unused Jobs (Coming Soon)
+### Automatically cancel unused Jobs
+:::info Coming Soon
+This feature is currently in development and will be released soon!
+:::
+
 Holistics offers the **Unused Job Timeout** setting that automatically cancel unused Jobs:
 ![](https://cdn.holistics.io/docs/jobs/unused-job-timeout.png)
 

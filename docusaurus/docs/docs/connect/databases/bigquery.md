@@ -27,7 +27,8 @@ Or you can create a custom role that includes the following permissions: `bigque
   - **BigQuery Data Editor**
   - **BigQuery Data Owner**
 
-## Step 1: Create a Service Account for Holistics
+## Steps
+### Step 1: Create a Service Account for Holistics
 
 - Go to [Google Cloud Console](https://cloud.google.com/) page. Create a new project if you are starting from scratch, or select an existing project that already contains data you need to model.
 
@@ -55,7 +56,7 @@ Or you can create a custom role that includes the following permissions: `bigque
 
   Download and store the JSON file in a safe location. This file will be used to connect your BigQuery account to Holistics.
 
-## Step 2: Add Google BigQuery data source to Holistics
+### Step 2: Add Google BigQuery data source to Holistics
 
 - From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**. 
 
@@ -70,3 +71,11 @@ Or you can create a custom role that includes the following permissions: `bigque
 - Click on **Test connection** to ensure the connection works, and then **Save** to finish.
 
 Now you can start using Holistics to import, transform and model data in your BigQuery data warehouse.
+
+## Settings
+### Use Storage API
+:::info Coming Soon
+This feature is currently in development and will be released soon!
+:::
+
+Using BigQuery Storage API allows Holistics to fetch query results upto **3 times faster**.
