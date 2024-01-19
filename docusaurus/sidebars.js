@@ -595,6 +595,7 @@ module.exports = {
               items: [
                 "as-code/amql/aql-concepts-row",
                 "as-code/amql/cross-model-reference",
+                "as-code/amql/aql-concepts-grouping",
               ],
             },
             {
