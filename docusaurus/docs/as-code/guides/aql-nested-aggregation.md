@@ -11,8 +11,8 @@ This is part of our beta expression language AQL. [Learn more](https://community
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Cross-Model Calculation](/as-code/amql/amql-cross-model-reference)
-- [Grouping and Aggregation](/as-code/amql/amql-concepts-grouping)
+- [Cross-Model Calculation](/as-code/amql/cross-model-reference)
+- [Grouping and Aggregation](/as-code/amql/aql-concepts-grouping)
 - [Data Modeling with AQL](/as-code/amql/aql-basic-modeling)
 :::
 
@@ -339,7 +339,7 @@ metric max_user_aov {
   }
 ```
 
-For more details on how cross-model calculations works, please refer to this document: [Cross-Model Calculation](/as-code/amql/amql-cross-model-reference)
+For more details on how cross-model calculations works, please refer to [Cross-Model Calculation](/as-code/amql/cross-model-reference).
 
 #### 3. Use the second aggregation with a higher grain
 
