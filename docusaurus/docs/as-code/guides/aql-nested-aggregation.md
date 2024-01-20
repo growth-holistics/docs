@@ -8,6 +8,15 @@ import TabItem from '@theme/TabItem';
 This is part of our beta expression language AQL. [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
 :::
 
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
+
+- [Cross-Model Calculation](/as-code/amql/amql-cross-model-reference)
+- [Grouping and Aggregation](/as-code/amql/amql-concepts-grouping)
+- [Data Modeling with AQL](/as-code/amql/aql-basic-modeling)
+:::
+
+
 ## Introduction
 
 Often times, an analytics problem does not stop at the first aggregation. For example, the following questions will require you to continue to aggregate the initial aggregation to a higher grain, for example:
@@ -329,6 +338,8 @@ metric max_user_aov {
 		| max() ;;
   }
 ```
+
+For more details on how cross-model calculations works, please refer to this document: [Cross-Model Calculation](/as-code/amql/amql-cross-model-reference)
 
 #### 3. Use the second aggregation with a higher grain
 
