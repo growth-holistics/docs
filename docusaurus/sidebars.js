@@ -712,6 +712,14 @@ module.exports = {
         },
       ],
     },
+    {
+      type: "category",
+      label: "Canvas Dashboard",
+      link: { type: "doc", id: "as-code/canvas-dashboard/index" },
+      items: [
+       "as-code/canvas-dashboard/index" 
+      ]
+    },
 
     // {
     //   type: 'category',
@@ -1023,5 +1031,6 @@ module.exports = {
         "api/v1/group-api",
       ],
     },
+    
   ],
 };
