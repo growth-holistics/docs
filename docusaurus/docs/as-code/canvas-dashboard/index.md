@@ -12,6 +12,37 @@ Canvas Dashboard is the next-generation dashboard in Holistics, designed to empo
 - **Dashboard Definition As Code**: Leverage your dashboard definition as code in AML for version control with Git integration, reusable components, and refactoring at scale.
 
 
+<div
+  className="wistia_responsive_padding"
+  style={{ padding: "56.25% 0 0 0", position: "relative" }}
+>
+  <div
+    className="wistia_responsive_wrapper"
+    style={{
+      height: "100%",
+      left: 0,
+      position: "absolute",
+      top: 0,
+      width: "100%"
+    }}
+  >
+    <iframe
+      src="https://fast.wistia.net/embed/iframe/tq88si3c3b?seo=true&videoFoam=true"
+      title="Holistics Canvas Dashboard Video"
+      allow="autoplay; fullscreen"
+      allowTransparency="true"
+      frameBorder={0}
+      scrolling="no"
+      className="wistia_embed"
+      name="wistia_embed"
+      msallowfullscreen=""
+      width="100%"
+      height="100%"
+    />
+  </div>
+</div>
+
+
 ## Key differences between Canvas Dashboard and Dashboard 3.0   
 
 <table>
