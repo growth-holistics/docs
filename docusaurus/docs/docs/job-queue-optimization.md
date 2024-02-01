@@ -82,7 +82,10 @@ Explanation:
     * For example: A user visits a Dashboard with 10 widgets and creates 10 Jobs, then closes their browser => Those 10 Jobs are unused.
 
 Notes:
-* This auto cancellation only applies to Jobs in `Report` and `Adhoc query` [Job Queues](job-queues-and-workers#default-slots-for-specific-job-queues).
+* This auto cancellation only applies to Jobs in these [Job Queues](job-queues-and-workers#default-slots-for-specific-job-queues):
+    * `Report`
+    * `Embed`
+    * `Adhoc Query`
 
 ### Contact Holistics Support
 :::info
