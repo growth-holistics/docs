@@ -1,0 +1,182 @@
+---
+title: "Compare Period-over-Period"
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import SampleCode from '@site/src/components/SampleCode';
+
+## Introduction
+
+Period-over-period is an analytic technique to compare metrics from different time periods, like comparing revenue data this quarter with the same quarter last year. In this guide, we will walk you through detailed steps on how to calculate period-over-period metrics in different approaches
+
+## Setup
+
+```jsx
+# e_commerce.dataset.aml
+dataset e_commerce {
+  models: [orders, countries]
+  relationships: [
+    relationship(orders.country_id > countries.id, true),
+  ]
+
+# orders.model.aml
+...
+
+# countries.model.aml
+...
+
+```
+
+
+## Method 1: Relative timeframe
+You may consider writing measure that relatively changes based on the present timeframe or the conditioned timeframe. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period](link) to perform that result 
+
+```jsx
+# orders.model.aml
+...
+  measure count_orders {
+    label: "Count Orders"
+    type: "number"
+    definition: @aql count(orders.id) ;;
+  } 
+  
+  measure count_orders_previous_year {
+    label: "Count Orders Previous Year"
+    type: "number"
+    // highlight-next-line
+    definition: @aql orders.count_orders | relative_period(orders.created_at, interval(-1 year)) ;;
+  } 
+  
+  measure percent_change_previous_year {
+    label: "Percent Change Previous Year"
+    type: "number"
+    definition: @aql safe_divde(
+        (orders.count_orders - orders.count_orders_previous_year)*1.0,
+        orders.count_orders_previous_year
+      );;
+  }
+```
+
+*Example 1*
+
+import { example_1a } from './aql_period_over_period.js';
+
+<SampleCode 
+  rawResult={example_1a} 
+  title = "Count Orders Last Year vs Count Orders 2 Years Ago"
+/>
+
+*Example 2*
+
+import { example_1b } from './aql_period_over_period.js';
+
+<SampleCode 
+  rawResult={example_1b} 
+  title = "Count Orders Last Year vs Count Orders 2 Years Ago across all Continents"
+/>
+
+## Method 2:  Filter aggregation
+
+In case you prefer to maintain a fixed period within the measure definition. You can apply `where()` along with a time operator to filter the specific period from which you want to derive the measure
+
+```jsx
+# orders.model.aml
+...	
+  measure count_orders_2023 {
+    label: "Count Orders in 2023"
+    type: "number"
+    // highlight-next-line
+    definition: @aql orders.count_orders | where(orders.created_at matches @2023) ;;
+  } 
+  
+  measure count_orders_this_year {
+    label: "Count Orders this Year"
+    type: "number"
+    // highlight-next-line
+    definition: @aql orders.count_orders | where(orders.created_at matches @(this year)) ;;
+  }
+
+  measure percent_change_2023_this_year {
+    label: "Percent Change 2022 and This Year"
+    type: "number"
+    definition: @aql 
+(orders.count_orders_this_year - orders.count_orders_2023)*1.0 / orders.count_orders_2023 ;;
+  }
+```
+
+*Example 1*
+
+import { example_2a } from './aql_period_over_period.js';
+
+<SampleCode 
+  rawResult={example_2a} 
+  title = "Count Orders Last Year vs Count Orders on 2022"
+/>
+
+
+*Example 2*
+
+import { example_2b } from './aql_period_over_period.js';
+
+<SampleCode 
+  rawResult={example_2b} 
+  title = "Count Orders Last Year vs Count Orders on 2022 across all Continents"
+/>
+
+Note that the filter condition applied at the exploration layer is combined with the measure condition using `AND` logic.  Hence the measure condition may yield an inaccurate result if it doesn’t cover the entire exploration condition’s time range. E.g. `count_orders_2023` will return no data if there is an exploration condition `orders.created_at matches @(2024)` applied
+
+If you would like to use filter condition together with a defined period, check out the method 3 below. It will provide a clearer understanding of how the filter condition and defined period interact
+
+## Method 3: Explicit period
+
+Similar to Method 2, this approach enables explicit filtering on the desired period. However, it also provides the flexibility to separate its context from the filter conditions which is applied at the exploration layer. We’ll employ `exact_period` to perform this use case. In this example, we’ll compare a metric at an arbitrary period to Holiday Season period
+
+```jsx
+	
+# orders.model.aml	
+	...
+  measure count_orders {
+    label: "Count Orders"
+    type: "number"
+    definition: @aql count(orders.id) ;;
+  }
+  measure count_orders_holiday_2022 {
+    label: "Count Orders Holiday Season 2022"
+    type: "number"
+    // highlight-next-line
+    definition: @aql orders.count_orders | exact_period(orders.created_at, @2022-12-01 - 2023-12-31);;
+  }
+  measure percent_change_to_holiday_2022 {
+    label: "Percent Difference to Holiday Season 2022"
+    type: "number"
+    definition: @aql orders.count_orders*1.0 / orders.count_orders_holiday_season_2022 ;;
+  }
+```
+
+*Example 1*
+
+import { example_3a } from './aql_period_over_period.js';
+
+<SampleCode 
+  rawResult={example_3a} 
+  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 across Continents"
+/>
+
+*Example 2*
+
+import { example_3b } from './aql_period_over_period.js';
+
+<SampleCode 
+  rawResult={example_3b} 
+  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 across Continents"
+/>
+
+
+*Example 3*
+
+import { example_3c } from './aql_period_over_period.js';
+
+<SampleCode 
+  rawResult={example_3c} 
+  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 by Day"
+/> 
