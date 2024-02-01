@@ -527,7 +527,6 @@ module.exports = {
         "as-code/guides/aql-multi-relationships",
         "as-code/guides/aql-nested-aggregation",
         "as-code/guides/aql-semi-additive-calculation",
-        "as-code/guides/aql-period-over-period",
       ],
     },
     {
