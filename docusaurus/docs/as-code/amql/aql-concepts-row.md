@@ -6,7 +6,7 @@ AQL is a data query language so it operates on the same objects like SQL or Exce
 
 <video src="https://cdn.holistics.io/docs/as-code/concepts/row/table.mp4" width="100%" autoplay="autoplay" muted ></video>
 
-Unlike Excel, AQL do not allow reference to a cell directly. Instead, the smallest unit of data that you can operate on is a row. When you write an AQL query, you are actually writing a query that operates on each row of a table.
+Unlike Excel, AQL does not allow reference to a cell directly. Instead, the smallest unit of data that you can operate on is a row. When you write an AQL query, you are actually writing a query that operates on each row of a table.
 
 
 <video src="https://cdn.holistics.io/docs/as-code/concepts/row/iteration2.mp4" width="100%" autoplay="autoplay" muted loop controls></video>

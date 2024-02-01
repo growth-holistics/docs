@@ -46,7 +46,7 @@ And since it returns multiple rows, you can use [aggregator functions](/as-code/
 
 <video autoplay="autoplay" muted loop controls src="https://cdn.holistics.io/docs/as-code/concepts/grouping/grouping_agg_overview.mp4" width="100%"></video>
 
-This applies to all models, as long as they are related to the current model. For example, you can also get all `order_items` the belongs to the current product in the same way, starting from the `products` model.
+This applies to all models, as long as they are related to the current model. For example, you can also get all `order_items` that belong to the current product in the same way, starting from the `products` model.
 
 import SampleCode from '@site/src/components/SampleCode';
 
