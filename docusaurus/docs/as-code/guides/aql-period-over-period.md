@@ -31,8 +31,8 @@ dataset e_commerce {
 
 <iframe className='aspect-ratio-16/9' src='https://dbdiagram.io/e/65bc9eb4ac844320ae4a62a1/65bc9f43ac844320ae4a6ea2'> </iframe>
 
-## Method 1: Relative timeframe
-You may consider writing measure that relatively changes based on the present timeframe or the conditioned timeframe. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period()](/as-code/reference/relative-period) to perform that result 
+## Method 1: Relative period
+You may consider writing measure that relatively changes based on the present period or the conditioned period. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period()](/as-code/reference/relative-period) to perform that result 
 
 ```jsx
 # orders.model.aml
@@ -78,7 +78,14 @@ import { example_1b } from './aql_period_over_period.js';
   title = "Count Orders Last Year vs Count Orders 2 Years Ago per Continent"
 />
 
-## Method 2:  Filter aggregation
+## Method 2:  Fixed period vs fixed period
+
+:::tip
+Note that the filter condition applied at the exploration layer is combined with the measure condition using `AND` logic.  Hence the measure condition may yield an inaccurate result if it doesn’t cover the entire exploration condition’s time range. E.g. `count_orders_2023` will return no data if there is an exploration condition `orders.created_at matches @(2024)` applied
+
+If you would like to use filter condition together with a defined period, check out the [*method 3*](#method-3) and [*method 4*](#method-4) below. It will provide a clearer understanding of how the filter condition and defined period interact
+:::
+
 In case you prefer to maintain a fixed period within the measure definition. You can apply [where()](/as-code/reference/where) along with a time operator to filter the specific period from which you want to derive the measure
 
 ```jsx
@@ -128,11 +135,52 @@ import { example_2b } from './aql_period_over_period.js';
   title = "Count Orders Last Year vs Count Orders on 2022 per Continent"
 />
 
-Note that the filter condition applied at the exploration layer is combined with the measure condition using `AND` logic.  Hence the measure condition may yield an inaccurate result if it doesn’t cover the entire exploration condition’s time range. E.g. `count_orders_2023` will return no data if there is an exploration condition `orders.created_at matches @(2024)` applied
 
-If you would like to use filter condition together with a defined period, check out the method 3 below. It will provide a clearer understanding of how the filter condition and defined period interact
 
-## Method 3: Explicit period
+
+## Method 3: Fixed period and fixed granularity {#method-3}
+If you need to compare a specific period to a series of consecutive periods, you can employ the [of_all()](/as-code/reference/exclude) function to fulfill this use case.
+
+```jsx
+	
+# orders.model.aml	
+	...
+  measure count_orders {
+    label: "Count Orders"
+    type: "number"
+    definition: @aql count(orders.id) ;;
+  }
+  
+  measure count_orders_fixed_holiday_season_2022 {
+    label: "Count Orders Holiday Season 2022"
+    type: "number"
+    definition: @aql orders.count_orders 
+    | where(orders.created_at matches @2022-12) 
+    | of_all(orders)
+    ;;
+  }
+
+  measure percent_difference_fixed_holiday_season_2022 {
+    label: "Percent Diffence to Fixed Holiday 2022"
+    type: "number"
+    definition: @aql safe_divide(
+      orders.count_orders*1.0,
+      orders.count_orders_fixed_holiday_season_2022
+    ) ;;
+  }
+```
+
+
+_Example_ 
+
+import { example_4a } from './aql_period_over_period.js';
+
+<SampleCode 
+  rawResult={example_4a} 
+  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022"
+/>
+
+## Method 4: Fixed period and dynamic granularity {#method-4}
 
 Similar to Method 2, this approach enables explicit filtering on the desired period. However, it also provides the flexibility to separate its context from the filter conditions which is applied at the exploration layer. We’ll employ [exact_period()](/as-code/reference/exact-period) to perform this use case. In this example, we’ll compare a metric at an arbitrary period to Holiday Season period
 
@@ -164,7 +212,7 @@ import { example_3a } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_3a} 
-  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 per Continent"
+  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022"
 />
 
 *Example 2*
