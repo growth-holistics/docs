@@ -179,6 +179,11 @@ import { example_3b } from './aql_period_over_period.js';
 
 *Example 3*
 
+The `exact_period()` function ensures that the condition applied to the `created_at()` field at the exploration level does not affect this measure. However, if `created_at()` is used as a dimension and the exploration is set to a smaller granularity, the comparison will be between two periods at that specific level of detail. 
+
+For example, if `created_at()` is set to a daily granularity and the condition is applied as `last month`, the exploration will provide a day-by-day comparison between the previous month and the holiday season of 2022.
+
+
 import { example_3c } from './aql_period_over_period.js';
 
 <SampleCode 
