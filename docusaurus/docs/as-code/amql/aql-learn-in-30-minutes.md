@@ -204,7 +204,7 @@ users
 
 Notice 2 things from the above example:
 * We can create a new metric by creating a ratio of two metrics
-* [`of_all`](/as-code/reference/macros/exclude) is a [metric function](/as-code/reference/metric-function) that allow a metric to "ignore" all the grouping/filtering part of the query. In this case, it allows the users count to be calculated across all countries and makes percentage calculation possible.
+* [`of_all`](/as-code/reference/exclude) is a [metric function](/as-code/reference/metric-function) that allow a metric to "ignore" all the grouping/filtering part of the query. In this case, it allows the users count to be calculated across all countries and makes percentage calculation possible.
 
 The key advantage of this over the SQL solutions is the fact that with this new approach, it is crystal clear that the requirement is basically about creating a new ratio metric where **the denominator is the same as the numerator except for the "grains", or "level of detail"**. The logic also totally decoupled from how it is calculated and can even be maded reusable:
 

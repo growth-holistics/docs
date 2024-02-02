@@ -76,7 +76,7 @@ import { example_1b } from './aql_period_over_period.js';
 />
 
 ## Method 2:  Filter aggregation
-In case you prefer to maintain a fixed period within the measure definition. You can apply [where()](/as-code/reference/macros/where) along with a time operator to filter the specific period from which you want to derive the measure
+In case you prefer to maintain a fixed period within the measure definition. You can apply [where()](/as-code/reference/where) along with a time operator to filter the specific period from which you want to derive the measure
 
 ```jsx
 # orders.model.aml

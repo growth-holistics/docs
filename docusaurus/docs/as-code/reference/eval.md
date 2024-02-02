@@ -1,6 +1,7 @@
 ---
 title: 'eval'
 description: 'AQL Syntax: create a new context'
+slug: '/as-code/reference/eval'
 ---
 
 :::info
@@ -50,4 +51,4 @@ Technically, the `eval()` function will create a new aggregation context for the
 
 For more information about context modifiers, you can refer to the following docs:
 
-- [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude)
+- [exclude, exclude_grains, of_all](/as-code/reference/exclude)

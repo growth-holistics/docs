@@ -127,7 +127,7 @@ Let’s define the acquisition cohort as the year that users made their first pu
 
 Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/as-code/reference/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
 
-[`exact_grains()`](/as-code/reference/macros/exact-grains) is also applied to group users within the same acquisition period together
+[`exact_grains()`](/as-code/reference/exact-grains) is also applied to group users within the same acquisition period together
 
 ```jsx
 Dataset e_commerce {

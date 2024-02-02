@@ -1,11 +1,12 @@
 ---
 title: "where vs. filter"
 description: "Compare the differences between 'where' macro and the 'filter' function in this documentation"
+slug: '/as-code/reference/where-vs-filter'
 ---
 
 :::tip Knowledge Checkpoint
 This documentation assumes that you are familiar with the following functions:
-- [where](/as-code/reference/macros/where)
+- [where](/as-code/reference/where)
 - [filter](/as-code/reference/filter)
 :::
 

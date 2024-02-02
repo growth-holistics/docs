@@ -452,7 +452,7 @@ FROM
 CROSS JOIN aql__2
 `
 
-Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/docs/as-code/reference/macros/exclude.md) metric function.
+Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/docs/as-code/reference/exclude.md) metric function.
 
   ```jsx
   Model order_items {

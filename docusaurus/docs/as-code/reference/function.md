@@ -33,15 +33,15 @@ Metric functions transform an input metric expression into another metric expres
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [where](/as-code/reference/macros/where.md) | `where(measure, condition)` | Apply condition(s) to original measure|
-| [eval](/as-code/reference/macros/eval.md) | `eval(measure, metric_function)` | Apply metric function(s) to modify the original measure|
-| [exclude, exclude_grains, of_all](/as-code/reference/macros/exclude.md)  | `exclude_grains(measure, model, dim)`<br /> <br />`of_all(expression, model, dim)`  | Exclude dimension(s) from a measure calculation|
-| [exact_grains](/as-code/reference/macros/exact-grains.md) | `exact_grains(measure, model, dim)` | Choose exact dimension(s) for this measure calculation |
+| [where](/as-code/reference/where) | `where(measure, condition)` | Apply condition(s) to original measure|
+| [eval](/as-code/reference/eval) | `eval(measure, metric_function)` | Apply metric function(s) to modify the original measure|
+| [exclude, exclude_grains, of_all](/as-code/reference/exclude)  | `exclude_grains(measure, model, dim)`<br /> <br />`of_all(expression, model, dim)`  | Exclude dimension(s) from a measure calculation|
+| [exact_grains](/as-code/reference/exact-grains) | `exact_grains(measure, model, dim)` | Choose exact dimension(s) for this measure calculation |
 | [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
-| [exact_period](/as-code/reference/exact-period.md) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
-| [relative_period](/as-code/reference/relative-period.md) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
-| [running_total](as-code/reference/running-total.md) | `running_total(measure, running_dimension)`| Returns a running total measure|
-| [rank](as-code/reference/rank.md) | `rank(order, partition)`| Returns a rank measure|
+| [exact_period](/as-code/reference/exact-period) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
+| [relative_period](/as-code/reference/relative-period) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
+| [running_total](/as-code/reference/running-total) | `running_total(measure, running_dimension)`| Returns a running total measure|
+| [rank](/as-code/reference/rank) | `rank(order, partition)`| Returns a rank measure|
 
 
 ### [Aggregation Functions](/as-code/reference/aggregator-functions)
