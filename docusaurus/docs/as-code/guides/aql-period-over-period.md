@@ -29,7 +29,7 @@ dataset e_commerce {
 
 
 ## Method 1: Relative timeframe
-You may consider writing measure that relatively changes based on the present timeframe or the conditioned timeframe. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period](link) to perform that result 
+You may consider writing measure that relatively changes based on the present timeframe or the conditioned timeframe. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period](/as-code/reference/relative-period) to perform that result 
 
 ```jsx
 # orders.model.aml
@@ -76,8 +76,7 @@ import { example_1b } from './aql_period_over_period.js';
 />
 
 ## Method 2:  Filter aggregation
-
-In case you prefer to maintain a fixed period within the measure definition. You can apply `where()` along with a time operator to filter the specific period from which you want to derive the measure
+In case you prefer to maintain a fixed period within the measure definition. You can apply [where()](/as-code/reference/macros/where) along with a time operator to filter the specific period from which you want to derive the measure
 
 ```jsx
 # orders.model.aml
@@ -129,7 +128,7 @@ If you would like to use filter condition together with a defined period, check 
 
 ## Method 3: Explicit period
 
-Similar to Method 2, this approach enables explicit filtering on the desired period. However, it also provides the flexibility to separate its context from the filter conditions which is applied at the exploration layer. We’ll employ `exact_period` to perform this use case. In this example, we’ll compare a metric at an arbitrary period to Holiday Season period
+Similar to Method 2, this approach enables explicit filtering on the desired period. However, it also provides the flexibility to separate its context from the filter conditions which is applied at the exploration layer. We’ll employ [exact_period()](/as-code/reference/exact-period) to perform this use case. In this example, we’ll compare a metric at an arbitrary period to Holiday Season period
 
 ```jsx
 	
