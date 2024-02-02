@@ -29,9 +29,10 @@ dataset e_commerce {
 
 ```
 
+<iframe width="560" height="315" src='https://dbdiagram.io/e/65bc9eb4ac844320ae4a62a1/65bc9f43ac844320ae4a6ea2'> </iframe>
 
 ## Method 1: Relative timeframe
-You may consider writing measure that relatively changes based on the present timeframe or the conditioned timeframe. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period](/as-code/reference/relative-period) to perform that result 
+You may consider writing measure that relatively changes based on the present timeframe or the conditioned timeframe. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period()](/as-code/reference/relative-period) to perform that result 
 
 ```jsx
 # orders.model.aml
@@ -74,7 +75,7 @@ import { example_1b } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_1b} 
-  title = "Count Orders Last Year vs Count Orders 2 Years Ago across all Continents"
+  title = "Count Orders Last Year vs Count Orders 2 Years Ago per Continent"
 />
 
 ## Method 2:  Filter aggregation
@@ -124,7 +125,7 @@ import { example_2b } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_2b} 
-  title = "Count Orders Last Year vs Count Orders on 2022 across all Continents"
+  title = "Count Orders Last Year vs Count Orders on 2022 per Continent"
 />
 
 Note that the filter condition applied at the exploration layer is combined with the measure condition using `AND` logic.  Hence the measure condition may yield an inaccurate result if it doesn’t cover the entire exploration condition’s time range. E.g. `count_orders_2023` will return no data if there is an exploration condition `orders.created_at matches @(2024)` applied
@@ -163,7 +164,7 @@ import { example_3a } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_3a} 
-  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 across Continents"
+  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 per Continent"
 />
 
 *Example 2*
@@ -172,7 +173,7 @@ import { example_3b } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_3b} 
-  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 across Continents"
+  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 per Continent"
 />
 
 
@@ -182,5 +183,5 @@ import { example_3c } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_3c} 
-  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 by Day"
+  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 per Day"
 /> 
