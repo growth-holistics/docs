@@ -101,7 +101,10 @@ In case you prefer to maintain a fixed period within the measure definition. You
     label: "Percent Change 2022 and This Year"
     type: "number"
     definition: @aql 
-(orders.count_orders_this_year - orders.count_orders_2023)*1.0 / orders.count_orders_2023 ;;
+      safe_divide(
+        (orders.count_orders_this_year - orders.count_orders_2023)*1.0,
+        orders.count_orders_2023 
+      );;
   }
 ```
 
@@ -150,7 +153,7 @@ Similar to Method 2, this approach enables explicit filtering on the desired per
   measure percent_change_to_holiday_2022 {
     label: "Percent Difference to Holiday Season 2022"
     type: "number"
-    definition: @aql orders.count_orders*1.0 / orders.count_orders_holiday_season_2022 ;;
+    definition: @aql safe_divde(orders.count_orders*1.0, orders.count_orders_holiday_season_2022) ;;
   }
 ```
 
