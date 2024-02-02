@@ -1,6 +1,7 @@
 ---
 title: 'exclude'
 description: 'AQL syntax: evaluate expression without certain dimensions or grains. Aliases: of_all, exclude_grains'
+slug: '/as-code/reference/exclude'
 ---
 
 :::info

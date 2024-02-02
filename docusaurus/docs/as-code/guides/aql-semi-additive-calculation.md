@@ -1,5 +1,5 @@
 ---
-title: "Semi-additive Calculation"
+title: "Perform Semi-additive Calculation"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -38,9 +38,8 @@ One of the solution is to search for the Last Date of the Balance Date and compa
 metric sum_bank_balance {
     label: 'Sum Bank Balance'
     type: 'number'
-    definition: @aql 
-				sum(balances.bank_balance) 
-					| where(dim_dates.date == max(balances.record_date)) ;;
+    definition: @aql sum(balances.bank_balance) 
+      | where(dim_dates.date == max(balances.record_date)) ;;
 	}
 ```
 
@@ -71,8 +70,9 @@ metric sum_bank_balance_any_customers {
     label: 'Sum Bank Balance Any Customers'
     type: 'number'
     definition: @aql 
-				sum(balances.bank_balance) 
-					| where(dim_dates.date == (max(balances.record_date) | of_all(balances.user_name)) ) ;;
+      sum(balances.bank_balance) | where(dim_dates.date == (
+          max(balances.record_date) | of_all(balances.user_name)  
+      )) ;;
 	}
 ```
 

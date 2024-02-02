@@ -1,6 +1,7 @@
 ---
 title: 'keep'
 description: 'AQL syntax: always evaluate expression with certain dimensions or grains'
+slug: '/as-code/reference/keep'
 ---
 
 :::warning Warning

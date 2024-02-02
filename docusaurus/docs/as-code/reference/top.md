@@ -51,7 +51,7 @@ import { example2 } from './top.js';
 
 <SampleCode title="Top 5 users by Number of Orders using Dense Rank" rawResult={example2} />
 
-Top is especially useful when used with [where](/as-code/reference/macros/where) to filter measure to only include the top values.
+Top is especially useful when used with [where](/as-code/reference/where) to filter measure to only include the top values.
 
 import { example3 } from './top.js';
 

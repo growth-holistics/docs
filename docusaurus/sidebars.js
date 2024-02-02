@@ -527,6 +527,7 @@ module.exports = {
         "as-code/guides/aql-multi-relationships",
         "as-code/guides/aql-nested-aggregation",
         "as-code/guides/aql-semi-additive-calculation",
+        "as-code/guides/aql-period-over-period",
       ],
     },
     {
@@ -649,8 +650,8 @@ module.exports = {
                       type: "category",
                       label: "Condition Functions",
                       items: [
-                        "as-code/reference/macros/where",
-                        "as-code/reference/macros/where-vs-filter",
+                        "as-code/reference/where",
+                        "as-code/reference/where-vs-filter",
                       ],
                     },
                     {
@@ -662,10 +663,10 @@ module.exports = {
                       type: "category",
                       label: "LOD Functions",
                       items: [
-                        "as-code/reference/macros/exclude",
-                        // 'as-code/reference/macros/keep', // Not publish for now
-                        "as-code/reference/macros/exact-grains",
-                        // 'as-code/reference/macros/eval',
+                        "as-code/reference/exclude",
+                        // 'as-code/reference/keep', // Not publish for now
+                        "as-code/reference/exact-grains",
+                        // 'as-code/reference/eval',
                       ],
                     },
                     {
