@@ -28,7 +28,7 @@ But when it comes to complex analyses, ever wished you could get more specific w
 
 ### How to Use
 
-**Step 1:** Check for the prerequisites for Condition Group functionality [here](/as-code/guides/filter-with-conditional-group)
+**Step 1:** Check for the prerequisites for Condition Group functionality [here](/as-code/guides/filter-with-condition-group)
 
 **Step 2:** Go to a **Report** exploration or editing mode, then go to **Conditions** section under the Visualization Settings. Click **Add Condition Group** and start exploring!
 
@@ -44,4 +44,4 @@ But when it comes to complex analyses, ever wished you could get more specific w
 1. Is Condition Group also available for Dashboard?
     - At the moment, Condition Group is only available at Report level. We are analyzing the use cases and an optimal solution for this kind of filtering on Dashboard. You can keep track of our progress on our [Public Product Roadmap](https://www.notion.so/8cdb082325c64dc9bcfc4c7701f9d9bc?pvs=21).
 2. Why can’t I find the Condition Group feature?
-    - If you cannot find the Condition Group or if the feature is disabled, it is likely that your dataset have not met all the prerequisites [here](/as-code/guides/filter-with-conditional-group). Check them out or contact us if you need any further assistance.
+    - If you cannot find the Condition Group or if the feature is disabled, it is likely that your dataset have not met all the prerequisites [here](/as-code/guides/filter-with-condition-group). Check them out or contact us if you need any further assistance.
