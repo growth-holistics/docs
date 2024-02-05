@@ -528,6 +528,7 @@ module.exports = {
         "as-code/guides/aql-nested-aggregation",
         "as-code/guides/aql-semi-additive-calculation",
         "as-code/guides/aql-period-over-period",
+        "as-code/guides/filter-with-conditional-group",
       ],
     },
     {
