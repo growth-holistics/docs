@@ -42,6 +42,7 @@ Metric functions transform an input metric expression into another metric expres
 | [relative_period](/as-code/reference/relative-period) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
 | [running_total](/as-code/reference/running-total) | `running_total(measure, running_dimension)`| Returns a running total measure|
 | [rank](/as-code/reference/rank) | `rank(order, partition)`| Returns a rank measure|
+| [period_to_date](/as-code/reference/period-to-date) | `period_to_date(measure, date_part, date_dimension)`| Returns a cumulative period to date measure |
 
 
 ### [Aggregation Functions](/as-code/reference/aggregator-functions)

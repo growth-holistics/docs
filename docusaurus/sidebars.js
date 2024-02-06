@@ -679,6 +679,7 @@ module.exports = {
                         "as-code/reference/relative-period",
                         "as-code/reference/rank",
                         "as-code/reference/dense_rank",
+                        "as-code/reference/period-to-date",
                       ],
                     },
                   ],
