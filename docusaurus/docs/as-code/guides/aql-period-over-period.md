@@ -212,7 +212,7 @@ import { example_3a } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_3a} 
-  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022"
+  title = "Count Orders Last Month vs Count Orders on Holiday Season 2022"
 />
 
 *Example 2*
@@ -221,7 +221,7 @@ import { example_3b } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_3b} 
-  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 per Continent"
+  title = "Count Orders Last Month vs Count Orders on Holiday Season 2022 per Continent"
 />
 
 
@@ -236,5 +236,5 @@ import { example_3c } from './aql_period_over_period.js';
 
 <SampleCode 
   rawResult={example_3c} 
-  title = "Count Orders Last Year vs Count Orders on Holiday Season 2022 per Day"
+  title = "Count Orders Last Month vs Count Orders on Holiday Season 2022 per Day"
 /> 
