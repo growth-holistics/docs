@@ -114,6 +114,7 @@ module.exports = {
         "docs/business-calculation",
         // 'docs/explore-data',
         "docs/query-editor",
+        "docs/filter-with-condition-group"
         // 'docs/widgets',
       ],
     },
@@ -528,7 +529,6 @@ module.exports = {
         "as-code/guides/aql-nested-aggregation",
         "as-code/guides/aql-semi-additive-calculation",
         "as-code/guides/aql-period-over-period",
-        "as-code/guides/filter-with-condition-group",
       ],
     },
     {
