@@ -175,6 +175,8 @@ Currently, this feature is available for the following databases:
 - Microsoft SQL Server
 - Redshift
 
+*Note: For now, Automatic Relationship Creation is available in Holistics 3.0 only. It will also be introduced in Holistics 4.0 in the future.*
+
 
 ## Relationship on Composite Keys
 
