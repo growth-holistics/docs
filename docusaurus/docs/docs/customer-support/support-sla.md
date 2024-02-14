@@ -8,12 +8,12 @@ Contact us at support@holistics.io or fill out this [form](https://submit.jotfor
 :::
 ## Reach our Support Team within our Platform
 
-At Holistics, we are committed to providing top-notch support for our users. To get the assistance you need, follow these simple steps to access our **`Contact Support`** form within our platform.
+At Holistics, we are committed to providing support for our users. To get the assistance you need, follow these steps to access our **`Contact Support`** form within our platform.
 
 <img src="https://cdn.holistics.io/docs/support/contact-support.png" width="200" height="150"></img>
 
 :::info
-Please note that we primarily offer email support. However, in case of critical bugs that require live diagnosis by our engineers, we may intitate video calls. Rest assured, we will keep you informed about the support method to be used.
+Please note that we primarily offer email support. However, in case of critical bugs that require live diagnosis by our engineers, we may initiate video calls. We will keep you informed about the support method to be used.
 :::
 
 ## Status Page
@@ -23,7 +23,7 @@ You can visit our Status Page at https://status.holistics.io for Holistics's cur
 ## Support Hours
 
 Our Official Support Hours are from Monday to Friday:
-- 9AM - 6PM (UTC+8, Singapore Time), or
+- 9AM - 6PM (UTC+8, Singapore Time)
 - 6PM - 3AM (UTC-7, Pacific Time)
 - 9PM - 6AM (UTC-4, Eastern Time)
 - 1AM - 10AM (UTC)
@@ -32,36 +32,42 @@ Excluding weekends and Singapore public holidays.
 
 ## Severity Level
 
-Holistics will attempt to respond to your support requests within the time frame associated with the severity level of the issue.
+Holistics will respond to your support requests within the time frame associated with the severity level of the issue.
 
 ### L1 - Emergency
 
-Critical impact on application systems such that business operations are crippled and business critical work cannot continue.
+Critical impact on application systems such that business operations are crippled and business-critical work cannot continue.
 
 ### L2 - Urgent
 
-Software is still operational, but system function and performance is materially degraded to the extent that it cause a major impact to business operations and productivity.
+Software is still operational, but system function and performance are materially degraded to the extent that it causes a major impact on business operations and productivity.
 
 ### L3 - Acceptable
 
-Software usable but non-critical functionality or system components are affected while most operation is unaffected.
+Software is usable but non-critical functionality or system components are affected while most operations are unaffected.
 
 ## Severity Level and Response Time
 
-Holistics will attempt to respond to the support email incidents and requests based on the following response times for the associated severity level.
+Holistics will respond to the support email incidents and requests based on the following response times for the associated severity level.
 
 <table class="severity-level">
   <tr>
     <th>Severity Level</th>
-    <th>L1</th>
-    <th>L2</th>
-    <th>L3</th>
+    <th>L1 - Emergency</th>
+    <th>L2 - Urgent</th>
+    <th>L3 - Acceptable</th>
+  </tr>
+  <tr>
+    <th>Description</th>
+    <td>Critical impact on application systems such that business operations are crippled and business-critical work cannot continue.</th>d
+    <td>Software is still operational, but system function and performance are materially degraded to the extent that it causes a major impact on business operations and productivity.</td>
+    <td>Software is usable but non-critical functionality or system components are affected while most operations are unaffected.</td>
   </tr>
   <tr>
     <td>Response Time</td>
     <td>1 business hour</td>
-    <td>2 business hour</td>
-    <td>8 business hour</td>
+    <td>2 business hours</td>
+    <td>8 business hours</td>
   </tr>
 </table>
 
@@ -71,7 +77,7 @@ Holistics may revise the priority level upward or downward and modify the order,
 
 ## Suggested Support Information
 
-Providing the below information in your support email will help to speed up investigation and problem resolution. Holistics may also need to get more information from you to resolve the issue.
+Providing the below information in your support email will help to speed up the investigation and problem resolution. Holistics may also need to get more information from you to resolve the issue.
 
 * Report ID(s) or Definition ID(s) affected:
 * Job Run/Execution ID(s) affected:
