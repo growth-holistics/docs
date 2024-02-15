@@ -100,16 +100,15 @@ If you are using [Direct Connection](connect/connect-direct) method to connect t
 If you are connecting to Holistics by [Reverse Tunnel](connect/connect-tunnel) method, after Holistics **has completed the migration**, you will need to follow these steps to set up a new tunnel connection in your new tenant:
 - **Step 1: Log in to your new US/ EU tenant**
   - US login link: [https://us.holistics.io](https://us.holistics.io/)
-  - EU login link: [https://eu.holistics.io](https://eu.holistics.io/)
-  If you cannot log in to Holistics, you may need to click *Forgot your password?* and reset your password.
+  - EU login link: [https://eu.holistics.io](https://eu.holistics.io/) <br/>
+
+If you cannot log in to Holistics, you may need to click *Forgot your password?* and reset your password.
 
 - **Step 2: Create a new data source using Reverse Tunnel, connecting to your database**
 
-    After the migration, you will find your old data sources remaining in your new account. However, they are now unusable and you need to re-create them:
+    After the migration, your old data sources remain in your new account. However, they are now unusable and you need to re-create them:
     - Go to **Organization Settings > Data Sources**
     <img src="https://cdn.holistics.io/docs/guides/data-center/step1.png" style={{ display: 'block', margin: "0 auto" }} />
-
-    <br/>
     - Choose **+ New Data Source** > Create a new Data Source using Reverse Tunnel. Fill in your data source information.
 
     Refer to [Tunnel Connection](connect/connect-tunnel) document for more information on how to setup a tunnel connection.
