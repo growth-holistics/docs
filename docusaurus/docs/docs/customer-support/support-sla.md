@@ -59,7 +59,7 @@ Holistics will respond to the support email incidents and requests based on the 
   </tr>
   <tr>
     <th>Description</th>
-    <td>Critical impact on application systems such that business operations are crippled and business-critical work cannot continue.</th>d
+    <td>Critical impact on application systems such that business operations are crippled and business-critical work cannot continue.</td>
     <td>Software is still operational, but system function and performance are materially degraded to the extent that it causes a major impact on business operations and productivity.</td>
     <td>Software is usable but non-critical functionality or system components are affected while most operations are unaffected.</td>
   </tr>
