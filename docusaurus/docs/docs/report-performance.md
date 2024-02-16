@@ -16,8 +16,8 @@ If the query result is [cached](data-caching#cache-duration), step 2 to 5 of thi
 
 When a user opens a report in Holistics, it will typically go through these steps:
 
-1. **Job Queuing:** A new job is pushed into the Job Queue, waiting for the next available worker.
-2. **Pre-Query Processing:** A worker picks up the job, and does pre-query processing tasks like parsing the modeling layer, building the query plan, generating the final SQL query, etc. 
+1. **Pre-Query Processing:** Pre-query processing tasks like parsing the modeling layer, applying permission rules, building the query plan, etc. 
+2. **Job Queuing:** A new job is pushed into the Job Queue, waiting for the next available worker.
 3. **Query Execution:** SQL query is executed against the customer’s Data Warehouse.
 4. **Transfer the result set to Holistics server:** Once the query finishes, the result set is transferred to Holistics servers. 
 5. **Post-Query Processing:** Once the query is finished, the result set then goes through additional processing, mainly consisting of caching operations.
@@ -37,7 +37,7 @@ Below are common factors that contribute to the long execution time of a Holisti
 
 ### Job waiting in the Queue for a long time
 
-Holistics uses a [job queue system](job-queues-and-workers) to manage incoming report requests. There are a finite number of workers (to process jobs) in a queue.
+Holistics uses a [job queue system](job-queues-and-workers) to manage incoming report requests. There is a finite number of workers (to process jobs) in a queue.
 
 As a result, if there are many jobs filing to the system at the same time (more than your current job queue size can handle), new jobs will likely wait for a long time to be processed.
 
