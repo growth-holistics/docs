@@ -30,22 +30,6 @@ Our Official Support Hours are from Monday to Friday:
 
 Excluding weekends and Singapore public holidays.
 
-## Severity Level
-
-Holistics will respond to your support requests within the time frame associated with the severity level of the issue.
-
-### L1 - Emergency
-
-Critical impact on application systems such that business operations are crippled and business-critical work cannot continue.
-
-### L2 - Urgent
-
-Software is still operational, but system function and performance are materially degraded to the extent that it causes a major impact on business operations and productivity.
-
-### L3 - Acceptable
-
-Software is usable but non-critical functionality or system components are affected while most operations are unaffected.
-
 ## Severity Level and Response Time
 
 Holistics will respond to the support email incidents and requests based on the following response times for the associated severity level.
