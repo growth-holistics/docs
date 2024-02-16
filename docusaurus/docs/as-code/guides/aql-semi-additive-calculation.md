@@ -84,7 +84,7 @@ You will get the result like below
 
 The other Solution is to calculate the Last Balance Day for each individual customer, and then sum the number together.
 
-You can leverage 2 functions `unique()` to calculate the **Last Balance day** by each Customer 
+You can leverage the function `unique()` to calculate the **Last Balance day** by each Customer 
 
 ```tsx
 metric sum_bank_balance_each_customers {
