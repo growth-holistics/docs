@@ -41,3 +41,4 @@ Window Functions provide ways to modify an existing metric to support analytics 
 | [running_total](/as-code/reference/running-total) | `running_total(measure, running_dimension)`| Returns a running total measure|
 | [rank](as-code/reference/rank) | `rank(order, partition)`| Returns a rank measure|
 | [period_to_date](/as-code/reference/period-to-date) | `period_to_date(measure, date_part, date_dimension)`| Returns a cumulative period to date measure |
+| [trailing_period](/as-code/reference/trailing_period) | `trailing_period(measure, date_dimension, periods)`| Returns a trailing period measure |
