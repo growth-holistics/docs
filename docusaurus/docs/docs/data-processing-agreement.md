@@ -542,7 +542,7 @@ Holistics has implemented tools to
 
 ## Annex 3: List of Holistics Sub-Processors
 
-&quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([http://r.holistics.io/dpa](http://r.holistics.io/dpa)).
+&quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([https://r.holistics.io/dpa](https://r.holistics.io/dpa)).
 
 ### Sub-processors For Customer Database
 

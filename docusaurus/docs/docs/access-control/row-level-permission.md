@@ -59,7 +59,7 @@ Compared with the view of the CEO on the same dashboard. S/he can see data from 
 
 We define a user attribute called 'country_access', and set this value to the relevant country managers. So something like:
 
-You can do this by going to ["Manage Users"](http://secure.holistics.io/manage/users) and click on "Attributes" next to your user.
+You can do this by going to ["Manage Users"](https://secure.holistics.io/manage/users) and click on "Attributes" next to your user.
 
 ![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-set-user-attribute.png)
 

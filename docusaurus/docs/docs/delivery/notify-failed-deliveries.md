@@ -10,7 +10,7 @@ If for some reason, the email schedule fails to run and deliver, the schedule ow
 
 If you want to add your Data team or other teams' mailing list to the group, you can set the *Email Failure Recipients List* option (in Admin Settings)
 
-![](http://cdn.holistics.io/docs/email-schedules/failure-recipients.png)
+![](https://cdn.holistics.io/docs/email-schedules/failure-recipients.png)
 
 :::info Note
 Email Schedule always runs a fresh query and uses updated data from the user's database (does not fetch cached data).

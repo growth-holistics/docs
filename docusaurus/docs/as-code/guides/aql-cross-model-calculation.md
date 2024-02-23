@@ -22,7 +22,7 @@ This guide assumes that you have a basic understanding of the following concepts
 - How to [define relationships](/as-code/aml/relationship)
 
 ## Setup
-To start, visit the following AQL playground ([link](http://r.holistics.io/U6L8M)) and examine the `ecommerce` dataset. This dataset contains 4 models: `users`, `products`, `orders`, and `order_items`. The relationships between these models are defined as follows:
+To start, visit the following AQL playground ([link](https://r.holistics.io/U6L8M)) and examine the `ecommerce` dataset. This dataset contains 4 models: `users`, `products`, `orders`, and `order_items`. The relationships between these models are defined as follows:
 
 <iframe className='aspect-ratio-16/9' src='https://dbdiagram.io/e/65a4be9cac844320aee87eb0/65a4c217ac844320aee8a95f' />
 

@@ -41,7 +41,7 @@ If your primary billing contact is not currently an active user of Holistics, th
 
 
 ### How do I change or update my credit card?
-Your primary billing contact can edit your company's credit card from the [external billing portal](http://portal.holistics.io/).
+Your primary billing contact can edit your company's credit card from the [external billing portal](https://portal.holistics.io/).
 
 From the **external billing portal** homepage, go to '**My Details**' and click on '**View More**'. You should see your current credit card under '**Billing Details**'. Click on the blue pencil icon <span style= {{ verticalAlign: "middle" }} class="material-icons">
 edit </span> to edit the existing credit card.
@@ -65,7 +65,7 @@ If your primary billing contact is not currently an active user of Holistics, th
 
 ### Update Billing Address
 
-Your **primary billing contact** can edit your company's billing details and address from the [external billing portal](http://portal.holistics.io/). This will be reflected in your invoices.
+Your **primary billing contact** can edit your company's billing details and address from the [external billing portal](https://portal.holistics.io/). This will be reflected in your invoices.
 
 From the **external billing portal** homepage, go to '**My Details**' and click on '**View More**'. You should see your current company details under '**Account Details**'. Click on the blue pencil icon <span style= {{ verticalAlign: "middle" }} class="material-icons">
 edit </span> to edit the company billing and shipping address.

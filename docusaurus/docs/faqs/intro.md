@@ -33,7 +33,7 @@ My data might have tab characters.
 
 
 
-This is a limitation of Qubole REST API, specifically the delimiters used in <a href="http://docs.qubole.com/en/latest/rest-api/command_api/view-command-results.html" target="_blank">view results API</a>. Please update your query to replace all tab characters with space via the function **replace(string, search, replace)** (<a href="https://prestodb.io/docs/current/functions/string.html" target="_blank">doc</a>), e.g. replace(column\_with\_tab\_character, '\<Tab on your keyboard goes here\>', ' ')
+This is a limitation of Qubole REST API, specifically the delimiters used in <a href="https://docs.qubole.com/en/latest/rest-api/command_api/view-command-results.html" target="_blank">view results API</a>. Please update your query to replace all tab characters with space via the function **replace(string, search, replace)** (<a href="https://prestodb.io/docs/current/functions/string.html" target="_blank">doc</a>), e.g. replace(column\_with\_tab\_character, '\<Tab on your keyboard goes here\>', ' ')
 
 A detailed technical explanation is as follows:
 

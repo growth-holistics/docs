@@ -284,9 +284,9 @@ To use this feature:
 - Step 3: Click **More > Reset**.
 - Step 4: Click **Confirm**.
 
-<video src="http://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4" width="100%" autoPlay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4" width="100%" autoPlay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 

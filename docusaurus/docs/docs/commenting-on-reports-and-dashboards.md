@@ -44,4 +44,4 @@ Your teammates will receive notifications when you mention them in the comments.
 If you accidentally mention someone which doesn't have access to the reports/dashboards, Holistics will prompt you to invite and share them the report
 
 # 😎 Add emoji
-You can easily add emoji by copying the emojis from [http://getemoji.com](http://getemoji.com) to your comment.
+You can easily add emoji by copying the emojis from [https://getemoji.com](https://getemoji.com) to your comment.

@@ -106,7 +106,7 @@ GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
     
 - Click **New Data Source** button, and select **Snowflake** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
-    - **Host** - Enter the Snowflake hostname without http prefix. It will look like `<account_name>.snowflakecomputing.com` (i.e: [holistics.ap-southeast-2.snowflakecomputing.com](http://holistics.ap-southeast-2.snowflakecomputing.com/))
+    - **Host** - Enter the Snowflake hostname without http prefix. It will look like `<account_name>.snowflakecomputing.com` (i.e: [holistics.ap-southeast-2.snowflakecomputing.com](https://holistics.ap-southeast-2.snowflakecomputing.com/))
     - **Port** - The default is 443.
     - **Database Name** - Snowflake database on which the user has been granted USAGE rights in Snowflake `HDEMO`
     - **Username** - Snowflake user name for dedicated Holistics user.

@@ -34,9 +34,9 @@ Interval selection happens when a user creates selection by holding Left Click t
 
 To deselect, a user would need to Double Click on anywhere in the chart.
 
-<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/01.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/custom-chart/interactive-charts/01.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -47,9 +47,9 @@ To deselect, a user would need to Double Click on anywhere in the chart.
 #### Outcome
 When a user selects a column, or a range of columns (using Shift-Left Click), the data should be highlighted. Additionally, on mouse hover, there should be a stroke outlining the column.
 
-<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome1.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome1.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome1.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome1.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -163,9 +163,9 @@ Cross filtering creates shared filters that are applied to all report widgets in
 
 When a user selects a data range on your chart, a cross filter containing the selected range would be applied to all report widgets in your dashboard. 
 
-<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -215,9 +215,9 @@ for the full code example.
 
 When a user creates an interval selection (by holding Left Click then dragging it across your chosen values) on your chart, a cross filter would be applied to all report widgets in your dashboard. 
 
-<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -266,9 +266,9 @@ Visit [Enable Cross Filter on interval selection](https://github.com/holistics/c
 
 #### Outcome
 
-<video src="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 

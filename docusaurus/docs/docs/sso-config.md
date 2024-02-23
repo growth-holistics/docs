@@ -6,7 +6,7 @@ slug: /docs/sso-configuration/
 
 ## What is SSO?
 
-**Holistics** provides **Single Sign-On (SSO)** functionality (available in our Custom Plan) to access it through a single authentication source, like [Okta](http://okta.com). This allows admin users to better manage team access and keeps information more secure. 
+**Holistics** provides **Single Sign-On (SSO)** functionality (available in our Custom Plan) to access it through a single authentication source, like [Okta](https://okta.com). This allows admin users to better manage team access and keeps information more secure. 
 
 We use **SAML (Security Assertion Markup Language)**, a standard that permits identity managers like Okta to safely pass authorization credentials to service providers like Holistics.
 

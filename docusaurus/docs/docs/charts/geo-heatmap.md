@@ -3,9 +3,9 @@ title: "Geo Heatmap"
 id: geo-heatmap
 ---
 Geographic Heat Map (**Geo Heatmap** for short) is an interactive visualization that displays your data points on a real map and signifies areas of low and high density.
-<video src="http://cdn.holistics.io/docs/geo-heatmap-demo.mov" width="100%" autoplay="autoplay" muted loop controls>
+<video src="https://cdn.holistics.io/docs/geo-heatmap-demo.mov" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="http://cdn.holistics.io/docs/geo-heatmap-demo.mov">download it</a>
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/geo-heatmap-demo.mov">download it</a>
   and watch it with your favorite video player!
 </video>
 # Create a Geo Heatmap

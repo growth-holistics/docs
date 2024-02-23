@@ -54,7 +54,7 @@ You can also set schedules to periodically write your transformation result to t
 
 ## Reuse Calculated Fields / Measures in transformations
 
-In [Calculated Fields and Measures guide](http://holistics.io/guides/add-custom-dimensions-and-measures), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
+In [Calculated Fields and Measures guide](https://holistics.io/guides/add-custom-dimensions-and-measures), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
 
 For example, in model **order_item_transform** and **ecommerce_orders**,I have created a few measures like **orders_count** and **delivered_orders_count** as follows:
 
