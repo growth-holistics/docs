@@ -5,7 +5,7 @@ description: "With Dashboards As Code, you can define and reuse visuals in dashb
 
 ## Introduction
 
-With the [upcoming Dashboards As Code](https://docs.holistics.io/release-notes/2023-10-dashboard-as-code-demo), you can define reusable visuals and components within the dashboard. This doc goes through a simple example to demonstrate the reusability capability.
+With [Canvas Dashboards](/as-code/canvas-dashboard/), you can define reusable visuals and components within the dashboard. This doc goes through a simple example to demonstrate the reusability capability.
 
 ## The Setup
 
