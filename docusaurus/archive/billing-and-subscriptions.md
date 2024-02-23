@@ -66,7 +66,7 @@ When your primary billing contact is changed, there may be a few days delay in u
 
 ## Update Billing Info and Company Address
 
-Your primary billing contact can edit your company's billing address from the [external billing portal](http://portal.holistics.io/). This will be reflected in your invoices.
+Your primary billing contact can edit your company's billing address from the [external billing portal](https://portal.holistics.io/). This will be reflected in your invoices.
 
 Once logged into the external billing portal, simply go to the '**Home**' page and scroll down to the '**My Account Details**' section. The primary contact can click on the blue pencil icon  <span style= {{ verticalAlign: "middle" }} class="material-icons">
 edit </span> under '**Billing Address**' to edit the billing address.
@@ -90,7 +90,7 @@ By default, your invoices will be emailed only to your primary billing contact. 
 
 ## Downloading Invoices
 
-You can download current and past invoices from the [external billing portal](http://portal.holistics.io/). Simply log in to the external billing portal and click on 'Invoices' in the sidebar to view and download invoices.
+You can download current and past invoices from the [external billing portal](https://portal.holistics.io/). Simply log in to the external billing portal and click on 'Invoices' in the sidebar to view and download invoices.
 
 
 ## Cancelling Subscription
