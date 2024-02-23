@@ -81,7 +81,7 @@ const myviz = VizBlock {
   }
 }
 
-cons myfilter = FilterBlock {
+const myfilter = FilterBlock {
   type: 'field'
   label: 'User role'
   source: FieldFilterSource {
