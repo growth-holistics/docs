@@ -11,7 +11,7 @@ Holistics is here to help! Please send us a ticket via support@holistics.io shou
 
 ### ✅ Attach your support request with the ID of the job
 
-Holisitics offers [Job Monitoring dashboard](job-monitoring) which records every job executed.
+Holisitics offers [Job Monitoring dashboard](/docs/job-monitoring) which records every job executed.
 
 Please access this dashboard to find the ID of the slow-running job and send it to us.
 
