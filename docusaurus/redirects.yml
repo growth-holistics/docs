@@ -809,8 +809,11 @@ redirects:
   - src: /docs/billing-and-subscription/billing
     dst: /docs/billing-and-subscriptions/billing
 
+  # Jobs
   - src: /docs/job-queue-management
     dst: /docs/job-queues-and-workers
+  # - src: /docs/job-queue-optimization
+  #   dst: /docs/job-queues-and-workers#how-to-optimize-my-job-queues-and-workers
 
   - src: /guides/schedule-reports-and-dashboards
     dst: /docs/delivery/email-schedules

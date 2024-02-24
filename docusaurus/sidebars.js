@@ -372,7 +372,34 @@ module.exports = {
         {
           type: "category",
           label: "Job Queues and Workers",
-          items: ["docs/job-queues-and-workers", "docs/job-queue-optimization"],
+          items: [
+            {
+              type: 'doc',
+              label: 'Overview',
+              id: 'docs/job-queues-and-workers',
+            },
+            {
+              type: 'ref',
+              label: 'Monitoring',
+              id: 'docs/job-monitoring',
+            },
+            {
+              type: 'doc',
+              label: 'Job Controls',
+              id: 'docs/jobs/job-controls',
+            },
+            {
+              type: 'doc',
+              label: 'Job De-duplication',
+              id: 'docs/jobs/job-deduplication',
+            },
+            {
+              type: 'ref',
+              label: 'Optimizations Guide',
+              id: 'guides/performance/optimizations',
+            },
+            // "docs/job-queue-optimization",
+          ],
         },
         // 'docs/concurrent-workers',
         // 'docs/job-queue-management',
@@ -833,9 +860,9 @@ module.exports = {
             id: "guides/optimize-holistics-reporting-performance",
           },
           items: [
-            "docs/report-performance",
             "guides/optimize-holistics-reporting-performance",
-            "docs/job-queue-optimization",
+            "docs/report-performance",
+            // "docs/job-queue-optimization",
             "docs/investigate-and-troubleshoot-dw-issues",
           ],
         },
@@ -934,6 +961,20 @@ module.exports = {
       items: ["guides/setup-db/bigquery", "guides/setup-db/google-cloud-sql"],
     },
     "guides/using-user-attributes-in-aml",
+    {
+      type: "category",
+      label: "Support",
+      items: [
+        'guides/jobs/slow-jobs-support',
+      ],
+    },
+    {
+      type: "category",
+      label: "Performance",
+      items: [
+        'guides/performance/optimizations',
+      ],
+    },
     {
       label: "FAQs",
       type: "category",

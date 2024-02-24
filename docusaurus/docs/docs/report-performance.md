@@ -140,8 +140,8 @@ Consider the <a href="/docs/report-performance#redundant-case-when-in-dimension"
 
 ## What should I do next?
 
-- Consult the [Best Practices to improve Reporting Performance](../guides/optimize-holistics-reporting-performance.md). 
-  
+- Consult the [Best Practices to improve Reporting Performance](../guides/optimize-holistics-reporting-performance.md)
+- Check out the available [Job Controls](/docs/jobs/job-controls)
 - If you have applied all of our best practices but are still unsatisfied with the performance, please help us:
     - Collect jobs that you find underperforming on the [Job Monitoring page](job-monitoring).
-    - Then, share it with us via support@holistics.io with [these details](job-queue-optimization#reporting-slow-running-jobs-to-holistics-support). Our Support team is happy to assist you with your case.
+    - Then, share it with us via support@holistics.io with [these details](/guides/jobs/slow-jobs-support). Our Support team is happy to assist you with your case.
