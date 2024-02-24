@@ -11,10 +11,20 @@ A grasp of these concepts will help you understand this documentation better:
 - This page is accessible by [Admins](/docs/user-types) only
 :::
 
+## How to access
 
-## What is the Job Monitoring page?
+To access Job Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
 
-The Job Monitoring page displays in realtime every job executed in your Holistics workspace.
+![](https://cdn.holistics.io/docs/jobs/go-to-jobs-monitoring.png)
+
+Or you can use the direct link corresponding to your workspace's domain. Here are the links for the common domains:
+* APAC: https://secure.holistics.io/manage/jobs
+* US: https://us.holistics.io/manage/jobs
+* EU: https://eu.holistics.io/manage/jobs
+
+## Monitoring Jobs
+The **Jobs** tab displays in realtime every job executed in your Holistics workspace.
 It includes helpful details such as:
 - **Source** of the job
 - **Timestamps** (creation, start, end)
@@ -28,17 +38,31 @@ There is also a built-in filter to help you query the records you need.
 
 ![](https://cdn.holistics.io/docs/jobs/jobs-monitoring.png)
 
-## How to access
+### Filtering
+The built-in filter allows you to narrow down jobs that fit your pre-defined set of criteria in the Job Monitoring Dashboard.
 
-To access Job Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
+<details>
+  <summary>
+    <h4>Job Status Filter</h4>
+  </summary>
 
-![](https://cdn.holistics.io/docs/jobs/go-to-jobs-monitoring.png)
+This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](job-queues-and-workers#life-cycle-of-a-job).
 
-Or you can use the direct link corresponding to your workspace's domain. Here are the links for the common domains:
-* APAC: https://secure.holistics.io/manage/jobs
-* US: https://us.holistics.io/manage/jobs
-* EU: https://eu.holistics.io/manage/jobs
+We also offer **two additional filters** for common job status:
+- **All unfinished statuses**: which include **Starting**, **Pending**, **Running**.
+- **All finished statuses**: which include **Success**, **Failure**, **Already Existed**, **Cancelling**, **Cancelled**.
+
+![](https://cdn.holistics.io/docs/job-monitoring/job-status-pic.png)
+</details>
+
+<details>
+  <summary>
+    <h4>Source Type Filter</h4>
+  </summary>
+
+This filter is useful to discover all jobs that have been fired by a particular type of resources.
+![](https://cdn.holistics.io/docs/job-monitoring/source-type.png)
+</details>
 
 ## Monitoring Job Queues & Workers
 In the **Job Queues & Workers** tab, you will find a listing of your Job Workers, including:
@@ -49,26 +73,13 @@ In the **Job Queues & Workers** tab, you will find a listing of your Job Workers
 
 ![](https://cdn.holistics.io/docs/jobs/job-workers-monitoring.png)
 
-## Filtering Jobs
+## Job Performance Analytics
+:::info Available in Closed Beta
+Please check out our [Closed Beta announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
+:::
 
-The built-in filter allows you to narrow down jobs that fit your pre-defined set of criteria in the Job Monitoring Dashboard.
-
-### Job Status Filter
-
-This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](job-queues-and-workers#life-cycle-of-a-job).
-
-We also offer **two additional filters** for common job status:
-- **All unfinished statuses**: which include **Starting**, **Pending**, **Running**.
-- **All finished statuses**: which include **Success**, **Failure**, **Already Existed**, **Cancelling**, **Cancelled**.
-
-![](https://cdn.holistics.io/docs/job-monitoring/job-status-pic.png)
-
-
-### Source Type Filter
-
-This filter is useful to discover all jobs that have been fired by a particular type of resources.
-![](https://cdn.holistics.io/docs/job-monitoring/source-type.png)
-
+![](https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-1.png)
+![](https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-2.png)
 
 ## Data Retention Period
 
