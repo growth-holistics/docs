@@ -55,3 +55,20 @@ Instead, go to the external Git repository, and create a Pull Request (PR). Ask 
 
 - If the PR is approved, merge the PR to master. Then go back to Holistics AML studio and _Deploy_.
 - If the reviewer requests some changes, go back to AML studio, add more changes, and push. Repeat the review process.
+
+## How to enforce Pull Request (PR) or Merge Request (MR) process in Holistics
+
+Currently, we do not offer a feature to prevent users from directly deploying to production without enforcing the pull request (PR) process. However, there's a workaround:
+
+1. Navigate to your external Git repository (such as GitHub).
+2. Implement a branch protection rule for your master branch ([Learn More](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule))
+3. Once this is done, you will be unable to deploy to production without creating and passing a pull request review, followed by merging it into the master branch.
+4. After the PR has been successfully merged into the master branch, return to Holistics and select 'Deploy to Production'.
+
+For more information, please refer to the video below:
+
+<video src="https://cdn.holistics.io/docs/v4/git-integration/Demo%20-%20PR%20Workflow%20-%20Workaround.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/v4/git-integration/Demo%20-%20PR%20Workflow%20-%20Workaround.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
