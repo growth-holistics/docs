@@ -15,16 +15,16 @@ redirects:
   - src: /docs/billing-and-subscriptions/cancel-a-subscription
     dst: /docs/billing-and-subscriptions/manage-subscription
 
-  - src: /docs/data-manager/
+  - src: /docs/data-manager
     dst: https://docs-v2.holistics.io/docs/data-manager
 
   - src: /docs/as-code/amql
     dst: /as-code/amql
 
-  - src: /amql/
+  - src: /amql
     dst: /as-code/amql
 
-  - src: /docs/amql/
+  - src: /docs/amql
     dst: /as-code/amql
 
   - src: /amql/design-principles
@@ -69,7 +69,7 @@ redirects:
   - src: /docs/as-code/aml/module
     dst: /as-code/aml/module
 
-  - src: /docs/as-code/
+  - src: /docs/as-code
     dst: /as-code/
 
   - src: /docs/3.0-to-4.0-migration
@@ -560,31 +560,31 @@ redirects:
   # docs v1
   - src: /data-transports
     dst: /v2.0/docs/data-transport
-  - src: /parent-child-filters/
+  - src: /parent-child-filters
     dst: /docs/dropdown-filter#section-parent-child-filters
-  - src: /connecting-your-data-source/
+  - src: /connecting-your-data-source
     dst: /docs/connect-database
-  - src: /data-sources/bigquery/
+  - src: /data-sources/bigquery
     dst: /docs/bigquery-setup
-  - src: /data-sources/aws-athena/
+  - src: /data-sources/aws-athena
     dst: /docs/amazon-aws-athena-setup
-  - src: /connection-settings/
+  - src: /connection-settings
     dst: /docs/connect-database#section-connection-timeout-settings
-  - src: /create-database-user/
+  - src: /create-database-user
     dst: /docs/grant-database-user-permission
-  - src: /automated-tunnel-setup/
+  - src: /automated-tunnel-setup
     dst: /docs/tunnel-setup
-  - src: /tunnel-setup/
+  - src: /tunnel-setup
     dst: /docs/tunnel-setup
-  - src: /invite-user/
+  - src: /invite-user
     dst: /docs/user-roles-invitation
-  - src: /data-security/
+  - src: /data-security
     dst: /docs/data-security
-  - src: /report-view/
+  - src: /report-view
     dst: /docs/report-view
-  - src: /creating-holistics-reports/
+  - src: /creating-holistics-reports
     dst: /docs/report-editor
-  - src: /visualizations/
+  - src: /visualizations
     dst: /docs/holistics-visualizations
   - src: /visualizations/line-chart
     dst: /docs/line-chart
@@ -612,11 +612,11 @@ redirects:
     dst: /docs/conversion-funnel
   - src: /visualizations/#chart-settings
     dst: /docs/holistics-visualizations
-  - src: /dashboard-overview/
+  - src: /dashboard-overview
     dst: /docs/holistics-dashboards
-  - src: /metrics/
+  - src: /metrics
     dst: /docs/holistics-metric-sheets
-  - src: /report-filters/
+  - src: /report-filters
     dst: /docs/holistics-filters
   - src: /report-filters/#shared-filters
     dst: /docs/shared-filter
@@ -636,13 +636,13 @@ redirects:
     dst: /docs/seperator-filter
   - src: /report-filters#dropdown-filter
     dst: /docs/permission
-  - src: /annotations/
+  - src: /annotations
     dst: /docs/annotations
-  - src: /drilldowns/
+  - src: /drilldowns
     dst: /docs/drilldowns
-  - src: /scheduled-cache/
+  - src: /scheduled-cache
     dst: /docs/schedule-cache#section-report
-  - src: /query-syntax/
+  - src: /query-syntax
     dst: /docs/query-syntax
   - src: /query-syntax/#sql-query-variables
     dst: /docs/query-syntax
@@ -650,9 +650,9 @@ redirects:
     dst: /docs/query-syntax
   - src: /docs/working-with-date
     dst: /docs/working-with-dates
-  - src: /relative-date/
+  - src: /relative-date
     dst: /docs/working-with-dates
-  - src: /permissions/
+  - src: /permissions
     dst: /docs/permission-system
   - src: /permissions/#roles-amp-groups
     dst: /docs/permission-system
@@ -664,15 +664,15 @@ redirects:
     dst: /docs/permission-system
   - src: /permissions/#locking-objects
     dst: /docs/permission-system
-  - src: /email-schedules/
+  - src: /email-schedules
     dst: /docs/email-schedules
   - src: /export-spreadsheet
     dst: /docs/export-google-sheet
   - src: /export-data/export-spreadsheet
     dst: /docs/export-google-sheet
-  - src: /data-preparation/
+  - src: /data-preparation
     dst: /docs/holistics-data-prepartion
-  - src: /data-import/
+  - src: /data-import
     dst: /v2.0/docs/data-imports
   - src: /data-import/database-table
     dst: /docs/database-table
@@ -688,27 +688,27 @@ redirects:
     dst: /docs/import-pipedrive-data
   - src: /data-import/schedule
     dst: /docs/schedule-execution
-  - src: /data-preparation/incremental/
+  - src: /data-preparation/incremental
     dst: /docs/incremental
   - src: /data-transform/
     dst: /v2.0/docs/data-transforms
-  - src: /embedded-analytics/
+  - src: /embedded-analytics
     dst: /docs/embedded-analytics/
-  - src: /data-manager/
+  - src: /data-manager
     dst: /docs/data-manager
-  - src: /query-editor/
+  - src: /query-editor
     dst: /docs/query-editor
-  - src: /colors/
+  - src: /colors
     dst: /docs/themes-and-colors
-  - src: /job-queue-management/
+  - src: /job-queue-management
     dst: /docs/job-queue-management
-  - src: /query-templates/
+  - src: /query-templates
     dst: /docs/sql-query-templates
-  - src: /holistics-cli/
+  - src: /holistics-cli
     dst: /docs/holistics-cli
-  - src: /whitelist-ip/
+  - src: /whitelist-ip
     dst: /docs/whitelist-ip-addresses
-  - src: /legacy-visualizations/
+  - src: /legacy-visualizations
     dst: /docs/holistics-visualizations-legacy
   - src: /legacy-visualizations/line-chart
     dst: /docs/line-chart-legacy
