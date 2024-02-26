@@ -812,6 +812,8 @@ redirects:
   # Jobs
   - src: /docs/job-queue-management
     dst: /docs/job-queues-and-workers
+  - src: /docs/job-queue-optimization#automatically-cancel-unused-jobs
+    dst: /docs/jobs/job-controls#automatically-cancel-unused-jobs
   # - src: /docs/job-queue-optimization
   #   dst: /docs/job-queues-and-workers#how-to-optimize-my-job-queues-and-workers
 
