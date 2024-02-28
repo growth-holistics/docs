@@ -411,7 +411,15 @@ In Server Authentication, choose SQL Server and Windows Authentication Mode -> O
 
 ![](https://cdn.holistics.io/docs/readme/7cb6b80-Screenshot_11.png)
 
-### FAQs
+## FAQs
+#### How about Forward SSH tunnels?
+* Reversed tunnels already cover the most important feature of Forward tunnels: _securely_ connect to a (typically) _firewall-protected_ database.
+* One big advantage of Reverse tunnel is that **neither** your bastion machine nor database needs to be accessible on the internet, i.e. it **does not need a public IP**.
+
+* Besides, while maintaining the Reverse tunnel connection means more work, it also provides you **more control**. For example, you can freely combine multiple tunnels into one process, terminate/restart the connection when needed, etc.
+
+However, in case your use case really needs to use Forward tunnels, please send us a feature request at support@holistics.io.
+
 #### I cannot connect to `tunnel.holistics.io:[my_tunnel_port]` directly to test my connection
 The tunnel ports are restricted to be directly accessible from Holistics servers only,
 hence you cannot connect to `tunnel.holistics.io:[my_tunnel_port]` directly from your side.
