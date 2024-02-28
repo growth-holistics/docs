@@ -45,7 +45,7 @@ With our automated bash script, connecting Holistics to your data source using a
 
 ![](https://cdn.holistics.io/docs/readme/a2ca237-reverse_tunnel_command_4.png)
 
-5. Copy the command and execute it on your proxy/bastion server. Note that you should not prepend the command with sudo, because some packages will be installed for current user only. You will be asked for superuser privileges to install packages and set up system services **later**. See this [section](#script-operations-automated) to know all the actions that the script carries out.
+5. Copy the command and execute it on your proxy/bastion server. Note that you should not prepend the command with sudo, because some packages will be installed for current user only. You will be asked for superuser privileges to install packages and set up system services **later**. See this [section](#how-the-automated-script-works) to know all the actions that the script carries out.
 
 ![](https://cdn.holistics.io/docs/readme/ebe5a30-run_reverse_tunnel_command_3.png)
 
@@ -85,27 +85,19 @@ This script removes the reverse tunnel (associated with the chosen data source) 
 If the reverse tunnel being removed is the last tunnel in `h_autossh` (i.e. you do not have any other reverse tunnel), the `h_autossh` service will also be removed.
 Finally, the data source will be deleted.
 
+### Updating Host/Port of Reverse Tunnel
+Currently, it is not possible to directly update the Host/Port of a Reverse Tunnel Data Source.  
 
-### Script Operations (Automated)
-The script takes the following actions (in order):
+Instead, please follow this workaround:
+1. Create a **new** Reverse Tunnel Data Source with your new/updated configs
+2. Send an email to support@holistics.io to request **swapping the 2 Data Sources**
+    * In your email, please make sure to:
+      * Include the name/ID of the old Data Source and new Data Source
+      * Send using a valid email of a Holistics Admin in your workspace
 
-1. Create Holistics Directory
-Creates a directory to store all files related to the whole process.
-Full path: `$HOME/.holistics`
-
-2. Install Packages
-The script will try to install two main packages:
-    - **curl:** Used to communicate with Holistics web server. `nss` is also updated if possible so that `curl` can handle SSL connection properly.
-    - **autossh:** Used to handle the tunnel connection and keep the connection persistent. For distros using `yum` package manager, `autossh` is not always available (such as in RHEL 6). In this case, `gcc` and `make` will also be installed to compile `autossh` from its source. If you want to install `autossh` by yourself instead, please install it prior to the script execution, and the script will **not** try to install it again.
-
-3. Generate RSA key pair and submit public key to Holistics
-A new key pair will be generated in Holistics directory using `ssh-keygen`. If the key pair exists, for example when you have already set up another tunnel, the existing key pair will be used. Then, the public key is submitted to Holistics web server. Holistics will add your public key to the tunnel server so that SSH connection can be established, and also assign a specific port on the tunnel server for your new connection.
-
-4. Start the reverse tunnel
-The script creates a reverse tunnel SSH connection from your proxy server to our tunnel server. The remote port will be the one assigned by Holistics, and the local port is the one you configured in the data source form. Afterward, the script will notify Holistics web server about the running tunnel.
-
-5. Create/Update `h_autossh` service
-At the point when the script tells you to return to the browser, it starts waiting for your data source result. If the data source is saved successfully, the script will stop the reverse tunnel that was made previously. Then, it creates a new service called `h_autossh`, which is stored in `/etc/init.d/` and contains the command to run the reverse tunnel. If the service exists, the script will update it to include the new tunnel configuration. The service is also enabled to run on startup.
+:::info Note
+You can still update other configs such as Database name, Username, Password via Holistics UI.
+:::
 
 ### Troubleshooting
 
@@ -232,17 +224,59 @@ When there is an error with the Data Source that you connected using the automat
 
 If all the above checks return successful results, please send the output of the above commands to [support@holistics.io](mailto:support@holistics.io) and we will help you with further troubleshooting.
 
+<!-- Keep old ref -->
+<span id="script-operations-automated"></span>
+
 ### Other Notes
+
+#### How the automated script works
+For your reference, the script takes the following actions (in order):
+
+<details>
+  <summary>
+      Details
+  </summary>
+
+**1. Create Holistics Directory**  
+
+Creates a directory to store all files related to the whole process.  
+Full path: `$HOME/.holistics`
+
+**2. Install Packages**  
+
+The script will try to install two main packages:
+- **curl:** Used to communicate with Holistics web server. `nss` is also updated if possible so that `curl` can handle SSL connection properly.
+- **autossh:** Used to handle the tunnel connection and keep the connection persistent. For distros using `yum` package manager, `autossh` is not always available (such as in RHEL 6). In this case, `gcc` and `make` will also be installed to compile `autossh` from its source. If you want to install `autossh` by yourself instead, please install it prior to the script execution, and the script will **not** try to install it again.
+
+**3. Generate RSA key pair and submit public key to Holistics**  
+
+A new key pair will be generated in Holistics directory using `ssh-keygen`. If the key pair exists, for example when you have already set up another tunnel, the existing key pair will be used. Then, the public key is submitted to Holistics web server. Holistics will add your public key to the tunnel server so that SSH connection can be established, and also assign a specific port on the tunnel server for your new connection.
+
+**4. Start the reverse tunnel**  
+
+The script creates a reverse tunnel SSH connection from your proxy server to our tunnel server. The remote port will be the one assigned by Holistics, and the local port is the one you configured in the data source form. Afterward, the script will notify Holistics web server about the running tunnel.
+
+**5. Create/Update `h_autossh` service**  
+
+At the point when the script tells you to return to the browser, it starts waiting for your data source result. If the data source is saved successfully, the script will stop the reverse tunnel that was made previously. Then, it creates a new service called `h_autossh`, which is stored in `/etc/init.d/` and contains the command to run the reverse tunnel. If the service exists, the script will update it to include the new tunnel configuration. The service is also enabled to run on startup.
+
+</details>
 
 #### Running automated script on MacOS
 
-The script should work fine up until the last step of setting up automated service `h_autossh` (see this [section](#script-operations-automated) for info about `h_autossh`), because it has not supported MacOS services.
+The script should work fine up until the last step of setting up automated service `h_autossh` (see this [section](#how-the-automated-script-works) for info about `h_autossh`), because it has not supported MacOS services.
 Thus, if you are using MacOS, after your data source has been created successfully on Holistics and the script has finished, you will need to run and manage the tunnel manually :
+
+<details>
+  <summary>Steps</summary>
+
 1. In the terminal output of our automated script, you should see an ssh command right after `Running temporary tunnel`. It should be something like: `sudo su <user> -c 'ssh -f -M -S <socket_path> -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
 2. (Optional) Remove `-f` in the command to run the command in foreground, so that you can use `Ctrl-C` to stop the tunnel
 3. Run the modified command, e.g. `sudo su <user> -c 'ssh -M -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -p 50022 -i /home/<user>/.holistics/id_rsa -R <remote_port>:<client_host>:<client_port> autossh@tunnel.holistics.io'`
 4. Refresh Holistics page to see if the connection is working.
 5. Keep the command at step 3 running to keep the tunnel connection. You will have to manage and maintain the process manually. For example, you will need to run the command again after restarting your machine.
+
+</details>
 
 ## Set up Reverse SSH Tunnels Manually
 
