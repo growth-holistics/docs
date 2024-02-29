@@ -555,7 +555,7 @@ module.exports = {
         "as-code/guides/aql-multi-relationships",
         "as-code/guides/aql-nested-aggregation",
         "as-code/guides/aql-semi-additive-calculation",
-        "as-code/guides/aql-period-over-period",
+        "as-code/guides/aql-period-comparison",
       ],
     },
     {
@@ -889,7 +889,7 @@ module.exports = {
         "guides/extract-subfields-from-datetime-value",
         "guides/how-to-rename-field",
         "guides/filter-by-measure",
-        "guides/build-period-over-period-metrics",
+        "guides/build-period-comparison-metrics",
         "guides/join-tables",
         "guides/cohort-retention-report",
         "guides/running-total-report",

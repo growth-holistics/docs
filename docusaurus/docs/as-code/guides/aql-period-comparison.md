@@ -1,5 +1,5 @@
 ---
-title: "Compare Period-over-Period"
+title: "Compare Between Periods"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -7,7 +7,7 @@ import SampleCode from '@site/src/components/SampleCode';
 
 ## Introduction
 
-Period-over-period is an analytic technique to compare metrics from different time periods, such as comparing the revenue between this year and last year. In this guide, we will walk you through detailed steps on how to calculate period-over-period metrics in different approaches for different use cases
+Period Comparison is an analytic technique to compare metrics from different time periods, such as comparing the revenue between this year and last year. In this guide, we will walk you through detailed steps on how to calculate period comparison metrics in different approaches for different use cases
 
 ![](https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png)
 

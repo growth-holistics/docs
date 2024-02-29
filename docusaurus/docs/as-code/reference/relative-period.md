@@ -3,13 +3,13 @@ title: "relative_period"
 ---
 
 :::tip
-  Holistics has also supported Period-over-Period on UI via [dashboard-level PoP](/docs/dashboard-period-over-period) and [widget-level PoP](/docs/reporting/period-over-period) which use `exact_period()` and `relative_period()` behind the scene
+  Holistics has also supported Period Comparison on UI via [Dashboard-level Period Comparison](/docs/dashboard-period-comparison) and [widget-level Period Comparison](/docs/reporting/period-comparison) which use `exact_period()` and `relative_period()` behind the scene
 :::
 ## Definition
 Takes one measure and calculates it within a relative interval to the active time-period in the current row. Usually, the active time-period is the time condition applied in the reporting layer, or the current period in the active time-series dimension.
 
 :::tip
-Use filtering in reporting to apply your time condition for one measure, then use another measure with `relative_period()` to compare period-over-period
+Use filtering in reporting to apply your time condition for one measure, then use another measure with `relative_period()` to compare it with
 :::
 
 **Syntax**
@@ -45,7 +45,7 @@ Similar to other measures, when combining with categorical dimension, `relative_
 
 **Time dimension**
 
-Similar to [Dashboard custom period comparison](/docs/dashboard-period-over-period#2-custom-period-comparison-beta), when combining with another time dimension, `relative_period()` will add the equivalent period specified  in `time_interval` argument alongside to the other measures of that time dimension
+Similar to [Dashboard custom period comparison](/docs/dashboard-period-comparison#2-custom-period-comparison-beta), when combining with another time dimension, `relative_period()` will add the equivalent period specified  in `time_interval` argument alongside to the other measures of that time dimension
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative-period-example-3.png" / >
@@ -54,7 +54,7 @@ Similar to [Dashboard custom period comparison](/docs/dashboard-period-over-peri
 
 ## Sample Usage s
 
-We’ll implement a quick Period-over-Period analysis on the `total_orders` measure which is defined as below
+We’ll implement a quick Period Comparison analysis on the `total_orders` measure which is defined as below
 
 ```jsx
 Model orders {

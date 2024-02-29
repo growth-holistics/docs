@@ -3,7 +3,7 @@ title: "exact_period"
 ---
 
 :::tip
-  Holistics has also supported Period-over-Period on UI via [dashboard-level PoP](/docs/dashboard-period-over-period) and [widget-level PoP](/docs/reporting/period-over-period) which use `exact_period()` and `relative_period()` behind the scene
+  Holistics has also supported Period-Comparison on UI via [dashboard-level Period Comparison](/docs/dashboard-period-comparison) and [widget-level Period Comparison](/docs/reporting/period-comparison) which use `exact_period()` and `relative_period()` behind the scene
 :::
 
 ## Definition
@@ -42,7 +42,7 @@ Similar to other measures, when combining with categorical dimension, `exact_per
 
 **Time dimension**
 
-Similar to [Dashboard custom period comparison](/docs/dashboard-period-over-period#2-custom-period-comparison-beta), when combining with another time dimension, `exact_period()` will add the equivalent period specified  in `time_range` argument alongside to the other measures of that time dimension
+Similar to [Dashboard custom period comparison](/docs/dashboard-period-comparison#2-custom-period-comparison-beta), when combining with another time dimension, `exact_period()` will add the equivalent period specified  in `time_range` argument alongside to the other measures of that time dimension
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" / >
@@ -53,7 +53,7 @@ For more examples on the differences between the two use cases, please check the
 ## Sample Usages
 
 :::tip
-Use filtering in reporting to apply your time condition, then use `exact_period()` to compare period-over-period
+Use filtering in reporting to apply your time condition, then use `exact_period()` to compare it with.
 For all the examples below, the filter on reporting is set as `orders.created_at last 3 months`
 :::
 
