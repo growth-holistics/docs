@@ -205,7 +205,7 @@ redirects:
     dst: /guides/consolidate-data-from-different-sources
 
   - src: /guides/build-year-over-year-metrics
-    dst: /guides/build-period-over-period-metrics
+    dst: /guides/build-period-comparison-metrics
 
   - src: /guides/filter-data-in-a-dashboard
     dst: /docs/filters/
@@ -217,7 +217,7 @@ redirects:
     dst: /docs/transform-models
 
   - src: /docs/period-over-period
-    dst: /docs/reporting/period-over-period
+    dst: /docs/reporting/period-comparison
 
   - src: /docs/timezones
     dst: /docs/datetimes/timezones

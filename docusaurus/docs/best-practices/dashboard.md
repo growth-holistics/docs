@@ -45,7 +45,7 @@ To help you choose the right representation of your data, here’s our short sum
 Moreover, Holistics provides some visualization types by default for common analytics use-cases such as:
 
 - [Retention Heatmap](/docs/charts/cohort-retention) for Cohort Retention Analysis
-- Native support with [Period-over-Period Comparison](/docs/reporting/period-over-period)
+- Native support with [Period-over-Period Comparison](/docs/reporting/period-comparison)
 - [Metric sheets](/docs/charts/metric-sheets) help to keep all your metrics in one sheet and visualize it with sparklines
 
 ### Use the right format for easy reading
