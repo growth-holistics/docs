@@ -153,7 +153,7 @@ module.exports = {
             "docs/filters/show-row-no-data-applying-filter",
           ],
         },
-        "docs/dashboard-period-over-period",
+        "docs/dashboard-period-comparison",
         "docs/interact-with-dashboard",
         "docs/cross-filtering",
         "docs/drill-through",
@@ -271,7 +271,7 @@ module.exports = {
             "docs/supported-location-formats",
           ],
         },
-        "docs/reporting/period-over-period",
+        "docs/reporting/period-comparison",
         "docs/running-total",
         {
           type: "category",
