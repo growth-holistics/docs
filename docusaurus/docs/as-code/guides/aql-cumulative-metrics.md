@@ -55,7 +55,7 @@ Model products {
   ...
   dimension id {...}
   dimension price {...}
-  dimension categor_id {...}
+  dimension category_id {...}
 }
 
 // e_commerce.dataset.aml

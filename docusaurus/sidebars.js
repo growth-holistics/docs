@@ -550,6 +550,7 @@ module.exports = {
         "as-code/guides/aql-cohort-analysis",
         "as-code/guides/aql-customer-order-frequency",
         "as-code/guides/aql-cumulative-metrics",
+        "as-code/guides/aql-rank",
         "as-code/guides/aql-cross-model-calculation",
         "as-code/guides/aql-multi-relationships",
         "as-code/guides/aql-nested-aggregation",
