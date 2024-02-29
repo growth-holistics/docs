@@ -1,1 +1,0 @@
-cd docusaurus && yarn start
