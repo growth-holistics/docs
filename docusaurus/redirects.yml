@@ -96,6 +96,9 @@ redirects:
   - src: /docs/as-code/development/project
     dst: /as-code/development/project
 
+  - src: /docs/as-code/development/version-restore
+    dst: /as-code/development/version-restore
+
   - src: /docs/as-code/refresh-model
     dst: /as-code/refresh-model
 

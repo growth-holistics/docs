@@ -514,6 +514,7 @@ module.exports = {
         "as-code/development/index-aml-file",
         "as-code/query-parameters",
         "as-code/dataset-view",
+        "as-code/development/version-restore"
       ],
     },
     {
