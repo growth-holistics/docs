@@ -138,16 +138,16 @@ In the definition file of the `e_commerce` dataset, we can easily create a **Rev
 
 ```jsx
 Dataset e_commerce {
-	
-	...
+
+  ...
 
   metric revenue {
     label: 'Revenue'
     type: 'number'
     definition: @aql coalesce(
-			order_items | sum(order_items.quantity * products.price),
-			0
-		) ;;
+      order_items | sum(order_items.quantity * products.price),
+      0
+    ) ;;
   }
 }
 ```
@@ -160,16 +160,16 @@ We continue to create the **Ranking** metric that use the **Revenue** metric as 
 
 ```jsx
 Dataset e_commerce {
-	
-	...
+
+  ...
 
   metric revenue {
     label: 'Revenue'
     type: 'number'
     definition: @aql order_items | sum(order_items.quantity * products.price) ;;
   }
-	
-	metric ranking {
+
+  metric ranking {
     label: 'Ranking'
     type: 'number'
     definition: @aql rank(order: revenue | desc());;
@@ -327,16 +327,16 @@ When defining the ranking metric, we reuse the Revenue metric that we have defin
 
 ```jsx
 Dataset e_commerce {
-	
-	...
+
+  ...
 
   metric revenue {
     label: 'Revenue'
     type: 'number'
     definition: @aql order_items | sum(order_items.quantity * products.price) ;;
   }
-	
-	metric ranking_by_cate {
+
+  metric ranking_by_cate {
     label: 'Ranking by Category'
     type: 'number'
     definition: @aql rank(order: revenue | desc(), partition: categories.name);;
@@ -517,13 +517,13 @@ We will reuse the `revenue` metric in the dataset as the basis for the ranking. 
 ```jsx
 Dataset e_commerce {
   ...
-	metric revenue {
+  metric revenue {
     label: 'Revenue'
     type: 'number'
     definition: @aql sum(order_items, order_items.quantity * products.price);;
   }
 
-	dimension product_ranking_dim {
+  dimension product_ranking_dim {
     label: 'Product Ranking (Dimension)'
     type: 'number'
     model: products
