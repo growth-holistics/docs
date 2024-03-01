@@ -219,6 +219,15 @@ redirects:
   - src: /docs/period-over-period
     dst: /docs/reporting/period-comparison
 
+  - src: /docs/dashboard-period-over-period
+    dst: /docs/dashboard-period-comparison
+
+  - src: /guides/build-period-over-period-metrics
+    dst: /guides/build-period-comparison-metrics
+
+  - src: /as-code/guides/aql-period-over-period
+    dst: /as-code/guides/aql-period-comparison
+
   - src: /docs/timezones
     dst: /docs/datetimes/timezones
 
