@@ -95,13 +95,9 @@ You can set a default cache duration for your reports and dashboards. There are 
 
 
 ## Job Queuing Settings
-
-<div>
-  <p>
-   Please see <a href="https://docs.holistics.io/docs/job-queue-management"> Job Queue Management</a> doc for more information.
-  </p>
-</div>
-
+In the **Job Queuing** section, you can find these Job Control settings:
+* [Unused Job Timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs)
+* [Report Jobs Per User Limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user)
 
 
 ## Maintenance Mode
