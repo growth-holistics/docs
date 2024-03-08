@@ -275,6 +275,8 @@ redirects:
     dst: /api/
   - src: /guides/get-data-via-api
     dst: /api/v2/get-data
+  - src: /api/v2
+    dst: /api
 
   # connects
   - src: /docs/tunnel-setup
