@@ -31,8 +31,8 @@ Holistics uses a simple, yet effective mechanism to cancel job's running queries
 </details>
 
 ## Automatically cancel unused Jobs
-:::info Coming Soon
-This feature is currently in development and will be released soon!
+:::info Notice
+This feature is currently in Beta!
 :::
 
 In the <a href="/docs/settings#how-to-access-administration-settings" target="_blank">Admin Settings page</a>, Holistics offers the **Unused Job Timeout** setting that automatically cancel unused Jobs:
@@ -48,6 +48,15 @@ In the <a href="/docs/settings#how-to-access-administration-settings" target="_b
     * `Report`
     * `Embed`
     * `Adhoc Query`
+
+<details>
+  <summary>
+    <b>Demo</b>
+  </summary>
+
+<video controls src="https://cdn.holistics.io/docs/jobs/auto-cancellation-for-unused-jobs.mp4" type="video/mp4">
+</video>
+</details>
 
 ## Disable Dashboard Auto-run
 Disable Dashboard Auto-run also help avoid spawning unnecessary Jobs.
