@@ -86,9 +86,9 @@ measure number_of_sales_in_last_30_days {
 
 measure average_number_of_sales_by_category {
   definition: @sql
-    AVG(SELECT COUNT(*)
-        FROM sales WHERE sales.created_at >= now() - interval '7 days'
-        GROUP BY category)
+    SELECT AVG(SELECT COUNT(*)
+               FROM sales WHERE sales.created_at >= now() - interval '7 days'
+               GROUP BY category)
   ;;
 }
 
@@ -120,9 +120,9 @@ count(sales.id) | where(sales.created_at >= @(30 days ago))
 
 Or even more complex with nested aggregation and group by:
 ```jsx
-// AVG(SELECT COUNT(*)
-//     FROM sales WHERE sales.created_at >= now() - interval '7 days'
-//     GROUP BY category)
+// SELECT AVG(SELECT COUNT(*)
+//            FROM sales WHERE sales.created_at >= now() - interval '7 days'
+//            GROUP BY category)
 
 avg(
   sales

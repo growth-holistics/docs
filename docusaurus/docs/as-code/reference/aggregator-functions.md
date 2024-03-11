@@ -79,7 +79,7 @@ Whole number
 
 ---
 
-### average
+### average (alias: avg)
 
 ```jsx
 average(field)
