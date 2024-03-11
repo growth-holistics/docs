@@ -1006,6 +1006,7 @@ module.exports = {
           items: [
             "faqs/bigquery-too-many-subqueries-query-too-complex",
             "faqs/bigquery-date-sharded-table",
+            "faqs/bigquery-datetime-partition-handling",
             "faqs/handle-record-type-in-bigquery",
           ],
         },
