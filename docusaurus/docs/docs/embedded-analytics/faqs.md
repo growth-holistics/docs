@@ -93,9 +93,9 @@ Currently, Holistics Embedded Analytics can only be embedded within HTTPS sites 
 
 This is the default behavior of Holistics, but you can easily configure the embedding code to allow users to copy from your embedded dashboard.
 
-Since Holistics need to render the dashboards in your their websites, there are some default rules applied to prevent Holistics from taking controls of your websites, and "copying" is one of the rules. These rules are implicitly specified by Web Standards to make the web safer by default.
+Since Holistics needs to render the dashboards in your websites, there are some default rules applied to prevent Holistics from taking controls of your websites, and "copying" is one of the rules. These rules are implicitly specified by Web Standards to make the web safer.
 
-To enable copying, you need to add `allow="clipboard-read"` to the embedded HTML code of the embedded iframe. Consider the example [here](/docs/embedded-analytics/index.md#sample-code), the HTML iframe with copying enabled should look like this:
+To enable copying, you need to add `allow="clipboard-read"` to the embedded HTML code of the embedded iframe. Considering the example [here](/docs/embedded-analytics/index.md#sample-code), the HTML iframe with copying enabled should look like this:
 
 ```html
 <iframe
