@@ -102,7 +102,7 @@ Fundamentally, a dataset is a compilation of models and their relationships. The
   <tr>
     <td><strong>Measure</strong></td>
     <td>An aggregation that is constructued from numerical fields and is included in SELECT clause</td>
-    <td>A calculation that is constructed from numerical dimensions</td>
+    <td>Any expression that can return a single scalar value and can change based on the context it is used in.</td>
   </tr>
   <tr>
     <td><strong>Dimension</strong></td>

@@ -477,6 +477,13 @@ body[data-rh] .redocusaurus {
   border-left: 3px solid #009f6f80 !important;
 }
 
+.theme-code-block-highlighted-line-gray {
+  background-color: #d4d9e180 !important;
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+}
+
 .aspect-ratio-4\/3 {
   width: 100%;
   aspect-ratio: 4/3;

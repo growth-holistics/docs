@@ -621,6 +621,7 @@ module.exports = {
                   label: "AQL Metrics",
                   link: { type: "doc", id: "as-code/amql/aql-metric" },
                   items: [
+                    "as-code/amql/what-is-a-metric",
                     "as-code/amql/creating-using-metrics",
                     "as-code/amql/metrics-by-example",
                     "as-code/amql/aql-concepts-context",

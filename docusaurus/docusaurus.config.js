@@ -35,6 +35,10 @@ module.exports = {
           block: {start: 'highlight-start', end: 'highlight-end'},
         },
         {
+          className: 'theme-code-block-highlighted-line-gray',
+          block: {start: 'highlight-gray-start', end: 'highlight-gray-end'},
+        },
+        {
           className: 'code-block-error-line',
           line: 'This will error',
         },
