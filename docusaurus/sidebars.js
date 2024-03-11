@@ -557,6 +557,7 @@ module.exports = {
         "as-code/guides/aql-nested-aggregation",
         "as-code/guides/aql-semi-additive-calculation",
         "as-code/guides/aql-period-comparison",
+        "as-code/guides/aql-moving-average",
       ],
     },
     {
