@@ -23,7 +23,7 @@ import TOCInline from '@theme/TOCInline';
     <h4>How cancellation of Running Jobs works</h4>
   </summary>
 
-Some type of jobs are able to be cancelled while running. This is incredibly helpful when a user accidentally farms a long-running job as an available slot in the queue will be wasted.
+Some type of jobs can be cancelled _while Running_.
 
 While cancelling a running job, Holistics will also try to cancel all running queries of that job in order to save your database server's resources.
 
