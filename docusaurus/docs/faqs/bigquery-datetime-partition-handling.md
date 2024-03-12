@@ -3,7 +3,7 @@ title: "BigQuery: Handling Datetime field and partitioning in Holistics"
 ---
 
 ## Question
-I have set the my DATETIME field `created_date` on BigQuery as partition field. Why filtering this field on Holistics reporting doesn't make use of the partition that has been set on `created_date` on.This results in a full table scan and higher costs per query
+I have set the my DATETIME field `created_date` on BigQuery as partition field. Why does filtering this field on Holistics reporting not make use of the partition that has been set on `created_date`?. This results in a full table scan and higher costs per query
 
 
 ## Answer
@@ -17,5 +17,5 @@ As a result, when executing a query in BigQuery, we perform a CAST operation to 
 (CAST ( `fact_transactions`.`created_date` AS TIMESTAMP ) < TIMESTAMP('2024-02-19T00:00:00.000+00:00'))
 ```
 
-To address this issue, we recommend changing the data type of the `created_date` field to TIMESTAMP for partitioning instead.
+To address this issue, we recommend changing the data type of the `created_date` field in BigQuery to TIMESTAMP for partitioning instead.
 
