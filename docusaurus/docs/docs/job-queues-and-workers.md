@@ -156,11 +156,15 @@ Below is the default list of job queues and their default worker count. This is 
 </tbody>
 </table>
 
-If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md)for more information.
+If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
 
 Your account’s configuration might be different from the default above. Please contact us by sending an email to [support@holistics.io](mailto:support@holistics.io) to find out your current setup.
 
 Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
+
+:::info Tip
+To view the exact number of Job Workers in your workspace, go to [Job Queues & Workers Monitoring](/docs/job-monitoring#monitoring-job-queues--workers)
+:::
 
 ### Life Cycle of a Job
 
