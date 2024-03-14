@@ -18,7 +18,7 @@ This article provides general troubleshooting methods for customers who are enco
 ## Investigation Methods
 ### Identify long-running jobs in Job Monitoring
 
-See [Cancel long-running jobs](job-queue-optimization#cancel-running-jobs).
+See [Job Monitoring](/docs/job-monitoring).
 
 ### Check if there are many failed jobs with the same errors
 
@@ -171,6 +171,9 @@ Indices can greatly improve query speed and reduce high CPU Usage issue in your 
 2. Run EXPLAIN ANALYZE again to see if the indexes have been properly applied.
 
 Please consider carefully before adding indexes. It will boost READ operations speed, but slow down INSERT operations. There is also a need for additional disk space to store them. For more information, refer to [this article](https://www.scaler.com/topics/sql/advantages-and-disadvantages-of-indexing-in-sql/#disadvantages-of-indexes-in-sql).
+
+### Persist/materialize your queries
+Please refer to this [section](/best-practices/modeling/write-transform#set-up-materialized-views-to-automatically-persist-the-results-of-complex-transform-models).
 
 ### Increase Data Warehouse computing resources
 Depending on the Data Warehouse (DW) that you are using, there will be a variety of methods to scale the DW up and increase its computing resources (CPU, memory, etc.).
