@@ -257,16 +257,4 @@ Our core business model revolves around **internal self-service analytics**, wit
 
 Additionally, you can also configure up to 8 concurrent workers for your embedded dashboards on your current plan. This can be a practical way for you to assess their effectiveness. By doing so, you'll ensure sufficient spare capacity, preventing customers from waiting for workers to be freed up when using the dashboard concurrently.
 
-### How much time will it take to process these queries?
-
-Outside of concurrency, our workers typically **do not act as the bottleneck** for data loading time, with negligible impact. They do not process or compute any data; instead, they wait for your query results to be returned from your database before visualizing it in your browser.
-
-The processing time for these queries depends on your database's performance and the query's complexity, cost, or runtime.
-
-For long-running queries, Holistics enables you to set up materialized views to automatically persist the query results (Transform Model) physically in your data warehouse. This feature speeds up query time, allowing users to access results from the physical table when querying a dataset or dashboard with the persisted model, rather than running the query at the time of access.
-
-:::info
-You can get real-time data on how your jobs are performing within the Holistics app.
-:::
-
 <!-- ### How to optimize my Job Queues and Workers? -->
