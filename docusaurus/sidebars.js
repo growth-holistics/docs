@@ -185,6 +185,12 @@ module.exports = {
         {
           type: "category",
           label: "Scheduled Deliveries",
+          link: {
+            type: 'generated-index',
+            // title: 'Docusaurus Guides',
+            // description: 'Learn about the most important Docusaurus concepts!',
+            slug: '/docs/scheduled-deliveries',
+          },
           items: [
             "docs/delivery/email-schedules",
             "docs/delivery/sftp-schedules",

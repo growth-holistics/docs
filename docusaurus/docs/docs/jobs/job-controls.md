@@ -18,9 +18,11 @@ import TOCInline from '@theme/TOCInline';
       ![](https://cdn.holistics.io/docs-images/jobs/cancel_job.png)
 
 
+<span id="how-cancellation-of-running-jobs-works"></span>
+
 <details>
   <summary>
-    <h4>How cancellation of Running Jobs works</h4>
+    <b>How cancellation of Running Jobs works</b>
   </summary>
 
 Some type of jobs can be cancelled _while Running_.
@@ -39,16 +41,6 @@ In the <a href="/docs/settings#how-to-access-administration-settings" target="_b
 
 ![](https://cdn.holistics.io/docs/jobs/unused-job-timeout.png)
 
-**Explanation:**
-* **Unused Jobs**: Jobs that are not being used by any user's browser
-    * For example: A user visits a Dashboard with 10 widgets and creates 10 Jobs, then closes their browser => Those 10 Jobs are unused.
-
-**Notes:**
-* This auto cancellation only applies to Jobs in these [Job Queues](/docs/job-queues-and-workers#default-slots-for-specific-job-queues):
-    * `Report`
-    * `Embed`
-    * `Adhoc Query`
-
 <details>
   <summary>
     <b>Demo</b>
@@ -57,6 +49,24 @@ In the <a href="/docs/settings#how-to-access-administration-settings" target="_b
 <video controls src="https://cdn.holistics.io/docs/jobs/auto-cancellation-for-unused-jobs.mp4" type="video/mp4">
 </video>
 </details>
+
+<h3>Explanation</h3>
+
+* **Unused Jobs**: Jobs that are not being used by any user's browser
+    * For example: A user visits a Dashboard with 10 widgets and creates 10 Jobs, then closes their browser => Those 10 Jobs are unused.
+
+<h3>Notes</h3>
+
+* This auto cancellation only applies to Jobs in these [Job Queues](/docs/job-queues-and-workers#default-slots-for-specific-job-queues):
+    * `Report`
+    * `Embed`
+    * `Adhoc Query`
+* What if my users want to keep the Jobs running in the background (e.g. to warm up [cache](/docs/data-caching))?
+    * Implicitly keeping the Jobs running makes it really hard to control the resources.
+    * Thus, if it's really necessary, please advise your users to do these instead:
+        * Run Holistics in multiple browser tabs
+        * Use [Dashboard Preload](/api/#tag/Dashboards/operation/Dashboards_SubmitPreload)
+        * Use [Scheduled Deliveries](/docs/scheduled-deliveries)
 
 ## Disable Dashboard Auto-run
 Disable Dashboard Auto-run also help avoid spawning unnecessary Jobs.
