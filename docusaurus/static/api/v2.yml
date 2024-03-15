@@ -1023,6 +1023,8 @@ components:
             $ref: '#/components/schemas/DashboardWidget'
         url:
           type: string
+        embed_info:
+          $ref: '#/components/schemas/DashboardEmbedInfo'
     VizType:
       type: string
       enum:
@@ -1356,6 +1358,17 @@ components:
             oneOf:
               - $ref: '#/components/schemas/FilterInteraction'
               - $ref: '#/components/schemas/CrossFilterInteraction'
+    DashboardEmbedInfo:
+      type: object
+      nullable: true
+      description: >-
+        Embed info of the Dashboard. Can be null if Dashboard has not generated
+        Embed Link.
+      properties:
+        hash_code:
+          type: string
+        secret_key:
+          type: string
     UserRole:
       description: User role.
       type: string
@@ -2763,6 +2776,11 @@ paths:
               - id_asc
               - id_desc
             default: natural
+        - name: include_embed_info
+          in: query
+          description: Decide whether embed info is included or not.
+          schema:
+            type: boolean
       responses:
         '200':
           description: List of Dashboards.
@@ -2780,6 +2798,8 @@ paths:
                     required:
                       - dashboards
                   - $ref: '#/components/schemas/PaginationCursor'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
   /dashboards/{id}:
     parameters:
       - $ref: '#/components/parameters/ResourceId'
