@@ -6,7 +6,7 @@
 const DEV_MODE = !!process.env.DEV_MODE;
 const CRAWLER_API_BASE_URL = 'https://crawler.algolia.com/api/1/';
 const CRAWLER_USER_ID = 'f7c18fcd-ec5c-4e88-82db-2edf3239109e';
-const CRAWLER_API_KEY = 'de99f1ce171caeec71662e5436d34249';
+const CRAWLER_API_KEY = '***';
 const CRAWLER_ID = 'b065577c-9312-4ad4-bd48-faf80d7e3176';
 
 const BASE64_BASIC_AUTH = `Basic ${Buffer.from(
