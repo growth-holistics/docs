@@ -404,7 +404,7 @@ At the moment, we do not have the option to set-up multiple relationships at onc
 ## Save changes and Deploy to Production
 
 ### Save changes
-While developing your AML files, your changes will be automatically saved. These saved changes stay uncommitted until you commit them.
+While developing your AML files, your changes will be automatically saved. These saved changes are not committed yet.
 
 <img src="https://cdn.holistics.io/docs/get-started/autosave-changes.png" width="80%"></img>
 
