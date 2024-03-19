@@ -898,7 +898,6 @@ module.exports = {
         "guides/extract-subfields-from-datetime-value",
         "guides/how-to-rename-field",
         "guides/filter-by-measure",
-        "guides/build-period-comparison-metrics",
         "guides/join-tables",
         "guides/cohort-retention-report",
         "guides/running-total-report",
