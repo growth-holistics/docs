@@ -1,5 +1,6 @@
 ---
-title: "Period Comparison"
+title: "Period Comparison (Date & Time)"
+description: "Compare a time period with another time period easily with Holistics BI"
 ---
 
 ## Introduction
