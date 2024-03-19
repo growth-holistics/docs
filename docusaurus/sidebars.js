@@ -179,16 +179,13 @@ module.exports = {
     {
       type: "category",
       label: "Sharing Data Externally",
-      // link: { type: 'doc', id: 'docs/delivery/export-data' },
       items: [
         "docs/delivery/export-data",
         {
           type: "category",
-          label: "Scheduled Deliveries",
+          label: "Sharing Destinations",
           link: {
             type: 'generated-index',
-            // title: 'Docusaurus Guides',
-            // description: 'Learn about the most important Docusaurus concepts!',
             slug: '/docs/scheduled-deliveries',
           },
           items: [

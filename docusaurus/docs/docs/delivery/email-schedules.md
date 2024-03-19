@@ -1,12 +1,8 @@
 ---
 title: "Email Schedules"
 sidebar_label: "Push to Emails"
+description: "Send regular email reports to your customers/users via Holistics BI"
 ---
-
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Holistics Dashboard concept](../dashboard-intro)
-:::
 
 Email Schedules allow admins/analysts to schedule a report/dashboard to be sent to a group of recipients via email. The feature can apply to multiple use cases such as:
 * **Daily summary metrics** email to send to management team every morning.
