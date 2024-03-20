@@ -7,8 +7,6 @@ description: "Link your own Git repository to your Holistics analytics project."
 Ensure that your external Git repository is **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc.
 :::
 
-_(Please note that this feature is currently in active development. If you would like to become a beta tester, please reach out to us.)_
-
 ## Why you should connect to an external Git repository
 
 - You can have a backup version of the analytics code.
