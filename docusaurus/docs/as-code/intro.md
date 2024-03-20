@@ -6,7 +6,7 @@ description: "Define your BI logic as code. Go through proper review process. Ch
 ---
 
 :::info
-Currently in public beta, you can [sign up here](https://www.holistics.io/request-trial/). If you're an existing 3.0 customer, please read our [migration guide](/as-code/3.0-to-4.0-migration).
+If you're an existing 3.0 customer, please read our [migration guide](/as-code/3.0-to-4.0-migration).
 :::
 
 ## What is Holistics 4.0 (As-Code)?
