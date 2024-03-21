@@ -1362,8 +1362,8 @@ components:
       type: object
       nullable: true
       description: >-
-        Embed info of the Dashboard. Can be null if Dashboard has not generated
-        Embed Link.
+        Embed info of the Dashboard. Is null when the dashboard does not have
+        Embed Links.
       properties:
         hash_code:
           type: string
