@@ -85,7 +85,7 @@ Below is the default list of job queues and their default worker count. This is 
   </tr>
   <tr>
     <td>Report</td>
-    <td>15</td>
+    <td>20</td>
     <td>Execute report/widget</td>
   </tr>
   <tr>
