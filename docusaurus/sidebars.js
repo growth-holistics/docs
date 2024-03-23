@@ -10,12 +10,16 @@ module.exports = {
         "docs/how-holistics-works",
         "docs/how-holistics-fits-data-stack",
         "docs/key-concepts",
-        "docs/product-versions",
-        // 'docs/data-security',
-        // 'docs/data-processing-agreement'
-        // 'docs/philosophy',
-        "as-code/3.0-vs-4.0",
-        "as-code/3.0-to-4.0-migration",
+        {
+          type: "category",
+          collapsed: false,
+          label: "Product Versions",
+          link: {type: "doc", id: "docs/product-versions"},
+          items: [
+            "as-code/3.0-vs-4.0",
+            "as-code/3.0-to-4.0-migration",
+          ]
+        }
       ],
     },
     {
@@ -100,7 +104,7 @@ module.exports = {
           label: "Transform Model",
           link: { type: 'doc', id: 'docs/transform-models' },
           items: [
-            { type: 'doc', id: 'docs/transform-models', label: "Definition" },
+            // { type: 'doc', id: 'docs/transform-models', label: "Definition" },
             "as-code/query-parameters",
             "docs/storage-settings",
           ],
@@ -143,7 +147,7 @@ module.exports = {
       items: [
         "as-code/aml/dataset",
         "docs/relationships-in-dataset",
-        "docs/data-exploration-actions",
+        "as-code/dataset-view",
       ],
     },
     {
@@ -168,12 +172,11 @@ module.exports = {
       label: "Exploring Data",
       // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
       items: [
-        "docs/how-data-exploration-works",
+        // "docs/how-data-exploration-works",
         "docs/data-exploration-actions",
-        "as-code/dataset-view",
         "docs/business-calculation",
         "docs/filter-with-condition-group",
-        "docs/query-editor",
+        {type: "doc", label: "Explore with SQL", id: "docs/query-editor"},
         {
           type: "category",
           label: "Explore with AQL",
@@ -368,22 +371,6 @@ module.exports = {
         "docs/delivery/webhook",
       ],
     },
-    
-    {
-      type: "category",
-      label: "Data Access Control",
-      // link: { type: 'doc', id: 'docs/permission-system' },
-      items: [
-        "docs/permission-system",
-        "docs/user-types",
-        "docs/user-attributes",
-        "docs/workspaces",
-        "docs/access-control/row-level-permission",
-        "docs/access-control/column-level-permission",
-        "docs/access-control/date-based-access-control",
-        "docs/restrict-access-by-ip",
-      ],
-    },
     {
       type: "category",
       label: "Embedded Analytics",
@@ -401,6 +388,23 @@ module.exports = {
         "docs/embedded-analytics/embed-workers",
       ],
     },
+    
+    {
+      type: "category",
+      label: "Data Access Control",
+      // link: { type: 'doc', id: 'docs/permission-system' },
+      items: [
+        "docs/permission-system",
+        "docs/user-types",
+        "docs/user-attributes",
+        "docs/workspaces",
+        "docs/access-control/row-level-permission",
+        "docs/access-control/column-level-permission",
+        "docs/access-control/date-based-access-control",
+        "docs/restrict-access-by-ip",
+      ],
+    },
+    
     // {
     //   type: "category",
     //   label: "2.0 to 3.0 Migration",
