@@ -143,8 +143,9 @@ module.exports = {
     {
       type: "category",
       label: "Dataset",
-      link: { type: "doc", id: "docs/datasets" },
+      // link: { type: 'doc', id: 'docs/datasets' },
       items: [
+        {type: "doc", label: "Datasets Basics", id: "docs/datasets"},
         "as-code/aml/dataset",
         "docs/relationships-in-dataset",
         "as-code/dataset-view",

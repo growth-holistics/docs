@@ -138,7 +138,7 @@ Dataset dataset_name {
 }
 ```
 
-For more information about **relationship syntax**, please go to this [doc](/as-code/aml/relationship.md)
+For more information about **relationship syntax**, please go to this [doc](/as-code/aml/relationship)
 
 
 <!-- To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
