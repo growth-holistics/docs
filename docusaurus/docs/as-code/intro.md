@@ -5,6 +5,8 @@ sidebar_label: Introduction
 description: "Define your BI logic as code. Go through proper review process. Check into Git version control."
 ---
 
+<!-- merged to as-code/3.0-vs-4.0  -->
+
 :::info
 If you're an existing 3.0 customer, please read our [migration guide](/as-code/3.0-to-4.0-migration).
 :::
