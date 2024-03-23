@@ -14,7 +14,6 @@ module.exports = {
         // 'docs/data-security',
         // 'docs/data-processing-agreement'
         // 'docs/philosophy',
-        "as-code/intro",
         "as-code/3.0-vs-4.0",
         "as-code/3.0-to-4.0-migration",
       ],
@@ -73,23 +72,7 @@ module.exports = {
         // },
       ],
     },
-    {
-      type: "category",
-      label: "Git Version Control",
-      items: [
-        "as-code/git-version-control/index",
-        "as-code/git-version-control/external-git",
-      ],
-    },
-    {
-      type: "category",
-      label: "dbt Integration",
-      items: [
-        "as-code/dbt-integration/index",
-        "as-code/dbt-integration/core",
-        "as-code/dbt-integration/cloud",
-      ],
-    },
+
     {
       type: "category",
       label: "Development Workflow",
@@ -103,6 +86,7 @@ module.exports = {
         "as-code/development/version-restore"
       ],
     },
+    
     {
       type: "category",
       label: "Data Modeling",
@@ -113,15 +97,15 @@ module.exports = {
         {
           type: "category",
           label: "Types of Data Model",
-          link: { type: "doc", id: "as-code/aml/model" },
           items: [
             // 'docs/as-code/aml/model',
-            "as-code/aml/table-model",
-            "as-code/aml/query-model",
+            "docs/table-models",
+            "docs/transform-models",
             "as-code/query-parameters",
             "as-code/persistence",
-            "docs/storage-settings",
+            // "docs/storage-settings",
             "docs/add-metadata",
+            
           ],
         },
         // {
@@ -135,11 +119,8 @@ module.exports = {
         // },
         // 'docs/model-dependency',
         "docs/model-fields",
-        "as-code/aml/field",
         "docs/relationships",
-        "as-code/aml/relationship",
         "as-code/aml/dataset",
-        "docs/relationships-in-dataset",
         "docs/data-types",
         //'docs/persist-model',
         {
@@ -169,6 +150,32 @@ module.exports = {
     },
     {
       type: "category",
+      label: "Dataset",
+      link: { type: "doc", id: "docs/datasets" },
+      items: [
+        "docs/relationships-in-dataset",
+        "docs/data-exploration-actions",
+      ],
+    },
+    {
+      type: "category",
+      label: "Git Version Control",
+      items: [
+        "as-code/git-version-control/index",
+        "as-code/git-version-control/external-git",
+      ],
+    },
+    {
+      type: "category",
+      label: "dbt Integration",
+      items: [
+        "as-code/dbt-integration/index",
+        "as-code/dbt-integration/core",
+        "as-code/dbt-integration/cloud",
+      ],
+    },
+    {
+      type: "category",
       label: "Exploring Data",
       // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
       items: [
@@ -180,7 +187,7 @@ module.exports = {
         "docs/query-editor",
         {
           type: "category",
-          label: "Getting Started",
+          label: "Explore with AQL",
           link: { type: "doc", id: "as-code/amql/aql-getting-started" },
           items: [
             "as-code/amql/enabling-aql",
