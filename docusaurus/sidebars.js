@@ -94,33 +94,21 @@ module.exports = {
       items: [
         "docs/modeling/intro",
         "docs/data-model",
+        "docs/table-models",
         {
           type: "category",
-          label: "Types of Data Model",
+          label: "Transform Model",
+          link: { type: 'doc', id: 'docs/transform-models' },
           items: [
-            // 'docs/as-code/aml/model',
-            "docs/table-models",
-            "docs/transform-models",
+            { type: 'doc', id: 'docs/transform-models', label: "Definition" },
             "as-code/query-parameters",
-            "as-code/persistence",
-            // "docs/storage-settings",
-            "docs/add-metadata",
-            
+            "docs/storage-settings",
           ],
         },
-        // {
-        //   type: "category",
-        //   label: "Types of Data Models ",
-        //   items: [
-        //     // "docs/table-models",
-        //     // "docs/import-models",
-        //     // "docs/transform-models",
-        //   ],
-        // },
         // 'docs/model-dependency',
+        "docs/add-metadata",
         "docs/model-fields",
         "docs/relationships",
-        "as-code/aml/dataset",
         "docs/data-types",
         //'docs/persist-model',
         {
@@ -153,6 +141,7 @@ module.exports = {
       label: "Dataset",
       link: { type: "doc", id: "docs/datasets" },
       items: [
+        "as-code/aml/dataset",
         "docs/relationships-in-dataset",
         "docs/data-exploration-actions",
       ],
