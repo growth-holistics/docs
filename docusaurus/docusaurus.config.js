@@ -70,7 +70,7 @@ module.exports = {
         },
         {
           to: '/as-code/amql/',
-          label: 'AMQL Reference',
+          label: 'AMQL',
           activeBasePath: 'as-code',
           position: 'left',
         },

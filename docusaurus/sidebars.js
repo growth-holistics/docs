@@ -12,7 +12,7 @@ module.exports = {
         "docs/key-concepts",
         {
           type: "category",
-          collapsed: false,
+          // collapsed: false,
           label: "Product Versions",
           link: {type: "doc", id: "docs/product-versions"},
           items: [
