@@ -2,6 +2,7 @@
 title: "Holistics Docs"
 slug: /docs/
 sidebar_label: 'Introduction'
+description: "Define your BI logic as code. Go through proper review process. Check into Git version control."
 ---
 
 Learn how to use Holistics to allow everyone in your organization to **get the business data they need without bothering technical teams**.
@@ -18,7 +19,6 @@ In a nutshell: Holistics let data teams pre-define business metrics and data log
 Behind the scene, Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
 
 
-
 ## Getting Started
 
 Read [How Holistics works](/docs/how-holistics-works.md), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
@@ -27,9 +27,9 @@ You can also watch a short [2-minute Quickstart Video](https://www.youtube.com/w
 
 Once you're ready, sign up for a trial, then head over to [Connect Database](/docs/connect/connect.md) to learn how to connect to your SQL database.
 
-## Walk-through Tutorial on Sample Database
+<!-- ## Walk-through Tutorial on Sample Database
 
-If you want a step-by-step walkthrough of the software on a sample database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started.md). Here we show you step-by-step on how to build reports on Holistics using a movies database.
+If you want a step-by-step walkthrough of the software on a sample database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started.md). Here we show you step-by-step on how to build reports on Holistics using a movies database. -->
 
 ## Product Roadmap
 
@@ -46,4 +46,7 @@ Don't just learn from us Holistics, learn from other Holistics users too :). Che
 
 ## Using older version of Holistics?
 
-This documentation site covers Holistics 3.0 and above. If you're using Holistics 2.0, please go to [Docs for Holistics 2.0](https://docs-v2.holistics.io).
+This documentation site covers Holistics 4.0. If you're using an earlier version, please refer to the following docs sites:
+
+-  [Docs for Holistics 2.0](https://docs-v2.holistics.io)
+- Docs for Holistics 3.0

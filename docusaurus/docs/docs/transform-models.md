@@ -29,15 +29,8 @@ In Holistics, a Transform Model (or SQL Model) is a data model created from a SQ
 
 ## Creating Transform Model
 
-<Tabs defaultValue="3.0"
-values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
-]}>
 
-  <TabItem value="3.0">
-
-  ### Create 3.0 Transform Model
+<!-- ### Create 3.0 Transform Model
 
 To create a Transform Model in Holistics 3.0:
 
@@ -54,13 +47,13 @@ The syntax depends on your database's SQL flavor (in the example above, we used 
 
 * **Model reference:** <code>{{ #model_name as alias }}</code> instead of select directly from tables. This is required so that Holistics's engine can recognize the other models that your transformation depends on.
 
-* **Field reference:** <code>{{ #alias.field_name }}</code> or <code>{{ #model_name.field_name }}</code> . This is to ensure Holistics's engine to pickup only necessary fields, and to make use of any Calculated Fields/Measures you pre-created on any of the referenced models.
+* **Field reference:** <code>{{ #alias.field_name }}</code> or <code>{{ #model_name.field_name }}</code> . This is to ensure Holistics's engine to pickup only necessary fields, and to make use of any Calculated Fields/Measures you pre-created on any of the referenced models. -->
 
 
 
 <!-- ![](https://cdn.holistics.io/docs/readme/66ef5d4-cfd982b-edit_model_from_sql.gif) -->
 
-In your SQL query, it is recommended that you should reference directly to other data models, instead of querying the physical table. Doing this will:
+<!-- In your SQL query, it is recommended that you should reference directly to other data models, instead of querying the physical table. Doing this will: -->
 
 <!-- ```
 select
@@ -73,128 +66,88 @@ select
   group by 1
 ``` -->
 
-
-
-- Decouple the logical and physical aspect of the database. You woulnd't be able to worry about whether there exists an `orders_master` table in the underlying database.
+<!-- - Decouple the logical and physical aspect of the database. You woulnd't be able to worry about whether there exists an `orders_master` table in the underlying database.
 - Let Holistics build a proper dependency graph between the data models, helping with data flow.
 
 
-Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](/docs/modeling/query-syntax).
-
-  </TabItem>
-
-  <TabItem value="4.0">
-
-  ### Create 4.0 Transform Model
-
-  <Admonition type="info">
-      <p>  Please refer to <a href="/as-code/aml/query-model">AML Query Model Reference</a> to learn more about all available parameters and example usage.</p>
-  </Admonition>
+Holistics will compile the query into valid SQL syntax of your database. For more details on the syntax, please visit [Data Modeling Syntax](/docs/modeling/query-syntax). -->
 
 
-  Go to **Modeling 4.0** tab to create a Transform Model (or Query Model) in Holistics 4.0:
+<Admonition type="info">
+    <p>  Please refer to <a href="/as-code/aml/query-model">AML Query Model Reference</a> to learn more about all available parameters and example usage.</p>
+</Admonition>
 
-  1. Create a new model `my_query_model.model.aml` in your AML project.
-  2. Create the model definition using Query Model syntax.
-  3. (Optional) Click *Preview* to enter Preview mode. This is useful to verify that your Transform Model behaves correctly.
-  4. Click *Save*.
-  5. Click *Deploy to production* to make your new model live.
+
+Go to **Modeling 4.0** tab to create a Transform Model (or Query Model) in Holistics 4.0:
+
+1. Create a new model `my_query_model.model.aml` in your AML project.
+2. Create the model definition using Query Model syntax.
+3. (Optional) Click *Preview* to enter Preview mode. This is useful to verify that your Transform Model behaves correctly.
+4. Click *Save*.
+5. Click *Deploy to production* to make your new model live.
 
 ![](https://cdn.holistics.io/docs/aml/add_query_model.png)
 
+#### Query Model Syntax
 
-  #### Query Model Syntax
+```jsx
+Model model_name {
+  type: 'query'
+  label: "Model Label"
+  description: ""
+  owner: 'user@your-domain.com'
+  data_source_name: 'data_source_name'
 
-  ```jsx
+  models: [model_a, model_b]
+  query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
 
-  Model model_name {
-    type: 'query'
-    label: "Model Label"
-    description: ""
-    owner: 'user@your-domain.com'
-    data_source_name: 'data_source_name'
-
-    models: [model_a, model_b]
-    query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
-
-    dimension dimension_name_1 {
-      // dimension 1 definition
-      label: 'Dimension Label 1'
-      type: 'text | number | date | datetime | truefalse'
-      description: 'Field Description'
-      hidden: true|false
-      definition: @sql {{#SOURCE.column_name}};;
-    }
-
-    measure measure_name_1 {
-      // measure 1 definition
-      label: 'Measure Name'
-      type: 'number | date | datetime'
-      definition: @sql {{#SOURCE.column_name}};;
-      aggregation_type: 'count | count_distinct | sum | avg'
-    }
-
+  dimension dimension_name_1 {
+    // dimension 1 definition
+    label: 'Dimension Label 1'
+    type: 'text | number | date | datetime | truefalse'
+    description: 'Field Description'
+    hidden: true|false
+    definition: @sql {{#SOURCE.column_name}};;
   }
-  ```
 
-  </TabItem>
-</Tabs>
+  measure measure_name_1 {
+    // measure 1 definition
+    label: 'Measure Name'
+    type: 'number | date | datetime'
+    definition: @sql {{#SOURCE.column_name}};;
+    aggregation_type: 'count | count_distinct | sum | avg'
+  }
+}
+```
 
 ## Storage Settings (or Model Persistence)
 
 When defining your Transform Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled intervals, the models' SQL query will be executed, and write the results into a database table.
 
+<Admonition type="info">
+    <p>  Please refer to <a href="as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
+</Admonition>
 
-<Tabs defaultValue="3.0"
-values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
-]}>
+To turn on Storage Settings (or Persistence) for your AML Model, simply add `persistence:` param to your query model
 
-  <TabItem value="3.0">
+```jsx
+  Model orders {
+  type: 'query'
+  label: "Orders"
+  data_source_name: 'demodata'
+  owner: 'analyst@holistics.io'
 
-  ### Enable Storage Settings for Holistics 3.0
+  query: @sql SELECT * FROM ecommerce.orders ;;
 
-  You can choose to persist your model by toggling the `Enable Settings` option.
+  persistence: // ... your selected Persistence mode
 
-  To learn more about all available Storage Modes, please visit [Model Storage Settings](storage-settings).
-
-  ![Enable Storage Settings](https://cdn.holistics.io/docs/storage-settings.png)
-
-
-  </TabItem>
-
-  <TabItem value="4.0">
-
-  <Admonition type="info">
-      <p>  Please refer to <a href="as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
-  </Admonition>
-
-  ### Enable Storage Settings (Model Persistence) for Holistics 4.0
-
-  To turn on Storage Settings (or Persistence) for your AML Model, simply add `persistence:` param to your query model
-
-  ```jsx
-    Model orders {
-    type: 'query'
-    label: "Orders"
-    data_source_name: 'demodata'
-    owner: 'khai@holistics.io'
-
-    query: @sql SELECT * FROM ecommerce.orders ;;
-
-    persistence: // ... your selected Persistence mode
-
-    dimension id {
-      label: 'Id'
-      type: 'number'
-    }
-    // dimension ...
+  dimension id {
+    label: 'Id'
+    type: 'number'
   }
-
-  ```
-  </TabItem>
-</Tabs>
+  // dimension ...
+}
+```
 
 <!-- ![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png) -->
 

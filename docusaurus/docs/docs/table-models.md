@@ -27,30 +27,6 @@ It is important to note that Holistics only allows at most **100 Table Models to
 There is **no limit** on how many Table Models you can create on your account.
 :::
 
-<Tabs defaultValue="3.0"
-values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
-]}>
-
-<TabItem value="3.0">
-
-### Creating 3.0 Table Model
-
-To create Table Models, at the Data Modeling page, click Create (or the **+** button next to the folders on the left panel) → Add Data Model From Database Table
-
-The model structure will reflect the table structure:
-
-- Columns in the table will be added into models as Base Dimensions.
-- Data type of the table columns will be scanned and mapped to one of [Holistics's data types](/docs/data-types.md).
-
-![](https://cdn.holistics.io/docs/readme/c54f189-create_base_model.gif)
-
-</TabItem>
-
-<TabItem value="4.0">
-
-### Creating 4.0 Table Model
 
 <Admonition type="info">
         <p>  Please refer to <a href="as-code/aml/table-model">AML Table Model Reference</a> to learn more about all available parameters and their example usage.</p>
@@ -95,9 +71,6 @@ Model model_name {
 }
 ```
 
-</TabItem>
-
-</Tabs>
 
 ## Refreshing Table Model
 
