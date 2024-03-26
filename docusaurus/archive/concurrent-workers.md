@@ -83,7 +83,7 @@ Since the decision of load times depends on the query runtime and concurrent wor
 
 Outside of concurrency, our workers are typically **not the bottleneck** of the data loading time (or negligible impact). They don't process or compute any data. They basically just wait for your query results to be returned from your database before they visualize it in your browser. The time it takes to process these queries depends on the time your database takes to process each query, which is mainly a function of (i) your data warehouse performance and (ii) whether the query is complex/expensive/longrunning. 
 
-In the case of the latter (long-running query), you can use Holistics to set up materialized views to automatically persist the results of the query (Transform Model) into your data warehouse physically (storage settings docs). So anyone querying a dataset or dashboard with this (persisted) model will query the results of the physical table instead of running the query at the time of accessing it. This might help in some cases to speed up query time.
+In the case of the latter (long-running query), you can use Holistics to set up materialized views to automatically persist the results of the query (Query Model) into your data warehouse physically (storage settings docs). So anyone querying a dataset or dashboard with this (persisted) model will query the results of the physical table instead of running the query at the time of accessing it. This might help in some cases to speed up query time.
 
 > ***Note***: Within the Holistics app, you can get real-time data on how your jobs are performing at [this](https://secure.holistics.io/manage/jobs).
 > 

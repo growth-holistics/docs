@@ -22,6 +22,6 @@ You can consider replacing the WITH clause (subqueries) with temporary tables. T
 
 There's a few ways to do this:
 * Using BigQuery console to create [materialized view](https://cloud.google.com/bigquery/docs/materialized-views-intro)
-* Using Holistics Modeling UI to create [transform models](/docs/transform-models.md) in Holistics.
+* Using Holistics Modeling UI to create [query models](/docs/query-models.md) in Holistics.
 
-Note: When using Transform Model, remember to turn on Persisted Storage setting so that the resultset is written back into a BigQuery table.
+Note: When using Query Model, remember to turn on Persisted Storage setting so that the resultset is written back into a BigQuery table.

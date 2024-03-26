@@ -22,14 +22,14 @@ If you click in a model file, the metadata shows you how the model is used in th
 - With [Table Models](/docs/table-models) created from database tables, the name is automatically generated and cannot be changed.
 - With [Import Models](/docs/import-models), the name is automatically generated but you can edit it to your likings when using Data Import.
     
-    Just simply click on **Model name** to rename my import model:
+    Just simply click on **Model name** to rename my import model:
     
 
 ![Rename my import model](https://res.cloudinary.com/holistics/image/upload/v1586765811/Untitled_1_sxwmjp.png)
 
-- As for [Transform Model](/docs/transform-models), you can click on the "Input Model Name" box to name a model when you first created it. Please note that Holistics has not supported renaming a transform model after you have created it. .
+- As for [Query Model](/docs/query-models.md), you can click on the "Input Model Name" box to name a model when you first created it. Please note that Holistics has not supported renaming a query model after you have created it. .
 
-![Input Model Name when creating transform model](https://holistics-cdn.s3.amazonaws.com/docs/data_transform/doc-create-transform-model-edit-name.png)
+![Input Model Name when creating query model](https://holistics-cdn.s3.amazonaws.com/docs/data_transform/doc-create-transform-model-edit-name.png)
 
 ### Model label
 

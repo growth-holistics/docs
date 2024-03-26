@@ -26,7 +26,7 @@ Because of this, you don't know how to pull data from database B for Holistics m
 
 ### Create database views in db1 that refer to tables in db2
 
-This is a workaround that we can implement at the moment. Instead of creating a 'table model' to link to a database table, you can create a [Query Model](/docs/transform-models.md)
+This is a workaround that we can implement at the moment. Instead of creating a 'table model' to link to a database table, you can create a [Query Model](/docs/query-models.md)
 
 ```jsx
 Model users_db2 {

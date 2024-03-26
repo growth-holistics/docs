@@ -24,16 +24,16 @@ JSON objects typically have 2 types of data structures that we need to deal with
 If you are **dealing with non-array JSON**, the solution can be either:
 
 - Create **Custom Field** that accesses the specific value inside the nested object, or
-- Flatten the nested object into a separate model using Holistics **SQL Transform Model**
+- Flatten the nested object into a separate model using Holistics **SQL Query Model**
 
-If you are **dealing with a JSON array**, the solution is to unnest the array into a separate table, and join them along with the original table. We can do this using Holistics **SQL Transform Model** feature as well.
+If you are **dealing with a JSON array**, the solution is to unnest the array into a separate table, and join them along with the original table. We can do this using Holistics **SQL Query Model** feature as well.
 
 ## Handling non-array JSON objects
 
 **With with non-array JSON**, we can either:
 
 - Create **Custom Field** that extracts specific values from the JSON object, or
-- Flatten the nested object into a separate model using **[Holistics SQL Transform Model](/docs/transform-models)**.
+- Flatten the nested object into a separate model using **[Holistics SQL Query Model](/docs/query-models.md)**.
 
 ![](https://cdn.holistics.io/docs/handle-nested-json/high-level.png)
 
@@ -182,7 +182,7 @@ from {{ #inventories_proper inv }}
 
 
 
-Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **order_info** column into a separate **[Query Model (Transform Model)](/as-code/aml/query-model)**, **order_info**.
+Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **order_info** column into a separate **[Query Model (Query Model)](/as-code/aml/query-model)**, **order_info**.
 
 <img src="https://cdn.holistics.io/docs/handle-nested-json/table.png" width="200" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
@@ -196,7 +196,7 @@ Given that your **orders** table contains a column **info** that is of JSON type
 
   ![](https://cdn.holistics.io/docs/handle-nested-json/03.png)
 
-3. Let's build a [Query Model (Transform Model)](/as-code/aml/query-model) from this **Table Model**. The syntax for this model is as below.
+3. Let's build a [Query Model (Query Model)](/as-code/aml/query-model) from this **Table Model**. The syntax for this model is as below.
 
   ```sql
   select
@@ -339,7 +339,7 @@ Here's the full animated video of the steps:
         ({{ #SOURCE.info }} -> 'tags') as tags;;
     }
   ```
-  4. Let's build a [Query Model (Transform Model)](/as-code/aml/query-model) to unnested the values in the JSON array of the newly-created dimension above. The syntax for this model is as below.
+  4. Let's build a [Query Model (Query Model)](/as-code/aml/query-model) to unnested the values in the JSON array of the newly-created dimension above. The syntax for this model is as below.
 
     ```sql
       select
@@ -349,7 +349,7 @@ Here's the full animated video of the steps:
         {{ #public_posts }},
         json_array_elements({{ #public_posts.tags }} :: json) as tags_unnested
     ```
-   ![Create a Transform Model to unnested JSON array values](https://cdn.holistics.io/docs/handle-nested-json/transform_model_unnested_array.png)
+   ![Create a Query Model to unnested JSON array values](https://cdn.holistics.io/docs/handle-nested-json/transform_model_unnested_array.png)
 
   5. Finally, create a **Dataset** that contains the **Query Model** created in step 5 `post_info_unnested.model.aml` and the original **Table Model** in step 1 `public_posts.model.aml`.
 

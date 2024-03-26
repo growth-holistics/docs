@@ -101,10 +101,9 @@ module.exports = {
         "docs/table-models",
         {
           type: "category",
-          label: "Transform Model",
-          link: { type: 'doc', id: 'docs/transform-models' },
+          label: "Query Model",
+          link: { type: 'doc', id: 'docs/query-models' },
           items: [
-            // { type: 'doc', id: 'docs/transform-models', label: "Definition" },
             "as-code/query-parameters",
             "docs/storage-settings",
           ],
