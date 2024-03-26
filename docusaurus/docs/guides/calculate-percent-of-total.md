@@ -60,7 +60,7 @@ Particularly, we need to take the Sum of sale quantities for each category and d
 
 $\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨𝐮𝐩\space 𝐛𝐲\space(category,country,date) \over 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨𝐮𝐩\space 𝐛𝐲\space(date)}$
 
-### Using transform model
+### Using query model
 
 1. First, we build the `percent_of_total_per_category (category, total_by_cate, total)` model where `total_by_cate` measures how many quantities are in each category, and `total` is the total sales of all categories in the denominator.
 
@@ -111,7 +111,7 @@ Go to "Styles" to enable your Column Totals and Sub Total. Now you have all your
 
 #### Using Pie/Donut Chart
 
-To display a set of categories’ proportions or percentages of the total per **one attribute**, you can just simply use a pie chart or donut chart. There is no need to use the transform model to first work out the percentage of the pie chart that each category should occupy. You can just let the visualization do the percent of total calculation by itself.
+To display a set of categories’ proportions or percentages of the total per **one attribute**, you can just simply use a pie chart or donut chart. There is no need to use the query model to first work out the percentage of the pie chart that each category should occupy. You can just let the visualization do the percent of total calculation by itself.
 
 The percentages will be listed in the legend, alongside the records to which they belong. Under "Styles", enable "Show percentage" to display the percentage that the sectors represent instead of the raw value.
 
@@ -238,9 +238,9 @@ Right now, the filter can only be mapped to one field in one data model of the d
 
 ### Percentage options
 
-Computing a percentage involves specifying a total on which the percentage is based. With this transform model, you can choose many different options: based on the entire table, a column, and a row.
+Computing a percentage involves specifying a total on which the percentage is based. With this query model, you can choose many different options: based on the entire table, a column, and a row.
 
-For example, in use case 2, each measure on the table is expressed as a percentage of the total for the column. The values within the "percentage" column add up to 100%. Based on the ways that you build the transform models and link them, you can also set each measure on the worksheet so that it is expressed as a percentage of the total for the row or for the entire table.
+For example, in use case 2, each measure on the table is expressed as a percentage of the total for the column. The values within the "percentage" column add up to 100%. Based on the ways that you build the query models and link them, you can also set each measure on the worksheet so that it is expressed as a percentage of the total for the row or for the entire table.
 
 ### Preserve “Percent of Total” when using dashboard filter
 

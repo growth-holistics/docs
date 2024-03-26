@@ -5,7 +5,7 @@ sidebar_label: AML Persistence
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Storage Settings (or Persistence)](/docs/storage-settings)
-- [Create Storage Settings (or Persistence) for 4.0 Query Model](/docs/transform-models#enable-storage-settings-model-persistence-for-holistics-40)
+- [Create Storage Settings (or Persistence) for Query Models](/docs/query-models.md#enable-storage-settings-model-persistence-for-holistics-40)
 :::
 
 import Tabs from '@theme/Tabs';

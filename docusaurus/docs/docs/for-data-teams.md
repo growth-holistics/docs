@@ -22,7 +22,7 @@ With [Holistics's Data Modeling layer](https://docs.holistics.io/docs/data-model
 
 ![transform data](https://res.cloudinary.com/holistics/image/upload/v1586856673/create_transform_model_wwvpzz.gif "transform data")
 
-Data builders can build reusable data components from the imported raw data, perform complex data cleaning and standardize them with the Transform Model. Every transformation in Holistics is run against your Data Warehouse, so you can leverage both its storage and processing power.
+Data builders can build reusable data components from the imported raw data, perform complex data cleaning and standardize them with the Query Model. Every transformation in Holistics is run against your Data Warehouse, so you can leverage both its storage and processing power.
 
 ## Manage your data pipeline
 

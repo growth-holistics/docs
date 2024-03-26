@@ -57,7 +57,7 @@ To perform the cumulative calculation, in this guide we'll be using the self-joi
 
 Our first step will be to create an `ordering` column. Besides being simpler for a lot of `JOIN`-related transformations, it's also easier for humans to read (especially when timestamps between transactions are too similar).
 
-We create a Transform Model (which we'll name `rt_prepped`) with this simple code:
+We create a Query Model (which we'll name `rt_prepped`) with this simple code:
 
 ```sql
 select

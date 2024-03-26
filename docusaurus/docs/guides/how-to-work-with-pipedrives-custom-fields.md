@@ -6,7 +6,7 @@ In [A Complete Guide to Analyze Pipedrive data with Holistics for Free](https://
 
 In this guide we will walk you through the steps to handle Pipedrive's custom fields, assuming that you are:
 
-* Familiar with how Import Models, Transform Models and Datasets work.
+* Familiar with how Import Models, Query Models and Datasets work.
 * Familiar with SQL.
 * Comfortable with viewing source HTML of webpages (optional).
 
@@ -98,7 +98,7 @@ Head back to the Data Modeling page. Now we need to write a SQL transformation t
 
 In this example, we are using BigQuery. The exact query will be different in other SQL flavors like PostgreSQL, but the logic remains the same.
 
-Click Save, and now you have a new Transform Model (let's name it `unnested_deal_sources`). Next, set up a**n n - 1** relationship between this model and the original `pipedrive_deals` model to use it in the exploration dataset.
+Click Save, and now you have a new Query Model (let's name it `unnested_deal_sources`). Next, set up a**n n - 1** relationship between this model and the original `pipedrive_deals` model to use it in the exploration dataset.
 
 ![](https://res.cloudinary.com/holistics/image/upload/v1591170261/Untitled_12_xwvg0t.png)
 
