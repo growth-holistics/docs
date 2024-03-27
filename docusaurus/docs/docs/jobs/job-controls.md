@@ -80,6 +80,7 @@ Please refer to [Disable Dashboard Auto-run](/docs/dashboards/disable-dashboard-
 This approach cannot be done from your side since this action will require our support engineer to adjust the queue size.
 
 If you think that your current default slot (2 concurrent jobs for data transforms for example) is not enough for your operation, please contact us via support@holistics.io and we will process your request.
+Note that it may add additional billing/commercial terms to your Holistics subscription.
 
 
 References:
