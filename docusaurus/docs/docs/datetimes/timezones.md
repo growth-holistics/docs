@@ -61,7 +61,7 @@ To prevent unnecessary dashboard loading when users initially open it, we advise
 Similarly, you can also set the default timezone for an embedded dashboard, and allow viewers to flexibly change the timezone as follows:
 
 <figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" autoplay="autoplay" muted loop controls>
+    <video src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" autoplay="autoplay" muted loop controls width="2030" height="1080">
     </video>
 </figure>
 

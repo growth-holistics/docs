@@ -21,7 +21,7 @@ For example, you might want to use a **running sum** to calculate the accumulate
 - Click Get Result.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/running-total/running-total-setup-viz.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/running-total/running-total-setup-viz.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
   </video>
 </figure>
 

@@ -83,11 +83,11 @@ In order to include items with no data, you can toggle on the option `Show rows
  under `STYLE` > `Others` in our Visualization Settings. Please refer to the video below:
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
 </figure>
 
 <!--<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls width="1280" height="720"></video>
 </figure> -->
 
 

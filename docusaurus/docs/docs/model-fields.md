@@ -40,7 +40,7 @@ To add a custom dimension:
 <!-- <img alt="calculated fields" title="calculated fields" src="https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif" width="1440" height="793" /> -->
 
 <!-- <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/model-fields/create-measure.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/model-fields/create-measure.mp4" autoplay="autoplay" muted loop controls width="1440" height="792"></video>
 </figure> -->
 
 <!-- I can also make use of my aforementioned fields by creating another field named **Age Group** based on their age:  -->
@@ -48,7 +48,7 @@ To add a custom dimension:
 <!-- <img alt="calculated field" title="calculated field" src="https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif" width="1440" height="793" /> -->
 
 <!-- <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/model-fields/create-measure-2.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/model-fields/create-measure-2.mp4" autoplay="autoplay" muted loop controls width="1440" height="792"></video>
 </figure> -->
 
 <!--### Important Notes
@@ -113,14 +113,14 @@ Similarly, I can create a simple Measure on **contestants** model to count the n
 <!-- <img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586771605/measure1_spw0lw.gif" width="1440" height="793" /> -->
 
 <!-- <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model.mp4" autoplay="autoplay" muted loop controls width="1440" height="792"></video>
 </figure>
 
 
 Or something more interesting, like the average gift value of young winners (this will combine a base field **Gift Price** and the **Age Group** field I created earlier):
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model-2.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model-2.mp4" autoplay="autoplay" muted loop controls width="1440" height="792"></video>
 </figure> -->
 
 <!-- <img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif" width="1440" height="793" /> 

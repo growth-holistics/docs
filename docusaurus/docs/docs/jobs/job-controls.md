@@ -46,7 +46,7 @@ In the <a href="/docs/settings#how-to-access-administration-settings" target="_b
     <b>Demo</b>
   </summary>
 
-<video controls src="https://cdn.holistics.io/docs/jobs/auto-cancellation-for-unused-jobs.mp4" type="video/mp4">
+<video controls src="https://cdn.holistics.io/docs/jobs/auto-cancellation-for-unused-jobs.mp4" type="video/mp4" width="2560" height="1440">
 </video>
 </details>
 

@@ -34,7 +34,7 @@ values={[
   ### Dashboard Date Drill (New)
 
 <figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls>
+    <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls width="1920" height="1126">
     </video>
 </figure>
 
@@ -76,7 +76,7 @@ values={[
 ### Dashboard Date Drill (Legacy)
 
   <figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" autoplay="autoplay" muted loop controls>
+    <video src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" autoplay="autoplay" muted loop controls width="1916" height="1028">
     </video>
   </figure>
 
@@ -86,7 +86,7 @@ values={[
 - With Dashboard Date Drill, you change the time granularity of *all reports* in the dashboard that meet the requirements specified in [Date Drill requirements](#date-drill-requirements).
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/Drill/dashboard-date-drill.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/Drill/dashboard-date-drill.mp4" autoplay="autoplay" muted loop controls width="1916" height="1028">
   </video>
 </figure>
 

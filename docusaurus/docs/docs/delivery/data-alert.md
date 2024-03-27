@@ -17,7 +17,7 @@ Then fill in the following sections:
 - **Alert destination and message**: Select the channel you want to send the alert to (Email/Slack) and the message you want to include in the alert.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-setup-demo.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-setup-demo.mp4" autoplay="autoplay" muted loop controls width="3358" height="1886">
   </video>
 </figure>
 

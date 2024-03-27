@@ -8,7 +8,7 @@ description: "Configure export settings for your Embedded Analytics"
 To set up general settings for your Embedded Analytics, refer to the following:
 
 <figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/other-config/Hide_headerfilter.mp4" autoplay="autoplay" muted loop controls>
+    <video src="https://cdn.holistics.io/docs/other-config/Hide_headerfilter.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080">
     </video>
 </figure>
 

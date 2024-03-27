@@ -62,7 +62,7 @@ You can save your dashboard as a **PDF** or **PNG** file
 Beside downloading dashboard as a local file, you can also have them delivered to your colleagues or clients via **Email, Slack, Google Sheet, or SFTP**.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
 </figure>
 
 After configuring the required fields, click **Send** to export data to your preferred channels.

@@ -47,7 +47,7 @@ By default, Holistics will select **Sum** as the aggregate function. You can cha
 Click **Apply**, then **Get Results**.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/filter-top-n/doc-filter-top-n-demo.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/filter-top-n/doc-filter-top-n-demo.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
   </video>
 </figure>
 
