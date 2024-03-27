@@ -19,4 +19,5 @@ Please check out these resources:
   * [Data Caching](/docs/data-caching)
   * [Model Persistence](/docs/query-models.md#storage-settings-or-model-persistence)
 * [FAQs](/guides/performance/faqs)
+* [Status Page](https://status.holistics.io/)
 
