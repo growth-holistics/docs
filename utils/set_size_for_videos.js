@@ -9,6 +9,7 @@ const probe = require('ffprobe-client')
 const { parse } = require('node-html-parser')
 const { glob } = require('glob')
 
+const chalk = require('chalk')
 const fs = require('fs');
 const { join } = require('path')
 
@@ -18,6 +19,7 @@ function replace (file) {
   return new Promise((resolve, reject) => {
     fs.readFile(file, 'utf8', (err, content) => {
       if (err) {
+        console.error(chalk.red('Read error'), file, err)
         reject(err);
         return;
       }
@@ -26,7 +28,7 @@ function replace (file) {
       const probePromises = [];
 
       // collect and probe videos
-      content.replace(regex, (match) => {
+      [...content.matchAll(regex)].forEach(([match]) => {
         const video = parse(match, { voidTag: { closingSlash: true } }).childNodes[0]
 
         if (video.getAttribute('width') || video.getAttribute('height')) return;
@@ -39,14 +41,14 @@ function replace (file) {
           }
         }
         if (!src) {
-          console.error(match, 'src not found')
+          console.error(file, match, chalk.yellow('src not found'))
           return;
         }
 
         const pp = probe(src).then(info => {
           const videoStream = info.streams.find(s => s.codec_type === 'video')
           if (!videoStream) {
-            console.error(match, 'video stream not found', info)
+            console.error(file, match, chalk.red('video stream not found'), info)
             return;
           }
           // TODO: handle video rotation
@@ -59,7 +61,7 @@ function replace (file) {
             html: video,
           }
         }).catch(err => {
-          // console.error(match, err)
+          console.error(file, match, chalk.red('cannot probe info'), err)
         })
         probePromises.push(pp)
         return match;
@@ -74,6 +76,11 @@ function replace (file) {
 
           const { meta, html } = info;
 
+          if (html.getAttribute('style')?.includes('{{')) {
+            console.error(file, match, chalk.yellow('skipped because cannot parse mdx'), `width="${meta.width}" height="${meta.height}"`)
+            return match;
+          }
+
           html.setAttribute('width', meta.width)
           html.setAttribute('height', meta.height)
 
@@ -82,6 +89,7 @@ function replace (file) {
 
         fs.writeFile(file, replaced, (err) => {
           if (err) {
+            console.error(chalk.red('Write error'), file, err)
             reject(err);
           } else {
             resolve();
@@ -99,7 +107,7 @@ async function main () {
   ].flat(1)
 
   const filePromises = files.map(f => replace(f))
-  await Promise.all(filePromises)
+  await Promise.allSettled(filePromises)
 }
 
 main();

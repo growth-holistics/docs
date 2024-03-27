@@ -4,6 +4,7 @@
   "main": "index.js",
   "license": "MIT",
   "dependencies": {
+    "chalk": "4",
     "ffprobe-client": "^1.1.6",
     "glob": "^10.3.10",
     "node-html-parser": "^6.1.12"

@@ -4,17 +4,93 @@
  */
 
 const probe = require('probe-image-size')
+const { parse } = require('node-html-parser')
 const { glob } = require('glob')
 
+const chalk = require('chalk')
 const fs = require('fs');
 const { join } = require('path')
 
-const regex = /\!\[([^\]]*)\]\(([^) ]*) *(.*)\)/g
+const regexMd = /\!\[([^\]]*)\]\(([^) ]*) *(.*)\)/g
+const regexHtml = /<img .*?>(.*?<\/img>)?/g
 
-function replace (file) {
+function replaceHtml (file) {
   return new Promise((resolve, reject) => {
     fs.readFile(file, 'utf8', (err, content) => {
       if (err) {
+        console.error(chalk.red('Read error'), file, err)
+        reject(err);
+        return;
+      }
+
+      const imgInfoMap = {};
+      const probePromises = [];
+
+      // collect and probe videos
+      [...content.matchAll(regexHtml)].forEach(([match]) => {
+        const img = parse(match, { voidTag: { closingSlash: true } }).childNodes[0]
+
+        if (img.getAttribute('width') || img.getAttribute('height')) return;
+
+        const src = img.getAttribute('src')
+        if (!src) {
+          console.error(file, match, chalk.yellow('src not found'))
+          return;
+        }
+
+        const pp = probe(src).then(info => {
+          imgInfoMap[match] = {
+            meta: {
+              width: info.width,
+              height: info.height,
+            },
+            html: img,
+          }
+        }).catch(err => {
+          console.error(file, match, chalk.red('cannot probe info'), err)
+        })
+        probePromises.push(pp)
+        return;
+      })
+
+      // wait for probing
+      Promise.all(probePromises).then(() => {
+        // actually replace the image elements
+        const replaced = content.replace(regexHtml, (match) => {
+          const info = imgInfoMap[match];
+          if (!info) return match;
+
+          const { meta, html } = info;
+
+          if (html.getAttribute('style')?.includes('{{')) {
+            console.error(file, match, chalk.yellow('skipped because cannot parse mdx'), `width="${meta.width}" height="${meta.height}"`)
+            return match;
+          }
+
+          html.setAttribute('width', meta.width)
+          html.setAttribute('height', meta.height)
+
+          return html.toString()
+        })
+
+        fs.writeFile(file, replaced, (err) => {
+          if (err) {
+            console.error(chalk.red('Write error'), file, err)
+            reject(err);
+          } else {
+            resolve();
+          }
+        })
+      });
+    })
+  })
+}
+
+function replaceMd (file) {
+  return new Promise((resolve, reject) => {
+    fs.readFile(file, 'utf8', (err, content) => {
+      if (err) {
+        console.error(chalk.red('Read error'), file, err)
         reject(err);
         return;
       }
@@ -23,20 +99,20 @@ function replace (file) {
       const probePromises = [];
 
       // collect and probe images
-      content.replace(regex, (match, alt, src, title) => {
+      [...content.matchAll(regexMd)].forEach(([match, alt, src, title]) => {
         const pp = probe(src).then(info => {
           imgInfoMap[src] = info;
         }).catch(err => {
-          console.error(src, err)
+          console.error(file, src, chalk.red('cannot probe info'), err)
         })
         probePromises.push(pp)
-        return match;
+        return;
       })
 
       // wait for probing
       Promise.all(probePromises).then(() => {
         // actually replace the image elements
-        const replaced = content.replace(regex, (match, alt, src, title) => {
+        const replaced = content.replace(regexMd, (match, alt, src, title) => {
           const info = imgInfoMap[src];
           if (!info) return match;
 
@@ -46,6 +122,7 @@ function replace (file) {
 
         fs.writeFile(file, replaced, (err) => {
           if (err) {
+            console.error(chalk.red('Write error'), file, err)
             reject(err);
           } else {
             resolve();
@@ -62,8 +139,8 @@ async function main () {
     await glob(join(__dirname, '../docusaurus/release-notes', '**/*.md')),
   ].flat(1)
 
-  const filePromises = files.map(f => replace(f))
-  await Promise.all(filePromises)
+  await Promise.allSettled(files.map(f => replaceHtml(f)))
+  await Promise.allSettled(files.map(f => replaceMd(f)))
 }
 
 main();
