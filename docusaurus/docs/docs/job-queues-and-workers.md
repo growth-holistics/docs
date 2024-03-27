@@ -85,7 +85,7 @@ Below is the default list of job queues and their default worker count. This is 
   </tr>
   <tr>
     <td>Report</td>
-    <td>15</td>
+    <td>20</td>
     <td>Execute report/widget</td>
   </tr>
   <tr>
@@ -156,11 +156,15 @@ Below is the default list of job queues and their default worker count. This is 
 </tbody>
 </table>
 
-If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md)for more information.
+If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
 
 Your account’s configuration might be different from the default above. Please contact us by sending an email to [support@holistics.io](mailto:support@holistics.io) to find out your current setup.
 
 Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
+
+:::info Tip
+To view the exact number of Job Workers in your workspace, go to [Job Queues & Workers Monitoring](/docs/job-monitoring#monitoring-job-queues--workers)
+:::
 
 ### Life Cycle of a Job
 
@@ -252,17 +256,5 @@ To monitor your Holistics Jobs and Job Workers in real-time, please head to [**J
 Our core business model revolves around **internal self-service analytics**, with embedded analytics serving as a complementary add-on. We **have not**, from a commercial perspective, **accommodated** the transfer of workers or focused on supporting embedded dashboards.
 
 Additionally, you can also configure up to 8 concurrent workers for your embedded dashboards on your current plan. This can be a practical way for you to assess their effectiveness. By doing so, you'll ensure sufficient spare capacity, preventing customers from waiting for workers to be freed up when using the dashboard concurrently.
-
-### How much time will it take to process these queries?
-
-Outside of concurrency, our workers typically **do not act as the bottleneck** for data loading time, with negligible impact. They do not process or compute any data; instead, they wait for your query results to be returned from your database before visualizing it in your browser.
-
-The processing time for these queries depends on your database's performance and the query's complexity, cost, or runtime.
-
-For long-running queries, Holistics enables you to set up materialized views to automatically persist the query results (Transform Model) physically in your data warehouse. This feature speeds up query time, allowing users to access results from the physical table when querying a dataset or dashboard with the persisted model, rather than running the query at the time of access.
-
-:::info
-You can get real-time data on how your jobs are performing within the Holistics app.
-:::
 
 <!-- ### How to optimize my Job Queues and Workers? -->

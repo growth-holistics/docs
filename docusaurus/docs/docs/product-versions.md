@@ -5,14 +5,20 @@ description: "Understand the different active versions currently available in Ho
 
 This document aims to give an overview of all active product versions in Holistics.
 
+**👉 [Check your current version](/docs/check-product-version)**
+
 
 ## How many versions are there in Holistics?
-In brief, there are three main versions.
 
 ### Main Versions
+
+There are three main versions:
+
 - **Version 2.0 (SQL Reporting)**: This version involves building reports directly by writing SQL. This version is no longer being actively developed.
-- **Version 3.0 (Modelling-based Reporting)**: The key differences in this version are our modeling-centric layer, self-service analytics, modelling/datasets-based reports.
-- **Version 4.0 (3.0 + Analytics-as-code)**: Our latest, actively developing version. Its key concepts include Analytics-as-code (with AMQL development, Holistics’s Modeling & Querying languages), Git Version Control, and dbt Integration.
+- **Version 3.0 (Modelling-based Reporting)**: The key differences in this version are our modeling-centric layer, self-service analytics, modelling/datasets-based reports. This version is no longer being actively developed.
+- **Version 4.0 (3.0 + Analytics-as-code)**: Our latest, actively developing version. Its key concepts include Analytics-as-code (with AMQL development, Holistics's Modeling & Querying languages), Git Version Control, and dbt Integration.
+
+Both version 2.0 and 3.0 are currently in maintainence mode (no new feature development). If you're on these 2 versions, consider [migrating to the latest version](/as-code/3.0-to-4.0-migration.md).
 
 To differentiate these three main versions in details, please take a glance at the following table:
 
@@ -23,6 +29,13 @@ To differentiate these three main versions in details, please take a glance at t
     <th>Version 2.0</th>
     <th>Version 3.0</th>
     <th>Version 4.0</th>
+  </tr>
+  <tr>
+    <td><p><strong>Development Status</strong></p></td>
+    <td></td>
+    <td>🟠 <strong>Maintain</strong></td>
+    <td>🟠 <strong>Maintain</strong></td>
+    <td>✅ <strong>Active</strong></td>
   </tr>
   <tr>
     <td><p><strong>Data Modeling Layer</strong></p></td>
@@ -101,8 +114,4 @@ In the past, Holistics developed the two transitional versions to provide a stab
 - **Version 2.5**: A combination of 2.0 and 3.0 where you can both keep the old way to create reports from SQL and experience our Data Modeling Layer.
 - **Version 2.7:** A more stable and upgraded version than Holistics 2.5, where 2.0 and 3.0 features are used and managed separately. Hence, it provides 2.0 customers a clearer migration path to 3.0 version.
 
-Both of our transitional versions are **no longer active** and **not stable long-term**. If you're on one of these plans, to request an upgrade to **Holistics 3.0**, please fill in this [form](https://form.jotform.com/210551703814448).
-
-## What's my current version?
-
-Learn how to [check your current version](/docs/check-product-version).
+Both of our transitional versions are **no longer active** and **not stable long-term**. If you're on one of these plans, to request an upgrade to **Holistics 3.0**, please [fill in this form](https://form.jotform.com/210551703814448).

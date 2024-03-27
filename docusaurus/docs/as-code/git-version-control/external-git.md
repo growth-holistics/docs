@@ -1,21 +1,24 @@
 ---
-title: "Connect External Git Repository"
-description: "Link your own Git repository to your Holistics analytics project."
+title: "Github/Gitlab Integration"
+description: "Link Holistics project to Github/Gitlab"
 ---
 
-:::warning
-Ensure that your external Git repository is **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc.
-:::
+## Introduction
 
-_(Please note that this feature is currently in active development. If you would like to become a beta tester, please reach out to us.)_
+This page explains how you can link your Holistics project with Github/Gitlab.
 
-## Why you should connect to an external Git repository
+## Benefits
 
 - You can have a backup version of the analytics code.
 - You can apply proper data governance and quality control protocols by enforcing review (i.e [pull requests/merge requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)) before someone click _Deploy to production_.
 - You can leverage your own local editor (i.e VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently.
 
 ## How to connect to your External Git Repository
+
+:::warning
+Ensure that your external Git repository is **a bare repository**. It must not have any commit, or contain any default file like `README.md`, `LICENSE.md`, etc.
+:::
+
 
 1. Create an **empty Git repository** (without a README) on **GitHub**, **GitLab** or any Git-based version control platform of choice.
    <details><summary><b>If you use Github to initialize a new repository</b></summary>

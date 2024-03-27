@@ -19,7 +19,7 @@ Your table is actually a "date-sharded table" in BigQuery. In other words, your 
 
 At the moment, Holistics does not support creating data models on tables with sharded structures.
 
-What you can do is: create a Transform Model that query directly from your event_YYYYMMDD table, and aggregate the events into your desired level.
+What you can do is: create a Query Model that query directly from your event_YYYYMMDD table, and aggregate the events into your desired level.
 
 For example
 

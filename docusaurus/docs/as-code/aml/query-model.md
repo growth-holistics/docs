@@ -4,9 +4,8 @@ sidebar_label: 'Query Model'
 ---
 
 :::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Transform Model (Query Model)](/docs/transform-models)
-- [Create a 4.0 Transform Model (Query Model)](/docs/transform-models#create-40-transform-model)
+Related docs:
+- [Query Model](/docs/query-models.md)
 :::
 
 import Tabs from '@theme/Tabs';
@@ -14,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 ## Intro
 
-[Query Model](/docs/transform-models.md) defines a data model that sits on top of a SQL query.
+[Query Model](/docs/query-models.md) defines a data model that sits on top of a SQL query.
 
 ## Syntax Construct
 

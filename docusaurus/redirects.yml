@@ -1,6 +1,15 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+
+  # 2024-03 Rename transform to query models
+  - src: /docs/transform-models
+    dst: /docs/query-models
+
+  # 2024-03 Clean up PoP
+  - src: /guides/build-period-comparison-metrics
+    dst: /docs/reporting/period-comparison
+
   - src: /docs/date-drill
     dst: /docs/date-drills
   - src: /docs/concurrent-workers
@@ -210,12 +219,6 @@ redirects:
   - src: /guides/filter-data-in-a-dashboard
     dst: /docs/filters/
 
-  - src: /guides/transform-data
-    dst: /docs/transform-models
-
-  - src: /docs/transform-data
-    dst: /docs/transform-models
-
   - src: /docs/period-over-period
     dst: /docs/reporting/period-comparison
 
@@ -413,7 +416,7 @@ redirects:
   - src: /docs/data-source
     dst: /docs/data-connections
   - src: /docs/derived-model
-    dst: /docs/transform-models
+    dst: /docs/query-models
   - src: /docs/base-model
     dst: /docs/base-models
   - src: /docs/third-party-models
@@ -849,7 +852,7 @@ redirects:
   - src: /docs/persist-model
     dst: /docs/storage-settings
   - src: /docs/model-dependency
-    dst: /docs/transform-models#model-dependencies
+    dst: /docs/query-models#model-dependencies
   - src: /docs/query-syntax
     dst: https://docs-v2.holistics.io/docs/query-syntax
 

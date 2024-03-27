@@ -13,7 +13,7 @@ module.exports = {
   url: 'https://docs.holistics.io',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  favicon: 'img/new-favicon.ico', //Tab Logo
+  favicon: 'img/favicon.ico', //Tab Logo
   organizationName: 'holistics', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
   stylesheets: [
@@ -69,8 +69,8 @@ module.exports = {
           position: 'left',
         },
         {
-          to: '/as-code/',
-          label: 'v4.0 (as-code)',
+          to: '/as-code/amql/',
+          label: 'AMQL',
           activeBasePath: 'as-code',
           position: 'left',
         },

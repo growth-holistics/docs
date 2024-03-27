@@ -5,7 +5,7 @@ description: "This document contains information on Holistics data models' persi
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Persist Transform Model](transform-models#persisted-model)
+- [Persist Query Model](/docs/query-models.md#persisted-model)
 - [Persist Import Model](import-models)
 :::
 
@@ -18,7 +18,7 @@ Because Holistics will write data to your data warehouse with this setting, ensu
 
 :::
 
-In both Holistics's [Import Models](/docs/import-models.md) and [Transform Models](/docs/transform-models.md), Holistics writes data to your data warehouse to either make it available for querying, or to improve query performance. There are four writing modes supported in Holistics:
+In both Holistics's [Import Models](/docs/import-models.md) and [Query Models](/docs/query-models.md), Holistics writes data to your data warehouse to either make it available for querying, or to improve query performance. There are four writing modes supported in Holistics:
 
 <!-- ![](https://cdn.holistics.io/docs/v3/data-models/import-model-modes.png) -->
 
@@ -41,7 +41,7 @@ With Storage Settings enabled, when users explore or query from a SQL model, the
 
 <!-- ## Setting up Storage
 
-You can toggle Storage Settings for Transform Models and Import Settings for Import Models:
+You can toggle Storage Settings for Query Models and Import Settings for Import Models:
 
 ![](https://cdn.holistics.io/docs/readme/ecd08cc-Screenshot_1.png)
 
@@ -66,10 +66,10 @@ You may want to use Full mode if your data is small, the records change regularl
 
 **Mechanism:**
 
-This mode works similarly in both Import and Transform Models. Basically, Holistics will drop the old table in your destination if (if it already exists), and replace it with new data.
+This mode works similarly in both Import and Query Models. Basically, Holistics will drop the old table in your destination if (if it already exists), and replace it with new data.
 
 - In **Import Models**, this means the destination table will be replaced by the most recent snapshot of your source data.
-- In **Transform Model**, the destination table will be replaced by the new result set produced by the model's SQL.
+- In **Query Model**, the destination table will be replaced by the new result set produced by the model's SQL.
 
 ![](https://cdn.holistics.io/docs/data_import/full-load.png)
 
@@ -93,7 +93,7 @@ Holistics will get all records from the source, and insert them to the existing 
 
 ## Incremental mode
 
-This mode behaves differently between Import and Transform Models: it can reduce the amount of data scanned in Import Models, but cannot do so in Transform Models.
+This mode behaves differently between Import and Query Models: it can reduce the amount of data scanned in Import Models, but cannot do so in Query Models.
 
 ### In Import Models
 
@@ -129,9 +129,9 @@ How the import will work:
 
 This way, the import run time is reduced significantly because Holistics only needs to scan a section of your data, not the whole source table.
 
-### In Transform Models
+### In Query Models
 
-At the moment, Holistics Transform Model **cannot dynamically limit the range of data** it will query. The Incremental Mode can only determine which records to be inserted into the destination table.
+At the moment, Holistics Query Model **cannot dynamically limit the range of data** it will query. The Incremental Mode can only determine which records to be inserted into the destination table.
 
 How it works:
 
@@ -171,7 +171,7 @@ This means **the whole source table is still scanned**, and the process can be p
 
 ## Upsert mode
 
-This mode also behaves differently between Import and Transform Models.
+This mode also behaves differently between Import and Query Models.
 
 ### In Import Models
 
@@ -208,11 +208,11 @@ To use this mode, you will need to specify both the **Primary Key** and the **in
 
 Similar to Incremental mode, this can also reduce your data import run time.
 
-### In Transform Models
+### In Query Models
 
-Upsert mode in Transform Models shares the limitation with the Incremental mode: the `WHERE` filter is not applied within the initial query, but **applied to the result set produced by the query.**
+Upsert mode in Query Models shares the limitation with the Incremental mode: the `WHERE` filter is not applied within the initial query, but **applied to the result set produced by the query.**
 
-Therefore, Upsert mode in Transform Models is still potentially costly.
+Therefore, Upsert mode in Query Models is still potentially costly.
 
 ## FAQs
 
@@ -220,14 +220,14 @@ Therefore, Upsert mode in Transform Models is still potentially costly.
 
 You will need to **reset the storage settings** of persisted models if you have made changes to the schema of the destination table in your data warehouse.
 
-For example, your **Transform/Import Models**' [destination tables](https://docs.holistics.io/docs/transform-models#enable-storage-settings-for-holistics-30) reside in *schema A* of your data warehouse. You then relocate these tables from *schema A* to *schema B* in your data warehouse. When this happens, Holistics **will not able to to detect the new schema** of the destination tables. Subsequently, all queries that use these persisted models will fail as they would use the old schema.
+For example, your **Query/Import Models**' [destination tables](/docs/query-models.md#enable-storage-settings-for-holistics-30) reside in *schema A* of your data warehouse. You then relocate these tables from *schema A* to *schema B* in your data warehouse. When this happens, Holistics **will not able to to detect the new schema** of the destination tables. Subsequently, all queries that use these persisted models will fail as they would use the old schema.
 
 To resolve this issue, you will need to change the schema of your persisted models:
-- To reset the schema of **Transform Models**, you will need to [Reset Storage Settings](transform-models#reset-storage-settings), then [create a new Storage Setting](transform-models#enable-storage-settings-for-holistics-30) with the new schema.
+- To reset the schema of **Query Models**, you will need to [Reset Storage Settings](query-models.md#reset-storage-settings), then [create a new Storage Setting](query-models.md#enable-storage-settings-for-holistics-30) with the new schema.
 
 - To reset the schema of **Import Models**, go to [**Advanced Settings**](import-models#advanced-settings) > **Destination Settings** and edit your schema.
 
 ### What if I still want to do incremental transform?
 
-As stated in [Transform Models docs](/docs/transform-models.md), we do not intend to make this feature a full-fledged ETL solution. Normally for more advanced data transformation use cases, we recommend our customers to checkout dedicated transformation tools like [dbt](https://www.getdbt.com/) or [Dataform](https://dataform.co/).
+As stated in [Query Models docs](/docs/query-models.md), we do not intend to make this feature a full-fledged ETL solution. Normally for more advanced data transformation use cases, we recommend our customers to checkout dedicated transformation tools like [dbt](https://www.getdbt.com/) or [Dataform](https://dataform.co/).
 

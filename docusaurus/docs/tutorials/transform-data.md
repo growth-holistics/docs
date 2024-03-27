@@ -4,11 +4,11 @@ title: "Transform your data"
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Data Model: Transform Model](../docs/transform-models.md)
+- [Data Model: Query Model](../docs/query-models.md)
 - [Holistics Expression](/docs/expression/intro.md)
 :::
 
-Sometimes your raw data is not in a format suitable for exploration and reporting. In such cases, you can do some light data preparation using Holsitics's [Transform Model](../docs/transform-models.md).
+Sometimes your raw data is not in a format suitable for exploration and reporting. In such cases, you can do some light data preparation using Holsitics's [Query Model](../docs/query-models.md).
 
 For example, in our Movies dataset, the `credits` table contains information about all credited members of the cast and crew in a movie in JSON arrays:
 
@@ -17,11 +17,11 @@ For example, in our Movies dataset, the `credits` table contains information abo
 To make this data ready for exploration, we will need to normalized the nested arrays into separate models, and then add them to the dataset.
 
 
-1. On the Data Modeling page, navigate to the folder where you already put other movies models. Click on **Create Data Model -> Transform Model**
+1. On the Data Modeling page, navigate to the folder where you already put other movies models. Click on **Create Data Model -> Query Model**
 
     ![](https://cdn.holistics.io/docs/v3/tutorials/transform-data-01.png)
 
-2. The **Create Transform Model** will appear. Here you will enter the SQL code to transform your data. For full syntax reference, please check [Syntax for Querying Models](../docs/modeling/query-syntax.md)
+2. The **Create Query Model** will appear. Here you will enter the SQL code to transform your data. For full syntax reference, please check [Syntax for Querying Models](../docs/modeling/query-syntax.md)
 
     ```js
     select
@@ -123,4 +123,4 @@ To make this data ready for exploration, we will need to normalized the nested a
     ![](https://cdn.holistics.io/docs/v3/tutorials/transform-data-15.png)
 
 
-And that's it! You have gone through the basic steps to work with Transform Models in Holistics. With this new ability, you can answer even more complex analytics questions provided that you are well-versed in SQL.
+And that's it! You have gone through the basic steps to work with Query Models in Holistics. With this new ability, you can answer even more complex analytics questions provided that you are well-versed in SQL.

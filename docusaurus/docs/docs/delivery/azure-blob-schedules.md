@@ -1,6 +1,7 @@
 ---
 title: "Export Reports to Azure Blob"
 sidebar_label: "Push to Azure Blob"
+description: "Send regular data to Azure Blob services via Holistics BI"
 ---
 
 :::info Note

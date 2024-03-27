@@ -108,7 +108,7 @@ left join {{#pit_raw a}}
 
 ### Step 2: Create Daily Sum model
 
-2.1. Create SQL transform model `daily_sum (valid_date, sum_value, row_number)` with which simply the total `pipeline_value` of all `user_id` for each day. 
+2.1. Create SQL query model `daily_sum (valid_date, sum_value, row_number)` with which simply the total `pipeline_value` of all `user_id` for each day. 
 
 - The additional column `row_number` enumerates the rows in the sort order defined by `valid_date`. With this field, using the `max` aggregate function gets us the rows of the last day for each period.
 

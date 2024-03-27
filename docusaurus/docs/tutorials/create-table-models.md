@@ -6,14 +6,14 @@ A grasp of these concepts will help you understand this documentation better:
 - [Data Model concept](../docs/data-model)
 - [Table Model](../docs/table-models)
 - [Import Model](../docs/import-models)
-- [Transform Model](../docs/transform-models)
+- [Query Model](../docs/query-models.md)
 :::
 
 In the Holistics's demo account, you will have access to the `demo_database` Data Source. This Data Source is a PostgreSQL database that contains several demo datasets in different schemas, and the data we will use for this tutorial is in the `movies` schema.
 
 In Holistics, the first step to access the tables in your database is to create [Table Models](../docs/table-models). Table Models are like views created on top that allow you to add more functionality to your physical tables without actually modifying them.
 
-<!-- [Table Models](../docs/table-models) is one of the three types of Data Models in Holistics, along with [Transform Models](../docs/transform-models) and [Import Models](../docs/import-models). To learn more about data modeling concept in Holistics, be sure to check out [What is a Data Model ?](../docs/data-model) -->
+<!-- [Table Models](../docs/table-models) is one of the three types of Data Models in Holistics, along with [Query Models](../docs/query-models.md) and [Import Models](../docs/import-models). To learn more about data modeling concept in Holistics, be sure to check out [What is a Data Model ?](../docs/data-model) -->
 
 Now, let's create your first Table Model !
 

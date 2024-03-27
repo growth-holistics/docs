@@ -56,7 +56,7 @@ left join ecommerce.sales_target tgt on aggr.report_time = tgt.report_time
 Result:
 ![](https://holistics-cdn.s3.amazonaws.com/guides/setting-goal-dynamic-goal-result.png)
 
-You can then save this as a Transform Model. 
+You can then save this as a Query Model. 
 
 ## Visualization
 After transforming the data, you will need to create a Dataset to visualize it.

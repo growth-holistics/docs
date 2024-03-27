@@ -82,9 +82,9 @@ Optionally, add in the `ON FUTURE` keyword to persist `GRANT` statements on 
     GRANT ROLE "HOLISTICS_ROLE" TO USER "HOLISTICS_USER";
     ```
 
-### Persist transform model or import data to Snowflake
+### Persist query model or import data to Snowflake
 
-For [persisting transform model](https://docs.holistics.io/docs/transform-models#persisting-materializing-query-result-into-the-database) or [importing data](https://docs.holistics.io/docs/import-models#import-modes) to Snowflake using Holistics, you should:
+For [persisting query model](/docs/query-models.md#persisting-materializing-query-result-into-the-database) or [importing data](https://docs.holistics.io/docs/import-models#import-modes) to Snowflake using Holistics, you should:
 
 - Create a schema for Holistics to write data back to your warehouse
 - Set up the Snowflake user account for Holistics which has full privileges on that schema to create, drop, rename, and alter tables.

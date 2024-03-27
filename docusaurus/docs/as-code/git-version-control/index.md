@@ -1,5 +1,5 @@
 ---
-title: "Git Version Control"
+title: "Version Control with Git"
 slug: "/as-code/git-version-control/"
 description: "Empower your Holistics codebase with Git. Perform code branching and conduct change reviews for a more effective analytics development workflow."
 ---

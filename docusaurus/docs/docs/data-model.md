@@ -27,11 +27,10 @@ A data model consists of:
 
 ## Types of Data Model
 
-There are 3 types of data models in Holistics:
+There are two types of data models in Holistics:
 
 - **[Table models](table-models.md):** Models created from existing tables in the database. 
-- **[Import models](import-models.md):** Models created from data coming from other sources (Google Sheet, CSV...). However, Import Model is **not available in Holistics 4.0** as we no longer support Extract & Load use cases.
-- **[Transform models](transform-models.md):** Models created by writing SQL to select from tables or other SQL models
+- **[Transform models](query-models.md):** Models created by writing SQL to select from tables or other SQL models
 
 To learn more about each Data Model type, click on the corresponding link.
 
@@ -47,8 +46,8 @@ Import models are created from sources that are not tables in your databases, bu
 
 ![](https://cdn.holistics.io/docs/readme/d1cc208-release_-_3rd_party_dm.gif)
 
-### Transform Models
-Transform Model is one of Holistics's most powerful features. These Models are created from some SQL transformations, like joining, union, or aggregation. Transform Models query data from other models or tables, and it will inherit all data changes in their parent models. This will be essential for analysts to create a consistent modeling flow.
+### Query Models
+Query Model is one of Holistics's most powerful features. These Models are created from some SQL transformations, like joining, union, or aggregation. Query Models query data from other models or tables, and it will inherit all data changes in their parent models. This will be essential for analysts to create a consistent modeling flow.
 
 ![](https://cdn.holistics.io/docs/readme/b257c03-derived_model.png)
 
@@ -79,7 +78,7 @@ Holistics 3.0 can visualize these dependencies in a **Dependency map.** This map
 - Trace the data lineage of a model to have better context of your data
 - Trace data inaccuracies to parent models
 
-For more details on how to specify dependencies between models, please visit [this documentation](transform-models.md). -->
+For more details on how to specify dependencies between models, please visit [this documentation](query-models.md). -->
 
 
 <!-- ## Interacting with Data Model

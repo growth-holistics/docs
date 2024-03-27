@@ -30,11 +30,11 @@ Holistics takes a different approach by introducing a semantic/modeling layer in
 
 ## Still, how can I create reports from a SQL query?
 
-If you have some complex reporting logic that the available Datasets cannot satisfy, you can package your SQL transformation in a [Transform Model](/docs/transform-models.md), and create a reporting widget on top of that model by following these steps:
+If you have some complex reporting logic that the available Datasets cannot satisfy, you can package your SQL transformation in a [Query Model](/docs/query-models.md), and create a reporting widget on top of that model by following these steps:
 
 1. Go to **Data Modeling** page.
 2. Click **+ Create → Add Data Model from Data Transform**
-3. Write your SQL transformation and save it as a Transform Model
+3. Write your SQL transformation and save it as a Query Model
 4. Add relationships if needed
 5. In the Data Model UI, click **Explore** and create a Dataset
 6. From the Dataset explore, drag and drop to build your visualization
