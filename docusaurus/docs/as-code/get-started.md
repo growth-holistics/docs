@@ -17,7 +17,7 @@ In Holistics 4.0, the major update is the capability to implement software engin
 
 This documentation aims to guide you through the process of getting started with As-code, using tutorials for both the code-based interface and the GUI.
 
-![](https://cdn.holistics.io/docs/get-started/5-step-diagram.png)
+![](https://cdn.holistics.io/assets/workflow-diagram.png)
 
 Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
 
