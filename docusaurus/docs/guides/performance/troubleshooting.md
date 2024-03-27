@@ -46,6 +46,9 @@ Try to narrow down to symptom B, C, or E.
 * The query result is too big and hence it is slow to fetch the result to Holistics
     -> Try to [Reduce the number of data points](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-data-points-on-a-report)
 
+## F. "My users complain about performance but I don't know where to start"
+Use [Job Performance Analytics](/docs/job-monitoring#job-performance-analytics)
+
 
 ## Others
 If:
