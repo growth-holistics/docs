@@ -18,7 +18,7 @@ Let's review the steps to schedule an email export on our dashboard!
 
 1. At the Dashboard view, click on **Export → Send to Email**
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/schedule-dashboard-00.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/schedule-dashboard-00.png" width="1267" height="449" />
 
 2. The **Data Delivery** modal will appear. Here you can customize how you want to deliver the email
     - **Recipients:** Valid email addresses that will receive the mail
@@ -26,7 +26,7 @@ Let's review the steps to schedule an email export on our dashboard!
     - **Attachments:** If you select any of these, you will receive a copy of the dashboard in the specified format along with the mail
     - **Filters:** If you want to override the dashboard's default filters, you can set a new filter condition here.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/schedule-dashboard-01.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/schedule-dashboard-01.png" width="609" height="911" />
 
 3. Click **Send Test** if you want to send a single email to the specified addresses to test your setup.
 

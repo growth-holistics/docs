@@ -11,7 +11,7 @@ Scatter Chart is most useful when you want to visualize the relationship between
 
 Typically, the two variables are **continuous variables,** though it is possible to use discrete categorical variables.
 
-![](https://cdn.holistics.io/docs/readme/658148d-Selection_487.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/658148d-Selection_487.png" width="1463" height="817" />
 
 ## Create a Scatter Chart
 
@@ -21,5 +21,5 @@ To create a Scatter Chart, simply drag in the necessary variables:
 - **Group:** put the dimension that you want to use to categorize your data points here. If there is nothing here, all data points will be formatted with the same shape and color.
 - **Label:** Put the dimension with values that can be used to label your data points here. The label will appear in the tool tips when you hover your mouse on the points
 
-![](https://cdn.holistics.io/docs/readme/1ae4bfa-Selection_488.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1ae4bfa-Selection_488.png" width="1463" height="821" />
 

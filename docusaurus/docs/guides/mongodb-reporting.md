@@ -16,7 +16,7 @@ This document shows how you can set up reporting when you're using MongoDB as yo
 
 Our bias is that MongoDB are not well-designed for analytics purpose, we recommend you to set up a SQL data warehouse, and use an ELT tool to load data into the warehouse.
 
-![](https://cdn.holistics.io/landing/features/mongodb-etl-dw.png)
+<img alt="" title="" src="https://cdn.holistics.io/landing/features/mongodb-etl-dw.png" width="1018" height="327" />
 
 The general steps are as follows:
 
@@ -34,7 +34,7 @@ If you don't already have a SQL data warehouse, you will need to set up one. Ref
 
 After spinning up SQL data warehouse, please connect them to Holistics.
 
-![](https://www.holistics.io/blog/content/images/2020/03/1_connect_postgres.gif)
+<img alt="" title="" src="https://www.holistics.io/blog/content/images/2020/03/1_connect_postgres.gif" width="1364" height="852" />
 
 
 ### 2. Load data from MongoDB into your SQL data warehouse
@@ -43,7 +43,7 @@ Holistics has a **built-in EL(T) functionality to pull data from MongoDB to SQL 
 
 Use the Import Models functionality to load individual MongoDB collections into data warehouse tables. It will automatically create the tables in your SQL datawarehouse, and pull the MongoDB data into it.
 
-![](https://cdn.holistics.io/docs/v3/mongodb/mongodb-import.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/mongodb/mongodb-import.gif" width="1404" height="852" />
 
 
 ### 3. Transform nested fields and nested arrays
@@ -56,17 +56,17 @@ MongoDB deal with a lot of nested fields/arrays. Please refer to the section bel
 
 Now that you have loaded MongoDB data into SQL database, you can use Holistics Reporting to aggregate and visualize the data.
 
-![](https://www.holistics.io/blog/content/images/2020/03/10_explore_chart.gif)
+<img alt="" title="" src="https://www.holistics.io/blog/content/images/2020/03/10_explore_chart.gif" width="1364" height="852" />
 
 And put them together into a dashboard.
 
-![](https://www.holistics.io/blog/content/images/2020/03/11_create_dashboard-1.gif)
+<img alt="" title="" src="https://www.holistics.io/blog/content/images/2020/03/11_create_dashboard-1.gif" width="1364" height="852" />
 
 
  
 <!-- The **Mongo Data Model** lets you load data from your MongoDB to your relational databases.
 
-![](https://cdn.holistics.io/docs/readme/3642643-mongo_integration.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3642643-mongo_integration.png" width="795" height="628" />
 
 While MongoDB is useful in production, using it for **complex analytical purposes is a challenge** (For example, JOIN operation using $lookup is a disaster and the limitation of BSON is 16 MB). 
 
@@ -80,17 +80,17 @@ Please note that you need a SQL database to load your MongoDB data into. If you 
 ### 1. Go to Data Modeling page
 At this step, you must already have a modeling-support source. Select the source that you want to load your MongoDB into.
 
-![](https://cdn.holistics.io/docs/readme/7fbefb3-choose-dw.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/7fbefb3-choose-dw.png" width="928" height="616" />
 
 ### 2. Create Data Model from Data Import
 Click on Create, choose Data Import and select **MongoDB**.
 
-![](https://cdn.holistics.io/docs/readme/b2f289e-createDMFromDI.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b2f289e-createDMFromDI.png" width="1362" height="765" />
 
 ### 3. Connect to MongoDB
 By default, your first MongoDB integration in the list will be selected. If you want to choose another, simply click on the Dropdown to **select another one** or **connect to new data source** 
 
-![](https://cdn.holistics.io/docs/readme/c2928dd-mongo_connect.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c2928dd-mongo_connect.png" width="590" height="822" />
 
 ### 4. Advanced Settings
 From [Advanced Settings](/docs/import-models.md) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details. -->

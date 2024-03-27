@@ -25,7 +25,7 @@ When a user opens a report in Holistics, it will typically go through these step
 7. **Visualize the result set on user's browser:** The visualizations are rendered from the result set on the user's browser. 
 
 
-![](https://cdn.holistics.io/docs/report-performance/01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/report-performance/01.png" width="10188" height="4208" />
 
 
 Understanding the above process will help us pinpoint the bottlenecks and factors that cause performance problems with your reports. It is important to determine which steps are causing the problem, then troubleshoot the underlying issues.
@@ -41,7 +41,7 @@ Holistics uses a [job queue system](job-queues-and-workers) to manage incoming r
 
 As a result, if there are many jobs filing to the system at the same time (more than your current job queue size can handle), new jobs will likely wait for a long time to be processed.
 
-![](https://cdn.holistics.io/job-queue-management/job-queue-indicator.png)
+<img alt="" title="" src="https://cdn.holistics.io/job-queue-management/job-queue-indicator.png" width="2136" height="564" />
 
 To troubleshoot, go to your [Jobs Monitoring](job-monitoring) dashboard and use the [Status Filter](job-monitoring#job-status-filter). `All unfinished statuses` and check the jobs which fall under that category.
 

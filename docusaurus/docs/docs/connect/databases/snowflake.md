@@ -13,7 +13,7 @@ There are 2 main steps to get started using Snowflake with Holistics:
 1. Create a Holistics user on Snowflake and grant access.
 2. Connect Snowflake to Holistics as a data source.
 
-![](https://cdn.holistics.io/docs/connection_settings/snowflake/highlevel.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/highlevel.png" width="1989" height="1882" />
 
 ## Step-by-step Instructions
 
@@ -49,7 +49,7 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
     
     When you visit the warehouse's tab (console#/warehouses), click on the `DEMO_WH` warehouse, you can see the privileges of this warehouse have been granted to  `HOLISTICS_ROLE`
     
-    ![](https://cdn.holistics.io/docs/connection_settings/snowflake/wh.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/wh.png" width="1917" height="430" />
     
 
 - Grant access to the database/schema:
@@ -102,7 +102,7 @@ GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
 
 - From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
     
-    ![New data source](https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png)
+    <img alt="New data source" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png" width="1910" height="965" />
     
 - Click **New Data Source** button, and select **Snowflake** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
@@ -113,7 +113,7 @@ GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
     - **Password** - Snowflake password for dedicated Holistics user.
     - **Warehouse** - Snowflake warehouse for which the user has been granted USAGE and OPERATE rights in Snowflake `DEMO_WH`
     
-    ![](https://cdn.holistics.io/docs/connection_settings/snowflake/connectinfo.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/connectinfo.png" width="958" height="1125" />
     
 - Click on **Test connection** to ensure the connection works, and then **Save** to finish.
 

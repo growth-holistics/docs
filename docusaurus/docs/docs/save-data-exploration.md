@@ -12,6 +12,6 @@ When you are done with exploration, you can save the result as a report on a das
 
 Note that any filtering condition you were applying while saving the report will be **retained as a widget filter**:
 
-![](https://cdn.holistics.io/docs/v3/datasets/widget-filter.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/datasets/widget-filter.png" width="923" height="384" />
 
 For more details on how to report your data, please refer to the [Creating Dashboards](interact-with-dashboard#create-a-dashboard) documentation page.

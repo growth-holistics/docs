@@ -12,7 +12,7 @@ A Running Total is a common calculation method that shows how a metric has chang
 
 For example, you might want to use a **running sum** to calculate the accumulated amount of goods sold up to a specific quarter.
 
-![](https://cdn.holistics.io/docs/v3/running-total/running-total-demo.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/running-total/running-total-demo.png" width="1326" height="1070" />
 
 ## How to create a Running Total
 
@@ -41,7 +41,7 @@ The running dimensions are the dimensions based on which the measures are aggreg
 
 Let's take our previous example again: when we calculate the running sum of quantity of goods sold up to a specific quarter, the quarter is the Running Dimension. It means Holistics will stack up the quantity of goods sold from one quarter to another.
 
-![](https://cdn.holistics.io/docs/v3/running-total/running-total-running-dimension.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/running-total/running-total-running-dimension.png" width="711" height="296" />
 
 :::info
 Holistics automatically selects all the date dimensions as the running dimensions and sorts by the most granular date dimension.
@@ -53,19 +53,19 @@ The Running Total will be grouped by all non-date dimensions.
 
 Let's say you have a date field, a category field and a running sum of quantity of goods. The running sum will be stacked up by quarter, and grouped by each category. In other words, the Running Total will start all over again for each category.
 
-![](https://cdn.holistics.io/docs/v3/running-total/running-total-grouping.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/running-total/running-total-grouping.png" width="1465" height="666" />
 
 #### Running dimensions and filter
 
 The running total is recalculated after the filter/condition is applied to the running dimensions.
 
-![](https://cdn.holistics.io/docs/v3/running-total/running-total-filter-and-no-filter.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/running-total/running-total-filter-and-no-filter.png" width="1555" height="955" />
 
 ### The direction of each running dimension
 
 The direction of each running dimension determines whether Holistics will calculate the Running Total by ascending or descending order of that dimension.
 
-![](https://cdn.holistics.io/docs/v3/running-total/running-total-direction.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/running-total/running-total-direction.png" width="1559" height="558" />
 
 :::info
 Holistics calculates the Running Total in ascending order of all date dimensions in the report. Contact us if you want to change the direction of each running dimension.

@@ -105,18 +105,18 @@ If your primary billing contact is not currently an active user of Holistics, th
 
 To see how many objects being counted in your plan, go to the [billing page](https://secure.holistics.io/manage/billing) and look under the **Usage Limit** panel.
 
-![](https://cdn.holistics.io/docs/billing/objects-usage.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/billing/objects-usage.png" width="5588" height="1992" />
 
 
 For a detailed breakdown on how your objects are being counted, click on **Usage Details**.
 
-![](https://cdn.holistics.io/docs/billing.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/billing.png" width="2364" height="1070" />
 
 ### User Usage
 
 To see how many users being counted in your plan, go to the [billing page](https://secure.holistics.io/manage/billing) and look under the **Usage Limit** panel.
 
-![](https://cdn.holistics.io/docs/billing/user-usage.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/billing/user-usage.png" width="5588" height="1992" />
 
 
 Please note that **both Active and Pending users** are counted towards the total users in your subscription plan. **Deleted or Public users** will not be counted. Refer to [**User Statuses**](../user-management#understand-the-user-status) for a detailed explanation on the differences between the user statuses in Holistics.
@@ -128,7 +128,7 @@ On the [billing page within Holistics](https://secure.holistics.io/manage/billin
 1. Scroll down to the add-ons section and toggle the number of additional users and/or objects you would like to purchase
 2. Click on 'Proceed to Payment' to complete payment on our external blling portal.
 
-![](https://cdn.holistics.io/docs/guides/billing-add-object.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/billing-add-object.png" width="2166" height="1230" />
 
 
 Do note that the price shown within the Holistics billing page is what you will have to pay monthly inclusive of the base plan price, not just the new add-ons. It will be reflected correctly when you make payment on the external billing portal.
@@ -138,7 +138,7 @@ Do note that the price shown within the Holistics billing page is what you will 
 You account may have a custom deal with Holistics, please contact our support team at support@holistics.io for more details.
 
 ### Switching to Monthly or Annual Subscription
-![](https://cdn.holistics.io/docs/billing/billing-page.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/billing/billing-page.png" width="2488" height="1456" />
 You can switch between monthly and annual subscriptions directly from the in-app billing page (for applicable plans). 
 
 Plese keep in the mind the following important points:

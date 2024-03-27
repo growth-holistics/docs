@@ -18,7 +18,7 @@ A modern data stack is built on the foundation of four main components:
 3. **Transformation (T)**: Where the raw data is turned into clean data and eventually insights.
 4. **Visualization (BI)**: Where transformed data is turned into charts and dashboards to enable business decision-making.
 
-![Modern Data Stack](https://cdn.holistics.io/docs/Intro/modern_data_stack.jpg)
+<img alt="Modern Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/modern_data_stack.jpg" width="1654" height="683" />
 
 
 ## How Holistics fits in
@@ -34,4 +34,4 @@ In short, your data stack will contain:
 3. **A Transformation Tool**: dbt, dataform etc.
 4. **Holistics**: the BI layer.
 
-![How Holistics fits in your Data Stack](https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg)
+<img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" width="1820" height="533" />

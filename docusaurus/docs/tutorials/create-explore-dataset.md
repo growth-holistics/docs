@@ -20,20 +20,20 @@ Let's go over the basic steps to create and explore a dataset in Holistics!
 
 1. From the model page, click on **Explore data**
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-00.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-00.png" width="1259" height="509" />
 
 2. The **Create Dataset** screen will open, with the `movies_metadata` model pre-selected.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-01.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-01.png" width="986" height="892" />
 
     Click **Save** to complete, and a link to the created Dataset will appear:
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-02.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-02.png" width="1042" height="206" />
 
 ## Explore the dataset and start building your first visualization
 Click on the link and you will be navigated to the Dataset Exploration UI. From here you can start to drag and drop fields to analyze your data.
 
-![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-03.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-03.png" width="1516" height="625" />
 
 For example, a simple question: How many movies were released each year? To answer this:
 
@@ -42,4 +42,4 @@ For example, a simple question: How many movies were released each year? To answ
 - Select **Column Chart** from the list of visualizations
 - Click **Get Result**
 
-![](https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-04.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/create-explore-dataset-04.png" width="1511" height="1228" />

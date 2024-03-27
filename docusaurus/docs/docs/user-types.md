@@ -20,7 +20,7 @@ There are four user roles in Holistics. To learn more about them, refer to [User
 
 To edit a user's role, from **User Management Dashboard**:
 
-![](https://cdn.holistics.io/user-access-management/03.png)
+<img alt="" title="" src="https://cdn.holistics.io/user-access-management/03.png" width="1220" height="550" />
 
 1. Click *Edit*. 
 2. Select the new role from the dropdown box.

@@ -13,7 +13,7 @@ Visualization is the representation of your raw data in graphical form.
 
 By default, Holistics displays your report data in a table. While this gives you a full view of your query result, sometimes interesting patterns only show themselves when you give them shapes and colors.
 
-![](https://cdn.holistics.io/docs/readme/8ef9e45-viz.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/8ef9e45-viz.png" width="1510" height="752" />
 
 Please visit the following pages to find out more about our supported visualizations.
 
@@ -45,7 +45,7 @@ Please visit the following pages to find out more about our supported visualizat
 
 ### Visualization select panel
 
-![](https://cdn.holistics.io/docs/readme/5977d63-vizselect.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/5977d63-vizselect.png" width="272" height="208" />
 
 This is where you choose your visualization (chart) type. Each type has unique requirements for the underlying data, as well as unique settings and styling options.
 
@@ -53,7 +53,7 @@ Please visit the individual docs of each visualization type for more details on 
 
 ### Settings tab
 
-![](https://cdn.holistics.io/docs/readme/e1f5a56-settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/e1f5a56-settings.png" width="272" height="484" />
 
 Settings tab is where you select the basic settings to build up your visualization:
 
@@ -61,17 +61,17 @@ Settings tab is where you select the basic settings to build up your visualizati
 - **Conditions:** This is where you apply filter condition on the **result set.** Available operators will depend on the data type of the column. For example, `greater than` and `equal to` are available for numeric columns, while `contains` and `in` are available for text columns.
 - **Sorts:** This option allows you sort your displayed data in along a field that you already dragged in.
 
-![](https://cdn.holistics.io/docs/readme/0406bee-sort.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0406bee-sort.png" width="664" height="695" />
 
 ### Styles tab
 
-![](https://cdn.holistics.io/docs/readme/1938c56-styles.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1938c56-styles.png" width="262" height="626" />
 
 This is where you control the graphical styling of your charts. The options will vary between different chart types.
 
 ### Format tab
 
-![](https://cdn.holistics.io/docs/readme/228b8e5-Selection_517.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/228b8e5-Selection_517.png" width="760" height="689" />
 
 This is where you choose display format for your data. This tab is the same for all chart types.
 The visualization editor will default to variable character (varchar) type if it is unable to detect your column's data type. -->
@@ -92,6 +92,6 @@ By default, Holistics would sort the legends in your Visualizations alphabetical
 ### Error: Too many columns, not showing all data
 This error happens when you add a field (which contains **more than 100 values**) to the **Column Field **(of Pivot Table) or to **Legend Field** (of other charts) in the Viz Setting.
 
-![](https://cdn.holistics.io/docs/readme/05b7812-8baade9-too_many_columns.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/05b7812-8baade9-too_many_columns.png" width="1366" height="752" />
 
 Currently, we only support showing a maximum of 100 columns. If the field has more than 100 values, Holistics will **visualize a preview of the first 100 columns**. It is recommended that you use a column with low cardinality in the Column field or Legend field to reduce visual clutter, which will improve the readability of your chart.

@@ -8,13 +8,13 @@ In an exploration, users can drag fields from different data models in a single 
 
 **Example:** Given a dataset created from the following models: `orders`, `users`, `merchants`, `cities`, `countries`
 
-![](https://cdn.holistics.io/docs/readme/7edf137-ambiguous1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/7edf137-ambiguous1.png" width="1143" height="805" />
 
 **You want to calculate:** "Total orders broken down by countries". You will need access to `countries.name` and `orders.total_orders` fields.
 
 Simply drag in Country Name and Total Orders field (from 2 different models):
 
-![](https://cdn.holistics.io/docs/readme/cfc2e2e-docs_-_new_dataset_create_report.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/cfc2e2e-docs_-_new_dataset_create_report.gif" width="1364" height="768" />
 
 
 The generated query will be:
@@ -38,7 +38,7 @@ Sometimes, based on the relationships metadata, there are more than one possible
 
 **Example:** you have some models with relationships as below
 
-![](https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png" width="1683" height="865" />
 
 To answer the question *"Total order values placed by countries",*  you drag in Country Name from `countries` and Orders Count from `orders`. As you can see, there are two ways to go from `countries` to `orders`:
 
@@ -50,14 +50,14 @@ Each JOIN path will produce a different result with different meanings (total va
 
 To prevent ambiguity, when creating datasets, Holistics automatically detects and disables ambiguous relationships in the JOIN paths. However, you could also browse the list of relationships and adjust your active relationship according to your needs.
 
-![](https://cdn.holistics.io/docs/readme/0c4fc65-docs_-_rel_path.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0c4fc65-docs_-_rel_path.gif" width="1364" height="768" />
 
 
-![](https://cdn.holistics.io/docs/readme/587bbe6-disabled.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/587bbe6-disabled.png" width="1271" height="730" />
 
 **Duplicating into 2 different models:** In these situations, it is also recommended that you duplicate Cities and Countries models into dedicated models for Users and Merchants. This makes your dataset more clear to the end-user:
 
-![](https://cdn.holistics.io/docs/readme/c2cb672-Selection_566.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c2cb672-Selection_566.png" width="1459" height="600" />
 
 
 
@@ -73,7 +73,7 @@ The JOINs are constructed following some simple rules:
 
 In some cases, you will see we apply SELECT DISTINCT in the underlying query for two reasons.
 
-![](https://cdn.holistics.io/docs/readme/b3b5250-Screenshot_4.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b3b5250-Screenshot_4.png" width="1359" height="749" />
 
 First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](/faqs/fan-out-issue.md)
 

@@ -19,7 +19,7 @@ This feature only works for Admin and Analyst accounts.
 
 Simply click on the top-right menu > **View and Edit as**, you will see a list of users that you can impersonate:
 
-![](https://cdn.holistics.io/docs/readme/67819af-eceb367-Selection_558.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/67819af-eceb367-Selection_558.png" width="750" height="426" />
 
 Select a user, and you will be able to view Holistics reports/dashboards as if you are that user.
 
@@ -38,7 +38,7 @@ Admins are **unable** to impersonate other admin users.
 The **Impersonating** feature can help you do just that. If you have an Admin account, when clicking on the top-right menu -> **View and Edit as...** you will see a list of users that you can impersonate:
 
 
-![](https://cdn.holistics.io/docs/readme/67819af-eceb367-Selection_558.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/67819af-eceb367-Selection_558.png" width="750" height="426" />
 
 Select a user, and you will be able to view Holistics reports/dashboards as if you are that user.-->
 

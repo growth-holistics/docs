@@ -7,7 +7,7 @@ Geographic Heat Map (**Geo Heatmap** for short) is an interactive visualization 
 
 
 
-![Holistics geo heat map](https://res.cloudinary.com/holistics/image/upload/v1597141902/Tuan/Map%20/geo_heat_map_agexaa.png "Holistics Geo Heat Map ")
+<img alt="Holistics geo heat map" title="Holistics Geo Heat Map " src="https://res.cloudinary.com/holistics/image/upload/v1597141902/Tuan/Map%20/geo_heat_map_agexaa.png" width="1788" height="836" />
 
 To create a Geo Heat map, the following fields are required:
 
@@ -25,4 +25,4 @@ Latitude and Longitude are compulsory fields, while Weight and Label are optiona
 * **Show Markers:** Toggle this on to show markers on the data points.
 * **Auto Center**: Toggle this on to center the map and zoom out automatically so all data points are visible.
 
-  ![Heat Map styling options](https://res.cloudinary.com/holistics/image/upload/v1597141980/Tuan/Map%20/heatmap_gif_ol7lk1.gif "Heat Map styling options ")
+  <img alt="Heat Map styling options" title="Heat Map styling options " src="https://res.cloudinary.com/holistics/image/upload/v1597141980/Tuan/Map%20/heatmap_gif_ol7lk1.gif" width="1187" height="411" />

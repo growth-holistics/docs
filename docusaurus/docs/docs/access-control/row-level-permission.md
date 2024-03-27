@@ -13,7 +13,7 @@ Row-level Permission allows you to grant filtered access for your users (aka rec
 
 For example, you have many sales people that manage different countries, and you want each of them can only see sales data related to their assigned country.
 
-![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-context.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-context.png" width="775" height="616" />
 
 
 
@@ -26,7 +26,7 @@ We then define a Permission Rule at the Dataset level, linking this user's attri
 Now, whenever the user views a dashboard or explores a dataset, the permission rule is automatically applied, filtering the data down to whatever the user is allowed to access.
 
 
-![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-mechanism.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-mechanism.png" width="762" height="437" />
 
 :::info 
 Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
@@ -46,13 +46,13 @@ You want to build a reporting system that:
 
 For example, this is what a Malaysia country manager should see (only data in Malaysia):
 
-![](https://cdn.holistics.io/docs/readme/8f45f03-merchant-manager-view.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/8f45f03-merchant-manager-view.png" width="1661" height="892" />
 
 Compared with the view of the CEO on the same dashboard. S/he can see data from all countries:
 
-![](https://cdn.holistics.io/docs/readme/643907b-ceo-view.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/643907b-ceo-view.png" width="1663" height="939" />
 
-<!-- ![](https://cdn.holistics.io/docs/readme/251458a-apac-manager-view.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/251458a-apac-manager-view.png" width="1663" height="891" /> -->
 
 
 ### 1. Setting up User Attributes
@@ -61,7 +61,7 @@ We define a user attribute called 'country_access', and set this value to the re
 
 You can do this by going to ["Manage Users"](https://secure.holistics.io/manage/users) and click on "Attributes" next to your user.
 
-![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-set-user-attribute.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-set-user-attribute.png" width="867" height="524" />
 
 ```
 vn_manager.country_access = ['sg'];
@@ -83,12 +83,12 @@ Do note a few things:
 
 Navigate to the **Dataset** you want to setup permission settings, open <span class="material-icons">more_horiz</span>**>Permission Settings** modal. Click **Add permission** to create a new permission rule.
 
-![Permision Settings](https://cdn.holistics.io/docs/permissions/permission_setting.jpg)
+<img alt="Permision Settings" title="" src="https://cdn.holistics.io/docs/permissions/permission_setting.jpg" width="802" height="433" />
 
 Map ``Country Code`` from Data Model **Countries** to User Attribute `country_access`.
 
 
-![](https://cdn.holistics.io/docs/readme/5ba9b5f-add-permission-rules.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/5ba9b5f-add-permission-rules.gif" width="1918" height="984" />
 
 :::info 
 Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
@@ -102,7 +102,7 @@ From now on, when users log in to Holistics, data from all dashboards and widget
 
 To make sure your permission rules work properly, go to "**Organization Settings > View and Edit as**" under App Settings to test with each account.
 
-![](https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/e10d149-test-rlp-rules.gif" width="1918" height="985" />
 
 
 
@@ -112,12 +112,12 @@ If you have multiple users that you want to grant access to the same country, it
 
 For example, in the below, we create groups 'US', 'SG', 'MY' and set their respective `country_access` values, and then add the relevant users to those groups.
 
-![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-usergroup.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-usergroup.png" width="684" height="454" />
 
 
 In the user's attribute dialog, instead of setting a specific value, you can simply choose "Inherit from Groups", and the system auto-resolves the list of values from all the groups this user belongs to.
 
-![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-inherit-group.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-inherit-group.png" width="718" height="396" />
 
 ## Determining row-level permission dynamically
 
@@ -158,7 +158,7 @@ Instead of setting each of your user's attributes, you can skip that step, and s
 employees.email matches <user_attributes>.h_email
 ```
 
-![](https://cdn.holistics.io/docs/v3/row-level-permission/rlp-email.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-email.png" width="944" height="414" />
 
 Once that is set up, now every time the dataset is viewed, the data will be filtered down exactly to that user only.
 
@@ -188,17 +188,17 @@ To achieve that, let's try another approach by leveraging Group User Attributes.
 
 In **Group Management** view, we create Vietnam group, define a new **User Attribute** `country`, set Vietnam as its value.
 
-![](https://cdn.holistics.io/docs/readme/9f4f76e-edit-group-attribute.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9f4f76e-edit-group-attribute.gif" width="1918" height="983" />
 
 Then navigate back to Users Management, and add all Vietnam Managers to this group.
 
-![](https://cdn.holistics.io/docs/readme/9f6be2b-add-to-group.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9f6be2b-add-to-group.gif" width="1918" height="983" />
 
 Create groups Singapore, Malaysia, Indonesia, and Philippines to manage other managers.
 
 To set up for APAC Manager, you just need to add apac_manager@holistics.io to all the groups above. The `country` attribute value of APAC Manager will be inherited from these groups by default.
 
-![](https://cdn.holistics.io/docs/readme/fdd849f-setup-apac-manager.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fdd849f-setup-apac-manager.gif" width="1918" height="983" />
 
 ### 1.3 Setup for CEO
 
@@ -206,7 +206,7 @@ Since we haven't set up value for User Attributes `country` and `merchant` of CE
 
 To allow the CEO's account to see all merchants in all countries, change `country` and `merchant` User Attributes values to **All,** it will override any group value.
 
-![](https://cdn.holistics.io/docs/readme/e3723cc-all-values.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/e3723cc-all-values.gif" width="1918" height="983" />
 
 
 
@@ -221,7 +221,7 @@ Please note that **Permission Rules** can be only applied to explorers and busin
 
 In this case, let's say you already have a data structure like the one below, each admin manages a few merchants and has an account in Holistics, and you want them to see only the data from the merchants they are managing.
 
-![](https://cdn.holistics.io/docs/readme/9138b50-merchant_and_admin.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9138b50-merchant_and_admin.png" width="742" height="356" />
 
 ### Invite Merchant Admins to Holistics
 
@@ -229,7 +229,7 @@ Firstly, you need to [invite your admins](https://docs.holistics.io/docs/manage-
 
 For mass import, you can check out our API for inviting users (coming soon).
 
-![](https://cdn.holistics.io/docs/readme/8da23ff-users_management.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/8da23ff-users_management.png" width="1407" height="378" />
 
 ### Setup Permission Rules in Dataset
 
@@ -239,7 +239,7 @@ Open the Dataset you want to setup, select Permission Settings, add a permission
 
 ` Users (admin) > Email: macthes User attribute h_email `
 
-![](https://cdn.holistics.io/docs/readme/6c49871-permission_settings.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/6c49871-permission_settings.gif" width="1024" height="575" />
 
 From now on, whenever your admins login to Holistics, any results generated from this dataset will be filtered by their email addresses (which are being used as Holistics account name).
 
@@ -250,4 +250,4 @@ To make sure your permission rules work properly, use **View and edit as** under
 
 For example, we impersonate user `Aalund Dani`, and the result returns only the data of the merchants that are linked to Aalund.
 
-![](https://cdn.holistics.io/docs/readme/dd569e1-View_and_edit_as.gif) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/dd569e1-View_and_edit_as.gif" width="1024" height="575" /> -->

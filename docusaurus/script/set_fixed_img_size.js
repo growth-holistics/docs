@@ -1,3 +1,7 @@
+/**
+ * NOTE: The execution is parallelized -> when there are too many images, we may run out of network sockets -> may need to re-run script few times if that happens
+ */
+
 const probe = require('probe-image-size')
 const { glob } = require('glob')
 

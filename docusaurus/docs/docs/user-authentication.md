@@ -60,7 +60,7 @@ As an Administrator, it is possible to control which methods would be used to ac
 settings </span> **Settings** > **General Settings** > **Security** > **Login Mechanism**
 2. Select allowed login methods from the dropdown box.
 
-![Single Sign On](https://cdn.holistics.io/docs/data-security/03.png)
+<img alt="Single Sign On" title="" src="https://cdn.holistics.io/docs/data-security/03.png" width="5488" height="2364" />
 
 
 ## Enforce Two-Factor Authentication (2FA) for your Tenant

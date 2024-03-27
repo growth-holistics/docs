@@ -4,7 +4,7 @@ title: 'Performance FAQs'
 
 ## Can Holistics Reports work with large volumes of data?
 To answer this question, let's look at this _simplified_ flow of a **single Report execution**:
-![](https://cdn.holistics.io/docs/report-performance/simplified-report-execution.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/report-performance/simplified-report-execution.png" width="4380" height="1929" />
 
 * Holistics does not have any constraint on the amount of data on your Data Warehouse.
     * Your Data Warehouse can have billions of rows or more, per its own capacity and capabilities.

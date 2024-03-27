@@ -14,19 +14,19 @@ Area Chart is used when you want to compare the change of volumes over time **be
 
 This is best used to grasp the quantity progression over time.
 
-![](https://cdn.holistics.io/docs/readme/7c28373-Selection_457.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/7c28373-Selection_457.png" width="1338" height="840" />
 
 ### Stacked Area Chart
 
 Stacked Area Chart is best when you want to monitor the contribution of categories over time.
 
-![](https://cdn.holistics.io/docs/readme/cc4ed0b-Selection_459.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/cc4ed0b-Selection_459.png" width="1346" height="845" />
 
 ### 100% Stacked Area Chart
 
 This is best used to visualize the contribution of categories, when you do not care for the actual raw number.
 
-![](https://cdn.holistics.io/docs/readme/911c57a-Selection_460.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/911c57a-Selection_460.png" width="1349" height="847" />
 
 ## Create an Area Chart
 
@@ -34,11 +34,11 @@ All settings for Area Chart are the same as Line Chart. However, their use is a 
 
 Start with a series split by a dimension:
 
-![](https://cdn.holistics.io/docs/readme/22f5ac7-Selection_467.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/22f5ac7-Selection_467.png" width="335" height="355" />
 
 Then select Area chart, and map the fields to X-axis, Y-axis and Legend:
 
-![](https://cdn.holistics.io/docs/readme/1494b90-create_area.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1494b90-create_area.png" width="1337" height="854" />
 
 
 :::info 
@@ -49,5 +49,5 @@ It is possible to add multiple Y-axes to an Area Chart, but it is **not recommen
 
 To make full use of Area Chart, remember to select your desired stacking option.
 
-![](https://cdn.holistics.io/docs/readme/c706220-styling_area.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c706220-styling_area.png" width="1343" height="847" />
 

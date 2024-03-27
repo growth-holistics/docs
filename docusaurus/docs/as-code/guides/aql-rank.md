@@ -182,11 +182,11 @@ Dataset e_commerce {
 
 You can combine the Ranking metric with any dimensions to calculate it ranking basing on revenue. For example, here we visualize the ranking of Products:
 
-![](https://cdn.holistics.io/docs/rank-01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/rank-01.png" width="1376" height="910" />
 
 The ranking measure can also be used to filter. For example, we can choose to display the top 3 products by revenue:
 
-![](https://cdn.holistics.io/docs/rank-02.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/rank-02.png" width="1340" height="788" />
 
 
 ## Example 2: Ranking within a category
@@ -350,7 +350,7 @@ When specifying the `categories.name` field as the partition field, we must incl
 
 Below is the result, where we only display products with rank from 1 to 3 within a category.
 
-![](https://cdn.holistics.io/docs/rank-03.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/rank-03.png" width="1280" height="581" />
 
 
 ## Example 3: Static Product Ranking
@@ -367,13 +367,13 @@ values={[
 
 <TabItem value = "1.0">
 
-![](https://cdn.holistics.io/docs/rank-06.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/rank-06.png" width="1646" height="802" />
 
 </TabItem>
 
 <TabItem value = "2.0">
 
-![](https://cdn.holistics.io/docs/rank-07.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/rank-07.png" width="1648" height="642" />
 
 </TabItem>
 
@@ -539,8 +539,8 @@ For more details about this process of **dimensionalize a metric**, please refer
 
 To compare the result created by the ranking measure and dimension, we will use the following fields: Product ID, Product Name, Ranking, Product Ranking (Dimension). Without any filtering, the two return the same ranking values:
 
-![](https://cdn.holistics.io/docs/rank-04.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/rank-04.png" width="1029" height="579" />
 
 Now if we add **Category Name is “Audio Gadget”** filter, we can see that the **Ranking metric**’s values are re-calculated, while the **Product Ranking dimension**’s values are maintained. There are gaps between the values because products of other categories have been removed from the visualization.
 
-![](https://cdn.holistics.io/docs/rank-05.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/rank-05.png" width="1085" height="579" />

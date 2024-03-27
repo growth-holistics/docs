@@ -63,7 +63,7 @@ values={[
 
   **Mapping to a Wiget(s)**
   
-  ![](https://cdn.holistics.io/docs/date-drill/datedrill-mapping-mech.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/date-drill/datedrill-mapping-mech.png" width="2796" height="1460" />
 
   Once enabled for a widget(s), Dashboard Date Drill will apply date transformation to any Date fields it is mapped to.
 

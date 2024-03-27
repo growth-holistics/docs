@@ -33,6 +33,6 @@ When you call these functions, the expression passed into the function will be e
 ### Row-level expression
 A row-level expression is an expression that is evaluated in a context where the [current row](#current-row) is available. Usually, this is **the second argument** of an iteration function like [select](/as-code/reference/select) or [filter](/as-code/reference/filter), but there are other cases where your expression is evaluated in a row-level context:
 - [Dimension](/as-code/reference/type-dimension) definition, which is evaluated over each row of the your model.
-  ![dimension-definition](https://cdn.holistics.io/docs/as-code/concepts/row/dim.png)
+  <img alt="dimension-definition" title="" src="https://cdn.holistics.io/docs/as-code/concepts/row/dim.png" width="892" height="510" />
 - [Measure](/as-code/reference/type-measure) when they are used in an exploration that contains dimensions. In this case, the measure is evaluated over each row of the exploration.
-  ![measure](https://cdn.holistics.io/docs/as-code/concepts/row/measure.png)
+  <img alt="measure" title="" src="https://cdn.holistics.io/docs/as-code/concepts/row/measure.png" width="968" height="526" />

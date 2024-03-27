@@ -4,7 +4,7 @@ description: "This documentation provides answers to your questions related to s
 ---
 ## Cancel your Subscription
 
-![](https://cdn.holistics.io/docs/billing/cancel-page.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/billing/cancel-page.png" width="2465" height="884" />
 
 To cancel your subscription, follow these steps:
 

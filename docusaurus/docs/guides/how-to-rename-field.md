@@ -12,7 +12,7 @@ You could customize [field labels](/docs/add-metadata#field-label) to affect how
 
 *For example*, you want to display label of legends as **`A`, `B`, `C`** insteading of 'A Running Total', 'B Running Total' and 'C Running Total’.
 
-![Rename or change a field name](https://cdn.holistics.io/docs/guides/rename-field/rename_field.png)
+<img alt="Rename or change a field name" title="" src="https://cdn.holistics.io/docs/guides/rename-field/rename_field.png" width="2000" height="1059" />
 
 There are two ways to change them:
 
@@ -20,13 +20,13 @@ There are two ways to change them:
 
 You can edit a model field and change its default field label in the reports.
 
-![Edit field labels when data modelling](https://cdn.holistics.io/docs/guides/rename-field/edit_label.png)
+<img alt="Edit field labels when data modelling" title="" src="https://cdn.holistics.io/docs/guides/rename-field/edit_label.png" width="1137" height="547" />
 
 ### Approach #1.2: Select `Custom Label` when editing a report
 
 You can mouse over a field and click on it to reveal the drop-down menu and select ‘Custom Label’ to change the field label for that specific report.
 
-![Select Custom Label](https://cdn.holistics.io/docs/guides/rename-field/custom_label.jpg)
+<img alt="Select Custom Label" title="" src="https://cdn.holistics.io/docs/guides/rename-field/custom_label.jpg" width="1144" height="835" />
 
 > ***Note:*** For customizing label of the measure which is created by using an aggregate function in the UI, we can only use approach #1.2
 > 
@@ -35,13 +35,13 @@ You can mouse over a field and click on it to reveal the drop-down menu and sele
 
 For example, I want to change the gender labels below to something friendlier such as Female or Male
 
-![Rename or label values within a field](https://cdn.holistics.io/docs/guides/rename-field/rename_value.png)
+<img alt="Rename or label values within a field" title="" src="https://cdn.holistics.io/docs/guides/rename-field/rename_value.png" width="1035" height="636" />
 
 ### Approach #2.1: Create a custom dimension in the data modelling layer
 
 You could create a custom dimension and use `CASE...WHEN` operator to change how the values are displayed.
 
-![Create a custom dimension use case when](https://cdn.holistics.io/docs/guides/rename-field/custom_dim.png)
+<img alt="Create a custom dimension use case when" title="" src="https://cdn.holistics.io/docs/guides/rename-field/custom_dim.png" width="1035" height="624" />
 
 > ***Note:*** When applying this approach, we recommend hiding the original field so that users don’t select the field that is not renamed.
 > 
@@ -50,7 +50,7 @@ You could create a custom dimension and use `CASE...WHEN` operator to change how
 
 Add a business calculation in the report and use the `case when` operator to rename the data labels only for the current reports.
 
-![Use business calculation case when](https://cdn.holistics.io/docs/guides/rename-field/bizcalc.png)
+<img alt="Use business calculation case when" title="" src="https://cdn.holistics.io/docs/guides/rename-field/bizcalc.png" width="945" height="674" />
 
 :::caution Note:
 For the cases that the fields have list of many values which is not human friendly to display in reports, our recommendation is:

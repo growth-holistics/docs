@@ -13,11 +13,11 @@ A grasp of these concepts will help you understand this documentation better:
 
 In Holistics, exploring data from a dataset is the starting point toward building a dashboard. Using datasets prepared by data analysts, business users can slice and dice your data with a drag-and-drop interface, as well as combining different data models to answer complex questions.
 
-![](https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif" width="1364" height="768" />
 
 Behind the scene, Holistics generates queries from user's interactions, and then runs thenm against the database. When the result set is returned from the database, Holistics combines it with the visualization settings to render the result to your browser.
 
-![](https://cdn.holistics.io/docs/explore_data/how_exploration_works_edit.jpg)
+<img alt="" title="" src="https://cdn.holistics.io/docs/explore_data/how_exploration_works_edit.jpg" width="878" height="411" />
 
 In the following sections, we will walk through some basic concepts to get started with data exploration.
 
@@ -40,11 +40,11 @@ For more information,, please refer to the [Business Calculation](/docs/business
 ### Filtering Data
 To filter your data while exploring, drag a field into the **Conditions** area, select a comparison operator, and specify the value to apply.
 
-![](https://cdn.holistics.io/docs/v3/filters/apply-condition.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/apply-condition.png" width="1318" height="927" />
 
 Different field types will have different sets of operators, for example, conditions using a Date field will have operators that are specific for date comparison:
 
-![](https://cdn.holistics.io/docs/v3/filters/date-operators.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operators.png" width="275" height="440" />
 
 For more on basic filtering operations in Holistics, visit the [Filters](/docs/filters/index.md) documentation page
 
@@ -58,7 +58,7 @@ You can also check out the following for more advanced filter features:
 
 Sometimes, to speed up the process of exploring data, you only want to see a subset of your complete results from your query. You can do this in Holistics by using our **Row Limit** feature:
 
-![](https://cdn.holistics.io/docs/row_limit.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/row_limit.png" width="2081" height="1255" />
 
 Without a set row limit, Holistics supports up to 1,000,000 rows for Data Exploration / Report Creation and 100,000 rows for Data Modeling Preview. When you apply a row limit, Holistics displays the specified number of rows, notifying you of incomplete results.
 
@@ -75,7 +75,7 @@ By default, Holistics will not present items with no data when exploring the dat
 For example, you have 2 models users and orders, the relationship between them is 1 to many. If you want to understand how many orders each user has, you will add in 2 fields: users.name and count(orders.id). However, we will exclude users that have not made any purchases.
 
 The Show rows with no data feature let you include data rows and columns that don't contain measure data (blank measure values).
-![Show Items With No Data](https://cdn.holistics.io/docs/dataset/show-items-with-no-data.png)
+<img alt="Show Items With No Data" title="" src="https://cdn.holistics.io/docs/dataset/show-items-with-no-data.png" width="702" height="587" />
 
 ### How to set up?
 

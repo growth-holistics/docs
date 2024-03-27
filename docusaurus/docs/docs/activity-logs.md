@@ -12,7 +12,7 @@ The Activity Logs Dashboard is a realtime audit trail that documents each userâ€
 To access Activity Logs, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">list</span> Activity Logs.
 
-![](https://cdn.holistics.io/docs/data-security/activitylog.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/data-security/activitylog.png" width="2500" height="930" />
 
 ## Filtering activities 
 
@@ -22,7 +22,7 @@ The built-in filter allows you to narrow down activities that fit your pre-defin
 
 All recorded users' activities will fall under one of our pre-set categories, which is helpful when you want to search by action type using this filter. 
 
-![](https://cdn.holistics.io/docs/filter1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/filter1.png" width="2302" height="712" />
 
 
 Below is the list of all recorded activity types in Holistics.
@@ -110,7 +110,7 @@ Below is the list of all recorded activity types in Holistics.
 ### Target Class Filter
 This filter will help you scope down all operations that have been done against a particular target group. 
 
-![](https://cdn.holistics.io/docs/filter2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/filter2.png" width="2328" height="784" />
 
 Below is the list of all target classes in Holistics. 
 

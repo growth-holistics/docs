@@ -9,14 +9,14 @@ Bar Chart presents your data in rectangular horizontal bars with lengths proport
 
 Bar Chart is used to compare measures across **discrete categories.** While Column Chart is great when there are a few categories, Bar Chart can be used in cases of high cardinality to create a more eye-pleasing visualization.
 
-![](https://cdn.holistics.io/docs/readme/9edb239-sorted_bars_2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9edb239-sorted_bars_2.png" width="955" height="832" />
 
 ## Create a Bar Chart
 
 Creating a Bar Chart is similar to creating a Column Chart. However, it is important to sort the bars by their Y-axis values:
 
 
-![](https://cdn.holistics.io/docs/readme/dfa8a6c-create_bars.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/dfa8a6c-create_bars.png" width="954" height="833" />
 
 ## The Dos and Don'ts
 
@@ -24,6 +24,6 @@ Creating a Bar Chart is similar to creating a Column Chart. However, it is impor
 
 There is still a limit on how many can be displayed at the same time. When there are too many categories, Holistics' visualization engine only displays **some category labels** to ensure your they are readable:
 
-![](https://cdn.holistics.io/docs/readme/a10e746-too_many_bars.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a10e746-too_many_bars.png" width="866" height="827" />
 
 This may cause confusion to your report users, so it is best to use a dimension with lower cardinality, or group your categories using a Custom Dimension.

@@ -20,9 +20,9 @@ Because Holistics will write data to your data warehouse with this setting, ensu
 
 In both Holistics's [Import Models](/docs/import-models.md) and [Query Models](/docs/query-models.md), Holistics writes data to your data warehouse to either make it available for querying, or to improve query performance. There are four writing modes supported in Holistics:
 
-<!-- ![](https://cdn.holistics.io/docs/v3/data-models/import-model-modes.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-models/import-model-modes.png" width="1013" height="758" /> -->
 
-![](https://cdn.holistics.io/docs/v3/data-models/transform-model-modes.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-models/transform-model-modes.png" width="655" height="365" />
 
 - [**Full mode:**](storage-settings.md#full-mode) The destination table will be replaced completely by a new result set.
 - [**Append mode:**](storage-settings.md#append-mode) A full snapshot of the source data will be appeneded to the destination table, and old record are left intact. This mode is available for Import Models only.
@@ -43,17 +43,17 @@ With Storage Settings enabled, when users explore or query from a SQL model, the
 
 You can toggle Storage Settings for Query Models and Import Settings for Import Models:
 
-![](https://cdn.holistics.io/docs/readme/ecd08cc-Screenshot_1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ecd08cc-Screenshot_1.png" width="1479" height="770" />
 
 The following window will popup:
 
-![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png" width="593" height="462" />
 
 - **Schema Name, Table Name**: Choose the destination schema and name for the physical table. Note that you must have write access to the schema you chose.
 - **Schedule**: The frequency to run the persistence process.
 - **Mode:**: Select how you would like to run your transformation. More about this in the section below.
 
-![](https://cdn.holistics.io/docs/readme/365ee24-Screenshot_3.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/365ee24-Screenshot_3.png" width="592" height="545" /> -->
 
 <!-- - **Advanced Settings (Column Format, Indexing, Flow-based Schedule...)**: coming soon -->
 
@@ -71,7 +71,7 @@ This mode works similarly in both Import and Query Models. Basically, Holistics 
 - In **Import Models**, this means the destination table will be replaced by the most recent snapshot of your source data.
 - In **Query Model**, the destination table will be replaced by the new result set produced by the model's SQL.
 
-![](https://cdn.holistics.io/docs/data_import/full-load.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/data_import/full-load.png" width="945" height="735" />
 
 
 ## Append mode
@@ -88,7 +88,7 @@ Holistics will get all records from the source, and insert them to the existing 
 - **Cons**: Your destination table will become bloated quickly if the run frequency is high.
 
 
-![](https://cdn.holistics.io/docs/data_import/append-load.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/data_import/append-load.png" width="945" height="735" />
 
 
 ## Incremental mode
@@ -101,7 +101,7 @@ This should be used if your source table is large, and **past records do not cha
 
 > **Note:** This mode is only available for SQL data sources.
 
-![](https://cdn.holistics.io/docs/data_import/incremental.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/data_import/incremental.png" width="945" height="472" />
 
 
 **Mechanism**:
@@ -182,7 +182,7 @@ In case your source table is large and past records are updated, this should be 
 
 > **Note:** This mode is only available for SQL data sources.
 
-![](https://cdn.holistics.io/docs/data_import/upsert.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/data_import/upsert.png" width="1116" height="435" />
 
 **Mechanism**:
 

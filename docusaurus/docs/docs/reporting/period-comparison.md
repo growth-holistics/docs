@@ -7,9 +7,9 @@ description: "Compare a time period with another time period easily with Holisti
 
 Period Comparison enables non-technical users to visually compare data from different time periods, like comparing revenue data this quarter with same quarter last year.
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png" width="950" height="540" />
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_intro_2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_intro_2.png" width="950" height="540" />
 
 ## Setting up
 
@@ -39,7 +39,7 @@ Period Comparison measures metrics in the present and compares them to a compara
 
 For each metric, Period Comparison will generate an additional data series whose data points are shifted by a certain time. Then two series will be overlaid on top of each other.
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_previous_period_mechanism.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_previous_period_mechanism.png" width="1920" height="2522" />
 
 ### 2. Custom period Comparison (Beta)
 
@@ -49,7 +49,7 @@ The Custom period comparison type is currently in Beta.
 
 Period Comparison will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
 
-![](https://cdn.holistics.io/docs/v3/pop/custom-period-mechanism.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/custom-period-mechanism.png" width="1920" height="2973" />
 
 ## Applying date filter for non-time-series charts
 
@@ -61,7 +61,7 @@ In general, there are two main kinds of charts when comparing date period:
 Time-series chart visualizes a sequence of data points indexed in time order.
 While non-time-series chart visualizes a sequence of data points without timestamps. [Metric KPI](https://docs.holistics.io/docs/charts/metric-kpi) is a non-time-series chart.
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_time_series_2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_time_series_2.png" width="1541" height="861" />
 
 For non-time-series charts, each Comparison type of Period Comparison behaves differently:
 
@@ -71,7 +71,7 @@ As non-time-series chart visualizes a sequence of data points without timestamps
 
 Without a filtering condition, two periods will return the same result.
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_filter_mechanism.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_filter_mechanism.png" width="1627" height="1240" />
 
 ### 2. Custom period Comparison (Beta)
 
@@ -83,7 +83,7 @@ You can perform Period Comparison Custom period on non-time-series charts, since
 
 Date Filter only applies to the original range.
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_filter.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_filter.png" width="2982" height="1658" />
 
 If users want to limit the data from both ranges for privacy purposes, we suggest using [Row-level Permission](https://docs.holistics.io/docs/access-control/row-level-permission).
 
@@ -97,11 +97,11 @@ If present month has more days than previous month, then the end date of previou
 
 For example, when comparing March (have 31 days) with the previous month, February (have 28 days).
 
-![](https://cdn.holistics.io/docs/v3/pop/wow_by_day_1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/wow_by_day_1.png" width="237" height="211" />
 
 If the present month has fewer days than the previous month, then the exceeding dates of the previous month will be hidden.
 
-![](https://cdn.holistics.io/docs/v3/pop/wow_by_day_2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/wow_by_day_2.png" width="237" height="127" />
 
 The two cases above are only applied when the date field is aggregated by day. It won't affect data value when the date field is aggregated by week, month, quarter, or year.
 
@@ -116,7 +116,7 @@ We will first calculate the date range of weeks from the original range. The sta
 
 For example, when comparing weekly Revenue of January  2021 and February 2021 with their previous 1 year. The Week Start Day is Monday.
 
-![](https://cdn.holistics.io/docs/v3/pop/yoy_by_week.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/yoy_by_week.png" width="545" height="229" />
 
 ## Important Notes
 

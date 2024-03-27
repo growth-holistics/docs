@@ -9,7 +9,7 @@ This documentation provides a comprehensive guide on connecting Databricks to Ho
 - Creating a personal access token and granting permissions for Holistics to interact with Databricks.
 - Establishing the connection between Databricks and Holistics as a data source.
 
-![](https://cdn.holistics.io/docs/connection_settings/databricks/databricks.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/databricks/databricks.png" width="1858" height="920" />
 
 
 ## Create Databricks personal access token for Holistics

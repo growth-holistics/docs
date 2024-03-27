@@ -14,7 +14,7 @@ This is what happens behind the scene when
 For the more technically inclined, here's a [blog post on how we set up our job queue system](https://www.holistics.io/blog/how-we-built-a-multi-tenant-job-queue-system-with-postgresql-ruby/).
 
 
-![](https://cdn.holistics.io/docs/readme/bf291a5-mechanism.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/bf291a5-mechanism.png" width="1698" height="830" />
 
 # How SQL filter works
 
@@ -28,7 +28,7 @@ To speed up your reports and dashboard, you can optionally enable caching functi
 
 With caching enabled, when users open a report, instead of running a fresh query against your database, Holistics will fetch the aggregated result set from the server and display it. This will significantly reduce the report loading time, especially when your report contains complex logic or returns a large result set.
 
-![](https://cdn.holistics.io/docs/readme/bb47886-Untitled-8f49db10-cb51-4fca-9ba9-824b1792764a.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/bb47886-Untitled-8f49db10-cb51-4fca-9ba9-824b1792764a.png" width="293" height="129" />
 
 You also have visibility of when the underlying data of your report/dashboard was last cached. If you want to have the latest data, you can click on the refresh button to send a fresh query to your database for processing.
 

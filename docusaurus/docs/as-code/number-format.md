@@ -19,7 +19,7 @@ dimension formatted_price {
 }
 ```
 
-![Demostration for raw and formatted values](https://cdn.holistics.io/docs/aml-data-format/03.png)
+<img alt="Demostration for raw and formatted values" title="" src="https://cdn.holistics.io/docs/aml-data-format/03.png" width="1606" height="622" />
 
 
 ## Shorthand Syntax vs. Full Syntax
@@ -65,7 +65,7 @@ dimension price {
 
 The number format follows the order below.
 
-![Order for Number Format](https://cdn.holistics.io/docs/aml-data-format/order-of-data-format.png)
+<img alt="Order for Number Format" title="" src="https://cdn.holistics.io/docs/aml-data-format/order-of-data-format.png" width="2734" height="414" />
 
 
 ## Available Number Format options

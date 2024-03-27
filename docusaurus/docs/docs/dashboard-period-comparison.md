@@ -9,7 +9,7 @@ In Holistics, you can set up Period Comparison at two different levels: **Dashbo
 
 This article explains how to work with Dashboard-level Period Comparison (or Dashboard Period Comparison). For Widget-level Period Comparison, please refer to this document: [Period Comparison](https://docs.holistics.io/docs/reporting/period-comparison).
 
-![](https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-intro.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-intro.png" width="2022" height="706" />
 
 ## When does Dashboard Period Comparison get useful?
 
@@ -24,7 +24,7 @@ As Dashboard Period Comparison operates on the dashboard level, it offers certai
 
 Dashboard Period Comparison supports two types of comparison:
 
-![](https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-comparison-type.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-comparison-type.png" width="1142" height="288" />
 
 - Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
 - Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
@@ -33,7 +33,7 @@ Dashboard Period Comparison supports two types of comparison:
 
 Similar to Widget-level Period Comparison’s [mechanism](https://docs.holistics.io/docs/reporting/period-comparison#mechanism), Dashboard Period Comparison will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other in the chart.
 
-![](https://cdn.holistics.io/docs/dashboard-pop/pop-comparison-mech.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/pop-comparison-mech.png" width="1920" height="2522" />
 
 #### 2. Custom period Comparison (Beta)
 
@@ -43,13 +43,13 @@ The Custom period comparison type is currently in Beta.
 
 Dashboard Period Comparison will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
 
-![](https://cdn.holistics.io/docs/dashboard-pop/custom-period-mechanism.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/custom-period-mechanism.png" width="1920" height="2973" />
 
 ### Mapping to a widget(s)
 
 Once enabled for a widget(s), Dashboard Period Comparison will apply its comparison mechanism to any Date fields it is mapped to. Thus, it will update the comparison period according to the original period in each widget.
 
-![](https://cdn.holistics.io/docs/dashboard-pop/pop-mapping-mech.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/pop-mapping-mech.png" width="1920" height="1193" />
 
 *Example:*
 - *You map a Previous period Comparison of `2 months ago` to two widgets - A and B. Widget A's original period is filtered to `08/2023`, while widget B's period is filtered to `05/2023`*

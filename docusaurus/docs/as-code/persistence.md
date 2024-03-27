@@ -47,7 +47,7 @@ Model orders {
 
 Full Persistence is the process of rebuilding the whole persisted table each time it is triggered
 
-![Full Persistence](https://cdn.holistics.io/docs/data_import/full-load.png)
+<img alt="Full Persistence" title="" src="https://cdn.holistics.io/docs/data_import/full-load.png" width="945" height="735" />
 
 In order to execute Full Persistence, just simply add a `FullPersistence` config after persistence param
 
@@ -86,7 +86,7 @@ Model orders {
 
 Incremental Persistence is the persisted table that is built by appending only new records to the table instead of rebuilding the table in its entirety
 
-![Incremental Persistence](https://cdn.holistics.io/docs/data_import/incremental.png)
+<img alt="Incremental Persistence" title="" src="https://cdn.holistics.io/docs/data_import/incremental.png" width="945" height="472" />
 
 In order to execute Incremental Persistence, just simply add an `IncrementalPersistence` config after `persistence` param
 
@@ -208,7 +208,7 @@ Persistence can be executed based on the value returned from a SQL statement tha
 
 There are cases where your persisted model refers to other persisted models which are its upstream dependent models.
 
-![Persistence 4.0 - docs.png](https://cdn.holistics.io/docs/v4/persistence/flow-based.png)
+<img alt="Persistence 4.0 - docs.png" title="" src="https://cdn.holistics.io/docs/v4/persistence/flow-based.png" width="1211" height="1159" />
 
 Let’s say you have the above set of SQL models that have references with each other. You now enable Persistence in all 4 models. In order to run Persistence in Model D, you can either choose to rebuild or reuse the Persistence in Model B, C, or A.
 
@@ -246,7 +246,7 @@ For the most part, you should only use 'reuse' in these two scenarios:
 
 Let’s say, for example, we set on_cascade of Model D to ‘rebuid’, B to ‘reuse’, C to ‘rebuild’, A to ‘rebuild’
 
-![cascade](https://cdn.holistics.io/docs/v4/persistence/cascade.png)
+<img alt="cascade" title="" src="https://cdn.holistics.io/docs/v4/persistence/cascade.png" width="1460" height="1159" />
 
 B uses the `on_cascade: 'reuse'` strategy. A, C, and D use `on_cascade: 'rebuild'`
 

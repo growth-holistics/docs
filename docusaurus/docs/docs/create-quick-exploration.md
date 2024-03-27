@@ -9,14 +9,14 @@ You can start exploring and building charts/ reports by adding fields from the D
 
 Behind the scene, Holistics will use the metadata from the models and fields to construct a query to be run against your database.
 
-![](https://cdn.holistics.io/docs/v3/datasets/add-fields.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/datasets/add-fields.gif" width="1916" height="933" />
 
 You can also add a new field by clicking on the **+ Add field** area and select the field from the dropdown list. From here you can also add new Business Calculations.
 
 ## Limiting data
 Sometimes, to speed up the process of exploring data, you only want to see a subset of your complete results from your query. You can do this in Holistics by using our **Row Limit** feature:
 
-![](https://cdn.holistics.io/docs/row_limit.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/row_limit.png" width="2081" height="1255" />
 
 Without a set row limit, Holistics will apply the [default limit configurations](default-configurations#data-exploration--export) for **Data Exploration, Report Export** and **Data Modeling Preview**.
 
@@ -45,5 +45,5 @@ If the field is not unique, when you drag in fields from those two models, a fan
 
 Visit [Cannot combine fields due to fan-out issues?](/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.
 
-![](https://cdn.holistics.io/docs/explore_data/fan-out.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/explore_data/fan-out.png" width="1538" height="274" />
 

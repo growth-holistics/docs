@@ -17,7 +17,7 @@ When your embedded (or application) users visit your embedded dashboard, without
 For example, you're building an embedded dashboard for your multi-national ecommerce company and your **Ecommerce sample** shows sales for all the stores worldwide. Without RLP, no matter which manager signs in and views the report, they all see the same data.
 The CEO has determined each country manager should only see the sales for the stores they manage. Thus, RLP allows the CEO to restrict data based on the area they manage.
 
-![ERD](https://i.imgur.com/rySVbCs.png)
+<img alt="ERD" title="" src="https://i.imgur.com/rySVbCs.png" width="830" height="612" />
 
 By applying the RLP on the `country name` field of the model `country`, whenever your country managers login, the condition `country.name = 'their_country'` is applied so they can only view data from their countries.
 
@@ -25,7 +25,7 @@ By applying the RLP on the `country name` field of the model `country`, whenever
 
 ### General structure of Embedded Row-level Permission
 
-![Permission Settings](https://i.imgur.com/eWQju3W.gif)
+<img alt="Permission Settings" title="" src="https://i.imgur.com/eWQju3W.gif" width="1364" height="768" />
 
 ```jsx
 permissions = {
@@ -66,7 +66,7 @@ We recommend that you should use our Embedded Analytics Sandbox to retrieve the 
 
 ### Apply Row-level Permission to retrict data based on users
 
-![Permission Syntax](https://i.imgur.com/4D4Wj5a.png)
+<img alt="Permission Syntax" title="" src="https://i.imgur.com/4D4Wj5a.png" width="1289" height="619" />
 
 Below is a sample code of permission settings to ensure:
 
@@ -122,7 +122,7 @@ After done setting up Row-level Permission, you can continue with other setups t
 ## FAQ
 **Question**: Why do permissions have different datasets from what we originally selected?
 
-![Embedded Permision Settings](https://cdn.holistics.io/docs/permissions/embed_permission.jpg)
+<img alt="Embedded Permision Settings" title="" src="https://cdn.holistics.io/docs/permissions/embed_permission.jpg" width="1550" height="901" />
 
 **Answer:** This happens because the dataset was renamed.
 

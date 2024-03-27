@@ -40,13 +40,13 @@ Then it will return the results in a drop-down for users to choose from.
 
 Let's take the Country - City filter example.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/parent-child-filter/pcfilter-before.png)
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/parent-child-filter/pcfilter-before.png" width="594" height="333" />
 
 When viewers select **Country** filter value = United States, nothing will happen, yet.
 
 When viewers click on the **City** filter to open the drop-down, Holistics will find **all the cities in the database that belong to the United States**, then return the results as suggested values in the City filter drop-down.
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/parent-child-filter/prfilter-after.png)
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/parent-child-filter/prfilter-after.png" width="691" height="414" />
 
 ### Parent-Child Relationship
 

@@ -4,7 +4,7 @@ title: Show rows with no data when applying filter
 
 In some cases, when exploring you apply a filter “not null” and it returns a column with a null/empty value that cannot be filtered out.
 
-![Context](https://cdn.holistics.io/docs/filter/example_nodata.jpg)
+<img alt="Context" title="" src="https://cdn.holistics.io/docs/filter/example_nodata.jpg" width="1704" height="893" />
 
 This is due to the behavior of applying both the “Filter” and “Show rows with no data” feature.
 
@@ -16,7 +16,7 @@ We have 3 models: `Users`, `Orders` and `Products`.
 
 The relationship between them is: Users (1) - (N) Orders (N) - (1) Products.
 
-![](https://cdn.holistics.io/docs/filter/usecase_no_data.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/filter/usecase_no_data.png" width="1542" height="921" />
 
 Suppose that you want to know how many orders each user has belong to “Jeans” products, you will add 3 fields to your exploration:
 
@@ -28,7 +28,7 @@ The actual result is the below image. In there, D1 has data, D2 and M1 have null
 
 In your expected result, D2 should have data as the condition instead of showing null.
 
-![Context](https://cdn.holistics.io/docs/filter/context_no_data.png)
+<img alt="Context" title="" src="https://cdn.holistics.io/docs/filter/context_no_data.png" width="1106" height="599" />
 
 ## Why did this happen?
 
@@ -36,7 +36,7 @@ With normal exploration, Holistics only runs **one** query **(1)** with all dime
 
 But when enabling the “**Show rows with no data**” feature, Holistics will run 2 more queries (**(2)** and **(3)**) to fetch the dimension combination with “**empty results**”. These queries only use the filter that is directly applied to them.
 
-![Queries when enabling the Show rows with no data feature](https://cdn.holistics.io/docs/filter/query.jpg)
+<img alt="Queries when enabling the Show rows with no data feature" title="" src="https://cdn.holistics.io/docs/filter/query.jpg" width="744" height="653" />
 
 As you can see, we have 3 joined queries:
 
@@ -48,7 +48,7 @@ As you can see, we have 3 joined queries:
 
 And then a big join to gather results of (1), (2), (3).
 
-![show rows with no data when having filter](https://cdn.holistics.io/docs/filter/show_rows_with_no_data_when_having_filter.jpg)
+<img alt="show rows with no data when having filter" title="" src="https://cdn.holistics.io/docs/filter/show_rows_with_no_data_when_having_filter.jpg" width="1692" height="923" />
 
 Let's see how “**Show rows with no data**”+ “**Filter**” affects 3 queries:
 
@@ -65,4 +65,4 @@ Let's see how “**Show rows with no data**”+ “**Filter**” affects 3 queri
 
 Simply move the D2 on top (above the D1) or disable the `Show rows with no data` feature. In this case, when you apply the condition on D2, D2 should show the value as filtered instead of showing null.
 
-![](https://cdn.holistics.io/docs/filter/solve_no_data.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/filter/solve_no_data.png" width="1113" height="603" />

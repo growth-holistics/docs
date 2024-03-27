@@ -7,15 +7,15 @@ description: "Maximine your business insights with Holistics's dashboards. Learn
 
 On Reporting page, you can create a new dashboard by clicking on the **(+)** next to a folder:
 
-![](https://cdn.holistics.io/docs/v3/dashboards/nav-create.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/nav-create.png" width="698" height="882" />
 
 Or you can use the **Create** menu when you are browsing dashboards
 
-![](https://cdn.holistics.io/docs/v3/dashboards/browser-create.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/browser-create.png" width="1918" height="635" />
 
 <!-- Result:
 
-![](https://cdn.holistics.io/docs/v3/dashboards/blank-dashboard.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/blank-dashboard.png" width="1915" height="934" /> -->
 
 ## Dashboard Metadata
 :::info Note
@@ -45,7 +45,7 @@ After adding widgets to your dashboard, you may want to add some dashboard filte
 
 To add dashboard filters, you can select **Add -> Add Filter** from the menu bar on the top right corner:
 
-![](https://cdn.holistics.io/docs/v3/dashboards/add-filters.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/add-filters.png" width="492" height="157" />
 
 To learn more about Holistics filters, please visit our [Working with Filters in Dashboard](/docs/filters/index.md) documentation page.  -->
 
@@ -62,25 +62,25 @@ The basic steps to add a new dashboard filter are:
   - You can only map the filter to fields of the same data type.
   - You can map the filter to **any field available** in the widget's dataset, not just the ones you used to create the visualization.
 
-![filters](https://res.cloudinary.com/holistics/image/upload/v1586837581/filters_j1vnku.gif "filters")
+<img alt="filters" title="filters" src="https://res.cloudinary.com/holistics/image/upload/v1586837581/filters_j1vnku.gif" width="1440" height="793" />
 
 ## Export your Dashboard
 
 You can either download your dashboard as a static PNG/PDF snapshot, or set a schedule to deliver the snapshot regularly to you. Please refer to the [Data Export](delivery/export-data.md) for more details about this feature.
 
-![](https://cdn.holistics.io/docs/v3/dashboards/export-dashboard.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/export-dashboard.png" width="456" height="311" />
 
 ## Share your Dashboard
 
 You can give users in your organization access to a dashboard, or share it with an external party with a shareable link. For more details, please refer to the [Permission System](permission-system.md) and [Shareable Links](delivery/shareable-links.md) documentation pages.
 
-![](https://cdn.holistics.io/docs/v3/dashboards/share-dashboard.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/share-dashboard.png" width="468" height="200" />
 
 ## Other Dashboard options
 
 If you click on the **...** (More) symbol, you can see there are a few more things you can do with your dashboard:
 
-![](https://cdn.holistics.io/docs/v3/dashboards/more-options.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/more-options.png" width="403" height="248" />
 
 - **Dashboard Preferences:** This section contains all important configurations of your dashboard, including the ones we have mentioned above.
 - **Embedded Analytics**: Embed Holistics dashboard in your own application and make it available to your own customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics/index.md) documentation page.

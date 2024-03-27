@@ -11,7 +11,7 @@ Often times when working with BigQuery source, I face this error:
 
 What can I do?
 
-![](https://cdn.holistics.io/docs/v3/faqs/bigquery-not-enough-resources.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/faqs/bigquery-not-enough-resources.png" width="1546" height="806" />
 
 
 ## Answer

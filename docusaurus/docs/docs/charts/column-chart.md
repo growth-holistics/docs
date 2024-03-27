@@ -3,7 +3,7 @@ title: "Column Chart"
 ---
 Column Chart is one of the most common visualizations. It presents your data in rectangular vertical bars with height proportional to the values of a measure.
 
-![](https://cdn.holistics.io/docs/readme/ad4d6ce-column_start.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ad4d6ce-column_start.png" width="1456" height="804" />
 
 ## When to use Column Chart?
 
@@ -19,7 +19,7 @@ At Visualizations, select Column Chart. Under the Settings tab, drag in the nece
 - **Legend:** Place the field containing the sub-categories that further break down your measures
 - **Y-axis:** The measure that you want to compare should go here.
 
-![](https://cdn.holistics.io/docs/readme/79b08b9-create_column.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/79b08b9-create_column.png" width="1467" height="813" />
 
 ## Clustered Column Charts
 
@@ -27,13 +27,13 @@ At Visualizations, select Column Chart. Under the Settings tab, drag in the nece
 
 When adding a categorical field into the Legend area, each column will be split into multiple columns corresponding to the categories. Each column still represents the same measure.
 
-![](https://cdn.holistics.io/docs/readme/0bad4df-column_legend.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0bad4df-column_legend.png" width="1472" height="805" />
 
 ### Include multiple measures
 
 If you want to include different measures **of the same scale** (for example Gross Merchandise Value & Net Merchandise Value), you can put them in the same Y-axis:
 
-![](https://cdn.holistics.io/docs/readme/2a0f944-column_multi.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/2a0f944-column_multi.png" width="1452" height="801" />
 
 ## The Dos and Don'ts
 
@@ -41,11 +41,11 @@ If you want to include different measures **of the same scale** (for example Gro
 
 While Column Chart is great to compare a few categories, it is not easy to use when there are more. Your users can be distracted when there are too many unordered vertical columns. Column labels are also tilted and hard to read because there is not enough space:
 
-![](https://cdn.holistics.io/docs/readme/3c97c47-too_many_columns.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3c97c47-too_many_columns.png" width="1548" height="848" />
 
 In this case, it makes sense to use the horizontal Bar Chart, and sort the bars in descending order:
 
-![](https://cdn.holistics.io/docs/readme/c66552f-sorted_bars.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c66552f-sorted_bars.png" width="955" height="832" />
 
 ### Use low-cardinality dimension in Legend
 
@@ -53,11 +53,11 @@ Too many columns in a cluster will cause distraction and make it hard for chart 
 
 For example, you want to compare the average value of orders placed by males and females across different categories:
 
-![](https://cdn.holistics.io/docs/readme/cb2295f-low_card1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/cb2295f-low_card1.png" width="1455" height="793" />
 
 It makes more sense to put the Gender in Legend field instead of Category:
 
-![](https://cdn.holistics.io/docs/readme/12cfd51-low_card2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/12cfd51-low_card2.png" width="1450" height="797" />
 
 ### Measures in the same cluster should be of the same scale
 
@@ -65,7 +65,7 @@ It may be tempting to put measures of different scales on the same chart to conv
 
 For example, here we put Orders Count and Cancelled Order Ratio together on the same chart. It is confusing to look at a column of raw counts and a column of percentage next to each other.
 
-![](https://cdn.holistics.io/docs/readme/83d02ea-E65D69F7-DAFD-4A57-AA3A-38333F842043.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/83d02ea-E65D69F7-DAFD-4A57-AA3A-38333F842043.png" width="1447" height="797" />
 
 ## Styling options
 
@@ -94,5 +94,5 @@ The **Stack series** option is particularly useful for Column Chart. When you ha
 
 For example, here we have a comparison of orders placed by males and females of different age groups:
 
-![](https://cdn.holistics.io/docs/column-chart-style.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/column-chart-style.png" width="2704" height="1282" />
 

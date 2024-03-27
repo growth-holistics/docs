@@ -16,7 +16,7 @@ When a visualization has a date/date-time axis, you can drill at different time 
 
 For example, a user views sales amount broken down by year could drill down to see the same metric broken down by quarter/month/day...
 
-![date drill](https://files.readme.io/6b48844-75f6e8b-date_drill_release22.gif "date drill")
+<img alt="date drill" title="date drill" src="https://files.readme.io/6b48844-75f6e8b-date_drill_release22.gif" width="1180" height="664" />
 
 Simply right-click on the chart → select a period → the chart will show the values aggregated up to that time period.
 
@@ -26,7 +26,7 @@ Explore Data give users the flexibility to dig deeper into the data, ask questio
 
 Here I just simply right-click on any chart/table and click **Explore**. Then, a pop-up with drag and drop interface will be shown so that I can change the visualization preferably: 
 
-![explore data ](https://files.readme.io/319316e-ExploreEverywhere_Explorer.gif "explore data ")
+<img alt="explore data " title="explore data " src="https://files.readme.io/319316e-ExploreEverywhere_Explorer.gif" width="1364" height="768" />
 
 Please note that changing the visualization in this view does not affect the report you are exploring unless you choose to override it. After you satisfy with your exploration result, you can click **Save**. 
 
@@ -36,7 +36,7 @@ For more detailed information, please refer to our docs: [Explore data](https://
 
 You can comment directly on reports/dashboards to ask questions, provide information or discuss the results. Anyone with access to a Report/Dashboard can see its comments.
 
-![commenting](https://res.cloudinary.com/holistics/image/upload/v1586924798/Untitled_ettiyo.gif "commenting")
+<img alt="commenting" title="commenting" src="https://res.cloudinary.com/holistics/image/upload/v1586924798/Untitled_ettiyo.gif" width="1920" height="1038" />
 
 To comment on a Dashboard, click on the Comments button to open the comments panel, add a comment by typing into the text box at the bottom of the panel.
 
@@ -54,13 +54,13 @@ Please note that to avoid high load to your database, we only allow **admins** a
 
 Simply click on the **Refresh** button next to the Dashboard's title to refresh the whole Dashboard.
 
-![refresh](https://res.cloudinary.com/holistics/image/upload/v1586924973/Untitled_stp3qk.png "refresh")
+<img alt="refresh" title="refresh" src="https://res.cloudinary.com/holistics/image/upload/v1586924973/Untitled_stp3qk.png" width="1361" height="721" />
 
 ### Refresh Widgets
 
 If you only need to refresh certain widgets, click on more option in the widget and refresh.
 
-![refresh](https://res.cloudinary.com/holistics/image/upload/v1586924973/Untitled_1_cvmikc.png "refresh")
+<img alt="refresh" title="refresh" src="https://res.cloudinary.com/holistics/image/upload/v1586924973/Untitled_1_cvmikc.png" width="1361" height="718" />
 
 ## Other actions
 
@@ -68,25 +68,25 @@ If you only need to refresh certain widgets, click on more option in the widget 
 
 You can zoom in/out the chart to see more details of the data
 
-![zoom](https://res.cloudinary.com/holistics/image/upload/v1586924973/zoom_in-out_chart_imxdvo.gif "zoom")
+<img alt="zoom" title="zoom" src="https://res.cloudinary.com/holistics/image/upload/v1586924973/zoom_in-out_chart_imxdvo.gif" width="1364" height="768" />
 
 ### Expand Widget
 
 If you find the visual of a Widget too small, you can also expand it to have a larger view.
 
-![expand](https://res.cloudinary.com/holistics/image/upload/v1586924972/Untitled_2_ea7r6k.png "expand")
+<img alt="expand" title="expand" src="https://res.cloudinary.com/holistics/image/upload/v1586924972/Untitled_2_ea7r6k.png" width="1362" height="717" />
 
 ### Move Widget
 
 You can also re-arrange the widget's position as your preference.
 
-![move](https://res.cloudinary.com/holistics/image/upload/v1586924974/move_widget_s8jark.gif "move")
+<img alt="move" title="move" src="https://res.cloudinary.com/holistics/image/upload/v1586924974/move_widget_s8jark.gif" width="1364" height="768" />
 
 ### Duplicate Widget on the same dashboard
 
 If you want to create a new widget on the current dashboard that is only slightly different from the existing one (for example, different conditions, different aggregation levels... but same metrics), you can click on **More** menu, select **Duplicate** and make changes to the new widget.
 
-![duplicate](https://res.cloudinary.com/holistics/image/upload/v1586924972/Untitled_3_jmnbjf.png "duplicate")
+<img alt="duplicate" title="duplicate" src="https://res.cloudinary.com/holistics/image/upload/v1586924972/Untitled_3_jmnbjf.png" width="1365" height="725" />
 
 ### Clone widget to another dashboard
 
@@ -98,4 +98,4 @@ At the moment, you can clone a widget from a dashboard to another one by followi
 
 A new widget will appear in that dashboard with the same visualization with your original widget.
 
-![duplicate](https://res.cloudinary.com/holistics/image/upload/v1586924972/clone_widget_another_dash_gffrmn.gif "duplicate")
+<img alt="duplicate" title="duplicate" src="https://res.cloudinary.com/holistics/image/upload/v1586924972/clone_widget_another_dash_gffrmn.gif" width="1364" height="768" />

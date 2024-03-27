@@ -14,7 +14,7 @@ In this document, we will walk you through the steps to
 
 You can check this [official docs from Google](https://cloud.google.com/iam/docs/understanding-roles?&_ga=2.153828155.-2035801214.1528358046#bigquery-roles) for the full list of BigQuery roles and permissions. 
 
-![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq-service-account-permissions.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq-service-account-permissions.png" width="682" height="617" />
 
 Holistics needs some of these permissions to run on your BigQuery data warehouse. For a quick start, we recommend you to create a Google service account with the following roles:
 - **BigQuery User** (to provide permissions to run jobs)
@@ -32,19 +32,19 @@ Or you can create a custom role that includes the following permissions: `bigque
 
 - Go to [Google Cloud Console](https://cloud.google.com/) page. Create a new project if you are starting from scratch, or select an existing project that already contains data you need to model.
 
-  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq01-select-project.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq01-select-project.png" width="951" height="807" />
 
 - From the left navigation bar, navigate to **IAM & Admin > Service Accounts** and click **CREATE SERVICE ACCOUNT**. 
 
-  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq03-create-service-accounts.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq03-create-service-accounts.png" width="955" height="421" />
 
   The service account allows you to control the features that Holistics have access to. Fill in the account details and click **Create**.
 
-  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq04-service-account-details.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq04-service-account-details.png" width="822" height="727" />
 
 - Next, click **Select a role > BigQuery User** to grant permission to the account.
 
-  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq05-set-role.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq05-set-role.png" width="1116" height="687" />
 
   More details about roles in [Google's official docs](https://cloud.google.com/iam/docs/understanding-roles?&_ga=2.153828155.-2035801214.1528358046#bigquery-roles).
 
@@ -52,7 +52,7 @@ Or you can create a custom role that includes the following permissions: `bigque
 
 - Next, at the service account you have just created, click on **Actions > Create key** to create a private key for the account. **Key type** should be JSON.
 
-  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq07-json-key.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq07-json-key.png" width="645" height="417" />
 
   Download and store the JSON file in a safe location. This file will be used to connect your BigQuery account to Holistics.
 
@@ -60,13 +60,13 @@ Or you can create a custom role that includes the following permissions: `bigque
 
 - From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**. 
 
-  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq08-holistics-datasources.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq08-holistics-datasources.png" width="1220" height="759" />
 
 - Click **New Data Source** button, and select **Google BigQuery** as the database type. Fill in the display name for the data source, the project ID of your BigQuery project. The project ID can be found in the JSON key file.
 
   In the JSON credentials box, paste in the content of the JSON file downloaded in the previous step.
 
-  ![](https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq09-holistics-connect.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq09-holistics-connect.png" width="1281" height="798" />
 
 - Click on **Test connection** to ensure the connection works, and then **Save** to finish.
 

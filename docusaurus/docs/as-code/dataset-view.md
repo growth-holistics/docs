@@ -27,7 +27,7 @@ To address this challenge, we introduce a feature called **Dataset Custom View*
 - **Hide** fields and models that are **not relevant** to end users.
 - **Group** relevant fields and models to provide better context.
 
-![datasetviewdoc.gif](https://cdn.holistics.io/docs/dataset-view/dataset-view-concept.gif)
+<img alt="datasetviewdoc.gif" title="" src="https://cdn.holistics.io/docs/dataset-view/dataset-view-concept.gif" width="1080" height="1080" />
 
 ## How It Works
 
@@ -38,7 +38,7 @@ By default, in dataset UI:
 
 To create a **dataset view**, data analysts can define a `view` parameter in the dataset definition.
 
-![view-syntax-structure.png](https://cdn.holistics.io/docs/dataset-view/view-syntax-structure.png)
+<img alt="view-syntax-structure.png" title="" src="https://cdn.holistics.io/docs/dataset-view/view-syntax-structure.png" width="2406" height="1556" />
 
 ### Definitions
 
@@ -101,4 +101,4 @@ Dataset ecommerce {
 
 When a dataset has custom views, the view is displayed by default. This makes it easy for end users to get started with curated datasets. You still have the option to switch to the original field list if you prefer.
 
-![](https://cdn.holistics.io/docs/dataset-view/datasetview-exploration.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dataset-view/datasetview-exploration.gif" width="1280" height="1280" />

@@ -13,10 +13,10 @@ Table Model is a data model **created directly from an existing database table**
 
 The goal of creating table models is to make an existing SQL table available in the Holistics modeling layer.
 
-![](https://cdn.holistics.io/guidebook/data-model-concept.png)
+<img alt="" title="" src="https://cdn.holistics.io/guidebook/data-model-concept.png" width="1024" height="654" />
 
 
-![](https://cdn.holistics.io/docs/readme/5c3fa09-Selection_269.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/5c3fa09-Selection_269.png" width="1527" height="824" />
 
 
 ## Creating Table Model
@@ -76,7 +76,7 @@ Model model_name {
 
 If there are any changes in the schema of the underlying table (columns are deleted, renamed, or added...), you can refresh the model to reflect the changes.
 
-![](https://cdn.holistics.io/docs/readme/e761b75-refresh_base.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/e761b75-refresh_base.png" width="1361" height="531" />
 
 When refreshing a model, take note:
 

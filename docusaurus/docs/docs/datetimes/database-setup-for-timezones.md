@@ -15,10 +15,10 @@ Holistics needs to get the correct data source timezone of your Snowflake to app
     ```
 
     The result will look like:
-    ![](https://cdn.holistics.io/timezone/snowflake-timezone-2.png)   
+    <img alt="" title="" src="https://cdn.holistics.io/timezone/snowflake-timezone-2.png" width="2530" height="160" />   
 
 - **Step 3:** Use the timezone in the **value** column to set the data source timezone at Holistics:
-![](https://cdn.holistics.io/timezone/snowflake-timezone.png)
+<img alt="" title="" src="https://cdn.holistics.io/timezone/snowflake-timezone.png" width="604" height="695" />
 
 :::caution
 Setting this value to anything other than the timezone that your database is in may lead to unexpected results.
@@ -41,7 +41,7 @@ You might **need to restart your MySQL server** in order for the changes to take
 
 - **Step 3**: Log in to Holistics and test the database connection: 
 If you have connected to your MySQL before, you need to go to the **Data Source Management > Edit data source > Re-test your connection**:
-![](https://cdn.holistics.io/timezone/mysql-timezone.png)
+<img alt="" title="" src="https://cdn.holistics.io/timezone/mysql-timezone.png" width="604" height="815" />
 
 For more information, you can read more in the [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/time-zone-support.html).
 

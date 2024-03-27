@@ -105,7 +105,7 @@ template: @vgl {
  
 You should see that the selected columns are highlighted.
 
-![](https://cdn.holistics.io/docs/custom-chart/interactive-charts/first-milestone.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/first-milestone.png" width="2276" height="948" />
 
 4. Next, let’s create stroke when you hover over a column(s). Your selected columns should have bolder stroke than the hover ones. 
     
@@ -142,7 +142,7 @@ template: @vgl {
 
 5. Try selecting and hovering on your columns. You should see there is a light stroke on hovered column(s), and bolder stroke(s) on selected one.
 
-![](https://cdn.holistics.io/docs/custom-chart/interactive-charts/second-milestone.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/second-milestone.png" width="2286" height="1178" />
 
 
 #### Full code example

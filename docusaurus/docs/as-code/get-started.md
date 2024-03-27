@@ -17,7 +17,7 @@ In Holistics 4.0, the major update is the capability to implement software engin
 
 This documentation aims to guide you through the process of getting started with As-code, using tutorials for both the code-based interface and the GUI.
 
-![](https://cdn.holistics.io/assets/workflow-diagram.png)
+<img alt="" title="" src="https://cdn.holistics.io/assets/workflow-diagram.png" width="2000" height="607" />
 
 Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
 
@@ -26,7 +26,7 @@ If you only want to try out Holistics 4.0 demo environment, please click [here](
 
 <!-- You can toggle between AML Syntax/ SQL syntax when creating a new dimension/ measure.
 
-![](https://cdn.holistics.io/docs/as-code/aml-toggle.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/as-code/aml-toggle.png" width="1704" height="1218" /> -->
 
 ## Connect to Data Warehouse
 
@@ -70,7 +70,7 @@ Model name { //name of the model
   data_source_name: //"name of the data source"
 }
 ```
-![](https://cdn.holistics.io/docs/get-started/metadata.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/get-started/metadata.png" width="982" height="464" />
 -->
 There are two types of data model in version 4.0: Table Model and Query Model.
 
@@ -162,7 +162,7 @@ Model users {
   **Step 4**: Finally, select `CREATE`
 <img src="https://cdn.holistics.io/docs/get-started/table-model.png" width="500" height="400"></img>
 
-<!-- ![](https://cdn.holistics.io/docs/get-started/table-model.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/get-started/table-model.png" width="1121" height="1012" /> -->
 
   </TabItem>
 </Tabs>
@@ -392,7 +392,7 @@ Dataset demo_dataset {
 
 Once you’ve created a dataset, you’ll  have the option to create a relationship between fields from different data models you select.
 
-![](https://cdn.holistics.io/docs/get-started/relationship.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/get-started/relationship.png" width="1212" height="318" />
 :::info
 At the moment, we do not have the option to set-up multiple relationships at once.
 :::

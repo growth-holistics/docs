@@ -13,18 +13,18 @@ With Shareable Links, you can:
 
 Go to the dashboard and click on menu **Share → Get Shareable Link**
 
-![](https://cdn.holistics.io/docs/readme/7f46637-get-shareable-links.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/7f46637-get-shareable-links.gif" width="1416" height="900" />
 
 ## Protect Shareable Links with Password
 Since the link is publicly accessible, anyone with the link can access the underlying data, and this is not secure. To overcome this, Holistics allow you to set a password for the shareable link.
 
 When a public user visit the a password-protected link, he/she will have to enter the password to proceed.
 
-<!-- ![](https://cdn.holistics.io/docs/readme/f442ef5-Screen_Shot_2020-02-25_at_5.37.15_PM.png) -->
-![](https://cdn.holistics.io/docs/shareable-links/password-protection.png)
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f442ef5-Screen_Shot_2020-02-25_at_5.37.15_PM.png" width="594" height="471" /> -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/shareable-links/password-protection.png" width="1772" height="1216" />
 
 
-<!-- ![](https://cdn.holistics.io/docs/readme/08ad2fa-password-protection-login.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/08ad2fa-password-protection-login.png" width="699" height="583" /> -->
 
 ### Enforce Password for all Shareable Links 
 
@@ -49,7 +49,7 @@ How this works:
 - You apply a permission condition at the dataset/data model level (e.g. `Country.code == 'Vietnam'`)
 - The Shareable Link will always apply that condition when viewers open the link.
 
-![](https://cdn.holistics.io/docs/readme/bc745e9-rlp-shareable.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/bc745e9-rlp-shareable.png" width="1107" height="676" />
 
 
 
@@ -59,15 +59,15 @@ How this works:
 
 <!-- For example, let's say I have an eCommerce Dashboard like this
 
-![](https://cdn.holistics.io/docs/readme/61160ad-dashboard.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/61160ad-dashboard.png" width="1863" height="831" />
 
 If I want whoever access my Shareable Link can only see data from Vietnam (because this Link is meant to send to my Vietnam Manager), I will set the country_name in Countries model inside Ecommerce Dataset to `Vietnam`. 
 
-![](https://cdn.holistics.io/docs/readme/3c03040-rlp-vietnam.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3c03040-rlp-vietnam.png" width="1115" height="751" />
 
 And vòila, when viewing the Shareable Link, only data in Vietnam is presented  
 
-![](https://cdn.holistics.io/docs/readme/ea61fe2-rlp-dashboard.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ea61fe2-rlp-dashboard.png" width="1906" height="848" /> -->
 
 ## Filter Settings
 
@@ -78,13 +78,13 @@ Let's say, for example, you want your dashboard viewers to see the data within t
 
 Note: To avoid unintended changes, when you update the default filter values on a dashboard, Holistics will **not** update the default filter values of the dashboard's Shareable Links.
 
-![](https://cdn.holistics.io/docs/readme/83a1589-filter_settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/83a1589-filter_settings.png" width="1218" height="872" />
 
 
 ## Manage Shareable Links
 When you have many shareable links and need to keep track of every sharing, you can manage your shareable links via the dropdown menu in **Holistics toolbar (Tools > [Shareable Links](https://secure.holistics.io/tools/shareable_links))**. You can quickly search, sort and visit the reports and dashboards.
 
-![](https://cdn.holistics.io/docs/readme/0b7158f-manage-shareable-links.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0b7158f-manage-shareable-links.png" width="1199" height="485" />
 
 ## Common gotchas
 

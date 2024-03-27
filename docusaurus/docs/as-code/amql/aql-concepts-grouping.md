@@ -95,7 +95,7 @@ For the curious readers, who want to know how AQL generates the query for "acces
 
 The final results will look something like this:
 
-![grouping query result](https://cdn.holistics.io/docs/as-code/concepts/grouping/algo_sample_output.png)
+<img alt="grouping query result" title="" src="https://cdn.holistics.io/docs/as-code/concepts/grouping/algo_sample_output.png" width="1008" height="278" />
 
 Note that, this is just a simplified version of the algorithm. In practice, AQL will use some heuristics to optimize the query, like eliminating unncecessary CTEs, or pre-aggreate the rows if one of the aggregator functions is used. For example, if you start from the `order_items` model and has aggregation the query will be as simple as this:
 

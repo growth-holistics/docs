@@ -5,7 +5,7 @@ title: "Data Alerts"
 ## Introduction
 Data Alerts allow users to receive automatic notifications when the data meets certain conditions, so they can make timely and strategic decisions for their business.
 
-![Example of an email alert](https://cdn.holistics.io/docs/v3/data-alert/data-alert-message.png)
+<img alt="Example of an email alert" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-message.png" width="1606" height="1026" />
 
 ## How to create an alert
 To start creating an alert, select **Data Alert** from the menu icon of the report > click **Create New Alert**
@@ -28,11 +28,11 @@ There are two ways to manage the alerts you have created.
 
   At the Data Alert modal, you can view basic information of an alert: Title, Frequency, and Destination. Clicking on the menu icon "..." will give you 3 options: Edit, pause or delete an alert.
 
-  ![](https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-report.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-report.png" width="1792" height="1142" />
 
 - To manage **all the alerts you have created**, click on Tools > Data Alert. Here, you can filter out alerts whose channels are Email or Slack.
 
-  ![](https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-all.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-all.png" width="3358" height="1336" />
 
 
 ## How Data Alert works
@@ -41,7 +41,7 @@ Holistics Data Alert will be applied on each individual widget. Holistics will c
 
 Then, if the results match a certain set of conditions, our system will send an alert to users via the selected channel.
 
-![](https://cdn.holistics.io/docs/v3/data-alert/data-alert-data-flow.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-data-flow.png" width="2214" height="658" />
 
 ### Details
 Holistics Data Alert comprises of three main components:

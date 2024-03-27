@@ -35,7 +35,7 @@ If you are **dealing with a JSON array**, the solution is to unnest the array in
 - Create **Custom Field** that extracts specific values from the JSON object, or
 - Flatten the nested object into a separate model using **[Holistics SQL Query Model](/docs/query-models.md)**.
 
-![](https://cdn.holistics.io/docs/handle-nested-json/high-level.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/high-level.png" width="16384" height="10220" />
 
 
 ### Creating Custom Field for a specific JSON property
@@ -58,7 +58,7 @@ In the example below, we extract the `height` field out from field `size`.
 
 Formula for field height: `({{ #THIS.size }} ->> 'h')::numeric`
 
-![](https://cdn.holistics.io/docs/v3/handle-nested-json/json-custom-field.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-custom-field.gif" width="1366" height="965" />
 
   </TabItem>
 
@@ -74,7 +74,7 @@ Given the column **info** that contains JSON objects storing order information. 
 
 1. **(Optional)** Create a [Table Model](/as-code/aml/table-model) from your table.
 
-  ![](https://cdn.holistics.io/docs/handle-nested-json/01.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/01.png" width="4256" height="2488" />
 
 2. In your model, extract JSON properties into Custom Fields using this syntax.
 
@@ -104,7 +104,7 @@ dimension quantity {
 }
 ```
 3. Your result should look like this.
-  ![](https://cdn.holistics.io/docs/handle-nested-json/02.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/02.png" width="5616" height="848" />
 
 
 
@@ -173,7 +173,7 @@ select
 from {{ #inventories_proper inv }}
 ```
 
-![](https://cdn.holistics.io/docs/v3/handle-nested-json/json-flatten-model.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-flatten-model.gif" width="1366" height="965" />
 
 
  </TabItem>
@@ -190,11 +190,11 @@ Given that your **orders** table contains a column **info** that is of JSON type
 
 1. Create a [Table Model](/as-code/aml/table-model) from your table if you haven't already.
 
-  ![](https://cdn.holistics.io/docs/handle-nested-json/01.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/01.png" width="4256" height="2488" />
 
 2. **(Important)** By default, the auto-generated **JSON** field will have the type **composite**. As **Holistics 4.0** does not support this data type at the moment, change the type of your **JSON** field into **text**.
 
-  ![](https://cdn.holistics.io/docs/handle-nested-json/03.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/03.png" width="3016" height="1488" />
 
 3. Let's build a [Query Model (Query Model)](/as-code/aml/query-model) from this **Table Model**. The syntax for this model is as below.
 
@@ -205,10 +205,10 @@ Given that your **orders** table contains a column **info** that is of JSON type
     ({{ #public_orders1.info }} -> 'items' ->> 'qty')::numeric as quantity
   from {{ #public_orders1 }};;
   ```
-   ![](https://cdn.holistics.io/docs/handle-nested-json/05.png)
+   <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/05.png" width="4524" height="2156" />
 
 4. You should be able to successfully create the `order_info` **Query Model** that contains the flattened **JSON** object.
-  ![](https://cdn.holistics.io/docs/handle-nested-json/06.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/06.png" width="2774" height="642" />
 
 <details><summary><b>Click to see full code example</b></summary>
   <p>
@@ -277,7 +277,7 @@ values={[
 
 For example, you have a table model containing blog posts and the comments made to it. The `tags` field is a JSON array:
 
-![](https://cdn.holistics.io/docs/v3/handle-nested-json/json-array-sample.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-array-sample.png" width="947" height="517" />
 
 Let's say you want to know **"How many blog posts are the for each tag?".**
 
@@ -294,7 +294,7 @@ from
 
 Add relationships, and then create a dataset out of the original model and the newly created SQL model. Note that the relationship between `posts.id` and `posts_tags_unnested.post_id` is **many to one:**
 
-![](https://cdn.holistics.io/docs/v3/handle-nested-json/json-dataset.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-dataset.png" width="673" height="403" />
 
 To answer the question: "How many blog posts there are for each tag?", simply drag in the unnested **Tags** field and **count distinct [Post ID]** at the Dataset Explore screen.
 
@@ -322,10 +322,10 @@ Here's the full animated video of the steps:
 
   1. Create a [Table Model](/as-code/aml/table-model) from your table if you haven't already.
 
-    ![Create your AML Table Model](https://cdn.holistics.io/docs/handle-nested-json/07.png)
+    <img alt="Create your AML Table Model" title="" src="https://cdn.holistics.io/docs/handle-nested-json/07.png" width="4552" height="2292" />
   2. **(Important)** By default, the auto-generated **JSON** field will have the type **composite**. As **Holistics 4.0** does not support this data type at the moment, change the type of your **JSON** field into **text**.
 
-    ![Change the type of your AML field](https://cdn.holistics.io/docs/handle-nested-json/08.png)
+    <img alt="Change the type of your AML field" title="" src="https://cdn.holistics.io/docs/handle-nested-json/08.png" width="3060" height="1572" />
 
   3. Next, extract the **JSON** array from the **tags** field into a **Custom Dimension** using this syntax below.
 
@@ -349,13 +349,13 @@ Here's the full animated video of the steps:
         {{ #public_posts }},
         json_array_elements({{ #public_posts.tags }} :: json) as tags_unnested
     ```
-   ![Create a Query Model to unnested JSON array values](https://cdn.holistics.io/docs/handle-nested-json/transform_model_unnested_array.png)
+   <img alt="Create a Query Model to unnested JSON array values" title="" src="https://cdn.holistics.io/docs/handle-nested-json/transform_model_unnested_array.png" width="4700" height="2544" />
 
   5. Finally, create a **Dataset** that contains the **Query Model** created in step 5 `post_info_unnested.model.aml` and the original **Table Model** in step 1 `public_posts.model.aml`.
 
   Then, set-up the relationship between `posts.id` and `posts_info_unnested.post_id` to be **many to one** by adding this [RelationshipConfig](/as-code/aml/relationship#relationship-config) into the **Dataset** definition.
 
-   ![Create a Dataset from the two Models](https://cdn.holistics.io/docs/handle-nested-json/create_dataset.png)
+   <img alt="Create a Dataset from the two Models" title="" src="https://cdn.holistics.io/docs/handle-nested-json/create_dataset.png" width="5032" height="3152" />
 
    ```sql
    relationships: [
@@ -371,7 +371,7 @@ Here's the full animated video of the steps:
    ```
 
   1. Let's see this in action. To answer the question: "*How many blog posts there are for each tag?*", simply drag in the **unnested Tags** field and **count distinct [Post ID]** at the Dataset Explore screen.
-    ![Data Exploration](https://cdn.holistics.io/docs/handle-nested-json/data_exploration.png)
+    <img alt="Data Exploration" title="" src="https://cdn.holistics.io/docs/handle-nested-json/data_exploration.png" width="5616" height="2144" />
 
 
 <details><summary><b>Click to see full code example for the Table Model used in the tutorial</b></summary>

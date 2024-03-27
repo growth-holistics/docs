@@ -13,7 +13,7 @@ This document provides information on how to use **dbt integration feature** to 
 
 ## How it works
 
-![](https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-cloud-high-level.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-cloud-high-level.png" width="1280" height="929" />
 
 - **dbt Service Account Token**: This token enables secure authentication with the dbt Cloud API given that you grant each token a narrow, controlled set of permissions. You can learn more about it [here](https://docs.getdbt.com/docs/dbt-cloud-apis/service-tokens).
 - **dbt Cloud job**: a set of dbt commands to execute against a data source. This is created in dbt Cloud.
@@ -36,7 +36,7 @@ Remember to copy the Service Token that you have generated!
 
 - Go to Holistics Settings > Integrations > dbt Integration.
 
-![](https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-cloud-integration-job.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-cloud-integration-job.png" width="1280" height="810" />
 
 - Add dbt Cloud connection.
   - Add Service Account Token that you have created in step 1
@@ -49,7 +49,7 @@ Remember to copy the Service Token that you have generated!
 - Connect and Execute.
 - After the dbt Integration Job executes successfully, all the metadata (descriptions, dependencies graph) in dbt will be synced automatically with related **Holistics Table Models** via the **Data Source name** (done in step 5.2) and **Source Table Name**. This is the same with [dbt CLI integration](core).
 
-![](https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-cloud-sync.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dbt-cloud-integration/dbt-cloud-sync.png" width="1280" height="449" />
 
 ## Removing dbt Cloud Connection
 
@@ -57,7 +57,7 @@ Remember to copy the Service Token that you have generated!
 Please note that removing the dbt Cloud connection only **discountinues the automatic sync between dbt Cloud and Holistics models**. Therefore, any previously synced metadata will continue to exist in Holistics. We do not support an option to entirely erase the synced metadata from dbt at the moment.
 :::
 To remove dbt Cloud connection, go to `Settings` > `Integrations` > `Update dbt Cloud connection` > `Remove dbt Cloud connection`
-![](https://cdn.holistics.io/docs/dbt-cloud-integration/remove-dbt-cloud.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dbt-cloud-integration/remove-dbt-cloud.png" width="1908" height="497" />
 
 ### Using your own metadata
 If you prefer not to use the metadata from dbt, you can easily supersede it by adding your own descriptions to the model. By inputting descriptions for models and/or dimensions, the system will automatically overwrite the existing dbt description.

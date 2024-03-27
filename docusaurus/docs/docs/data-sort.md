@@ -83,7 +83,7 @@ By default, Holistics limits the number of rows by adding a LIMIT clause to the 
 
 This also explains the caution in [Limiting data](filter-data.md#limiting-data) section of the docs.
 
-![Sort-limit-order](https://cdn.holistics.io/docs/v3/sort/sort-limit-execution-order.png)
+<img alt="Sort-limit-order" title="" src="https://cdn.holistics.io/docs/v3/sort/sort-limit-execution-order.png" width="2924" height="1251" />
 
 ### Sort direction
 

@@ -8,7 +8,7 @@ description: "Explore your data with Holistics' Geo Map visualization"
 A Map is an effective tool for analyzing data geographically and gaining insights into spatial relationships.
 
 You may consider using a Geo Map when seeking answers to questions like: "What is the geographical distribution of stores with the highest revenue?" or "Which states in the US have the highest number of COVID-19 cases?”
-![](https://cdn.holistics.io/docs/readme/d15d11f-doc_-_concept_-_total_case.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d15d11f-doc_-_concept_-_total_case.png" width="1153" height="714" />
 
 ## Holistics Map Components
 
@@ -24,7 +24,7 @@ In Holistics, a map comprises of two components:
 - **Value**: The value field represents a numerical or quantitative attribute associated with each data point.
 - **Conditions**: The condition field allows for the application of filters to selectively view data points based on specific criteria or requirements.
 
-![](https://cdn.holistics.io/docs/geo-map/map-fields.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/geo-map/map-fields.png" width="438" height="913" />
 
 ## Types of Geo Map that Holistics supports
 
@@ -53,7 +53,7 @@ More specifically, choropleth maps use color progression to represent the spatia
 
 Choropleth Maps require at least one `Location` field and one `Value` field. Learn [how to set up Choropleth Maps here](/guides/map/create-filled-map.md).
 
-![](https://cdn.holistics.io/docs/readme/9a896b9-map-official.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9a896b9-map-official.gif" width="1832" height="1016" />
 
 #### **Distribution Map (Coming soon)**
 
@@ -71,7 +71,7 @@ To build your custom map, you should prepare a GeoJSON file that contains the po
 
 For more information about how to create custom maps, [click here](/guides/map/create-custom-map.md).
 
-![Custom map of Alabama counties' population](https://cdn.holistics.io/docs/v3/custom-map-generated.png)
+<img alt="Custom map of Alabama counties' population" title="" src="https://cdn.holistics.io/docs/v3/custom-map-generated.png" width="1470" height="911" />
 
 
 ### **2. Point Map**
@@ -82,14 +82,14 @@ Bubble Maps are Point Maps where points on the map are visualized by circles (or
 
 Learn [how to set up Point Maps here.](/guides/map/create-point-map.md)
 
-![](https://cdn.holistics.io/docs/v3/Geo%20map%20Intro%20post/pointmap-demo.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/Geo%20map%20Intro%20post/pointmap-demo.gif" width="1543" height="931" />
 
 
 ### **Heatmap**
 
 Heat Maps are basically Point Map but points on the map are not visualized by concrete circles, but rather areas of color. The color reflects the concentration of data clusters or of the value of those clusters in a given area.
 
-![](https://cdn.holistics.io/docs/v3/create-heatmap/us-pop-without-value.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/create-heatmap/us-pop-without-value.png" width="1330" height="858" />
 
 Learn more about [how to create a Heat Map here](/guides/map/create-heatmap.md).
 

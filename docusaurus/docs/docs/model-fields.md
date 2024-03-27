@@ -15,7 +15,7 @@ Each data model contains fields (similar to data table and their respective colu
 - **Custom Measure**: created by using **aggregate functions** (SUM, COUNT, etc)
 
 
-![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="3006" height="1244" />
 
 ## Base Dimension
 
@@ -37,7 +37,7 @@ To add a custom dimension:
 2. Input field name and SQL formula.
 3. Click **Create**, and a new column named will be created -->
 
-<!-- ![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif "calculated fields") -->
+<!-- <img alt="calculated fields" title="calculated fields" src="https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif" width="1440" height="793" /> -->
 
 <!-- <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/model-fields/create-measure.mp4" autoplay="autoplay" muted loop controls></video>
@@ -45,7 +45,7 @@ To add a custom dimension:
 
 <!-- I can also make use of my aforementioned fields by creating another field named **Age Group** based on their age:  -->
 
-<!-- ![calculated field](https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif "calculated field") -->
+<!-- <img alt="calculated field" title="calculated field" src="https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif" width="1440" height="793" /> -->
 
 <!-- <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/model-fields/create-measure-2.mp4" autoplay="autoplay" muted loop controls></video>
@@ -74,7 +74,7 @@ To add a Custom Dimension in your Data Model:
   4. Click *Save*.
   5. Click *Deploy to production* to make your new dimension live.
    
-![](https://cdn.holistics.io/docs/aml/datamodel.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/datamodel.png" width="1920" height="587" />
 
 
 ```jsx
@@ -110,7 +110,7 @@ Think of Measures as the aggregate expression of your typical SQL statement. The
 
 Similarly, I can create a simple Measure on **contestants** model to count the number of winners: -->
 
-<!-- ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771605/measure1_spw0lw.gif "measures") -->
+<!-- <img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586771605/measure1_spw0lw.gif" width="1440" height="793" /> -->
 
 <!-- <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model.mp4" autoplay="autoplay" muted loop controls></video>
@@ -123,7 +123,7 @@ Or something more interesting, like the average gift value of young winners (thi
   <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model-2.mp4" autoplay="autoplay" muted loop controls></video>
 </figure> -->
 
-<!-- ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures") 
+<!-- <img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif" width="1440" height="793" /> 
 
 ### Important Notes
 - Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
@@ -149,7 +149,7 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
   5. Click *Deploy to production* to make your new dimension live.
 
 
-![](https://cdn.holistics.io/docs/aml/add-measure-to-model.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/add-measure-to-model.png" width="5532" height="1524" />
 
 
 ```jsx
@@ -240,7 +240,7 @@ WHERE created_at between (NOW() - INTERVAL 1 MONTH) AND NOW()
 
 But when putting it into a **custom measure** (without the SELECT word) gives you an error:
 
-![](https://cdn.holistics.io/docs/best-practices/modeling/create_measure.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices/modeling/create_measure.png" width="984" height="730" />
 
 **Solution**: 
 

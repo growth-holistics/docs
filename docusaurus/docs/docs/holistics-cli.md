@@ -90,4 +90,4 @@ For general help or a list of command, run:
 $ holistics help
 ```
 Here is a list of some Holistics CLI commands you can run:
-[![Holistics CLI commands](https://cdn.holistics.io/docs-images/cli-commands.png)](https://cdn.holistics.io/docs-images/cli-commands.png)
+[<img alt="Holistics CLI commands" title=)](https://cdn.holistics.io/docs-images/cli-commands.png src="https://cdn.holistics.io/docs-images/cli-commands.png" width="873" height="228" />

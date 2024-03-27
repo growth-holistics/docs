@@ -150,7 +150,7 @@ For Number-type fields, you can customize:
 - **Separator style**: Specify what separator to use (comma or dot), and the function of the separator (decimal point or thousand separators)
 - **Currency**: Adding a prefixed symbol of any currency
 - **Percentage**: Adding the symbol % to the right of the number or convert that number to percentage.
-  ![](https://cdn.holistics.io/docs/v3/data-format/custom-format-v1.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-format/custom-format-v1.png" width="597" height="466" />
 
 ### Date
 
@@ -158,6 +158,6 @@ For Date-type field, you can customize:
 - **Date style**: Specify a date style that matches your local style
 - **Separator style**: Specify the separator between the time units
 
-![](https://cdn.holistics.io/docs/v3/data-format/format-date.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-format/format-date.png" width="1204" height="1108" />
 
 If you need help with setting data format or want to request a new data format, please let us know via support@holistics.io. Thank you!

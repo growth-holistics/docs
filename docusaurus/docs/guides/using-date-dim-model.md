@@ -34,7 +34,7 @@ You may add more columns to extract other information from the date and create a
 
 Note that this step only needs to be done once. Skip if you already have a date dimension model.
 
-![](https://cdn.holistics.io/docs/v3/date-dim-model/create-date-dim-model-results.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/date-dim-model/create-date-dim-model-results.png" width="1012" height="1087" />
 
 
 
@@ -46,7 +46,7 @@ Go to `dim_dates` model and create a 1-many relationship between the `date_d` fi
 
 The final result will look something like the image below
 
-![](https://cdn.holistics.io/docs/v3/date-dim-model/relationship.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/date-dim-model/relationship.png" width="810" height="817" />
 
 
 ### 3. Include Date Model in Relevant Datasets 
@@ -65,12 +65,12 @@ Then, in the Explore UI, drag in the Date field from the `dim_dates` model to re
 </figure>
 
 
-![](https://cdn.holistics.io/docs/v3/date-dim-model/add-conditions.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/date-dim-model/add-conditions.png" width="972" height="785" />
 
 
 When adding the exploration to a dashboard, remember to filter on the Date dimension instead of the **Order Date** or **Sign Up Date:**
 
-![](https://cdn.holistics.io/docs/v3/date-dim-model/dim-date.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/date-dim-model/dim-date.gif" width="1920" height="1077" />
 
 
 
@@ -81,15 +81,15 @@ Let's go through a use case in Holistics that utilizes Date Dimension effectivel
 
 Suppose you have an Ecommerce dataset with `orders` and `users` model having a relationship like so:
 
-![](https://cdn.holistics.io/docs/v3/date-dim-model/user-and-order.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/date-dim-model/user-and-order.png" width="1026" height="398" />
 
 You want to place **number of signups daily** and **number of orders daily** in the same report:
 
-![](https://cdn.holistics.io/docs/v3/date-dim-model/table-same-report.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/date-dim-model/table-same-report.png" width="599" height="460" />
 
 Using the dataset above, you may drag in two measures **Signups Count**, **Orders Count**, and for date dimension you may use **Sign Up Date:**
 
-![](https://cdn.holistics.io/docs/v3/date-dim-model/dragging-measures.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/date-dim-model/dragging-measures.png" width="953" height="741" />
 
 Unfortunately, this is not the correct result. Because of the relationship `orders.user_id - users.id` in the dataset, using **Sign Up Date** here will give you **number of orders created by users who registered at a certain date** (Which is not what you want)
 

@@ -26,7 +26,7 @@ So, adding up balances depends on what we focus on: time or other factors. This 
 
 As you can see, a simple SUM to aggregate balances returns the wrong result both at the quarter and at the year levels:
 
-![Semi-Additive-Wrong](https://cdn.holistics.io/docs/v4/amql/semi-additive/balance-wrong-result.png)
+<img alt="Semi-Additive-Wrong" title="" src="https://cdn.holistics.io/docs/v4/amql/semi-additive/balance-wrong-result.png" width="1190" height="739" />
 
 The total at the quarter level cannot be computed by summing the individual months. Instead, the formula must only consider the last value.
 
@@ -45,15 +45,15 @@ metric sum_bank_balance {
 
 You will get the below result, the Total Balance of Quarter is the Total Balance of the last Month in that Quarter, instead of summing all the Months in that Quarter
 
-![Untitled](https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance.png)
+<img alt="Untitled" title="" src="https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance.png" width="1276" height="740" />
 
 However, you might notice that the Total Balance of all Customers looks wrong. It doesn’t taking the sum balance of all Customers.
 
-![Untitled](https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-check.png)
+<img alt="Untitled" title="" src="https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-check.png" width="1121" height="738" />
 
 To investigate this, you might want to use the actual balance date of each customer. 
 
-![Bank Balance Investigate](https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-investigate.png)
+<img alt="Bank Balance Investigate" title="" src="https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-investigate.png" width="1083" height="1030" />
 
 The last balance dates for Hehr Elliott, Molleur Florance, and Francis Kub are January 26th, January 20th, and January 28th. When AQL looks at the latest date for the final two customers, it shows January 26th and January 20th. For Francis Kub, the latest date is January 28th.
 
@@ -78,7 +78,7 @@ metric sum_bank_balance_any_customers {
 
 You will get the result like below
 
-![Bank Balance All Customers](https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-all-customers.png)
+<img alt="Bank Balance All Customers" title="" src="https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-all-customers.png" width="1459" height="973" />
 
 ### Calculate Last Balance Day for each Customer.
 
@@ -103,4 +103,4 @@ metric sum_bank_balance_each_customers {
 
 You will get the result like below
 
-![Bank Balance Individual Customers](https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-individual-customers.png)
+<img alt="Bank Balance Individual Customers" title="" src="https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-individual-customers.png" width="1313" height="1030" />

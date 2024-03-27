@@ -20,13 +20,13 @@ This documentation assumes you are familiar with the following concepts:
 
 Normally in Holistics, when you drag and drop dimensions and measures in the Data Exploration UI, the measures will be evaluated against the dimensions you included in the visualization:
 
-![](https://cdn.holistics.io/docs/lod-01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-01.png" width="1178" height="648" />
 
 However, there are many situations where you may want your metrics to be **evaluated against a different set of dimensions** than what you included in the visualization.
 
 For example, to calculate and display the percentage of orders that each country contributed to the whole, we would want to divide each country’s orders count by the **sum of all orders across all countries.** The denominator will be the number of orders counted across all countries, in other words, it is not calculated against the **Countries** dimension that we have included in the visualization.
 
-![](https://cdn.holistics.io/docs/lod-02.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-02.png" width="1018" height="353" />
 
 Or, you may want to calculate a metric of a certain entity (like the AOV of each customer) and analyze it as if it is a typical dimension. 
 
@@ -34,7 +34,7 @@ For example, in this map we are showing the countries colored by the highest pos
 
 <figure>
 
-![](https://cdn.holistics.io/docs/lod-03.png) 
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-03.png" width="2594" height="1332" /> 
 <figcaption>Map of countries and their highest possible customer AOV. AOV is a metric aggregated to the customer grain.</figcaption>
 </figure>
 
@@ -62,7 +62,7 @@ In the next part, we will go through the usage of each feature.
 
 In this section, we will work on a hypothetical Ecommerce dataset with the following models:
 
-![](https://cdn.holistics.io/docs/lod-00.png) 
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-00.png" width="1325" height="664" /> 
 
 
 ### Use case 1: Involving a lower LoD - `of_all()` function
@@ -73,7 +73,7 @@ To answer the question “What is the order contribution of each country toward 
 2. Count the orders of the whole company across all countries
 3. Divide the result of (1) by (2)
 
-![](https://cdn.holistics.io/docs/lod-04.png) 
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-04.png" width="1018" height="353" /> 
 
 In this example, you have the same calculation (count of orders) aggregated at different levels of detail - **higher LoD in (1), and lower LoD in (2)**. To calculate this in Holistics’s AQL, you will need to use the `of_all()` (alias: `exclude_grains()`) function to exclude the **Country** dimension from the calculation. 
 
@@ -136,7 +136,7 @@ To answer the question “What is the maximum AOV of a customer in a particular 
 
 <figure>
 
-![](https://cdn.holistics.io/docs/lod-05.png) 
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-05.png" width="2594" height="1332" /> 
 <figcaption>Map of countries and their highest possible customer AOV. AOV is a metric aggregated to the customer grain.</figcaption>
 </figure>
 
@@ -179,7 +179,7 @@ In the Dataset Exploration UI, when you include the **Country Name** and the **M
 1. The AOV value is calculated against the `users.id` dimension
 2. The `max()` function will find the maximum AOV, and this is evaluated against the **Country Name** dimension in the visualization.
 
-![](https://cdn.holistics.io/docs/lod-06.png) 
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-06.png" width="618" height="366" /> 
 
 You can express this nested aggregation logic in AQL like below:
 
@@ -246,13 +246,13 @@ Dataset ecommerce {
 ```
 
 This is the result:
-![](https://cdn.holistics.io/docs/lod-07.png) 
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-07.png" width="835" height="343" /> 
 
 Although the result of the **dimensionalized measure** and the **nested measure** looks similar, actually they are not the same. They will be affected by measures in different ways. 
 
 For example, if we add a "orders.created_at matches 'last month'" filter condition:
 
-![](https://cdn.holistics.io/docs/lod-08.png) 
+<img alt="" title="" src="https://cdn.holistics.io/docs/lod-08.png" width="1806" height="822" /> 
 
 These are the different effects of the filter:
 - The measure **Max of (AOV Measure)** returns the maximum AOV calculated on **the orders that were placed last month.**. 

@@ -15,9 +15,9 @@ How this works on the high-level:
 
 Some of the metadata from dbt that can be presented in Holistics includes Tables description, columns description, dbt's lineage diagrams.
 
-<!-- ![dbt-high-level-mechanism](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-high-level-mechanism.png) -->
+<!-- <img alt="dbt-high-level-mechanism" title="" src="https://cdn.holistics.io/docs/v4/dbt-integration/dbt-high-level-mechanism.png" width="1212" height="983" /> -->
 <!-- older version pic link: https://cdn.holistics.io/docs/dbt-integration/dbt.jpg -->
-![dbt-high-level-mechanism](https://cdn.holistics.io/docs/dbt-integration/core/core-high-level-concept.png)
+<img alt="dbt-high-level-mechanism" title="" src="https://cdn.holistics.io/docs/dbt-integration/core/core-high-level-concept.png" width="1280" height="962" />
 
 ## Setting up
 
@@ -57,7 +57,7 @@ Each manifest file will be linked to a specific data source in Holistics.
 
 If you have successfully pushed the file manifest.json to Holistics, you can go to our admin panel to check the status of your manifest.json file.
 
-![dbt-admin](https://cdn.holistics.io/docs/dbt-integration/core/core-step2.png)
+<img alt="dbt-admin" title="" src="https://cdn.holistics.io/docs/dbt-integration/core/core-step2.png" width="1280" height="627" />
 
 ### Step 3: Create the table models in Holistics UI
 
@@ -86,7 +86,7 @@ Model users_summary {
 
 When viewed in Holistics UI, the descriptions of the fields are automatically pulled in from dbt metadata
 
-![Center panel](https://cdn.holistics.io/docs/dbt-integration/core/core-step3.png)
+<img alt="Center panel" title="" src="https://cdn.holistics.io/docs/dbt-integration/core/core-step3.png" width="1280" height="698" />
 
 ### Overriding field's description
 
@@ -104,7 +104,7 @@ Model users_summary {
 }
 ```
 
-![dbt-meta-overridden](https://cdn.holistics.io/docs/dbt-integration/core/core-field-desc.png)
+<img alt="dbt-meta-overridden" title="" src="https://cdn.holistics.io/docs/dbt-integration/core/core-field-desc.png" width="1280" height="903" />
 
 ## FAQs
 ### If I update my model's metadata in Holistics, will it propagate back to dbt docs?
@@ -139,6 +139,6 @@ This is probably because your **targeted schema** when executing dbt run is diff
 
 This issue happens quite frequently when you have 2 tables with the same name but in different schema in your Database (for e.g, `prod.users` table and `dev.users` table). And then when creating Holistics, you have accidentally selected the users table in `dev` schema, while your dbt model has targeted to `prod` schema.
 
-![dbt target schema incorrectly](https://cdn.holistics.io/docs/dbt-integration/core/core-faqs.png)
+<img alt="dbt target schema incorrectly" title="" src="https://cdn.holistics.io/docs/dbt-integration/core/core-faqs.png" width="1280" height="1482" />
 
 Since we detect the metadata from dbt by mapping our models with dbt models via schema and database name, you would need to ensure that the schema (table name) and database name match between dbt model and Holistics model.

@@ -148,7 +148,7 @@ Dataset e_commerce {
 }
 ```
 
-![](https://cdn.holistics.io/docs/moving-average-01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/moving-average-01.png" width="586" height="498" />
 
 
 ### 2. Create a moving average metric
@@ -178,7 +178,7 @@ Dataset e_commerce {
 
 The result:
 
-![](https://cdn.holistics.io/docs/moving-average-02.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/moving-average-02.png" width="1592" height="764" />
 
 The moving average value of the first two rows is low because we only take 1 and 2 months’ revenue and divide by 3. In visualization, we can filter them out if it makes more sense for our report.
 
@@ -186,6 +186,6 @@ The moving average value of the first two rows is low because we only take 1 and
 
 As we can see from the line chart, the moving average line is much smoother than the actual revenue line:
 
-![](https://cdn.holistics.io/docs/moving-average-03.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/moving-average-03.png" width="2566" height="1176" />
 
 In real-life situations where the month-by-month sales may fluctuate more wildly, moving averages will be a valuable tool for analysts to better display trends.

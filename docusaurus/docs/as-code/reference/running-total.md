@@ -58,7 +58,7 @@ Below is an example of how to define a running total measure to calculate cumula
 orders.total_orders | running_total(orders.created_at)
 ```
 
-![](https://cdn.holistics.io/docs/running-total-01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/running-total-01.png" width="880" height="469" />
 
 
 #### Running dimension is not included in exploration
@@ -67,7 +67,7 @@ If the specified running dimension is not included in the exploration, the retur
 orders.total_orders | running_total(orders.created_at)
 ```
 
-![](https://cdn.holistics.io/docs/running-total-02.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/running-total-02.png" width="809" height="539" />
 
 
 #### Running dimension is coarser than grouping dimensions
@@ -82,4 +82,4 @@ If the dimension included in the exploration has a finer granularity than the sp
 
 In this case, the running total will still be calculated for the whole year, and the yearly value will be repeated for every month existing in the data:
 
-![](https://cdn.holistics.io/docs/running-total-03.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/running-total-03.png" width="856" height="550" />

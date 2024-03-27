@@ -11,12 +11,12 @@ You can access the **Settings** dashboard by going to: Your home page -> Organiz
 Alternatively, you can navigate to:  <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> Settings. 
 
-![](https://cdn.holistics.io/docs/settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/settings.png" width="1892" height="602" />
 
 
 ## General Settings
 
-![](https://cdn.holistics.io/docs/general-settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/general-settings.png" width="2356" height="540" />
 
 
 ### Timezone
@@ -36,18 +36,18 @@ Please refer to [Week Start Day](datetimes/week-start-day) for more information.
 
 By default, Holistics will display friendly messages when a Dashboard, Widget or Report is being loaded. 
 
-![](https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif" width="1364" height="768" />
 
 
 Disable this feature by toggling off **Friendly Loading Messages** option under **General Settings**.
 
-![](https://cdn.holistics.io/docs/readme/0fbb14c-51241806-2a3c2000-19b1-11e9-9fb2-126219664de6.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0fbb14c-51241806-2a3c2000-19b1-11e9-9fb2-126219664de6.png" width="1638" height="368" />
 
 
 ## Email Schedule Settings
 
 
-![](https://cdn.holistics.io/docs/readme/1af8f81-Screenshot_2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1af8f81-Screenshot_2.png" width="1027" height="368" />
 
 This setting will help you to edit Sender Name, Sender's Email Address and Inform users other than relevant owners when email scheduling fail.
 
@@ -56,7 +56,7 @@ However, for some technical reason, after changing the Sender's Name and Email, 
 ## Colors 
 ### Chart Color Palettes
 
-![](https://cdn.holistics.io/docs/color-settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/color-settings.png" width="2392" height="770" />
 
 <div>
 <p>See <a href="https://docs.holistics.io/docs/themes-and-colors#color-palettes"> Color Palettes</a> for more information.</p>
@@ -72,7 +72,7 @@ This setting allows you to set a cap on maximum records to be rendered into visu
 
 By default, the limit is 5000 records.
 
-![](https://cdn.holistics.io/docs/readme/c4f5956-Screenshot_2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c4f5956-Screenshot_2.png" width="527" height="167" />
 
 
 ## Cache Settings
@@ -82,7 +82,7 @@ By default, the limit is 5000 records.
 :::
 
 
-<!-- ![](https://cdn.holistics.io/docs/readme/0958ed6-Screenshot_3.png)
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/0958ed6-Screenshot_3.png" width="740" height="231" />
 
 In this setting, users could bust all cache stored (in reports, filters) by clicking **Bust Cache**. This will help them quickly get updated data without having to manually refresh each and every cache of all the reports, filters, etc. -->
 
@@ -90,7 +90,7 @@ In this setting, users could bust all cache stored (in reports, filters) by clic
 
 You can set a default cache duration for your reports and dashboards. There are a range of pre-defined values to choose from. You can also define your custom values.
 
-![](https://cdn.holistics.io/docs/cache-settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/cache-settings.png" width="2252" height="768" />
 
 
 
@@ -106,21 +106,21 @@ Maintenance Mode is useful when you need to temporarily block non-admin members 
 
 You can also setup a custom message to visitors during this downtime. 
 
-![](https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode.png" width="2752" height="738" />
 
 A member with **Admin** role can perform operations in the workspace normally, with the exception of scheduled jobs being disabled. A notification bar will be displayed to remind them that this mode is on. 
 
-![](https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode1.png" width="2812" height="330" />
 
 Non-admin members will see a maintenance notice upon logging in. 
 
-![](https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/maintenance-mode/maintenance-mode2.png" width="904" height="352" />
 
 
 
 ## Security Settings
 
-![](https://cdn.holistics.io/docs/security.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/security.png" width="2350" height="756" />
 
 ### Login Mechanism 
 
@@ -135,7 +135,7 @@ Check the tickbox to enable Support Impersonation for Holistics agents. To learn
 
 This setting is only available in our Professional plan.
 
-![](https://cdn.holistics.io/docs/single-sign-on.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/single-sign-on.png" width="2240" height="756" />
 
 Toggle this option on to enable Single Sign On for your team. 
 
@@ -144,7 +144,7 @@ Toggle this option on to enable Single Sign On for your team.
 
 
 
-![](https://cdn.holistics.io/docs/readme/f319f18-Screenshot_6.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f319f18-Screenshot_6.png" width="995" height="523" />
 
 
 <div>

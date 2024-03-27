@@ -7,7 +7,7 @@ description: "This document talks about Holistics Job Queue System: How we proce
 
 A worker (or concurrent worker) is an actor that actively processes jobs pushed into the queue. It sequentially handles jobs in the queue, with an available worker picking up the next job and processing it. Upon completion, the worker releases the job and proceeds to the next one.
 
-![](https://cdn.holistics.io/docs/job-queue-system/concurrent-intro.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/concurrent-intro.png" width="6832" height="2335" />
 
 ### How does it work?
 
@@ -21,7 +21,7 @@ A typical flow would look like:
 2. A worker picks up the job, constructs the SQL queries, and then runs them against the customer’s data warehouse
 3. Once the query is finished, the result set is visualized and presented to the user’s browser.
 
-![](https://cdn.holistics.io/docs/job-queue-system/high-level.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/high-level.png" width="11256" height="4188" />
 
 **What kind of actions will create a job?**
 
@@ -168,7 +168,7 @@ To view the exact number of Job Workers in your workspace, go to [Job Queues & W
 
 ### Life Cycle of a Job
 
-![](https://cdn.holistics.io/docs/job-queue-system/job-statuses.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/job-statuses.png" width="1538" height="834" />
 
 :::info New Job Statuses
 We have rolled out new Job Statuses to make them more intuitive.  

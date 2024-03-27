@@ -3,7 +3,7 @@ title: "🌎 Timezone Settings"
 description: "Automatically change your data's timezone to the one your business is operating in"
 ---
 
-![](https://cdn.holistics.io/product-newsletter/may23/timezone.png)
+<img alt="" title="" src="https://cdn.holistics.io/product-newsletter/may23/timezone.png" width="2589" height="1845" />
 
 ## Introduction
 
@@ -17,7 +17,7 @@ Let's walk through a few examples where this discrepancy might impact your repor
 
 In a scenario where we aim to aggregate timestamps to calculate "Daily Orders," and given that your e-commerce business operates in Vietnam (UTC+7), the use of a UTC+0 timezone and UTC+7 time reference will yield two different results:
 
-![](https://cdn.holistics.io/timezone/aggregation.png)
+<img alt="" title="" src="https://cdn.holistics.io/timezone/aggregation.png" width="869" height="495" />
 
 - An order placed at `2020-01-02 23:00:00 UTC` should belong to `2020-01-03` for your business, as it happens at 6 am the next day UTC+7.
 - When aggregating daily orders, that order should count towards `2020-01-03` instead of `2020-01-02`.
@@ -28,7 +28,7 @@ Users can use [Relative Date Syntax](https://docs.holistics.io/docs/datetimes/re
 
 However, if you are in timezone UTC+7, the expression `today` resolves to `n+1`, and `yesterday` resolves to `n`.
 
-![](https://cdn.holistics.io/timezone/datetime.png)
+<img alt="" title="" src="https://cdn.holistics.io/timezone/datetime.png" width="704" height="235" />
 
 ## Solution: Holistics’s Timezone Settings
 
@@ -38,7 +38,7 @@ Holistics converts timestamps and relative dates to the specified timezone by de
 
 To change the default timezone for all explorations and reports, go to Admin Settings > General Settings > Organization Timezone:
 
-![](https://cdn.holistics.io/docs/timezone/org-timezone.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/timezone/org-timezone.png" width="7578" height="1227" />
 
 ### 2. Dashboard Timezone
 
@@ -46,7 +46,7 @@ For companies with teams in different countries, the Dashboard Timezone feature 
 
 This enables tailored dashboards, such as creating one for Vietnamese teams with their local timezone (UTC+07:00) while other reports and dashboards maintain the default Organization Timezone (UTC+08:00).
 
-![](https://cdn.holistics.io/docs/timezone/dashboard-fixed-timezone.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/timezone/dashboard-fixed-timezone.png" width="4272" height="1414" />
 
 #### Dynamic Dashboard Timezone
 
@@ -54,7 +54,7 @@ You can enable viewers to flexibly change the timezone when viewing a dashboard 
 
 To prevent unnecessary dashboard loading when users initially open it, we advise [turning off the Dashboard Auto-load function](https://community.holistics.io/t/dashboard-lazy-loading-do-not-run-dashboard-on-first-load/839/9).
 
-![](https://cdn.holistics.io/docs/timezone/dashboard-timezone.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/timezone/dashboard-timezone.png" width="3069" height="1254" />
 
 ### 3. Embedded Analytics Timezone
 

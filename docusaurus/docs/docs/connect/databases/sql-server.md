@@ -48,7 +48,7 @@ You need to configure the MS SQL Server instance with a specific fixed port to e
 - On the **Protocol** tab, from the **Enabled** list, select **Yes**.
 - On the **IP Addresses** tab, find the interface that your workstation uses and see the connection port. By default, the port is 1433. Verify that other running applications do not use the same port. To configure for all IP, scroll down to **IPAII** section, and set the value *1433* for the TCP port.
 
-![Enable TCP/IP connection](https://cdn.holistics.io/docs/connection_settings/sqlserver/EnableTCPIP.png)
+<img alt="Enable TCP/IP connection" title="" src="https://cdn.holistics.io/docs/connection_settings/sqlserver/EnableTCPIP.png" width="1532" height="1079" />
 
 :::note Note:
  If you changed any settings, restart the server. For most situations, the restart resolves connection problems.
@@ -88,7 +88,7 @@ If your SQL Server instance is behind the firewall, you need to whitelist the Ho
 
 Let’s select the **Inbound rule** that you’ve created in Step 3, click on the **Properties** at the right pane. Then, under the **Scope** tab, specify the **IP address** to connect your database remotely.
 
-![Whitelist the Holistics’ IP address](https://cdn.holistics.io/docs/connection_settings/sqlserver/WhitelistIP.png)
+<img alt="Whitelist the Holistics’ IP address" title="" src="https://cdn.holistics.io/docs/connection_settings/sqlserver/WhitelistIP.png" width="1824" height="1125" />
 
 **2. On Linux, you can set whitelist IP addresses through tools as UFW (*Uncomplicated Firewall*) or Firewall-cmd.** See guideline of each tool for more information.
 
@@ -108,7 +108,7 @@ To create this user, please follow [this instruction](/docs/connect/databases/az
     - **Password** - password for dedicated Holistics user.
 - Click the button **Test Connect**, if the connection status is successful, click **Save** to finish.
 
-![Connect MS SQL Server to Holistics as a data source](https://cdn.holistics.io/docs/connection_settings/sqlserver/Connectsetting.png)
+<img alt="Connect MS SQL Server to Holistics as a data source" title="" src="https://cdn.holistics.io/docs/connection_settings/sqlserver/Connectsetting.png" width="745" height="1075" />
 
 ## Connecting to an MS SQL Server Named Instance
 
@@ -119,7 +119,7 @@ Holistics need to know the TCP port number of a SQL Server instance. By default,
 - So, the first step is you need to find the port the named instance is running following this [guide](https://sqlandme.com/2013/05/01/sql-server-finding-tcp-port-number-sql-instance-is-listening-on/).
 - Then, in the [Data Source Connection Form](https://secure.holistics.io/manage/data_sources), you could try to connect normally by replacing the port number `1433` with the dynamic port number that you got in the above step, for example:
     
-![Connecting to an MS SQL Server Named Instance](https://cdn.holistics.io/docs/connection_settings/sqlserver/nameinstance.png)
+<img alt="Connecting to an MS SQL Server Named Instance" title="" src="https://cdn.holistics.io/docs/connection_settings/sqlserver/nameinstance.png" width="511" height="750" />
     
 
 :::note Note:

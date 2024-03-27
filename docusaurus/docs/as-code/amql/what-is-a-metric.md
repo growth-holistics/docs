@@ -36,7 +36,7 @@ Metrics define the core of your business logic. They are the numbers that your b
 In a metric-based BI tools, they are the building block of your reports and dashboards. You start with defining metrics, and then build reports and dashboards by slice-and-dicing these metrics with different dimensions.
 
 _Example: Slice-and-dice a metric to see finer details_
-![Slice-and-dice](https://cdn.holistics.io/docs/as-code/basic-modeling-4.png)
+<img alt="Slice-and-dice" title="" src="https://cdn.holistics.io/docs/as-code/basic-modeling-4.png" width="2000" height="1759" />
 
 Defining metrics beforehand allows you to reuse them across your whole organization. This ensures that everyone is looking at the same numbers, and that everyone is making decisions based on the same numbers.
 

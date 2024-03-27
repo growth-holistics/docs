@@ -20,7 +20,7 @@ Date Filter allows you to filter your data using conditions on time values.
 
 Date Filter can be applied to fields of both Date and Datetime [data types](/docs/data-types.md).
 
-![](https://cdn.holistics.io/docs/readme/b02d061-Selection_193.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b02d061-Selection_193.png" width="356" height="323" />
 
 ## Basic date comparison operators
 
@@ -107,17 +107,17 @@ For example, **last 2 months** will be resolved into "2 complete past months",
 - **is not equivalent to last 60 days or last 61 days**, etc., because different months have different numbers of days
 - **and does not include the current month** because the current month is not complete.
 
-![](https://cdn.holistics.io/docs/v3/filters/time-unit-whole-partial.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/time-unit-whole-partial.png" width="833" height="235" />
 
 For example, here we filter `last 3 months`: If today is June 15th, you will get data of March, April, May, and **no data of June**.
-![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png" width="973" height="729" />
 
 #### 2. But, you have an option to include the current partial (incomplete) period for `last` operator
 
 - For “minutes” & “hours”: The option **“Up to now”** extends the end point of your selected time range up to this very second.
 - For “days”, “weeks” or longer: The option “**Up to today**” extends the end point of your selected time range up to the end of today.
 
-![](https://cdn.holistics.io/docs/v3/filters/up-to-today.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/up-to-today.png" width="1332" height="798" />
 
 :::info TIPS
 You can also use [**matches**](#matches) operator to include the current partial time period.
@@ -127,23 +127,23 @@ For example, use `last 3 months - today` syntax to include both **data of the
 
 For example, assuming that it’s 20:01:04 on June 30 right now, if we filter `last 6 hours` with “Up to now” option, we will get data from 14:00:00 to 20:01:04 of June 30.
 
-![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-hour-utn.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-hour-utn.png" width="1013" height="733" />
 
 Similarly, assuming that today is June 30, 2022, if we filter `last 3 years` with “Up to today” option, we will get data from 2019 to the end of today - June 30, 2022.
 
-![](https://cdn.holistics.io/docs/v3/filters/date-operator-last-year-utt.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-year-utt.png" width="1013" height="733" />
 
 ### Before, After
 
 With `before` and `after` operator, any data points that lie on the date selected will be excluded:
 
-![](https://cdn.holistics.io/docs/v3/filters/date-operator-before.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-before.png" width="869" height="845" />
 
 ### Between
 
 With `between` operator, data points that lie on the boundaries will be included:
 
-![](https://cdn.holistics.io/docs/v3/filters/date-operator-between.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-between.png" width="859" height="847" />
 
 In case you would like to exclude data points that lie on the boundaries, you can use [matches](date-filters.md#matches) operator instead.
 
@@ -151,11 +151,11 @@ In case you would like to exclude data points that lie on the boundaries, you ca
 
 With `is on` operator, you will get the data of the exact date that you selected
 
-![](https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png" width="881" height="857" />
 
 ## Matches
 
-![](https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif" width="495" height="367" />
 
 `matches` is a special operator that can smartly translate time expressions in natural language to exact date ranges. Note that the `matches` operator resolves condition values at runtime, not when saving the report.
 
@@ -318,12 +318,12 @@ You can create a Date filter in two ways:
 1. At Filter Type, select **Field** filter, and point to a Date/ Datetime field in a model
 2. Select **Date** filter to create a manual-input filter
 
-![Creating a Date Filter](https://cdn.holistics.io/docs/filter/create_date_filter.png)
+<img alt="Creating a Date Filter" title="" src="https://cdn.holistics.io/docs/filter/create_date_filter.png" width="751" height="409" />
 
 ## Mapping a Date Filter
 
 The Date Filter can only be mapped to widget fields of Date/Datetime type:
 
-![Mapping a Date Filter](https://cdn.holistics.io/docs/filter/date_filter.png)
+<img alt="Mapping a Date Filter" title="" src="https://cdn.holistics.io/docs/filter/date_filter.png" width="741" height="862" />
 
 _Only fields of Date type are available when selecting fields to map your filters to the widgets_

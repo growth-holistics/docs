@@ -13,7 +13,7 @@ In Holistics, Import Model is a data model created when you want to **import dat
 
 Under the hood, an Import Model is a data model coupled with an Extract-Load mechanism to help you load data from other data sources (CSV, Google Sheets, etc).
 
-![Definition of Import model](https://cdn.holistics.io/docs/data_import/import-model/definition.png)
+<img alt="Definition of Import model" title="" src="https://cdn.holistics.io/docs/data_import/import-model/definition.png" width="1424" height="1051" />
 
 > **Note:** Holistics's Import Model is designed for you to quickly get started with your reporting needs, and do not intend to replace full-fledged data integration solutions.
 
@@ -26,7 +26,7 @@ When creating an Import Model, this is what happens behind the scene:
 3. When loading data into data warehouse, you can create a new table or append to or overwrite an existing table.
 4. That table is then exposed as a data model in the Holistics modeling layer.
 
-![Import model mechanism](https://cdn.holistics.io/docs/data_import/import-model/mechanism.png)
+<img alt="Import model mechanism" title="" src="https://cdn.holistics.io/docs/data_import/import-model/mechanism.png" width="1534" height="905" />
 
 ## Supported Data Sources
 
@@ -35,7 +35,7 @@ Import Model currently supports the following data sources:
 - Application: Google Sheets, CSV files
 - SQL database: SQL Server, PostgreSQL, MySQL, Google BigQuery, Amazon Redshift.
 
-![Supported Data Sources](https://cdn.holistics.io/docs/data_import/import-model/supported.png)
+<img alt="Supported Data Sources" title="" src="https://cdn.holistics.io/docs/data_import/import-model/supported.png" width="760" height="718" />
 
 ## Creating Import Model
 First, make sure your SQL data warehouse has [write permission](/docs/connect/create-db-user#read-only-or-write-permission), so that Holistics can write the data into the DW.
@@ -61,11 +61,11 @@ Then, follow these steps:
 
 Advance Settings section gives you more granular control of your data import:
 
-![](https://cdn.holistics.io/docs/import-model/import-model.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/import-model/import-model.png" width="1467" height="844" />
 
 ### Destination Settings
 
-![](https://cdn.holistics.io/docs/readme/64ea528-Destination.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/64ea528-Destination.png" width="849" height="371" />
 
 #### Table Destination
 Here you can specify the schema and the table name to write your data to.
@@ -85,14 +85,14 @@ Currently Holistics support Full, Append and Incremental/Upsert modes. For more 
 
 ### Sync Configuration
 
-![](https://cdn.holistics.io/docs/readme/af7b252-sync-config.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/af7b252-sync-config.png" width="845" height="576" />
 
 
 #### Destination Column Name
 
 Source Column names could be arbitrary if the data source is not a standardized one (for example CSV files, or Google Sheets). By default, Holistics will normalize the source column names (use all lowercase alpha-numeric characters and underscores). However, users should still pay attention to the different naming conventions supported by databases and make changes accordingly.
 
-![](https://cdn.holistics.io/docs/readme/1e38da2-Selection_806.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1e38da2-Selection_806.png" width="956" height="198" />
 
 #### Destination Data Type
 
@@ -106,17 +106,17 @@ For example, you want to import data from SQL Server and your destination Data W
 2. Next, the Whole Number data type is mapped to `INT64` type in BigQuery
 
 
-![](https://cdn.holistics.io/docs/readme/3afe710-Data_Type_Mapping.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3afe710-Data_Type_Mapping.png" width="1980" height="1240" />
 
 Please refer to [the Data Type Mappings section](#data-type-mapping) for more details.
 
 In most cases, Holistics can interpret the data being loaded in and map your fields to data types supported by the destination database. However, in more complicated cases you can manually map data types by using the **Custom type** selection:
 
-![](https://cdn.holistics.io/docs/readme/8651647-Selection_807.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/8651647-Selection_807.png" width="952" height="422" />
 
 ### Other config
 
-![](https://cdn.holistics.io/docs/readme/9da5dba-nulldelete.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9da5dba-nulldelete.png" width="829" height="206" />
 
 **Nullable**
 If this is checked, the column is allowed to have NULL. If unchecked, the loading operation will fail if there is a row in the column with no value. This particularly is useful when you want to validate your data logic.
@@ -329,7 +329,7 @@ You tend to edit the import model whenever:
 
 In those cases, click on **Edit** in **Import Settings** and the Import Model Editor view will appear.
 
-![Editing Import model](https://cdn.holistics.io/docs/data_import/import-model/import_model.gif)
+<img alt="Editing Import model" title="" src="https://cdn.holistics.io/docs/data_import/import-model/import_model.gif" width="1908" height="916" />
 
 ## Refresh Source Structure of Import Model
 When your sources' structure has some changes (columns are added, deleted or renamed...):
@@ -338,5 +338,5 @@ When your sources' structure has some changes (columns are added, deleted or ren
 
 - In the cases of **Database Table imports** (from PostgreSQL, MySQL, SQL Server, BigQuery), we will automatically update the Source structure for you. If there are new columns in your Source, they will appear in the Sync Configuration's field list but are not enabled. To include them in the sync, you will need to toggle them on.
 
-![](https://cdn.holistics.io/docs/v3/data-models/import-models-restore-field.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-models/import-models-restore-field.png" width="1031" height="915" />
 

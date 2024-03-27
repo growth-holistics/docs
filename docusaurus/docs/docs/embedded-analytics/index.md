@@ -21,7 +21,7 @@ In Holistics, Embedded Analytics helps you embed a Holistics dashboard inside yo
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
 
-![Embedded Dashboard](https://i.imgur.com/ciC326l.png)
+<img alt="Embedded Dashboard" title="" src="https://i.imgur.com/ciC326l.png" width="1928" height="1173" />
 
 ## Video Guide
 

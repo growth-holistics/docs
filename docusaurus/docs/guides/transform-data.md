@@ -13,7 +13,7 @@ This guide will walk you through the steps to transform your data with [Holistic
 
 A Query Model is simply a `SELECT` statement that performs data transformation, coupled with mechanisms to add metadata and schedule your transformation jobs.
 
-![query model](https://res.cloudinary.com/holistics/image/upload/v1586772639/Untitled_jzw5qo.png "query model")
+<img alt="query model" title="query model" src="https://res.cloudinary.com/holistics/image/upload/v1586772639/Untitled_jzw5qo.png" width="1860" height="911" />
 
 At the moment, only **Analysts** and **Admins** can create **Query Models**.
 
@@ -28,7 +28,7 @@ To begin, please follow these steps:
 
 For example, I'm writing a model to combine **order_items**, **orders** and **products** models into a master model so I can calculate metrics like GMV, NMV... later:
 
-![query model](https://res.cloudinary.com/holistics/image/upload/v1586773874/Untitled_wezpxc.gif "query model")
+<img alt="query model" title="query model" src="https://res.cloudinary.com/holistics/image/upload/v1586773874/Untitled_wezpxc.gif" width="1921" height="977" />
 
 The syntax depends on your database's SQL flavor (in the example above, we used a PostgreSQL database). Therefore, you do not need to learn a totally new query language, aside from some additional Holistics syntax:
 
@@ -36,7 +36,7 @@ The syntax depends on your database's SQL flavor (in the example above, we used 
 
 * **Field reference:** <code>{`{ #alias.field_name }`</code> or <code>{`{ #model_name.field_name }`}</code> . This is to ensure Holistics's engine to pickup only necessary fields, and to make use of any Calculated Fields/Measures you pre-created on any of the referenced models.
 
-![query model](https://res.cloudinary.com/holistics/image/upload/v1586773812/Untitled_1_rnzzwz.png "query model")
+<img alt="query model" title="query model" src="https://res.cloudinary.com/holistics/image/upload/v1586773812/Untitled_1_rnzzwz.png" width="1485" height="945" />
 
 ## Schedule your transformation
 
@@ -44,13 +44,13 @@ You can also set schedules to periodically write your transformation result to t
 
 1. Toggle on the Storage Setting at the top right corner
 
-![](https://res.cloudinary.com/holistics/image/upload/v1586775415/Untitled_3_bxtmtd.png)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586775415/Untitled_3_bxtmtd.png" width="887" height="823" />
 
 2. Configure settings for the transformation, like destination, run frequency or transformation mode on the Storage Settings modal.
 
    For more detailed information, please refer to our docs: [Storage Settings](https://docs.holistics.io/docs/storage-settings)
 
-![storage settings](https://res.cloudinary.com/holistics/image/upload/v1586774757/Untitled_2_zirhrv.png "storage settings")
+<img alt="storage settings" title="storage settings" src="https://res.cloudinary.com/holistics/image/upload/v1586774757/Untitled_2_zirhrv.png" width="722" height="554" />
 
 ## Reuse Calculated Fields / Measures in transformations
 
@@ -68,11 +68,11 @@ count(case when {`{#THIS.status}`} = 'delivered' then {`{#THIS.id}`} else null e
 
 Now I want to write a Query Model to aggregate some statistics of each user. Normally I will need to write the whole `CASE ... WHEN ...` clause again, but here I only need to refer to the easure's name:
 
-![measures](https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_4_rolvvq.png "measures")
+<img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_4_rolvvq.png" width="1573" height="897" />
 
 Calculated Fields can also be used in the same way:
 
-![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_5_ophdrm.png "calculated fields")
+<img alt="calculated fields" title="calculated fields" src="https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_5_ophdrm.png" width="1603" height="917" />
 
 Holistics's SQL generation engine will parse the field and measure reference, and generate the appropriate query to be run against your database.
 

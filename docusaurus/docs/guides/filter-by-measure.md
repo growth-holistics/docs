@@ -31,13 +31,13 @@ Table order_items {
 
 From that model, you have built a table with Product Id, Product Created Date, Product Name, and Sum of Total Item Value
 
-![](https://cdn.holistics.io/docs/v3/filter-by-measure/product-overview.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filter-by-measure/product-overview.png" width="898" height="611" />
 
 Now, the question is: *How to select the products with Sum of Total Item Value greater than 9000?*
 
 The expected result looks like this:
 
-![](https://cdn.holistics.io/docs/v3/filter-by-measure/product-overview-filtered.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filter-by-measure/product-overview-filtered.png" width="918" height="333" />
 
 ## Solution in Holistics
 

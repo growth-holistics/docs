@@ -5,7 +5,7 @@ description: "This documentation contains information on what a line chart is, w
 ---
 Line Chart displays your data as a series of points ordered along an X-axis and connected by straight lines. This is one of the basic chart types used in almost every business scenario.
 
-![](https://cdn.holistics.io/docs/readme/f0073ed-Selection_448.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f0073ed-Selection_448.png" width="1539" height="860" />
 
 ## When to use Line Chart?
 
@@ -17,36 +17,36 @@ Line Chart can be used to examine a single series, multiple series of the same s
 
 To use Line Chart, the result set of your query or data exploration must have a series of data points and a dimension by which you want to aggregate your data.
 
-![](https://cdn.holistics.io/docs/readme/11d93bc-36efae1-tabledata.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/11d93bc-36efae1-tabledata.png" width="1366" height="768" />
 
 Select **Line Chart** visualization, and drag in necessary fields in Settings tab:
 
 - **X-Axis:** the dimension that your data points will be plotted along. Normally this is where you put your time field.
 - **Y-Axis:** this is where you put the field containing data points that you want to aggregate.
 
-![](https://cdn.holistics.io/docs/readme/5869d0a-cc49fe9-linechart.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/5869d0a-cc49fe9-linechart.gif" width="1280" height="720" />
 
 ### Multiple series using Legend
 
 **Legend** contains the dimension to **split** your series so you can compare the same metrics across different groups. For example, the number of orders by gender:
 
-![](https://cdn.holistics.io/docs/readme/ea01d63-Selection_444.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ea01d63-Selection_444.png" width="1512" height="791" />
 
 ### Multiple series on the same Y-axis
 
 In the Y-axis field you can drag in multiple series **of the same scale** to be displayed along one another.
 
-![](https://cdn.holistics.io/docs/readme/09faf15-Selection_519.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/09faf15-Selection_519.png" width="1516" height="801" />
 
 The min and max value of the Y-axis is determined by the min and max of all measures dragged in. If your measures are not on the same scale, the display result will not make sense. For example, Orders Count's value can go up to thousands while Cancelled Order Ratio can only go up to 1 (100%).
 
-![](https://cdn.holistics.io/docs/readme/f6bfa0b-Selection_445.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f6bfa0b-Selection_445.png" width="1511" height="806" />
 
 ### Multiple series on different Y-axes
 
 To solve the cases where you want to put different series of different scales together, you will need to add another Y-axis to your chart:
 
-![](https://cdn.holistics.io/docs/readme/3a4a041-Selection_446.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3a4a041-Selection_446.png" width="1510" height="831" />
 
 ## The Dos and Don'ts
 
@@ -54,27 +54,27 @@ To solve the cases where you want to put different series of different scales to
 
 The ease to add multiple series to your chart also means you can easily clutter your visualization with noise:
 
-![](https://cdn.holistics.io/docs/readme/c43686a-Selection_449.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c43686a-Selection_449.png" width="1551" height="846" />
 
 Therefore, it is recommended that you split your series by a dimension with **low cardinality,** or add only the series that are most relevant. 
 
 If you need to use a high-cardinality dimension, you can manually group the original values into larger groups (using Custom Dimensions or SQL)...
 
-![](https://cdn.holistics.io/docs/readme/782814a-Selection_450.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/782814a-Selection_450.png" width="1547" height="850" />
 
 Or group small values into "**Others**" using our styling option.
 
-![](https://cdn.holistics.io/docs/readme/663ff4d-Selection_462.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/663ff4d-Selection_462.png" width="1349" height="841" />
 
 ### There should be two Y-Axes at most
 
 If you want to use multiple Y-axes, there should be only two Y-axes at most, and the axes should be aligned on two sides of the chart to reduce clutter:
 
-![](https://cdn.holistics.io/docs/readme/f1a24e7-Selection_447.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f1a24e7-Selection_447.png" width="1545" height="811" />
 
 ## Styling options
 
-![](https://cdn.holistics.io/docs/readme/ffedcf7-Selection_451.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ffedcf7-Selection_451.png" width="249" height="750" />
 
 - **X-axis - Title:** set the title of your X-axis
 - **Legend:**
@@ -92,7 +92,7 @@ If you want to use multiple Y-axes, there should be only two Y-axes at most, and
       - Totals are calculated per measures. 
     - **Group small values into "Others":** this is useful when you have too many groups. It will only show the most prominent ones, and gather groups with small values into the "Others" category. You can specify the number of original groups to be displayed.
 
-![](https://cdn.holistics.io/docs/readme/85feb43-Selection_453.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/85feb43-Selection_453.png" width="1542" height="840" />
 
 ### Show data points
 This is useful when you want to display or hide all points on the line plot.

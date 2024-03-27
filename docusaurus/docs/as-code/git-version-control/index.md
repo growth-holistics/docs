@@ -14,7 +14,7 @@ With all of analytics logic being described as code using AML, it is natural to 
 
 With Holistics's Git Integration, your Holistics codebase is now powered by Git. You can track every change, perform code branching, change reviews for a better analytics development workflow.
 
-![](https://cdn.holistics.io/docs/aml/40-homescreen.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/40-homescreen.png" width="1280" height="609" />
 
 **Benefits:**
 
@@ -40,11 +40,11 @@ You have the option to either use Holistics' default repository, or [connect to 
 
 <!-- ### Without External Git repository Diagram -->
 
-![](https://cdn.holistics.io/docs/aml/without-external.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/without-external.png" width="1280" height="823" />
 
 <br/>
 
-![](https://cdn.holistics.io/docs/git/local-machine.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/local-machine.png" width="8052" height="2256" />
 
 </p>
 </details>
@@ -52,7 +52,7 @@ You have the option to either use Holistics' default repository, or [connect to 
 <details open><summary><b>With External Git repository - Holistics Cloud Editor </b></summary>
 <p>
 
-![](https://cdn.holistics.io/docs/git/cloud-editor.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/cloud-editor.png" width="6039" height="1692" />
 
 </p>
 </details>
@@ -86,7 +86,7 @@ To start making changes, you need to create a new branch (in Development mode). 
 
 When creating a new branch, you're asked to choose a base branch (aka branch to fork from). If your change is new, you should fork from _master_ (production) branch.
 
-![](https://cdn.holistics.io/docs/git/newbranch.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/newbranch.png" width="5120" height="2868" />
 
 Notes before creating a new branch:
 
@@ -97,13 +97,13 @@ Once you're in a new branch, go about making your changes using Holistics's Clou
 
 You can make as many commits as you want. Similar to software development, it's recommended that you break your changes into multiple small, meaningful commits rather than a single large one.
 
-![](https://cdn.holistics.io/docs/git/commit.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/commit.png" width="5120" height="4804" />
 
 ### Delete branch
 
 If there are branches that are no longer useful for development and you want to clean up them, you can delete them in branch management
 
-![](https://cdn.holistics.io/docs/git/delete-branch.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/delete-branch.png" width="5120" height="2900" />
 
 However, do note that even if you delete a branch, if that branch still exists in another repository of another user and he (or she) pushes it back to System repository, it will be once again presented to your branch list.
 
@@ -113,7 +113,7 @@ The reason for this is that you can only delete branches in your user repository
 
 When you are happy with your changes in your development branch, you can deploy them to production. Click on "Deploy to production" on top top right corner of the page.
 
-![](https://cdn.holistics.io/docs/git/deploy.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/deploy.png" width="5120" height="2104" />
 
 Changes pushed to Production (master branch) are automatically applied to the Reports, Dashboards (Reporting tab).
 
@@ -131,7 +131,7 @@ There are bound to be merge conflicts when you pull changes from other branches.
 
 The merge cannot be executed automatically because **Git** cannot determine which changes to keep, so you will need to resolve the conflicts manually.
 
-![](https://cdn.holistics.io/docs/git/merge-conflict.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/merge-conflict.png" width="5120" height="2276" />
 
 To resolve a merge conflict, follow these steps:
 

@@ -117,7 +117,7 @@ Model users {
   <img width="500" src="https://cdn.holistics.io/docs/nested-aggr-01.png"></img>
 </div>
 
-<!-- ![](https://cdn.holistics.io/docs/nested-aggr-01.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/nested-aggr-01.png" width="820" height="894" /> -->
 
 #### 2. Create the second aggregation.
 

@@ -5,7 +5,7 @@ description: "Learn how to manage your team's data access, share reports, and tr
 ## Components of a Workspace
 Every user when login to Holistics will have a Private Workspace and Shared With Me section alongside with Public Workspace.
 
-![](https://cdn.holistics.io/docs/readme/0c2e8fb-Private_Workspace.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0c2e8fb-Private_Workspace.png" width="744" height="508" />
 
 ### Public Workspace 
 Public Workspace is your company's shared workspace where [certain accounts](permission-system.md#roles-groups) within your tenant/organization have access to.
@@ -30,5 +30,5 @@ Yes
 
 At the moment we do not support moving items across these two workspaces. However, you can copy any reports/dashboards/folders from Public Workspace to your Private Workspace.
 
-![](https://cdn.holistics.io/docs/readme/0edabc4-copy_to_private.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0edabc4-copy_to_private.gif" width="1364" height="768" />
 

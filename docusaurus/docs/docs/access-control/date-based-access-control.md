@@ -18,11 +18,11 @@ Your company has 2 teams: Marketing and Support. And when you publish the report
 
 For example, this is what a **Support team** member should see (only data last 7 days):
 
-![What Support team should see](https://cdn.holistics.io/docs/permissions/date-based-access/Support.png)
+<img alt="What Support team should see" title="" src="https://cdn.holistics.io/docs/permissions/date-based-access/Support.png" width="2000" height="1031" />
 
 Compared with the view of the **Marketing team** on the same dashboard.
 
-![What Marketing team should see](https://cdn.holistics.io/docs/permissions/date-based-access/Marketing.png)
+<img alt="What Marketing team should see" title="" src="https://cdn.holistics.io/docs/permissions/date-based-access/Marketing.png" width="2000" height="1025" />
 
 ## High-Level Mechanism
 
@@ -34,7 +34,7 @@ We then define a Permission Rule at the Dataset level, linking this user's attri
 
 Now, whenever the user views a dashboard or explores a dataset, the permission rule is automatically applied, filtering the data down to whatever the user is allowed to access.
 
-![Date-based access control mechanism](https://cdn.holistics.io/docs/permissions/date-based-access/Mechanism.png)
+<img alt="Date-based access control mechanism" title="" src="https://cdn.holistics.io/docs/permissions/date-based-access/Mechanism.png" width="1588" height="912" />
 
 Let's walk through the detailed steps below.
 
@@ -48,7 +48,7 @@ Assume that we already have 2 groups of users ‘Marketing’ and ‘Support’.
 - Click on Attributes next to the user/group
 - Add new attribute called `attr_date` with type “Date”
     
-    ![Attribute Date](https://cdn.holistics.io/docs/permissions/date-based-access/attribute.gif)
+    <img alt="Attribute Date" title="" src="https://cdn.holistics.io/docs/permissions/date-based-access/attribute.gif" width="1908" height="916" />
     
 
 *Then*, set default values that are appropriate for each group. 
@@ -59,7 +59,7 @@ support.attr_date = ['last 7 days'];
 manager.attr_date = All;
 ```
 
-![Attribute Value](https://cdn.holistics.io/docs/permissions/date-based-access/attr_value.png)
+<img alt="Attribute Value" title="" src="https://cdn.holistics.io/docs/permissions/date-based-access/attr_value.png" width="1501" height="768" />
 
 ***Note:*** The date range value takes either a start date and an end date `(12/09/2020 12:01 - 12/11/2020 13:01)` or a string representing time `(Last week, Last month...)`. Visit [Relative Date Syntax](/docs/datetimes/relative-dates) for more information. 
 
@@ -69,6 +69,6 @@ Navigate to the **Dataset** you want to set up permission settings. Open **P
 
 Map `Order Created Date` from Data Model **Order Master** to User Attribute `attr_date`.
 
-![Set up permission](https://cdn.holistics.io/docs/permissions/date-based-access/permission.gif)    
+<img alt="Set up permission" title="" src="https://cdn.holistics.io/docs/permissions/date-based-access/permission.gif" width="1908" height="916" />    
 
 Changes in permissions apply immediately to existing users.

@@ -30,7 +30,7 @@ You can enable/disable Cross-filtering for each individual dashboard.
 - Go to Dashboard Preferences -> Cross-filtering and switch the toggle to ON.
 - Refresh the dashboard for the change to take effect.
 
-![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-enable.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-enable.png" width="892" height="566" />
 
 Please note that since Cross-filtering is still in beta, dashboards with more widgets may have higher loading time.
 
@@ -40,12 +40,12 @@ To start cross-filtering, click on any data point in any chart. A series of even
 
 - Blue filters will show up on the filter panel which indicates that all the values related to the clicked data point are being applied to all reports in that dashboard.
 
-    ![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-blue-filters.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-blue-filters.png" width="455" height="70" />
 
 - The reports are filtered by the blue filters. You might see a visual change in the charts.
 - A blue funnel icon will appear to the right of the report name, which indicates that the blue filters are applying to that report.
 
-    ![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-funnel-icon.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-funnel-icon.png" width="446" height="214" />
 
 ### Remove cross-filtering
 
@@ -82,7 +82,7 @@ As a result, you will see
 
 Note: Total Sales of **Jeans** is a measure, so it is not used as the filter value.
 
-![](https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-example.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-example.png" width="1159" height="672" />
 
 ## Supported visualization types
 
@@ -111,7 +111,7 @@ There are some possible **solutions** for this case:
 
 In case you do not want to try our new timezone feature, we you can truncate the `created_at` field to Date as follows:
 
-![](https://cdn.holistics.io/docs/cross-filtering/cross-filter-note.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/cross-filtering/cross-filter-note.png" width="2030" height="1440" />
 
 Since this feature is in beta, you might experience some bugs and unexpected operations.
 

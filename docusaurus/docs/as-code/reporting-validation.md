@@ -13,7 +13,7 @@ To address this challenge, we introduce **Reporting Validation**, a one-stop sho
 - Proactively assess how upcoming changes affect active reports and dashboards before deployment.
 - Pinpoint and fix previously broken reports and dashboards resulting from past changes.
 
-![](https://cdn.holistics.io/product-newsletter/aug23/report-validation.gif)
+<img alt="" title="" src="https://cdn.holistics.io/product-newsletter/aug23/report-validation.gif" width="1080" height="608" />
 
 ## When to use Reporting Validation
 - **Fix errors after deployment**: Identify and fix the broken reporting items caused by changes in the Modeling Layer.
@@ -35,7 +35,7 @@ When using Reporting Validation, you'll encounter three types of Validation Resu
 - **Warning**: A warning signifies that dependencies might break when modifications are made and deployed to the Reporting Layer. It serves as an early alert for possible issues.
 - **Fixed**: Any prior errors made will be corrected when you deploy your changes to Production.
 
-![](https://cdn.holistics.io/docs/reporting-validation-result.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/reporting-validation-result.png" width="1250" height="572" />
 
 ## Using Reporting Validation
 To better illustrate this feature, these are some common use case (but might not be all of them):
@@ -61,13 +61,13 @@ For example, if you change your dataset name from `ecommerce` to `ecommerce_1` i
 
 After clicking `Deploy to production`, an error will be raised because there are reports created from that dataset in Reporting.
 
-![](https://cdn.holistics.io/docs/v4/reporting-validation/map-ds.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v4/reporting-validation/map-ds.png" width="868" height="564" />
 
 You will need to either **fix the error** or **cancel the deployment** to continue.
 
 By clicking on Update, you will be able to update your widgets and point them to another dataset listed in the file `index.aml`.
 
-![](https://cdn.holistics.io/docs/v4/reporting-validation/replace-ds.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v4/reporting-validation/replace-ds.png" width="864" height="750" />
 
 ## FAQs
 ### Does Holistics provide error validation at field and model levels?
