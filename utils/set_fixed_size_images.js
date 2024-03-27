@@ -1,4 +1,5 @@
 /**
+ * Convert markdown images into fixed-size html images
  * NOTE: The execution is parallelized -> when there are too many images, we may run out of network sockets -> may need to re-run script few times if that happens
  */
 
