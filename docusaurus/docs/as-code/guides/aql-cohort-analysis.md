@@ -148,7 +148,7 @@ Dataset e_commerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-4.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-4.png" width="662" height="188" />
 </div>
 
 ### 2. Define the Measures
@@ -168,7 +168,7 @@ Dataset e_commerce {
 }
 ```
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-5.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-5.png" width="637" height="233" />
 </div>
 
 ### 3. Bring it together

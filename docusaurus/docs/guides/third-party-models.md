@@ -25,7 +25,7 @@ In the past, you would have to find a way to first load and combine these three 
 **Build once, and reuse repeatedly**: Skip the tedious work of creating a new pipeline and testing the data and writing code to combine everything in multiple tools. Leverage the full power of SQL modeling to manage your data and various sources, all in a single platform!
 
 <div class="img-frame">
-    <img src="https://cdn.holistics.io/guides/third-party-base.gif" alt = "Easily pull and model data from external third-party sources" />
+    <img src="https://cdn.holistics.io/guides/third-party-base.gif" alt="Easily pull and model data from external third-party sources" width="1364" height="768" />
 </div>
 
 Please have a look at our supporting documentation on Third-party Data Models for additional details, or reach out to our team for more information.

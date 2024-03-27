@@ -35,7 +35,7 @@ Now, to <a target="_blank" href="https://secure.holistics.io/manage/data_sources
 Now you can begin moving data into BigQuery for your analytics. Use our **Data Import** features, to schedule the <a target="_blank" href="https://www.holistics.io/features/data-imports/">automatic import of data from other data sources and databases</a> into BigQuery, to begin building your reports and dashboards.
 
 <div class="img-frame">
-    <img src="https://cdn.holistics.io/landing/features/data-imports/db-import.gif" alt = "Moving database tables from MySQL to PostgreSQL" />
+    <img src="https://cdn.holistics.io/landing/features/data-imports/db-import.gif" alt="Moving database tables from MySQL to PostgreSQL" width="1530" height="851" />
 </div>
 
 

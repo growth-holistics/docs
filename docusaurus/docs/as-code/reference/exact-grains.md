@@ -58,7 +58,7 @@ dimension customer_lifetime_value {
 Total orders *amount* of this *user* equal to *customer lifetime value* field
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/exact-grains-1.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/exact-grains-1.png" width="648" height="457" />
 </div>
 
 
@@ -73,6 +73,6 @@ metric average_customer_value {
 
 Using the above metric to find Average Customer Lifetime Value per Continent
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/exact-grains-2.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/exact-grains-2.png" width="548" height="179" />
 </div>
 

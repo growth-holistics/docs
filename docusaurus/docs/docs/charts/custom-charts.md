@@ -7,7 +7,7 @@ description: "Create custom, reusable chart templates with Holistics' Custom Cha
 
 - Step-by-step tutorial to create a custom chart: [How to create a custom chart from Vega-Lite library](../../guides/create-custom-chart-from-vega-lite-lib.md)
 
--  <span ><img style={{  width: "20px", height: "20px" }} class="manImg" src="https://cdn.holistics.io/docs/icon/github-mark.png"></img></span> Visit <a href="https://github.com/holistics/custom-chart-library/tree/main"> Holistics Custom Chart Library</a> for example codes.
+-  <span ><img style={{  width: "20px", height: "20px" }} class="manImg" src="https://cdn.holistics.io/docs/icon/github-mark.png" width="20" height="20"></img></span> Visit <a href="https://github.com/holistics/custom-chart-library/tree/main"> Holistics Custom Chart Library</a> for example codes.
 
 :::
 

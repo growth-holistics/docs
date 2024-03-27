@@ -34,9 +34,9 @@ project-name (root)
 Before deploying the Canvas Dashboard to the Reporting layer, you can review changes by visiting the Source Control tab. Additionally, you can also click on a commit to compare code differences between two commits.
 
 <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-  <img src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-1.png" style={{ width: '30%' }}></img>
+  <img src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-1.png" width="409" height="315" style={{ width: '30%' }}></img>
 
-  <video autoplay='autoplay' controls  muted loop style={{ width: '65%', marginLeft: '5%'}}>
+  <video autoplay='autoplay' controls  muted loop width="1852" height="944" style={{ width: '65%', marginLeft: '5%'}}>
     <source src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-2.mp4" />
   </video>
 </div>
@@ -92,7 +92,7 @@ To add new blocks, press `+Add` and select the type of block you want. New block
 ### Interactions in Canvas Dashboard 
 <div style={{ display: 'flex' }}>
   <div style={{ display: 'flex', alignItems: 'center' }}>
-    <img src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/interaction-canvas-1.png" style={{ width: '40%' }}></img>
+    <img src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/interaction-canvas-1.png" width="697" height="738" style={{ width: '40%' }}></img>
     <div style={{ marginLeft: '20px' }}>
       <h3>Filter interaction</h3>
       <p>
@@ -108,7 +108,7 @@ To add new blocks, press `+Add` and select the type of block you want. New block
 
 <div style={{ display: 'flex' }}>
   <div style={{ display: 'flex', alignItems: 'center' }}>
-    <img src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/interaction-canvas-2.png" style={{ width: '40%' }}></img>
+    <img src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/interaction-canvas-2.png" width="831" height="609" style={{ width: '40%' }}></img>
     <div style={{ marginLeft: '20px' }}>
       <h3>Cross-filter interaction</h3>
       <p>
@@ -124,7 +124,7 @@ To add new blocks, press `+Add` and select the type of block you want. New block
 
 <div style={{ display: 'flex' }}>
   <div style={{ display: 'flex', alignItems: 'center' }}>
-    <img src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/interaction-canvas-3.png" style={{ width: '40%' }}></img>
+    <img src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/interaction-canvas-3.png" width="645" height="821" style={{ width: '40%' }}></img>
     <div style={{ marginLeft: '20px' }}>
       <h3>Linked filter interaction (formerly Parent-child filters)</h3>
       <p>

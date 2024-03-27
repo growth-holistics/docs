@@ -71,9 +71,6 @@ From the user's perspective, the workflow follows a simple three-step process:
 
 Development Mode is where you do your analytics development. You will need to choose a branch in this mode.
 
-![](https://cdn.holistics.io/docs/git/git-devmode.png)
-
-
 You can toggle between Production mode and Development mode, or different branches within Development Mode for browsing purpose. It is similar to branch switching in Git. -->
 
 Please refer to [this document](/as-code/development/dev-prod-mode) to learn more about the difference between the two modes.

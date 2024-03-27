@@ -35,7 +35,7 @@ You can also configure Single-select List to either:
 - accept exactly one value
 - or accept one value, but also allow leaving the value field empty
 
-<img src="https://cdn.holistics.io/docs/filter/single-select-settings.png" style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/docs/filter/single-select-settings.png" width="2292" height="796" style={{ display: 'block', margin: "0 auto" }} />
 
 #### Multi-operator Input
 

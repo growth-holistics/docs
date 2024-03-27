@@ -108,7 +108,7 @@ If you cannot log in to Holistics, you may need to click *Forgot your password?*
 
     After the migration, your old data sources remain in your new account. However, they are now unusable and you need to re-create them:
     - Go to **Organization Settings > Data Sources**
-    <img src="https://cdn.holistics.io/docs/guides/data-center/step1.png" style={{ display: 'block', margin: "0 auto" }} />
+    <img src="https://cdn.holistics.io/docs/guides/data-center/step1.png" width="346" height="654" style={{ display: 'block', margin: "0 auto" }} />
     - Choose **+ New Data Source** > Create a new Data Source using Reverse Tunnel. Fill in your data source information.
 
     Refer to [Tunnel Connection](connect/connect-tunnel) document for more information on how to setup a tunnel connection.

@@ -38,7 +38,7 @@ order_items
 ```
 
 <figure>
-  <img src="https://cdn.holistics.io/docs/as-code/concepts/grouping/grouping_rows.png" />
+  <img src="https://cdn.holistics.io/docs/as-code/concepts/grouping/grouping_rows.png" width="1339" height="560" />
   <figcaption><em>This is for illustration purpose only. In practice, we don't allow you to do this since we don't know how to display this in a meaningful way yet.</em></figcaption>
 </figure>
 
