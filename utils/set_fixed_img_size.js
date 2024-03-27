@@ -56,8 +56,10 @@ function replace (file) {
 }
 
 async function main () {
-  // const files = await glob(join(__dirname, '../docs', '**/*.md'));
-  const files = await glob(join(__dirname, '../docs', '**/*.md'));
+  const files = [
+    await glob(join(__dirname, '../docusaurus/docs', '**/*.md')),
+    await glob(join(__dirname, '../docusaurus/release-notes', '**/*.md')),
+  ].flat(1)
 
   const filePromises = files.map(f => replace(f))
   await Promise.all(filePromises)
