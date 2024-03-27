@@ -7,12 +7,15 @@ const probe = require('probe-image-size')
 const { parse } = require('node-html-parser')
 const { glob } = require('glob')
 
+const { chunk } = require('lodash')
 const chalk = require('chalk')
 const fs = require('fs');
 const { join } = require('path')
 
 const regexMd = /\!\[([^\]]*)\]\(([^) ]*) *(.*)\)/g
 const regexHtml = /<img .*?>(.*?<\/img>)?/g
+
+const reviewMode = false
 
 function replaceHtml (file) {
   return new Promise((resolve, reject) => {
@@ -30,7 +33,15 @@ function replaceHtml (file) {
       [...content.matchAll(regexHtml)].forEach(([match]) => {
         const img = parse(match, { voidTag: { closingSlash: true } }).childNodes[0]
 
-        if (img.getAttribute('width') || img.getAttribute('height')) return;
+        let currentWidth = img.getAttribute('width')
+        if (currentWidth?.includes('%')) return
+        currentWidth = parseInt(currentWidth)
+
+        let currentHeight = img.getAttribute('height')
+        if (currentHeight?.includes('%')) return
+        currentHeight = parseInt(currentHeight)
+
+        if (!reviewMode && (currentWidth || currentHeight)) return
 
         const src = img.getAttribute('src')
         if (!src) {
@@ -39,10 +50,16 @@ function replaceHtml (file) {
         }
 
         const pp = probe(src).then(info => {
+          let { width, height } = info
+          if (width === currentWidth && height === currentHeight) return;
+          if (currentWidth > 0) {
+            height = parseInt(height * (currentWidth / width))
+            width = currentWidth;
+          }
           imgInfoMap[match] = {
             meta: {
-              width: info.width,
-              height: info.height,
+              width,
+              height,
             },
             html: img,
           }
