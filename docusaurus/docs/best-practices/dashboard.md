@@ -56,18 +56,30 @@ Moreover, Holistics provides some visualization types by default for common anal
 - Also try to avoid mixing big and small measures on the same scale, such as on a line or bar chart. For example, one measure can be in the millions and the other measure in the thousands. With such a large scale, it would be difficult to see the differences of the measure that is in the thousands. If you need to mix, choose a visualization, like a combination chart, that allows the use of a second axis.
 - Avoid cluttering your charts with data labels that are not needed. The values in bar charts, ***if large enough***, are usually well understood without displaying the actual number.
 
-### Tune your BI dashboard for speed
+### Performance Tips
 
+:::info Related resources
+Click [here](/guides/performance/optimizations) to see the central page of Performance Guides.
+:::
+
+#### Reduce number of widgets
 We wrote an article on Best practices to [improve Holistics reporting performance](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-widgets-in-a-dashboard), but it’s worth reiterating here. The easiest way to make dashboards load faster is to ask for less data.
 
 - You could also break up a dashboard into multiple dashboards to reduce the number of items that need to load on a single one. It is advisable to have a **maximum of 10 - 15 widgets** per dashboard for better report performance.
 - If a user wants to dive deeper into the details related to a certain section of a dashboard, they should be able to easily navigate to a new page or dashboard with that data using [Drill Through](/docs/drill-through) and [Cross-filtering](/docs/cross-filtering).
 
-### Tips
+#### Preload Dashboard
+See:
+* [Preload Dashboard API](/api#tag/Dashboards/operation/Dashboards_SubmitPreload)
+
+#### Disable Dashboard Auto-run
+See [Disable Dashboard Auto-run](/docs/dashboards/disable-dashboard-autorun)
+
+## Other Tips
 
 - Your viewers can hide/unhide items on the chart by clicking on the legends
 - In addition to customizing click behavior, you can use [Text widgets](/docs/widget-types#text-widget) to provide additional context, links to related dashboards, questions, or other relevant sites. Moreover, let’s use the `HTML` in the Text widget to embed videos and images to your dashboard or just create some inline CSS to style the text.
 
-### Common challenges
+## Common challenges
 
 - Left out adding filters, and drill-throughs. Some users miss out on the ability to add filters to dashboards.

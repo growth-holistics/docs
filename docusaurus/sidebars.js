@@ -936,6 +936,7 @@ module.exports = {
       label: "Performance",
       items: [
         'guides/performance/optimizations',
+        'guides/performance/faqs',
       ],
     },
     {
