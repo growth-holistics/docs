@@ -2,12 +2,10 @@
 ---
 redirects:
 
-/release-notes/2023-10-dashboard-as-code-demo
 
-  # 2024-03 Rename transform to query models
+  # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
     dst: /release-notes/2023-10-dashboards-as-code-demo
-
 
   # 2024-03 Rename transform to query models
   - src: /docs/transform-models
