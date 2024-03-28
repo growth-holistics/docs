@@ -19,7 +19,7 @@ This step is needed for Holistics to build the right SQL query when you combine 
 
 ## Differences between relationship in Holistics 3.0 and 4.0
 
-![](https://cdn.holistics.io/docs/relationship/differences.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/relationship/differences.png" width="1784" height="968" />
 
 
 For both versions, relationship is used to specify how data models are joined together. However, in **Holistics 3.0**, relationship is **dependent** on the data models. It cannot exist without predefined data models.
@@ -68,15 +68,15 @@ In **Holistics 3.0**, a relationship is defined on the Data Model level. To crea
 
 For example, I will connect **contestants** model and **users** model by adding a relationship on **email** field:
 
-![relationship](https://res.cloudinary.com/holistics/image/upload/v1586769429/rls_pdaqrl.gif "relationship")
+<img alt="relationship" title="relationship" src="https://res.cloudinary.com/holistics/image/upload/v1586769429/rls_pdaqrl.gif" width="1440" height="793" />
 
 Once you define the relationships, Holistics shows you how the models are linked together.
 
-![](https://cdn.holistics.io/docs/readme/601d194-relationships.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/601d194-relationships.png" width="1154" height="710" /> -->
 
 <!-- When viewing relationship diagram, you can use the mouse wheel to zoom in (roll forward) or zoom out (roll backward) the diagram wherever the mouse pointer is.
 
-![rls](https://res.cloudinary.com/holistics/image/upload/v1586770063/Screen_Shot_2020-04-13_at_4.27.16_PM_kbu8vk.png "rls") -->
+<img alt="rls" title="rls" src="https://res.cloudinary.com/holistics/image/upload/v1586770063/Screen_Shot_2020-04-13_at_4.27.16_PM_kbu8vk.png" width="1950" height="1116" /> -->
 
 
 :::info
@@ -120,7 +120,7 @@ Currently, this feature is available for the following databases:
 
 There are cases where models must be joined on two keys. For example, last year's sales aggregation by cities vs. this year's sales aggregation by cities:
 
-![](https://cdn.holistics.io/docs/readme/798f2a6-two_keys.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/798f2a6-two_keys.png" width="891" height="226" />
 
 The intended query is:
 ```sql
@@ -136,7 +136,7 @@ join last_year ly
 
 In Holistics, to replicate this behavior, you can concatenate the individual keys to create compound keys (using [Custom Dimensions](/docs/model-fields)), and add a relationship on these fields.
 
-![](https://cdn.holistics.io/docs/readme/457d5db-one_key.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/457d5db-one_key.png" width="874" height="260" />
 
 With this approach, the generated query will be:
 ```sql
@@ -156,11 +156,11 @@ It is not possible to specify a many-to-many (n - n) relationship directly. To j
 
 Consider the following case where you have two models: `products` and `merchants`. Products can have multiple merchants, and a merchant can provide many products.
 
-![](https://cdn.holistics.io/docs/readme/3f72246-many_to_many.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3f72246-many_to_many.png" width="695" height="237" />
 
 To join these two models, you will need a `products_merchants` junction model:
 
-![](https://cdn.holistics.io/docs/readme/9f76307-junction.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9f76307-junction.png" width="1041" height="242" />
 
 After that, you are good to explore datasets with those 3 data models.
 
@@ -180,11 +180,11 @@ left join merchants m on pm.merchant_id = m.id
 
 For example, you have already added foreign keys for your tables (Users, Orders, Order Items, Products).
 
-![](https://cdn.holistics.io/v3/relationships/fk.png)
+<img alt="" title="" src="https://cdn.holistics.io/v3/relationships/fk.png" width="1820" height="342" />
 
 If you create table models from those tables, we will rely on the foreign keys (FK) to apply relationships accordingly.
 
-![](https://cdn.holistics.io/v3/relationships/rls-list.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/v3/relationships/rls-list.png" width="1266" height="222" /> -->
 
 ## Common got-chas
 
@@ -202,6 +202,6 @@ If the field is not unique, when you drag in fields from those two models, a fan
 
 This would result in the `fan-out error` in the Data Exploration window.
 
-![](https://cdn.holistics.io/docs/explore_data/fan-out.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/explore_data/fan-out.png" width="1538" height="274" />
 
 Visit [Cannot combine fields due to fan-out issues?](/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.

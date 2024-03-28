@@ -15,7 +15,7 @@ Holisitics offers [Job Monitoring dashboard](/docs/job-monitoring) which records
 
 Please access this dashboard to find the ID of the slow-running job and send it to us.
 
-![](https://cdn.holistics.io/job-queue-management/job1.png)
+<img alt="" title="" src="https://cdn.holistics.io/job-queue-management/job1.png" width="2182" height="364" />
 
 ### ✅ Share with us your thoughts on what you've expected of the job's performance
 
@@ -29,7 +29,7 @@ If your normal jobs become noticeably slower, you can add a before/ after log sh
 
 You can see the detailed logs of your job by selecting the Logs button in Jobs Monitoring dashboard. This log is helpful to pinpoint what step(s) is slow.
 
-![](https://cdn.holistics.io/job-queue-management/job2.png)
+<img alt="" title="" src="https://cdn.holistics.io/job-queue-management/job2.png" width="1722" height="492" />
 
 # References
 * [Job Queues and Workers](/docs/job-queues-and-workers)

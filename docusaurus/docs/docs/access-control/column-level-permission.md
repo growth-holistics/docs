@@ -14,7 +14,7 @@ Consider some of these real-world use cases:
 - **Restrict access based on users:** In a department (e.g sales), you want each salesperson to see others' data, but they can only see customer's information on the deals they own.
 - **Restrict PII Data Access:** For reports with PII (personally identifiable information) data, you want to grant access to selected set of users. Other users can still see report data, but cannot see the PII-related columns.
 
-![Column-level Permission for PII](https://cdn.holistics.io/docs/v3/row-level-permission/clp-pii-context.png)
+<img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-pii-context.png" width="1025" height="532" />
 
 Unlike [Row-level Permission](row-level-permission.md), this approach doesn't completely remove the rows for the users, only hiding the columns that the user is not supposed to see.
 
@@ -53,7 +53,7 @@ Let's walk through the detailed steps below.
 
 Create a user attribute called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
 
-![Column-level Permission for PII](https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-attr.png)
+<img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-attr.png" width="772" height="464" />
 
 
 ### 2. Create group 'Managers' and add all managers to the group
@@ -62,7 +62,7 @@ Create a usergroup 'Managers'. Also set `pii_access` to 1 for this usergroup.
 
 Add all manager-level users to this group. 
 
-![Column-level Permission for PII](https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-group.png)
+<img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-group.png" width="916" height="489" />
 
 ### 3. Create custom field with PII-aware logic
 
@@ -77,7 +77,7 @@ case(
 )
 ```
 
-![Create dimension using AML](https://cdn.holistics.io/docs/aml/custom_dim_aml.png)
+<img alt="Create dimension using AML" title="" src="https://cdn.holistics.io/docs/aml/custom_dim_aml.png" width="793" height="606" />
 
 
 Also go ahead and Hide the original `customer_email` so that it won't appear in the Dataset.
@@ -87,7 +87,7 @@ Also go ahead and Hide the original `customer_email` so that it won't appear in 
 
 Done. Now that when a customer explorers `customer_email_pii`, or view a chart/dashboard that's generated from this dataset, the system checks and make sure to show customer email only when he has been granted PII Access permission.
 
-![Column-level Permission for PII](https://cdn.holistics.io/docs/v3/row-level-permission/clp-pii-dataset.png)
+<img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-pii-dataset.png" width="1117" height="547" />
 
 
 <!-- ### How-to
@@ -102,10 +102,10 @@ There are 3 main steps
 
 You need to create **[User Attribute](https://holistics.io/docs/user-attributes)** `level` and set an appropriate level for each user.
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-attributes.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-attributes.png" width="1232" height="449" />
 CEO User Attributes
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-attributes.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-attributes.png" width="1217" height="421" />
 Staff User Attributes
 
 **2\. Create `email_censored` field**
@@ -113,18 +113,18 @@ Staff User Attributes
 In Data Model `users`, create a new field `email_censored` which only allows the logged-in users to see the email if 'Executive' or 'Regional Manager' matches one of the values in their User Attribute `level`. Then hide or delete the original `admin_email` field, so Explorers or Viewers won't be able to access it.
 
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-email-censored-based-on-user-level.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-email-censored-based-on-user-level.png" width="2560" height="1440" />
 
 
 **3\. Test**
 
 Finally, test your setup in your datasets and dashboards using [View and Edit](https://holistics.io/docs/manage-users/#impersonation-view-and-edit-as-other-users) as feature.
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-view.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-view.png" width="1280" height="720" />
 CEO's view
 
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-view.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-view.png" width="1280" height="689" />
 Normal staff's view
 
 

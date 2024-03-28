@@ -9,7 +9,7 @@ import SampleCode from '@site/src/components/SampleCode';
 
 Period Comparison is an analytic technique to compare metrics from different time periods, such as comparing the revenue between this year and last year. In this guide, we will walk you through detailed steps on how to calculate period comparison metrics in different approaches for different use cases
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png" width="950" height="540" />
 
 ## Setup
 

@@ -39,32 +39,32 @@ With our automated bash script, connecting Holistics to your data source using a
 2. Choose **Use reverse tunnel**
 3. Fill in the `Host` and `Port` where your database can be accessed from your proxy server. **NOTE**: If your database in on an AWS machine, specifying `localhost` may not work, so use the machine's local IP instead (e.g. '172.31.2.1')
 
-![](https://cdn.holistics.io/docs/readme/c58f94d-create_reverse_tunnel_data_source.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c58f94d-create_reverse_tunnel_data_source.png" width="598" height="472" />
 
 4. Click `Generate Script` and wait for the script to be generated
 
-![](https://cdn.holistics.io/docs/readme/a2ca237-reverse_tunnel_command_4.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a2ca237-reverse_tunnel_command_4.png" width="334" height="97" />
 
 5. Copy the command and execute it on your proxy/bastion server. Note that you should not prepend the command with sudo, because some packages will be installed for current user only. You will be asked for superuser privileges to install packages and set up system services **later**. See this [section](#how-the-automated-script-works) to know all the actions that the script carries out.
 
-![](https://cdn.holistics.io/docs/readme/ebe5a30-run_reverse_tunnel_command_3.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ebe5a30-run_reverse_tunnel_command_3.png" width="761" height="71" />
 
 6. Read the script introduction and follow the script execution
 7. Return to your browser when this message appears:
 
-![](https://cdn.holistics.io/docs/readme/bda1aec-script_started_tunnel.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/bda1aec-script_started_tunnel.png" width="719" height="417" />
 
 8. The database configurations will now appear on your form. Fill in and click `Test Connection`
 
-![](https://cdn.holistics.io/docs/readme/ce32cec-dbconfig_form.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ce32cec-dbconfig_form.png" width="345" height="282" />
 
 9. If the test is successful, you can finish by clicking Save Data Source
 
-![](https://cdn.holistics.io/docs/readme/5659907-save_data_source.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/5659907-save_data_source.png" width="337" height="80" />
 
 10. After the data source is saved, the reverse tunnel will be running in a system service called `h_autossh`. Note that the display of the status varies between systems.
 
-![](https://cdn.holistics.io/docs/readme/d955f13-h_autossh_status.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d955f13-h_autossh_status.png" width="724" height="287" />
 
 ### The h_autossh service
 As described in Script Operation / Final steps below, the reverse tunnel script creates a service for you to manage all tunnel connections to Holistics, and runs them automatically on startup.
@@ -79,7 +79,7 @@ As described in Script Operation / Final steps below, the reverse tunnel script 
 ### Removing Reverse Tunnel
 For data sources using reverse tunnel connection, when you click `Delete`, we will generate another script for you to execute on the proxy server.
 
-![](https://cdn.holistics.io/docs/readme/3e4c0f3-remove_reverse_tunnel_data_source.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3e4c0f3-remove_reverse_tunnel_data_source.png" width="1295" height="282" />
 
 This script removes the reverse tunnel (associated with the chosen data source) from `h_autossh` and restarts the service.
 If the reverse tunnel being removed is the last tunnel in `h_autossh` (i.e. you do not have any other reverse tunnel), the `h_autossh` service will also be removed.
@@ -120,10 +120,10 @@ When there is an error with the Data Source that you connected using the automat
 
     - **With netcat approach**, it should output **success** to your console.
 
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/01.png)
+        <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/01.png" width="875" height="62" />
 
     - **With telnet approach**, a **successful** response should look like this.
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/02.png)
+        <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/02.png" width="437" height="77" />
 
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
@@ -150,14 +150,14 @@ When there is an error with the Data Source that you connected using the automat
 
     - A **success** response tells you that the **h_autossh** service is running.
 
-    ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/03.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/03.png" width="680" height="46" />
 
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
     - A **failure** response tells you that it cannot find **h_autossh** service.
 
-    ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/04.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/04.png" width="518" height="39" />
 
     </TabItem>
     </Tabs>
@@ -173,13 +173,13 @@ When there is an error with the Data Source that you connected using the automat
     <TabItem value="success" label="✔️ Example of a success response" default>
 
     - A **success** response will list out running tunnel processes.
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/05.png)
+        <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/05.png" width="1214" height="190" />
 
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
     - A **failure** response will return 0 result (or 1 result if you don't exclude the grep result).
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/10.png)
+        <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/10.png" width="858" height="54" />
 
     </TabItem>
     </Tabs>
@@ -199,17 +199,17 @@ When there is an error with the Data Source that you connected using the automat
     <TabItem value="success" label="✔️ Example of a success response" default>
 
     - If you are able to log in to psql shell (Postgres), the **success** response would look like this.
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/06.png)
+        <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/06.png" width="971" height="141" />
     - If you are using Telnet, its **success** response should look like this.
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/09.png)
+        <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/09.png" width="437" height="77" />
 
     </TabItem>
     <TabItem value="failure" label="❌ Example of a failure response">
 
     - A **failure** response from psql should look like this.
-        ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/07.png)
+        <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/07.png" width="681" height="63" />
     - A **failure** response from Telnet should look like this.
-      ![](https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/08.png)
+      <img alt="" title="" src="https://cdn.holistics.io/docs/troubleshoot-reverse-tunnel/08.png" width="1018" height="63" />
 
     </TabItem>
     </Tabs>
@@ -286,7 +286,7 @@ In case your system does not use Debian or RHEL based distros or use Windows, pl
 
 We will use `autossh` to create the reverse SSH tunnel. `autossh` manages the SSH connections automatically and restarts it when it dies/drops off. In other words, we will have a more persistent tunnel with it.
 
-![](https://cdn.holistics.io/docs/readme/b900333-ssh-tunnel.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b900333-ssh-tunnel.png" width="948" height="555" />
 
 #### 1. Generate SSH Key Pair
 
@@ -371,7 +371,7 @@ Now open Holistics to add a data source using the credentials you have. Enter th
 
 Select **Direct connection** because we are not using the automation script
 
-![](https://cdn.holistics.io/docs/readme/1ca95da-Untitled2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1ca95da-Untitled2.png" width="650" height="785" />
 
 You should be good to go.
 
@@ -381,13 +381,13 @@ You should be good to go.
 2. Open Bitvise SSH Client
 3. Click ‘Client key manager’
 
-![](https://cdn.holistics.io/docs/v3/connect/windows_tunnel_connect_1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/windows_tunnel_connect_1.png" width="674" height="683" />
 
 4. Click 'Generate New'
 5. Enter passphrases and generate new keypair
 6. Export public key in OpenSSH format
 
-![](https://cdn.holistics.io/docs/v3/connect/windows_tunnel_connect_2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/windows_tunnel_connect_2.png" width="903" height="768" />
 
 7. Send the public key to Holistics Support at support@holistics.io, and then receive the port range
 8. Fill in the **Server** and **Authentication** sections as in the above screenshot
@@ -409,7 +409,7 @@ Right-click on server -> Properties -> Security
 
 In Server Authentication, choose SQL Server and Windows Authentication Mode -> OK
 
-![](https://cdn.holistics.io/docs/readme/7cb6b80-Screenshot_11.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/7cb6b80-Screenshot_11.png" width="500" height="605" />
 
 ## FAQs
 #### How about Forward SSH tunnels?

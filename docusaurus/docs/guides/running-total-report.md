@@ -11,20 +11,20 @@ Holistics has supported a native feature to calculate Running Total. Check out [
 
 A running total is a common metric to gain insight into how an amount has accumulated over time. In this article, we'll show you how to set up cumulative number (running total) in Holistics.
 
-![Intro](https://cdn.holistics.io/docs/guides/running-total/intro.png)
+<img alt="Intro" title="" src="https://cdn.holistics.io/docs/guides/running-total/intro.png" width="351" height="356" />
 
 ## Use Case
 
 We'll use a simple table `running_total_demo_data` that contains 3 fields: `date`, `sale`, and `product`. There are 1379 rows, dates range from Jan 2016 to Jun 2020 with no sales made on certain days, prices are random positive values, and the product is assigned randomly between A/B/C.
 
-![Use case](https://cdn.holistics.io/docs/guides/running-total/bizcase.png)
+<img alt="Use case" title="" src="https://cdn.holistics.io/docs/guides/running-total/bizcase.png" width="307" height="370" />
 
 Given the above demo data, we want to build 2 reports:
 
 - Running total of all sales (unsegmented).
 - Running total of sales broken down by individual product (segmented).
 
-![Running Total](https://cdn.holistics.io/docs/guides/running-total/runningtotal.gif)
+<img alt="Running Total" title="" src="https://cdn.holistics.io/docs/guides/running-total/runningtotal.gif" width="1069" height="550" />
 
 ## High-level Solution
 
@@ -34,11 +34,11 @@ We will create two query models that calculate running totals as follow:
 
 - We create `rt_all (ordering, date, sales, running_all)` where *running_all* is the cumulative sum of all products' sales.
 
-    ![Running All](https://cdn.holistics.io/docs/guides/running-total/running_all.png)
+    <img alt="Running All" title="" src="https://cdn.holistics.io/docs/guides/running-total/running_all.png" width="677" height="464" />
 
 - We create `rt_products (ordering, date, product, sales, running_by_product)` where *running_by_product* is the cumulative sum of each product's sales.
 
-    ![Running By Product](https://cdn.holistics.io/docs/guides/running-total/running_by_product.png)
+    <img alt="Running By Product" title="" src="https://cdn.holistics.io/docs/guides/running-total/running_by_product.png" width="676" height="464" />
 
 
 To perform the cumulative calculation, in this guide we'll be using the self-join technique instead of window functions technique. Read on for more details.
@@ -50,7 +50,7 @@ To perform the cumulative calculation, in this guide we'll be using the self-joi
     1. We build `rt_all` model: running total by date
     2. We build `rt_products` model: running total by product and date
 
-    ![Data model diagram](https://cdn.holistics.io/docs/guides/running-total/diagram.png)
+    <img alt="Data model diagram" title="" src="https://cdn.holistics.io/docs/guides/running-total/diagram.png" width="639" height="419" />
 
 
 ### Adding `ordering` column
@@ -72,7 +72,7 @@ from
 
 `ROW_NUMBER()` written in this way generates a sequential column that numbers each row. You can add an `ORDER BY` argument within the `OVER()` clause if you have another column that you would like to order it by.
 
-![Add Ordering](https://cdn.holistics.io/docs/guides/running-total/prep.png)
+<img alt="Add Ordering" title="" src="https://cdn.holistics.io/docs/guides/running-total/prep.png" width="678" height="464" />
 
 > **Note:** If you are recording both positive and negative value transactions, you might want to use a `DATE_PART()` function to extract the dates based on the intervals of your choice (e.g. 'month' and/or 'year'),  `SUM()` the values, and then group them by your chosen interval so that there is only one entry per interval. You will also have to pre-filter the segments you wish to exclude or segment your report by.
 >
@@ -81,7 +81,7 @@ from
 
 Now, let's add a new cumulative column to tell people how total prices of all products do we have up to a particular day and save it to `rt_all` model
 
-![Running All](https://cdn.holistics.io/docs/guides/running-total/running_all.png)
+<img alt="Running All" title="" src="https://cdn.holistics.io/docs/guides/running-total/running_all.png" width="677" height="464" />
 
 **Query:**
 
@@ -109,7 +109,7 @@ ORDER BY
 
 Sometimes, we need to calculate the running total based on date by product.
 
-![Running By Product](https://cdn.holistics.io/docs/guides/running-total/running_by_product.png)
+<img alt="Running By Product" title="" src="https://cdn.holistics.io/docs/guides/running-total/running_by_product.png" width="676" height="464" />
 
 In SQL, this might not be ideal as it would create separate running totals for each `product` type and you will have to do extra work to create an overall running total in your visualizations, but with Holistics it can actually cut down on your work!
 
@@ -179,27 +179,27 @@ Drag your `Running By Product` field to your "Y-Axis" area, and click on it and 
 
 Under "Styles", enable "Stack Series".
 
-![Area Chart Segment](https://cdn.holistics.io/docs/guides/running-total/areachart.png)
+<img alt="Area Chart Segment" title="" src="https://cdn.holistics.io/docs/guides/running-total/areachart.png" width="1589" height="818" />
 
 Of course, you can always use the unsegmented version of your table.
 
-![Area Chart unSegment](https://cdn.holistics.io/docs/guides/running-total/areachart_u.png)
+<img alt="Area Chart unSegment" title="" src="https://cdn.holistics.io/docs/guides/running-total/areachart_u.png" width="1578" height="820" />
 
 ### Displaying using Pivot Tables
 
 For segmented data in a pivot table, drag your `Date` to "Rows", your segments to "Columns" (in order of hierarchy), and `Running All` to values set to Max. Go to "Styles" to enable your Row Totals. Now you have all your running totals by segments and as a whole.
 
-![Pivot tables Segment](https://cdn.holistics.io/docs/guides/running-total/rt_pivot1.png)
+<img alt="Pivot tables Segment" title="" src="https://cdn.holistics.io/docs/guides/running-total/rt_pivot1.png" width="1667" height="885" />
 
 As with the Area Chart, if you want the unsegmented running total without restriction on your Date interval, either prep your data accordingly or use the unsegmented data.
 
-![Pivot tables UnSegment](https://cdn.holistics.io/docs/guides/running-total/rt_pivot_u.png)
+<img alt="Pivot tables UnSegment" title="" src="https://cdn.holistics.io/docs/guides/running-total/rt_pivot_u.png" width="1666" height="886" />
 
 ### Combination Chart
 
 Just like the area chart, `Date` as your "X-Axis", segments in your legend, and "Max" `Running Total` as one of your Y-Axes with any other relevant metrics in other Y-Axes.
 
-![Combination Chart](https://cdn.holistics.io/docs/guides/running-total/rt_combi.png)
+<img alt="Combination Chart" title="" src="https://cdn.holistics.io/docs/guides/running-total/rt_combi.png" width="1666" height="877" />
 
 ### Dashboard Filters
 
@@ -207,7 +207,7 @@ You can also create both selective and global filters on your Dashboard with a f
 
 For our example, we've created a "Product" filter that affects only the segmented charts, and a global "Date" filter.
 
-![Dashboard](https://cdn.holistics.io/docs/guides/running-total/rt_dashboard.png)
+<img alt="Dashboard" title="" src="https://cdn.holistics.io/docs/guides/running-total/rt_dashboard.png" width="1857" height="880" />
 
 ## Summary
 

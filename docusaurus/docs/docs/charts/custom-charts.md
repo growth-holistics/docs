@@ -7,7 +7,7 @@ description: "Create custom, reusable chart templates with Holistics' Custom Cha
 
 - Step-by-step tutorial to create a custom chart: [How to create a custom chart from Vega-Lite library](../../guides/create-custom-chart-from-vega-lite-lib.md)
 
--  <span ><img style={{  width: "20px", height: "20px" }} class="manImg" src="https://cdn.holistics.io/docs/icon/github-mark.png"></img></span> Visit <a href="https://github.com/holistics/custom-chart-library/tree/main"> Holistics Custom Chart Library</a> for example codes.
+-  <span ><img style={{  width: "20px", height: "20px" }} class="manImg" src="https://cdn.holistics.io/docs/icon/github-mark.png" width="20" height="20"></img></span> Visit <a href="https://github.com/holistics/custom-chart-library/tree/main"> Holistics Custom Chart Library</a> for example codes.
 
 :::
 
@@ -45,7 +45,7 @@ The creation of a **Custom Chart** typically follows these steps:
 1. An **Admin** creates the chart definition. 
 2. Other users within the organization can select the new chart type to build reports.
    
-![](https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png" width="3711" height="1490" />
 
 ### Structure of Custom Chart syntax 
 
@@ -63,7 +63,7 @@ The chart definition typically is comprised of three (03) main parts:
 
 You can refer to the mapping below to visualize the responsibility of the template's sections.
 
-![](https://cdn.holistics.io/docs/custom-chart/break-down1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/break-down1.png" width="18660" height="14396" />
 
 
 
@@ -75,7 +75,7 @@ You can refer to the mapping below to visualize the responsibility of the templa
 	<summary>(click to see) <b>A typical chart definition</b> looks like this 👇  </summary> -->
 
 
-<!-- ![](https://cdn.holistics.io/docs/v3/custom-charts/chart_definition_demo.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/chart_definition_demo.png" width="1278" height="1780" /> -->
 
 
 <!-- <img src="https://cdn.holistics.io/docs/v3/custom-charts/chart_definition_demo.png" width="500" height="550"   style={{ display: 'block', margin: "0 auto" }} />
@@ -114,7 +114,7 @@ settings </span> Settings > Custom Chart and click on **Add a Custom Chart**.
 Then add your Custom Chart's name, (optional) icon and definition. Hit <span style= {{ verticalAlign: "middle" }} class="material-icons"> save </span> **Save** to save your newly-created Custom Chart.
 
 
-![](https://cdn.holistics.io/docs/custom-chart/add-custom-chart.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/add-custom-chart.png" width="1517" height="723" />
 
 ## Custom Chart syntax overview
 
@@ -123,7 +123,7 @@ This is written in **Holistics Syntax**. This section is where you define config
 
 When you drag the fields into the boxes, the fields' values will be passed into the Vega-lite chart template.
 
-![](https://cdn.holistics.io/docs/custom-chart/custom-chart-01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/custom-chart-01.png" width="3220" height="1688" />
 
 
 To learn more about the properties of `field`, visit [Custom Chart properties](custom-chart-properties).
@@ -133,7 +133,7 @@ This is written in **Holistics Syntax**. This is where you define the styling op
 
 For example, you want to give users the option to toggle on/off tooltip. Your Tooltip Option could look something like below:
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz_v1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz_v1.png" width="2392" height="1780" />
 
 To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
 
@@ -153,7 +153,7 @@ This definition is denoted with the `@vgl` notation. There are 03 compulsory pro
 3. **Encoding:** maps your data to the visual properties of a mark.
 
 
-![](https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v2.png" width="4080" height="2052" />
 
 To learn more about these fields, head over to [Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/).
 
@@ -206,8 +206,8 @@ fields {
 
 We use string interpolation as below to refer to them. Now, whenever the user drags a field into section `field a` or `field b`, that field’s value will be used in x-axis or y-axis respectively.
 
-<!-- ![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def.png) -->
-![](https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def1.png)
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def.png" width="855" height="706" /> -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def1.png" width="1740" height="1412" />
 
 
 
@@ -217,8 +217,8 @@ We can define options, then refer to them in the other parts of the code without
 
 To **dynamically refer an option definition**, use this syntax: `@{options.option_name}`.
 
-<!-- ![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_string_interpolation.png) -->
-![](https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/string_interpolation_option_def.png)
+<!-- <img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/option_string_interpolation.png" width="1274" height="1296" /> -->
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/string_interpolation_option_def.png" width="610" height="723" />
 
 ### Template definition
 
@@ -305,7 +305,7 @@ If you enable **Context Menu**, [Explore](../how-data-exploration-works#explore-
 
 [Drill-through](../drill-through) feature, however, requires users to select a data point(s) from the chart. Therefore, to enable **Drill-through** for your Custom Chart, it is necessary to declare user selections so that your chart can listen for them.
 
-![](https://cdn.holistics.io/docs/custom-chart/context-menu.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/context-menu.png" width="940" height="532" />
 
 :::
 

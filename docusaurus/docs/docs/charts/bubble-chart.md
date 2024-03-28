@@ -11,7 +11,7 @@ While Scatter Chart is useful, sometimes it is not visually interesting enough t
 
 Exploring three dimensions at the same time can lead to interesting insights. For example, Mobiles and T-shirts are on the two extremes of the price range, but the total value they bring is roughly equal.
 
-![](https://cdn.holistics.io/docs/readme/1646b0d-bubble.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1646b0d-bubble.png" width="1512" height="831" />
 
 ## Create a Bubble Chart
 
@@ -19,5 +19,5 @@ Creating a Bubble Chart is similar to building Scatter Chart, with the only diff
 
 Unlike X-axis and Y-axis which discrete variables are acceptable, **Z-axis only make sense with continuous variables.**
 
-![](https://cdn.holistics.io/docs/readme/6af8e26-Selection_491.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/6af8e26-Selection_491.png" width="1512" height="831" />
 

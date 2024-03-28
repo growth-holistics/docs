@@ -8,14 +8,14 @@ import TOCInline from '@theme/TOCInline';
 
 ## Cancel Jobs
 * In the running UI for your Job, there will be a Cancel button:
-![](https://cdn.holistics.io/docs-images/jobs/cancel_query.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs-images/jobs/cancel_query.png" width="1243" height="213" />
 * (For Admins only) To cancel any Job in your Holistics workspace:
   1. Go to [Job Monitoring](/docs/job-monitoring)
   2. Cancel the target Job(s)
       * To cancel all Pending Jobs, click the **Cancel Created Jobs** on the top-right corner of the page
       * To cancel a specific Job, click the **Cancel** button on the right end of a Job entry
 
-      ![](https://cdn.holistics.io/docs-images/jobs/cancel_job.png)
+      <img alt="" title="" src="https://cdn.holistics.io/docs-images/jobs/cancel_job.png" width="1229" height="244" />
 
 
 <span id="how-cancellation-of-running-jobs-works"></span>
@@ -39,14 +39,14 @@ This feature is currently in Beta!
 
 In the <a href="/docs/settings#how-to-access-administration-settings" target="_blank">Admin Settings page</a>, Holistics offers the **Unused Job Timeout** setting that automatically cancel unused Jobs:
 
-![](https://cdn.holistics.io/docs/jobs/unused-job-timeout.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/jobs/unused-job-timeout.png" width="854" height="186" />
 
 <details>
   <summary>
     <b>Demo</b>
   </summary>
 
-<video controls src="https://cdn.holistics.io/docs/jobs/auto-cancellation-for-unused-jobs.mp4" type="video/mp4">
+<video controls src="https://cdn.holistics.io/docs/jobs/auto-cancellation-for-unused-jobs.mp4" type="video/mp4" width="2560" height="1440">
 </video>
 </details>
 
@@ -108,7 +108,7 @@ Therefore, when you open the Dashboard (and the cache is not available):
 4. At t = 3 seconds, the last 5 Report will have finished.
 
 -> It takes 3 seconds in total to run your whole Dashboard.
-![](https://cdn.holistics.io/job-queue-management/query-timeout-illustration-1.png)
+<img alt="" title="" src="https://cdn.holistics.io/job-queue-management/query-timeout-illustration-1.png" width="1080" height="384" />
 
 Then, an Analyst makes some modifications to the first 10 Reports, causing them to take 5 seconds to run.
 Without any Query Timeout, those first 10 Reports will occupy the whole Job Queue for 10 second and delay the other Reports.
@@ -117,10 +117,10 @@ As the result:
 * It now takes 7 seconds in total to run your whole Dashboard
 * It takes 6 seconds to see the result of Report 11, even when Report 11 takes only 1 second to run
 
-![](https://cdn.holistics.io/job-queue-management/query-timeout-illustration-2.png)
+<img alt="" title="" src="https://cdn.holistics.io/job-queue-management/query-timeout-illustration-2.png" width="1384" height="390" />
 
 With a Query Timeout of 1 second, the first 10 Reports will be terminated after 1 second, freeing the Job Workers in the Job Queue for the other Reports:
-![](https://cdn.holistics.io/job-queue-management/query-timeout-illustration-3.png)
+<img alt="" title="" src="https://cdn.holistics.io/job-queue-management/query-timeout-illustration-3.png" width="720" height="260" />
 
 Thus, the Query Timeout configuration can be handy for you to control the Job Queue.
 </details>
@@ -141,7 +141,7 @@ Since the max concurrent jobs are being capped per queue, when a user A purposel
 To prevent this from happening, admins can set a limit on how many report jobs each user can run **concurrently**.
 You can find this setting in the <a href="/docs/settings#how-to-access-administration-settings" target="_blank">Admin Settings page</a>.
 
-![](https://cdn.holistics.io/docs-images/jobs/user_report_jobs_limit.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs-images/jobs/user_report_jobs_limit.png" width="591" height="276" />
 
 :::caution Disclaimer
 This Limit setting is most suitable when you have many Users using many **different** Reports.  

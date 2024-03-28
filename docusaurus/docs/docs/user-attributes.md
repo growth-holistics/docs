@@ -19,11 +19,11 @@ Please navigate to **[Row Level Permission](/docs/access-control/row-level-permi
 
 In the following example, you have a data model that maps user's emails with data records you allow them to see.
 
-![](https://cdn.holistics.io/docs/readme/a791352-row-level-permission-system-email.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a791352-row-level-permission-system-email.png" width="654" height="286" />
 
 Let's say each store manager has an account in Holistics. You can set up permission settings in your dataset to match `managers.manager_email` with the system attribute `h_email`, so each manager can only retrieve data from the stores that link to their `manager_id` when logging in to Holistics.
 
-![](https://cdn.holistics.io/docs/readme/53ae041-email-rlp-settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/53ae041-email-rlp-settings.png" width="1384" height="450" />
 
 **Customize Dimension / Measure / Label each user can see**
 
@@ -44,7 +44,7 @@ For recipients who have Holistics accounts, you can also control what data they 
 
 In the following example, each store manager has an account in Holistics (recipients), the scheduled email each manager receives will be filtered by the store they can access.
 
-![](https://cdn.holistics.io/docs/readme/5bf1397-filtering-email-schedule.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/5bf1397-filtering-email-schedule.png" width="616" height="782" />
 
 ## Types of User Attributes
 
@@ -78,13 +78,13 @@ Holistics allows admins to add and manage custom attributes of other users for m
 
 To view and manage User Attributes of a User, visit the [User Management](user-management) page, and then select **Attributes** in the actions panel of a user you want to view. The **Edit User Attribute values** modal will appear, and you can view, add, or edit the values of each User Attribute.
 
-![](https://cdn.holistics.io/docs/readme/fb2aef5-view-manage-attributes.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fb2aef5-view-manage-attributes.gif" width="1918" height="985" />
 
 ### Add New User Attributes
 
 To create a new attribute, click **Add or manage User Attributes** button at the bottom left of the User Attributes modal. The **User Attributes Management** will appear, and here you can add new User Attributes that are applicable to all Users and User Groups in the system.
 
-![](https://cdn.holistics.io/docs/readme/d12f2e8-add-new-attribute.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d12f2e8-add-new-attribute.gif" width="1918" height="982" />
 
 Here are settings for each User Attribute:
 
@@ -113,14 +113,14 @@ There are 3 input types: **Inherit from Groups, Manual Input, All.**
 For example, you have a User Attribute `country` and a list of Europe managers. Instead of adding each country in Europe to each manager's `country`, you can create a group called `Europe` which its `country` attribute contains all the countries in Europe, and add all managers to that group.
 
 
-![](https://cdn.holistics.io/docs/readme/98706ee-edit-group-attributes.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/98706ee-edit-group-attributes.png" width="1918" height="674" />
 
 
-![](https://cdn.holistics.io/docs/readme/bc16999-inherit-from-groups.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/bc16999-inherit-from-groups.gif" width="1918" height="983" />
 
 #### Manual Input
 
-![](https://cdn.holistics.io/docs/readme/007a0f8-manual-input.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/007a0f8-manual-input.gif" width="1918" height="983" />
 
 Manual Input allows you to manually set the values of an Attribute for the User.
 
@@ -132,7 +132,7 @@ Manual Input allows you to manually set the values of an Attribute for the User.
 
 #### All
 
-![](https://cdn.holistics.io/docs/readme/99373bd-all-attributes.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/99373bd-all-attributes.gif" width="1918" height="983" />
 
 If you want to get all available values of a Dataset's field, you can leverage the **ALL** input type. With this type, the user will not be restricted by permission controls tied to that Attribute.
 
@@ -141,7 +141,7 @@ For instance, if you have a CEO who manage all merchants and department of all c
 
 ### Delete User Attributes
 
-![](https://cdn.holistics.io/docs/readme/6d0f9ed-delete-attribute.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/6d0f9ed-delete-attribute.gif" width="1918" height="983" />
 
 You can only delete a User Attribute if it is not used anywhere in Holistics. Click **Add or manage Attributes** to open **User Attributes management** modal and click **Delete** to remove the User Attribute you no longer need.
 

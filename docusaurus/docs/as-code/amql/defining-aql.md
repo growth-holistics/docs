@@ -37,7 +37,7 @@ Dataset ecommerce_aql {
 }
 ```
 
-![AQL Metrics in Dataset](https://cdn.holistics.io/docs/v4/amql/aql_metrics_dataset.png)
+<img alt="AQL Metrics in Dataset" title="" src="https://cdn.holistics.io/docs/v4/amql/aql_metrics_dataset.png" width="1876" height="1153" />
 
 ### Inside Model definition
 

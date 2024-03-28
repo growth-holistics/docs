@@ -21,11 +21,11 @@ SAML/SSO Authentication is only available for companies on our Custom Plans. [Co
 
 In order to authenticate your users with SSO/SAML in your organization, you need to **Enable SSO**. Navigate to **General Settings > Single Sign On > Enable Authenticate with SSO (SAML)** and toggle **Enabled** to on.
 
-![](https://cdn.holistics.io/docs/azure-sso/single-sign-on-in-holistics.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/single-sign-on-in-holistics.png" width="5480" height="2160" />
 
 ### Enforce SSO (Optional)
 In case you want anyone with an email on the domains configured can only use SAML SSO to log in, you can enable `Enforce SSO`. However, please note that by **enforcing SSO/SAML**, your users who have currently **logged in by Email or Google** will be **forced to log out**. Make sure all of the current works have been saved and tested carefully before proceeding.
-![](https://cdn.holistics.io/docs/azure-sso/enforce_sso.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/enforce_sso.png" width="1045" height="97" />
 
 ## Configure SSO Integrations with Third-party Identity Provider
 

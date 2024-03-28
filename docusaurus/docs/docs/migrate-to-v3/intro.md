@@ -23,7 +23,7 @@ Holistics 3.0 is our next version of Holistics with a totally **different report
 
 Holistics 2.0 is designed as a "SQL to charts" BI tool. Where you write a SQL query (with some dynamic filters) and save it as a report.
 
-![](https://cdn.holistics.io/docs/v3/migration/2.0-mechanism.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/migration/2.0-mechanism.png" width="774" height="194" />
 
 While simple, the downside of this approach is:
 
@@ -32,7 +32,7 @@ While simple, the downside of this approach is:
 
 Holistics 3.0 takes a different approach by introducing a data modeling layer:
 
-![](https://cdn.holistics.io/docs/v3/migration/3.0-mechanism.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/migration/3.0-mechanism.png" width="953" height="164" />
 
 
 With Holistics 3.0, you will get:

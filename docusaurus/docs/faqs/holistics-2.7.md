@@ -26,7 +26,7 @@ Another issue we are solving is the merging of the roadmaps for all our customer
 
 While Holistics 2.0 reports are built using reports from disparate SQL queries (each report contains their own SQL query), Holistics 3.0 reports are built from datasets. And datasets are built from data models. See below diagram
 
-![Holistics Workflow](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png)
+<img alt="Holistics Workflow" title="" src="https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png" width="1304" height="427" />
 
 Some additional benefits that Holistics 3.0 has over 2.0 as below:
 

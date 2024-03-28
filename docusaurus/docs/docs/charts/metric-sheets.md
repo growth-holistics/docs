@@ -5,7 +5,7 @@ description: Metric Sheets brings all of your key metrics into a spreadsheet-lik
 ---
 Tired of collating your key metrics from different dashboards or charts to create an executive report? Fret no more - Holistics's Metric Sheets brings all of your key metrics into a spreadsheet, gives you a bird's-eye view of your organization's performance and allows simple yet powerful customizations.
 
-![](https://cdn.holistics.io/docs/readme/d1616c1-metricsheetsdemo.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d1616c1-metricsheetsdemo.gif" width="1390" height="904" />
 
 ## How Metric Sheets works
 
@@ -19,7 +19,7 @@ One of the most common reporting formats is something that:
 
 This is often done in an Excel sheet like so:
 
-![](https://cdn.holistics.io/docs/v3/metric-sheets/excel-sheet.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/metric-sheets/excel-sheet.png" width="1058" height="270" />
 
 But:
 - You don't have access to fresh data, because you need to periodically query and dump your raw data into an external sheet and manipulate it.
@@ -29,7 +29,7 @@ Normal SQL-based reporting can give you access to fresh data, but emulating the 
 
 Holistics's Metric Sheets combines the best of both worlds: You can have **fresh and correct data** from your database/data warehouse thanks to Holistics's SQL modeling layer, and **display it in an Excel-like format** with **only a few drags and drops:**
 
-![](https://cdn.holistics.io/docs/v3/metric-sheets/metric-sheet-creating.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/metric-sheets/metric-sheet-creating.gif" width="1920" height="1077" />
 
 One killer feature is that our Metric Sheets can easily deal with non-additive metrics. More about that in the FAQ section below.
 
@@ -63,7 +63,7 @@ Check out [When and how to use a Date Dimension Model?](/guides/using-date-dim-m
 3. **Indent**: Adding space from the left margin to indicate hierarchy for measures
 4. **Sparkline**: Visualize the changes of measures through time
 
-![](https://cdn.holistics.io/docs/readme/edb3021-doc-ms-viz-settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/edb3021-doc-ms-viz-settings.png" width="1669" height="941" />
 
 ## Set up Filters for Metric Sheet
 
@@ -71,7 +71,7 @@ You can add filters for the Metric Sheet by creating a dashboard filter and appl
 
 Changing the filters in the dashboard will then affect the data in the Metric Sheet.
 
-![](https://cdn.holistics.io/docs/readme/a58d7ec-Screen_Shot_2020-08-19_at_11.43.35.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a58d7ec-Screen_Shot_2020-08-19_at_11.43.35.png" width="704" height="826" />
 
 How date filters and display settings works on the final result:
 
@@ -86,12 +86,12 @@ How date filters and display settings works on the final result:
 
     If you choose **Number of Columns = 4**, the final sheet will only show the **last four months** instead of 12 columns for 12 months
 
-    ![](https://cdn.holistics.io/docs/v3/metric-sheets/last-four-months.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/metric-sheets/last-four-months.png" width="2077" height="662" />
 ## Send Metric Sheets in Email Schedule
 
 Since the Metric Sheet is a part of the dashboard, you can schedule it to be sent to your team's or clients' emails. Please note that the metric sheet will be included in the email as a screenshot of its current state in the dashboard.
 
-![](https://cdn.holistics.io/docs/readme/391c923-Untitled.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/391c923-Untitled.png" width="1163" height="626" />
 
 ## FAQs
 
@@ -117,17 +117,17 @@ Model activities {
 }
 ```
 
-![](https://cdn.holistics.io/docs/v3/metric-sheets/user-activities.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/metric-sheets/user-activities.png" width="843" height="348" />
 
 Let's say the report consumer is provided with an Excel report containing data pre-aggregated to daily level:
-![](https://cdn.holistics.io/docs/v3/metric-sheets/excel-report.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/metric-sheets/excel-report.png" width="936" height="252" />
 
 Since **count of active users** is a `count_distinct`, the report consumer cannot simply sum the daily numbers to weekly, monthly, yearly levels as it will **double count** the number of active users.
 
 This is not a problem with Holistics's Metric Sheet, because every time you change the aggregation period, the metric will be calculated from scratch:
 
 When choosing Daily aggregation:
-![](https://cdn.holistics.io/docs/v3/metric-sheets/daily-aggregation.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/metric-sheets/daily-aggregation.png" width="1770" height="163" />
 
 ```sql
 select
@@ -136,7 +136,7 @@ select
 from activities A ON D.date_d = A.date_d
 ```
 When choosing Weekly aggregation:
-![](https://cdn.holistics.io/docs/v3/metric-sheets/weekly-aggregation.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/metric-sheets/weekly-aggregation.png" width="1775" height="177" />
 
 ```sql
 select

@@ -7,7 +7,7 @@ id: text-filters
 
 Text Filter is one of the manual-input filter types that allows you to limit your data with a text value.
 
-<!-- ![](https://cdn.holistics.io/docs/readme/0693df4-Selection_189.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/0693df4-Selection_189.png" width="356" height="212" /> -->
 
 <video src="https://cdn.holistics.io/docs/filter/start-with.mp4" width="100%" autoplay="autoplay" muted loop controls>
     Sorry, your browser doesn't support embedded videos, 
@@ -37,12 +37,12 @@ You can create a Text filter in two ways:
 1. At Filter Type, select **Field** filter, and point to a Text field in a model
 2. Select **Text** filter to create a manual-input filter
 
-![](https://cdn.holistics.io/docs/v3/filters/select-text-filter.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/select-text-filter.png" width="609" height="367" />
 
 ## Mapping a Text Filter
 
 The Text Filter can only be mapped to widget fields of Text type:
 
-![Mapping a Text Filter](https://cdn.holistics.io/docs/filter/text_filter.png)
+<img alt="Mapping a Text Filter" title="" src="https://cdn.holistics.io/docs/filter/text_filter.png" width="746" height="832" />
 
 _Only fields of Text type are available when selecting fields to map your filters to the widgets_

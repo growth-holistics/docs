@@ -18,7 +18,7 @@ Let's start with some definition:
 
 By this post, we'll show you how to build the below Cohort Retention report:
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_retention_chart.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_retention_chart.png" width="1283" height="328" />
 
 > *By monthly cohorts, how many of our first-time buyers are coming back to make purchases the subsequent months?*
 > 
@@ -49,7 +49,7 @@ The transformed data should look like the table below:
 - The `cohort month` and corresponding total users in that cohort (`cohort size`)
 - The months since the user has made the first purchase `month number` and how many users are still active on all subsequent months after their first purchase `number users`.
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort-transformdata.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort-transformdata.png" width="1440" height="527" />
 
 ## Step-by-step Instructions
 
@@ -57,7 +57,7 @@ The transformed data should look like the table below:
 
 As it's not a simple transformation, we break them down into multiple steps with interim charts. The diagram below puts the steps together:
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_diagram.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_diagram.png" width="1589" height="668" />
 
 ### Step 1: Defining Cohort
 
@@ -73,7 +73,7 @@ values={[
 
 <TabItem value="3.0">
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/step1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/step1.png" width="1076" height="534" />
 
 ```sql
 select
@@ -122,7 +122,7 @@ values={[
 
 <TabItem value="3.0">
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/step2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/step2.png" width="1075" height="556" />
 
 ```sql
 select 
@@ -192,7 +192,7 @@ values={[
 
 <TabItem value="3.0">
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/step3.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/step3.png" width="1074" height="620" />
 
 ```sql
 select
@@ -237,7 +237,7 @@ Model retention_by_user_by_month {
 
 From the data in step 3, we aggregate them and build `cohort_retention (cohort_month, month_number, num_users)` model. This indicates how many users in cohort X make purchases in month number Y.
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_outputdata.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_outputdata.png" width="1074" height="527" />
 
 Query below. We use `count distinct` to calculate number of users in each group `(cohort_month, month_number)` and assign it to dimension `num_users`.
 
@@ -249,7 +249,7 @@ values={[
 
 <TabItem value="3.0">
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/step4.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/step4.png" width="1079" height="561" />
 
 ```sql
 select {{#c.cohort_month}}
@@ -294,7 +294,7 @@ Model cohort_retention {
 ### Step 5: Create Dataset
 
 Finally, we create a dataset `cohort` which contains 2 models `cohort_size` and `cohort_retention` with 1-n relationship. This is necessary to create the visualization.
-![Cohort models relationship](https://cdn.holistics.io/docs/guides/cohort-retention/relationship.png)
+<img alt="Cohort models relationship" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/relationship.png" width="630" height="195" />
 
 <Tabs defaultValue="3.0"
 values={[
@@ -306,11 +306,11 @@ values={[
 
 Create the relationship between 2 models `cohort_size` and `cohort_retention`; then, add them to the new dataset called `cohort`.
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/add_relationship.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/add_relationship.png" width="906" height="251" />
 
 Business users can now drag and drop to explore the data.
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/dataset.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/dataset.png" width="1289" height="600" />
 
 </TabItem>
 
@@ -341,11 +341,11 @@ Dataset cohort {
 
 Now that we’ve built the dataset, go to Reporting and choose the Visualization Retention Heatmap, drag the fields for each element of chart.
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_buildingchart.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_buildingchart.png" width="1650" height="765" />
 
 It’s great to know our absolute user count by month, but what would actually be even better is to know what percentage of each cohort is being retained over time. We can achieve this via a simple click using **Styles tab** and **Toggle** on **Support Percentage Display**.
 
-![](https://cdn.holistics.io/docs/guides/cohort-retention/cohort_styles.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_styles.png" width="251" height="128" />
 
 ## Conclusion
 

@@ -26,7 +26,7 @@ Let's demonstrate their key differences by inspecting a dashboard with multiple 
 
 By contrast, if you pick **Filter Display Settings** to restrict access, clever users can tamper with the `country_name` and are able to access unauthorized data from other countries. 
 
-![Filter vs Permission](https://i.imgur.com/rgDKrql.png)
+<img alt="Filter vs Permission" title="" src="https://i.imgur.com/rgDKrql.png" width="1035" height="897" />
 
  
 <!-- Furthermore, please note that **hiding the filter display** (`"hidden": true`) will only make your dashboard nicer and cleaner. It should not be used to restrict data scope. -->

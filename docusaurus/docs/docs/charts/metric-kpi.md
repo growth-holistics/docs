@@ -6,20 +6,20 @@ description: "This documentation contains information on what a KPI Metric chart
 ---
 In Holistics, KPI Metric visualization presents your data as a single number. This is a simple yet effective way to draw attention and invite further data exploration.
 
-![](https://cdn.holistics.io/product/KPI%20metrics.gif)
+<img alt="" title="" src="https://cdn.holistics.io/product/KPI%20metrics.gif" width="640" height="522" />
 
 ## When to use KPI Metric?
 
 Sometimes, a number is worth a thousand words.
 KPI Metric visualization is the best choice when you just want a snapshot of your performance, or quickly compare your number with another value (for example, past performance, goals...)
 
-![](https://cdn.holistics.io/docs/readme/e035cb2-Selection_436.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/e035cb2-Selection_436.png" width="939" height="569" />
 
 ## Create a KPI Metric Visualization
 
 ### Step-by-step guide 
 
-![](https://cdn.holistics.io/docs/metric-kpi-step-by-step2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/metric-kpi-step-by-step2.png" width="2606" height="1560" />
 
 
 Follow these steps to create your KPI Metric chart: 
@@ -36,7 +36,7 @@ Follow these steps to create your KPI Metric chart:
 - **Compare with other period:** This option will let you compare your KPI with itself in a previous period. For more information, check out [the Period over Period feature](/docs/reporting/period-comparison.md).
 :::
 
-![](https://cdn.holistics.io/docs/metric-kpi-step-by-step.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/metric-kpi-step-by-step.png" width="522" height="508" />
 
 4. Click `Get Result`.
     
@@ -46,7 +46,7 @@ Follow these steps to create your KPI Metric chart:
 
 ## Styling options
 
-![](https://cdn.holistics.io/docs/readme/d529b0a-styling_metrickpi.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d529b0a-styling_metrickpi.png" width="270" height="448" />
 
 In the Styles tab, you can specify how you want to display your number. There are four modes:
 
@@ -55,8 +55,8 @@ In the Styles tab, you can specify how you want to display your number. There ar
 - **Compare by percent:** the difference will be displayed as a percentage
 - **Progress:** a progress bar with goal completion percentage will be displayed under the Value.
 
-![](https://cdn.holistics.io/docs/readme/9db9beb-Selection_436.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9db9beb-Selection_436.png" width="939" height="569" />
 
 - **Reverse color:** By default, in comparison modes, green means increasing (positive) and red means decreasing (negative). For metrics that hold negative meanings (for example, churn rate, revenue lost...) you can reverse the color:
 
-![](https://cdn.holistics.io/docs/readme/6b13685-Selection_518.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/6b13685-Selection_518.png" width="967" height="462" />

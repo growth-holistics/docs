@@ -33,7 +33,7 @@ token = JWT.encode(payload, secret_key, 'HS256')
 
 You can get the `secret_key` of the embed link by opening Embedded Analytics Sandbox and looking for `secret_key` in the `Embed code` section
 
-![Secret Key](https://i.imgur.com/oOV7hDF.png)
+<img alt="Secret Key" title="" src="https://i.imgur.com/oOV7hDF.png" width="495" height="370" />
 
 ## Generate Embed URL and integrate into your application
 
@@ -47,7 +47,7 @@ embed_url = 'https://secure.holistics.io/embed/' + embed_code + '?_token=' + tok
 
 You can get `embed_code` in Embed code section in Embedded Analytics Sandbox.
 
-![Embed Code](https://i.imgur.com/jZqrDOC.png)
+<img alt="Embed Code" title="" src="https://i.imgur.com/jZqrDOC.png" width="497" height="371" />
 
 Finally, simply include an iframe with that URL in your application:
 

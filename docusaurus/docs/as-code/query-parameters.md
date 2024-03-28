@@ -107,13 +107,13 @@ The final step involve:
 - Creating a report based on the model
 - **Creating a filter in the dashboard that maps to that parameter**
 
-![](https://cdn.holistics.io/docs/query-param/add-filter-1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/query-param/add-filter-1.png" width="2000" height="1847" />
 
 Example: The “**Created At**” param in the “Orders Listing” report is mapped using this filter
 
 The final result is a filtered report with the value "July 2023”
 
-![](https://cdn.holistics.io/docs/query-param/example.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/query-param/example.png" width="2000" height="1495" />
 
 ## How SQL is generated?
 When using the filter syntax in your query, Holistics automatically generates SQL based on the filter logic defined in the dashboard.
@@ -159,7 +159,7 @@ To do this:
 1. The **`Field`** input should refer to a normal dimension (not a parameter) to fetch the list of suggestions.
 2. Map the filter to the parameter in the **`Update Reports`** section.
 
-![](https://cdn.holistics.io/docs/query-param/add-filter-2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/query-param/add-filter-2.png" width="2000" height="2079" />
 
 Example: The suggestion list is derived from the "Product" dimension, and the chosen value is passed to the "Product Param" parameter.
 ## FAQs

@@ -24,7 +24,7 @@ If you have enabled [Restrict Access via IPs](restrict-access-by-ip) mode, pleas
 Go to  <span style= {{ verticalAlign: "middle" }} class="material-icons">
 settings </span> Settings **>** [Security section](https://secure.holistics.io/manage/settings#form-security)  **>** Allow Support Impersonation.
 
-![](https://cdn.holistics.io/docs/v3/customer-support/support-impersonation.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/customer-support/support-impersonation.png" width="1268" height="568" />
 
 
 During the impersonation process, Holsitics's Support Engineers might need to access your reports/dashboards in order to investigate your issues.
@@ -37,4 +37,4 @@ As per protocol, we will also ask for your permission in the support ticket.
 
 Yes. With admin privilege, you can access [**Activity Logs dashboard**](../activity-logs), which lists out all activities on your resources. In the case of impersonation, the dashboard would also have information about the impersonator, which includes their name, user ID and IP address. 
 
-![](https://cdn.holistics.io/docs/impersonate.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/impersonate.png" width="2292" height="646" />

@@ -16,7 +16,7 @@ A grasp of these concepts will help you understand this documentation better:
 To access Job Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
 
-![](https://cdn.holistics.io/docs/jobs/go-to-jobs-monitoring.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/jobs/go-to-jobs-monitoring.png" width="633" height="397" />
 
 Or you can use the direct link corresponding to your workspace's domain. Here are the links for the common domains:
 * APAC: https://secure.holistics.io/manage/jobs
@@ -36,7 +36,7 @@ It includes helpful details such as:
 
 There is also a built-in filter to help you query the records you need.
 
-![](https://cdn.holistics.io/docs/jobs/jobs-monitoring.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/jobs/jobs-monitoring.png" width="2560" height="976" />
 
 ### Filtering
 The built-in filter allows you to narrow down jobs that fit your pre-defined set of criteria in the Job Monitoring Dashboard.
@@ -52,7 +52,7 @@ We also offer **two additional filters** for common job status:
 - **All unfinished statuses**: which include **Starting**, **Pending**, **Running**.
 - **All finished statuses**: which include **Success**, **Failure**, **Already Existed**, **Cancelling**, **Cancelled**.
 
-![](https://cdn.holistics.io/docs/job-monitoring/job-status-pic.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-monitoring/job-status-pic.png" width="1518" height="737" />
 </details>
 
 <details>
@@ -61,7 +61,7 @@ We also offer **two additional filters** for common job status:
   </summary>
 
 This filter is useful to discover all jobs that have been fired by a particular type of resources.
-![](https://cdn.holistics.io/docs/job-monitoring/source-type.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-monitoring/source-type.png" width="1600" height="1323" />
 </details>
 
 ## Monitoring Job Queues & Workers
@@ -71,15 +71,15 @@ In the **Job Queues & Workers** tab, you will find a listing of your Job Workers
 * **Busy Workers**: Number of Job Workers that are actively executing Jobs.
 * **Total Workers**: Total number of Job Workers that are available in a certain Job Queue.
 
-![](https://cdn.holistics.io/docs/jobs/job-workers-monitoring.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-workers-monitoring.png" width="973" height="746" />
 
 ## Job Performance Analytics
 :::info Available in Closed Beta
 Please check out our [Closed Beta announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
 :::
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-1.png)
-![](https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-2.png)
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-1.png" width="1902" height="1293" />
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-2.png" width="1894" height="1293" />
 
 ## Data Retention Period
 

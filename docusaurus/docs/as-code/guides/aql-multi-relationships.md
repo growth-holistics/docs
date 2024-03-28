@@ -22,7 +22,7 @@ In Star Schema design, a **role-playing dimensions** are dimensions that are us
 
 In Holistics, this design can be imitated by creating multiple relationships between two tables. for example, in an Ecommerce company, the date dimension model has three relationships to the `Orders` facts. The same dimension table can be used to filter the facts by order date, delivery date, or cancelled date.
 
-![Role Playing Dim Date Orders](https://cdn.holistics.io/docs/v4/amql/muilti-relationships/role-playing-dim-date-orders.png)
+<img alt="Role Playing Dim Date Orders" title="" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/role-playing-dim-date-orders.png" width="811" height="447" />
 
 While this design is possible, it's important to understand that there can only be one active relationship between two Holistics models. All remaining relationships must be disabled to make this Dataset not being ambiguous. 
 
@@ -102,7 +102,7 @@ explore {
 }
 ```
 
-![Chart Role Playing Dim](https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/chart-role-playing.png)
+<img alt="Chart Role Playing Dim" title="" src="https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/chart-role-playing.png" width="1563" height="847" />
 
 ## Example 2: Fact Constellation Schema Design
 
@@ -114,7 +114,7 @@ For example, you could have a fact table for `orders` and another fact table for
 
 In Holistics, in order for this Dataset to be functional without facing the ambiguous error, you would have to disable 1 relationship from dim to fact. For example, in this case, I will disable the relationship from Products to Inventory
 
-![Fact Constellation Schema](https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/fact_constellation_schema.png)
+<img alt="Fact Constellation Schema" title="" src="https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/fact_constellation_schema.png" width="1164" height="723" />
 
 With this relationship setup, you’re unable to find out what are the Total Quantity Available for a specific product just by using the Drag and Drop in the Dataset Explore because the direct relationship between Products and Inventory is inactive. 
 
@@ -175,4 +175,4 @@ explore {
 }
 ```
 
-![Result Fact Constellation Schema](https://cdn.holistics.io/docs/v4/amql/muilti-relationships/result_fact_constellation_schema.png)
+<img alt="Result Fact Constellation Schema" title="" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/result_fact_constellation_schema.png" width="1100" height="728" />

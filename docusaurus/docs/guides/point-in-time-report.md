@@ -24,13 +24,13 @@ In a reporting model for bank information, we have a table of credit contracts. 
 
 Most commonly, banks would like to see the outstanding balance to their customers at month ends. In this case, the bank should run an **End of month report** that **sums up** all the outstanding balances of all customers at the last day of each month.
 
-![](https://cdn.holistics.io/docs/guides/point-in-time/Usecase.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/point-in-time/Usecase.png" width="3098" height="1044" />
 
 ## Getting in the details
 
 Assume you work with this simple table `pit_raw` which records all of your `customer_id` and their `pipeline_value` during the active period (between `start_date` and `end_date`)
 
-![](https://cdn.holistics.io/docs/guides/point-in-time/data.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/point-in-time/data.png" width="515" height="353" />
 
 **Requirement:** 
 
@@ -39,7 +39,7 @@ Assume you work with this simple table `pit_raw` which records all of your `cust
 
 **For example**, you want to have something that looks like this which calls "**End of the period pipeline value**". By using Metrics Sheet Visualization, you can use the "Show metrics by" function, so the end of the period will change depending on what is selected there.
 
-![](https://cdn.holistics.io/docs/guides/point-in-time/MS.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/point-in-time/MS.gif" width="923" height="208" />
 
 ## High-level Mechanism
 
@@ -49,7 +49,7 @@ With all that in mind, here is one example way to work all these things together
 
 1. First, simply transform the original data from records with 2 dates to the right data format with time dimensional based value, from which the user can select a particular date.
     
-    ![](https://cdn.holistics.io/docs/guides/point-in-time/timedimension.jpg)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/guides/point-in-time/timedimension.jpg" width="856" height="594" />
     
     For each unique (`user_id`, `pipeline_value`) combination, you'll have a row for each day the entity was valid (between the combination's `start_date` and`end_date`), and then you can just aggregate over the date to get your answer.
     
@@ -64,7 +64,7 @@ With all that in mind, here is one example way to work all these things together
 
 As it's not a simple transformation, we break them down into multiple steps with interim charts. The diagram below puts the steps together:
 
-![](https://cdn.holistics.io/docs/guides/point-in-time/transform.jpg)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/point-in-time/transform.jpg" width="1700" height="783" />
 
 ### Step 1: A time spine for the metric
 
@@ -163,9 +163,9 @@ To get them to play nicely with dynamic date periods and ranges for interactive 
 
 - By applying **Metrics sheet** visual, you can use **Show Metric by (**month, quarter, year...) and **Number of Columns** in visualization settings to change Aggregation Period and Time range will be shown in the chart.
     
-    ![](https://cdn.holistics.io/docs/guides/point-in-time/MS.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/guides/point-in-time/MS.png" width="923" height="179" />
     
 - On the other hand, we also can apply other charts which are enabled for **Date-drill** features such as Line, bar, area, column... chart.
     
-    ![](https://cdn.holistics.io/docs/guides/point-in-time/Datedrill.gif)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/guides/point-in-time/Datedrill.gif" width="795" height="530" />
     

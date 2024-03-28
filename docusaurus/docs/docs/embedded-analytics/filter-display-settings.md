@@ -52,11 +52,11 @@ If you want to enforce data access restriction so that your embedded viewers wou
 Read more about the distinctions between the two settings [here](faqs#what-are-the-differences-between-the-permission-settings-and-filter-display-settings).
 :::
 
-![Filter in Dashboard](https://i.imgur.com/9XTZZgl.png)
+<img alt="Filter in Dashboard" title="" src="https://i.imgur.com/9XTZZgl.png" width="1464" height="828" />
 
 Let's say you want your embedded dashboard by default to present data in the last 6 months, the Filter Display Setting will do the job.
 
-![Filter value](https://i.imgur.com/xtHCp1o.png)
+<img alt="Filter value" title="" src="https://i.imgur.com/xtHCp1o.png" width="562" height="245" />
 
 To make your dashboard nicer, you can change the `hidden` property to `true`. 
 

@@ -22,7 +22,7 @@ Pre-aggregation also let analysts have more control over the calculations and ca
 - You might even be able to not require the aggregated table at all and use relationships and visualizations to explore directly while allowing business users the flexibility to include other fields that were not part of the original question.
 - For simple aggregations, you can use our **aggregation in our dataset exploration** interface.
     
-    ![](https://cdn.holistics.io/docs/best-practices/modeling/aggre_ui.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/best-practices/modeling/aggre_ui.png" width="2000" height="1050" />
     
 - Avoid creating overspecialized pre-aggregations for a single/few reports.
     

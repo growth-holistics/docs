@@ -4,7 +4,7 @@ title: "Extract subfields from date/datetime values"
 
 In a time-series report, you might want to group data by different time intervals such as (Day of Week, Day of Month, Month of Year, Hour of Day,…).
 
-![](https://cdn.holistics.io/docs/datetime/group_by_day_of_week.jpg)
+<img alt="" title="" src="https://cdn.holistics.io/docs/datetime/group_by_day_of_week.jpg" width="782" height="599" />
 
 Currently, Holistics only support date-aggregation by Year, Quarter, Month, Week, Day, Hour, and Minute. Unfortunately, there are no [Holistics Expression functions](/docs/expression/time-intelligence-functions) to calculate datetime values, so you can’t extract subfields from date fields. 
 
@@ -14,7 +14,7 @@ Here are workarounds for some typical date/time functions that get subfields fro
 
 The recommended way would be to [create a custom dimension](/docs/model-fields#adding-custom-dimensions-to-data-model) and apply the appropriate formula to get subfields from date/datetime values
 
-![](https://cdn.holistics.io/docs/datetime/extract-subfields.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/datetime/extract-subfields.png" width="655" height="500" />
 
 ## Detail formulas
 
@@ -39,7 +39,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
 </table>
 
-![hour_of_day](https://cdn.holistics.io/docs/datetime/hour_of_day.png)
+<img alt="hour_of_day" title="" src="https://cdn.holistics.io/docs/datetime/hour_of_day.png" width="1088" height="548" />
 
 ### day_of_week
 
@@ -59,7 +59,7 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#
   </tr>
 </table>
 
-![day_of_week](https://cdn.holistics.io/docs/datetime/day_of_week.png)
+<img alt="day_of_week" title="" src="https://cdn.holistics.io/docs/datetime/day_of_week.png" width="1079" height="528" />
 
 **Notes:** Here are some formats you can use to extract the day name:
 
@@ -206,7 +206,7 @@ Model order {
 
 As a workaround, you could do some data transformation to get the day of the week as shown in the image below:
 
-![](https://cdn.holistics.io/docs/datetime/group_by_day_of_week.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/datetime/group_by_day_of_week.png" width="690" height="436" />
 
 In the modeling layer, navigate to your model that has the date field used in the dataset. And then:
 

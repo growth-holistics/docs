@@ -8,7 +8,7 @@ A pyramid chart (also called a triangle chart) appears in the shape of a triangl
 
 Use a pyramid chart to visualize your data hierarchically; each segment is displayed as a proportion of the total, from smallest to largest. *In the example below, we see Total users by Age group. The top segment represents the group with the fewest quantities.*
 
-![](https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/pyramid_chart.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/pyramid_chart.png" width="792" height="517" />
 
 ## Funnel chart
 
@@ -16,7 +16,7 @@ A funnel chart is essentially an inverted form of the pyramid chart type so po
 
 Funnel charts are often used to represent stages of a process and their performance, and has often been used to represent drop-offs or proportional quantities at each stage of a process. 
 
-![](https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/funnel_chart.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/funnel_chart.png" width="785" height="520" />
 
 ## Basic Set up
 
@@ -27,15 +27,15 @@ Data required:
 
 To create a Pyramid Chart, simply drag in the categorical variable into the Legend Field and the measure into the Y-axis field.
 
-![](https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/create_pyramid_chart.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/create_pyramid_chart.png" width="318" height="688" />
 
 To build a Funnel chart, follow the same steps for building a Pyramid chart, making sure to select Funnel chart from the Visualization menu.
 
-![](https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/create_funnel_chart.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/create_funnel_chart.png" width="327" height="482" />
 
 ## Styling Options
 
-![](https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/styling.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/styling.png" width="1597" height="873" />
 
 - **Legend**
     - Display Label: Show or hide the legend

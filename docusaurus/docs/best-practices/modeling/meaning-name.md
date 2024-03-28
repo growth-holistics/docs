@@ -175,4 +175,4 @@ user_stats: {
     - Field `users.created_at` should have label **User Created At**
     - Field `query_reports.created_at` should have label **Report Created At**
 
-![Field label in Holistics modeling layer](https://cdn.holistics.io/docs/best-practices/modeling/field_label.png)
+<img alt="Field label in Holistics modeling layer" title="" src="https://cdn.holistics.io/docs/best-practices/modeling/field_label.png" width="584" height="550" />

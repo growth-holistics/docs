@@ -14,12 +14,12 @@ Data modeling refers to the process of applying business logic to make sense of 
 ## Holistics's Data Modeling Layer
 Holistics's propriety Data Modeling layer is an extension of this concept. It is **a part of the semantic layer** that sits on top of your physical database/data warehouse. It acts as the single source of truth containing all data definitions, including metrics, dimensions, metadata... of your organization.
 
-![](https://cdn.holistics.io/docs/readme/5391dc8-Grab_On-Premise_3.0-layers.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/5391dc8-Grab_On-Premise_3.0-layers.png" width="960" height="540" />
 
 Holistics's Data Modeling can seamlessly connect to your data warehouse, map your data with your business logic, expose enriched datasets to relevant end-users for self-exploration or push reports directly to various channels:
 
 
-![](https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png" width="1032" height="535" />
 
 Some of the benefits that you can reap using the Data Modeling layer:
 
@@ -30,7 +30,7 @@ Some of the benefits that you can reap using the Data Modeling layer:
 
 ## Key Concepts
 
-![](https://cdn.holistics.io/docs/readme/ef0d7f1-Data_Modeling_Components.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ef0d7f1-Data_Modeling_Components.png" width="1320" height="960" />
 
 - [Data Model](data-model.md) is the core component of Holistics's approach. It is the "building block" for your Reports, Dashboards or [Dataset](datasets.md).
 - Data Models contain [Fields & Measures](model-fields.md).
@@ -43,5 +43,5 @@ Some of the benefits that you can reap using the Data Modeling layer:
 ## The Holistics Workflow
 How the workflows look like with Holistics:
 
-![](https://cdn.holistics.io/docs/readme/de88ca3-Holistics_work_flow.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/de88ca3-Holistics_work_flow.png" width="1800" height="1597" />
 

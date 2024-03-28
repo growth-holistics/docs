@@ -9,7 +9,7 @@ This feature is only available on Holistics 4.0 (Analytics As-Code). Please [rea
 :::
 
 
-![dbt-to-holistics](https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png)
+<img alt="dbt-to-holistics" title="" src="https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png" width="1196" height="352" />
 
 ## Introduction
 
@@ -30,7 +30,7 @@ This is a high-level description of the integration's mechanism:
 Some of the metadata from dbt that can be presented in Holistics includes tables description, columns description, dbt's lineage diagrams.
 
 
-![dbt-to-holistics](https://cdn.holistics.io/docs/dbt-integration/high-level.png)
+<img alt="dbt-to-holistics" title="" src="https://cdn.holistics.io/docs/dbt-integration/high-level.png" width="4602" height="2458" />
 
 
 ## Use Cases & Benefits

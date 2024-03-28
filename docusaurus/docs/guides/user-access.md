@@ -10,11 +10,11 @@ With Holistics's **User Access** function, you can share reports/dashboards/fold
 
 Here we're going to share the **Ecommerce Dashboard** to a particular user or a user group. Just click on **Share > Share by Users/Groups:**
 
-![](https://res.cloudinary.com/holistics/image/upload/v1586849175/1_rptfa6.gif)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586849175/1_rptfa6.gif" width="1920" height="1038" />
 
 In contrast, if you want to publish my dashboard to all users, just simply toggle on Publish mode: 
 
-![](https://res.cloudinary.com/holistics/image/upload/v1586849344/2_ec04fi.png)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586849344/2_ec04fi.png" width="1774" height="1122" />
 
 For more information, please refer to our docs: [Permission System](https://docs.holistics.io/docs/permission-system#dashboard-permissions) 
 
@@ -24,8 +24,8 @@ Normally there may be several users playing the role Analysts in your organizati
 
 Simply click on the **More** menu on the top right corner of your dashboard, then **Lock:**
 
-![](https://res.cloudinary.com/holistics/image/upload/v1586849466/3_ih2q7l.png)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586849466/3_ih2q7l.png" width="2556" height="1200" />
 
 When a dashboard is locked, you will see an icon indicating that only the owner or admins can modify it. 
 
-![](https://res.cloudinary.com/holistics/image/upload/v1586849466/3_ih2q7l.png)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586849466/3_ih2q7l.png" width="2556" height="1200" />

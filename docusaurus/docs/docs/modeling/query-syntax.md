@@ -84,7 +84,7 @@ When defining custom dimensions or measures, to refer to a dimension or measure 
 
 `THIS` keyword is an alias to refer to the current model.
 
-![](https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png" width="912" height="591" />
 
 ### {{#SOURCE.column_name }} syntax usage
 
@@ -124,7 +124,7 @@ from {{#homestay_listings}}
 
 The resulting query will include all the fields:
 
-![](https://cdn.holistics.io/docs/readme/944fc06-Selection_248.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/944fc06-Selection_248.png" width="928" height="676" />
 
 If you use Holistics's syntax:
 
@@ -137,6 +137,6 @@ select
 from {{#homestay_listings l}}
 ```
 
-![](https://cdn.holistics.io/docs/readme/205ede4-Selection_249.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/205ede4-Selection_249.png" width="875" height="358" />
 
 This is particularly important when you query from "fat tables" with large number of columns (like Snowplow event tables).

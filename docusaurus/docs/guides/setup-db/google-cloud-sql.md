@@ -25,22 +25,22 @@ we’ll show you how to set up a PostgreSQL database on the Google Cloud platfor
 
 First, login to your Google Cloud Console, and create a PostgreSQL instance in Google Cloud SQL.
 
-![](https://cdn.holistics.io/guides/google-cloud-instance.png)
+<img alt="" title="" src="https://cdn.holistics.io/guides/google-cloud-instance.png" width="900" height="566" />
 
 While configuring the settings of your Google Cloud instance, remember to whitelist the Holistics IP addresses by adding these to the list of authorized networks to be able to connect
 your PostgreSQL database to Holistics.
 
-![](https://cdn.holistics.io/guides/postgres-whitelist.png)
+<img alt="" title="" src="https://cdn.holistics.io/guides/postgres-whitelist.png" width="1157" height="599" />
 
 Wait for a few minutes and once your instance is ready, you will then need to create a user account with a user name and password of your choice, which are details you will need in order to connect
 this data source to Holistics. You will also need to create a database inside this instance.
 
-![](https://cdn.holistics.io/guides/postgres-user.png)
+<img alt="" title="" src="https://cdn.holistics.io/guides/postgres-user.png" width="1155" height="596" />
 
 Once you have completed all the steps above, you are ready to connect your PostgreSQL database to Holistics. If you have provided the details correctly, you will see a message indicating that you have connected successfully, when you click on the "Test Connection" button.
 You can now connect this data source to Holistics.
 
-![](https://cdn.holistics.io/guides/postgres-connect.png)
+<img alt="" title="" src="https://cdn.holistics.io/guides/postgres-connect.png" width="1136" height="593" />
 
 The rest of the guide video will show you how to load a table of data from Google Spreadsheets into your PostgreSQL database using the Data Imports feature on Holistics, as well as how to build a simple chart in Holistics using the data that was imported.
 

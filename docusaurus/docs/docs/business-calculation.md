@@ -13,7 +13,7 @@ A grasp of these concepts will help you understand this documentation better:
 ## What is Business Calculation
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/v3/business-calculation/business-calculation-demo.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/v3/business-calculation/business-calculation-demo.mp4" autoplay="autoplay" muted loop controls width="1280" height="720"></video>
 </figure>
 
 Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities.
@@ -42,10 +42,10 @@ Please note that in order to use Business Calculation in any datasets or reports
 :::
 
 In Exploration View (when you're exploring dataset or report), just simply click on `+Add Field` in Visualization Panel and select +Add Business Calculation
-![Add Business Calculation](https://i.imgur.com/zg3cCbX.png)
+<img alt="Add Business Calculation" title="" src="https://i.imgur.com/zg3cCbX.png" width="1858" height="856" />
 
 After that, you need to fill in Field Label and the Syntax/Expression to create the Calculation. The syntax of Business Calculation is based on [Holistics Expression](/docs/expression/intro.md)
-![Business Calculation creation](https://i.imgur.com/3MOrYBd.png)
+<img alt="Business Calculation creation" title="" src="https://i.imgur.com/3MOrYBd.png" width="1853" height="852" />
 
 ## Some notes
 

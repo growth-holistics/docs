@@ -10,7 +10,7 @@ This page is applicable to **AML 1.0** only. **AML 2.0** has deprecated the use 
 
 The `index.aml` is a special file that controls which **AML datasets** are available to be explored. Only the datasets specified in this file are displayed and can be used in **Reporting** and **Data Exploration**. 
 
-![](https://cdn.holistics.io/docs/aml/index-aml.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/index-aml.png" width="3812" height="1880" />
 
 ## Use index.aml to make datasets available in Production 
 
@@ -24,7 +24,7 @@ For your datasets to be available and ready to be used in **Production**, it is 
 
 **Step 4:** *Deploy to production* to make the changes live. 
 
-![](https://cdn.holistics.io/docs/aml/index.aml.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/index.aml.png" width="5608" height="880" />
 
 ## Common issues when you forget to include datasets in index.aml
 

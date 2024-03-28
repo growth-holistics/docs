@@ -20,7 +20,7 @@ You only want to display sensitive info such as user emails to the [Viewers/Expl
 
 In this example, you will have Data Model `users` as below
 
-![Data Model  `users`](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-hide-emails-users-data-model.png)
+<img alt="Data Model  `users`" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-hide-emails-users-data-model.png" width="312" height="338" />
 
 
 ### How-to
@@ -35,10 +35,10 @@ There are 3 main steps
 
 You need to create **[User Attribute](https://holistics.io/docs/user-attributes)** `level` and set an appropriate level for each user.
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-attributes.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-attributes.png" width="1232" height="449" />
 CEO User Attributes
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-attributes.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-attributes.png" width="1217" height="421" />
 Staff User Attributes
 
 **2\. Create `email_censored` field**
@@ -58,18 +58,18 @@ case(
 )
 ```
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-email-censored-based-on-user-level.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-email-censored-based-on-user-level.png" width="2560" height="1440" />
 
 
 **3\. Test**
 
 Finally, test your setup in your datasets and dashboards using [View and Edit](https://holistics.io/docs/manage-users/#impersonation-view-and-edit-as-other-users) as feature.
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-view.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-view.png" width="1280" height="720" />
 CEO's view
 
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-view.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-staff-view.png" width="1280" height="689" />
 Normal staff's view -->
 
 ## Display field values based on User Attributes
@@ -82,7 +82,7 @@ Default GMV is in USD, for users who are in Singapore you want to show GMV in SG
 
 Firstly, set up User Attribute `currency` for each user in User Management
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-user-attribute-currency.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-user-attribute-currency.png" width="1199" height="486" />
 
 Then, in your Data Model or Dataset, create a new field `Localized GMV` which returns appropriate GMV value according to the currently logged in user's User Attribute `currency` 
 
@@ -99,8 +99,8 @@ case(
 )
 ```
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-gmv-localized.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-gmv-localized.png" width="933" height="670" />
 
 Test your logic with **Edit and View as** feature
 
-![](https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-singapore_mananger_sgd.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-singapore_mananger_sgd.png" width="1464" height="900" />

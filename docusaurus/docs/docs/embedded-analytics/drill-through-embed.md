@@ -62,7 +62,7 @@ drillthroughs = {
 In order to get the **id** of your destination dashboard, you could refer to **its URL**.
 :::
 
-![get dashboard id](https://cdn.holistics.io/v3/embedded-analytics/drill-through/get-url.png)
+<img alt="get dashboard id" title="" src="https://cdn.holistics.io/v3/embedded-analytics/drill-through/get-url.png" width="1206" height="844" />
 
 ### Edit Filter Display in your destination dashboard (optional)
 

@@ -48,4 +48,4 @@ Instead of querying physical tables, you can query the model using this syntax, 
 
 Always use our model field syntax preface  `{{ #THIS.field_name }}` or `{{ #THIS.measure_name }}`, or click the referred fields to make sure you don't get unnecessary performance overheads.
 
-![](https://cdn.holistics.io/docs/best-practices/modeling/field-syntax.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices/modeling/field-syntax.png" width="1426" height="923" />

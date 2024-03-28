@@ -11,7 +11,7 @@ For example, they could be **a set of objects type** (models, dataset) **or fun
 
 An AML module can contain sub-modules, these modules must be placed within  `modules` directory in the project's root path.
 
-![aml modules](https://cdn.holistics.io/docs/as-code/aml_module.png)
+<img alt="aml modules" title="" src="https://cdn.holistics.io/docs/as-code/aml_module.png" width="423" height="500" />
 
 Using modules, you would be able to follow Modular Data Modeling’s best practices. Organizing related concepts together helps create a neat, uniform structure for your projects. They allow for easier code refactoring and future code reuse.
 

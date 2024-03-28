@@ -7,7 +7,7 @@ Using NLP, matches operator can smartly translate the text you input to a time r
 
 ## Matches
 
-![](https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif" width="495" height="367" />
 
 Using NLP, `matches` operator can smartly translate the text you input to a time range. Do note that the `matches` operator resolves condition values at runtime, not when saving the report.
 
@@ -160,7 +160,7 @@ Note: there must be spaces around the hyphen</p>
 
 When importing data from some sources (for example, Google Analytics) you can specify the start/end date with relative date syntax:
 
-![](https://cdn.holistics.io/docs/readme/1c95bd1-Selection_980.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1c95bd1-Selection_980.png" width="493" height="417" />
 
 For examples:
 - yesterday
@@ -185,7 +185,7 @@ We currently support the following date format when displaying in charts:
 * Quarter
 * Year
 
-![](https://cdn.holistics.io/docs/readme/10f8fa2-bd69670-date-format.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/10f8fa2-bd69670-date-format.png" width="254" height="295" />
  -->
 
 

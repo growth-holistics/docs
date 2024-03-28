@@ -37,7 +37,7 @@ The same measure calculated in a custom period.
 Similar to other measures, when combining with categorical dimension, `exact_period()` works by calculating the measure for each dimension and add to the result
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-3.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-3.png" width="526" height="155" />
 </div>
 
 **Time dimension**
@@ -45,7 +45,7 @@ Similar to other measures, when combining with categorical dimension, `exact_per
 Similar to [Dashboard custom period comparison](/docs/dashboard-period-comparison#2-custom-period-comparison-beta), when combining with another time dimension, `exact_period()` will add the equivalent period specified  in `time_range` argument alongside to the other measures of that time dimension
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" width="520" height="132" />
 </div>
 
 For more examples on the differences between the two use cases, please check the _Sample Usages_ section below.
@@ -70,13 +70,13 @@ count(orders.id) | exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
 Compare week-by-week the last 3 months of count orders to the back-to-school season in 
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" width="520" height="132" />
 </div>
 
 Plot as line chart
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-2.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-2.png" width="1202" height="633" />
 </div>
 
 ### On categorical dimension
@@ -84,11 +84,11 @@ Plot as line chart
 Compare the last 3 months of count orders to the back-to-school season for each continent
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-3.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-3.png" width="526" height="155" />
 </div>
 
 Plot as bar chart
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-4.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-4.png" width="1205" height="635" />
 </div>

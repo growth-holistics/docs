@@ -18,13 +18,13 @@ After creating a dashboard, you can start adding widgets directly from the dashb
 
 Simply go to **Add -> Add New Report** for a report widget or **Add Text** for a text widget in the dashboard view. Choose a dataset, and use the drag-and-drop UI to explore and create visualizations.
 
-![](https://cdn.holistics.io/docs/widgets/toolbar-add-widget.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/widgets/toolbar-add-widget.png" width="3840" height="3105" />
 
 ### Add Widgets from Dataset Exploration
 
 While exploring data, click **Save** and select an existing dashboard to save your exploration result to it.
 
-![](https://cdn.holistics.io/docs/v3/dashboards/save-exploration-report.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/save-exploration-report.png" width="3840" height="1179" />
 
 ## Resize Widget
 
@@ -40,15 +40,15 @@ To resize a report widget, hover your cursor at any corner of the widget until i
 
 ## Customize Widget Display Preferences
 
-![](https://cdn.holistics.io/docs/widgets/widget-preferences-1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/widgets/widget-preferences-1.png" width="3711" height="1116" />
 To customize the display of a widget, follow these steps:
 
 **Step 1**: Click on the menu icon **"..."** located in the top right corner of the widget and select **Widget Preferences**
-![](https://cdn.holistics.io/docs/widgets/select-widget-icon.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/widgets/select-widget-icon.png" width="1164" height="719" />
 
 **Step 2**: In the Widget Preferences menu, you have the option to:
 
 - Hide Widget Title and Description
 - Hide Control Indicator: This includes details related to Dashboard Controls (Filter, PoP Comparison), and widget Filters.
 
-![](https://cdn.holistics.io/docs/widgets/widget-preferences-3.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/widgets/widget-preferences-3.png" width="3840" height="2133" />

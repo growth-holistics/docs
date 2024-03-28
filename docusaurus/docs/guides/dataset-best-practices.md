@@ -64,11 +64,11 @@ The best advice we can give is to keep multiple small datasets for "low-requirem
 
 - Build your dataset in **“star schema”.** There should be one central table (can be a fact table) that contains necessary measures, surrounded by dimension tables.
 
-![](https://cdn.holistics.io/docs/best-practices-dataset/01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices-dataset/01.png" width="1521" height="718" />
 
 - Avoid **“snowflake-schema like” datasets, because** in snowflake schema, additional information about an entity/dimension is separated in their own tables → More models to include in the dataset → more joins are needed to get complete information about a certain entity
 
-![](https://cdn.holistics.io/docs/best-practices-dataset/02.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices-dataset/02.png" width="1512" height="881" />
 
 - Ideally, set up your models so that the dimensions you need and the measures are only **one JOIN away.** A join chain that is too long will not be performant.
 - One good way to reduce the joins generated at dataset run time is to prejoin / denormalize your data as much as possible.

@@ -26,7 +26,7 @@ dimension order_created_at {
 }
 ```
 
-![Demostration for raw and formatted values](https://cdn.holistics.io/docs/aml-data-format/02.png)
+<img alt="Demostration for raw and formatted values" title="" src="https://cdn.holistics.io/docs/aml-data-format/02.png" width="946" height="614" />
 
 
 ### Day part (required)

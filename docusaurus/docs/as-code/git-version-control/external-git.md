@@ -31,13 +31,13 @@ Ensure that your external Git repository is **a bare repository**. It must not h
     </details>
 
 2. Navigate to the **Version Control Settings** page.
-   ![](https://cdn.holistics.io/docs/v4/git-integration/connect-to-git.png)
+   <img alt="" title="" src="https://cdn.holistics.io/docs/v4/git-integration/connect-to-git.png" width="1694" height="752" />
 3. Get the SSH URL for the external Git repository.
 4. Paste the SSH URL into the “SSH URL” field on the **Version Control Settings** page.
 5. Copy the **Deploy Key** which Holistics provides on the **Version Control Settings** page and paste it into the Settings for the repository:
-   ![](https://cdn.holistics.io/docs/external-git/provider.png)
+   <img alt="" title="" src="https://cdn.holistics.io/docs/external-git/provider.png" width="5120" height="4176" />
    - Be sure to select the **Allow write access** option because Holistics requires this setting in order to make and deploy changes.
-     ![](https://cdn.holistics.io/docs/external-git/allow-write.png)
+     <img alt="" title="" src="https://cdn.holistics.io/docs/external-git/allow-write.png" width="5120" height="2720" />
 6. Navigate back to the **Version Control Settings** page and click _Test connection_.
 7. Once the connection is successfully established, a new `master` branch will appear in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the **Production** branch.
 
@@ -50,7 +50,7 @@ Ensure that your external Git repository is **a bare repository**. It must not h
 
 Besides 3 simple [steps](/as-code/git-version-control/index.md#how-it-works) when using Holistics' default repository, the workflow should include a manually enforced Pull Request (PR) process in External Git Repository.
 
-![The workflow when using AML studio with External Git repository](https://cdn.holistics.io/docs/external-git/aml-git-workflow.png)
+<img alt="The workflow when using AML studio with External Git repository" title="" src="https://cdn.holistics.io/docs/external-git/aml-git-workflow.png" width="5120" height="2436" />
 
 ⚠️ **_IMPORTANT_**: After pushing, do not click **_Deploy_** right away.
 

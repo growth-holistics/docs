@@ -21,7 +21,7 @@ This section describes how you can set up Holistics to export report data to you
 
 To manage your SFTP connections, please visit <a href="https://secure.holistics.io/manage/integrations" target="_blank">Integrations Page</a>
 
-![](https://cdn.holistics.io/docs/schedules/sftp-schedule-1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-1.png" width="1356" height="440" />
 
 To add new SFTP connection, click **Add SFTP Connection** and fill the required information below
 - **Display Name**: Add integration title to manage your different connections
@@ -30,7 +30,7 @@ To add new SFTP connection, click **Add SFTP Connection** and fill the required 
 - **Username, Password**: Credentials to access the SFTP server
 - **Holistics Public Key**: If you are using public key authentication instead of username/password, please add Holistics public key to your authorized keys
 
-![](https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png" width="598" height="855" />
 
 ### SFTP User Permissions
 You will need to restrict the permissions of the SFTP user on your side. Typically, you would create an user dedicated for SFTP purpose, and allow this user to only read and write files within the root path. [Example here](#how-to-setup-sftp-user-on-your-server).
@@ -39,8 +39,8 @@ You will need to restrict the permissions of the SFTP user on your side. Typical
 
 In any report, click **Export** on the toolbar, choose **Manage Schedules**, then click **New Schedule** and **Add SFTP Schedule**
 
-![](https://cdn.holistics.io/docs/schedules/sftp-schedule-3.png)
-![](https://cdn.holistics.io/docs/schedules/sftp-schedule-4.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-3.png" width="1919" height="908" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-4.png" width="1919" height="908" />
 
 Then fill the required information below for your schedule export
 - **Exported Widget**: Choose the widget you want to create Export Schedule
@@ -50,7 +50,7 @@ Then fill the required information below for your schedule export
 - **Filter**: Set the filter values for the report
 
 
-![](https://cdn.holistics.io/docs/schedules/sftp-schedule-5.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-5.png" width="1919" height="908" />
 
 ## SFTP Schedule Execution Flow
 

@@ -12,7 +12,7 @@ With **Holistics 4.0**, if modifications have been made to the schema of the und
 
 
 To refresh a model, navigate to **Modeling 4.0 > Your Data Model > <span style= {{ verticalAlign: "middle" }} class="material-icons">refresh</span> Refresh model**.
-![](https://cdn.holistics.io/docs/aml/model-sync.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/model-sync.png" width="2560" height="1361" />
 
 
 ## Important consideration

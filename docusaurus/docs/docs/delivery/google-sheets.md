@@ -24,7 +24,7 @@ Google Sheets Schedule always uses **updated data** from the user's database. It
 
 In the dashboard view page, click on **Export > <span class="material-icons">date_range</span> Schedule Export** and select **Google Spreadsheet** under **Destination**.
 
-![](https://cdn.holistics.io/docs/data-delivery/step1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/step1.png" width="4560" height="2608" />
 
 :::info Note
 You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](https://docs.holistics.io/docs/permission-system).
@@ -37,7 +37,7 @@ The **first time** you schedule an export to Google Sheets, you will be prompted
 - Under **Spreadsheet**, click **Choose File.** The pop-up will show to ask you to authorize.
 - Select your **Google account** and click on **Allow** to grant permission for Holistics.
 
-![](https://cdn.holistics.io/docs/delivery/export-ggs/step2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-ggs/step2.png" width="2000" height="1073" />
 
 :::info Note
 Make sure that the account you use in the login popup is the account that you logged into in the Google Chrome browser.
@@ -85,7 +85,7 @@ No. Each schedule will export data from a single chart widget into a single shee
 ### I face “Google Authentication Permission Error”, what should I do?
 
 If you encounter any permission issues (For example: `forbidden: the caller does not have permission` error which means you do not have permission to access to the google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the [**Edit**](#editdeletepauserun-your-schedule) schedule dialog and click **refresh the token.**
-![](https://cdn.holistics.io/docs/delivery/export-ggs/faq.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-ggs/faq.gif" width="1908" height="916" />
 
 :::info Note
 - You only need to refresh the token one time for all schedules are created by one account.

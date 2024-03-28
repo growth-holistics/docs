@@ -15,6 +15,6 @@ To format an AML dimension/measure,  you will need to add a `format` property to
 
 If your pattern is invalid, Holistics will **fall back to the default format** to render your data. 
 
-![](https://cdn.holistics.io/docs/aml-data-format/01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml-data-format/01.png" width="898" height="714" />
 
 

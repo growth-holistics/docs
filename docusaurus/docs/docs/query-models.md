@@ -9,7 +9,7 @@ import Admonition from '@theme/Admonition';
 
 ## Definition
 
-<!-- ![](https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png" width="868" height="587" /> -->
 
 When you have duplicate SQL logic in multiple reports, or a slow-running complex SQL query you want to speed up performance, one possible solution is to pre-transform the data and centralize the logic. Query Model is designed to help with that use case.
 
@@ -20,7 +20,7 @@ In Holistics, a Query Model (or SQL Model) is a data model created from a SQL `S
 - **Query performance:** Pre-aggregate large query that scan many rows into smaller table for performance improvement.
 - **Reusability of logic:** Building reusable models to be used in multiple places, avoid repeating the same SQL query/logic.
 
-![](https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png" width="636" height="361" />
 
 
 **Does the results of the query store back to my database?** By default it doesn't store the query results into your database. However, you can turn on **Persistence mode** and it will be written into your database table.
@@ -42,7 +42,7 @@ Go to **Modeling** tab to create a Query Model:
 4. Click *Save*.
 5. Click *Deploy to production* to make your new model live.
 
-![](https://cdn.holistics.io/docs/aml/add_query_model.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/add_query_model.png" width="5528" height="1944" />
 
 #### Query Model Syntax
 
@@ -105,7 +105,7 @@ To turn on Storage Settings (or Persistence) for your AML Model, simply add `per
 }
 ```
 
-<!-- ![](https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png" width="593" height="462" /> -->
 
 This is **not** an option that you should enable by default, but you should base the decision on the nature of your model.
 
@@ -249,7 +249,7 @@ left join base on {{ #u.id }} = base.user_id
 
 If you save the query to a model called `user_facts_aggr`, Holistics can generate a dependency map for that model.
 
-![](https://cdn.holistics.io/docs/readme/3c61855-dependencies.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3c61855-dependencies.png" width="1499" height="876" />
 
 Changes you made in the parent model will be carried over subsequent models. If in model `orders_master` we changed the definition of `gmv` field and got different values, this change will reflect to `user_facts_aggr`.
 
@@ -269,11 +269,11 @@ count(case when {{#THIS.status}} = 'delivered' then {{#THIS.id}} else null end)
 
 Now I want to write a query model to aggregate some statistics of each user. Normally I will need to write the whole `CASE ... WHEN ...` clause again, but here I only need to refer to the easure's name:
 
-![measures](https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_4_rolvvq.png "measures")
+<img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_4_rolvvq.png" width="1573" height="897" />
 
 Calculated Fields can also be used in the same way:
 
-![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_5_ophdrm.png "calculated fields")
+<img alt="calculated fields" title="calculated fields" src="https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_5_ophdrm.png" width="1603" height="917" />
 
 Holistics's SQL generation engine will parse the field and measure reference, and generate the appropriate query to be run against your database.
 

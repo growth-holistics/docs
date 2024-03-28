@@ -9,29 +9,29 @@ These are instructions for setting up Holistics SAML SSO with Azure. If you use 
 
 1. In **Azure Active Directory**, select the **Enterprise applications** option in the left sidebar. Click on  <span style= {{ verticalAlign: "middle" }} class="material-icons"> add </span> **New > Enterprise Application** to add a new enterprise application.
 
-![](https://cdn.holistics.io/docs/azure-sso/add-new-enterprise-application.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/add-new-enterprise-application.png" width="5116" height="1920" />
 
 2. Then, click on **Create your own application**. Enter **Holistics** in the "Name" field and click on the **Add** button to add the application.
 
-![](https://cdn.holistics.io/docs/azure-sso/create-holistics-application.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/create-holistics-application.png" width="4004" height="2424" />
 
 ## Step 2: Add Users and Groups
 
 Click on the newly-created **Holistics** application. Then, select **Users and Groups** in the left sidebar. Finally, add your users into this application. 
 
-![](https://cdn.holistics.io/docs/azure-sso/add-users-and-groups.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/add-users-and-groups.png" width="5604" height="2148" />
 
 ## Step 3: Configure Single Sign-on with SAML
 
 In the **Holistics** application overview, click on **Single Sign-on** on the left sidebar. Select **SAML** as the sign-on method. 
 
-![](https://cdn.holistics.io/docs/azure-sso/saml-selection.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/saml-selection.png" width="5428" height="2524" />
 
 ### Section 1: Basic SAML Configuration section
 
 1. Cick <span style= {{ verticalAlign: "middle" }} class="material-icons">edit</span> **Edit** in the **Basic SAML Configuration** section (section 1). 
 
-![](https://cdn.holistics.io/docs/azure-sso/edit-basic-saml-configuration.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/edit-basic-saml-configuration.png" width="4508" height="1820" />
 
 
 Fill in **Identifier** and **Reply URL** fields. If you are unsure about these values, depending on your [data center](data-centers#how-do-i-know-which-data-center-im-on), go to your **SSO Configuration URL** and copy them. **Remember to toggle Authenticate with SSO (SAML) to on first.**
@@ -43,7 +43,7 @@ Depending on your [data center](data-centers#how-do-i-know-which-data-center-im-
 - US server:  https://us.holistics.io/manage/settings#sso.
 :::
 
-![](https://cdn.holistics.io/docs/azure-sso/map-holistics-values-to-azure.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/map-holistics-values-to-azure.png" width="8936" height="7348" />
 
 2. Click **Save** to save the configuration. 
 
@@ -56,11 +56,11 @@ Depending on your [data center](data-centers#how-do-i-know-which-data-center-im-
 By default, there is an attribute name **emailaddress** in AzureAD. Change this into **email** to conform to Holistics configurations.
 :::
 
-![](https://cdn.holistics.io/docs/azure-sso/attributes-and-claims.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/attributes-and-claims.png" width="6020" height="4012" />
 
 2. Click **Save**. After editing, the second section should look like this. 
 
-![](https://cdn.holistics.io/docs/azure-sso/section-2-after-edit.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/section-2-after-edit.png" width="1522" height="361" />
 
 ### Section 3: SAML Signing Certificate 
 
@@ -73,7 +73,7 @@ Depending on your [data center](data-centers#how-do-i-know-which-data-center-im-
 - US server:  https://us.holistics.io/manage/settings#sso.
 :::
 
-![](https://cdn.holistics.io/docs/azure-sso/certificate.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/certificate.png" width="6252" height="2960" />
 
 ### Section 4: Set up Holistics 
 
@@ -86,12 +86,12 @@ Depending on your [data center](data-centers#how-do-i-know-which-data-center-im-
 - US server:  https://us.holistics.io/manage/settings#sso.
 :::
 
-![](https://cdn.holistics.io/docs/azure-sso/login-url.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/login-url.png" width="4108" height="2056" />
 
 
 ### Section 5: Test single sign-on with Holistics
 
 Click on **Test** in this section to verify that the setup was done correctly. You should be able to login to Holistics.
 
-![](https://cdn.holistics.io/docs/azure-sso/test.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/test.png" width="1565" height="281" />
 

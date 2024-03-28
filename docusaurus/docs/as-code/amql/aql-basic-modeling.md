@@ -12,7 +12,7 @@ This definition is a bottom-up definition. From a top-down point of view, a data
 The fact that it's backed by a database table or a SQL Query is only an *implementation detail*. For example, every business has its own concept of *What a User is*. The job of a data model is to expose a concrete object representing that concept for Business Users to reason and interact with.
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-1.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-1.png" width="406" height="580" />
 </div>
 
 One crucial aspect of understanding the data model is understanding what *Dimensions* and *Measures* are.
@@ -31,12 +31,12 @@ This is where dimensions come in
 Dimensions are attributes of the model, and they give us the context to help us understand the meaning of the measures. For example, Total Users don't mean much as an isolated number
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-2.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-2.png" width="2000" height="894" />
 </div>
 
 Using the Sign Up At dimension, we can break Total Numbers down into the month level and have more context to understand what it means
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-3.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-3.png" width="2000" height="507" />
 </div>
 
 
@@ -48,14 +48,14 @@ This gave us the context to understand:
 
 This type of analysis is called “slice-and-dice", meaning we chose an arbitrary set of dimensions to **break a measure down to the Level of Detail defined by the dimensions**.
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-4.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-4.png" width="2000" height="1759" />
 </div>
 
 
 ## What is a relationship
 We have established that Data Model is a representation of a Business Entity, but Business Entities don't live in isolation. A User may have multiple Orders, an Order has multiple Order Items, and an Order Item is associated with a Product, etc.  These relationships are crucial for analyzing data involving multiple entities
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-5.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-5.png" width="2000" height="1260" />
 </div>
 
 In Holistics, when models are connected by relationships, we essentially treat them as a single large model. What this means is that the models are joined dynamically at run-time, while retaining the correct relationship between data. This approach enables end-users to focus on the business logic and effortlessly explore data without worrying about how the data is combined 
@@ -63,7 +63,7 @@ In Holistics, when models are connected by relationships, we essentially treat t
 For example, since we have already created a relationship between `Users` and `Orders`, we can simply drag `Full Name` field from `Users` and `Order ID` from `Orders` into the exploration. 
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-6.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-6.png" width="2000" height="1322" />
 </div>
 
 As a result, a unique `Full Name` is associated with multiple `Order ID` values, just like how the relationship is defined which follows the underlying business logic.
@@ -75,7 +75,7 @@ Fundamentally, a dataset is a compilation of models and their relationships. The
 
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-7.png" / >
+  <img src="https://cdn.holistics.io/docs/as-code/basic-modeling-7.png" width="2128" height="1668" />
 </div>
 
 ## From SQL to AQL

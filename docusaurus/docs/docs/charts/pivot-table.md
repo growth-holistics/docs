@@ -6,7 +6,7 @@ description: "How to use the powerful pivot table in Holistics"
 
 It is particularly useful if you still want to present your data in table form, but with more meaningful aggregations like sum, average, min, max...
 
-![](https://cdn.holistics.io/docs/pivots/pivot_1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/pivots/pivot_1.png" width="1040" height="669" />
 
 In general, pivoting data is a useful and essential technique in the business world, so we have written a dedicated blog post detailedy explaining [What is a Pivot Table](https://www.holistics.io/blog/what-is-a-pivot-table/) and how to use it.
 
@@ -16,12 +16,12 @@ It is very easy to create Pivot Table in Holistics. A Pivot Table has to contain
 - In **Rows** and **Columns** fields, select the dimensions that you want to aggregate your data on.
 - In **Values** field, select the column that you want to aggregate. Note that the Values field always contains an aggregation.
 
-![](https://cdn.holistics.io/docs/pivots/pivot_gif.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/pivots/pivot_gif.gif" width="1920" height="1035" />
 
 ## Filter / Condition
 
 You can use our Conditions to filter out your data:  
-![](https://holistics-cdn.s3.amazonaws.com/docs/pivots/pivot_filter.gif)
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/pivots/pivot_filter.gif" width="1920" height="1035" />
 
 :::caution
 Holistics will first applies the filter, and then pivot the data. 
@@ -34,7 +34,7 @@ There are two ways to sort data in Pivot Table:
 - Go to Pivot Table → Add field to sort, and select sort order on Viz Settings → Get Result; or
 - Click on Angle icon on Pivot Header
 
-![](https://cdn.holistics.io/docs/readme/f0de943-Untitled.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f0de943-Untitled.gif" width="1416" height="900" />
 
 Note that you are only able to sort fields that are using in Pivot Table. 
 
@@ -51,7 +51,7 @@ To enable Sub-totals for Pivot Table, you can **open the Styling tab** **> Enabl
 
 ## Styling options 
 
-![](https://cdn.holistics.io/docs/readme/57f6405-styling_pivot.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/57f6405-styling_pivot.png" width="247" height="572" />
 
 ### Display
 

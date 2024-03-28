@@ -14,7 +14,7 @@ Understanding customer order frequency is essential for businesses seeking to op
 In this guide, we will walk you through how to produce effectively reusable metrics and visualizations in Holistics to showcase *Order Frequency* metrics
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png" width="1501" height="1177" />
 </div>
 
 ## Setup 
@@ -119,7 +119,7 @@ Dataset e_commerce {
 4. **Create nested aggregation and cumulative metric** : Once we have `Percent of Total` measure, we can use the `running_total` function to compute `Cumulative %` by running it on `Quanity per Order` dimension. This measure will be used for the second Y-Axis line
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-1.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-1.png" width="2479" height="2908" />
 </div>
 
 ## Implementation 
@@ -145,7 +145,7 @@ Dataset e_commerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-3.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-3.png" width="576" height="249" />
 </div>
 
 ### 2. Create `Count Orders` measure
@@ -166,7 +166,7 @@ Dataset e_commerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-4.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-4.png" width="493" height="400" />
 </div>
 
 ### 3. Create percent of total measure
@@ -187,7 +187,7 @@ Dataset e_commerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-5.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-5.png" width="520" height="401" />
 </div>
 
 ### 4. Create cumulatively nested aggregation measure
@@ -213,10 +213,10 @@ Dataset e_commerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-6.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-6.png" width="788" height="396" />
 </div>
 
 ### 5. Bring it together 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png" width="1501" height="1177" />
 </div>

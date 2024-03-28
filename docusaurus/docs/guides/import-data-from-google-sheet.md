@@ -11,7 +11,7 @@ Please note that this feature is currently not supported for **Holistics 4.0**. 
 
 **Holistics 3.0** allows you to import data from Google Sheets into your data warehouse for BI & reporting purposes. In this tutorial, we will show you step-by-step on how to do that.
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/sf.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/sf.gif" width="1908" height="869" />
 
 ## High-Level Approach
 
@@ -33,20 +33,20 @@ You should already connected to your Data Warehouse. Make sure your datawarehous
 
 Then go to Modeling and make sure the data warehouse is selected.
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/choseDB.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/choseDB.png" width="698" height="426" />
 
 ### 2. Create an Import Model that links to the Google Spreadsheet
 
 - First, click on **Create Data model**, choose **Data Import** and select **Google Spreadsheets**.
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/import.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/import.png" width="2136" height="593" />
 
 - Then, connect to Google Spreadsheet by following these steps:
     - Paste the URL of your Google Spreadsheet into the Google Source URL box.
     - Click **Validate** and select the spreadsheet you want to connect.
     - Now, you can preview the structure of the destination table before proceeding.
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/connect.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/connect.png" width="1192" height="685" />
 
 ### 3. Grant Holistics permission to connect to your Google account
 
@@ -58,7 +58,7 @@ The popup will show only one time since one Holistics account can only link to o
 Please make sure that Holistics's popup is allowed in your browser for the authentication to work.
 :::
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/access.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/access.png" width="412" height="501" />
 
 ✍If you want to **link to a new Google account**:
 
@@ -80,13 +80,13 @@ From [Advanced Settings](https://docs.holistics.io/docs/import-data#advanced-se
 - Right now, Holistics forces normal text for the Destination Table Name, that's why you must ensure the target table name is lowercase
 :::
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/destination.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/destination.png" width="1198" height="634" />
 
 - **Sync Configuration:**
 
 Holistics could map your data to one of the Generic Data Types first (Whole Number, Decimal, TrueFalse, Date, DataTime, Text) by default. Remember to select the suitable data types in the Sync Configuration section before starting loading your data.
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/sync-config.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/sync-config.png" width="1189" height="679" />
 
 Finally, click **Create**. Now you have your Google Sheets data in Holistics for you to analyze, merge with your database data, and visualize on your dashboards.
 
@@ -122,7 +122,7 @@ After adding new columns or removing any column to the imported Google Sheet, yo
 1. Click on the **Data modeling** tab and go to the model with the imported Google Sheet
 2. Click on the **Manage** button on the right panel and **Re-validate** the URL. Note that this will also revert all of the column names and data types to default.
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/refreshsource.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/refreshsource.png" width="370" height="335" />
 
 ### Refresh the Data Warehouse
 
@@ -134,7 +134,7 @@ You can follow the instruction below:
 2. Select the data source
 3. Click **Refresh**
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/refreshDWH.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/refreshDWH.png" width="616" height="316" />
 
 ## Limitation
 
@@ -152,7 +152,7 @@ When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter 
 
 This error happens normally because the file was saved in .xlsx extension and you need to converted it to Google Sheet format by choosing the option "Save as Google Sheets".
 
-![](https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/save_as_ggs.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/import-data-from-google-sheet/save_as_ggs.png" width="587" height="469" />
 
 
 #### To avoid causing any harm to our data, I want to grant Holistics READ-ONLY access to the database but still be able to import data to it

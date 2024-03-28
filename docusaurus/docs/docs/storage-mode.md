@@ -22,7 +22,7 @@ For more details, please refer to [Storage Settings](storage-settings.md)
 
 Whenever the storage process is run, the whole result set of the SQL will be used to replace the previously created table. This should be used if your data is small, the records change regularly and you do not need to retain the history of your data. 
 
-![https://cdn.holistics.io/docs/data_import/full-load.png](https://cdn.holistics.io/docs/data_import/full-load.png)
+<img alt="https://cdn.holistics.io/docs/data_import/full-load.png" title="" src="https://cdn.holistics.io/docs/data_import/full-load.png" width="945" height="735" />
 
 - **Mechanism**: We will drop the existing table in your destination and create a new table to load data from source to destination
 - **Pros:**
@@ -37,7 +37,7 @@ Whenever the storage process is run, the whole result set of the SQL will be use
 
 This should be used if you want to retain the history of your data. When the storage is run in Append Mode, all records from the source table at run time will be appended to the destination table, and old records are left untouched.
 
-![https://cdn.holistics.io/docs/data_import/append-load.png](https://cdn.holistics.io/docs/data_import/append-load.png)
+<img alt="https://cdn.holistics.io/docs/data_import/append-load.png" title="" src="https://cdn.holistics.io/docs/data_import/append-load.png" width="945" height="735" />
 
 - **Mechanism**: select all record from source and insert them directly to existing table in destination.
 - **Pros**: Good for cases when you want to analyze historical data that changes over time
@@ -47,7 +47,7 @@ This should be used if you want to retain the history of your data. When the sto
 
 This should be used if your data is large, but past records do not change. New records from the model's query will be appended to the destination table. For this to work, you need to specify an increment column so Holistics can decide on the correct data to extract.
 
-![https://cdn.holistics.io/docs/data_import/incremental.png](https://cdn.holistics.io/docs/data_import/incremental.png)
+<img alt="https://cdn.holistics.io/docs/data_import/incremental.png" title="" src="https://cdn.holistics.io/docs/data_import/incremental.png" width="945" height="472" />
 
 - **Mechanism**: We will rely on the incremental columns (which you have specified in advance) to only get the new records and store in a list (called `max_value_destination`)
     - **Step 1**: get the **max value** of **incremental column** from the **destination** table (let's call it `max_value_destination`)
@@ -81,7 +81,7 @@ In case your data is large and past records change, this should be used. You wil
 - If there are new records from Source table, those will be appended to the Destination table.
 - If the existing records from the Source table are updated, we will replace the related rows in Destination with the updated ones from Source.
 
-![https://cdn.holistics.io/docs/data_import/upsert.png](https://cdn.holistics.io/docs/data_import/upsert.png)
+<img alt="https://cdn.holistics.io/docs/data_import/upsert.png" title="" src="https://cdn.holistics.io/docs/data_import/upsert.png" width="1116" height="435" />
 
 - **Mechanism**:
     - **Step 1**: select **max value** of **incremental column** from the **destination** table (usually `updated_at` column) and let's call it `max_value_destination`)

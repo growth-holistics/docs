@@ -20,11 +20,11 @@ slug: /docs/filters/
 
 **Widget filters (or Local filters)** are conditions that are applied on any specific report/widget. Here I'm going to apply conditions to my report when exploring it:
 
-![filters](https://res.cloudinary.com/holistics/image/upload/v1586853782/Untitled_5_taa2mm.gif "filters")
+<img alt="filters" title="filters" src="https://res.cloudinary.com/holistics/image/upload/v1586853782/Untitled_5_taa2mm.gif" width="1920" height="1038" />
 
 **Dashboard filters** are the main filters created at Dashboard level. When you edit a filter, a filtering condition will be generated and applied to the widgets that filter is mapped to.
 
-![filters](https://res.cloudinary.com/holistics/image/upload/v1586854338/Untitled_e2lxks.gif "filters")
+<img alt="filters" title="filters" src="https://res.cloudinary.com/holistics/image/upload/v1586854338/Untitled_e2lxks.gif" width="1920" height="1038" />
  -->
 
 ## What is a Dashboard Filter?
@@ -42,7 +42,7 @@ Dashboard filters can be applied universally or selectively to widgets based on 
 3. Apply condition `country="Indonesia` adjusts the WHERE condition to `countries.country_name="Indonesia`.<br />
 4. Consequently, reports based on this data model, such as **GMV** and **Registered User**, exclusively show numbers for Indonesia.
 
-![Filter Example](https://cdn.holistics.io/docs/filter/filter_example_v2.jpg)
+<img alt="Filter Example" title="" src="https://cdn.holistics.io/docs/filter/filter_example_v2.jpg" width="2000" height="1049" />
 
 :::info note
 
@@ -61,11 +61,11 @@ In Holistics, filters are divided into two categories:
   - [Date Filter](/docs/filters/date-filters.md)
   - [True/False Filter](/docs/filters/truefalse-filters.md)
 
-![Filter Types](https://cdn.holistics.io/docs/filter/filter_work.jpeg)
+<img alt="Filter Types" title="" src="https://cdn.holistics.io/docs/filter/filter_work.jpeg" width="1888" height="1105" />
 
 Please follow the links to the docs page for detailed information about each filter type.
 
-![](https://cdn.holistics.io/docs/v3/filters/filter-types.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/filter-types.png" width="595" height="312" />
 
 ## Structure of a Filter
 
@@ -73,7 +73,7 @@ Please follow the links to the docs page for detailed information about each fil
 - **Value**: the value of the filter. The value you can select/input depends on the [data type](/docs/data-types.md) of the filter.
 - **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years.
 
-![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png" width="703" height="243" />
 
 ### Supported Field Types and Operators
 
@@ -148,12 +148,12 @@ This feature is available for the following filters:
 
 1. From the dashboard page click **Add → Add Filter**.
 
-   ![https://cdn.holistics.io/docs/v3/tutorials/add-filters-02.png](https://cdn.holistics.io/docs/v3/tutorials/add-filters-02.png)
+   <img alt="https://cdn.holistics.io/docs/v3/tutorials/add-filters-02.png" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-02.png" width="745" height="476" />
 
 2. Chose the Filter Type, and map the filter with the report’s fields. When this filter changes these reports will be updated.
 
    For each type of filter, we have separate sections for setting up step-by-step.
-   ![https://cdn.holistics.io/docs/v3/tutorials/add-filters-03.png](https://cdn.holistics.io/docs/v3/tutorials/add-filters-03.png)
+   <img alt="https://cdn.holistics.io/docs/v3/tutorials/add-filters-03.png" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-03.png" width="721" height="753" />
 
 ## Field Filter or Manual Filter?
 
@@ -165,11 +165,11 @@ On the other hand, **Manual filters** are recommended if your dashboard widgets 
 
 Widget filter is a filtering condition pre-applied to a widget. It will not be overridden by the dashboard filter. Instead, the two filtering conditions will be combined with an AND operator.
 
-![](https://cdn.holistics.io/docs/v3/filters/filter-combination.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/filter-combination.png" width="553" height="960" />
 
 To know which conditions are applied on a widget, you can hover on the filter icon next to the widget's name:
 
-![](https://cdn.holistics.io/docs/v3/filters/filter-tooltip.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/filter-tooltip.png" width="447" height="228" />
 
 ## FAQs
 

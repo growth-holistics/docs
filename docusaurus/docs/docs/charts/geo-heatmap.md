@@ -10,7 +10,7 @@ Geographic Heat Map (**Geo Heatmap** for short) is an interactive visualization 
 </video>
 # Create a Geo Heatmap
 
-![](https://cdn.holistics.io/docs/readme/d627e6d-Selection_496.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d627e6d-Selection_496.png" width="1788" height="836" />
 
 To create a Geo Heat map, the following fields are required:
 
@@ -28,5 +28,5 @@ Latitude and Longitude are compulsory fields, while Weight and Label are optiona
 - **Show Markers:** Toggle this on to show markers on the data points.
 - **Auto Center**: Toggle this on to center the map and zoom out automatically so all data points are visible.
 
-![](https://cdn.holistics.io/docs/readme/fb8ee67-geo-heatmap-settings.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fb8ee67-geo-heatmap-settings.gif" width="1187" height="411" />
 

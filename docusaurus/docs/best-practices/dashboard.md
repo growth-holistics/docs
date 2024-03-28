@@ -40,7 +40,7 @@ The information you are displaying on your dashboard should be organized logical
 
 To help you choose the right representation of your data, here’s our short summary to choose the correct types of data visualization for your report.
 
-![Holistics taxonomy of charts](https://cdn.holistics.io/docs/best-practices/dashboard/dashboard_bestpractice.jpg)
+<img alt="Holistics taxonomy of charts" title="" src="https://cdn.holistics.io/docs/best-practices/dashboard/dashboard_bestpractice.jpg" width="2218" height="1189" />
 
 Moreover, Holistics provides some visualization types by default for common analytics use-cases such as:
 

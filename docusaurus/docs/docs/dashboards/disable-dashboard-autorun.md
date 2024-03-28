@@ -36,11 +36,11 @@ You can disable Auto-run for each individual dashboard.
 2. Change the **Dashboard Auto-run** mode to `Off` and **Save Changes**.
 3. Refresh the dashboard for the change to take effect.
 
-![](https://cdn.holistics.io/docs/dashboard/disable-dashboard-autorun-setting.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dashboard/disable-dashboard-autorun-setting.png" width="899" height="574" />
 
 
 ## How it works
-![](https://cdn.holistics.io/docs/dashboard/disable-dashboard-autorun-demo.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dashboard/disable-dashboard-autorun-demo.png" width="2282" height="1211" />
 
 With Disabled Auto-run, the Dashboard will not run any widget until the user makes an explicit run action such as:
 * Click Run Dashboard button at the bottom

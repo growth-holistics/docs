@@ -5,7 +5,7 @@ sidebar_label: Introduction
 slug: /guides/
 ---
 
-![](https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/co_rgb:ffffff/v1586755213/Group_1722_exysih.png" width="1304" height="427" />
 
 
 Welcome to Holistics Guides! These are use-case specific guides to help you achieve certain outcomes.

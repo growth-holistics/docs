@@ -27,7 +27,7 @@ In other words, Dataset is like a mini **data mart** that enables two things:
   <iframe src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
-![](https://cdn.holistics.io/features/datasets.gif)
+<img alt="" title="" src="https://cdn.holistics.io/features/datasets.gif" width="1058" height="669" />
 _UI of a dataset exploration_
 
 <!--
@@ -35,13 +35,13 @@ In Holistics, a **dataset** is a collection of related [data models](data-model.
 - **Data exploration:** Datasets can be shared to end users for self-service exploration
 - **Report/chart creations**: In Holistics, charts can only be created from datasets. -->
 
-<!-- ![](https://cdn.holistics.io/guides/full-data-flow.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/guides/full-data-flow.png" width="1117" height="444" /> -->
 
 <!-- A dataset can be thought of as a **virtual datamart**. A datamart is a physical database with a curated set of database tables shared for a specific department/business unit for analytics purpose. A dataset can achieve similar results with a datamart, while no physical database being created. -->
 
-<!-- ![](https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png" width="1800" height="1597" /> -->
 
-<!-- ![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif" width="1058" height="669" /> -->
 
 
 ## Creating a dataset
@@ -53,13 +53,13 @@ To create a Dataset, you can go to <b>Datasets</b> section under Reporting. From
 
 First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
 
-![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif" width="1364" height="768" />
 
 In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models.
 
 You also have the option to create a Dataset directly from Data Models to explore it
 
-![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png" width="1489" height="874" /> -->
 
 
 <Admonition type="info">
@@ -68,7 +68,7 @@ You also have the option to create a Dataset directly from Data Models to explor
 
 Go to **Modeling 4.0** tab and create a new dataset in your AML project.
 
-![](https://cdn.holistics.io/docs/best-practices-dataset/add-new-dataset-4.0.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices-dataset/add-new-dataset-4.0.png" width="2252" height="1216" />
 
 Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`.
 
@@ -145,13 +145,13 @@ For more information about **relationship syntax**, please go to this [doc](/as-
 
 First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
 
-![](https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif" width="1364" height="768" />
 
 In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models.
 
 You also have the option to create a Dataset directly from Data Models to explore it
 
-![](https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png" width="1489" height="874" /> -->
 
 ## Explore a dataset
 
@@ -159,7 +159,7 @@ With Dataset, business users can ask and answer questions themselves without rel
 
 If you want to start fresh, simply go to the **Dataset** section on Reporting page and click on a Dataset. You will be presented with the Explore screen where you can start dragging in fields, measures, apply conditions, and tweak the visualizations.
 
-![](https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif" width="1058" height="669" />
 
 When you are satisfied with the exploration result, you can save it as a widget in a dashboard.
 
@@ -169,4 +169,4 @@ You can also explore a report / dashboard widget's result by clicking on it and 
 
 Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
 
-![](https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png" width="786" height="474" />

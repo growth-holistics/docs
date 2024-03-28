@@ -21,7 +21,7 @@ For each of the value, the first thing we need to decide is their "data type", f
 Holistics supports 2 text formats: **String** and **HTML**. **HTML** is a special format type can read HTML tags in your string field and render the content of that field. You can make use of it to include images in your table, or turn strings into hyper links.
 
 <figure class='video-container'>
-  <video src="https://holistics-cdn.s3.amazonaws.com/docs/v3/data-format/data-format-string-to-html.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://holistics-cdn.s3.amazonaws.com/docs/v3/data-format/data-format-string-to-html.mp4" autoplay="autoplay" muted loop controls width="1548" height="974">
   </video>
 </figure>
 
@@ -112,7 +112,7 @@ If you format a field within the visualization settings of one report, that form
 In visualization settings, go to FORMAT. Here you can specify the data type and the data format for any field you drag into visualization settings.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/data-format/data-format-viz-settings-demo.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/data-format/data-format-viz-settings-demo.mp4" autoplay="autoplay" muted loop controls width="1674" height="974">
   </video>
 </figure>
 
@@ -134,7 +134,7 @@ To change the data format of a **Number** or **Date** type field:
 - Click on the drop-down box in Format, and choose a format value from the suggested options.
 
 <figure class='video-container'>
-  <video src="https://holistics-cdn.s3.amazonaws.com/docs/v3/data-format/data-format-official.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://holistics-cdn.s3.amazonaws.com/docs/v3/data-format/data-format-official.mp4" autoplay="autoplay" muted loop controls width="1920" height="986">
   </video>
 </figure>
 
@@ -150,7 +150,7 @@ For Number-type fields, you can customize:
 - **Separator style**: Specify what separator to use (comma or dot), and the function of the separator (decimal point or thousand separators)
 - **Currency**: Adding a prefixed symbol of any currency
 - **Percentage**: Adding the symbol % to the right of the number or convert that number to percentage.
-  ![](https://cdn.holistics.io/docs/v3/data-format/custom-format-v1.png)
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-format/custom-format-v1.png" width="597" height="466" />
 
 ### Date
 
@@ -158,6 +158,6 @@ For Date-type field, you can customize:
 - **Date style**: Specify a date style that matches your local style
 - **Separator style**: Specify the separator between the time units
 
-![](https://cdn.holistics.io/docs/v3/data-format/format-date.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-format/format-date.png" width="1204" height="1108" />
 
 If you need help with setting data format or want to request a new data format, please let us know via support@holistics.io. Thank you!
