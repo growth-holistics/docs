@@ -266,7 +266,7 @@ template: @vgl {
 
 On its own, `params` declaration does not do much, but it lays the foundation so that you can create interesting interactive effects with your chart. 
 
-Head over to **[Tutorial: Create Interactive Custom Charts](https://github.com/holistics/custom-chart-library)** to learn more.
+Head over to **[Tutorial: Create Interactive Custom Charts](/docs/create-interactive-custom-charts)** to learn more.
 
 
 #### `holisticsConfig` property
