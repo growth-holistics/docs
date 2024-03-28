@@ -25,9 +25,9 @@ Holistics works by connecting directly to your SQL database instead of storing y
 
     
 <img alt="Cache Mechanism" title="" src="https://cdn.holistics.io/docs/cache/cache2.png" width="697" height="347" />
-    
+
 What this means is that the data sent to the subsequent users will only be as fresh as the time the first user access the data. Even so, the subsequent user can choose to force reload or change the filter parameters and Holistics will send a new query to your database.
-    
+
 > **Note that**: When a **filter** is applied to the dashboard, a **new query** will be generated (based on the **WHERE** clause).
 >
 
