@@ -16,6 +16,12 @@ module.exports = {
   favicon: 'img/favicon.ico', //Tab Logo
   organizationName: 'holistics', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
+  scripts: [
+    {
+      src: '/js/tracking.js',
+      async: false,
+    },
+  ],
   stylesheets: [
     "https://fonts.googleapis.com/icon?family=Material+Icons",
   ],
