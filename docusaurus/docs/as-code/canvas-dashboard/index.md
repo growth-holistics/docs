@@ -45,8 +45,7 @@ Canvas Dashboard is the next-generation dashboard in Holistics, designed to empo
       className="wistia_embed"
       name="wistia_embed"
       msallowfullscreen=""
-      width="100%"
-      height="100%"
+      style={{ width: '100%', height: '100%' }}
     />
   </div>
 </div>
