@@ -30,7 +30,7 @@ A data model consists of:
 There are two types of data models in Holistics:
 
 - **[Table models](table-models.md):** Models created from existing tables in the database. 
-- **[Transform models](query-models.md):** Models created by writing SQL to select from tables or other SQL models
+- **[Query models](query-models.md):** Models created by writing SQL to select from tables or other query models
 
 To learn more about each Data Model type, click on the corresponding link.
 
