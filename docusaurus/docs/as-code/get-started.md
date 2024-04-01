@@ -1,7 +1,7 @@
 ---
 title: "Getting started with Holistics As-code (Holistics 4.0)"
 description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
-sidebar_label: Getting started
+sidebar_label: Overview
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -21,27 +21,13 @@ This documentation aims to guide you through the process of getting started with
 
 Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
 
-## Holistics 4.0 Demo Environment
-If you only want to try out Holistics 4.0 demo environment, please click [here](https://demo4.holistics.io/demo) or visit: https://demo4.holistics.io/demo
-
 <!-- You can toggle between AML Syntax/ SQL syntax when creating a new dimension/ measure.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/as-code/aml-toggle.png" width="1704" height="1218" /> -->
 
 ## Connect to Data Warehouse
 
-The first thing to do is to connect Holistics to your SQL database (usually data warehouse). This allows your analysts to run and validate the project setup and confirm that the expected results are returned.
-
-If you set up Holistics the first time, simply follow the in-app guide.
-
-If you're adding additional SQL connection, go to `Settings` ⇒ `Data Sources` ⇒ `New Data Source` and fill in your connection details.
-
-<img src="https://cdn.holistics.io/docs/get-started/datasource-setup.png" width="500" height="500"></img>
-
-
-
-In order to check which database Holistics supports natively and how to connect, you can refer to our document about [Connect Database](/docs/connect/connect.md).
-
+First, make sure you've [connected your database](/docs/connect/connect.md).
 
 ## Enable Development mode and start working on your project
 

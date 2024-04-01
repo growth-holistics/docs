@@ -31,18 +31,24 @@ Once you're ready, sign up for a trial, then head over to [Connect Database](/do
 
 If you want a step-by-step walkthrough of the software on a sample database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started.md). Here we show you step-by-step on how to build reports on Holistics using a movies database. -->
 
+## Sample Demo Environment
+
+You can also play around with a [sample demo enviroment](https://demo4.holistics.io/demo).
+
 ## Product Roadmap
 
-We improve our product regularly. Check out [Release Notes](https://releases.holistics.io) to see what have been released recently and what coming in the next few months.
+We improve our product regularly. Check out:
+* [Release Notes](/release-notes/) to see what have been released recently
+* [Public Roadmap](https://roadmap.holistics.io) to know what's coming next.
 
 ## User Community
 
 Don't just learn from us Holistics, learn from other Holistics users too :). Check out our [Community Forum](https://community.holistics.io) to:
 
-* **Get** updates on recent announcements and feature releases.
-* **Request** and vote for your favourite feature suggestions. This helps us prioritize the product better.
-* **Ask** other users on how to do a certain things.
-* **Learn** new tips and tricks on using Holistics
+* **Get** updates on recent announcements and feature releases
+* **Request** and vote for your favourite feature suggestions; this helps us prioritize the product better
+* **Ask** other users on how to do a certain things
+* **Learn** new tips and tricks on using Holistics.
 
 ## Using older version of Holistics?
 
