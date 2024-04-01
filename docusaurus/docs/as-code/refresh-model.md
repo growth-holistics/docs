@@ -1,6 +1,6 @@
 ---
-title: "Refresh an AML model"
-sidebar_label: 'Refresh an AML model'
+title: "Refresh Model"
+sidebar_label: 'Refresh Model'
 description: "Sync schema changes from your data warehouse with Refresh Model"
 ---
 ## Introduction

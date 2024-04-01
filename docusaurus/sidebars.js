@@ -84,10 +84,8 @@ module.exports = {
         "as-code/get-started",
         "as-code/development/project",
         "as-code/development/dev-prod-mode",
-        "as-code/refresh-model",
         "as-code/reporting-validation",
         // "as-code/development/index-aml-file",
-        "as-code/development/version-restore"
       ],
     },
     
@@ -114,6 +112,7 @@ module.exports = {
         "docs/relationships",
         "docs/data-types",
         //'docs/persist-model',
+        "as-code/refresh-model",
         {
           type: "category",
           label: "Advanced Modeling",
@@ -156,6 +155,7 @@ module.exports = {
       items: [
         "as-code/git-version-control/index",
         "as-code/git-version-control/external-git",
+        "as-code/development/version-restore",
       ],
     },
     {
