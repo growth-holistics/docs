@@ -1,9 +1,7 @@
 ---
 title: "How a project works in Holistics"
-sidebar_label: Holistics project
+sidebar_label: Holistics Project
 ---
-
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 ## What is a project?
 
