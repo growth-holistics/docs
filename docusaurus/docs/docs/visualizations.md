@@ -4,11 +4,6 @@ description: "Discover the comprehensive documentation on visualizations in Holi
 id: visualizations
 ---
 
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Data Exploration](how-data-exploration-works)
-:::
-
 Visualization is the representation of your raw data in graphical form.
 
 By default, Holistics displays your report data in a table. While this gives you a full view of your query result, sometimes interesting patterns only show themselves when you give them shapes and colors.
