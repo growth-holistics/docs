@@ -86,7 +86,7 @@ module.exports = {
         "as-code/development/dev-prod-mode",
         "as-code/refresh-model",
         "as-code/reporting-validation",
-        "as-code/development/index-aml-file",
+        // "as-code/development/index-aml-file",
         "as-code/development/version-restore"
       ],
     },
