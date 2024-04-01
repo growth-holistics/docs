@@ -76,19 +76,6 @@ module.exports = {
         // },
       ],
     },
-
-    {
-      type: "category",
-      label: "Development Workflow",
-      items: [
-        "as-code/get-started",
-        "as-code/development/project",
-        "as-code/development/dev-prod-mode",
-        "as-code/reporting-validation",
-        // "as-code/development/index-aml-file",
-      ],
-    },
-    
     {
       type: "category",
       label: "Data Modeling",
@@ -147,6 +134,17 @@ module.exports = {
         "as-code/aml/dataset",
         "docs/relationships-in-dataset",
         "as-code/dataset-view",
+      ],
+    },
+    {
+      type: "category",
+      label: "Development Workflow",
+      items: [
+        "as-code/get-started",
+        "as-code/development/project",
+        "as-code/development/dev-prod-mode",
+        "as-code/reporting-validation",
+        // "as-code/development/index-aml-file",
       ],
     },
     {
