@@ -5,7 +5,7 @@ sidebar_label: Version Restore
 ---
 
 ## Introduction
-Holistics supports restoring your AML project to a previous version. This feature lets you explore and make changes to data models, datasets and dashboards more freely without the fear of creating irreversible effects.
+Holistics supports restoring your code-based analytics project to a previous version. This feature lets you explore and make changes to data models, datasets and dashboards more freely without the fear of creating irreversible effects.
 
 :::info Note
 - **Version Restore maintains version history**. This feature creates a new version, so your version history is only appended, not deleted or modified.
@@ -16,10 +16,10 @@ Holistics supports restoring your AML project to a previous version. This featur
 
 ## How to restore a version
 
-To revert an AML project to a previous version, please follow these steps:
+To revert a project to a previous version, please follow these steps:
 ### Step 1: Go to Source Control
 
-Go to “Source control” tab on the left toolbar to view previous versions of your AML project.
+Go to “Source control” tab on the left toolbar to view previous versions of your project.
 
 <img alt="Source Control.png" title="" src="https://holistics-cdn.s3.amazonaws.com/version-control/source_control.png" width="1280" height="542" />
 
@@ -27,7 +27,7 @@ Go to “Source control” tab on the left toolbar to view previous versions of 
 
 Let’s say that you have a version which implements some undesirable changes, identify the version that comes immediately before.
 
-This is the version that you want to restore back to, because it contains the state of your AML project before the undesirable changes.
+This is the version that you want to restore back to, because it contains the state of your project before the undesirable changes.
 
 Double-check the content to make sure that you are restoring to the right version.
 
