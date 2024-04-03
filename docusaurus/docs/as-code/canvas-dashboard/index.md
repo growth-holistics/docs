@@ -1,8 +1,8 @@
 ---
-title: "What is Canvas Dashboard"
-description: "Index Page for Canvas Dashboard"
+title: "What is Canvas Dashboard?"
+description: "What is Canvas Dashboard?"
 slug: '/as-code/canvas-dashboard/'
-sidebar_label: Overview
+sidebar_label: What is Canvas Dashboard?
 ---
 
 Canvas Dashboard is the next-generation dashboard in Holistics, designed to empower your data storytelling with unparalleled flexibility and control.
