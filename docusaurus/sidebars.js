@@ -696,6 +696,7 @@ module.exports = {
                   label: "Window Functions",
                   items: [
                     "as-code/reference/running-total",
+                    "as-code/reference/running_total_all",
                     "as-code/reference/exact-period",
                     "as-code/reference/relative-period",
                     "as-code/reference/rank",
