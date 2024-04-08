@@ -9,6 +9,7 @@ module.exports = {
         "docs/difference",
         "docs/how-holistics-works",
         "docs/how-holistics-fits-data-stack",
+        "docs/philosophy",
         "docs/key-concepts",
         {
           type: "category",
