@@ -8,7 +8,7 @@ const PrismDark = require('./src/utils/prismDark');
 
 
 module.exports = {
-  title: 'Holistics Docs',
+  title: 'Holistics Docs (4.0)',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
   url: 'https://docs.holistics.io',
   baseUrl: '/',
@@ -62,7 +62,7 @@ module.exports = {
       searchParameters: {},
     },
     navbar: {
-      title: 'Holistics Docs',
+      title: 'Holistics Docs (4.0)',
       logo: {
         alt: 'Holistics',
         src: 'img/logo.png',
@@ -96,6 +96,11 @@ module.exports = {
           to: '/release-notes',
           label: 'Release Notes',
           position: 'left' 
+        },
+        {
+          href: 'https://docs-v3.holistics.io',
+          label: 'v3.0 Docs',
+          position: 'right',
         },
         {
           href: 'https://community.holistics.io',

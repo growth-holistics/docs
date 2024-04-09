@@ -55,4 +55,4 @@ Don't just learn from us Holistics, learn from other Holistics users too :). Che
 This documentation site covers Holistics 4.0. If you're using an earlier version, please refer to the following docs sites:
 
 -  [Docs for Holistics 2.0](https://docs-v2.holistics.io)
-- Docs for Holistics 3.0
+-  [Docs for Holistics 3.0](https://docs-v3.holistics.io)

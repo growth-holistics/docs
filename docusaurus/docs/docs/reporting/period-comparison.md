@@ -143,7 +143,6 @@ The following databases support Period Comparison:
 - MySQL
 - Microsoft SQL Server
 - Clickhouse
-  - *Note: Period Comparison for models created from Clickhouse database is currently a beta feature. It's still under development, due to the limitations in Clickhouse's JOIN operations.*
 
 ## On the Roadmap
 
