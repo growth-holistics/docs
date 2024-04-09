@@ -7,12 +7,11 @@ sidebar_label: "Introduction: Canvas Dashboard"
 
 ## What is Canvas Dashboard?
 
-Canvas Dashboard is one type of Holistics Analytics Page. It’s a curated collection of interactive [Analytic Blocks](https://www.notion.so/Create-and-edit-Canvas-Dashboard-2a46ca8b24454b1291fac81e30313483?pvs=21) on a blank canvas.
+Canvas Dashboard is one type of Holistics Analytics Page. It’s a curated collection of interactive [Analytic Blocks]() on a blank canvas.
 
 With Canvas Dashboard, you have greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond.
 
 Canvas Dashboard also incorporates [Analytics As-code](/as-code/3.0-vs-4.0#what-is-holistics-40-as-code) power, which enables declarative as-code definition, version control, and reusability.
-Canvas Dashboard is the next-generation dashboard in Holistics, designed to empower your data storytelling with unparalleled flexibility and control.
 
 <div
   className="wistia_responsive_padding"
