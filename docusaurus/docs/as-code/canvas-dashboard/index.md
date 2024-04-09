@@ -1,26 +1,19 @@
 ---
-title: "What is Canvas Dashboard?"
-description: "What is Canvas Dashboard?"
+title: "Introduction: Canvas Dashboard"
+description: "Introduction: Canvas Dashboard"
 slug: '/as-code/canvas-dashboard/'
-sidebar_label: What is Canvas Dashboard?
+sidebar_label: "Introduction: Canvas Dashboard"
 ---
 
+## What is Canvas Dashboard?
+
+Canvas Dashboard is one type of Holistics Analytics Page. It’s a curated collection of interactive [Analytic Blocks](https://www.notion.so/Create-and-edit-Canvas-Dashboard-2a46ca8b24454b1291fac81e30313483?pvs=21) on a blank canvas.
+
+With Canvas Dashboard, you have greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond.
+
+Canvas Dashboard also incorporates [Analytics As-code](/as-code/3.0-vs-4.0#what-is-holistics-40-as-code) power, which enables declarative as-code definition, version control, and reusability.
 Canvas Dashboard is the next-generation dashboard in Holistics, designed to empower your data storytelling with unparalleled flexibility and control.
 
-<div>
-  <h3>Canvas for Customization</h3>
-  <p>
-  Build striking dashboards that match your narrative with visualizations, filters, and texts as your building blocks. Freely add, remove, and rearrange blocks on blank canvas with pixel-perfect precision.
-  </p>
-</div>
-<div>
-  <h3>Build & Deploy to Production</h3> Build dashboards in Modeling layer and deploy your dashboards to production, while preventing in-progress changes disrupt end-users experience.
-</div>
-<div>
-  <h3>Dashboard Definition As Code</h3> Leverage your dashboard definition as code in AML for version control with Git integration, reusable components, and refactoring at scale.
-</div>
-
-<br />
 <div
   className="wistia_responsive_padding"
   style={{ padding: "56.25% 0 0 0", position: "relative" }}
@@ -51,7 +44,11 @@ Canvas Dashboard is the next-generation dashboard in Holistics, designed to empo
 </div>
 
 
-## Key differences between Canvas Dashboard and Dashboard 3.0   
+## Differences between Canvas dashboard and Dashboard 3.0
+
+:::info
+Canvas Dashboard is in Beta development phase. Additional functionalities and changes will continuously be rolled out.
+:::
 
 <table>
   <thead>
@@ -63,54 +60,95 @@ Canvas Dashboard is the next-generation dashboard in Holistics, designed to empo
   </thead>
   <tbody>
     <tr>
-      <td style={{fontWeight: 'bold' }} >Dashboard Layout</td>
-      <td>Canvas layout where visualizations can be freely arranged next to or on top of each other.</td>
-      <td>Grid-based layout where visualizations are structured in rows and columns.</td>
+        <td colspan="3" style={{ backgroundColor: 'beige' }}><b>Development</b></td>
     </tr>
     <tr>
-      <td style={{fontWeight: 'bold' }}>As-code and Software Engineering best practices</td>
-      <td>Support as-code definition defined in AML<br />Beside GUI, users can CRUD a dashboard by writing codes<br />- Can easily replicate and reuse a dashboard component<br />- Can support storing in Git and version control<br />- Can refactor at scale</td>
+      <td style={{fontWeight: 'bold' }} >Layout</td>
+      <td>Freely arrange visualizations, texts, filters, etc. anywhere on Canvas</td>
+      <td>Visualizations, texts are arranged onto a fixed-size grids. Filters and dashboard controls are always on top</td>
+    </tr>
+    <tr>
+      <td style={{fontWeight: 'bold' }}>As-code definition</td>
+      <td>Declarative AML as-code definition</td>
       <td>Not supported</td>
     </tr>
     <tr>
-      <td style={{fontWeight: 'bold' }}>Dashboard scaling & responsiveness</td>
-      <td>Keep the dashboard ratio. Allow users to zoom in/out the dashboard to fit their screen.<br />Control the size of canvas in pixels</td>
-      <td>Auto-resize the dashboard to fit the users’ screen. Dashboards may look differently on different screens</td>
-    </tr>
-    <tr style={{ backgroundColor: 'beige' }}>
-      <td>Interactivity</td>
-      <td></td>
-      <td></td>
+      <td style={{fontWeight: 'bold' }}>Reusability</td>
+      <td>Inherit AML’s reusability</td>
+      <td>Not supported</td>
     </tr>
     <tr>
-      <td style={{fontWeight: 'bold' }}>Filters</td>
-      <td>Support easy reset filters to default values</td>
-      <td>Manually reset filters to default values</td>
+      <td style={{fontWeight: 'bold' }}>Version control</td>
+      <td>Version control with Git integration</td>
+      <td>Not supported</td>
+    </tr>
+    <tr>
+      <td style={{fontWeight: 'bold' }}>Development experience</td>
+      <td>Develop dashboard in Modeling layer<br/>Changes are applied after deploying to production</td>
+      <td>Develop dashboard in Reporting layer<br/>Changes are automatically applied</td>
+    </tr>
+    <tr>
+        <td colspan="3" style={{ backgroundColor: 'beige' }}><b>View & Interaction</b></td>
+    </tr>
+    <tr>
+      <td style={{fontWeight: 'bold' }}>Responsiveness & Scaling</td>
+      <td>Keep the dashboard ratio. Allow users to zoom in/out the dashboard to fit their screen.<br/>Control the size of canvas in pixels</td>
+      <td>Auto-resize the dashboard to fit the users’ screen. Dashboards look differently in different screens </td>
+    </tr>
+    <tr>
+      <td style={{fontWeight: 'bold' }}>Dashboard controls: Filters, Period Comparison, Date Drills</td>
+      <td>Place anywhere within dashboard<br/>Support easy reset to default values</td>
+      <td>Always stay on top of dashboard<br/>Manually reset to default values</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Cross-filtering</td>
-      <td>Support ability to selectively apply/exclude cross-filtering to a subset of visualizations<br />Cross-filtering triggers when clicked on Apply controls</td>
-      <td>When enabled, cross-filtering is applied to the whole dashboard (among visualizations using the same datasets)<br />Cross-filtering automatically triggers on click</td>
+      <td>Support ability to selectively apply/exclude cross-filtering to a subset of visualizations<br/>Cross-filtering triggers when click on <code>Apply controls</code></td>
+      <td>When enabled, cross-filtering is applied to the whole dashboard (among visualizations using the same datasets)<br/>Cross-filtering automatically triggers on click</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Drill-through</td>
-      <td>Not available yet</td>
+      <td>Coming soon in Q2 2024</td>
       <td>Support Drill-through between multiple Dashboard 3.0</td>
     </tr>
-    <tr style={{ backgroundColor: 'beige' }}>
-      <td>Permission</td>
-      <td></td>
-      <td></td>
+    <tr>
+      <td style={{fontWeight: 'bold' }}>Export</td>
+      <td><strong>Export dashboard:</strong> Support export as PNG/PDF <br/><strong>Export visualizations:</strong> Coming soon in Q2 2024</td>
+      <td><strong>Export dashboard:</strong> Support export as PNG/PDF <br/><strong>Export visualizations:</strong> Support export as PDF/Excel/csv</td>
     </tr>
     <tr>
-      <td style={{fontWeight: 'bold' }}>CRUD a dashboard</td>
-      <td>Only Admin and Analyst can CRUD Canvas Dashboard in Modeling layer</td>
-      <td>Admin, Analyst, and Explorer can create a Dashboard 3.0 in their private space</td>
+      <td style={{fontWeight: 'bold' }}>Data Schedules</td>
+      <td>Coming soon in Q2 2024</td>
+      <td>Support send to Email / Slack / Google Sheets / SFTP</td>
     </tr>
     <tr>
-      <td style={{fontWeight: 'bold' }}>Explore a visualization</td>
-      <td>Admin, Analyst, and Explorer can explore a visualization in a dashboard, but cannot save the exploration result</td>
-      <td>Admin, Analyst, and Explorer can explore a visualization in a dashboard, and save the exploration results in dashboards in their private space</td>
+      <td style={{fontWeight: 'bold' }}>Data Alerts</td>
+      <td colspan="2">Support send alerts to Email / Slack / Webhook</td>
+    </tr>
+    <tr>
+      <td style={{fontWeight: 'bold' }}>Embedded Analytics</td>
+      <td colspan="2">Support create Embed Link in Dashboard Preferences</td>
+    </tr>
+    <tr>
+      <td style={{fontWeight: 'bold' }}>Explore data from dashboards</td>
+      <td><strong>Admin, Analyst, and Explorer</strong> can explore a visualization in a dashboard, but CANNOT save the exploration results</td>
+      <td><strong>Admin, Analyst, and Explorer</strong> can explore a visualization in a dashboard, and save the exploration results to another dashboard</td>
+    </tr>
+    <tr>
+      <td style={{fontWeight: 'bold' }}>Private dashboards</td>
+      <td>Not available yet</td>
+      <td><strong>Admin, Analyst, and Explorer</strong> can create new dashboards in private workspace</td>
     </tr>
   </tbody>
 </table>
+
+## FAQs
+### How can I get access to the Canvas Dashboard?
+
+Canvas Dashboard is in Beta development phase. To get access:
+
+- Ensure you are using Version 4.0. [Check your current version here](/docs/check-product-version)
+- Sign up for the beta program by filling out the form: [Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)
+
+### We're currently using Dashboard 3.0. What will happen to our existing dashboards when we gain access to the Canvas dashboard?
+
+There will be no changes. All existing Dashboard 3.0 remain unaffected. You can continue to create new Dashboard 3.0 in the Reporting layer as usual.
