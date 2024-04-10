@@ -7,7 +7,7 @@ sidebar_label: "Introduction: Canvas Dashboard"
 
 ## What is Canvas Dashboard?
 
-Canvas Dashboard is one type of Holistics Analytics Page. It’s a curated collection of interactive Analytic Blocks on a blank canvas.
+Canvas Dashboard is one type of Holistics Analytics Page. It’s a curated collection of interactive [Analytics Blocks](/as-code/canvas-dashboard/create-edit-canvas-dashboard#analytics-blocks-in-canvas-dashboard) on a blank canvas.
 
 With Canvas Dashboard, you have greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond.
 

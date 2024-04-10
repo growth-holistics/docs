@@ -251,8 +251,9 @@ module.exports = {
       type: "category",
       label: "Canvas Dashboard",
       items: [
-       "as-code/canvas-dashboard/index",
-       "as-code/canvas-dashboard/working-with-canvas",
+       "as-code/canvas-dashboard/intro-canvas-dashboard",
+       "as-code/canvas-dashboard/create-edit-canvas-dashboard",
+       "as-code/canvas-dashboard/interact-with-canvas-dashboard",
        "as-code/canvas-dashboard/reusable-components", 
       ]
     },
