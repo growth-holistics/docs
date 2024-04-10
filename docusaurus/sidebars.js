@@ -9,6 +9,7 @@ module.exports = {
         "docs/difference",
         "docs/how-holistics-works",
         "docs/how-holistics-fits-data-stack",
+        "docs/philosophy",
         "docs/key-concepts",
         {
           type: "category",
@@ -250,10 +251,17 @@ module.exports = {
     {
       type: "category",
       label: "Canvas Dashboard",
-      link: { type: "doc", id: "as-code/canvas-dashboard/index" },
       items: [
-       "as-code/canvas-dashboard/working-with-canvas",
-       "as-code/canvas-dashboard/reusable-components", 
+       "as-code/canvas-dashboard/intro-canvas-dashboard",
+       "as-code/canvas-dashboard/create-edit-canvas-dashboard",
+       "as-code/canvas-dashboard/interact-with-canvas-dashboard",
+      {
+        type: "category",
+        label: "Guides",
+        items: [
+          "as-code/canvas-dashboard/reusable-components"
+        ],
+      }
       ]
     },
     {
@@ -697,6 +705,7 @@ module.exports = {
                   label: "Window Functions",
                   items: [
                     "as-code/reference/running-total",
+                    "as-code/reference/running_total_all",
                     "as-code/reference/exact-period",
                     "as-code/reference/relative-period",
                     "as-code/reference/rank",

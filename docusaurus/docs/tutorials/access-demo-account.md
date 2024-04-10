@@ -3,7 +3,7 @@ title: "Access Demo Account"
 description: "Get access to our demo account to test out Holistics 3.0"
 ---
 :::info note
-This account is for testing Holistics 3.0 features only, and it will be deleted every Monday at 12:00 AM (UTC). Please make sure you do not keep any important data in this account.
+This account is for testing Holistics 4.0 features only, and it will be deleted every Monday at 12:00 AM (UTC). Please make sure you do not keep any important data in this account.
 :::a
 To access our sandbox account of a shared public instance, please click visit: **https://demo4.holistics.io/demo**
 
