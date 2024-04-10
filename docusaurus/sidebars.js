@@ -254,7 +254,13 @@ module.exports = {
        "as-code/canvas-dashboard/intro-canvas-dashboard",
        "as-code/canvas-dashboard/create-edit-canvas-dashboard",
        "as-code/canvas-dashboard/interact-with-canvas-dashboard",
-       "as-code/canvas-dashboard/reusable-components", 
+      {
+        type: "category",
+        label: "Guides",
+        items: [
+          "as-code/canvas-dashboard/reusable-components"
+        ],
+      }
       ]
     },
     {

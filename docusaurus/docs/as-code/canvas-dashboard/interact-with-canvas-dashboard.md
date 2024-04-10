@@ -5,10 +5,10 @@ description: "Interact with Canvas Dashboard"
 
 Similar to Dashboard 3.0, Canvas dashboard offers you a wide range of interactions:
 
-- Filters
-- Period Comparison
-- Date Drills
-- Cross-filtering
+- [Filters](/docs/filters/)
+- [Period Comparison](/docs/dashboard-period-comparison)
+- [Date Drill](/docs/date-drills)
+- [Cross-filtering](/docs/cross-filtering)
 - *Drill-through (coming soon)*
 
 ## Applying controls on Canvas Dashboard

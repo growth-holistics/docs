@@ -5,6 +5,12 @@ slug: '/as-code/canvas-dashboard/'
 sidebar_label: "Introduction: Canvas Dashboard"
 ---
 
+:::info
+This is a beta feature that's subject to additional functionalities and iterative changes.
+
+To get access, register your interest here: **[Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)**.
+:::
+
 ## What is Canvas Dashboard?
 
 Canvas Dashboard is one type of Holistics Analytics Page. It’s a curated collection of interactive [Analytics Blocks](/as-code/canvas-dashboard/create-edit-canvas-dashboard#analytics-blocks-in-canvas-dashboard) on a blank canvas.
@@ -44,10 +50,6 @@ Canvas Dashboard also incorporates [Analytics As-code](/as-code/3.0-vs-4.0#what-
 
 
 ## Differences between Canvas dashboard and Dashboard 3.0
-
-:::info
-Canvas Dashboard is in Beta development phase. Additional functionalities and changes will continuously be rolled out.
-:::
 
 <table>
   <thead>

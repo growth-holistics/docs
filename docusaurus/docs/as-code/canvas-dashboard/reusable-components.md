@@ -1,11 +1,11 @@
 ---
-title: "Reusable Visuals in Dashboard"
-description: "With Dashboards As Code, you can define and reuse visuals in dashboard like charts and filters."
+title: "Reusable Components in Canvas Dashboard"
+description: "With Canvas Dashboards As Code, you can define and reuse components in dashboard like charts and filters."
 ---
 
 ## Introduction
 
-With [Canvas Dashboards](/as-code/canvas-dashboard/), you can define reusable visuals and components within the dashboard. This doc goes through a simple example to demonstrate the reusability capability.
+With [Canvas Dashboard](/as-code/canvas-dashboard/), you can define reusable visuals and components within the dashboard. This doc goes through a simple example to demonstrate the reusability capability.
 
 ## The Setup
 
@@ -14,8 +14,8 @@ Let’s say you have a dashboard with the following syntax:
 ```js
 Dashboard {
   // metadata
-  title: 'My Dashboard'
-  description: 'My new 4.0 dashboard'
+  title: 'My Canvas Dashboard'
+  description: 'My new canvas dashboard'
 
   // collection of blocks
   block t1: TextBlock {
@@ -48,7 +48,7 @@ Dashboard {
   }
 
   // layout
-  layout: CanvasLayout {
+  view: CanvasLayout {
     width: 1200
     height: 1200
     margin: 10
@@ -96,9 +96,10 @@ Then you can create a new dashboard
 ```js
 Dashboard {
   title: 'My reused Dashboard'
-
+...
   block f1: myfilter
   block v1: myviz
+...
 }
 ```
 
