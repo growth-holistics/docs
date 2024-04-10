@@ -1,6 +1,6 @@
 ---
 title: "Create & Edit Canvas Dashboard"
-description: "Getting started with Canvas Dashboard"
+description: "Create & Edit Canvas Dashboard"
 ---
 
 ## Development workflow
