@@ -3,6 +3,7 @@ title: "Introduction: Canvas Dashboard"
 description: "Introduction: Canvas Dashboard"
 slug: '/as-code/canvas-dashboard/'
 sidebar_label: "Introduction: Canvas Dashboard"
+image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::info

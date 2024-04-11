@@ -1,6 +1,7 @@
 ---
 title: "Create & Edit Canvas Dashboard"
 description: "Create & Edit Canvas Dashboard"
+image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 ## Development workflow

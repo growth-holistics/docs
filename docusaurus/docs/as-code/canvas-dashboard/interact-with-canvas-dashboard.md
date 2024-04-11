@@ -1,6 +1,7 @@
 ---
 title: "Interact with Canvas Dashboard"
 description: "Interact with Canvas Dashboard"
+image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 Similar to Dashboard 3.0, Canvas dashboard offers you a wide range of interactions:
