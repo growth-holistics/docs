@@ -1,5 +1,5 @@
 ---
-title: 'Billing / Invoicing / Subscriptions'
+title: 'Billing and Invoicing'
 description: "This guide contains instructions for billing operations for Holistics customers"
 ---
 
@@ -16,13 +16,6 @@ Since the Billing Portal is independent from the rest of Holistics, **login cred
 To troubleshoot your login issues:
 1. Ensure that you have access to the Billing Portal. If you don't, you will need to request access first.
 2. If you forget your billing login information, reset your password by clicking on **Forgot Password?** in the Billing Portal page.
-
-<!-- ### I don't have access to Billing Portal. How can I request access?
-
-To gain access to the Billing Portal, you will need invitation from Holistics. There are 2 ways to request :
-
-### I have forgotten my Billing Portal password. How do I reset my Billing Portal password? -->
-
 
 ### What is a primary billing contact?
 Primary billing contacts are the main point of contact for all billing and invoicing purposes. Each company account can only have a single primary billing contact.
@@ -96,56 +89,3 @@ Yes. Your **primary billing contact** can send an in-app support ticket with the
 Please remind your secondary billing contacts to check their email inbox for the invite and accept it to enable access to the external billing portal. **Do note that external billing portal login is separate from Holistics' logins, and as such, a billing contact need not be a paid Holistics user.**
 
 If your primary billing contact is not currently an active user of Holistics, they can reach us via the public [Contact Us Form](https://www.holistics.io/contact-us/) and classify it as 'Billing and Commercial Issues'.
-
-
-# Subscription Matters
-## Checking your Usage
-
-### Object Usage  
-
-To see how many objects being counted in your plan, go to the [billing page](https://secure.holistics.io/manage/billing) and look under the **Usage Limit** panel.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/billing/objects-usage.png" width="5588" height="1992" />
-
-
-For a detailed breakdown on how your objects are being counted, click on **Usage Details**.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/billing.png" width="2364" height="1070" />
-
-### User Usage
-
-To see how many users being counted in your plan, go to the [billing page](https://secure.holistics.io/manage/billing) and look under the **Usage Limit** panel.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/billing/user-usage.png" width="5588" height="1992" />
-
-
-Please note that **both Active and Pending users** are counted towards the total users in your subscription plan. **Deleted or Public users** will not be counted. Refer to [**User Statuses**](../user-management#understand-the-user-status) for a detailed explanation on the differences between the user statuses in Holistics.
-
-### Adding Users or Objects to your Plan
-
-You can change your add-ons (such as additional objects or users) from within Holistics.
-On the [billing page within Holistics](https://secure.holistics.io/manage/billing):
-1. Scroll down to the add-ons section and toggle the number of additional users and/or objects you would like to purchase
-2. Click on 'Proceed to Payment' to complete payment on our external blling portal.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/guides/billing-add-object.png" width="2166" height="1230" />
-
-
-Do note that the price shown within the Holistics billing page is what you will have to pay monthly inclusive of the base plan price, not just the new add-ons. It will be reflected correctly when you make payment on the external billing portal.
-
-### My usage page is empty / I cannot find my account's usage
-
-You account may have a custom deal with Holistics, please contact our support team at support@holistics.io for more details.
-
-### Switching to Monthly or Annual Subscription
-<img alt="" title="" src="https://cdn.holistics.io/docs/billing/billing-page.png" width="2488" height="1456" />
-You can switch between monthly and annual subscriptions directly from the in-app billing page (for applicable plans). 
-
-Plese keep in the mind the following important points:
-- **Renewal Date Change**: Switching your subscription will change the renewal date to the current date.
-
-- **Pro-Rated Credits**: The previous subscription will be pro-rated, and the remaining value will be applied as credits toward the new subscription.
-
-
-For assistance or specific requests, contact your account manager or submit a support ticket in-app under the Subscription/Billing category.
-
