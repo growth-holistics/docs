@@ -23,7 +23,7 @@ Behind the scene, Holistics translate these operations into SQL queries and run 
 
 Read [How Holistics works](/docs/how-holistics-works.md), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
 
-You can also watch a short [2-minute Quickstart Video](https://www.youtube.com/watch?v=KwXBbJ9srwU) about Holistics.
+You can also watch a short [1-minute Quickstart Video](https://youtu.be/SpqazdqRThw) about Holistics.
 
 Once you're ready, sign up for a trial, then head over to [Connect Database](/docs/connect/connect.md) to learn how to connect to your SQL database.
 
