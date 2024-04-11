@@ -1,6 +1,6 @@
 ---
 title: "Create & Edit Canvas Dashboard"
-description: "Create & Edit Canvas Dashboard"
+description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
 image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
 ---
 
