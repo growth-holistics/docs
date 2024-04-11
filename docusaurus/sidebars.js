@@ -476,7 +476,6 @@ module.exports = {
         "docs/billing-and-subscriptions/subscribe-to-a-plan",
         "docs/billing-and-subscriptions/manage-subscription",
         "docs/billing-and-subscriptions/billing",
-        "docs/billing-and-subscriptions/proration",
       ],
     },
     
