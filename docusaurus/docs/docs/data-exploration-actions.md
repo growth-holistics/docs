@@ -36,27 +36,6 @@ For more information,, please refer to the [Business Calculation](/docs/business
 
 <img src="https://cdn.holistics.io/docs/fields-calculation/business-cal.png" width="600" height="600"></img>
 
-## Customizing Tooltips
-
-By default, when you hover over a point on a chart, it shows you the value and category of that point. However, you can also add extra fields to the tooltip to provide users with more context and details as they view the visualization.
-
-### How to set up
-
-To customize the chart tooltip, simply drag a field into the **Tooltip** area or create a new field there. Once a field is added to the tooltip, hovering over a data point on the visualization will show the values for those fields.
-
-All fields added to the **Tooltip** area will be treated as "measures". You can further customize a tooltip by changing the aggregation function as needed.
-
-<figure class='video-container'>
-  <video src="https://holistics-cdn.s3.amazonaws.com/docs/customizable_tooltip.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
-</figure>
-
-### Supported Visualizations
-
-Tooltip section is only available for following charts:
-
-- Line, Column, Bar, and Area Chart
-- Filled Map, Point Map
-- Pie, Funnel, and Pyramid Chart *(coming soon)*
 
 ## Filtering & Limiting Data
 ### Filtering Data

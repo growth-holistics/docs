@@ -331,6 +331,7 @@ module.exports = {
             "docs/custom-chart-tips-and-tricks",
           ],
         },
+        "docs/customizing-chart-tooltip",
         {
           label: "Formatting your Data",
           type: "category",
