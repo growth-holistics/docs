@@ -81,3 +81,5 @@ If your admins cannot access your plan details on the Billing & Usage page, you 
     - After you unsubscribe, or when your trial has expired, Holistics will retain your data for **180 days**. After that, the data would be removed from the system.
 - How will I be billed when I resume my paused subscription?
     - When you choose to resume a paused subscription, the pricing plan picks up where it left off. One notable **adjustment** is the **renewal date.** For instance, if your initial renewal date was the 1st of the month, and you pause your subscription with 15 days left, then resume it on the 8th of the month, the renewal date shifts to the 23rd. This adjustment ensures you are billed only for the active days of your subscription.
+- I cannot make any changes to my subscription, there is a pending invoice.
+    - Your subscription cannot be upgraded, downgraded, or cancelled while there are unpaid charges. Please make payment on your outstanding invoices.
