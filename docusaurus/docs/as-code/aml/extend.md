@@ -4,43 +4,48 @@ description: "This document describes how to use AML Extend to enhance reusabili
 sidebar_label: "AML Extend"
 ---
 
-## What is AML Extend?
+## Introduction
+AML Extend is a function that is applied on an analytics object to produce a new object that takes on the original properties.
 
-AML Extend is a way to extend an analytics object to create new objects.
-
-We make a distinction between two types of objects when using AML Extend:
-
-- **Base objects:** analytics objects in Holistics that you want to extend from.
-- **Extending objects:** analytics objects that are extending from base objects.
-
-AML Extend has several benefits for reusability:
-
-- When you make changes to the base objects, they will be propagated to all extending objects.
-- You can add new properties in the extending objects that do not exist in the base objects.
-- You can modify properties that the extending objects inherit from the base objects, without modifying the original properties.
-
-## How to use AML Extend?
-
-You can extend an object and define additional metrics or measures. You can also override existing dimensions or measures in the extending objects.
+Consider the following example where a User model is extended for two use cases with different requirements:
 
 ```tsx
 Model users {
-    // Details of these dimensions are skipped for brevity
+    // Details of these dimensions are omitted for brevity
 	dimension id {}	
 	dimension email {}
 	dimension signed_up_at {}
 	dimension first_logged_in {}
 }
 
+// Extend Users model and add a new dimension `activated_at`
 Model activatedUsers = users.extend({
+    // Details of this dimension are omitted for brevity
 	dimension activated_at {},
 })
 
+// Extend Users model and hide the dimension `email` from end users
 Model anonymizedUsers = users.extend({
-    // This does not override other attributes of this dimension
 	dimension email { hidden: true }
 })
 ```
+
+In this example, `users` is considered a base objects, where `activatedUsers` and `anonymizedUsers` are considered extending objects.
+
+As your Holistics project grows in size and complexity, you’ll likely encounter situations where it’s useful to define and extend new analytics logic based on existing ones to reduce duplication.
+
+Some use cases for AML Extend:
+- AML Extend is useful for adapting existing data models, datasets and dashboards for different purposes with slight modifications.
+- Implementing role-playing dimensions.
+- Defining a set of base models, datasets, dashboards and let different teams extend and build upon them.
+- Sharing best practices and design patterns across your data organization.
+
+## How Extend works
+
+AML Extend has the following properties:
+- **Inheritance**. When you edit properties in the base objects, and these changes will be propagated to all extending objects.
+- **Additive**. You can add new properties to the extending objects that do not exist in the base objects.
+- **Overriding**. You can modify properties that the extending objects inherit from the base objects, without modifying the original properties.
 
 ## Use cases for AML Extend
 
@@ -59,7 +64,6 @@ You can use AML Extend in the following way:
 ```tsx
 Model date {
   label: 'Dates'
-    // Details of these dimensions are skipped for brevity 
   dimension date {}
 }
 
@@ -87,7 +91,7 @@ The dataset exploration will look like this:
 
 ![Exploring with AML Extend](https://holistics-cdn.s3.amazonaws.com/docs/aml/aml_extend.png)
 
-### Let different teams see different data without duplication
+## Let different teams see different data without duplication
 
 Let’s say that you have a data model that represents employee information that you want to let the  HR department and the Finance department use for different purposes.
 
@@ -111,7 +115,6 @@ With AML Extend, you can define the base model for employee information:
 
 ```tsx
 Model employeeInfo {
-    // Details of these dimensions are skipped for brevity
 	dimension employeeID {}
 	dimension first_name {}
 	dimension last_name {}
