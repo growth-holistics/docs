@@ -4,20 +4,9 @@ description: "This document describes how to use AML Extend to enhance reusabili
 sidebar_label: "AML Extend"
 ---
 
-## Introduction
-
-As your Holistics project grows in size and complexity, you’ll likely encounter situations where it’s useful to define and extend new analytics logic based on existing ones to reduce duplication. 
-
-Here are some situations where having a reusability mechanism makes sense:
-
-- Implementing role-playing dimensions.
-- Adapting existing data models, datasets and dashboards for different purposes with slight modifications (users in different geographical locations may want the same data represented in different currencies).
-- Defining a set of base models, datasets, dashboards and let different teams extend and build upon them.
-- Sharing best practices and design patterns across your data organization.
-
 ## What is AML Extend?
 
-AML Extend is a function that is applied on an analytics object to produce a new object that takes on the original properties.
+AML Extend is a way to extend an analytics object to create new objects.
 
 We make a distinction between two types of objects when using AML Extend:
 
