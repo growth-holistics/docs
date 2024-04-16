@@ -25,6 +25,7 @@ You can extend an object and define additional metrics or measures. You can also
 
 ```tsx
 Model users {
+    // Details of these dimensions are skipped for brevity
 	dimension id {}	
 	dimension email {}
 	dimension signed_up_at {}
@@ -36,6 +37,7 @@ Model activatedUsers = users.extend({
 })
 
 Model anonymizedUsers = users.extend({
+    // This does not override other attributes of this dimension
 	dimension email { hidden: true }
 })
 ```
@@ -57,6 +59,7 @@ You can use AML Extend in the following way:
 ```tsx
 Model date {
   label: 'Dates'
+    // Details of these dimensions are skipped for brevity 
   dimension date {}
 }
 
@@ -108,6 +111,7 @@ With AML Extend, you can define the base model for employee information:
 
 ```tsx
 Model employeeInfo {
+    // Details of these dimensions are skipped for brevity
 	dimension employeeID {}
 	dimension first_name {}
 	dimension last_name {}
