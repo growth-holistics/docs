@@ -30,13 +30,13 @@ Model anonymizedUsers = users.extend({
 })
 ```
 
-In this example, `users` is considered a base objects, where `activatedUsers` and `anonymizedUsers` are considered extending objects.
+Without AML Extend, you would have to duplicate the model code multiple times, which is error-prone and requires careful maintenance.
 
-As your Holistics project grows in size and complexity, you’ll likely encounter situations where it’s useful to define and extend new analytics logic based on existing ones to reduce duplication.
+As your Holistics project grows in size and complexity, you’ll likely encounter similar situations where it’s useful to define and extend new analytics logic based on existing ones without duplication.
 
 Some use cases for AML Extend:
-- AML Extend is useful for adapting existing data models, datasets and dashboards for different purposes with slight modifications.
 - Implementing role-playing dimensions.
+- Adapting analytics objects (models, datasets, dashboards) for use cases that require slight modifications.
 - Defining a set of base models, datasets, dashboards and let different teams extend and build upon them.
 - Sharing best practices and design patterns across your data organization.
 
@@ -91,7 +91,7 @@ The dataset exploration will look like this:
 
 ![Exploring with AML Extend](https://holistics-cdn.s3.amazonaws.com/docs/aml/aml_extend.png)
 
-## Let different teams see different data without duplication
+### Let different teams see different data without duplication
 
 Let’s say that you have a data model that represents employee information that you want to let the  HR department and the Finance department use for different purposes.
 
