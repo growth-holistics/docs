@@ -44,11 +44,11 @@ Model users {
 
 Model activatedUsers = users.extend({
 	dimension activated_at {},
-});
+})
 
 Model anonymizedUsers = users.extend({
 	dimension email { hidden: true }
-});
+})
 ```
 
 ## Use cases for AML Extend
@@ -101,10 +101,10 @@ Let’s say that you have a data model that represents employee information that
 
 ```tsx
 Model employeeInfo {
-	dimension employeeID {},
-	dimension first_name {},
-	dimension last_name {},
-	dimension email {},
+	dimension employeeID {}
+	dimension first_name {}
+	dimension last_name {}
+	dimension email {}
 	dimension salary {}
 }
 ```
@@ -119,11 +119,11 @@ With AML Extend, you can define the base model for employee information:
 
 ```tsx
 Model employeeInfo {
-	dimension employeeID {},	
-	dimension first_name {},
-	dimension last_name {},
-	dimension email {},	
-	dimension salary {},
+	dimension employeeID {}
+	dimension first_name {}
+	dimension last_name {}
+	dimension email {}
+	dimension salary {}
 }
 ```
 
@@ -133,7 +133,7 @@ Then you can extend the base model and define additional dimensions or metrics f
 Model employeeInfoHR = employeeInfo.extend({
 	dimension employeeEngagementScore {}
 	dimension recruited_from {}
-});
+})
 
 // Add this model into a dataset and then expose the dataset to HR team
 ```
@@ -146,6 +146,6 @@ Model employeeInfoFinance = employeeInfo.extend({
 	dimension last_name { hidden: true }
 	dimension email { hidden: true }
 	dimension performanceMetric {}
-});
+})
 // Add this model into a dataset and then expose the dataset to Finance team
 ```
