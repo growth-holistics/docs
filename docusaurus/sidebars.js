@@ -592,6 +592,13 @@ module.exports = {
           link: { type: "doc", id: "as-code/data-format" },
           items: ["as-code/date-format", "as-code/number-format"],
         },
+        {
+          type: "category",
+          label: "AML Reusability",
+          items: [
+            "as-code/aml/extend"
+          ]
+        }
       ],
     },
     {
