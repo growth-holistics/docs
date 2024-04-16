@@ -565,7 +565,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "AML",
+      label: "AML (Modeling Language)",
       collapsed: false,
       link: { type: "doc", id: "as-code/aml-quick-reference" },
       items: [
@@ -604,7 +604,7 @@ module.exports = {
     {
       type: "category",
       collapsed: false,
-      label: "AQL",
+      label: "AQL (Querying Language)",
       link: { type: "doc", id: "as-code/amql/aql-expr" },
       items: [
         // Cheatsheet,
