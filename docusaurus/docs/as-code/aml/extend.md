@@ -4,7 +4,7 @@ description: "This document describes how to use AML Extend to enhance reusabili
 sidebar_label: "AML Extend"
 ---
 
-# Introduction
+## Introduction
 
 As your Holistics project grows in size and complexity, you’ll likely encounter situations where it’s useful to define and extend new analytics logic based on existing ones to reduce duplication. 
 
@@ -15,7 +15,7 @@ Here are some situations where having a reusability mechanism makes sense:
 - Defining a set of base models, datasets, dashboards and let different teams extend and build upon them.
 - Sharing best practices and design patterns across your data organization.
 
-# What is AML Extend?
+## What is AML Extend?
 
 AML Extend is a function that is applied on an analytics object to produce a new object that takes on the original properties.
 
@@ -30,7 +30,7 @@ AML Extend has several benefits for reusability:
 - You can add new properties in the extending objects that do not exist in the base objects.
 - You can modify properties that the extending objects inherit from the base objects, without modifying the original properties.
 
-# How to use AML Extend?
+## How to use AML Extend?
 
 You can extend an object and define additional metrics or measures. You can also override existing dimensions or measures in the extending objects.
 
@@ -51,9 +51,9 @@ Model anonymizedUsers = users.extend({
 });
 ```
 
-# Use cases for AML Extend
+## Use cases for AML Extend
 
-## Role-playing dimension
+### Role-playing dimension
 
 AML Extend enables you to implement role-playing dimensions in a concise way without duplication.
 
@@ -95,7 +95,7 @@ The dataset exploration will look like this:
 
 ![Exploring with AML Extend](https://holistics-cdn.s3.amazonaws.com/docs/aml/aml_extend.png)
 
-## Let different teams see different data without duplication
+### Let different teams see different data without duplication
 
 Let’s say that you have a data model that represents employee information that you want to let the  HR department and the Finance department use for different purposes.
 
