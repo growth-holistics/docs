@@ -19,12 +19,14 @@ Model users {
 }
 
 // Extend Users model and add a new dimension `activated_at`
+// highlight-next-line
 Model activatedUsers = users.extend({
     // Details of this dimension are omitted for brevity
 	dimension activated_at {},
 })
 
 // Extend Users model and hide the dimension `email` from end users
+// highlight-next-line
 Model anonymizedUsers = users.extend({
 	dimension email { hidden: true }
 })
@@ -60,11 +62,13 @@ Model date {
   dimension date {}
 }
 
+// highlight-next-line
 Model createdDate = date.extend({
 	label: "Created Date"
 	dimension date { label: "Created at" }
 })
 
+// highlight-next-line
 Model receivedDate = date.extend({
 	label: "Received Date"
 	dimension date { label: "Received at" }
@@ -119,6 +123,7 @@ Model employeeInfo {
 Then you can extend the base model and define additional dimensions or metrics for HR team.
 
 ```tsx
+// highlight-next-line
 Model employeeInfoHR = employeeInfo.extend({
 	dimension employeeEngagementScore {}
 	dimension recruited_from {}
@@ -130,6 +135,7 @@ Model employeeInfoHR = employeeInfo.extend({
 You can also extend the base model and hide irrelevant fields for Finance team. 
 
 ```tsx
+// highlight-next-line
 Model employeeInfoFinance = employeeInfo.extend({
 	dimension first_name { hidden: true }
 	dimension last_name { hidden: true }
