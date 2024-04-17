@@ -32,6 +32,8 @@ Model anonymizedUsers = users.extend({
 
 Without AML Extend, you would have to duplicate the model code multiple times, which is error-prone and requires careful maintenance.
 
+## Use cases for AML Extend
+
 As your Holistics project grows in size and complexity, you’ll likely encounter similar situations where it’s useful to define and extend new analytics logic based on existing ones without duplication.
 
 Some use cases for AML Extend:
@@ -39,15 +41,6 @@ Some use cases for AML Extend:
 - Adapting analytics objects (models, datasets, dashboards) for use cases that require slight modifications.
 - Defining a set of base models, datasets, dashboards and let different teams extend and build upon them.
 - Sharing best practices and design patterns across your data organization.
-
-## How Extend works
-
-AML Extend has the following properties:
-- **Inheritance**. When you edit properties in the base objects, and these changes will be propagated to all extending objects.
-- **Additive**. You can add new properties to the extending objects that do not exist in the base objects.
-- **Overriding**. You can modify properties that the extending objects inherit from the base objects, without modifying the original properties.
-
-## Use cases for AML Extend
 
 ### Role-playing dimension
 
@@ -145,3 +138,11 @@ Model employeeInfoFinance = employeeInfo.extend({
 })
 // Add this model into a dataset and then expose the dataset to Finance team
 ```
+
+
+## How Extend works
+
+AML Extend has the following properties:
+- **Inheritance**. When you edit properties in the base objects, and these changes will be propagated to all extending objects.
+- **Additive**. You can add new properties to the extending objects that do not exist in the base objects.
+- **Overriding**. You can modify properties that the extending objects inherit from the base objects, without modifying the original properties.
