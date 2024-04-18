@@ -8,11 +8,9 @@ This document aims to give an overview of all active product versions in Holisti
 **👉 [Check your current version](/docs/check-product-version)**
 
 
-## How many versions are there in Holistics?
+## Main Versions
 
-### Main Versions
-
-There are three main versions:
+There are three main Holistics versions:
 
 - **Version 2.0 (SQL Reporting)**: This version involves building reports directly by writing SQL. This version is no longer being actively developed.
 - **Version 3.0 (Modelling-based Reporting)**: The key differences in this version are our modeling-centric layer, self-service analytics, modelling/datasets-based reports. This version is no longer being actively developed.
@@ -107,7 +105,7 @@ To differentiate these three main versions in details, please take a glance at t
   </tr>
 </table>
 
-### Transitional Versions (Holistics 2.5 and 2.7)
+## Transitional Versions (Holistics 2.5 and 2.7)
 
 In the past, Holistics developed the two transitional versions to provide a stable release for 2.0 customers who were not yet ready to migrate to version 3.0.
 

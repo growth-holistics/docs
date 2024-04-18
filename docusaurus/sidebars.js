@@ -15,8 +15,10 @@ module.exports = {
           type: "category",
           // collapsed: false,
           label: "Product Versions",
-          link: {type: "doc", id: "docs/product-versions"},
+          // link: {type: "doc", id: "docs/product-versions"},
           items: [
+            {type: "doc", id: "docs/product-versions", label: "All Product Versions"},
+            "docs/check-product-version",
             "as-code/3.0-vs-4.0",
             "as-code/3.0-to-4.0-migration",
           ]
@@ -413,8 +415,7 @@ module.exports = {
     },
     
     // {
-    //   type: "category",
-    //   label: "2.0 to 3.0 Migration",
+    //   type: "category",Migration",
     //   items: [
     //     "docs/migrate-to-v3/intro",
     //     "faqs/holistics-2.7",
