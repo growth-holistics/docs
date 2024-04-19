@@ -88,7 +88,7 @@ The dataset exploration will look like this:
 
 ![Exploring with AML Extend](https://holistics-cdn.s3.amazonaws.com/docs/aml/aml_extend.png)
 
-### Let different teams see different data without duplication
+### Expose different data that contain the same information to different teams
 
 Let’s say that you have a data model that represents employee information that you want to let the  HR department and the Finance department use for different purposes.
 
@@ -145,10 +145,48 @@ Model employeeInfoFinance = employeeInfo.extend({
 // Add this model into a dataset and then expose the dataset to Finance team
 ```
 
-
 ## How Extend works
 
 AML Extend has the following properties:
 - **Inheritance**. When you edit properties in the base objects, and these changes will be propagated to all extending objects.
 - **Additive**. You can add new properties to the extending objects that do not exist in the base objects.
 - **Overriding**. You can modify properties that the extending objects inherit from the base objects, without modifying the original properties.
+
+
+AML extend will follow these steps when being used:
+1. Clone the object that is being extended. 
+2. Create a new extending object from the extending code.
+3. Merge and resolve any conflicts between these two objects. If a field is defined in both objects, AML always uses the version in the extending object (**overriding**).
+
+Example:
+
+```tsx
+Model users {
+	label: 'Users'
+	dimension id { ... }
+}
+
+// highlight-next-line
+Model activatedUsers = users.extend({
+	label: 'Activated users'
+  dimension activated_at { ... }
+})
+
+// Steps:
+// 1. Clone the "users" object into a new copy (users_cloned)
+// 2. Create a new extending object from the extending code block
+//    { 
+//      label: 'Activated users' 
+//      dimension activated_at { ... }
+//    }
+// 3. Merge users_cloned to the newly extending object. 
+// The 'label' field will be overrided by the new value.
+
+// Final result:
+Model {
+	label: 'Activated users'
+	dimension id { ... }
+	dimension activated_at { ... }
+}
+
+```
