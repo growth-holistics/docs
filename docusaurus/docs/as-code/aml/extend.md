@@ -207,7 +207,7 @@ Model activatedUsers = users.extend({
 //      dimension activated_at { ... }
 //    }
 // 3. Merge users_cloned to the newly extending object. 
-// The 'label' field will be overrided by the new value.
+// The 'label' field will be overridden by the new value.
 
 // Final result:
 Model {
