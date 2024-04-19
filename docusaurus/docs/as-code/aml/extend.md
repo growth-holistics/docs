@@ -59,6 +59,7 @@ You can use AML Extend in the following way:
 ```tsx
 Model date {
   label: 'Dates'
+  // Details of this dimension are omitted for brevity
   dimension date {}
 }
 
@@ -94,6 +95,7 @@ Let’s say that you have a data model that represents employee information that
 
 ```tsx
 Model employeeInfo {
+	// Details of this dimension are omitted for brevity
 	dimension employeeID {}
 	dimension first_name {}
 	dimension last_name {}
@@ -112,6 +114,7 @@ With AML Extend, you can define the base model for employee information:
 
 ```tsx
 Model employeeInfo {
+	// Details of this dimension are omitted for brevity
 	dimension employeeID {}
 	dimension first_name {}
 	dimension last_name {}
@@ -143,6 +146,30 @@ Model employeeInfoFinance = employeeInfo.extend({
 	dimension performanceMetric {}
 })
 // Add this model into a dataset and then expose the dataset to Finance team
+```
+
+### Combining values from a base model in extending model
+
+Let's say that you have a product model that contains a description dimension, and you want to truncate this to the first 50 characters.
+
+You can use SQL to re-define the dimension definition in AML Extend like this:
+
+```tsx
+Model product {
+    // Details of this dimension are omitted for brevity
+	dimension product_description {
+		// Other propreties are omitted for brevity
+		defnition: @sql {{ #SOURCE.product_description }};;
+	}
+}
+
+// highlight-next-line
+Model productWithShortDescription = product.extend({
+	dimension product_description {
+    	definition: @sql left({{#SOURCE.product_description}}, 50);;
+  }
+})
+
 ```
 
 ## How Extend works
@@ -190,3 +217,7 @@ Model {
 }
 
 ```
+
+## Which analytics objects can I use AML Extend on?
+
+AML Extend is designed to work with data models, datasets, dashboard elements and other as-code elements.
