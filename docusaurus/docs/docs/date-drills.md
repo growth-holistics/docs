@@ -141,7 +141,7 @@ There are two requirements for Date Drill to be available:
 
 ### Dashboard Date Drill mapping
 
-Each widget can be mapped to only one Dashboard PoP (Period-over-Period) at the same time.
+Each widget can be mapped to only one Dashboard Date Drill at the same time.
 
 ### Widget vs. Dashboard Date Drill interaction
 
