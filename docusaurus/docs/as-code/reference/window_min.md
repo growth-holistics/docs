@@ -36,7 +36,7 @@ window_min(count(users.id), order: users.created_at | month(), reset: users.gend
   :::warning
   If the specified order does not uniquely identify rows, the result of the function can be non-deterministic. For example, if you use `order: users.age`, and there are multiple users with the same age in the same partition, the result can be unexpected.
   :::
-- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. Alias: `reset`. If partitions are not specified:
+- `partition` or `reset` (**repeatable**, **optional**): A field that is used for partitioning the table. If partitions are not specified:
   - If `order` is specified, the table will be partitioned by all other grouping columns.
   - If `order` is not specified, the table will be considered as a single partition.
 
