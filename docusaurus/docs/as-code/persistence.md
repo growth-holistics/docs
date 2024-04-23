@@ -261,16 +261,21 @@ Model Persistence persists the data as **physical tables** in your Data Warehous
 Thus, you can apply table optimization features provided by your Data Warehouse to improve the performance of the persisted tables.  
 
 For example, a Data Warehouse may provide these features:
-* Indexing
-* Clustering
-* Partitioning
-* SORTKEY, DISTKEY (Redshift)
+* Indexing ([Postgresql](https://www.postgresql.org/docs/current/sql-createindex.html), [ClickHouse](https://clickhouse.com/docs/en/optimize/skipping-indexes), [MySql](https://dev.mysql.com/doc/refman/8.3/en/create-index.html), [SqlServer](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-index-transact-sql), etc.)
+* Clustering ([Snowflake](https://docs.snowflake.com/en/user-guide/tables-clustering-keys#defining-a-clustering-key-for-a-table), [BigQuery](https://cloud.google.com/bigquery/docs/creating-clustered-tables), etc.)
+* Partitioning ([BigQuery](https://cloud.google.com/bigquery/docs/creating-partitioned-tables), [Postgresql](https://www.postgresql.org/docs/current/ddl-partitioning.html), etc.)
+* SORTKEY, DISTKEY ([Redshift](https://docs.aws.amazon.com/redshift/latest/dg/r_CREATE_TABLE_NEW.html))
+* Table Engines ([ClickHouse](https://clickhouse.com/docs/en/engines/table-engines), [MySql](https://dev.mysql.com/doc/refman/8.3/en/storage-engines.html), etc.)
 * etc.
 
-Such features can be applied using:
-* [Custom Persistence DDL](#custom-persistence-ddl)
+Such features can be applied using [Custom Persistence DDL](#custom-persistence-ddl).
 
 ### Custom Persistence DDL
+
+:::info Closed Beta
+Custom Persistence DDL is currently in Closed Beta.
+:::
+
 #### Usage
 By declaring the `custom_ddl` (Custom Data Definition Language) for a Persistence, you can customize the way the persistence table is created in your Data Warehouse.  
 
@@ -330,13 +335,14 @@ Model orders_fact {
 
 Let's break down the `custom_ddl` AML parameter:
 * It is a SQL DDL string and hence should be declared using `@sql` syntax.
-  * The exact syntax/dialect corresponds to the Data Warehouse of the Model. For example, if your Model's source is Postgresql, you need to use Postgresql DDL dialect.
+  * The exact syntax/dialect corresponds to the Data Warehouse of the Model. For example, if your Model's source is Postgresql, you need to use [Postgresql DDL dialect](https://www.postgresql.org/docs/current/sql-createtable.html).
 * It provides these template variables:
-  * `persisted_table`: Name of the physical table where our Model will be persisted into.
-    * Your DDL **must** use this table name so that Holistics can query it properly.
-  * `index_name`: A uniquely generated index name. It will be unique for every _instance_ of usage.
-    * This helps you conveniently create many indexes without having to worry about index name collision.
-  * `parsed_query`: The final query/SQL generated from your Model.
+
+  Variable            | Description
+  --------------      | ------------
+  `parsed_query`      | The final query/SQL generated from the Model.
+  `persisted_table`   | Name of the physical table where the Model will be persisted into.<br/>Your DDL **must** use this table name so that Holistics can query it properly.
+  `index_name`        | A uniquely generated index name. It will be unique for _every instance_ of usage.<br/>This helps you conveniently create many indexes without having to worry about index name collision.
 
 For the above example `custom_ddl`, Holistics will run this query when executing the Model Persistence:
 ```sql
@@ -395,6 +401,25 @@ CREATE INDEX idx_cfe6ad4d54928ec97888505ccc0bf6db ON "persisted"."order_master__
 #### Using templates
 In Holistics AML editor, after typing `custom_ddl: ` (with the colon), use `Ctrl + Space` to list and use the built-in `custom_ddl` templates.
 <img src="https://cdn.holistics.io/docs/aml/custom_ddl_template.gif" width="1019" height="566" />
+
+#### Supported Data Warehouses
+Currently, Custom Persistence DDL supports these Data Warehouses:
+* BigQuery
+* ClickHouse
+* MySql
+* Postgresql
+* Redshift
+* Snowflake
+* SqlServer
+
+#### Incremental Persistence Caveat
+`custom_ddl` is only applied when **creating** the persistence table.
+Thus, for Incremental Persistences, it will only be executed once **in the first run** of the Incremental Persistence.  
+
+As a result, _updating_ the `custom_ddl` of an (already-persisted) Incremental Persistence _won't have any effect_.  
+
+To effectively change how the table of an Incremental Persistence is created, the existing persisted table must be dropped first.
+In future releases of Holistics, we will try to make it more convenient to reset the table creation of Incremental Persistences.
 
 
 ## When will the persisted table be invalidated?
