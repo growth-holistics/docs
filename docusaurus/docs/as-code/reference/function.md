@@ -82,24 +82,17 @@ Except for `case when` function, the rest of the logical functions are only avai
 ### [Time Intelligence Functions](/as-code/reference/time-intelligence-functions)
 Time intelligence functions process date/time value such as truncating a timestamp or extracting a subfield from a date or time value.
 
-:::warning
-Currently, Holistics only supports `epoch` function. Other functions are not available.
-:::
-
-| Function | Syntax | Purpose |
-| --- | --- | --- |
-| [epoch](/as-code/reference/time-intelligence-functions#epoch) | `epoch(date); epoch(datetime)` | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
-| [date_trunc](/as-code/reference/time-intelligence-functions#date_trunc) | `date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute')` | Truncate a TIMESTAMP on secific date part |
-| [now](/as-code/reference/time-intelligence-functions#now) | `now()` | Returns current timestamp |
-| [day](/as-code/reference/time-intelligence-functions#day) | `day()` | Extract the day from a given timestamp |
-| [month](/as-code/reference/time-intelligence-functions#month) | `month()` | Extract the month from a given timestamp |
-| [year](/as-code/reference/time-intelligence-functions#year) | `year()` | Extract the year from a given timestamp |
-| [quarter](/as-code/reference/time-intelligence-functions#quarter) | `quarter()` | Extract the quarter from a given timestamp |
-| [week](/as-code/reference/time-intelligence-functions#week) | `week()` | Extract the week from a given timestamp |
-| [hour](/as-code/reference/time-intelligence-functions#hour) | `hour()` | Extract the hour from a given timestamp |
-| [minute](/as-code/reference/time-intelligence-functions#nminute) | `minute()` | Extract the minute from a given timestamp |
-| [week_day](/as-code/reference/time-intelligence-functions#week_day) | `week_day()` | Return the day number of a specific date (within a week) |
-| [week_num](/as-code/reference/time-intelligence-functions#week_num) | `week_num()` | Return the week number of a specific date (within a year) |
+| Function                                                                | Syntax                                | Purpose                                                                                                   |
+|-------------------------------------------------------------------------|---------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| [epoch](/as-code/reference/time-intelligence-functions#epoch)           | `epoch(date); epoch(datetime)`        | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
+| [date_trunc](/as-code/reference/time-intelligence-functions#date_trunc) | `date_trunc(datetime, datetime_part)` | Truncate a datetime to the granularity of `datetime_part`                                                 |
+| [day](/as-code/reference/time-intelligence-functions#day)               | `day()`                               | Truncate a datetime to the day granularity                                                                |
+| [month](/as-code/reference/time-intelligence-functions#month)           | `month()`                             | Truncate a datetime to the month granularity                                                              |
+| [year](/as-code/reference/time-intelligence-functions#year)             | `year()`                              | Truncate a datetime to the year granularity                                                               |
+| [quarter](/as-code/reference/time-intelligence-functions#quarter)       | `quarter()`                           | Truncate a datetime to the quarter granularity                                                            |
+| [week](/as-code/reference/time-intelligence-functions#week)             | `week()`                              | Truncate a datetime to the week granularity                                                               |
+| [hour](/as-code/reference/time-intelligence-functions#hour)             | `hour()`                              | Truncate a datetime to the hour granularity                                                               |
+| [minute](/as-code/reference/time-intelligence-functions#nminute)        | `minute()`                            | Truncate a datetime to the minute granularity                                                             |
 
 ### [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions)
 Null/Zero handling functions make working with null and zero values easier.
@@ -108,5 +101,5 @@ Null/Zero handling functions make working with null and zero values easier.
 | --- | --- | --- |
 | [coalesce](/as-code/reference/null-and-zero-functions#coalesce) | `coalesce(value1, value2, [,...])` | returns the first non-null value in a list |
 | [nullif](/as-code/reference/null-and-zero-functions#nullif) | `nullif(expr1, expr2)` | returns NULL if two expressions are equal, otherwise, it returns the first expression. |
-| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)` | Equivalent to the division operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
+| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)` | Equivalent to the division granulity operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 

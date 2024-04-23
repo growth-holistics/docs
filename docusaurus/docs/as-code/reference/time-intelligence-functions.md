@@ -55,7 +55,15 @@ date_trunc(orders.created_at, 'minute')
 
 **Description**
 
-Truncate a date/datetime value to a specified part. The supported parts are: 'day', 'month', 'year', 'quarter', 'week', 'hour', 'minute'.
+Truncates a `date`/`datetime` value to the granularity of `datetime_part`. The `datetime` value is rounded to the beginning of `datetime_part`. The supported parts are:
+
+- `'day'`: The day in the Gregorian calendar year that contains the `datetime` value.
+- `'week'`: The first day of the week in the week that contains the `datetime` value. Weeks begin on the day that was set in` your [Week Start Day Setting](/docs/datetimes/week-start-day)
+- `'month'`: The first day of the month in the month that contains the `datetime` value.
+- `'quarter'`: The first day of the quarter in the quarter that contains the `datetime` value.
+- `'year'`: The first day of the year in the year that contains the `datetime` value.
+- `'hour'`: The hour in the day that contains the `datetime` value.
+- `'minute'`: The minute in the hour that contains the `datetime` value.
 
 :::tip
 All date part has a corresponding short-hand truncate function. Examples below will use the short-hand version.
