@@ -24,19 +24,20 @@ Depends on what story you want to tell with your data, and the values of your da
 A linear trend line shows if your data is generally **increasing or decreasing at a constant rate.**
 You can also stick to linear when you just want to show the overall increasing or decreasing direction of your data overtime.
 
-![Untitled](https://holistics-cdn.s3.amazonaws.com/trendline/trendline-linear.png)
-    
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/trendline/trendline-linear.png" width="1280" height="561" />
+
 ### Logarithmic
 This is useful when things are **growing or shrinking really fast at first, then slow down** and eventually flatten out. It works for both positive and negative values.
 
-![Untitled](https://holistics-cdn.s3.amazonaws.com/trendline/trendline-logarithmic.png)
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/trendline/trendline-logarithmic.png" width="1280" height="561" />
 
 ### Power
 Think of a curved line that shows something **increasing faster and faster over time**. Imagine a car speeding up. This is useful for data that grows quickly at first and keeps accelerating. You cannot create a power trend line if your data contains zero or negative values.
 
-![Untitled](https://holistics-cdn.s3.amazonaws.com/trendline/trendline-power.png)
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/trendline/trendline-power.png" width="1280" height="561" />
+
 
 ### Exponential
 Imagine a steep curved line, like rocket launching speed or user’s productivity when first using Holistics 😉 This is useful when things are **growing or shrinking incredibly fast at first, then the speed of change keeps increasing**. An exponential trend line won’t work if your data contains zero or negative values.
 
-![Untitled](https://holistics-cdn.s3.amazonaws.com/trendline/trendline-exponential.png)
+<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/trendline/trendline-exponential.png" width="1280" height="561" />
