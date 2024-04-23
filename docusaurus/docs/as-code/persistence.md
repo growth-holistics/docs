@@ -129,7 +129,7 @@ Model cancelled_orders {
 }
 ```
 
-### How does incremental persistence work in 4.0
+#### How incremental persistence works
 
 For now, users will need to specify the incremental column in the Persistence config in order for the Incremental Persistence to run as expected.
 
@@ -139,7 +139,7 @@ After specifying the incremental column, when the persistence is triggered, the 
 SELECT * FROM ( model query here ) WHERE [[ incremental_column > {{ max_value }} ]]
 ```
 
-**Note**: this incremental mechanism might not be too optimal at the moment since the persistence condition cannot be customized. In the future, we might allow users to customize their own incremental persistence conditions.
+**Note**: Currently, the persistence condition cannot be customized. In the future, we might allow users to customize their own incremental persistence conditions.
 
 ## Set Persistence trigger
 
@@ -255,6 +255,147 @@ Thus:
 - `Schedule { models: [D] }` A will still be rebuilt even if B uses the `'reuse'` strategy since C uses the `'rebuild'` strategy.
 - `Schedule { models: [B] }` will rebuild B, since the direct trigger won't respect the `on_cascade: 'reuse'` strategy (because it's not a cascade trigger).
 - `[Schedule { models: [A] }, Schedule { models: [B] }]` here since A and B belong to different pipelines, A will always be rebuilt regardless of B.
+
+## Persistence Table Optimizations
+Model Persistence persists the data as **physical tables** in your Data Warehouse.  
+Thus, you can apply table optimization features provided by your Data Warehouse to improve the performance of the persisted tables.  
+
+For example, a Data Warehouse may provide these features:
+* Indexing
+* Clustering
+* Partitioning
+* SORTKEY, DISTKEY (Redshift)
+* etc.
+
+Such features can be applied using:
+* [Custom Persistence DDL](#custom-persistence-ddl)
+
+### Custom Persistence DDL
+#### Usage
+By declaring the `custom_ddl` (Custom Data Definition Language) for a Persistence, you can customize the way the persistence table is created in your Data Warehouse.  
+
+For example, given this query model:
+```jsx
+Model orders_fact {
+  type: 'query'
+  query: @sql
+    select
+      {{#o.id}} as order_id
+      , {{#o.user_id}}
+      , {{#o.status }}
+      , {{#o.created_at}} as order_created_at
+      , {{#o.delivery_attempts}}
+      , {{#o.discount}}
+      , {{#oi.quantity}}
+      , {{#p.id}} as product_id
+      , {{#p.price}}
+      , {{#p.merchant_id}}
+    from {{ #ecommerce_order_items AS oi }}
+    left join {{ #ecommerce_orders AS o }} on {{#oi.order_id}} = {{#o.id}}
+    left join {{ #ecommerce_products AS p }} on {{#oi.product_id}} = {{#p.id}}
+  ;;
+  // other Model configs...
+}
+```
+
+We can declare a `custom_ddl` like this to add **indexes** to the persisted table:
+```jsx
+Model orders_fact {
+  type: 'query'
+  query: @sql
+    /* see sql above */
+  ;;
+
+  persistence: FullPersistence {
+    schema: 'persisted'
+
+    // BEGIN custom_ddl declaration
+    custom_ddl: @sql
+      /* Run parsed_query and persist it into persisted_table */
+      CREATE TABLE {{ persisted_table }}
+      AS {{ parsed_query }};
+
+      /* Add indexes to the persisted_table */
+      CREATE INDEX {{ index_name }} ON {{ persisted_table }} (order_created_at);
+      CREATE INDEX {{ index_name }} ON {{ persisted_table }} ((order_created_at::date));
+      CREATE INDEX {{ index_name }} ON {{ persisted_table }} (user_id);
+      CREATE INDEX {{ index_name }} ON {{ persisted_table }} (status);
+      CREATE INDEX {{ index_name }} ON {{ persisted_table }} (product_id);
+      CREATE INDEX {{ index_name }} ON {{ persisted_table }} (merchant_id);
+      CREATE INDEX {{ index_name }} ON {{ persisted_table }} (order_id, product_id);
+    ;;
+    // END custom_ddl declaration
+  }
+```
+
+Let's break down the `custom_ddl` AML parameter:
+* It is a SQL DDL string and hence should be declared using `@sql` syntax.
+  * The exact syntax/dialect corresponds to the Data Warehouse of the Model. For example, if your Model's source is Postgresql, you need to use Postgresql DDL dialect.
+* It provides these template variables:
+  * `persisted_table`: Name of the physical table where our Model will be persisted into.
+    * Your DDL **must** use this table name so that Holistics can query it properly.
+  * `index_name`: A uniquely generated index name. It will be unique for every _instance_ of usage.
+    * This helps you conveniently create many indexes without having to worry about index name collision.
+  * `parsed_query`: The final query/SQL generated from your Model.
+
+For the above example `custom_ddl`, Holistics will run this query when executing the Model Persistence:
+```sql
+/* Run parsed_query and persist it into persisted_table */
+CREATE TABLE "persisted"."order_master__H518f24_T1923344"
+AS select 
+  "o"."id" as order_id
+  , "o"."user_id"
+  , "o"."status"
+  , "o"."created_at" as order_created_at
+  , "o"."delivery_attempts"
+  , "o"."discount"
+  , "oi"."quantity"
+  , "oi"."product_id"
+  , "p"."price"
+  , "p"."merchant_id"
+  , "oi"."order_id" as test_broken
+from (
+  SELECT
+    "ecommerce_order_items"."quantity" AS "quantity",
+    "ecommerce_order_items"."product_id" AS "product_id",
+    "ecommerce_order_items"."order_id" AS "order_id"
+  FROM
+    "ecommerce"."order_items" "ecommerce_order_items"
+) AS "oi" 
+left join (
+  SELECT
+    "ecommerce_orders"."id" AS "id",
+    "ecommerce_orders"."user_id" AS "user_id",
+    "ecommerce_orders"."status" AS "status",
+    "ecommerce_orders"."created_at" AS "created_at",
+    "ecommerce_orders"."delivery_attempts" AS "delivery_attempts",
+    "ecommerce_orders"."discount" AS "discount"
+  FROM
+    "ecommerce"."orders" "ecommerce_orders"
+) AS "o" on "oi"."order_id" = "o"."id"
+left join (
+  SELECT
+    "ecommerce_products"."price" AS "price",
+    "ecommerce_products"."merchant_id" AS "merchant_id",
+    "ecommerce_products"."id" AS "id"
+  FROM
+    "ecommerce"."products" "ecommerce_products"
+) AS "p" on "oi"."product_id" = "p"."id";
+
+/* Add indexes to the persisted_table */
+CREATE INDEX idx_7bfbea69fc9f7ad857259e007c5ebba7 ON "persisted"."order_master__H518f24_T1923344" (order_created_at);
+CREATE INDEX idx_65bca19291cce8af52e3c56326a6d673 ON "persisted"."order_master__H518f24_T1923344" ((order_created_at::date));
+CREATE INDEX idx_c1cb8848fe960f11867dca397eeec9d5 ON "persisted"."order_master__H518f24_T1923344" (user_id);
+CREATE INDEX idx_2043e1826d0198f8eb310900e11a20ae ON "persisted"."order_master__H518f24_T1923344" (status);
+CREATE INDEX idx_684ba1e7d8dbaa8ec7c1b4279e22be64 ON "persisted"."order_master__H518f24_T1923344" (product_id);
+CREATE INDEX idx_7a74a60d164ccc9a2ed726c63c90d2ec ON "persisted"."order_master__H518f24_T1923344" (merchant_id);
+CREATE INDEX idx_cfe6ad4d54928ec97888505ccc0bf6db ON "persisted"."order_master__H518f24_T1923344" (order_id, product_id);
+```
+
+#### Using templates
+In Holistics AML editor, after typing `custom_ddl: ` (with the colon), use `Ctrl + Space` to list and use the built-in `custom_ddl` templates.
+<img src="https://cdn.holistics.io/docs/aml/custom_ddl_template.gif" width="1019" height="566" />
+
 
 ## When will the persisted table be invalidated?
 
