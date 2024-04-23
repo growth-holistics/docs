@@ -114,7 +114,8 @@ module.exports = {
         "docs/business-calculation",
         // 'docs/explore-data',
         "docs/query-editor",
-        "docs/filter-with-condition-group"
+        "docs/filter-with-condition-group",
+        "docs/trend-line"
         // 'docs/widgets',
       ],
     },
