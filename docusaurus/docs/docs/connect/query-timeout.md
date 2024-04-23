@@ -8,7 +8,7 @@ Sometimes your query takes too much time and resource. With this setting, you ca
 
 Open the data source setting and enter the limit time in milliseconds:
 
-![](https://cdn.holistics.io/docs/readme/3ab7f76-5752cb7-QueryTimeout.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3ab7f76-5752cb7-QueryTimeout.png" width="590" height="749" />
 
 # How It Works
 

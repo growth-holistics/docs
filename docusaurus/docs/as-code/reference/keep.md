@@ -226,8 +226,8 @@ Dataset ecommerce {
 
 Result:
 
-![keep-01](https://cdn.holistics.io/docs/keep-01.png)
+<img alt="keep-01" title="" src="https://cdn.holistics.io/docs/keep-01.png" width="2000" height="1042" />
 
 Even when we add another dimension like Order Status, the Customer AOV metric will still only be calculated for Customers, and remain unaffected by the new dimension:
 
-![keep-02](https://cdn.holistics.io/docs/keep-02.png)
+<img alt="keep-02" title="" src="https://cdn.holistics.io/docs/keep-02.png" width="2000" height="923" />

@@ -9,7 +9,7 @@ For example, you have 2 models `users` and `orders`, the relationship between th
 
 The **Show rows with no data** feature let you include data rows and columns that don't contain measure data (blank measure values).
 
-![Show Items With No Data](https://cdn.holistics.io/docs/dataset/show-items-with-no-data.png)
+<img alt="Show Items With No Data" title="" src="https://cdn.holistics.io/docs/dataset/show-items-with-no-data.png" width="702" height="587" />
 
 ## How to set up?
 
@@ -17,11 +17,11 @@ In order to include items with no data, you can toggle on the option `Show rows
  under `STYLE` > `Others` in our Visualization Settings. Please refer to the video below:
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
 </figure>
 
 <!--<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls width="1280" height="720"></video>
 </figure> -->
 
 ## Related topics

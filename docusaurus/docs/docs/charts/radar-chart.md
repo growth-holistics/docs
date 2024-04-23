@@ -10,7 +10,7 @@ Radar Chart is a visually striking means to show outliers and commonality betwee
 
 Radar Chart is only suitable for **ordinal measurements,** for example ranking or ratings.
 
-![](https://cdn.holistics.io/docs/readme/5199d53-Selection_508.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/5199d53-Selection_508.png" width="1349" height="845" />
 
 ## Create a Radar Chart
 
@@ -19,17 +19,17 @@ To use Radar Chart, your data need to have the following form:
 - Name / ID of the subject to be compared
 - The **ordinal variables** that represent the measurements. These variables must be of the **same scale,** and they quantify the subject's **better or worse** quality.
 
-![](https://cdn.holistics.io/docs/readme/ea9e969-Selection_509.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ea9e969-Selection_509.png" width="1354" height="713" />
 
 ### Compare multiple subjects on multiple measurements
 
 Place the Name / ID of the subject in **Legend** field, and the measurements in **Y Axis** field. This way the measurements will be visualized for individual subjects:
 
-![](https://cdn.holistics.io/docs/readme/37b8cf7-Selection_508.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/37b8cf7-Selection_508.png" width="1349" height="845" />
 
 ### Compare multiple subjects on one measurement
 
 If you only need to compare your subjects on one measurement, simply put your subject's Name / ID in the X Axis field:
 
-![](https://cdn.holistics.io/docs/readme/4528afe-Selection_511.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/4528afe-Selection_511.png" width="1347" height="849" />
 

@@ -11,7 +11,7 @@ Often times when working with BigQuery source, I face this error:
 
 What can I do?
 
-![](https://cdn.holistics.io/docs/v3/faqs/bigquery-not-enough-resources.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/faqs/bigquery-not-enough-resources.png" width="1546" height="806" />
 
 
 ## Answer
@@ -22,6 +22,6 @@ You can consider replacing the WITH clause (subqueries) with temporary tables. T
 
 There's a few ways to do this:
 * Using BigQuery console to create [materialized view](https://cloud.google.com/bigquery/docs/materialized-views-intro)
-* Using Holistics Modeling UI to create [transform models](/docs/transform-models.md) in Holistics.
+* Using Holistics Modeling UI to create [query models](/docs/query-models.md) in Holistics.
 
-Note: When using Transform Model, remember to turn on Persisted Storage setting so that the resultset is written back into a BigQuery table.
+Note: When using Query Model, remember to turn on Persisted Storage setting so that the resultset is written back into a BigQuery table.

@@ -18,31 +18,31 @@ Let's quickly go through the steps!
 
 1. Click **Add → Add New Report**.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-00.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-widgets-00.png" width="1267" height="584" />
 
 2. You will be navigated to the Dataset selection screen. Select the Movie Analysis dataset that we already created.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-01.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-widgets-01.png" width="1051" height="549" />
 
     You should see the familiar dataset exploration UI:
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-02.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-widgets-02.png" width="1275" height="679" />
 
 3. Select **Column Chart.**
     - At the **X Axis** field, select **Release Date** and choose Year transformation.
     - At the Y Axis field, select the **All Movies Count** measure that we created previously
     - Click **Get Result** to view the resulted visualization
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-03.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-widgets-03.png" width="1917" height="937" />
 
 4. Click **Save** to open the Save Report modal.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-04.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-widgets-04.png" width="488" height="377" />
 
     Enter the title for your report, and click **Confirm** to finish.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-05.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-widgets-05.png" width="347" height="246" />
 
 5. Once saved, you will be redirected to the dashboard. You should see two report widgets on the dashboard now. Try adding more!
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-widgets-06.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-widgets-06.png" width="1271" height="633" />

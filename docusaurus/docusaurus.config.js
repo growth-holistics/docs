@@ -8,14 +8,20 @@ const PrismDark = require('./src/utils/prismDark');
 
 
 module.exports = {
-  title: 'Holistics Docs',
+  title: 'Holistics Docs (4.0)',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
   url: 'https://docs.holistics.io',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  favicon: 'img/holistics-new-icon.svg', //Tab Logo
+  favicon: 'img/favicon.ico', //Tab Logo
   organizationName: 'holistics', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
+  scripts: [
+    {
+      src: '/js/tracking.js',
+      async: false,
+    },
+  ],
   stylesheets: [
     "https://fonts.googleapis.com/icon?family=Material+Icons",
   ],
@@ -35,6 +41,10 @@ module.exports = {
           block: {start: 'highlight-start', end: 'highlight-end'},
         },
         {
+          className: 'theme-code-block-highlighted-line-gray',
+          block: {start: 'highlight-gray-start', end: 'highlight-gray-end'},
+        },
+        {
           className: 'code-block-error-line',
           line: 'This will error',
         },
@@ -52,7 +62,7 @@ module.exports = {
       searchParameters: {},
     },
     navbar: {
-      title: 'Holistics Docs',
+      title: 'Holistics Docs (4.0)',
       logo: {
         alt: 'Holistics',
         src: 'img/logo.png',
@@ -65,8 +75,8 @@ module.exports = {
           position: 'left',
         },
         {
-          to: '/as-code/',
-          label: 'v4.0 (as-code)',
+          to: '/as-code/amql/',
+          label: 'AMQL',
           activeBasePath: 'as-code',
           position: 'left',
         },
@@ -86,6 +96,11 @@ module.exports = {
           to: '/release-notes',
           label: 'Release Notes',
           position: 'left' 
+        },
+        {
+          href: 'https://docs-v3.holistics.io',
+          label: 'v3.0 Docs',
+          position: 'right',
         },
         {
           href: 'https://community.holistics.io',

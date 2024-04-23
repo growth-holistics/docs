@@ -55,7 +55,7 @@ Model products {
   ...
   dimension id {...}
   dimension price {...}
-  dimension categor_id {...}
+  dimension category_id {...}
 }
 
 // e_commerce.dataset.aml
@@ -156,7 +156,7 @@ Dataset ecommerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/cumulative-metrics-01-01.png"></img>
+  <img src="https://cdn.holistics.io/docs/cumulative-metrics-01-01.png" width="258" height="450" />
 </div>
 
 
@@ -189,7 +189,7 @@ Model orders {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/cumulative-metrics-02-01.png"></img>
+  <img src="https://cdn.holistics.io/docs/cumulative-metrics-02-01.png" width="319" height="178" />
 </div>
 
 #### 3. Create the cumulative metric
@@ -215,7 +215,7 @@ Dataset ecommerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/cumulative-metrics-03.png"></img>
+  <img src="https://cdn.holistics.io/docs/cumulative-metrics-03.png" width="501" height="321" />
 </div>
 
 ## Example 2: Cumulative Average Order Value over Months of each Category
@@ -401,7 +401,7 @@ Dataset ecommerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/cumulative-metrics-04.png"></img>
+  <img src="https://cdn.holistics.io/docs/cumulative-metrics-04.png" width="542" height="287" />
 </div>
 
 #### 2. Create the cumulative metric
@@ -429,11 +429,11 @@ Dataset ecommerce {
 Since the `average_order_value` metric is only run against the `created_at_month` dimension, the `cumulative_aov` metric is partitioned by the `categories.name` dimension, which is what we wanted:
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/cumulative-metrics-05.png"></img>
+  <img src="https://cdn.holistics.io/docs/cumulative-metrics-05.png" width="1072" height="263" />
 </div>
 
 Producing the cumulative average this way is similar to dividing the `cumulative_revenue` metric by a `cumulative_orders` metric:
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/cumulative-metrics-06.png"></img>
+  <img src="https://cdn.holistics.io/docs/cumulative-metrics-06.png" width="923" height="256" />
 </div>

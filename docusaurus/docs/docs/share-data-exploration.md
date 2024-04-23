@@ -9,15 +9,15 @@ While exploring a dataset, you may want to share interesting tidbits that you fo
 
 For every change you make when exploring a dataset, Holistics will generate a unique URL, and you can give the link to your colleagues to continue with your exploration, provided that they have permission to the underlying datasets and models:
 
-![](https://cdn.holistics.io/docs/v3/datasets/share-explore.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/datasets/share-explore.png" width="1246" height="1037" />
 
 
 #### Sharing a static snapshot
 
 On the other hand, if you only want to share the result of your exploration, you can export a snapshot of your current visualization and the underlying data:
 
-![](https://cdn.holistics.io/docs/v3/datasets/share-snapshot.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/datasets/share-snapshot.png" width="691" height="372" />
 
 For example, exploring both chart and data to an Excel file:
 
-![](https://cdn.holistics.io/docs/v3/datasets/export-chart.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/datasets/export-chart.png" width="1021" height="722" />

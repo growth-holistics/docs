@@ -15,13 +15,13 @@ At the core of Holistics is a **Data Modeling** layer. This modeling layer is wh
 Based on these mappings of business and data logic, when a non-technical user accesses certain metrics, Holistics uses them to construct SQL queries against your data warehouse.
 
 
-![](https://cdn.holistics.io/guidebook/data-modeling-layer.png)
+<img alt="" title="" src="https://cdn.holistics.io/guidebook/data-modeling-layer.png" width="2048" height="1204" />
 
 ## Overall Architecture
 
 Holistics's Data Modeling Layer is the interface between your SQL database and the data exploration/reporting surface.
 
-![](https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png" width="1032" height="535" />
 
 Please follow these links to learn more about the core concepts of Holistics:
 - [Data Models](/docs/data-model.md)
@@ -33,7 +33,7 @@ A [**data model**](/docs/data-model.md) is an abstract representation on top of 
 
 Data model contains metadata information such as: calculated dimensions, calculated measures, textual descriptions and relationships to other models.
 
-![](https://cdn.holistics.io/docs/v3/modeling/data-model.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/modeling/data-model.png" width="445" height="559" />
 
 [Learn more](/docs/data-model.md) about data model. -->
 
@@ -49,4 +49,4 @@ Dataset is needed to perform further reporting-related work: **data exploration*
 
 Conceptually, think of dataset as as a collection of models.
 
-<!-- ![](https://cdn.holistics.io/docs/v3/modeling/dataset-concept.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/modeling/dataset-concept.png" width="452" height="324" /> -->

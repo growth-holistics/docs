@@ -33,7 +33,7 @@ My data might have tab characters.
 
 
 
-This is a limitation of Qubole REST API, specifically the delimiters used in <a href="http://docs.qubole.com/en/latest/rest-api/command_api/view-command-results.html" target="_blank">view results API</a>. Please update your query to replace all tab characters with space via the function **replace(string, search, replace)** (<a href="https://prestodb.io/docs/current/functions/string.html" target="_blank">doc</a>), e.g. replace(column\_with\_tab\_character, '\<Tab on your keyboard goes here\>', ' ')
+This is a limitation of Qubole REST API, specifically the delimiters used in <a href="https://docs.qubole.com/en/latest/rest-api/command_api/view-command-results.html" target="_blank">view results API</a>. Please update your query to replace all tab characters with space via the function **replace(string, search, replace)** (<a href="https://prestodb.io/docs/current/functions/string.html" target="_blank">doc</a>), e.g. replace(column\_with\_tab\_character, '\<Tab on your keyboard goes here\>', ' ')
 
 A detailed technical explanation is as follows:
 
@@ -115,7 +115,7 @@ When I import a Google Spreadsheet or export to Google Spreadsheet, I encounter 
 
 This error happens normally because the file was saved in .xlsx extension and you need to converted it to Google Sheet format by importing the excel file in your google spreadsheet instead of directly uploading it to Google Drive.
 
-![](https://cdn.holistics.io/docs/readme/d8f4776-image.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d8f4776-image.png" width="907" height="729" /> -->
 
 
 <!-- ## Handle RECORD type in BigQuery

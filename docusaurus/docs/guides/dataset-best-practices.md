@@ -64,14 +64,40 @@ The best advice we can give is to keep multiple small datasets for "low-requirem
 
 - Build your dataset in **“star schema”.** There should be one central table (can be a fact table) that contains necessary measures, surrounded by dimension tables.
 
-![](https://cdn.holistics.io/docs/best-practices-dataset/01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices-dataset/01.png" width="1521" height="718" />
 
 - Avoid **“snowflake-schema like” datasets, because** in snowflake schema, additional information about an entity/dimension is separated in their own tables → More models to include in the dataset → more joins are needed to get complete information about a certain entity
 
-![](https://cdn.holistics.io/docs/best-practices-dataset/02.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices-dataset/02.png" width="1512" height="881" />
 
 - Ideally, set up your models so that the dimensions you need and the measures are only **one JOIN away.** A join chain that is too long will not be performant.
 - One good way to reduce the joins generated at dataset run time is to prejoin / denormalize your data as much as possible.
+
+### Performance Tips
+
+:::info Related resources
+Click [here](/guides/performance/optimizations) to see the central page of Performance Guides.
+:::
+
+#### Pre-aggregate your data
+
+Instead of exploring from large raw tables, it is better to write Query Models to filter out data relevant to a particular question, pre-aggregate it to a grain that can satisfy most of your end-users' data questions, and [persist](/docs/query-models#storage-settings-or-model-persistence) the result back to the database for smoother exploration experience.
+
+#### Avoid exposing large tables in explorable datasets
+
+It is not advisable to include large tables in an end-user facing dataset. Models creating from large tables (for example, events or log tables) should only serve as a base for you to build other derived models upon. 
+
+Large tables often have indexes that are well-known to analysts and engineers. However, end-users of datasets may not know this and can generate poor performance queries while exploring.
+
+#### Beware of potential fan-out when creating relationships
+
+When you set relationships between models (**many-to-one** or **one-to-one** ), we assume that the fields at the **"one"** end is already **unique.** 
+
+If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows.
+
+#### Use Holistics's modeling syntax in Query Models
+
+When writing Query Models, instead of using the normal `model_alias.field_name` notion to select fields from tables, use `{{ #model_alias.field_name }}` so Holistics will only select the necessary fields to be included in the generated queries. [Learn more](/best-practices/modeling/use-syntax)
 
 ### Other Notes
 

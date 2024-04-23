@@ -1,6 +1,7 @@
 ---
 title: "Export Reports to Azure Blob"
 sidebar_label: "Push to Azure Blob"
+description: "Send regular data to Azure Blob services via Holistics BI"
 ---
 
 :::info Note
@@ -27,11 +28,11 @@ This section describes how you can set up Holistics to export report data to you
 
 To manage your **Azure Blob Storage** connections, please visit [Integrations Page](https://secure.holistics.io/manage/integrations)
 
-![Azure Blob integration](https://i.imgur.com/gbobDtH.png)
+<img alt="Azure Blob integration" title="" src="https://i.imgur.com/gbobDtH.png" width="1209" height="669" />
 
 To add a new Azure Blob Storage connection, click **Add Azure Blob Storage** and fill in the required information below
 
-![Azure Blob connection](https://i.imgur.com/tEgjqcS.png)
+<img alt="Azure Blob connection" title="" src="https://i.imgur.com/tEgjqcS.png" width="591" height="565" />
 
 - **Display name**: Add integration title to manage your different connections
 - **Storage Name**: Your storage account name
@@ -48,7 +49,7 @@ If possible, please give us permission to delete blob to delete temporary file c
 
 In any report, click **Schedules** on the toolbar, then choose **New Azure Blob Schedules**
 
-![Create schedule](https://i.imgur.com/E9y9ygn.png)
+<img alt="Create schedule" title="" src="https://i.imgur.com/E9y9ygn.png" width="1337" height="666" />
 
 Then fill in the required information below for your schedule export
 
@@ -57,7 +58,7 @@ Then fill in the required information below for your schedule export
 - **Schedule**: Monthly/Weekly/Daily/Hourly...
 - **Filter Values**: Set the filter values for the report
 
-![Schedule](https://i.imgur.com/GcyDPeh.png)
+<img alt="Schedule" title="" src="https://i.imgur.com/GcyDPeh.png" width="893" height="456" />
 
 ## Writing Sequential Files
 

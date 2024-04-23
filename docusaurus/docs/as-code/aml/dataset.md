@@ -144,7 +144,7 @@ Dataset demo_ecommerce {
 
 **The output**
 
-![dataset-aml](https://cdn.holistics.io/docs/dataset/dataset-aml.png)
+<img alt="dataset-aml" title="" src="https://cdn.holistics.io/docs/dataset/dataset-aml.png" width="1273" height="978" />
 
 ## Dataset view example
 Holistics provides the capability to break down your datasets into smaller groups, curate specific fields and models, and present them using [Dataset view](/as-code/dataset-view)
@@ -175,7 +175,7 @@ Dataset raw_ecommerce {
 ```
 **The output**
 
-![](https://cdn.holistics.io/docs/dataset-view/dataset-view.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/dataset-view/dataset-view.png" width="1920" height="1080" />
 
 ## FAQs
 
@@ -186,7 +186,7 @@ Dataset raw_ecommerce {
 This page is applicable to **AML 1.0** only. AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](as-code/development/index-aml-file.md).
 :::
 
-<!-- ![](https://cdn.holistics.io/docs/aml/issue.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/aml/issue.png" width="4436" height="880" /> -->
 
 See [Your Dataset is able to be explored in Preview mode, but it is not available in Production](as-code/development/index-aml-file.md#your-dataset-is-able-to-be-explored-in-preview-mode-but-it-is-not-available-in-production) for mor information.
 
@@ -202,5 +202,5 @@ To make AML Datasets available for Data Exploration, please follow these steps:
 
   > **Step 4:** *Deploy to production* to make the changes live.
 
-![](https://cdn.holistics.io/docs/aml/index.aml.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/index.aml.png" width="5608" height="880" /> -->
 

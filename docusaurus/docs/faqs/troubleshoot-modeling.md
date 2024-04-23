@@ -12,12 +12,12 @@ In a query, when you used `{{ #alias.field_name }}` syntax to refer to some fiel
 
 In the example below, when querying model `ecommerce_orders` and refer to ID field with `{{#o.id}}`, only the ID field is available in the base CTE, and field `created_at` is not available.
 
-![](https://cdn.holistics.io/docs/readme/4b5c17b-Selection_242.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/4b5c17b-Selection_242.png" width="724" height="838" />
 
 ### Custom fields/measures in the upstream CTE are not named
 Calculated fields and measures are actually SQL statements that will be inserted into the final query. You need to name the column resulted from the statement, or the column name will revert to the database's default.
 
-![](https://cdn.holistics.io/docs/readme/9d447fb-Selection_243.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9d447fb-Selection_243.png" width="1409" height="959" />
 
 In the example above, because we did not name the calculated field `age_group`, the resulted column name falls back to PostgreSQL's default and of course the name `age_group` does not correspond to any column.
 
@@ -57,16 +57,16 @@ If you have two models like this:
 
 All subsequent models referring to the removed field will be broken:
 
-![](https://cdn.holistics.io/docs/readme/091e1d4-Selection_239.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/091e1d4-Selection_239.png" width="933" height="866" />
 
 If the downstream model uses Holistics's syntax, you will receive a more descriptive error message that makes it easier to trace the bug:
 
-![](https://cdn.holistics.io/docs/readme/dd0ede9-Selection_240.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/dd0ede9-Selection_240.png" width="1017" height="346" />
 
 ## Error line number does not match
 When you use Holistics's query syntax, what you write will be parsed into a full query in your database's SQL flavor. This means that the **actual query run against your database** will be **longer than what you write** in the SQL editor, especially when your custom fields and measures are complicated:
 
-![](https://cdn.holistics.io/docs/readme/825ac03-Selection_244.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/825ac03-Selection_244.png" width="1402" height="954" />
 
 In this example, the error happens at line 16 in the executed query but the cause of it lies in line 4 in the query editor, where we missed a comma. 
 
@@ -75,4 +75,4 @@ Therefore, when debugging the query, it is best to check the Executed Query pane
 ## Illegal model/field naming
 When naming your models and fields, it is best to avoid SQL/database keywords like `user`, `order`, `limit`, `select`... as it may raise **Unexpected keyword** error.
 
-![](https://cdn.holistics.io/docs/readme/b2153ce-Selection_999018.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b2153ce-Selection_999018.png" width="1490" height="718" />

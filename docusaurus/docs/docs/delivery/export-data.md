@@ -55,21 +55,21 @@ While, Scheduled delivery always uses **updated data** from the user's database.
 
 You can save your dashboard as a **PDF** or **PNG** file
 
-![adhoc export data](https://cdn.holistics.io/docs/data-delivery/export-screen.png)
+<img alt="adhoc export data" title="" src="https://cdn.holistics.io/docs/data-delivery/export-screen.png" width="1865" height="801" />
 
 ## Export to Email / Slack / Google Sheet / SFTP
 
 Beside downloading dashboard as a local file, you can also have them delivered to your colleagues or clients via **Email, Slack, Google Sheet, or SFTP**.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" autoplay="autoplay" muted loop controls></video>
+  <video src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
 </figure>
 
 After configuring the required fields, click **Send** to export data to your preferred channels.
 
 ## Scheduled Delivery
 Scheduled deliveries can also be set up to automatically send reports or dashboards to specified recipients via **Email, Slack, Google Sheets, or SFTP**.
-![](https://cdn.holistics.io/docs/data-delivery/schedule-export.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/schedule-export.png" width="1620" height="682" />
 
 ### Edit/Delete/Pause/Run your Schedule
 
@@ -82,7 +82,7 @@ You can open an existing scheduled report for editing or deleting by following t
     - **Edit**
     - **Delete**
 
-![](https://cdn.holistics.io/docs/data-delivery/edit-schedule.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/edit-schedule.png" width="1389" height="866" />
 
 3. Make your desired changes and click **Save**.
 

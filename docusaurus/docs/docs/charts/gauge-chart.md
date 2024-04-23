@@ -9,7 +9,7 @@ Gauge Chart displays a comparison of values like Metric/KPI, but also include an
 
 Gauge Chart is mostly used to visualize progress towards a goal.
 
-![](https://cdn.holistics.io/docs/readme/fe15b71-Selection_516.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fe15b71-Selection_516.png" width="1292" height="829" />
 
 ## Create a Gauge Chart
 

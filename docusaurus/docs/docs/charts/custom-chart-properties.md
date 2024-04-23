@@ -87,7 +87,7 @@ All valid values for `types` are: "input" || "number-input" || "toggle" ||  "rad
 ##### "input" type
 **Description:** This type of option renders a text input in the **Settings** section, and will accept a text input from users.
 
-![](https://cdn.holistics.io/docs/custom-chart/types.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/types.png" width="429" height="130" />
 
 **Sample code:**
 
@@ -109,7 +109,7 @@ option my_text_input_option{
 
 **Description:** Similar to "input" option, but only renders/accepts a numeric value.
 
-![](https://cdn.holistics.io/docs/custom-chart/types1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/types1.png" width="430" height="129" />
 
 **Sample code:**
 
@@ -129,7 +129,7 @@ option my_number_input_option{
 ##### "option" type
 
 **Description:** This option type renders a toggle element, and accepts a Boolean value (true/false).
-![](https://cdn.holistics.io/docs/custom-chart/types2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/types2.png" width="432" height="118" />
 
 
 **Sample code:**
@@ -150,7 +150,7 @@ option my_toggle_option{
 ##### "radio" type
 
 **Description:** This option type renders a radio list, and accepts a value from a predefined list.
-![](https://cdn.holistics.io/docs/custom-chart/types3.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/types3.png" width="425" height="183" />
 
 
 **Sample code:**
@@ -172,7 +172,7 @@ option my_radio_option{
 
 **Description:** Similar to radio option, but renders a select box instead.
 
-![](https://cdn.holistics.io/docs/custom-chart/types4.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/types4.png" width="460" height="347" />
 
 **Sample code:**
 
@@ -194,7 +194,7 @@ option my_select_option{
 
 **Description:** This option type renders a color picker, and resolves the selected color hex code.
 
-![Color-picker type](https://cdn.holistics.io/docs/custom-chart/color-picker.png)
+<img alt="Color-picker type" title="" src="https://cdn.holistics.io/docs/custom-chart/color-picker.png" width="286" height="500" />
 
 **Sample code:**
 

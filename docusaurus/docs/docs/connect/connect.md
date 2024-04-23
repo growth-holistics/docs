@@ -7,7 +7,7 @@ The first thing to do is to connect Holistics to your SQL database (usually data
 
 If you don't use a SQL database, please refer to [this page](/docs/connect/dont-have-sql-database.md) for more information.
 
-## Creating DB User
+## Creating Dedicated Database User (Recommended)
 
 It's a standard security practice that [you should create a separate, usually read-only database user for 3rd-party services](create-db-user.md)
 After you have set up this dedicated user, you can connect it to Holistics.

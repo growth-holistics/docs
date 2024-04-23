@@ -12,7 +12,7 @@ To function properly, Holistics only requires a read-only permission to your dat
 However, if you want to use Imports and Persistence Transforms functionalities, you will need to grant additional write permission. The write permission can be limited to a specific schema in your database.
 
 * Import Models allow you to load data from simple 3rd party places (MongoDB, Google sheets, CSV files) into your SQL database.
-* Transform Models (persistent) allow you to pre-aggregate/summarize data and write the results back to your SQL database.
+* Query Models (persistent) allow you to pre-aggregate/summarize data and write the results back to your SQL database.
 
 ## Create user & grant permissions to tables
 

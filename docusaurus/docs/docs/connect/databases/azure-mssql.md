@@ -22,7 +22,7 @@ There are 3 main steps to get started using Azure MS SQL database with Holistics
 2. Select **SQL Databases** from the navigation, then select the name of the database you’d like to connect to.
 3. Go to the **Overview** page for your database and click **Set server firewall** near the top of the page to open **Firewall settings** page.
 
-![Azure Overview](https://cdn.holistics.io/docs/connection_settings/azure/azure_overview.png)
+<img alt="Azure Overview" title="" src="https://cdn.holistics.io/docs/connection_settings/azure/azure_overview.png" width="1602" height="536" />
 
 We then chose TLS 1.2 and add [firewall rule](https://docs.microsoft.com/en-us/azure/azure-sql/database/firewall-configure)
 
@@ -36,7 +36,7 @@ For example, if you’re in APAC, you need to add 2 new rules using the followin
     | Holistics_1 | 188.166.196.151 | 188.166.196.151 |
     | Holistics_2 | 188.166.196.14 | 188.166.196.14 |
 
-![Azure Firewall Setting](https://cdn.holistics.io/docs/connection_settings/azure/azure_firewall_setting.png)
+<img alt="Azure Firewall Setting" title="" src="https://cdn.holistics.io/docs/connection_settings/azure/azure_firewall_setting.png" width="773" height="695" />
 
 ### Step 2: Create a dedicated DB user
 
@@ -75,7 +75,7 @@ CREATE SCHEMA holistic_data AUTHORIZATION holistics;
 
 - From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
 
-![New data source](https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png)
+<img alt="New data source" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png" width="1910" height="965" />
 
 - Click **New Data Source** button, and select **Microsoft SQL Server** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
@@ -87,4 +87,4 @@ CREATE SCHEMA holistic_data AUTHORIZATION holistics;
     - **Password** - password for dedicated Holistics user.
     - Also need to tick the **On Azure** option
 
-![Connect to Azure MS SQL](https://cdn.holistics.io/docs/connection_settings/azure/connect_to_azure.png)
+<img alt="Connect to Azure MS SQL" title="" src="https://cdn.holistics.io/docs/connection_settings/azure/connect_to_azure.png" width="744" height="832" />

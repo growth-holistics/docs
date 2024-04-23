@@ -19,7 +19,7 @@ The Conversion Funnel Chart helps you visualize such journeys and the **conversi
 
 Conversion Funnel is useful when you want to have full visibility on a process, identify opportunities to improve a drop between steps in the funnel.
 
-![](https://cdn.holistics.io/docs/v3/conversion-funnel/doc-conversion-funnel.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/conversion-funnel/doc-conversion-funnel.png" width="1871" height="937" />
 
 ## Create a Conversion Funnel
 
@@ -31,11 +31,11 @@ The chart will display the overall funnel, while the table shows a detailed brea
 
 Note that you can change the steps' order by re-arranging the fields' order in visualization settings.
 
-![](https://cdn.holistics.io/docs/v3/conversion-funnel/conversion-funnel-creation.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/conversion-funnel/conversion-funnel-creation.gif" width="1878" height="944" />
 
 ## Styling options
 
 - **Columns color:** choose the color for your the columns
 - **Circle color:** choose the color for the circle containing the overall conversion rate
 
-![](https://cdn.holistics.io/docs/v3/conversion-funnel/conversion-funnel-styles.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/conversion-funnel/conversion-funnel-styles.gif" width="1874" height="941" />

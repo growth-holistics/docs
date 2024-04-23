@@ -62,11 +62,11 @@ Dataset ecommerce_test {
 ```
 - **Relationship {}** is used to define a relationship between two model fields using model name and field name, which is equivalent to this
 
-![relationship](https://cdn.holistics.io/docs/as-code/relationship/relationship.png)
+<img alt="relationship" title="" src="https://cdn.holistics.io/docs/as-code/relationship/relationship.png" width="890" height="244" />
 
 - **RelationshipConfig {}** is a function used to define the configuration of the relationship in a dataset, which is equivalent to this
 
-![relationship config](https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png)
+<img alt="relationship config" title="" src="https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png" width="1124" height="140" />
 
 ```jsx
 RelationshipConfig {
@@ -79,7 +79,7 @@ RelationshipConfig {
 
 - The output will be:
 
-![relationship n-1](https://cdn.holistics.io/docs/as-code/relationship/output.png)
+<img alt="relationship n-1" title="" src="https://cdn.holistics.io/docs/as-code/relationship/output.png" width="743" height="316" />
 
 ### Short-form
 

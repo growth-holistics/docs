@@ -15,7 +15,7 @@ Each data model contains fields (similar to data table and their respective colu
 - **Custom Measure**: created by using **aggregate functions** (SUM, COUNT, etc)
 
 
-![](https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="3006" height="1244" />
 
 ## Base Dimension
 
@@ -24,17 +24,10 @@ Base Dimensions are the "original" dimensions that you got when you first create
 Base dimensions can only be hidden, and cannot be removed via the UI.
 
 
-## Adding Custom Dimensions to Data Model
+## Adding Custom Dimensions
 
-<Tabs defaultValue="3.0"
-values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
-]}>
 
-  <TabItem value="3.0">
-
-  ### Adding 3.0 Dimension to Data Model
+<!-- ### Adding 3.0 Dimension to Data Model
 
 To extend on base dimensions, you can create Custom Dimensions by supplying a formula. Custom dimensions are created using SQL syntax with **non-aggregate operations** (e.g `CASE WHEN`, `CONCAT()`, `field_a + field_b`, etc)
 
@@ -42,21 +35,21 @@ To add a custom dimension:
 
 1. Go to the model view UI, click **Add -> Custom Dimension**,
 2. Input field name and SQL formula.
-3. Click **Create**, and a new column named will be created
+3. Click **Create**, and a new column named will be created -->
 
-<!-- ![calculated fields](https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif "calculated fields") -->
+<!-- <img alt="calculated fields" title="calculated fields" src="https://res.cloudinary.com/holistics/image/upload/v1586770996/calculated1_lmb7ko.gif" width="1440" height="793" /> -->
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/model-fields/create-measure.mp4" autoplay="autoplay" muted loop controls></video>
-</figure>
+<!-- <figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/model-fields/create-measure.mp4" autoplay="autoplay" muted loop controls width="1440" height="792"></video>
+</figure> -->
 
-I can also make use of my aforementioned fields by creating another field named **Age Group** based on their age: 
+<!-- I can also make use of my aforementioned fields by creating another field named **Age Group** based on their age:  -->
 
-<!-- ![calculated field](https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif "calculated field") -->
+<!-- <img alt="calculated field" title="calculated field" src="https://res.cloudinary.com/holistics/image/upload/v1586771225/calculated2_o9azai.gif" width="1440" height="793" /> -->
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/model-fields/create-measure-2.mp4" autoplay="autoplay" muted loop controls></video>
-</figure>
+<!-- <figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/model-fields/create-measure-2.mp4" autoplay="autoplay" muted loop controls width="1440" height="792"></video>
+</figure> -->
 
 <!--### Important Notes
 
@@ -66,13 +59,6 @@ I can also make use of my aforementioned fields by creating another field named 
 This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{ THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
 :::
 - When you use Persistence settings, Custom Dimensions will not be persisted to the database.-->
-
-
-  </TabItem>
-
-  <TabItem value="4.0">
-
-  ### Adding 4.0 Dimension to Data Model
 
   <Admonition type="info">
         <p>  Please refer to <a href="as-code/aml/field#dimension">AML Dimension Reference</a> to learn more about all available parameters and their example usage.</p>
@@ -88,19 +74,18 @@ To add a Custom Dimension in your Data Model:
   4. Click *Save*.
   5. Click *Deploy to production* to make your new dimension live.
    
-![](https://cdn.holistics.io/docs/aml/datamodel.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/datamodel.png" width="1920" height="587" />
 
-  #### Dimension Syntax 
 
-  ```jsx
-  dimension dimension_name {
-    label: 'Dimension Label'
-    type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
-    description: 'Field Description'
-    hidden: true|false
-    definition: @sql {{ dimension }};;
-  }
-  ```
+```jsx
+dimension dimension_name {
+  label: 'Dimension Label'
+  type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
+  description: 'Field Description'
+  hidden: true|false
+  definition: @sql {{ dimension }};;
+}
+```
 
 <!-- ### Important Notes
 
@@ -112,12 +97,7 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
 - When you use Persistence settings, Custom Dimensions will not be persisted to the database. -->
 
 
-
-  </TabItem>
-</Tabs>
-
-
-## Adding Measures to Data Model
+## Adding Measures
 
 Measures are similar to Custom Dimensions, except that they're created using aggregate functions/operations. 
 
@@ -125,32 +105,25 @@ Think of Measures as the aggregate expression of your typical SQL statement. The
 
 <!-- Metric formula is one of the main sources of headaches when different departments report on the same metrics. With Holistics, you can pre-define your calculations in Measures so everyone can have the same definition, and can get insights without writing SQL by themselves. -->
 
-<Tabs defaultValue="3.0"
-values={[
-{label: '3.0', value: '3.0'},
-{label: '4.0', value: '4.0'},
-]}>
 
-<TabItem value="3.0">
+<!-- ### Adding 3.0 Measure to Data Model
 
-### Adding 3.0 Measure to Data Model
+Similarly, I can create a simple Measure on **contestants** model to count the number of winners: -->
 
-Similarly, I can create a simple Measure on **contestants** model to count the number of winners:
+<!-- <img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586771605/measure1_spw0lw.gif" width="1440" height="793" /> -->
 
-<!-- ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771605/measure1_spw0lw.gif "measures") -->
-
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model.mp4" autoplay="autoplay" muted loop controls></video>
+<!-- <figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model.mp4" autoplay="autoplay" muted loop controls width="1440" height="792"></video>
 </figure>
 
 
 Or something more interesting, like the average gift value of young winners (this will combine a base field **Gift Price** and the **Age Group** field I created earlier):
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model-2.mp4" autoplay="autoplay" muted loop controls></video>
-</figure>
+  <video src="https://cdn.holistics.io/docs/model-fields/add-measure-to-model-2.mp4" autoplay="autoplay" muted loop controls width="1440" height="792"></video>
+</figure> -->
 
-<!-- ![measures](https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif "measures") 
+<!-- <img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586771677/measure2_dq9vcw.gif" width="1440" height="793" /> 
 
 ### Important Notes
 - Custom measures do not accept pre-defined `GROUP BY` clauses as the generated report will modify and include the required `GROUP BY` clauses, allowing them to be reused across a variety of use cases.
@@ -160,14 +133,6 @@ Or something more interesting, like the average gift value of young winners (thi
 This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a custom dimension/measure defined within the same model. For more information, refer to [**{{THIS.field_a}} usage**](modeling/query-syntax#thisfield-syntax-usage).
 - When you use Persistence settings, Custom Measures will not be persisted to the database.
 :::-->
-
-
-
-</TabItem>
-
-<TabItem value="4.0">
-
-### Adding 4.0 Measure to Data Model
 
 <Admonition type="info">
     <p>  Please refer to <a href="as-code/aml/field#measure">AML Measure Reference</a> to learn more about all available parameters and their example usage.</p>
@@ -184,10 +149,8 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
   5. Click *Deploy to production* to make your new dimension live.
 
 
-![](https://cdn.holistics.io/docs/aml/add-measure-to-model.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/aml/add-measure-to-model.png" width="5532" height="1524" />
 
-
-#### Measure Syntax
 
 ```jsx
 measure measure_name {
@@ -203,12 +166,6 @@ measure measure_name {
 	aggregation_type: 'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'
  }
 ```
-
-
-  </TabItem>
-
-</Tabs>
-
 
 
 <!-- ## Using custom dimension to change datatypes
@@ -283,7 +240,7 @@ WHERE created_at between (NOW() - INTERVAL 1 MONTH) AND NOW()
 
 But when putting it into a **custom measure** (without the SELECT word) gives you an error:
 
-![](https://cdn.holistics.io/docs/best-practices/modeling/create_measure.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices/modeling/create_measure.png" width="984" height="730" />
 
 **Solution**: 
 
@@ -299,6 +256,6 @@ COUNT(
 
 ### Important Notes
 
-- SQL based custom fields can only refer to fields within the same model. If you need to create a cross-model field, you can create a [transform (SQL) model](/docs/transform-models) to join the related models first, then create the custom fields within the model's code or as a custom field.
-- If you want to do complex transformation, pre-aggregation, or some window functions, we suggest using [transform models](/docs/transform-models) and [AQL](/as-code/amql/aql-expressions)
+- SQL based custom fields can only refer to fields within the same model. If you need to create a cross-model field, you can create a [query model](/docs/query-models.md) to join the related models first, then create the custom fields within the model's code or as a custom field.
+- If you want to do complex transformation, pre-aggregation, or some window functions, we suggest using [query models](/docs/query-models.md) and [AQL](/as-code/amql/aql-expressions)
 - When you use Persistence settings, Custom Fields will not be persisted to the database.

@@ -19,13 +19,13 @@ Without further ado, let's dive right in!
 
 1. Navigate to `movies_metadata` model, and click **Add field**
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-00.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-00.png" width="1270" height="584" />
 
 2. Click **Custom dimension** to start adding a new dimension.
 
     Enter a unique field name that does not exist in the current model, in this case, `budget_range`. Holistics will automatically translate the field name to a user-friendly Field Label
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-01.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-01.png" width="998" height="745" />
 
     The formula used in a Custom Dimension must not contain aggregation functions. In this case, we enter a series of CASE... WHEN... to group movies' budget into different groups:
 
@@ -47,16 +47,16 @@ Without further ado, let's dive right in!
 
     Click **Create** to finish. The newly created dimension will be signified with a small blue dot
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-02.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-02.png" width="569" height="252" />
 
 3. Click **Add field → Measure** to create a simple `all_movies_count` measures that count all movies available in the dataset.
 
     This is equivalent to choosing COUNT aggregation on the Movie ID field in the Exploration UI.
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-03.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-03.png" width="984" height="737" />
 
     Click **Create** to finish.
 
 4. If you want to quickly check how the newly created dimensions and measures look like, you can switch to the **Preview** tab**,** drag in the new fields and click **Get Result**
 
-    ![](https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-04.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-custom-field-04.png" width="1200" height="581" />

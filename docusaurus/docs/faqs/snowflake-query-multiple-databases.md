@@ -8,17 +8,17 @@ I'm using Snowflake with Holistics. Snowflake supports [joining tables from 2 di
 
 How can I run join queries on tables that sit in different Snowflake databases?
 
-![Untitled](https://cdn.holistics.io/docs/v3/snowflake/multiple-dbs/problem.png)
+<img alt="Untitled" title="" src="https://cdn.holistics.io/docs/v3/snowflake/multiple-dbs/problem.png" width="1155" height="802" />
 
 ## Context
 
 Currently when connecting to Snowflake, Holistics requires you to specify one database name. While this works well for a default database, it currently doesn't support selecting multiple databases.
 
-![Untitled](https://cdn.holistics.io/docs/v3/snowflake/multiple-dbs/connect-db.png)
+<img alt="Untitled" title="" src="https://cdn.holistics.io/docs/v3/snowflake/multiple-dbs/connect-db.png" width="806" height="987" />
 
 Because of this, when creating data models (table models) in Holistics, you can only choose tables in database A but not database B. All the tables in database B are not visible to the end users.
 
-![Untitled](https://cdn.holistics.io/docs/v3/snowflake/multiple-dbs/add-models.png)
+<img alt="Untitled" title="" src="https://cdn.holistics.io/docs/v3/snowflake/multiple-dbs/add-models.png" width="918" height="690" />
 
 Because of this, you don't know how to pull data from database B for Holistics modeling.
 
@@ -26,7 +26,7 @@ Because of this, you don't know how to pull data from database B for Holistics m
 
 ### Create database views in db1 that refer to tables in db2
 
-This is a workaround that we can implement at the moment. Instead of creating a 'table model' to link to a database table, you can create a [Query Model](/docs/transform-models.md)
+This is a workaround that we can implement at the moment. Instead of creating a 'table model' to link to a database table, you can create a [Query Model](/docs/query-models.md)
 
 ```jsx
 Model users_db2 {

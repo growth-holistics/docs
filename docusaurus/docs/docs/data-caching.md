@@ -12,7 +12,7 @@ Query caching can optimize the performance of your dashboard when avoiding runni
 
 Holistics works by connecting directly to your SQL database instead of storing your raw data on our own server. When you open or access a report with specific filter parameters, Holistics will send report SQL query to the database, wait for the results and visualize them to the end users.
 
-![Cache Mechanism](https://cdn.holistics.io/docs/cache/cache1.png)
+<img alt="Cache Mechanism" title="" src="https://cdn.holistics.io/docs/cache/cache1.png" width="844" height="328" />
 
 1. Behind the scene, once the query is sent to the database, the result of that query is cached.
   The duration of this cache is configurable (min 10 minutes, and can be configured). The generated SQL query is the cache key.
@@ -24,10 +24,10 @@ Holistics works by connecting directly to your SQL database instead of storing y
 - *Otherwise*, Holistics runs the query against the database to get fresh database results (and those results are then cached).
 
     
-![Cache Mechanism](https://cdn.holistics.io/docs/cache/cache2.png)
-    
+<img alt="Cache Mechanism" title="" src="https://cdn.holistics.io/docs/cache/cache2.png" width="697" height="347" />
+
 What this means is that the data sent to the subsequent users will only be as fresh as the time the first user access the data. Even so, the subsequent user can choose to force reload or change the filter parameters and Holistics will send a new query to your database.
-    
+
 > **Note that**: When a **filter** is applied to the dashboard, a **new query** will be generated (based on the **WHERE** clause).
 >
 
@@ -56,7 +56,7 @@ You can specify **Caching Duration** to control how long your result sets are 
 
 In reports/dashboards, you can configure Cache Duration in the Cache Settings UI, which can be accessed from the Refresh button or Report/Dashboard Preferences.
 
-![Cache Duration](https://cdn.holistics.io/docs/cache/cache_duration.jpg)
+<img alt="Cache Duration" title="" src="https://cdn.holistics.io/docs/cache/cache_duration.jpg" width="1710" height="1019" />
 
 Adjusting this parameter means balancing your needs for **performance** (or **cost**) and **data freshness:** 
 
@@ -72,11 +72,11 @@ Please note that currently, the caching
 
 In reports/dashboards, Cache Settings can be accessed from the Refresh button or report Preferences:
 
-![](https://cdn.holistics.io/docs/readme/45037db-08a97ce-cache_settings.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/45037db-08a97ce-cache_settings.png" width="455" height="161" />
 
 
 
-![](https://cdn.holistics.io/docs/readme/47717a2-8cb97b3-preferences.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/47717a2-8cb97b3-preferences.png" width="379" height="104" />
 
 In the Cache Settings UI, you can configure:
 **Caching Duration:** how long the data will be cached. After the specified time period, the cache will expire and is cleaned from Holistics's cache server.
@@ -91,24 +91,24 @@ If you expect a lot of your users to read a report at a certain time (for exampl
 
 If you set **Auto Preload** to run at 7:45 AM, the report query will be run at that time and the result set is cached. At 8:00 AM when users open the report, the result set will be ready to be fetched from the cache server.
 
-![](https://cdn.holistics.io/docs/readme/b00c1ff-55efe2a-Screen_Shot_2018-08-02_at_5.02.44_PM.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b00c1ff-55efe2a-Screen_Shot_2018-08-02_at_5.02.44_PM.png" width="669" height="104" />
 
 It is possible to set multiple preloading schedules in **Additional Preloads** section:
 
-![](https://cdn.holistics.io/docs/readme/dfe04ef-5d44147-Screen_Shot_2018-08-02_at_4.38.00_PM.png) -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/dfe04ef-5d44147-Screen_Shot_2018-08-02_at_4.38.00_PM.png" width="662" height="279" /> -->
 
 ## Walkthrough an example
 
 Say that you have dashboard A with 8 charts (widgets) and no cached data. The cache duration is set to be 24 hours.
 
-![Cache Example](https://cdn.holistics.io/docs/cache/example.png)
+<img alt="Cache Example" title="" src="https://cdn.holistics.io/docs/cache/example.png" width="1157" height="679" />
 
 - The first time you open the dashboard (with no cache), all widgets will be run for the first time. That means:
     - 8 queries will be sent to your SQL database for processing.
     - Each widget's result will also be cached (for 24 hours).
 - If you refresh the dashboard right after: Since the data is already in the cache, no new queries will be sent to your database.
 
-![Cache Example](https://cdn.holistics.io/docs/cache/dashboard_filters.gif)
+<img alt="Cache Example" title="" src="https://cdn.holistics.io/docs/cache/dashboard_filters.gif" width="1280" height="720" />
 
 - Now, if John visits the **dashboard** and modifies **with filter A** (for i.e: filter "Country = Vietnam”) at 9:00 am.
     - Since there are no existing caches for the new queries, the new queries will be sent to your database for processing
@@ -127,7 +127,7 @@ Vice versa, if no one visits the dashboard, then there's no cached data for that
 
 In reports/dashboards, when clicking on the Refresh button, end-users will see the time when that query was last updated (the time when the current result was cached). Clicking on the `Refresh Now` will manually rerun the query and override the cached result with the new result.
 
-![Refresh Cache](https://cdn.holistics.io/docs/cache/refresh_cache.png)
+<img alt="Refresh Cache" title="" src="https://cdn.holistics.io/docs/cache/refresh_cache.png" width="806" height="186" />
 
 ## FAQs
 
@@ -137,7 +137,7 @@ In reports/dashboards, when clicking on the Refresh button, end-users will see t
 
 **Answer:**
 When the filter value changes, the underlying query changed thus invalidated the cache. 
-What we can suggest is that you can use our [Transform Model](transform-models.md)  functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
+What we can suggest is that you can use our [Query Model](query-models.md)  functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
 
 ### Is the cache invalidated when I explore/edit the widget? 
 

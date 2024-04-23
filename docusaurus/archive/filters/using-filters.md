@@ -8,7 +8,7 @@ The Holistics 'Filters' feature can help you and less SQL savvy users to easily 
 
 This filters video guide shows you how to use date range filters, dropdown filters, parent-child filters, custom range filters, text filters and list filters inside your Holistics reports.
 
-![](http://cdn.holistics.io/guides/using-filters.png)
+![](https://cdn.holistics.io/guides/using-filters.png)
 
 Refer to the Holistics docs for more details on our 
  <a href="https://docs.holistics.io/docs/holistics-filters/">report filters</a>.

@@ -98,7 +98,7 @@ Type `holistics help` for a full list of CLI commands. For example, you can re-i
 holistics import csv -d, --dest-ds-id=DEST_DS_ID -f, --filepath=FILEPATH -t, --dest-table-name=DEST_TABLE_NAME  # Import a local CSV file to destination server
 ```
 More details on importing via CLI can be found using `help`:
-[![Holistics CLI import](https://cdn.holistics.io/docs-images/cli-import.png)](https://cdn.holistics.io/docs-images/cli-import.png)
+[<img alt="Holistics CLI import" title=)](https://cdn.holistics.io/docs-images/cli-import.png src="https://cdn.holistics.io/docs-images/cli-import.png" width="1325" height="107" />
 
 ## Package for Python
 

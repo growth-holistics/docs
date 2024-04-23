@@ -19,7 +19,7 @@ There are two ways to sort:
 To use the sorting function in visualization settings, click on the drop-down field below the **Sort** section and select the fields you want to sort by.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-viz-1.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-viz-1.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
   </video>
 </figure>
 
@@ -29,7 +29,7 @@ You can use the sorting function to sort your bar/line/column chart, or use the 
 
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-charts.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-charts.mp4" autoplay="autoplay" muted loop controls width="1880" height="1056">
   </video>
 </figure>
 
@@ -41,7 +41,7 @@ Holistics allows viewers to quickly sort tables and pivot tables when viewing th
 - Click on the Sort icon on the upper right, then choose the column(s) you want to sort from the drop-down. You can change the sort order by dragging and dropping the field names up and down.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-dashboard.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-dashboard.mp4" autoplay="autoplay" muted loop controls width="1880" height="1056">
   </video>
 </figure>
 
@@ -83,7 +83,7 @@ By default, Holistics limits the number of rows by adding a LIMIT clause to the 
 
 This also explains the caution in [Limiting data](filter-data.md#limiting-data) section of the docs.
 
-![Sort-limit-order](https://cdn.holistics.io/docs/v3/sort/sort-limit-execution-order.png)
+<img alt="Sort-limit-order" title="" src="https://cdn.holistics.io/docs/v3/sort/sort-limit-execution-order.png" width="2924" height="1251" />
 
 ### Sort direction
 

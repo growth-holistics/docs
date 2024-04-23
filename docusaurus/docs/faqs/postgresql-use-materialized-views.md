@@ -16,18 +16,18 @@ Behind the scenes, we query the table list from PostgreSQL schema tables which o
 select * from information_schema.tables
 ```
 
-Meanwhile, as a workaround, you can create a [transform model](/docs/transform-models), and use a simple SQL to query from your materialized view following these steps
+Meanwhile, as a workaround, you can create a [query model](/docs/query-models.md), and use a simple SQL to query from your materialized view following these steps
 
 1. Click **Create new Data Model** and select **Data Transform**
 
-![](https://cdn.holistics.io/docs/faqs/step1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/faqs/step1.png" width="601" height="332" />
 
-2. Then in **Create Transform Model** modal, write the query to select data from your materialized view and **Run**
+2. Then in **Create Query Model** modal, write the query to select data from your materialized view and **Run**
 
 ```jsx
 SELECT * FROM your_materialized_view_name
 ```
 
-![](https://cdn.holistics.io/docs/faqs/step2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/faqs/step2.png" width="1137" height="749" />
 
 Finally, save your Data Model. From now on, you can use that Data Model the same way as Data Model from the Table.

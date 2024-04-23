@@ -6,31 +6,29 @@ Since Holistics runs all of the calculations against your database, your reports
 
 While we are continuously working on improving Holistics's performance, you can also use the following tips to optimize your datasets, reports and dashboards. 
 
-## Avoid using large tables in datasets
+:::info Related resources
+Click [here](/guides/performance/optimizations) to see the central page of Performance Guides.
+:::
 
-It is not advisable to include large tables in an end-user facing dataset. Models creating from large tables (for example, events or log tables) should only serve as a base for you to build other derived models upon. 
+## Optimize the underlying datasets and models
+Optimizing datasets and models will help optimize the report's SQL execution.  
+And SQL execution is often the biggest bottleneck of a report's performance.
 
-Large tables often have indexes that are well-known to analysts and engineers. However, end-users of datasets may not know this and can generate poor performance queries while exploring.
+Please refer to [Dataset Performance Tips](/guides/dataset-best-practices#performance-tips).
 
-## Pre-aggregate your data
+## Reduce the number of data points on a report
+In general, fewer data points will lead to
+* Faster transmission of data from your Data Warehouse to Holistics
+* Faster transmission of data from Holistics server to the end-user's browser
+* Faster visualization rendering on the end-user's browser
 
-Instead of exploring from large raw tables, it is better to write Transform Models to filter out data relevant to a particular question, pre-aggregate it to a grain that can satisfy most of your end-users' data questions, and persist the result back to the database for smoother exploration experience.
+Here are some ways you can reduce the number of data points on a report:
+* **Apply [Filtering](/docs/data-exploration-actions#filtering-data)**
+* **Apply [Limit](/docs/data-exploration-actions#limiting-data)**
+  * To control the default Limit, go to Admin Settings -> `Visualization` -> `Default Records Limit`
+* **Limit the number of series on a chart**: in Visualization Settings, go to `Styles` -> `Group small values into "Other"`
+  * See [Line chart example](/docs/charts/line-chart#use-low-cardinality-dimension-in-legend)
 
-## Avoid creating datasets with complicated relationships
-
-When using a dataset, if you realize you have to drag in fields from three or four models to create a report, then you should pre-join those tables with a Transform Model and persist the result.
-
-This way you can have better control of your join performance, and provide an easier interface for your end-users to explore the data.
-
-## Beware of potential fan-out when creating relationships
-
-When you set relationships between models (**many-to-one** or **one-to-one** ), we assume that the fields at the **"one"** end is already **unique.** 
-
-If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows.
-
-## Use Holistics's modeling syntax in Transform Models
-
-When writing Transform Models, instead of using the normal `model_alias.field_name` notion to select fields from tables, use `{{ #model_alias.field_name }}` so Holistics will only select the necessary fields to be included in the generated queries.
 
 ## Reduce the number of widgets in a dashboard
 
@@ -41,4 +39,4 @@ Besides, [Drill-Through](/docs/drill-through.md) is a great way to provide addit
 Therefore, it is advisable to have **maximum 10 - 15 widgets** per dashboard for better report performance. This will also make your dashboards easier to navigate.
 
 ## Report poor performance incidents with Holistics
-If you believe the above steps are not the underlying causes of your performance issues, feel free to reach out to our support team. It is helpful to refer to this document on [Best practices when reporting slow-running queries](../docs/job-queue-optimization#reporting-slow-running-jobs-to-holistics-support) when creating a support ticket.
+If you believe the above steps are not the underlying causes of your performance issues, feel free to reach out to our support team. It is helpful to refer to this document on [Best practices when reporting slow-running queries](/guides/jobs/slow-jobs-support) when creating a support ticket.

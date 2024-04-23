@@ -19,7 +19,7 @@ If you're familiar with git, each Holistics project has an associated Git reposi
 
 ## Development Mode
 
-<!--![Dev Mode](https://i.imgur.com/xOT61AK.png)-->
+<!--<img alt="Dev Mode" title="" src="https://i.imgur.com/xOT61AK.png" width="1663" height="1037" />-->
 
 In Holistics, Development Mode serves as a sandbox environment for analysts and developers to iterate and refine their data models and datasets. In this mode, you can make modifications and improvements without affecting the Production environment until you push the changes to Production.
 

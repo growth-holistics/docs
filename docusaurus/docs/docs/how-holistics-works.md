@@ -1,5 +1,5 @@
 ---
-title: "How Holistics Works"
+title: "How Holistics works"
 description: "This page provides an overview of how Holistics works, including its architecture, data modeling, and report building features"
 ---
 
@@ -43,4 +43,4 @@ A full Holistics workflow will contain 5 steps:
 4. **Sharing**: Dashboards can be shared with others, or pushed to other platforms (email, Slack, web hooks, etc).
 
 
-![Holistics Workflow](https://cdn.holistics.io/docs/Intro/Holistics_mechanism_edited.jpg)
+<img alt="Holistics Workflow" title="" src="https://cdn.holistics.io/docs/Intro/Holistics_mechanism_edited.jpg" width="2000" height="1017" />

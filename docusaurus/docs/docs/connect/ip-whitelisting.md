@@ -23,7 +23,7 @@ You can find the 2 IP addresses in your **Data Source Connection Form**. Or, you
     * 143.244.210.106
     * 143.244.209.90
 
-![](https://cdn.holistics.io/docs/readme/877d08f-Group_2285.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/877d08f-Group_2285.png" width="604" height="723" />
 
 
 ## IP Whitelisting Guide
@@ -40,7 +40,7 @@ sudo ufw allow from 188.166.196.151
 
 If your database is hosted on Amazon AWS, but not on a VPC, you can set up a security group and whitelist Holistics' IP addresses. See the UI below (remember to change the IP address to Holistics IP, with `/32` as the suffix). E.g:`12.12.12.12/32`
 
-![](https://cdn.holistics.io/docs/readme/44ac68b-Untitled.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/44ac68b-Untitled.png" width="1092" height="87" />
 
 (see Redshift Documentation [here](https://docs.aws.amazon.com/redshift/latest/gsg/rs-gsg-authorize-cluster-access.html))
 

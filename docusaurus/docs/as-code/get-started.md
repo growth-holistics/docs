@@ -1,7 +1,7 @@
 ---
-title: "Getting started with Holistics As-code (Holistics 4.0)"
+title: "Basic Development Workflow"
 description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
-sidebar_label: Getting started
+sidebar_label: Overview
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -13,41 +13,41 @@ A grasp of these concepts will help you understand this documentation better:
 - [Dataset](/docs/datasets)
 :::
 ## Introduction
+
+:::info 
+Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
+:::
+
 In Holistics 4.0, the major update is the capability to implement software engineering best practices in the analytics workflow, which also known as As-code.
 
 This documentation aims to guide you through the process of getting started with As-code, using tutorials for both the code-based interface and the GUI.
 
-![](https://cdn.holistics.io/docs/get-started/5-step-diagram.png)
+<img alt="" title="" src="https://cdn.holistics.io/assets/workflow-diagram.png" width="2000" height="607" />
 
-Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
+These are the basic steps of the development workflow in Holistics:
 
-## Holistics 4.0 Demo Environment
-If you only want to try out Holistics 4.0 demo environment, please click [here](https://demo4.holistics.io/demo) or visit: https://demo4.holistics.io/demo
+1. Connect to a Database
+2. Enable Development Mode
+3. Develop Data Models
+4. Develop Datasets
+5. Validate Reports
+6. Commit Changes & Deploy
+7. Data Exploration & Reporting
 
-<!-- You can toggle between AML Syntax/ SQL syntax when creating a new dimension/ measure.
-
-![](https://cdn.holistics.io/docs/as-code/aml-toggle.png) -->
-
-## Connect to Data Warehouse
-
-The first thing to do is to connect Holistics to your SQL database (usually data warehouse). This allows your analysts to run and validate the project setup and confirm that the expected results are returned.
-
-If you set up Holistics the first time, simply follow the in-app guide.
-
-If you're adding additional SQL connection, go to `Settings` ⇒ `Data Sources` ⇒ `New Data Source` and fill in your connection details.
-
-<img src="https://cdn.holistics.io/docs/get-started/datasource-setup.png" width="500" height="500"></img>
+In this document, we will briefly walk through each step.
 
 
+## 1. Connect to a Database
 
-In order to check which database Holistics supports natively and how to connect, you can refer to our document about [Connect Database](/docs/connect/connect.md).
+Since Holistics only works with databases, make sure you have [connected to at least one database](/docs/connect/connect.md) so that you can start building models and datasets on top of your physical tables.
 
 
-## Enable Development mode and start working on your project
+## 2. Enable Development Mode
 
-Each project has two modes (development and production). Development mode allows for changes without affecting end-users, while Production mode is the finalized version of datasets for end-users.
+After navigating to the **Modeling 4.0** page, click the toggle to switch from **Production Mode** to **Development Mode**. In the Development Mode, you can freely change your models and datasets without affecting the reports your end-users are viewing.
 
-For more information about Project Mode, you can refer to [Development Mode, Production Mode and Deploy](https://docs.holistics.io/docs/as-code/development/dev-prod-mode)
+For more information about the two modes, please refer to [Mode & Deployment](/as-code/development/dev-prod-mode) docs.
+
 <video src="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4" width="600" autoplay="autoplay" muted loop controls>
 
  Sorry, your browser doesn't support embedded videos,
@@ -55,7 +55,7 @@ For more information about Project Mode, you can refer to [Development Mode, Pr
   and watch it with your favorite video player!
 </video>
 
-## Develop Data Model
+## 3. Develop Data Models
 
 :::info
 For more information, please refer to [Model Syntax](/as-code/aml/model.md) doc
@@ -70,26 +70,26 @@ Model name { //name of the model
   data_source_name: //"name of the data source"
 }
 ```
-![](https://cdn.holistics.io/docs/get-started/metadata.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/get-started/metadata.png" width="982" height="464" />
 -->
-There are two types of data model in version 4.0: Table Model and Query Model.
+There are two types of data model in Holistics 4.0: Table Model and Query Model.
 
 ### Table Model
-To make an existing SQL table available in Holistics modeling layer.
+A Table Model is used to make a table in your database available in Holistics's modeling layer. There are two ways to create a Table Model:
 
 <Tabs defaultValue="1.0"
 values={[
-{label: "By code-based", value: '1.0'},
-{label: "By GUI", value: '2.0'},
+{label: "With code", value: '1.0'},
+{label: "With GUI", value: '2.0'},
 ]}>
 
   <TabItem value = "1.0">
 
-  **Step 1**: Add a model object in the model file and name it
+  **Step 1**: Add a model object in the model file and name it:
   ```jsx
   Model users { }
   ```
-  **Step 2**: Inside the curly brackets `{ }`, define model's metadata
+  **Step 2**: Inside the curly brackets `{ }`, add model's metadata:
   ```jsx
   type: 'table'
   label: 'Users'
@@ -112,7 +112,7 @@ values={[
 
 <img src="https://cdn.holistics.io/docs/get-started/table-model-code.png" width="700" height="400"></img>
 
-  **Example**:
+  **Full example**:
 ```jsx
 Model users {
   type: 'table'
@@ -162,7 +162,7 @@ Model users {
   **Step 4**: Finally, select `CREATE`
 <img src="https://cdn.holistics.io/docs/get-started/table-model.png" width="500" height="400"></img>
 
-<!-- ![](https://cdn.holistics.io/docs/get-started/table-model.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/get-started/table-model.png" width="1121" height="1012" /> -->
 
   </TabItem>
 </Tabs>
@@ -170,29 +170,28 @@ Model users {
 
 ### Query Model
 
-To centralize SQL logic and data transformations from multiple tables or models into a single, reusable model, enabling the reusability of business logic across reports and analyses. This helps reduce duplicate SQL queries and improve query performance.
+A Query Model is used to centralize SQL logic and data transformations into a reusable model, enabling the reusability of business logic across reports and analyses. This helps reduce duplicate SQL queries and improve query performance.
 
 <Tabs defaultValue="1.0"
 values={[
-{label: "By code-based", value: '1.0'},
-{label: "By GUI", value: '2.0'},
+{label: "With code", value: '1.0'},
+{label: "With GUI", value: '2.0'},
 ]}>
 
-  <TabItem value = "1.0">
+<TabItem value = "1.0">
 
-**Step 1**: Import all the files that store the models you want to include in your model's query. Please **skip this step** if you are using **AML 2.0**
+**Step 1**: **(Only if you are using AML 1.0)** Import all the files that store the models you want to include in your model's query. This step is no longer necessary in AML 2.0.
 ``` jsx
 import 'path/to/model_a_file' {model_a}
 import 'path/to/model_a_file' {model_a}
 ```
 
-**Step 2**: Add a model object in the model file and name it
+**Step 2**: Add a model object in the model file and name it:
 ```jsx
 Model location{ }
 ```
-Then inside the curly brackets `{ }` of model object
 
-**Step 3**: Define model's metadata
+**Step 3**: Define model's metadata inside the curly brackets `{ }` of model object:
 
 ```jsx
 type: 'query'
@@ -202,7 +201,7 @@ data_source_name: 'demodb'
 owner: 'email@holistics.io'
 ```
 
-**Step 4**: Insert model name which will be then used inside the query
+**Step 4**: Add the names of the models that will be used in the query:
 ```jsx
 models: [
   ecommerce_cities,
@@ -210,7 +209,7 @@ models: [
 ]
 ```
 
-**Step 5**: define the query of the model
+**Step 5**: Define the query of the model
 ```jsx
 //These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries",
 //and combine them to show the name of each city and its corresponding country.
@@ -223,7 +222,8 @@ query: @sql
 :::
 ```
 
-**Step 6**:  Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model.
+**Step 6**: Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model:
+
 ```jsx
 dimension city_name {
   label: 'City Name'
@@ -238,9 +238,9 @@ dimension country_name {
 <img src="https://cdn.holistics.io/docs/get-started/query-model-code.png" width="80%"></img>
 
 
-**Example**:
+**Full example**:
 ```jsx
-//Skip this step if you are using AML 2.0
+//Skip the import step if you are using AML 2.0
 import '../path/to/cities.model.aml' {cities}
 import '../path/to/countries.model.aml' {countries}
 
@@ -272,38 +272,41 @@ Model location {
 }
 ```
 
-  </TabItem>
+</TabItem>
 
-  <TabItem value="2.0">
+<TabItem value="2.0">
 
-  **Step 1**: Click the “Add (+)” button to add Query Model. Alternatively, you can select “Add” button located under the folder where you want to organize your Data Models
+**Step 1**: Click the “Add (+)” button to add Query Model. Alternatively, you can select “Add” button located under the folder where you want to organize your Data Models
 
-  **Step 2**: Choose a Data Source that contains the model you want to use (We choose “demodb” in this walk-through)
+**Step 2**: Choose a Data Source that contains the model you want to use (We choose “demodb” in this walk-through)
 
 <img src="https://cdn.holistics.io/docs/get-started/query-model.png" width="50%"></img>
 
-  **Step 3**: Fill out the`Model name` and define the query of the model
+**Step 3**: Fill out the `Model name` and define the query of the model
 
-  **Example**:
-  ```jsx
-  //These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries",
-  //and combine them to show the name of each city and its corresponding country.
-  SELECT {{ #ci.name }} as city_name,
-        {{ #co.name }} as country_name
-  FROM {{ #ecommerce_cities as ci }}
-  LEFT JOIN {{ #ecommerce_countries as co }} ON {{ #co.code }} = {{ #ci.country_code }}
-  ```
-  </TabItem>
+**Full example**:
+```jsx
+//These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries",
+//and combine them to show the name of each city and its corresponding country.
+SELECT {{ #ci.name }} as city_name,
+      {{ #co.name }} as country_name
+FROM {{ #ecommerce_cities as ci }}
+LEFT JOIN {{ #ecommerce_countries as co }} ON {{ #co.code }} = {{ #ci.country_code }}
+```
+
+</TabItem>
+
 </Tabs>
 
-## Develop Dataset
+
+## 4. Develop Datasets
 <Tabs defaultValue="1.0"
 values={[
-{label: "By code-based", value: '1.0'},
-{label: "By GUI", value: '2.0'},
+{label: "With code", value: '1.0'},
+{label: "With GUI", value: '2.0'},
 ]}>
 
-  <TabItem value="1.0">
+<TabItem value="1.0">
 
 :::info
 For more information, please refer to [Dataset Syntax](/as-code/aml/dataset.md) doc
@@ -390,9 +393,9 @@ Dataset demo_dataset {
 <img src="https://cdn.holistics.io/docs/get-started/dataset.png" width="80%"></img>
 
 
-Once you’ve created a dataset, you’ll  have the option to create a relationship between fields from different data models you select.
+Once you have created a dataset, you can also create relationships between data models to allow more flexible data exploration.
 
-![](https://cdn.holistics.io/docs/get-started/relationship.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/get-started/relationship.png" width="1212" height="318" />
 :::info
 At the moment, we do not have the option to set-up multiple relationships at once.
 :::
@@ -401,26 +404,32 @@ At the moment, we do not have the option to set-up multiple relationships at onc
 
 </Tabs>
 
-## Save changes and Deploy to Production
+## 5. Validate your reports
 
-### Save changes
-During your development workflow, please remember to `Save changes` upon making changes to your data models and dataset files.
+During your modeling process, if you have modified an existing model or dataset, your downstream reports may be affected. To check if the changes break any existing reports, you can use the **Reporting Validation** feature. The validation step will also detect if any of your current reports are already broken, so that you can trace the cause and fix them.
 
-<img src="https://cdn.holistics.io/docs/get-started/save-changes.png" width="80%"></img>
+For more information about this feature, please refer to the [Reporting Validation](/as-code/reporting-validation) docs.
+
+<img alt="" title="" src="https://cdn.holistics.io/product-newsletter/aug23/report-validation.gif" width="1080" height="608" />
+
+
+## 6. Commit changes and Deploy to Production
+
+:::info
+If you have not connected to an external Git repository, you can **skip the Commit and Push step**. You only need to **Save changes** and then select **Deploy to Production**. To learn more about external Git provider integration, please refer to the [Github/Gitlab Integration](/as-code/git-version-control/external-git) doc.
+:::
+
+### Commit and Push
+
+While developing your AML files, your changes will be automatically saved. If you have connected to an external Git repository, these changes need to be **committed** to your AML code base to be deployed. 
+
+<img src="https://cdn.holistics.io/docs/get-started/autosave-changes.png" width="80%"></img>
+
+After you have validated your models and dataset, click **Commit changes & Push**, change the commit message and description if necessary, and then **Commit and push**.
 
 ### Deploy to Production
 
-Finally, to have your prepared data available for exploration and insights in Reporting tab, follow these steps:
-
-**Step 1**: Choose **"Commit changes & Push"**
-
-**Step 2**: Write a commit message, then press the **"Commit and push"** button
-
-**Step 3**: Click **"Deploy to Production"**
-
-:::info
-If you have not connected to an external Git repository, you can **skip step 1 and 2**. You only need to `Save changes` and then select `Deploy to Production`. Learn how to connect to an external Git repository [here](https://docs.holistics.io/docs/git-version-control/external-git)
-:::
+Finally, to have your prepared data available for exploration and insights in Reporting tab, simply click **Deploy to Production**.
 
 <video src="https://cdn.holistics.io/docs/get-started/deploy-to-prod.mp4" width="85%" autoplay="autoplay" muted loop controls>
 
@@ -429,12 +438,12 @@ If you have not connected to an external Git repository, you can **skip step 1 a
   and watch it with your favorite video player!
 </video>
 
-## Explore the dataset in Reporting tab
-After your dataset has been successfully deployed to our Reporting tab, you can now begin exploring and analyzing your data.
+## 7. Data Exploration & Reporting
+After your code has been successfully deployed, the new datasets will appear in the **Reporting** tab. You can now begin exploring and analyzing your data.
 <img src="https://cdn.holistics.io/docs/get-started/endresult.png" width="400" height="400"></img>
 
 
-To learn about what you can do further with your dataset, refer to:
+To learn about what you can do further with your dataset and how to create reports:, please refer to:
 
-- [Visualizations](https://docs.holistics.io/docs/visualizations)
-- [Data Exploration](https://docs.holistics.io/docs/data-exploration-actions)
+- [Visualizations](/docs/visualizations)
+- [Data Exploration](/docs/data-exploration-actions)

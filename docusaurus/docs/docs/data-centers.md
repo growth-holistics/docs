@@ -30,7 +30,7 @@ Here are the IP addresses to whitelist depending on your data center:
 
 Alternatively, find them in your **Data Source Connection Form.**
 
-<img src="https://cdn.holistics.io/docs/data-center-4.png" width="500" height="550"   style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/docs/data-center-4.png" width="500" height="600"   style={{ display: 'block', margin: "0 auto" }} />
 
 <br/>
 
@@ -47,14 +47,14 @@ Your data center corresponds to your Holistics subdomain:
 Alternatively, while in-app, you can click on the <span style= {{ verticalAlign: "middle" }} class="material-icons">
 help_outline</span> icon to find information about your data center.
 
-<img src="https://cdn.holistics.io/check-center-1.png"  width="610" height="400"   style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/check-center-1.png"  width="610" height="696"   style={{ display: 'block', margin: "0 auto" }} />
 
 
 ## How do I choose a data center for my account?
 
 Upon registration at https://www.holistics.io/request-trial/, select your desired data center in the registration form.
 
-<img src="https://cdn.holistics.io/docs/data-center-2.png" width="610" height="250"   style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/docs/data-center-2.png" width="610" height="236"   style={{ display: 'block', margin: "0 auto" }} />
 
 <br/>
 
@@ -65,7 +65,7 @@ If you wish to migrate your account, please read the following sections.
 When logging into Holistics, it is important to choose the correct data center.
 
 
-<img src="https://cdn.holistics.io/docs/login.png" width="400" height="450"   style={{ display: 'block', margin: "0 auto" }} />
+<img src="https://cdn.holistics.io/docs/login.png" width="400" height="455"   style={{ display: 'block', margin: "0 auto" }} />
 
 
 ## Migrating to another Region
@@ -108,11 +108,11 @@ If you cannot log in to Holistics, you may need to click *Forgot your password?*
 
     After the migration, your old data sources remain in your new account. However, they are now unusable and you need to re-create them:
     - Go to **Organization Settings > Data Sources**
-    <img src="https://cdn.holistics.io/docs/guides/data-center/step1.png" style={{ display: 'block', margin: "0 auto" }} />
+    <img src="https://cdn.holistics.io/docs/guides/data-center/step1.png" width="346" height="654" style={{ display: 'block', margin: "0 auto" }} />
     - Choose **+ New Data Source** > Create a new Data Source using Reverse Tunnel. Fill in your data source information.
 
     Refer to [Tunnel Connection](connect/connect-tunnel) document for more information on how to setup a tunnel connection.
-    <img src="https://cdn.holistics.io/docs/guides/data-center/step2.png" width="400" height="450" style={{ display: 'block', margin: "0 auto" }} />
+    <img src="https://cdn.holistics.io/docs/guides/data-center/step2.png" width="400" height="429" style={{ display: 'block', margin: "0 auto" }} />
 
     - Repeat for all of your APAC data sources.
 

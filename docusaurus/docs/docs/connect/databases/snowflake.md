@@ -13,7 +13,7 @@ There are 2 main steps to get started using Snowflake with Holistics:
 1. Create a Holistics user on Snowflake and grant access.
 2. Connect Snowflake to Holistics as a data source.
 
-![](https://cdn.holistics.io/docs/connection_settings/snowflake/highlevel.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/highlevel.png" width="1989" height="1882" />
 
 ## Step-by-step Instructions
 
@@ -49,7 +49,7 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
     
     When you visit the warehouse's tab (console#/warehouses), click on the `DEMO_WH` warehouse, you can see the privileges of this warehouse have been granted to  `HOLISTICS_ROLE`
     
-    ![](https://cdn.holistics.io/docs/connection_settings/snowflake/wh.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/wh.png" width="1917" height="430" />
     
 
 - Grant access to the database/schema:
@@ -82,9 +82,9 @@ Optionally, add in the `ON FUTURE` keyword to persist `GRANT` statements on 
     GRANT ROLE "HOLISTICS_ROLE" TO USER "HOLISTICS_USER";
     ```
 
-### Persist transform model or import data to Snowflake
+### Persist query model or import data to Snowflake
 
-For [persisting transform model](https://docs.holistics.io/docs/transform-models#persisting-materializing-query-result-into-the-database) or [importing data](https://docs.holistics.io/docs/import-models#import-modes) to Snowflake using Holistics, you should:
+For [persisting query model](/docs/query-models.md#persisting-materializing-query-result-into-the-database) or [importing data](https://docs.holistics.io/docs/import-models#import-modes) to Snowflake using Holistics, you should:
 
 - Create a schema for Holistics to write data back to your warehouse
 - Set up the Snowflake user account for Holistics which has full privileges on that schema to create, drop, rename, and alter tables.
@@ -102,18 +102,18 @@ GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
 
 - From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
     
-    ![New data source](https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png)
+    <img alt="New data source" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/newdatasource.png" width="1910" height="965" />
     
 - Click **New Data Source** button, and select **Snowflake** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
-    - **Host** - Enter the Snowflake hostname without http prefix. It will look like `<account_name>.snowflakecomputing.com` (i.e: [holistics.ap-southeast-2.snowflakecomputing.com](http://holistics.ap-southeast-2.snowflakecomputing.com/))
+    - **Host** - Enter the Snowflake hostname without http prefix. It will look like `<account_name>.snowflakecomputing.com` (i.e: [holistics.ap-southeast-2.snowflakecomputing.com](https://holistics.ap-southeast-2.snowflakecomputing.com/))
     - **Port** - The default is 443.
     - **Database Name** - Snowflake database on which the user has been granted USAGE rights in Snowflake `HDEMO`
     - **Username** - Snowflake user name for dedicated Holistics user.
     - **Password** - Snowflake password for dedicated Holistics user.
     - **Warehouse** - Snowflake warehouse for which the user has been granted USAGE and OPERATE rights in Snowflake `DEMO_WH`
     
-    ![](https://cdn.holistics.io/docs/connection_settings/snowflake/connectinfo.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/connectinfo.png" width="958" height="1125" />
     
 - Click on **Test connection** to ensure the connection works, and then **Save** to finish.
 

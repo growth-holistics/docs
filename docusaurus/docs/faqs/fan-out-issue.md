@@ -4,7 +4,7 @@ id: fan-out-issue
 ---
 In some cases, when exploring you encounter this error `Cannot combine selected fields due to potential fan-out issues.`
 
-![](https://cdn.holistics.io/docs/readme/f3061b3-fan-our-issue.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f3061b3-fan-our-issue.png" width="1167" height="726" />
 
 ## Why does fan-out issue happen in real-life?
 Fan-out happens when you **LEFT JOIN** two data models with **one-to-many** relationship, that one row of your model on the left can match up with multiple rows in your joined table on the right. So, aggregate functions like COUNT or SUM may include duplicates, throwing off the results.
@@ -13,7 +13,7 @@ Fan-out happens when you **LEFT JOIN** two data models with **one-to-many** 
 
 Let's say when exploring this set of Data, if you use any field from `orders` with a measure from `users`, the fan-out issue occurs. For example, you want to know total users have activities (`orders.status` is not null) on your ecommerce platform.
 
-![Fan Out Issue](https://cdn.holistics.io/docs/faqs/fanout/fan-out-issue.jpg)
+<img alt="Fan Out Issue" title="" src="https://cdn.holistics.io/docs/faqs/fanout/fan-out-issue.jpg" width="1827" height="1125" />
 
 In the aforementioned case, you use measure field  `users.total_users` (`COUNT(users."id")`) of `users` data model and non-measure field `orders.status`  of `orders` data model. Since the relationship between `users` and `orders` is **one-to-many**, we say that a *fanout* has occurred. The measure `users.total_users` (`COUNT(users."id")`) will be duplicated and normally count of the user will be wrong.
 
@@ -118,7 +118,7 @@ Let’s deep dive into our solutions to protect yourself from the fan-out issues
 
 - If your measure is only a **basic calculation** (COUNT, SUM, AVG,...), you can use our **Aggregation in our dataset exploration** instead of creating a custom measure in the modeling layer.
 
-![](https://cdn.holistics.io/docs/readme/6566064-measure.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/6566064-measure.png" width="1404" height="737" />
 
 Just drag whatever field was originally nested in your custom measure definition, and place that field in the y-axis field. Holistics will naturally assign an aggregation to that field, most likely a `count`. You can then proceed to click on the drop-down icon on the right side of the field box to select a different aggregation.
 
@@ -147,12 +147,12 @@ If writing the [measure using AML](/as-code/aml/field#measure), we have a mechan
 
 By using our aggregation_type (`'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min’`), we can easily detect the aggregation type of a field and prevent fanout issues.
 
-![Handle fan-out issue using AML syntax](https://cdn.holistics.io/docs/faqs/fanout/handle-fan-out-using-AML.png)
+<img alt="Handle fan-out issue using AML syntax" title="" src="https://cdn.holistics.io/docs/faqs/fanout/handle-fan-out-using-AML.png" width="559" height="143" />
 
 In case you want to use composite measure, as a workaround, you can use field **@aml**
  instead of **@sql**. Please refer to the example below with the use case in that you would like to divide one measure by another measure:
 
-![Handle fan-out issue using AML field](https://cdn.holistics.io/docs/faqs/fanout/handle-fan-out-using-AML-field.png)
+<img alt="Handle fan-out issue using AML field" title="" src="https://cdn.holistics.io/docs/faqs/fanout/handle-fan-out-using-AML-field.png" width="524" height="327" />
 
 However, do note that we have not supported `aml` field in the UI mode so, at the moment, you should not edit the `measure a_b` in the UI mode.
 

@@ -31,7 +31,7 @@ A Data Analyst builds a dashboard to visualize Business Performance for each cli
 
 <!--EndFragment-->
 
-![Ecommerce Dashboard](https://res.cloudinary.com/holistics/image/upload/v1596096289/Screenshot_1_in05xw.png)
+<img alt="Ecommerce Dashboard" title="" src="https://res.cloudinary.com/holistics/image/upload/v1596096289/Screenshot_1_in05xw.png" width="1835" height="929" />
 
 <!--StartFragment-->
 
@@ -39,7 +39,7 @@ We have data structure and objects listed below
 
 <!--EndFragment-->
 
-![Ecommerce Models](https://res.cloudinary.com/holistics/image/upload/v1596097488/Sample_Ecommerce_evnrze.png "Ecommerce Models")
+<img alt="Ecommerce Models" title="Ecommerce Models" src="https://res.cloudinary.com/holistics/image/upload/v1596097488/Sample_Ecommerce_evnrze.png" width="1088" height="712" />
 
 <!--StartFragment-->
 
@@ -61,7 +61,7 @@ Go to Embed Link Manager, click Configure button and enable it.
 
 <!--EndFragment-->
 
-![](https://res.cloudinary.com/holistics/image/upload/v1588646554/Untitled_1_xnstfb.png "Enable Embed ")
+<img alt="" title="Enable Embed " src="https://res.cloudinary.com/holistics/image/upload/v1588646554/Untitled_1_xnstfb.png" width="946" height="261" />
 
 <!--StartFragment-->
 
@@ -78,7 +78,7 @@ Then click Preview to go to **Embedded Analytics Sandbox**.
 
 <!--EndFragment-->
 
-![](https://res.cloudinary.com/holistics/image/upload/v1597896903/ee7f087-embed_preview_lhua5u.png "Preview Embed")
+<img alt="" title="Preview Embed" src="https://res.cloudinary.com/holistics/image/upload/v1597896903/ee7f087-embed_preview_lhua5u.png" width="924" height="592" />
 
 <!--StartFragment-->
 
@@ -104,7 +104,7 @@ For example, I want to create countries\_permission, I will Add Permission, sele
 
 <!--EndFragment-->
 
-![](https://res.cloudinary.com/holistics/image/upload/v1597897060/Khai/Untitled_jxczpz.png "Country Permission")
+<img alt="" title="Country Permission" src="https://res.cloudinary.com/holistics/image/upload/v1597897060/Khai/Untitled_jxczpz.png" width="547" height="121" />
 
 <!--StartFragment-->
 
@@ -145,7 +145,7 @@ Let's say you want to by default show the data in the last 6 months when present
 
 <!--EndFragment-->
 
-![](https://res.cloudinary.com/holistics/image/upload/v1597897153/Khai/Untitled_1_xubqmn.png "Filter Display Settings")
+<img alt="" title="Filter Display Settings" src="https://res.cloudinary.com/holistics/image/upload/v1597897153/Khai/Untitled_1_xubqmn.png" width="562" height="245" />
 
 <!--StartFragment-->
 

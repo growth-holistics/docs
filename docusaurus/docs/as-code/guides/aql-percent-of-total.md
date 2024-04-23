@@ -19,7 +19,7 @@ In SQL, you have to divide your calculation into multiple CTEs (Common Table Exp
 
 Suppose we want to see how each product’s sales contribute to global sales.
 
-![](https://cdn.holistics.io/guides/aql-pot/sample-diagram.png)
+<img alt="" title="" src="https://cdn.holistics.io/guides/aql-pot/sample-diagram.png" width="7749" height="1316" />
 
 To illustrate the calculation using AQL, we’ll explore two different ways of performing it. First, we will break down the calculation into manageable steps or components. Then, we'll demonstrate how to write it as a single-line query.
 

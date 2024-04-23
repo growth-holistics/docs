@@ -7,7 +7,7 @@ Data models are the building blocks of Holistics. Developing your data modeling 
 
 For the basics, check out the docs on how our [modeling layer](/docs/modeling/) works. Here is the quick start workflow to do modeling with Holistics.
 
-![quick start workflow to do modeling with Holistics](https://cdn.holistics.io/docs/best-practices/modeling/datamodelling.png)
+<img alt="quick start workflow to do modeling with Holistics" title="" src="https://cdn.holistics.io/docs/best-practices/modeling/datamodelling.png" width="2903" height="967" />
 
 The articles in this section:
 

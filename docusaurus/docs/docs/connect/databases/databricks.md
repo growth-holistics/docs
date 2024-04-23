@@ -9,7 +9,7 @@ This documentation provides a comprehensive guide on connecting Databricks to Ho
 - Creating a personal access token and granting permissions for Holistics to interact with Databricks.
 - Establishing the connection between Databricks and Holistics as a data source.
 
-![](https://cdn.holistics.io/docs/connection_settings/databricks/databricks.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/databricks/databricks.png" width="1858" height="920" />
 
 
 ## Create Databricks personal access token for Holistics
@@ -67,7 +67,7 @@ Databricks supports querying across multiple catalogs using a [three-level names
 
 **Workaround**: 
 
-Assuming your current catalog (in DataSource connection form) is catalog1, and you want to join with data in catalog2, create a Query Model that refers to tables in Catalog2. Create a [Query Model](https://docs.holistics.io/docs/transform-models) instead of a 'table model' to link to your database table:
+Assuming your current catalog (in DataSource connection form) is catalog1, and you want to join with data in catalog2, create a Query Model that refers to tables in Catalog2. Create a [Query Model](https://docs.holistics.io/docs/query-models) instead of a 'table model' to link to your database table:
 
 ```jsx
 Model catalog2 {

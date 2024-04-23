@@ -14,7 +14,7 @@ There are many ways to visualize cohort retention, but the most common and usefu
 
 Displaying cohort retention can be done with Table visualization and conditional formatting, but it is much easier with a dedicated visualization that is Retention Heat Map.
 
-![](https://cdn.holistics.io/docs/readme/77f0f82-retention_heatmap.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/77f0f82-retention_heatmap.png" width="1514" height="706" />
 
 ## Create a Retention Heatmap
 
@@ -28,7 +28,7 @@ To create a Retention Heatmap, you need to fill up the following fields:
 **Note**:
 When the cohort size is not selected, the first month would become the cohort size
 
-![](https://cdn.holistics.io/docs/readme/9c441fe-Selection_493.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9c441fe-Selection_493.png" width="1523" height="705" />
 
 ## Ordering your columns
 

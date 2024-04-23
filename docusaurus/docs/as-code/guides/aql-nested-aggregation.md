@@ -117,7 +117,7 @@ Model users {
   <img width="500" src="https://cdn.holistics.io/docs/nested-aggr-01.png"></img>
 </div>
 
-<!-- ![](https://cdn.holistics.io/docs/nested-aggr-01.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/nested-aggr-01.png" width="820" height="894" /> -->
 
 #### 2. Create the second aggregation.
 
@@ -153,7 +153,7 @@ Model users {
 To see the effect of your setup, we can pull in the `avg_of_monthly_count` measure with the `sign_up_at` dimension which was transformed to the Year grain:
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/docs/nested-aggr-02.png"></img>
+  <img src="https://cdn.holistics.io/docs/nested-aggr-02.png" width="1548" height="364" />
 </div>
 
 ## Example 2: Maximum of User’s AOV in a Country

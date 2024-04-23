@@ -7,7 +7,7 @@ description: "This document talks about Holistics Job Queue System: How we proce
 
 A worker (or concurrent worker) is an actor that actively processes jobs pushed into the queue. It sequentially handles jobs in the queue, with an available worker picking up the next job and processing it. Upon completion, the worker releases the job and proceeds to the next one.
 
-![](https://cdn.holistics.io/docs/job-queue-system/concurrent-intro.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/concurrent-intro.png" width="6832" height="2335" />
 
 ### How does it work?
 
@@ -21,7 +21,7 @@ A typical flow would look like:
 2. A worker picks up the job, constructs the SQL queries, and then runs them against the customer’s data warehouse
 3. Once the query is finished, the result set is visualized and presented to the user’s browser.
 
-![](https://cdn.holistics.io/docs/job-queue-system/high-level.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/high-level.png" width="11256" height="4188" />
 
 **What kind of actions will create a job?**
 
@@ -40,83 +40,6 @@ Holistics workers actively manage concurrent database queries by limiting the cu
 Therefore, increasing Concurrent Workers improves the querying process for both you and your customers. As your business scales, being charged based on Concurrent Workers is more cost-effective than the number of visualizations processed.
 
 ## Job Queues
-
-### Life Cycle of a Job
-
-![](https://cdn.holistics.io/docs/job-queue-system/job-statuses.png)
-
-:::info New Job Statuses
-We are rolling out new Job Statuses to make them more intuitive.  
-Please refer to this [Community post](https://community.holistics.io/t/survey-on-new-holistics-job-statuses/1269) for more details.  
-Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>created</i> and <i>queued</i>).
-:::
-
-<table>
-
-<thead>
-<tr>
-    <th>Status</th>
-    <th>Description</th>
-    <th><i>New Status</i></th>
-    <th><i>New Description</i></th>
-</tr>
-</thead>
-<tbody>
-  <tr>
-    <td><b>created</b></td>
-    <td><s>When a job is first triggered (whenever you click <i>Submit</i> or <i>Create</i> button), it will have <b>created</b> status.</s>
-    </td>
-    <td><i><b>pending</b></i></td>
-    <td><i>This job is waiting for an available job worker in your workspace.</i></td>
-  </tr>
-
-  <tr>
-    <td><b>queued</b></td>
-    <td><s> Depend on the default slot limit of <b>a specific queue</b> in your tenant/company, if the slot is currently <b>not fully occupied</b>, the <b>created</b> job will be <b>queued</b>.</s>
-    </td>
-    <td><i><b>starting</b></i></td>
-    <td><i>This job is being picked up/started by an available job worker and is going to be executed shortly.</i></td>
-  </tr>
-
-  <tr>
-    <td><b>running</b></td>
-    <td><s>  Depend on the available slots of our concurrent running workers, Holistics will then <b>execute/run</b> jobs which are currently being <b>queued</b>.</s>
-    </td>
-    <td><i><b>running</b></i></td>
-    <td><i>This job is being executed by a job worker.</i></td>
-  </tr>
-
-   <tr>
-    <td><b>success</b></td>
-    <td>  If the job runs successfully, it will have <b>success</b> status.
-    </td>
-  </tr>
-
-  <tr>
-    <td><b>failure</b></td>
-    <td>   If the job runs unsuccessfully, it will have <b>failure</b> status.
-    </td>
-  </tr>
-
-   <tr>
-    <td><b>cancelling</b></td>
-    <td>   While a job is running, if you manually cancel the job, it will have <b>cancelling</b> status.
-    </td>
-  </tr>
-
-  <tr>
-    <td><b>cancelled</b></td>
-    <td>If the job is cancelled successfully, it will have <b>cancelled</b> status.
-    </td>
-  </tr>
-
-  <tr>
-    <td><b>already_existed</b></td>
-    <td> When a job have this status, it means that this job currently coincides with the previous jobs <b>created / queued / being run</b>.
-    </td>
-  </tr>
-</tbody>
-</table>
 
 ### Type of Job Queues
 
@@ -162,7 +85,7 @@ Below is the default list of job queues and their default worker count. This is 
   </tr>
   <tr>
     <td>Report</td>
-    <td>15</td>
+    <td>20</td>
     <td>Execute report/widget</td>
   </tr>
   <tr>
@@ -233,11 +156,92 @@ Below is the default list of job queues and their default worker count. This is 
 </tbody>
 </table>
 
-If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md)for more information.
+If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
 
 Your account’s configuration might be different from the default above. Please contact us by sending an email to [support@holistics.io](mailto:support@holistics.io) to find out your current setup.
 
 Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
+
+:::info Tip
+To view the exact number of Job Workers in your workspace, go to [Job Queues & Workers Monitoring](/docs/job-monitoring#monitoring-job-queues--workers)
+:::
+
+### Life Cycle of a Job
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/job-statuses.png" width="1538" height="834" />
+
+:::info New Job Statuses
+We have rolled out new Job Statuses to make them more intuitive.  
+Please refer to this [Community post](https://community.holistics.io/t/survey-on-new-holistics-job-statuses/1269) for more details.  
+Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>created</i> and <i>queued</i>).
+:::
+
+<table>
+
+<thead>
+<tr>
+    <th>Status</th>
+    <th>Description</th>
+    <th><i>API value</i></th>
+</tr>
+</thead>
+<tbody>
+  <tr>
+    <td><b>Pending</b></td>
+    <td>This job is waiting for an available job worker in your workspace.</td>
+    <td><i><code>created</code></i></td>
+  </tr>
+
+  <tr>
+    <td><b>Starting</b></td>
+    <td>This job is done waiting (queuing) and being picked up (started) by an available job worker. It is going to be executed shortly.</td>
+    <td><i><code>queued</code></i></td>
+  </tr>
+
+  <tr>
+    <td><b>Running</b></td>
+    <td>This job is being executed by a job worker.</td>
+    <td><code>running</code></td>
+  </tr>
+
+   <tr>
+    <td><b>Success</b></td>
+    <td>  If the job runs successfully, it will have <b>success</b> status.
+    </td>
+    <td><code>success</code></td>
+  </tr>
+
+  <tr>
+    <td><b>Failure</b></td>
+    <td>   If the job runs unsuccessfully, it will have <b>failure</b> status.
+    </td>
+    <td><code>failure</code></td>
+  </tr>
+
+   <tr>
+    <td><b>Cancelling</b></td>
+    <td>   While a job is running, if you manually cancel the job, it will have <b>cancelling</b> status.
+    </td>
+    <td><code>canceling</code></td>
+  </tr>
+
+  <tr>
+    <td><b>Cancelled</b></td>
+    <td>If the job is cancelled successfully, it will have <b>cancelled</b> status.
+    </td>
+    <td><code>cancelled</code></td>
+  </tr>
+
+  <tr>
+    <td><b>Existed</b></td>
+    <td>
+      When a job have this status, it means that this job coincides with the another existing Pending/Starting/Running job.<br/>
+      (See <a href="/docs/jobs/job-deduplication">Job de-duplication</a>)
+    </td>
+    <td><code>already_existed</code></td>
+  </tr>
+</tbody>
+</table>
 
 ### Monitoring
 
@@ -253,14 +257,4 @@ Our core business model revolves around **internal self-service analytics**, wit
 
 Additionally, you can also configure up to 8 concurrent workers for your embedded dashboards on your current plan. This can be a practical way for you to assess their effectiveness. By doing so, you'll ensure sufficient spare capacity, preventing customers from waiting for workers to be freed up when using the dashboard concurrently.
 
-### How much time will it take to process these queries?
-
-Outside of concurrency, our workers typically **do not act as the bottleneck** for data loading time, with negligible impact. They do not process or compute any data; instead, they wait for your query results to be returned from your database before visualizing it in your browser.
-
-The processing time for these queries depends on your database's performance and the query's complexity, cost, or runtime.
-
-For long-running queries, Holistics enables you to set up materialized views to automatically persist the query results (Transform Model) physically in your data warehouse. This feature speeds up query time, allowing users to access results from the physical table when querying a dataset or dashboard with the persisted model, rather than running the query at the time of access.
-
-:::info
-You can get real-time data on how your jobs are performing within the Holistics app.
-:::
+<!-- ### How to optimize my Job Queues and Workers? -->

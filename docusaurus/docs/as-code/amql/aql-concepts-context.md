@@ -13,6 +13,6 @@ You will encounter this term multiple times across our documents. Context encaps
     
 For example:
 
-![context-01](https://cdn.holistics.io/docs/context-01.png)
+<img alt="context-01" title="" src="https://cdn.holistics.io/docs/context-01.png" width="2000" height="969" />
 
 This expression uses two different contexts to create a ratio measure.

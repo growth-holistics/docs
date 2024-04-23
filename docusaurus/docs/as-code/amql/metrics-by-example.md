@@ -55,5 +55,5 @@ sum(orders.value) | running_total()
 
 ### Metrics with multiple aggregation levels
 ```js title="Average GMV per Customer"
-orders | group(users.id) | sum(orders.value) | avg()
+orders | group(users.id) | select(sum(orders.value)) | avg()
 ```

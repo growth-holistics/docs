@@ -9,13 +9,13 @@ Use AQL to do this simpler and faster: [Percent of Total](/as-code/guides/aql-pe
 Percent of Total enables you to find the percent distribution of a measure, broken down by one or many dimensions.
 In this guide, I will walk you through the detailed steps on how to find the percentage of a value in the total with Holistics modeling.
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/intro.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/intro.png" width="249" height="200" />
 
 ## Context
 
 Let's say we have a table/model called `percentage_of_total_raw` that contains 6 fields:
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/context1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/context1.png" width="1136" height="397" />
 
 ```sql
 Table orders {
@@ -36,7 +36,7 @@ Let us assume we want to build 2 reports that can:
 
 This is how the 1st report would finally appear:
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/context2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/context2.png" width="1281" height="800" />
 
 ## General Solution
 
@@ -56,11 +56,11 @@ In this case, we would like to divide the total sum by only **one attribute** su
 
 Particularly, we need to take the Sum of sale quantities for each category and divide it by the Total sale quantities for all categories.
 
-<!-- ![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn1.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/eqn1.png" width="516" height="44" /> -->
 
 $\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨𝐮𝐩\space 𝐛𝐲\space(category,country,date) \over 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨𝐮𝐩\space 𝐛𝐲\space(date)}$
 
-### Using transform model
+### Using query model
 
 1. First, we build the `percent_of_total_per_category (category, total_by_cate, total)` model where `total_by_cate` measures how many quantities are in each category, and `total` is the total sales of all categories in the denominator.
 
@@ -111,11 +111,11 @@ Go to "Styles" to enable your Column Totals and Sub Total. Now you have all your
 
 #### Using Pie/Donut Chart
 
-To display a set of categories’ proportions or percentages of the total per **one attribute**, you can just simply use a pie chart or donut chart. There is no need to use the transform model to first work out the percentage of the pie chart that each category should occupy. You can just let the visualization do the percent of total calculation by itself.
+To display a set of categories’ proportions or percentages of the total per **one attribute**, you can just simply use a pie chart or donut chart. There is no need to use the query model to first work out the percentage of the pie chart that each category should occupy. You can just let the visualization do the percent of total calculation by itself.
 
 The percentages will be listed in the legend, alongside the records to which they belong. Under "Styles", enable "Show percentage" to display the percentage that the sectors represent instead of the raw value.
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/usecase1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/usecase1.png" width="1244" height="786" />
 
 > ***Note:***
 A pie chart is often used to compare each group’s contribution to the whole, as opposed to comparing groups to each other.
@@ -129,7 +129,7 @@ The result will show:
 - Total orders (sale quantities) of each category for each certain day
 - Percentage of that category over total sales of all categories for each certain day
 
-<!-- ![](https://cdn.holistics.io/docs/guides/percent-of-total/eqn2.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/eqn2.png" width="405" height="44" /> -->
 
 $\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨𝐮𝐩\space 𝐛𝐲\space(category) \over 𝐒𝐮𝐦\space(quantity)}$
 
@@ -141,7 +141,7 @@ You will need an `orders_total_not_broke_down_by_category` model to calculate th
 
 In order to get the single entry point for 2 models, you need a date dimension model (`date_dim` model) and join it with `percentage_of_total_raw` and `orders_total_not_broke_down_by_category` using a created common `date` field in all 3 models
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/usecase2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/usecase2.png" width="868" height="470" />
 
 > ***Note:***
 In this case, the denominator number is the total sum grouped by each date. That's why we chose `date_dim` model as a junction model. In other quarters, we use `date_dim` model to compare metrics from different models by date.
@@ -165,9 +165,9 @@ To add the `orders_total_not_broke_down_by_category` model to the same explorati
 
 An experienced modeler might notice that we can create a ‘1 - n’ relationship from  `orders_total_not_broke_down_by_category` to `percentage_of_total_raw` by creating a `join_key` to both the original model and the total model like `country_name || '-' || CAST(date as text)`. The problem with that approach is that only the total from countries that exist in a category would show up.
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/join1.jpg)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/join1.jpg" width="780" height="983" />
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/join2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/join2.png" width="616" height="268" />
 
 The recommended way to deal with this is to create a `[date_dim` model](https://docs.holistics.io/guides/using-date-dim-model).
 
@@ -186,7 +186,7 @@ Date in `date_dim` model is unique so we can create two ‘1 - n’ relationship
 
 Now `orders_total_not_broke_down_by_category` returns the total for the day regardless of category.
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/datedim.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/datedim.png" width="1589" height="839" />
 
 ### Create the dataset and calculate the percentage
 
@@ -218,7 +218,7 @@ When you need both the partial amount and the percent of the total in the visual
 
 Here is an example to show how the chart looks and acts using Column chart with "**Stack Series**" option.
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/chart1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/chart1.png" width="1255" height="744" />
 
 ### Displaying using Pivot Tables
 
@@ -228,7 +228,7 @@ Add the calculation `% for each day` to "Values".
 
 Go to "Styles" to enable your Column Totals and Sub Total. Now you have all your percent of total per category for each day.
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/chart2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/chart2.png" width="1586" height="869" />
 
 ### Dashboard filters
 
@@ -238,9 +238,9 @@ Right now, the filter can only be mapped to one field in one data model of the d
 
 ### Percentage options
 
-Computing a percentage involves specifying a total on which the percentage is based. With this transform model, you can choose many different options: based on the entire table, a column, and a row.
+Computing a percentage involves specifying a total on which the percentage is based. With this query model, you can choose many different options: based on the entire table, a column, and a row.
 
-For example, in use case 2, each measure on the table is expressed as a percentage of the total for the column. The values within the "percentage" column add up to 100%. Based on the ways that you build the transform models and link them, you can also set each measure on the worksheet so that it is expressed as a percentage of the total for the row or for the entire table.
+For example, in use case 2, each measure on the table is expressed as a percentage of the total for the column. The values within the "percentage" column add up to 100%. Based on the ways that you build the query models and link them, you can also set each measure on the worksheet so that it is expressed as a percentage of the total for the row or for the entire table.
 
 ### Preserve “Percent of Total” when using dashboard filter
 
@@ -249,7 +249,7 @@ If you want to filter out one or more of your dimensions, the ‘percent of tota
 In some cases, you will want to keep the original percentage (of the whole underlying data) while just displaying the dimension members you are interested in.
 or example, we have a table for Sales per category.
 
-![](https://cdn.holistics.io/docs/guides/percent-of-total/intro.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/intro.png" width="249" height="200" />
 
 When we set a dashboard filter to only show Category = Category1, then the percent will be changed to 100%, as all other categories were excluded from the total.
 

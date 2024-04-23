@@ -30,7 +30,7 @@ in your support email. Here is a list of suggested information:
 
 ### ✅ Use Holistics administrative tools to search for incident details and attach them in your ticket
 
-![](https://cdn.holistics.io/docs/job-monitoring)
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-monitoring" width="2172" height="192" />
 
 Holistics has built-in monitoring tools that are helpful to find more information related to your incident. They are **Job Monitoring dashboard** and **Activity Log dashboard**. You can read more about them in [Monitoring Dashboard](../monitoring-dashboard-intro).
 
@@ -48,7 +48,7 @@ Most of the suggested support information can be found using these dashboards.
 You can see the detailed logs of your job by selecting the '**Logs**' button in **Jobs Monitoring dashboard**. As a job typically consists of many steps, 
 it is helpful to identify exactly what is causing the issue and report it to Holistics.
 
-![Job Logs](https://cdn.holistics.io/docs/log.png)
+<img alt="Job Logs" title="" src="https://cdn.holistics.io/docs/log.png" width="1722" height="492" />
 
 
 ### ✅ If applicable, attach additional information to your ticket

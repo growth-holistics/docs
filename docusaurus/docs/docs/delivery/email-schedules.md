@@ -1,19 +1,15 @@
 ---
 title: "Email Schedules"
 sidebar_label: "Push to Emails"
+description: "Send regular email reports to your customers/users via Holistics BI"
 ---
-
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Holistics Dashboard concept](../dashboard-intro)
-:::
 
 Email Schedules allow admins/analysts to schedule a report/dashboard to be sent to a group of recipients via email. The feature can apply to multiple use cases such as:
 * **Daily summary metrics** email to send to management team every morning.
 * **Weekly export of data via email to multiple external partners** outside of your company (with each partner only see their own data).
 * **Email alert** so you get email notification when something wrong happens.
 
-![](https://cdn.holistics.io/landing/features/email-schedules/email-schedule.gif)
+<img alt="" title="" src="https://cdn.holistics.io/landing/features/email-schedules/email-schedule.gif" width="1024" height="1299" />
 
 ## Data Freshness
 Email Schedule always uses **updated data** from the user's database and bypasses cached data to ensure the most up-to-date data. It **does not** fetch data from our cache.
@@ -31,17 +27,17 @@ Email Schedule always uses **updated data** from the user's database and bypasse
 You can manage email schedules 2 ways:
 
 * **Individual Dashboard:** In the dashboard view page, click on **Export > Schedule Exports** <span class="material-icons">date_range</span>. This includes all types of export schedules.
-<!-- ![](https://cdn.holistics.io/docs/delivery/export-email-schedule.png) -->
-![](https://cdn.holistics.io/docs/delivery/export-2.jpg)
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-email-schedule.png" width="1601" height="751" /> -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-2.jpg" width="2122" height="1132" />
 You can also go to **Dashboard Preferences > Schedules** then select **Send All** to immediately send all email schedules, or **New Schedule** to create new email schedule.
-![](https://cdn.holistics.io/docs/delivery/export1-2.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export1-2.png" width="1583" height="743" />
 
 
 * **All Dashboard Schedules:** Click on the **Tools icon** <span class="material-icons">build</span>
  ** > Schedules**. Then select **Email Schedules** <span class="material-icons">email</span> tab. <br></br>
  To manage invidual schedule, click on the <span class="material-icons">more_horiz</span> icon in the corresponding email schedule. Select **Job History** to see past email schedules and **Manage Recipients** to see recipients to add / remove recipients accross all email schedules.
 
-    ![](https://cdn.holistics.io/docs/delivery/export1-3.png)
+    <img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export1-3.png" width="1000" height="492" />
 
 
 
@@ -50,14 +46,14 @@ You can also go to **Dashboard Preferences > Schedules** then select **Send All*
 To setup email schedule for a dashboard, in the dashboard view page, click on **Export > Schedule Export**
 
 
-<!-- ![](https://cdn.holistics.io/docs/readme/2741f7f-Screen_Shot_2020-03-04_at_3.54.32_PM.png) -->
-<!-- ![](https://cdn.holistics.io/docs/delivery/export-3.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/2741f7f-Screen_Shot_2020-03-04_at_3.54.32_PM.png" width="1056" height="618" /> -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-3.png" width="1391" height="628" /> -->
 
-![](https://cdn.holistics.io/docs/delivery/export-2.jpg)
+<img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-2.jpg" width="2122" height="1132" />
 
 You'll see the following form:
 
-![](https://cdn.holistics.io/docs/delivery/form-1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/delivery/form-1.png" width="744" height="985" />
 
 ### Required Information
 
@@ -78,7 +74,7 @@ In order to set up your email schedule, you need to fulfill the following inform
 For a more intuitive scheduling experience, you can set your time zone preference by going to the user menu on the top right and click on **My Account**. Choose your preferred timezone from "Time Zone" panel and click on "Select" button.
 
 
-![](https://cdn.holistics.io/docs/readme/fa254e2-my_account.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fa254e2-my_account.png" width="503" height="365" />
 
 > Note: this is your personal timezone and is meant for displaying purpose -->
 

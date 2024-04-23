@@ -81,8 +81,8 @@ safe_divide(X, Y)
 
 The result would be:  
 
-| X   | Y   | safe_divide | normal_division |
-| --- | --- | ----------- | --------------- |
-| 10  | 5   | 2           | 2               |
-| 5   | 0   | null        | ERROR           |
-| 11  | 2   | 5.5         | 5.5             |
+| X   | Y   | safe_divide | X/Y   |
+| --- | --- | ----------- | ----- |
+| 10  | 5   | 2           | 2     |
+| 5   | 0   | null        | ERROR |
+| 11  | 2   | 5.5         | 5.5   |

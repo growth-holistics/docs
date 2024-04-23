@@ -18,7 +18,7 @@ The Conversion Funnel Chart helps you visualize such journeys and the **conversi
 
 Conversion Funnel is useful when you want to have full visibility on a process and see where to optimize.
 
-![](https://cdn.holistics.io/docs/readme/ce02925-Selection_505.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ce02925-Selection_505.png" width="1507" height="838" />
 
 ## Create a Conversion Funnel
 
@@ -30,7 +30,7 @@ The chart will display the overall funnel, while the table shows a detailed brea
 - **Legend:** the dimension containing sub-categories that further break down your measures
 - **Y Axis:** This is where you place the measures to quantify the steps in your funnel. In the example above, we used Registered Users, Purchased Customers and Repeated Customers as measurements of our funnel.
 
-![](https://cdn.holistics.io/docs/readme/0bbab1e-ezgif-4-0996b10d9.gif)
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0bbab1e-ezgif-4-0996b10d9.gif" width="800" height="354" />
 
 ## Styling options
 

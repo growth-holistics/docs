@@ -1,9 +1,7 @@
 ---
 title: "How a project works in Holistics"
-sidebar_label: Holistics project
+sidebar_label: Holistics Project
 ---
-
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 ## What is a project?
 
@@ -13,27 +11,24 @@ In Holistics, a project is a collection of files that defines all the basic comp
 
 ```
 project-name (root)
-    |- model-directory
+    |- models
     |   |- model-file-1.model.aml
     |   |- model-file-2.model.aml
     |   |- model-file-n.model.aml
-    |- dataset-directory
+    |- datasets
     |   |- dataset-file-1.dataset.aml
     |   |- dataset-file-n.dataset.aml
-    |- dashboard-directory
-    |   |- dashboard-file-1.dashboard.aml (not supported yet)
-    |   |- report-file-1.viz.aml (not supported yet)
-    |- index.aml
+    |- dashboards
+    |   |- dashboard-file-1.page.aml
     |- README.md
 ```
 
-Within a project, there are two main files that we currently support: **model** and **dataset**  
+Within a project, you'll see different files
 
-- **Model** file correlates with a native table in your database or a SQL query. Within a model file, Analysts will define all the dimensions, measures that will appear in the UI for users to explore and get insights.
-- **Dataset** file is the collection of related models and how they're linked with each other. Within a dataset file, Analysts will decide which models should be included in the dataset for users to explore and build reports.
-- Other than model and dataset, there is `index.aml` file which stores the link/path to the dataset files that you allow your business users to explore from these datasets in reporting layer
+- **Model** files (extension `.model.aml`) correlates with a native table in your database or a SQL query. Within a model file, Analysts will define all the dimensions, measures that will appear in the UI for users to explore and get insights.
+- **Dataset** files (extension `.dataset.aml`) is the collection of related models and how they're linked with each other. Within a dataset file, analysts will decide which models should be included in the dataset for users to explore and build reports.
+- **Dashboard** files (extension `.page.aml`) represent a [canvas dashboard](/as-code/canvas-dashboard/intro-canvas-dashboard.md).
 
-Other than model and dataset, a project will soon contain dashboard file and visualization file to define dashboard and visualization in Reporting Layer (current not supported).
 
 ## Guide to organize project files
 

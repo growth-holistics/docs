@@ -21,7 +21,7 @@ Only **Admins** are authorized to access this dashboard.
 To access Usage Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Usage Monitoring.
 
-![](https://cdn.holistics.io/docs/usage-monitoring/usage-monitoring.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/usage-monitoring/usage-monitoring.png" width="2880" height="1800" />
 
 
 ## Metrics

@@ -12,13 +12,13 @@ Only users with the "**Admin**" role can see the billing page and perform billin
 
 If your billing needs to be handled by your accounts team, you can invite them to your Holistics account as an Admin and they will be able to perform billing functions.
 
-![](https://cdn.holistics.io/docs/v3/faqs/billing/org-settings-dropdown-billing-and-usage.PNG)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/faqs/billing/org-settings-dropdown-billing-and-usage.PNG" width="207" height="243" />
 
 ## Subscribe to a paid plan
 
 From the [billing page](https://secure.holistics.io/manage/billing):
 
-![](https://cdn.holistics.io/docs/billing/billing-1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/billing/billing-1.png" width="1232" height="863" />
 
 1. **Select your billing frequency** 
 

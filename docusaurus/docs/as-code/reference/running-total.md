@@ -10,7 +10,10 @@ This is part of our beta expression language AQL.
 :::
 
 ## Definition
-Modify a measure into a running measure that accumulates values over one or multiple dimensions as it progresses
+Modify a measure into a running measure that accumulates values over one or multiple dimensions as it progresses. Note that the running total will only be calculated on the data that is visible in the exploration.
+
+To calculate a running total of all data, please use the [running_total!](/as-code/reference/running_total_all) function instead. Here is a comparison between `running_total` and `running_total!`:
+<img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/compare_running_total.png" width="1736"  height= "704" />
 
 **Syntax**
 ```jsx
@@ -37,7 +40,7 @@ running_total(orders.total_orders, orders.created_at, orders.status)
 
 New measure that runs along the specified dimension(s)
 
-## Sample Usages
+## Sample Usages {#sample-usages}
 
 In the following examples, let’s assume that we have an `orders` model with the following fields
 
@@ -58,7 +61,7 @@ Below is an example of how to define a running total measure to calculate cumula
 orders.total_orders | running_total(orders.created_at)
 ```
 
-![](https://cdn.holistics.io/docs/running-total-01.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/running-total-01.png" width="880" height="469" />
 
 
 #### Running dimension is not included in exploration
@@ -67,7 +70,7 @@ If the specified running dimension is not included in the exploration, the retur
 orders.total_orders | running_total(orders.created_at)
 ```
 
-![](https://cdn.holistics.io/docs/running-total-02.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/running-total-02.png" width="809" height="539" />
 
 
 #### Running dimension is coarser than grouping dimensions
@@ -82,4 +85,4 @@ If the dimension included in the exploration has a finer granularity than the sp
 
 In this case, the running total will still be calculated for the whole year, and the yearly value will be repeated for every month existing in the data:
 
-![](https://cdn.holistics.io/docs/running-total-03.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/running-total-03.png" width="856" height="550" />

@@ -1,5 +1,5 @@
 ---
-title: "Compare Period-over-Period"
+title: "Compare Between Periods"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -7,9 +7,9 @@ import SampleCode from '@site/src/components/SampleCode';
 
 ## Introduction
 
-Period-over-period is an analytic technique to compare metrics from different time periods, such as comparing the revenue between this year and last year. In this guide, we will walk you through detailed steps on how to calculate period-over-period metrics in different approaches for different use cases
+Period Comparison is an analytic technique to compare metrics from different time periods, such as comparing the revenue between this year and last year. In this guide, we will walk you through detailed steps on how to calculate period comparison metrics in different approaches for different use cases
 
-![](https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png" width="950" height="540" />
 
 ## Setup
 
@@ -202,7 +202,7 @@ Similar to Method 2, this approach enables explicit filtering on the desired per
   measure percent_change_to_holiday_2022 {
     label: "Percent Difference to Holiday Season 2022"
     type: "number"
-    definition: @aql safe_divde(orders.count_orders*1.0, orders.count_orders_holiday_season_2022) ;;
+    definition: @aql safe_divide(orders.count_orders*1.0, orders.count_orders_holiday_season_2022) ;;
   }
 ```
 

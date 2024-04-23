@@ -28,7 +28,7 @@ Please note that while you can connect to PostgreSQL versions older than 9.3, we
 :::
 Since each database has their own unique features, not all functionalities in Holistics are supported across all databases. Below is the matrix table of what we support for each database.
 
-<!-- ![](https://cdn.holistics.io/docs/v3/connect/supported-database.png) -->
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/supported-database.png" width="1200" height="605" /> -->
 
 <table>
   <StickyTable style={{ width:'120%' }}>

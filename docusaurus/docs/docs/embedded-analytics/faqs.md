@@ -26,7 +26,7 @@ Let's demonstrate their key differences by inspecting a dashboard with multiple 
 
 By contrast, if you pick **Filter Display Settings** to restrict access, clever users can tamper with the `country_name` and are able to access unauthorized data from other countries. 
 
-![Filter vs Permission](https://i.imgur.com/rgDKrql.png)
+<img alt="Filter vs Permission" title="" src="https://i.imgur.com/rgDKrql.png" width="1035" height="897" />
 
  
 <!-- Furthermore, please note that **hiding the filter display** (`"hidden": true`) will only make your dashboard nicer and cleaner. It should not be used to restrict data scope. -->
@@ -89,3 +89,21 @@ Yes. You can view our release note here: [New Feature: Mobile Responsive View](h
 
 Currently, Holistics Embedded Analytics can only be embedded within HTTPS sites to ensure your data security. Therefore, please prepend your address with `https://` or open the embedded dashboard in a new window. 
 
+## Why can't I copy values from my embedded dashboard?
+
+This is the default behavior of Holistics, but you can easily configure the embedding code to allow users to copy from your embedded dashboard.
+
+Since Holistics needs to render the dashboards in your websites, there are some default rules applied to prevent Holistics from taking controls of your websites, and "copying" is one of the rules. These rules are implicitly specified by Web Standards to make the web safer.
+
+To enable copying, you need to add `allow="clipboard-read"` to the embedded HTML code of the embedded iframe. Considering the example [here](/docs/embedded-analytics/index.md#sample-code), the HTML iframe with copying enabled should look like this:
+
+```html
+<iframe
+  src="https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
+  style="width: 100%; height: 600px;"
+  allow="clipboard-read"
+  frameborder="0"
+  allowfullscreen
+>
+</iframe>
+```

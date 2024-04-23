@@ -37,7 +37,7 @@ First of all, you need to grant User permission to access API in User Management
 
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/api/enable-user-api.mp4" autoplay="autoplay" muted loop controls>
+  <video src="https://cdn.holistics.io/docs/api/enable-user-api.mp4" autoplay="autoplay" muted loop controls width="1276" height="460">
   </video>
 </figure>
 
@@ -47,7 +47,7 @@ To retrieve the data without the need to manually log in, you can generate a uni
 
 Please visit your user settings and generate a user token.
 
-![](https://cdn.holistics.io/docs/api/new_api_key.png)
+<img alt="" title="" src="https://cdn.holistics.io/docs/api/new_api_key.png" width="1840" height="614" />
 
 ## Authorization
 

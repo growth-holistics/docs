@@ -58,7 +58,7 @@ The Dashboard ID can be retrieved by looking at its URL in the browser. In this 
 
 Supposed that your dashboard has a sets of filters like the one below. Let's get the ID of the **Date filter** to include it in our export.
 
-<img src="https://cdn.holistics.io/docs/dynamic-filter/filters.png"/>
+<img src="https://cdn.holistics.io/docs/dynamic-filter/filters.png" width="4384" height="604" />
 
 We will use [Get Dashboard API](/api#tag/Dashboards/operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.
 

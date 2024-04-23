@@ -15,7 +15,7 @@ This is part of our beta expression language AQL. [Learn more](https://community
 
 We will provide a step-by-step walkthrough on how to build a report in Holistics that demonstrates the classic cohort analysis.
 
-![](https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-1.png)
+<img alt="" title="" src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-1.png" width="1019" height="215" />
 
 ## Setup
 In order to gain insights into the lifetime value of groups of users who were acquired for each particular period of time, our objective is to define and analyze Acquisition Cohorts.
@@ -110,14 +110,14 @@ Dataset e_commerce {
 </Tabs>
 
 _Sample data _
-![](https://cdn.holistics.io/guides/aql-acquisition-cohort/context-data-preview.png)
+<img alt="" title="" src="https://cdn.holistics.io/guides/aql-acquisition-cohort/context-data-preview.png" width="1069" height="436" />
 
 ## High-level flow
 
 1. **Define Acquisition Cohort:** Determine the period and timeframe when each customer was acquired. This period could be daily, monthly, yearly, or any other suitable duration based on your business needs.
 2. **Define the metric:** Define the metric you want to observe for each cohort
 3. **Bring it together:** Visualize the metrics with each cohort in the pivot table
-![](https://cdn.holistics.io/guides/aql-acquisition-cohort/high-level-flow.png)
+<img alt="" title="" src="https://cdn.holistics.io/guides/aql-acquisition-cohort/high-level-flow.png" width="1700" height="1306" />
 
 ## Implementation
 
@@ -148,7 +148,7 @@ Dataset e_commerce {
 ```
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-4.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-4.png" width="662" height="188" />
 </div>
 
 ### 2. Define the Measures
@@ -168,7 +168,7 @@ Dataset e_commerce {
 }
 ```
 <div style={{textAlign: 'center'}}>
-  <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-5.png"></img>
+  <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-5.png" width="637" height="233" />
 </div>
 
 ### 3. Bring it together

@@ -6,7 +6,7 @@ Sometimes Holistics will not recognize one or more of the location names in your
 
 *Note: this will only be visible in the data exploration view.*
 
-![Holistics map missing location](https://res.cloudinary.com/holistics/image/upload/v1601608966/Tuan/Map%20/location-bug_c2maw5.png "Holistics map missing location")
+<img alt="Holistics map missing location" title="Holistics map missing location" src="https://res.cloudinary.com/holistics/image/upload/v1601608966/Tuan/Map%20/location-bug_c2maw5.png" width="2758" height="1476" />
 
 ## Troubleshooting
 There are three main reasons Holistics might not be able to recognize your data.
@@ -24,7 +24,7 @@ For demonstration purposes, we will use a sample dataset of COVID-19 cases in th
 
 Without any configuration, our initial map (from this dataset) will look like this:
 
-![](https://res.cloudinary.com/holistics/image/upload/v1601608041/Tuan/Map%20/wronglocation_jqjvp4.gif)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1601608041/Tuan/Map%20/wronglocation_jqjvp4.gif" width="1920" height="1016" />
 
 As you can see, all the states in the US are colored except Georgia. In this case, Holistics recognizes [Georgia as a country in Eurasia](https://en.wikipedia.org/wiki/Georgia_(country)) (to the south of Russia) rather than [a state of the US](https://en.wikipedia.org/wiki/Georgia_(U.S._state)).
 
@@ -32,7 +32,7 @@ In order to fix this, we should "tell" Holistics that all of our location data i
 
 In particular, after we drag our location field `State` onto **Location**, Holistics will automatically expand a dropdown listing all the location types for you to choose from. As we want to define our data as "State", we will select "State/Province".
 
-![](https://res.cloudinary.com/holistics/image/upload/v1601606854/Tuan/Map%20/doc-map-dropdown_hwbato.png)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1601606854/Tuan/Map%20/doc-map-dropdown_hwbato.png" width="994" height="1008" />
 
 As you can see, Holistics support 4 location types in the following hierarchical order: Continent, Country, State/Province, and City.
 
@@ -44,11 +44,11 @@ If you have already selected a location type in the list for one field (in our e
 
 In our example, we will not need to configure anything further. However in some cases if you decide to input more than one location field, remember to select the one you want to visualize on the map. By default, Holistics will choose the first location field you dragged in.
 
-![select-a-field-to-visualize-by](https://res.cloudinary.com/holistics/image/upload/v1601607562/Tuan/Map%20/doc-map-select-field_ekhg2g.png "Remember to select a field to visualize by if you have more than one location field")
+<img alt="select-a-field-to-visualize-by" title="Remember to select a field to visualize by if you have more than one location field" src="https://res.cloudinary.com/holistics/image/upload/v1601607562/Tuan/Map%20/doc-map-select-field_ekhg2g.png" width="658" height="460" />
 
 Let's click **Get Results** and see what we get.
 
-![](https://res.cloudinary.com/holistics/image/upload/v1601608229/Tuan/Map%20/fixedlocation_iyiz5c.gif)
+<img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1601608229/Tuan/Map%20/fixedlocation_iyiz5c.gif" width="1920" height="1016" />
 
 Awesome! Our Georgia state is back! Now we can start adding fields to add more meaning to the map.
 
