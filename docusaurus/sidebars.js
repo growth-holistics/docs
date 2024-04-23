@@ -93,7 +93,7 @@ module.exports = {
           link: { type: 'doc', id: 'docs/query-models' },
           items: [
             "as-code/query-parameters",
-            "docs/storage-settings",
+            // "docs/storage-settings",
           ],
         },
         // 'docs/model-dependency',
