@@ -9,6 +9,7 @@ Trend Lines reveal the overall direction of your data.
 Trend Lines are supported in **Line, Column, Area, and Combination Charts**, and when **X-axis contains numerical values** (number, datetime, or date).
 
 Adding a Trend Line in Holistics is very simple:
+
 <video src="https://holistics-cdn.s3.amazonaws.com/trendline/add-trendline.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can <a href="https://holistics-cdn.s3.amazonaws.com/trendline/add-trendline.mp4">download it</a>
