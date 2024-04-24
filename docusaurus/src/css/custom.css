@@ -84,6 +84,10 @@
   background-size: 1rem;
 }
 
+li.theme-doc-sidebar-item-category-level-1.menu__list-item {
+  margin-bottom: 16px;
+}
+
 @media (max-width: 1170px) {
   .navbar__item {
     display: none;
