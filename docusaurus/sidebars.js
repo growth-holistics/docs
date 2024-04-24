@@ -277,6 +277,7 @@ module.exports = {
           items: [
             "docs/charts/table",
             "docs/charts/pivot-table",
+            "docs/charts/metric-kpi",
             "docs/charts/line-chart",
             "docs/charts/area-chart",
             "docs/charts/bar-chart",
@@ -295,8 +296,6 @@ module.exports = {
             "docs/charts/cohort-retention",
             "docs/charts/conversion-funnel",
             "docs/charts/gauge-chart",
-
-            "docs/charts/metric-kpi",
             "docs/charts/metric-sheets",
             "docs/charts/radar-chart",
             "docs/charts/word-cloud",
