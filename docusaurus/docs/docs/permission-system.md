@@ -42,7 +42,7 @@ All permissions of each role are listed below to help you decide which role to a
 
 <!-- <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRQXQ1AxOl6mEMzp0T27qbmidfS8RcR9yP8T2Qx_20SsYqvXZ_IR-7WOKk3iqO6aQfWcffNVjICsMq0/pubhtml?gid=1552607133&amp;single=true&amp;widget=true&amp;headers=false"  width="100%" height="900"></iframe> -->
 
-<h3 style ={{ textAlign: "center" }}> Holistics Permission Matrix : v3.0 </h3>
+<h3 style ={{ textAlign: "center" }}> Holistics Permission Matrix : v4.0 </h3>
 
 <StickyTable> 
    <table>
