@@ -2,7 +2,7 @@
 title: 'Manage your Subscription'
 description: "This documentation provides answers to your questions related to subscription management, including instructions on cancelling or pausing your plan."
 ---
-# Check Your Subscription Usage
+## Check Your Subscription Usage
 ### Object Usage
 <img alt="" title="" src="https://cdn.holistics.io/docs/billing/objects-usage.png"/>
 
