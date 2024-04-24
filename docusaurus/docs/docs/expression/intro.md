@@ -47,7 +47,7 @@ The functions can be divided into a few basic categories:
 - **Logical Functions:** return value based on some logical conditions
 - **Dealing with Nulls and Zeros functions**
 - **Time Intelligence Functions:** Date- and time-related functions
-- **(Not Available) Filter Funtions:** filter expressions that are applied to a measure calculation
+- **(Not Available) Filter Functions:** filter expressions that are applied to a measure calculation
 
 ### [Aggregator Functions](docs/expression/aggregator-functions.md)
 | Functions | Syntax | Purpose |
@@ -65,8 +65,8 @@ The functions can be divided into a few basic categories:
 | [varp](/docs/expression/aggregator-functions.md#varp) | varp(field) | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
 | [running total](/docs/running-total) |  | Shows how a metric has changed over time. This function can only be used in Dataset Exploration UI. |
 
-### [Logical Funtions](/docs/expression/logical-functions.md)
-| Funtions | Syntax | Purpose |
+### [Logical Functions](/docs/expression/logical-functions.md)
+| Functions | Syntax | Purpose |
 | --- | --- | --- |
 | [case when](/docs/expression/logical-functions#case-when) | case(when: condition_expression, then: value_expression, else: value_expression) | goes through conditions and returns a value when the first condition is met (like an IF-THEN-ELSE statement). |
 | [and](/docs/expression/logical-functions#and) | and(condition_expression, ...) | compares between two Booleans as expression and returns true when both expressions are true. |
@@ -76,7 +76,7 @@ The functions can be divided into a few basic categories:
 | [in](/docs/expression/logical-functions#in) | in(field_expression, value_expression, value...) | takes a field expression and a list of values. Return true if that list of values contains the value of that field expression. |
 
 ### [Dealing with Nulls and Zeros functions](/docs/expression/functions-that-handle-null-or-zero-value.md)
-| Funtions | Syntax | Purpose |
+| Functions | Syntax | Purpose |
 | --- | --- | --- |
 | [coalesce](/docs/expression/functions-that-handle-null-or-zero-value#coalesce) | coalesce(val1, val2, ...., val_n) | returns the first non-null value in a list |
 | [nullif](/docs/expression/functions-that-handle-null-or-zero-value#nullif) | nullif(expr1, expr2) | returns NULL if two expressions are equal, otherwise it returns the first expression. |
@@ -84,7 +84,7 @@ The functions can be divided into a few basic categories:
 
 ### [Time Intelligence Functions](/docs/expression/time-intelligence-functions.md)
 :::warning
-Currently, Holistics only supports `epoch` funtion. Other functions are not available.
+Currently, Holistics only supports `epoch` function. Other functions are not available.
 :::
 
 | Functions | Syntax | Purpose |

@@ -93,7 +93,7 @@ module.exports = {
           link: { type: 'doc', id: 'docs/query-models' },
           items: [
             "as-code/query-parameters",
-            "docs/storage-settings",
+            // "docs/storage-settings",
           ],
         },
         // 'docs/model-dependency',
@@ -577,15 +577,20 @@ module.exports = {
           items: [
             // 'docs/as-code/aml/model',
             "as-code/aml/table-model",
-            "as-code/aml/query-model",
-            "as-code/query-parameters",
-            "as-code/persistence",
+            {
+              type: "category", 
+              label: "Query Model", 
+              link: {type: "doc", id: "as-code/aml/query-model"},
+              items: [
+                "as-code/query-parameters",
+                "as-code/persistence",
+              ]
+            },
           ],
         },
         "as-code/aml/field",
         "as-code/aml/dataset",
         "as-code/aml/relationship",
-        "as-code/persistence",
         "as-code/aml/module",
         {
           type: "category",

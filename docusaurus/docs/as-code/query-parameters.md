@@ -3,6 +3,10 @@ title: "Query Parameters"
 description: "Query Parameters allow passing user inputs directly into modeling layer (model's SQL) at runtime. This enables analysts to build more flexible and powerful reports."
 ---
 
+:::info
+This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
+:::
+
 <video src="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4" width="85%" autoplay="autoplay" muted loop controls>
 
  Sorry, your browser doesn't support embedded videos,
@@ -15,8 +19,6 @@ description: "Query Parameters allow passing user inputs directly into modeling 
 When creating analytics queries, we often want the SQL query to be more dynamic based on user input. This allows for building complex analytics queries, reusing queries, and improving query performance.
 
 Holistics now offers the "**Query Parameters**" feature that supports this functionality. Query Parameters allow business users or end-users to apply values to a dashboard filter, which are then passed into the SQL definition of a model at runtime.
-
-This feature is only available in Holistics 4.0.
 
 ## How to set up Query Parameters
 :::info Importance Notice

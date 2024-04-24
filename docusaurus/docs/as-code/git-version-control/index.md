@@ -5,7 +5,7 @@ description: "Empower your Holistics codebase with Git. Perform code branching a
 ---
 
 :::info
-This feature is only available on Holistics 4.0 (Analytics As-Code)
+This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
 :::
 
 ## Introduction

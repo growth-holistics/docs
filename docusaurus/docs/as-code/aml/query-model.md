@@ -235,4 +235,5 @@ table_name          | Changes the SQL table on which a model is based
 data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)
 dimension           | Define a dimension.
 measure             | Define a measure.
-
+param               | Define [Query Parameters](/as-code/query-parameters) for the model's query.
+persistence         | Define [Persistence](/as-code/persistence) settings for the model.
