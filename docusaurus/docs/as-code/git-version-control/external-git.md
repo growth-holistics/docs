@@ -68,7 +68,14 @@ Instead, go to the external Git repository, and create a Pull Request (PR). Ask 
 Currently, we do not offer a feature to prevent users from directly deploying to production without enforcing the pull request (PR) process. However, there's a workaround: **Branch protection**.
 
 1. Go to your Github repository and turn on branch protection rule for `master` branch ([Learn More](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule))
+
 2. Now you're unable to deploy to production without going through a pull request review, followed by merging into `master` branch.
+   
+   In this step, you **must use option `Create a merge commit`** instead of either `Squash and merge` or `Rebase and merge`. 
+   
+   The reason is that our Git Actions depend on Commit History. Thus, if you use either Squash and Merge or Rebase and merge method, the commit history is modified so that Holistics cannot detect if the deployed commit is merged to master or not.
+   ![Merge Pull Request](https://cdn.holistics.io/docs/v4/git-integration/merge-pull-request.png)
+
 3. After the PR has been successfully merged to `master`, return to Holistics and click 'Deploy to Production'.
 
 Refer to the video below:
