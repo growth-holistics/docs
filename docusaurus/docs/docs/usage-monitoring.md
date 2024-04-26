@@ -12,7 +12,7 @@ description: "Usage Monitoring is a real-time tool that displays internal monito
 
 ## What is Usage Monitoring dashboard
 
-Usage Monitoring is a real-time tool that displays internal monitoring metrics related to the usage and activities of your organization’s dashboards. 
+Usage Monitoring dashboard displays multiple metrics which reflect internal usage and activities of your organization’s dashboards. 
 
 Only **Admins** are authorized to access this dashboard.   
 
