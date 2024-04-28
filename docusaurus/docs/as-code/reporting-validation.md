@@ -1,6 +1,5 @@
 ---
 title: "Reporting Validation"
-sidebar_label: Reporting Validation
 description: "Validate reporting items impacted by Modeling Layer changes with Reporting Validation"
 ---
 
