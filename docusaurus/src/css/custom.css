@@ -85,7 +85,16 @@
 }
 
 li.theme-doc-sidebar-item-category-level-1.menu__list-item {
-  margin-bottom: 16px;
+  margin-bottom: 1px;
+}
+
+li.theme-doc-sidebar-item-category-level-1.menu__list-item.intro {
+  margin-top: 20px;
+}
+
+li.theme-doc-sidebar-item-link.theme-doc-sidebar-item-link-level-1.title {
+  margin-top: 25px;
+  margin-left: 15px;
 }
 
 @media (max-width: 1170px) {
