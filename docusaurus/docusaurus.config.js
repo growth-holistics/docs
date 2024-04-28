@@ -75,6 +75,12 @@ module.exports = {
           position: 'left',
         },
         {
+          to: '/docs/visualizations',
+          activeBasePath: 'visualizations',
+          label: 'Visualizations',
+          position: 'left',
+        },
+        {
           to: '/as-code/amql/',
           label: 'AMQL',
           activeBasePath: 'as-code',
