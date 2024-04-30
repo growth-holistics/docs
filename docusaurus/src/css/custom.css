@@ -70,7 +70,7 @@
 }
 
 .menu__link--sublist {
-  font-weight: 600;
+  font-weight: normal;
 }
 
 .menu__link--sublist[tabindex='0'] {
@@ -85,7 +85,8 @@
 }
 
 li.theme-doc-sidebar-item-category-level-1.menu__list-item {
-  margin-bottom: 1px;
+  margin-bottom: 0px;
+  margin-top: 0px;
 }
 
 li.theme-doc-sidebar-item-category-level-1.menu__list-item.intro {
