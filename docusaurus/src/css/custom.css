@@ -70,7 +70,7 @@
 }
 
 .menu__link--sublist {
-  font-weight: 600;
+  font-weight: normal;
 }
 
 .menu__link--sublist[tabindex='0'] {
@@ -82,6 +82,20 @@
 
 .menu__link--sublist:after {
   background-size: 1rem;
+}
+
+li.theme-doc-sidebar-item-category-level-1.menu__list-item {
+  margin-bottom: 0px;
+  margin-top: 0px;
+}
+
+li.theme-doc-sidebar-item-category-level-1.menu__list-item.intro {
+  margin-top: 20px;
+}
+
+li.theme-doc-sidebar-item-link.theme-doc-sidebar-item-link-level-1.title {
+  margin-top: 25px;
+  margin-left: 15px;
 }
 
 @media (max-width: 1170px) {
