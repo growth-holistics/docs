@@ -67,10 +67,71 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td data-tip data-for="CRUD" >CRUD operations on all resources that are built from this data source (Data Models, Dataset, Widgets)</td>
+            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>SQL Editor</b></td>
+         </tr>
+         <tr>
+            <td >Access SQL Editor and Write Adhoc Queries</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Execute adhoc queries in SQL Editor</td>
             <td >❌</td>
             <td >❌</td>
             <td >✅ if data source is shared</td>
+            <td >✅</td>
+         </tr>
+          <tr>
+            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Data Model</b></td>
+         </tr>
+         <tr>
+            <td>Access Modeling 4.0</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td data-tip data-for="CRUD" >CRUD data models</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+                  <tr>
+            <td>Preview/Retrieve data from Models/Datasets/Reports in Modeling</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅ on shared Data Sources only</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td>
+               <p>
+               Integrate with Git:
+               <li>Connect to new Git Repository</li>
+               <li>Disconnect the current External Git Repository</li>
+               </p>
+            </td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td>Restore to the Previous Version</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td>Deploy to Production</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
             <td >✅</td>
          </tr>
          <tr>
