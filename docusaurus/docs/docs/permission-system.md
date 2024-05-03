@@ -44,7 +44,7 @@ All permissions of each role are listed below to help you decide which role to a
 
 <h3 style ={{ textAlign: "center" }}> Holistics Permission Matrix : v4.0 </h3>
 
-<StickyTable> 
+<StickyTable height={1200}> 
    <table>
       <thead style={{ background: "#009F6F", color: "white" }}>
          <tr>
