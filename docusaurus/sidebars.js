@@ -179,7 +179,6 @@ module.exports = {
         "docs/business-calculation"
       ]
     },
-    // {type: "doc", id: "docs/filter-with-condition-group",},
     {type: "doc", label: "Explore with SQL", id: "docs/query-editor"},
     {type: "doc", label: "Explore with AQL", id: "as-code/amql/aql-getting-started"},
     
@@ -225,6 +224,7 @@ module.exports = {
         "docs/filters/parent-child",
         "docs/cross-filtering",
         "docs/filters/show-row-no-data-applying-filter",
+        "docs/filter-with-condition-group",
       ],
     },
     {
@@ -250,6 +250,7 @@ module.exports = {
         "docs/reporting/period-comparison",
         "docs/dashboard-period-comparison",
         "docs/running-total",
+        "docs/trend-line",
       ],
     },
     {
@@ -489,7 +490,6 @@ module.exports = {
       label: "Shapes",
       items: [
         "docs/charts/line-chart",
-        "docs/trend-line",
         "docs/charts/area-chart",
         "docs/charts/bar-chart",
         "docs/charts/column-chart",
