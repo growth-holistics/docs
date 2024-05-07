@@ -1,5 +1,6 @@
 ---
 title: "Trend Lines"
+description: "Create trend lines in Holistics with 1-click. Customize trend style like linear, logarithmic, power, or expotential."
 ---
 
 ## Add a Trend Line
