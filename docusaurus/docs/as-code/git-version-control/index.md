@@ -5,25 +5,53 @@ description: "Empower your Holistics codebase with Git. Perform code branching a
 ---
 
 :::info
-This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
+This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://www.jotform.com/231550219234044) if you want access to Holistics 4.0.
 :::
+
+:::tip Knowledge Checkpoint
+This section assumes that you are familiar with Git and Version Control concepts. In case you need a refresher, here are some excellent materials:
+- [Git's offical docs - About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+- [GitHub's doc - About Git](https://docs.github.com/en/get-started/using-git/about-git)
+:::
+
 
 ## Introduction
 
-With all of analytics logic being described as code using AML, it is natural to be able to check them into a revision control system such as Git.
+In Holistics, all of your analytics code are **version-controlled with Git**. This means that you can apply your familiar Git practices like code branching, change tracking, or reverting to a previous version... via the user-friendly interface of Holistics's **AML Studio.**
 
-With Holistics's Git Integration, your Holistics codebase is now powered by Git. You can track every change, perform code branching, change reviews for a better analytics development workflow.
+![](https://cdn.holistics.io/docs/aml/40-homescreen.png)
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/aml/40-homescreen.png" width="1280" height="609" />
 
-**Benefits:**
+<!-- **Benefits:**
 
 - **Version Control**: Track and manage every change in your analytics logic.
 - **Isolated Environment:** Develop your work in a branch to avoid affecting other people. Deploy only when you are confident with your changes.
 - **Code Review (Merge Request)**: Have someone else double check your code before deploying to production.
-- **Code Backup:** Back up your analytics logic into a separate repository for backup purposes.
+- **Code Backup:** Back up your analytics logic into a separate repository for backup purposes. -->
 
-## High-level Mechanism
+## High-level Workflow
+
+<!-- TODO: Add images -->
+
+A typical workflow in AML Studio involves the following operations:
+
+1. **Enable Development Mode:** In **Modeling 4.0** page, the **Production** mode is a "read-only" mode where you will see codes in the `master` branch which was already deployed to production. To start making changes, simply toggle to **Development mode**.
+
+2. [**Preparing your branch**](/as-code/git-version-control/branch-management): 
+    - **Work on an existing branch:** In case you return to work on an existing branch, and the branch's code is already out-dated comparing to production, you will need to click **Pull from production** to update your branch.
+    - **Create a new branch:** You can also create a new branch out of the `master` branch to have access to the most up-to-date code, or create a new branch out of a development branch to further test your ideas.
+
+3. [**Make changes & record changes**](/as-code/git-version-control/change-management): After making changes in your code base, you need to **Commit and Push** to record the changes to your code base. You can easily abort the changes that you have not committed, or even [restore](/as-code/git-version-control/version-restore) a previously committed version.
+4. [**Deploy**](/as-code/development/dev-prod-mode): After you have [validated](/as-code/reporting-validation) your code and committed all changes, click **Deploy to production** to make your new and updated models & datasets available to end-users.
+
+In reality, the development workflow may not be so straight-forward. Here are some other operations that you may need to know about:
+
+- [**Restore a version**](/as-code/git-version-control/version-restore)
+- [**Resolve merge conflicts**](/as-code/git-version-control/resolve-merge-conflicts)
+
+<!-- TODO: Continue from here -->
+
+## Mechanism
 
 Behind the scenes, Holistics maintains Git repositories to host the code changes. Holistics also exposes a Git-friendly UI interface for users to commit changes and deploy to production.
 
