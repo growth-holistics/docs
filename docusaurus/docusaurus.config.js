@@ -75,7 +75,7 @@ module.exports = {
           position: 'left',
         },
         {
-          to: '/docs/charts/',
+          to: '/docs/visualizations/',
           activeBasePath: 'docs/charts',
           label: 'Visualizations',
           position: 'left',

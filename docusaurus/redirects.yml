@@ -372,6 +372,9 @@ redirects:
   - src: /docs/word-cloud
     dst: /docs/charts/word-cloud
 
+  - src: /docs/supported-location-formats
+    dst: /docs/charts/map/supported-location-formats
+
   # others
   - src: /docs/whitelist-ip-addresses
     dst: /docs/restrict-access-by-ip

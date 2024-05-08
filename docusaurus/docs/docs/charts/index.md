@@ -1,6 +1,7 @@
 ---
 title: "Visualizations"
 description: "Discover the comprehensive documentation on visualizations in Holistics. Simplify the process of creating effective visualizations for better data analysis"
+slug: /docs/visualizations
 ---
 
 Visualization is the representation of your raw data in graphical form.

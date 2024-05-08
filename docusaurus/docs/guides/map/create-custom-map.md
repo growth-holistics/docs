@@ -4,7 +4,7 @@ title: How to create a Custom Map
 
 ## Introduction
 
-Your company might have hyper-local geographical data that Holistics has not supported (see: [Supported location formats](/docs/supported-location-formats.md). However, you can still build a beautiful custom map by uploading and using your own data.
+Your company might have hyper-local geographical data that Holistics has not supported (see: [Supported location formats](/docs/charts/map/supported-location-formats)). However, you can still build a beautiful custom map by uploading and using your own data.
 
 ## Custom map requirements
 

@@ -514,7 +514,7 @@ module.exports = {
         "guides/map/create-custom-map",
         "guides/map/create-heatmap",
         "guides/map/improve-map-precision",
-        "docs/supported-location-formats",
+        "docs/charts/supported-location-formats",
       ],
     },
     {
