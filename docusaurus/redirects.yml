@@ -900,7 +900,9 @@ redirects:
   - src: /docs/delivery
     dst: /docs/delivery/export-data
 
-# Wed 2024: Docs information architecture update 
+
+  # Wed 2024: Docs information architecture update 
+
   - src: /docs/create-interactive-custom-charts
     dst: /guides/create-interactive-custom-charts
 
