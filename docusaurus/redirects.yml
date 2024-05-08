@@ -467,9 +467,9 @@ redirects:
   - src: /docs/holistics-filters
     dst: /docs/filters
   - src: /docs/holistics-visualizations
-    dst: /docs/visualizations
+    dst: /docs/charts/index
   - src: /docs/viz-settings
-    dst: /docs/visualizations#section-visualization-settings
+    dst: /docs/charts/index#section-visualization-settings
   - src: /docs/users-management
     dst: /docs/manage-users
   - src: /docs/persistence-settings
@@ -493,7 +493,7 @@ redirects:
   - src: /data-import/facebook-ads/
     dst: /docs/import-facebook-ads-data
   - src: /v2.0/visualizations/
-    dst: /v2.0/docs/visualizations
+    dst: /v2.0/docs/charts/index
   - src: v2.0/docs/date-filters
     dst: v2.0/docs/date-filter
   - src: /v2.0/docs/facebook-ads-setup
@@ -551,7 +551,7 @@ redirects:
   - src: /docs/holistics-metric-sheets
     dst: /v2.0/docs/holistics-metric-sheets
   - src: /v2.0/docs/holistics-visualizations#section-error-too-many-columns-not-showing-all-data
-    dst: /v2.0/docs/visualizations#error-too-many-columns-not-showing-all-data
+    dst: /v2.0/docs/charts/index#error-too-many-columns-not-showing-all-data
   - src: /v2.0/data-transform#materialized-incremental
     dst: /v2.0/docs/data-transforms#incremental-transform
   - src: /v2.0/relative-date/

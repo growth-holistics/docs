@@ -1,7 +1,6 @@
 ---
 title: "Visualizations"
 description: "Discover the comprehensive documentation on visualizations in Holistics. Simplify the process of creating effective visualizations for better data analysis"
-id: visualizations
 ---
 
 Visualization is the representation of your raw data in graphical form.
@@ -12,28 +11,28 @@ By default, Holistics displays your report data in a table. While this gives you
 
 Please visit the following pages to find out more about our supported visualizations.
 
-- [Table](charts/table.md)
-- [Pivot Table](charts/pivot-table.md)
-- [KPI Metric](charts/metric-kpi.md)
-- [Metric Sheets](charts/metric-sheets.md)
-- [Line Chart](charts/line-chart.md)
-- [Area Chart](charts/area-chart.md)
-- [Column Chart](charts/column-chart.md)
-- [Bar Chart](charts/bar-chart.md)
-- [Combination Chart](charts/combination-chart.md)
-- [Pie Chart & Donut Chart](charts/pie-chart-donut-chart.md)
-- [Scatter Chart](charts/scatter-chart.md)
-- [Bubble Chart](charts/bubble-chart.md)
-- [Retention Heatmap](charts/cohort-retention.md)
-- [Geo Map (Beta)](charts/map.md)
-  - [Point Map](../guides/map/create-point-map)
-  - [Heatmap](charts/geo-heatmap)
-  - [Filled Map](../guides/map/create-filled-map)
-- [Conversion Funnel](charts/conversion-funnel.md)
-- [Radar Chart](charts/radar-chart.md)
-- [Word Cloud](charts/word-cloud.md)
-- [Gauge Chart](charts/gauge-chart.md)
-- [Pyramid Chart](charts/pyramid-chart-funnel-chart)
+- [Table](/docs/charts/table)
+- [Pivot Table](/docs/charts/pivot-table)
+- [KPI Metric](/docs/charts/metric-kpi)
+- [Metric Sheets](/docs/charts/metric-sheets)
+- [Line Chart](/docs/charts/line-chart)
+- [Area Chart](/docs/charts/area-chart)
+- [Column Chart](/docs/charts/column-chart)
+- [Bar Chart](/docs/charts/bar-chart)
+- [Combination Chart](/docs/charts/combination-chart)
+- [Pie Chart & Donut Chart](/docs/charts/pie-chart-donut-chart)
+- [Scatter Chart](/docs/charts/scatter-chart)
+- [Bubble Chart](/docs/charts/bubble-chart)
+- [Retention Heatmap](/docs/charts/cohort-retention)
+- [Geo Map (Beta)](/docs/charts/map)
+  - [Point Map](/guides/map/create-point-map)
+  - [Heatmap](/docs/charts/geo-heatmap)
+  - [Filled Map](/guides/map/create-filled-map)
+- [Conversion Funnel](/docs/charts/conversion-funnel)
+- [Radar Chart](/docs/charts/radar-chart)
+- [Word Cloud](/docs/charts/word-cloud)
+- [Gauge Chart](/docs/charts/gauge-chart)
+- [Pyramid Chart](/docs/charts/pyramid-chart-funnel-chart)
 
 <!--
 ## Visualization Settings

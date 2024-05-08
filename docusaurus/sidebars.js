@@ -463,7 +463,7 @@ module.exports = {
   visualizations: [
     // ===== Visualization & Formatting =====
     {type: "html", value: "<b>Holisitics Visualizations<b>", className: "title"},
-    {type: "doc", id: "docs/visualizations", label: "Introduction"},
+    {type: "doc", id: "docs/charts/index", label: "Introduction"},
 
     {type: "html", value: "<b>Basic Visualizations<b>", className: "title"},
     {
