@@ -154,7 +154,7 @@ module.exports = {
       label: "Version Control Operations",
       items: [
         "as-code/git-version-control/branch-management",
-        "as-code/git-version-control/change-management",
+        // "as-code/git-version-control/change-management",
         "as-code/git-version-control/version-restore",
         "as-code/git-version-control/resolve-merge-conflicts",
       ]
