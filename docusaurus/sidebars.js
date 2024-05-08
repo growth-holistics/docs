@@ -227,6 +227,7 @@ module.exports = {
         "docs/filter-with-condition-group",
       ],
     },
+    {type: "doc", id: "docs/data-format"},
     {
       type: "category",
       label: "Canvas Dashboard",
@@ -528,18 +529,17 @@ module.exports = {
           label: "Custom Chart tutorials",
           items: [
             "guides/create-custom-chart-from-vega-lite-lib",
-            "docs/create-interactive-custom-charts",
+            "guides/create-interactive-custom-charts",
           ],
         },
-        "docs/custom-chart-tips-and-tricks",
+        "docs/charts/custom-chart-tips-and-tricks",
       ],
     },
 
     {type: "html", value: "<b>Other settings<b>", className: "title"},
-    {type: "doc", id: "docs/data-sort",},
-    {type: "doc", id: "docs/themes-and-colors",},
-    {type: "doc", id: "docs/customizing-chart-tooltip",},
-    {type: "doc", id: "docs/data-format"},
+    {type: "doc", id: "docs/charts/data-sort",},
+    {type: "doc", id: "docs/charts/themes-and-colors",},
+    {type: "doc", id: "docs/charts/customizing-chart-tooltip",},
   ],
 
   v4: [

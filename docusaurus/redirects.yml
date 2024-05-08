@@ -899,3 +899,19 @@ redirects:
 
   - src: /docs/delivery
     dst: /docs/delivery/export-data
+
+# Wed 2024: Docs information architecture update 
+  - src: /docs/create-interactive-custom-charts
+    dst: /guides/create-interactive-custom-charts
+
+  - src: /docs/custom-chart-tips-and-tricks
+    dst: /docs/chats/custom-chart-tips-and-tricks
+
+  - src: /docs/data-sort
+    dst: /docs/charts/data-sort
+  
+  - src: /docs/themes-and-colors
+    dst: /docs/charts/themes-and-colors
+  
+  - src: /docs/customizing-chart-tooltip
+    dst: /docs/charts/customizing-chart-tooltip

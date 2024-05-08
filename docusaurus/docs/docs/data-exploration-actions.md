@@ -65,7 +65,7 @@ Without a set row limit, Holistics supports up to 1,000,000 rows for Data Explor
 
 :::caution
 - The Row Limit is directly applied on your query.
-- Our sort order is important in these situations: Holistics will first applies the limit, and then applies the sort. For more detail, please refer [Sorting data](data-sort) page.
+- Our sort order is important in these situations: Holistics will first applies the limit, and then applies the sort. For more detail, please refer to the [Sorting data](/docs/charts/data-sort) page.
 :::
 
 

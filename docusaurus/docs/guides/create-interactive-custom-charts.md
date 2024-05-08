@@ -155,7 +155,7 @@ Visit [Create highlight/stroke effect on point selection](https://github.com/hol
 :::info **What is Cross Filtering?**
 
 💡
-Cross filtering creates shared filters that are applied to all report widgets in your dashboard. To learn more about this feature, head over to [Cross Filter](cross-filtering).
+Cross filtering creates shared filters that are applied to all report widgets in your dashboard. To learn more about this feature, head over to [Cross Filter](/docs/cross-filtering).
 
 :::
 
