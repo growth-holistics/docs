@@ -172,7 +172,6 @@ module.exports = {
         "docs/business-calculation"
       ]
     },
-    // {type: "doc", id: "docs/filter-with-condition-group",},
     {type: "doc", label: "Explore with SQL", id: "docs/query-editor"},
     {type: "doc", label: "Explore with AQL", id: "as-code/amql/aql-getting-started"},
     
@@ -218,8 +217,10 @@ module.exports = {
         "docs/filters/parent-child",
         "docs/cross-filtering",
         "docs/filters/show-row-no-data-applying-filter",
+        "docs/filter-with-condition-group",
       ],
     },
+    {type: "doc", id: "docs/data-format"},
     {
       type: "category",
       label: "Canvas Dashboard",
@@ -243,6 +244,7 @@ module.exports = {
         "docs/reporting/period-comparison",
         "docs/dashboard-period-comparison",
         "docs/running-total",
+        "docs/trend-line",
       ],
     },
     {
@@ -455,7 +457,7 @@ module.exports = {
   visualizations: [
     // ===== Visualization & Formatting =====
     {type: "html", value: "<b>Holisitics Visualizations<b>", className: "title"},
-    {type: "doc", id: "docs/visualizations", label: "Introduction"},
+    {type: "doc", id: "docs/charts/index", label: "Introduction"},
 
     {type: "html", value: "<b>Basic Visualizations<b>", className: "title"},
     {
@@ -482,7 +484,6 @@ module.exports = {
       label: "Shapes",
       items: [
         "docs/charts/line-chart",
-        "docs/trend-line",
         "docs/charts/area-chart",
         "docs/charts/bar-chart",
         "docs/charts/column-chart",
@@ -507,7 +508,7 @@ module.exports = {
         "guides/map/create-custom-map",
         "guides/map/create-heatmap",
         "guides/map/improve-map-precision",
-        "docs/supported-location-formats",
+        "docs/charts/supported-location-formats",
       ],
     },
     {
@@ -521,18 +522,17 @@ module.exports = {
           label: "Custom Chart tutorials",
           items: [
             "guides/create-custom-chart-from-vega-lite-lib",
-            "docs/create-interactive-custom-charts",
+            "guides/create-interactive-custom-charts",
           ],
         },
-        "docs/custom-chart-tips-and-tricks",
+        "docs/charts/custom-chart-tips-and-tricks",
       ],
     },
 
     {type: "html", value: "<b>Other settings<b>", className: "title"},
-    {type: "doc", id: "docs/data-sort",},
-    {type: "doc", id: "docs/themes-and-colors",},
-    {type: "doc", id: "docs/customizing-chart-tooltip",},
-    {type: "doc", id: "docs/data-format"},
+    {type: "doc", id: "docs/charts/data-sort",},
+    {type: "doc", id: "docs/charts/themes-and-colors",},
+    {type: "doc", id: "docs/charts/customizing-chart-tooltip",},
   ],
 
   v4: [

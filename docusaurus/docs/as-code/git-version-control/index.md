@@ -166,13 +166,15 @@ To resolve a merge conflict, follow these steps:
 
 ## Syncing with External Repository
 
-:::info
-💡 **This feature is not supported yet** in the Beta version of Holistics. It should be supported eventually when Git Integration comes out of Beta.
-:::
+Holistics supports syncing from System repository into **your own external Git repository** stored in Github or Gitlab.
 
-Holistics supports syncing from System repository into your own external Git repository stored in Github or Gitlab. The syncing will be two ways:
-
+**Benefits**: The syncing will be two ways
 - You can push from System Repository to External Repository for backup and external viewing purposes.
 - You can make your own commits to External Repository, and push to System Repository to "deploy production"
 
-**Using your own IDE editor:** Once support for syncing with External Repository is released, you can use your own code editors (e.g., VS Code) to do analytics development on your local environment, and deploy by simply pushing to System Repository.
+**Develop locally:** You can use your own IDE code editors (e.g. VSCode) to do analytics development on your local environment, and deploy by simply pushing to System Repository.
+
+**To enable Syncing with External Repository**: 
+Simply go to Modeling 4.0 > Settings tab > click "Enable Git Workflow" > link to your own Github repository.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/enable-git-workflow.png" width="832" height="275" />
