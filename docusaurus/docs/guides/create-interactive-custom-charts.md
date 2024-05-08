@@ -55,12 +55,6 @@ When a user selects a column, or a range of columns (using Shift-Left Click), th
 
 #### Step-by-step instruction
 
-:::caution Remember to remove all comments if you copy the code snippets
-
-Code comment **does not** work on Template definition. The comments are added to help you understand the code, but they should be removed if you decide to copy the code snippets.
-
-:::
-
 1. In your **Template** definition, create a Point Selection declaration so that your chart can recognize this type of user’s interaction.
     
 ```json
