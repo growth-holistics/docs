@@ -20,16 +20,6 @@ Please note that we primarily offer email support. However, in case of critical 
 
 You can visit our Status Page at https://status.holistics.io for Holistics's current status.
 
-## Support Hours
-
-Our Official Support Hours are from Monday to Friday:
-- 9AM - 6PM (UTC+8, Singapore Time)
-- 6PM - 3AM (UTC-7, Pacific Time)
-- 9PM - 6AM (UTC-4, Eastern Time)
-- 1AM - 10AM (UTC)
-
-Excluding weekends and Singapore public holidays.
-
 ## Severity Level and Response Time
 
 Holistics will respond to the support email incidents and requests based on the following response times for the associated severity level.
