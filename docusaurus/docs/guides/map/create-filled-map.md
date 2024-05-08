@@ -17,7 +17,7 @@ Distribution Maps are Filled maps but the regions are colored based on a string 
 
 ### Custom Map
 
-Custom Maps are designed to support dataset that contains geographical data type that Holistics has not supported (i.e. Zipcode, Counties, districts, wards...) (see more: [Supported location formats](/docs/supported-location-formats.md))
+Custom Maps are designed to support dataset that contains geographical data type that Holistics has not supported (i.e. Zipcode, Counties, districts, wards...) (see more: [Supported location formats](/docs/charts/map/supported-location-formats))
 
 [Learn how to create custom map](/guides/map/create-custom-map.md) like the map of Alabama's counties' population below.
 
@@ -51,7 +51,7 @@ For example, if your field is named **State**, you can select **State/Province**
 <img alt="Visualization settings" title="Visualization settings " src="https://res.cloudinary.com/holistics/image/upload/v1601548974/Tuan/Map%20/docs-viz-settings-map_h11no3.png" width="2726" height="1380" />
 
 :::tip
-Your location data should be in the form of full-text country names or abbreviation. For more information, see [Supported location formats](https://docs.holistics.io/docs/supported-location-formats).
+Your location data should be in the form of full-text country names or abbreviation. For more information, see [Supported location formats](/docs/charts/map/supported-location-formats).
 :::
 
 **Step 3**: Click on **`Get Results`** to view the map. By default, all locations will be colored light orange.

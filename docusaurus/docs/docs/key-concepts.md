@@ -50,7 +50,7 @@ A collection of charts put together. Dashboard can be shared to business users.
 
 In Holistics, there are two types of widgets: Report widget and Text widget.
 
-- A [report widget](https://docs.holistics.io/docs/visualizations) or a chart is a dynamic visualization of data, is created by exploring a dataset.
+- A [report widget](https://docs.holistics.io/docs/charts/index) or a chart is a dynamic visualization of data, is created by exploring a dataset.
 - Text widgets are used to provide additional instructions, context, warnings... directly in your dashboard
 
 #### [Dashboard Filter](/docs/filters/index.md)

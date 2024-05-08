@@ -81,7 +81,7 @@ Therefore, after being overridden:
 ### Explanation for the default sort-limit order
 By default, Holistics limits the number of rows by adding a LIMIT clause to the query that is sent to the database. After that, when you use the sorting function in Visualization Settings, the sort is applied directly to the chart without adding an ORDER BY clause to the generated SQL.
 
-This also explains the caution in [Limiting data](filter-data.md#limiting-data) section of the docs.
+This also explains the caution in [Limiting data](/docs/data-exploration-actions#limiting-data) section of the docs.
 
 <img alt="Sort-limit-order" title="" src="https://cdn.holistics.io/docs/v3/sort/sort-limit-execution-order.png" width="2924" height="1251" />
 

@@ -5,7 +5,7 @@ description: "Create custom, reusable chart templates with Holistics' Custom Cha
 
 :::tip Useful resources
 
-- Step-by-step tutorial to create a custom chart: [How to create a custom chart from Vega-Lite library](../../guides/create-custom-chart-from-vega-lite-lib.md)
+- Step-by-step tutorial to create a custom chart: [How to create a custom chart from Vega-Lite library](/guides/create-custom-chart-from-vega-lite-lib)
 
 -  <span ><img style={{  width: "20px", height: "20px" }} class="manImg" src="https://cdn.holistics.io/docs/icon/github-mark.png" width="20" height="20"></img></span> Visit <a href="https://github.com/holistics/custom-chart-library/tree/main"> Holistics Custom Chart Library</a> for example codes.
 
@@ -266,7 +266,7 @@ template: @vgl {
 
 On its own, `params` declaration does not do much, but it lays the foundation so that you can create interesting interactive effects with your chart. 
 
-Head over to **[Tutorial: Create Interactive Custom Charts](/docs/create-interactive-custom-charts)** to learn more.
+Head over to **[Tutorial: Create Interactive Custom Charts](/guides/create-interactive-custom-charts)** to learn more.
 
 
 #### `holisticsConfig` property
@@ -279,7 +279,7 @@ Takes in an **Array** of valid user selections as input. This configuration enab
 
 If you are not sure on how to declare a user selection for your chart, head over to [params](#params-property). 
 
-When a user creates a selection whose type matches the input declaration, [Cross Filtering](../cross-filtering) feature is automatically triggered.
+When a user creates a selection whose type matches the input declaration, [Cross Filtering](/docs/cross-filtering) feature is automatically triggered.
 
 ```json
 template: @vgl {
@@ -301,9 +301,9 @@ template: @vgl {
 
 **Context Menu** contains several interactive features in Holistics, including Explore, Date-drill, Drill-through, etc. The menu will be shown when you right-click on the chart inside a widget/report.
 
-If you enable **Context Menu**, [Explore](../how-data-exploration-works#explore-data-from-a-dataset) and [Date drill](../date-drills) will be ready to use without further configurations.
+If you enable **Context Menu**, [Explore](/docs/how-data-exploration-works#explore-data-from-a-dataset) and [Date drill](/docs/date-drills) will be ready to use without further configurations.
 
-[Drill-through](../drill-through) feature, however, requires users to select a data point(s) from the chart. Therefore, to enable **Drill-through** for your Custom Chart, it is necessary to declare user selections so that your chart can listen for them.
+[Drill-through](/docs/drill-through) feature, however, requires users to select a data point(s) from the chart. Therefore, to enable **Drill-through** for your Custom Chart, it is necessary to declare user selections so that your chart can listen for them.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/context-menu.png" width="940" height="532" />
 
@@ -339,7 +339,7 @@ We highly recommend using the interactions below for each type:
 - Click selection (as known as [point selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `crossFilterSignals` (used in [this example code](#crossfiltersignals)).
 - Hover selection (as known as [point-on-hover-selection in Vega-lite](https://vega.github.io/vega-lite/docs/selection.html#type)) for `contextMenuSignals` (used in [this example code](#contextmenusignals)).
 
-For more information regarding the selection types, please see [Custom chart's selection types](../create-interactive-custom-charts#selection-types).
+For more information regarding the selection types, please see [Custom chart's selection types](/guides/create-interactive-custom-charts#selection-types).
 
 
 #### Apply Holistics Format to the Vega-lite fields
