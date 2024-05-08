@@ -909,9 +909,9 @@ redirects:
 
   - src: /docs/data-sort
     dst: /docs/charts/data-sort
-  
+
   - src: /docs/themes-and-colors
     dst: /docs/charts/themes-and-colors
-  
+
   - src: /docs/customizing-chart-tooltip
     dst: /docs/charts/customizing-chart-tooltip
