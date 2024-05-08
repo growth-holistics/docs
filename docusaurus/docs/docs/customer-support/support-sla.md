@@ -37,9 +37,9 @@ Holistics will respond to the support email incidents and requests based on the 
 <table class="severity-level">
   <tr>
     <th>Severity Level</th>
-    <th>L1 - Emergency</th>
-    <th>L2 - Urgent</th>
-    <th>L3 - Acceptable</th>
+    <th>L1</th>
+    <th>L2</th>
+    <th>L3</th>
   </tr>
   <tr>
     <th>Description</th>
@@ -49,9 +49,9 @@ Holistics will respond to the support email incidents and requests based on the 
   </tr>
   <tr>
     <td>Response Time</td>
-    <td>1 business hour</td>
-    <td>2 business hours</td>
-    <td>8 business hours</td>
+    <td>1 business day</td>
+    <td>2 business days</td>
+    <td>3 business days</td>
   </tr>
 </table>
 
