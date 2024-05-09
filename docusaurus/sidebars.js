@@ -67,21 +67,6 @@ module.exports = {
           items: ["docs/connect/query-timeout"],
         },
         "docs/connect/dont-have-sql-database",
-        // 'docs/data-source-management',
-        // 'docs/connection-timeout-setting',
-        // {
-        //   type: 'category',
-        //   label: 'Integrations',
-        //   items: [
-        //     'docs/integrations',
-        //     // 'docs/google-analytics-setup',
-        //     'docs/csv-setup',
-        //     'docs/google-spreadsheets-setup',
-        //     // 'docs/pipedrive-setup',
-        //     'docs/mongodb-setup',
-        //     // 'docs/facebook-ads-setup',
-        //   ]
-        // },
       ],
     },
     {
@@ -144,15 +129,6 @@ module.exports = {
     {type: "doc", id: "as-code/development/dev-prod-mode", label: "Code Deployment"},
     {
       type: "category",
-      label: "Version Control",
-      items: [
-        "as-code/git-version-control/index",
-        "as-code/git-version-control/external-git",
-        "as-code/development/version-restore",
-      ],
-    },
-    {
-      type: "category",
       label: "dbt Integration",
       items: [
         "as-code/dbt-integration/index",
@@ -169,6 +145,23 @@ module.exports = {
       ],
     },
 
+
+    // ===== Code Version Control =====
+    {type: "html", value: "<b>Code Version Control<b>", className: "title",},
+    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control in Holistics"},
+    {
+      type: "category",
+      label: "Version Control Operations",
+      items: [
+        "as-code/git-version-control/branch-management",
+        // "as-code/git-version-control/change-management",
+        "as-code/git-version-control/version-restore",
+        "as-code/git-version-control/resolve-merge-conflicts",
+      ]
+    },
+    {type: "doc", id: "as-code/git-version-control/external-git", label: "External Git Repository"},
+    // Git basic?
+    
     // ===== Data Exploration =====
     {type: "html", value: "<b>Data Exploration<b>", className: "title"},
     {
