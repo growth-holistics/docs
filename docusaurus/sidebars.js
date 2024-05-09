@@ -351,7 +351,10 @@ module.exports = {
     {
       type: "category",
       label: "Data Access Control",
-      // link: { type: 'doc', id: 'docs/permission-system' },
+      link: {
+        type: 'generated-index',
+        slug: '/docs/data-access-control',
+      },
       items: [
         "docs/permission-system",
         "docs/user-types",
