@@ -22,7 +22,7 @@ The general steps are as follows:
 5. Filter the Period Comparison's Date Field (optional): Require if you're using a non-time-series chart. Read below to learn more about this case.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/pop/pop_guide.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
+  <video src="https://cdn.holistics.io/docs/v3/pop/demo.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
   </video>
 </figure>
 
