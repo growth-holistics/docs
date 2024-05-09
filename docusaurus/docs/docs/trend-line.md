@@ -10,7 +10,7 @@ Trend Lines as code for Canvas Dashboard is coming soon (targeted for May 17th, 
 
 Trend Lines reveal the overall direction of your data.
 
-Trend Lines are supported in **Line, Column, Area, and Combination Charts**, and when **X-axis contains numerical values** (number, datetime, or date).
+Trend Lines are supported in **Line, Column, Bar, Area, and Combination Charts**, and when **X-axis contains numerical values** (number, datetime, or date).
 
 Adding a Trend Line in Holistics is very simple:
 

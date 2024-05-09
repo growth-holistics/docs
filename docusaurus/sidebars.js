@@ -252,6 +252,7 @@ module.exports = {
         "docs/dashboard-period-comparison",
         "docs/running-total",
         "docs/trend-line",
+        "docs/reference-line",
       ],
     },
     {
