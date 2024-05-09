@@ -1,6 +1,9 @@
 ---
 title: "Trend Lines"
 ---
+:::info
+Trend Lines as code for Canvas Dashboard is coming soon (targeted for May 17th, 2024). Until then, Trend Lines created in visuals won't be saved to your dashboard. Thanks for your patience!
+:::
 
 ## Add a Trend Line
 
@@ -20,7 +23,7 @@ Adding a Trend Line in Holistics is very simple:
 Depends on what story you want to tell with your data, and the values of your data, you may want to use different trend line types in different cases.
 
 ### Linear
-A linear trend line shows if your data is generally **increasing or decreasing at a constant rate.**
+A linear trend line shows if your data is generally **increasing or decreasing at a steady rate.**
 You can also stick to linear when you just want to show the overall increasing or decreasing direction of your data overtime.
 
 ![Untitled](https://holistics-cdn.s3.amazonaws.com/trendline/trendline-linear.png)
