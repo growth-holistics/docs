@@ -3,7 +3,7 @@ title: "Trend Lines"
 description: "Create trend lines in Holistics with 1-click. Customize trend style like linear, logarithmic, power, or expotential."
 ---
 :::info
-Trend Lines as code for Canvas Dashboard is coming soon (targeted for May 17th, 2024). Until then, Trend Lines created in visuals won't be saved to your dashboard. Thanks for your patience!
+Trend Lines as code for Canvas Dashboard is coming soon (targeted for May 17th, 2024). Until then, Trend Lines created in visuals won't be saved to your canvas dashboard. Thanks for your patience!
 :::
 
 ## Add a Trend Line
