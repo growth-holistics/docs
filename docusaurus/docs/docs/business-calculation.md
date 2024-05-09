@@ -1,8 +1,14 @@
 ---
-title: "Business Calculation"
+title: "Business Calculation (Legacy)"
 description: "Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities"
 id: business-calculation
 ---
+
+:::danger Important Notice
+Starting **April 19, 2024**, Business Calculation will no longer be supported for new user signups and will only be available for legacy use cases. 
+
+We recommend switching to [AQL Expression](/as-code/amql/defining-aql), which offers enhanced functionality.
+:::
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:

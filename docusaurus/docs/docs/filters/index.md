@@ -15,7 +15,6 @@ This article explains how to work with dashboard filter.
 </video>
 
 <!--
-slug: /docs/filters/
 ## Widget Filters and Dashboard Filters
 
 **Widget filters (or Local filters)** are conditions that are applied on any specific report/widget. Here I'm going to apply conditions to my report when exploring it:

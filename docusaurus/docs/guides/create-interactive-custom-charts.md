@@ -55,12 +55,6 @@ When a user selects a column, or a range of columns (using Shift-Left Click), th
 
 #### Step-by-step instruction
 
-:::caution Remember to remove all comments if you copy the code snippets
-
-Code comment **does not** work on Template definition. The comments are added to help you understand the code, but they should be removed if you decide to copy the code snippets.
-
-:::
-
 1. In your **Template** definition, create a Point Selection declaration so that your chart can recognize this type of user’s interaction.
     
 ```json
@@ -155,7 +149,7 @@ Visit [Create highlight/stroke effect on point selection](https://github.com/hol
 :::info **What is Cross Filtering?**
 
 💡
-Cross filtering creates shared filters that are applied to all report widgets in your dashboard. To learn more about this feature, head over to [Cross Filter](cross-filtering).
+Cross filtering creates shared filters that are applied to all report widgets in your dashboard. To learn more about this feature, head over to [Cross Filter](/docs/cross-filtering).
 
 :::
 

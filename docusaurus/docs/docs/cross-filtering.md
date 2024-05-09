@@ -91,7 +91,7 @@ The following visualization types are supported for cross-filtering:
 - Pivot Table
 - Line chart family: Line/Bar/Column/Area/Combination chart
 - Pie chart family: Pie/Funnel/Pyramid chart
-- Custom charts (with proper setup following this [guide](/docs/create-interactive-custom-charts))
+- Custom charts (with proper setup following this [guide](/guides/create-interactive-custom-charts))
 
 All other charts are not supported.
 <!-- The following visualization types will not be supported, because they are not created by dimensions: Metric KPI, Solid Gauge, Heatmap -->
@@ -100,7 +100,7 @@ All other charts are not supported.
 
 ### Cross filtering cannot work well with timestamps if your account does not use our new timezone mechanism.
 
-Our cross filtering feature cannot work well with timestamps if your account does not use **our new timezone** mechanism. For more information, you can read our doc [here](https://docs.holistics.io/docs/datetimes/timezones).
+Our cross filtering feature cannot work well with timestamps if your account does not use **our new timezone** mechanism. For more information, you can read our doc [here](/docs/datetimes/timezones).
 
 Therefore, if you apply cross filtering by a timestamp fields, the result would show the error that "cannot find a match”.
 

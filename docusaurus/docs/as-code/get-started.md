@@ -1,7 +1,6 @@
 ---
 title: "Basic Development Workflow"
 description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
-sidebar_label: Overview
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -445,5 +444,5 @@ After your code has been successfully deployed, the new datasets will appear in 
 
 To learn about what you can do further with your dataset and how to create reports:, please refer to:
 
-- [Visualizations](/docs/visualizations)
+- [Visualizations](/docs/visualizations/)
 - [Data Exploration](/docs/data-exploration-actions)

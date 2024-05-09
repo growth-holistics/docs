@@ -5,7 +5,7 @@ title: "Filter with Condition Group"
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Filter / Condition](/docs/charts/pivot-table#filter--condition)
+- [Dashboard Filter](/docs/filters)
 - [How to filter by a measure](/guides/filter-by-measure)
 :::
 

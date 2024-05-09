@@ -74,8 +74,9 @@ Now you can start using Holistics to import, transform and model data in your Bi
 
 ## Settings
 ### Use Storage API
-:::info Coming Soon
-This feature is currently in development and will be released soon!
+:::info Closed Beta
+This feature is currently in Closed Beta!  
+To register, please fill in this [form](https://form.jotform.com/230511857392457/prefill/662b5645333932a7fb2abae3f2fa).
 :::
 
-Using BigQuery Storage API allows Holistics to fetch query results upto **3 times faster**.
+By enabling [BigQuery Storage API](https://cloud.google.com/bigquery/docs/reference/storage), Holistics can fetch query results upto **3 times faster**.

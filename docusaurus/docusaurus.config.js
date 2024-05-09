@@ -70,8 +70,14 @@ module.exports = {
       items: [
         {
           to: '/docs/',
-          activeBasePath: 'docs',
+          activeBaseRegex: 'docs(?!/charts)',
           label: 'Docs',
+          position: 'left',
+        },
+        {
+          to: '/docs/visualizations/',
+          activeBasePath: 'docs/charts',
+          label: 'Visualizations',
           position: 'left',
         },
         {

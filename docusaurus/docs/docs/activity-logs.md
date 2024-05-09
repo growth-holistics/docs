@@ -1,5 +1,5 @@
 ---
-title: "Actitivity Logs"
+title: "Activity Logs"
 description: "Learn how to gain better insights into user behaviour with Activity Logs Dashboard"
 ---
 

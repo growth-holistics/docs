@@ -42,9 +42,9 @@ All permissions of each role are listed below to help you decide which role to a
 
 <!-- <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRQXQ1AxOl6mEMzp0T27qbmidfS8RcR9yP8T2Qx_20SsYqvXZ_IR-7WOKk3iqO6aQfWcffNVjICsMq0/pubhtml?gid=1552607133&amp;single=true&amp;widget=true&amp;headers=false"  width="100%" height="900"></iframe> -->
 
-<h3 style ={{ textAlign: "center" }}> Holistics Permission Matrix : v3.0 </h3>
+<h3 style ={{ textAlign: "center" }}> Holistics Permission Matrix : v4.0 </h3>
 
-<StickyTable> 
+<StickyTable height={1200}> 
    <table>
       <thead style={{ background: "#009F6F", color: "white" }}>
          <tr>
@@ -67,10 +67,71 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td data-tip data-for="CRUD" >CRUD operations on all resources that are built from this data source (Data Models, Dataset, Widgets)</td>
+            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>SQL Editor</b></td>
+         </tr>
+         <tr>
+            <td >Access SQL Editor and Write Adhoc Queries</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td >Execute adhoc queries in SQL Editor</td>
             <td >❌</td>
             <td >❌</td>
             <td >✅ if data source is shared</td>
+            <td >✅</td>
+         </tr>
+          <tr>
+            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Data Model</b></td>
+         </tr>
+         <tr>
+            <td>Access Modeling 4.0</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td data-tip data-for="CRUD" >CRUD data models</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+                  <tr>
+            <td>Preview/Retrieve data from Models/Datasets/Reports in Modeling</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅ on shared Data Sources only</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td>
+               <p>
+               Integrate with Git:
+               <li>Connect to new Git Repository</li>
+               <li>Disconnect the current External Git Repository</li>
+               </p>
+            </td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td>Restore to the Previous Version</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
+            <td >✅</td>
+         </tr>
+         <tr>
+            <td>Deploy to Production</td>
+            <td >❌</td>
+            <td >❌</td>
+            <td >✅</td>
             <td >✅</td>
          </tr>
          <tr>

@@ -8,7 +8,7 @@ This type of function is used to process date/time value and support both approa
 - Extracts a subfield from a date or time value
 
 :::warning 
-Currently, Holistics only supports `epoch` funtion. Other functions are **not available**.
+Currently, Holistics only supports `epoch` function. Other functions are **not available**.
 
 Please visit [**this guide**](/guides/extract-subfields-from-datetime-value) as our workaround for extracting a subfield from a date or time value.
 :::
