@@ -23,7 +23,7 @@ Parameter name      | Description
 label               | Specifies how the dimension will appear in the Ready-to-explore Dataset
 type                | Specifies the data type you want to apply to the dimension (currently Holistics only support text/number/date/datetime/truefalse)
 description         | Add dimension description
-hidden              | Hides dimension from the Exploration interface of Dataset and Report
+hidden              | Hides dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
 definition          | Determines how the dimension will be defined or calculated based on SQL queries. Learn more about the definition parameter below. 👇
 
 ### SQL Definition of Dimension
@@ -79,7 +79,7 @@ Parameter name      | Description
 label               | Specifies how the measure will appear in the Ready-to-explore Dataset
 type                | Specifies the data type you want to apply to the measure (currently Holistics only support number/date/datetime)
 description         | Add measure description
-hidden              | Hides measure from the Exploration interface of Dataset and Report
+hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
 aggregation_type    | Specify aggregate function of Measure. Currently we only support: **count, count, distinct, sum, avg, max, min, max, median, stdev, stdevp, var, varp, custom**
 definition          | Determines how the measure will be defined or calculated based on SQL queries. Learn more about the definition parameter below. 👇
 
@@ -201,3 +201,29 @@ Model users {
           definition: @sql sum({{#SOURCE.id}});;
           aggregation_type: 'custom'
         }
+
+### Should I use the 'Hidden' Property in Dimension/Measure for Data Restriction Purposes? 
+
+The short answer is: **you should not**
+
+You can use the `hidden: true` property if you would like a dimension/measure to be accessible for modeling but concealed from users in reporting. This is achieved by hiding it within the Dimension/Measure Selection of the Dataset. 
+
+```typescript
+dimension id {
+    label: 'Id'
+    type: 'number'
+    hidden: true
+    definition: @sql {{ #SOURCE.id }};;
+}
+```
+
+However, this method should not be applied as a mean to restrict others from using these dimensions/measures in Reporting. 
+
+Despite being hidden, these dimensions/measures remain accessible through [Dashboard Filters](/docs/filters/field-filters), [Dataset Relationship](/docs/relationships-in-dataset), or [AQL Expression](/as-code/amql/defining-aql). 
+
+Therefore, using the 'hidden' property **primarily serves to declutter the Dimensions/Measures list in your Dataset**.
+
+![Hidden Fields not security feature](https://cdn.holistics.io/docs/v4/fields/hidden_field_security.png)
+
+
+If you want to restrict access control and disallow certain users to see certain Dimensions/Measures, **you should use [Column-level Permission](/docs/access-control/column-level-permission)** instead.
