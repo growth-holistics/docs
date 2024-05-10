@@ -7,9 +7,21 @@ description: "Job Monitoring Dashboard records in realtime every job executed ag
 A grasp of these concepts will help you understand this documentation better:
 - [Job Queues and Workers](job-queues-and-workers)
 :::
+
+## Required Permissions
 :::info Notes
-- This page is accessible by [Admins](/docs/user-types) only
+This page is accessible by **Admins** and **Analysts** only.  
+Learn more about user roles [here](/docs/user-types).
 :::
+
+* **Admins** can monitor **all jobs** within the Holistics workspace.
+* **Analysts** can monitor jobs on **permitted Data Sources**.
+    * To permit Analysts to monitor jobs on a specific Data Source:
+        1. Go to [Data Source management page](/docs/data-source-management)
+        2. Click **Share**
+        3. Add permission with Action **Monitor Jobs** for your Analysts
+            <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/allow_analyst_to_monitor_jobs.png" width="2064" height="1362" />
+    * Analysts **cannot** monitor [Job Queues & Workers](#monitoring-job-queues--workers)
 
 ## How to access
 
