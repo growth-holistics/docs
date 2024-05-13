@@ -17,17 +17,18 @@ This section assumes that you are familiar with Git and Version Control concepts
 
 ## Introduction
 
-In Holistics, all of your analytics code are **version-controlled with Git**. This means that you can apply your familiar Git practices like code branching, change tracking, or reverting to a previous version... via the user-friendly interface of Holistics's **AML Studio.**
+In Holistics, all of your analytics code are **version-controlled with Git**. This means you can enjoy the benefits of Git within the Holistics development environment, such as:
+
+- **Isolated Environment:** Multiple data builders can work on different code branches without blocking each other.
+- **Audit logging:** Keeping track of the changes made to your analytics code base, knowing who modified what, 
+- **Applying code review procedure** to double-check, approve and disapprove changes. Deploy only when you are confident with your changes.
+- **"Time-travelling":** Reverting to a previous version in case something bad happens.
+
+The basic features of Git are made accessible via the friendly graphical interface of of **AML Studio**. On the other hand, advanced users still have access to all underlying Git features by using the command line.
 
 ![](https://cdn.holistics.io/docs/aml/40-homescreen.png)
 
 
-<!-- **Benefits:**
-
-- **Version Control**: Track and manage every change in your analytics logic.
-- **Isolated Environment:** Develop your work in a branch to avoid affecting other people. Deploy only when you are confident with your changes.
-- **Code Review (Merge Request)**: Have someone else double check your code before deploying to production.
-- **Code Backup:** Back up your analytics logic into a separate repository for backup purposes. -->
 
 ## High-level Workflow
 
@@ -41,13 +42,11 @@ A typical workflow in AML Studio involves the following operations:
     - **Work on an existing branch:** In case you return to work on an existing branch, and the branch's code is already out-dated comparing to production, you will need to click **Pull from production** to update your branch.
     - **Create a new branch:** You can also create a new branch out of the `master` branch to have access to the most up-to-date code, or create a new branch out of a development branch to further test your ideas.
 
-<!-- [**Make changes & record changes**](/as-code/git-version-control/change-management) -->
-
-3. **Make changes & record changes**: After making changes in your code base, you need to **Commit and Push** to record the changes to your code base. You can easily abort the changes that you have not committed, or even [restore](/as-code/git-version-control/version-restore) a previously committed version.
+3. **Make changes & record changes**: After making changes in your code base, you need to **Commit and Push** to record the changes to your code base. You can easily **abort the changes** that you have not committed, or even [**restore**](/as-code/git-version-control/version-restore) a previously committed version.
 
 4. [**Report Validation**](/as-code/reporting-validation): Before deploying your new changes to Production, it is advisable to use the **Report Validation** feature to check if the changes have broken any downstream reports.
 
-5. [**Deploy**](/as-code/development/dev-prod-mode): After you have [validated](/as-code/reporting-validation) your code and committed all changes, click **Deploy to production** to make your new and updated models & datasets available to end-users.
+5. [**Deploy**](/as-code/development/dev-prod-mode): After you have [**validated**](/as-code/reporting-validation) your code and committed all changes, click **Deploy to production** to make your new and updated models & datasets available to end-users.
 
 In reality, the development workflow may not be so straight-forward. Here are some other operations that you may need to know about:
 
