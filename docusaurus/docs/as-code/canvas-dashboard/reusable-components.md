@@ -3,14 +3,14 @@ title: "Build scalable and maintainable dashboards"
 description: "With Canvas Dashboards As Code, you can define and reuse components in dashboard like charts and filters."
 ---
 
-Sometimes you need to build dashboards with lots of similar widgets. You can make them maintainable and scalable by defining and reusing dashboard components such as charts and filters.
+Sometimes you need to build dashboards with lots of similar visualization blocks. You can make them maintainable and scalable by defining and reusing dashboard components such as charts and filters.
 
-## Build a widget once and use it everywhere
+## Build a visualization block once and use it everywhere
 Let’s say that you want to build a dashboard that has 5 similar pie charts for 5 different countries. 
 
 ![Dashboard with 5 pie charts](https://holistics-cdn.s3.amazonaws.com/docs/amql/amql_reusability.png)
 
-You can duplicate code for each widget, but then you'd have to update all duplicated code when there are changes (and there will be).
+You can duplicate code for each visualization block, but then you'd have to update all duplicated code when there are changes (and there will be).
 
 A more reusable way is to use **AML Function** to define a pie chart once and use it everywhere:
 
@@ -80,13 +80,13 @@ Dashboard demo_func_ecommerce {
 
 ```
 
-## Position widgets programmatically
+## Position visualization blocks programmatically
 
-Let's say you want to position widgets so that they form a perfect grid.
+Let's say you want to position visualization blocks so that they form a perfect grid.
 
-You can drag and drop widgets on a Canvas Dashboard to accomplish this goal, but you have to be extra careful when arranging them to avoid visual misalignment.
+You can drag and drop visualization blocks on a Canvas Dashboard to accomplish this goal, but you have to be extra careful when arranging them to avoid visual misalignment.
 
-A more reusable way is to use **AML Const** to declare the variables necessary for calculating positions, and create an **AML Function** to calculate positions for each widget automatically.
+A more reusable way is to use **AML Const** to declare the variables necessary for calculating positions, and create an **AML Function** to calculate positions for each visualization block automatically.
 
 
 ```tsx
@@ -114,7 +114,7 @@ const margin = 50
 // highlight-next-line
 const padding = 50
 
-// Define a function to calculate the positions for each widget based on their indices and information defined above
+// Define a function to calculate the positions for each visualization block based on their indices and information defined above
 // highlight-next-line
 Func get_pos(index: Number) {
   pos(
@@ -157,16 +157,16 @@ Dashboard demo_func_ecommerce {
 }
 ```
 
-You can manipulate different variables in the code to change the arrangement of widgets automatically.
+You can manipulate different variables in the code to change the arrangement of visualization blocks automatically.
 
 
-## Reuse a widget with different measures
+## Reuse a visualization block with different measures
 
-All the widgets are displaying number of total orders (`total_orders_count`). 
+All the visualization blocks are displaying number of total orders (`total_orders_count`). 
 
 Let's say that you're not only interested in how many orders there are in total, but also how many orders are already delivered. 
 
-You want some widgets to display number of total ordered that have been delivered (`total_orders_delivered`).
+You want some visualization blocks to display number of total ordered that have been delivered (`total_orders_delivered`).
 
 You can define `total_orders_count` and `total_orders_delivered` using **AML Const**, refactor the **AML function** `get_order_pie_chart` to take in a variable and use that in the visualization.
 
