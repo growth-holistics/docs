@@ -146,19 +146,12 @@ module.exports = {
     },
 
 
-    // ===== Code Version Control =====
-    {type: "html", value: "<b>Code Version Control<b>", className: "title",},
-    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control in Holistics"},
-    {
-      type: "category",
-      label: "Version Control Operations",
-      items: [
-        "as-code/git-version-control/branch-management",
-        // "as-code/git-version-control/change-management",
-        "as-code/git-version-control/version-restore",
-        "as-code/git-version-control/resolve-merge-conflicts",
-      ]
-    },
+    // ===== Version Control =====
+    {type: "html", value: "<b>Version Control<b>", className: "title",},
+    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
+    "as-code/git-version-control/branch-management",
+    "as-code/git-version-control/version-restore",
+    "as-code/git-version-control/resolve-merge-conflicts",
     {type: "doc", id: "as-code/git-version-control/external-git", label: "External Git Repository"},
     // Git basic?
     
