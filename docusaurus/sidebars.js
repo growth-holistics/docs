@@ -228,6 +228,7 @@ module.exports = {
        "as-code/canvas-dashboard/intro-canvas-dashboard",
        "as-code/canvas-dashboard/create-edit-canvas-dashboard",
        "as-code/canvas-dashboard/interact-with-canvas-dashboard",
+       "as-code/canvas-dashboard/page-themes",
       {
         type: "category",
         label: "Guides",
