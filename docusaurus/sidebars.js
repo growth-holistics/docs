@@ -152,7 +152,14 @@ module.exports = {
     "as-code/git-version-control/branch-management",
     "as-code/git-version-control/version-restore",
     "as-code/git-version-control/resolve-merge-conflicts",
-    {type: "doc", id: "as-code/git-version-control/external-git", label: "External Git Repository"},
+    {
+      type: "category", 
+      label: "External Git Repository",
+      items: [
+        "as-code/git-version-control/external-git",
+        "as-code/git-version-control/code-review",
+      ]
+    },
     // Git basic?
     
     // ===== Data Exploration =====

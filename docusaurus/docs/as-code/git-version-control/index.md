@@ -1,6 +1,6 @@
 ---
 title: "Version Control with Git"
-slug: "/as-code/git-version-control/"
+slug: "/as-code/git-version-control"
 description: "Empower your Holistics codebase with Git. Perform code branching and conduct change reviews for a more effective analytics development workflow."
 ---
 
@@ -38,13 +38,13 @@ A typical workflow in AML Studio involves the following operations:
 
 1. **Enable Development Mode:** In **Modeling 4.0** page, the **Production** mode is a "read-only" mode where you will see codes in the `master` branch which was already deployed to production. To start making changes, simply toggle to **Development mode**.
 
-2. [**Preparing your branch**](/as-code/git-version-control/branch-management): 
+2. [**Prepare your branch**](/as-code/git-version-control/branch-management): 
     - **Work on an existing branch:** In case you return to work on an existing branch, and the branch's code is already out-dated comparing to production, you will need to click **Pull from production** to update your branch.
     - **Create a new branch:** You can also create a new branch out of the `master` branch to have access to the most up-to-date code, or create a new branch out of a development branch to further test your ideas.
 
 3. **Make changes & record changes**: After making changes in your code base, you need to **Commit and Push** to record the changes to your code base. You can easily **abort the changes** that you have not committed, or even [**restore**](/as-code/git-version-control/version-restore) a previously committed version.
 
-4. [**Report Validation**](/as-code/reporting-validation): Before deploying your new changes to Production, it is advisable to use the **Report Validation** feature to check if the changes have broken any downstream reports.
+4. [**Validate Reports**](/as-code/reporting-validation): Before deploying your new changes to Production, it is advisable to use the **Report Validation** feature to check if the changes have broken any downstream reports.
 
 5. [**Deploy**](/as-code/development/dev-prod-mode): After you have [**validated**](/as-code/reporting-validation) your code and committed all changes, click **Deploy to production** to make your new and updated models & datasets available to end-users.
 
