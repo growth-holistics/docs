@@ -4,9 +4,11 @@ description: "Learn how to manage code branch in AML Studio"
 sidebar_label: Branch Management
 ---
 
-## Managing branches for Development Mode
+## Introduction
 
-### Create branch
+One of the biggest benefits of the Version Control feature is that your team members can work on different branches of the code at the same time to test new ideas without blocking one another, or disrupting end-users with constant changes to the reports.
+
+## Create branch
 
 To start making changes to your analytics code base, you need to create a new branch in the **Development mode**. It is not possible to make changes directly to your Production environment.
 
@@ -25,7 +27,7 @@ You can make as many commits as you want. Similar to software development, it's 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/commit.png" width="5120" height="4804" />
 
-### Delete branch
+## Delete branch
 
 If there are branches that are no longer useful for development and you want to clean up them, you can delete them in branch management
 

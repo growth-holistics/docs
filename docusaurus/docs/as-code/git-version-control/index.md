@@ -28,11 +28,15 @@ The basic features of Git are made accessible via the friendly graphical interfa
 
 ![](https://cdn.holistics.io/docs/aml/40-homescreen.png)
 
+## Enable Git Work Flow
 
+Simply go to Modeling 4.0 > Settings tab > click "Enable Git Workflow".
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/enable-git-workflow.png" width="832" height="275" />
+
+By default, Holistics will use a **System Repository** to keep track of code changes. You can also [connect to an external repository](/as-code/git-version-control/external-git) that you manage yourself.
 
 ## High-level Workflow
-
-<!-- TODO: Add images -->
 
 A typical workflow in AML Studio involves the following operations:
 
