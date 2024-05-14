@@ -204,9 +204,9 @@ Model users {
 
 ### Should I use the 'Hidden' Property in Dimension/Measure for Data Restriction Purposes? 
 
-The short answer is: **you should not**
+The short answer is: **you should not**. The proper way to setup permission control is via **[Column-level Permission](/docs/access-control/column-level-permission)**.
 
-You can use the `hidden: true` property if you would like a dimension/measure to be accessible for modeling but concealed from users in reporting. This is achieved by hiding it within the Dimension/Measure Selection of the Dataset. 
+To explain, you can use the `hidden: true` property if you would like a dimension/measure to be accessible for modeling but concealed from users in reporting. This is achieved by hiding it within the Dimension/Measure Selection of the Dataset. 
 
 ```typescript
 dimension id {
@@ -226,4 +226,4 @@ Therefore, using the 'hidden' property **primarily serves to declutter the Dimen
 ![Hidden Fields not security feature](https://cdn.holistics.io/docs/v4/fields/hidden_field_security.png)
 
 
-If you want to restrict access control and disallow certain users to see certain Dimensions/Measures, **you should use [Column-level Permission](/docs/access-control/column-level-permission)** instead.
+Therefore, if you want to restrict access control and disallow certain users to see certain Dimensions/Measures, **you should use [Column-level Permission](/docs/access-control/column-level-permission)** instead.
