@@ -200,7 +200,7 @@ module.exports = {
       type: "category",
       label: "Canvas Dashboard (Beta)",
       items: [
-       "as-code/canvas-dashboard/canvas-dashboard",
+       "as-code/canvas-dashboard/intro-canvas-dashboard",
        "as-code/canvas-dashboard/create-edit-canvas-dashboard",
        "as-code/canvas-dashboard/interact-with-canvas-dashboard",
        "as-code/canvas-dashboard/page-themes",
