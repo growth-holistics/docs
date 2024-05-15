@@ -107,16 +107,16 @@ To enable API Access for a user, from **User Management Dashboard**:
 1. Tick *Allow API access*.
 2. Click *Submit*.
 
-### (Enterprise Feature) Allow/Disallow Exporting Data
+### (Security Compliance/Enterprise Feature) Allow/Disallow Exporting Data
 
-By default, your explorers and viewers can export data as CSV or Excel when viewing the dashboard or exploring a dataset. It raises concerns about data leakage for several companies.
+By default, your explorers and viewers can export data as CSV or Excel when viewing the dashboard or exploring a dataset.
 
 Holistics allows you to control this action for specific users when adding new users or editing the current users
 
 <img alt="" title="" src="https://cdn.holistics.io/user-access-management/01.png" width="1202" height="597" />
 
 :::info Please note that:
-- In order to have this Action Permission Control, you need to upgrade to Enterprise. Please contact us via [support@holistics.io](mailto:support@holistics.io) for more details.
+- In order to have this Action Permission Control, you need to upgrade to a Security Compliance Suite (SCS) or Enterprise Plan. You can switch to a SCS Plan in-app. Please contact us via [support@holistics.io](mailto:support@holistics.io) for more details on the Enterprise plans or if you are unable to upgrade to the SCS Plan.
 - Only **Admin** can edit this option
 - Only **Viewers** and **Explorers** are controllable. **Admins** and **Analysts** can still export data by default and this action cannot be adjusted.
 :::
