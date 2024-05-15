@@ -193,9 +193,19 @@ module.exports = {
         },
         "docs/drill-through",
         "docs/date-drills",
-        'docs/dashboards/disable-dashboard-autorun',
-        "docs/dashboard-faqs",
+        'docs/dashboards/disable-dashboard-autorun'
       ],
+    },
+    {
+      type: "category",
+      label: "Canvas Dashboard (Beta)",
+      items: [
+       "as-code/canvas-dashboard/canvas-dashboard",
+       "as-code/canvas-dashboard/create-edit-canvas-dashboard",
+       "as-code/canvas-dashboard/interact-with-canvas-dashboard",
+       "as-code/canvas-dashboard/page-themes",
+       "as-code/canvas-dashboard/reusable-components"
+      ]
     },
     {
       type: "category",
@@ -221,23 +231,6 @@ module.exports = {
       ],
     },
     {type: "doc", id: "docs/data-format"},
-    {
-      type: "category",
-      label: "Canvas Dashboard",
-      items: [
-       "as-code/canvas-dashboard/intro-canvas-dashboard",
-       "as-code/canvas-dashboard/create-edit-canvas-dashboard",
-       "as-code/canvas-dashboard/interact-with-canvas-dashboard",
-       "as-code/canvas-dashboard/page-themes",
-      {
-        type: "category",
-        label: "Guides",
-        items: [
-          "as-code/canvas-dashboard/reusable-components"
-        ],
-      }
-      ]
-    },
     {
       type: "category",
       label: "Analytics Use Cases",
