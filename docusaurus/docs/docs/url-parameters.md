@@ -1,7 +1,9 @@
 ---
 title: 'Passing Filter Parameters via URL Query String'
-description: ""
+description: "How to build pre-filtered dashboard by directly manipulating the dashboard's URL"
 ---
+
+## Introduction
 
 In Holistics, you can filter a dashboard either by using the Filter pane directly on the dashboard or by adding string parameters to the dashboard URL.
 
@@ -176,7 +178,7 @@ Currently, we support the following operators:
     </tr>
     </table>  
 
-# Other: Programmatically Generating Pre-filtered Dashboard URLs
+## Other: Programmatically Generating Pre-filtered Dashboard URLs
 
 If you generate filtered dashboards URLs programmatically, you can also use our API endpoint. The resulting URL will contain a single `_fstate` value, this parameter stores information about the applied controls and filters.
 
