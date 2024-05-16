@@ -221,6 +221,7 @@ module.exports = {
             "docs/filters/number-filters",
             "docs/filters/truefalse-filters",
             "docs/filters/date-filters",
+            "docs/url-parameters",
           ],
         },
         "docs/top-bottom-n-filter",
