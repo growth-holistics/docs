@@ -86,8 +86,8 @@ In the **Job Queues & Workers** tab, you will find a listing of your Job Workers
 <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-workers-monitoring.png" width="973" height="746" />
 
 ## Job Performance Analytics
-:::info Available in Closed Beta
-Please check out our [Closed Beta announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
+:::info Available in Open Beta
+Please check out our [announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
 :::
 
 <img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-1.png" width="1902" height="1293" />
