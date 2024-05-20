@@ -801,6 +801,7 @@ module.exports = {
             "tutorials/add-custom-fields",
             "tutorials/create-explore-dataset",
             "tutorials/add-relationships",
+            "tutorials/using-pre-aggregations",
           ],
         },
         {
