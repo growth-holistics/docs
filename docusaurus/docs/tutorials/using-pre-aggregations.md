@@ -335,3 +335,42 @@ GROUP BY
 The Database only has to
 * Aggregate on **15289** rows (nearly 4 times less data)
 * Take **17.010ms** in total (> 200 times faster)
+
+## Use case: Persist Pre-Aggregation using dbt
+#### 1. Define Holistics Pre-Aggregation
+To let Holistics know that you will be handling the persistence yourself, use `ExternalPersistence`:
+```jsx
+pre_aggregate aggregated_quantity {
+  dimension pa_created_at {
+    for: ref('demo_orders', 'created_at')
+    time_granularity: 'year'
+  }
+  dimension pa_product_id {
+    for: ref('demo_products', 'id')
+  }
+  measure pa_sum_quantity {
+    for: ref('demo_order_items', 'quantity')
+    aggregation_type: 'sum'
+  }
+  // BEGIN new codes
+  persistence: ExternalPersistence {
+    table_name: '"persisted"."aggregated_quantity"'
+  }
+  // END new codes
+}
+```
+#### 2. Persists the Pre-Aggregation using dbt
+```sql
+{{ config(materialized='table', schema='persisted', alias='aggregated_quantity') }}
+SELECT
+  DATE_TRUNC ( 'year', "demo_orders"."created_at" ) AS "pa_created_at",
+  "demo_products"."id" AS "pa_product_id",
+  SUM("demo_order_items"."quantity") AS "pa_sum_quantity"
+FROM
+  "demo"."order_items" "demo_order_items"
+  LEFT JOIN "demo"."orders" "demo_orders" ON "demo_order_items"."order_id" = "demo_orders"."id"
+  LEFT JOIN "demo"."products" "demo_products" ON "demo_order_items"."product_id" = "demo_products"."id"
+GROUP BY
+1,
+2
+```
