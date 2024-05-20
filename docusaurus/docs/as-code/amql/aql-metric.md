@@ -10,4 +10,5 @@ Metrics are the central part of AQL's design. The core objectives of AQL is to p
 ## Documentation structure
 * In [What is a Metric?](/as-code/amql/what-is-a-metric), you will learn the concept of metrics and why they are important.
 * In [Creating and Using AQL Metrics](/as-code/amql/creating-using-metrics), you will learn the general flow of how to define and use AQL metrics
+* In [Single vs Multiple-aggregation metrics](/as-code/amql/single-vs-multiple-aggregation-metrics), you will learn how to define more complex metrics by breaking them down into single or multiple aggregations
 * In [Metrics by Examples](/as-code/amql/metrics-by-example), you will learn the types of metrics supported in AQL through concrete examples

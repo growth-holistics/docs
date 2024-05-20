@@ -617,6 +617,7 @@ module.exports = {
               items: [
                 "as-code/amql/what-is-a-metric",
                 "as-code/amql/creating-using-metrics",
+                "as-code/amql/single-vs-multiple-aggregation-metrics",
                 "as-code/amql/metrics-by-example",
                 "as-code/amql/aql-concepts-context",
                 "as-code/amql/level-of-detail",
