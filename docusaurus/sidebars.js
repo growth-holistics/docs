@@ -248,45 +248,7 @@ module.exports = {
         "docs/datetimes/week-start-day",
       ],
     },
-    {
-      type: "category", 
-      label: "Performance Optimization",
-      items: [
-        "docs/data-caching",
-        {
-          type: "category",
-          label: "Job Queues and Workers",
-          items: [
-            {
-              type: 'doc',
-              label: 'Overview',
-              id: 'docs/job-queues-and-workers',
-            },
-            {
-              type: 'ref',
-              label: 'Monitoring',
-              id: 'docs/job-monitoring',
-            },
-            {
-              type: 'doc',
-              label: 'Job Controls',
-              id: 'docs/jobs/job-controls',
-            },
-            {
-              type: 'doc',
-              label: 'Job De-duplication',
-              id: 'docs/jobs/job-deduplication',
-            },
-            {
-              type: 'ref',
-              label: 'Optimizations Guide',
-              id: 'guides/performance/optimizations',
-            },
-            // "docs/job-queue-optimization",
-          ],
-        },
-      ]
-    },
+    { type: "doc", id: "docs/data-caching" },
 
     // ===== Data Delivery =====
     {type: "html", value: "<b>Data Delivery<b>", className: "title"},
@@ -356,7 +318,38 @@ module.exports = {
         "docs/restrict-access-by-ip",
       ],
     },
-    
+    {
+      type: "category",
+      label: "Job Queues and Workers",
+      items: [
+        {
+          type: 'doc',
+          label: 'Overview',
+          id: 'docs/job-queues-and-workers',
+        },
+        {
+          type: 'ref',
+          label: 'Monitoring',
+          id: 'docs/job-monitoring',
+        },
+        {
+          type: 'doc',
+          label: 'Job Controls',
+          id: 'docs/jobs/job-controls',
+        },
+        {
+          type: 'doc',
+          label: 'Job De-duplication',
+          id: 'docs/jobs/job-deduplication',
+        },
+        {
+          type: 'ref',
+          label: 'Optimizations Guide',
+          id: 'guides/performance/optimizations',
+        },
+        // "docs/job-queue-optimization",
+      ],
+    },
     {
       type: "category",
       label: "Administration Settings",
