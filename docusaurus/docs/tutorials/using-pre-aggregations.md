@@ -119,9 +119,9 @@ Some highlights: The Database has to
 
 For our use case, we can define a Pre-Aggregation with:
 * 1 Dimension:
-  * `orders.created_at` (time_granularity: `year`)
+  * `demo_orders.created_at` (time_granularity: `year`)
 * 1 Measure:
-  * `order_items.quantity` (aggregation: `sum`)
+  * `demo_order_items.quantity` (aggregation: `sum`)
 * Persistence:
   * FullPersistence. This is the most basic/straightforward persistence mode to use.
 
@@ -219,9 +219,9 @@ We immediately got a huge performance boost: the Database only has to
 ## Use case: Sum of item quantity sold per category per Year
 ### Without Pre-Aggregation
 
-<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-cat-per-year.png" width="2996" height="2320" />
+<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-cat-per-year2.png" width="2996" height="2320" />
 
-Because of the new dimension `categories.name`, Holistics cannot re-use our existing Pre-Aggregation `aggregated_quantity`,
+Because of the new dimension `demo_categories.name`, Holistics cannot re-use our existing Pre-Aggregation `aggregated_quantity`,
 because `aggregated_quantity` has _coarser_ granularity than our exploration.
 
 If we run the above Executed Query with `EXPLAIN ANALYZE`, we get this query execution analysis:
@@ -264,8 +264,8 @@ Some highlights: The Database has to
 ### Using Pre-Aggregation
 #### 1. Define the Pre-Aggregation
 In this case, we can update our existing Pre-Aggregation to support more dimensions.  
-If we look again at the Relationships, we would notice that `categories` is on the one-side of the relationship with `products`.  
-Therefore, we only need to add `products.id` into our Pre-Aggregation and Holistics will take care of the rest!
+If we look again at the Relationships, we would notice that `Categories` is on the one-side of the relationship with `Products`.  
+Therefore, we only need to add `demo_products.id` into our Pre-Aggregation and Holistics will take care of the rest!
 
 ```jsx
 pre_aggregate aggregated_quantity {
@@ -296,7 +296,7 @@ Re-persist the Pre-Aggregation using the same steps as the first use case:
 4. Wait for the persistence job to finish
 
 #### 3. Test the exploration
-<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-cat-per-year-preagg-explore.png" width="2996" height="2320" />
+<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-cat-per-year-preagg-explore2.png" width="2996" height="2320" />
 
 We see that Holistics is able to use our Pre-Aggregation!
 
@@ -333,10 +333,24 @@ GROUP BY
 </Tabs>
 
 The Database only has to
-* Aggregate on **15289** rows (nearly 4 times less data)
+* Aggregate on **15,289** rows (nearly 4 times less data)
 * Take **17.010ms** in total (> 200 times faster)
 
+#### 4. Bonus!
+As shown above, Holistics Pre-Aggregation is relationship-aware and can leverage the Dataset Relationships to make the most out of your Pre-Aggregations.
+
+Using the exact same Pre-Aggregation `aggregated_quantity` that we defined earlier, we can also efficiently perform many explorations such as:
+
+<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-dims-per-year-preagg-explore.png" width="3007" height="2325" />
+
+<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-dims-per-year-preagg-explore3.png" width="3005" height="2321" />
+
+without having to add dimensions like `demo_categories.name`, `demo_products.name`, or `demo_merchants.name`!
+
 ## Use case: Persist Pre-Aggregation using dbt
+:::info SQL Dialect Note
+This example uses Postgresql SQL Dialect in `persistence.table_name` and in the dbt SQL.  
+:::
 #### 1. Define Holistics Pre-Aggregation
 To let Holistics know that you will be handling the persistence yourself, use `ExternalPersistence`:
 ```jsx
@@ -374,3 +388,96 @@ GROUP BY
 1,
 2
 ```
+
+## Use case: Sum of item quantity sold per Month
+Earlier, we pre-aggregated on the `time_granularity` of `year`, so Holistics cannot use that pre-aggregation for aggregations on `month` granulariy.
+
+#### 1. Define the Pre-Aggregation
+Now, to pre-aggregate for `month`, here are some options:
+1. **Modify** the `time_granularity` of `aggregated_quantity` to `month`
+    * This makes the Pre-Aggregation less fast for `year` aggregations. However, it should still be very fast.
+2. **Create** a new Pre-Aggregation with `time_granularity: 'month'`
+    * This makes it fast to do aggregations on both `month` and `year`. However, it will cost more storage to store the pre-aggregated data and more maintenance effort.
+
+
+<Tabs defaultValue="modify"
+values={[
+  {label: "Modify", value: 'modify'},
+  {label: "Create", value: 'create'},
+]}>
+<TabItem value="modify">
+
+```jsx
+pre_aggregate aggregated_quantity {
+  dimension pa_created_at {
+    for: ref('demo_orders', 'created_at')
+    // BEGIN new codes
+    time_granularity: 'month'
+    // END new codes
+  }
+  measure pa_sum_quantity {
+    for: ref('demo_order_items', 'quantity')
+    aggregation_type: 'sum'
+  }
+  persistence: FullPersistence {
+    schema: 'persisted'
+  }
+}
+```
+
+</TabItem>
+
+<TabItem value="create">
+
+```jsx
+pre_aggregate aggregated_quantity {
+  dimension pa_created_at {
+    for: ref('demo_orders', 'created_at')
+    time_granularity: 'year'
+  }
+  measure pa_sum_quantity {
+    for: ref('demo_order_items', 'quantity')
+    aggregation_type: 'sum'
+  }
+  persistence: FullPersistence {
+    schema: 'persisted'
+  }
+}
+// BEGIN new codes
+pre_aggregate aggregated_quantity_by_month {
+  dimension pa_created_at {
+    for: ref('demo_orders', 'created_at')
+    time_granularity: 'month'
+  }
+  measure pa_sum_quantity {
+    for: ref('demo_order_items', 'quantity')
+    aggregation_type: 'sum'
+  }
+  persistence: FullPersistence {
+    schema: 'persisted'
+  }
+}
+// END new codes
+```
+
+</TabItem>
+</Tabs>
+
+#### 2. Persist the Pre-Aggregation
+Re-persist the Pre-Aggregation using the same steps as the first use case:
+1. Go to the **List** view of the Dataset
+2. Click the Run button on our Pre-Aggregation (`aggregated_quantity`)
+3. Confirm
+4. Wait for the persistence job to finish
+
+#### 3. Test the "Create" option
+Let's say we go with the option to "Create" a new Pre-Aggregation, this will be the result:
+
+<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-month-create.png" width="2990" height="2334" />
+
+Holistics is also time-granularity-aware. Thus, it can use `aggregated_quantity_by_month` (that we just created) for aggregation on `quarter` granularity as well!
+
+<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-quarter-create.png" width="2993" height="2325" />
+
+If we try aggregating on `year` again, Holistics can use the initial Pre-Aggregation `aggregated_quantity`:
+<img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-year-create2.png" width="2995" height="2333" />
