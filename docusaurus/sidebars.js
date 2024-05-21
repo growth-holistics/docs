@@ -249,6 +249,7 @@ module.exports = {
       ],
     },
     { type: "doc", id: "docs/data-caching" },
+    { type: "doc", id: "docs/actions" },
 
     // ===== Data Delivery =====
     {type: "html", value: "<b>Data Delivery<b>", className: "title"},
