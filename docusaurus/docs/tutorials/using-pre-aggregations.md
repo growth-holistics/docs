@@ -340,13 +340,17 @@ The Database only has to
 #### 4. Bonus!
 As shown above, Holistics Pre-Aggregation is relationship-aware and can leverage the Dataset Relationships to make the most out of your Pre-Aggregations.
 
-Using the exact same Pre-Aggregation `aggregated_quantity` that we defined earlier, we can also efficiently perform many explorations such as:
+Using the exact same Pre-Aggregation `aggregated_quantity` that we defined earlier, we can also efficiently perform many other explorations such as:
 
 <img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-dims-per-year-preagg-explore.png" width="3007" height="2325" />
 
+<br/><br/>
+
 <img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-dims-per-year-preagg-explore3.png" width="3005" height="2321" />
 
-without having to add dimensions like `demo_categories.name`, `demo_products.name`, or `demo_merchants.name`!
+<br/><br/>
+
+**without** having to add dimensions like `demo_categories.name`, `demo_products.name`, or `demo_merchants.name` into the Pre-Aggregation!
 
 ## Use case: Persist Pre-Aggregation using dbt
 :::info SQL Dialect Note
