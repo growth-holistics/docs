@@ -483,8 +483,6 @@ module.exports = {
         "docs/charts/word-cloud",
       ]
     },
-
-    {type: "html", value: "<b>Advanced Visualizations<b>", className: "title"},
     {
       type: "category",
       label: "Geo Map",
@@ -498,23 +496,19 @@ module.exports = {
         "docs/charts/supported-location-formats",
       ],
     },
+
+    {type: "html", value: "<b>Custom Charts<b>", className: "title"},
+    {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Overview"},
+    "docs/charts/custom-charts/custom-chart-properties",
     {
       type: "category",
-      label: "Custom Charts",
+      label: "Custom Chart tutorials",
       items: [
-        {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Overview"},
-        "docs/charts/custom-charts/custom-chart-properties",
-        {
-          type: "category",
-          label: "Custom Chart tutorials",
-          items: [
-            "guides/create-custom-chart-from-vega-lite-lib",
-            "guides/create-interactive-custom-charts",
-          ],
-        },
-        "docs/charts/custom-charts/custom-chart-tips-and-tricks",
+        "guides/create-custom-chart-from-vega-lite-lib",
+        "guides/create-interactive-custom-charts",
       ],
     },
+    "docs/charts/custom-charts/custom-chart-tips-and-tricks",    
 
     {type: "html", value: "<b>Other settings<b>", className: "title"},
     {type: "doc", id: "docs/charts/data-sort",},
