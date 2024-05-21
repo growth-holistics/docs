@@ -6,9 +6,10 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 :::warning Coming soon!
-Pre-Aggregation is under development and will be coming soon!
+This is an _early_ look of the upcoming [Pre-Aggregation](/as-code/pre-aggregation) feature.
 :::
 
+## Introduction
 To improve query performance and reduce query costs when reporting from large datasets or tables, data teams typically create materialized views (physical tables) of different aggregations. 
 
 This tutorial will show an example on how to create and utilize such materialized aggregations using Holistics' **Pre-Aggregations**.

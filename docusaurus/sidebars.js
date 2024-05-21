@@ -123,6 +123,7 @@ module.exports = {
         "as-code/aml/dataset",
         "docs/relationships-in-dataset",
         "as-code/dataset-view",
+        "as-code/pre-aggregation",
       ],
     },
     {type: "doc", id: "as-code/reporting-validation", label: "Vallidate Reports"},
