@@ -1,6 +1,7 @@
 ---
 title: "Custom Charts"
 description: "Create custom, reusable chart templates with Holistics' Custom Charts feature using Vega-Lite and Holistics syntax."
+slug: /docs/charts/custom-charts
 ---
 
 :::tip Useful resources

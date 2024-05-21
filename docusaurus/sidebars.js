@@ -502,8 +502,8 @@ module.exports = {
       type: "category",
       label: "Custom Charts",
       items: [
-        {type: "doc", id: "docs/charts/custom-charts", label: "Overview"},
-        "docs/charts/custom-chart-properties",
+        {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Overview"},
+        "docs/charts/custom-charts/custom-chart-properties",
         {
           type: "category",
           label: "Custom Chart tutorials",
@@ -512,7 +512,7 @@ module.exports = {
             "guides/create-interactive-custom-charts",
           ],
         },
-        "docs/charts/custom-chart-tips-and-tricks",
+        "docs/charts/custom-charts/custom-chart-tips-and-tricks",
       ],
     },
 

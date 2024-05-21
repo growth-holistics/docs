@@ -1,6 +1,7 @@
 ---
 title: "Custom Charts: Tips and Tricks"
 description: "Discover tips and tricks for creating customized charts in Holistics"
+slug: /docs/charts/custom-chart-tips-and-tricks
 ---
 
 
