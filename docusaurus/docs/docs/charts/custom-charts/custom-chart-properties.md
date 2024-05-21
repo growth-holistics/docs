@@ -1,5 +1,5 @@
 ---
-title: "Custom Chart properties"
+title: "Custom Chart Properties"
 description: "A reference of available Custom Chart properties"
 slug: /docs/charts/custom-chart-properties
 ---

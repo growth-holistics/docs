@@ -499,6 +499,7 @@ module.exports = {
 
     {type: "html", value: "<b>Custom Charts<b>", className: "title"},
     {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Overview"},
+    "docs/charts/custom-charts/custom-chart-syntax",
     "docs/charts/custom-charts/custom-chart-properties",
     {
       type: "category",
