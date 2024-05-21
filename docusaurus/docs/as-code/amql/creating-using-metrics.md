@@ -48,7 +48,7 @@ This document describes the general flow of how to create and define AQL metrics
     <img src="https://cdn.holistics.io/docs/as-code/create-metric-4.png" width="1000" height="162" />
   </div>
 
-For more complex metrics, try to follow the guide [Single vs Multiple-aggregation metrics](/as-code/amql/metric-building-flowchart).
+For more complex metrics, try to follow the guide [Single vs Multiple-aggregation metrics](/as-code/amql/single-vs-multiple-aggregation-metrics.md).
 
 ## Using the metric
 Once you have the metric defined, you can use it in a [table expression](/as-code/reference/metric-expression) or an [explore expression](/as-code/reference/explore-expression)
