@@ -1,5 +1,5 @@
 ---
-title: "Using Pre-Aggregations"
+title: "Use Pre-Aggregations"
 ---
 
 import Tabs from '@theme/Tabs';
@@ -10,9 +10,9 @@ This is an _early_ look of the upcoming [Pre-Aggregation](/as-code/pre-aggregati
 :::
 
 ## Introduction
-To improve query performance and reduce query costs when reporting from large datasets or tables, data teams typically create materialized views (physical tables) of different aggregations. 
+To improve query performance and reduce query costs when reporting from large datasets or tables, data teams typically create materialized/persisted views (physical tables) of different aggregations. 
 
-This tutorial will show an example on how to create and utilize such materialized aggregations using Holistics' **Pre-Aggregations**.
+This tutorial will show an example on how to create and utilize such persisted aggregations using Holistics' **Pre-Aggregations**.
 
 ## Scenario
 
@@ -71,10 +71,10 @@ Dataset ecommerce {
 
 </Tabs>
 
-## Use case: Sum of item quantity sold per Year
+## Use case: Sum of Item Quantity sold over Year
 ### Without Pre-Aggregation
 
-To find out the **Sum of item quantity sold per Year**, we can make this exploration:
+To find out the **Sum of item quantity sold over Year**, we can make this exploration:
 * Table Fields:
   * `orders.created_at` (transform: `Year`)
   * `order_items.quantity` (aggregation: `Sum`)
@@ -158,7 +158,7 @@ pre_aggregate aggregated_quantity {
 </TabItem>
 </Tabs>
 
-#### 2. Persists the Pre-Aggregation
+#### 2. Persist the Pre-Aggregation
 Before actually persisting the Pre-Aggregation, we need to create the database schema to store the going-to-be-persisted tables.  
 In many databases, we can create the schema using a simple SQL:
 ```sql
@@ -217,7 +217,7 @@ We immediately got a huge performance boost: the Database only has to
 * Use **40kB** of memory (20 times less memory)
 * Take **0.276ms** in total (> 200 times faster)
 
-## Use case: Sum of item quantity sold per category per Year
+## Use case: Sum of Item Quantity sold by Category over Year
 ### Without Pre-Aggregation
 
 <img src="https://cdn.holistics.io/docs/pre-aggregations/tutorials/sum-item-quantity-per-cat-per-year2.png" width="2996" height="2320" />
@@ -390,7 +390,7 @@ GROUP BY
 2
 ```
 
-## Use case: Sum of item quantity sold per Month
+## Use case: Sum of Item Quantity sold over Month
 Earlier, we pre-aggregated on the `time_granularity` of `year`, so Holistics cannot use that pre-aggregation for aggregations on `month` granulariy.
 
 #### 1. Define the Pre-Aggregation
