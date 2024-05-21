@@ -499,16 +499,16 @@ module.exports = {
 
     {type: "html", value: "<b>Custom Charts<b>", className: "title"},
     {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Overview"},
-    "docs/charts/custom-charts/custom-chart-syntax",
-    "docs/charts/custom-charts/custom-chart-properties",
     {
       type: "category",
-      label: "Custom Chart tutorials",
+      label: "Custom Chart Tutorials",
       items: [
         "guides/create-custom-chart-from-vega-lite-lib",
         "guides/create-interactive-custom-charts",
       ],
     },
+    "docs/charts/custom-charts/custom-chart-syntax",
+    "docs/charts/custom-charts/custom-chart-properties",
     "docs/charts/custom-charts/custom-chart-tips-and-tricks",    
 
     {type: "html", value: "<b>Other settings<b>", className: "title"},

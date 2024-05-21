@@ -120,6 +120,10 @@ The following features are **not supported yet**:
 - Multi-view charts (example: Trellis chart)
 - Adding more fields or more axes to the Custom charts
 
-## Related materials
+## How to create a Custom Chart
 
-- [Custom Chart properties:](custom-chart-properties) This is a reference documentation on available Custom Chart properties.
+To have more details about how to create Custom Chart, please refer to the following documents:
+
+- [Tutorial: How to create Custom Charts](/guides/create-custom-chart-from-vega-lite-lib)
+- [Custom Chart Properties](custom-chart-properties)
+- [Custom Chart Syntax](custom-chart-syntax)
