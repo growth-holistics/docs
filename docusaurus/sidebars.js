@@ -125,7 +125,7 @@ module.exports = {
         "as-code/dataset-view",
       ],
     },
-    {type: "doc", id: "as-code/reporting-validation", label: "Vallidate Reports"},
+    {type: "doc", id: "as-code/reporting-validation", label: "Validate Reports"},
     {type: "doc", id: "as-code/development/dev-prod-mode", label: "Code Deployment"},
     {
       type: "category",
