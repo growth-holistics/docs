@@ -512,3 +512,12 @@ body[data-rh] .redocusaurus {
   width: 100%;
   aspect-ratio: 16/9;
 }
+
+video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+pre {
+  max-width: 800px;
+}

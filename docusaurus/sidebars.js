@@ -123,6 +123,7 @@ module.exports = {
         "as-code/aml/dataset",
         "docs/relationships-in-dataset",
         "as-code/dataset-view",
+        "as-code/pre-aggregation",
       ],
     },
     {type: "doc", id: "as-code/reporting-validation", label: "Validate Reports"},
@@ -152,14 +153,8 @@ module.exports = {
     "as-code/git-version-control/branch-management",
     "as-code/git-version-control/version-restore",
     "as-code/git-version-control/resolve-merge-conflicts",
-    {
-      type: "category", 
-      label: "External Git Repository",
-      items: [
-        "as-code/git-version-control/external-git",
-        "as-code/git-version-control/code-review",
-      ]
-    },
+    "as-code/git-version-control/external-git",
+    "as-code/git-version-control/code-review",
     // Git basic?
     
     // ===== Data Exploration =====
@@ -200,7 +195,7 @@ module.exports = {
       type: "category",
       label: "Canvas Dashboard (Beta)",
       items: [
-       "as-code/canvas-dashboard/canvas-dashboard",
+       "as-code/canvas-dashboard/intro-canvas-dashboard",
        "as-code/canvas-dashboard/create-edit-canvas-dashboard",
        "as-code/canvas-dashboard/interact-with-canvas-dashboard",
        "as-code/canvas-dashboard/page-themes",
@@ -228,6 +223,7 @@ module.exports = {
         "docs/cross-filtering",
         "docs/filters/show-row-no-data-applying-filter",
         "docs/filter-with-condition-group",
+        "docs/url-parameters",
       ],
     },
     {type: "doc", id: "docs/data-format"},
@@ -252,45 +248,8 @@ module.exports = {
         "docs/datetimes/week-start-day",
       ],
     },
-    {
-      type: "category", 
-      label: "Performance Optimization",
-      items: [
-        "docs/data-caching",
-        {
-          type: "category",
-          label: "Job Queues and Workers",
-          items: [
-            {
-              type: 'doc',
-              label: 'Overview',
-              id: 'docs/job-queues-and-workers',
-            },
-            {
-              type: 'ref',
-              label: 'Monitoring',
-              id: 'docs/job-monitoring',
-            },
-            {
-              type: 'doc',
-              label: 'Job Controls',
-              id: 'docs/jobs/job-controls',
-            },
-            {
-              type: 'doc',
-              label: 'Job De-duplication',
-              id: 'docs/jobs/job-deduplication',
-            },
-            {
-              type: 'ref',
-              label: 'Optimizations Guide',
-              id: 'guides/performance/optimizations',
-            },
-            // "docs/job-queue-optimization",
-          ],
-        },
-      ]
-    },
+    { type: "doc", id: "docs/data-caching" },
+    { type: "doc", id: "docs/actions" },
 
     // ===== Data Delivery =====
     {type: "html", value: "<b>Data Delivery<b>", className: "title"},
@@ -360,7 +319,38 @@ module.exports = {
         "docs/restrict-access-by-ip",
       ],
     },
-    
+    {
+      type: "category",
+      label: "Job Queues and Workers",
+      items: [
+        {
+          type: 'doc',
+          label: 'Overview',
+          id: 'docs/job-queues-and-workers',
+        },
+        {
+          type: 'ref',
+          label: 'Monitoring',
+          id: 'docs/job-monitoring',
+        },
+        {
+          type: 'doc',
+          label: 'Job Controls',
+          id: 'docs/jobs/job-controls',
+        },
+        {
+          type: 'doc',
+          label: 'Job De-duplication',
+          id: 'docs/jobs/job-deduplication',
+        },
+        {
+          type: 'ref',
+          label: 'Optimizations Guide',
+          id: 'guides/performance/optimizations',
+        },
+        // "docs/job-queue-optimization",
+      ],
+    },
     {
       type: "category",
       label: "Administration Settings",
@@ -617,6 +607,7 @@ module.exports = {
               items: [
                 "as-code/amql/what-is-a-metric",
                 "as-code/amql/creating-using-metrics",
+                "as-code/amql/single-vs-multiple-aggregation-metrics",
                 "as-code/amql/metrics-by-example",
                 "as-code/amql/aql-concepts-context",
                 "as-code/amql/level-of-detail",
@@ -800,6 +791,7 @@ module.exports = {
             "tutorials/add-custom-fields",
             "tutorials/create-explore-dataset",
             "tutorials/add-relationships",
+            "tutorials/using-pre-aggregations",
           ],
         },
         {
