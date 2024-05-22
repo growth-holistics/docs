@@ -36,7 +36,6 @@ Below is a video tutorial of Custom Charts. The video covers:
 
 **Custom Charts** are user-defined **chart templates** powered by [**Vega-lite specifications**](https://vega.github.io/vega-lite/). 
 
-<!-- TODO: fact check -->
 :::info Vega & Vega-lite
 Custom charts can also be created using [**Vega**](https://vega.github.io/vega/) syntax. While we have not had a dedicated Vega tutorial yet, Vega and Vega-Lite share the same mechanism for custom chart creation.
 :::

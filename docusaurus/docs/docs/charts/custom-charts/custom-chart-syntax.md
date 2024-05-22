@@ -24,7 +24,7 @@ Below is a visual guide showing what each component does:
 In the following example, we will create a simple histogram chart template that accept a numeric field. Specifically, we define the following this:
 - A field `x` which can be referenced later in the Vega template. This will produce a field input box with label "Value to be binned" in the Settings tab of the Exploration view.
 - A `tooltip` option. This will apperas as a "Show tooltip" toggle in the Styles tab.
-- We defined the a bar chart that receive data from the values of the field `x`, with the x axis mapped to the field `x`, and the y axis is an 
+- We defined the a bar chart that receive data from the values of the field `x`, with the x axis mapped to the field `x`, and the y axis is a `count` aggregation.
 
 ```json
 // A simple histogram
