@@ -3,30 +3,69 @@ title: "Custom Chart Syntax"
 description: "Reference page for Custom Chart Syntax"
 slug: /docs/charts/custom-chart-syntax
 ---
-### Structure of Custom Chart syntax 
 
-At the heart of a **Custom Chart** is the chart definition written using [Vega-lite, a grammar of interactive graphics](https://vega.github.io/vega-lite/) combined with [Holistics syntax](/docs/expression).
+## Structure of a Custom Chart Definition
 
-The **Vega-lite syntax** specifies how the visualization should look. The **Holistics syntax** is to declare Holistics-specific configurations that make the chart work in **Data Exploration**.
+In general, a **Custom Chart definition** is written using [Vega-lite, a grammar of interactive graphics](https://vega.github.io/vega-lite/) combined with Holistics's specifications written in [our syntax](/docs/expression):
 
-The chart definition typically is comprised of three (03) main parts:
+- **Holistics's specifications**: This allows end-users to interact with the underlying Vega-lite chart through the usual Data Exploration screen, including:
+	- [Field definition](#field-definition-overview): map between your dataset's fields and Vega chart's axes / dimensions.
+	- [Option definition](#option-definition-overview): map between Holistics's styling options and Vega chart's styling options.
 
-- **[Field definition](custom-charts#field-definition-overview)**<br/>
+- **Vega-lite specifications**: This is where you define the how the visualization should look like with [Template definition](#chart-template-definition-overview).
 
-- **[Option definition](custom-charts#option-definition-overview)**<br/>
-
-- **[Template definition](custom-charts#chart-template-definition-overview)**
-
-You can refer to the mapping below to visualize the responsibility of the template's sections.
+Below is a visual guide showing what each component does:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/break-down1.png" width="18660" height="14396" />
 
 
+## Example of a Custom Chart Definition
 
-## Custom Chart syntax overview
+In the following example, we will create a simple histogram chart template that accept a numeric field. Specifically, we define the following this:
+- A field `x` which can be referenced later in the Vega template. This will produce a field input box with label "Value to be binned" in the Settings tab of the Exploration view.
+- A `tooltip` option. This will apperas as a "Show tooltip" toggle in the Styles tab.
+- We defined the a bar chart that receive data from the values of the field `x`, with the x axis mapped to the field `x`, and the y axis is an 
 
-### Field definition overview
-This is written in **Holistics Syntax**. This section is where you define configurations for the fields in your chart. Holistics will read these configurations and prepare the input boxes to drag-and-drop dataset fields in the Exploration View.
+```json
+// A simple histogram
+CustomChart {
+	// === Holistics's specifications ===
+	// Field definition
+    fields {
+        field x {
+            type: "dimension"
+            label: "Value to be binned" 
+            sort {apply_order: 1 direction: "asc"}
+        }
+    }
+
+	// Option definition
+    options {
+		option tooltip {
+			type: "toggle" 
+			label: "Show tooltip"
+			default_value: true
+		}
+	}
+
+	// === Vega-lite specifications ===
+    template: @vgl {
+        "data": {"values": @{values}},
+        "mark": {
+            "type": "bar",
+            "tooltip": @{options.tooltip.value},   
+        },
+        "encoding": {
+            "x": {"bin": true, "field": @{fields.x.name},},
+            "y": {"aggregate": "count"}
+		}
+    };;
+}
+```
+
+
+## Field definition
+This seciton is written in **Holistics Syntax**, and it is where you define how your dataset fields map to Vega chart's axes and dimensions. Holistics will read these configurations and prepare the field input boxes in the Data Exploration view.
 
 When you drag the fields into the boxes, the fields' values will be passed into the Vega-lite chart template.
 
@@ -35,42 +74,6 @@ When you drag the fields into the boxes, the fields' values will be passed into 
 
 To learn more about the properties of `field`, visit [Custom Chart properties](custom-chart-properties).
 
-### Option definition overview
-This is written in **Holistics Syntax**. This is where you define the styling options your chart accepts, such as tooltip visibility, goal line value or histogram bin size customization, etc. These options can be found in **Styles tab** in **Data Exploration** view. 
-
-For example, you want to give users the option to toggle on/off tooltip. Your Tooltip Option could look something like below:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz_v1.png" width="2392" height="1780" />
-
-To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
-
-### Chart Template definition overview
-This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition, format.
-
-Normally, when you define a Vega-lite chart, it is necessary to hardcode the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#field-definition-overview) like this. 
-
-```
-"field": @{fields.field_a.name}
-```
-
-This definition is denoted with the `@vgl` notation. There are 03 compulsory properties for this field:
-
-1. **Data:** determines what data will be encoded with the Vega-Lite specifications. To learn more about this property, head over to [Template definition: “data” property](custom-charts#template-definition-data-property).
-2. **Mark:** defines the visualization type (bar, line,…) and other customizations.
-3. **Encoding:** maps your data to the visual properties of a mark.
-
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v2.png" width="4080" height="2052" />
-
-To learn more about these fields, head over to [Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/).
-
-
-
-## How to write Vega-lite Chart Template definition
-
-In order to make the Vega-lite syntaxes work with Holistics Exploration UI, i.e to pass the data generated from the drag-and-drop UI to the Vega-Lite specification, you will need to use special syntaxes as detailed below.
-
-### Field definition
 
 A field can have many properties. **To dynamically refer to a field’s property**, we would use the string interpolation syntax `@{fields.field_name.field_property}`.
 
@@ -97,6 +100,45 @@ We use string interpolation as below to refer to them. Now, whenever the user dr
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def.png" width="855" height="706" /> -->
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_field_def1.png" width="1740" height="1412" />
 
+
+
+### Option definition overview
+This is written in **Holistics Syntax**. This is where you define the styling options your chart accepts, such as tooltip visibility, goal line value or histogram bin size customization, etc. These options can be found in **Styles tab** in **Data Exploration** view. 
+
+For example, you want to give users the option to toggle on/off tooltip. Your Tooltip Option could look something like below:
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz_v1.png" width="2392" height="1780" />
+
+To learn more about the properties of `option`, visit [Custom Chart properties](custom-chart-properties).
+
+
+
+
+### Chart Template definition overview
+This is written using **Vega-lite synxtax**. This dictates the visualization properties, such as the shapes (whether it would be bars, points, lines,...), as well as component configurations such as line thickness, dash or dot, X and Y axis definition, breakdown definition, format.
+
+Normally, when you define a Vega-lite chart, it is necessary to hardcode the chart data and fields within the Vega specification. However, to make your Custom Chart template receive the data from your drag-and-drop dataset fields, you will need to use the fields that you have declared in the [Field Section](#field-definition-overview) like this. 
+
+```
+"field": @{fields.field_a.name}
+```
+
+This definition is denoted with the `@vgl` notation. There are 03 compulsory properties for this field:
+
+1. **Data:** determines what data will be encoded with the Vega-Lite specifications. To learn more about this property, head over to [Template definition: “data” property](custom-charts#template-definition-data-property).
+2. **Mark:** defines the visualization type (bar, line,…) and other customizations.
+3. **Encoding:** maps your data to the visual properties of a mark.
+
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v2.png" width="4080" height="2052" />
+
+To learn more about these fields, head over to [Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/).
+
+
+
+## How to write Vega-lite Chart Template definition
+
+In order to make the Vega-lite syntaxes work with Holistics Exploration UI, i.e to pass the data generated from the drag-and-drop UI to the Vega-Lite specification, you will need to use special syntaxes as detailed below.
 
 
 ### Option definition

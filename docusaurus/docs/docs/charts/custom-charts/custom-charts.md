@@ -43,43 +43,12 @@ Custom charts can also be created using [**Vega**](https://vega.github.io/vega/)
 
 
 A Custom Chart template has the following components: 
-- **Holistics's specifications**: This specify an interface for end-users to dynamically interact with the underlying Vega-lite chart (for example, allow users to add fields to chart, or toggle styling options...)
-- **Vega-lite specifications**: This is where you define the visualization aspect of the chart template
+- **Holistics's specifications**: This allows end-users to interact with the underlying Vega-lite chart through the usual Data Exploration interface (for example, allow users to add fields to chart, or toggle styling options...)
+- **Vega-lite specifications**: This is where you define the how the visualization should look like.
 
 This is a visual breakdown of a Custom Chart definition:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/break-down1.png" width="18660" height="14396" />
-
-<!-- ```json
-CustomChart {
-	// === Holistics's specifications ===
-	// This allows users to drag in one field
-    fields {
-        field x {
-            type: "dimension"
-            label: "Label of the first field" 
-            sort {apply_order: 1 direction: "asc"}
-        }
-    }
-
-	// This allows user to toggle tooltip on or off
-    options {option tooltip {type: 'toggle' label: 'Show tooltip' default_value: true}}
-
-	// Vega-lite specifications
-    template: @vgl {
-        "data": {"values": @{values}},
-        "mark": {
-            "type": "bar",
-            "tooltip": @{options.tooltip.value},   
-        },
-        "encoding": {
-            "x": {"bin": true, "field": @{fields.x.name},},
-            "y": {"aggregate": "count"}
-		}
-    };;
-}
-``` -->
-
 
 
 ## How to add a Custom Chart
