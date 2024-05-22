@@ -73,7 +73,13 @@ Once added, the custom charts appears along side with Holistics's default chart 
    
 <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png" width="3711" height="1490" />
 
+## How to create a Custom Chart
 
+For more details about how to create Custom Chart, please refer to the following documents:
+
+- [Tutorial: How to create Custom Charts](/guides/create-custom-chart-from-vega-lite-lib)
+- [Custom Chart Syntax](custom-chart-syntax)
+- [Custom Chart Properties](custom-chart-properties)
 
 ## Supported Holistics Features
 
@@ -88,10 +94,3 @@ The following features are **not supported yet**:
 - Multi-view charts (example: Trellis chart)
 - Adding more fields or more axes to the Custom charts
 
-## How to create a Custom Chart
-
-To have more details about how to create Custom Chart, please refer to the following documents:
-
-- [Tutorial: How to create Custom Charts](/guides/create-custom-chart-from-vega-lite-lib)
-- [Custom Chart Properties](custom-chart-properties)
-- [Custom Chart Syntax](custom-chart-syntax)
