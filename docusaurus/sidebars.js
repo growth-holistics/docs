@@ -497,8 +497,12 @@ module.exports = {
       ],
     },
 
+    // ===== Custom Charts =====
     {type: "html", value: "<b>Custom Charts<b>", className: "title"},
-    {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Overview"},
+    {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Introduction"},
+    "docs/charts/custom-charts/build-custom-chart",
+    "docs/charts/custom-charts/custom-chart-properties",
+    "docs/charts/custom-charts/custom-chart-tips-and-tricks",    
     {
       type: "category",
       label: "Custom Chart Tutorials",
@@ -507,10 +511,8 @@ module.exports = {
         "guides/create-interactive-custom-charts",
       ],
     },
-    "docs/charts/custom-charts/custom-chart-syntax",
-    "docs/charts/custom-charts/custom-chart-properties",
-    "docs/charts/custom-charts/custom-chart-tips-and-tricks",    
 
+    // ===== Other settings =====
     {type: "html", value: "<b>Other settings<b>", className: "title"},
     {type: "doc", id: "docs/charts/data-sort",},
     {type: "doc", id: "docs/charts/themes-and-colors",},
