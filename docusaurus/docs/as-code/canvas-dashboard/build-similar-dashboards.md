@@ -1,6 +1,6 @@
 ---
-title: "Build reus  able and maintainable dashboards"
-description: "With Canvas Dashboards As Code, you can define and reuse components in dashboard like charts and filters."
+title: "Build a Dashboard with Multiple Similar Charts"
+description: "How to build a dashboard with multiple similar charts without code duplication"
 ---
 
 ## Context
