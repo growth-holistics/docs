@@ -61,7 +61,7 @@ Dashboard demo_func_ecommerce {
 **Horizontally aligned pie charts**. Charts must be arranged horizontally on a row.
 :::
 
-If you drag and drop charts manually, you'd spend quite some obsessing over pixels. A more automatic way is to calculate the arrangement automatically. You can use a combination of `AML Constant` and `AML Function` to compute positions given some parameters such as width, height, padding, the number of charts.
+If you drag and drop charts manually, you'd spend quite some time obsessing over pixels to make sure they're perfectly aligned. A more automatic way is to calculate the arrangement automatically. You can use a combination of `AML Constant` and `AML Function` to compute positions given some parameters such as width, height, padding, the number of charts.
 
 
 ```tsx
