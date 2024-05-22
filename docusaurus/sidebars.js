@@ -229,6 +229,26 @@ module.exports = {
     {type: "doc", id: "docs/data-format"},
     {
       type: "category",
+<<<<<<< HEAD
+=======
+      label: "Canvas Dashboard",
+      items: [
+       "as-code/canvas-dashboard/intro-canvas-dashboard",
+       "as-code/canvas-dashboard/create-edit-canvas-dashboard",
+       "as-code/canvas-dashboard/interact-with-canvas-dashboard",
+      {
+        type: "category",
+        label: "Guides",
+        items: [
+          "as-code/canvas-dashboard/reusable-components",
+          "as-code/canvas-dashboard/build-similar-dashboards"
+        ],
+      }
+      ]
+    },
+    {
+      type: "category",
+>>>>>>> c18363aa (Restore original Reusable Components in Canvas Dashboard and refactor Build Maintainable and Reusable Dashboard use case docs in another place)
       label: "Analytics Use Cases",
       items: [
         "docs/reporting/period-comparison",
