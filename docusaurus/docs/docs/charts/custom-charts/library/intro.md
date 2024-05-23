@@ -1,10 +1,11 @@
 ---
 title: "Custom Chart Library"
+description: "A collection of pre-defined Custom Chart to demonstrate advanced visualizations that can be done in Holistics."
 ---
 
 ## Introduction
 
-This is a collection of pre-defined Custom Chart templates to showcase a variety of use cases that Custom Chart can support.
+This is a collection of pre-defined Custom Chart templates to demonstrate a variety of use cases that Custom Chart can support.
 
 You can use the templates to familiarize yourself with Custom Chart feature, or copy-paste them to use in Holistics.
 
