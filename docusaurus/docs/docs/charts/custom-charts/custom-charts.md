@@ -13,7 +13,7 @@ slug: /docs/charts/custom-charts
 
 While Holistics's default chart types are often good enough for quick data visualization and analysis, they may not cover myriads of advanced use cases. This is where **Custom Chart** comes in to help you create **complex but reusable chart templates** that cater to your specific needs.
 
-**Custom Charts** is powered by the [**Vega-lite specifications**](https://vega.github.io/vega-lite/), with Holistics's specifications on top to allow end-users configure and interact with Vega-lite charts in the same way with Holistics's base charts.
+Custom Charts is powered by the [**Vega-lite specifications**](https://vega.github.io/vega-lite/), with Holistics's specifications on top to allow end-users configure and interact with Vega-lite charts in the same way with Holistics's base charts.
 
 This is a visual breakdown of a Custom Chart definition:
 
@@ -36,7 +36,6 @@ Here you will enter your Custom Chart's definition, chart name and an optional c
 
 Once added, the custom charts appears along side with Holistics's default chart and is available to everyone in your organization.
 
-   
 <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png" width="3711" height="1490" />
 
 
@@ -44,10 +43,10 @@ Once added, the custom charts appears along side with Holistics's default chart 
 
 For more details about how to create Custom Chart, please refer to the following documents:
 
-- [Build Custom Chart](build-custom-chart)
+- [Understand Custom Chart](understand-custom-chart)
 - [Custom Chart Properties](custom-chart-properties)
-- [Quick Tutorial: How to create Custom Charts](/guides/create-custom-chart-from-vega-lite-lib)
--  <span ><img style={{  width: "20px", height: "20px" }} class="manImg" src="https://cdn.holistics.io/docs/icon/github-mark.png" width="20" height="20"></img></span> <a href="https://github.com/holistics/custom-chart-library/tree/main"> Holistics Custom Chart Library</a>
+- [Video Tutorial: Create a Custom Chart](/guides/create-custom-chart-video)
+- [Custom Chart Library](custom-charts/library/intro)
 
 ## Supported Holistics Features
 

@@ -7,7 +7,6 @@ Interactive features like Cross-filter and Drill-through are now available to Cu
 
 For example, if you want select an interval/ range of data in the chart by dragging your mouse, simply an “Interval” interaction. Your chart will be able to listen for the dragging motion.
 
-
 ## Selection Types 
 
 ### Point selection (click selection)

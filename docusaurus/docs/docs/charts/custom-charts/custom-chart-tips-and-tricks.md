@@ -1,21 +1,18 @@
 ---
-title: "Custom Charts: Tips and Tricks"
+title: "Custom Chart Tips and Tricks"
 description: "Discover tips and tricks for creating customized charts in Holistics"
 slug: /docs/charts/custom-chart-tips-and-tricks
 ---
 
+## 1. Quickly know how many fields you should declare
 
-## Tips and Tricks
-
-### 1. Quickly know how many fields you should define
-
-To know how many fields are required for the chart, you can look at the sample data or at the “encoding” section to see how many fields are defined.
+To know how many fields you should declare for your Custom Chart, you can look at the "data" object or at the “encoding” object of the example template you are referring.
 
 In the example below, we can see that there are two fields required: “a” and “b”.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/tip_how_many_fields.png" width="1796" height="1050" />
 
-### 2. Avoid repetition of field referral statements
+## 2. Avoid repetition of field referral statements
 
 If you need to refer to a field many times in the code, you can use “transform” property to assign a string interpolation to a constant.
 
@@ -23,18 +20,18 @@ For example, we have two fields `x_axis` and `measure` and we don’t want to re
 
 ```json
 "transform": [
-	{
-		"as": "label",
-		"calculate": "datum['@{fields.x_axis.name | raw}']"
-	},
-	{
-		"as": "amount",
-		"calculate": "datum['@{fields.measure.name | raw}']"
-		}
+  {
+    "as": "label",
+    "calculate": "datum['@{fields.x_axis.name | raw}']"
+  },
+  {
+    "as": "amount",
+    "calculate": "datum['@{fields.measure.name | raw}']"
+  }
 ]
 ```
 
-### 3. Customize the overall look of the chart
+## 3. Customize the overall look of the chart
 
 Vega-lite provides plenty of pre-defined themes for your visualization.
 
