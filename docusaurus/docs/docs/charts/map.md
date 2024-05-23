@@ -1,5 +1,5 @@
 ---
-title: "Geo Map"
+title: "Geo Map Introduction"
 id: map
 description: "Explore your data with Holistics' Geo Map visualization"
 ---
