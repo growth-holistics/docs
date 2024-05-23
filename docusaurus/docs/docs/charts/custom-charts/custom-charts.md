@@ -55,8 +55,3 @@ At the moment, the following features are **supported**:
 - Holistics’s Interactive features (Explore, Date-drill, Cross-filter, Drill-through, etc.)
 - Data Alert and Data schedules for reports
 - Export reports to PNG/PDF/Excel/CSV
-
-The following features are **not supported yet**:
-
-- Multi-view charts (example: Trellis chart)
-- Adding more fields or more axes to the Custom charts
