@@ -1,6 +1,11 @@
 ---
 title: Error Bar
+description: "Error bar visualizes the uncertainty or degree of error in a reported measurement."
 ---
+
+## Introduction
+
+Error bar visualizes the uncertainty or degree of error in a reported measurement.
 
 ## Repository
 

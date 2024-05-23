@@ -1,6 +1,11 @@
 ---
 title: Treemap
+description: "Treemap displays hierarchical data as a set of nested rectangles."
 ---
+
+## Introduction
+
+Treemap displays hierarchical data as a set of nested rectangles. Each branch of the tree is represented as a rectangle whose area proportional to a dimension of the data.
 
 ## Repository
 

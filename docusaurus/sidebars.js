@@ -510,8 +510,6 @@ module.exports = {
       link: {type: "doc", id: "docs/charts/custom-charts/library/intro",},
       items: [
         {type: "doc", id: "docs/charts/custom-charts/library/intro", label: "Introduction"},
-        "docs/charts/custom-charts/library/bar-chart-with-average-line",
-        "docs/charts/custom-charts/library/bar-chart-with-running-average-line",
         "docs/charts/custom-charts/library/box-plot",
         "docs/charts/custom-charts/library/bubble-chart",
         "docs/charts/custom-charts/library/candlestick-chart",

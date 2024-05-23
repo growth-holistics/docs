@@ -1,6 +1,11 @@
 ---
 title: Histogram
+description: "Histogram group numerical values into discrete ranges (bins) and use bars to visualize the number of members in the bins."
 ---
+
+## Introduction
+
+Histogram group numerical values into discrete ranges (bins) and use bars to visualize the number of members in the bins. This is a simple yet effective visualization to quickly grasp the distribution of a numerical variable.
 
 ## Repository
 

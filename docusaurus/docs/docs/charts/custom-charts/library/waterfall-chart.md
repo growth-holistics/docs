@@ -1,6 +1,11 @@
 ---
 title: Waterfall Chart
+description: "Waterfall Chart visualizes the cumulative effects of a sequence of positive and negative changes to a quantity."
 ---
+
+## Introduction
+
+Waterfall Chart visualizes the cumulative effects of a sequence of positive and negative changes to a quantity.
 
 ## Repository
 

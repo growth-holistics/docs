@@ -1,6 +1,11 @@
 ---
 title: Bubble Plot
+description: "Bubble plot visualize the magnitude of a measurement using the size of the circle."
 ---
+
+## Introduction
+
+Bubble plot visualize the magnitude of a measurement using the size of the circle.
 
 ## Repository
 
