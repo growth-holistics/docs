@@ -502,16 +502,37 @@ module.exports = {
     {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Introduction"},
     "docs/charts/custom-charts/understand-custom-chart",
     "docs/charts/custom-charts/custom-chart-properties",
-    "docs/charts/custom-charts/custom-chart-tips-and-tricks",    
     {
       type: "category",
-      label: "Custom Chart Tutorials",
+      label: "Custom Chart Library",
+      link: {type: "doc", id: "docs/charts/custom-charts/library/intro",},
+      items: [
+        {type: "doc", id: "docs/charts/custom-charts/library/intro", label: "Introduction"},
+        "docs/charts/custom-charts/library/bar-chart-with-average-line",
+        "docs/charts/custom-charts/library/bar-chart-with-running-average-line",
+        "docs/charts/custom-charts/library/box-plot",
+        "docs/charts/custom-charts/library/bubble-chart",
+        "docs/charts/custom-charts/library/candlestick-chart",
+        "docs/charts/custom-charts/library/error-bar",
+        "docs/charts/custom-charts/library/histogram",
+        "docs/charts/custom-charts/library/sankey-chart",
+        "docs/charts/custom-charts/library/table-heatmap",
+        "docs/charts/custom-charts/library/treemap",
+        "docs/charts/custom-charts/library/trellis-chart",
+        "docs/charts/custom-charts/library/waterfall-chart",
+      ]
+    },
+    {
+      type: "category",
+      label: "Tutorials",
       items: [
         "guides/create-custom-chart-video",
         "guides/create-custom-chart-from-vega-lite-lib",
         "guides/create-interactive-custom-charts",
       ],
     },
+    {type: "doc", id: "docs/charts/custom-charts/custom-chart-tips-and-tricks", label: "Tips and Tricks"},
+
 
     // ===== Other settings =====
     {type: "html", value: "<b>Other settings<b>", className: "title"},
