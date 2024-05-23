@@ -9,10 +9,10 @@ image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail
 :::info
 This is a beta feature that's subject to additional functionalities and iterative changes.
 
-To get access, register your interest here: **[Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)**.
+To get access, sign up here: **[Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)**.
 :::
 
-## What is Canvas Dashboard?
+## Introduction
 
 Canvas Dashboard is one type of Holistics Analytics Page. It’s a curated collection of interactive [Analytics Blocks](/as-code/canvas-dashboard/create-edit-canvas-dashboard#analytics-blocks-in-canvas-dashboard) on a blank canvas.
 
