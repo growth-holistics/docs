@@ -1,7 +1,7 @@
 ---
-title: "Reusable Components in Canvas Dashboard"  
+title: "Building Reusable Components in Canvas Dashboard"  
 description: "With Canvas Dashboards As Code, you can define and reuse components in dashboard like charts and filters."
-sidebar_label: Build Reusable Components
+sidebar_label: Build Reusable Dashboard Components
 image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
 ---
 
