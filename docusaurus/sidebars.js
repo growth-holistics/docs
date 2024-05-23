@@ -500,13 +500,14 @@ module.exports = {
     // ===== Custom Charts =====
     {type: "html", value: "<b>Custom Charts<b>", className: "title"},
     {type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Introduction"},
-    "docs/charts/custom-charts/build-custom-chart",
+    "docs/charts/custom-charts/understand-custom-chart",
     "docs/charts/custom-charts/custom-chart-properties",
     "docs/charts/custom-charts/custom-chart-tips-and-tricks",    
     {
       type: "category",
       label: "Custom Chart Tutorials",
       items: [
+        "guides/create-custom-chart-video",
         "guides/create-custom-chart-from-vega-lite-lib",
         "guides/create-interactive-custom-charts",
       ],
