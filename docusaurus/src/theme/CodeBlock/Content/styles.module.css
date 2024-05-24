@@ -28,7 +28,7 @@
   margin: 0;
   padding: 0;
   /* begin swizzling */
-  max-height: 500px;
+  max-height: calc(100vh - 100px);
   /* end swizzling */
 }
 
