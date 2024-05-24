@@ -707,7 +707,7 @@ module.exports = {
                   label: "Time-based Functions",
                   items: [
                     "as-code/reference/running-total",
-                    "as-code/reference/running_total_all",
+                    // "as-code/reference/running_total_all", -> hide this because this function will be deprecated
                     "as-code/reference/period-to-date",
                     "as-code/reference/exact-period",
                     "as-code/reference/relative-period",
