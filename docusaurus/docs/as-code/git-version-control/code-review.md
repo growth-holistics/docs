@@ -1,5 +1,5 @@
 ---
-title: "Code Review process"
+title: "Code Review Process"
 description: "Link Holistics project to GitHub/GitLab"
 ---
 
