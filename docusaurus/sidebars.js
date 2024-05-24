@@ -543,237 +543,202 @@ module.exports = {
 
   v4: [
     
+    {type: "html", value: "<b>Introduction<b>", className: "title"},
+    "as-code/amql/index",
+    "as-code/amql/design-principles",
+    ,
+
+    {type: "html", value: "<b>AML (Modeling Language)<b>", className: "title"},
+  "as-code/aml-quick-reference" ,
     {
       type: "category",
-      collapsed: false,
-      label: "Introduction",
+      label: "Types of Data Model",
+      link: { type: "doc", id: "as-code/aml/model" },
       items: [
-        "as-code/amql/index",
-        "as-code/amql/design-principles",
-      ],
-    },
-    {
-      type: "category",
-      label: "AML (Modeling Language)",
-      collapsed: false,
-      link: { type: "doc", id: "as-code/aml-quick-reference" },
-      items: [
+        // 'docs/as-code/aml/model',
+        "as-code/aml/table-model",
         {
           type: "category",
-          label: "Types of Data Model",
-          link: { type: "doc", id: "as-code/aml/model" },
+          label: "Query Model",
+          link: { type: "doc", id: "as-code/aml/query-model" },
           items: [
-            // 'docs/as-code/aml/model',
-            "as-code/aml/table-model",
-            {
-              type: "category", 
-              label: "Query Model", 
-              link: {type: "doc", id: "as-code/aml/query-model"},
-              items: [
-                "as-code/query-parameters",
-                "as-code/persistence",
-              ]
-            },
-          ],
-        },
-        "as-code/aml/field",
-        "as-code/aml/dataset",
-        "as-code/aml/relationship",
-        "as-code/aml/module",
-        {
-          type: "category",
-          label: "AML Data Format",
-          link: { type: "doc", id: "as-code/data-format" },
-          items: ["as-code/date-format", "as-code/number-format"],
-        },
-        {
-          type: "category",
-          label: "AML Reusability",
-          items: [
-            "as-code/aml/extend"
+            "as-code/query-parameters",
+            "as-code/persistence",
           ]
-        }
+        },
+      ],
+    },
+    "as-code/aml/field",
+    "as-code/aml/dataset",
+    "as-code/aml/relationship",
+    "as-code/aml/module",
+    {
+      type: "category",
+      label: "AML Data Format",
+      link: { type: "doc", id: "as-code/data-format" },
+      items: ["as-code/date-format", "as-code/number-format"],
+    },
+    {
+      type: "category",
+      label: "AML Reusability",
+      items: [
+        "as-code/aml/extend"
+      ]
+    },
+
+
+    {type: "html", value: "<b>AQL (Querying Language)<b>", className: "title"},
+    "as-code/amql/aql-learn-in-30-minutes",
+    // Cheatsheet,
+    {
+      type: "category",
+      label: "Getting Started",
+      link: { type: "doc", id: "as-code/amql/aql-getting-started" },
+      items: [
+        "as-code/amql/enabling-aql",
+        "as-code/amql/defining-aql",
+      ],
+    },
+    "as-code/amql/aql-basic-modeling",
+    {
+      type: "category",
+      label: "Concepts",
+      link: { type: "doc", id: "as-code/amql/aql-concepts" },
+      items: [
+        "as-code/amql/aql-concepts-row",
+        "as-code/amql/cross-model-reference",
+        "as-code/amql/aql-concepts-grouping",
+      ],
+    },
+
+    {type: "html", value: "<b>AQL Metrics<b>", className: "title"},
+    "as-code/amql/what-is-a-metric",
+    "as-code/amql/creating-using-metrics",
+    "as-code/amql/single-vs-multiple-aggregation-metrics",
+    "as-code/amql/metrics-by-example",
+    "as-code/amql/aql-concepts-context",
+    "as-code/amql/level-of-detail",
+
+    { type: "html", value: "<b>AQL Components<b>", className: "title" },
+
+    {
+      type: "category",
+      label: "AQL Expressions",
+      link: { type: "doc", id: "as-code/reference/expression" },
+      items: [
+        "as-code/reference/table-expression",
+        "as-code/reference/metric-expression",
+        "as-code/reference/datetime-literal",
+        "as-code/reference/explore-expression",
+      ],
+    },
+    "as-code/reference/operator",
+    "as-code/reference/pipe",
+    {
+      type: "category",
+      label: "AQL Types",
+      link: { type: "doc", id: "as-code/reference/type-index" },
+      items: [
+        {
+          type: "category",
+          label: "Scalar Type",
+          items: [
+            "as-code/reference/type-text",
+            "as-code/reference/type-number",
+            "as-code/reference/type-date",
+            "as-code/reference/type-datetime",
+            "as-code/reference/type-truefalse",
+          ],
+        },
+        "as-code/reference/type-table",
+        {
+          type: "category",
+          label: "Field Type",
+          link: { type: "doc", id: "as-code/reference/type-field" },
+          items: [
+            "as-code/reference/type-dimension",
+            "as-code/reference/type-measure",
+          ],
+        },
+      ],
+    },
+    "as-code/reference/aql-error",
+    { type: "html", value: "<b>AQL Functions<b>", className: "title" },
+    { type: "doc", id: "as-code/reference/function" },
+    {
+      type: "category",
+      label: "Table Functions",
+      link: { type: "doc", id: "as-code/reference/table-function" },
+      items: [
+        "as-code/reference/select",
+        "as-code/reference/filter",
+        "as-code/reference/group",
+        "as-code/reference/unique",
+        "as-code/reference/top",
+      ],
+    },
+    "as-code/reference/metric-function",
+    {
+      type: "category",
+      label: "Condition Functions",
+      items: [
+        "as-code/reference/where",
+        "as-code/reference/where-vs-filter",
       ],
     },
     {
       type: "category",
-      collapsed: false,
-      label: "AQL (Querying Language)",
-      link: { type: "doc", id: "as-code/amql/aql-expr" },
+      label: "Relationship Functions",
+      items: ["as-code/reference/with-relationships"],
+    },
+    {
+      type: "category",
+      label: "LOD Functions",
       items: [
-        // Cheatsheet,
-        {
-          type: "category",
-          label: "Getting Started",
-          link: { type: "doc", id: "as-code/amql/aql-getting-started" },
-          items: [
-            "as-code/amql/enabling-aql",
-            "as-code/amql/defining-aql",
-            "as-code/amql/aql-learn-in-30-minutes",
-          ],
-        },
-        {
-          type: "category",
-          label: "Learning AQL",
-          link: { type: "doc", id: "as-code/amql/aql-learning" },
-          items: [
-            "as-code/amql/aql-basic-modeling",
-            {
-              type: "category",
-              label: "AQL Metrics",
-              link: { type: "doc", id: "as-code/amql/aql-metric" },
-              items: [
-                "as-code/amql/what-is-a-metric",
-                "as-code/amql/creating-using-metrics",
-                "as-code/amql/single-vs-multiple-aggregation-metrics",
-                "as-code/amql/metrics-by-example",
-                "as-code/amql/aql-concepts-context",
-                "as-code/amql/level-of-detail",
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Concepts",
-          link: { type: "doc", id: "as-code/amql/aql-concepts" },
-          items: [
-            "as-code/amql/aql-concepts-row",
-            "as-code/amql/cross-model-reference",
-            "as-code/amql/aql-concepts-grouping",
-          ],
-        },
-        {
-          type: "category",
-          label: "AQL Expressions",
-          link: { type: "doc", id: "as-code/reference/expression" },
-          items: [
-            "as-code/reference/table-expression",
-            "as-code/reference/metric-expression",
-            "as-code/reference/datetime-literal",
-            "as-code/reference/explore-expression",
-          ],
-        },
-        {
-          type: "category",
-          label: "AQL Functions",
-          link: { type: "doc", id: "as-code/reference/function" },
-          items: [
-            {
-              type: "category",
-              label: "Table Functions",
-              link: { type: "doc", id: "as-code/reference/table-function" },
-              items: [
-                "as-code/reference/select",
-                "as-code/reference/filter",
-                "as-code/reference/group",
-                "as-code/reference/unique",
-                "as-code/reference/top",
-              ],
-            },
-            {
-              type: "category",
-              label: "Metric Functions",
-              link: {
-                type: "doc",
-                id: "as-code/reference/metric-function",
-              },
-              items: [
-                {
-                  type: "category",
-                  label: "Condition Functions",
-                  items: [
-                    "as-code/reference/where",
-                    "as-code/reference/where-vs-filter",
-                  ],
-                },
-                {
-                  type: "category",
-                  label: "Relationship Functions",
-                  items: ["as-code/reference/with-relationships"],
-                },
-                {
-                  type: "category",
-                  label: "LOD Functions",
-                  items: [
-                    "as-code/reference/exclude",
-                    // 'as-code/reference/keep', // Not publish for now
-                    "as-code/reference/exact-grains",
-                    // 'as-code/reference/eval',
-                  ],
-                },
-                {
-                  type: "category",
-                  label: "Time-based Functions",
-                  items: [
-                    "as-code/reference/running-total",
-                    // "as-code/reference/running_total_all", -> hide this because this function will be deprecated
-                    "as-code/reference/period-to-date",
-                    "as-code/reference/exact-period",
-                    "as-code/reference/relative-period",
-                    "as-code/reference/trailing_period",
-                  ],
-                },
-                {
-                  type: "category",
-                  label: "Window Functions",
-                  items: [
-                    "as-code/reference/rank",
-                    "as-code/reference/dense_rank",
-                    "as-code/reference/previous",
-                    "as-code/reference/next",
-                    "as-code/reference/window_sum",
-                    "as-code/reference/window_avg",
-                    "as-code/reference/window_min",
-                    "as-code/reference/window_max",
-                    "as-code/reference/window_count",
-                    "as-code/reference/window_stdev",
-                    "as-code/reference/window_stdevp",
-                    "as-code/reference/window_var",
-                    "as-code/reference/window_varp",
-                  ],
-                },
-              ],
-            },
-            "as-code/reference/aggregator-functions",
-            "as-code/reference/logical-functions",
-            "as-code/reference/time-intelligence-functions",
-            "as-code/reference/null-and-zero-functions",
-          ],
-        },
-        "as-code/reference/operator",
-        "as-code/reference/pipe",
-        {
-          type: "category",
-          label: "AQL Types",
-          link: { type: "doc", id: "as-code/reference/type-index" },
-          items: [
-            {
-              type: "category",
-              label: "Scalar Type",
-              items: [
-                "as-code/reference/type-text",
-                "as-code/reference/type-number",
-                "as-code/reference/type-date",
-                "as-code/reference/type-datetime",
-                "as-code/reference/type-truefalse",
-              ],
-            },
-            "as-code/reference/type-table",
-            {
-              type: "category",
-              label: "Field Type",
-              link: { type: "doc", id: "as-code/reference/type-field" },
-              items: [
-                "as-code/reference/type-dimension",
-                "as-code/reference/type-measure",
-              ],
-            },
-          ],
-        },
-        "as-code/reference/aql-error",
+        "as-code/reference/exclude",
+        // 'as-code/reference/keep', // Not publish for now
+        "as-code/reference/exact-grains",
+        // 'as-code/reference/eval',
       ],
     },
+    {
+      type: "category",
+      label: "Time-based Functions",
+      items: [
+        "as-code/reference/running-total",
+        // "as-code/reference/running_total_all", -> hide this because this function will be deprecated
+        "as-code/reference/period-to-date",
+        "as-code/reference/exact-period",
+        "as-code/reference/relative-period",
+        "as-code/reference/trailing_period",
+      ],
+    },
+    {
+      type: "category",
+      label: "Window Functions",
+      items: [
+        "as-code/reference/rank",
+        "as-code/reference/dense_rank",
+        "as-code/reference/previous",
+        "as-code/reference/next",
+        "as-code/reference/window_sum",
+        "as-code/reference/window_avg",
+        "as-code/reference/window_min",
+        "as-code/reference/window_max",
+        "as-code/reference/window_count",
+        "as-code/reference/window_stdev",
+        "as-code/reference/window_stdevp",
+        "as-code/reference/window_var",
+        "as-code/reference/window_varp",
+      ],
+    },
+
+    "as-code/reference/aggregator-functions",
+    "as-code/reference/logical-functions",
+    "as-code/reference/time-intelligence-functions",
+    "as-code/reference/null-and-zero-functions",
+
+    {type: "html", value: "<b>Use cases<b>", className: "title"},
     {
       type: "category",
       label: "How-to",
