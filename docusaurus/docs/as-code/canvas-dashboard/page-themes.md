@@ -1,7 +1,7 @@
 ---
-title: "Customize themes in Canvas Dashboard (Coming soon)"
-description: "Customize your canvas dashboard style with Page Themes"
-sidebar_label: Customize Themes
+title: "Themes in Canvas Dashboard"
+description: "Customize dashboard styles, define dashboard themes"
+sidebar_label: Themes in Dashboard
 image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
 ---
 

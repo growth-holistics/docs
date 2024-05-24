@@ -7,7 +7,7 @@ description: "Validate reporting items impacted by Modeling Layer changes with R
 
 In your data team’s workflow, changes to data models and datasets can disrupt active reports and dashboards, causing workflow interruptions and impacting decisions across the organization.
 
-To address this challenge, we introduce **Reporting Validation**, a one-stop shop for managing issues with Reporting items (reports, dashboards, filters, etc.) arising from changes in modeling assets (data models, datasets, fields, etc.), analysts can:
+To address this challenge, we introduce **Reporting Validation**, a one-stop shop for managing issues with reporting items (reports, dashboards, filters, etc.) arising from changes in modeling assets (data models, datasets, fields, etc.). Analysts can:
 
 - Proactively assess how upcoming changes affect active reports and dashboards before deployment.
 - Pinpoint and fix previously broken reports and dashboards resulting from past changes.
@@ -37,7 +37,7 @@ When using Reporting Validation, you'll encounter three types of Validation Resu
 <img alt="" title="" src="https://cdn.holistics.io/docs/reporting-validation-result.png" width="1250" height="572" />
 
 ## Using Reporting Validation
-To better illustrate this feature, these are some common use case (but might not be all of them):
+To better illustrate this feature, here are some common use cases (but might not be all of them):
 
 ### To fix an already broken reporting item
 If a reporting item is already broken on Production, you can use Reporting Validation to identify ongoing issues by **clicking on the underlying definition (model, field)** to automatically navigate to the location of the problem. From there, you can take the necessary actions to correct or fix the issue.

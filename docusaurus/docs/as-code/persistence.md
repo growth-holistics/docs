@@ -428,3 +428,11 @@ There are two cases when the  Persisted table is invalidated and removed:
 
 - These persisted tables will be retained for 24 hours (from after the persistence is deleted or the related schedule is removed on production).
 - When the current model or upstream dependencies changed. This includes a change to query, incremental column, primary_key, model name, etc.
+
+## Monitoring Persistence Jobs
+1. Go to [Job Monitoring](/docs/job-monitoring)
+2. Select relevant **Job Status**
+3. Set **Source Type** to `ModelPersistenceTask`
+4. Click **Refresh**
+
+<img src="https://cdn.holistics.io/docs/aml/persistence-jobs.png" width="2602" height="1257" />

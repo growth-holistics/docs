@@ -9,4 +9,4 @@ To access our sandbox account of a shared public instance, please click visit: *
 
 <img alt="" title="" src="https://cdn.holistics.io/guides/demo-account/demo-page-3.png" width="1906" height="1029" />
 
-The demo account is already connected to a demo database, but you can also connect to your own test databases if you want to use your test data.
+The demo account is already connected to a demo database. If you want to connect to your own database, please consider using our [Free Trial](https://www.holistics.io/request-trial/).
