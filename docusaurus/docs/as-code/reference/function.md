@@ -1,5 +1,5 @@
 ---
-title: 'AQL Functions'
+title: 'AQL Functions Overview'
 ---
 
 AQL functions are the main building blocks of an AQL expression. **They transform an input into an output based on specified arguments**. They are typically combined using the [AQL pipe operator](/as-code/reference/pipe).
