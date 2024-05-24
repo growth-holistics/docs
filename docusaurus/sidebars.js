@@ -159,14 +159,7 @@ module.exports = {
     
     // ===== Data Exploration =====
     {type: "html", value: "<b>Data Exploration<b>", className: "title"},
-    {
-      type: "category", 
-      link: {type: "doc", id: "docs/data-exploration-actions",},
-      label: "Explore with Dataset",
-      items: [
-        "docs/business-calculation"
-      ]
-    },
+    {type: "doc", id: "docs/data-exploration-actions"},
     {type: "doc", label: "Explore with SQL", id: "docs/query-editor"},
     {type: "doc", label: "Explore with AQL", id: "as-code/amql/aql-getting-started"},
     
