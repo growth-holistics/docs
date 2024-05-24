@@ -110,7 +110,7 @@ module.exports = {
         },
         {
           href: 'https://community.holistics.io',
-          label: 'Community',
+          label: 'Forum',
           position: 'right',
         },
         {

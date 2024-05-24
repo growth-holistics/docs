@@ -1,7 +1,11 @@
 ---
-title: 'running_total!'
+title: 'running_total! (deprecated)'
 description: 'AQL Syntax: Evaluate measures along a running dimension with all data'
 ---
+
+:::info
+This function will be deprecated soon and replaced by another function
+:::
 
 :::info
 This is part of our beta expression language AQL.
