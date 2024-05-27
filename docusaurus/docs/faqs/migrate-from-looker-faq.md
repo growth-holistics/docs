@@ -30,6 +30,10 @@ On the **metric building** aspect, Looker only supports SQL to define metrics wh
 AQL also acts as a more powerful/robust replacement for Looker's table calculation as it can work on both the underlying SQL as well as the visible table results. The disadvantage, again, is the learning curve.
 
 ### Visualization
+Holistics' canvas dashboard is more flexible than Looker's YAML-based dashboard.
+
+
+Holistics custom charts are easier to build and integrate better with the platform.
 
 ## Concept comparison table
 
