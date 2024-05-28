@@ -27,7 +27,7 @@ LookML's explore uses **[explicit join type](https://cloud.google.com/looker/doc
 
 On the **metric building** aspect, Looker only supports SQL to define metrics while Holistics supports both SQL and AQL to define metrics. Holistics **AQL metrics are more robust than SQL ones and can support more use cases natively instead of depending on dimensional modeling (building derived tables) with SQL**. For example, [calculate cumulative sum in Looker requires a derived table](https://www.googlecloudcommunity.com/gc/Modeling/How-to-calculate-cumulative-totals-on-a-measure-in-a-pivot-table/m-p/569910/highlight/true#M1036) while it is a one-line of code in AQL using `running_total` or `window_sum`/`window_avg` function. Another example is [nested aggregation in Looker](https://www.googlecloudcommunity.com/gc/Technical-Tips-Tricks/ERROR-Measures-with-Looker-aggregations-sum-average-min-max-list/ta-p/592389) vs [Holistics](https://docs.holistics.io/as-code/guides/aql-nested-aggregation). The downside of Holistics is that there is a learning curve associated with using AQL.
 
-AQL also acts as a more powerful/robust replacement for Looker's table calculation as it can work on both the underlying SQL as well as the visible table results. The disadvantage, again, is the learning curve.
+AQL also acts as a more powerful/robust replacement for Looker's table calculation as it can work on both the underlying SQL as well as the visible table results. The disadvantage, again, is the learning curve of the language.
 
 ### Visualization
 Holistics' canvas dashboard is more flexible than Looker's YAML-based dashboard.
