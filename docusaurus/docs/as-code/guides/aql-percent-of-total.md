@@ -6,6 +6,13 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import SampleCode from '@site/src/components/SampleCode';
 
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
+
+- [of_all](/as-code/reference/exclude)
+
+:::
+
 ## Introduction
 The Percent of Total analysis is a commonly used reporting technique that helps understand the contribution of each row value to the overall populatiion.
 
