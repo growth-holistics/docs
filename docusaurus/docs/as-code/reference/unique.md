@@ -3,12 +3,6 @@ title: 'unique'
 description: 'AQL Syntax: To return unique values'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ## Definition
 Return a new table with all unique combination of values in the specified dimensions. It is similar to [group](/as-code/reference/group) but without the need to specify a source table. The difference is that [group](/as-code/reference/group) will only return combination of values that exist with respect to the source table, while [unique](/as-code/reference/unique) will choose the source table with the most number of rows.
 

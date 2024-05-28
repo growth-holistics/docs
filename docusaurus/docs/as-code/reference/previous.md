@@ -1,11 +1,6 @@
 ---
 title: previous
 ---
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
 
 ## Definition
 A window function that returns the value of the previous row in a offset relative to the current row.

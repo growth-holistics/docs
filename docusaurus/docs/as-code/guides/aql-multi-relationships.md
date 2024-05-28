@@ -4,10 +4,6 @@ title: "Manage Relationships Ambiguity in Dataset"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info
-This is part of our beta expression language AQL. [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ## Introduction
 
 There may be instances when you need to disable certain relationships within your Dataset to avoid [ambiguities in the join path](/docs/relationships-in-dataset#ambiguity-in-join-paths). Yet, there are a lot of cases where the disabled relationships are required to compute a metric.

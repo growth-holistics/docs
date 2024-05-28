@@ -3,12 +3,6 @@ title: 'top'
 description: 'AQL Syntax: To return top rows'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ## Definition
 Find the top N values of a [dimension](/as-code/reference/type-dimension), based on specified measures. The top rows are determined by the specified measures, in descending order. Default to use 'skip' logic, which is the same as the [rank](/as-code/reference/rank) function. To use 'dense' logic, use the `logic: 'dense'` parameter.
 
