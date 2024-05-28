@@ -105,7 +105,7 @@ Will produce a new Table object with the following fields:
 </table>
 
 
-This new `total_orders` field is a new field **without origin**. This field can still be used in later calculations, but it will not be treated as a Dimension or Measure field, and cannot be input of some functions / macros.
+This new `total_orders` field is a new field **without origin**. This field can still be used in later calculations, but it will not be treated as a Dimension or Measure field, and cannot be input of some functions.
 
 :::caution
 Fields without origin cannot be used as Dimensions.

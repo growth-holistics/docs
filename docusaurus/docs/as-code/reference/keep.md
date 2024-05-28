@@ -28,7 +28,7 @@ keep(expression, Dimension | Model, Dimension | Model, ...) -> expression
 ```
 
 <!-- TODO: Rephrase this definition -->
-The `keep()` macro is used when you are defining a Measure, and you want an aggregation expression to **only be evaluated against some specific grain(s)/dimension(s)**, when your exploration includes both the grains that you want to aggregate to, and the grains that you want to exclude.
+The `keep()` function is used when you are defining a Measure, and you want an aggregation expression to **only be evaluated against some specific grain(s)/dimension(s)**, when your exploration includes both the grains that you want to aggregate to, and the grains that you want to exclude.
 
 *Parameters*:
 
