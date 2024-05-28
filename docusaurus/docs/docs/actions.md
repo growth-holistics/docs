@@ -7,7 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Admonition from '@theme/Admonition';
 
-:::info
+:::warning Coming Soon
 This feature is still **under development** and will be released at around the **end of June 2024**
 :::
 
