@@ -3,12 +3,6 @@ title: 'period_to_date'
 description: 'AQL Syntax: For YTD analytics use case'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ## Definition
 Calculates values for a specific time range up to the current date. For example, you can apply this computation to determine the total orders you have accumulated in sales from the beginning of the year up until the present date, also known as Year-to-Date(YTD) metric
 

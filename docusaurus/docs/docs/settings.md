@@ -47,7 +47,7 @@ Disable this feature by toggling off **Friendly Loading Messages** option under 
 ## Email Schedule Settings
 
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/email-schedule-settings.png" width="1027" height="368" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/email-schedule-settings.png" width="1027" height="368" />
 
 This setting will help you to edit Sender's Name, and Inform users other than relevant owners when email scheduling fail.
 

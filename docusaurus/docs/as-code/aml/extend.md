@@ -50,7 +50,7 @@ AML Extend enables you to implement role-playing dimensions in a concise way wit
 
 Let’s say that you have an Order model that contains information about when an order is first created and delivered. You want to enable users to analyze how many orders are created or received on a given date.
 
-![AML Extend Diagram](https://holistics-cdn.s3.amazonaws.com/docs/aml/aml_extend_diagram.png)
+![AML Extend Diagram](https://cdn.holistics.io/docs/aml/aml_extend_diagram.png)
 
 With AML Extend, you can define just one Date model, extend it into different models and use them in your dataset.
 
@@ -87,7 +87,7 @@ Dataset ecommerce {
 
 The dataset exploration will look like this:
 
-![Exploring with AML Extend](https://holistics-cdn.s3.amazonaws.com/docs/aml/aml_extend.png)
+![Exploring with AML Extend](https://cdn.holistics.io/docs/aml/aml_extend.png)
 
 ### Expose different data that contain the same information to different teams
 

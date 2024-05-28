@@ -56,7 +56,6 @@ Changes pushed to **Production** (master branch) are automatically applied to th
 
 There are some notes about Holistics deployment
 
-- **[Only applicable to AML 1.0]** Do remember to include the dataset you want to deploy in the `index.aml` file. For more information regarding this file, refer to [the index.aml file](/as-code/development/index-aml-file).
 - If you do not integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), while the project is being deployed, other people cannot save their changes.
 - In order to deploy to production, your current branch needs to be ahead of the Production branch. If not, you will be asked to **Pull changes from Production** before proceeding with the deployment.
 

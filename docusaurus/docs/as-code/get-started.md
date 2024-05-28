@@ -179,18 +179,13 @@ values={[
 
 <TabItem value = "1.0">
 
-**Step 1**: **(Only if you are using AML 1.0)** Import all the files that store the models you want to include in your model's query. This step is no longer necessary in AML 2.0.
-``` jsx
-import 'path/to/model_a_file' {model_a}
-import 'path/to/model_a_file' {model_a}
-```
 
-**Step 2**: Add a model object in the model file and name it:
+**Step 1**: Add a model object in the model file and name it:
 ```jsx
 Model location{ }
 ```
 
-**Step 3**: Define model's metadata inside the curly brackets `{ }` of model object:
+**Step 2**: Define model's metadata inside the curly brackets `{ }` of model object:
 
 ```jsx
 type: 'query'
@@ -200,7 +195,7 @@ data_source_name: 'demodb'
 owner: 'email@holistics.io'
 ```
 
-**Step 4**: Add the names of the models that will be used in the query:
+**Step 3**: Add the names of the models that will be used in the query:
 ```jsx
 models: [
   ecommerce_cities,
@@ -208,7 +203,7 @@ models: [
 ]
 ```
 
-**Step 5**: Define the query of the model
+**Step 4**: Define the query of the model
 ```jsx
 //These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries",
 //and combine them to show the name of each city and its corresponding country.
@@ -221,7 +216,7 @@ query: @sql
 :::
 ```
 
-**Step 6**: Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model:
+**Step 5**: Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model:
 
 ```jsx
 dimension city_name {
@@ -234,14 +229,11 @@ dimension country_name {
 }
 ```
 
-<img src="https://cdn.holistics.io/docs/get-started/query-model-code.png" width="80%"></img>
+<!-- <img src="https://cdn.holistics.io/docs/get-started/query-model-code.png" width="80%"></img> -->
 
 
 **Full example**:
 ```jsx
-//Skip the import step if you are using AML 2.0
-import '../path/to/cities.model.aml' {cities}
-import '../path/to/countries.model.aml' {countries}
 
 Model location {
   type: 'query'
@@ -315,30 +307,24 @@ A dataset object is defined in a dataset file. You can create a dataset file by 
 
 A dataset component includes its metadata, models used in the dataset, and the relationship among these models.
 
-**Step 1**: Import all the files that store the models you want to include in the dataset.
-
-**Skip this step** if you are using AML 2.0
-```jsx
-import 'path/to/model_a' {model_a}`
-```
-**Step 2**: Add dataset object in the dataset file and name it
+**Step 1**: Add dataset object in the dataset file and name it
 ```jsx
 Dataset dataset_name { }
 ```
 
 Then inside the curly brackets `{ }` of dataset object
 
-**Step 3**: Define Dataset metadata
+**Step 2**: Define Dataset metadata
 ```jsx
 label: "General Dataset"
 description: "Short Descritpion"
 data_source_name: 'your_data_source'
 ```
-**Step 4**: Include all the models in the dataset
+**Step 3**: Include all the models in the dataset
 ```jsx
 models: [model_a, model_b, model_c]
 ```
-**Step 5**: Define the [relationship](/as-code/aml/relationship.md) among those models added in **step 4**.
+**Step 4**: Define the [relationship](/as-code/aml/relationship.md) among those models added in **step 3**.
 ```jsx
 relationships: [
   // define many-to-one relationship
@@ -349,15 +335,10 @@ relationships: [
 ]
 ```
 
-<img src="https://cdn.holistics.io/docs/get-started/dataset_code.png" width="80%"></img>
+<!-- <img src="https://cdn.holistics.io/docs/get-started/dataset_code.png" width="80%"></img> -->
 
 **Example**:
 ```jsx
-//Skip the import step if you use AML 2.0
-import '../path/to/users.model.aml' { users }
-import '../path/to/cities.model.aml' {cities}
-import '../path/to/countries.model.aml' {countries}
-
 Dataset demo_dataset {
   label: 'Demo Dataset'
   description: ''

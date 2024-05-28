@@ -3,17 +3,11 @@ title: 'running_total'
 description: 'AQL Syntax: Evaluate measures along a running dimension'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ## Definition
 Modify a measure into a running measure that accumulates values over one or multiple dimensions as it progresses. Note that the running total will only be calculated on the data that is visible in the exploration.
 
 To calculate a running total of all data, please use the [running_total!](/as-code/reference/running_total_all) function instead. Here is a comparison between `running_total` and `running_total!`:
-<img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/compare_running_total.png" width="1736"  height= "704" />
+<img src="https://cdn.holistics.io/docs/as-code/compare_running_total.png" width="1736"  height= "704" />
 
 **Syntax**
 ```jsx

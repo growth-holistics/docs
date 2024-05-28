@@ -90,8 +90,8 @@ In the **Job Queues & Workers** tab, you will find a listing of your Job Workers
 Please check out our [announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
 :::
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-1.png" width="1902" height="1293" />
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-2.png" width="1894" height="1293" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-performance-analytics-1.png" width="1902" height="1293" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-performance-analytics-2.png" width="1894" height="1293" />
 
 ## Data Retention Period
 

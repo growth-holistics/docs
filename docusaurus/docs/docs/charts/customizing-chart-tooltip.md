@@ -16,7 +16,7 @@ To customize the chart tooltip, simply drag a field into the **Tooltip** area or
 All fields added to the **Tooltip** area will be treated as "measures". You can further customize a tooltip by changing the aggregation function as needed.
 
 <figure class='video-container'>
-  <video src="https://holistics-cdn.s3.amazonaws.com/docs/customizable_tooltip.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
+  <video src="https://cdn.holistics.io/docs/customizable_tooltip.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
 </figure>
 
 ## Supported Visualizations

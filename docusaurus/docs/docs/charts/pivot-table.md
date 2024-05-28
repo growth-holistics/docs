@@ -21,7 +21,7 @@ It is very easy to create Pivot Table in Holistics. A Pivot Table has to contain
 ## Filter / Condition
 
 You can use our Conditions to filter out your data:  
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/pivots/pivot_filter.gif" width="1920" height="1035" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/pivots/pivot_filter.gif" width="1920" height="1035" />
 
 :::caution
 Holistics will first applies the filter, and then pivot the data. 

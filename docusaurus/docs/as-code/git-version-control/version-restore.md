@@ -12,7 +12,7 @@ Holistics supports restoring your code-based analytics project to a previous ver
 - **Version restore is reversible**. You can choose to restore again to get back to where you started.
 :::
 
-<video src="https://holistics-cdn.s3.amazonaws.com/version-control/restore_demo.mp4" width="85%" autoplay="autoplay" muted loop controls/>
+<video src="https://cdn.holistics.io/version-control/restore_demo.mp4" width="85%" autoplay="autoplay" muted loop controls/>
 
 ## How to restore a version
 
@@ -21,7 +21,7 @@ To revert a project to a previous version, please follow these steps:
 
 Go to “Source control” tab on the left toolbar to view previous versions of your project.
 
-<img alt="Source Control.png" title="" src="https://holistics-cdn.s3.amazonaws.com/version-control/source_control.png" width="1280" height="542" />
+<img alt="Source Control.png" title="" src="https://cdn.holistics.io/version-control/source_control.png" width="1280" height="542" />
 
 ### Step 2: Identify the version that you want to restore back to
 
@@ -31,7 +31,7 @@ This is the version that you want to restore back to, because it contains the st
 
 Double-check the content to make sure that you are restoring to the right version.
 
-<img alt="Identify the version.png" title="" src="https://holistics-cdn.s3.amazonaws.com/version-control/identify_the_version.png" width="1280" height="463" />
+<img alt="Identify the version.png" title="" src="https://cdn.holistics.io/version-control/identify_the_version.png" width="1280" height="463" />
 
 ### Step 3: Restore version
 
@@ -39,7 +39,7 @@ Once you have selected a version that contains the state of your AML project bef
 
 You can initiate a version restore when viewing a particular version, or when viewing the entire version history. 
 
-<img alt="Restore.png" title="" src="https://holistics-cdn.s3.amazonaws.com/version-control/restore.png" width="1280" height="658" />
+<img alt="Restore.png" title="" src="https://cdn.holistics.io/version-control/restore.png" width="1280" height="658" />
 
 ### Step 4: View restored files in AML studio
 
@@ -47,4 +47,4 @@ After a version restore is completed, the latest version now contains the state 
 
 You can go to the latest version and jump to relevant files in AML studio using the link on each file.
 
-<img alt="AML studio.png" title="" src="https://holistics-cdn.s3.amazonaws.com/version-control/aml_studio.png" width="1280" height="683" />
+<img alt="AML studio.png" title="" src="https://cdn.holistics.io/version-control/aml_studio.png" width="1280" height="683" />
