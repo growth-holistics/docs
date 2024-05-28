@@ -4,8 +4,8 @@ description: "How to build pre-filtered dashboard by directly manipulating the d
 image: "https://cdn.holistics.io/docs/url-control/url_parameter_1.png"
 ---
 
-:::info Note
-This feature is currently under development and is expected to be released in early June 2024.
+:::warning Coming Soon
+This feature is currently **under development** and is expected to be released in early June 2024.
 :::
 
 ## Introduction
