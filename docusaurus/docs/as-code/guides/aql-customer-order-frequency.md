@@ -4,6 +4,14 @@ title: "Analyze Customer Order Frequency"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
+
+- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [exact_grains](/as-code/reference/exact-grains)
+
+:::
+
 ## Introduction
 Understanding customer order frequency is essential for businesses seeking to optimize their sales and marketing strategies. By analyzing how often customers make purchases, businesses can uncover valuable insights into customer behavior, loyalty, and revenue potential. 
 

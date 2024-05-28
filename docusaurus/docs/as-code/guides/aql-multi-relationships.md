@@ -4,6 +4,13 @@ title: "Manage Relationships Ambiguity in Dataset"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
+
+- [with_relationships](/as-code/reference/with-relationships)
+
+:::
+
 ## Introduction
 
 There may be instances when you need to disable certain relationships within your Dataset to avoid [ambiguities in the join path](/docs/relationships-in-dataset#ambiguity-in-join-paths). Yet, there are a lot of cases where the disabled relationships are required to compute a metric.

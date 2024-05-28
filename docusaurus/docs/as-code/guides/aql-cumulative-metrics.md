@@ -4,6 +4,14 @@ title: "Create Cumulative Metrics"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
+
+- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [running_total](/as-code/reference/running-total)
+
+:::
+
 ## Introduction
 
 In business analytics, aside from typical aggregation metrics, cumulative metric is an indispensable tool to understand the performance of your business over time.

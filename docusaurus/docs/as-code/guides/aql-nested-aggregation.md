@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Cross-Model Calculation](/as-code/amql/cross-model-reference)
+- [Cross-Model Reference](/as-code/amql/cross-model-reference)
 - [Grouping and Aggregation](/as-code/amql/aql-concepts-grouping)
 - [Data Modeling with AQL](/as-code/amql/aql-basic-modeling)
 :::
