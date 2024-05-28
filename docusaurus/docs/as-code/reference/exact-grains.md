@@ -4,11 +4,6 @@ description: 'AQL Syntax: always evaluate an expression using certain grains; Di
 slug: '/as-code/reference/exact-grains'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
 ## Definition
 Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `exact_grains` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---exact_grains) and [cohort analysis](/as-code/guides/aql-cohort-analysis).
 

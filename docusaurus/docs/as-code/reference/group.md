@@ -3,13 +3,6 @@ title: 'group'
 description: 'AQL Syntax: Group data into one or multiple dimensions'
 ---
 
-
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ### Definition
 Group data by one or multiple dimensions. In AQL, the [group](#) function serves as an intermediate step for subsequent transformations. If used by itself, [group](#) will return a new table with all unique combination of values in the specified dimensions. To understand more about how [group](#) works, please refer to the [Concepts](/as-code/amql/aql-concepts-grouping) page.
 

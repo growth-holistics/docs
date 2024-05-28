@@ -4,10 +4,6 @@ title: "Perform Semi-additive Calculation"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info
-This is part of our beta expression language AQL. [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ## Introduction
 
 Any calculations can be either Additive, Semi-additive, or Non-additive. 

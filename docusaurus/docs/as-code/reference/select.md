@@ -4,12 +4,6 @@ description: 'AQL Syntax: Retrieves one or multiple fields'
 ---
 import SampleCode from '@site/src/components/SampleCode';
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ### Definition
 Run one expression or multiple expression over each row of a table and use the output to return a new table with the same number of row. In AQL, the [select](#) function serves as an intermediate step for subsequent transformations.
 
