@@ -1,6 +1,6 @@
 ---
 title: "where vs. filter"
-description: "Compare the differences between 'where' macro and the 'filter' function in this documentation"
+description: "Compare the differences between 'where' function and the 'filter' function in this documentation"
 slug: '/as-code/reference/where-vs-filter'
 ---
 
