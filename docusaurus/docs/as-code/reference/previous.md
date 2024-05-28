@@ -14,7 +14,6 @@ Since `previous` finds rows within the same table, it is only allowed to be used
 
 **Syntax**
 ```jsx
-previous(expr)
 previous(expr, offset, order: order_expr, ...)
 previous(expr, offset, order: order_expr, ...)
 previous(expr, offset, order: order_expr, ..., reset: partition_expr, ...)
@@ -22,7 +21,6 @@ previous(expr, offset, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
 ```jsx title="Examples"
-previous(count(users.id))
 previous(count(users.id), order: count(users.id) | desc())
 previous(count(users.id), 2, order: users.created_at | month())
 previous(count(users.id), 4, order: users.created_at | month(), reset: users.gender)
