@@ -3,6 +3,10 @@ title: 'Passing Filter Parameters via URL Query String'
 description: "How to build pre-filtered dashboard by directly manipulating the dashboard's URL"
 ---
 
+:::info Note
+This feature is currently under development and is expected to be released in early June 2024.
+:::
+
 ## Introduction
 
 In Holistics, you can filter a dashboard either by using the Filter pane directly on the dashboard or by adding string parameters to the dashboard URL.
