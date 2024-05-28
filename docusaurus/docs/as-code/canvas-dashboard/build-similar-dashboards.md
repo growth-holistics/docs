@@ -9,7 +9,7 @@ Let’s say you need to build a dashboard with 5 pie charts with the following r
 - **Horizontally aligned pie charts**. Charts must be arranged horizontally on a row.
 - **Multi-data pie charts**. Some charts should display number of total orders, other charts display number of total orders received.
 
-![Dashboard with 5 pie charts](https://holistics-cdn.s3.amazonaws.com/docs/amql/amql_reusability.png)
+![Dashboard with 5 pie charts](https://cdn.holistics.io/docs/amql/amql_reusability.png)
 
 This docs shows you how to build this dashboard in a reusable and maintainable way.
 

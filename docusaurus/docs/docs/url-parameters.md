@@ -53,7 +53,7 @@ Passing filter parameters via URL query strings is particularly useful in the fo
 
 You can add URL parameters to either the widget URL or the dashboard URL to pre-fill Interactive Controls such as [Filters](/docs/filters), [Period-over-Period Comparison](/docs/dashboard-period-comparison), and [Date Drill](/docs/date-drills).
 
-![Holistics's URL Parameters](https://holistics-cdn.s3.amazonaws.com/docs/url-control/url_parameter_1.png)
+![Holistics's URL Parameters](https://cdn.holistics.io/docs/url-control/url_parameter_1.png)
 
 URL parameters can be used for both internal dashboards and [shareable links](/docs/delivery/shareable-links).
 
@@ -96,7 +96,7 @@ To get the unique identifier (uname) of an interactive control:
 2. Click on the settings icon for the control.
 3. In the settings modal, locate the “Filter Name” (or PoP Name, or Date-drill Name).
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/url-control/url_parameter_2.png)
+![](https://cdn.holistics.io/docs/url-control/url_parameter_2.png)
 
 ### Supported Operators
 
@@ -188,7 +188,7 @@ If you generate filtered dashboards URLs programmatically, you can also use our 
 
 For detailed information, refer to the API documentation: [Build a Dashboard URL with preset filter states](/api#tag/Dashboards/operation/Dashboards_BuildUrl)
 
-![](https://holistics-cdn.s3.amazonaws.com/docs/url-control/url_parameter_3.png)
+![](https://cdn.holistics.io/docs/url-control/url_parameter_3.png)
 
 The advantage of using API to generate filtered dashboard URLs:
 

@@ -237,5 +237,5 @@ For example, to interpolate the name of a dataset field being dragged into field
 
 Similar with field reference, to pass the value of an option to Vega-lite chart: `@{options.option_name}`
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/string_interpolation_option_def.png" width="610" height="723" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_option_def.png" width="610" height="723" />
 
