@@ -82,7 +82,7 @@ Then override the deactivated relationships in the measure/metric definition usi
       type: 'number'
       definition: @aql 
         sum(order_items.revenue) | 
-        with_relatonships(
+        with_relationships(
           // You can omit the first relationship as it is already activated in the dataset
           // order_items.product_id > products.id,
           order_items.order_id > orders.id,
