@@ -17,7 +17,7 @@ This is part of our beta expression language AQL.
 Modify a measure into a running measure that accumulates values over one or multiple dimensions as it progresses. Note that the running total will be calculated on all data in the model ignoring any filter on the running dimensions.
 
 To calculate a running total of only the data that is visible in the exploration, please use the [running_total](/as-code/reference/running-total) function instead. Here is a comparison between `running_total` and `running_total!`:
-<img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/compare_running_total.png" width="1736"  height= "704" />
+<img src="https://cdn.holistics.io/docs/as-code/compare_running_total.png" width="1736"  height= "704" />
 
 **Syntax**
 ```jsx
