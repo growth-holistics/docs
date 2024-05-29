@@ -11,8 +11,6 @@ An AML constant allows you to specify a value that can be reused throughout a pr
 - Once a constant is declared, user can not change its value through reassignment (it is immutable)
 - Cannot declare same name constant in the same scope (i.e. AML modules and functions)
 
-# Declare a variable using `const`
-
 ## Syntax
 
 There are two equivalent ways to declare a new constant. You can declare the constant using the `const` keyword without explicit type:
