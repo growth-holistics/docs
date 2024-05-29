@@ -99,7 +99,7 @@ Dashboard {
 ```
 
 ## Parameterizing components
-You can also use Func to parameterize your component, like so:
+You can also use [Func](/as-code/aml/func) to parameterize your component, like so:
 ```tsx
 Func myvizBlockWithDataset(dataset: String) {
   VizBlock {

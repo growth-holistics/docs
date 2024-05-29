@@ -19,7 +19,7 @@ Func <function-name>((<param>(: <param_type>)?)*) (=> <return_type>) {
 	<function_body_block>
 }
 ```
-* The return type is optional as most of the time it can be inferred
+* The return [type](/as-code/aml/types) is optional as most of the time it can be inferred
 * The last expression will be returned as the output, there is no explicit `return` keyword
 ## Function declarations
 
