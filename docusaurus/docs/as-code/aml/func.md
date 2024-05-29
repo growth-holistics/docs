@@ -120,7 +120,7 @@ VizBlock {
 ## Use cases
 - [Reusable components in canvas dashboard](/as-code/canvas-dashboard/reusable-components)
 - [Build a Dashboard with Multiple Similar Charts](/as-code/canvas-dashboard/build-similar-dashboards)
-- Combine function with other constructs (i.e. string interpolation, if-else) to create powerful reusable templates:
+- Combine function with other constructs (i.e. [string interpolation](/as-code/aml/string-interpolation), if-else) to create powerful reusable templates:
     ```tsx
     Func greet(name: 'John' | 'Alice') {
         "Hello, ${if (name == 'John') { 'sir' } else { 'madam'} }!"

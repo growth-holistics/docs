@@ -13,7 +13,7 @@ An AML constant allows you to specify a value that can be reused throughout a pr
 
 ## Syntax
 
-There are two equivalent ways to declare a new constant. You can declare the constant using the `const` keyword without explicit type:
+There are two equivalent ways to declare a new constant. You can declare the constant using the `const` keyword without explicit [type](/as-code/aml/types):
 
 ```tsx
 const <constant-name> = <expression>
