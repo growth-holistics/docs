@@ -571,13 +571,23 @@ module.exports = {
       link: { type: "doc", id: "as-code/data-format" },
       items: ["as-code/date-format", "as-code/number-format"],
     },
+    "as-code/aml/types",
     {
       type: "category",
       label: "AML Reusability",
       items: [
         "as-code/aml/constant",
         "as-code/aml/func",
-        "as-code/aml/extend"
+        "as-code/aml/extend",
+        "as-code/aml/string-interpolation",
+        {
+          type: "category",
+          label: "Use Cases",
+          items: [
+            "as-code/canvas-dashboard/reusable-components",
+            "as-code/canvas-dashboard/build-similar-dashboards"
+          ]
+        },
       ]
     },
 
