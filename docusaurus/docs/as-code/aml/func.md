@@ -10,7 +10,7 @@ AML Function cannot return models and datasets for now due to internal technical
 
 ## Introduction
 
-An AML function is a reusable block of code designed to perform a specific task. It takes inputs, called parameters, processes them, and returns an output.
+An AML function is a reusable block of code designed to perform a specific task. It takes inputs (called parameters), processes them, and returns an output.
 
 ## Syntax
 
@@ -105,9 +105,9 @@ VizBlock {
 
     ```tsx
     Func sum_then_double(a: Number, b: Number) => Number {
-    Func sum(a: Number, b: Number) {
-        a + b // a, b is parameters of inner function sum
-    }
+        Func sum(a: Number, b: Number) {
+            a + b // a, b is parameters of inner function sum
+        }
 
         const factor = 2;
 
