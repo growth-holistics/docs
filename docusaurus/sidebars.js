@@ -733,7 +733,7 @@ module.exports = {
     "as-code/reference/time-intelligence-functions",
     "as-code/reference/null-and-zero-functions",
 
-    {type: "html", value: "<b>Use cases<b>", className: "title"},
+    {type: "html", value: "<b>Use Cases<b>", className: "title"},
     "as-code/guides/aql-percent-of-total",
     "as-code/guides/aql-cohort-analysis",
     "as-code/guides/aql-customer-order-frequency",
