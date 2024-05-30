@@ -21,14 +21,17 @@ https://holistics-cdn.s3.amazonaws.com/aql/overview.png)
 
 ### Define a master dashboard template
 
-Create a master dashboard template, then define a reusable pie chart component in Holistics using `AML Function` and use it in the template.
+Create a master dashboard template as followed:
 
 ```tsx
 // In master_template.page.aml
-// Define a reusable pie chart component
+
+// Define master dashboard template
 // highlight-next-line
-Func getRevenueSharePieChart() {
-  VizBlock {
+Dashboard master_dashboard_template {
+  title: 'eCommerce Business Metrics'
+  // highlight-next-line
+  block v1: VizBlock {
     viz: PieChart {
       // A default dataset. Can refer to client's dataset later
       // highlight-next-line
@@ -41,22 +44,11 @@ Func getRevenueSharePieChart() {
       }
     }
   }
-}
-
-// Define dashboard template
-Dashboard master_dashboard_template {
-  title: 'eCommerce Business Metrics'
-  // ...
-  // Use the reusable pie chart component here
-  // highlight-next-line
-  block v1: getRevenueSharePieChart()
   // ...
 }
 ```
 
 ![Define master dashboard template](https://holistics-cdn.s3.amazonaws.com/aql/define-master-template-dashboard.png)
-
-Repeat for other charts in the dashboard template.
 
 ### Build client dashboards from the master dashboard template
 
@@ -75,9 +67,12 @@ Let's edit the pie chart in the master dashboard template so that it shows a don
 
 ```tsx
 // In master_template.page.aml
-Func getRevenueSharePieChart() {
-  VizBlock {
+Dashboard master_dashboard_template {
+  title: 'eCommerce Business Metrics'
+  block v1: VizBlock {
     viz: PieChart {
+      // A default dataset. Can refer to client's dataset later
+      dataset: default_dataset
       //...
       settings {
         // Changed this to `true` to display a donut pie
@@ -87,6 +82,7 @@ Func getRevenueSharePieChart() {
       }
     }
   }
+  // ...
 }
 
 ```
@@ -103,22 +99,15 @@ You can also use `AML Extend` to override a chart in the dashboard template. Def
 
 ```tsx
 // In client_dashboard.page.aml
+// highlight-next-line
+Dashboard client_dashboard = master_dashboard_template.extend({
 // Define a bar chart for revenue share instead of a pie chart
 // highlight-next-line
-Func getRevenueShareBarChart() {
-  VizBlock {
-    viz: BarChart {
+  block v1: BarChart {
       dataset: default_dataset
       // ...
     }
   }
-}
-
-// highlight-next-line
-Dashboard client_dashboard = master_dashboard_template.extend({
-  // Override the pie chart with the bar chart
-// highlight-next-line
-  block v1: getRevenueShareBarChart();
 })
 
 ```
@@ -127,7 +116,7 @@ Now the client dashboard will use the bar chart instead of the pie chart. This d
 
 ![Replace pie chart with bar chart](https://holistics-cdn.s3.amazonaws.com/aql/customize_replace_pie_with_bar_chart.png)
 
-Finally, you can refactor the `AML Function` that generate the bar chart to accept a dataset parameter. This will allow you to dynamically point any chart to a specific client's datasource.
+Finally, you can use [AML Function](https://docs.holistics.io/as-code/aml/func) that accepts a dataset parameter and returns a pie chart. This will allow you to dynamically point any chart to a specific client's datasource.
 
 ```tsx
 // In client_dashboard.page.aml
