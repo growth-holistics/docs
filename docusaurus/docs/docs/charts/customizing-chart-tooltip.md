@@ -25,5 +25,5 @@ Tooltip section is only available for following charts:
 
 - Line, Column, Bar, and Area Chart
 - Filled Map, Point Map
-- Pie, Funnel, and Pyramid Chart *(coming soon)*
-- Scatter, and Bubble Chart *(coming soon)*
+- Pie, Funnel, and Pyramid Chart
+- Scatter, and Bubble Chart
