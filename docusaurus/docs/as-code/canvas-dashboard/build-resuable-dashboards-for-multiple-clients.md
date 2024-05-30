@@ -5,19 +5,19 @@ description: "Build reusable chart components that can be customized for each cl
 
 ## Introduction
 Let's say that you're creating reports for multiple clients with the following requirements:
-- **Reusability**. Reuse a standard dashboard template for all clients. Adding/editing charts to the template should propagate changes to all client dashboards.
-- **Client-specific customizations**. Add and edit charts in specific client dashboards without affecting other clients.
-- **Dynamic datasource**. Point client dashboard to each client datasource.
+- **Reusability**. Reuse a standard dashboard template for all clients. Updating the template and all client dashboards should be updated at once.
+- **Client-specific customizations**. Customize charts in a specific client dashboard without affecting other clients.
+- **Dynamic datasource**. Each client has a separate datasource that is used in their respective dashboards.
 
 This docs shows you how to build a resuable dashboard for all clients but can be customized for specific purposes.
 
-## High-level solution
-- **Define a master dashboard template** with reusable chart components.
-- **Build client dashboards from master dashboard template**. Updating the template should propagate changes to all client dashboards.
-- **Customize specific client dashboards**. Point each client dashboard to respective client's datasource and add new charts into client dashboard.
-
+![Overview](
+https://holistics-cdn.s3.amazonaws.com/aql/overview.png)
 
 ## Step-by-step solution
+1. **Define a master dashboard template** with reusable chart components.
+2. **Build client dashboards from master dashboard template**. Updating the template should propagate changes to all client dashboards.
+3. **Customize specific client dashboards**. Point each client dashboard to respective client's datasource and add new charts into client dashboard.
 
 ### Define a master dashboard template
 
@@ -54,7 +54,7 @@ Dashboard master_dashboard_template {
 }
 ```
 
-// Insert image here
+![Define master dashboard template](https://holistics-cdn.s3.amazonaws.com/aql/define-master-template-dashboard.png)
 
 Repeat for other charts in the dashboard template.
 
@@ -69,7 +69,7 @@ Once you define a dashboard template, use [**AML Extend**](https://docs.holistic
 Dashboard client_dashboard = master_dashboard_template.extend({})
 ```
 
-// Insert image here
+The client dashboard will look the same as the master dashboard template.
 
 Let's edit the pie chart in the master dashboard template so that it shows a donut instead of a pie.
 
@@ -93,7 +93,7 @@ Func getRevenueSharePieChart() {
 
 You should see changes being reflected in the client dashboard.
 
-// Insert gif here
+![Edit and propagate](https://holistics-cdn.s3.amazonaws.com/aql/edit-and-propagate.png)
 
 By extending the master dashboard template, you can add/edit the template and have changes propagated to all client dashboards automatically.
 
@@ -125,7 +125,7 @@ Dashboard client_dashboard = master_dashboard_template.extend({
 
 Now the client dashboard will use the bar chart instead of the pie chart. This doesn't affect the dashboard template any other client dashboards you may have.
 
-// Insert image
+![Replace pie chart with bar chart](https://holistics-cdn.s3.amazonaws.com/aql/customize_replace_pie_with_bar_chart.png)
 
 Finally, you can refactor the `AML Function` that generate the bar chart to accept a dataset parameter. This will allow you to dynamically point any chart to a specific client's datasource.
 
