@@ -116,7 +116,7 @@ Now the client dashboard will use the bar chart instead of the pie chart. This d
 
 ![Replace pie chart with bar chart](https://holistics-cdn.s3.amazonaws.com/aql/customize_replace_pie_with_bar_chart.png)
 
-Finally, you can use [AML Function](https://docs.holistics.io/as-code/aml/func) that generate the bar chart to accept a dataset parameter. This will allow you to dynamically point any chart to a specific client's datasource.
+Finally, you can use [AML Function](https://docs.holistics.io/as-code/aml/func) that accepts a dataset parameter and returns a pie chart. This will allow you to dynamically point any chart to a specific client's datasource.
 
 ```tsx
 // In client_dashboard.page.aml
