@@ -2,13 +2,6 @@
 title: 'rank'
 ---
 
-
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ## Definition
 A window function that returns the rank of rows within a partition of a table. Tie values are assigned the same rank. The next rank in the sequence is not consecutive. E.g. 1, 1, 3, 4, 4, 6, ...
 

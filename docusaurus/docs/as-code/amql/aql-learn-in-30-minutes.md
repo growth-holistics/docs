@@ -198,7 +198,7 @@ users
 | group(countries.name)
 | select(
     countries.name,
-    count(users.id) / (count(users.id) | of_all(countries)
+    count(users.id) / (count(users.id) | of_all(countries))
   )
 ```
 
@@ -213,7 +213,7 @@ Model users {
   ...
   measure user_count {
     definition: @aql count(users.id) ;;
-	}
+  }
   measure user_count_across_countries {
     definition: @aql user_count | of_all(countries) ;;
   }

@@ -23,7 +23,7 @@ You can disable Auto-run for each individual dashboard.
 
 ### Video Tutorial
 
-<video src="https://holistics-cdn.s3.amazonaws.com/community/performance/disable-dashboard-autorun.mp4" width="100%" muted loop controls>
+<video src="https://cdn.holistics.io/community/performance/disable-dashboard-autorun.mp4" width="100%" muted loop controls>
   Your browser doesn't support embedded video.
 </video>
 

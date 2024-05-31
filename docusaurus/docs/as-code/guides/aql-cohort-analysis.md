@@ -5,10 +5,13 @@ description: "This step-by-step tutorial helps you understand and apply AQL for 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info
-This is part of our beta expression language AQL. [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
 
+- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [exact_grains](/as-code/reference/exact-grains)
+
+:::
 
 ## Introduction
 **Cohort Analysis** is a methodology that involves studying and analyzing groups of users or customers who share a common characteristic or behavior. 

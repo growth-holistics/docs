@@ -1,7 +1,7 @@
 ---
 title: "Create and Edit Canvas Dashboard"
 description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
-image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
+image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 sidebar_label: Create & Edit Dashboard
 ---
 
@@ -36,7 +36,7 @@ After successfully deployed, you can view a list of deployed canvas dashboards. 
 
 Alternatively, you can click on canvas dashboard filename, click on View in Reporting to navigate to the canvas dashboard location in Reporting layer.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/view-in-reporting.png"/>
+<img alt="" title="" src="https://cdn.holistics.io/canvas/view-in-reporting.png"/>
 
 :::info 
 Canvas Dashboards created in Modeling cannot be edited in the Reporting layer. To edit the dashboard, go to the Modeling layer to make your changes and redeploy.
@@ -45,7 +45,7 @@ Canvas Dashboards created in Modeling cannot be edited in the Reporting layer. T
 ## Canvas Dashboard Workspace
 The Canvas Dashboard workspace is where you develop your canvas dashboard. It supports seamless transition between code and visual editing. It combines the familiar drag-and-drop experience of the visual editor with the ability to programmatically create dashboards in the code editor.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-workspace.png"/>
+<img alt="" title="" src="https://cdn.holistics.io/canvas/canvas-dashboard-workspace.png"/>
 
 1. **Edit modes:** toggle between Code, Dual, and Visual editor
 2. **Code editor:** view and edit your dashboard in code. Click Update to view changes in Visual editor
@@ -75,27 +75,27 @@ Interactive Control blocks include Filters, Period Comparisons, and Date Drills 
 
 In the Visual Editor, you can add analytics blocks to Canvas Dashboard using Toolbar.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/canvas-toolbar.png" width="200"/>
+<img alt="" title="" src="https://cdn.holistics.io/canvas/canvas-toolbar.png" width="200"/>
 
 Alternatively, you can also add new blocks by duplicating existing ones. Simply click on a block’s context menu > `More` > `Duplicate`
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/duplicate-block.png" width="300"/>
+<img alt="" title="" src="https://cdn.holistics.io/canvas/duplicate-block.png" width="300"/>
 
 ### Move and Arrange Blocks
 
 Blocks can be arranged freely on your canvas. By default, blocks are snapped to grid but you can change this in View options found at the bottom right of your workspace.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/view-controls.png" width="300" />
+<img alt="" title="" src="https://cdn.holistics.io/canvas/view-controls.png" width="300" />
 
 In addition, blocks can be stacked on each other. You can control the order of blocks by click on a block’s context menu > `More` > `Arrange`
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/arrange-block.png" width="300"/>
+<img alt="" title="" src="https://cdn.holistics.io/canvas/arrange-block.png" width="300"/>
 
 ### View Block Code
 
 To view the code definition of a block, simply click on a block’s context menu > `More` > `Show in Code editor`. The code editor automatically expands with the block’s code highlighted for convenient reference.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/show-block-code.gif"/>
+<img alt="" title="" src="https://cdn.holistics.io/canvas/show-block-code.gif"/>
 
 ### Customize Blocks Display Preferences
 
@@ -104,10 +104,10 @@ To customize the title, description, and display of a block, click on `More` > `
 - Hide title and description
 - Hide block’s action menu: This hides subsequent features of the block in View Mode, including Explore data, Data Alerts, Expand block, and more.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/block-preferences.png"/>
+<img alt="" title="" src="https://cdn.holistics.io/canvas/block-preferences.png"/>
 
 ### Delete Blocks
 
 To delete blocks from your canvas, click on a block’s context menu > `More` > `Delete` or use `Del` as keyboard shortcut.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/canvas/delete-block.png" width="300" />
+<img alt="" title="" src="https://cdn.holistics.io/canvas/delete-block.png" width="300" />

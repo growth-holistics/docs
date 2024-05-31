@@ -2,10 +2,10 @@
 title: "Themes in Canvas Dashboard"
 description: "Customize dashboard styles, define dashboard themes"
 sidebar_label: Themes in Dashboard
-image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
+image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-:::info
+:::warning Coming Soon
 This feature is currently under development and is expected to be released by **Q3 2024.** If you are interested in this feature, please reach out to us, or leave a comment in our [Community page](https://community.holistics.io/t/upcoming-reusable-themes-in-canvas-dashboard/1931).
 :::
 

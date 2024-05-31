@@ -2,7 +2,7 @@
 title: "Building Reusable Components in Canvas Dashboard"  
 description: "With Canvas Dashboards As Code, you can define and reuse components in dashboard like charts and filters."
 sidebar_label: Build Reusable Dashboard Components
-image: "https://holistics-cdn.s3.amazonaws.com/canvas/canvas-dashboard-thumbnail.png"
+image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 ## Introduction
@@ -61,7 +61,7 @@ Dashboard {
 ```
 
 ## Reusing Block and Filters
-You can reuse block and filter like so:
+You can reuse block and filter with [AML Constant](/as-code/aml/constant) like so:
 ```tsx
 const myviz = VizBlock {
   label: 'A pie chart'
@@ -99,7 +99,7 @@ Dashboard {
 ```
 
 ## Parameterizing components
-You can also use Func to parameterize your component, like so:
+You can also use [Func](/as-code/aml/func) to parameterize your component, like so:
 ```tsx
 Func myvizBlockWithDataset(dataset: String) {
   VizBlock {

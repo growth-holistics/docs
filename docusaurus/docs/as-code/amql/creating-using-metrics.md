@@ -51,4 +51,4 @@ This document describes the general flow of how to create and define AQL metrics
 For more complex metrics, try to follow the guide [Single vs Multiple-aggregation metrics](/as-code/amql/single-vs-multiple-aggregation-metrics.md).
 
 ## Using the metric
-Once you have the metric defined, you can use it in a [table expression](/as-code/reference/metric-expression) or an [explore expression](/as-code/reference/explore-expression)
+Once you have the metric defined, you can use it in a [table expression](/as-code/reference/table-expression), in an [explore expression](/as-code/reference/explore-expression), or as part of another [metric expression](/as-code/reference/metric-expression).

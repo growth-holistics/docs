@@ -5,10 +5,12 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import SampleCode from '@site/src/components/SampleCode';
 
-:::info
-This is part of our beta expression language AQL. [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
 
+- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+
+:::
 
 ## Overview
 In most analytic setups, data are organized across multiple [models](/as-code/aml/model). Thus, it is often necessary to perform calculations that involve data from multiple models. For example, in an e-commerce dataset, you may want to make calculations that involves data from orders, users, and products models. In AQL, this is called **cross-model calculation**.

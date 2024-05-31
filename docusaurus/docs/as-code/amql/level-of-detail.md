@@ -3,12 +3,6 @@ title: 'Level of Detail (LoD)'
 description: 'Concept: Calculate metrics with different grains/dimensions/LoD than the visualization dimensions'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
 - [Dimension](/as-code/reference/type-dimension)
@@ -52,9 +46,9 @@ Before we dive into the details, we will need to establish some concepts and ter
 
 Currently, Holistics AQL supports the calculation on different LoD via the following features:
 
-- [`of_all()` macro](/as-code/reference/exclude): Used when your Calculation LoD is **lower** than Visualization LoD
+- [`of_all()` function](/as-code/reference/exclude): Used when your Calculation LoD is **lower** than Visualization LoD
 - **Nested Aggregation**: Used when your Calculation LoD is **higher** than Visualization LoD
-- [`exact_grains() macro`](/as-code/reference/exact-grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
+- [`exact_grains() function`](/as-code/reference/exact-grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
 
 In the next part, we will go through the usage of each feature.
 

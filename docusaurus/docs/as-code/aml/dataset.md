@@ -77,19 +77,7 @@ models              | Specify which models will be used in the dataset
 view                | Define how models and fields are displayed in Preview / Dataset Exploration
 
 ## Dataset syntax example
-
-<Tabs defaultValue="2.0"
-values={[
-{label: "AML 1.0", value: '1.0'},
-{label: "AML 2.0", value: '2.0'},
-]}>
-
-  <TabItem value="1.0">
-
 ```jsx
-import 'path/to/model_a.model.aml' { model_a }
-import 'path/to/model_b.model.aml' { model_b }
-
 Dataset demo_ecommerce {
   label: '[Demo] Ecommerce (Official)'
   description: "Official dataset for demoing E-commerce use cases test"
@@ -111,37 +99,6 @@ Dataset demo_ecommerce {
   ]
 }
 ```
-  </TabItem>
-
-  <TabItem value="2.0">
-
-```jsx
-// You don't need import statements in AML 2.0
-
-Dataset demo_ecommerce {
-  label: '[Demo] Ecommerce (Official)'
-  description: "Official dataset for demoing E-commerce use cases test"
-  owner: "demo@holistics.io"
-  data_source_name: 'demodb'
-
-  models: [
-    order_master,
-    ecommerce_orders,
-    ecommerce_users,
-    ecommerce_products,
-    ecommerce_merchants,
-    ecommerce_cities,
-    ecommerce_countries
-  ]
-  relationships: [
-    // define relationship between orders and users is many to one
-    relationship(ecommerce_cities_ecommerce_countries, true)
-  ]
-}
-```
-  </TabItem>
-</Tabs>
-
 **The output**
 
 <img alt="dataset-aml" title="" src="https://cdn.holistics.io/docs/dataset/dataset-aml.png" width="1273" height="978" />
@@ -176,19 +133,6 @@ Dataset raw_ecommerce {
 **The output**
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/dataset-view/dataset-view.png" width="1920" height="1080" />
-
-## FAQs
-
-### Why is my AML Datasets only available in Preview, but not in Reporting Tab?
-
-:::caution
-
-This page is applicable to **AML 1.0** only. AML 2.0 deprecates the use of `index.aml`. For more information, refer to [index.aml file](as-code/development/index-aml-file.md).
-:::
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/aml/issue.png" width="4436" height="880" /> -->
-
-See [Your Dataset is able to be explored in Preview mode, but it is not available in Production](as-code/development/index-aml-file.md#your-dataset-is-able-to-be-explored-in-preview-mode-but-it-is-not-available-in-production) for mor information.
 
 <!-- If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**.
 

@@ -35,41 +35,6 @@ This page serves as a quick lookup for common AML syntaxes to be used with Holis
 ## Dataset File
 
 ### Dataset Syntax Example
-
-<Tabs defaultValue="AML 2.0"
-values={[
-{label: 'AML 1.0', value: 'AML 1.0'},
-{label: 'AML 2.0', value: 'AML 2.0'},
-]}>
-
-<TabItem value="AML 1.0">
-
-```jsx
-import '../models/base-model/users.model.aml' { users }
-import '../models/base-model/orders.model.aml' { orders }
-
-Dataset raw_ecommerce {
-  label: 'Raw Ecommerce'
-  description: "This Dataset is about Ecommerce data"
-  owner: 'khai@holistics.io'
-  data_source_name: 'demodb'
-
-  models: [
-    users,
-    orders
-  ]
-
-  relationships: [
-    // define relationship between orders and users is many to one
-    rel(rel_expr: orders.user_id > users.id, active: true)
-  ]
-}
-```
-
-</TabItem>
-
-<TabItem value="AML 2.0">
-
 ```jsx
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
@@ -88,10 +53,6 @@ Dataset raw_ecommerce {
   ]
 }
 ```
-
-</TabItem>
-
-</Tabs>
 
 ## Field File
 
@@ -249,68 +210,6 @@ Model users {
 
 
 ### Query Model Syntax Example
-
-<Tabs defaultValue="AML 2.0"
-values={[
-{label: 'AML 1.0', value: 'AML 1.0'},
-{label: 'AML 2.0', value: 'AML 2.0'},
-]}>
-
-<TabItem value="AML 1.0">
-
-```jsx
-// import cities model and countries model to this file
-
-import '../base-model/cities.model.aml' {cities}
-import '../base-model/countries.model.aml' {countries}
-
-Model location {
-  type: 'query'
-  label: 'Location'
-  data_source_name: 'demodb'
-  models: [cities, countries]
-
-  query: @sql
-    select {{ #ci.id }} as city_id
-        , {{ #ci.name }} as city_name
-        , {{ #co.code }} as country_code
-        , {{ #co.name }} as country_name
-        , {{ #co.continent_name }}
-    from {{ #cities as ci }}
-      left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
-
-
-  dimension city_id {
-    label: 'City Id'
-    type: 'number'
-  }
-
-  dimension city_name {
-    label: 'City Name'
-    type: 'text'
-  }
-
-  dimension country_code {
-    label: 'Country Code'
-    type: 'text'
-  }
-
-  dimension country_name {
-    label: 'Country Name'
-    type: 'text'
-  }
-
-  dimension continent_name {
-    label: 'Continent Name'
-    type: 'text'
-  }
-
-}
-```
-  </TabItem>
-
-  <TabItem value="AML 2.0">
-
 ```jsx
 
 Model location {
@@ -355,8 +254,6 @@ Model location {
   }
 }
 ```
-  </TabItem>
-</Tabs>
 
 ## Relationship File
 

@@ -1,11 +1,6 @@
 ---
 title: next
 ---
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
 
 ## Definition
 A window function that returns the value of the next row in a offset relative to the current row.
@@ -19,7 +14,6 @@ Since `next` finds rows within the same table, it is only allowed to be used in 
 
 **Syntax**
 ```jsx
-next(expr)
 next(expr, offset, order: order_expr, ...)
 next(expr, offset, order: order_expr, ...)
 next(expr, offset, order: order_expr, ..., reset: partition_expr, ...)
@@ -27,7 +21,6 @@ next(expr, offset, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
 ```jsx title="Examples"
-next(count(users.id))
 next(count(users.id), order: count(users.id) | desc())
 next(count(users.id), 2, order: users.created_at | month())
 next(count(users.id), 4, order: users.created_at | month(), reset: users.gender)

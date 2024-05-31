@@ -191,9 +191,10 @@ module.exports = {
        "as-code/canvas-dashboard/intro-canvas-dashboard",
        "as-code/canvas-dashboard/create-edit-canvas-dashboard",
        "as-code/canvas-dashboard/interact-with-canvas-dashboard",
-       "as-code/canvas-dashboard/page-themes",
+       "as-code/canvas-dashboard/dashboard-themes",
        "as-code/canvas-dashboard/reusable-components",
-       "as-code/canvas-dashboard/build-similar-dashboards"
+       "as-code/canvas-dashboard/build-similar-dashboards",
+       "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
       ]
     },
     {
@@ -571,11 +572,23 @@ module.exports = {
       link: { type: "doc", id: "as-code/data-format" },
       items: ["as-code/date-format", "as-code/number-format"],
     },
+    "as-code/aml/types",
     {
       type: "category",
       label: "AML Reusability",
       items: [
-        "as-code/aml/extend"
+        "as-code/aml/constant",
+        "as-code/aml/func",
+        "as-code/aml/extend",
+        "as-code/aml/string-interpolation",
+        {
+          type: "category",
+          label: "Use Cases",
+          items: [
+            "as-code/canvas-dashboard/reusable-components",
+            "as-code/canvas-dashboard/build-similar-dashboards"
+          ]
+        },
       ]
     },
 
@@ -731,7 +744,7 @@ module.exports = {
     "as-code/reference/time-intelligence-functions",
     "as-code/reference/null-and-zero-functions",
 
-    {type: "html", value: "<b>Use cases<b>", className: "title"},
+    {type: "html", value: "<b>Use Cases<b>", className: "title"},
     "as-code/guides/aql-percent-of-total",
     "as-code/guides/aql-cohort-analysis",
     "as-code/guides/aql-customer-order-frequency",

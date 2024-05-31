@@ -29,7 +29,7 @@ If you click in a model file, the metadata shows you how the model is used in th
 
 - As for [Query Model](/docs/query-models.md), you can click on the "Input Model Name" box to name a model when you first created it. Please note that Holistics has not supported renaming a query model after you have created it. .
 
-<img alt="Input Model Name when creating query model" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/data_transform/doc-create-transform-model-edit-name.png" width="1196" height="902" />
+<img alt="Input Model Name when creating query model" title="" src="https://cdn.holistics.io/docs/data_transform/doc-create-transform-model-edit-name.png" width="1196" height="902" />
 
 ### Model label
 

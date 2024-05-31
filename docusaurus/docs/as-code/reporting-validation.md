@@ -53,8 +53,7 @@ On the other hand, if you make changes to your dataset, you will need to fix the
 Changes that might cause this error:
 
 - Altering the dataset name in Data Modeling
-- (AML 1.0) Removing one of the existing datasets in the `index.aml` file.
-- (AML 2.0) Removing one of the existing datasets in Modeling 4.0.
+- Removing one of the existing datasets in Modeling 4.0.
 
 For example, if you change your dataset name from `ecommerce` to `ecommerce_1` in your dataset file and index.aml file.
 
