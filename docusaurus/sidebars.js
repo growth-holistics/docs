@@ -194,7 +194,7 @@ module.exports = {
        "as-code/canvas-dashboard/dashboard-themes",
        "as-code/canvas-dashboard/reusable-components",
        "as-code/canvas-dashboard/build-similar-dashboards",
-       "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+       // "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
       ]
     },
     {
