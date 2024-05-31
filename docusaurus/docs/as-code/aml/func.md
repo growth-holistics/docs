@@ -19,7 +19,7 @@ Func <function-name>((<param>(: <param_type>)?)*) (=> <return_type>) {
 	<function_body_block>
 }
 ```
-* The return type is optional as most of the time it can be inferred
+* The return [type](/as-code/aml/types) is optional as most of the time it can be inferred
 * The last expression will be returned as the output, there is no explicit `return` keyword
 ## Function declarations
 
@@ -120,7 +120,7 @@ VizBlock {
 ## Use cases
 - [Reusable components in canvas dashboard](/as-code/canvas-dashboard/reusable-components)
 - [Build a Dashboard with Multiple Similar Charts](/as-code/canvas-dashboard/build-similar-dashboards)
-- Combine function with other constructs (i.e. string interpolation, if-else) to create powerful reusable templates:
+- Combine function with other constructs (i.e. [string interpolation](/as-code/aml/string-interpolation), if-else) to create powerful reusable templates:
     ```tsx
     Func greet(name: 'John' | 'Alice') {
         "Hello, ${if (name == 'John') { 'sir' } else { 'madam'} }!"
