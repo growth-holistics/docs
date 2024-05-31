@@ -201,25 +201,25 @@ A Partial Type is useful for defining a group of properties to be re-used in mul
 
 Initializing an object with `Partial<Dataset>` type allows you to specify a subset of properties in a dataset, whereas normally you'd have to specify all properties (`label`, `data_source_name`, etc).
 
-Simialarly, you can also initialize an object with `Partial<Model>` to declare a group of dimensions which can be re-used in multiple extensions.
+Simialarly, you can also initialize an object with `PartialModel` to declare a group of dimensions which can be re-used in multiple extensions.
 
 ### Defining new models on the fly by combining existing dimensions/measures
 
 You can define groups of reusable dimensions/measures, and combine them to create a new data model on the fly chaining extensions together.
 
 ```tsx
-Partial<Model> revenue_metrics {
+PartialModel revenue_metrics {
 	measure gmv { ... }
 	measure mrr { ... }
 	measure arr { ... }
 }
 
-Partial<Model> location {
+PartialModel location {
 	dimension city_name { ... }
 	dimension country_code { ... }
 }
 
-Partial<Model> date {
+PartialModel date {
 	dimension created_at { ... }
 	dimension updated_at { ... }
 }
