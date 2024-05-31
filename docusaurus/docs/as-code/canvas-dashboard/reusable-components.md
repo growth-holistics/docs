@@ -61,7 +61,7 @@ Dashboard {
 ```
 
 ## Reusing Block and Filters
-You can reuse block and filter like so:
+You can reuse block and filter with [AML Constant](/as-code/aml/constant) like so:
 ```tsx
 const myviz = VizBlock {
   label: 'A pie chart'
