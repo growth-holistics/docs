@@ -89,7 +89,7 @@ The dataset exploration will look like this:
 
 ![Exploring with AML Extend](https://cdn.holistics.io/docs/aml/aml_extend.png)
 
-### Expose different data that contain the same information to different teams
+### Expose data with small modifications to different teams
 
 Let’s say that you have a data model that represents employee information that you want to let the  HR department and the Finance department use for different purposes.
 
@@ -148,7 +148,7 @@ Model employeeInfoFinance = employeeInfo.extend({
 // Add this model into a dataset and then expose the dataset to Finance team
 ```
 
-### Combining values from a base model in extending model
+### Combining values from a base model in extending models
 
 Let's say that you have a product model that contains a description dimension, and you want to truncate this to the first 50 characters.
 
@@ -172,7 +172,105 @@ Model productWithShortDescription = product.extend({
 
 ```
 
-## How Extend works
+### Implementing a metric store
+
+When you define metrics in separate datasets, you may not remember whether a metric already exists and end up re-building it to answer a new business question. 
+
+To avoid that situation, you can define metrics in a central place and and extend datasets to take on these metrics.
+
+```tsx
+// In metrics.aml
+// Define a Partial Type of Dataset which contains a group of metrics
+// highlight-next-line
+Partial<Dataset> revenue_metrics {
+	metric gmv { ... }
+	metric mrr { ... }
+	metric arr { ... }
+}
+
+// In company.dataset.aml
+// highlight-next-line
+Dataset company_with_revenue = company.extend(revenue_metrics)
+
+// In store.dataset.aml
+// highlight-next-line
+Dataset store_with_revenue = store.extend(revenue_metrics)
+```
+
+A Partial Type is useful for defining a group of properties to be re-used in multiple extensions. 
+
+Initializing an object with `Partial<Dataset>` type allows you to specify a subset of properties in a dataset, whereas normally you'd have to specify all properties (`label`, `data_source_name`, etc).
+
+Simialarly, you can also initialize an object with `Partial<Model>` to declare a group of dimensions which can be re-used in multiple extensions.
+
+### Defining new models on the fly by combining existing dimensions/measures
+
+You can define groups of reusable dimensions/measures, and combine them to create a new data model on the fly chaining extensions together.
+
+```tsx
+Partial<Model> revenue_metrics {
+	measure gmv { ... }
+	measure mrr { ... }
+	measure arr { ... }
+}
+
+Partial<Model> location {
+	dimension city_name { ... }
+	dimension country_code { ... }
+}
+
+Partial<Model> date {
+	dimension created_at { ... }
+	dimension updated_at { ... }
+}
+
+// Chaining multiple extends
+Model merchant_full = company
+	.extend(revenue_metrics)
+	.extend(location)
+	.extend(date)
+
+Model merchant_secure = company
+	.extend(location)
+	.extend(date)
+
+```
+
+
+### Re-using charts & visualizations
+
+You can extend a dashboard and override a particular chart/visualization.
+
+```tsx
+// Define a dashboard that uses a pie chart
+// highlight-next-line
+Dashboard template_dashboard {
+	block v1: VizBlock {
+		PieChart {
+			// ...
+		}
+	}
+}
+
+// Extend a dashboard and use a bar chart instead of a pie chart
+// highlight-next-line
+Dashboard client_dashboard = template_dashboard.extend({
+	block v1: VizBlock {
+		BarChart {
+			// ...
+		}
+	}
+})
+
+```
+
+Please check out the docs [Build Reusable Dashboards for Multiple Clients](https://docs.holistics.io/as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients) for more information.
+
+### 
+
+
+
+## How AML Extend works
 
 AML Extend has the following properties:
 - **Inheritance**. When you edit properties in the base objects, and these changes will be propagated to all extending objects.
@@ -218,6 +316,3 @@ Model {
 
 ```
 
-## Which analytics objects can I use AML Extend on?
-
-AML Extend is designed to work with data models, datasets, dashboard elements and other as-code elements.
