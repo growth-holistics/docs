@@ -57,19 +57,6 @@ The Canvas Dashboard workspace is where you develop your canvas dashboard. It su
 8. **View and Zoom controls:** configure grids and zoom levels.
 9. **Block’s context menu:** When hover on a block, a context menu appears on the top left corner of that block. It contains settings and operations relating to the selected block.
 
-
-## Analytics Blocks in Canvas Dashboard
-Canvas Dashboard in Holistics contains a collection of analytics blocks on a plain canvas. There are three analytic block types: [Text](#text-block), [Visualization](#visualization-block), and [Interactive Controls](#control-block) (such as Filters, Period Comparisons, and Date Drills). Together, analytics blocks allow you to present, engage with, and enhance the context of your data in a robust way.
-
-### Text Block
-Text blocks allow you to incorporate context and information to your Canvas Dashboard. They are Markdown-supported, which should serve your most common formatting requirements. For more information, you can refer to [Text widget](/docs/widget-types#text-widget).
-
-### Visualization Block
-Visualization blocks allow you to add basic visualizations and custom charts to Canvas Dashboard. Each block contain a single visualization. A canvas dashboard can have multiple visualization blocks created from different datasets. For more information, you can refer to [Visualizations](/docs/visualizations/).
-
-### Control Block
-Interactive Control blocks include Filters, Period Comparisons, and Date Drills that can be used to manipulate data and add interactivity to your Canvas Dashboard. For more information, you can refer to [Filter](/docs/filters/), [Period Comparison](/docs/dashboard-period-comparison), [Date Drill](/docs/date-drills).
-
 ## Working with Analytics Blocks
 ### Add Blocks from Toolbar
 

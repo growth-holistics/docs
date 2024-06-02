@@ -11,13 +11,13 @@ This feature is currently under development and is expected to be released by **
 
 ## Introduction
 
-We are excited to introduce **Page Themes** - a new capability that allows greater control over the styling of your dashboards. Page Themes enables customization of a wide range of elements, including but not limited to:
+Themes in Dashboard allow greater control over the styling and visual appearance of dashboards. This feature enables customization of a wide range of elements, including but not limited to:
 
 - **Typography:** change font family, font size and color of text and data labels
 - **Colors:** customize color palettes for visualizations and other chart elements
 - **Canvas & block styling:** add borders, margins, shadows or even use custom image as background
 
-With Page Themes, you can easily create stunning dashboards, match dashboard's color theme with your branding, and even craft your own dark mode.
+With Themes, you can easily create stunning dashboards, match your dashboard's color theme with your branding, and even craft your own dark mode.
 
 <video autoplay="autoplay" muted loop controls width="100%">
   <source src="https://cdn.holistics.io/docs/dashboard-theme.mp4" />
@@ -25,10 +25,10 @@ With Page Themes, you can easily create stunning dashboards, match dashboard's c
 
 ## How it works
 
-Page Themes is defined using Holistics's AML. You can either pre-define a theme and reference to it later, or define the theme **locally** in components when building the dashboard. The order in which themes are applied is as follow:
+Themes can be defined at different levels to offer more granularity in customization.
 
-- Page Themes override default styles of the dashboard
-- Locally defined themes override pre-defined Page Themes
+- **Page Themes:** Page Themes are defined as-code. You can pre-define a theme and reference it later in dashboards.
+- **Locally Defined Themes:** Use the `theme` property inside Analytic blocks to override pre-defined Page Themes.
 
 In the following example, we will pre-define a Page Theme called `classic`, then assign this theme to the dashboard, and add finally override some theme settings with local settings:
 
@@ -81,21 +81,15 @@ Dashboard ecommerce {
 		...
 		
 		// Local definitions override 'classic' theme
-		// highlight-next-line
+		// highlight-start
 		theme {
-			// highlight-next-line
 			border {
-				// highlight-next-line
 				border_radius: 10
-			// highlight-next-line	
 			}
-			// highlight-next-line
 			background {
-				// highlight-next-line
 				bg_color: 'rgb(248, 248, 248)'
-			// highlight-next-line
 			}
-		// highlight-next-line
+		// highlight-end
 		}
 	}
 }
