@@ -3,11 +3,6 @@ title: "Data Modeling Layer"
 slug: /docs/modeling/
 ---
 
-<figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/KTIwG7MYPzM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
-
-
 ## Introduction
 
 At the core of Holistics is a **Data Modeling** layer. This modeling layer is where the data producers translate business logic into data logic, for example, dictating how metrics should be calculated from certain tables, or what tables can be joined together...
