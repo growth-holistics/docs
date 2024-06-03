@@ -65,13 +65,13 @@ Examples:
 <img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/trailing_period/monthly_1_year_trailing.png" width="512"  height=" 328"/>
 
 ### What happens if the visualization date grain is coarser than the period specified in trailing_period or if the visualization has no date dimension at all?
-The trailing_period will calculate the metric over the last N periods, where N is the number of periods specified in trailing_period.
+In that case, `trailing_period` will calculate the metric over the last N periods, where N is the number of periods specified in trailing_period.
 
 For example:
-- For a Trailing 3 Months Metric displayed yearly, the metric for 2022 will be calculated from October 1st, 2019, to December 31st, 2022.
+- For a Trailing 3 Months Metric displayed yearly, the metric for 2022 will be calculated from October 1st, 2019, to December 31st, 2022 (assuming the last record in 2022 is in December 2022).
 <img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/trailing_period/year_grain.png" width="519"  height=" 143"/>
 
-- For a Trailing 3 Months Metric displayed as a KPI Metric (single number), the metric will be calculated from October 1st, 2022, to March 31st, 2022 (assuming the last date in the dataset is in Dec 2024).
+- For a Trailing 3 Months Metric displayed as a KPI Metric (a single number), the metric will be calculated from October 1st, 2024, to December 31st, 2024 (assuming the last date in the dataset is in December 2022).
 <img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/trailing_period/no_grain.png" width="503"  height=" 85"/>
 
 <sub>Foot notes:</sub><br/>
