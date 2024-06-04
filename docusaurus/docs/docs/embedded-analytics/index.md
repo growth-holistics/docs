@@ -44,19 +44,6 @@ This section will show you the overall steps to embed your Holistics dashboard i
 7. [Generate Embed Tokens](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
 8. [Generate Embed URL and Integrate into your application](/docs/embedded-analytics/integrate-into-application.md#generate-embed-url-and-integrate-into-your-application)
 
-## Mechanism
-
-We use JWT (JSON Web Token) as a mechanism to authenticate the code. This is how it works:
-
-- When a customer visits your app that needs embedding Holistics, your backend will take the customer ID and generate a token based on the secret key above.
-- You then render an iframe pointing to the embed link, with the token baked into it.
-- Holistics then use this token to authenticate and figure out which Customer is logging in, and display your dashboard with only that customer's data.
-
-You are required to issue an encrypted token for your customer. The token is for us to:
-
-- Correctly identify which of your customers is viewing the dashboard.
-- Prevent your customers from faking their identity by simply changing the parameters inside the URL.
-- Expire the token after a specified period of time.
 
 ## Security
 
