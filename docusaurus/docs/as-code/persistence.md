@@ -32,6 +32,7 @@ Model orders {
 
   query: @sql SELECT * FROM ecommerce.orders ;;
 
+  // highlight-next-line
   persistence: // ... your setting here
 
   dimension id {
@@ -67,6 +68,7 @@ Model orders {
 
   // Fully regenerate the persisted table
   // everytime the persistence was triggered
+  // highlight-next-line
   persistence: FullPersistence {
     schema: 'scratch' // persisted table will be written into this schema
     view_name: 'pqm_orders' //Optional
@@ -112,6 +114,7 @@ Model cancelled_orders {
 
   // Incrementally regenerate the persisted table
   // everytime the persistence was triggered
+  // highlight-next-line
   persistence: IncrementalPersistence {
     // Incremental only settings
     incremental_column: 'updated_at'
@@ -254,6 +257,7 @@ Model model_d {
 
   persistence: FullPersistence {
     schema: 'persisted'
+    // highlight-next-line
     on_cascade: 'rebuild'
   }
 }
@@ -264,6 +268,7 @@ Model model_b {
 
   persistence: FullPersistence {
     schema: 'persisted'
+    // highlight-next-line
     on_cascade: 'reuse'
   }
 }
@@ -274,6 +279,7 @@ Model model_c {
   
   persistence: FullPersistence {
     schema: 'persisted'
+    // highlight-next-line
     on_cascade: 'rebuild'
   }
 }
@@ -283,6 +289,7 @@ Model model_a {
 
   persistence: FullPersistence {
     schema: 'persisted'
+    // highlight-next-line
     on_cascade: 'rebuild'
   }
 }
