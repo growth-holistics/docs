@@ -120,7 +120,7 @@ Dataset e_commerce {
   metric moving_avg_revenue_3m_wa {
     label: '3-month Moving Avg. Revenue (w. window_avg)'
     type: 'number'
-    definition: @aql window_avg(revenue, -3..0, order: ecommerce_orders.created_at);;
+    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at);;
   }
   
 }
@@ -135,7 +135,7 @@ Dataset e_commerce {
 1. **Create a normal aggregation metric:** We will create a `revenue` metric in the dataset which will be used later in the definition of the moving metric.
 2. **Create a moving average metric:** 
   - If using the `trailing_period()` function, we will turn the `revenue` metric into a moving aggregation that sums revenues over intervals of 3 months, and then divide the sum by 3 to obtain the average value.
-  - If using the `window_avg()` function, we simply pass in the `revenue` metric, specify the moving window (previous 3 rows to the current row), and make sure to order the rows by order creation time so that the **3-row average** correspond to the desired **3-month average**.
+  - If using the `window_avg()` function, we simply pass in the `revenue` metric, specify the moving window (previous 2 rows and the current row), and make sure to order the rows by order creation time so that the **3-row average** correspond to the desired **3-month average**.
 3. **Visualize**
 
 :::info
@@ -188,8 +188,8 @@ Dataset e_commerce {
     definition: @aql order_items | sum(order_items.quantity * products.price) ;;
   }
 
-  metric moving_avg_revenue_3m {
-    label: 'Moving Avg. Revenue (3 months)'
+  metric moving_avg_revenue_3m_tp {
+    label: 'trailing_period - 3M Moving Avg. Revenue'
     type: 'number'
     definition: @aql trailing_period(revenue, orders.created_at, interval(3 months)) / 3;;
   }
@@ -198,14 +198,14 @@ Dataset e_commerce {
 
 The result:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/moving-average-02.png" width="1592" height="764" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/moving-average-05.png" width="1592" height="764" />
 
 The moving average value of the first two rows is low because we only take 1 and 2 months’ revenue and divide by 3. In visualization, we can filter them out if it makes more sense for our report.
 
 #### 2.1. Using `window_avg()`
 
 With `window_avg()`, we will need to specify the following:
-- **Aggregation window:** `-3..0` means "from 3 previous rows to the current row"
+- **Aggregation window:** `-2..0` means "from 2 previous rows to the current row"
 - **Row order**: To make sure the aggregation is calculated in the right time order, we specify `ecommerce_orders.created_at` field at the `order` argument.
 
 ```jsx
@@ -221,7 +221,7 @@ Dataset e_commerce {
   metric moving_avg_revenue_3m_wa {
     label: '3-month Moving Avg. Revenue (w. window_avg)'
     type: 'number'
-    definition: @aql window_avg(revenue, -3..0, order: ecommerce_orders.created_at);;
+    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at);;
   }
   
 }
@@ -229,7 +229,7 @@ Dataset e_commerce {
 
 The result:
 
-<!-- TODO: Add image, compare between two methods -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/moving-average-04.png" width="1592" height="764" />
 
 The value of the first and the second row is the **average of one and two rows** respectively. If this does not make sense to your report, you can assign NULL to them:
 
@@ -238,12 +238,12 @@ Dataset e_commerce {
   ...
 
   metric moving_avg_revenue_3m_wa {
-    label: '3-month Moving Avg. Revenue (w. window_avg)'
+    label: 'window_avg - 3M Moving Avg. Revenue'
     type: 'number'
     definition: @aql case(
       when: window_count() < 3,
       then: NULL,
-      else: window_avg(revenue, -3..0, order: ecommerce_orders.created_at)
+      else: window_avg(revenue, -2..0, order: ecommerce_orders.created_at)
     );;
   }
 
