@@ -26,7 +26,7 @@ The creation of a **Custom Chart** typically follows these steps:
 
 This tutorial will walk you through the steps to create a Vega-Lite’s [Simple Bar Chart](https://vega.github.io/vega-lite/examples/bar.html) in Holistics. This is our expected output:
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/how-to/how_to_intro.png" width="1663" height="759" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/how_to_intro.png" width="1663" height="759" />
 
 To create this Simple Bar Chart, you need to go through 2 main steps:
 
@@ -37,11 +37,11 @@ To create this Simple Bar Chart, you need to go through 2 main steps:
 
 - Go to **More Settings** > **Custom Charts** > **Add Custom Charts** to start creating a new custom chart.
     
-  <img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/how-to/11_initial_setup_1.png" width="528" height="351" />
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/11_initial_setup_1.png" width="528" height="351" />
     
 - Fill in the Chart name and description. This will be shown when your organization users hover over the chart in the Exploration screen.
     
-  <img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/how-to/11_initial_setup_2.png" width="1055" height="674" />
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/11_initial_setup_2.png" width="1055" height="674" />
     
 
 A Custom chart comprises of three main components: **Field definition (required)**, **Option definition** and **Template (required)**.
@@ -94,7 +94,7 @@ In this example, the Vega specifications are already written by the Vega team, s
 
 - Copy the Vega-lite JSON Specifications from the example, paste them in `_insert vega-lite JSON specifications here_`
     
-    <img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/how-to/13_write_template.png" width="1120" height="828" />
+    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/13_write_template.png" width="1120" height="828" />
     
 - Modify the required template properties using string interpolation (learn more about [string interpolation in Custom Chart here](../../docs/charts/custom-charts#3-template-definition#dynamic-chart-definition-with-string-interpolation)
     
@@ -142,11 +142,11 @@ In this example, the Vega specifications are already written by the Vega team, s
 
 In the Visualization settings, choose the icon of the custom chart you want. The icon will be the first two letters of the custom chart initials.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/how-to/2_create_report_1.png" width="772" height="660" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/2_create_report_1.png" width="772" height="660" />
 
 Now, you can drag and drop your fields into the corresponding section to start creating the Simple Bar Chart.
 
-<img alt="simple-bar-chart.gif" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/v3/custom-charts/how-to/simple-bar-chart.gif" width="1919" height="971" />
+<img alt="simple-bar-chart.gif" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/simple-bar-chart.gif" width="1919" height="971" />
 
 :::note
 Any changes made to the original code of the custom charts will be reflected on all the reports that use that chart type.

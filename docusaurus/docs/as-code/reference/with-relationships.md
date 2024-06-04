@@ -2,12 +2,6 @@
 title: 'with_relationships'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 ### Definition
 Specifies existing relationships to activate during calculating the measure
 
@@ -82,7 +76,7 @@ Then override the deactivated relationships in the measure/metric definition usi
       type: 'number'
       definition: @aql 
         sum(order_items.revenue) | 
-        with_relatonships(
+        with_relationships(
           // You can omit the first relationship as it is already activated in the dataset
           // order_items.product_id > products.id,
           order_items.order_id > orders.id,

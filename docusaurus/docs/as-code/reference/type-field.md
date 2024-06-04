@@ -2,13 +2,6 @@
 title: 'Field Type'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
-
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
 - [Table Type](/as-code/reference/type-table)
@@ -105,7 +98,7 @@ Will produce a new Table object with the following fields:
 </table>
 
 
-This new `total_orders` field is a new field **without origin**. This field can still be used in later calculations, but it will not be treated as a Dimension or Measure field, and cannot be input of some functions / macros.
+This new `total_orders` field is a new field **without origin**. This field can still be used in later calculations, but it will not be treated as a Dimension or Measure field, and cannot be input of some functions.
 
 :::caution
 Fields without origin cannot be used as Dimensions.
