@@ -287,7 +287,7 @@ module.exports = {
       items: [
         {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
         {type: "doc", id: "docs/embedded-analytics/filter-display-settings",},
-        {type: "doc", id: "docs/embedded-analytics/ea-timezone",},
+        {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
       ]
     },
     {
@@ -296,7 +296,6 @@ module.exports = {
       items: [
         {type: "doc", id: "docs/embedded-analytics/security",},
         {type: "doc", id: "docs/embedded-analytics/permission-settings",},
-
       ]
     },
 

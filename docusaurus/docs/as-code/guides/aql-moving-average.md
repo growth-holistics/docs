@@ -111,16 +111,16 @@ Dataset e_commerce {
 
   // Use trailing_period
   metric moving_avg_revenue_3m_tp {
-    label: '3-month Moving Avg. Revenue (w. trailing_period)'
+    label: 'trailing_period - 3M Moving Avg. Revenue'
     type: 'number'
     definition: @aql trailing_period(revenue, ecommerce_orders.created_at, interval(3 months)) / 3;;
   }
 
   // Use window_avg
   metric moving_avg_revenue_3m_wa {
-    label: '3-month Moving Avg. Revenue (w. window_avg)'
+    label: 'window_avg - 3M Moving Avg. Revenue'
     type: 'number'
-    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at);;
+    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at | month());;
   }
   
 }
@@ -221,7 +221,7 @@ Dataset e_commerce {
   metric moving_avg_revenue_3m_wa {
     label: '3-month Moving Avg. Revenue (w. window_avg)'
     type: 'number'
-    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at);;
+    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at | month());;
   }
   
 }
@@ -243,7 +243,7 @@ Dataset e_commerce {
     definition: @aql case(
       when: window_count() < 3,
       then: NULL,
-      else: window_avg(revenue, -2..0, order: ecommerce_orders.created_at)
+      else: window_avg(revenue, -2..0, order: ecommerce_orders.created_at | month())
     );;
   }
 

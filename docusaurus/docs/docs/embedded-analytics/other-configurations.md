@@ -1,9 +1,10 @@
 ---
-title: "General Settings (Embedded Analytics)"
+title: "Embedded Analytics - General Settings"
+sidebar_label: "General Settings"
 description: "Configure export settings for your Embedded Analytics"
 ---
 
-## General Settings (Embedded Analytics)
+## General Settings
 
 To set up general settings for your Embedded Analytics, refer to the following:
 

@@ -1,5 +1,5 @@
 ---
-title: "Embedded: FAQs"
+title: "Embedded Analytics - FAQs"
 sidebar_label: "FAQs"
 description: "Embedded Analytics frequently asked questions"
 ---
