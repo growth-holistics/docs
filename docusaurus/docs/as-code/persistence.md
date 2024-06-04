@@ -316,7 +316,8 @@ Such features can be applied using [Custom Persistence DDL](#custom-persistence-
 ### Custom Persistence DDL
 
 :::info Closed Beta
-Custom Persistence DDL is currently in Closed Beta.
+Custom Persistence DDL is currently in **Closed Beta**.  
+If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/662a261b353965ce07389b18cbf7) and (optionally) join the [Community discussion](https://community.holistics.io/t/closed-beta-custom-persistence-ddl-for-aml-query-models/1911).
 :::
 
 #### Usage
