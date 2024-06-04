@@ -4,9 +4,9 @@ slug: /docs/embedded-analytics/
 description: "Learn how to use Embedded Analytics to create Holistics dashboards in your web application for customized data visualization and access control"
 ---
 
-## Definition
+## Introduction
 
-In Holistics, Embedded Analytics helps you embed a Holistics dashboard inside your own web application so that your customers/users can view the data.
+**Embedded Analytics** feature helps you embed a Holistics dashboard inside your own web applications for your customers/users to use, as if the dashboard is a part of your application.
 
 **Use Cases**
 
@@ -21,7 +21,8 @@ In Holistics, Embedded Analytics helps you embed a Holistics dashboard inside yo
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
 
-<img alt="Embedded Dashboard" title="" src="https://i.imgur.com/ciC326l.png" width="1928" height="1173" />
+<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-in-app.png" width="1928" height="1173" />
+
 
 ## Video Guide
 
@@ -31,27 +32,30 @@ Watch the below video to understand how we set up embedded dashboards step-by-st
   <iframe src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
-## Setting Up Embedded
+## How to set up Embedded Analytics
 
-This section will show you the overall steps to embed your Holistics dashboard into your application
+Here are some useful links which can help you set up your embedded dashboard:
 
-1. Enable Embedded Analytics Embed Link Manager
-2. Create Embed Link for your Dashboard
-3. [Configure Permission Settings](/docs/embedded-analytics/permission-settings.md) (optional)
-4. [Configure Filter Display Settings](/docs/embedded-analytics/filter-display-settings.md) (optional)
-5. [Configure Other Settings](/docs/embedded-analytics/other-configurations.md) (optional)
-6. [Configure Embed Drill Through](/docs/embedded-analytics/drill-through-embed.md) (optional)
-7. [Generate Embed Tokens](/docs/embedded-analytics/integrate-into-application.md#generate-embed-tokens)
-8. [Generate Embed URL and Integrate into your application](/docs/embedded-analytics/integrate-into-application.md#generate-embed-url-and-integrate-into-your-application)
+- [Tutorial: How to Embed your Holistics Dashboard](/docs/how-to-embed-your-holistics-dashboard.md)
+
+- Configure your embedded dashboard:
+  - [General Settings](/docs/embedded-analytics/other-configurations)
+  - [Controls Settings](/docs/embedded-analytics/filter-display-settings)
+  - [Permission Settings](/docs/embedded-analytics/permission-settings)
+  - [Timezone Settings](/docs/embedded-analytics/ea-timezone-settings)
+
+- Other features:
+  - [Embed Drill-Through](/docs/embedded-analytics/drill-through-embed)
 
 
 ## Security
 
-For security purpose, it's recommended to use HTTPS when embedding Holistics in your side. Please refer to our doc here about [Security in Embedded Analytics](/docs/embedded-analytics/security) for more information
+Please refer to our [Security in Embedded Analytics](/docs/embedded-analytics/security) docs for general security matters.
 
 ## FAQs
 
-For all the common questions about Holistics Embedded Analytics, please refer to our [Document](/docs/embedded-analytics/faqs) here for more information.
+For all the common questions about Holistics Embedded Analytics, please refer to our [FAQs](/docs/embedded-analytics/faqs) here.
+
 
 ## Sample Code
 

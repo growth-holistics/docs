@@ -277,28 +277,19 @@ module.exports = {
       label: "Setting up",
       items: [
         {type: "doc", id: "docs/embedded-analytics/how-to-embed-your-holistics-dashboard",},
-        {type: "doc", id: "docs/embedded-analytics/integrate-into-application",},
         {type: "doc", id: "docs/embedded-analytics/other-configurations",},
-      ]
-    },
-    {
-      type: "category",
-      label: "Features",
-      items: [
-        {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
-        {type: "doc", id: "docs/embedded-analytics/filter-display-settings",},
-        {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
-      ]
-    },
-    {
-      type: "category",
-      label: "Security & Permissions",
-      items: [
-        {type: "doc", id: "docs/embedded-analytics/security",},
+        {type: "doc", id: "docs/embedded-analytics/filter-display-settings", label: "Controls Settings",},
         {type: "doc", id: "docs/embedded-analytics/permission-settings",},
       ]
     },
-
+    {
+      type: "category",
+      label: "Other Features",
+      items: [
+        {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
+        {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
+      ]
+    },
     {
       type: "category",
       label: "How it works",
@@ -307,7 +298,7 @@ module.exports = {
         {type: "doc", id: "docs/embedded-analytics/ea-authentication",},
       ]
     },
-    
+    {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},
 
 

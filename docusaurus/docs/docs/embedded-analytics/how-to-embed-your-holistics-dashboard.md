@@ -106,7 +106,7 @@ Then click Preview to go to **Embedded Analytics Sandbox**.
 ### 3. Generate Embed code with Embedded Analytics Sandbox
 
 :::info Notes
-The purpose of permission and filter settings in the **Embedded Analytics Sandbox** is only to generate a basic embed code. You will need to **customize it to suit your business needs** before adding it to your websites / applications.
+The purpose of permission and filter settings in the **Embedded Analytics Sandbox** is to generate a basic embed code interactively. You will need to **customize it to suit your business needs** before adding it to your websites / applications.
 :::
 
 #### 3.1. General Settings
