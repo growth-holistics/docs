@@ -24,7 +24,7 @@ In other words, Dataset is like a mini **data mart** that enables two things:
 - **Creating Charts:** All Charts in Holistics have to be created from a dataset. This is done either by the Analyst or the Explorer
 
 <img alt="" title="" src="https://cdn.holistics.io/features/datasets.gif" width="1058" height="669" />
-_UI of a dataset exploration_
+<i>UI of a dataset exploration</i>
 
 <!--
 In Holistics, a **dataset** is a collection of related [data models](data-model.md) (and their [relationships](relationships.md)). A dataset has 2 main purposes:
