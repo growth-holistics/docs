@@ -276,7 +276,7 @@ module.exports = {
       type: "category", 
       label: "Setting up",
       items: [
-        {type: "doc", id: "docs/how-to-embed-your-holistics-dashboard",},
+        {type: "doc", id: "docs/embedded-analytics/how-to-embed-your-holistics-dashboard",},
         {type: "doc", id: "docs/embedded-analytics/integrate-into-application",},
         {type: "doc", id: "docs/embedded-analytics/other-configurations",},
       ]
