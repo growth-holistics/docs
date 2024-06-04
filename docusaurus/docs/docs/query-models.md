@@ -36,13 +36,15 @@ In Holistics, a Query Model (or SQL Model) is a data model created from a SQL `S
 
 Go to **Modeling** tab to create a Query Model:
 
-1. Create a new model `my_query_model.model.aml` in your AML project.
-2. Create the model definition using Query Model syntax.
-3. (Optional) Click *Preview* to enter Preview mode. This is useful to verify that your Query Model behaves correctly.
-4. Click *Save*.
-5. Click *Deploy to production* to make your new model live.
+1. Go to Modeling page and navigate to a folder that you want to place your model in.
+2. Click the (+) button next to the folder's name on the left panel.
+3. Select Add Query Model, and the SQL editor will appear. From here you can start writing your transformation SQL.
+4. After finishing your SQL, Run & Validate to preview your transformed data, then click Save to finish the process.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/aml/add_query_model.png" width="5528" height="1944" />
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v4/modeling/demo-query-model.mp4" width="100%" controls autoplay loop>
+  </video>
+</figure>
 
 #### Query Model Syntax
 
@@ -76,15 +78,15 @@ Model model_name {
 }
 ```
 
-## Storage Settings (or Model Persistence)
+## Model Persistence
 
 When defining your Query Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled intervals, the models' SQL query will be executed, and write the results into a database table.
 
 <Admonition type="info">
-    <p>  Please refer to <a href="as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
+    <p>  Please refer to <a href="../as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
 </Admonition>
 
-To turn on Storage Settings (or Persistence) for your AML Model, simply add `persistence:` param to your query model
+To turn on Persistence for your AML Model, simply add `persistence:` param to your query model
 
 ```jsx
   Model orders {
@@ -111,7 +113,7 @@ This is **not** an option that you should enable by default, but you should base
 
 Refer to the sections below for the differences if you choose to turn on/off this setting.
 
-### If you choose to turn on Storage Settings
+### If you choose to turn on Model Persistence
 
 The Query Model will now be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases.
 
@@ -134,9 +136,9 @@ select field_1, field_2, calculation_1 from persisted_model_a
 - It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience. -->
 
 
-For more details on how the persistence works, please check our docs on [Storage Settings](/docs/storage-settings).
+For more details on how the persistence works, please check our docs on [Model Persistence](../as-code/persistence).
 
-### If you choose to turn off Storage Settings
+### If you choose to turn off Model Persistence
 
 The model will now **resemble a "view" in your database**. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence.
 
@@ -170,9 +172,9 @@ from model_a
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data. -->
 
-### When should I enable Storage Settings for my query models?
+### When should I enable Model Persistence for my query models?
 
-Here is the general rule of thumb to help you decide whether to turn on [Storage Settings](storage-settings) for your models:
+Here is the general rule of thumb to help you decide whether to turn on [Model Persistence](../as-code/persistence) for your models:
 
 ✔️ You *should* turn it on when:
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
@@ -182,34 +184,6 @@ Here is the general rule of thumb to help you decide whether to turn on [Storage
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
 
-### Reset Storage Settings
-
-**Reset Storage Settings** lets you delete the Storage Settings of a given **query model**.
-
-To use this feature:
-
-- Step 1: Navigate to your **Query Model** > **Storage Settings**.
-- Step 2: Click **Manage.**
-- Step 3: Click **More > Reset**.
-- Step 4: Click **Confirm**.
-
-<video src="https://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4" width="100%" autoPlay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/storage-settings/storage-settings-reset.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
-
-### Delete persisted model's underlying table
-
-To delete the underlying table of a persisted model, go to **Storage Settings Management** > **More** > **Reset Storage Settings**. Then, choose **Delete underlying table in your database**.
-
-
-
-<video src="https://cdn.holistics.io/docs/storage-settings-delete.mp4" width="100%" autoPlay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/storage-settings-delete.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
 
 ## Model Dependencies
 
@@ -249,7 +223,7 @@ left join base on {{ #u.id }} = base.user_id
 
 If you save the query to a model called `user_facts_aggr`, Holistics can generate a dependency map for that model.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3c61855-dependencies.png" width="1499" height="876" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/v4/modeling/dependencies-graph.png" width="1499" height="876" />
 
 Changes you made in the parent model will be carried over subsequent models. If in model `orders_master` we changed the definition of `gmv` field and got different values, this change will reflect to `user_facts_aggr`.
 

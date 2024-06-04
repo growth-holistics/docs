@@ -22,34 +22,7 @@ Canvas Dashboard helps you create versatile and interactive data presentations. 
 
 * **Dedicated Development Space**: Build dashboards in Modeling layer and deploy your dashboards to production, while preventing in-progress changes disrupt end-users experience.
 
-<div
-  className="wistia_responsive_padding"
-  style={{ padding: "56.25% 0 0 0", position: "relative" }}
->
-  <div
-    className="wistia_responsive_wrapper"
-    style={{
-      height: "100%",
-      left: 0,
-      position: "absolute",
-      top: 0,
-      width: "100%"
-    }}
-  >
-    <iframe
-      src="https://fast.wistia.net/embed/iframe/tq88si3c3b?seo=true&videoFoam=true"
-      title="Holistics Canvas Dashboard Video"
-      allow="autoplay; fullscreen"
-      allowTransparency="true"
-      frameBorder={0}
-      scrolling="no"
-      className="wistia_embed"
-      name="wistia_embed"
-      msallowfullscreen=""
-      style={{ width: '100%', height: '100%' }}
-    />
-  </div>
-</div>
+![Canvas Dashboard](https://cdn.holistics.io/canvas/canvas-dashboard-img.gif)
 
 ## Analytics Blocks in Canvas Dashboard
 Canvas Dashboard contains a collection of Analytics Blocks on a plain canvas. There are three analytics block types: [Text](#text-block), [Visualization](#visualization-block), and [Interactive Controls](#control-block) (such as Filters, Period Comparisons, and Date Drills). Together, analytics blocks allow you to present, engage with, and enhance the context of your data in a robust way.
