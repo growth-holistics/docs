@@ -134,7 +134,7 @@ Dashboard demo_func_ecommerce {
 
 You can change the variables to change the arrangement of charts automatically.
 
-## Reuse a visualization block with different measures
+## Reuse a visualization block with different metrics
 :::info
 **Multi-data pie charts**. Some charts should display number of total orders, other charts display number of total orders received.
 :::

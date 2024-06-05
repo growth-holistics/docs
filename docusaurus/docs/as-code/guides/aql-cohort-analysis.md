@@ -154,7 +154,7 @@ Dataset e_commerce {
   <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-4.png" width="662" height="188" />
 </div>
 
-### 2. Define the Measures
+### 2. Define the Metrics
 
 Create a metric `percent_revenue` which is the [percent of total](/as-code/guides/aql-percent-of-total) revenue per each _acquisition cohort_. This metric can also be defined directly on the reporting layer
 
@@ -182,4 +182,4 @@ We will look at how each `Acquision Cohort` performs over the years. `Revenue` a
 
 ---
 
-We have covered all the foundational concepts required to calculate measures for the acquisition cohort, and you are now equipped to create even more powerful cohort analysis reports to present to your stakeholders in Holistics.
+We have covered all the foundational concepts required to calculate metrics for the acquisition cohort, and you are now equipped to create even more powerful cohort analysis reports to present to your stakeholders in Holistics.
