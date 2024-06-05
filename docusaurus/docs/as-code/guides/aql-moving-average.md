@@ -16,7 +16,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 Moving Average is a powerful analytical tool used to help identifying trends in time series data. By averaging the values of a variable over a rolling window, we can smooth out fluctuations and help the actual trend stands out better.
 
-In this tutorial, we will create a report that visualizes both the monthly revenue and the **3-month-moving average revenue** of an E-commerce business using the `trailing_period()` and `window_avg()` functions in Holisitcs.
+In this tutorial, we will create a report that visualizes both the monthly revenue and the **3-month-moving average revenue** of an E-commerce business using the `trailing_period()` and `window_avg()` functions in Holistics.
 
 ## Setup
 
@@ -111,16 +111,16 @@ Dataset e_commerce {
 
   // Use trailing_period
   metric moving_avg_revenue_3m_tp {
-    label: '3-month Moving Avg. Revenue (w. trailing_period)'
+    label: 'trailing_period - 3M Moving Avg. Revenue'
     type: 'number'
     definition: @aql trailing_period(revenue, ecommerce_orders.created_at, interval(3 months)) / 3;;
   }
 
   // Use window_avg
   metric moving_avg_revenue_3m_wa {
-    label: '3-month Moving Avg. Revenue (w. window_avg)'
+    label: 'window_avg - 3M Moving Avg. Revenue'
     type: 'number'
-    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at);;
+    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at | month());;
   }
   
 }
@@ -221,7 +221,7 @@ Dataset e_commerce {
   metric moving_avg_revenue_3m_wa {
     label: '3-month Moving Avg. Revenue (w. window_avg)'
     type: 'number'
-    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at);;
+    definition: @aql window_avg(revenue, -2..0, order: ecommerce_orders.created_at | month());;
   }
   
 }
@@ -243,7 +243,7 @@ Dataset e_commerce {
     definition: @aql case(
       when: window_count() < 3,
       then: NULL,
-      else: window_avg(revenue, -2..0, order: ecommerce_orders.created_at)
+      else: window_avg(revenue, -2..0, order: ecommerce_orders.created_at | month())
     );;
   }
 

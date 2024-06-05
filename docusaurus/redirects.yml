@@ -904,7 +904,7 @@ redirects:
   - src: /docs/delivery
     dst: /docs/delivery/export-data
 
-  # Wed 2024: Docs information architecture update
+  # Apr 2024: Docs information architecture update
   - src: /docs/create-interactive-custom-charts
     dst: /guides/create-interactive-custom-charts
 
@@ -925,3 +925,10 @@ redirects:
 
   - src: /docs/charts/test
     dst: /docs/visualizations
+
+  # Jun 2024: Embedded Analytics section update
+  - src: /docs/embedded-analytics/filter-display-settings
+    dst: /docs/embedded-analytics/controls-settings
+
+  - src: /docs/how-to-embed-your-holistics-dashboard
+    dst: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
