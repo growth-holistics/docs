@@ -6,7 +6,7 @@ description: "Learn how to use Embedded Analytics to create Holistics dashboards
 
 ## Introduction
 
-**Embedded Analytics** feature helps you embed a Holistics dashboard inside your own web applications for your customers/users to use, as if the dashboard is a part of your application.
+**Embedded Analytics** feature helps you integrate a Holistics dashboard into your own web applications, as if the dashboard is a part of your application itself.
 
 **Use Cases**
 
@@ -36,16 +36,16 @@ Watch the below video to understand how we set up embedded dashboards step-by-st
 
 Here are some useful links which can help you set up your embedded dashboard:
 
-- [Tutorial: How to Embed your Holistics Dashboard](/docs/how-to-embed-your-holistics-dashboard.md)
+- [Tutorial: How to Embed your Holistics Dashboard](/docs/how-to-embed-your-holistics-dashboard)
 
 - Configure your embedded dashboard:
   - [General Settings](/docs/embedded-analytics/other-configurations)
   - [Controls Settings](/docs/embedded-analytics/filter-display-settings)
   - [Permission Settings](/docs/embedded-analytics/permission-settings)
-  - [Timezone Settings](/docs/embedded-analytics/ea-timezone-settings)
 
 - Other features:
   - [Embed Drill-Through](/docs/embedded-analytics/drill-through-embed)
+  - [Timezone Settings](/docs/embedded-analytics/ea-timezone-settings)
 
 
 ## Security
