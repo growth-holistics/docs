@@ -35,7 +35,7 @@ Having a single active relationship means there is a default filter propagation 
 
 The method is to handle inactive relationship is to use a function in AQL called `with_relationship()` ([Learn more here](docs/as-code/reference/with-relationships.md)). The function literally telling Holistics that for this expression, use this relationship, even if it is inactive.
 
-Let’s say that we want to understand how many Orders have been delivered, cancelled, refunded, you can create the measure as below
+Let’s say that we want to understand how many Orders have been delivered, cancelled, refunded, you can create the metrics as below
 
 ```tsx
 Dataset role_playing_dim {

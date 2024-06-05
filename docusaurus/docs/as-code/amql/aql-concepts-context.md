@@ -9,7 +9,7 @@ For example:
 
 <img alt="context-01" title="" src="https://cdn.holistics.io/docs/context-01.png" width="2000" height="969" />
 
-This expression uses two different contexts to create a ratio measure.
+This expression uses two different contexts to create a ratio metric.
 
 ## Types of Metric Context
 
