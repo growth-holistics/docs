@@ -1,6 +1,6 @@
 ---
 title: "Supported Databases (Data Sources)"
-description: "View the list of SQL databases that Holistics currently support: PostgreSQL, MySQL, SQL Server, BigQuery, Redshift, S❌nowflake, Presto, Clickhouse, AWS Athena."
+description: "View the list of SQL databases that Holistics currently support: PostgreSQL, MySQL, SQL Server, BigQuery, Redshift, Snowflake, Presto, Clickhouse, AWS Athena."
 sidebar_label: "Supported Databases"
 ---
 
