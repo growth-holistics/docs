@@ -927,5 +927,9 @@ redirects:
     dst: /docs/visualizations
 
   # Jun 2024: Embedded Analytics section update
-  - src: /docs/embedded-analytics/integrate-into-application
-    dst: /docs/how-to-embed-your-holistics-dashboard
+  - src: /docs/embedded-analytics/filter-display-settings
+    dst: /docs/embedded-analytics/controls-settings
+
+  - src: /docs/how-to-embed-your-holistics-dashboard
+    dst: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+  

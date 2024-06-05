@@ -1,7 +1,6 @@
 ---
 title: "Tutorial: How to Embed your Holistics Dashboard"
 description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
-slug: /docs/how-to-embed-your-holistics-dashboard
 ---
 
 <iframe width="700" height="400" src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -160,7 +159,7 @@ Here you can set the default value for your Dashboard’s filters, or hide them 
 
 Let's say you want to show the **data of the last 6 months by default** when presenting the embedded dashboard. You can set the filter as below:
 
-<img alt="" title="Filter Display Settings" src="https://cdn.holistics.io/docs/embedded/embedded-controls-settings.png" width="557" height="390"/>
+<img alt="" title="Controls Settings" src="https://cdn.holistics.io/docs/embedded/embedded-controls-settings.png" width="557" height="390"/>
 
 The following code snippet will be generated:
 

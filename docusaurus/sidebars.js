@@ -278,7 +278,7 @@ module.exports = {
       items: [
         {type: "doc", id: "docs/embedded-analytics/how-to-embed-your-holistics-dashboard",},
         {type: "doc", id: "docs/embedded-analytics/other-configurations",},
-        {type: "doc", id: "docs/embedded-analytics/filter-display-settings", label: "Controls Settings",},
+        {type: "doc", id: "docs/embedded-analytics/controls-settings", label: "Controls Settings",},
         {type: "doc", id: "docs/embedded-analytics/permission-settings",},
       ]
     },

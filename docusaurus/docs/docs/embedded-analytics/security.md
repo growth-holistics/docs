@@ -43,7 +43,7 @@ Note that the JWT only allows us to check the integrity of the received payload.
 
 ## Enforcing Data Access Control the right way
 
-Although it seems that both [**Permission Settings**](permission-settings) and [**Controls Settings**](filter-display-settings) have the ability to restrict user's access to data, in reality they serve two different purposes.
+Although it seems that both [**Permission Settings**](/docs/embedded-analytics/permission-settings) and [**Controls Settings**](/docs/embedded-analytics/controls-settings) have the ability to restrict user's access to data, in reality they serve two different purposes.
 
 Here is the general rule of thumb to help you decide which one to use:
 
@@ -59,7 +59,7 @@ Although we do not provide the UI for the embedded viewers to modify this settin
 
 The differences between the two settings are summarized below.
 
-|     |    **Permission Settings**             |   **Filter Display Settings**|
+|     |    **Permission Settings**             |   **Controls Settings**|
 |-----|-----------------|----------------------|
 | **Purpose** | Data Access Control &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Override filter values or hide filters for aesthetics purposes | 
 |  **Data Restriction Level**   |  Dataset level (Strict) |   UI only (Can be tampered)|
@@ -67,10 +67,6 @@ The differences between the two settings are summarized below.
 
 Let's demonstrate their key differences by inspecting a dashboard with multiple country values as shown in the example below. If you set the **Permission Setting** for `country_name` to Vietnam, your country filter will only show the value Vietnam. It will return no value if you try to change the filter value to another value other than Vietnam. 
 
-By contrast, if you pick **Filter Display Settings** to restrict access, clever users can tamper with the `country_name` and are able to access unauthorized data from other countries. 
+By contrast, if you pick **Controls Settings** to restrict access, clever users can tamper with the `country_name` and are able to access unauthorized data from other countries. 
 
 <img alt="Filter vs Permission" title="" src="https://i.imgur.com/rgDKrql.png" width="1035" height="897" />
-
- 
-<!-- Furthermore, please note that **hiding the filter display** (`"hidden": true`) will only make your dashboard nicer and cleaner. It should not be used to restrict data scope. -->
-

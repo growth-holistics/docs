@@ -36,11 +36,11 @@ Watch the below video to understand how we set up embedded dashboards step-by-st
 
 Here are some useful links which can help you set up your embedded dashboard:
 
-- [Tutorial: How to Embed your Holistics Dashboard](/docs/how-to-embed-your-holistics-dashboard)
+- [Tutorial: How to Embed your Holistics Dashboard](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
 
 - Configure your embedded dashboard:
   - [General Settings](/docs/embedded-analytics/other-configurations)
-  - [Controls Settings](/docs/embedded-analytics/filter-display-settings)
+  - [Controls Settings](/docs/embedded-analytics/controls-settings)
   - [Permission Settings](/docs/embedded-analytics/permission-settings)
 
 - Other features:
@@ -100,7 +100,7 @@ permissions = {
   ]
 }
 
-# Filter Display Settings
+# Controls Settings
 filters = {
     "your_filter_name": {
       "hidden": false/true,
