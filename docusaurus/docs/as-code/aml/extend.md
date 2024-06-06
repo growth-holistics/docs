@@ -182,7 +182,7 @@ To avoid that situation, you can define metrics in a central place and and exten
 // In metrics.aml
 // Define a Partial Type of Dataset which contains a group of metrics
 // highlight-next-line
-Partial<Dataset> revenue_metrics {
+PartialDataset revenue_metrics {
 	metric gmv { ... }
 	metric mrr { ... }
 	metric arr { ... }
@@ -199,7 +199,7 @@ Dataset store_with_revenue = store.extend(revenue_metrics)
 
 A Partial Type is useful for defining a group of properties to be re-used in multiple extensions. 
 
-Initializing an object with `Partial<Dataset>` type allows you to specify a subset of properties in a dataset, whereas normally you'd have to specify all properties (`label`, `data_source_name`, etc).
+Initializing an object with `PartialDataset` type allows you to specify a subset of properties in a dataset, whereas normally you'd have to specify all properties (`label`, `data_source_name`, etc).
 
 Simialarly, you can also initialize an object with `PartialModel` to declare a group of dimensions which can be re-used in multiple extensions.
 
