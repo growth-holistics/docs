@@ -112,8 +112,7 @@ Canvas Dashboard is in Beta development phase. To get access:
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Data Schedules</td>
-      <td>Coming soon in Q2 2024</td>
-      <td>Support send to Email / Slack / Google Sheets / SFTP</td>
+      <td colspan="2">Support send to Email / Slack / Google Sheets / SFTP</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Data Alerts</td>
