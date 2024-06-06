@@ -42,7 +42,7 @@ Go to **Modeling** tab to create a Query Model:
 4. After finishing your SQL, Run & Validate to preview your transformed data, then click Save to finish the process.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v4/modeling/demo-query-model.mp4" width="100%" controls autoplay loop>
+  <video src="https://cdn.holistics.io/docs/v4/modeling/demo-sql-model.mp4" width="100%" controls autoplay loop>
   </video>
 </figure>
 
