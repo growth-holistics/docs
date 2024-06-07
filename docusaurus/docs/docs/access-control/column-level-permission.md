@@ -85,7 +85,7 @@ Also go ahead and Hide the original `customer_email` so that it won't appear in 
 
 ### 4. Profit
 
-Done. Now that when a customer explorers `customer_email_pii`, or view a chart/dashboard that's generated from this dataset, the system checks and make sure to show customer email only when he has been granted PII Access permission.
+Done. Now that when a customer explores `customer_email_pii`, or view a chart/dashboard that's generated from this dataset, the system checks and make sure to show customer email only when he has been granted PII Access permission.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-pii-dataset.png" width="1117" height="547" />
 

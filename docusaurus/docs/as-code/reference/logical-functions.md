@@ -216,7 +216,7 @@ in(field_expression, value_expression, value...)
 ```
 
 ```jsx title="Examples"
-in(users.name, 'bob', 'alice', 'jack)
+in(users.name, 'bob', 'alice', 'jack')
 ```
 
 **Description**
