@@ -5,7 +5,7 @@ description: "Information about Holistics' security: data centers; data storage 
 
 ## Is Holistics GDPR-compliant?
 
-Yes we are. Please see our [GDPR page](/docs/gdpr.md) for more information.
+Yes we are. Please see our [GDPR page](/docs/security-compliance/gdpr) for more information.
 
 ## Is Holistics SOC2-compliant?
 
@@ -36,7 +36,7 @@ Holistics **only stores** a few things:
 
 ### What does your cache store?
 
-The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](../docs/data-caching).
+The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](/docs/data-caching).
 
 ### When exactly does your cache store the data, and for how long?
 
@@ -51,7 +51,7 @@ Our cache server stores your query results in two instances:
 
 ### When I persist my SQL data model into a physical table, where is the table stored?
 
-As outlined in the documentation on [Storage Settings](../docs/storage-settings.md), optimizing the load time of your SQL model involves transforming the result set of the SQL query into a physical table **within your database**.
+As outlined in the documentation on [Storage Settings](/docs/storage-settings), optimizing the load time of your SQL model involves transforming the result set of the SQL query into a physical table **within your database**.
 
 Similar to reports, dashboards, filters, and other elements, Holistics only stores the metadata of the model (including SQL, model description, custom field formulas, etc.).
 
@@ -74,4 +74,4 @@ Our DB server is under a private VPC network and is only accessible by our app s
 
 Enterprise clients can also get more specific and detailed information on a regular basis. -->
 
-Please refer to [Monitoring Dashboard](monitoring-dashboard-intro) for more information.
+Please refer to [Monitoring Dashboard](/docs/monitoring-dashboard-intro) for more information.
