@@ -301,6 +301,16 @@ module.exports = {
     {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},
 
+    // ===== Security & Legal Compliance =====
+    {type: "html", value: "<b>Security & Legal Compliance<b>", className: "title"},
+    {type: "doc", id: "docs/security-compliance/intro", label: "Introduction"},
+    {type: "doc", id: "docs/security-compliance/data-security"},
+    {type: "doc", id: "docs/security-compliance/gdpr"},
+    {type: "doc", id: "docs/security-compliance/data-processing-agreement"},
+    {type: "doc", id: "docs/security-compliance/privacy-policy"},
+    {type: "doc", id: "docs/security-compliance/terms-of-service"},
+    {type: "doc", id: "docs/security-compliance/responsible-disclosure"},
+
 
     // ===== Management =====
     {type: "html", value: "<b>Management<b>", className: "title"},
@@ -416,22 +426,6 @@ module.exports = {
         "docs/customer-support/training-calls",
         "docs/customer-support/share-usage-data",
         "docs/data-retention-period",
-      ],
-    },
-    {
-      type: "category",
-      label: "Security & Compliance",
-
-      // link: { type: 'doc', id: 'docs/security-and-compliance' },
-
-      items: [
-        "docs/security-and-compliance",
-        "docs/data-security",
-        "docs/gdpr",
-        "docs/data-processing-agreement",
-        "docs/privacy-policy",
-        "docs/terms-of-service",
-        "docs/responsible-disclosure",
       ],
     },
     {type: "doc", id: "docs/data-centers"},
