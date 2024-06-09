@@ -85,9 +85,15 @@ When users log in your admin page and view dashboard, you would expect the follo
 
 ### 1. Enable Embedded Analytics
 
-Go to Embed Link Manager, click Configure button and enable it.
+On the header, click on **Tools** (the wrench icon) -> **Embedded Analytics** to open the Embedded Analytics manager
 
-<img alt="" title="Enable Embed " src="https://cdn.holistics.io/docs/embedded/embedded-enable-ea.png" width="946" height="261" />
+<img alt="" title="Enable Embed 01" src="https://cdn.holistics.io/docs/embedded/embedded-enable-ea-01.png" width="965" height="253" />
+
+From here you can toggle Embedded Analytics feature on or off, or set the amount of Embed Workers that you want to employ:
+
+<img alt="" title="Enable Embed 02" src="https://cdn.holistics.io/docs/embedded/embedded-enable-ea-02.png" width="993" height="172" />
+
+For more information, please refer to the [Embed Workers](/docs/embedded-analytics/embed-workers) documentation.
 
 ### 2. Create Embed Link for Dashboards
 
