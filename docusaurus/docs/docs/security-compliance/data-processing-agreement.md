@@ -344,9 +344,9 @@ The data exporter is the Customer, a non-Holistics entity, as defined in the Hol
 
 **Customer Role (Check where it applies):**
 
-- ☐ EU Controller - EU SCC Module 2 Applies (Controller to Processor) - Annex 4A
-- &#9633; EU Controller - EU SCC Module 2 Applies (Processor to Processor) - Annex 4B
-- &#9633; UK Controller - UK SCC Applies (Processor to Processor) - Annex 5
+- EU Controller - EU SCC Module 2 Applies (Controller to Processor) - Annex 4A
+- EU Controller - EU SCC Module 2 Applies (Processor to Processor) - Annex 4B
+- UK Controller - UK SCC Applies (Processor to Processor) - Annex 5
 
 **Activities relevant to the data transferred under these Clauses:**
 Processing of Personal Data in connection with Customer&#39;s use of the Holistics Subscription Services under the Holistics Terms of Service (&quot;Terms&quot;)
