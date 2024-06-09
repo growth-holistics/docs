@@ -11,13 +11,9 @@ As you scale your business, you will have more simultaneous embedded dashboard v
 
 For more details about how Holistics handle concurrent reporting jobs, please refer to the [Job Queue System and Workers](/docs/job-queues-and-workers) documentation.
 
-<!-- As you scale your business, you will have more simultaneous dashboard viewers. This inevitably slows down the querying process as multiple SQL queries are sent to your database at the same time. Embed Workers come in to ensure that the process of querying these visualizations becomes a smooth process for all your customers. The more Embed Workers you have, the faster your customers get the results they need. -->
-
 :::info Embed Workers vs. internal workers
-
 - The Embed Workers only impacts external facing embedded dashboards, and does not handle internal reporting jobs.
 - While users cannot manually configure the number of internal workers, they can freely enable/disable and change the number of embed workers.
-
 :::
 
 
