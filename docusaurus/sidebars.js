@@ -145,6 +145,16 @@ module.exports = {
         // "as-code/development/index-aml-file",
       ],
     },
+
+
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
+    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
+    "as-code/git-version-control/branch-management",
+    "as-code/git-version-control/version-restore",
+    "as-code/git-version-control/resolve-merge-conflicts",
+    "as-code/git-version-control/external-git",
+    "as-code/git-version-control/code-review",
     {
       type: "category",
       label: "Continuous Integration",
@@ -155,16 +165,6 @@ module.exports = {
         "docs/continuous-integration/pr-workflow-auto-deploy",
       ],
     },
-
-
-    // ===== Version Control =====
-    {type: "html", value: "<b>Version Control<b>", className: "title",},
-    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
-    "as-code/git-version-control/branch-management",
-    "as-code/git-version-control/version-restore",
-    "as-code/git-version-control/resolve-merge-conflicts",
-    "as-code/git-version-control/external-git",
-    "as-code/git-version-control/code-review",
     // Git basic?
     
     // ===== Data Exploration =====
