@@ -47,11 +47,11 @@ Disable this feature by toggling off **Friendly Loading Messages** option under 
 ## Email Schedule Settings
 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1af8f81-Screenshot_2.png" width="1027" height="368" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/email-schedule-settings.png" width="1027" height="368" />
 
-This setting will help you to edit Sender Name, Sender's Email Address and Inform users other than relevant owners when email scheduling fail.
+This setting will help you to edit Sender's Name, and Inform users other than relevant owners when email scheduling fail.
 
-However, for some technical reason, after changing the Sender's Name and Email, sometimes emails will be sent to the Spam box, so please avoid using this if possible.
+However, for some technical reason, after changing the Sender's Name, sometimes emails will be sent to the Spam box, so please avoid using this if possible.
 
 ## Colors 
 ### Chart Color Palettes

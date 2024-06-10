@@ -15,8 +15,3 @@ h1 {
   line-height: 1.25;
   font-size: 2rem !important;
 }
-
-video, iframe {
-  max-width: 100%;
-  height: auto;
-}

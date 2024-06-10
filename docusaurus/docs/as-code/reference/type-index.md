@@ -2,12 +2,6 @@
 title: 'Types'
 ---
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 
 **Type** can be understood as the “blueprint”, or the “category” of an object in AQL. Depending on its type, an object can have certain properties.
 

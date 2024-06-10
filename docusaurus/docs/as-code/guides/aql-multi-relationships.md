@@ -4,8 +4,11 @@ title: "Manage Relationships Ambiguity in Dataset"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info
-This is part of our beta expression language AQL. [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
+
+- [with_relationships](/as-code/reference/with-relationships)
+
 :::
 
 ## Introduction
@@ -32,7 +35,7 @@ Having a single active relationship means there is a default filter propagation 
 
 The method is to handle inactive relationship is to use a function in AQL called `with_relationship()` ([Learn more here](docs/as-code/reference/with-relationships.md)). The function literally telling Holistics that for this expression, use this relationship, even if it is inactive.
 
-Let’s say that we want to understand how many Orders have been delivered, cancelled, refunded, you can create the measure as below
+Let’s say that we want to understand how many Orders have been delivered, cancelled, refunded, you can create the metrics as below
 
 ```tsx
 Dataset role_playing_dim {

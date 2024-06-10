@@ -203,34 +203,6 @@ RelationshipConfig {
 :::-->
 
 ### Relationship defined in relationship file
-<Tabs defaultValue="2.0"
-values={[
-{label: "AML 1.0", value: '1.0'},
-{label: "AML 2.0", value: '2.0'},
-]}>
-
-  <TabItem value="1.0">
-
-```jsx
-//Relationship defined in relationship file: relationships.aml
-import '../models/base-model/ecommerce_products.model.aml' { ecommerce_products}
-import '../models/base-model/ecommerce_order_items.model.aml' { ecommerce_order_items}
-Relationship order_items_products {
-  type: 'many_to_one'
-  from: FieldRef {
-    model: 'ecommerce_order_items'
-    field: 'category_id'
-  }
-  to: FieldRef {
-    model: 'ecommerce_products'
-    field: 'category_code'
-  }
-}
-```
-
-</TabItem>
-  <TabItem value = "2.0">
-
 ```jsx
 //Relationship defined in relationship file: relationships.aml
 
@@ -246,38 +218,9 @@ Relationship order_items_products {
   }
 }
 ```
-
-  </TabItem>
-</Tabs>
 
 ### Import relationship from model file to dataset file
 
-<Tabs defaultValue="2.0"
-values={[
-{label: "AML 1.0", value: '1.0'},
-{label: "AML 2.0", value: '2.0'},
-]}>
-
-  <TabItem value="1.0">
-
-```jsx
-import '../models/base-model/relationships.aml' { order_items_products}
-Dataset ecommerce_orders {
-  data_source_name: 'demodb'
-  models: [
-    model__ecommerce_order_items,
-    model__ecommerce_products
-  ]
-  relationships: [
-    relationship(order_items_products,true)
-  ]
-}
-```
-
-  </TabItem>
-
-  <TabItem value="2.0">
-
 ```jsx
 Dataset ecommerce_orders {
   data_source_name: 'demodb'
@@ -290,9 +233,6 @@ Dataset ecommerce_orders {
   ]
 }
 ```
-  </TabItem>
-
-</Tabs>
 
 :::tip Note
 Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the relationship file to look up it.

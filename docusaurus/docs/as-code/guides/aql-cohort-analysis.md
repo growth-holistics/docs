@@ -5,10 +5,13 @@ description: "This step-by-step tutorial helps you understand and apply AQL for 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info
-This is part of our beta expression language AQL. [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
 
+- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [exact_grains](/as-code/reference/exact-grains)
+
+:::
 
 ## Introduction
 **Cohort Analysis** is a methodology that involves studying and analyzing groups of users or customers who share a common characteristic or behavior. 
@@ -151,7 +154,7 @@ Dataset e_commerce {
   <img src="https://cdn.holistics.io/guides/aql-acquisition-cohort/acquisition-cohort-4.png" width="662" height="188" />
 </div>
 
-### 2. Define the Measures
+### 2. Define the Metrics
 
 Create a metric `percent_revenue` which is the [percent of total](/as-code/guides/aql-percent-of-total) revenue per each _acquisition cohort_. This metric can also be defined directly on the reporting layer
 
@@ -179,4 +182,4 @@ We will look at how each `Acquision Cohort` performs over the years. `Revenue` a
 
 ---
 
-We have covered all the foundational concepts required to calculate measures for the acquisition cohort, and you are now equipped to create even more powerful cohort analysis reports to present to your stakeholders in Holistics.
+We have covered all the foundational concepts required to calculate metrics for the acquisition cohort, and you are now equipped to create even more powerful cohort analysis reports to present to your stakeholders in Holistics.

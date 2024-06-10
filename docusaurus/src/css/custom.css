@@ -17,7 +17,7 @@
   --ifm-color-primary-light: rgb(70, 203, 174);
   --ifm-color-primary-lighter: rgb(102, 212, 189);
   --ifm-color-primary-lightest: rgb(146, 224, 208);
-  --ifm-code-font-size: 90%;
+  --ifm-code-font-size: 80%;
 
   --ifm-menu-link-padding-vertical: 6px;
   --ifm-menu-link-padding-horizontal: 15px;
@@ -511,4 +511,17 @@ body[data-rh] .redocusaurus {
 .aspect-ratio-16\/9 {
   width: 100%;
   aspect-ratio: 16/9;
+}
+
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+iframe {
+  max-width: 100%;
+}
+
+pre {
+  max-width: 800px;
 }

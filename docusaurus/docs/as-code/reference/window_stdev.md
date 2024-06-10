@@ -1,11 +1,6 @@
 ---
 title: window_stdev
 ---
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
 
 ## Definition
 A window aggregation function that returns the (sample) standard deviation of rows in a range relative to the current row.
@@ -50,7 +45,7 @@ The most common use case for `window_stdev` is to draw a Process Behavior Chart 
 
 Here is an example of how you can use `window_stdev` to create an PBC in Holistics:
 
-<img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/pbc.png" alt="pbc" width="1363" height="988"/>
+<img src="https://cdn.holistics.io/docs/as-code/pbc.png" alt="pbc" width="1363" height="988"/>
 
 import SampleCode from '@site/src/components/SampleCode'
 

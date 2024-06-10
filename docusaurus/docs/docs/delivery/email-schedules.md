@@ -85,6 +85,6 @@ We support 2 variables `{{$today}}`, `{{$yesterday}}` that you can pass in the e
 **Example:** A subject like this **Sales report for {{$today}}** will become **Sales report for 2018-05-8 Tue** when it is sent
 
 
-## Setting Sender Name & Email Address
+## Setting Sender Name
 
-We allow customizing sender name and address of these scheduled email. You can find this in [*Admin Settings*](docs/settings.md#email-schedule-settings).
+We allow customizing sender name of these scheduled email. You can find this in [*Admin Settings*](docs/settings.md#email-schedule-settings).

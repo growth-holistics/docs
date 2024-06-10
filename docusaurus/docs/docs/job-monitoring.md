@@ -7,9 +7,21 @@ description: "Job Monitoring Dashboard records in realtime every job executed ag
 A grasp of these concepts will help you understand this documentation better:
 - [Job Queues and Workers](job-queues-and-workers)
 :::
+
+## Required Permissions
 :::info Notes
-- This page is accessible by [Admins](/docs/user-types) only
+This page is accessible by **Admins** and **Analysts** only.  
+Learn more about user roles [here](/docs/user-types).
 :::
+
+* **Admins** can monitor **all jobs** within the Holistics workspace.
+* **Analysts** can monitor jobs on **permitted Data Sources**.
+    * To permit Analysts to monitor jobs on a specific Data Source:
+        1. Go to [Data Source management page](/docs/data-source-management)
+        2. Click **Share**
+        3. Add permission with Action **Monitor Jobs** for your Analysts
+            <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/allow_analyst_to_monitor_jobs.png" width="2064" height="1362" />
+    * Analysts **cannot** monitor [Job Queues & Workers](#monitoring-job-queues--workers)
 
 ## How to access
 
@@ -74,12 +86,12 @@ In the **Job Queues & Workers** tab, you will find a listing of your Job Workers
 <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-workers-monitoring.png" width="973" height="746" />
 
 ## Job Performance Analytics
-:::info Available in Closed Beta
-Please check out our [Closed Beta announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
+:::info Available in Open Beta
+Please check out our [announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
 :::
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-1.png" width="1902" height="1293" />
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/job-performance-analytics-2.png" width="1894" height="1293" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-performance-analytics-1.png" width="1902" height="1293" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-performance-analytics-2.png" width="1894" height="1293" />
 
 ## Data Retention Period
 

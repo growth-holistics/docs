@@ -58,12 +58,7 @@ To prevent unnecessary dashboard loading when users initially open it, we advise
 
 ### 3. Embedded Analytics Timezone
 
-Similarly, you can also set the default timezone for an embedded dashboard, and allow viewers to flexibly change the timezone as follows:
-
-<figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" autoplay="autoplay" muted loop controls width="2030" height="1080">
-    </video>
-</figure>
+For timezone settings for Embedded dashboards, please visit [Embedded Analytics Timezone Settings](/docs/embedded-analytics/ea-timezone-settings) doc.
 
 ## Supported Databases
 
@@ -76,8 +71,8 @@ We support **all DBs** for this feature. Below details the database-specific not
 
 ### DBs that require additional setup
 
-- [Snowflake](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#snowflake)
-- [MySQL](https://docs.holistics.io/docs/datetimes/database-setup-for-timezones#mysql)
+- [Snowflake](/docs/datetimes/database-setup-for-timezones#snowflake)
+- [MySQL](/docs/datetimes/database-setup-for-timezones#mysql)
 
 ### Differences between Supported and Unsupported Databases
 

@@ -48,11 +48,18 @@ This is beneficial for you to:
 
 However, while you are in the Development, you cannot modify any Reporting Items (Filters or Report Widgets) or Data Delivery Items (Email Schedules, Slack Schedules, or Alerts).
 
-## Getting your changes from Development to Production
+## Deploying to Production (Go Live)
 
-Once you are happy with your changes in Development, you can Deploy to Production and allowing your Business Users to explore and get insights from the Ready-to-use Dataset in the Reporting layer.
+When you are happy with your changes in your development branch, click **Deploy to production** on top top right corner of the page to bring your changes to the end-user.
+
+Changes pushed to **Production** (master branch) are automatically applied to the Reports, Dashboards (Reporting tab).
 
 There are some notes about Holistics deployment
 
-- **[Only applicable to AML 1.0]** Do remember to include the dataset you want to deploy in the `index.aml` file. For more information regarding this file, refer to [the index.aml file](/as-code/development/index-aml-file).
 - If you do not integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), while the project is being deployed, other people cannot save their changes.
+- In order to deploy to production, your current branch needs to be ahead of the Production branch. If not, you will be asked to **Pull changes from Production** before proceeding with the deployment.
+
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/git/deploy.png" width="5120" height="2104" />
+
+

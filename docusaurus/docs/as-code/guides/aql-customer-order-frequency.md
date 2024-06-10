@@ -4,8 +4,12 @@ title: "Analyze Customer Order Frequency"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info
-This is part of our beta expression language AQL. [Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533). [Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
+
+- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [exact_grains](/as-code/reference/exact-grains)
+
 :::
 
 ## Introduction
@@ -115,8 +119,8 @@ Dataset e_commerce {
 ## High-level flow 
 1. **Dimensionalize the measure**:  We already have a `quantity` dimension in `order_items`,  and we’ll extract the same dimension for `orders` without making any changes upstream. This dimension will serve as the X-axis later on.
 2. **Create `Count Orders` metric**: This metric will be used for the Y-Axis bar  
-3. **Create percent of total metric**: This measure will be used to calculate cumulative percent.  
-4. **Create nested aggregation and cumulative metric** : Once we have `Percent of Total` measure, we can use the `running_total` function to compute `Cumulative %` by running it on `Quanity per Order` dimension. This measure will be used for the second Y-Axis line
+3. **Create percent of total metric**: This metric will be used to calculate cumulative percent.  
+4. **Create nested aggregation and cumulative metric** : Once we have `Percent of Total` metric, we can use the `running_total` function to compute `Cumulative %` by running it on `Quanity per Order` dimension. This metric will be used for the second Y-Axis line
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-1.png" width="2479" height="2908" />
@@ -170,7 +174,7 @@ Dataset e_commerce {
 </div>
 
 ### 3. Create percent of total measure
-Even though we don’t use [Percent of Total](/as-code/guides/aql-percent-of-total) directly for this use case, we still need this measure to define the `Cumulative % Orders` metric later on
+Even though we don’t use [Percent of Total](/as-code/guides/aql-percent-of-total) directly for this use case, we still need this metric to define the `Cumulative % Orders` metric later on
 
 ```jsx
 Dataset e_commerce {
@@ -190,8 +194,8 @@ Dataset e_commerce {
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-5.png" width="520" height="401" />
 </div>
 
-### 4. Create cumulatively nested aggregation measure
-This measure will be used to draw a percentage line on our combination chart. We’ll utilize running_total to calculate sum of `% Orders`
+### 4. Create cumulatively nested aggregation metric
+This metric will be used to draw a percentage line on our combination chart. We’ll utilize running_total to calculate sum of `% Orders`
 
 ```jsx
 Dataset e_commerce {

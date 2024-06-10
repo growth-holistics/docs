@@ -18,6 +18,7 @@ Please check out these resources:
     * [Job Controls](/docs/jobs/job-controls)
   * [Data Caching](/docs/data-caching)
   * [Model Persistence](/docs/query-models.md#storage-settings-or-model-persistence)
+  * [Pre-Aggregations](/as-code/pre-aggregation)
 * [FAQs](/guides/performance/faqs)
 * [Status Page](https://status.holistics.io/)
 

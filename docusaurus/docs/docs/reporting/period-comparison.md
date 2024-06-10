@@ -22,7 +22,7 @@ The general steps are as follows:
 5. Filter the Period Comparison's Date Field (optional): Require if you're using a non-time-series chart. Read below to learn more about this case.
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/pop/pop_guide.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
+  <video src="https://cdn.holistics.io/docs/v3/pop/demo.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
   </video>
 </figure>
 
@@ -31,7 +31,7 @@ The general steps are as follows:
 Period Comparison supports two types of comparison:
 
 - Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
-- Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
+- Custom period: an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
 
 ### 1. Previous period Comparison
 
@@ -41,11 +41,7 @@ For each metric, Period Comparison will generate an additional data series whose
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_previous_period_mechanism.png" width="1920" height="2522" />
 
-### 2. Custom period Comparison (Beta)
-
-:::info 
-The Custom period comparison type is currently in Beta.
-:::
+### 2. Custom period Comparison
 
 Period Comparison will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
 
@@ -73,7 +69,7 @@ Without a filtering condition, two periods will return the same result.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_filter_mechanism.png" width="1627" height="1240" />
 
-### 2. Custom period Comparison (Beta)
+### 2. Custom period Comparison
 
 You can perform Period Comparison Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
 

@@ -1,5 +1,5 @@
 ---
-title: "Geo Map"
+title: "Geo Map Introduction"
 id: map
 description: "Explore your data with Holistics' Geo Map visualization"
 ---
@@ -65,7 +65,7 @@ Distribution Maps require at least one `Location` field and one `Legend` field. 
 
 #### **Custom Map**
 
-If your company has hyper-local geographical data that Holistics has not supported (see: [Supported location formats](/docs/supported-location-formats.md), worry no more because you can use our Custom Map feature to build it.
+If your company has hyper-local geographical data that Holistics has not supported (see: [Supported location formats](/docs/charts/supported-location-formats.md), worry no more because you can use our Custom Map feature to build it.
 
 To build your custom map, you should prepare a GeoJSON file that contains the polygons of the locations you want to visualize on the map, upload it to Holistics and use it when building the map.
 

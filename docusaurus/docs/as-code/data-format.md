@@ -15,6 +15,20 @@ To format an AML dimension/measure,  you will need to add a `format` property to
 
 If your pattern is invalid, Holistics will **fall back to the default format** to render your data. 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/aml-data-format/01.png" width="898" height="714" />
+```jsx
+Model public_accounts {
+    type: 'table'
+    label: 'Accounts'
+    table_name: '\"public\".\"Accounts\"'
+    data_source_name: "piggy_bank"
 
+    dimension balance {
+        label: "Balance"
+        type: "number"
+        definition: @sql {{ #SOURCE.balance }};;
+        hidden: false
+        format: "#,###0.00,,\"M\""
+    }
+}
+```
 

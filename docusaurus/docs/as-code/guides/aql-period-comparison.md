@@ -5,6 +5,14 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import SampleCode from '@site/src/components/SampleCode';
 
+:::tip Knowledge Checkpoint
+A grasp of these concepts will help you understand this documentation better:
+
+- [relative_period](/as-code/reference/relative-period)
+- [exact_period](/as-code/reference/exact-period)
+- [where](/as-code/reference/where)
+:::
+
 ## Introduction
 
 Period Comparison is an analytic technique to compare metrics from different time periods, such as comparing the revenue between this year and last year. In this guide, we will walk you through detailed steps on how to calculate period comparison metrics in different approaches for different use cases

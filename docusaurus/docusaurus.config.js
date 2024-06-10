@@ -70,13 +70,13 @@ module.exports = {
       items: [
         {
           to: '/docs/',
-          activeBaseRegex: 'docs(?!/charts)',
+          activeBaseRegex: 'docs(?!/charts|/visualizations)',
           label: 'Docs',
           position: 'left',
         },
         {
           to: '/docs/visualizations/',
-          activeBasePath: 'docs/charts',
+          activeBaseRegex: 'docs/(charts|visualizations)',
           label: 'Visualizations',
           position: 'left',
         },
@@ -110,7 +110,7 @@ module.exports = {
         },
         {
           href: 'https://community.holistics.io',
-          label: 'Community',
+          label: 'Forum',
           position: 'right',
         },
         {

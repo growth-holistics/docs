@@ -4,12 +4,6 @@ title: "Multiple Levels Ranking"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info
-This is part of our beta expression language AQL.
-[Learn more](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-[Request beta](https://form.jotform.com/230511857392457?betaFeature=AQL%20Expression).
-:::
-
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
 - [Measure](/as-code/reference/type-measure.md)

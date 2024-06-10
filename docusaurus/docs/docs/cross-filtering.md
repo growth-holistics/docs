@@ -109,7 +109,7 @@ There are some possible **solutions** for this case:
 1. Allow us to enable the new timezone feature on your end
 2. Truncate the timestamp field to Date
 
-In case you do not want to try our new timezone feature, we you can truncate the `created_at` field to Date as follows:
+In case you do not want to try our new timezone feature, you can truncate the `created_at` field to Date as follows:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/cross-filtering/cross-filter-note.png" width="2030" height="1440" />
 

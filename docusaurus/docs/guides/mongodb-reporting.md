@@ -6,10 +6,6 @@ title: "Reporting with MongoDB"
 From May 2022, the support for importing data from MongoDB has ended. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
 :::
 
-:::info Related Resources
-[A Complete Guide to Build Reporting Analytics on MongoDB using Holistics](https://www.holistics.io/blog/build-reporting-analytics-mongodb-using-holistics-for-free/)
-:::
-
 This document shows how you can set up reporting when you're using MongoDB as your primary data source.
 
 ## High-level Approach

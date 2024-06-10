@@ -179,7 +179,7 @@ users
 | select(countries.name, users.female_user_count)
 ```
 
-Can you see the benefits? By pushing the logic into the reused measure definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated.
+Can you see the benefits? By pushing the logic into the reused metric definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated.
 
 ### What is a metric
 A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/as-code/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/as-code/amql/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
@@ -198,7 +198,7 @@ users
 | group(countries.name)
 | select(
     countries.name,
-    count(users.id) / (count(users.id) | of_all(countries)
+    count(users.id) / (count(users.id) | of_all(countries))
   )
 ```
 
@@ -208,16 +208,18 @@ Notice 2 things from the above example:
 
 The key advantage of this over the SQL solutions is the fact that with this new approach, it is crystal clear that the requirement is basically about creating a new ratio metric where **the denominator is the same as the numerator except for the "grains", or "level of detail"**. The logic also totally decoupled from how it is calculated and can even be maded reusable:
 
-```jsx
-Model users {
-  ...
-  measure user_count {
+```tsx
+Dataset users_countries {
+  models: [users, countries]
+  relationships: [relationship(users.country_id > countries.id, true)]
+  // ...
+  metric user_count {
     definition: @aql count(users.id) ;;
-	}
-  measure user_count_across_countries {
+  }
+  metric user_count_across_countries {
     definition: @aql user_count | of_all(countries) ;;
   }
-  measure pct_user_count_across_countries {
+  metric pct_user_count_across_countries {
     definition: @aql user_count / users.user_count_across_countries ;;
   }
 }

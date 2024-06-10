@@ -15,7 +15,7 @@ In Holistics, exploring data from a dataset is the starting point toward buildin
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif" width="1364" height="768" />
 
-Behind the scene, Holistics generates queries from user's interactions, and then runs thenm against the database. When the result set is returned from the database, Holistics combines it with the visualization settings to render the result to your browser.
+Behind the scene, Holistics generates queries from user's interactions, and then runs them against the database. When the result set is returned from the database, Holistics combines it with the visualization settings to render the result to your browser.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/explore_data/how_exploration_works_edit.jpg" width="878" height="411" />
 

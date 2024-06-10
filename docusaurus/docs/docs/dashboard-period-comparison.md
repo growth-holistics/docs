@@ -27,7 +27,7 @@ Dashboard Period Comparison supports two types of comparison:
 <img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-comparison-type.png" width="1142" height="288" />
 
 - Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
-- Custom period (Beta): an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
+- Custom period: an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
 
 #### 1. Previous period Comparison
 
@@ -35,11 +35,7 @@ Similar to Widget-level Period Comparison’s [mechanism](https://docs.holistics
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/pop-comparison-mech.png" width="1920" height="2522" />
 
-#### 2. Custom period Comparison (Beta)
-
-:::info 
-The Custom period comparison type is currently in Beta.
-:::
+#### 2. Custom period Comparison
 
 Dashboard Period Comparison will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
 
@@ -93,6 +89,3 @@ You can set up a Dashboard Period Comparison following these steps:
 - Custom period Comparison
     - You can perform Period Comparison Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
 
-## On the roadmap
-
-- Custom period Comparison for more databases: MySQL, Microsoft SQL Server, Clickhouse.

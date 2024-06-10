@@ -4,8 +4,8 @@ sidebar_label: AML Persistence
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Storage Settings (or Persistence)](/docs/storage-settings)
-- [Create Storage Settings (or Persistence) for Query Models](/docs/query-models.md#enable-storage-settings-model-persistence-for-holistics-40)
+
+- [Create Persistence for Query Models](/docs/query-models#model-persistence)
 :::
 
 import Tabs from '@theme/Tabs';
@@ -32,6 +32,7 @@ Model orders {
 
   query: @sql SELECT * FROM ecommerce.orders ;;
 
+  // highlight-next-line
   persistence: // ... your setting here
 
   dimension id {
@@ -67,6 +68,7 @@ Model orders {
 
   // Fully regenerate the persisted table
   // everytime the persistence was triggered
+  // highlight-next-line
   persistence: FullPersistence {
     schema: 'scratch' // persisted table will be written into this schema
     view_name: 'pqm_orders' //Optional
@@ -112,6 +114,7 @@ Model cancelled_orders {
 
   // Incrementally regenerate the persisted table
   // everytime the persistence was triggered
+  // highlight-next-line
   persistence: IncrementalPersistence {
     // Incremental only settings
     incremental_column: 'updated_at'
@@ -135,7 +138,7 @@ For now, users will need to specify the incremental column in the Persistence co
 
 After specifying the incremental column, when the persistence is triggered, the query will be built like below
 
-```jsx
+```sql
 SELECT * FROM ( model query here ) WHERE [[ incremental_column > {{ max_value }} ]]
 ```
 
@@ -147,29 +150,7 @@ This option is used to trigger your persistence based on a certain condition or 
 
 ### Schedule trigger
 
-Your persistence will be executed at the exact time that you have set. Schedule trigger will be defined in the `schedules.aml` file like below.
-
-<Tabs defaultValue="2.0"
-values={[
-{label: "AML 1.0", value: '1.0'},
-{label: "AML 2.0", value: '2.0'},
-]}>
-
-  <TabItem value="1.0">
-
-```jsx
-import './cancelled_orders.model.aml' { orders, cancelled_orders }
-
-const schedules = [
-  // Schedule orders model to run every 10 minutes
-  Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
-  // Schedule cancelled_orders model to run once an hour
-  Schedule { models: [cancelled_orders], cron: '0 * * * *' }
-]
-```
-  </TabItem>
-
-  <TabItem value="2.0">
+Schedule trigger will be defined in the `schedules.aml` file like below.
 
 ```jsx
 const schedules = [
@@ -180,24 +161,19 @@ const schedules = [
 ]
 ```
 
-  </TabItem>
-</Tabs>
+Holistics will scan the file `schedules.aml` and rely on the model name plus its corresponding schedule to build the related persisted table at the time set.
 
-Holistics will scan the file `schedule.aml` and rely on the model name plus its corresponding schedule to build the related persisted table at the time set.
+The content of the file includes **schedule config**:
 
-The content of the file includes
-
-- **import**: all the query models you want to set schedule trigger
-- **schedule config**:
-    - The config includes model's name and the cron job.
-    - You can set multiple schedules for one query model.
-    - Refer to cron example [here](https://crontab.guru/examples.html) for reference
+- The config includes model's name and the cron job.
+- You can set multiple schedules for one query model.
+- Refer to cron example [here](https://crontab.guru/examples.html) for reference
 
 Just a note:
 
 - The persistence cannot be run at the exact time you set because of several reasons like
-    - Cascading persistence
-    - Run out of default slot for persistence queue
+    - [Cascading persistence](#flow-based-cascading-persistence)
+    - Run out of [default slot for persistence queue](../docs/job-queues-and-workers#default-slots-for-specific-job-queues)
 - The smallest frequency we support is every 5 mins since we only scan cron every 5 mins. If you schedule a persistence to run every 1 min it will simply run at the smallest frequency (5 mins)
 
 ### SQL value trigger (not supported yet)
@@ -207,6 +183,34 @@ Persistence can be executed based on the value returned from a SQL statement tha
 ## Flow-based (Cascading) Persistence
 
 There are cases where your persisted model refers to other persisted models which are its upstream dependent models.
+
+```tsx
+Model model_d {
+  type: 'query'
+  models: [model_b, model_c]
+
+  query: @sql SELECT {{ #b.field_name }}, {{ #c.field_name }} 
+    FROM {{ #model_b b }} LEFT JOIN {{ #model_c c }} on {{ #b.join_key }} = {{ #c.join_key }}
+  ;;
+}
+
+Model model_b {
+  type: 'query'
+  models: [model_a]
+  query: @sql SELECT {{ #a.field_name }} FROM {{ #model_a a }} ;;
+}
+
+Model model_c {
+  type: 'query'
+  models: [model_a]
+  query: @sql SELECT {{ #a.field_name }} FROM {{ #model_a a }} ;;
+}
+
+Model model_a {
+  type: 'query'
+}
+
+```
 
 <img alt="Persistence 4.0 - docs.png" title="" src="https://cdn.holistics.io/docs/v4/persistence/flow-based.png" width="1211" height="1159" />
 
@@ -235,7 +239,7 @@ By setting the `on_cascade` key to ‘**rebuild**’, the persisted table of the
 
 #### Reuse cascade
 
-By setting the `on_cascade` key to ‘**reuse**’, the persisted table of the current model will be reused in the downstream persistence models. Do note that if the Persistence is triggered by a schedule (in `schedule.aml` file), it will be rebuilt and disregarded `on_cascade` setting.
+By setting the `on_cascade` key to ‘**reuse**’, the persisted table of the current model will be reused in the downstream persistence models. Do note that if the Persistence is triggered by a schedule (in `schedules.aml` file), it will be rebuilt and disregarded `on_cascade` setting.
 
 For the most part, you should only use 'reuse' in these two scenarios:
 
@@ -244,7 +248,53 @@ For the most part, you should only use 'reuse' in these two scenarios:
 
 ### Order of persistence execution
 
-Let’s say, for example, we set on_cascade of Model D to ‘rebuid’, B to ‘reuse’, C to ‘rebuild’, A to ‘rebuild’
+Let’s say, for example, we set **on_cascade** of Model D to `rebuid`, B to `reuse`, C to `rebuild`, A to `rebuild`
+
+```tsx
+Model model_d {
+  type: 'query'
+  models: [model_b, model_c]
+
+  persistence: FullPersistence {
+    schema: 'persisted'
+    // highlight-next-line
+    on_cascade: 'rebuild'
+  }
+}
+
+Model model_b {
+  type: 'query'
+  models: [model_a]
+
+  persistence: FullPersistence {
+    schema: 'persisted'
+    // highlight-next-line
+    on_cascade: 'reuse'
+  }
+}
+
+Model model_c {
+  type: 'query'
+  models: [model_a]
+  
+  persistence: FullPersistence {
+    schema: 'persisted'
+    // highlight-next-line
+    on_cascade: 'rebuild'
+  }
+}
+
+Model model_a {
+  type: 'query'
+
+  persistence: FullPersistence {
+    schema: 'persisted'
+    // highlight-next-line
+    on_cascade: 'rebuild'
+  }
+}
+
+```
 
 <img alt="cascade" title="" src="https://cdn.holistics.io/docs/v4/persistence/cascade.png" width="1460" height="1159" />
 
@@ -273,7 +323,8 @@ Such features can be applied using [Custom Persistence DDL](#custom-persistence-
 ### Custom Persistence DDL
 
 :::info Closed Beta
-Custom Persistence DDL is currently in Closed Beta.
+Custom Persistence DDL is currently in **Closed Beta**.  
+If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/662a261b353965ce07389b18cbf7) and (optionally) join the [Community discussion](https://community.holistics.io/t/closed-beta-custom-persistence-ddl-for-aml-query-models/1911).
 :::
 
 #### Usage
@@ -428,3 +479,11 @@ There are two cases when the  Persisted table is invalidated and removed:
 
 - These persisted tables will be retained for 24 hours (from after the persistence is deleted or the related schedule is removed on production).
 - When the current model or upstream dependencies changed. This includes a change to query, incremental column, primary_key, model name, etc.
+
+## Monitoring Persistence Jobs
+1. Go to [Job Monitoring](/docs/job-monitoring)
+2. Select relevant **Job Status**
+3. Set **Source Type** to `ModelPersistenceTask`
+4. Click **Refresh**
+
+<img src="https://cdn.holistics.io/docs/aml/persistence-jobs.png" width="2602" height="1257" />

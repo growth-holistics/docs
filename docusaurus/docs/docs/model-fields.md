@@ -61,20 +61,21 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
 - When you use Persistence settings, Custom Dimensions will not be persisted to the database.-->
 
   <Admonition type="info">
-        <p>  Please refer to <a href="as-code/aml/field#dimension">AML Dimension Reference</a> to learn more about all available parameters and their example usage.</p>
+        <p>  Please refer to <a href="../as-code/aml/field#dimension">AML Dimension Reference</a> to learn more about all available parameters and their example usage.</p>
   </Admonition>
   
 To add a Custom Dimension in your Data Model: 
 <br/>
 <br/>
 
-  1. Go to your AML Data Model file.
-  2. Add the dimension using AML Dimension syntax.
-  3. (Optional) Click *Preview* to enter Preview mode. This is useful to verify that your Dimension behaves correctly. 
-  4. Click *Save*.
-  5. Click *Deploy to production* to make your new dimension live.
+  1. Go to the model view UI, click **Add -> Custom Dimension**,
+  2. Input field name and SQL formula.
+  3. Click **Create**, and a new column named will be created
    
-<img alt="" title="" src="https://cdn.holistics.io/docs/aml/datamodel.png" width="1920" height="587" />
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v4/modeling/demo-custom-dimension.mp4" width="100%" controls autoplay loop>
+  </video>
+</figure>
 
 
 ```jsx
@@ -135,21 +136,24 @@ This is a [**Model Field Expression**](modeling/query-syntax) used to refer to a
 :::-->
 
 <Admonition type="info">
-    <p>  Please refer to <a href="as-code/aml/field#measure">AML Measure Reference</a> to learn more about all available parameters and their example usage.</p>
+    <p>  Please refer to <a href="../as-code/aml/field#measure">AML Measure Reference</a> to learn more about all available parameters and their example usage.</p>
 </Admonition>
   
   To add a Measure in your Data Model: 
   <br/>
   <br/>
 
-  1. Go to your AML Data Model file.
-  2. Add the measure using AML Measure syntax.
-  3. (Optional) Click *Preview* to enter Preview mode. This is useful to verify that your Dimension behaves correctly. 
-  4. Click *Save*.
-  5. Click *Deploy to production* to make your new dimension live.
+  1. Go to the model view UI, click **Add -> Measure**,
+  2. Input field name and SQL formula.
+  3. Click **Create**, and a new measure will be created
 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/aml/add-measure-to-model.png" width="5532" height="1524" />
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/aml/add-measure-to-model.png" width="5532" height="1524" /> -->
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v4/modeling/demo-measure.mp4" width="100%" controls autoplay loop>
+  </video>
+</figure>
 
 
 ```jsx
