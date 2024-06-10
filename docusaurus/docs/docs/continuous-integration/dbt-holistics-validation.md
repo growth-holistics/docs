@@ -1,10 +1,11 @@
 ---
 title: "dbt to Holistics Validation"
 description: "Learn how to validate dbt changes to Holistics"
+image: "https://cdn.holistics.io/docs/v4/ci-cd/dbt-holistics-validation-intro.png"
 ---
 
-:::info
-This feature is currently in development
+:::warning Coming Soon
+This feature is under development and will be coming soon!
 :::
 
 ## Introduction

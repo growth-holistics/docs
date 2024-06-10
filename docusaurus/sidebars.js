@@ -157,7 +157,7 @@ module.exports = {
     "as-code/git-version-control/code-review",
     {
       type: "category",
-      label: "Continuous Integration",
+      label: "Continuous Integration & Deployment (CI/CD)",
       items: [
         "docs/continuous-integration/index",
         "docs/continuous-integration/dbt-holistics-validation",

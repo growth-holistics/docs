@@ -1,10 +1,11 @@
 ---
 title: "PR Workflow and Auto-Deployment"
 description: "Learn how to setup PR Workflow and Auto-Deployment in Holistics"
+image: "https://cdn.holistics.io/docs/v4/ci-cd/pr-workflow-auto-deploy.png"
 ---
 
-:::info
-This feature is currently in development
+:::warning Coming Soon
+This feature is under development and will be coming soon!
 :::
 
 ## Introduction
