@@ -1,0 +1,16 @@
+---
+title: "Percent of Total (coming soon)"
+description: "Calculate Percent of Total to understand relative contribution of revenue by region, expenditure by departments, and more."
+---
+
+Percent of Total helps you quickly understand relative contributions such as revenue by regions, active users by plan subscriptions, or expenditure by departments, etc.
+
+You can simply add Percent of Total for a measure in the visualization settings, as demonstrated in the video below. Alternatively, you can write your own AQL formula using the `of_all()` function, as detailed in the guide provided here: [AQL use case: Calculate Percent of Total](https://docs.holistics.io/as-code/guides/aql-percent-of-total#implementation).
+
+<video src="https://holistics-cdn.s3.amazonaws.com/reporting/percent_of_total.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://holistics-cdn.s3.amazonaws.com/trendline/add-trendline.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>  
+
+Percent of Total is supported in: Table, Pivot table, Line, Column, Bar, Area, Combination chart, and Metric sheet.

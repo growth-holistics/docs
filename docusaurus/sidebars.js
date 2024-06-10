@@ -253,6 +253,7 @@ module.exports = {
         "docs/running-total",
         "docs/trend-line",
         "docs/reference-line",
+        "docs/percent-of-total",
       ],
     },
     {
