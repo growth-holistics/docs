@@ -14,7 +14,7 @@ Holistics works by connecting directly to your SQL database instead of storing y
 
 <img alt="Cache Mechanism" title="" src="https://cdn.holistics.io/docs/cache/cache1.png" width="844" height="328" />
 
-1. Behind the scene, once the query is sent to the database, the result of that query is cached.
+1. Behind the scenes, once the query is sent to the database, the result of that query is cached.
   The duration of this cache is configurable (min 10 minutes, and can be configured). The generated SQL query is the cache key.
 
   In short, the cache is generated on-demand. It means when someone **first** visits the dashboard,  each widget’s result will be cached separately.

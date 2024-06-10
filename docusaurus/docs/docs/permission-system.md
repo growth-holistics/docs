@@ -17,7 +17,7 @@ In Holistics, you can enforce permission control at several levels.
 
 **Data Analysts** cannot view or modify database credentials information of any data source.
 
-Behind the scene, the database user that they use to is the one specified in the data source itself. Therefore, the analyst can only run queries against the schemas and tables allowed for that database user.
+Behind the scenes, the database user that they use to is the one specified in the data source itself. Therefore, the analyst can only run queries against the schemas and tables allowed for that database user.
 
 ## Dashboard-Level Permission
 

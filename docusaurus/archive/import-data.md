@@ -20,7 +20,7 @@ In Holistics, you can import data from other sources (new SQL sources have not b
 
 ## How It Works
 
-When creating an Import Model, this is what happens behind the scene:
+When creating an Import Model, this is what happens behind the scenes:
 
 1. Holistics connects to your third-party source via its API and downloads the requested data.
 2. A new empty table is created in a schema of your choice. 

@@ -1,17 +1,18 @@
 ---
 title: "exact_period"
+description: "AQL Function: Calculate a metric within a custom period"
 ---
 
 :::tip
-  Holistics has also supported Period-Comparison on UI via [dashboard-level Period Comparison](/docs/dashboard-period-comparison) and [widget-level Period Comparison](/docs/reporting/period-comparison) which use `exact_period()` and `relative_period()` behind the scene
+  Holistics has also supported Period-Comparison on UI via [dashboard-level Period Comparison](/docs/dashboard-period-comparison) and [widget-level Period Comparison](/docs/reporting/period-comparison) which use `exact_period()` and `relative_period()` behind the scenes
 :::
 
 ## Definition
-Takes one measure and calculates it within a custom period. `exact_period()`  can be used to compare with the same measure in the reporting layer which has a time condition applied
+calculates a metric within a custom period. `exact_period()` can be used to compare with the same metric in the reporting layer which has a time condition applied
 
 **Syntax**
 ```jsx
-exact_period(measure, time_dimension, time_range) 
+exact_period(metric, time_dimension, time_range)
 ```
 
 ```jsx title="Examples"
@@ -22,19 +23,19 @@ orders.total_orders | exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
 ```
 
 **Input**
-- `measure`: A measure that you want to calculate within a custom period
+- `metric`: A metric that you want to calculate within a custom period
 - `time_dimension`: A pre-defined datetime/date dimension that is used for shifting
 - `time_range`: A datetime literal that specifies an exact time range for shifting. E.g. `@2022-04-01`, `@2022`, `@(last 2 weeks)` (see [Datetime Literals](/as-code/reference/datetime-literal) for more details)
 
 **Output**
 
-The same measure calculated in a custom period.
+The same metric calculated in a custom period.
 
 ## Combine with dimension
 
 **Categorical dimension**
 
-Similar to other measures, when combining with categorical dimension, `exact_period()` works by calculating the measure for each dimension and add to the result
+When combining with categorical dimension, `exact_period()` is similar to the `where()` function. The difference is that `exact_period()` will override any applied time filter, while `where()` will add the new filter with using `AND` operator logic.
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-3.png" width="526" height="155" />
