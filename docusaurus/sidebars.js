@@ -145,6 +145,16 @@ module.exports = {
         // "as-code/development/index-aml-file",
       ],
     },
+    {
+      type: "category",
+      label: "Continuous Integration",
+      items: [
+        "docs/continuous-integration/index",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/pr-workflow-auto-deploy",
+      ],
+    },
 
 
     // ===== Version Control =====
