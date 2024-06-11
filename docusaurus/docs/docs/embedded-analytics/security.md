@@ -1,9 +1,9 @@
 ---
 title: "Embedded Analytics - Security Matters"
-description: "Mechanisms to keep your Embedded Analytics dashboards safe"
+description: "Mechanisms to keep your embedded dashboards safe"
 ---
 
-## General
+## HTTPs
 
 For security purpose, it is recommended to use HTTPS when embedding Holistics in your side.
 
