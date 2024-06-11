@@ -9,7 +9,7 @@ import SampleCode from '@site/src/components/SampleCode';
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [of_all](/as-code/reference/exclude)
+- [of_all](/as-code/reference/of_all)
 
 :::
 
@@ -455,7 +455,7 @@ FROM
 CROSS JOIN aql__2
 `
 
-Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/docs/as-code/reference/exclude.md) metric function.
+Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/as-code/reference/of_all) metric function.
 
   ```jsx
   Model order_items {
