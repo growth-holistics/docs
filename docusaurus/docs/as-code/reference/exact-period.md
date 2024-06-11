@@ -1,6 +1,6 @@
 ---
 title: "exact_period"
-description: "AQL Function: Calculate a metric within a custom period"
+description: "AQL Function: Calculate a metric within a custom period, it can be used to compare how a metric performs in a specific period compared to another period"
 ---
 
 :::tip
@@ -8,7 +8,7 @@ description: "AQL Function: Calculate a metric within a custom period"
 :::
 
 ## Definition
-calculates a metric within a custom period. `exact_period()` can be used to compare with the same metric in the reporting layer which has a time condition applied
+Calculates a metric within a custom period, it can be used to compare how a metric performs in a specific period compared to another period.
 
 **Syntax**
 ```jsx

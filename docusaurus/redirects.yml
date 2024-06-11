@@ -1,6 +1,9 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+  # 2024-06
+  - src: /as-code/reference/exclude
+    dst: /as-code/reference/of_all
 
   # 2024-05
   - src: /as-code/canvas-dashboard/page-themes
