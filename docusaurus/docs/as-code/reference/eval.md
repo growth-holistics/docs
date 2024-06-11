@@ -44,4 +44,4 @@ Technically, the `eval()` function will create a new aggregation context for the
 
 For more information about context modifiers, you can refer to the following docs:
 
-- [exclude, exclude_grains, of_all](/as-code/reference/exclude)
+- [exclude, exclude_grains, of_all](/as-code/reference/of_all)

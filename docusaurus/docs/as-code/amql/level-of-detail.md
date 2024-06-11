@@ -46,7 +46,7 @@ Before we dive into the details, we will need to establish some concepts and ter
 
 Currently, Holistics AQL supports the calculation on different LoD via the following features:
 
-- [`of_all()` function](/as-code/reference/exclude): Used when your Calculation LoD is **lower** than Visualization LoD
+- [`of_all()` function](/as-code/reference/of_all): Used when your Calculation LoD is **lower** than Visualization LoD
 - **Nested Aggregation**: Used when your Calculation LoD is **higher** than Visualization LoD
 - [`exact_grains() function`](/as-code/reference/exact-grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
 
