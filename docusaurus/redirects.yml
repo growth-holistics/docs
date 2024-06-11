@@ -937,23 +937,23 @@ redirects:
     dst: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
 
   # Jun 2024: Security & Legal Compliance section update
-  - src: docs/security-and-compliance
-    dst: docs/security-compliance/intro
+  - src: /docs/security-and-compliance
+    dst: /docs/security-compliance/intro
 
-  - src: docs/data-security
-    dst: docs/security-compliance/data-security
+  - src: /docs/data-security
+    dst: /docs/security-compliance/data-security
 
-  - src: docs/gdpr
-    dst: docs/security-compliance/gdpr
+  - src: /docs/gdpr
+    dst: /docs/security-compliance/gdpr
 
-  - src: docs/data-processing-agreement
-    dst: docs/security-compliance/data-processing-agreement
+  - src: /docs/data-processing-agreement
+    dst: /docs/security-compliance/data-processing-agreement
 
-  - src: docs/privacy-policy
-    dst: docs/security-compliance/privacy-policy
+  - src: /docs/privacy-policy
+    dst: /docs/security-compliance/privacy-policy
 
-  - src: docs/terms-of-service
-    dst: docs/security-compliance/terms-of-service
+  - src: /docs/terms-of-service
+    dst: /docs/security-compliance/terms-of-service
 
-  - src: docs/responsible-disclosure
-    dst: docs/security-compliance/responsible-disclosure
+  - src: /docs/responsible-disclosure
+    dst: /docs/security-compliance/responsible-disclosure
