@@ -51,7 +51,7 @@ Our cache server stores your query results in two instances:
 
 ### When I persist my SQL data model into a physical table, where is the table stored?
 
-As outlined in the documentation on [Storage Settings](/docs/storage-settings), optimizing the load time of your SQL model involves transforming the result set of the SQL query into a physical table **within your database**.
+As outlined in the documentation on [Query Model Persistence](/docs/query-models#model-persistence), optimizing the load time of your SQL model involves transforming the result set of the SQL query into a physical table **within your database**.
 
 Similar to reports, dashboards, filters, and other elements, Holistics only stores the metadata of the model (including SQL, model description, custom field formulas, etc.).
 

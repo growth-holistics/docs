@@ -4,7 +4,7 @@ description: "Learn more about Data Processing Agreement - Security Measures in 
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](docs/security-compliance/data-processing-agreement)
+This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/data-processing-agreement).
 :::
 
 TECHNICAL AND ORGANISATIONAL MEASURES TO ENSURE THE SECURITY OF THE DATA

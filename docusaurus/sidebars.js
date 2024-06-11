@@ -307,8 +307,17 @@ module.exports = {
     {type: "doc", id: "docs/security-compliance/data-security"},
     {type: "doc", id: "docs/security-compliance/gdpr"},
     {type: "doc", id: "docs/security-compliance/data-processing-agreement"},
-    {type: "doc", id: "docs/security-compliance/annex-security-measures", label: "DPA Annex: Security Measures"},
-    {type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "DPA Annex: Sub-processors"},
+    
+    {
+      type: "category", 
+      label: "DPA Annexes", 
+      items: [
+        {type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter"},
+        {type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures"},
+        {type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors"},
+      ]
+    },
+    
     {type: "doc", id: "docs/security-compliance/privacy-policy"},
     {type: "doc", id: "docs/security-compliance/terms-of-service"},
     {type: "doc", id: "docs/security-compliance/responsible-disclosure"},
