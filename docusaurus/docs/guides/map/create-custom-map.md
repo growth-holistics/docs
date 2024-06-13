@@ -1,5 +1,7 @@
 ---
-title: How to create a Custom Map
+title: "How to create a Custom Map"
+description: "Create a custom map visualization in Holistics with your own GeoJSON file."
+image: "https://cdn.holistics.io/docs/v3/geojson-io.png"
 ---
 
 ## Introduction
