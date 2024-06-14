@@ -1,5 +1,5 @@
 ---
-title: Bart Chart with Running Average Line
+title: Bar Chart with Running Average Line
 ---
 
 ## Repository
