@@ -54,7 +54,7 @@ Ranking functions assign a rank to each row based on the value of a specified co
 
 ### Aggregate Functions
 :::caution
-Currently, Window Aggregate Functions only accept aggregate metrics as input. We plan to support non-aggregate metrics in the future.
+Currently, Window Aggregate Functions only accept aggregate metrics as input. We plan to support non-aggregate input in the future.
 :::
 
 Aggregate functions calculate aggregate values across a subset of rows within a partition. These functions are similar to the aggregate functions in SQL but operate on a subset of rows within a partition. The aggregate functions available in AQL are:
