@@ -1,16 +1,17 @@
 ---
 title: previous
+description: >
+  AQL Window Function: A window function that returns the value of the previous
+  row at an offset relative to the current row.
 ---
 
-## Definition
-A window function that returns the value of the previous row in a offset relative to the current row.
-
-:::caution
-Since `previous` finds rows within the same table, it is only allowed to be used in a Row-Level Context, such as:
-- [Dimension](/as-code/reference/type-dimension) definition. Which find in all rows in the model.
-- [Measure](/as-code/reference/type-measure) in an exploration. Which find in all rows in the exploration.
-- Inside functions that evaluate your expression against each row of a table, such as [select()](/as-code/reference/select), [filter()](/as-code/reference/filter), etc.
+:::tip Knowledge Checkpoint
+Readings that will help you understand this documentation better:
+- [Window Functions Overview](/as-code/reference/window-function)
 :::
+
+## Definition
+A window function that returns the value of the previous row at an offset relative to the current row.
 
 **Syntax**
 ```jsx

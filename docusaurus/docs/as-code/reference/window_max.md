@@ -1,6 +1,14 @@
 ---
 title: window_max
+description: >
+  AQL Window Function: A window aggregation function that returns the max of
+  rows in a range relative to the current row.
 ---
+
+:::tip Knowledge Checkpoint
+Readings that will help you understand this documentation better:
+- [Window Functions Overview](/as-code/reference/window-function)
+:::
 
 ## Definition
 A window aggregation function that returns the max of rows in a range relative to the current row.
