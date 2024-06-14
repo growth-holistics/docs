@@ -6,7 +6,7 @@ description: 'AQL Function: Calculate a metric from starting of time (visible da
 ## Definition
 Calculate a metric from the starting of time to the current period. This function is used to calculate a running total of a metric along specified dimensions.
 
-By default, the running total will be calculated after filtering (`keep_filters: true`). To calculate a running total of all data, ignoring any filter on the running dimensions, you can add a `keep_filters: false` parameter to the function. Here is a between `keep_filters: true` and `keep_filters: false`:
+By default, the running total will be calculated after filtering (`keep_filters: true`). To calculate a running total of all data, ignoring any filter on the running dimensions, you can add a `keep_filters: false` parameter to the function. Here is a comparison between `keep_filters: true` and `keep_filters: false`:
 <img src="https://cdn.holistics.io/docs/as-code/running_total/compare_running_total.png" width="1736"  height= "704" />
 
 **Syntax**

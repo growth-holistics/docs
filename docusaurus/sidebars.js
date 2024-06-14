@@ -744,6 +744,7 @@ module.exports = {
         "as-code/reference/trailing_period",
       ],
     },
+    "as-code/reference/window-function",
     {
       type: "category",
       label: "Window Functions",
