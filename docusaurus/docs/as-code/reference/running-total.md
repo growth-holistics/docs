@@ -1,18 +1,19 @@
 ---
 title: 'running_total'
-description: 'AQL Syntax: Evaluate measures along a running dimension'
+description: 'AQL Function: Calculate a metric from starting of time (visible data by default) to the current period'
 ---
 
 ## Definition
-Modify a measure into a running measure that accumulates values over one or multiple dimensions as it progresses. Note that the running total will only be calculated on the data that is visible in the exploration.
+Calculate a metric from the starting of time to the current period. This function is used to calculate a running total of a metric along specified dimensions.
 
-To calculate a running total of all data, please use the [running_total!](/as-code/reference/running_total_all) function instead. Here is a comparison between `running_total` and `running_total!`:
-<img src="https://cdn.holistics.io/docs/as-code/compare_running_total.png" width="1736"  height= "704" />
+By default, the running total will be calculated after filtering (`keep_filters: true`). To calculate a running total of all data, ignoring any filter on the running dimensions, you can add a `keep_filters: false` parameter to the function. Here is a comparison between `keep_filters: true` and `keep_filters: false`:
+<img src="https://cdn.holistics.io/docs/as-code/running_total/compare_running_total.png" width="1736"  height= "704" />
 
 **Syntax**
 ```jsx
 running_total(measure)
 running_total(measure, running_dimension, ...)
+running_total(measure, running_dimension, ..., keep_filters: false)
 ```
 
 ```jsx title="Examples"
@@ -23,12 +24,16 @@ orders.total_orders | running_total(orders.created_at | year())
 
 // with multiple running dimensions
 running_total(orders.total_orders, orders.created_at, orders.status)
+
+// with keep_filters: false
+running_total(orders.total_orders, orders.created_at, keep_filters: false)
 ```
 
 **Input**
 
 - `measure`: The measure that you want to turn into a running measure.
 - `running_dimension` (**optional**, **repeatable**): The dimension you want your aggregation to run along. If not specified, the returned measure will run along all dimensions that in your exploration
+- `keep_filters:` (**optional**): A boolean value that specifies whether to keep the filters applied on the running dimensions. Default is `true`.
 
 **Output**
 

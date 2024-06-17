@@ -5,10 +5,12 @@ sidebar_label: Build Reusable Dashboard Components
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-## Introduction
 With Canvas Dashboard, you can define reusable visuals and components within the dashboard. This doc goes through a simple example to demonstrate the reusability capability.
-The Setup
-Let’s say you have a dashboard with the following syntax:
+
+## The Setup
+
+Let's say you have a dashboard with the following syntax:
+
 ```tsx
 Dashboard {
   // metadata

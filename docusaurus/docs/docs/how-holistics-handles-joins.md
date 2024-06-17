@@ -4,7 +4,7 @@ description: "Learn how data joins work and their use cases in Holistics. This p
 ---
 ## Introduction
 
-For business users that use drag-and-drop report interface day by day, it may not be that important to understand what is happening behind the scene as long as “it works”.
+For business users that use drag-and-drop report interface day by day, it may not be that important to understand what is happening behind the scenes as long as “it works”.
 
 However, for analysts, it is important to understand fully Holistics’ underlying mechanism for joining to ensure the results are calculated correctly.
 

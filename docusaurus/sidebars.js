@@ -145,9 +145,19 @@ module.exports = {
         // "as-code/development/index-aml-file",
       ],
     },
+
+
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
+    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
+    "as-code/git-version-control/branch-management",
+    "as-code/git-version-control/version-restore",
+    "as-code/git-version-control/resolve-merge-conflicts",
+    "as-code/git-version-control/external-git",
+    "as-code/git-version-control/code-review",
     {
       type: "category",
-      label: "Continuous Integration",
+      label: "Continuous Integration & Deployment (CI/CD)",
       items: [
         "docs/continuous-integration/index",
         "docs/continuous-integration/dbt-holistics-validation",
@@ -155,16 +165,6 @@ module.exports = {
         "docs/continuous-integration/pr-workflow-auto-deploy",
       ],
     },
-
-
-    // ===== Version Control =====
-    {type: "html", value: "<b>Version Control<b>", className: "title",},
-    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
-    "as-code/git-version-control/branch-management",
-    "as-code/git-version-control/version-restore",
-    "as-code/git-version-control/resolve-merge-conflicts",
-    "as-code/git-version-control/external-git",
-    "as-code/git-version-control/code-review",
     // Git basic?
     
     // ===== Data Exploration =====
@@ -312,6 +312,27 @@ module.exports = {
     {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},
 
+    // ===== Security & Legal Compliance =====
+    {type: "html", value: "<b>Security & Legal Compliance<b>", className: "title"},
+    {type: "doc", id: "docs/security-compliance/intro", label: "Introduction"},
+    {type: "doc", id: "docs/security-compliance/data-security"},
+    {type: "doc", id: "docs/security-compliance/gdpr"},
+    {type: "doc", id: "docs/security-compliance/data-processing-agreement"},
+    
+    {
+      type: "category", 
+      label: "DPA Annexes", 
+      items: [
+        {type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter"},
+        {type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures"},
+        {type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors"},
+      ]
+    },
+    
+    {type: "doc", id: "docs/security-compliance/privacy-policy"},
+    {type: "doc", id: "docs/security-compliance/terms-of-service"},
+    {type: "doc", id: "docs/security-compliance/responsible-disclosure"},
+
 
     // ===== Management =====
     {type: "html", value: "<b>Management<b>", className: "title"},
@@ -427,22 +448,6 @@ module.exports = {
         "docs/customer-support/training-calls",
         "docs/customer-support/share-usage-data",
         "docs/data-retention-period",
-      ],
-    },
-    {
-      type: "category",
-      label: "Security & Compliance",
-
-      // link: { type: 'doc', id: 'docs/security-and-compliance' },
-
-      items: [
-        "docs/security-and-compliance",
-        "docs/data-security",
-        "docs/gdpr",
-        "docs/data-processing-agreement",
-        "docs/privacy-policy",
-        "docs/terms-of-service",
-        "docs/responsible-disclosure",
       ],
     },
     {type: "doc", id: "docs/data-centers"},
@@ -739,6 +744,7 @@ module.exports = {
         "as-code/reference/trailing_period",
       ],
     },
+    "as-code/reference/window-function",
     {
       type: "category",
       label: "Window Functions",

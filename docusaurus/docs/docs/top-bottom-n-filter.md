@@ -64,7 +64,7 @@ Note: The field `Total Item Value` does not necessarily need to be used in the t
 
 ### Use dense rank to return the top N records
 **Top/bottom N** items, based on a value, return the list of items with the values in the top N. 
-Behind the scene, Holistics use **dense rank** to return the top N records from each group with no gaps in the sequential rank numbering of rows in each windowing partition. Therefore, there might be more than N items because some might share the same highest values.
+Behind the scenes, Holistics use **dense rank** to return the top N records from each group with no gaps in the sequential rank numbering of rows in each windowing partition. Therefore, there might be more than N items because some might share the same highest values.
     
 *For example,* Top 10 products by `Gross Number Of Orders Items sold` return 12 products.     
 This because products that have the same `Gross Number Of Orders Items sold` will have the same rank. Top 10 filter will show items from #1 to #10, the 12th item is #9, so it also appears in the report.

@@ -24,7 +24,7 @@ For example, in this transformation:
 orders | select(quantity_times_10: orders.quantity * 10)
 ```
 
-Behind the scene, AQL goes through each row of the `orders` table, get the values of the `quantity` field, multiply it with 10, and assign the new values to a new field called `quantity_times_10`
+Behind the scenes, AQL goes through each row of the `orders` table, get the values of the `quantity` field, multiply it with 10, and assign the new values to a new field called `quantity_times_10`
     
 
 ### Table’s origin model

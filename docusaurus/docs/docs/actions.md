@@ -1,6 +1,7 @@
 ---
 title: 'Actions'
 description: "Learn how to define actions in Holistics"
+image: "https://cdn.holistics.io/docs/v4/actions/action-background.png"
 ---
 
 import Tabs from '@theme/Tabs';
@@ -13,66 +14,75 @@ This feature is still **under development** and will be released at around the *
 
 ## Introduction
 
-**Actions** in Holistics will add context and interactivity to your existing visualizations. Users will interact with your visualizations by clicking on a Data Point and the actions you set up will respond with navigation and changes.
+When viewing Data Table reports, Holistics allows Report Builders to define specific actions that users can perform at the individual row level.
 
-![Actions Background](https://cdn.holistics.io/community/reporting/actions/action_community.png)
+![Action Background](https://cdn.holistics.io/docs/v4/actions/action-background.png)
 
-Imagine you're managing an ecommerce business and using a report to monitor total orders by customers and their locations. Action could be particularly useful when you have a list of top customers who have placed numerous orders; you can email them a thank you letter and send them a gift card by finding their addresses on Google Maps.
+This is useful for some scenarios such as
 
-:::info
+- Open an external website dynamically based on row value (CRM, Internal Application, etc)
+- Send Emails to a specific person with pre-defined email content
+- In-app Navigation between Holistics Dashboards
 
-For now, we only support **Go to URL Action** for Table.
+Currently, Holistics only enables adding **URLs** (Go To URL Action) to **Data Table**. The **URL** can be either fixed or dynamic, corresponding to the data. **Dynamic URLs** can be constructed via AQL or SQL.
 
-The URL Action is a hyperlink that points to a web-based resource either in Holistics or outside of Holistics. You can use URL actions to create an email or link to additional information about your data.
+## Setting-up
 
-:::
+To Add URLs to your Data Table report
 
-## How to set up Actions?
+- Define the URL
+- Add Go To URL Actions to your Viz Fields in Viz Setting
+- Use Actions in the Report
 
-### Pre-requisite
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v4/actions/action-video-demo.mp4" width="100%" controls autoplay loop>
+  </video>
+</figure>
 
-You have a Table Report showing the Total Orders by Users and their Country 
+## Defining the URL example
 
-![Actions Sample Data](https://cdn.holistics.io/docs/v4/actions/actions_doc_table.png)
-
-### Set up Actions
-
-**Step 1**: Create Dimension to define the URL for the Action. In this case, you want to send email to the relevant users
+The URL can be defined as a Custom Field within the Model/Dataset for better reusability or can be defined directly when adding the Action to Visualization.
 
 ```tsx
-Model users {
-	// Model Users definition
-	
-	// Dimensions List
-	dimension email {
-		label: 'Email'
+Model ticket {
+	...
+	dimension id {
+		label: 'Ticket Id'
 		type: 'text'
-		definition: @sql {{ #SOURCE.email }} ;;
+		definition: @sql {{ #SOURCE.id }} ;;
+	}
+	// Construct a Zendesk URL with Ticket Id, used in "Open in Zendesk" Action
+	dimension zendesk_url {
+		label: 'Zendesk URL'
+		type: 'text'
+		definition: @aql
+			concat('https://organization.zendesk.com/api/v2/tickets/', ticket.id)
+		;;
 	}
 	
-	// Full Name Column
-	dimension full_name { 
-		label: 'Full Name'
+	// Reply in Email Action
+	dimension requester_email {
+		label: 'Requester Email'
 		type: 'text'
-		definition: @sql {{ #SOURCE.full_name }} ;;
+		definition: @sql {{ #SOURCE.requester_email }} ;;
 	}
-	
-	// Action send email to user
-	dimension email_users {
-		label: 'Mail To'
+	dimension subject {
+		label: 'Ticket Subject'
 		type: 'text'
-		definition: @aql concat('mailto:', users.email) ;;
+		definition: @sql {{ #SOURCE.subject }} ;;
+	}
+	// Construct a mailto URL with prefill subject and recipient
+	dimension reply_in_email_url {
+		label: 'Reply via Email URL'
+		type: 'text'
+		definition: @aql
+		  concat(
+				'mailto:',
+			  ticket.requester_email,
+			  '?subject=[Customer Support] ',
+			  ticket.subject
+			)
+		;;
 	}
 }
 ```
-
-**Step 2**: Go to your Data Table and add Actions for your column. In this case, the User Name column
-
-<figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/v4/actions/doc_url_actions.mp4" width="100%" controls autoplay loop> Your browser doesn’t support embedded videos. 
-        <a href="https://cdn.holistics.io/docs/v4/actions/doc_url_actions.mp4">Download the video</a> 
-        sample here. 
-    </video>
-</figure>
-
-At this step, you can add any actions as you want to your Table Column

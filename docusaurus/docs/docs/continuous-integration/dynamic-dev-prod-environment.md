@@ -1,10 +1,11 @@
 ---
 title: "Dynamic Development/Production environment"
 description: "Learn how to setup Dynamic Dev/Prod environment in Holistics"
+image: "https://cdn.holistics.io/docs/v4/ci-cd/dynamic-dev-prod-intro.png"
 ---
 
-:::info
-This feature is currently in development
+:::warning Coming Soon
+This feature is under development and will be coming soon!
 :::
 
 ## Introduction

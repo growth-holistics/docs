@@ -4,9 +4,9 @@ id: holistics-mechanism
 ---
 # How Holistics interacts with your data
 
-As shared in the [Data Security](/docs/data-processing-agreement.md) section, Holistics does not store a copy of your raw database data - what we save is mainly your metadata. For example, when you save a report, you are essentially saving a set of metadata on Holistics (including report query syntax, title, visualization settings, etc.)
+As shared in [Data Security](/docs/security-compliance/data-security), Holistics does not store a copy of your raw database data - what we save is mainly your metadata. For example, when you save a report, you are essentially saving a set of metadata on Holistics (including report query syntax, title, visualization settings, etc.)
 
-This is what happens behind the scene when 
+This is what happens behind the scenes when
 
 1. When you run a report, Holistics create a query job that will be distributed to workers and run against your database.
 2. Once your database has finished processing the query, the query results will be sent to our workers. Holistics app will then display the results of the query, and apply settings (as specified in your metadata) on it. 

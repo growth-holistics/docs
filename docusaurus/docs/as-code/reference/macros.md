@@ -8,5 +8,5 @@ Macros are a special type of function that receives expressions instead of value
 - [where](/as-code/reference/where) 
 - [eval](/as-code/reference/eval)
 - [keep, keep_grains](/as-code/reference/keep) 
-- [exclude, exclude_grains, of_all](/as-code/reference/exclude)
+- [exclude, exclude_grains, of_all](/as-code/reference/of_all)
 - [exact_grains](/as-code/reference/exact-grains)

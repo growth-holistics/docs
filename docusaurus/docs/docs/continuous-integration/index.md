@@ -1,11 +1,12 @@
 ---
-title: "Continuous Integration"
+title: "Continuous Integration (CI/CD)"
 slug: /docs/continuous-integration/
 description: "Learn how to create a CI/CD workflow in Holistics so that they can develop and manage Holistics project in a formal software development manner"
+image: "https://cdn.holistics.io/docs/v4/ci-cd/ci-cd-overview-setup.png"
 ---
 
-:::info
-This feature is currently in development
+:::warning Coming Soon
+This feature is under development and will be coming soon!
 :::
 
 ## Introduction

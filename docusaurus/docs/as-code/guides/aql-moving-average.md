@@ -7,6 +7,7 @@ import TabItem from '@theme/TabItem';
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
+- [Window Functions Overview](/as-code/reference/window-function)
 - [trailing_period](/as-code/reference/trailing_period)
 - [window_avg](/as-code/reference/window_avg)
 
@@ -134,16 +135,29 @@ Dataset e_commerce {
 
 1. **Create a normal aggregation metric:** We will create a `revenue` metric in the dataset which will be used later in the definition of the moving metric.
 2. **Create a moving average metric:** 
-  - If using the `trailing_period()` function, we will turn the `revenue` metric into a moving aggregation that sums revenues over intervals of 3 months, and then divide the sum by 3 to obtain the average value.
-  - If using the `window_avg()` function, we simply pass in the `revenue` metric, specify the moving window (previous 2 rows and the current row), and make sure to order the rows by order creation time so that the **3-row average** correspond to the desired **3-month average**.
+- **Using the `trailing_period()` Function:** This function turns the `revenue` metric into a moving aggregation that sums revenues over intervals of 3 months. The sum is then divided by 3 to obtain the average value.
+
+- **Using the `window_avg()` Function:** This function performs a secondary average over the calculated `revenue` metric. We must ensures that the `revenue` metric is sliced (grouped) and ordered by the Created Month dimension, with a frame of previous 2 rows and the current row.
 3. **Visualize**
 
 :::info
-The key difference between `trailing_period()` and `window_avg()` is that, `trailing_period()` works at the **model** level, and aggregate values along a a date/time dimension. 
+The key difference between `trailing_period()` and `window_avg()` is that, `trailing_period()` works at the time-series level, and ensures that the aggregation is done over a specified time window, regardless the table rows. You can see more details about how it works [here](/as-code/reference/trailing_period#frequently-asked-questions).
 
-On the other hand, `window_avg()` works at the visualization level, and will aggregate rows within the specified window without the need for a date/time dimension. 
+On the other hand, `window_avg()` works at the table rows level, and we must ensure that the table rows contain the correct data for the secondary aggregation to be meaningful. You can see more details about how it works [here](/as-code/reference/window-function).
 
-<!-- TODO: Add link to a doc explaining the difference in more details -->
+Thus,`trailing_period` can handle gap in data. A **trailing period** measure of 2 months will use the calendar months to calculate the moving average. On the other hand, the **window_avg** function will use the previous row and the current row to calculate the moving average.
+
+For example, in the following table with gaps in data, the `trailing_period` function will return different results than the `window_avg` function:
+
+| Month | Revenue | trailing_period | window_avg |
+|-------|---------|-----------------|------------|
+| Jan   | 100     | 100             | 100        |
+| Mar   | 100     | 50              | 100        |
+| Jun   | 100     | 50              | 100        |
+
+Another difference is that `trailing_period` can handle the case where the time dimension are in different grains (e.g. month vs day), while `window_avg` requires the time dimension to be in the same grain for the calculation to be meaningful.
+
+`trailing_period` are also calculated before visual filters are applied, meaning if you data was filtered to only show data from 2022, the average for the first 2 month would still be calculated over the full 3 months if available. `window_avg` on the other hand will only calculate the average over the rows that are visible in the table.
 :::
 
 
@@ -241,8 +255,8 @@ Dataset e_commerce {
     label: 'window_avg - 3M Moving Avg. Revenue'
     type: 'number'
     definition: @aql case(
-      when: window_count() < 3,
-      then: NULL,
+      when: window_count(revenue, -2..0, order: ecommerce_orders.created_at | month()) < 3,
+      then: null,
       else: window_avg(revenue, -2..0, order: ecommerce_orders.created_at | month())
     );;
   }
