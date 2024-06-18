@@ -79,3 +79,26 @@ All date part has a corresponding short-hand truncate function. Examples below w
 **Return type**
 
 `date` or `datetime` depending on the input type.
+
+### date_diff
+```jsx
+date_diff(datetime_part, start, end)
+```
+
+```jsx title="Examples"
+date_diff('day', orders.created_at, @now)
+date_diff('month', orders.created_at, @now)
+```
+
+**Description**
+
+Calculates the difference between two dates in the specified `datetime_part`. The supported parts are:
+- `'day'`: The number of days between the two dates.
+- `'week'`: The number of weeks between the two dates.
+- `'month'`: The number of months between the two dates.
+- `'quarter'`: The number of quarters between the two dates.
+- `'year'`: The number of years between the two dates.
+
+**Return type**
+
+Number
