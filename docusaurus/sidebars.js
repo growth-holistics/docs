@@ -767,6 +767,7 @@ module.exports = {
 
     "as-code/reference/aggregator-functions",
     "as-code/reference/logical-functions",
+    "as-code/reference/math-functions",
     "as-code/reference/time-intelligence-functions",
     "as-code/reference/null-and-zero-functions",
 
