@@ -13,23 +13,17 @@ If you click in a model file, the metadata shows you how the model is used in th
 - The Derived models and  Datasets that included this model.
 - The Relationships and Dependency with other models.
 
-<img alt="Model Metadata" title="" src="https://cdn.holistics.io/docs/model_metadata/model-metadata.png" width="961" height="620" />
+<img alt="Model Metadata" title="" src="https://cdn.holistics.io/docs/v4/modeling/model-metadata.png" width="961" height="620" />
 
 ### Model name
 
 **Model name** is the **unique identifier** of your model within a data warehouse.
 
 - With [Table Models](/docs/table-models) created from database tables, the name is automatically generated and cannot be changed.
-- With [Import Models](/docs/import-models), the name is automatically generated but you can edit it to your likings when using Data Import.
-    
-    Just simply click on **Model name** to rename my import model:
-    
 
-<img alt="Rename my import model" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586765811/Untitled_1_sxwmjp.png" width="2292" height="1370" />
+- As for [Query Model](/docs/query-models.md), you can click on the "Input Model Name" box to name a model when you first created it. Please note that Holistics has not supported renaming a query model after you have created it. 
 
-- As for [Query Model](/docs/query-models.md), you can click on the "Input Model Name" box to name a model when you first created it. Please note that Holistics has not supported renaming a query model after you have created it. .
-
-<img alt="Input Model Name when creating query model" title="" src="https://cdn.holistics.io/docs/data_transform/doc-create-transform-model-edit-name.png" width="1196" height="902" />
+![query model](https://cdn.holistics.io/docs/v4/modeling/query-model.png)
 
 ### Model label
 
@@ -37,13 +31,15 @@ Data Analysts usually name the models their own ways and it's occasionally hard 
 
 **Model label** is the **display name** for the model in *Reporting tab*, meaning that users who use models to build reports in *Reporting tab* will see the label rather than its real name**.**
 
-For example, you could set the label **Categories** to **ecommerce_categories** model by clicking on the text inside the parenthesis (under the model name):
+For example, you could set the label **Users** to **ecommerce_users** model by clicking on the text inside the Label box:
 
-<img alt="Model Label" title="" src="https://cdn.holistics.io/docs/model_metadata/model-label.png" width="967" height="348" />
 
-As a result, this model will be displayed as **Categories** when you’re exploring it in *Reporting tab*:
+![Model Label](https://cdn.holistics.io/docs/v4/modeling/model-label.png)
 
-<img alt="Model Label displays" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586767163/Untitled_4_an1aeg.png" width="1010" height="976" />
+As a result, this model will be displayed as **Users** when you’re exploring it:
+
+![Model Label Preview](https://cdn.holistics.io/docs/v4/modeling/model-label-ds.png)
+
 
 ### Model description
 
@@ -51,7 +47,8 @@ As a result, this model will be displayed as **Categories** when you’re expl
 
 Let’s add a description to your model by clicking on the **Description box**.
 
-<img alt="Model Description" title="" src="https://cdn.holistics.io/docs/model_metadata/model-description.png" width="967" height="363" />
+
+![Model Description](https://cdn.holistics.io/docs/v4/modeling/model-description.png)
 
 ## Metadata for fields
 
@@ -67,17 +64,15 @@ However, similar to models, you can customize field labels to aid data understan
 
 You could change the field label by clicking on the text in **Label** column (beside the model name)
 
-<img alt="Field Label" title="" src="https://cdn.holistics.io/docs/model_metadata/field-label.gif" width="1139" height="628" />
 
-As another way, you could customize or rename the field label in *Reporting* UI conveniently by using our Custom Label:
-
-<img alt="Custom Label" title="" src="https://cdn.holistics.io/docs/model_metadata/custom-label.gif" width="1385" height="852" />
+![Field Label](https://cdn.holistics.io/docs/v4/modeling/field-label.png)
 
 Nevertheless, while it is tempting to write very descriptive field labels, the display space in *Reporting* UI is quite limited. Therefore, it is better to **keep it as concise as possible** and put any additional details into the field's description.
 
 Here's an example of an overly long field label:
 
-<img alt="An overly long field label" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586768542/Untitled_6_rfo5jk.png" width="1262" height="1110" />
+
+![Field Description Preview](https://cdn.holistics.io/docs/v4/modeling/field-description-preview.png)
 
 ### Field description
 
@@ -85,4 +80,4 @@ You can add a description to any field. Any human-readable summary of a column, 
 
 You could add a description to the field by clicking on the **Description box**.
 
-<img alt="Field Description" title="" src="https://cdn.holistics.io/docs/model_metadata/field-description.png" width="820" height="326" />
+![Field Description](https://cdn.holistics.io/docs/v4/modeling/field-description.png)

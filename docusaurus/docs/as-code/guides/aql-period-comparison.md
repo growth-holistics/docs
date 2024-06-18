@@ -147,7 +147,7 @@ import { example_2b } from './aql_period_over_period.js';
 
 
 ## Method 3: Fixed period and fixed granularity {#method-3}
-If you need to compare a specific period to a series of consecutive periods, you can employ the [of_all()](/as-code/reference/exclude) function to fulfill this use case.
+If you need to compare a specific period to a series of consecutive periods, you can employ the [of_all()](/as-code/reference/of_all) function to fulfill this use case.
 
 ```jsx
 	

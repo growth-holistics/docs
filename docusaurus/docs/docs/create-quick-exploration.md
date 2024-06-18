@@ -7,7 +7,7 @@ description: "Learn how you can build custom charts and reports through adding f
 
 You can start exploring and building charts/ reports by adding fields from the Data panel to the **Visualization Settings** panel, and click **Get Result**. As you build a chart, you can add as many fields as necessary, and then move those fields around as you explore your data.
 
-Behind the scene, Holistics will use the metadata from the models and fields to construct a query to be run against your database.
+Behind the scenes, Holistics will use the metadata from the models and fields to construct a query to be run against your database.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/datasets/add-fields.gif" width="1916" height="933" />
 

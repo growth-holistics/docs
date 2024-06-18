@@ -89,6 +89,3 @@ You can set up a Dashboard Period Comparison following these steps:
 - Custom period Comparison
     - You can perform Period Comparison Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
 
-## On the roadmap
-
-- Custom period Comparison for more databases: MySQL, Microsoft SQL Server, Clickhouse.

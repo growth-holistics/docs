@@ -61,7 +61,7 @@ Dashboard demo_func_ecommerce {
 **Horizontally aligned pie charts**. Charts must be arranged horizontally on a row.
 :::
 
-If you drag and drop charts manually, you'd spend quite some time obsessing over pixels to make sure they're perfectly aligned. A more automatic way is to calculate the arrangement automatically. You can use a combination of `AML Constant` and `AML Function` to compute positions given some parameters such as width, height, padding, the number of charts.
+If you drag and drop charts manually, you'd spend quite some time obsessing over pixels to make sure they're perfectly aligned. A more automatic way is to calculate the arrangement automatically. You can use a combination of [AML Constant](/as-code/aml/constant) and [AML Function](/as-code/aml/func) to compute positions given some parameters such as width, height, padding, the number of charts.
 
 
 ```tsx
@@ -134,7 +134,7 @@ Dashboard demo_func_ecommerce {
 
 You can change the variables to change the arrangement of charts automatically.
 
-## Reuse a visualization block with different measures
+## Reuse a visualization block with different metrics
 :::info
 **Multi-data pie charts**. Some charts should display number of total orders, other charts display number of total orders received.
 :::

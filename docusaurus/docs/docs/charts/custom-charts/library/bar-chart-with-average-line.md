@@ -1,5 +1,5 @@
 ---
-title: Bart Chart with Average Line
+title: Bar Chart with Average Line
 ---
 
 ## Repository

@@ -1,5 +1,5 @@
 ---
-title: "Reference Lines (coming soon)"
+title: "Reference Lines"
 description: "Create reference line in Holistics to visually compare your sales against the goal and more."
 ---
 

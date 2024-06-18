@@ -6,7 +6,7 @@ sidebar_label: 'Holistics'
 
 ## Does Holistics store my data?
 
-Please refer to [this documentation](../docs/data-security#does-holistics-store-my-data) for more detail.
+Please refer to [this documentation](/docs/security-compliance/data-security#does-holistics-store-my-data) for more detail.
 
 
 ## Is Holistics a cloud-based or on-premise solution?

@@ -23,7 +23,7 @@ The general workflow to import data from Google Sheets is:
 4. Configure sync settings
 5. Save & Finish.
 
-Behind the scene, Holistics connects through Google Sheets API, download the data and load into a table in the data warehouse. That table is then exposed as a data model in the Holistics modeling layer.
+Behind the scenes, Holistics connects through Google Sheets API, download the data and load into a table in the data warehouse. That table is then exposed as a data model in the Holistics modeling layer.
 
 ## Step-by-step Instructions
 

@@ -4,10 +4,6 @@ description: "How to build pre-filtered dashboard by directly manipulating the d
 image: "https://cdn.holistics.io/docs/url-control/url_parameter_1.png"
 ---
 
-:::warning Coming Soon
-This feature is currently **under development** and is expected to be released in early June 2024.
-:::
-
 ## Introduction
 
 In Holistics, you can filter a dashboard either by using the Filter pane directly on the dashboard or by adding string parameters to the dashboard URL.
@@ -54,7 +50,10 @@ Passing filter parameters via URL query strings is particularly useful in the fo
 
 You can add URL parameters to either the widget URL or the dashboard URL to pre-fill Interactive Controls such as [Filters](/docs/filters), [Period-over-Period Comparison](/docs/dashboard-period-comparison), and [Date Drill](/docs/date-drills).
 
-![Holistics's URL Parameters](https://cdn.holistics.io/docs/url-control/url_parameter_1.png)
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/product-newsletter/june24/url-param.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
+  </video>
+</figure>
 
 URL parameters can be used for both internal dashboards and [shareable links](/docs/delivery/shareable-links).
 

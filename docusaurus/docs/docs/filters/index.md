@@ -34,7 +34,7 @@ Dashboard filters can apply to all widgets on a dashboard, or to a few widgets b
 
 Dashboard filters can be applied universally or selectively to widgets based on settings, and any dataset field can serve as a filter.
 
-### Behind the Scene
+### Behind the scenes
 
 1. This example creates a **Country** filter, linking it to the fields **GMV** and **Registered User** in 2 reports.<br />
 2. The filter connects to the model field `countries.country_name` <br />
@@ -70,7 +70,7 @@ Please follow the links to the docs page for detailed information about each fil
 
 - **Operator**: specify the comparison type, for example IS, IS NOT...
 - **Value**: the value of the filter. The value you can select/input depends on the [data type](/docs/data-types.md) of the filter.
-- **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years.
+- **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png" width="703" height="243" />
 

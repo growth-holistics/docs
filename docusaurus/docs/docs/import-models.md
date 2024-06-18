@@ -19,7 +19,7 @@ Under the hood, an Import Model is a data model coupled with an Extract-Load mec
 
 ## How It Works
 
-When creating an Import Model, this is what happens behind the scene:
+When creating an Import Model, this is what happens behind the scenes:
 
 1. Holistics connects to your third-party source via its API and extracts the requested data.
 2. The downloaded data is then inserted into a destination table in your data warehouse.

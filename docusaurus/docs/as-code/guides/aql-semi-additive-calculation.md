@@ -10,7 +10,7 @@ A grasp of these concepts will help you understand this documentation better:
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
 - [aggregator-functions](/as-code/reference/aggregator-functions)
 - [where](/as-code/reference/where)
-- [of_all](/as-code/reference/exclude)
+- [of_all](/as-code/reference/of_all)
 - [unique](/as-code/reference/unique)
 - [select](/as-code/reference/select)
 
@@ -20,9 +20,9 @@ A grasp of these concepts will help you understand this documentation better:
 
 Any calculations can be either Additive, Semi-additive, or Non-additive. 
 
-- **Additive Measures**: are measures that can be aggregated (or summed) across all the Dimensions that are use with it. For example, the Total Order Items of a Year is the SUM of Total Order Items of each individual Months in that Year.
-- **Non-additive Measures**: are measures that cannot be aggregated (or summed) across any of the dimensions. For example, the Distinct Count of Products over a year is not the Sum of the Distinct Count Products of Each Month in that Year.
-- **Semi-additive Measures**: are measures can be aggregated across some dimensions, but not all dimensions. A typical example that can be referred in the Example below
+- **Additive Metrics**: are metrics that can be aggregated (or summed) across all the Dimensions that are use with it. For example, the Total Order Items of a Year is the SUM of Total Order Items of each individual Months in that Year.
+- **Non-additive Metrics**: are metrics that cannot be aggregated (or summed) across any of the dimensions. For example, the Distinct Count of Products over a year is not the Sum of the Distinct Count Products of Each Month in that Year.
+- **Semi-additive Metrics**: are metrics can be aggregated across some dimensions, but not all dimensions. A typical example that can be referred in the Example below
 
 ## Example: Bank Balance
 

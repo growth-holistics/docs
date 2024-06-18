@@ -34,7 +34,7 @@ Sometimes when executing the query, you may encounter this error:
 ```
 Access denied for user 'holistics'@'%' to database 'mydb'
 ```
-The reason is that behind the scene Holistics also needs permission to run a [CREATE TEMPORARY TABLE](https://dev.mysql.com/doc/refman/8.0/en/create-temporary-table.html) query to interpret your query result's data types.
+The reason is that behind the scenes Holistics also needs permission to run a [CREATE TEMPORARY TABLE](https://dev.mysql.com/doc/refman/8.0/en/create-temporary-table.html) query to interpret your query result's data types.
 
 ```sql
 CREATE TEMPORARY TABLE `TEMP_TYPES` SELECT * FROM (<you query here>) A LIMIT 0;

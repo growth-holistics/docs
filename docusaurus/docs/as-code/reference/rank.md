@@ -1,18 +1,20 @@
 ---
 title: 'rank'
+description: >
+  AQL Window Function: A window function that returns the rank of rows within a
+  partition of a table. Tie values are assigned the same rank. The next rank in
+  the sequence is not consecutive. E.g. 1, 1, 3, 4, 4, 6, ...
 ---
+
+:::tip Knowledge Checkpoint
+Readings that will help you understand this documentation better:
+- [Window Functions Overview](/as-code/reference/window-function)
+:::
 
 ## Definition
 A window function that returns the rank of rows within a partition of a table. Tie values are assigned the same rank. The next rank in the sequence is not consecutive. E.g. 1, 1, 3, 4, 4, 6, ...
 
 To get consecutive rank, use [dense_rank](/as-code/reference/dense_rank).
-
-:::caution
-Since `rank` ranks rows within the same table, it is only allowed to be used in a Row-Level Context, such as:
-- [Dimension](/as-code/reference/type-dimension) definition. Which rank against all rows in the model.
-- [Measure](/as-code/reference/type-measure) in an exploration. Which rank against all rows in the exploration.
-- Inside functions that evaluate your expression against each row of a table, such as [select()](/as-code/reference/select), [filter()](/as-code/reference/filter), etc.
-:::
 
 **Syntax**
 ```jsx

@@ -147,14 +147,24 @@ module.exports = {
     },
 
 
-    // ===== Version Control =====
-    {type: "html", value: "<b>Version Control<b>", className: "title",},
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
     {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
     "as-code/git-version-control/branch-management",
     "as-code/git-version-control/version-restore",
     "as-code/git-version-control/resolve-merge-conflicts",
     "as-code/git-version-control/external-git",
     "as-code/git-version-control/code-review",
+    {
+      type: "category",
+      label: "Continuous Integration & Deployment (CI/CD)",
+      items: [
+        "docs/continuous-integration/index",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/pr-workflow-auto-deploy",
+      ],
+    },
     // Git basic?
     
     // ===== Data Exploration =====
@@ -193,7 +203,8 @@ module.exports = {
        "as-code/canvas-dashboard/interact-with-canvas-dashboard",
        "as-code/canvas-dashboard/dashboard-themes",
        "as-code/canvas-dashboard/reusable-components",
-       "as-code/canvas-dashboard/build-similar-dashboards"
+       "as-code/canvas-dashboard/build-similar-dashboards",
+       "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
       ]
     },
     {
@@ -230,6 +241,7 @@ module.exports = {
         "docs/running-total",
         "docs/trend-line",
         "docs/reference-line",
+        "docs/percent-of-total",
       ],
     },
     {
@@ -273,25 +285,54 @@ module.exports = {
     {type: "doc", id: "docs/embedded-analytics/index", label: "Introduction"},
     {
       type: "category", 
-      label: "How-tos",
+      label: "Setting up",
       items: [
-        {type: "doc", id: "docs/how-to-embed-your-holistics-dashboard",},
-        {type: "doc", id: "docs/embedded-analytics/integrate-into-application",},
-        {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
-        ]
+        {type: "doc", id: "docs/embedded-analytics/how-to-embed-your-holistics-dashboard",},
+        {type: "doc", id: "docs/embedded-analytics/other-configurations",},
+        {type: "doc", id: "docs/embedded-analytics/controls-settings", label: "Controls Settings",},
+        {type: "doc", id: "docs/embedded-analytics/permission-settings",},
+      ]
     },
     {
       type: "category",
-      label: "Settings",
+      label: "Other Features",
       items: [
-        {type: "doc", id: "docs/embedded-analytics/other-configurations",},
-        {type: "doc", id: "docs/embedded-analytics/permission-settings",},
-        {type: "doc", id: "docs/embedded-analytics/filter-display-settings",},
+        {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
+        {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
       ]
     },
-    {type: "doc", id: "docs/embedded-analytics/security",},
-    {type: "doc", id: "docs/embedded-analytics/embed-workers",},
+    {
+      type: "category",
+      label: "How it works",
+      items: [
+        {type: "doc", id: "docs/embedded-analytics/embed-workers",},
+        {type: "doc", id: "docs/embedded-analytics/ea-authentication",},
+      ]
+    },
+    {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},
+
+    // ===== Security & Legal Compliance =====
+    {type: "html", value: "<b>Security & Legal Compliance<b>", className: "title"},
+    {type: "doc", id: "docs/security-compliance/intro", label: "Introduction"},
+    {type: "doc", id: "docs/security-compliance/data-security"},
+    {type: "doc", id: "docs/security-compliance/gdpr"},
+    {type: "doc", id: "docs/security-compliance/data-processing-agreement"},
+    
+    {
+      type: "category", 
+      label: "DPA Annexes", 
+      items: [
+        {type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter"},
+        {type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures"},
+        {type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors"},
+      ]
+    },
+    
+    {type: "doc", id: "docs/security-compliance/privacy-policy"},
+    {type: "doc", id: "docs/security-compliance/terms-of-service"},
+    {type: "doc", id: "docs/security-compliance/responsible-disclosure"},
+
 
     // ===== Management =====
     {type: "html", value: "<b>Management<b>", className: "title"},
@@ -407,22 +448,6 @@ module.exports = {
         "docs/customer-support/training-calls",
         "docs/customer-support/share-usage-data",
         "docs/data-retention-period",
-      ],
-    },
-    {
-      type: "category",
-      label: "Security & Compliance",
-
-      // link: { type: 'doc', id: 'docs/security-and-compliance' },
-
-      items: [
-        "docs/security-and-compliance",
-        "docs/data-security",
-        "docs/gdpr",
-        "docs/data-processing-agreement",
-        "docs/privacy-policy",
-        "docs/terms-of-service",
-        "docs/responsible-disclosure",
       ],
     },
     {type: "doc", id: "docs/data-centers"},
@@ -571,11 +596,24 @@ module.exports = {
       link: { type: "doc", id: "as-code/data-format" },
       items: ["as-code/date-format", "as-code/number-format"],
     },
+    "as-code/aml/types",
     {
       type: "category",
       label: "AML Reusability",
       items: [
-        "as-code/aml/extend"
+        "as-code/aml/constant",
+        "as-code/aml/func",
+        "as-code/aml/extend",
+        "as-code/aml/string-interpolation",
+        {
+          type: "category",
+          label: "Use Cases",
+          items: [
+            "as-code/canvas-dashboard/reusable-components",
+            "as-code/canvas-dashboard/build-similar-dashboards",
+            "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+          ]
+        },
       ]
     },
 
@@ -706,6 +744,7 @@ module.exports = {
         "as-code/reference/trailing_period",
       ],
     },
+    "as-code/reference/window-function",
     {
       type: "category",
       label: "Window Functions",
@@ -728,10 +767,11 @@ module.exports = {
 
     "as-code/reference/aggregator-functions",
     "as-code/reference/logical-functions",
+    "as-code/reference/math-functions",
     "as-code/reference/time-intelligence-functions",
     "as-code/reference/null-and-zero-functions",
 
-    {type: "html", value: "<b>Use cases<b>", className: "title"},
+    {type: "html", value: "<b>Use Cases<b>", className: "title"},
     "as-code/guides/aql-percent-of-total",
     "as-code/guides/aql-cohort-analysis",
     "as-code/guides/aql-customer-order-frequency",

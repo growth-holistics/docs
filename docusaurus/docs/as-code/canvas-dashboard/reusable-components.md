@@ -5,10 +5,12 @@ sidebar_label: Build Reusable Dashboard Components
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-## Introduction
 With Canvas Dashboard, you can define reusable visuals and components within the dashboard. This doc goes through a simple example to demonstrate the reusability capability.
-The Setup
-Let’s say you have a dashboard with the following syntax:
+
+## The Setup
+
+Let's say you have a dashboard with the following syntax:
+
 ```tsx
 Dashboard {
   // metadata
@@ -61,7 +63,7 @@ Dashboard {
 ```
 
 ## Reusing Block and Filters
-You can reuse block and filter like so:
+You can reuse block and filter with [AML Constant](/as-code/aml/constant) like so:
 ```tsx
 const myviz = VizBlock {
   label: 'A pie chart'
@@ -99,7 +101,7 @@ Dashboard {
 ```
 
 ## Parameterizing components
-You can also use Func to parameterize your component, like so:
+You can also use [Func](/as-code/aml/func) to parameterize your component, like so:
 ```tsx
 Func myvizBlockWithDataset(dataset: String) {
   VizBlock {

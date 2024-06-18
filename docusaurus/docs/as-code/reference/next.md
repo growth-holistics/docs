@@ -1,20 +1,20 @@
 ---
 title: next
+description: >
+  AQL Window Function: A window function that returns the value of the next row
+  at an offset relative to the current row.
 ---
 
-## Definition
-A window function that returns the value of the next row in a offset relative to the current row.
-
-:::caution
-Since `next` finds rows within the same table, it is only allowed to be used in a Row-Level Context, such as:
-- [Dimension](/as-code/reference/type-dimension) definition. Which find in all rows in the model.
-- [Measure](/as-code/reference/type-measure) in an exploration. Which find in all rows in the exploration.
-- Inside functions that evaluate your expression against each row of a table, such as [select()](/as-code/reference/select), [filter()](/as-code/reference/filter), etc.
+:::tip Knowledge Checkpoint
+Readings that will help you understand this documentation better:
+- [Window Functions Overview](/as-code/reference/window-function)
 :::
+
+## Definition
+A window function that returns the value of the next row at an offset relative to the current row.
 
 **Syntax**
 ```jsx
-next(expr)
 next(expr, offset, order: order_expr, ...)
 next(expr, offset, order: order_expr, ...)
 next(expr, offset, order: order_expr, ..., reset: partition_expr, ...)
@@ -22,7 +22,6 @@ next(expr, offset, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
 ```jsx title="Examples"
-next(count(users.id))
 next(count(users.id), order: count(users.id) | desc())
 next(count(users.id), 2, order: users.created_at | month())
 next(count(users.id), 4, order: users.created_at | month(), reset: users.gender)
