@@ -1,8 +1,7 @@
 ---
 title: "Time Intelligence Functions"
+description: "All time intelligence functions available in AQL."
 ---
-
-This type of function is used to process date/datetime value.
 
 ---
 ### epoch

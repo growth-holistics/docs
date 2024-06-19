@@ -1,5 +1,6 @@
 ---
 title: "Mathematical Functions"
+description: "All mathematical functions available in AQL."
 ---
 
 
