@@ -4,6 +4,10 @@ redirects:
   # 2024-06
   - src: /as-code/reference/exclude
     dst: /as-code/reference/of_all
+  - src: /tutorials/using-pre-aggregations
+    dst: /tutorials/using-aggregate-awareness
+  - src: /as-code/pre-aggregation
+    dst: /as-code/aggregate-awareness
 
   # 2024-05
   - src: /as-code/canvas-dashboard/page-themes
