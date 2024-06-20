@@ -338,7 +338,7 @@ The Database only has to
 * Take **17.010ms** in total (> 200 times faster)
 
 #### 4. Bonus!
-As shown above, Holistics Aggregate Awareness is relationship-aware and can leverage the Dataset Relationships to make the most out of your Pre-Aggregations.
+As shown above, Holistics Aggregate Awareness is relationship-aware and can leverage the Dataset Relationships to make the most out of your Pre-Aggregates.
 
 Using the exact same Pre-Aggregate `aggregated_quantity` that we defined earlier, we can also efficiently perform many other explorations such as:
 

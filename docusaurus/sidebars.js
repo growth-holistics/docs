@@ -123,7 +123,7 @@ module.exports = {
         "as-code/aml/dataset",
         "docs/relationships-in-dataset",
         "as-code/dataset-view",
-        "as-code/pre-aggregation",
+        "as-code/aggregate-awareness",
       ],
     },
     {type: "doc", id: "as-code/reporting-validation", label: "Validate Reports"},
@@ -801,7 +801,7 @@ module.exports = {
             "tutorials/add-custom-fields",
             "tutorials/create-explore-dataset",
             "tutorials/add-relationships",
-            "tutorials/using-pre-aggregations",
+            "tutorials/using-aggregate-awareness",
           ],
         },
         {
