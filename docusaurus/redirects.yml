@@ -8,6 +8,8 @@ redirects:
     dst: /tutorials/using-aggregate-awareness
   - src: /as-code/pre-aggregation
     dst: /as-code/aggregate-awareness
+  - src: /docs/dashboards/reusable-components
+    dst: /as-code/canvas-dashboard/reusable-components
 
   # 2024-05
   - src: /as-code/canvas-dashboard/page-themes
