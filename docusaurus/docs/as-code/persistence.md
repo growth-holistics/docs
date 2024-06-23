@@ -161,7 +161,7 @@ const schedules = [
 ]
 ```
 :::info
-  Please note that the `schedules.aml` file must be stored at the **root directory** of your project. 
+  Please note that the `schedules.aml` file must be stored in the **root directory** of your project. 
 :::
 
 Holistics will scan the file `schedules.aml` and rely on the model name plus its corresponding schedule to build the related persisted table at the time set.
