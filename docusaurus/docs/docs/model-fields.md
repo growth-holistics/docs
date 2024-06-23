@@ -10,9 +10,7 @@ import Admonition from '@theme/Admonition';
 
 Each data model in Holistics has two types of field:
 
-- **Dimensions**: These are non-aggregating fields in a model. Dimensions can be:
-  - **Base Dimensions:** created directly from the underlying table's columns
-  - **Custom Dimensions:** created by by using **non-aggregate functions** to transform other dimensions
+- **Dimensions**: These are **non-aggregated fields** in a model which can refer directly to the underlying table's columns, or is created using non-aggregate functions to transform other dimensions.
 - **Measures**: These are created by using **aggregate functions** (SUM, COUNT, etc) and do not need to pre-define grouping dimension. Instead, the grouping will be added dynamically to the generated SQL when you combine Dimensions and Measures.
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="3006" height="1244" /> -->
@@ -22,22 +20,16 @@ Each data model in Holistics has two types of field:
 <img alt="" title="" src="https://cdn.holistics.io/docs/v4/modeling/model-fields-dimensions.png" width="979" height="318"/>
 
 
-### Base Dimensions
+### Adding new dimensions
 
-When creating a new Table Model or Query Model using Holistics's GUI, the model will be initialized with some Base Dimensions.
+  
+When creating a new Table Model or Query Model using Holistics's GUI, the model will be initialized with some dimensions:
 - In the case of Table Model, the dimensions represent the underlying columns of the table in the database
 - In the case of Query Model, the dimensions represent the columns in the result of your SQL
 
-When you add a new column to the underlying table or query, you can click **Refresh Model** to automatically update the model with the new fields.
+When you add a new column to the underlying table or query, you can click **Refresh Model** to automatically create new dimensions for them.
 
-
-### Adding new Custom Dimensions
-
-  <Admonition type="info">
-        <p>  Please refer to <a href="/as-code/aml/field#dimension">AML Dimension Reference</a> to learn more about all available parameters and their example usage.</p>
-  </Admonition>
-  
-To add a Custom Dimension in your Data Model: 
+Dimensions can also be added manually:
 
 1. Go to the model view UI, click **Add -> Custom Dimension**,
 2. Input field name and SQL formula.
@@ -48,6 +40,7 @@ To add a Custom Dimension in your Data Model:
   </video>
 </figure>
 
+Below is the general form of the dimension's syntax:
 
 ```jsx
 dimension dimension_name {
@@ -59,9 +52,14 @@ dimension dimension_name {
 }
 ```
 
-### When to use Custom Dimensions
+:::info
+Please refer to [AML Dimension Reference](/as-code/aml/field#dimension) to learn more about all available parameters and their example usage.
+:::
 
-Some common scenarios you might use custom dimensions:
+
+### When to manually add dimensions
+
+Some common scenarios you might want to manually defined dimensions:
 
 - To discretize a field with continuous value:
 
@@ -90,11 +88,11 @@ Some common scenarios you might use custom dimensions:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v4/modeling/model-fields-measures.png" width="801" height="353"/>
 
-### Adding Measures
+### Adding new measures
 
-<Admonition type="info">
-    <p>  Please refer to <a href="/as-code/aml/field#measure">AML Measure Reference</a> to learn more about all available parameters and their example usage.</p>
-</Admonition>
+:::info
+Please refer to [AML Measure Reference](/as-code/aml/field#measure) to learn more about all available parameters and their example usage.
+:::
   
 To add a Measure in your Data Model: 
 
@@ -124,7 +122,7 @@ measure measure_name {
  }
 ```
 
-### When to use Measures
+### When to use measures
 
 Measure is suitable when you have a complicated logic that the basic aggregation in the Exploration UI cannot satisfy. For example: 
 
@@ -173,5 +171,5 @@ COUNT(
 
 ## Important Notes
 
-- SQL-based custom fields can only refer to fields **within the same model**. If you need to create a cross-model field, you can use a [Query Model](/docs/query-models) to join the related models and combine fields in the SQL. Alternatively, you can use Holistics's [Cross-model Calculation feature](/as-code/guides/aql-cross-model-calculation)
-- The value of Custom Dimensions and Measures are calculated **at run time**, and When you use Persistence feature, they are not recorded into your database.
+- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a cross-model field, you can use a [Query Model](/docs/query-models) to join the related models and combine fields in the SQL. Alternatively, you can use Holistics's [Cross-model Calculation feature](/as-code/guides/aql-cross-model-calculation)
+- The value of manually defined dimensions and measures are calculated **at run time**, and when you use Persistence feature, they are not recorded to your database.
