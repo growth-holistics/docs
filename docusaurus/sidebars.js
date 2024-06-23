@@ -580,7 +580,6 @@ module.exports = {
           label: "Query Model",
           link: { type: "doc", id: "as-code/aml/query-model" },
           items: [
-            "as-code/query-parameters",
             "as-code/persistence",
           ]
         },
@@ -605,6 +604,7 @@ module.exports = {
         "as-code/aml/func",
         "as-code/aml/extend",
         "as-code/aml/string-interpolation",
+        "as-code/query-parameters",
         {
           type: "category",
           label: "Use Cases",
