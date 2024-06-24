@@ -11,7 +11,7 @@ With Canvas Dashboard, you can define reusable visuals and components within the
 
 Let's say you have a dashboard with the following syntax:
 
-```tsx
+```tsx title="my_canvas_dashboard.page.aml"
 Dashboard {
   // metadata
   title: 'My Canvas Dashboard'
@@ -64,7 +64,7 @@ Dashboard {
 
 ## Reusing Block and Filters
 You can reuse block and filter with [AML Constant](/as-code/aml/constant) like so:
-```tsx
+```tsx title="my_reusable_blocks.aml"
 const myviz = VizBlock {
   label: 'A pie chart'
   viz: PieChart {
@@ -90,7 +90,7 @@ const myfilter = FilterBlock {
 ```
 Then you can create a new dashboard
 
-```tsx
+```tsx title="my_canvas_dashboard.page.aml"
 Dashboard {
   title: 'My reused Dashboard'
 
@@ -102,7 +102,7 @@ Dashboard {
 
 ## Parameterizing components
 You can also use [Func](/as-code/aml/func) to parameterize your component, like so:
-```tsx
+```tsx title="my_functions.aml"
 Func myvizBlockWithDataset(dataset: String) {
   VizBlock {
     label: 'A pie chart'
@@ -120,10 +120,10 @@ Func myvizBlockWithDataset(dataset: String) {
 }
 ```
 and use it like this
-```tsx
+```tsx title="my_canvas_dashboard.page.aml"
 Dashboard {
 ...
-  block viz1: myvizBLockWithDataset('tenant_user')
+  block v1: myvizBLockWithDataset('tenant_user')
 ...
 }
 ```
