@@ -26,24 +26,31 @@ This documentation provides a comprehensive guide on connecting Databricks to Ho
 
 For further insights, we recommened reading about [Databricks permission](https://docs.databricks.com/en/data-governance/unity-catalog/index.html#what-is-unity-catalog).
 
+## Obtain Databricks Connection Details
+Obtain these details by following [Databricks Doc](https://docs.databricks.com/en/integrations/compute-details.html).  
+You will need these details when creating Databricks data source [below](#connect-databricks-to-holistics-as-a-data-source).
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/databricks/databricks-connection-details.png" width="2003" height="907" />
+
 ## Connect Databricks to Holistics as a data source
 
 From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
 
-<img src="https://cdn.holistics.io/docs/connection_settings/databricks/data-source-menu.png" width="400" height="400"></img>
+<img src="https://cdn.holistics.io/docs/connection_settings/databricks/data-source-menu.png" width="400" height="656" style={{ width: 300 }}></img>
 
-Click **New Data Source** button, and select **Databricks** as the database type. Then fill in the form, you can find this connection details by following [Databricks’s Retrieve Connection Details doc](https://docs.databricks.com/en/integrations/jdbc-odbc-bi.html#retrieve-the-connection-details).
+Click **New Data Source** button and fill in the details:
 
-- **Display Name** - Provide a name for the connection.
-- **Host** - Enter the Databricks hostname without the http prefix. 
+<img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/databricks/databricks-data-source.png" width="1201" height="1606" style={{ width: 600 }} />
 
-    For example, if your host is `https://dbc-a1b2345c-d6e7.cloud.databricks.com`, you should input: 
-    `dbc-a1b2345c-d6e7.cloud.databricks.com`.
-- **Port** - The default is 443.
-- **Usersname** - Databricks username for dedicated Holistics user.
-- **Password** - Databricks password for dedicated Holistics user.
-- **HTTP Path** - Databricks compute resources URL
-- **Catalog** - Databricks catalog
+- **Database Type**: Select **Databricks**.
+- **Display Name**: Provide a name for your connection.
+- **Host**: Databricks Server hostname (from [Databricks Connection Details](#obtain-databricks-connection-details))
+- **Port**: Databricks Port (from [Databricks Connection Details](#obtain-databricks-connection-details))
+- **Username**: Databricks username of the dedicated Holistics user (created [above](#create-databricks-personal-access-token-for-holistics)).
+  * **NOTE**: If you are using Personal Access Token, input the text `token` in this field.
+- **Password**: Databricks Personal Access Token or password of the dedicated Holistics user (created [above](#create-databricks-personal-access-token-for-holistics)).
+- **HTTP Path**: Databricks HTTP path (from [Databricks Connection Details](#obtain-databricks-connection-details))
+- **Catalog**: The Databricks Catalog that you want to connect Holistics to.
 
 
 Click on **Test connection** to ensure the connection works, and then **Save** to complete the process.
