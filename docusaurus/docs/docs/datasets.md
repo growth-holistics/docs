@@ -59,7 +59,7 @@ You also have the option to create a Dataset directly from Data Models to explor
 
 
 <Admonition type="info">
-  <p>  Please refer to <a href="as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available parameters and their example usage.</p>
+  <p>  Please refer to <a href="/as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available parameters and their example usage.</p>
 </Admonition>
 
 Go to **Modeling 4.0** tab and create a new dataset in your AML project.
@@ -71,12 +71,18 @@ Your AML Dataset file will typically have the format `my_dataset_name.dataset.am
 
 ## Dataset syntax
 
-The syntax of Dataset includes 4 main components:
+<Admonition type="info">
+  <p>  Please refer to <a href="/as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available syntax.</p>
+</Admonition>
+
+The syntax of Dataset includes 5 main components:
 
 - Dataset metadata: dataset labels, descriptions, owners
 - Data Source reference: users' exploration activities will use this source
 - Data models included
-- Relationship
+- [Relationship](/as-code/aml/relationship)
+- [Metric](/as-code/amql/defining-aql#aql-metrics)
+
 
 <!-- ```jsx
 // 1. Import relevant AML model files to your dataset
@@ -105,6 +111,7 @@ Dataset dataset_name {
     // define one-to-one relationship
     relationship(model_a.field_name - model_b.field_name, true)
   ]
+
 }
 ``` -->
 
@@ -131,10 +138,23 @@ Dataset dataset_name {
     // Define one-to-one relationship
     relationship(model_a.field_name - model_b.field_name, true)
   ]
+
+  // 4. Define AQL Metrics here
+  metric aql_metric1 {
+    label: 'AQL Metric Label'
+    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
+    description: 'AQL Metric description'
+    definition: @aql
+      // AQL definition here
+    ;;
+  }
+
+  metric aql_metric2 {
+    // Metric definition here
+  }
 }
 ```
 
-For more information about **relationship syntax**, please go to this [doc](/as-code/aml/relationship)
 
 
 <!-- To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.

@@ -120,7 +120,6 @@ module.exports = {
       label: "Build Datasets",
       items: [
         {type: "doc", label: "Datasets Basics", id: "docs/datasets"},
-        "as-code/aml/dataset",
         "docs/relationships-in-dataset",
         "as-code/dataset-view",
         "as-code/aggregate-awareness",
