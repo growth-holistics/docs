@@ -96,7 +96,7 @@ module.exports = {
           items: [
             {
               type: "category",
-              label: "Holistics Expression",
+              label: "Holistics Expression (Legacy)",
               // link: { type: 'doc', id: 'docs/expression/intro' },
               items: [
                 "docs/expression/intro",
