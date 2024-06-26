@@ -80,8 +80,8 @@ The syntax of Dataset includes 5 main components:
 - Dataset metadata: dataset labels, descriptions, owners
 - Data Source reference: users' exploration activities will use this source
 - Data models included
-- [Relationship](/as-code/aml/relationship)
-- [Metric](/as-code/amql/defining-aql#aql-metrics)
+- [Relationships](/as-code/aml/relationship) between data models
+- [Metrics](/as-code/amql/defining-aql#aql-metrics) (optional) - cross-model aggregation definitions
 
 
 <!-- ```jsx

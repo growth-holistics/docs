@@ -20,47 +20,13 @@ import TabItem from '@theme/TabItem';
 
 Dataset syntax defines the Dataset inside a project which will be then deployed to production as Ready-to-explore Dataset for end users to explore and get insights.
 
-The syntax of Dataset includes 4 main components
+The syntax of Dataset includes 5 main components
 
 - Dataset metadata: dataset labels, descriptions, owners
 - Data Source reference: users' exploration activities will use this source
 - Data models included
-- Relationship
-
-<!-- ## Dataset syntax
-
-```jsx
-import 'path/to/model_a.model.aml' { model_a }
-import 'path/to/model_b.model.aml' { model_b }
-
-Dataset dataset_name {
-  label: 'Dataset Label'
-  description: "Dataset description here"
-  owner: 'your_email@domain.com'
-
-  data_source_name: 'data_source_name'
-
-  models: [
-    model_a,
-    model_b
-  ]
-
-  relationships: [
-    // Relationship syntax go here
-
-    // relationship between model_a and model_b is many to one
-    rel(rel_expr: model_a.field_name > model_b.field_name, active: true, direction: 'two_way')
-
-    // relationship between model_a and model_b is one to one
-    rel(rel_expr: model_a.field_name - model_b.field_name, active: true, direction: 'two_way')
-
-  ]
-
-}
-```
-
-For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md) -->
-
+- Relationships
+- Metrics
 
 ## Parameter definition
 
@@ -75,6 +41,7 @@ data_source_name    | Specify the database that Holistics will execute the gener
 relationships       | Specify relationship and their configuration among added models
 models              | Specify which models will be used in the dataset
 view                | Define how models and fields are displayed in Preview / Dataset Exploration
+metric              | Define metrics to be used in the dataset
 
 ## Dataset syntax example
 ```jsx
@@ -93,10 +60,24 @@ Dataset demo_ecommerce {
     ecommerce_cities,
     ecommerce_countries
   ]
+
   relationships: [
     // define relationship between orders and users is many to one
     relationship(ecommerce_cities_ecommerce_countries, true)
   ]
+
+  metric aql_metric1 {
+    label: 'AQL Metric Label'
+    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
+    description: 'AQL Metric description'
+    definition: @aql
+      // AQL definition here
+    ;;
+  }
+
+  metric aql_metric2 {
+    // Metric definition here
+  }
 }
 ```
 **The output**
