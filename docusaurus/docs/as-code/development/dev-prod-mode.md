@@ -1,14 +1,11 @@
 ---
-title: "Development Mode, Production Mode and Deploy"
+title: "Development Mode, Production Mode and Deployment"
+description: "Different view modes in Holistics's AML studio for codes in development and production."
 ---
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+## Introduction
 
-:::info
-
-If you're familiar with git, each Holistics project has an associated Git repository. Switching between Production and Development Mode is basically switching from production branch and non-production branch of your repository.
-
-:::
+In Holistics, **Development Mode** and **Production Modes** are two views of your analytics code base that you can toggle in the Modeling page.
 
 <video src="https://cdn.holistics.io/docs/as-code/Development-Mode.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,

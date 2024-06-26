@@ -35,9 +35,12 @@ Holistics currently support the following SQL databases:
 - Presto
 - Snowflake
 
-(For list of features we supported for each database, [click here](/docs/connect/databases-supported.md))
+For a list of features we supported for each database, please refer to the dedicated [Supported Databases doc](/docs/connect/databases-supported).
 
-**For non-SQL data sources:** we support Google Sheets and CSV/Excel. However, you need to have a SQL database, and use Holistics to [load data](../../guides/consolidate-data-from-different-sources) from these sources into your SQL database.
+:::info Regarding non-SQL data sources
+We support Google Sheets and CSV/Excel. However, you need to have a SQL database, and use Holistics to [load data](../../guides/consolidate-data-from-different-sources) from these sources into your SQL database.
+:::
+
 
 ## FAQs
 
@@ -55,3 +58,6 @@ Since Holistics is a cloud-based application, you will either need a public acce
 
 Or you can consider using something like [ngrok](https://ngrok.com/) for testing purpose.
 
+### I don't have a SQL database, what should I do?
+
+Please refer to our dedicated [I Don't Have a SQL Database](/docs/connect/dont-have-sql-database) doc.

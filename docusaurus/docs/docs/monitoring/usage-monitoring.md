@@ -1,6 +1,7 @@
 ---
 title: 'Usage Monitoring'
 description: "Usage Monitoring is a real-time tool that displays internal monitoring metrics related to the usage and activities of your organization’s dashboards."
+slug: /docs/usage-monitoring
 ---
 
 :::caution Note 
@@ -53,7 +54,7 @@ The Usage Monitoring dashboard offers several interactive features, which are us
 
 - **Time range filter**: you can edit the value for your desired time range of data.
 :::info
-According to our [**Data Rentention Policy**](data-retention-period), Holistics will retain your data for **180 days** before removing it from the system. Therefore, there will be no usage data prior to this 180-day mark.
+According to our [**Data Rentention Policy**](/docs/data-retention-period), Holistics will retain your data for **180 days** before removing it from the system. Therefore, there will be no usage data prior to this 180-day mark.
 :::
 - You can also use [**Cross-filtering**](https://docs.holistics.io/docs/cross-filtering) feature to interact with the data points.
 
@@ -77,4 +78,4 @@ You can download the data (Excel, CSV) of Usage Monitoring dashboard & its widge
 
 ## Data Retention Period
 
-Please refer to our [Data Retention Policy](data-retention-period) for more information.
+Please refer to our [Data Retention Policy](/docs/data-retention-period) for more information.

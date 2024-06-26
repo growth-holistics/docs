@@ -6,10 +6,8 @@ id: data-source-management
 
 ## Manage your Data Connections in Holistics
 
-<p>If you want to access and manage your Data Connections in Holistics, go to <a href="https://secure.holistics.io/manage/data_sources" target="_blank">Setting > Data Sources</a>
+<p>To manage all of your your Data Connections in Holistics, go to <a href="https://secure.holistics.io/manage/data_sources" target="_blank">Setting > Data Sources</a>.
 </p>
-
-
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/ca7219d-dataSource.png" width="705" height="477" />
 

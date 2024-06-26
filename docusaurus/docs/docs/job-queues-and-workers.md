@@ -246,7 +246,7 @@ Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>creat
 ### Monitoring
 
 :::info
-To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](job-monitoring).
+To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](/docs/job-monitoring).
 :::
 
 ## FAQs

@@ -87,10 +87,12 @@ You can open an existing scheduled report for editing or deleting by following t
 3. Make your desired changes and click **Save**.
 
 
-## Disable data download
+## Disable Data Download
 
-We understand that data security is always a top-priority concern, especially for large organizations. With Holistics, you can prevent users from download data. As this is an Enterprise feature, please contact us at [support@holistics.io](mailto:support@holistics.io) to implement this.
+We understand that data security is always a top-priority concern, especially for large organizations. 
+
+Since Disable Data Download feature is available in our **Security Compliance Suite (SCS)** and **Enterprise** plans, please contact us at [support@holistics.io](mailto:support@holistics.io) to implement this.
 
 ## Row limits on export operations
 
-Please refer to this [docs](../default-configurations#data-exploration--export) to know the maximum number of rows you can export.
+Please refer to the [Data Exploration & Export doc](/docs/default-configurations#data-exploration--export) to know the maximum number of rows you can export.

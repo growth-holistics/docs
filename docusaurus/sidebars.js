@@ -35,22 +35,11 @@ module.exports = {
       type: "category",
       label: "Connecting Database",
       items: [
-        "docs/connect/connect",
+        {type: "doc", id: "docs/connect/connect"},
+        {type: "doc", id: "docs/connect/databases-supported"},
         {
           type: "category",
-          label: "Direct Connection",
-          link: { type: "doc", id: "docs/connect/connect-direct" },
-          items: [
-            "docs/connect/ip-whitelisting",
-            "docs/connect/allow-remote-connections",
-          ],
-        },
-        "docs/connect/connect-tunnel",
-        "docs/connect/create-db-user",
-        "docs/connect/databases-supported",
-        {
-          type: "category",
-          label: "By DBs",
+          label: "DB-specific guides",
           items: [
             "docs/connect/databases/amazon-athena",
             "docs/connect/databases/azure-mssql",
@@ -60,15 +49,29 @@ module.exports = {
             "docs/connect/databases/sql-server",
           ],
         },
+        {type: "doc", id: "docs/data-source-management"},
         {
           type: "category",
-          label: "Advanced Settings",
-
-          items: ["docs/connect/query-timeout"],
+          label: "Direct Connection",
+          link: { type: "doc", id: "docs/connect/connect-direct" },
+          items: [
+            "docs/connect/ip-whitelisting",
+            "docs/connect/allow-remote-connections",
+          ],
         },
-        "docs/connect/dont-have-sql-database",
+        {type: "doc", id: "docs/connect/connect-tunnel"},
+        {type: "doc", id: "docs/connect/create-db-user"},
+        {type: "doc", id: "docs/connect/query-timeout"},
+        // {
+        //   type: "category",
+        //   label: "Advanced Settings",
+
+        //   items: [],
+        // },
+        {type: "doc", id: "docs/connect/dont-have-sql-database"},
       ],
     },
+    {type: "doc", id: "as-code/development/project",},
     {
       type: "category",
       label: "Build Data Models",
@@ -96,7 +99,7 @@ module.exports = {
           items: [
             {
               type: "category",
-              label: "Holistics Expression",
+              label: "Holistics Expression (Legacy)",
               // link: { type: 'doc', id: 'docs/expression/intro' },
               items: [
                 "docs/expression/intro",
@@ -136,14 +139,14 @@ module.exports = {
         "as-code/dbt-integration/cloud",
       ],
     },
-    {
-      type: "category",
-      label: "Advanced Topics",
-      items: [
-        "as-code/development/project",
-        // "as-code/development/index-aml-file",
-      ],
-    },
+    // {
+    //   type: "category",
+    //   label: "Advanced Topics",
+    //   items: [
+        
+    //     // "as-code/development/index-aml-file",
+    //   ],
+    // },
 
 
     // ===== Version Control & CI/CD =====
@@ -365,7 +368,7 @@ module.exports = {
         {
           type: 'ref',
           label: 'Monitoring',
-          id: 'docs/job-monitoring',
+          id: 'docs/monitoring/job-monitoring',
         },
         {
           type: 'doc',
@@ -412,14 +415,15 @@ module.exports = {
           label: "Monitoring",
           // link: { type: 'doc', id: 'docs/user-authentication' },
           items: [
-            "docs/monitoring-dashboard-intro",
-            "docs/activity-logs",
-            "docs/job-monitoring",
-            "docs/usage-monitoring",
+            "docs/monitoring/monitoring-dashboard-intro",
+            "docs/monitoring/activity-logs",
+            "docs/monitoring/usage-monitoring",
+            "docs/monitoring/job-monitoring",
+            "docs/monitoring/performance-monitoring"
           ],
         },
         "docs/impersonation-mode",
-        "docs/data-source-management",
+        // "docs/data-source-management",
         "docs/enterprise-features",
         "docs/default-configurations",
         "docs/account-setting",

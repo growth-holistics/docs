@@ -1,9 +1,10 @@
 ---
 title: "Activity Logs"
-description: "Learn how to gain better insights into user behaviour with Activity Logs Dashboard"
+description: "Learn how to gain better insights into user behavior with Activity Logs Dashboard"
+slug: /docs/activity-logs
 ---
 
-## What is the Activity Monitoring Dashboard?
+## Introduction
 
 The Activity Logs Dashboard is a realtime audit trail that documents each user’s activities, including what resources they have viewed/ made changes to, timestamp of dates and times and even their IP addresses. You can also use the built-in filter to query your desired log.
 
@@ -15,8 +16,6 @@ menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-
 <img alt="" title="" src="https://cdn.holistics.io/docs/data-security/activitylog.png" width="2500" height="930" />
 
 ## Filtering activities 
-
-The built-in filter allows you to narrow down activities that fit your pre-defined set of criteria in the Activity Monitoring Dashboard. 
 
 ### Action Filter
 
@@ -157,4 +156,4 @@ Below is the list of all target classes in Holistics.
 
 ## Data Retention Period
 
-Please refer to our [Data Retention Policy](data-retention-period) for more information.
+Please refer to our [Data Retention Policy](/docs/data-retention-period) for more information.

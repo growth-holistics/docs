@@ -1,11 +1,12 @@
 ---
 title: "Job Monitoring"
 description: "Job Monitoring Dashboard records in realtime every job executed against your resources, timestamp of dates and times, status and the user who triggered the jobs."
+slug: /docs/job-monitoring
 ---
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Job Queues and Workers](job-queues-and-workers)
+- [Job Queues and Workers](/docs/job-queues-and-workers)
 :::
 
 ## Required Permissions
@@ -58,7 +59,7 @@ The built-in filter allows you to narrow down jobs that fit your pre-defined set
     <h4>Job Status Filter</h4>
   </summary>
 
-This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](job-queues-and-workers#life-cycle-of-a-job).
+This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](/docs/job-queues-and-workers#life-cycle-of-a-job).
 
 We also offer **two additional filters** for common job status:
 - **All unfinished statuses**: which include **Starting**, **Pending**, **Running**.
@@ -95,5 +96,5 @@ Please check out our [announcement](https://community.holistics.io/t/closed-beta
 
 ## Data Retention Period
 
-Please refer to our [Data Retention Policy](data-retention-period) for more information.
+Please refer to our [Data Retention Policy](/docs/data-retention-period) for more information.
 

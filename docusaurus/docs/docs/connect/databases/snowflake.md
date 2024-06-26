@@ -6,7 +6,7 @@ title: "Connect to Snowflake"
 
 This page describes how to connect Snowflake to Holistics as a data source.
 
-## The High-Level
+## High-level overview
 
 There are 2 main steps to get started using Snowflake with Holistics:
 
