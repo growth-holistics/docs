@@ -69,6 +69,7 @@ module.exports = {
         "docs/connect/dont-have-sql-database",
       ],
     },
+    {type: "doc", id: "as-code/development/project",},
     {
       type: "category",
       label: "Build Data Models",
@@ -137,14 +138,14 @@ module.exports = {
         "as-code/dbt-integration/cloud",
       ],
     },
-    {
-      type: "category",
-      label: "Advanced Topics",
-      items: [
-        "as-code/development/project",
-        // "as-code/development/index-aml-file",
-      ],
-    },
+    // {
+    //   type: "category",
+    //   label: "Advanced Topics",
+    //   items: [
+        
+    //     // "as-code/development/index-aml-file",
+    //   ],
+    // },
 
 
     // ===== Version Control & CI/CD =====
