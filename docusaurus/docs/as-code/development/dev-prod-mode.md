@@ -28,7 +28,7 @@ If you decide to integrate your project with a third-party Git hosting service s
 
 In **Production Mode**, you have access to the finalized version of your data models and datasets that are ready for end-users to explore and build reports. It's important to note that Production Mode is **read-only**, meaning you cannot make any changes to project files in this mode. This ensures that any changes made to your project are properly tested and verified before they are released to your end-users.
 
-## Preview Reporting Before Deploying (upcoming)
+## Preview Reporting Before Deploying
 
 <video src="https://cdn.holistics.io/docs/v4/preview-reporting/demo-preview-reporting.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
