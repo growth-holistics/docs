@@ -35,22 +35,11 @@ module.exports = {
       type: "category",
       label: "Connecting Database",
       items: [
-        "docs/connect/connect",
+        {type: "doc", id: "docs/connect/connect"},
+        {type: "doc", id: "docs/connect/databases-supported"},
         {
           type: "category",
-          label: "Direct Connection",
-          link: { type: "doc", id: "docs/connect/connect-direct" },
-          items: [
-            "docs/connect/ip-whitelisting",
-            "docs/connect/allow-remote-connections",
-          ],
-        },
-        "docs/connect/connect-tunnel",
-        "docs/connect/create-db-user",
-        "docs/connect/databases-supported",
-        {
-          type: "category",
-          label: "By DBs",
+          label: "DB-specific guides",
           items: [
             "docs/connect/databases/amazon-athena",
             "docs/connect/databases/azure-mssql",
@@ -60,13 +49,26 @@ module.exports = {
             "docs/connect/databases/sql-server",
           ],
         },
+        {type: "doc", id: "docs/data-source-management"},
         {
           type: "category",
-          label: "Advanced Settings",
-
-          items: ["docs/connect/query-timeout"],
+          label: "Direct Connection",
+          link: { type: "doc", id: "docs/connect/connect-direct" },
+          items: [
+            "docs/connect/ip-whitelisting",
+            "docs/connect/allow-remote-connections",
+          ],
         },
-        "docs/connect/dont-have-sql-database",
+        {type: "doc", id: "docs/connect/connect-tunnel"},
+        {type: "doc", id: "docs/connect/create-db-user"},
+        {type: "doc", id: "docs/connect/query-timeout"},
+        // {
+        //   type: "category",
+        //   label: "Advanced Settings",
+
+        //   items: [],
+        // },
+        {type: "doc", id: "docs/connect/dont-have-sql-database"},
       ],
     },
     {type: "doc", id: "as-code/development/project",},
@@ -421,7 +423,7 @@ module.exports = {
           ],
         },
         "docs/impersonation-mode",
-        "docs/data-source-management",
+        // "docs/data-source-management",
         "docs/enterprise-features",
         "docs/default-configurations",
         "docs/account-setting",
