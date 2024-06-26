@@ -369,7 +369,7 @@ module.exports = {
         {
           type: 'ref',
           label: 'Monitoring',
-          id: 'docs/job-monitoring',
+          id: 'docs/monitoring/job-monitoring',
         },
         {
           type: 'doc',
@@ -416,10 +416,11 @@ module.exports = {
           label: "Monitoring",
           // link: { type: 'doc', id: 'docs/user-authentication' },
           items: [
-            "docs/monitoring-dashboard-intro",
-            "docs/activity-logs",
-            "docs/job-monitoring",
-            "docs/usage-monitoring",
+            "docs/monitoring/monitoring-dashboard-intro",
+            "docs/monitoring/activity-logs",
+            "docs/monitoring/usage-monitoring",
+            "docs/monitoring/job-monitoring",
+            "docs/monitoring/performance-monitoring"
           ],
         },
         "docs/impersonation-mode",

@@ -1,5 +1,7 @@
 ---
-title: Performance Monitoring
+title: "Performance Monitoring"
+description: "Have an overview of your dashboards' performance, and identify points for optimization."
+slug: /docs/performance-monitoring
 ---
 
 :::info Feature in development
@@ -28,6 +30,6 @@ Here are some use cases our **Performance Analytics** dashboard can help with:
 
 To access the Performance Analytics dashboard, click on the `...` symbol on the top right of your current dashboard, and click **Performance Analytics** in the expanded menu:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/monitoring/monitoring-perf-monitoring.png" width="1298" height="300"/>
+<img alt="" title="" src="https://cdn.holistics.io/docs/monitoring/performance-monitoring.png" width="1298" height="300"/>
 
 
