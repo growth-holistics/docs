@@ -3,7 +3,7 @@ title: "Time Intelligence Functions"
 ---
 
 :::danger Legacy Feature
-Starting from **April 19, 2024**, Business Calculation and Holistics Expression are no longer be supported for new user signups, and are only be available for legacy use cases. 
+Starting from **April 19, 2024**, Business Calculation and Holistics Expression are no longer supported for new user signups, and are only be available for legacy use cases. 
 
 Holistics Expression is now replaced by [AQL Expression](/as-code/amql/defining-aql) with enhanced functionality.
 :::
