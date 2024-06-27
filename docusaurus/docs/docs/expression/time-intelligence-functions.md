@@ -2,6 +2,15 @@
 title: "Time Intelligence Functions"
 ---
 
+:::danger Legacy Feature
+Starting from **April 19, 2024**, Business Calculation and Holistics Expression are no longer be supported for new user signups, and are only be available for legacy use cases. 
+
+Holistics Expression is now replaced by [AQL Expression](/as-code/amql/defining-aql) with enhanced functionality.
+:::
+
+
+
+
 This type of function is used to process date/time value and support both approaches:
 
 - Truncate a TIMESTAMP or an INTERVAL value based on a specified date part e.g., hour, week, or month
