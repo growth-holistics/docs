@@ -10,6 +10,8 @@ redirects:
     dst: /as-code/aggregate-awareness
   - src: /docs/dashboards/reusable-components
     dst: /as-code/canvas-dashboard/reusable-components
+  - src: /guides/calculate-percent-of-total
+    dst: /guides/calculate-percent-of-total-sql
 
   # 2024-05
   - src: /as-code/canvas-dashboard/page-themes

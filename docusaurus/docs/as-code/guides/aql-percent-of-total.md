@@ -1,5 +1,5 @@
 ---
-title: "Calculate Percent of Total"
+title: "Calculate Percent of Total (using AQL)"
 description: "A detailed walkthrough on how to calculate the distribution of a measure using AQL."
 ---
 import Tabs from '@theme/Tabs';
@@ -20,11 +20,11 @@ In SQL, you have to divide your calculation into multiple CTEs (Common Table Exp
 
 ## High-level Flow
 
-Suppose we want to see how each product’s sales contribute to global sales.
+Suppose we want to see how each product's sales contribute to global sales.
 
 <img alt="" title="" src="https://cdn.holistics.io/guides/aql-pot/sample-diagram.png" width="7749" height="1316" />
 
-To illustrate the calculation using AQL, we’ll explore two different ways of performing it. First, we will break down the calculation into manageable steps or components. Then, we'll demonstrate how to write it as a single-line query.
+To illustrate the calculation using AQL, we'll explore two different ways of performing it. First, we will break down the calculation into manageable steps or components. Then, we'll demonstrate how to write it as a single-line query.
 
 ## Setup
 To make it simple, we'll be working on the `order_items` modeling definition only with the following fields.
