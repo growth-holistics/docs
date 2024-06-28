@@ -1,9 +1,10 @@
 ---
-title: "Calculate Percent of Total"
+title: "Calculate Percent of Total using SQL"
+description: "Use Holistics & SQL to calculate percent of total."
 ---
 
-:::info
-Use AQL to do this simpler and faster: [Percent of Total](/as-code/guides/aql-percent-of-total)
+:::info Native Support
+Holistics now have native support for [Percent of Total](/as-code/guides/aql-percent-of-total) calculation. Use it for a simpler and faster experience.
 :::
 
 Percent of Total enables you to find the percent distribution of a measure, broken down by one or many dimensions.
