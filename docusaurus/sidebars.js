@@ -877,7 +877,7 @@ module.exports = {
         "guides/filter-by-measure",
         "guides/join-tables",
         "guides/cohort-retention-report",
-        "guides/running-total-report",
+        // "guides/running-total-report",
         "guides/setting-goal-metric-in-holistics",
         "guides/calculate-percent-of-total",
         "guides/point-in-time-report",
