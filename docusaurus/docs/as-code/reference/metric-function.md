@@ -2,7 +2,7 @@
 title: 'Metric Functions Overview'
 ---
 
-Metric functions transform an input metric expression into another metric expression, usually through modifying the [context](/as-code/amql/aql-concepts-context) of that input expression. These functions are broken down into these categories:
+Metric functions transform an input metric expression into another metric expression, usually through modifying the [context](/docs/metrics/aql-concepts-context) of that input expression. These functions are broken down into these categories:
 * [Condition Functions](/as-code/reference/metric-function#condition-functions)
 * [Relationship Functions](/as-code/reference/metric-function#relationship-functions)
 * [LOD Functions](/as-code/reference/metric-function#lod-functions)
@@ -23,7 +23,7 @@ Relationship Functions change the default relationships defined at dataset level
 | [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
 
 ### LOD Functions
-LOD Functions modify the [Level of Detail](/as-code/amql/level-of-detail) of a metric to serve specific analytics needs.
+LOD Functions modify the [Level of Detail](/docs/metrics/level-of-detail) of a metric to serve specific analytics needs.
 
 | Function                                                      | Syntax                              | Purpose                                                 |
 |---------------------------------------------------------------|-------------------------------------|---------------------------------------------------------|

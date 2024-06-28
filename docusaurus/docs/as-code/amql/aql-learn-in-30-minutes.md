@@ -182,7 +182,7 @@ users
 Can you see the benefits? By pushing the logic into the reused metric definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated.
 
 ### What is a metric
-A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/as-code/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/as-code/amql/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
+A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/as-code/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/docs/metrics/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
 
 There are [other functions](/as-code/reference/metric-function) that allow you to manipulate the context of a metric. You can change the condition, the relationship, adding window logic to a metrics with these functions. In the next part we will discuss another type of context modifier called **Level of Detail**.
 
@@ -225,7 +225,7 @@ Dataset users_countries {
 }
 ```
 
-You can learn more about [Level of Detail here](/as-code/amql/level-of-detail).
+You can learn more about [Level of Detail here](/docs/metrics/level-of-detail).
 
 ### Conclusion
 Hope you have a taste of AQL and its power! There are a lot more to learn about AQL. You can read more about [Table Expressions](/as-code/reference/table-expression) and [Metric Expression](/as-code/reference/metric-expression), [AQL Functions](/as-code/reference/function) to build up those expressions. You can also check out the analytic use cases such as [Percent of Total](/as-code/guides/aql-percent-of-total) or [Cohort Analysis](/as-code/guides/aql-cohort-analysis) to see more AQL in action.

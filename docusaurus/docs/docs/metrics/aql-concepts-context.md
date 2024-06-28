@@ -16,7 +16,7 @@ This expression uses two different contexts to create a ratio metric.
 Here are the list of metric context types:
 * The **condition** applied to the expression, can be modified with [where](/as-code/reference/where) function
 * The **relationship structure** defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with-relationships) function
-* The **[level of detail](/as-code/amql/level-of-detail)** associated with the expression, can be modified with [LOD functions](/as-code/reference/metric-function#lod-functions)
+* The **[level of detail](/docs/metrics/level-of-detail)** associated with the expression, can be modified with [LOD functions](/as-code/reference/metric-function#lod-functions)
 * The **window function** logic applied to the expression, can be modified with [window functions](/as-code/reference/metric-function#window-functions)
 
 The context can be manipulated using a combination of [metric functions](/as-code/reference/metric-function). See the examples below for more clarity.

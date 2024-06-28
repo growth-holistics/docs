@@ -52,7 +52,7 @@ users | count(users.id)
 orders | count(users.id)
 ```
 
-Another use case is [nested aggregation](/as-code/amql/level-of-detail#use-case-2-involving-a-higher-lod---nested-aggregation) where you want to aggregate on an already agregated measure. For example:
+Another use case is [nested aggregation](/docs/metrics/level-of-detail#use-case-2-involving-a-higher-lod---nested-aggregation) where you want to aggregate on an already agregated measure. For example:
 
 Given an existing measure:
 ```jsx
@@ -79,7 +79,7 @@ users | group(users.id) | select(user_aov: users.aov) | max()
 Every metric expression has a corresponding context, which includes the followings:
 * The condition applied to the expression, can be modified with [where](/as-code/reference/where) function
 * The relationship structure defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with-relationships) function
-* The [level of detail](/as-code/amql/level-of-detail) associated with the expression, can be modified with [LOD functions](/as-code/reference/metric-function#lod-functions)
+* The [level of detail](/docs/metrics/level-of-detail) associated with the expression, can be modified with [LOD functions](/as-code/reference/metric-function#lod-functions)
 * The window function logic applied to the expression, can be modified with [window functions](/as-code/reference/metric-function#window-functions)
 
 The context can be manipulated using a combination of [metric functions](/as-code/reference/metric-function). See the examples below for more clarity.

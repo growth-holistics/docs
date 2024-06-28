@@ -108,7 +108,7 @@ Drag your `category` to "Rows" and `percentage_of_total_raw.quantity` to "Values
 
 Add the calculation `% per category` to "Values".
 
-Go to "Styles" to enable your Column Totals and Sub Total. Now you have all your percent of total per category as the [out put](/guides/calculate-percent-of-total#context) we showned in Context part.
+Go to "Styles" to enable your Column Totals and Sub Total. Now you have all your percent of total per category as the output we showed in [Context](#context) part.
 
 #### Using Pie/Donut Chart
 
