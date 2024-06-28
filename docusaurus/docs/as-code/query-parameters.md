@@ -161,6 +161,103 @@ To do this:
 <img alt="" title="" src="https://cdn.holistics.io/docs/query-param/add-filter-2.png" width="2000" height="2079" />
 
 Example: The suggestion list is derived from the "Product" dimension, and the chosen value is passed to the "Product Param" parameter.
+
+## How to set up Dynamic Dimension with Parameters?
+Assuming that you have a model `model_with_2_dims` with 2 dimensions: `dim1` and `dim2`. You want your users to be able choose an option from a few selected values, then dynamically select `dim1` or `dim2` based on that input during runtime.
+
+```jsx
+Model model_with_2_dims {
+  dimension dim1 { ... }
+  dimension dim2 { ... }
+}
+```
+
+This can be done following the steps below.
+
+### Step 1: Create a query model with a parameter
+You need to create a new query model to contain the parameter and the dynamic dimension. Then define a parameter to be exposed to end users:
+
+```jsx
+Model model_with_dynamic_dim {
+  type: 'query'
+  label: 'Model with dynamic dim'
+  description: ''
+  data_source_name: 'my_ds'
+  owner: 'my_email'
+
+  param dimension_choice {
+    label: 'Selected Dimension'
+    type: 'text'
+    allowed_values: ["choice1", "choice2"]
+  }
+}
+```
+
+### Step 2: Add the dynamic dimension
+```jsx
+Model model_with_dynamic_dim {
+  // ...
+  dimension dynamic_dimension {
+    label: 'Dynamic Dimension'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.dynamic_dimension }};;
+  }
+}
+```
+
+### Step 3: Add the parameter to the SQL query
+```jsx
+Model model_with_dynamic_dim {
+  query: @sql
+    select CASE
+        WHEN {% filter(dimension_choice) %} 'choice1' {% end %} THEN dim1
+        WHEN {% filter(dimension_choice) %} 'choice2' {% end %} THEN dim2
+        ELSE 'unknown'
+    END as dynamic_dimension
+    from {{ #model_with_2_dims }}
+  ;;
+}
+```
+
+Notice the original model with 2 dimensions in the from clause of the SQL query.
+
+### Step 4: Add the query model to the dataset
+You can now just add the `model_with_dynamic_dim` to the orginal dataset that contains `model_with_2_dims` and your users can now use the dynamic dimension!
+
+The full code for the `model_with_dynamic_dim` is as followed:
+```jsx
+Model model_with_dynamic_dim {
+  type: 'query'
+  label: 'Model with dynamic dim'
+  description: ''
+  data_source_name: 'my_ds'
+  owner: 'my_email'
+
+  param dimension_choice {
+      label: 'Selected Dimension'
+      type: 'text'
+      allowed_values: ["choice1", "choice2"]
+  }
+
+  dimension dynamic_dimension {
+    label: 'Dynamic Dimension'
+    type: 'text'
+    hidden: false
+    definition: @sql {{ #SOURCE.dynamic_dimension }};;
+  }
+
+  query: @sql
+    select CASE
+        WHEN {% filter(dimension_choice) %} 'choice1' {% end %} THEN dim1
+        WHEN {% filter(dimension_choice) %} 'choice2' {% end %} THEN dim2
+        ELSE 'unknown'
+    END as dynamic_dimension
+    from {{ #model_with_2_dims }}
+  ;;
+}
+```
+
 ## FAQs
 
 ### Can we make the behavior of **`{% filter %}`** required by default, rather than optional?
