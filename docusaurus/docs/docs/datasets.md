@@ -3,8 +3,6 @@ title: 'Dataset'
 description: "Learn how to create, explore, and share datasets with ease in Holistics"
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import Admonition from '@theme/Admonition';
 
 :::tip Knowledge Checkpoint
@@ -26,97 +24,49 @@ In other words, Dataset is like a mini **data mart** that enables two things:
 <img alt="" title="" src="https://cdn.holistics.io/features/datasets.gif" width="1058" height="669" />
 <i>UI of a dataset exploration</i>
 
-<!--
-In Holistics, a **dataset** is a collection of related [data models](data-model.md) (and their [relationships](relationships.md)). A dataset has 2 main purposes:
-- **Data exploration:** Datasets can be shared to end users for self-service exploration
-- **Report/chart creations**: In Holistics, charts can only be created from datasets. -->
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/guides/full-data-flow.png" width="1117" height="444" /> -->
-
-<!-- A dataset can be thought of as a **virtual datamart**. A datamart is a physical database with a curated set of database tables shared for a specific department/business unit for analytics purpose. A dataset can achieve similar results with a datamart, while no physical database being created. -->
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/75381a7-Holistics_work_flow.png" width="1800" height="1597" /> -->
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif" width="1058" height="669" /> -->
-
 
 ## Creating a dataset
 
+Go to **Modeling 4.0** tab, click on the `+` symbol, select **Add Dataset**.
 
-<!-- ### Creating 3.0 Dataset
+<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-add-dataset.png" width="663" height="325" />
 
-To create a Dataset, you can go to <b>Datasets</b> section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
+A new screen will appear, and here you can add more details to your datasets and select models to be included.
 
-First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
+<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-model-selecting.png" width="992" height="1009" />
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif" width="1364" height="768" />
+After clicking **Create Dataset**, the new dataset will appear in your the folder tree as a file with the following format: `my_dataset_name.dataset.aml.`.
 
-In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models.
+<!-- TODO: refactor this into a doc introducing the modeling workspace -->
+### Dataset view modes
 
-You also have the option to create a Dataset directly from Data Models to explore it
+When working on a dataset, you will be presented with three view modes:
+- **List mode**: This mode displays information about the dataset visually, and provides graphical UI for basic actions like adding/removing models and relationships.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png" width="1489" height="874" /> -->
+  <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-list-mode.png" width="918" height="483" />
 
+- **Code mode**: In this mode, you will see the code representation of all the elements in the List mode. Through this mode, you can define more complex features of the dataset, such as [Dataset Views](/as-code/dataset-view) and [Dataset Metrics](/docs/metrics/what-is-a-metric). All of your changes in List mode will be reflected to the Code mode. and vice versa.
 
-<Admonition type="info">
-  <p>  Please refer to <a href="/as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available parameters and their example usage.</p>
-</Admonition>
+  <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-code-mode.png" width="918" height="372" />
 
-Go to **Modeling 4.0** tab and create a new dataset in your AML project.
+- **Data mode** : In this mode, you can explore the data with the Data Exploration UI to quickly check if your dataset definitions work as expected.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices-dataset/add-new-dataset-4.0.png" width="2252" height="1216" />
+### Dataset definition syntax
 
-Your AML Dataset file will typically have the format `my_dataset_name.dataset.aml.`.
+:::info
+Please refer to [AML Dataset Reference](/as-code/aml/dataset) to learn more about all available parameters and their example usage.
+:::
 
+In general, a dataset has the following components:
 
-## Dataset syntax
+1. **Dataset metadata:** dataset labels, descriptions, owners, and the data source that the dataset will query from.
+2. [**Data models**](/docs/data-model) included in the model
+3. [**Relationships**](/as-code/aml/relationship) between data models
+4. [**Metrics**](/docs/metrics/what-is-a-metric): definition of cross-model aggregations
 
-<Admonition type="info">
-  <p>  Please refer to <a href="/as-code/aml/dataset">AML Dataset Reference</a> to learn more about all available syntax.</p>
-</Admonition>
-
-The syntax of Dataset includes 5 main components:
-
-- Dataset metadata: dataset labels, descriptions, owners
-- Data Source reference: users' exploration activities will use this source
-- Data models included
-- [Relationships](/as-code/aml/relationship) between data models
-- [Metrics](/as-code/amql/defining-aql#aql-metrics) (optional) - cross-model aggregation definitions
-
-
-<!-- ```jsx
-// 1. Import relevant AML model files to your dataset
-import 'path/to/model_a.model.aml' { model_a }
-import 'path/to/model_b.model.aml' { model_b }
-
-// 2. Define your Dataset's metadata
-Dataset dataset_name {
-  label: 'Dataset Label'
-  description: "Dataset description here"
-  owner: 'your_email@domain.com'
-  data_source_name: 'data_source_name'
-
-// 3. Define your Dataset's models
-  models: [
-    model_a,
-    model_b
-  ]
-
-// 4. Define your Dataset's relationships
-  relationships: [
-
-    // define many-to-one relationship
-    relationship(model_a.field_name > model_b.field_name, true)
-
-    // define one-to-one relationship
-    relationship(model_a.field_name - model_b.field_name, true)
-  ]
-
-}
-``` -->
+Putting together, a dataset definition has the following form: 
 
 ```jsx
-// You do not need import statements in AML 2.0
 // 1. Define your Dataset's metadata
 Dataset dataset_name {
   label: 'Dataset Label'
@@ -154,20 +104,6 @@ Dataset dataset_name {
   }
 }
 ```
-
-
-
-<!-- To create a Dataset, you can go to **Datasets** section under Reporting. From here you can either create datasets directly or create a folder to organize your datasets.
-
-First, start with selecting all the Data Models that you want to add to your Dataset. Then, activate or deactivate relationships that enable the join paths you need.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a2332a0-docs_-_create_dynamic_root_model_dataset.gif" width="1364" height="768" />
-
-In this example, since model Users, Orders and Order Items have relationships with each other, if you choose Order Items as root model, you will be able to select Users and Orders as peripheral models.
-
-You also have the option to create a Dataset directly from Data Models to explore it
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fdefb6b-Annotation_2019-09-07_163151.png" width="1489" height="874" /> -->
 
 ## Explore a dataset
 
