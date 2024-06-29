@@ -8,7 +8,7 @@ Metrics are the central part of AQL's design. The core objectives of AQL is to p
 Moving from table-centric thinking to metrics-centric thinking is like moving from Assembly to C, or from C to Python. You’re going up the abstraction levels, getting closer to the business logic, and leaving the technical semantics behind.
 
 ## Useful links
-- [What is a Metric?](/docs/metrics/what-is-a-metric): Introducing the concept of metrics and why they are important.
+- [What is a Metric](/docs/metrics/what-is-a-metric): Introducing the concept of metrics and why they are important.
 - [Create and Use AQL Metrics](/as-code/aqml/creating-using-metrics): Introducing the general flow of how to define and use AQL metrics
 - [Create Metrics in Datasets](/docs/metrics/metrics-in-datasets): Steps to create and use Metrics in a Dataset
 - [Single vs Multiple-aggregation metrics](/as-code/amql/single-vs-multiple-aggregation-metrics): How to define more complex metrics by breaking them down into single or multiple aggregations
