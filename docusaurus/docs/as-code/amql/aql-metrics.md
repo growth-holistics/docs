@@ -9,7 +9,6 @@ Moving from table-centric thinking to metrics-centric thinking is like moving fr
 
 ## Useful links
 - [What is a Metric](/docs/metrics/what-is-a-metric): Introducing the concept of metrics and why they are important.
-- [Create and Use AQL Metrics](/as-code/aqml/creating-using-metrics): Introducing the general flow of how to define and use AQL metrics
-- [Create Metrics in Datasets](/docs/metrics/metrics-in-datasets): Steps to create and use Metrics in a Dataset
-- [Single vs Multiple-aggregation metrics](/as-code/amql/single-vs-multiple-aggregation-metrics): How to define more complex metrics by breaking them down into single or multiple aggregations
-- [Metrics by Examples](/as-code/amql/metrics-by-example): Introducing differen types of metrics supported in AQL through concrete examples
+- [Metrics by Examples](/as-code/amql/metrics-by-example): Introducing different types of metrics supported in AQL through concrete examples.
+- [Create Metrics in Datasets](/docs/metrics/metrics-in-datasets): Steps to create and use Metrics in a Dataset.
+- [Single vs Multiple-aggregation metrics](/as-code/amql/single-vs-multiple-aggregation-metrics): How to define more complex metrics by breaking them down into single or multiple aggregations.

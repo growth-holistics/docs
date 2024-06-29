@@ -7,10 +7,10 @@ This page defines frequently used terms and concepts in Holistics. The diagram b
 <img alt="Holistics Workflow" title="" src="https://cdn.holistics.io/docs/Intro/4.0-key-concepts.png" width="11528" height="5904" />
 
 
-## [Data Source](/docs/connect/connect)
+## [Data Source](/docs/connect)
 A data source is a connection to your SQL database. This is the first thing you need to set up in Holistics.
 
-## [Data Modeling](/docs/modeling/intro)
+## [Data Modeling](/docs/modeling)
 The core of Holistics, an abstract/semantic layer where mapping between business logic and underlying data table sits. Data Teams will spend most of their time in this layer.
 
 ### [Data Model](/docs/data-model)
@@ -23,7 +23,7 @@ The linking between data models. Similar to joins/foreign-key relationship in da
 
 **Dimensions** are **non-aggregate** model fields referencing the underlying table's columns, or created by using non-aggregate functions to transform one or multiple dimensions. On the other hand, **Measures** are **aggregating** fields created with aggregate functions (SUM, COUNT, etc).
 
-## [As-code (Holistics 4.0)](/docs/as-code/get-started)
+## [As-code (Holistics 4.0)](/as-code/get-started)
 In general, **As-code** or **Infrastructure as Code** paradigm refers to the process of managing and provisioning computational infrastructures through code instead of manual processes.
 
 In Holistics's context, **As-code** refers to our modeling mechanism which allows users to model their business data with code beside the usual point-and-click experience.

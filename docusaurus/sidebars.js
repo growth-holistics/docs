@@ -647,10 +647,10 @@ module.exports = {
 
     {type: "html", value: "<b>AQL Metrics<b>", className: "title"},
     "as-code/amql/aql-metrics",
+    "as-code/amql/metrics-by-example",
     "as-code/amql/aql-concepts-context",
     "as-code/amql/level-of-detail",
     "as-code/amql/single-vs-multiple-aggregation-metrics",
-    "as-code/amql/metrics-by-example",
 
     { type: "html", value: "<b>AQL Components<b>", className: "title" },
 

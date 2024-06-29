@@ -5,7 +5,7 @@ slug: '/as-code/reference/exact-grains'
 ---
 
 ## Definition
-Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `exact_grains` for use cases like [dimensionalized measure](/docs/metrics/level-of-detail#use-case-3-involving-a-fixed-lod---exact_grains) and [cohort analysis](/as-code/guides/aql-cohort-analysis).
+Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `exact_grains` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---exact_grains) and [cohort analysis](/as-code/guides/aql-cohort-analysis).
 
 :::caution
 This is only allowed in the definition of a Dimension, and not elsewhere.

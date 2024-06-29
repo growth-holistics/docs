@@ -11,7 +11,7 @@ This doc is still in construction.
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
 - [Expressions](/as-code/reference/expression)
-- [Context](/docs/metrics/aql-concepts-context)
+- [Context](/as-code/amql/aql-concepts-context)
 :::
 
 ### Definition
