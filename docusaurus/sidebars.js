@@ -133,9 +133,7 @@ module.exports = {
       label: "Build Metrics",
       items: [
         "docs/metrics/what-is-a-metric",
-        "docs/metrics/creating-using-metrics",
-        "docs/metrics/aql-concepts-context",
-        "docs/metrics/level-of-detail",
+        "docs/metrics/metrics-in-datasets",
       ]
     },
     {type: "doc", id: "as-code/reporting-validation", label: "Validate Reports"},
@@ -648,6 +646,8 @@ module.exports = {
     },
 
     {type: "html", value: "<b>AQL Metrics<b>", className: "title"},
+    "as-code/amql/aql-concepts-context",
+    "as-code/amql/level-of-detail",
     "as-code/amql/single-vs-multiple-aggregation-metrics",
     "as-code/amql/metrics-by-example",
 
