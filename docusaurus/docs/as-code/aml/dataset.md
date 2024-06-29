@@ -30,18 +30,18 @@ The syntax of Dataset includes 5 main components
 
 ## Parameter definition
 
-Parameter name      | Description
---------------      | ------------
-import              | Add other files to the current dataset file
-dataset             | Create Dataset
-label               | Specifies how the dataset will appear in the Ready-to-explore Dataset
-description         | Add dataset description
-owner               | Define who should be in charge of managing the current dataset
-data_source_name    | Specify the database that Holistics will execute the generated query against (in dataset)
-relationships       | Specify relationship and their configuration among added models
-models              | Specify which models will be used in the dataset
-view                | Define how models and fields are displayed in Preview / Dataset Exploration
-metric              | Define metrics to be used in the dataset
+Parameter name                              | Description
+--------------                              | ------------
+import                                      | Add other files to the current dataset file (Deprecated in AML 2.0)
+dataset                                     | Specify the dataset's unique name in the workspace
+label                                       | Specifies how the dataset will appear in the Ready-to-explore Dataset
+description                                 | Add dataset description
+owner                                       | Define who should be in charge of managing the current dataset
+data_source_name                            | Specify the database that Holistics will execute the generated query against (in dataset)
+[relationships](/as-code/aml/relationship)  | Specify relationship and their configuration among added models
+[models](/as-code/aml/model)                | Specify which models will be used in the dataset
+[view](/as-code/dataset-view)               | Define how models and fields are displayed in Preview / Dataset Exploration
+[metric](/as-code/amql/aql-metrics)         | Define metrics to be used in the dataset
 
 ## Dataset syntax example
 ```jsx

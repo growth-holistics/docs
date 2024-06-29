@@ -7,55 +7,47 @@ This page defines frequently used terms and concepts in Holistics. The diagram b
 <img alt="Holistics Workflow" title="" src="https://cdn.holistics.io/docs/Intro/4.0-key-concepts.png" width="11528" height="5904" />
 
 
-## [Data Source](/docs/connect/connect.md)
+## [Data Source](/docs/connect)
 A data source is a connection to your SQL database. This is the first thing you need to set up in Holistics.
 
-## [Data Modeling](/docs/modeling/intro.md)
+## [Data Modeling](/docs/modeling)
 The core of Holistics, an abstract/semantic layer where mapping between business logic and underlying data table sits. Data Teams will spend most of their time in this layer.
 
-### [Data Model](/docs/data-model.md)
+### [Data Model](/docs/data-model)
 An abstract concept that sits on top of a database table, where different business logic are added in the modeling layer. Part of the modeling layer. There are 3 types of data models: Table, Transform and Import.
 
-### [Relationship](/docs/relationships.md)
+### [Relationship](/docs/relationships)
 The linking between data models. Similar to joins/foreign-key relationship in database.
 
 ### [Dimension and Measure](/docs/model-fields)
 
-Each data model contains fields (similar to the data table and their respective columns). There are 3 types of fields:
+**Dimensions** are **non-aggregate** model fields referencing the underlying table's columns, or created by using non-aggregate functions to transform one or multiple dimensions. On the other hand, **Measures** are **aggregating** fields created with aggregate functions (SUM, COUNT, etc).
 
-- **Base Dimension**: the "original" fields in your source data.
-- **Custom Dimension**: created by using **non-aggregate functions** to transform one or multiple dimensions.
-- **Custom Measure**: A field that returns the result of a Metric, created by using **aggregate functions** (SUM, COUNT, etc)
+## [As-code (Holistics 4.0)](/as-code/get-started)
+In general, **As-code** or **Infrastructure as Code** paradigm refers to the process of managing and provisioning computational infrastructures through code instead of manual processes.
 
-## [As-code (Holistics 4.0)](/docs/as-code/get-started.md)
-As-code allows teams to manage their data system using Holistics’s code languages (AMQL). Data teams can treat their entire data stack as code, enabling easier management and more efficient automation of their data workflows.
+In Holistics's context, **As-code** refers to our modeling mechanism which allows users to model their business data with code beside the usual point-and-click experience.
 
-## [Git Integration (Holistics 4.0)](/as-code/git-version-control/index.md)
+## [AMQL](as-code/amql/)
+
+AMQL is Holistics's modeling and querying language. It consists of 2 inter-connected components:
+
+- **AML:** A declarative language used to describe data semantic model and business metrics.
+- **AQL:** A query language that leverages models defined in AML, to query SQL databases in a higher abstraction manner.
+
+## [Git Integration (Holistics 4.0)](/as-code/git-version-control/index)
 Your Holistics code base is now powered by Git, a version control system that allows users to track every change, create separate branches for development, and conduct code reviews.
 
 ## [Data Exploration](/docs/how-data-exploration-works)
 This concept provides a user-friendly interface for exploring and visualizing data through drag-and-drop interface or SQL Editors, enabling faster insights and analysis.
 
-### [Dataset](/docs/datasets.md)
+### [Dataset](/docs/datasets)
 A selected collection of data models and their relationships. Dataset is needed to explore data, and creating charts/dashboards.
 
-#### [Business Calculation](/docs/business-calculation)
+### [Metrics](/docs/metrics/what-is-a-metric)
 
-Business Calculation is one type of the custom fields in Holistics computed on the result-set from your exploration activities, but it doesn't touch the original data warehouse and modeling layer.
+Metric is a full-fledged aggregation query written in Holistics's Analytics Query Language (AQL) to calculate measurements that a business is interested in. Typically, Metrics are defined within Datasets.
 
 ### [Dashboard](/docs/dashboard-intro)
-A collection of charts put together. Dashboard can be shared to business users.
 
-#### [Widget](https://docs.holistics.io/docs/widget-types)
-
-In Holistics, there are two types of widgets: Report widget and Text widget.
-
-- A [report widget](https://docs.holistics.io/docs/charts/index) or a chart is a dynamic visualization of data, is created by exploring a dataset.
-- Text widgets are used to provide additional instructions, context, warnings... directly in your dashboard
-
-#### [Dashboard Filter](/docs/filters/index.md)
-A component to add to dashboard to let viewers control/restrict the data being displayed based on certain conditions.
-
-
-
-
+A Dashboard is a collection of charts to visually present data to business users. User's immediate interactions with dashboards are streamlined with [Dashboard Filters](/docs/filters/index), while power users can still dive deeper using the **Explore** action at the individual charts.

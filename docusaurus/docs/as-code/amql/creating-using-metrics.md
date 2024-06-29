@@ -1,5 +1,5 @@
 ---
-title: 'Creating and Using AQL Metrics'
+title: 'Create and Use AQL Metrics'
 ---
 
 This document describes the general flow of how to create and define AQL metrics.

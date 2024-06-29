@@ -965,3 +965,10 @@ redirects:
 
   - src: /docs/responsible-disclosure
     dst: /docs/security-compliance/responsible-disclosure
+
+  # Jun 2024: Rearrange Metrics-related docs
+  - src: /as-code/amql/what-is-a-metric
+    dst: /docs/metrics/what-is-a-metric
+
+  - src: /as-code/amql/creating-using-metrics
+    dst: /docs/metrics/metrics-in-datasets

@@ -4,6 +4,8 @@ title: 'AQL Operators'
 
 A key component of AQL's query syntax involves the utilization of operators to generate more precise metrics. 
 
+<!-- TODO: Add Arithmetic operators -->
+
 ## Logical Operator
 These operators serve to compare values and yield a [truefalse](/as-code/reference/type-truefalse) result.
 

@@ -128,6 +128,14 @@ module.exports = {
         "as-code/aggregate-awareness",
       ],
     },
+    {
+      type: "category",
+      label: "Build Metrics",
+      items: [
+        "docs/metrics/what-is-a-metric",
+        "docs/metrics/metrics-in-datasets",
+      ]
+    },
     {type: "doc", id: "as-code/reporting-validation", label: "Validate Reports"},
     {type: "doc", id: "as-code/development/dev-prod-mode", label: "Code Deployment"},
     {
@@ -139,14 +147,6 @@ module.exports = {
         "as-code/dbt-integration/cloud",
       ],
     },
-    // {
-    //   type: "category",
-    //   label: "Advanced Topics",
-    //   items: [
-        
-    //     // "as-code/development/index-aml-file",
-    //   ],
-    // },
 
 
     // ===== Version Control & CI/CD =====
@@ -646,12 +646,11 @@ module.exports = {
     },
 
     {type: "html", value: "<b>AQL Metrics<b>", className: "title"},
-    "as-code/amql/what-is-a-metric",
-    "as-code/amql/creating-using-metrics",
-    "as-code/amql/single-vs-multiple-aggregation-metrics",
+    "as-code/amql/aql-metrics",
     "as-code/amql/metrics-by-example",
     "as-code/amql/aql-concepts-context",
     "as-code/amql/level-of-detail",
+    "as-code/amql/single-vs-multiple-aggregation-metrics",
 
     { type: "html", value: "<b>AQL Components<b>", className: "title" },
 
