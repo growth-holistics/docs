@@ -2,6 +2,13 @@
 title: 'Create and Use AQL Metrics'
 ---
 
+<!-- TODO
+Places to use Metrics:
+- Dataset
+- AMQL playground
+- Adhoc fields
+ -->
+
 This document describes the general flow of how to create and define AQL metrics.
 
 ## Creating a metric
