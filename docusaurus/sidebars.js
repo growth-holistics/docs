@@ -591,6 +591,7 @@ module.exports = {
     "as-code/aml/field",
     "as-code/aml/dataset",
     "as-code/aml/relationship",
+    "as-code/aml/dashboard",
     "as-code/aml/module",
     {
       type: "category",

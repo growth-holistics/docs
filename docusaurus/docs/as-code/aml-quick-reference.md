@@ -74,46 +74,6 @@ measure total_users {
 }
 ```
 
-
-```jsx
-
-Dataset raw_ecommerce {
-  label: 'Raw Ecommerce'
-  description: "This Dataset is about Ecommerce data"
-  owner: 'khai@holistics.io'
-  data_source_name: 'demodb'
-
-  models: [
-    users,
-    orders
-  ]
-
-  relationships: [
-    // define relationship between orders and users is many to one
-    rel(rel_expr: orders.user_id > users.id, active: true)
-  ]
-}
-```
-## Field File
-
-### Measure Syntax Example
-
-```jsx
-measure total_orders {
-  label: 'Total Orders'
-  type: 'number'
-  definition: @sql {{ id }};;
-  aggregation_type: 'count'
-}
-
-measure total_users {
-  label: 'Total Users'
-  type: 'number'
-  definition: @sql count({{#SOURCE.id}});;
-  aggregation_type: 'custom'
-}
-```
-
 ### Dimension Syntax Example
 
 ```jsx
@@ -284,14 +244,14 @@ Relationship relationship_name {
 
 ### Short-form Relationship Syntax Example
 
-#### Many to One relationship:
+#### Many to One relationship
 ```jsx
 
 // Relationship short form defined in dataset file, relationship type > is many_to_one
 rel(rel_expr: orders.user_id > users.id, active: true)
 
 ```
-#### One to One relationship:
+#### One to One relationship
 
 ```jsx
 // Relationship short form defined in dataset file, relationship type - is one_to_one
