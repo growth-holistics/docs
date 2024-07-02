@@ -6,7 +6,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::warning Coming Soon
-This feature is currently under development and is expected to be released by **Q3 2024.** If you are interested in this feature, please reach out to us, or leave a comment in our [Community page](https://community.holistics.io/t/upcoming-reusable-themes-in-canvas-dashboard/1931).
+This feature is currently under development and is expected to be released in **Q3 2024.** If you are interested in this feature, please reach out to us, or leave a comment in our [Community page](https://community.holistics.io/t/upcoming-reusable-themes-in-canvas-dashboard/1931).
 :::
 
 ## Introduction
