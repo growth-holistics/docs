@@ -59,7 +59,7 @@ In AQL, this is a simple matter of:
   }
   ```
 
-2. Define the `value` dimension directly referencing `products.price` in the `order_items` model. (You can also define it at the [dataset level](/as-code/amql/defining-aql#aql-dimensions))
+2. Define the `value` dimension directly referencing `products.price` in the `order_items` model. (You can also define it at the [dataset level](/as-code/aql/getting-started#aql-dimensions))
 
   ```jsx
   Model order_items {

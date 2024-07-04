@@ -218,7 +218,7 @@ dimension id {
 
 However, this method should not be applied as a mean to restrict others from using these dimensions/measures in Reporting. 
 
-Despite being hidden, these dimensions/measures remain accessible through [Dashboard Filters](/docs/filters/field-filters), [Dataset Relationship](/docs/relationships-in-dataset), or [AQL Expression](/as-code/amql/defining-aql). 
+Despite being hidden, these dimensions/measures remain accessible through [Dashboard Filters](/docs/filters/field-filters), [Dataset Relationship](/docs/relationships-in-dataset), or [AQL Expression](/as-code/aql/). 
 
 Therefore, using the 'hidden' property **primarily serves to declutter the Dimensions/Measures list in your Dataset**.
 
