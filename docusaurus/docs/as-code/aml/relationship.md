@@ -13,7 +13,6 @@ A grasp of these concepts will help you understand this documentation better:
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 ## Relationship Syntax Definition
 
