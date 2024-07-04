@@ -7,9 +7,9 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::info
-This is a beta feature that's subject to additional functionalities and iterative changes.
+Canvas Dashboard is now in public beta!
 
-To get access, sign up here: **[Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)**.
+Customers signed up after **April 22, 2024** will automatically have access to this feature. If you don’t see the Canvas Dashboard in your account, please sign up here: **[Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)**.
 :::
 
 ## Introduction
