@@ -1,12 +1,7 @@
 ---
 title: "Dataset's Custom Views"
-description: 'This feature enables users to curate personalized dataset views by arranging fields and models intuitively'
+description: 'Curate personalized dataset views by arranging fields and models intuitively'
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [AML Dataset](/as-code/aml/dataset)
-:::
 
 ## Introduction
 

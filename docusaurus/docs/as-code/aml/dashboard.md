@@ -10,9 +10,9 @@ Please note that dashboard files have the extension `.page.aml`.
 Its full name is `dashboard_name.page.aml`.
 :::
 
-## Dashboard syntax definition
+## Dashboard Syntax
 
-Dashboard syntax helps you understand and define Canvas Dashboard as-code. There are five components that form a dashboard: 
+Dashboard syntax helps you understand and define Canvas Dashboard using code. There are five components that form a dashboard: 
 
 - Metadata
 - Collection of blocks
@@ -20,7 +20,7 @@ Dashboard syntax helps you understand and define Canvas Dashboard as-code. There
 - Settings
 - Views
 
-## Parameter defintion
+## Parameter Definition
 
 <details>
 <summary><b>Tips:</b> Hover over any text to see supported parameters in tooltip.</summary>
