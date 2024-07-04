@@ -20,7 +20,7 @@ Both Holistics and Looker are built on the insight that analytics development ha
 As a result, both Looker and Holistics enable **self-service analytics** through a **code-based semantic (or modeling) layer**. Both Holistics and Looker:
 * Use a **declarative language** (Holistics' [AMQL](/as-code/amql/) vs Looker's [LookML](https://cloud.google.com/looker/docs/what-is-lookml)) to describe both the semantic layer and the visualization layer
 * Provide a **self-served interface** for business users to explore data
-* Analysts can **use SQL to define dimension and measure** (in Holistics, you can additionally use [AQL](/as-code/amql/aql-learn-in-30-minutes))
+* Analysts can **use SQL to define dimension and measure** (in Holistics, you can additionally use [AQL](/as-code/aql/learn-in-30-minutes))
 * **SQL queries are dynamically generated** from semantic layer logic during the self-service process and get sent to customer data warehouses
 
 Consequently, both Holistics and Looker provides good support for:

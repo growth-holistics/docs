@@ -173,7 +173,7 @@ module.exports = {
     {type: "html", value: "<b>Data Exploration<b>", className: "title"},
     {type: "doc", id: "docs/data-exploration-actions"},
     {type: "doc", label: "Explore with SQL", id: "docs/query-editor"},
-    {type: "doc", label: "Explore with AQL", id: "as-code/amql/aql-getting-started"},
+    {type: "doc", label: "Explore with AQL", id: "as-code/aql/getting-started"},
     
     // ===== Reporting =====
     {type: "html", value: "<b>Reporting<b>", className: "title"},
@@ -623,8 +623,8 @@ module.exports = {
 
 
     {type: "html", value: "<b>AQL (Querying Language)<b>", className: "title"},
-    "as-code/amql/aql-getting-started",
-    "as-code/amql/aql-learn-in-30-minutes",
+    "as-code/aql/getting-started",
+    "as-code/aql/learn-in-30-minutes",
     // Cheatsheet,
     "as-code/amql/aql-basic-modeling",
     {

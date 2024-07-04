@@ -3,10 +3,12 @@
 redirects:
 
   # 2024-07
+  - src: /as-code/amql/aql-getting-started
+    dst: /as-code/aql/getting-started
   - src: /as-code/amql/defining-aql
-    dst: /as-code/amql/aql-getting-started
+    dst: /as-code/aql/getting-started
   - src: /as-code/amql/enabling-aql
-    dst: /as-code/amql/aql-getting-started
+    dst: /as-code/aql/getting-started
 
   # 2024-06
   - src: /as-code/reference/exclude

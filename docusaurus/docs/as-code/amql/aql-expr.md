@@ -17,7 +17,7 @@ When executed, AQL compiles to SQL and thus works with most databases that use S
 ## Documentation Structure
 
 AQL documentation are organized into the following sections:
-* [Getting Started with AQL](/as-code/amql/aql-getting-started): Instructions on how to set up AQL and a short tutorial on basic capabilities of the language
+* [Getting Started with AQL](/as-code/aql/getting-started): Instructions on how to set up AQL and a short tutorial on basic capabilities of the language
 * [Learning AQL](/as-code/amql/aql-learning): More in-depth guides that teaches the core concepts of AQL
 * AQL Reference: sections that give detailed reference about different components of AQL such as:
     * [AQL Expressions](/as-code/reference/expression)
@@ -29,4 +29,4 @@ AQL documentation are organized into the following sections:
     * [Cohort Analysis](/as-code/guides/aql-cohort-analysis)
 
 ## Where to go next
-To get started with AQL, please follow the documentation at [Getting Started with AQL](/as-code/amql/aql-getting-started). To learn more about AQL, please read [Learning AQL](/as-code/amql/aql-learning).
+To get started with AQL, please follow the documentation at [Getting Started with AQL](/as-code/aql/getting-started). To learn more about AQL, please read [Learning AQL](/as-code/amql/aql-learning).

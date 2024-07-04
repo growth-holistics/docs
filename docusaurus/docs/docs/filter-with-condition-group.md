@@ -13,7 +13,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 - **4.0 version**: If you are in 3.0 version, your team is required to [upgrade to 4.0 version](https://docs.holistics.io/as-code/3.0-to-4.0-migration) to use this feature.
 - **AQL-enabled**: Once your version is in 4.0, make sure it has been enabled with our new, innovative Analytics Query Language (AQL). Find more details and request to enroll in our beta AQL [here](https://community.holistics.io/t/upcoming-our-brand-new-analytics-query-language-aql/1533).
-- **AQL-engine Dataset**: Currently, Condition Group is only available for datasets that use the AQL engine. Check out [how to enable it](https://docs.holistics.io/as-code/amql/enabling-aql) with a simple step.
+- **AQL-engine Dataset**: Currently, Condition Group is only available for datasets that use the [AQL engine](/).
 :::
 
 ## Introduction
