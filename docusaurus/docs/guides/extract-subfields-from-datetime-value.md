@@ -1,18 +1,19 @@
 ---
 title: "Extract subfields from date/datetime values"
+description: "How to extract the Day of Week, Day of Month, etc from a timestamp/full date in Holistics"
 ---
 
 In a time-series report, you might want to group data by different time intervals such as (Day of Week, Day of Month, Month of Year, Hour of Day,…).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/datetime/group_by_day_of_week.jpg" width="782" height="599" />
 
-Currently, Holistics only support date-aggregation by Year, Quarter, Month, Week, Day, Hour, and Minute. Unfortunately, there are no [Holistics Expression functions](/docs/expression/time-intelligence-functions) to calculate datetime values, so you can’t extract subfields from date fields. 
+Currently, Holistics only support date-aggregation by Year, Quarter, Month, Week, Day, Hour, and Minute. Unfortunately, there are no time-related [AQL functions](//as-code/reference/time-intelligence-functions) to calculate datetime values, so you can't extract subfields from date fields. 
 
 Here are workarounds for some typical date/time functions that get subfields from date/datetime values.
 
 ## Overall solution
 
-The recommended way would be to [create a custom dimension](/docs/model-fields#adding-custom-dimensions-to-data-model) and apply the appropriate formula to get subfields from date/datetime values
+The recommended way would be to [create a custom dimension](/docs/model-fields#adding-custom-dimensions-to-data-model) and apply the appropriate SQL formula to get subfields from date/datetime values
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/datetime/extract-subfields.png" width="655" height="500" />
 
