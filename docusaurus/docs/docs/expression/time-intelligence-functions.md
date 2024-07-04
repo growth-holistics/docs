@@ -180,7 +180,7 @@ number
 ---
 
 ## week_day()											
-    minute()					
+    week_day()					
 
 **Description**	
 
