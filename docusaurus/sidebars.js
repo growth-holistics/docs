@@ -623,17 +623,9 @@ module.exports = {
 
 
     {type: "html", value: "<b>AQL (Querying Language)<b>", className: "title"},
+    "as-code/amql/aql-getting-started",
     "as-code/amql/aql-learn-in-30-minutes",
     // Cheatsheet,
-    {
-      type: "category",
-      label: "Getting Started",
-      link: { type: "doc", id: "as-code/amql/aql-getting-started" },
-      items: [
-        "as-code/amql/enabling-aql",
-        "as-code/amql/defining-aql",
-      ],
-    },
     "as-code/amql/aql-basic-modeling",
     {
       type: "category",
