@@ -87,10 +87,8 @@ This also explains the caution in [Limiting data](/docs/data-exploration-actions
 
 ### Sort direction
 
-- Ascending order (text from A to Z, capital letter before lowercase letter), number from
-smallest to largest, and date from oldest to newest).
-- Descending order (text from Z to A, lowercase letter to capital letter), number from
-smallest to largest, and date from oldest to newest).
+- Ascending order (text from A to Z, capital letter before lowercase letter), number from smallest to largest, and date from oldest to newest).
+- Descending order (text from Z to A, lowercase letter to capital letter), number from largest to smallest, and date from newest to oldest).
 
 ### Sort fields
 
