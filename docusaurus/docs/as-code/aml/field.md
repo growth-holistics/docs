@@ -10,7 +10,6 @@ A grasp of these concepts will help you understand this documentation better:
 - [Create an AML Measure](/docs/model-fields#adding-40-measure-to-data-model)
 :::
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 ## Dimension
 

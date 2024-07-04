@@ -11,7 +11,6 @@ A grasp of these concepts will help you understand this documentation better:
 Please note that the dataset file has the extension `.dataset.aml`. Its full name is `dataset_name.dataset.aml`.
 :::
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
