@@ -3,7 +3,7 @@ title: Use Datasets to Explore data
 intro: Explore with Datasets
 ---
 
-_Please go to the new [Datasets](/docs/datasets.md) page_
+_Please go to the new [Datasets](/docs/datasets) page_
 
 
 **Dataset** is the collection of data models that share the same interests. For example, you are working in an eCommerce company, doing analytics on one standalone model **users** can only answer certain questions about users (their age, group, gender).

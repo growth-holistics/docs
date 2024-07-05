@@ -981,3 +981,6 @@ redirects:
 
   - src: /as-code/amql/creating-using-metrics
     dst: /docs/metrics/metrics-in-datasets
+
+  - src: /as-code/dataset-view
+    dst: /docs/dataset-view

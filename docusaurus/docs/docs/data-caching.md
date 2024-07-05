@@ -137,7 +137,7 @@ In reports/dashboards, when clicking on the Refresh button, end-users will see t
 
 **Answer:**
 When the filter value changes, the underlying query changed thus invalidated the cache. 
-What we can suggest is that you can use our [Query Model](query-models.md)  functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
+What we can suggest is that you can use our [Query Model](/docs/query-models)  functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
 
 ### Is the cache invalidated when I explore/edit the widget? 
 

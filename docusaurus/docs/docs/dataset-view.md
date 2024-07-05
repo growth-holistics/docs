@@ -1,6 +1,7 @@
 ---
 title: "Dataset's Custom Views"
 description: 'Curate personalized dataset views by arranging fields and models intuitively'
+slug: /docs/dataset-view
 ---
 
 ## Introduction
