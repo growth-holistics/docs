@@ -159,7 +159,7 @@ There are two specific requirements to make cross-model aggregation works correc
   you will encounter a [**fan-out error**](/faqs/fan-out-issue).
 :::
 
-This is a very simple example of cross-model calculation. For more details about this feature, please check out the dedicated [Cross-model Calculation](/as-code/guides/aql-corss-model-calculation) doc.
+This is a very simple example of cross-model calculation. For more details about this feature, please check out the dedicated [Cross-model Calculation](/as-code/guides/aql-cross-model-calculation) doc.
 
 ### 3. Multiple aggregations in one Metric
 
@@ -221,4 +221,4 @@ Metrics in Holistics is a powerful tool that allows complex calculations. Here a
 - [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics)
 - [Moving Average](/as-code/guides/aql-moving-average)
 - [Nested Aggregation](/as-code/guides/aql-nested-aggregation)
-- [Cross-model Calculation](/as-code/guides/aql-corss-model-calculation)
+- [Cross-model Calculation](/as-code/guides/aql-cross-model-calculation)

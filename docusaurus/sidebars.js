@@ -124,7 +124,7 @@ module.exports = {
       items: [
         {type: "doc", label: "Datasets Basics", id: "docs/datasets"},
         "docs/relationships-in-dataset",
-        "as-code/dataset-view",
+        "docs/dataset-view",
         "as-code/aggregate-awareness",
       ],
     },

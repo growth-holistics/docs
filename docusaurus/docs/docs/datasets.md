@@ -1,6 +1,7 @@
 ---
 title: 'Dataset'
 description: "Learn how to create, explore, and share datasets with ease in Holistics"
+slug: /docs/datasets
 ---
 
 import Admonition from '@theme/Admonition';
@@ -45,7 +46,7 @@ When working on a dataset, you will be presented with three view modes:
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-list-mode.png" width="918" height="483" />
 
-- **Code mode**: In this mode, you will see the code representation of all the elements in the List mode. Through this mode, you can define more complex features of the dataset, such as [Dataset Views](/as-code/dataset-view) and [Dataset Metrics](/docs/metrics/what-is-a-metric). All of your changes in List mode will be reflected to the Code mode. and vice versa.
+- **Code mode**: In this mode, you will see the code representation of all the elements in the List mode. Through this mode, you can define more complex features of the dataset, such as [Dataset Views](/docs/dataset-view) and [Dataset Metrics](/docs/metrics/what-is-a-metric). All of your changes in List mode will be reflected to the Code mode. and vice versa.
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-code-mode.png" width="918" height="372" />
 

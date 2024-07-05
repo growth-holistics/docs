@@ -19,8 +19,8 @@ Holistics's Data Modeling Layer is the interface between your SQL database and t
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png" width="1032" height="535" />
 
 Please follow these links to learn more about the core concepts of Holistics:
-- [Data Models](/docs/data-model.md)
-- [Datasets](/docs/datasets.md)
+- [Data Models](/docs/data-model)
+- [Datasets](/docs/datasets)
 
 <!-- ### Data Model
 
@@ -35,7 +35,7 @@ Data model contains metadata information such as: calculated dimensions, calcula
 
 <!-- ### Dataset
 
-A **[dataset](/docs/datasets.md)** contains metadata about which data models (tables) to use and how they're joined together (relationships).
+A **[dataset](/docs/datasets)** contains metadata about which data models (tables) to use and how they're joined together (relationships).
 
 Dataset is needed to perform further reporting-related work: **data exploration** and **building visualizations**
 
