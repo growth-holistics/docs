@@ -62,7 +62,7 @@ In the above example, `customers FULL OUTER JOIN email_addresses` will select al
 
 :::info Note
 
-You will not encounter this issue if your models are defined using [Holistics AML](as-code/aml/model).
+You will not encounter this issue if your models are defined using [Holistics AML](/faqs/fan-out-issue#what-have-we-done-to-solve-the-issue).
 
 :::
 

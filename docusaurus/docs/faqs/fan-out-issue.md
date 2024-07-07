@@ -35,7 +35,7 @@ LIMIT 500
 
 ## What have we done to solve the issue
 
-:::note Note:
+:::info Note:
 Holistics would auto-resolve this fan-out issue for the Aggregations and Business Calculation in our Dataset exploration UI or measure defined using AML (only in 4.0). However, we do not support solving the fan-out problems when using measures created in the 3.0 Data Model layer.
 :::
 
