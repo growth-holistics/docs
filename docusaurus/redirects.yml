@@ -991,6 +991,6 @@ redirects:
 
   - src: /docs/how-holistics-handle-joins
     dst: /docs/faqs/how-holistics-handle-joins
-  
+
   - src: /docs/holistics-cli
     dst: /api/#section/Holistics-CLI
