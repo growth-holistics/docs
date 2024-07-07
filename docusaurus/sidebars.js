@@ -115,14 +115,6 @@ module.exports = {
             "guides/handle-nested-json",
           ],
         },
-        {
-          type: "category",
-          label: "FAQs",
-          items: [
-            "docs/faqs/how-holistics-handles-joins",
-            "docs/faqs/fan-out-issue",
-          ]
-        }
       ],
     },
     {
@@ -154,7 +146,14 @@ module.exports = {
         "as-code/dbt-integration/cloud",
       ],
     },
-
+    {
+      type: "category",
+      label: "FAQs",
+      items: [
+        "docs/faqs/how-holistics-handles-joins",
+        "docs/faqs/fan-out-issue",
+      ]
+    },
 
     // ===== Version Control & CI/CD =====
     {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
