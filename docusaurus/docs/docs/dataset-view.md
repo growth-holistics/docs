@@ -4,6 +4,10 @@ description: 'Curate personalized dataset views by arranging fields and models i
 slug: /docs/dataset-view
 ---
 
+:::info Note
+This feature is available from Standard plan and above.
+:::
+
 ## Introduction
 
 When designing a dataset, it can be challenging to strike the right balance between comprehensiveness and usability. A "comprehensive" dataset with a lot of models and fields offers high amount of information, but it can be overwhelming to the end users. On the other hand, a model focusing too much on being "easy to use" may not have enough information and is not as useful for power users.
