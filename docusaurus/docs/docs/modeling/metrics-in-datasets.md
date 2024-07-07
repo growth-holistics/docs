@@ -1,6 +1,7 @@
 ---
 title: 'Create Metrics in Datasets'
 description: Introducing basic steps to create Metrics in datasets.
+slug: /docs/metrics-in-datasets
 ---
 
 ## Common Metrics use cases

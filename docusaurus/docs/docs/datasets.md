@@ -46,7 +46,7 @@ When working on a dataset, you will be presented with three view modes:
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-list-mode.png" width="918" height="483" />
 
-- **Code mode**: In this mode, you will see the code representation of all the elements in the List mode. Through this mode, you can define more complex features of the dataset, such as [Dataset Views](/docs/dataset-view) and [Dataset Metrics](/docs/metrics/what-is-a-metric). All of your changes in List mode will be reflected to the Code mode. and vice versa.
+- **Code mode**: In this mode, you will see the code representation of all the elements in the List mode. Through this mode, you can define more complex features of the dataset, such as [Dataset Views](/docs/dataset-view) and [Dataset Metrics](/docs/what-is-a-metric). All of your changes in List mode will be reflected to the Code mode. and vice versa.
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-code-mode.png" width="918" height="372" />
 
@@ -63,7 +63,7 @@ In general, a dataset has the following components:
 1. **Dataset metadata:** dataset labels, descriptions, owners, and the data source that the dataset will query from.
 2. [**Data models**](/docs/data-model) included in the model
 3. [**Relationships**](/as-code/aml/relationship) between data models
-4. [**Metrics**](/docs/metrics/what-is-a-metric): definition of cross-model aggregations
+4. [**Metrics**](/docs/what-is-a-metric): definition of cross-model aggregations
 
 Putting together, a dataset definition has the following form: 
 

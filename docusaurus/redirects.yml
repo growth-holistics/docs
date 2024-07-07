@@ -984,3 +984,8 @@ redirects:
 
   - src: /as-code/dataset-view
     dst: /docs/dataset-view
+
+  - src: /docs/metrics/what-is-a-metric
+    dst: /docs/what-is-a-metric
+  - src: /docs/metrics/metrics-in-datasets
+    dst: /docs/metrics-in-datasets

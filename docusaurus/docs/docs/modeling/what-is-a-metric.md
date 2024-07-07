@@ -1,5 +1,7 @@
 ---
 title: 'What is a Metric?'
+description: "Explaining Holistics's Metrics - a new paradigm for analytics, and how it is different."
+slug: /docs/what-is-a-metric
 ---
 We often see the word “metric” or “measure” in the context of business and data analysis. But what do they mean?
 

@@ -132,8 +132,8 @@ module.exports = {
       type: "category",
       label: "Build Metrics",
       items: [
-        "docs/metrics/what-is-a-metric",
-        "docs/metrics/metrics-in-datasets",
+        "docs/modeling/what-is-a-metric",
+        "docs/modeling/metrics-in-datasets",
       ]
     },
     {type: "doc", id: "as-code/reporting-validation", label: "Validate Reports"},

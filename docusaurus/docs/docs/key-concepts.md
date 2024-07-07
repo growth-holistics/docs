@@ -44,7 +44,7 @@ This concept provides a user-friendly interface for exploring and visualizing da
 ### [Dataset](/docs/datasets)
 A selected collection of data models and their relationships. Dataset is needed to explore data, and creating charts/dashboards.
 
-### [Metrics](/docs/metrics/what-is-a-metric)
+### [Metrics](/docs/what-is-a-metric)
 
 Metric is a full-fledged aggregation query written in Holistics's Analytics Query Language (AQL) to calculate measurements that a business is interested in. Typically, Metrics are defined within Datasets.
 
