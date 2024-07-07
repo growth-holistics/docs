@@ -113,7 +113,6 @@ module.exports = {
             "docs/modeling/query-syntax",
             "docs/modeling/non-additive-measures",
             "guides/handle-nested-json",
-            "docs/how-holistics-handles-joins",
           ],
         },
       ],
@@ -147,7 +146,14 @@ module.exports = {
         "as-code/dbt-integration/cloud",
       ],
     },
-
+    {
+      type: "category",
+      label: "FAQs",
+      items: [
+        "docs/faqs/how-holistics-handles-joins",
+        "docs/faqs/fan-out-issue",
+      ]
+    },
 
     // ===== Version Control & CI/CD =====
     {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
@@ -962,7 +968,6 @@ module.exports = {
         "faqs/intro",
         // 'faqs/billing-and-subscriptions',
         "faqs/create-reports-from-sql",
-        "faqs/fan-out-issue",
         "faqs/troubleshoot-modeling",
         "faqs/troubleshoot-reporting",
         "faqs/view-options",

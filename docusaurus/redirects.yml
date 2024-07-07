@@ -984,3 +984,13 @@ redirects:
 
   - src: /as-code/dataset-view
     dst: /docs/dataset-view
+
+  # Jul 2024: Rearrange docs
+  - src: /faqs/fan-out-issue
+    dst: /docs/faqs/fan-out-issue
+
+  - src: /docs/how-holistics-handle-joins
+    dst: /docs/faqs/how-holistics-handle-joins
+
+  - src: /docs/holistics-cli
+    dst: /api/#section/Holistics-CLI

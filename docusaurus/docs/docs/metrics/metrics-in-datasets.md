@@ -156,7 +156,7 @@ There are two specific requirements to make cross-model aggregation works correc
   ```jsx
   definition: @aql sum(products, order_items.quantity * products.price) ;;
   ```
-  you will encounter a [**fan-out error**](/faqs/fan-out-issue).
+  you will encounter a [**fan-out error**](/docs/faqs/fan-out-issue).
 :::
 
 This is a very simple example of cross-model calculation. For more details about this feature, please check out the dedicated [Cross-model Calculation](/as-code/guides/aql-cross-model-calculation) doc.
