@@ -113,9 +113,16 @@ module.exports = {
             "docs/modeling/query-syntax",
             "docs/modeling/non-additive-measures",
             "guides/handle-nested-json",
-            "docs/how-holistics-handles-joins",
           ],
         },
+        {
+          type: "category",
+          label: "FAQs",
+          items: [
+            "docs/faqs/how-holistics-handles-joins",
+            "docs/faqs/fan-out-issue",
+          ]
+        }
       ],
     },
     {
@@ -962,7 +969,6 @@ module.exports = {
         "faqs/intro",
         // 'faqs/billing-and-subscriptions',
         "faqs/create-reports-from-sql",
-        "faqs/fan-out-issue",
         "faqs/troubleshoot-modeling",
         "faqs/troubleshoot-reporting",
         "faqs/view-options",

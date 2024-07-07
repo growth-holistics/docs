@@ -60,12 +60,6 @@ In the above example, `customers FULL OUTER JOIN email_addresses` will select al
 
 ## Potential fan-out issues with one-to-many relationship
 
-:::info Note
-
-You will not encounter this issue if your models are defined using [Holistics AML](/faqs/fan-out-issue#what-have-we-done-to-solve-the-issue).
-
-:::
-
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f3061b3-fan-our-issue.png" width="1167" height="726" />
 
 Fan-out happens when you **LEFT JOIN** two data models with **one-to-many** relationship, but the table with `one column` is on the left and the table with `many column` on the right.
@@ -179,7 +173,7 @@ There are some solutions to avoid the error in this situation:
 - Use Aggregation or Business calculation on the Dataset Exploration
 - Using AML syntax (only in 4.0)
 
-You could find more detail [here](/faqs/fan-out-issue)
+You could find more detail [here](/docs/faqs/fan-out-issue)
 
 ## Handling Referential Integrity Violations
 
