@@ -23,14 +23,20 @@ module.exports = {
         "as-code/3.0-to-4.0-migration",
       ]
     },
-
-    // ===== Getting Started =====
-    {type: "html", value: "<b>Getting Started<b>", className: "title",},
     {type: "doc", id: "docs/key-concepts"},
-    {type: "doc", id: "as-code/get-started", label: "Quick Start"}, 
 
     // ===== Analytics Development =====
     {type: "html", value: "<b>Analytics Development<b>", className: "title",},
+    {
+      type: "category",
+      label: "Getting Started",
+      items: [
+        {type: "doc", id: "docs/development/aml-studio",},
+        {type: "doc", id: "docs/development/project",},
+        {type: "doc", id: "docs/development/get-started", label: "AMQL Quick Start"}, 
+      ]
+    },
+    
     {
       type: "category",
       label: "Connecting Database",
@@ -62,16 +68,9 @@ module.exports = {
         {type: "doc", id: "docs/connect/connect-tunnel"},
         {type: "doc", id: "docs/connect/create-db-user"},
         {type: "doc", id: "docs/connect/query-timeout"},
-        // {
-        //   type: "category",
-        //   label: "Advanced Settings",
-
-        //   items: [],
-        // },
         {type: "doc", id: "docs/connect/dont-have-sql-database"},
       ],
     },
-    {type: "doc", id: "as-code/development/project",},
     {
       type: "category",
       label: "Build Data Models",
@@ -136,15 +135,15 @@ module.exports = {
         "docs/modeling/metrics-in-datasets",
       ]
     },
-    {type: "doc", id: "as-code/reporting-validation", label: "Validate Reports"},
-    {type: "doc", id: "as-code/development/dev-prod-mode", label: "Code Deployment"},
+    {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
+    {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
       type: "category",
       label: "dbt Integration",
       items: [
-        "as-code/dbt-integration/index",
-        "as-code/dbt-integration/core",
-        "as-code/dbt-integration/cloud",
+        "docs/dbt-integration/index",
+        "docs/dbt-integration/core",
+        "docs/dbt-integration/cloud",
       ],
     },
 

@@ -45,7 +45,7 @@ Since Holistics only works with databases, make sure you have [connected to at l
 
 After navigating to the **Modeling 4.0** page, click the toggle to switch from **Production Mode** to **Development Mode**. In the Development Mode, you can freely change your models and datasets without affecting the reports your end-users are viewing.
 
-For more information about the two modes, please refer to [Mode & Deployment](/as-code/development/dev-prod-mode) docs.
+For more information about the two modes, please refer to [Mode & Deployment](/docs/development/dev-prod-mode) docs.
 
 <video src="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4" width="600" autoplay="autoplay" muted loop controls>
 
@@ -388,7 +388,7 @@ At the moment, we do not have the option to set-up multiple relationships at onc
 
 During your modeling process, if you have modified an existing model or dataset, your downstream reports may be affected. To check if the changes break any existing reports, you can use the **Reporting Validation** feature. The validation step will also detect if any of your current reports are already broken, so that you can trace the cause and fix them.
 
-For more information about this feature, please refer to the [Reporting Validation](/as-code/reporting-validation) docs.
+For more information about this feature, please refer to the [Reporting Validation](/docs/development/reporting-validation) docs.
 
 <img alt="" title="" src="https://cdn.holistics.io/product-newsletter/aug23/report-validation.gif" width="1080" height="608" />
 

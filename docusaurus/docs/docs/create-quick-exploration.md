@@ -31,12 +31,6 @@ When you set a row limit, Holistics will only display up to the number of rows y
 
 ### Fan-out issue
 
-:::info Note
-
-This issue will not occur if you define your model measures using [Holistics AML](as-code/get-started#table-model)
-
-:::
-
 Please be mindful of possibilities that the `fan-out issue` may occur while you do data exploration.
 
 When you set relationships between models (many-to-one or one-to-one ), we assume that the fields at the "one" end is already unique.

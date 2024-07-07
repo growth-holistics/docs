@@ -987,5 +987,24 @@ redirects:
 
   - src: /docs/metrics/what-is-a-metric
     dst: /docs/what-is-a-metric
+
   - src: /docs/metrics/metrics-in-datasets
     dst: /docs/metrics-in-datasets
+
+  - src: /as-code/get-started
+    dst: /docs/development/get-started
+
+  - src: /as-code/development/dev-prod-mode
+    dst: /docs/development/dev-prod-mode
+
+  - src: /as-code/development/reporting-validation
+    dst: /docs/development/reporting-validation
+
+  - src: /as-code/dbt-intergration/
+    dst: /docs/dbt-intergration/
+
+  - src: /as-code/dbt-intergration/core
+    dst: /docs/dbt-intergration/core
+
+  - src: /as-code/dbt-intergration/cloud
+    dst: /docs/dbt-intergration/cloud
