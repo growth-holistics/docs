@@ -21,7 +21,7 @@ description: "Learn how to use Embedded Analytics to create Holistics dashboards
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
 
-<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-in-app.png" width="1928" height="1173" />
+<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-example.png" width="2332" height="1460" />
 
 
 ## Video Guide
