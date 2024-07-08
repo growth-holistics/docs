@@ -113,9 +113,6 @@ Currently, this feature is available for the following databases:
 - Microsoft SQL Server
 - Redshift
 
-Automatic Relationship Creation is available in Holistics 3.0 and 4.0.
-
-
 ## Relationship on Composite Keys
 
 There are cases where models must be joined on two keys. For example, last year's sales aggregation by cities vs. this year's sales aggregation by cities:
