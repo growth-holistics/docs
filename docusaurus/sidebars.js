@@ -1009,11 +1009,11 @@ module.exports = {
           items: ["faqs/redshift-avg-function-rounds-results"],
         },
 
-        {
-          label: "Airflow",
-          type: "category",
-          items: ["faqs/flow-based-scheduling-with-airflow"],
-        },
+        // {
+        //   label: "Airflow",
+        //   type: "category",
+        //   items: ["faqs/flow-based-scheduling-with-airflow"],
+        // },
         // {
         //   label: 'Qubole',
         //   type: 'category',

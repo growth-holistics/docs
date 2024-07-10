@@ -1018,3 +1018,6 @@ redirects:
 
   - src: /docs/holistics-cli
     dst: /api/#section/Holistics-CLI
+
+  - src: /faqs/flow-based-scheduling-with-airflow
+    dst: /as-code/persistence#flow-based-cascading-persistence
