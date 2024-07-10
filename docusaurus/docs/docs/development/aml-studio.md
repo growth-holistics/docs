@@ -91,13 +91,50 @@ For more details about each operation, please refer to the dedicated docs.
 
 ## Working with files in AML Studio
 
-### File name vs. object name
+### File names
 
-:::tip Match file name and object name for clarity 
-File name and model/dataset name does not need to match, but it is  recommended to do so.
+Files in AML studio can have arbitrary name. For example, all of the following file names are valid:
+
+```
+orders_master.model.aml
+orders master.model.aml
+Orders@Master.model.aml
+```
+
+However, it is good practice to follow a simple file name convention. Normally we recommend using `snake_case` for all file names.
+
+### Object names
+
+In contrast to file names, names of objects like models, datasets... have a stricter constraint. For example:
+
+- Object names must not start with numbers or special characters (except underscore)
+- Object names must not contain spaces or special characters
+
+All of the following object names are valid:
+
+```
+// Models
+order_master
+OrderMaster
+_order_master
+
+// Datasets
+business_metrics
+BusinessMetrics
+_business_metrics
+```
+
+However, we recommend using `snake_case` for all object names.
+
+### File names vs. object names
+
+:::tip
+- File names and model/dataset names does not need to match, but it is  recommended to do so.
+- Changing model/dataset names after having used them in downstream objects will result in breakage.
+- You **can freely change file names** without worrying about breakage, as long as the names of contained object is not changed.
 :::
 
-In AML Studio, the file name and the name of the model/dataset it contains does not need to match. A typical usage of this feature is to have two (or several) different folders containing similar models & datasets files:
+In AML Studio, file names and the names of the contained model/dataset do not need to match. A typical usage of this feature is to have two (or several) different folders containing similar models & datasets files:
 
 ```
 // Note that all models and dataset names still need to be unique in the project
@@ -115,6 +152,7 @@ data_warehouse
 ```
 
 To effectively implement this structure, you will need to come up with a convention and a strong adherence to the convention. For most organizations, simply making files unique with prefix and suffixes will be enough.
+
 
 ### Supported files
 

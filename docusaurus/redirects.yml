@@ -1024,3 +1024,7 @@ redirects:
   
   - src: /docs/development/get-started
     dst: /docs/development/dev-workflow
+
+  # Jul 2024: Rearrange Build Data Models
+  - src: /docs/add-metadata
+    dst: /docs/docs/data-model#model-metadata
