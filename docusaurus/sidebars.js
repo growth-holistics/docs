@@ -86,12 +86,9 @@ module.exports = {
             "as-code/query-parameters",
           ],
         },
-        // "docs/add-metadata",
         "docs/relationships",
         "docs/model-fields",
         "docs/data-types",
-        //'docs/persist-model',
-        // "as-code/refresh-model",
         {
           type: "category",
           label: "Advanced Modeling",
@@ -99,13 +96,11 @@ module.exports = {
             {
               type: "category",
               label: "Holistics Expression (Legacy)",
-              // link: { type: 'doc', id: 'docs/expression/intro' },
               items: [
                 "docs/expression/intro",
                 "docs/expression/aggregator-functions",
                 "docs/expression/logical-functions",
                 "docs/expression/functions-that-handle-null-or-zero-value",
-                // 'docs/expression/filter-functions',
                 "docs/expression/time-intelligence-functions",
               ],
             },
