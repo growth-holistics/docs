@@ -56,8 +56,6 @@ For example:
 | Commit changes and Push     | When you have made changes to the current branch.                                                                                                     |
 | Deploy to production        | When you have committed all changes.                                                                                                                  |
 
-
-
 ### Project Explore
 
 When you first click on the **Modeling** button on the header, you are greeted with the **Project Explore** screen
@@ -92,6 +90,31 @@ For more details about each operation, please refer to the dedicated docs.
 
 
 ## Working with files in AML Studio
+
+### File name vs. object name
+
+:::tip Match file name and object name for clarity 
+File name and model/dataset name does not need to match, but it is  recommended to do so.
+:::
+
+In AML Studio, the file name and the name of the model/dataset it contains does not need to match. A typical usage of this feature is to have two (or several) different folders containing similar models & datasets files:
+
+```
+// Note that all models and dataset names still need to be unique in the project
+
+data_warehouse
+    ├── region_asia
+    │   ├── orders.model.aml                // contains model orders_asia
+    │   ├── products.model.aml              // contains model products_asia
+    │   └── business_metrics.dataset.aml    // contains dataset business_metrics_asia
+    |
+    └── region_europe
+        ├── orders.model.aml                // contains model orders_europe
+        ├── products.model.aml              // contains model products_europe
+        └── business_metrics.dataset.aml    // contains model business_metrics_europe
+```
+
+To effectively implement this structure, you will need to come up with a convention and a strong adherence to the convention. For most organizations, simply making files unique with prefix and suffixes will be enough.
 
 ### Supported files
 
