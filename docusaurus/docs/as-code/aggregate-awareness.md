@@ -1,11 +1,573 @@
 ---
 title: "Aggregate Awareness"
+description: "check"
 ---
 
 :::warning Coming soon!
 Aggregate Awareness is under development and will be coming soon!
 
-While we are working on a full reference doc, please check out:
+<!-- While we are working on a full reference doc, please check out:
 * _Early_ tutorial of [Using Aggregate Awareness](/tutorials/using-aggregate-awareness).
-* [Community Post](https://community.holistics.io/t/upcoming-aggregation-awareness-pre-aggregations/1944)
+* [Community Post](https://community.holistics.io/t/upcoming-aggregation-awareness-pre-aggregations/1944) -->
 :::
+
+
+## Introduction
+
+Nowadays, data teams face the challenge of balancing query speed with data freshness. Achieving this requires leveraging both efficient aggregates for frequently used queries and access to up-to-date but large detailed data for in-depth analysis.
+
+Holistics with Aggregate Awareness helps you utilize summarized, clean data (transformed by tools like dbt, Airflow, BI tools, etc.) to dynamically answer data questions with just enough information. This enhances performance and reduces query costs, avoiding the need to always query the raw tables.
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-grasp-introduction.png" width="1600" height="1728" alt="Aggregate Awareness - Introduction" />
+
+## Glossary
+
+Before we dive deeper into aggregate awareness, let’s build the foundation and align on the same page with some basic terms
+
+- **Pre-aggregate** is the aggregation performed and prepared prior to the query time, producing a condensed version of source data with just enough information that needs to be used frequently. This helps reduce the size of the data and improves the query performance.
+- **Pre-aggregated table** is the output of the pre-aggregate process.
+- **Aggregate Awareness** is the capability of automatically identifying eligible pre-aggregates and substituting them into queries, making the queries use smaller pre-aggregated tables while still producing accurate results.
+- **Granularity** is a term that describes the level of detail or complexity of a set of data.
+    - **Coarse-grained granularity** includes the data set having less detail with a grasp overview frequently used for quick analysis.
+    - **Fine-grained granularity**, in contrast, includes the data set having more detail frequently used for in-depth analysis or at the execution level.
+
+## How it works
+
+:::info **Knowledge Checkpoint**
+
+You should know the concepts of table, model, and dataset. Read more
+
+- https://docs.holistics.io/docs/data-model
+- https://docs.holistics.io/docs/datasets
+:::
+
+To make Holistics Aggregate Awareness know which pre-aggregate should be best used in the query:
+
+- First, pre-aggregated tables need to be created in advance by either using
+    - The external tools (like dbt, Airflow, etc.) or
+    - The built-in persistence option in Holistics
+- After that, they are mapped out with their original raw tables via the model in the dataset.
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-pre-aggregate.png" width="1600" height="1071" alt="How it works - Pre-aggregate" />
+
+When your query is intended to use the original tables, Holistics will automatically pick the right pre-aggregated tables having enough information to answer the data question.
+
+Therefore, instead of processing millions of millions of records, it only needs fewer than that, leading to faster results.
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-query-with-pre-aggregate.png" width="1600" height="2087" alt="How it works - Query with pre-aggregate" />
+
+## Quick example
+
+### Common queries with large raw table
+
+Assume we’re working with the following `raw_transactions` table and a model on top of it residing in an `ecommerce` dataset
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-raw-table.png" width="1600" height="977" alt="Quick example - Raw table" />
+
+```jsx
+// ---------- Modeling Layer ----------
+
+Dataset ecommerce {
+	//... other dataset settings
+	models: [transactions]
+}
+
+Model transactions {
+  dimension id
+  measure count_transactions { // a custom measure definition
+		label: 'Count Transactions'
+		type: 'number'
+		definition: @aql count(transactions.id)
+  }
+  //... other fields' definitions
+  
+  table_name: 'raw_transactions'
+}
+
+// ---------- Database ----------
+
+Table raw_transactions {
+  id integer [PK]
+  user_id integer [ref: > users.id]
+  product_id integer [ref: > products.id]
+  merchant_id integer [ref: > merchants.id]
+  status varchar
+  city varchar
+  country varchar
+  order_value double
+  created_at timestamp
+}
+```
+
+Given that, we know the common queries with this table are:
+
+- Count transactions by day, week, month
+- Count transactions by status, country, city
+
+This table is relatively big (billions of records). So, we know these analytical queries would take time.
+
+### Create the pre-aggregated table, including popular dimensions and measures
+
+A good approach is to build a pre-aggregated table on the frequently used dimensions and measures to reduce the number of records
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-pre-aggregated-table.png" width="1600" height="1008" alt="Quick example - Create pre-aggregated table" />
+
+```jsx
+// Create pre-aggregated table agg_transactions
+
+SELECT
+  created_at::date as created_at_day,
+  status,
+  country,
+  city,
+  COUNT(1) as count_transactions
+FROM raw_transactions
+GROUP BY 1, 2, 3, 4
+
+// ---------- Database - Schema: `persisted` ----------
+
+Table agg_transactions {
+  created_at_day date
+  status varchar
+  country varchar
+  city varchar
+  count_transactions integer
+}
+```
+
+### Map pre-aggregated table with its model to prepare Aggregate Awareness
+
+After that, we use pre-aggregate to define which model dimensions & measures are equivalent to the respective pre-aggregated table fields
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-pre-aggregate-config.png" width="1600" height="1158" alt="Quick example - Pre-aggregate config" />
+
+```jsx
+Dataset ecommerce {
+	//... other dataset settings
+	models: [transactions]
+
+    // ----- BEGIN NEW CODE - Add pre-aggregate
+	pre_aggregates: {
+		agg_transactions: PreAggregate {
+            // This dimension is in the pre-aggregated table `agg_transactions`
+            dimension created_at_day {
+                // This reference is in the `transactions` model
+                for: ref('transactions', 'created_at'),
+                time_granularity: "day"
+            }
+            dimension status {
+                for: ref('transactions', 'status')
+            }
+            dimension country {
+                for: ref('transactions', 'country')
+            }
+            dimension city {
+                for: ref('transactions', 'city')
+            }
+            measure count_transactions {
+                for: ref('transactions', 'id')
+                aggregation_type: 'count'
+            }
+            persistence: FullPersistence {
+                schema: 'persisted'
+            }
+        },
+    }
+    // ----- END NEW CODE
+}
+```
+
+### Automatically optimize the query by using the just-enough information pre-aggregated table
+
+When querying and exploring data, analysts and explorers only work with a single `transactions` model. They shouldn’t need to have knowledge about the underlying aggregation optimizations.
+
+With Aggregation Awareness, Holistics can automatically choose the right underlying table to query based on the dimensions of the query. The mechanism in Holistics’s Query Engine might be conceptually like the following:
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-query-with-pre-aggregate.png" width="1600" height="2018" alt="Quick example - Query with pre-aggregate" />
+
+## How to set up
+
+To set up Aggregate Awareness in Holistics, you can follow these two steps
+
+- Defining pre-aggregate in the dataset
+- Assigning the pre-aggregated tables by either:
+    - Creating aggregated tables using Holistics Persistence, OR
+    - Bringing in external pre-aggregated tables created in advance using data tools like dbt, Airflow, etc.
+
+### Define the pre-aggregate
+
+In the dataset file, add the `pre_aggregates` config to map model dimensions and measures to the respective pre-aggregated table fields.
+
+```jsx
+Dataset ecommerce {
+	//... other dataset settings
+	
+	models: [transactions]
+  
+    // Add pre-aggregate
+	pre_aggregates: {
+		agg_transactions: PreAggregate {
+            // This dimension is in the pre-aggregated table `agg_transactions`
+            dimension created_at_day {
+                // This reference is in the `transactions` model
+                for: ref('transactions', 'created_at'),
+                time_granularity: "day"
+            }
+            dimension status {
+                for: ref('transactions', 'status')
+            }
+            dimension country {
+                for: ref('transactions', 'country')
+            }
+            dimension city {
+                for: ref('transactions', 'city')
+            }
+            measure count_transactions {
+                for: ref('transactions', 'count_transactions')
+                aggregation_type: 'count'
+            }
+            persistence: FullPersistence {
+                schema: 'persisted'
+            }
+        },
+	}
+}
+```
+
+### Creating aggregated tables using Holistics Persistence
+
+The above setup assumes there are no physical tables created inside the data warehouse. In order for queries to use the aggregated table, an actual pre-aggregated table must be created.
+
+Holistics supports the creation of this table through Holistics Persistence:
+
+- You specify a writeable schema in the data warehouse.
+- Holistics handles persisting and refreshing of tables behind the scenes.
+
+```jsx
+  pre_aggregates: {
+    transactions_agg: PreAggregate {
+      //... other pre-aggregate config
+      
+      // PERSISTENCE CONFIG
+      persistence: FullPersistence {
+        schema: 'persisted'
+      }
+    }
+  }
+```
+
+:::info **NOTES**
+
+Make sure that:
+
+- The schema (e.g. `persisted`) exists in the data warehouse.
+- Holistics connection has proper [permission to create a table and write data to this schema](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission).
+:::
+
+### Trigger creating table manually
+
+To manually trigger the table creation (persistence process), go to Dataset’s Pre-aggregate section in the List tab to invoke the Run button and wait for it to finish.
+
+<video src="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4" width="100%" controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+### Setting up scheduled refreshes
+
+When the original tables change, the pre-aggregate could become outdated. Instead of just using UI to manually trigger the persistence, you can use a schedule trigger to define the pre-aggregate cadence.
+
+In Holistics, you can create a `pre-aggregate-schedule.aml`  file **to run the scheduling**:
+
+```jsx
+// IMPORTANT: Putting this file in the root folder to run properly
+
+const schedules = [
+  Schedule {
+    dataset: "ecommerce",
+    // Leave the array empty to schedule all pre-aggregate in the ecommerce dataset
+    pre_aggs: ['agg_transactions'],
+    // Config your cron expression, e.g., Run at 20:15 every day
+    cron: '15 20 * * *',
+  },
+]
+```
+
+### Trigger via API (coming soon)
+
+Alternatively, you can also trigger to create and refresh pre-aggregated tables using API (coming soon).
+
+### Working with pre-aggregated tables built externally
+
+If you have a pipeline that builds the aggregated tables outside of Holistics (with tools like Airflow, dbt, etc.), you only need to map the table name to the pre-aggregate definition.
+
+Use `ExternalPersistence` to let Holistics know you’re using an external table.
+
+```jsx
+Dataset ecommerce {
+  // ... other settings
+  pre_aggregates: {
+    agg_transactions: PreAggregate {
+        //... other settings
+        dimension created_at_day
+        measure count_transactions
+
+        // Map external pre-aggregated table with this option
+        persistence: ExternalPersistence {
+            table_name: 'persisted.agg_transactions'
+        }
+    },
+  }
+}
+```
+
+## Use cases
+
+In this section, we will explore the capabilities of Holistics Aggregate Awareness in various scenarios.
+
+### Dimension awareness
+
+- Basically, you can drill down with more details or go up to the higher category to grasp the overview using one or many dimensions within the pre-aggregate.
+- For example, Holistics will automatically use the pre-aggregated table `agg_transactions` to answer all of these below queries instead of the `raw_transactions` table.
+    - Count transactions by day and status
+    - Count transactions by day, status, and country
+    - Count transactions by day, status, country, and city
+    - etc.
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-dimension-awareness.png" width="1600" height="2104" alt="Use cases - Dimension awareness" />
+
+
+### Join-awareness based on foreign key
+
+Aggregate Awareness is also smart enough to perform aggregations with relationship joins if the pre-aggregated table contains the foreign key.
+
+For example, assume we pull in `user_id` to the aggregated table with a relationship to the `users` model.
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-add-users-table.png" width="1600" height="1195" alt="Use cases - Join awareness - Add a foreign key to the pre-aggregated table" />
+
+```jsx
+Dataset ecommerce {
+	//... other settings
+	models: [
+		transactions,
+		users // ADD THIS
+	]
+	
+	pre_aggregates: {
+		agg_transactions: PreAggregate {
+			//... other settings
+            dimension created_at_day
+            measure count_transactions
+            
+            // ADD THIS
+            dimension user_id {
+                for: ref('transactions', 'user_id') 
+            }
+            
+            persistence: FullPersistence {
+                schema: 'persisted'
+            }
+        },
+	}
+}
+
+//------------------------------------------------------------
+
+Model transactions {
+	//... other settings
+    table_name: 'raw_transactions'
+}
+
+// ADD THIS
+Model users {
+    //... other settings
+    dimension gender
+    dimension age_group
+    table_name: 'users'
+}
+
+Relationship: transactions.user_id > users.id;
+```
+
+The following queries will automatically use the pre-aggregated table and perform joins with `users`:
+
+- Count transactions by gender
+- Count transactions by country, age_group
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-query-with-pre-aggregate-and-join.png" width="1600" height="2018" alt="Use cases - Join awareness - Query with pre-aggregate and join with foreign key to extend the dimension awareness capability" />
+
+### Time granularity awareness
+
+Holistics can identify the pre-aggregated table at the right time granularity level based on the option that you configure in the pre-aggregate (minute, hour, day, week, month, quarter, year)
+
+For example, in the quick example above, you can make use of the `agg_transactions` at the day level to get the total transactions count at the week or month level, etc.
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-from-fine-grained-to-coarser-grained-granularity.png" width="1600" height="2018" alt="Use cases - Time awareness - Re-aggregate from day to week" />
+
+These queries would use pre-aggregated table `agg_transactions` at day level and take additional time to aggregate from day to week or month (although it is still faster than using the raw table).
+
+However, if you use data at the week level frequently and want to optimize the query time faster, try to create another pre-aggregated table at coarser-grained granularity (e.g., `agg_transactions_week`)
+
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-create-pre-aggregated-table-week.png" width="1600" height="1122" alt="Use cases - Time awareness - Create pre-aggregated table at week" />
+
+- Map it with the transactions model so that the engine will be aware of it when possible
+    
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-model-mapping.png" width="1600" height="1158" alt="Use cases - Time awareness - Update the pre-aggregate" />
+
+
+```jsx
+Dataset ecommerce {
+	//... other settings
+	models: [
+		transactions
+	]
+	
+	pre_aggregates: {
+		// BEGIN NEW CODE
+		agg_transactions_week: PreAggregate {
+            dimension created_at_week {
+                for: ref('transactions', 'created_at'),
+                time_granularity: "week"
+            }
+			//... other pre-aggregate settings
+        },
+        // END NEW CODE
+
+        agg_transactions: PreAggregate {
+            //... pre-aggregate settings
+        },
+	}
+}
+```
+
+- For now, when you query the total weekly transactions count, it will use the pre-aggregated table `agg_transactions_week` leading to faster results than just using `agg_transactions` table.
+    
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-query-with-pre-aggregate.png" width="1600" height="2018" alt="Use cases - Time awareness- Query with pre-aggregate at week" />
+    
+:::caution **Notice**
+
+In the current version, if there are multiple pre-aggregates eligible for a query, the (eligible) pre-aggregate that is defined first in the dataset will be chosen to substitute into the query.
+
+We recommend that you put the coarser-grained pre-aggregates before the finer-grained pre-aggregates in the dataset configuration. (e.g. “month” first, then “week”, then “day”)
+
+:::
+
+## Measures types in pre-aggregate {#measures-types-in-pre-aggregate}
+
+:::info **Knowledge Checkpoint**
+Read this article to learn more about additive and non-additive measures.
+
+- https://docs.holistics.io/docs/modeling/non-additive-measures
+:::
+
+Depending on the measure type being used in pre-aggregate and whether or not you re-aggregate the measure in the current query, the pre-aggregated tables will be hit or missed
+
+### Additive measures
+
+- Aggregate awareness can be used to re-aggregate with these types of additive measures
+    - sum
+    - count
+    - min
+    - max
+
+- It means that you can sum several sums, count several counts, etc., using pre-aggregated tables.
+
+### Non-additive measures
+
+- Pre-aggregated with non-additive measures just match the query with the exact dimensions and measures in the pre-aggregate. The pre-aggregated tables will be discarded and returned to the related original tables if the query indicates coarser-grained or finer-grained granularity (different from the exact pre-aggregate). Here are some additive measures
+    - count distinct
+    - median
+    - stddev
+    - variance
+    - avg
+- In the case of `avg`, if you want to re-aggregate it multiple times, we recommend you split it into two additive measures and make a calculation: `sum` / `count`
+
+## FAQs
+
+### Why is pre-aggregate defined inside a dataset? Can I just define it in the model?
+
+The pre-aggregate is defined in the dataset because the relationship joins could happen in the pre-aggregated tables. 
+
+Currently, you cannot define pre-aggregate in the model to automatically map out to the dataset.
+
+### I expected the query to use the pre-aggregated table, but it ended up using the original one.
+
+There are many reasons for this issue. Check if you are in any case of the following:
+
+- The tables in the query are finer-grained in granularity than the pre-aggregated tables that you defined in the dataset.
+    - For example, you query Count total transactions by hour, but you just have pre-aggregated tables at day and week levels, which have higher granularity than hour. So the raw table will be used instead of the pre-aggregated table.
+- You defined the pre-aggregated tables at the right level of granularity already, but you did not trigger the persistence. That is why your pre-aggregated tables are not there when you need them.
+
+### I expected the query to use pre-aggregate at this level of granularity because it is more optimal, but it turned out to use another one.
+
+In the current version, if there are multiple pre-aggregates eligible for a query, the (eligible) pre-aggregate that is defined first in the dataset will be chosen to substitute into the query.
+
+We recommend that you put the coarser-grained pre-aggregates before the finer-grained pre-aggregates in the dataset configuration. (e.g. “month” first, then “week”, then “day”)
+
+### How can I use my existing AQL Measure in PreAggregate Measure?
+
+Currently, Holistics has not supported pre-aggregate with an AQL measure. But instead, you can pre-aggregate the underlying dimension.
+
+For example, the `transactions` model has an AQL measure named `count_transactions`:
+
+```jsx
+Model transactions {
+  measure count_transactions {
+    type: 'number'
+    definition: @aql count(transactions.id);;
+  }
+}
+```
+
+If we try to use `transactions.count_transactions` in a PreAggregate, we will see an error:
+
+```jsx
+Dataset ecommerce {
+	//... other settings
+	models: [transactions]
+	pre_aggregates: {
+		agg_transactions: PreAggregate {
+			// ...other settings
+            measure count_transactions {
+                for: ref('transactions', 'count_transactions') // ❌ DO NOT use this
+                aggregation_type: 'count'
+            }
+            persistence: FullPersistence {
+                schema: 'persisted'
+            }
+        },
+	}
+}
+```
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-faq-aql-compatibility.png" width="1600" height="1221" alt="FAQ - How can I use my existing AQL measure in pre-aggregate measure?" />
+
+Instead, we can pre-aggregate using the underlying dimension, which is `transactions.id` in this case:
+
+```jsx
+Dataset ecommerce {
+	//... other settings
+	models: [transactions]
+	pre_aggregates: {
+		agg_transactions: PreAggregate {
+			// ...other settings
+            measure count_transactions {
+                for: ref('transactions', 'id') // ✅ SHOULD use this
+                aggregation_type: 'count'
+            }
+            persistence: FullPersistence {
+                schema: 'persisted'
+            }
+        },
+	}
+}
+```
+
+What if my AQL Measure is composed of multiple AQL aggregations?
+- As mentioned above, Holistics currently only supports pre-aggregating these [aggregation types](#measures-types-in-pre-aggregate)
+
+### How could I handle timezone when querying with pre-aggregated tables?
+
+An original table can be pre-aggregated in many different time zones. Holistics will use the organization's timezone to detect which one is used.
+
+Currently, in case the dashboard timezone is different from the organization's timezone, the engine cannot apply it to re-aggregate.
