@@ -1021,3 +1021,6 @@ redirects:
 
   - src: /faqs/flow-based-scheduling-with-airflow
     dst: /as-code/persistence#flow-based-cascading-persistence
+  
+  - src: /docs/development/get-started
+    dst: /docs/development/dev-workflow

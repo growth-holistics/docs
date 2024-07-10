@@ -23,7 +23,7 @@ The linking between data models. Similar to joins/foreign-key relationship in da
 
 **Dimensions** are **non-aggregate** model fields referencing the underlying table's columns, or created by using non-aggregate functions to transform one or multiple dimensions. On the other hand, **Measures** are **aggregating** fields created with aggregate functions (SUM, COUNT, etc).
 
-## [As-code (Holistics 4.0)](/docs/development/get-started)
+## [As-code (Holistics 4.0)](/docs/development/dev-workflow)
 In general, **As-code** or **Infrastructure as Code** paradigm refers to the process of managing and provisioning computational infrastructures through code instead of manual processes.
 
 In Holistics's context, **As-code** refers to our modeling mechanism which allows users to model their business data with code beside the usual point-and-click experience.

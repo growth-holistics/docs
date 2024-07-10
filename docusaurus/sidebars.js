@@ -31,9 +31,10 @@ module.exports = {
       type: "category",
       label: "Getting Started",
       items: [
+        {type: "doc", id: "docs/modeling/intro"},
         {type: "doc", id: "docs/development/aml-studio",},
+        {type: "doc", id: "docs/development/dev-workflow"}, 
         {type: "doc", id: "docs/development/project",},
-        {type: "doc", id: "docs/development/get-started", label: "AMQL Quick Start"}, 
       ]
     },
     
@@ -75,7 +76,6 @@ module.exports = {
       type: "category",
       label: "Build Data Models",
       items: [
-        "docs/modeling/intro",
         "docs/data-model",
         "docs/table-models",
         {
