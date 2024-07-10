@@ -7,7 +7,7 @@ slug: /docs/usage-monitoring
 :::caution Note 
 - Usage Monitoring dashboard is available to **all customers** 
 - However, certain extra features in Usage Monitoring will be available in **Standard Plan and above** only
-    - These extra features include: **Export of Widget data** (Excel, CSV) and **Date-drill**
+    - These extra features include: **Export of Widget data** (Excel and CSV)
     - For customers who are eligible for these extra features but cannot find it in-app, or customers in Entry Plan and would like to give them a spin, please let us know via this form:  <a href="https://form.jotform.com/230850524458053"> Holistics's New Features - Enquiry Form</a>.
 :::
 
@@ -72,8 +72,12 @@ You can download the data (Excel, CSV) of Usage Monitoring dashboard & its widge
 
 ## Acknowledgements
 
-- At the moment, this dashboard only contains usage data of Dashboard. Other objects such as Dataset and Model are not included.
-- If you have any requests of other usage metrics, please reach out to us via Usage Monitoring dashboard’s Feedback form or Support tickets.
+- Usage Monitoring contains the usage data of **dashboards**, particularly:
+    - Dashboard 3.0
+    - *(coming soon)* Canvas Dashboard
+- However, for other objects such as **datasets** or **data models**, their usage is not included.
+
+*If you have any requests of other usage metrics, please reach out to us via Usage Monitoring dashboard’s Feedback form or Support tickets.*
 
 
 ## Data Retention Period

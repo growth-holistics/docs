@@ -4,7 +4,7 @@ title: Best practices when working with datasets
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Dataset](../docs/datasets)
+- [Dataset](/docs/datasets)
 :::
 
 Dataset is the product of the data builder, and it is the interface that end-users will analyze data. Therefore, you must pay **extra care** when building the dataset.
@@ -106,4 +106,4 @@ When writing Query Models, instead of using the normal `model_alias.field_name` 
     - All Holistics datasets are virtual and they don't take up physical storage space.
 - Common Challenges:
     - Data exploration offers flexibility for business users, but there is the risk of dragging in incompatible dimensions and metrics, or adding non-additive metrics.
-    - Beware of [Fanout Issues](../faqs/fan-out-issue).
+    - Beware of [Fanout Issues](/docs/faqs/fan-out-issue).

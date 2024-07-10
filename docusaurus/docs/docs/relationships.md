@@ -113,9 +113,6 @@ Currently, this feature is available for the following databases:
 - Microsoft SQL Server
 - Redshift
 
-*Note: At the moment, Automatic Relationship Creation is available in Holistics 3.0 only. It will also be introduced in Holistics 4.0 in the future.*
-
-
 ## Relationship on Composite Keys
 
 There are cases where models must be joined on two keys. For example, last year's sales aggregation by cities vs. this year's sales aggregation by cities:
@@ -198,4 +195,4 @@ This would result in the `fan-out error` in the Data Exploration window.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/explore_data/fan-out.png" width="1538" height="274" />
 
-Visit [Cannot combine fields due to fan-out issues?](/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.
+Visit [Cannot combine fields due to fan-out issues?](/docs/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.

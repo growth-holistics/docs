@@ -251,7 +251,7 @@ For the most part, you should only use 'reuse' in these two scenarios:
 
 ### Order of persistence execution
 
-Let’s say, for example, we set **on_cascade** of Model D to `rebuid`, B to `reuse`, C to `rebuild`, A to `rebuild`
+Let’s say, for example, we set **on_cascade** of Model D to `rebuild`, B to `reuse`, C to `rebuild`, A to `rebuild`
 
 ```tsx
 Model model_d {
