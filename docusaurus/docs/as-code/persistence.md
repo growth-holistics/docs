@@ -160,8 +160,8 @@ const schedules = [
   Schedule { models: [cancelled_orders], cron: '0 * * * *' }
 ]
 ```
-:::info
-  Please note that the `schedules.aml` file must be stored in the **root directory** of your project. 
+:::caution Schedule file location
+The `schedules.aml` file must be in the **root directory** of your project for it to work.
 :::
 
 Holistics will scan the file `schedules.aml` and rely on the model name plus its corresponding schedule to build the related persisted table at the time set.
