@@ -78,37 +78,10 @@ module.exports = {
       items: [
         "docs/data-model",
         "docs/table-models",
-        {
-          type: "category",
-          label: "Query Model",
-          link: { type: 'doc', id: 'docs/query-models' },
-          items: [
-            "as-code/query-parameters",
-          ],
-        },
+        "docs/query-models",
         "docs/relationships",
         "docs/model-fields",
         "docs/data-types",
-        {
-          type: "category",
-          label: "Advanced Modeling",
-          items: [
-            {
-              type: "category",
-              label: "Holistics Expression (Legacy)",
-              items: [
-                "docs/expression/intro",
-                "docs/expression/aggregator-functions",
-                "docs/expression/logical-functions",
-                "docs/expression/functions-that-handle-null-or-zero-value",
-                "docs/expression/time-intelligence-functions",
-              ],
-            },
-            "docs/modeling/query-syntax",
-            "docs/modeling/non-additive-measures",
-            // "guides/handle-nested-json",
-          ],
-        },
       ],
     },
     {
@@ -129,6 +102,16 @@ module.exports = {
         "docs/modeling/metrics-in-datasets",
       ]
     },
+    {
+      type: "category",
+      label: "Advanced Modeling Topics",
+      items: [
+        "docs/modeling/query-parameters",
+        "docs/modeling/query-syntax",
+        "docs/modeling/non-additive-measures",
+        // "guides/handle-nested-json",
+      ],
+    },
     {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
     {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
@@ -147,6 +130,24 @@ module.exports = {
         "docs/faqs/how-holistics-handles-joins",
         "docs/faqs/fan-out-issue",
       ]
+    },
+    {
+      type: "category",
+      label: "Legacy Features",
+      items: 
+        [
+          {
+            type: "category",
+            label: "Holistics Expression (Legacy)",
+            items: [
+              "docs/expression/intro",
+              "docs/expression/aggregator-functions",
+              "docs/expression/logical-functions",
+              "docs/expression/functions-that-handle-null-or-zero-value",
+              "docs/expression/time-intelligence-functions",
+            ],
+          },
+        ],
     },
 
     // ===== Version Control & CI/CD =====
@@ -608,7 +609,7 @@ module.exports = {
         "as-code/aml/func",
         "as-code/aml/extend",
         "as-code/aml/string-interpolation",
-        "as-code/query-parameters",
+        // "as-code/query-parameters",
         {
           type: "category",
           label: "Use Cases",
