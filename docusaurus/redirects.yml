@@ -1008,7 +1008,7 @@ redirects:
 
   - src: /as-code/dbt-intergration/cloud
     dst: /docs/dbt-intergration/cloud
-    
+
   # Jul 2024: Rearrange docs
   - src: /faqs/fan-out-issue
     dst: /docs/faqs/fan-out-issue
