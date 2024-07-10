@@ -1,0 +1,141 @@
+---
+title: Developing with AML Studio
+sidebar_label: AML Studio
+description: Introducing AML Studio, Holistics's model & dataset development environment
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+
+## Introduction
+
+While business users will spend most of their time with dashboards and datasets, data asset builders (like data analysts, analytics engineers...) will spend a large portion of their time in the **AML Studio** to develop models, datasets and dashboards.
+
+In this document, we will walk you through the components of the AML Studio.
+
+## AML Studio Components
+
+When you clicked on the **Modeling** button on the header, you will be navigated to the AML Studio. This is where you will work with the files in your analytics code base.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-overview.png" width="3018" height="1648"/>
+
+
+### Production & Development Modes
+
+On the top of the screen you will see the toggle between Production and Development modes. Production view is a read-only mode which shows the currently deployed analytics code, and the Development mode allows you to modify the code in different development branches. 
+
+For more information, please refer to the dedicated [Development & Production modes](/docs/development/dev-prod-mode) document.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-toggle-modes.png" width="2046" height="794"/>
+
+
+### Current working branch
+
+Right next to the Production - Development toggle is the working branch selector. From here you will know which branch of the code you are on, and you can also create new branches.
+
+For more information, please refer to the dedicated [Branch Management](/as-code/git-version-control/branch-management#create-branch) document.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-branches.png" width="70%"/>
+
+
+### Code action button
+
+On the top right of the screen is a button to perform actions on your code base. Depending on the context, the button will serve a different function. 
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-action-button.png" width="50%"/>
+
+
+For example: 
+
+| Button                      | Context                                                                                                                                               |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inactive                    | When you have just created a new development from the `master` branch, the button is inactive. The message "Up-to-date with production" is displayed. |
+| Pull from production        | When you switch to a development that is out-dated comparing to `master` branch.                                                                      |
+| Commit and resolve conflict | When you pull code from `master` into your current branch, and there are code conflicts.                                                              |
+| Commit changes and Push     | When you have made changes to the current branch.                                                                                                     |
+| Deploy to production        | When you have committed all changes.                                                                                                                  |
+
+
+
+### Project Explore
+
+When you first click on the **Modeling** button on the header, you are greeted with the **Project Explore** screen
+
+Two main panels of this screen are the **navigation tree** on the left, and the **file content viewer** on the right. Depending on which file type you clicked on, the content viewer will have a different view. For example, this is the screen when you are viewing a Dataset file:
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-explore-dataset.png" width="3024" height="1556"/>
+
+
+### Project Settings
+
+Project Settings is the next item on the leftmost bar of your workspace.
+
+Project Settings screen is where you manage high level settings for your AML Project. For now, the only setting is to link/unlink your current AML Project with an external Git provider, like GitHub or GitLab. For more details, please refer to the dedicated [External Git](/as-code/git-version-control/external-git.md) document.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-settings.png" width="2114" height="730"/>
+
+
+### Source Control
+
+Source Control is the final item on the leftmost bar of your workspace. 
+
+The Source Control screen is where you perform high-level operations with your code base, for example:
+
+- [Version Restore](/as-code/git-version-control/version-restore#version-restore)
+- Review and [discard changes](/as-code/git-version-control/version-restore#discard-changes)
+- [Delete branches](/as-code/git-version-control/branch-management#delete-branch)
+
+For more details about each operation, please refer to the dedicated docs.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-source-control.png" width="3024" height="946"/>
+
+
+## Working with files in AML Studio
+
+### Supported files
+
+Since Holistics follows the "Infrastructure as Code" paradigm, objects like models, datasets, dashboards... can be defined in plain text files with `.<feature>.aml` extensions. Below is the list of files currently supported in Holistics's AML Studio.
+
+| File name                | Corresponding Feature                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| model_name.model.aml     | [Data Model](/docs/data-model)                                                     |
+| dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                          |
+| dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                     |
+| relationships.aml        | [Model Relationships](/docs/relationships)                                         |
+| schedules.aml            | [Query Model Persistence Scheduling](/as-code/persistence#set-persistence-trigger) |
+| file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.          |
+
+You can create files of arbitrary extension in AML studio, but only files with these extensions have meanings to Holistics, and their contents are rendered correctly in the UI.
+
+For more details about each feature, please refer to the dedicated document.
+
+### File content viewer
+
+In general, the file content viewer has two modes: **Visual** mode and **Code** mode. 
+- The **Code** mode displays file contents in plain text, and you will configure models, datasets, reports... using purely code.
+- The **Visual** mode, on the other hand, displays a graphical representation of the file content, and allows some simple interactions with the objects.
+
+
+<Tabs defaultValue="1.0"
+values={[
+    {label: "Code view", value: '1.0'},
+    {label: "Visual view", value: '2.0'},
+]}>
+<TabItem value = "1.0">
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-view-code.png" width="3024" height="1554"/>
+
+</TabItem>
+
+<TabItem value = "2.0">
+<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-view-visual.png" width="3024" height="1556"/>
+
+</TabItem>
+
+</Tabs>
+
+Depending on the file type, the Code and Visual modes behave differently. For more details, please check the dedicated document of each feature specified in the [Supported Files](#supported-files) section.
+
+### File organization
+
+For more details about how to organize files, please refer to the [Set up a Holistics Project](/docs/development/project) document.

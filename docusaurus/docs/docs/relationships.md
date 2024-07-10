@@ -46,7 +46,7 @@ dataset abc {
 
 // ---------------------
 // Approach 3: Relationship defined in a separated file
-// File relationship.aml
+// File relationships.aml
 relationship aa {
   ...
 }
