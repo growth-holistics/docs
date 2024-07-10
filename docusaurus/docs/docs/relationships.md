@@ -46,7 +46,7 @@ dataset abc {
 
 // ---------------------
 // Approach 3: Relationship defined in a separated file
-// File relationship.aml
+// File relationships.aml
 relationship aa {
   ...
 }
@@ -186,12 +186,6 @@ If you create table models from those tables, we will rely on the foreign keys (
 ## Common got-chas
 
 ### Fan-out issues
-
-:::info Note
-
-This issue will not occur if you define your model measures using [Holistics AML](as-code/get-started#table-model)
-
-:::
 
 When you set relationships between models (many-to-one or one-to-one ), we assume that the fields at the "one" end is already unique.
 

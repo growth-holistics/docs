@@ -48,9 +48,9 @@ A typical workflow in AML Studio involves the following operations:
 
 3. **Make changes & record changes**: After making changes in your code base, you need to **Commit and Push** to record the changes to your code base. You can easily **abort the changes** that you have not committed, or even [**restore**](/as-code/git-version-control/version-restore) a previously committed version.
 
-4. [**Validate Reports**](/as-code/reporting-validation): Before deploying your new changes to Production, it is advisable to use the **Report Validation** feature to check if the changes have broken any downstream reports.
+4. [**Validate Reports**](/docs/development/reporting-validation): Before deploying your new changes to Production, it is advisable to use the **Report Validation** feature to check if the changes have broken any downstream reports.
 
-5. [**Deploy**](/as-code/development/dev-prod-mode): After you have [**validated**](/as-code/reporting-validation) your code and committed all changes, click **Deploy to production** to make your new and updated models & datasets available to end-users.
+5. [**Deploy**](/docs/development/dev-prod-mode): After you have [**validated**](/docs/development/reporting-validation) your code and committed all changes, click **Deploy to production** to make your new and updated models & datasets available to end-users.
 
 In reality, the development workflow may not be so straight-forward. Here are some other operations that you may need to know about:
 

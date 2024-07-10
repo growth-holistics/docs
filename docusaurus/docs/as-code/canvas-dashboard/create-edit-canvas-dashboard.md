@@ -9,7 +9,7 @@ sidebar_label: Create & Edit Dashboard
 
 ### High-level Workflow
 
-Unlike Dashboard 3.0, Canvas Dashboard is created in Modeling layer. Developing Canvas Dashboard goes through the same process of creating Data Models and Datasets. For more information, you can refer to [Development Workflow](/as-code/get-started).
+Unlike Dashboard 3.0, Canvas Dashboard is created in Modeling layer. Developing Canvas Dashboard goes through the same process of creating Data Models and Datasets. For more information, you can refer to [Development Workflow](/docs/development/get-started).
 
 <img alt="" title="" src="https://cdn.holistics.io/assets/workflow-diagram.png" width="2000" height="607" />
 
