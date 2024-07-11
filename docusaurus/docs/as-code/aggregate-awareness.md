@@ -1,12 +1,12 @@
 ---
 title: "Aggregate Awareness"
-description: "check"
+description: "Optimize the query time by automatically using the right pre-aggregates"
 ---
 
 :::warning Coming soon!
 Aggregate Awareness is under development and will be coming soon!
 
-While we are working on a full reference doc, please check out:
+While waiting for the beta launch for this feature, you can read this docs first or check out:
 * _Early_ tutorial of [Using Aggregate Awareness](/tutorials/using-aggregate-awareness).
 * [Community Post](https://community.holistics.io/t/upcoming-aggregation-awareness-pre-aggregations/1944)
 :::
@@ -14,11 +14,9 @@ While we are working on a full reference doc, please check out:
 
 ## Introduction
 
-Nowadays, data teams face the challenge of balancing query speed with data freshness. Achieving this requires leveraging both efficient aggregates for frequently used queries and access to up-to-date but large detailed data for in-depth analysis.
-
 Holistics with Aggregate Awareness helps you utilize summarized, clean data (transformed by tools like dbt, Airflow, BI tools, etc.) to dynamically answer data questions with just enough information. This enhances performance and reduces query costs, avoiding the need to always query the raw tables.
 
-<img src="https://cdn.holistics.io/performance/aggregate-awareness-grasp-introduction.png" width="1600" height="1728" alt="Aggregate Awareness - Introduction" />
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-introduction-riqxexqmrcrtmfjb.png" width="1600" height="1728" alt="Aggregate Awareness - Introduction" />
 
 ## Glossary
 
@@ -33,28 +31,25 @@ Before we dive deeper into aggregate awareness, let’s build the foundation and
 
 ## How it works
 
-:::info **Knowledge Checkpoint**
+:::info **KNOWLEDGE CHECKPOINT**
 
-You should know the concepts of table, model, and dataset. Read more
-
-- https://docs.holistics.io/docs/data-model
-- https://docs.holistics.io/docs/datasets
+You should know the concepts of [Data model](/docs/data-model) and [Dataset](/docs/datasets).
 :::
 
-To make Holistics Aggregate Awareness know which pre-aggregate should be best used in the query:
+To make Holistics Aggregate Awareness know which pre-aggregate can be used in the query, there are two jobs to be done**:**
 
-- First, pre-aggregated tables need to be created in advance by either using
+- Define the Pre-Aggregate in the dataset to map between the raw tables/models and the pre-aggregated table.
+- Create the pre-aggregated table by using either
     - The external tools (like dbt, Airflow, etc.) or
     - The built-in persistence option in Holistics
-- After that, they are mapped out with their original raw tables via the model in the dataset.
 
-<img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-pre-aggregate.png" width="1600" height="1071" alt="How it works - Pre-aggregate" />
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-pre-aggregate-ysvfgomggfxiapcl.png" width="1600" height="1071" alt="How it works - Pre-aggregate" />
 
 When your query is intended to use the original tables, Holistics will automatically pick the right pre-aggregated tables having enough information to answer the data question.
 
 Therefore, instead of processing millions of millions of records, it only needs fewer than that, leading to faster results.
 
-<img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-query-with-pre-aggregate.png" width="1600" height="2087" alt="How it works - Query with pre-aggregate" />
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-query-with-pre-aggregate-zflsvtspmyewzcum.png" width="1600" height="2087" alt="How it works - Query with pre-aggregate" />
 
 ## Quick example
 
@@ -261,7 +256,7 @@ Holistics supports the creation of this table through Holistics Persistence:
 Make sure that:
 
 - The schema (e.g. `persisted`) exists in the data warehouse.
-- Holistics connection has proper [permission to create a table and write data to this schema](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission).
+- Holistics connection has proper [permission to create a table and write data to this schema](/docs/connect/create-db-user#read-only-or-write-permission).
 :::
 
 ### Trigger creating table manually
@@ -390,12 +385,12 @@ Model users {
 Relationship: transactions.user_id > users.id;
 ```
 
-The following queries will automatically use the pre-aggregated table and perform joins with `users`:
+The following queries will automatically use the pre-aggregated table and perform a join with `users`:
 
 - Count transactions by gender
 - Count transactions by country, age_group
 
-<img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-query-with-pre-aggregate-and-join.png" width="1600" height="2018" alt="Use cases - Join awareness - Query with pre-aggregate and join with foreign key to extend the dimension awareness capability" />
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-query-with-pre-aggregate-and-join-kuzqdhgvxqbntwrj.png" width="1600" height="2018" alt="Use cases - Join awareness - Query with pre-aggregate and join with foreign key to extend the dimension awareness capability" />
 
 ### Time granularity awareness
 
@@ -411,7 +406,7 @@ However, if you use data at the week level frequently and want to optimize the q
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-create-pre-aggregated-table-week.png" width="1600" height="1122" alt="Use cases - Time awareness - Create pre-aggregated table at week" />
 
-- Map it with the transactions model so that the engine will be aware of it when possible
+Map it with the transactions model so that the engine will be aware of it when possible
     
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-model-mapping.png" width="1600" height="1158" alt="Use cases - Time awareness - Update the pre-aggregate" />
 
@@ -441,11 +436,11 @@ Dataset ecommerce {
 }
 ```
 
-- For now, when you query the total weekly transactions count, it will use the pre-aggregated table `agg_transactions_week` leading to faster results than just using `agg_transactions` table.
+For now, when you query the total weekly transactions count, it will use the pre-aggregated table `agg_transactions_week` leading to faster results than just using `agg_transactions` table.
     
-<img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-query-with-pre-aggregate.png" width="1600" height="2018" alt="Use cases - Time awareness- Query with pre-aggregate at week" />
-    
-:::caution **Notice**
+<img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-query-with-pre-aggregate-mcesoijhbruqosmx.png" width="1600" height="2018" alt="Use cases - Time awareness- Query with pre-aggregate at week" />
+
+:::caution **NOTICE**
 
 In the current version, if there are multiple pre-aggregates eligible for a query, the (eligible) pre-aggregate that is defined first in the dataset will be chosen to substitute into the query.
 
@@ -455,10 +450,8 @@ We recommend that you put the coarser-grained pre-aggregates before the finer-gr
 
 ## Measures types in pre-aggregate {#measures-types-in-pre-aggregate}
 
-:::info **Knowledge Checkpoint**
-Read this article to learn more about additive and non-additive measures.
-
-- https://docs.holistics.io/docs/modeling/non-additive-measures
+:::info **KNOWLEDGE CHECKPOINT**
+Learn more about [Additive and Non Additive Measures](/docs/modeling/non-additive-measures)
 :::
 
 Depending on the measure type being used in pre-aggregate and whether or not you re-aggregate the measure in the current query, the pre-aggregated tables will be hit or missed
