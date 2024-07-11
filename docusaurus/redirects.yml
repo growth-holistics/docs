@@ -477,8 +477,6 @@ redirects:
     dst: /docs/create-holistics-db-user
   - src: /docs/holistics-data-flow-technical
     dst: /docs/holistics-data-flow-caching
-  - src: /docs/persistence
-    dst: /docs/storage-setting
   - src: /docs/holistics-data-flow-caching
     dst: /docs/holistics-mechanism
   - src: /docs/holistics-reports
