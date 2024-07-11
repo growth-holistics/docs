@@ -231,7 +231,7 @@ redirects:
     dst: /docs/relationships
 
   - src: /docs/storage-mode
-    dst: /docs/storage-settings
+    dst: /docs/persistence
 
   - src: /guides/third-party-models
     dst: /guides/consolidate-data-from-different-sources
@@ -491,8 +491,6 @@ redirects:
     dst: /docs/charts/index#section-visualization-settings
   - src: /docs/users-management
     dst: /docs/manage-users
-  - src: /docs/persistence-settings
-    dst: /docs/storage-settings
   - src: /docs/view-and-edit-as-other-users
     dst: /docs/manage-users#section-view-and-edit-as-other-users
   - src: /docs/dataset
@@ -874,7 +872,7 @@ redirects:
   - src: /guides/add-metadata-on-top-of-physical-tables
     dst: /docs/add-metadata
   - src: /docs/persist-model
-    dst: /docs/storage-settings
+    dst: /docs/persistence
   - src: /docs/model-dependency
     dst: /docs/query-models#model-dependencies
   - src: /docs/query-syntax
