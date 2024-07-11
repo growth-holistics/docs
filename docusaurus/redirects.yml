@@ -1029,6 +1029,9 @@ redirects:
   - src: /as-code/query-parameters
     dst: /docs/query-parameters
 
+  - src: /as-code/persistence
+    dst: /docs/persistence
+
   # Jul 2024: Fix dead link
   - src: /docs/filter-data#limiting-data
     dst: /docs/data-exploration-actions#limiting-data

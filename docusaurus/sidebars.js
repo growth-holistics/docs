@@ -104,9 +104,10 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Advanced Modeling Topics",
+      label: "Other Modeling Topics",
       items: [
         "docs/modeling/query-parameters",
+        "docs/modeling/persistence",
         "docs/modeling/query-syntax",
         "docs/modeling/non-additive-measures",
         // "guides/handle-nested-json",
@@ -568,8 +569,8 @@ module.exports = {
     {type: "html", value: "<b>Introduction<b>", className: "title"},
     "as-code/amql/index",
     "as-code/amql/design-principles",
-    ,
 
+    // ===== AML =====
     {type: "html", value: "<b>AML (Modeling Language)<b>", className: "title"},
   "as-code/aml-quick-reference" ,
     {
@@ -577,17 +578,9 @@ module.exports = {
       label: "Types of Data Model",
       link: { type: "doc", id: "as-code/aml/model" },
       items: [
-        // 'docs/as-code/aml/model',
         "as-code/aml/table-model",
-        {
-          type: "category",
-          label: "Query Model",
-          link: { type: "doc", id: "as-code/aml/query-model" },
-          items: [
-            "as-code/persistence",
-          ]
-        },
-      ],
+        "as-code/aml/query-model",
+      ]
     },
     "as-code/aml/field",
     "as-code/aml/dataset",

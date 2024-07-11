@@ -164,7 +164,7 @@ Since Holistics follows the "Infrastructure as Code" paradigm, objects like mode
 | dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                          |
 | dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                     |
 | relationships.aml        | [Model Relationships](/docs/relationships)                                         |
-| schedules.aml            | [Query Model Persistence Scheduling](/as-code/persistence#set-persistence-trigger) |
+| schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#set-persistence-trigger) |
 | file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.          |
 
 You can create files of arbitrary extension in AML studio, but only files with these extensions have meanings to Holistics, and their contents are rendered correctly in the UI.

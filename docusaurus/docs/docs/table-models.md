@@ -17,7 +17,6 @@ The goal of creating table models is to make an existing SQL table available in 
 ## Create a Table Model
 To create a new table model, go to the AML Studio, click on the `+` symbol next to a folder, and select **Add Table Model**. A new screen will appear, and from here you can choose the table to create a model from.
 
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/create-table-model.png" width="75%"/> -->
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/modal-table-model.png" width="75%"/>
 
 After selecting one table (or several tables), new `.model.aml` files representing the model will be created.
@@ -26,7 +25,6 @@ After selecting one table (or several tables), new `.model.aml` files representi
 There is **no limit** on how many Table Models you can create on your account.
 However, you can only create **at most 100 Table Models in one selection.** 
 :::
-
 
 ### Table Model Syntax
 

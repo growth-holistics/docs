@@ -111,4 +111,4 @@ data_source_name    | Specify the database that Holistics will execute the gener
 dimension           | Define a dimension.
 measure             | Define a measure.
 param               | Define [Query Parameters](/docs/query-parameters) for the model's query.
-persistence         | Define [Persistence](/as-code/persistence) settings for the model.
+persistence         | Define [Persistence](/docs/persistence) settings for the model.

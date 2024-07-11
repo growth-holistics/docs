@@ -1,19 +1,14 @@
 ---
-title: "Persistence Query Model"
-sidebar_label: AML Persistence
+title: "Query Model Persistence"
+sidebar_label: Query Model Persistence
+slug: /docs/persistence
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Create Persistence for Query Models](/docs/query-models#model-persistence)
+- [Query Models](/docs/query-models)
 :::
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-:::info
- Only the Production version of your Persistence(s) will be executed. Therefore, please remember to **DEPLOY TO PRODUCTION** when you create (or modify) a Persistence for Holistics to execute it properly.
-:::
 
 ## What is Persistence?
 
@@ -21,7 +16,11 @@ Model Persistence is the process of writing your data from your query model to y
 
 ## Creating persistent table
 
-In order to add the persistence to your query model, just simply add `persistence:`   param to your query model
+:::info
+Only the Production version of your Persistence(s) will be executed. Therefore, please remember to **DEPLOY TO PRODUCTION** when you create (or modify) a Persistence for Holistics to execute it properly.
+:::
+
+In order to add the persistence to your query model, add `persistence`  param to your query model:
 
 ```jsx
 Model orders {
