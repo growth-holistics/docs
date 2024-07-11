@@ -1,126 +1,66 @@
 ---
 title: "Query Model Persistence"
 sidebar_label: Query Model Persistence
+description: Improve Query Model performance by persisting query results to the database.
 slug: /docs/persistence
 ---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
 - [Query Models](/docs/query-models)
+- [AML Persistence Reference](/as-code/aml/persistence)
 :::
 
 
-## What is Persistence?
+## Introduction
 
-Model Persistence is the process of writing your data from your query model to your data warehouse to either make it available for querying, or to improve query performance.
+Query Model Persistence feature allows you to write the result of your Query Model to your database to either make it available for querying with an external tool, or to improve performance when exploring data in Holistics.
 
-## Creating persistent table
 
-:::info
-Only the Production version of your Persistence(s) will be executed. Therefore, please remember to **DEPLOY TO PRODUCTION** when you create (or modify) a Persistence for Holistics to execute it properly.
-:::
+## High-level workflow
 
-In order to add the persistence to your query model, add `persistence`  param to your query model:
+In general, here are the steps to enable Persistence for your Query Model:
+
+1. Add `persistence` config to your model
+2. Create a persistence schedule using the `schedules.aml` file
+3. Deploy your AML project to production for the persistence to take effect.
+
+There are also optional steps like:
+- [Config cascading persistence behavior](#flow-based-cascading-persistence)
+- [Optimize persisted tables](#persistence-table-optimizations)
+
+**How it works:** At the intervals specified in the `schedules.aml` file, Holistics will execute the query model and write the result set to your database, while taking into account the configurations in the `persistence` config.
+
+We will go into details in the sections below.
+
+
+### 1. Add `persistence` config
+
+The `persistence` config is added to the model definition as follow:
 
 ```jsx
 Model orders {
   type: 'query'
   label: "Orders"
   data_source_name: 'demodata'
-  owner: 'khai@holistics.io'
+  owner: 'demo@holistics.io'
 
-  query: @sql SELECT * FROM ecommerce.orders ;;
-
-  // highlight-next-line
-  persistence: // ... your setting here
-
-  dimension id {
-    label: 'Id'
-    type: 'number'
-  }
-
-  // dimension ...
-}
-```
-
-### Full Persistence
-
-Full Persistence is the process of rebuilding the whole persisted table each time it is triggered
-
-<img alt="Full Persistence" title="" src="https://cdn.holistics.io/docs/data_import/full-load.png" width="945" height="735" />
-
-In order to execute Full Persistence, just simply add a `FullPersistence` config after persistence param
-
-The FullPersistence config includes
-
-- `schema`: schema name that the persisted table will be written into
-- `view_name` (optional): allow Holistics to create a view table (in addition to the `persisted_table`) with a consistent name in your database’s schema, so that you can reliably query it via SQL from outside of Holistics
-
-```jsx
-Model orders {
-  type: 'query'
-  label: "Orders"
-  data_source_name: 'demodata'
-  owner: 'khai@holistics.io'
-
-  query: @sql SELECT * FROM ecommerce.orders ;;
-
-  // Fully regenerate the persisted table
-  // everytime the persistence was triggered
-  // highlight-next-line
-  persistence: FullPersistence {
-    schema: 'scratch' // persisted table will be written into this schema
-    view_name: 'pqm_orders' //Optional
-  }
-
-  dimension id {
-    label: 'Id'
-    type: 'number'
-  }
-
-  // dimension ...
-}
-
-```
-
-### Incremental Persistence
-
-Incremental Persistence is the persisted table that is built by appending only new records to the table instead of rebuilding the table in its entirety
-
-<img alt="Incremental Persistence" title="" src="https://cdn.holistics.io/docs/data_import/incremental.png" width="945" height="472" />
-
-In order to execute Incremental Persistence, just simply add an `IncrementalPersistence` config after `persistence` param
-
-IncrementalPersistence config includes:
-
-- `schema` and `view_name` (same as `FullPersistence`)
-- `incremental_column`: Holistics will use that column to determine the data range to be queried from the source
-- `primary_key` (optional): only use this option when your past records change. Holistics will refer to this column to delete changed records in the current persisted_table.
-
-```jsx
-Model cancelled_orders {
-  type: 'query'
-  label: "Orders"
-  data_source_name: 'demodata'
-  owner: 'khai@holistics.io'
-
-  // Dependent models
   models: [orders]
   query: @sql
     SELECT {{ #orders.* }} FROM {{ #orders }}
     WHERE {{ #orders.status }} = 'cancelled'
   ;;
 
-  // Incrementally regenerate the persisted table
-  // everytime the persistence was triggered
-  // highlight-next-line
-  persistence: IncrementalPersistence {
-    // Incremental only settings
-    incremental_column: 'updated_at'
-    primary_key: 'id'
-
-    // other options are the same as FullPersitence
+  // Add persistence config here
+  // highlight-start
+  persistence: FullPersistence {
+    schema: 'persisted'
+    view_name: 'cancelled_orders'
   }
+  // highlight-end
 
   dimension id {
     label: 'Id'
@@ -131,131 +71,296 @@ Model cancelled_orders {
 }
 ```
 
-#### How incremental persistence works
+Currently there are two types of persistence: `FullPersistence` and `IncrementalPersistencd`. We will go into more details in the [Types of Persistence](#types-of-persistence) section.
 
-For now, users will need to specify the incremental column in the Persistence config in order for the Incremental Persistence to run as expected.
 
-After specifying the incremental column, when the persistence is triggered, the query will be built like below
+### 2. Create persistence schedule
 
-```sql
-SELECT * FROM ( model query here ) WHERE [[ incremental_column > {{ max_value }} ]]
-```
+To set schedules to run persistences, you will need to create a `schedules.aml` file **in the root of your AML project**.
 
-**Note**: Currently, the persistence condition cannot be customized. In the future, we might allow users to customize their own incremental persistence conditions.
+<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/persistence-schedules-loc.png" width="75%"/>
 
-## Set Persistence trigger
 
-This option is used to trigger your persistence based on a certain condition or schedule. In Holistics, Persistence Trigger is defined in a separate file.
-
-### Schedule trigger
-
-Schedule trigger will be defined in the `schedules.aml` file like below.
+Schedule definition syntax is as follow:
 
 ```jsx
 const schedules = [
   // Schedule orders model to run every 10 minutes
   Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
-  // Schedule cancelled_orders model to run once an hour
+
+  // We can define another schedule using a different interval
   Schedule { models: [cancelled_orders], cron: '0 * * * *' }
+
+  // We can also set multiple models to use the same schedule 
+  Schedule { models: [delivered_orders, cancelled_orders], cron: '0 * * * *' }
 ]
 ```
-:::caution Schedule file location
-The `schedules.aml` file must be in the **root directory** of your project for it to work.
+
+:::tip Cron schedule expression
+Here are a few links to help you get used to cron schedule expression:
+- https://crontab.guru: translate cron expression to natural language
+- https://crontab.guru/examples.htm: examples of frequently used expressions
 :::
 
-Holistics will scan the file `schedules.aml` and rely on the model name plus its corresponding schedule to build the related persisted table at the time set.
 
-The content of the file includes **schedule config**:
+### 3. Deploy to production
 
-- The config includes model's name and the cron job.
-- You can set multiple schedules for one query model.
-- Refer to cron example [here](https://crontab.guru/examples.html) for reference
+After creating or modifying persistence config and schedules, you will need to **commit the changes and deploy to production** for the new persistence to take effect.
 
-Just a note:
+## Monitoring Persistence Jobs
 
-- The persistence cannot be run at the exact time you set because of several reasons like
-    - [Cascading persistence](#flow-based-cascading-persistence)
-    - Run out of [default slot for persistence queue](../docs/job-queues-and-workers#default-slots-for-specific-job-queues)
-- The smallest frequency we support is every 5 mins since we only scan cron every 5 mins. If you schedule a persistence to run every 1 min it will simply run at the smallest frequency (5 mins)
+1. Go to [Job Monitoring](/docs/job-monitoring)
+2. Select relevant **Job Status**
+3. Set **Source Type** to `ModelPersistenceTask`
+4. Click **Refresh**
 
-### SQL value trigger (not supported yet)
+<img src="https://cdn.holistics.io/docs/aml/persistence-jobs.png" width="2602" height="1257" />
 
-Persistence can be executed based on the value returned from a SQL statement that you defined. If the result of the SQL statement is different from the previous value, the persisted table is rebuilt. Otherwise, the existing persisted table is maintained in the database
+
+## Types of persistence config
+
+In general, a basic persistence config has the following form:
+
+```jsx
+persistence: PersistenceType {
+  schema: 'schema_name'
+  view_name: 'view_name'
+
+  // Other parameters
+  ...
+}
+```
+
+Explanation: 
+- `schema`: Schema name that the persisted table will be written into
+- `view_name` (optional): If specified, the persisted table will have this name. If not, Holistics will automatically generate a name for the table.
+
+We will go into more details with each persistence type.
+
+:::tip
+Please check out the [AML Persistence](/as-code/aml/persistence) document for full syntax reference.
+:::
+
+
+### Full Persistence
+
+Full Persistence rebuilds the whole table each time it is triggered.
+
+<img alt="Full Persistence" title="" src="https://cdn.holistics.io/docs/data_import/full-load.png" width="945" height="735" />
+
+The Full Persistence config is specified as follow:
+
+```jsx
+Model cancelled_orders {
+  type: 'query'
+  label: 'Cancelled Orders'
+  data_source_name: 'demodb'
+  owner: 'demo@holistics.io'
+
+  models: [orders]
+  query: @sql
+    SELECT {{ #orders.* }} FROM {{ #orders }}
+    WHERE {{ #orders.status }} = 'cancelled'
+  ;;
+
+  // highlight-start
+  persistence: FullPersistence {
+    schema: 'persisted'
+    view_name: 'cancelled_orders'
+  }
+  // highlight-end
+
+  dimension id {...}
+
+  ...
+
+}
+```
+
+
+### Incremental Persistence
+
+With Incremental Persistence, Holistics will execute the query, compare the current result set with the existing table, then append new records to the table instead of rebuilding it completely.
+
+<img alt="Incremental Persistence" title="" src="https://cdn.holistics.io/docs/data_import/incremental.png" width="945" height="472" />
+
+The Full Persistence config is specified as follow:
+
+```jsx
+Model cancelled_orders {
+  type: 'query'
+  label: 'Cancelled Orders'
+  data_source_name: 'demodb'
+  owner: 'demo@holistics.io'
+
+  models: [orders]
+  query: @sql
+    SELECT {{ #orders.* }} FROM {{ #orders }}
+    WHERE {{ #orders.status }} = 'cancelled'
+  ;;
+
+  // highlight-start
+  persistence: IncrementalPersistence {
+    schema: 'persisted'
+    view_name: 'cancelled_orders'
+    incremental_column: 'updated_at'
+    primary_key: 'id'
+  }
+  // highlight-end
+
+  dimension id {...}
+
+  ...
+
+}
+
+```
+
+There are two new parameters:
+- `incremental_column`: Values of this column will be used to check for new records
+- `primary_key` (optional): **Only use this option when your past records change.** Holistics will refer to this column to replaced changed records in the current persisted table.
+
+**How Incremental Persistence works:**
+
+When the incremental persistence is triggered, the actual generated query will be:
+
+```sql
+SELECT * FROM ( /* full model query */ ) 
+WHERE [[ incremental_column > {{ max_value }} ]]
+```
+Explanation: 
+- `WHERE [[ incremental_column > {{ max_value }} ]]` is the condition which Holistics insert to the query to only select newly created records.
+- `max_value` is found from the `incremental_column`.
+
+:::info Note
+Currently, this filtering condition cannot be customized. In the future, we might allow users to customize their own incremental filtering conditions.
+:::
+
 
 ## Flow-based (Cascading) Persistence
 
-There are cases where your persisted model refers to other persisted models which are its upstream dependent models.
+### How it works
+With Flow-based (Cascading) Persistence, if the parents of your current models are also persisted, they can also be triggered automatically (without the need to specify a separate schedule for them).
 
-```tsx
-Model model_d {
+Let say you have the following model setup with dependencies:
+
+<Tabs defaultValue="1.0"
+values={[
+  {label: "Model Setup", value: '1.0'},
+  {label: "Dependency Visualization", value: '2.0'},
+]}>
+
+<TabItem value = "1.0">
+
+```jsx
+Model model_a {
   type: 'query'
-  models: [model_b, model_c]
-
-  query: @sql SELECT {{ #b.field_name }}, {{ #c.field_name }} 
-    FROM {{ #model_b b }} LEFT JOIN {{ #model_c c }} on {{ #b.join_key }} = {{ #c.join_key }}
-  ;;
+  query: @sql SELECT ... ;;
+  persistence: FullPersistence {...}
 }
 
 Model model_b {
   type: 'query'
   models: [model_a]
   query: @sql SELECT {{ #a.field_name }} FROM {{ #model_a a }} ;;
+  persistence: FullPersistence {...}
 }
 
 Model model_c {
   type: 'query'
   models: [model_a]
   query: @sql SELECT {{ #a.field_name }} FROM {{ #model_a a }} ;;
+  persistence: FullPersistence {...}
 }
 
-Model model_a {
-  type: 'query'
-}
-
-```
-
-<img alt="Persistence 4.0 - docs.png" title="" src="https://cdn.holistics.io/docs/v4/persistence/flow-based.png" width="1211" height="1159" />
-
-Let’s say you have the above set of SQL models that have references with each other. You now enable Persistence in all 4 models. In order to run Persistence in Model D, you can either choose to rebuild or reuse the Persistence in Model B, C, or A.
-
-```jsx
-persistence: FullPersistence {
-  // persisted table will be written into this schema
-  schema: 'scratch'
-  view_name: 'pqm_orders' // Optional
-
-  // What to do when a downstream persistence cascade to the current one
-  // Available options:
-  //   'rebuild' (default)
-  //   'reuse' Reuse the last persisted table if available
-  on_cascade: 'reuse' | 'rebuild'
-}
-
-```
-
-#### Rebuild cascade
-
-> Note: rebuild cascade will be run by default if on_cascade is not set
-
-By setting the `on_cascade` key to ‘**rebuild**’, the persisted table of the current model will be rebuilt when its downstream dependent models are triggered or rebuilt.
-
-#### Reuse cascade
-
-By setting the `on_cascade` key to ‘**reuse**’, the persisted table of the current model will be reused in the downstream persistence models. Do note that if the Persistence is triggered by a schedule (in `schedules.aml` file), it will be rebuilt and disregarded `on_cascade` setting.
-
-For the most part, you should only use 'reuse' in these two scenarios:
-
-- The model’s data is static
-- You want to control the exact timing of the persistence process. E.g: enable reuse and add a schedule to refresh at 6AM everyday ⇒ it will only be rebuilt once everyday at that time, regardless of other cascading.
-
-### Order of persistence execution
-
-Let’s say, for example, we set **on_cascade** of Model D to `rebuild`, B to `reuse`, C to `rebuild`, A to `rebuild`
-
-```tsx
 Model model_d {
   type: 'query'
   models: [model_b, model_c]
+
+  query: @sql SELECT {{ #b.field_name }}, {{ #c.field_name }} 
+    FROM {{ #model_b b }} 
+    LEFT JOIN {{ #model_c c }} on {{ #b.join_key }} = {{ #c.join_key }}
+  ;;
+  persistence: FullPersistence {...}
+}
+```
+</TabItem>
+
+<TabItem value = "2.0">
+
+<img alt="Persistence 4.0 - docs.png" title="" src="https://cdn.holistics.io/docs/v4/persistence/flow-based.png" width="1211" height="1159" />
+</TabItem>
+
+</Tabs>
+
+To trigger the persistence of all models in the dependency chain, you only need to set the schedule for the final model:
+
+```jsx
+// schedules.aml
+const schedules = [
+  Schedule { models: [model_d], cron: '0,10,20,30,40,50 * * * *' }
+]
+```
+
+:::info Notes
+- Each persistence will follow the persistence config of that model.
+- if `on_cascade` behavior is not specified, the `rebuild` option will be used.
+:::
+
+We will go into more details on the build options in the following section.
+
+
+### `on_cascade` options
+
+To specify the behavior of a model persistence when being **triggered by a downstream model**, we add the `on_cascade` parameter in the persistence config:
+
+```jsx
+persistence: FullPersistence {
+  schema: 'persisted'
+  view_name: 'cancelled_orders'
+
+  // highlight-next-line
+  on_cascade: 'rebuild'
+  // on_cascade: 'reuse'
+}
+
+```
+
+There are two options:
+- `rebuild` (default): the persisted table of the model will be rebuilt completely when its persistence is triggered by a downstream model
+- `reuse`: the persisted table will be reused
+
+**When to use each option:**
+
+- `rebuild` option should be used if data of a parent model change, and you want to reflect the change in the child models.
+- `reuse` option should be used if:
+  - The model’s data is static
+  - You want to control the exact timing of the persistence process. E.g: enable reuse and add a schedule to refresh at 6AM everyday ⇒ it will only be rebuilt once everyday at that time, regardless of other cascading.
+
+
+:::caution
+If a parent model has a schedule in `schedules.aml` file, a normal persistence job will be triggered beside the cascading trigger coming from the child model. This job will follow the model's persistence config (`FullPersistence` or `IncrementalPersistence` and disregard the `on_cascade` options.)
+:::
+
+
+### Example on build behaviors
+
+Let's say we have the following setup:
+- `model_b` uses `on_cascade: 'reuse'` option. 
+- `model_a, model_c, model_d` use `on_cascade: 'rebuild'` option.
+
+
+<Tabs defaultValue="1.0"
+values={[
+  {label: "Model Setup", value: '1.0'},
+  {label: "Dependency Visualization", value: '2.0'},
+]}>
+
+<TabItem value = "1.0">
+
+```jsx
+Model model_a {
+  type: 'query'
 
   persistence: FullPersistence {
     schema: 'persisted'
@@ -286,8 +391,9 @@ Model model_c {
   }
 }
 
-Model model_a {
+Model model_d {
   type: 'query'
+  models: [model_b, model_c]
 
   persistence: FullPersistence {
     schema: 'persisted'
@@ -298,19 +404,41 @@ Model model_a {
 
 ```
 
+</TabItem>
+
+<TabItem value = "2.0">
 <img alt="cascade" title="" src="https://cdn.holistics.io/docs/v4/persistence/cascade.png" width="1460" height="1159" />
+</TabItem>
 
-B uses the `on_cascade: 'reuse'` strategy. A, C, and D use `on_cascade: 'rebuild'`
+</Tabs>
 
-Thus:
+We also have the following schedules:
 
-- `Schedule { models: [D] }` A will still be rebuilt even if B uses the `'reuse'` strategy since C uses the `'rebuild'` strategy.
-- `Schedule { models: [B] }` will rebuild B, since the direct trigger won't respect the `on_cascade: 'reuse'` strategy (because it's not a cascade trigger).
-- `[Schedule { models: [A] }, Schedule { models: [B] }]` here since A and B belong to different pipelines, A will always be rebuilt regardless of B.
+```jsx
+// schedules.aml
+
+const schedules = [
+  // Schedule 1: trigger model_d
+  Schedule { models: [model_d], cron: ... }
+
+  // Schedule 2: trigger model_b
+  Schedule { models: [model_b], cron: ... }
+
+  // Schedule 3: trigger model_a
+  Schedule { models: [model_a], cron: ... }
+]
+```
+
+The behavior of the persistence will be as follow:
+
+- With **Schedule 1**, persistence of `model_d` is triggered, `model_a` and `model_c` are rebuilt. `model_b` is reused.
+- With **Schedule 2**, persistence of `model_b` is triggered using `FullPersistence` (`on_cascade` option is ignored). Persistence of `model_a` is triggered (`on_cascade: 'rebuilt'` is respected).
+- With **Schedule 3**, persistence of `model_a` is triggered, and `model_a` is rebuilt.
+
 
 ## Persistence Table Optimizations
-Model Persistence persists the data as **physical tables** in your Data Warehouse.  
-Thus, you can apply table optimization features provided by your Data Warehouse to improve the performance of the persisted tables.  
+
+Model Persistence write the result set of your SQL into a **physical tables** in your Data Warehouse. This means you can apply table optimization features provided by your Data Warehouse to further improve the query performance on the persisted tables.  
 
 For example, a Data Warehouse may provide these features:
 * Indexing ([Postgresql](https://www.postgresql.org/docs/current/sql-createindex.html), [ClickHouse](https://clickhouse.com/docs/en/optimize/skipping-indexes), [MySql](https://dev.mysql.com/doc/refman/8.3/en/create-index.html), [SqlServer](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-index-transact-sql), etc.)
@@ -320,7 +448,7 @@ For example, a Data Warehouse may provide these features:
 * Table Engines ([ClickHouse](https://clickhouse.com/docs/en/engines/table-engines), [MySql](https://dev.mysql.com/doc/refman/8.3/en/storage-engines.html), etc.)
 * etc.
 
-Such features can be applied using [Custom Persistence DDL](#custom-persistence-ddl).
+Such features can be applied using **Custom Persistence DDL**.
 
 ### Custom Persistence DDL
 
@@ -330,7 +458,7 @@ If you are interested, please fill in this [form](https://form.jotform.com/23051
 :::
 
 #### Usage
-By declaring the `custom_ddl` (Custom Data Definition Language) for a Persistence, you can customize the way the persistence table is created in your Data Warehouse.  
+By declaring the `custom_ddl` (Custom Data Definition Language) in a persistence config, you can customize the way the persistence table is created in your Data Warehouse.  
 
 For example, given this query model:
 ```jsx
@@ -469,23 +597,30 @@ Currently, Custom Persistence DDL supports these Data Warehouses:
 `custom_ddl` is only applied when **creating** the persistence table.
 Thus, for Incremental Persistences, it will only be executed once **in the first run** of the Incremental Persistence.  
 
-As a result, _updating_ the `custom_ddl` of an (already-persisted) Incremental Persistence _won't have any effect_.  
+As a result, **updating** the `custom_ddl` of an (already-persisted) Incremental Persistence **won't have any effect**.  
 
-To effectively change how the table of an Incremental Persistence is created, the existing persisted table must be dropped first.
-In future releases of Holistics, we will try to make it more convenient to reset the table creation of Incremental Persistences.
+To effectively change how the table of an Incremental Persistence is created, the existing persisted table must be dropped first. In future releases of Holistics, we will try to make it more convenient to reset the table creation of Incremental Persistences.
+
+## Other notes
+
+### Delay in persistence job execution
+
+The persistence may not run at the exact time intervals that you set due to:
+- [Cascading persistence](#flow-based-cascading-persistence)
+- Not having enough [workers for Persistence job](/docs/job-queues-and-workers#default-slots-for-specific-job-queues)
+
+### Smallest possible run frequency
+
+The smallest possible run frequency is **5 (five) minutes.** This is because we scan cron every five minutes. Even if you schedule a persistence to run every one minute, it will still run at every five minutes.
+
+### Trigger-based execution is currently not supported
+A common scenario where users want to trigger persistence process is when the result of the model's SQL returns a new value comparing to the existing values. However, this feature is not supported yet in holistics.
 
 
-## When will the persisted table be invalidated?
+### When will the persisted table be invalidated?
 
-There are two cases when the  Persisted table is invalidated and removed:
+The Persisted table will be automatically invalidated and removed in the following scenarios:
 
-- These persisted tables will be retained for 24 hours (from after the persistence is deleted or the related schedule is removed on production).
-- When the current model or upstream dependencies changed. This includes a change to query, incremental column, primary_key, model name, etc.
+- **When persistence config and related schedule is removed from production.** The persisted tables will be retained for 24 hours before being removed.
+- **When the current model or upstream dependencies changed.** This includes a change to query, incremental column, primary_key, model name, etc.
 
-## Monitoring Persistence Jobs
-1. Go to [Job Monitoring](/docs/job-monitoring)
-2. Select relevant **Job Status**
-3. Set **Source Type** to `ModelPersistenceTask`
-4. Click **Refresh**
-
-<img src="https://cdn.holistics.io/docs/aml/persistence-jobs.png" width="2602" height="1257" />

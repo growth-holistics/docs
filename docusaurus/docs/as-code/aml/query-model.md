@@ -66,8 +66,12 @@ Model location {
         , {{ #co.name }} as country_name
         , {{ #co.continent_name }}
     from {{ #cities as ci }}
-      left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
+    left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
 
+  persistence: FullPersistence {
+    schema: 'scratch'
+    view_name: 'cities_countries'
+  }
 
   dimension city_id {
     label: 'City Id'

@@ -582,6 +582,7 @@ module.exports = {
         "as-code/aml/query-model",
       ]
     },
+    "as-code/aml/persistence",
     "as-code/aml/field",
     "as-code/aml/dataset",
     "as-code/aml/relationship",
