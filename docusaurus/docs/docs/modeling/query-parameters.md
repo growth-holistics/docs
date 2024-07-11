@@ -19,7 +19,7 @@ When creating analytics queries, we often want the SQL query to be more dynamic 
 Holistics now offers the "**Query Parameters**" feature that supports this functionality. Query Parameters allow business users or end-users to apply values to a dashboard filter, which are then passed into the SQL definition of a model at runtime.
 
 ## How to set up Query Parameters
-:::warn Limitation
+:::warning Limitation
 Query Parameters cannot currently be used in **`SQL definitions of Dimensions and Measures`**.
 :::
 Assume you have a model called `orders_listing` with a fixed condition on the `created_at` column, as shown below:

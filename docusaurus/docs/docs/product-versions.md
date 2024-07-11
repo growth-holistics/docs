@@ -46,7 +46,7 @@ To differentiate these three main versions in details, please take a glance at t
     <td><p><strong>Data Importing</strong></p></td>
     <td>The process of transferring data from other source into SQL database</td>
     <td>✅</td>
-    <td>❌</td>
+    <td>✅</td>
     <td>❌</td>
   </tr>
   <tr>
