@@ -1,20 +1,13 @@
 ---
 title: "Query Model"
-description: "This document contains information on Holistics query model type, which includes query model definition, use case for query models and how to create them in Holistics"
+description: "Go beyond what is provided in your database. Use Query Model to encode complex business logic in the modeling layer."
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import Admonition from '@theme/Admonition';
-
-## Definition
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png" width="868" height="587" /> -->
+## Introduction
 
 When you have duplicate SQL logic in multiple reports, or a slow-running complex SQL query you want to speed up performance, one possible solution is to pre-transform the data and centralize the logic. Query Model is designed to help with that use case.
 
-
-In Holistics, a Query Model (or SQL Model) is a data model created from a SQL `SELECT` statements that perform data transformations on other tables/models. Think of query model as a **view** (or **materialized view**) in your database.
+In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQL `SELECT` statements that perform data transformations on other tables/models. Think of query model as a **view** (or **materialized view**) in your database.
 
 **Benefits:**
 - **Query performance:** Pre-aggregate large query that scan many rows into smaller table for performance improvement.
@@ -22,31 +15,30 @@ In Holistics, a Query Model (or SQL Model) is a data model created from a SQL `S
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png" width="636" height="361" />
 
+:::tip
+- **Store query result in the database:** By default the query result is calculated at run time and is not stored in your database. To store query result, you will need to use [**Model Persistence**](#model-persistence).
+- Holistics's Query Model is best used for **straight-forward, small scale transformation**. For more advanced transformation features (for example, incremental transformation), we recommend using a dedicated transformation tool.
+:::
 
-**Does the results of the query store back to my database?** By default it doesn't store the query results into your database. However, you can turn on **Persistence mode** and it will be written into your database table.
+## Create a Query Model
 
-> **Note:** Holistics's Query Model is best used for straight-forward, small scale transformation. For more advanced transformation capabilities, we recommend you leverage dedicated transformation tools.
+To create a new query model, go to the AML Studio, click on the `+` symbol next to a folder, and select **Add Query Model**. A new screen will appear, and from here you can write the query of the model.
 
-## Creating Query Model
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/modal-query-model.png" width="2398" height="1382"/> -->
 
-<Admonition type="info">
-    <p>  Please refer to <a href="/as-code/aml/query-model">AML Query Model Reference</a> to learn more about all available parameters and example usage.</p>
-</Admonition>
-
-
-Go to **Modeling** tab to create a Query Model:
-
-1. Go to Modeling page and navigate to a folder that you want to place your model in.
-2. Click the (+) button next to the folder's name on the left panel.
-3. Select Add Query Model, and the SQL editor will appear. From here you can start writing your transformation SQL.
-4. After finishing your SQL, Run & Validate to preview your transformed data, then click Save to finish the process.
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/v4/modeling/demo-sql-model.mp4" width="100%" controls autoplay loop>
   </video>
 </figure>
 
+After running the query and save the model, a new `.model.aml` file will be created.
+
+
 #### Query Model Syntax
+
+Below is a sample of how the Query Model syntax will look like. All of these codes will be generated when you create the model using the graphical UI, but you can also create the query model manually by writing from scratch:
+
 
 ```jsx
 Model model_name {
@@ -78,15 +70,16 @@ Model model_name {
 }
 ```
 
+:::info
+Please refer to [AML Query Model Reference](/as-code/aml/query-model) to learn more about all available parameters and example usage.
+:::
+
+
 ## Model Persistence
 
-When defining your Query Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled intervals, the models' SQL query will be executed, and write the results into a database table.
+With this feature, you can execute the model's query at scheduled intervals, and store the result in a database table.
 
-<Admonition type="info">
-    <p>  Please refer to <a href="../as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
-</Admonition>
-
-To turn on Persistence for your AML Model, simply add `persistence:` param to your query model
+To turn on Persistence for your AML Model, add `persistence` param to your query model:
 
 ```jsx
   Model orders {
@@ -97,7 +90,12 @@ To turn on Persistence for your AML Model, simply add `persistence:` param to yo
 
   query: @sql SELECT * FROM ecommerce.orders ;;
 
-  persistence: // ... your selected Persistence mode
+  // Specify persistence mode here
+  persistence: FullPersistence {
+      schema: 'persisted'
+      on_cascade: 'rebuild'
+    }
+  }
 
   dimension id {
     label: 'Id'
@@ -107,13 +105,25 @@ To turn on Persistence for your AML Model, simply add `persistence:` param to yo
 }
 ```
 
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png" width="593" height="462" /> -->
+You will also need a `schedules.aml` file in the **root folder** of your AML project with the following content:
 
-This is **not** an option that you should enable by default, but you should base the decision on the nature of your model.
+```jsx
+const schedules = [
+  // Schedule orders model to run every 10 minutes
+  Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
+]
+```
 
-Refer to the sections below for the differences if you choose to turn on/off this setting.
+:::info
+Please refer to [Query Model Persistence](/docs/persistence) document to learn more about all persistence modes and how they work.
+:::
 
-### If you choose to turn on Model Persistence
+
+## Effects of Model Persistence
+The following sections will describe the effects of Model Persistence on the queries generated from your models.
+
+
+### With Persistence
 
 The Query Model will now be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases.
 
@@ -123,22 +133,13 @@ When you refer to a persisted model in another transformation, you will be query
 select field_1, field_2, calculation_1 from persisted_model_a
 ```
 
-<!-- - **Pros: ** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
-- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future) -->
-
-:::info
+:::info Pros & Cons
 - **Pros:** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
 - **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
 :::
 
-<!-- **Advise:** persist your query model when
-- It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
-- It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience. -->
 
-
-For more details on how the persistence works, please check our docs on [Model Persistence](../as-code/persistence).
-
-### If you choose to turn off Model Persistence
+### Without Persistence
 
 The model will now **resemble a "view" in your database**. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence.
 
@@ -160,27 +161,21 @@ select
 from model_a
 ```
 
-
-
-:::info
+:::info Pros & Cons
 - **Pros:** Have visibility of the whole transformation sequence
 - **Cons:** Possible higher load to your database, and slower query.
 :::
 
 
-<!-- **Advise:** keep your model not persisted when
-- The transformation makes little changes to the data (mostly renaming, concatenating...)
-- You need to ensure a series of data transformation use and produce absolutely up-to-date data. -->
+### When should I use Persistence?
 
-### When should I enable Model Persistence for my query models?
+Here is the general rule of thumb to help you decide whether to turn on Model Persistence for your models:
 
-Here is the general rule of thumb to help you decide whether to turn on [Model Persistence](../as-code/persistence) for your models:
-
-✔️ You *should* turn it on when:
+✔️ You **should** use Model Persistence when:
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
 - It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
 
-❌ You *should not* turn it on when:
+❌ You **should not** use Model Persistence when:
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
 

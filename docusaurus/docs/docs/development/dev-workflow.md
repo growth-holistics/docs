@@ -1,5 +1,5 @@
 ---
-title: "Basic Development Workflow"
+title: "Development Workflow"
 description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
 ---
 import Tabs from '@theme/Tabs';
@@ -7,14 +7,15 @@ import TabItem from '@theme/TabItem';
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
+- [AML Studio](/docs/development/aml-studio)
 - [Dimension and Measure](/docs/model-fields)
 - [Data Model](/docs/data-model)
 - [Dataset](/docs/datasets)
 :::
 ## Introduction
 
-:::info 
-Please note that As-code features are only available by default on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
+:::info Note
+As-code features are only available on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
 :::
 
 In Holistics 4.0, the major update is the capability to implement software engineering best practices in the analytics workflow, which also known as As-code.

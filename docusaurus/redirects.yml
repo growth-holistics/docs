@@ -149,12 +149,6 @@ redirects:
   - src: /docs/charts/geo-heatmap
     dst: /guides/map/create-heatmap
 
-  - src: /docs/query-parameter
-    dst: /as-code/query-parameters
-
-  - src: /docs/query-parameters
-    dst: /as-code/query-parameters
-
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
 
@@ -1018,3 +1012,26 @@ redirects:
 
   - src: /docs/holistics-cli
     dst: /api/#section/Holistics-CLI
+
+  - src: /faqs/flow-based-scheduling-with-airflow
+    dst: /as-code/persistence#flow-based-cascading-persistence
+
+  - src: /docs/development/get-started
+    dst: /docs/development/dev-workflow
+
+  # Jul 2024: Rearrange Build Data Models
+  - src: /docs/add-metadata
+    dst: /docs/docs/data-model#model-metadata
+
+  - src: /as-code/refresh-model
+    dst: /docs/docs/data-model#sync-schema-changes-from-database-table
+
+  - src: /as-code/query-parameters
+    dst: /docs/query-parameters
+
+  - src: /as-code/persistence
+    dst: /docs/persistence
+
+  # Jul 2024: Fix dead link
+  - src: /docs/filter-data#limiting-data
+    dst: /docs/data-exploration-actions#limiting-data

@@ -66,8 +66,12 @@ Model location {
         , {{ #co.name }} as country_name
         , {{ #co.continent_name }}
     from {{ #cities as ci }}
-      left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
+    left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
 
+  persistence: FullPersistence {
+    schema: 'scratch'
+    view_name: 'cities_countries'
+  }
 
   dimension city_id {
     label: 'City Id'
@@ -110,5 +114,5 @@ table_name          | Changes the SQL table on which a model is based
 data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)
 dimension           | Define a dimension.
 measure             | Define a measure.
-param               | Define [Query Parameters](/as-code/query-parameters) for the model's query.
-persistence         | Define [Persistence](/as-code/persistence) settings for the model.
+param               | Define [Query Parameters](/docs/query-parameters) for the model's query.
+persistence         | Define [Persistence](/docs/persistence) settings for the model.

@@ -31,9 +31,10 @@ module.exports = {
       type: "category",
       label: "Getting Started",
       items: [
+        {type: "doc", id: "docs/modeling/intro"},
         {type: "doc", id: "docs/development/aml-studio",},
+        {type: "doc", id: "docs/development/dev-workflow"}, 
         {type: "doc", id: "docs/development/project",},
-        {type: "doc", id: "docs/development/get-started", label: "AMQL Quick Start"}, 
       ]
     },
     
@@ -75,45 +76,12 @@ module.exports = {
       type: "category",
       label: "Build Data Models",
       items: [
-        "docs/modeling/intro",
         "docs/data-model",
         "docs/table-models",
-        {
-          type: "category",
-          label: "Query Model",
-          link: { type: 'doc', id: 'docs/query-models' },
-          items: [
-            "as-code/query-parameters",
-          ],
-        },
-        "docs/add-metadata",
-        "docs/model-fields",
+        "docs/query-models",
         "docs/relationships",
+        "docs/model-fields",
         "docs/data-types",
-        //'docs/persist-model',
-        "as-code/refresh-model",
-        {
-          type: "category",
-          label: "Advanced Modeling",
-          items: [
-            {
-              type: "category",
-              label: "Holistics Expression (Legacy)",
-              // link: { type: 'doc', id: 'docs/expression/intro' },
-              items: [
-                "docs/expression/intro",
-                "docs/expression/aggregator-functions",
-                "docs/expression/logical-functions",
-                "docs/expression/functions-that-handle-null-or-zero-value",
-                // 'docs/expression/filter-functions',
-                "docs/expression/time-intelligence-functions",
-              ],
-            },
-            "docs/modeling/query-syntax",
-            "docs/modeling/non-additive-measures",
-            "guides/handle-nested-json",
-          ],
-        },
       ],
     },
     {
@@ -134,6 +102,17 @@ module.exports = {
         "docs/modeling/metrics-in-datasets",
       ]
     },
+    {
+      type: "category",
+      label: "Other Modeling Topics",
+      items: [
+        "docs/modeling/query-parameters",
+        "docs/modeling/persistence",
+        "docs/modeling/query-syntax",
+        "docs/modeling/non-additive-measures",
+        // "guides/handle-nested-json",
+      ],
+    },
     {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
     {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
@@ -152,6 +131,24 @@ module.exports = {
         "docs/faqs/how-holistics-handles-joins",
         "docs/faqs/fan-out-issue",
       ]
+    },
+    {
+      type: "category",
+      label: "Legacy Features",
+      items: 
+        [
+          {
+            type: "category",
+            label: "Holistics Expression (Legacy)",
+            items: [
+              "docs/expression/intro",
+              "docs/expression/aggregator-functions",
+              "docs/expression/logical-functions",
+              "docs/expression/functions-that-handle-null-or-zero-value",
+              "docs/expression/time-intelligence-functions",
+            ],
+          },
+        ],
     },
 
     // ===== Version Control & CI/CD =====
@@ -572,8 +569,8 @@ module.exports = {
     {type: "html", value: "<b>Introduction<b>", className: "title"},
     "as-code/amql/index",
     "as-code/amql/design-principles",
-    ,
 
+    // ===== AML =====
     {type: "html", value: "<b>AML (Modeling Language)<b>", className: "title"},
   "as-code/aml-quick-reference" ,
     {
@@ -581,18 +578,11 @@ module.exports = {
       label: "Types of Data Model",
       link: { type: "doc", id: "as-code/aml/model" },
       items: [
-        // 'docs/as-code/aml/model',
         "as-code/aml/table-model",
-        {
-          type: "category",
-          label: "Query Model",
-          link: { type: "doc", id: "as-code/aml/query-model" },
-          items: [
-            "as-code/persistence",
-          ]
-        },
-      ],
+        "as-code/aml/query-model",
+      ]
     },
+    "as-code/aml/persistence",
     "as-code/aml/field",
     "as-code/aml/dataset",
     "as-code/aml/relationship",
@@ -613,7 +603,7 @@ module.exports = {
         "as-code/aml/func",
         "as-code/aml/extend",
         "as-code/aml/string-interpolation",
-        "as-code/query-parameters",
+        // "as-code/query-parameters",
         {
           type: "category",
           label: "Use Cases",
@@ -1009,11 +999,11 @@ module.exports = {
           items: ["faqs/redshift-avg-function-rounds-results"],
         },
 
-        {
-          label: "Airflow",
-          type: "category",
-          items: ["faqs/flow-based-scheduling-with-airflow"],
-        },
+        // {
+        //   label: "Airflow",
+        //   type: "category",
+        //   items: ["faqs/flow-based-scheduling-with-airflow"],
+        // },
         // {
         //   label: 'Qubole',
         //   type: 'category',
