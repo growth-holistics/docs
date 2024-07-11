@@ -38,7 +38,7 @@ There are two types of data models in Holistics:
 
 ## Create a model
 
-Go to the AML Studio, click on the `+` symbol next to a folder, and select the type of model you want to create.
+To create a new model, go to the AML Studio, click on the `+` symbol next to a folder, and select the type of model you want to create.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/create-models-visual.png" width="75%"/>
 
@@ -76,12 +76,10 @@ In this section, we will go through the metadata that you can add to a model.
 
 **Model name** is the **unique identifier** of your model within a project.
 
-- For [Table Models](/docs/table-models), the model name is automatically generated.
-
+- For [Table Models](/docs/table-models), the model name is automatically generated.    
 - For [Query Model](/docs/query-models), you specify the model in the "Input Model Name" box when writing the query. 
 
 :::caution
-
 Model names can be changed later, but look out for potential breakage if you have used the names in downstream models, datasets and reports.
 
 Please check our document about [**File name vs. object name**](/docs/development/aml-studio#file-names-vs-object-names) for more details on this topic.
@@ -116,6 +114,8 @@ To initiate the sync, navigate to **Modeling 4.0 > Your Data Model > <span style
 
 The effect of this sync is as follow:
 
-- For **newly added database columns**, corresponding model fields will be added in the model
-- For **deleted database columns**, the corresponding model fields will be kept until you decide to delete them.
-- **Changes to the data type** in the database will affect **the data type of the fields**.
+- When you **add a new table column**, a new corresponding model field will be added in the model
+- When you **delete a table column**, the corresponding model field will be still remain, but Holistics will through an error if you include the field in an exploration.
+- When you **rename a table column**, a new model field with the new column name will be added. The field with the old column name will remain, so you need to manually remove it.
+- **Changing data type of table columns** in the database will change the data type of the model fields.
+- WHen you **delete the underlying table**, the model itself is unaffected. You can change the source table of the model, but make sure the new table's schema is compatible with the model.
