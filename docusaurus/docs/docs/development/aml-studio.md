@@ -103,6 +103,12 @@ Orders@Master.model.aml
 
 However, it is good practice to follow a simple file name convention. Normally we recommend using `snake_case` for all file names.
 
+:::caution Allowed characters in file name
+- Any Unicode characters except: NUL, \, /, :, *, ?, ", <, >, |
+- No space character at the start or the end of the name
+- No period (.) at the end of the name
+:::
+
 ### Object names
 
 In contrast to file names, names of objects like models, datasets... have a stricter constraint. For example:
