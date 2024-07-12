@@ -468,29 +468,30 @@ Depending on the measure type being used in pre-aggregate and whether or not you
 
 ### Non-additive measures
 
-- Pre-aggregated with non-additive measures just match the query with the exact dimensions and measures in the pre-aggregate. The pre-aggregated tables will be discarded and returned to the related original tables if the query indicates coarser-grained or finer-grained granularity (different from the exact pre-aggregate). Here are some additive measures
+- Pre-aggregated non-additive measures can only match the queries that use the exact same dimensions/granulariy.Here are some non-additive measures:
     - count distinct
     - median
     - stddev
     - variance
     - avg
-- In the case of `avg`, if you want to re-aggregate it multiple times, we recommend you split it into two additive measures and make a calculation: `sum` / `count`
+- In the case of `avg`, you can actually split it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
 
 ## FAQs
 
 ### Why is pre-aggregate defined inside a dataset? Can I just define it in the model?
 
-The pre-aggregate is defined in the dataset because the relationship joins could happen in the pre-aggregated tables. 
-
-Currently, you cannot define pre-aggregate in the model to automatically map out to the dataset.
+PreAggregate is defined in the dataset because it can reference fields from multiple different models.  
+Thus, it needs to be defined in a dataset where it can use the dataset's relationships to join those models.
 
 ### I expected the query to use the pre-aggregated table, but it ended up using the original one.
 
-There are many reasons for this issue. Check if you are in any case of the following:
+There are many reasons for this issue. Here are the most common reasons:
 
 - The tables in the query are finer-grained in granularity than the pre-aggregated tables that you defined in the dataset.
     - For example, you query Count total transactions by hour, but you just have pre-aggregated tables at day and week levels, which have higher granularity than hour. So the raw table will be used instead of the pre-aggregated table.
 - You defined the pre-aggregated tables at the right level of granularity already, but you did not trigger the persistence. That is why your pre-aggregated tables are not there when you need them.
+
+In any case, please check out the Executed Query that include the exact reason and other debugging details.
 
 ### I expected the query to use pre-aggregate at this level of granularity because it is more optimal, but it turned out to use another one.
 
