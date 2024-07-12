@@ -560,7 +560,9 @@ What if my AQL Measure is composed of multiple AQL aggregations?
 - As mentioned above, Holistics currently only supports pre-aggregating these [aggregation types](#measures-types-in-pre-aggregate)
 
 ### How could I handle timezone when querying with pre-aggregated tables?
+Currently, PreAggregates always uses the [organization's timezone](/docs/datetimes/timezones#1-organization-timezone).
 
-An original table can be pre-aggregated in many different time zones. Holistics will use the organization's timezone to detect which one is used.
+Therefore, Aggregate Awareness only works with queries/explorations/dashboards that are also using the organization's timezone.  
+If the query/dashboard timezone is different from the organization's timezone, the engine won't be able to apply any PreAggregate.
 
-Currently, in case the dashboard timezone is different from the organization's timezone, the engine cannot apply it to re-aggregate.
+_In later releases of Aggregate Awareness, we will allow configuring the timezone of PreAggregates._
