@@ -100,6 +100,7 @@ module.exports = {
       items: [
         "docs/modeling/what-is-a-metric",
         "docs/modeling/metrics-in-datasets",
+        "docs/modeling/non-additive-metrics",
       ]
     },
     {
@@ -109,7 +110,6 @@ module.exports = {
         "docs/modeling/query-parameters",
         "docs/modeling/persistence",
         "docs/modeling/query-syntax",
-        "docs/modeling/non-additive-measures",
         // "guides/handle-nested-json",
       ],
     },

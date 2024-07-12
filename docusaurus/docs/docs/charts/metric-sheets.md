@@ -95,7 +95,7 @@ Since the Metric Sheet is a part of the dashboard, you can schedule it to be sen
 
 ## FAQs
 
-### Do Metric Sheets work with [non-additive metrics](/docs/modeling/non-additive-measures.md)?
+### Do Metric Sheets work with [non-additive metrics](/docs/modeling/non-additive-metrics)?
 
 **Yes, provided that you have access to non-aggregated data**.
 
