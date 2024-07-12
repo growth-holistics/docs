@@ -451,7 +451,7 @@ We recommend that you put the coarser-grained pre-aggregates before the finer-gr
 ## Measures types in pre-aggregate {#measures-types-in-pre-aggregate}
 
 :::info **KNOWLEDGE CHECKPOINT**
-Learn more about [Additive and Non Additive Measures](/docs/modeling/non-additive-measures)
+Learn more about [Additive and Non Additive Measures](/docs/non-additive-metrics)
 :::
 
 Depending on the measure type being used in pre-aggregate and whether or not you re-aggregate the measure in the current query, the pre-aggregated tables will be hit or missed

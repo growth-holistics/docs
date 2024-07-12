@@ -103,6 +103,12 @@ Orders@Master.model.aml
 
 However, it is good practice to follow a simple file name convention. Normally we recommend using `snake_case` for all file names.
 
+:::caution Allowed characters in file name
+- Any Unicode characters except: NUL, \, /, :, *, ?, ", <, >, |
+- No space character at the start or the end of the name
+- No period (.) at the end of the name
+:::
+
 ### Object names
 
 In contrast to file names, names of objects like models, datasets... have a stricter constraint. For example:
@@ -151,21 +157,21 @@ data_warehouse
         └── business_metrics.dataset.aml    // contains model business_metrics_europe
 ```
 
-To effectively implement this structure, you will need to come up with a convention and a strong adherence to the convention. For most organizations, simply making files unique with prefix and suffixes will be enough.
+To effectively implement this structure, you will need a convention and have a strong adherence to said convention. For most organizations, simply making files unique with prefixes and suffixes will be enough.
 
 
 ### Supported files
 
 Since Holistics follows the "Infrastructure as Code" paradigm, objects like models, datasets, dashboards... can be defined in plain text files with `.<feature>.aml` extensions. Below is the list of files currently supported in Holistics's AML Studio.
 
-| File name                | Corresponding Feature                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| model_name.model.aml     | [Data Model](/docs/data-model)                                                     |
-| dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                          |
-| dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                     |
-| relationships.aml        | [Model Relationships](/docs/relationships)                                         |
-| schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#set-persistence-trigger) |
-| file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.          |
+| File name                | Corresponding Feature                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| model_name.model.aml     | [Data Model](/docs/data-model)                                                      |
+| dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                           |
+| dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                      |
+| relationships.aml        | [Model Relationships](/docs/relationships)                                          |
+| schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#create-persistence-schedule) |
+| file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.           |
 
 You can create files of arbitrary extension in AML studio, but only files with these extensions have meanings to Holistics, and their contents are rendered correctly in the UI.
 
