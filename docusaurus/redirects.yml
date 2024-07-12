@@ -44,9 +44,6 @@ redirects:
   - src: /docs/concurrent-workers
     dst: /docs/job-queues-and-workers
 
-  - src: /docs/dataset-view
-    dst: /as-code/dataset-view
-
   - src: /docs/other-widget-operations
     dst: /docs/add-widget#resize-widget
 
