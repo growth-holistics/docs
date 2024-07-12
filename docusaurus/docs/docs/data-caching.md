@@ -31,25 +31,6 @@ What this means is that the data sent to the subsequent users will only be as fr
 > **Note that**: When a **filter** is applied to the dashboard, a **new query** will be generated (based on the **WHERE** clause).
 >
 
-<!--1. Each Holistics widget will send a specific SQL query to your database
-1. After your database returns the results to Holistics, we will cache that result. The duration of this cache is configurable (min 10 minutes, and can be configured). The generated SQL query is the cache key.
-2. If within that cache duration, another user visit the same dashboard with the same set of filter values (ie same SQL query generated) - Holistics will intelligently retrieve the results of that query from our cache instead of sending a fresh query to your database
-3. What this means is that the data sent to the subsequent users will only be as fresh as the time the first user access the data.
-4. Even so, the subsequent user can choose to force reload, or change the filter parameters and Holistics will send a new query to your database.-->
-
-
-<!-- While this ensures that your data **always sits securely in your ecosystem** (as shared in [Data Security](data-security.md) section), there are a few caveats:
-
-- The report's loading time will largely **depend on your database's performance** and the complexity of the query. If the database or the query are not optimized, it will take more time to run.
-- The loading time also depends on the **size** of the resultset, as Holistics needs to process them.
-
-To speed up report loading time, we have auto-enabled **Caching**. When users open a report, instead of running a fresh query against your database, Holistics will fetch the **aggregated result set** from a cache server. -->
-
-
-<!-- This approach brings a few benefits:
-- **Reducing waiting time** for the report viewers
-- **Reducing loads on customers' databases** since Holistics does not need to repeatedly send queries to the databases. -->
-
 ## Cache Duration
 
 You can specify **Caching Duration** to control how long your result sets are stored in Holistics's cache server before expiring. After the specified time period, the cache will expire and is cleaned from Holistics's cache server.
@@ -137,7 +118,7 @@ In reports/dashboards, when clicking on the Refresh button, end-users will see t
 
 **Answer:**
 When the filter value changes, the underlying query changed thus invalidated the cache. 
-What we can suggest is that you can use our [Query Model](/docs/query-models)  functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
+What we can suggest is that you can use our [Query Model](/docs/query-models) functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
 
 ### Is the cache invalidated when I explore/edit the widget? 
 

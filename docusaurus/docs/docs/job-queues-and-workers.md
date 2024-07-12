@@ -123,7 +123,7 @@ Below is the default list of job queues and their default worker count. This is 
   <tr>
     <td>Data Transform</td>
     <td>2</td>
-    <td>Executing Data Transform (or Storage Settings)</td>
+    <td>Executing Data Transform (or Query Model Persistence)</td>
   </tr>
   <tr>
     <td>Validate</td>

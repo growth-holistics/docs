@@ -151,7 +151,7 @@ data_warehouse
         └── business_metrics.dataset.aml    // contains model business_metrics_europe
 ```
 
-To effectively implement this structure, you will need to come up with a convention and a strong adherence to the convention. For most organizations, simply making files unique with prefix and suffixes will be enough.
+To effectively implement this structure, you will need a convention and have a strong adherence to said convention. For most organizations, simply making files unique with prefixes and suffixes will be enough.
 
 
 ### Supported files
