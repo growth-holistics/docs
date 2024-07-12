@@ -4,7 +4,7 @@ description: "AQL Function: A function to calculate a metric in the active time-
 ---
 
 :::tip
-  Holistics has also supported Period Comparison on UI via [Dashboard-level Period Comparison](/docs/dashboard-period-comparison) and [widget-level Period Comparison](/docs/reporting/period-comparison) which use `exact_period()` and `relative_period()` behind the scenes.
+  Holistics has also supported Period Comparison on UI via [Dashboard-level Period Comparison](/docs/period-comparison#when-working-with-dashboards) and [widget-level Period Comparison](/docs/period-comparison#when-exploring-datasets) which use `exact_period()` and `relative_period()` behind the scenes.
 :::
 ## Definition
 Calculates a metric in the **active time-range** shifted by a specified interval. The active time-range can be the time range specified in a filter (if no time dimension is active) or the time period in each row of a time dimension.
@@ -52,7 +52,7 @@ When combining with categorical dimension with filtering on the time dimension, 
 
 **Time dimension**
 
-Similar to [Dashboard previous period comparison](/docs/dashboard-period-comparison#1-previous-period-comparison), when combining with another time dimension, `relative_period()`, will shift the time period in each row of the time dimension by the specified interval in `time_interval` argument.
+Similar to [Dashboard previous period comparison](/docs/period-comparison#1-previous-period-comparison), when combining with another time dimension, `relative_period()`, will shift the time period in each row of the time dimension by the specified interval in `time_interval` argument.
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative_period/example-3.png" width="494" height="162" />

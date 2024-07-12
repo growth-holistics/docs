@@ -241,7 +241,7 @@ module.exports = {
       label: "Analytics Use Cases",
       items: [
         "docs/reporting/period-comparison",
-        "docs/dashboard-period-comparison",
+        // "docs/dashboard-period-comparison",
         "docs/running-total",
         "docs/trend-line",
         "docs/reference-line",
