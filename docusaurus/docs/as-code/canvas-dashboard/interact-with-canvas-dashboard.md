@@ -8,7 +8,7 @@ sidebar_label: Interact with Dashboard
 Similar to Dashboard 3.0, Canvas dashboard offers you a wide range of interactions:
 
 - [Filters](/docs/filters/)
-- [Period Comparison](/docs/dashboard-period-comparison)
+- [Period Comparison](/docs/period-comparison)
 - [Date Drill](/docs/date-drills)
 - [Cross-filtering](/docs/cross-filtering)
 - *Drill-through (coming soon)*

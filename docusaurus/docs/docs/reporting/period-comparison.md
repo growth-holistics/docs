@@ -1,135 +1,114 @@
 ---
-title: "Period Comparison (Date & Time)"
+title: "Period Comparison"
 description: "Compare a time period with another time period easily with Holistics BI"
+slug: /docs/period-comparison
 ---
 
 ## Introduction
 
-Period Comparison enables non-technical users to visually compare data from different time periods, like comparing revenue data this quarter with same quarter last year.
+With Period Comparison feature, users can quickly visualize and compare data of different periods without complicated modeling steps.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png" width="950" height="540" />
+For example, comparing sales of this year with the previous year:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_intro_2.png" width="950" height="540" />
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_intro_1.png" width="950" height="540" />
 
-## Setting up
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_intro_2.png" width="950" height="540" /> -->
 
-The general steps are as follows:
+<img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-intro.png" width="2022" height="706" />
 
-1. Select (at least) an aggregrated field or measure from dataset
-2. Enable Period Comparison in Visualization Settings
-3. Select a date field used for period comparison
+
+## Set up
+
+Period Comparison can be set up both when you work with dashboards and dataset exploration, though the steps can be a bit different. We will go through each scenarios in the following sections.
+
+### When working dashboards
+
+1. **On Dashboard**: Click on the **Add Control** button, and choose **Period Comparison**.
+2. **On the “Add Period Comparison” modal**:
+    - Enter a label for your comparison
+    - Select the Comparison type & Period to compare
+    - Select the widgets that you want to apply the comparison, and choose a date/time field to act as the **time dimension of the comparison.**
+
+<video src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-tutorial.mp4" width="100%" autoplay="autoplay" muted loop controls>
+
+ Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-tutorial.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+
+:::info Notes
+- Each widget can be mapped to only one Dashboard Period Comparison at a time
+- If a widget already has Period Comparison in its settings, Dashboard Period Comparison will take precedence when you view it in dashboard mode. The widget's Period Comparison remains in tact, and will show when you Explore or Edit the widget.
+:::
+
+### When exploring datasets
+
+1. Select at least one measure/metric from dataset, or create an aggregation
+2. Toggle on **Period Comparison** in Visualization Settings
+3. Select a date/time field to act as the **time dimension of the comparison**
 4. Select Comparison Type & Period to compare
-5. Filter the Period Comparison's Date Field (optional): Require if you're using a non-time-series chart. Read below to learn more about this case.
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/v3/pop/demo.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
   </video>
 </figure>
 
-## Mechanism
+### For non-time series charts
 
-Period Comparison supports two types of comparison:
-
-- Previous period: a relative time shift from the original timeframe *(Example: compare with **2 months ago**)*
-- Custom period: an absolute timeframe chosen by you *(Example: compare with range **2022-05-24 to 2022-08-11**)*
-
-### 1. Previous period Comparison
-
-Period Comparison measures metrics in the present and compares them to a comparable period of time in the past. The goal is to adjust the slice of the past you are looking at, so the same amount of time has passed in the two periods you are comparing.
-
-For each metric, Period Comparison will generate an additional data series whose data points are shifted by a certain time. Then two series will be overlaid on top of each other.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_previous_period_mechanism.png" width="1920" height="2522" />
-
-### 2. Custom period Comparison
-
-Period Comparison will generate another data series from the chosen arbitrary timeframe, and put it next to the original series. These two series will then be overlaid on top of each other in the chart.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/custom-period-mechanism.png" width="1920" height="2973" />
-
-## Applying date filter for non-time-series charts
-
-In general, there are two main kinds of charts when comparing date period:
-
-1. ***Time-series*** chart
-2. ***Non-time-series*** (categorical) chart
-
-Time-series chart visualizes a sequence of data points indexed in time order.
-While non-time-series chart visualizes a sequence of data points without timestamps. [Metric KPI](https://docs.holistics.io/docs/charts/metric-kpi) is a non-time-series chart.
+Holistics's Period Comparison also works on non-time series charts. 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_time_series_2.png" width="1541" height="861" />
 
-For non-time-series charts, each Comparison type of Period Comparison behaves differently:
+However, since they display aggregated data without a time dimension, the setup will need a few extra steps.
 
-### 1. Previous period Comparison
+- If you use **Previous period comparison**, you will need to **specify a base time period** so that Holistics can take that period and shift it back. In other words, you need to **add a time filter** to your data. Without a filtering condition, two periods will return the same result.
 
-As non-time-series chart visualizes a sequence of data points without timestamps, Period Comparison cannot determine a period for comparison. You will need to set a filter on the Period Comparison's Date Field to narrow down the range. 
+  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_filter_mechanism.png" width="1627" height="1240" />
 
-Without a filtering condition, two periods will return the same result.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_filter_mechanism.png" width="1627" height="1240" />
+- If you use **Custom period comparison**, without filtering on the base time period, the feature still works. You will compare metrics **calculated on all time** against metrics calculated on a custom time period.
 
-### 2. Custom period Comparison
+## How it works
 
-You can perform Period Comparison Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
+Period Comparison supports two types of comparison:
 
-## FAQs
+- **Previous period:** a relative time shift from the original timeframe. For example: compare this month with **2 months ago**
+- **Custom period:** an absolute timeframe chosen by the user. For example: compare this week with the **Christmas period (2023-12-24 to 2024-01-02**)
 
-### Which period does the date filter apply to?
+We will go into details of how each type works in the next sections.
 
-Date Filter only applies to the original range.
+### Previous period comparison
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_filter.png" width="2982" height="1658" />
+**Previous period comparison** will take the base time period, shift it back by an amount of your choice (1 month, 1 year...), calculate your metrics at that shifted time period, and display the time points of base period and past period **in parallel**. For example:
+  - Previous 1 year comparison: June 2023 is compared to June 2022
+  - Previous 1 week comparison: This Friday is compared to last week's Friday
 
-If users want to limit the data from both ranges for privacy purposes, we suggest using [Row-level Permission](https://docs.holistics.io/docs/access-control/row-level-permission).
 
-### Why do two periods return the same result?
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_previous_period_mechanism.png" width="1920" height="2522" />
 
-For non-time-series charts, you need to set a filter on the Period Comparison's Date Field to narrow down the range. Without a filtering condition, two periods will return the same result. The detail can be found in Mechanism section.
+### Custom period comparison
 
-### What if present month and previous month don't have the same number of days?
+**Custom period comparison** will calculate the metrics at the custom selected time period, and the two time periods are displayed together so that **the first time points are aligned**. Time points in both periods are sorted in the same order.
 
-If present month has more days than previous month, then the end date of previous month will be extended to compare with exceeding dates of present month.
+In the following example, the custom period (09/2022 -> 12/2022) is compared with the base period (01/2023 -> 06/2023). Data points are sorted in descending time order, and the month **12/2022** is aligned with the month **06/2023** as they are both at the first position of their respective period.
 
-For example, when comparing March (have 31 days) with the previous month, February (have 28 days).
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/custom-period-mechanism.png" width="1920" height="2973" />
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/wow_by_day_1.png" width="237" height="211" />
+## Availability
 
-If the present month has fewer days than the previous month, then the exceeding dates of the previous month will be hidden.
+### Chart types supported
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/wow_by_day_2.png" width="237" height="127" />
-
-The two cases above are only applied when the date field is aggregated by day. It won't affect data value when the date field is aggregated by week, month, quarter, or year.
-
-### What happens if I compare weeks from this year to last year?
-
-This type of comparison is highly dependent on your business, so the way we do it may not match your expectation.
-
-We will first calculate the date range of weeks from the original range. The start date of the original range follows the rule of [Week Start Day setting](https://docs.holistics.io/docs/datetimes/week-start-day). Then we shift the start date and end date of the week to a length of time selected by users to create another period. Therefore,
-
-- Week start day of the ***original range*** will follow the rule of [Week Start Day setting](https://docs.holistics.io/docs/datetimes/week-start-day).
-- Week start day of the ***previous range*** might NOT follow that rule.
-
-For example, when comparing weekly Revenue of January  2021 and February 2021 with their previous 1 year. The Week Start Day is Monday.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/yoy_by_week.png" width="545" height="229" />
-
-## Important Notes
-
-### Visualization types that support Period Comparison
-
-The following visualization types support Period Comparison:
+The following chart types support Period Comparison:
 
 - Table
 - Pivot Table
-- Line Chart family: Line/Bar/Column/Area/Combination chart
+- Line/Bar Chart family: Line/Bar/Column/Area/Combination chart
 - Metric KPI
 
-All other charts do not support Period Comparison.
+### Databases supported
 
-### Databases that support Period Comparison
-
-The following databases support Period Comparison:
+Period Comparison is supported in the following databases:
 - PostgreSQL
 - Google BigQuery
 - Amazon Athena
@@ -139,6 +118,46 @@ The following databases support Period Comparison:
 - MySQL
 - Microsoft SQL Server
 - Clickhouse
+
+
+## Other notes
+
+### Date filters only apply to the base period
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/pop_filter.png" width="2982" height="1658" />
+
+If users want to limit the data from both periods for privacy purposes, we suggest using [Row-level Permission](/docs/access-control/row-level-permission).
+
+### When base and past periods have different length
+
+For example, we compare the base month with previous 1 month.
+
+- If the base month has **more days** than the previous month (March vs. February), then the line for previous month will show blank for the missing days:
+
+  <img alt="" title="" src="https://cdn.holistics.io/docs/pop/pop-mar-vs-feb.png" width="1818" height="1250"/>
+
+- If the base month has **less days** than the previous month (February vs. January), then the chart will cut off at the end of the base month:
+
+  <img alt="" title="" src="https://cdn.holistics.io/docs/pop/pop-feb-vs-jan.png" width="1828" height="1250"/>
+
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/wow_by_day_1.png" width="237" height="211" /> -->
+
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/wow_by_day_2.png" width="237" height="127" /> -->
+
+
+### Comparing weeks of years
+
+If the data is aggregated to **Week** grain and is to be compared with **previous 1 year**, we will do the following:
+1. We convert the weeks into **seven-day blocks**. The first day of the week follows [Week Start Day setting](/docs/datetimes/week-start-day).
+2. We shift those **seven-day blocks** back one year to create the past period
+3. The metrics calculated for this past period will be aggregated by these **seven-day blocks** and may not represent a normal week (that starts from Monday and ends with Sunday)
+
+In other words, Week 1 of this year may not be aligned with the days of Week 1 last year, but is aligned with the **seven-day block** that happened exactly 1 year ago.
+
+For example, when comparing weekly Revenue of January  2021 and February 2021 with their previous 1 year. The Week Start Day is Monday.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/yoy_by_week.png" width="545" height="229" />
+
 
 ## On the Roadmap
 

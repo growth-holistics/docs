@@ -186,8 +186,8 @@ In general, the file content viewer has two modes: **Visual** mode and **Code** 
 
 <Tabs defaultValue="1.0"
 values={[
-    {label: "Code view", value: '1.0'},
-    {label: "Visual view", value: '2.0'},
+    {label: "Code mode", value: '1.0'},
+    {label: "Visual mode", value: '2.0'},
 ]}>
 <TabItem value = "1.0">
 <img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-view-code.png" width="3024" height="1554"/>

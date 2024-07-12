@@ -5,7 +5,7 @@ title: "Build period comparison metrics"
 In this guide, I will walk you through detailed steps on how to calculate period comparison metrics with Holistics modeling.
 
 :::info
-We released [Period Comparison feature](/docs/reporting/period-comparison.md) to perform this function without modeling required.
+We released [Period Comparison feature](/docs/period-comparison) to perform this function without modeling required.
 :::
 
 <figure class='video-container'>

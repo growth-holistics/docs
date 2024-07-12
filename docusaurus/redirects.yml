@@ -1037,3 +1037,9 @@ redirects:
 
   - src: /docs/modeling/non-additive-measures
     dst: /docs/non-additive-metrics
+
+  - src: /docs/dashboard-period-comparison
+    dst: /docs/period-comparison
+
+  - src: /docs/reporting/period-comparison
+    dst: /docs/period-comparison
