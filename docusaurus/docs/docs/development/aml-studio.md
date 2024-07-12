@@ -164,14 +164,14 @@ To effectively implement this structure, you will need a convention and have a s
 
 Since Holistics follows the "Infrastructure as Code" paradigm, objects like models, datasets, dashboards... can be defined in plain text files with `.<feature>.aml` extensions. Below is the list of files currently supported in Holistics's AML Studio.
 
-| File name                | Corresponding Feature                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| model_name.model.aml     | [Data Model](/docs/data-model)                                                     |
-| dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                          |
-| dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                     |
-| relationships.aml        | [Model Relationships](/docs/relationships)                                         |
-| schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#set-persistence-trigger) |
-| file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.          |
+| File name                | Corresponding Feature                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| model_name.model.aml     | [Data Model](/docs/data-model)                                                      |
+| dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                           |
+| dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                      |
+| relationships.aml        | [Model Relationships](/docs/relationships)                                          |
+| schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#create-persistence-schedule) |
+| file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.           |
 
 You can create files of arbitrary extension in AML studio, but only files with these extensions have meanings to Holistics, and their contents are rendered correctly in the UI.
 
