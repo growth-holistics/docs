@@ -491,7 +491,7 @@ There are many reasons for this issue. Here are the most common reasons:
     - For example, you query Count total transactions by hour, but you just have pre-aggregated tables at day and week levels, which have higher granularity than hour. So the raw table will be used instead of the pre-aggregated table.
 - You defined the pre-aggregated tables at the right level of granularity already, but you did not trigger the persistence. That is why your pre-aggregated tables are not there when you need them.
 
-In any case, please check out the Executed Query that include the exact reason and other debugging details.
+In any case, please check out the **Executed Query** which includes the exact reason and other debugging details.
 
 ### I expected the query to use pre-aggregate at this level of granularity because it is more optimal, but it turned out to use another one.
 
