@@ -468,7 +468,7 @@ Depending on the measure type being used in pre-aggregate and whether or not you
 
 ### Non-additive measures
 
-- Pre-aggregated non-additive measures can only match the queries that use the exact same dimensions/granulariy.Here are some non-additive measures:
+- Pre-aggregated non-additive measures can **only match** the queries that use the **exact same dimensions/granulariy**. Here are some non-additive measures:
     - count distinct
     - median
     - stddev
