@@ -1,5 +1,5 @@
 ---
-title: "Themes in Canvas Dashboard"
+title: "Themes in Canvas Dashboard (Coming soon)"
 description: "Customize dashboard styles, define dashboard themes"
 sidebar_label: Themes in Dashboard
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
@@ -32,66 +32,63 @@ Themes can be defined at different levels to offer more granularity in customiza
 
 In the following example, we will pre-define a Page Theme called `classic`, then assign this theme to the dashboard, and add finally override some theme settings with local settings:
 
-```jsx
+```jsx title="theme.aml"
 PageTheme classic {
-	page {
-		background {
-			bg_color: 'rgb(248, 248, 248)'
-		}
-	}
-	
-	canvas {
-		background {
-			bg_color: 'rgb(248, 248, 248)'
-		}
-		shadow: 'sm'
-	}
-	
-	block {
-		border {
-			border_radius: 10
-		}
-		background {
-			bg_color: 'rgb(248, 248, 248)'
-		}
-		shadow: 'sm'
-		padding: 6
-		label {
-			font_size: 16
-			font_family: 'Arial'
-			font_color: 'grey'
-			font_style: 'italic'
-		}
-		
-	}
+  background {
+    bg_color: 'rgb(248, 248, 248)'
+  }
+  
+  canvas {
+    background {
+      bg_color: 'rgb(248, 248, 248)'
+    }
+    shadow: 'sm'
+  }
+  
+  block {
+    border {
+      border_radius: 10
+    }
+    background {
+      bg_color: 'rgb(248, 248, 248)'
+    }
+    shadow: 'sm'
+    padding: 6
+    label {
+      font_size: 16
+      font_family: 'Arial'
+      font_color: 'grey'
+      font_style: 'italic'
+    }
+  }
 }
 ```
 
-```jsx
+```jsx title="ecommerce_dashboard.page.aml"
 Dashboard ecommerce {
-	title: 'eCommerce dashboard'
-	view: CanvasLayout {
-		...
-	}
-	
-	// highlight-next-line
-	theme: classic  // Assign the 'classic' theme to the dashboard
-	
-	block v1: VizBlock {
-		...
+  title: 'eCommerce dashboard'
+  view: CanvasLayout {
+  	...
+  }
+
+  // highlight-next-line
+  theme: classic  // Assign the 'classic' theme to the dashboard
+
+  block v1: VizBlock {
+    ...
 		
-		// Local definitions override 'classic' theme
-		// highlight-start
-		theme {
-			border {
-				border_radius: 10
-			}
-			background {
-				bg_color: 'rgb(248, 248, 248)'
-			}
-		// highlight-end
-		}
-	}
+    // Local definitions override 'classic' theme
+    // highlight-start
+    theme {
+      border {
+        border_radius: 10
+      }
+      background {
+        bg_color: 'rgb(248, 248, 248)'
+      }
+    // highlight-end
+    }
+  }
 }
 ```
 :::tip
