@@ -3,12 +3,10 @@ title: "Aggregate Awareness"
 description: "Optimize the query time by automatically using the right pre-aggregates"
 ---
 
-:::warning Coming soon!
-Aggregate Awareness is under development and will be coming soon!
+:::warning Notice!
+Aggregate Awareness is now in Closed Beta!
 
-While waiting for the beta launch for this feature, you can read this docs first or check out:
-* _Early_ tutorial of [Using Aggregate Awareness](/tutorials/using-aggregate-awareness).
-* [Community Post](https://community.holistics.io/t/upcoming-aggregation-awareness-pre-aggregations/1944)
+You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
 :::
 
 
@@ -26,8 +24,11 @@ Before we dive deeper into aggregate awareness, let’s build the foundation and
 - **Pre-aggregated table** is the output of the pre-aggregate process.
 - **Aggregate Awareness** is the capability of automatically identifying eligible pre-aggregates and substituting them into queries, making the queries use smaller pre-aggregated tables while still producing accurate results.
 - **Granularity** is a term that describes the level of detail or complexity of a set of data.
-    - **Coarse-grained granularity** includes the data set having less detail with a grasp overview frequently used for quick analysis.
-    - **Fine-grained granularity**, in contrast, includes the data set having more detail frequently used for in-depth analysis or at the execution level.
+    - **Coarse-grained (or low) granularity** includes the data set having less detail with a grasp overview frequently used for quick analysis.
+    - **Fine-grained (or high) granularity**, in contrast, includes the data set having more detail frequently used for in-depth analysis or at the execution level.
+    - For example: 
+        - `month` has coarser-grained (lower) granularity than `day`
+        - (`country`, `city`) has finer-grained (higher) granularity than (`country`)
 
 ## How it works
 
@@ -468,7 +469,7 @@ Depending on the measure type being used in pre-aggregate and whether or not you
 
 ### Non-additive measures
 
-- Pre-aggregated with non-additive measures just match the query with the exact dimensions and measures in the pre-aggregate. The pre-aggregated tables will be discarded and returned to the related original tables if the query indicates coarser-grained or finer-grained granularity (different from the exact pre-aggregate). Here are some additive measures
+- Pre-aggregated with non-additive measures just match the query with the exact dimensions and measures in the pre-aggregate. The pre-aggregated tables will be discarded and returned to the related original tables if the query indicates coarser-grained or finer-grained granularity (different from the exact pre-aggregate). Here are some non-additive measures
     - count distinct
     - median
     - stddev
@@ -564,3 +565,14 @@ What if my AQL Measure is composed of multiple AQL aggregations?
 An original table can be pre-aggregated in many different time zones. Holistics will use the organization's timezone to detect which one is used.
 
 Currently, in case the dashboard timezone is different from the organization's timezone, the engine cannot apply it to re-aggregate.
+
+## Other references
+
+* Tutorial with more examples [Using Aggregate Awareness](/tutorials/using-aggregate-awareness).
+* Discuss more on [Community Post](https://community.holistics.io/t/upcoming-aggregation-awareness-pre-aggregations/1944).
+
+:::warning Notice!
+Aggregate Awareness is now in Closed Beta!
+
+You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
+:::
