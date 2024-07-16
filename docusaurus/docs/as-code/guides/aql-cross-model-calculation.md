@@ -80,9 +80,9 @@ import { example1 } from './aql_cross_model_calculation.js';
 
   <SampleCode rawResult={example1} />
 
-### Defining your first cross-model measure
+### Defining your first cross-model metric
 
-Similar to the previous example, let's say you want to create a measure to calculate the total value of all order items in the `order_items` model with the following definition:
+Similar to the previous example, let's say you want to create a metric to calculate the total value of all order items in the `order_items` model with the following definition:
 
 $$
 \text{total value} = \sum_{\text{item} \in \text{order items}} \text{item value}
@@ -94,6 +94,7 @@ This time, since you already defined the relationship between the `order_items` 
 Model order_items {
   /* ... */
 
+  // note that metrics defined in model are called measures
   measure total_value {
     label: 'Total Value'
     type: 'number'
@@ -107,12 +108,13 @@ import { example2 } from './aql_cross_model_calculation.js';
 
 <SampleCode rawResult={example2} />
 
-If you want, you can skip the `value` dimension and define the `total_value` measure directly.
+If you want, you can skip the `value` dimension and define the `total_value` metric directly.
 
 ```jsx
 Model order_items {
   /* ... */
 
+  // note that metrics defined in model are called measures
   measure total_value {
     label: 'Total Value'
     type: 'number'
