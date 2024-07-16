@@ -299,6 +299,8 @@ Model orders {
   dimension id {...}
   dimension user_id {}
   dimension created_at {}
+
+  // note that metrics defined in model are called measures
   measure total_orders {
     label: 'Total Orders'
     type: 'number'
@@ -377,6 +379,8 @@ In the `orders` model, we create a `total_orders` metric that count all the orde
 ```jsx
 Model orders {
   ...
+
+  // note that metrics defined in model are called measures
   measure total_orders {
     label: 'Total Orders'
     type: 'number'
