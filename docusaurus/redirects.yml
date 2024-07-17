@@ -1040,6 +1040,6 @@ redirects:
 
   - src: /docs/reporting/period-comparison
     dst: /docs/period-comparison
-  
+
   - src: /release-notes/xz3yhv/holistics-product-roadmap
     dst: https://roadmap.holistics.io/
