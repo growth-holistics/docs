@@ -208,7 +208,7 @@ Useful documents that you should check out:
 
 ## Using Metrics
 
-After everything is done, if you go to the **List** tab to preview your dataset, you will see a new **Metrics** section on the left panel with all of the metrics you have created. 
+After everything is done, if you go to the **Data** tab to preview your dataset, you will see a new **Metrics** section on the left panel with all of the metrics you have created. 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/metrics-in-datasets.png" width="1467" height="998"/>
 
