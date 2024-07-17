@@ -22,7 +22,8 @@ Learn more about user roles [here](/docs/user-types).
         2. Click **Share**
         3. Add permission with Action **Monitor Jobs** for your Analysts
             <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/allow_analyst_to_monitor_jobs.png" width="2064" height="1362" />
-    * Analysts **cannot** monitor [Job Queues & Workers](#monitoring-job-queues--workers)
+    * Analysts **cannot** monitor [Job Queues & Workers](#monitoring-job-queues--workers).
+    * Analysts **cannot** view [Job Performance Analytics](#job-performance-analytics).
 
 ## How to access
 
@@ -78,6 +79,10 @@ This filter is useful to discover all jobs that have been fired by a particular 
 </details>
 
 ## Monitoring Job Queues & Workers
+:::info Required Permissions
+Available to **Admins** only.
+:::
+
 In the **Job Queues & Workers** tab, you will find a listing of your Job Workers, including:
 * **Percentage**: Percentage of Job Workers that are busy
   * I.e. The percentage of Busy Workers over Total Workers.
@@ -89,6 +94,10 @@ In the **Job Queues & Workers** tab, you will find a listing of your Job Workers
 ## Job Performance Analytics
 :::info Available in Open Beta
 Please check out our [announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
+:::
+
+:::info Required Permissions
+Currently available to **Admins** only.
 :::
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-performance-analytics-1.png" width="1902" height="1293" />
