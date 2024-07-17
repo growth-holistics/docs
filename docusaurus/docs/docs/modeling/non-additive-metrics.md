@@ -1,24 +1,25 @@
 ---
-title: "Working with Non-additive Measures"
+title: "Handling Non-additive Metrics"
+description: How Holistics deals with additive and non-additive metrics
+slug: /docs/non-additive-metrics
 ---
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Data Measure](../model-fields)
-- [Holistics Modeling Layer](../modeling/)
+- [Holistics Modeling Layer](/docs/modeling/)
+- [Dimensions & measures](/docs/model-fields)
+- [What is a Metric?](/docs/what-is-a-metric)
 :::
 
 
-This page explains how Holistics works with additive and non-additive measures.
+## What are additive metrics and non-additive metrics?
 
-## What are additive measures and non-additive measures?
+Non-additive metrics are calculations that can only be aggregated once, and cannot be aggregated further (or it will produce nonsensical results). To be more detailed:
 
-Non-additive measures  are measures/calculation that cannot be aggregated multiple times because it will produce incorrect results.
+- **Additive metrics** usually involve COUNT, SUM calculations. These metrics can be aggregated multiple times and still produce correct results. 
+- **Non-additive metrics** involve calculations like COUNT DISTINCT, AVERAGE, MEDIAN. Due to the nature of calculation, these metrics cannot be rolled up multiples times because it will produce incorrect results. 
 
-- **Additive measures** usually involve COUNT, SUM calculations. These measures can be rolled up (aggregated) multiple times (e.g daily → weekly → monthly) and still produce correct results.
-- **Non-additive measures** involve calculations like COUNT DISTINCT, AVERAGE, MEDIAN. Due to the nature of calculation, these measures cannot be rolled up multiples times because it will produce incorrect results.
-
-Let's take an example of an `orders` table where we're interested in reporting 2 key metrics (measures): a) Revenue, b) Active Users
+Let's take an example of an `orders` table where we're interested in reporting 2 key metrics: **Revenue** and **Active Users**.
 
 ```jsx
 Table orders {
@@ -65,9 +66,9 @@ GROUP BY 1
 
 In this case, Revenue is an additive metric, and Active Users is a non-additive metric.
 
-## How does Holistics modeling layer work with non-additive measures?
+## How does Holistics modeling layer work with non-additive metrics?
 
-Holistics modeling can work well with non-additive measures when you have the raw data. Since Holistics can perform just-in-time SQL generation based on the list of fields the user select, instead of requiring pre-aggregation of data.
+Holistics modeling can work well with non-additive metrics when you have the raw data. Since Holistics can perform just-in-time SQL generation based on the list of fields the user select, instead of requiring pre-aggregation of data.
 
 The above example can be modeled into Holistics modeling as:
 

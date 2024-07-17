@@ -56,8 +56,6 @@ For example:
 | Commit changes and Push     | When you have made changes to the current branch.                                                                                                     |
 | Deploy to production        | When you have committed all changes.                                                                                                                  |
 
-
-
 ### Project Explore
 
 When you first click on the **Modeling** button on the header, you are greeted with the **Project Explore** screen
@@ -93,18 +91,87 @@ For more details about each operation, please refer to the dedicated docs.
 
 ## Working with files in AML Studio
 
+### File names
+
+Files in AML studio can have arbitrary name. For example, all of the following file names are valid:
+
+```
+orders_master.model.aml
+orders master.model.aml
+Orders@Master.model.aml
+```
+
+However, it is good practice to follow a simple file name convention. Normally we recommend using `snake_case` for all file names.
+
+:::caution Allowed characters in file name
+- Any Unicode characters except: NUL, \, /, :, *, ?, ", <, >, |
+- No space character at the start or the end of the name
+- No period (.) at the end of the name
+:::
+
+### Object names
+
+In contrast to file names, names of objects like models, datasets... have a stricter constraint. For example:
+
+- Object names must not start with numbers or special characters (except underscore)
+- Object names must not contain spaces or special characters
+
+All of the following object names are valid:
+
+```
+// Models
+order_master
+OrderMaster
+_order_master
+
+// Datasets
+business_metrics
+BusinessMetrics
+_business_metrics
+```
+
+However, we recommend using `snake_case` for all object names.
+
+### File names vs. object names
+
+:::tip
+- File names and model/dataset names does not need to match, but it is  recommended to do so.
+- Changing model/dataset names after having used them in downstream objects will result in breakage.
+- You **can freely change file names** without worrying about breakage, as long as the names of contained object is not changed.
+:::
+
+In AML Studio, file names and the names of the contained model/dataset do not need to match. A typical usage of this feature is to have two (or several) different folders containing similar models & datasets files:
+
+```
+// Note that all models and dataset names still need to be unique in the project
+
+data_warehouse
+    ├── region_asia
+    │   ├── orders.model.aml                // contains model orders_asia
+    │   ├── products.model.aml              // contains model products_asia
+    │   └── business_metrics.dataset.aml    // contains dataset business_metrics_asia
+    |
+    └── region_europe
+        ├── orders.model.aml                // contains model orders_europe
+        ├── products.model.aml              // contains model products_europe
+        └── business_metrics.dataset.aml    // contains model business_metrics_europe
+```
+
+To effectively implement this structure, you will need a convention and have a strong adherence to said convention. For most organizations, simply making files unique with prefixes and suffixes will be enough.
+
+
 ### Supported files
 
 Since Holistics follows the "Infrastructure as Code" paradigm, objects like models, datasets, dashboards... can be defined in plain text files with `.<feature>.aml` extensions. Below is the list of files currently supported in Holistics's AML Studio.
 
-| File name                | Corresponding Feature                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| model_name.model.aml     | [Data Model](/docs/data-model)                                                     |
-| dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                          |
-| dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                     |
-| relationships.aml        | [Model Relationships](/docs/relationships)                                         |
-| schedules.aml            | [Query Model Persistence Scheduling](/as-code/persistence#set-persistence-trigger) |
-| file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.          |
+| File name                | Corresponding Feature                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| model_name.model.aml     | [Data Model](/docs/data-model)                                                      |
+| dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                           |
+| dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                      |
+| relationships.aml        | [Model Relationships](/docs/relationships)                                          |
+| schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#create-persistence-schedule) |
+| file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.           |
 
 You can create files of arbitrary extension in AML studio, but only files with these extensions have meanings to Holistics, and their contents are rendered correctly in the UI.
 
@@ -119,8 +186,8 @@ In general, the file content viewer has two modes: **Visual** mode and **Code** 
 
 <Tabs defaultValue="1.0"
 values={[
-    {label: "Code view", value: '1.0'},
-    {label: "Visual view", value: '2.0'},
+    {label: "Code mode", value: '1.0'},
+    {label: "Visual mode", value: '2.0'},
 ]}>
 <TabItem value = "1.0">
 <img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-view-code.png" width="3024" height="1554"/>

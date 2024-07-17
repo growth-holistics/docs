@@ -33,7 +33,7 @@ Follow these steps to create your KPI Metric chart:
 
 :::info Compare with absolute value or Compare with other period ?
 - **Compare with absolute value (Default)** : If you input a custom measure/ dimension with this option on, your KPI will be compared against this value. 
-- **Compare with other period:** This option will let you compare your KPI with itself in a previous period. For more information, check out [the Period over Period feature](/docs/reporting/period-comparison.md).
+- **Compare with other period:** This option will let you compare your KPI with itself in a previous period. For more information, check out [the Period over Period feature](/docs/period-comparison).
 :::
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/metric-kpi-step-by-step.png" width="522" height="508" />

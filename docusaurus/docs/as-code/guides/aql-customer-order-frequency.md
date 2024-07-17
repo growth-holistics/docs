@@ -117,7 +117,7 @@ Dataset e_commerce {
 </Tabs>
 
 ## High-level flow 
-1. **Dimensionalize the measure**:  We already have a `quantity` dimension in `order_items`,  and we’ll extract the same dimension for `orders` without making any changes upstream. This dimension will serve as the X-axis later on.
+1. **Dimensionalize the metric**:  We already have a `quantity` dimension in `order_items`,  and we’ll extract the same dimension for `orders` without making any changes upstream. This dimension will serve as the X-axis later on.
 2. **Create `Count Orders` metric**: This metric will be used for the Y-Axis bar  
 3. **Create percent of total metric**: This metric will be used to calculate cumulative percent.  
 4. **Create nested aggregation and cumulative metric** : Once we have `Percent of Total` metric, we can use the `running_total` function to compute `Cumulative %` by running it on `Quanity per Order` dimension. This metric will be used for the second Y-Axis line
@@ -127,10 +127,10 @@ Dataset e_commerce {
 </div>
 
 ## Implementation 
-### 1. Dimensionalize the measure 
+### 1. Dimensionalize the metric 
 Traditionally, in order to re-use an aggregation as a regular field within a model, the process requires pre-calculation in upstream modeling before bringing it to BI tool or either creating an additional Query Model at the BI layer. This constraint leads to a coupling between the BI and modeling layers.
 
-In AQL, you can leverage `exact_grains` along with cross-model calculation capability directly at the BI layer to bypass that constraint. In the definition of `cohort_quantity_per_order` below, `exact_grains` helps perform `sum(orders_item.quantity)` expression to the specific grain of `orders` , without being coerced to a scalar value like other measures. Due to this reason, we’re allowed to materialize this expression as dimension
+In AQL, you can leverage `exact_grains` along with cross-model calculation capability directly at the BI layer to bypass that constraint. In the definition of `cohort_quantity_per_order` below, `exact_grains` helps perform `sum(orders_item.quantity)` expression to the specific grain of `orders` , without being coerced to a scalar value like other metrics. Due to this reason, we’re allowed to materialize this expression as dimension
 
 ```jsx
 Dataset e_commerce {
@@ -152,7 +152,7 @@ Dataset e_commerce {
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-3.png" width="576" height="249" />
 </div>
 
-### 2. Create `Count Orders` measure
+### 2. Create `Count Orders` metric
 This metric will be used for the Y-Axis bar to view the `Count Orders` of `Quantity per Order`
 
 ```jsx
@@ -173,7 +173,7 @@ Dataset e_commerce {
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-4.png" width="493" height="400" />
 </div>
 
-### 3. Create percent of total measure
+### 3. Create percent of total metric
 Even though we don’t use [Percent of Total](/as-code/guides/aql-percent-of-total) directly for this use case, we still need this metric to define the `Cumulative % Orders` metric later on
 
 ```jsx

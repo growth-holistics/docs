@@ -15,6 +15,12 @@ A grasp of these concepts will help you understand this documentation better:
 
 There may be instances when you need to disable certain relationships within your Dataset to avoid [ambiguities in the join path](/docs/relationships-in-dataset#ambiguity-in-join-paths). Yet, there are a lot of cases where the disabled relationships are required to compute a metric.
 
+:::tip Measures and Metrics
+
+You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](https://docs.holistics.io/docs/what-is-a-metric)
+
+:::
+
 For clarity on these scenarios, please refer to the two examples provided below.
 
 ## Example 1: Role-playing Dimension
@@ -96,6 +102,7 @@ explore {
 	dimensions {
 		dim_dates.date
 	}
+	// Note that metrics defined in models are called measures
 	measures {
 		total_created_orders,
 		total_delivered_orders,
@@ -168,6 +175,7 @@ explore {
 	dimensions {
 		dim_products.name
 	}
+	// Note that metrics defined in models are called measures
 	measures {
 		total_available_products,
 		total_gmv_by_products: sum(fct_orders.item_values)

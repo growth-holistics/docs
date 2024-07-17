@@ -1,6 +1,6 @@
 ---
 title: "Calculate Percent of Total (using AQL)"
-description: "A detailed walkthrough on how to calculate the distribution of a measure using AQL."
+description: "A detailed walkthrough on how to calculate the distribution of a metric using AQL."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -28,6 +28,12 @@ To illustrate the calculation using AQL, we'll explore two different ways of per
 
 ## Setup
 To make it simple, we'll be working on the `order_items` modeling definition only with the following fields.
+
+:::tip Measures and Metrics
+
+You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](https://docs.holistics.io/docs/what-is-a-metric)
+
+:::
 
 <Tabs defaultValue="1.0"
 values={[
@@ -107,7 +113,7 @@ Model order_items {
 ## Implementation
 **1. Define the aggregation**
 
-Calculate the total sales value for each product by defining the measure `total_sales`
+Calculate the total sales value for each product by defining the metric `total_sales`
 
 ```jsx
 Model order_items {
@@ -455,7 +461,7 @@ FROM
 CROSS JOIN aql__2
 `
 
-Total sales of all order items is also needed to be used as denominator for the percent of total. This measure can be definied by using [`of_all()`](/as-code/reference/of_all) metric function.
+Total sales of all order items is also needed to be used as denominator for the percent of total. This metric can be definied by using [`of_all()`](/as-code/reference/of_all) metric function.
 
   ```jsx
   Model order_items {
@@ -495,7 +501,7 @@ CROSS JOIN aql__1
 
 **3. Calculate the percent of total**
 
-Finally, the Percent of Total is determined by dividing the `total_sales` by `_total_sales_of_all`. Since `_total_sales_of_all` remains constant, the percent of total will adjust according to `total_sales` measure and its corresponding dimension 
+Finally, the Percent of Total is determined by dividing the `total_sales` by `_total_sales_of_all`. Since `_total_sales_of_all` remains constant, the percent of total will adjust according to `total_sales` metric and its corresponding dimension 
   
   ```jsx
   Model order_items {
@@ -510,7 +516,7 @@ Finally, the Percent of Total is determined by dividing the `total_sales` by `_t
     }
   }
   ```
-  _To maintain the decimal format for the percent of total measure, multiplying by `1.0` explicitly casts the left side to decimal._
+  _To maintain the decimal format for the percent of total metric, multiplying by `1.0` explicitly casts the left side to decimal._
 
 export const step_3 = {
     "fields": [

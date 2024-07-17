@@ -24,8 +24,8 @@ In this guide, we will walk you through some examples of how to use the `rank()`
 
 Overall, ranking falls into two categories: Dynamic Ranking and Static Ranking. 
 
-- **Dynamic Ranking:** Affected by filters and dimensions, and is a measure / metric in Holistics.
-- **Static Ranking:** Not affected by filters and dimensions. A Static Ranking field is a model dimension.
+- **Dynamic Ranking:** Affected by filters and dimensions, and is a metric in Holistics.
+- **Static Ranking:** Not affected by filters and dimensions. A Static Ranking field is a dimension.
 
 The first two questions can be answered by a ranking metric (dynamic ranking), while the third question need a ranking dimension (static ranking)
 
@@ -178,7 +178,7 @@ You can combine the Ranking metric with any dimensions to calculate it ranking b
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/rank-01.png" width="1376" height="910" />
 
-The ranking measure can also be used to filter. For example, we can choose to display the top 3 products by revenue:
+The ranking metric can also be used to filter. For example, we can choose to display the top 3 products by revenue:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/rank-02.png" width="1340" height="788" />
 
@@ -531,7 +531,7 @@ For more details about this process of **dimensionalize a metric**, please refer
 
 #### 2. Visualization
 
-To compare the result created by the ranking measure and dimension, we will use the following fields: Product ID, Product Name, Ranking, Product Ranking (Dimension). Without any filtering, the two return the same ranking values:
+To compare the result created by the ranking metric and dimension, we will use the following fields: Product ID, Product Name, Ranking, Product Ranking (Dimension). Without any filtering, the two return the same ranking values:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/rank-04.png" width="1029" height="579" />
 

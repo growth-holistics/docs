@@ -37,7 +37,7 @@ Try to narrow down to symptom B, C, or E.
     * -> Check the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](#checking-executionquery-plan-on-data-warehouse)
     * Possible optimizations:
       * Pre-aggregate data
-      * Use [Query Parameters](/as-code/query-parameters) to push down predicates and utilize database indexing more efficiently.
+      * Use [Query Parameters](/docs/query-parameters) to push down predicates and utilize database indexing more efficiently.
       * Add indexes/clustering/partitioning on the Data Warehouse. [Learn more](#indexingclusteringpartitioning)
 * The Data Warehouse is overloaded
     * -> Increase resources (e.g. CPU, Memory) of the Data Warehouse

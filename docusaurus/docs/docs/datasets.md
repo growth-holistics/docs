@@ -26,7 +26,7 @@ In other words, Dataset is like a mini **data mart** that enables two things:
 <i>UI of a dataset exploration</i>
 
 
-## Creating a dataset
+## Create a dataset
 
 Go to **Modeling 4.0** tab, click on the `+` symbol, select **Add Dataset**.
 
