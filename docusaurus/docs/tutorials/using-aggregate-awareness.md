@@ -1,12 +1,15 @@
 ---
 title: "Using Aggregate Awareness"
+description: "Tutorial on how to optimize the query time by using Aggregate Awareness"
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::warning Coming soon!
-This is an _early_ look of the upcoming [Aggregate Awareness](/as-code/aggregate-awareness) feature.
+:::warning Notice!
+Aggregate Awareness is now in Closed Beta!
+
+You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) to try it out or read more in the [Aggregate Awareness doc](/as-code/aggregate-awareness).
 :::
 
 ## Introduction
