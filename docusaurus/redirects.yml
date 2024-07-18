@@ -165,25 +165,19 @@ redirects:
     dst: /as-code/git-version-control/external-git
 
   - src: /docs/dbt-cli-integration
-    dst: /as-code/dbt-intergration/core
+    dst: /docs/dbt-intergration/core
 
-  - src: /docs/dbt-core-integration
-    dst: /as-code/dbt-integration/core
-
-  - src: /docs/dbt-integration/core
-    dst: /as-code/dbt-integration/core
+  - src: /as-code/dbt-integration/core
+    dst: /docs/dbt-core-integration
 
   - src: /docs/dbt-cloud-integration
-    dst: /as-code/dbt-integration/cloud
+    dst: /docs/dbt-integration/cloud
 
-  - src: /docs/dbt-integration/cloud
-    dst: /as-code/dbt-integration/cloud
+  - src: /as-code/dbt-integration/cloud
+    dst: /docs/dbt-integration/cloud
 
-  - src: /docs/dbt-integration
-    dst: /as-code/dbt-integration
-
-  - src: /docs/aml/dbt-integration
-    dst: /as-code/dbt-integration
+  - src: /as-code/dbt-integration/
+    dst: /docs/dbt-integration/
 
   - src: /docs/migrate-to-v4/check-product-version
     dst: /docs/check-product-version
