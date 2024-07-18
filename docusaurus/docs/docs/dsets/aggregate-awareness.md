@@ -1,6 +1,7 @@
 ---
 title: "Aggregate Awareness"
 description: "Optimize the query time by automatically using the right pre-aggregates"
+slug: /docs/aggregate-awareness
 ---
 
 :::warning Notice!
