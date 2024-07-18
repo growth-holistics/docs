@@ -4,6 +4,8 @@ id: "add-widget"
 description: "Discover how to add widgets to dashboard for insightful and unique data representation"
 ---
 
+<!-- Move to docusaurus/docs/docs/dashboards/dashboards.md -->
+
 ## Introduction
 
 After creating a dashboard, you can start adding widgets directly from the dashboard page, or save your data exploration results into the dashboard.
