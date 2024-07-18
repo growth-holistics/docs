@@ -2,6 +2,9 @@
 title: "Disable Dashboard Auto-run"
 description: "Disable Auto-run to reduce unnecessary queries sent to data warehouse."
 ---
+
+<!-- Move to docusaurus/docs/docs/dashboards/dashboards.md -->
+
 ## Introduction
 
 Holistics Dashboards, by default, automatically run its widgets when a user visits the Dashboard.

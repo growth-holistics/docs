@@ -182,21 +182,22 @@ module.exports = {
     {type: "html", value: "<b>Reporting<b>", className: "title"},
     {
       type: "category",
-      label: "Dashboard Basics",
+      label: "Build Dashboards",
       items: [
-        {
-          type: "category",
-          label: "Dashboard Overview",
-          items: [
-            "docs/dashboard-intro",
-            "docs/widget-types", 
-            "docs/add-widget",
-            "docs/interact-with-dashboard",
-          ],
-        },
+        // {
+        //   type: "category",
+        //   label: "Dashboard Overview",
+        //   items: [
+        //     "docs/dashboard-intro",
+        //     "docs/widget-types", 
+        //     "docs/add-widget",
+        //     "docs/interact-with-dashboard",
+        //   ],
+        // },
+        "docs/dashboards/dashboards",
         "docs/drill-through",
         "docs/date-drills",
-        'docs/dashboards/disable-dashboard-autorun'
+        // 'docs/dashboards/disable-dashboard-autorun'
       ],
     },
     {
