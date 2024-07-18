@@ -1,18 +1,17 @@
 ---
 title: 'Relationships in Dataset'
+description: How to set up relationships/join paths in Datasets
 ---
 
-## Combining data from different models
+## Introduction
 
-In an exploration, users can drag fields from different data models in a single explore. Based on the relationships metadata, Holistics figures out the correct JOINs statements to apply to the SQL query.
+When users use fields from different data models, based on the relationships metadata, Holistics will figure out the correct JOINs statements to apply to the SQL query.
 
-**Example:** Given a dataset created from the following models: `orders`, `users`, `merchants`, `cities`, `countries`
+For example, you have a dataset with the following models: `orders`, `users`, `merchants`, `cities`, `countries`
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/7edf137-ambiguous1.png" width="1143" height="805" />
 
-**You want to calculate:** "Total orders broken down by countries". You will need access to `countries.name` and `orders.total_orders` fields.
-
-Simply drag in Country Name and Total Orders field (from 2 different models):
+To calculate **"Total orders by customers' countries"**, you will use the two fields `countries.name` and `orders.total_orders` from the `countries` and `orders` models:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/cfc2e2e-docs_-_new_dataset_create_report.gif" width="1364" height="768" />
 
@@ -34,34 +33,82 @@ ORDER BY 2 DESC
 
 ## Ambiguity in join paths
 
-Sometimes, based on the relationships metadata, there are more than one possible paths to combine fields between two models.
-
-**Example:** you have some models with relationships as below
+Sometimes, there are more than one possible paths to combine fields between two models. For example, you have some models with relationships as below
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png" width="1683" height="865" />
 
-To answer the question *"Total order values placed by countries",*  you drag in Country Name from `countries` and Orders Count from `orders`. As you can see, there are two ways to go from `countries` to `orders`:
+To answer the question **"Total order values by customers' countries"**,  you drag in Country Name from `countries` and Orders Count from `orders`. As you can see, there are two ways to go from `countries` to `orders`:
 
-- A: countries → cities → **users → orders → order items**
-- B: countries → cities → **merchants → products → order items**
+- **A:** countries → cities → **users → orders → order items**
+- **B:** countries → cities → **merchants → products → order items**
 
 Each JOIN path will produce a different result with different meanings (total values by users' countries vs. by merchant's origin countries.)
 
+When you add new relationships in the dataset, Holistics will automatically detect path ambiguity and alert you:
 
-To prevent ambiguity, when creating datasets, Holistics automatically detects and disables ambiguous relationships in the JOIN paths. However, you could also browse the list of relationships and adjust your active relationship according to your needs.
+<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/rel-ambiguous-path.png" width="2272" height="1282"/>
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0c4fc65-docs_-_rel_path.gif" width="1364" height="768" />
+### Simple solution
 
+Two simple ways to handle this situation is either **disable one of the relationships** to break the circle. In this case, the B path is disabled:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/587bbe6-disabled.png" width="1271" height="730" />
 
-**Duplicating into 2 different models:** In these situations, it is also recommended that you duplicate Cities and Countries models into dedicated models for Users and Merchants. This makes your dataset more clear to the end-user:
+Or **duplicate Cities and Countries models** into dedicated models for Users and Merchants:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/c2cb672-Selection_566.png" width="1459" height="600" />
 
+In the next section we will go more into details on how to handle path ambiguity
 
+### Using `with_relationships()`
 
-## Which JOIN types (left, right, full) does Holistics use?
+The two solutions above have their own problems:
+- Disabling some relationships will, in effect, disable any calculations that use those relationships. For example, it is now impossible to calculate "Total order values by **merchant** countries".
+- Duplicating models will make the dataset bloated.
+
+Another way to handle this situation is to use Holistics's [**`with_relationships()`**](/as-code/reference/with-relationships) in your metrics. This function will force metrics to use certain relationships, even if they are inactive.
+
+:::tip 
+- Use [`with_relationships()`](/as-code/reference/with-relationships) to force metrics to use certain relationships
+- Note that the relationships used in `with_relationships()` must be **pre-defined in the dataset.**
+:::
+
+For example, to calculate **"Total orders by merchant countries"** without activating the B path, we can have a new metric that use a relationship mapping Countries to Merchants:
+
+```jsx
+// ecommerce.dataset.aml
+Dataset ecommerce {
+  ...
+
+  relationships: [
+    relationship(orders.user_id > users.id, true),
+    relationship(order_items.order_id > orders.id, true),
+    relationship(order_items.product_id > products.id, true),
+    
+    relationship(users.city_id > cities.id, true),
+    relationship(cities.country_code > countries.code, true),
+    relationship(products.merchant_id > merchants.id, true),
+
+    relationship(merchants.city_id > cities.id, false)  // The relationship is currently disabled
+  ]
+
+  metric order_values_by_merchant_countries {
+        label: 'Total Order Values by Merchant Countries'
+        type: 'number'
+        definition: @aql ecommerce_orders 
+          | count(ecommerce_orders.id) 
+          | with_relationships(merchants.city_id > cities.id);;
+        ;;
+    }
+}
+
+```
+
+For a more detailed discussion on ambiguous path, please check out the [Handle Path Ambiguity in dataset](/docs/dataset-path-ambiguity) document.
+
+## Other notes
+
+### How JOINs are constructed
 
 The JOINs are constructed following some simple rules:
 
@@ -69,7 +116,7 @@ The JOINs are constructed following some simple rules:
 - If the relationship is **1 - 1**, the path is valid both ways (`A LEFT JOIN B` or `B LEFT JOIN A` are OK) so we apply **FULL JOIN** in this case.
 
 
-## Why do I sometimes see 'SELECT DISTINCT' in the SQL?
+### 'SELECT DISTINCT' in the SQL
 
 In some cases, you will see we apply SELECT DISTINCT in the underlying query for two reasons.
 

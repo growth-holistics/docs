@@ -1037,3 +1037,6 @@ redirects:
 
   - src: /release-notes/xz3yhv/holistics-product-roadmap
     dst: https://roadmap.holistics.io/
+
+  - src: /as-code/guides/aql-multi-relationships
+    dst: /docs/dataset-path-ambiguity

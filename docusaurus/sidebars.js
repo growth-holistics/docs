@@ -90,6 +90,7 @@ module.exports = {
       items: [
         {type: "doc", label: "Datasets Basics", id: "docs/datasets"},
         "docs/relationships-in-dataset",
+        {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
         "docs/dataset-view",
         "as-code/aggregate-awareness",
       ],
@@ -768,7 +769,6 @@ module.exports = {
     "as-code/guides/aql-cumulative-metrics",
     "as-code/guides/aql-rank",
     "as-code/guides/aql-cross-model-calculation",
-    "as-code/guides/aql-multi-relationships",
     "as-code/guides/aql-nested-aggregation",
     "as-code/guides/aql-semi-additive-calculation",
     "as-code/guides/aql-period-comparison",
