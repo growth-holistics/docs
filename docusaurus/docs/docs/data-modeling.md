@@ -32,9 +32,9 @@ Some of the benefits that you can reap using the Data Modeling layer:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/ef0d7f1-Data_Modeling_Components.png" width="1320" height="960" />
 
-- [Data Model](data-model.md) is the core component of Holistics's approach. It is the "building block" for your Reports, Dashboards or [Dataset](datasets.md).
-- Data Models contain [Fields & Measures](model-fields.md).
-- Data Models are linked together by [Relationships](relationships.md). Models that have relationships with one another can form a Dataset.
+- [Data Model](/docs/data-model) is the core component of Holistics's approach. It is the "building block" for your Reports, Dashboards or [Dataset](/docs/datasets).
+- Data Models contain [Fields & Measures](/docs/model-fields).
+- Data Models are linked together by [Relationships](/docs/relationships). Models that have relationships with one another can form a Dataset.
 - Data Models also contains other Metadata like:
     - Model & Field descriptions, to give more context to your data
     - Data unit test for the models, or model fields

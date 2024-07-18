@@ -88,10 +88,11 @@ module.exports = {
       type: "category",
       label: "Build Datasets",
       items: [
-        {type: "doc", label: "Datasets Basics", id: "docs/datasets"},
-        "docs/relationships-in-dataset",
-        "docs/dataset-view",
-        "as-code/aggregate-awareness",
+        {type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics"},
+        {type: "doc", id: "docs/dsets/relationships-in-dataset"},
+        {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
+        {type: "doc", id: "docs/dsets/dataset-view"},
+        {type: "doc", id: "docs/dsets/aggregate-awareness"},
       ],
     },
     {
@@ -321,6 +322,7 @@ module.exports = {
     {type: "doc", id: "docs/security-compliance/intro", label: "Introduction"},
     {type: "doc", id: "docs/security-compliance/data-security"},
     {type: "doc", id: "docs/security-compliance/gdpr"},
+    {type: "doc", id: "docs/security-compliance/soc2"},
     {type: "doc", id: "docs/security-compliance/data-processing-agreement"},
     
     {
@@ -769,7 +771,6 @@ module.exports = {
     "as-code/guides/aql-cumulative-metrics",
     "as-code/guides/aql-rank",
     "as-code/guides/aql-cross-model-calculation",
-    "as-code/guides/aql-multi-relationships",
     "as-code/guides/aql-nested-aggregation",
     "as-code/guides/aql-semi-additive-calculation",
     "as-code/guides/aql-period-comparison",
