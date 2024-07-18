@@ -1056,3 +1056,13 @@ redirects:
 
   - src: /docs/dashboards/disable-dashboard-autorun
     dst: /docs/dashboards
+
+  # Jul 2024: Handle out-dated docs
+  - src: /guides/running-total-report
+    dst: /docs/running-total
+
+  - src: /guides/calculate-percent-of-total-sql
+    dst: /docs/percent-of-total
+
+  - src: /guides/cohort-retention-report
+    dst: /as-code/guides/aql-cohort-analysis
