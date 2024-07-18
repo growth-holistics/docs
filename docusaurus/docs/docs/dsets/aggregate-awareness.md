@@ -318,7 +318,7 @@ Dataset ecommerce {
 }
 ```
 
-## Use cases
+## Capabilities
 
 In this section, we will explore the capabilities of Holistics Aggregate Awareness in various scenarios.
 
@@ -476,6 +476,14 @@ Depending on the measure type being used in pre-aggregate and whether or not you
     - variance
     - avg
 - In the case of `avg`, you can actually split it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
+
+## Tips
+### Leveraging AML Reusability
+It is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
+
+To conveniently generate multiple PreAggregates for different time granularities, you can leverage AML Reusability.  
+
+[Build multiple PreAggregates using AML Extend](/as-code/aml/use-cases/build-multiple-pre-aggregates) is a great example for you to get started!
 
 ## FAQs
 
