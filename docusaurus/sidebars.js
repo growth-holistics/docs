@@ -322,6 +322,7 @@ module.exports = {
     {type: "doc", id: "docs/security-compliance/intro", label: "Introduction"},
     {type: "doc", id: "docs/security-compliance/data-security"},
     {type: "doc", id: "docs/security-compliance/gdpr"},
+    {type: "doc", id: "docs/security-compliance/soc2"},
     {type: "doc", id: "docs/security-compliance/data-processing-agreement"},
     
     {
