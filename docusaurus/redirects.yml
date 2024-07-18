@@ -1044,13 +1044,13 @@ redirects:
   # Jul 2024: Rearrange Reporting section
   - src: /docs/dashboard-intro
     dst: /docs/dashboards
-  
+
   - src: /docs/widget-types
     dst: /docs/dashboards
-  
+
   - src: /docs/add-widget
     dst: /docs/dashboards
-  
+
   - src: /docs/interact-with-dashboard
     dst: /docs/dashboards
 
