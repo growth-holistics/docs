@@ -612,16 +612,6 @@ module.exports = {
         "as-code/aml/extend",
         "as-code/aml/string-interpolation",
         // "as-code/query-parameters",
-        {
-          type: "category",
-          label: "Use Cases",
-          items: [
-            "as-code/canvas-dashboard/reusable-components",
-            "as-code/canvas-dashboard/build-similar-dashboards",
-            "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-            "as-code/aml/use-cases/build-multiple-pre-aggregates",
-          ]
-        },
       ]
     },
 
@@ -819,6 +809,118 @@ module.exports = {
     },
     {
       type: "category",
+      label: "Dashboard Building",
+      items: [
+        "as-code/canvas-dashboard/reusable-components",
+        "as-code/canvas-dashboard/build-similar-dashboards",
+        "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+        "as-code/aml/use-cases/build-multiple-pre-aggregates",
+      ]
+    },
+    
+    {
+      label: "Reporting Use Cases",
+      type: "category",
+      collapsed: true,
+      items: [
+        "guides/extract-subfields-from-datetime-value",
+        // "guides/how-to-rename-field",
+        "guides/filter-by-measure",
+        "guides/join-tables",
+        "guides/setting-goal-metric-in-holistics",
+        "guides/point-in-time-report",
+      ],
+    },
+    // Hide these until we figure out a better way to use them
+    // {
+    //   label: 'Model Data',
+    //   type: 'category',
+    //   items: [
+    //     // 'guides/what-is-data-modeling',
+    //     // 'guides/add-metadata-on-top-of-physical-tables',
+    //     // 'guides/add-and-manage-your-model-relationships',
+    //     // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
+    //     // 'guides/data-models',
+    //     // 'guides/datasets',
+    //   ],
+    // },
+    // {
+    //   type: 'category',
+    //   label: 'Explore and Visualize data',
+    //   items: [
+    //     // 'guides/use-datasets-to-explore-data',
+    //     // 'guides/filter-data-in-a-dashboard',
+    //     // 'guides/interact-with-dashboard',
+    //   ],
+    // },
+    // // {
+    // //   type: 'category',
+    // //   label: 'Publish and Share Data',
+    // //   items: [
+    // //     // 'guides/user-access',
+    // //     // 'guides/export-dashboards',
+    // //     // 'guides/schedule-reports-and-dashboards', TODO: can review this one.
+    // //   ]
+    // // },
+    // {
+    //   type: "category",
+    //   label: "Combining Data",
+    //   items: [
+    //     // 'guides/connect-to-data-warehouse',
+    //     // 'guides/third-party-models',
+    //     "guides/consolidate-data-from-different-sources",
+    //     "guides/import-data-from-google-sheet",
+    //     // 'docs/google-analytics-setup'
+    //   ],
+    // },
+    // {
+    //   label: "Working with NoSQL data",
+    //   type: "category",
+    //   items: [
+    //     "guides/mongodb-reporting",
+    //     "guides/handle-nested-json",
+    //     // 'guides/how-to-work-with-pipedrives-custom-fields',
+    //   ],
+    // },
+    //{
+    //label: 'Modeling Best Practices',
+    //type: 'category',
+    //items: [
+    //'guides/using-date-dim-model',
+    // 'guides/get-data-via-api',
+    //],
+    //},
+    // {
+    //   type: "category",
+    //   label: "Spinning up DBs",
+    //   items: ["guides/setup-db/bigquery", "guides/setup-db/google-cloud-sql"],
+    // },
+    
+    {
+      type: "category",
+      label: "Access Control",
+      items: [
+        {type: "doc", id: "guides/using-user-attributes-in-aml"},
+      ]
+    },
+    {
+      type: "category",
+      label: "Support",
+      items: [
+        'guides/jobs/slow-jobs-support',
+      ],
+    },
+    {
+      type: "category",
+      label: "Performance",
+      items: [
+        'guides/performance/optimizations',
+        'guides/performance/troubleshooting',
+        'guides/performance/faqs',
+      ],
+    },
+    {
+      type: "category",
       label: "Best Practices",
       items: [
         {
@@ -860,102 +962,6 @@ module.exports = {
           // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
           items: ["best-practices/dashboard"],
         },
-      ],
-    },
-    {
-      label: "Reporting",
-      type: "category",
-      collapsed: false,
-      items: [
-        "guides/extract-subfields-from-datetime-value",
-        "guides/how-to-rename-field",
-        "guides/filter-by-measure",
-        "guides/join-tables",
-        "guides/cohort-retention-report",
-        // "guides/running-total-report",
-        "guides/setting-goal-metric-in-holistics",
-        // "guides/calculate-percent-of-total-sql",
-        "guides/point-in-time-report",
-      ],
-    },
-    // {
-    //   label: 'Model Data',
-    //   type: 'category',
-    //   items: [
-    //     // 'guides/what-is-data-modeling',
-    //     // 'guides/add-metadata-on-top-of-physical-tables',
-    //     // 'guides/add-and-manage-your-model-relationships',
-    //     // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
-    //     // 'guides/data-models',
-    //     // 'guides/datasets',
-    //   ],
-    // },
-    // {
-    //   type: 'category',
-    //   label: 'Explore and Visualize data',
-    //   items: [
-    //     // 'guides/use-datasets-to-explore-data',
-    //     // 'guides/filter-data-in-a-dashboard',
-    //     // 'guides/interact-with-dashboard',
-    //   ],
-    // },
-    // // {
-    // //   type: 'category',
-    // //   label: 'Publish and Share Data',
-    // //   items: [
-    // //     // 'guides/user-access',
-    // //     // 'guides/export-dashboards',
-    // //     // 'guides/schedule-reports-and-dashboards', TODO: can review this one.
-    // //   ]
-    // // },
-    {
-      type: "category",
-      label: "Combining Data",
-      items: [
-        // 'guides/connect-to-data-warehouse',
-        // 'guides/third-party-models',
-        "guides/consolidate-data-from-different-sources",
-        "guides/import-data-from-google-sheet",
-        // 'docs/google-analytics-setup'
-      ],
-    },
-    {
-      label: "Working with NoSQL data",
-      type: "category",
-      items: [
-        "guides/mongodb-reporting",
-        "guides/handle-nested-json",
-        // 'guides/how-to-work-with-pipedrives-custom-fields',
-      ],
-    },
-    //{
-    //label: 'Modeling Best Practices',
-    //type: 'category',
-    //items: [
-    //'guides/using-date-dim-model',
-    // 'guides/get-data-via-api',
-    //],
-    //},
-    {
-      type: "category",
-      label: "Spinning up DBs",
-      items: ["guides/setup-db/bigquery", "guides/setup-db/google-cloud-sql"],
-    },
-    "guides/using-user-attributes-in-aml",
-    {
-      type: "category",
-      label: "Support",
-      items: [
-        'guides/jobs/slow-jobs-support',
-      ],
-    },
-    {
-      type: "category",
-      label: "Performance",
-      items: [
-        'guides/performance/optimizations',
-        'guides/performance/troubleshooting',
-        'guides/performance/faqs',
       ],
     },
     {
