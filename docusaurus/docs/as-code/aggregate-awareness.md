@@ -479,7 +479,7 @@ Depending on the measure type being used in pre-aggregate and whether or not you
 
 ## Tips
 ### Leveraging AML Reusability
-It is a common need to create different PreAggregate for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
+It is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
 
 To conveniently generate multiple PreAggregates for different time granularities, you can leverage AML Reusability.  
 

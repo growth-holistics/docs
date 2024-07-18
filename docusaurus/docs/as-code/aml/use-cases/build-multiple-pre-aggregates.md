@@ -8,7 +8,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 
-When setting up [Aggregate Awareness](/as-code/aggregate-awareness), it is a common need to create different PreAggregate for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
+When setting up [Aggregate Awareness](/as-code/aggregate-awareness), it is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
 
 For example
 * A PreAggregate with time granularity `month` only needs to be persisted once a month.
