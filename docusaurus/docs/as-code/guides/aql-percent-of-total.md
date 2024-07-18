@@ -18,6 +18,9 @@ The Percent of Total analysis is a commonly used reporting technique that helps 
 
 In SQL, you have to divide your calculation into multiple CTEs (Common Table Expressions) and then cross-join those together to perform Percent of Total. Whereas with AQL, you can achieve this calculation in a more concise and reusable way by focusing on the business logic rather than the technical semantics.
 
+## Video Tutorial
+<iframe width="100%" height="420" src="https://www.youtube.com/embed/u9t7z_ZiUVQ?si=4wfn2lw9QJVbz8tx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 ## High-level Flow
 
 Suppose we want to see how each product's sales contribute to global sales.
