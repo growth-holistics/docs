@@ -215,7 +215,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Working with Filters",
+      label: "Work with Filters",
       items: [
         "docs/filters/index",
         "docs/filters/field-filters",
@@ -237,22 +237,9 @@ module.exports = {
         "docs/url-parameters",
       ],
     },
-    {type: "doc", id: "docs/data-format"},
     {
       type: "category",
-      label: "Analytics Use Cases",
-      items: [
-        "docs/reporting/period-comparison",
-        // "docs/dashboard-period-comparison",
-        "docs/running-total",
-        "docs/trend-line",
-        "docs/reference-line",
-        "docs/percent-of-total",
-      ],
-    },
-    {
-      type: "category",
-      label: "Dealing with Date and Time",
+      label: "Work with Date and Time",
       items: [
         "docs/datetimes/timezones",
         "docs/datetimes/database-setup-for-timezones",
@@ -260,8 +247,26 @@ module.exports = {
         "docs/datetimes/week-start-day",
       ],
     },
-    { type: "doc", id: "docs/data-caching" },
-    { type: "doc", id: "docs/actions" },
+    {
+      type: "category",
+      label: "Other Reporting Topics",
+      items: [
+        {type: "doc", id: "docs/data-format"},
+        {type: "doc", id: "docs/data-caching"},
+        {type: "doc", id: "docs/actions"},
+      ]
+    },
+    {
+      type: "category",
+      label: "Analytics Use Cases",
+      items: [
+        "docs/reporting/period-comparison",
+        "docs/running-total",
+        "docs/percent-of-total",
+        "docs/trend-line",
+        "docs/reference-line",
+      ],
+    },
 
     // ===== Data Sharing =====
     {type: "html", value: "<b>Data Sharing<b>", className: "title"},
