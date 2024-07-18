@@ -88,11 +88,11 @@ module.exports = {
       type: "category",
       label: "Build Datasets",
       items: [
-        {type: "doc", label: "Datasets Basics", id: "docs/datasets"},
-        "docs/relationships-in-dataset",
+        {type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics"},
+        {type: "doc", id: "docs/dsets/relationships-in-dataset"},
         {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
-        "docs/dataset-view",
-        "as-code/aggregate-awareness",
+        {type: "doc", id: "docs/dsets/dataset-view"},
+        {type: "doc", id: "docs/dsets/aggregate-awareness"},
       ],
     },
     {

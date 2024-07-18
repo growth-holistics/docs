@@ -1,6 +1,7 @@
 ---
 title: 'Relationships in Dataset'
 description: How to set up relationships/join paths in Datasets
+slug: /docs/relationships-in-dataset
 ---
 
 ## Introduction
