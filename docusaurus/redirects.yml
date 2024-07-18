@@ -811,8 +811,6 @@ redirects:
     dst: /docs/delivery/email-schedules
   - src: /tutorials/docs/delivery/google-sheets
     dst: /docs/delivery/google-sheets
-  - src: /docs/dashboards
-    dst: /docs/dashboard-intro
   - src: /tutorials/docs/filters/index
     dst: /docs/filters
   - src: /tutorials/docs/delivery/slack-schedules
