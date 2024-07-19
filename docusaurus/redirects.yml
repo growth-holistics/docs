@@ -982,8 +982,8 @@ redirects:
   - src: /as-code/development/reporting-validation
     dst: /docs/development/reporting-validation
 
-  - src: /as-code/dbt-intergration/
-    dst: /docs/dbt-intergration/
+  - src: /as-code/dbt-intergration
+    dst: /docs/dbt-intergration
 
   - src: /as-code/dbt-intergration/core
     dst: /docs/dbt-intergration/core
@@ -1037,7 +1037,7 @@ redirects:
     dst: /docs/period-comparison
 
   - src: /release-notes/xz3yhv/holistics-product-roadmap
-    dst: https://roadmap.holistics.io/
+    dst: https://roadmap.holistics.io
 
   - src: /as-code/guides/aql-multi-relationships
     dst: /docs/dataset-path-ambiguity
