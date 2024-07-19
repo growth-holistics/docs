@@ -1,6 +1,9 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
+  # 2024-07-19
+  - src: /as-code/aggregate-awareness
+    dst: /docs/aggregate-awareness
 
   # 2024-07
   - src: /as-code/amql/aql-getting-started
@@ -16,7 +19,7 @@ redirects:
   - src: /tutorials/using-pre-aggregations
     dst: /tutorials/using-aggregate-awareness
   - src: /as-code/pre-aggregation
-    dst: /as-code/aggregate-awareness
+    dst: /docs/aggregate-awareness
   - src: /docs/dashboards/reusable-components
     dst: /as-code/canvas-dashboard/reusable-components
   - src: /guides/calculate-percent-of-total
