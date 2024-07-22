@@ -7,11 +7,15 @@ import TabItem from '@theme/TabItem';
 import SampleCode from '@site/src/components/SampleCode';
 
 :::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
+A grasp of these concepts will help you understand this better:
 
 - [of_all](/as-code/reference/of_all)
-
 :::
+
+:::info Better Alternative
+We launched a friendlier, UI-based way: [Percent of Total](/docs/percent-of-total)
+:::
+
 
 ## Introduction
 The Percent of Total analysis is a commonly used reporting technique that helps understand the contribution of each row value to the overall populatiion.
