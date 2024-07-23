@@ -763,6 +763,7 @@ module.exports = {
     {type: "html", value: "<b>Use Cases<b>", className: "title"},
     "as-code/guides/aql-percent-of-total",
     "as-code/guides/aql-cohort-analysis",
+    "as-code/guides/aql-cohort-retention",
     "as-code/guides/aql-customer-order-frequency",
     "as-code/guides/aql-cumulative-metrics",
     "as-code/guides/aql-rank",
