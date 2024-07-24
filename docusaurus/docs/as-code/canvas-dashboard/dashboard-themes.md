@@ -34,33 +34,33 @@ In the following example, we define a Page Theme and apply this theme to a dashb
 
 ```jsx title="ecommerce_dashboard.page.aml"
 Dashboard ecommerce {
-  title: 'eCommerce dashboard'
+  title: "eCommerce dashboard"
 
   // highlight-start
   theme: PageTheme {
     background {
-      bg_color: '#FFFFFF'
+      bg_color: "#FFFFFF"
     }
     canvas {
       background {
-        bg_color: '#F7F8F9'
+        bg_color: "#F7F8F9"
       }
       border {
-        border_radius: '4px'
+        border_radius: "4px"
         border_width: 1
-        border_color: '#E8E8E8'
+        border_color: "#E8E8E8"
       }
-      shadow: 'none'
+      shadow: "none"
     }
     block {
       padding: 12
       border {
         border_width: 1
-        border_color: '#E8E8E8'
+        border_color: "#E8E8E8"
         border_radius: 8
       }
       background {
-        bg_color: '#FFFFFF'
+        bg_color: "#FFFFFF"
       }
     }
   }
@@ -73,12 +73,11 @@ Dashboard ecommerce {
     theme: BlockTheme {
       padding: 1
       border {
-        border_style: 'none'
-        border_color: 'transparent'
+        border_style: "none"
+        border_color: "transparent"
       }
       background {
-        bg_color: 'none'
-        bg_image: 'none'
+        bg_color: "transparent"
       }
     }
     // highlight-end
@@ -88,4 +87,3 @@ Dashboard ecommerce {
 :::tip
 Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for available properties.
 :::
-
