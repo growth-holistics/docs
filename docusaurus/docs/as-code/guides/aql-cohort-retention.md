@@ -146,7 +146,7 @@ _Sample data _
 
 Let’s define the acquisition cohort as the month that users made their first purchase.
 
-Since 1 user can purchase multiple orders, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`exact_grains()`](/as-code/reference/exact-grains).
+Since 1 user can make multiple purchases on different days, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`exact_grains()`](/as-code/reference/exact-grains).
 
 ```jsx
 Dataset e_commerce {
