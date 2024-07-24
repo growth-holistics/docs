@@ -162,7 +162,7 @@ Dataset e_commerce {
 }
 ```
 
-![Acquisition Cohort](https://cdn.holistics.io/product/aql-aql-acquisition-cohort-20240722-150.png)
+![Acquisition Cohort](https://cdn.holistics.io/product/aql-demo-dimensionalized-acquisition-20240724-157.png)
 
 ### 2. Define the Metrics (or the Cohort Size)
 
