@@ -202,7 +202,7 @@ And then, to find out how many users are in this Acquisition Cohort, you will us
 
 :::
 
-First, calculate the **Month since Acquisition** by using the `date_diff()` function.
+First, calculate the **Month since Acquisition** by using the [`date_diff()`](/as-code/reference/time-intelligence-functions#date_diff) function.
 
 This dimension is necessary to determine how many users from a specific acquisition cohort return in subsequent months.
 
