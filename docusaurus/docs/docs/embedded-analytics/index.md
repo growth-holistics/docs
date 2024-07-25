@@ -37,16 +37,13 @@ Watch the below video to understand how we set up embedded dashboards step-by-st
 Here are some useful links which can help you set up your embedded dashboard:
 
 - [Tutorial: How to Embed your Holistics Dashboard](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
-
 - Configure your embedded dashboard:
   - [General Settings](/docs/embedded-analytics/other-configurations)
   - [Controls Settings](/docs/embedded-analytics/controls-settings)
   - [Permission Settings](/docs/embedded-analytics/permission-settings)
-
 - Other features:
   - [Embed Drill-Through](/docs/embedded-analytics/drill-through-embed)
   - [Timezone Settings](/docs/embedded-analytics/ea-timezone-settings)
-
 
 ## Security
 
