@@ -2,6 +2,7 @@
 title: "AQL Overview"
 sidebar_label: "AQL Overview"
 description: "AQL (Analytical Querying Language) is Holistics' metrics-based query language."
+slug: "/as-code/aql/"
 ---
 
 ## Introduction
