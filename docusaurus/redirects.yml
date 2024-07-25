@@ -1,18 +1,6 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-  # 2024-07-19
-  - src: /as-code/aggregate-awareness
-    dst: /docs/aggregate-awareness
-
-  # 2024-07
-  - src: /as-code/amql/aql-getting-started
-    dst: /as-code/aql/getting-started
-  - src: /as-code/amql/defining-aql
-    dst: /as-code/aql/getting-started
-  - src: /as-code/amql/enabling-aql
-    dst: /as-code/aql/getting-started
-
   # 2024-06
   - src: /as-code/reference/exclude
     dst: /as-code/reference/of_all
@@ -1067,3 +1055,20 @@ redirects:
 
   - src: /guides/cohort-retention-report
     dst: /as-code/guides/aql-cohort-analysis
+
+  # 2024-07-19
+  - src: /as-code/aggregate-awareness
+    dst: /docs/aggregate-awareness
+
+  # 2024-07: Reorganize AMQL
+  - src: /as-code/amql/aql-getting-started
+    dst: /as-code/aql/getting-started
+  - src: /as-code/amql/defining-aql
+    dst: /as-code/aql/getting-started
+  - src: /as-code/amql/enabling-aql
+    dst: /as-code/aql/getting-started
+
+  # 2024-07-25 Dataset best practices
+  - src: /guides/dataset-best-practices
+    dst: /docs/datasets/best-practices
+

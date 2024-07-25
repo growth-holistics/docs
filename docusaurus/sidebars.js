@@ -93,6 +93,7 @@ module.exports = {
         {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
         {type: "doc", id: "docs/dsets/dataset-view"},
         {type: "doc", id: "docs/dsets/aggregate-awareness"},
+        {type: "doc", id: "docs/dsets/best-practices"},
       ],
     },
     {
@@ -950,12 +951,6 @@ module.exports = {
             // "docs/job-queue-optimization",
             "docs/investigate-and-troubleshoot-dw-issues",
           ],
-        },
-        {
-          type: "category",
-          label: "Dataset best practices",
-          // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
-          items: ["guides/dataset-best-practices"],
         },
         {
           type: "category",
