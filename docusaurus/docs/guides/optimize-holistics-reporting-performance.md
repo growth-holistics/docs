@@ -14,7 +14,7 @@ Click [here](/guides/performance/optimizations) to see the central page of Perfo
 Optimizing datasets and models will help optimize the report's SQL execution.  
 And SQL execution is often the biggest bottleneck of a report's performance.
 
-Please refer to [Dataset Performance Tips](/docs/dsets/best-practices#performance-tips).
+Please refer to [Dataset Performance Tips](/docs/datasets/best-practices#performance-tips).
 
 ## Reduce the number of data points on a report
 In general, fewer data points will lead to
