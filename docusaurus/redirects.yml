@@ -1074,5 +1074,5 @@ redirects:
 
   # 2024-07 Redirect AQL Expression to main AQL
   - src: /as-code/amql/aql-expressions
-    dst: /docs/datasets/best-practices
+    dst: /as-code/aql/
 
