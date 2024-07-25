@@ -1068,7 +1068,11 @@ redirects:
   - src: /as-code/amql/enabling-aql
     dst: /as-code/aql/getting-started
 
-  # 2024-07-25 Dataset best practices
+  # 2024-07 Dataset best practices
   - src: /guides/dataset-best-practices
+    dst: /docs/datasets/best-practices
+
+  # 2024-07 Redirect AQL Expression to main AQL
+  - src: /as-code/amql/aql-expressions
     dst: /docs/datasets/best-practices
 

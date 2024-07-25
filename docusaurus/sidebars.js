@@ -612,12 +612,12 @@ module.exports = {
         "as-code/aml/func",
         "as-code/aml/extend",
         "as-code/aml/string-interpolation",
-        // "as-code/query-parameters",
       ]
     },
 
 
     {type: "html", value: "<b>AQL (Querying Language)<b>", className: "title"},
+    'as-code/aql/overview',
     "as-code/aql/getting-started",
     "as-code/aql/learn-in-30-minutes",
     // Cheatsheet,

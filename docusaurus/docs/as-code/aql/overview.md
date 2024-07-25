@@ -1,11 +1,12 @@
 ---
-slug: "/as-code/amql/aql-expressions"
-title: "About AQL"
-# sidebar_label: "What is AMQL"
-description: "Holistics Brand New Analytics Query Language"
+title: "AQL Overview"
+sidebar_label: "AQL Overview"
+description: "AQL (Analytical Querying Language) is Holistics' metrics-based query language."
 ---
 
-AQL is both a **query language and a metric definition language**. It leverages the data semantic model defined with AML to allow you to query your data in a higher abstraction manner, especially composing and reusing **metric-based queries**.
+## Introduction
+
+AQL (Analytical Querying Language) is both a **query language and a metric definition language**. It leverages the data semantic model defined with AML to allow you to query your data in a higher abstraction manner, especially composing and reusing **metric-based queries**.
 
 With AQL, you can quickly implement analytics use cases that are typically complicated in SQL. Things like [Percent of Total](/as-code/guides/aql-percent-of-total), [Nested Aggregations](/as-code/amql/level-of-detail#use-case-2-involving-a-higher-lod---nested-aggregation), [Level of Details](/as-code/amql/level-of-detail), among other things.
 
