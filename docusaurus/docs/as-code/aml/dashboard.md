@@ -1,5 +1,6 @@
 ---
 title: "AML Dashboard"
+description: "Reference syntax for AML Dashboard"
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
@@ -10,9 +11,9 @@ Please note that dashboard files have the extension `.page.aml`.
 Its full name is `dashboard_name.page.aml`.
 :::
 
-## Dashboard Syntax
+## Dashboard Components
 
-Dashboard syntax helps you understand and define Canvas Dashboard using code. There are five components that form a dashboard: 
+There are five components that form a dashboard:
 
 - Metadata
 - Collection of blocks
