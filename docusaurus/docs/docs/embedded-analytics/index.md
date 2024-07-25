@@ -29,7 +29,7 @@ description: "Learn how to use Embedded Analytics to create Holistics dashboards
 Watch the below video to understand how we set up embedded dashboards step-by-step.
 
 <figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe src="https://cdn.holistics.io/product/landing-page-embedded-demo-20240725-162.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
 ## How to set up Embedded Analytics
