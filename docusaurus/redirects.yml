@@ -1,22 +1,9 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-  # 2024-06
-  - src: /as-code/reference/exclude
-    dst: /as-code/reference/of_all
-  - src: /tutorials/using-pre-aggregations
-    dst: /tutorials/using-aggregate-awareness
-  - src: /as-code/pre-aggregation
-    dst: /docs/aggregate-awareness
-  - src: /docs/dashboards/reusable-components
-    dst: /as-code/canvas-dashboard/reusable-components
-  - src: /guides/calculate-percent-of-total
-    dst: /guides/calculate-percent-of-total-sql
 
-  # 2024-05
-  - src: /as-code/canvas-dashboard/page-themes
-    dst: /as-code/canvas-dashboard/dashboard-themes
-
+  # NOTICE:
+  # Please add new redirects at the end of the doc.
 
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
@@ -916,6 +903,10 @@ redirects:
   - src: /docs/charts/test
     dst: /docs/visualizations
 
+  # 2024-05
+  - src: /as-code/canvas-dashboard/page-themes
+    dst: /as-code/canvas-dashboard/dashboard-themes
+
   # Jun 2024: Embedded Analytics section update
   - src: /docs/embedded-analytics/filter-display-settings
     dst: /docs/embedded-analytics/controls-settings
@@ -944,6 +935,18 @@ redirects:
 
   - src: /docs/responsible-disclosure
     dst: /docs/security-compliance/responsible-disclosure
+
+  # 2024-06
+  - src: /as-code/reference/exclude
+    dst: /as-code/reference/of_all
+  - src: /tutorials/using-pre-aggregations
+    dst: /tutorials/using-aggregate-awareness
+  - src: /as-code/pre-aggregation
+    dst: /docs/aggregate-awareness
+  - src: /docs/dashboards/reusable-components
+    dst: /as-code/canvas-dashboard/reusable-components
+  - src: /guides/calculate-percent-of-total
+    dst: /guides/calculate-percent-of-total-sql
 
   # Jun 2024: Rearrange Metrics-related docs
   - src: /as-code/amql/what-is-a-metric
@@ -1076,3 +1079,6 @@ redirects:
   - src: /as-code/amql/aql-expressions
     dst: /as-code/aql/
 
+  # Jul 2024: AML homepage
+  - src: /as-code/aml-quick-reference
+    dst: /as-code/aml/

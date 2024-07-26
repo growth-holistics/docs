@@ -1,5 +1,7 @@
 ---
 title: "AML Overview"
+slug: "/as-code/aml/"
+description: "Analytical Modeling Language (AML) is used to describe data semantic model and business metrics within Holistics."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -7,28 +9,31 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
+AML (Analytical Modeling Language) is used to describe data semantic model and business metrics within Holistics.
+
+
 This page serves as a quick lookup for common AML syntaxes to be used with Holistics 4.0.
 
 <table align="center" class="aml_quick_reference_table">
     <tr>
         <td align="left"><b>AML Dataset File</b></td>
         <td align="left"><a href="#dataset-file">Jump to example</a></td>
-        <td align="left"><a href="../as-code/aml/dataset">Go to Reference Page</a></td>
+        <td align="left"><a href="/as-code/aml/dataset">Go to Reference Page</a></td>
     </tr>
     <tr>
         <td align="left"><b>AML Field File</b></td>
         <td align="left"><a href="#field-file">Jump to example</a></td>
-        <td align="left"><a href="../as-code/aml/field">Go to Reference Page</a></td>
+        <td align="left"><a href="/as-code/aml/field">Go to Reference Page</a></td>
     </tr>
     <tr>
         <td align="left"><b>AML Model File</b></td>
         <td align="left"><a href="#model-file">Jump to example</a></td>
-        <td align="left"><a href="../as-code/aml/model">Go to Reference Page</a></td>
+        <td align="left"><a href="/as-code/aml/model">Go to Reference Page</a></td>
     </tr>
      <tr>
         <td align="left"><b>AML Relationship File</b></td>
         <td align="left"><a href="#relationship-file">Jump to example</a></td>
-        <td align="left"><a href="../as-code/aml/relationship">Go to Reference Page</a></td>
+        <td align="left"><a href="/as-code/aml/relationship">Go to Reference Page</a></td>
     </tr>
 </table>
 
