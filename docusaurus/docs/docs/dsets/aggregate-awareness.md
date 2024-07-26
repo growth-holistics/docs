@@ -4,16 +4,19 @@ description: "Optimize the query time by automatically using the right pre-aggre
 slug: /docs/aggregate-awareness
 ---
 
-:::warning Notice!
-Aggregate Awareness is now in Closed Beta!
-
-You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
+:::info Close Beta
+Aggregate Awareness is now in closed beta. [Request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
 :::
 
 
 ## Introduction
 
-Holistics with Aggregate Awareness helps you utilize summarized, clean data (transformed by tools like dbt, Airflow, BI tools, etc.) to dynamically answer data questions with just enough information. This enhances performance and reduces query costs, avoiding the need to always query the raw tables.
+Aggregate Awareness is a query performance optimization functionality by Holistics. It inspects the query sent from Holistics BI and **intelligently rewrites the query to use the smaller, pre-aggregated table** instead of the raw table.
+
+This results in less rows scanned, hence **improving both performance & cost while maintaining query accuracy**.
+
+The aggregated tables can be either built using Aggregate Awareness, or using external transformation tools (dbt, Airflow, Dagster).
+
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-introduction-riqxexqmrcrtmfjb.png" width="1600" height="1728" alt="Aggregate Awareness - Introduction" />
 
@@ -33,9 +36,9 @@ Before we dive deeper into aggregate awareness, let’s build the foundation and
 
 ## How it works
 
-:::info **KNOWLEDGE CHECKPOINT**
+:::info KNOWLEDGE CHECKPOINT
 
-You should know the concepts of [Data model](/docs/data-model) and [Dataset](/docs/datasets).
+You should know the concepts of [Data Model](/docs/data-model.md) and [Dataset](/docs/dsets/datasets.md).
 :::
 
 To make Holistics Aggregate Awareness know which pre-aggregate can be used in the query, there are two jobs to be done**:**
