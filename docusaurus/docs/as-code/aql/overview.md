@@ -29,6 +29,3 @@ AQL documentation are organized into the following sections:
 * Analytic Use Cases: Analytic use cases that leverages AQL's power
     * [Percent of Total](/as-code/guides/aql-percent-of-total)
     * [Cohort Analysis](/as-code/guides/aql-cohort-analysis)
-
-## Where to go next
-To get started with AQL, please follow the documentation at [Getting Started with AQL](/as-code/aql/getting-started). To learn more about AQL, please read [Learning AQL](/as-code/amql/aql-learning).
