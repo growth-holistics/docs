@@ -40,7 +40,7 @@ module.exports = {
     
     {
       type: "category",
-      label: "Connecting Database",
+      label: "Connect Database",
       items: [
         {type: "doc", id: "docs/connect/connect"},
         {type: "doc", id: "docs/connect/databases-supported"},
