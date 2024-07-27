@@ -7,6 +7,11 @@ description: "Calculate Percent of Total to understand relative contribution of 
 This feature is under development and will be coming soon!
 :::
 
+:::info Alternative
+This is the in-built, UI-centric functionality to calculate Percent of Total.
+Alternatively, you can use AQL expressions with `of_all()` function as detailed here: [Calculate Percent of Total using AQL](/as-code/guides/aql-percent-of-total).
+:::
+
 Percent of Total helps you quickly understand relative contributions such as revenue by regions, active users by plan subscriptions, or expenditure by departments, etc.
 
 You can simply add Percent of Total for a measure in the visualization settings, as demonstrated in the video below.
@@ -18,5 +23,3 @@ You can simply add Percent of Total for a measure in the visualization settings,
 </video>  
 
 Percent of Total is supported in: Table, Pivot table, Line, Column, Bar, Area, Combination chart, and Metric sheet.
-
-Alternatively, you can write your own AQL formula using the `of_all()` function, as detailed in the guide provided here: [AQL use case: Calculate Percent of Total](/as-code/guides/aql-percent-of-total#implementation).
