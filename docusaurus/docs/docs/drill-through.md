@@ -10,7 +10,7 @@ A grasp of these concepts will help you understand this documentation better:
 :::
 
 <figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/rcvuQ1Kv1Fs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/rcvuQ1Kv1Fs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
 </figure>
 
 *If you have any questions or feedback regarding drill-through, let us know by [filling in this form](https://form.jotform.com/201550651125444)! We'll get back to you asap.*

@@ -12,6 +12,11 @@ You can [request beta access](https://form.jotform.com/230511857392457/prefill/6
 
 ## Introduction
 
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/product/performance-aggregate-awareness-introduction-video-20240717-118.mp4" muted controls width="1920" height="1080">
+  </video>
+</figure>
+
 Holistics with Aggregate Awareness helps you utilize summarized, clean data (transformed by tools like dbt, Airflow, BI tools, etc.) to dynamically answer data questions with just enough information. This enhances performance and reduces query costs, avoiding the need to always query the raw tables.
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-introduction-riqxexqmrcrtmfjb.png" width="1600" height="1728" alt="Aggregate Awareness - Introduction" />
@@ -177,7 +182,7 @@ Dataset ecommerce {
 
 When querying and exploring data, analysts and explorers only work with a single `transactions` model. They shouldn’t need to have knowledge about the underlying aggregation optimizations.
 
-With Aggregation Awareness, Holistics can automatically choose the right underlying table to query based on the dimensions of the query. The mechanism in Holistics’s Query Engine might be conceptually like the following:
+With Aggregate Awareness, Holistics can automatically choose the right underlying table to query based on the dimensions of the query. The mechanism in Holistics’s Query Engine might be conceptually like the following:
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-query-with-pre-aggregate.png" width="1600" height="2018" alt="Quick example - Query with pre-aggregate" />
 
