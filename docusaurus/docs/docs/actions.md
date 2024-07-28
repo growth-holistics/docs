@@ -1,5 +1,5 @@
 ---
-title: 'Actions'
+title: 'Dashboard Actions'
 description: "Learn how to define actions in Holistics"
 image: "https://cdn.holistics.io/docs/v4/actions/action-background.png"
 ---

@@ -3,6 +3,8 @@ title: "Interact with your Dashboard"
 description: "Maximine your business insights with Holistics's dashboards. Learn how to access and utilize data that drives growth"
 ---
 
+<!-- Move to docusaurus/docs/docs/dashboards/dashboards.md -->
+
 ## Create a Dashboard
 
 On Reporting page, you can create a new dashboard by clicking on the **(+)** next to a folder:

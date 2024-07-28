@@ -1,12 +1,13 @@
 ---
 title: 'AQL in 30 minutes'
+description: "Get a quick introduction about Holistics' AQL in 30 minutes."
 ---
 
 AQL is a **metrics-centric query language** that both allows users to **query to get a data table output** like SQL, and **defining independent metrics (aggregation definitions)** to be reused in later table queries. In this short tutorial, we will go through a few examples that give you a sense of what AQL is and how to use it.
 
 
 ### Prerequisites
-First we need to define models/datasets with [AML](/as-code/aml-quick-reference). Given that we already defined data models in AML, we can use AQL to query those models
+First we need to define models/datasets with [AML](/as-code/aml/overview.md). Given that we already defined data models in AML, we can use AQL to query those models
 
 An AQL expression only works within the context of a dataset as it requires knowledge of the models and relationships between them defined in the dataset
 

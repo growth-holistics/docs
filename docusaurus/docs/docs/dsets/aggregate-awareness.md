@@ -1,25 +1,25 @@
 ---
 title: "Aggregate Awareness"
 description: "Optimize the query time by automatically using the right pre-aggregates"
+slug: /docs/aggregate-awareness
 ---
 
-:::warning Notice!
-Aggregate Awareness is now in Closed Beta!
-
-You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
+:::info Closed Beta
+Aggregate Awareness is now in closed beta. [Request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
 :::
 
 
 ## Introduction
 
+Aggregate Awareness is a query performance optimization functionality by Holistics. It inspects the query sent from Holistics BI and **intelligently rewrites the query to use the smaller, pre-aggregated table** instead of the raw table.
+
+This results in less rows scanned, hence **improving both performance & cost while maintaining query accuracy**.
+
+The aggregated tables can be either built using Aggregate Awareness, or using external transformation tools (dbt, Airflow, Dagster).
+
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/performance-aggregate-awareness-introduction-video-20240717-118.mp4" muted controls width="1920" height="1080">
-  </video>
+  <iframe src="https://www.youtube.com/embed/ik37HSlqtnY?si=lqq32ltsHdxPxwLq&rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
 </figure>
-
-Holistics with Aggregate Awareness helps you utilize summarized, clean data (transformed by tools like dbt, Airflow, BI tools, etc.) to dynamically answer data questions with just enough information. This enhances performance and reduces query costs, avoiding the need to always query the raw tables.
-
-<img src="https://cdn.holistics.io/performance/aggregate-awareness-introduction-riqxexqmrcrtmfjb.png" width="1600" height="1728" alt="Aggregate Awareness - Introduction" />
 
 ## Glossary
 
@@ -37,9 +37,9 @@ Before we dive deeper into aggregate awareness, let’s build the foundation and
 
 ## How it works
 
-:::info **KNOWLEDGE CHECKPOINT**
+:::info KNOWLEDGE CHECKPOINT
 
-You should know the concepts of [Data model](/docs/data-model) and [Dataset](/docs/datasets).
+You should know the concepts of [Data Model](/docs/data-model.md) and [Dataset](/docs/dsets/datasets.md).
 :::
 
 To make Holistics Aggregate Awareness know which pre-aggregate can be used in the query, there are two jobs to be done**:**
@@ -69,16 +69,16 @@ Assume we’re working with the following `raw_transactions` table and a model o
 // ---------- Modeling Layer ----------
 
 Dataset ecommerce {
-	//... other dataset settings
-	models: [transactions]
+  //... other dataset settings
+  models: [transactions]
 }
 
 Model transactions {
   dimension id
   measure count_transactions { // a custom measure definition
-		label: 'Count Transactions'
-		type: 'number'
-		definition: @aql count(transactions.id)
+    label: 'Count Transactions'
+    type: 'number'
+    definition: @aql count(transactions.id)
   }
   //... other fields' definitions
   
@@ -144,37 +144,37 @@ After that, we use pre-aggregate to define which model dimensions & measures are
 
 ```jsx
 Dataset ecommerce {
-	//... other dataset settings
-	models: [transactions]
+  //... other dataset settings
+  models: [transactions]
 
-    // ----- BEGIN NEW CODE - Add pre-aggregate
-	pre_aggregates: {
-		agg_transactions: PreAggregate {
-            // This dimension is in the pre-aggregated table `agg_transactions`
-            dimension created_at_day {
-                // This reference is in the `transactions` model
-                for: ref('transactions', 'created_at'),
-                time_granularity: "day"
-            }
-            dimension status {
-                for: ref('transactions', 'status')
-            }
-            dimension country {
-                for: ref('transactions', 'country')
-            }
-            dimension city {
-                for: ref('transactions', 'city')
-            }
-            measure count_transactions {
-                for: ref('transactions', 'id')
-                aggregation_type: 'count'
-            }
-            persistence: FullPersistence {
-                schema: 'persisted'
-            }
-        },
-    }
-    // ----- END NEW CODE
+  // ----- BEGIN NEW CODE - Add pre-aggregate
+  pre_aggregates: {
+    agg_transactions: PreAggregate {
+      // This dimension is in the pre-aggregated table `agg_transactions`
+      dimension created_at_day {
+        // This reference is in the `transactions` model
+        for: ref('transactions', 'created_at'),
+        time_granularity: "day"
+      }
+      dimension status {
+        for: ref('transactions', 'status')
+      }
+      dimension country {
+        for: ref('transactions', 'country')
+      }
+      dimension city {
+        for: ref('transactions', 'city')
+      }
+      measure count_transactions {
+        for: ref('transactions', 'id')
+        aggregation_type: 'count'
+      }
+      persistence: FullPersistence {
+        schema: 'persisted'
+      }
+    },
+  }
+  // ----- END NEW CODE
 }
 ```
 
@@ -201,37 +201,37 @@ In the dataset file, add the `pre_aggregates` config to map model dimensions and
 
 ```jsx
 Dataset ecommerce {
-	//... other dataset settings
-	
-	models: [transactions]
-  
-    // Add pre-aggregate
-	pre_aggregates: {
-		agg_transactions: PreAggregate {
-            // This dimension is in the pre-aggregated table `agg_transactions`
-            dimension created_at_day {
-                // This reference is in the `transactions` model
-                for: ref('transactions', 'created_at'),
-                time_granularity: "day"
-            }
-            dimension status {
-                for: ref('transactions', 'status')
-            }
-            dimension country {
-                for: ref('transactions', 'country')
-            }
-            dimension city {
-                for: ref('transactions', 'city')
-            }
-            measure count_transactions {
-                for: ref('transactions', 'count_transactions')
-                aggregation_type: 'count'
-            }
-            persistence: FullPersistence {
-                schema: 'persisted'
-            }
-        },
-	}
+  //... other dataset settings
+
+  models: [transactions]
+
+  // Add pre-aggregate
+  pre_aggregates: {
+    agg_transactions: PreAggregate {
+      // This dimension is in the pre-aggregated table `agg_transactions`
+      dimension created_at_day {
+        // This reference is in the `transactions` model
+        for: ref('transactions', 'created_at'),
+        time_granularity: "day"
+      }
+      dimension status {
+        for: ref('transactions', 'status')
+      }
+      dimension country {
+        for: ref('transactions', 'country')
+      }
+      dimension city {
+        for: ref('transactions', 'city')
+      }
+      measure count_transactions {
+        for: ref('transactions', 'count_transactions')
+        aggregation_type: 'count'
+      }
+      persistence: FullPersistence {
+        schema: 'persisted'
+      }
+    },
+  }
 }
 ```
 
@@ -310,20 +310,20 @@ Dataset ecommerce {
   // ... other settings
   pre_aggregates: {
     agg_transactions: PreAggregate {
-        //... other settings
-        dimension created_at_day
-        measure count_transactions
+      //... other settings
+      dimension created_at_day
+      measure count_transactions
 
-        // Map external pre-aggregated table with this option
-        persistence: ExternalPersistence {
-            table_name: 'persisted.agg_transactions'
-        }
+      // Map external pre-aggregated table with this option
+      persistence: ExternalPersistence {
+        table_name: 'persisted.agg_transactions'
+      }
     },
   }
 }
 ```
 
-## Use cases
+## Capabilities
 
 In this section, we will explore the capabilities of Holistics Aggregate Awareness in various scenarios.
 
@@ -349,43 +349,43 @@ For example, assume we pull in `user_id` to the aggregated table with a relation
 
 ```jsx
 Dataset ecommerce {
-	//... other settings
-	models: [
-		transactions,
-		users // ADD THIS
-	]
-	
-	pre_aggregates: {
-		agg_transactions: PreAggregate {
-			//... other settings
-            dimension created_at_day
-            measure count_transactions
-            
-            // ADD THIS
-            dimension user_id {
-                for: ref('transactions', 'user_id') 
-            }
-            
-            persistence: FullPersistence {
-                schema: 'persisted'
-            }
-        },
-	}
+  //... other settings
+  models: [
+    transactions,
+    users // ADD THIS
+  ]
+
+  pre_aggregates: {
+    agg_transactions: PreAggregate {
+      //... other settings
+      dimension created_at_day
+      measure count_transactions
+
+      // ADD THIS
+      dimension user_id {
+        for: ref('transactions', 'user_id')
+      }
+
+      persistence: FullPersistence {
+        schema: 'persisted'
+      }
+    },
+  }
 }
 
 //------------------------------------------------------------
 
 Model transactions {
-	//... other settings
-    table_name: 'raw_transactions'
+  //... other settings
+  table_name: 'raw_transactions'
 }
 
 // ADD THIS
 Model users {
-    //... other settings
-    dimension gender
-    dimension age_group
-    table_name: 'users'
+  //... other settings
+  dimension gender
+  dimension age_group
+  table_name: 'users'
 }
 
 Relationship: transactions.user_id > users.id;
@@ -419,26 +419,26 @@ Map it with the transactions model so that the engine will be aware of it when p
 
 ```jsx
 Dataset ecommerce {
-	//... other settings
-	models: [
-		transactions
-	]
-	
-	pre_aggregates: {
-		// BEGIN NEW CODE
-		agg_transactions_week: PreAggregate {
-            dimension created_at_week {
-                for: ref('transactions', 'created_at'),
-                time_granularity: "week"
-            }
-			//... other pre-aggregate settings
-        },
-        // END NEW CODE
+  //... other settings
+  models: [
+    transactions
+  ]
 
-        agg_transactions: PreAggregate {
-            //... pre-aggregate settings
-        },
-	}
+  pre_aggregates: {
+    // BEGIN NEW CODE
+    agg_transactions_week: PreAggregate {
+      dimension created_at_week {
+        for: ref('transactions', 'created_at'),
+        time_granularity: "week"
+      }
+      //... other pre-aggregate settings
+    },
+    // END NEW CODE
+
+    agg_transactions: PreAggregate {
+      //... pre-aggregate settings
+    },
+  }
 }
 ```
 
@@ -465,22 +465,30 @@ Depending on the measure type being used in pre-aggregate and whether or not you
 ### Additive measures
 
 - Aggregate awareness can be used to re-aggregate with these types of additive measures
-    - sum
-    - count
-    - min
-    - max
+  - sum
+  - count
+  - min
+  - max
 
 - It means that you can sum several sums, count several counts, etc., using pre-aggregated tables.
 
 ### Non-additive measures
 
 - Pre-aggregated non-additive measures can **only match** the queries that use the **exact same dimensions/granulariy**. Here are some non-additive measures:
-    - count distinct
-    - median
-    - stddev
-    - variance
-    - avg
+  - count distinct
+  - median
+  - stddev
+  - variance
+  - avg
 - In the case of `avg`, you can actually split it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
+
+## Tips
+### Leveraging AML Reusability
+It is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
+
+To conveniently generate multiple PreAggregates for different time granularities, you can leverage AML Reusability.  
+
+[Build multiple PreAggregates using AML Extend](/as-code/aml/use-cases/build-multiple-pre-aggregates) is a great example for you to get started!
 
 ## FAQs
 
@@ -494,7 +502,7 @@ Thus, it needs to be defined in a dataset where it can use the dataset's relatio
 There are many reasons for this issue. Here are the most common reasons:
 
 - The tables in the query are finer-grained in granularity than the pre-aggregated tables that you defined in the dataset.
-    - For example, you query Count total transactions by hour, but you just have pre-aggregated tables at day and week levels, which have higher granularity than hour. So the raw table will be used instead of the pre-aggregated table.
+  - For example, you query Count total transactions by hour, but you just have pre-aggregated tables at day and week levels, which have higher granularity than hour. So the raw table will be used instead of the pre-aggregated table.
 - You defined the pre-aggregated tables at the right level of granularity already, but you did not trigger the persistence. That is why your pre-aggregated tables are not there when you need them.
 
 In any case, please check out the **Executed Query** which includes the exact reason and other debugging details.
@@ -524,20 +532,20 @@ If we try to use `transactions.count_transactions` in a PreAggregate, we will se
 
 ```jsx
 Dataset ecommerce {
-	//... other settings
-	models: [transactions]
-	pre_aggregates: {
-		agg_transactions: PreAggregate {
-			// ...other settings
-            measure count_transactions {
-                for: ref('transactions', 'count_transactions') // ❌ DO NOT use this
-                aggregation_type: 'count'
-            }
-            persistence: FullPersistence {
-                schema: 'persisted'
-            }
-        },
-	}
+  //... other settings
+  models: [transactions]
+  pre_aggregates: {
+    agg_transactions: PreAggregate {
+      // ...other settings
+      measure count_transactions {
+        for: ref('transactions', 'count_transactions') // ❌ DO NOT use this
+        aggregation_type: 'count'
+      }
+      persistence: FullPersistence {
+        schema: 'persisted'
+      }
+    },
+  }
 }
 ```
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-faq-aql-compatibility.png" width="1600" height="1221" alt="FAQ - How can I use my existing AQL measure in pre-aggregate measure?" />
@@ -546,20 +554,20 @@ Instead, we can pre-aggregate using the underlying dimension, which is `transact
 
 ```jsx
 Dataset ecommerce {
-	//... other settings
-	models: [transactions]
-	pre_aggregates: {
-		agg_transactions: PreAggregate {
-			// ...other settings
-            measure count_transactions {
-                for: ref('transactions', 'id') // ✅ SHOULD use this
-                aggregation_type: 'count'
-            }
-            persistence: FullPersistence {
-                schema: 'persisted'
-            }
-        },
-	}
+  //... other settings
+  models: [transactions]
+  pre_aggregates: {
+    agg_transactions: PreAggregate {
+      // ...other settings
+      measure count_transactions {
+        for: ref('transactions', 'id') // ✅ SHOULD use this
+        aggregation_type: 'count'
+      }
+      persistence: FullPersistence {
+        schema: 'persisted'
+      }
+    },
+  }
 }
 ```
 
@@ -579,9 +587,7 @@ _In later releases of Aggregate Awareness, we will allow configuring the timezon
 * Tutorial with more examples [Using Aggregate Awareness](/tutorials/using-aggregate-awareness).
 * Discuss more on [Community Post](https://community.holistics.io/t/upcoming-aggregation-awareness-pre-aggregations/1944).
 
-:::warning Notice!
-Aggregate Awareness is now in Closed Beta!
-
-You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
+:::info Closed Beta
+Aggregate Awareness is now in closed beta. [Request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
 :::
 

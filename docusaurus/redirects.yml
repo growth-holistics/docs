@@ -2,30 +2,8 @@
 ---
 redirects:
 
-  # 2024-07
-  - src: /as-code/amql/aql-getting-started
-    dst: /as-code/aql/getting-started
-  - src: /as-code/amql/defining-aql
-    dst: /as-code/aql/getting-started
-  - src: /as-code/amql/enabling-aql
-    dst: /as-code/aql/getting-started
-
-  # 2024-06
-  - src: /as-code/reference/exclude
-    dst: /as-code/reference/of_all
-  - src: /tutorials/using-pre-aggregations
-    dst: /tutorials/using-aggregate-awareness
-  - src: /as-code/pre-aggregation
-    dst: /as-code/aggregate-awareness
-  - src: /docs/dashboards/reusable-components
-    dst: /as-code/canvas-dashboard/reusable-components
-  - src: /guides/calculate-percent-of-total
-    dst: /guides/calculate-percent-of-total-sql
-
-  # 2024-05
-  - src: /as-code/canvas-dashboard/page-themes
-    dst: /as-code/canvas-dashboard/dashboard-themes
-
+  # NOTICE:
+  # Please add new redirects at the end of the doc.
 
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
@@ -165,25 +143,19 @@ redirects:
     dst: /as-code/git-version-control/external-git
 
   - src: /docs/dbt-cli-integration
-    dst: /as-code/dbt-intergration/core
+    dst: /docs/dbt-intergration/core
 
-  - src: /docs/dbt-core-integration
-    dst: /as-code/dbt-integration/core
-
-  - src: /docs/dbt-integration/core
-    dst: /as-code/dbt-integration/core
+  - src: /as-code/dbt-integration/core
+    dst: /docs/dbt-core-integration
 
   - src: /docs/dbt-cloud-integration
-    dst: /as-code/dbt-integration/cloud
+    dst: /docs/dbt-integration/cloud
 
-  - src: /docs/dbt-integration/cloud
-    dst: /as-code/dbt-integration/cloud
+  - src: /as-code/dbt-integration/cloud
+    dst: /docs/dbt-integration/cloud
 
-  - src: /docs/dbt-integration
-    dst: /as-code/dbt-integration
-
-  - src: /docs/aml/dbt-integration
-    dst: /as-code/dbt-integration
+  - src: /as-code/dbt-integration/
+    dst: /docs/dbt-integration/
 
   - src: /docs/migrate-to-v4/check-product-version
     dst: /docs/check-product-version
@@ -817,8 +789,6 @@ redirects:
     dst: /docs/delivery/email-schedules
   - src: /tutorials/docs/delivery/google-sheets
     dst: /docs/delivery/google-sheets
-  - src: /docs/dashboards
-    dst: /docs/dashboard-intro
   - src: /tutorials/docs/filters/index
     dst: /docs/filters
   - src: /tutorials/docs/delivery/slack-schedules
@@ -933,6 +903,10 @@ redirects:
   - src: /docs/charts/test
     dst: /docs/visualizations
 
+  # 2024-05
+  - src: /as-code/canvas-dashboard/page-themes
+    dst: /as-code/canvas-dashboard/dashboard-themes
+
   # Jun 2024: Embedded Analytics section update
   - src: /docs/embedded-analytics/filter-display-settings
     dst: /docs/embedded-analytics/controls-settings
@@ -962,6 +936,18 @@ redirects:
   - src: /docs/responsible-disclosure
     dst: /docs/security-compliance/responsible-disclosure
 
+  # 2024-06
+  - src: /as-code/reference/exclude
+    dst: /as-code/reference/of_all
+  - src: /tutorials/using-pre-aggregations
+    dst: /tutorials/using-aggregate-awareness
+  - src: /as-code/pre-aggregation
+    dst: /docs/aggregate-awareness
+  - src: /docs/dashboards/reusable-components
+    dst: /as-code/canvas-dashboard/reusable-components
+  - src: /guides/calculate-percent-of-total
+    dst: /guides/calculate-percent-of-total-sql
+
   # Jun 2024: Rearrange Metrics-related docs
   - src: /as-code/amql/what-is-a-metric
     dst: /docs/metrics/what-is-a-metric
@@ -987,8 +973,8 @@ redirects:
   - src: /as-code/development/reporting-validation
     dst: /docs/development/reporting-validation
 
-  - src: /as-code/dbt-intergration/
-    dst: /docs/dbt-intergration/
+  - src: /as-code/dbt-intergration
+    dst: /docs/dbt-intergration
 
   - src: /as-code/dbt-intergration/core
     dst: /docs/dbt-intergration/core
@@ -1042,4 +1028,57 @@ redirects:
     dst: /docs/period-comparison
 
   - src: /release-notes/xz3yhv/holistics-product-roadmap
-    dst: https://roadmap.holistics.io/
+    dst: https://roadmap.holistics.io
+
+  - src: /as-code/guides/aql-multi-relationships
+    dst: /docs/dataset-path-ambiguity
+
+  # Jul 2024: Rearrange Reporting section
+  - src: /docs/dashboard-intro
+    dst: /docs/dashboards
+
+  - src: /docs/widget-types
+    dst: /docs/dashboards
+
+  - src: /docs/add-widget
+    dst: /docs/dashboards
+
+  - src: /docs/interact-with-dashboard
+    dst: /docs/dashboards
+
+  - src: /docs/dashboards/disable-dashboard-autorun
+    dst: /docs/dashboards
+
+  # Jul 2024: Handle out-dated docs
+  - src: /guides/running-total-report
+    dst: /docs/running-total
+
+  - src: /guides/calculate-percent-of-total-sql
+    dst: /docs/percent-of-total
+
+  - src: /guides/cohort-retention-report
+    dst: /as-code/guides/aql-cohort-analysis
+
+  # 2024-07-19
+  - src: /as-code/aggregate-awareness
+    dst: /docs/aggregate-awareness
+
+  # 2024-07: Reorganize AMQL
+  - src: /as-code/amql/aql-getting-started
+    dst: /as-code/aql/getting-started
+  - src: /as-code/amql/defining-aql
+    dst: /as-code/aql/getting-started
+  - src: /as-code/amql/enabling-aql
+    dst: /as-code/aql/getting-started
+
+  # 2024-07 Dataset best practices
+  - src: /guides/dataset-best-practices
+    dst: /docs/datasets/best-practices
+
+  # 2024-07 Redirect AQL Expression to main AQL
+  - src: /as-code/amql/aql-expressions
+    dst: /as-code/aql/
+
+  # Jul 2024: AML homepage
+  - src: /as-code/aml-quick-reference
+    dst: /as-code/aml/
