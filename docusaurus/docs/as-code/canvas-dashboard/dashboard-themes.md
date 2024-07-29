@@ -12,11 +12,11 @@ Themes is available to customers with access to Canvas Dashboard. If you don’t
 
 ## Introduction
 
-Themes in Dashboard allow greater control over the styling and visual appearance of your dashboards. This feature allows you to customize a wide range of elements, including:
+Themes in Canvas Dashboard allow greater control over the styling and visual appearance of your dashboards. This feature lets you to customize a wide range of elements, including:
 
-- **Typography:** Modify the font family, font size, and color of text and data labels
-- **Colors:** Customize color palettes for visualizations and other chart elements
-- **Canvas & block styling:** Add borders, margins, shadows, or even use custom images as backgrounds
+- **Typography:** Modify the font family, font size of text and data labels
+- **Colors:** Customize color of dashboard backgrounds, borders, and other elements
+- **Canvas & block styling:** Add paddings, shadows, or even use custom images as backgrounds
 
 With Themes, you can easily create visually appealing dashboards, align your dashboard's color scheme with your branding, and even design dark-themed dashboards.
 
