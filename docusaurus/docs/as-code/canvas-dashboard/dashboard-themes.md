@@ -19,8 +19,8 @@ Themes in Dashboard allow greater control over the styling and visual appearance
 
 With Themes, you can easily create visually appealing dashboards, align your dashboard's color scheme with your branding, and even design dark-themed dashboards.
 
-<video autoplay="autoplay" muted loop controls width="100%">
-  <source src="https://cdn.holistics.io/docs/dashboard-theme.mp4" />
+<video width="100%" height="240" controls autoplay loop>
+  <source src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" type="video/mp4"/>
 </video>
 
 ## How it works
@@ -30,7 +30,13 @@ Themes add a layer of styling and customization on top of your Canvas Dashboard.
 - **Page Theme:** Properties that apply to the entire canvas dashboard page
 - **Block Theme:** Properties that apply to individual blocks, overriding the Page Theme settings
 
-In the following example, we define a Page Theme and apply this theme to a dashboard, then override some properties with Block Theme:
+<video width="100%" height="240" controls>
+  <source src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-how-to-20240729-165.mp4" type="video/mp4"/>
+</video>
+
+## Example themes
+
+<img alt="An example theme of canvas dashboard" title="canvas-dashboard-canvas-dashboard-theme-classic" src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-classic-20240729-167.png" width="1140" height="817" />
 
 ```jsx title="ecommerce_dashboard.page.aml"
 Dashboard ecommerce {
@@ -40,50 +46,64 @@ Dashboard ecommerce {
   theme: PageTheme {
     background {
       bg_color: "#FFFFFF"
+      bg_repeat: false
+      bg_size: "cover"
+      // bg_image:
     }
     canvas {
-      background {
-        bg_color: "#F7F8F9"
-      }
       border {
-        border_radius: "4px"
+        border_radius: 4
         border_width: 1
-        border_color: "#E8E8E8"
+        border_color: '#E8E8E8'
+        border_style: "solid"
+      }
+      background {
+        bg_color: '#F7F8F9'
+        bg_repeat: false
+        bg_size: "cover"
+        // bg_image:
       }
       shadow: "none"
+      opacity: 1
     }
     block {
-      padding: 12
+      label {
+        font_family: "Inter"
+        font_size: 14
+        font_color: "#53586A"
+        font_weight: "medium"
+        font_style: "normal"
+      }
+      text {
+        font_family: "Inter"
+        font_size: 12
+        font_color: "#53586A"
+        font_weight: "normal"
+        font_style: "normal"
+      }
       border {
         border_width: 1
-        border_color: "#E8E8E8"
         border_radius: 8
+        border_color: '#E8E8E8'
+        border_style: "solid"
       }
       background {
         bg_color: "#FFFFFF"
+        bg_repeat: false
+        bg_size: "cover"
+        // bg_image:
       }
+      padding: 12
+      shadow: "none"
+      opacity: 1
     }
   }
   // highlight-end
-
-  block t1: TextBlock {
-    ...
-    // Block Theme override Page Theme
-    // highlight-start
-    theme: BlockTheme {
-      padding: 1
-      border {
-        border_style: "none"
-        border_color: "transparent"
-      }
-      background {
-        bg_color: "transparent"
-      }
-    }
-    // highlight-end
-  }
+  ...
 }
 ```
+
 :::tip
-Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for available properties.
+Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for available parameters.
 :::
+
