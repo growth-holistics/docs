@@ -52,7 +52,7 @@ When combining with categorical dimension with filtering on the time dimension, 
 
 **Time dimension**
 
-Similar to [Dashboard previous period comparison](/docs/period-comparison#1-previous-period-comparison), when combining with another time dimension, `relative_period()`, will shift the time period in each row of the time dimension by the specified interval in `time_interval` argument.
+Similar to [Dashboard previous period comparison](/docs/period-comparison#previous-period-comparison), when combining with another time dimension, `relative_period()`, will shift the time period in each row of the time dimension by the specified interval in `time_interval` argument.
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative_period/example-3.png" width="494" height="162" />
