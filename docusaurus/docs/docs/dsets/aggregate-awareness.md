@@ -18,7 +18,7 @@ This results in less rows scanned, hence **improving both performance & cost whi
 The aggregated tables can be either built using Aggregate Awareness, or using external transformation tools (dbt, Airflow, Dagster).
 
 <figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/ik37HSlqtnY?si=lqq32ltsHdxPxwLq&rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/ik37HSlqtnY?si=Q-mulKbn3iChmTqe&rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
 </figure>
 
 ## Glossary
