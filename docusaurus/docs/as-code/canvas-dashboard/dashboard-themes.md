@@ -3,6 +3,7 @@ title: "Themes in Canvas Dashboard"
 description: "Customize dashboard styles, define dashboard themes"
 sidebar_label: Themes in Dashboard
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
+toc_max_heading_level: 2
 ---
 
 :::info
@@ -102,8 +103,196 @@ Dashboard ecommerce {
   ...
 }
 ```
+## Reference
 
 :::tip
 Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for available parameters.
 :::
 
+<table style={{width: '100%', tableLayout: 'auto'}}>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Effects on Dashboard</th>
+      <th>Options</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Page Theme</b></td>
+    </tr>
+    <tr>
+      <td><code>background.bg_color</code></td>
+      <td>Sets the background color for the area surrounding the canvas</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>background.bg_image</code></td>
+      <td>Sets the URL for a background image</td>
+      <td>Valid image URL</td>
+    </tr>
+    <tr>
+      <td><code>background.bg_repeat</code></td>
+      <td>Determines how the background image repeats</td>
+      <td>false, true, "x", "y", "space", "round"</td>
+    </tr>
+    <tr>
+      <td><code>background.bg_size</code></td>
+      <td>Determines how the background image is sized</td>
+      <td>"cover", "contain"</td>
+    </tr>
+    <tr>
+      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Block Theme</b></td>
+    </tr>
+    <tr>
+      <td><code>block.label.font_family</code></td>
+      <td>Sets the font family for block labels/titles</td>
+      <td>Any valid font family name</td>
+    </tr>
+    <tr>
+      <td><code>block.label.font_size</code></td>
+      <td>Sets the font size for block labels/titles</td>
+      <td>Number or String (e.g., "14px")</td>
+    </tr>
+    <tr>
+      <td><code>block.label.font_color</code></td>
+      <td>Sets the font color for block labels/titles</td>
+      <td>Any valid color value</td>
+    </tr>
+    <tr>
+      <td><code>block.label.font_weight</code></td>
+      <td>Sets the font weight for block labels/titles</td>
+      <td>"light", "normal", "medium", "semibold", "bold", "extrabold"</td>
+    </tr>
+    <tr>
+      <td><code>block.label.font_style</code></td>
+      <td>Sets the font style for block labels/titles</td>
+      <td>"normal", "italic"</td>
+    </tr>
+    <tr>
+      <td><code>block.text.font_family</code></td>
+      <td>Sets the font family for block text content</td>
+      <td>Any valid font family name</td>
+    </tr>
+    <tr>
+      <td><code>block.text.font_size</code></td>
+      <td>Sets the font size for block text content</td>
+      <td>Number or String (e.g., "12px")</td>
+    </tr>
+    <tr>
+      <td><code>block.text.font_color</code></td>
+      <td>Sets the font color for block text content</td>
+      <td>Any valid color value</td>
+    </tr>
+    <tr>
+      <td><code>block.text.font_weight</code></td>
+      <td>Sets the font weight for block text content</td>
+      <td>"light", "normal", "medium", "semibold", "bold", "extrabold"</td>
+    </tr>
+    <tr>
+      <td><code>block.text.font_style</code></td>
+      <td>Sets the font style for block text content</td>
+      <td>"normal", "italic"</td>
+    </tr>
+    <tr>
+      <td><code>block.border.border_width</code></td>
+      <td>Sets the width of block borders</td>
+      <td>Number, String, or DetailedSpacing object</td>
+    </tr>
+    <tr>
+      <td><code>block.border.border_radius</code></td>
+      <td>Sets the roundness of block corners</td>
+      <td>Number, String, or DetailedRadius object</td>
+    </tr>
+    <tr>
+      <td><code>block.border.border_color</code></td>
+      <td>Sets the color of block borders</td>
+      <td>Any valid color value</td>
+    </tr>
+    <tr>
+      <td><code>block.border.border_style</code></td>
+      <td>Sets the style of block borders</td>
+      <td>"none", "solid", "dotted", "dashed", "inset", "outset", "ridge", "groove", "double"</td>
+    </tr>
+    <tr>
+      <td><code>block.background.bg_color</code></td>
+      <td>Sets the background color of blocks</td>
+      <td>Any valid color value</td>
+    </tr>
+    <tr>
+      <td><code>block.background.bg_image</code></td>
+      <td>Sets the URL for a background image</td>
+      <td>Valid image URL</td>
+    </tr>
+    <tr>
+      <td><code>block.background.bg_repeat</code></td>
+      <td>Determines how the background image repeats</td>
+      <td>false, true, "x", "y", "space", "round"</td>
+    </tr>
+    <tr>
+      <td><code>block.background.bg_size</code></td>
+      <td>Determines how the background image is sized</td>
+      <td>"cover", "contain"</td>
+    </tr>
+    <tr>
+      <td><code>block.padding</code></td>
+      <td>Sets the internal padding of blocks</td>
+      <td>Number, String, or DetailedSpacing object</td>
+    </tr>
+    <tr>
+      <td><code>block.shadow</code></td>
+      <td>Sets the shadow effect of blocks</td>
+      <td>"none", "sm", "md", "lg"</td>
+    </tr>
+    <tr>
+      <td><code>block.opacity</code></td>
+      <td>Sets the opacity of blocks</td>
+      <td>Number between 0 and 1</td>
+    </tr>
+  </tbody>
+</table>
+
+### DetailedSpacing
+
+Used for specifying different spacing values for each side of an element.
+
+| Property | Description | Type |
+| --- | --- | --- |
+| `top` | Spacing for the top side | Number or String |
+| `left` | Spacing for the left side | Number or String |
+| `bottom` | Spacing for the bottom side | Number or String |
+| `right` | Spacing for the right side | Number or String |
+
+Example:
+
+```tsx
+{
+  top: 10,
+  left: "5px",
+  bottom: 10,
+  right: "5px"
+}
+```
+
+### DetailedRadius
+
+Used for specifying different border radius values for each corner of an element.
+
+| Property | Description | Type |
+| --- | --- | --- |
+| `top_left` | Radius for the top-left corner | Number or String |
+| `top_right` | Radius for the top-right corner | Number or String |
+| `bottom_left` | Radius for the bottom-left corner | Number or String |
+| `bottom_right` | Radius for the bottom-right corner | Number or String |
+
+Example:
+
+```tsx
+{
+  top_left: 5,
+  top_right: "10px",
+  bottom_left: 5,
+  bottom_right: "10px"
+}
+
+```
