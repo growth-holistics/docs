@@ -92,7 +92,8 @@ You can set a default cache duration for your reports and dashboards. There are 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/cache-settings.png" width="2252" height="768" />
 
-
+## Persistence Settings
+* [Pre-Aggregate Persistence TTL](/docs/aggregate-awareness#cleanup-for-persisted-tables)
 
 ## Job Queuing Settings
 In the **Job Queuing** section, you can find these Job Control settings:

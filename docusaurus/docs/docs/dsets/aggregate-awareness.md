@@ -18,7 +18,13 @@ This results in less rows scanned, hence **improving both performance & cost whi
 The aggregated tables can be either built using Aggregate Awareness, or using external transformation tools (dbt, Airflow, Dagster).
 
 <figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/ik37HSlqtnY?si=Q-mulKbn3iChmTqe&rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
+    <iframe
+        src="https://www.youtube.com/embed/ik37HSlqtnY?si=Q-mulKbn3iChmTqe&rel=0"
+        frameborder="0"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;"
+        allowfullscreen
+    >
+    </iframe>
 </figure>
 
 ## Glossary
@@ -269,7 +275,7 @@ Make sure that:
 
 To manually trigger the table creation (persistence process), go to Dataset’s Pre-aggregate section in the List tab to invoke the Run button and wait for it to finish.
 
-<video src="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4" width="100%" controls>
+<video src="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4" width="1920" height="1080" controls>
   Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can <a href="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4">download it</a>
   and watch it with your favorite video player!
@@ -481,6 +487,41 @@ Depending on the measure type being used in pre-aggregate and whether or not you
   - variance
   - avg
 - In the case of `avg`, you can actually split it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
+
+## Holistics Persistence Behaviors
+:::info INFO
+This section provides more details about the behaviors of **Holisticse Persistences** (`FullPersistence` and `IncrementalPersistence`).  
+* To learn about setting up Holistics Persistence, please refer to [the section above](#creating-aggregated-tables-using-holistics-persistence).
+* These behaviors are **not** relevant to `ExternalPersistence` ([ref](#working-with-pre-aggregated-tables-built-externally)).
+:::
+
+### Uniqueness of Persisted Tables
+Holistics generates a key for each Pre-Aggregate based on its semantics. When running a Persistence, Holistics would associate that key to the persisted table.  
+
+The semantics of a Pre-Aggregate includes (but is not limited to):
+* Name
+* Dimensions (including their SQL/AQL definitions)
+* Measures (including their SQL/AQL definitions)
+* Dataset's Relationships (that are relevant to the Dimensions and Measures)
+* Dataset's Data Source
+
+Therefore, if you make semantic changes to your Pre-Aggregate (for example, by changing a Dimension's definition in its Model), because the key is changed, Holistics will **not** use the old persisted tables of that Pre-Aggregate.
+
+Additional notes:
+* Pre-Aggregates defined in different git branches of your project can re-use the same persisted tables if (and only if) they have the same semantics.
+
+### Cleanup for Persisted Tables
+Persisted Tables are automatically cleaned up from your Database after a _period of time_.
+That _period of time_ is called the **Time-To-Live (TTL)**.
+
+The TTL is refreshed whenever:
+* The persisted table's data is updated.
+* The persisted table is used in a query.
+
+The TTL is **7 days** by default.  
+You can configure it in your [Holistics Settings](/docs/settings#how-to-access-administration-settings) (at **Pre-Aggregate Persistence TTL**):
+
+<img alt="performance-pre-aggregate-persistence-ttl" title="performance-pre-aggregate-persistence-ttl" src="https://cdn.holistics.io/product/performance-pre-aggregate-persistence-ttl-20240730-171.png" width="1783" height="324" />
 
 ## Tips
 ### Leveraging AML Reusability
