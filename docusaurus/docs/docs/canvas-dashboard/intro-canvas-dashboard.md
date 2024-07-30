@@ -1,7 +1,6 @@
 ---
 title: "Canvas Dashboard"
 description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
-slug: '/as-code/canvas-dashboard/'
 sidebar_label: Introduction
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
