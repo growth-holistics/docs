@@ -155,7 +155,7 @@ module.exports = {
 
     // ===== Version Control & CI/CD =====
     {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
-    {type: "doc", id: "docs/git-version-control/index", label: "Version Control with Git"},
+    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
     {type: "doc", id: "docs/git-version-control/branch-management"},
     {type: "doc", id: "docs/git-version-control/version-restore"},
     {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},

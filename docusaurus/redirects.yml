@@ -1069,20 +1069,33 @@ redirects:
     dst: /as-code/aml/
 
   # Jul 2024: Reorganize docs
-  - src: /as-code/as-code/git-version-control
-    dst: /docs/git-version-control/
+  - src: /docs/as-code/git-version-control
+    dst: /docs/git-version-control/intro
 
-  - src: /as-code/git-version-control
-    dst: /docs/git-version-control/
+  - src: /docs/git-version-control
+    dst: /docs/git-version-control/intro
 
-  - src: /as-code/as-code/external-git
+  - src: /docs/as-code/external-git
     dst: /docs/git-version-control/external-git
 
-  - src: /as-code/external-git
+  - src: /docs/external-git
     dst: /docs/git-version-control/external-git
 
+  - src: /as-code/git-version-control/
+    dst: /docs/git-version-control/intro
+
+  - src: /as-code/git-version-control/branch-management
+    dst: /docs/git-version-control/branch-management
+  
+  - src: /as-code/git-version-control/version-restore
+    dst: /docs/git-version-control/version-restore
+  
+  - src: /as-code/git-version-control/resolve-merge-conflicts
+    dst: /docs/git-version-control/resolve-merge-conflicts
+  
   - src: /as-code/git-version-control/external-git
     dst: /docs/git-version-control/external-git
-
+  
   - src: /as-code/git-version-control/code-review
     dst: /docs/git-version-control/code-review
+    

@@ -1,6 +1,5 @@
 ---
 title: "Version Control with Git"
-slug: "/docs/git-version-control"
 description: "Empower your Holistics codebase with Git. Perform code branching and conduct change reviews for a more effective analytics development workflow."
 ---
 
@@ -10,7 +9,7 @@ This feature is only available on Holistics 4.0 (Analytics As-Code). Please [rea
 
 :::tip Knowledge Checkpoint
 This section assumes that you are familiar with Git and Version Control concepts. In case you need a refresher, here are some excellent materials:
-- [Git's offical docs - About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+- [Git's official docs - About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
 - [GitHub's doc - About Git](https://docs.github.com/en/get-started/using-git/about-git)
 :::
 
