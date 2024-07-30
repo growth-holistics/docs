@@ -173,32 +173,17 @@ module.exports = {
     },
     // Git basic?
     
-    // ===== Data Exploration =====
-    {type: "html", value: "<b>Data Exploration<b>", className: "title"},
-    {type: "doc", id: "docs/data-exploration-actions"},
-    {type: "doc", label: "Explore with SQL", id: "docs/query-editor"},
-    {type: "doc", label: "Explore with AQL", id: "as-code/aql/getting-started"},
-    
     // ===== Reporting =====
     {type: "html", value: "<b>Reporting<b>", className: "title"},
+    {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
+    
     {
       type: "category",
       label: "Build Dashboards",
       items: [
-        // {
-        //   type: "category",
-        //   label: "Dashboard Overview",
-        //   items: [
-        //     "docs/dashboard-intro",
-        //     "docs/widget-types", 
-        //     "docs/add-widget",
-        //     "docs/interact-with-dashboard",
-        //   ],
-        // },
         "docs/dashboards/dashboards",
         "docs/drill-through",
         "docs/date-drills",
-        // 'docs/dashboards/disable-dashboard-autorun'
       ],
     },
     {

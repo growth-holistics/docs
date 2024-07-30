@@ -1069,6 +1069,7 @@ redirects:
     dst: /as-code/aml/
 
   # Jul 2024: Reorganize docs
+  # Git version control
   - src: /docs/as-code/git-version-control
     dst: /docs/git-version-control/intro
 
@@ -1099,3 +1100,9 @@ redirects:
   - src: /as-code/git-version-control/code-review
     dst: /docs/git-version-control/code-review
     
+  # Data exploration
+  - src: /docs/query-editor
+    dst: /docs/data-exploration#explore-with-sql
+
+  - src: /docs/data-exploration-actions
+    dst: /docs/data-exploration
