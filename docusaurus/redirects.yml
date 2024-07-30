@@ -1087,19 +1087,19 @@ redirects:
 
   - src: /as-code/git-version-control/branch-management
     dst: /docs/git-version-control/branch-management
-  
+
   - src: /as-code/git-version-control/version-restore
     dst: /docs/git-version-control/version-restore
-  
+
   - src: /as-code/git-version-control/resolve-merge-conflicts
     dst: /docs/git-version-control/resolve-merge-conflicts
-  
+
   - src: /as-code/git-version-control/external-git
     dst: /docs/git-version-control/external-git
-  
+
   - src: /as-code/git-version-control/code-review
     dst: /docs/git-version-control/code-review
-    
+
   # Data exploration
   - src: /docs/query-editor
     dst: /docs/data-exploration#explore-with-sql
