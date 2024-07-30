@@ -153,26 +153,6 @@ module.exports = {
         ],
     },
 
-    // ===== Version Control & CI/CD =====
-    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
-    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
-    {type: "doc", id: "docs/git-version-control/branch-management"},
-    {type: "doc", id: "docs/git-version-control/version-restore"},
-    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
-    {type: "doc", id: "docs/git-version-control/external-git"},
-    {type: "doc", id: "docs/git-version-control/code-review"},
-    {
-      type: "category",
-      label: "Continuous Integration & Deployment (CI/CD)",
-      items: [
-        "docs/continuous-integration/index",
-        "docs/continuous-integration/dbt-holistics-validation",
-        "docs/continuous-integration/dynamic-dev-prod-environment",
-        "docs/continuous-integration/pr-workflow-auto-deploy",
-      ],
-    },
-    // Git basic?
-    
     // ===== Reporting =====
     {type: "html", value: "<b>Reporting<b>", className: "title"},
     {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
@@ -190,13 +170,13 @@ module.exports = {
       type: "category",
       label: "Canvas Dashboard",
       items: [
-       "as-code/canvas-dashboard/intro-canvas-dashboard",
-       "as-code/canvas-dashboard/create-edit-canvas-dashboard",
-       "as-code/canvas-dashboard/interact-with-canvas-dashboard",
-       "as-code/canvas-dashboard/dashboard-themes",
-       "as-code/canvas-dashboard/reusable-components",
-       "as-code/canvas-dashboard/build-similar-dashboards",
-       "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+       "docs/canvas-dashboard/intro-canvas-dashboard",
+       "docs/canvas-dashboard/create-edit-canvas-dashboard",
+       "docs/canvas-dashboard/interact-with-canvas-dashboard",
+       "docs/canvas-dashboard/dashboard-themes",
+       "docs/canvas-dashboard/reusable-components",
+       "docs/canvas-dashboard/build-similar-dashboards",
+       "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
       ]
     },
     {
@@ -253,6 +233,26 @@ module.exports = {
         "docs/reference-line",
       ],
     },
+
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
+    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
+    {type: "doc", id: "docs/git-version-control/branch-management"},
+    {type: "doc", id: "docs/git-version-control/version-restore"},
+    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
+    {type: "doc", id: "docs/git-version-control/external-git"},
+    {type: "doc", id: "docs/git-version-control/code-review"},
+    {
+      type: "category",
+      label: "Continuous Integration & Deployment (CI/CD)",
+      items: [
+        "docs/continuous-integration/index",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/pr-workflow-auto-deploy",
+      ],
+    },
+    // Git basic?
 
     // ===== Data Sharing =====
     {type: "html", value: "<b>Data Sharing<b>", className: "title"},
@@ -795,16 +795,16 @@ module.exports = {
         },
       ],
     },
-    {
-      type: "category",
-      label: "Dashboard Building",
-      items: [
-        "as-code/canvas-dashboard/reusable-components",
-        "as-code/canvas-dashboard/build-similar-dashboards",
-        "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-        "as-code/aml/use-cases/build-multiple-pre-aggregates",
-      ]
-    },
+    // {
+    //   type: "category",
+    //   label: "Dashboard Building",
+    //   items: [
+    //     "as-code/canvas-dashboard/reusable-components",
+    //     "as-code/canvas-dashboard/build-similar-dashboards",
+    //     "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+    //     "as-code/aml/use-cases/build-multiple-pre-aggregates",
+    //   ]
+    // },
     
     {
       label: "Reporting Use Cases",

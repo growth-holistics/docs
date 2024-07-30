@@ -1106,3 +1106,25 @@ redirects:
 
   - src: /docs/data-exploration-actions
     dst: /docs/data-exploration
+
+  # Canvas dashboard
+  - src: /as-code/canvas-dashboard/intro-canvas-dashboard
+    dst: /docs/canvas-dashboard/intro-canvas-dashboard
+
+  - src: /as-code/canvas-dashboard/create-edit-canvas-dashboard
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard
+
+  - src: /as-code/canvas-dashboard/interact-with-canvas-dashboard
+    dst: /docs/canvas-dashboard/interact-with-canvas-dashboard
+
+  - src: /as-code/canvas-dashboard/dashboard-themes
+    dst: /docs/canvas-dashboard/dashboard-themes
+
+  - src: /as-code/canvas-dashboard/reusable-components
+    dst: /docs/canvas-dashboard/reusable-components
+
+  - src: /as-code/canvas-dashboard/build-similar-dashboards
+    dst: /docs/canvas-dashboard/build-similar-dashboards
+
+  - src: /as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-client
+    dst: /docs/canvas-dashboard/build-resuable-dashboards-for-multiple-client
