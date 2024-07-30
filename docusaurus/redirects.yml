@@ -127,21 +127,6 @@ redirects:
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
 
-  - src: /docs/as-code/git-version-control
-    dst: /as-code/git-version-control/
-
-  - src: /docs/git-version-control
-    dst: /as-code/git-version-control/
-
-  - src: /docs/as-code/external-git
-    dst: /as-code/git-version-control/external-git
-
-  - src: /docs/external-git
-    dst: /as-code/git-version-control/external-git
-
-  - src: /docs/git-version-control/external-git
-    dst: /as-code/git-version-control/external-git
-
   - src: /docs/dbt-cli-integration
     dst: /docs/dbt-intergration/core
 
@@ -1082,3 +1067,22 @@ redirects:
   # Jul 2024: AML homepage
   - src: /as-code/aml-quick-reference
     dst: /as-code/aml/
+
+  # Jul 2024: Reorganize docs
+  - src: /as-code/as-code/git-version-control
+    dst: /docs/git-version-control/
+
+  - src: /as-code/git-version-control
+    dst: /docs/git-version-control/
+
+  - src: /as-code/as-code/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /as-code/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /as-code/git-version-control/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /as-code/git-version-control/code-review
+    dst: /docs/git-version-control/code-review

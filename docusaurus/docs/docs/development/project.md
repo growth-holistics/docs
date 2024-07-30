@@ -8,7 +8,7 @@ sidebar_label: Holistics Project
 In Holistics, a project is a collection of files that defines all the basic components of Holistics Modeling Layer (data models, datasets, relationships) as well as Holistics Reporting Layer (Dashboard, Visualization). 
 
 :::info Note
-Each Holistics project has an associated Git repository. By default, Holistics manages your project's Git repository for you, but you can also manage it yourself with your own [External Git providers](/as-code/git-version-control/external-git).
+Each Holistics project has an associated Git repository. By default, Holistics manages your project's Git repository for you, but you can also manage it yourself with your own [External Git providers](/docs/git-version-control/external-git).
 :::
 
 ## Project files

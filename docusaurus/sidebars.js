@@ -155,12 +155,12 @@ module.exports = {
 
     // ===== Version Control & CI/CD =====
     {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
-    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
-    "as-code/git-version-control/branch-management",
-    "as-code/git-version-control/version-restore",
-    "as-code/git-version-control/resolve-merge-conflicts",
-    "as-code/git-version-control/external-git",
-    "as-code/git-version-control/code-review",
+    {type: "doc", id: "docs/git-version-control/index", label: "Version Control with Git"},
+    {type: "doc", id: "docs/git-version-control/branch-management"},
+    {type: "doc", id: "docs/git-version-control/version-restore"},
+    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
+    {type: "doc", id: "docs/git-version-control/external-git"},
+    {type: "doc", id: "docs/git-version-control/code-review"},
     {
       type: "category",
       label: "Continuous Integration & Deployment (CI/CD)",

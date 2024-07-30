@@ -397,7 +397,7 @@ For more information about this feature, please refer to the [Reporting Validati
 ## 6. Commit changes and Deploy to Production
 
 :::info
-If you have not connected to an external Git repository, you can **skip the Commit and Push step**. You only need to **Save changes** and then select **Deploy to Production**. To learn more about external Git provider integration, please refer to the [Github/Gitlab Integration](/as-code/git-version-control/external-git) doc.
+If you have not connected to an external Git repository, you can **skip the Commit and Push step**. You only need to **Save changes** and then select **Deploy to Production**. To learn more about external Git provider integration, please refer to the [Github/Gitlab Integration](/docs/git-version-control/external-git) doc.
 :::
 
 ### Commit and Push
