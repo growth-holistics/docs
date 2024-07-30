@@ -170,7 +170,7 @@ module.exports = {
       type: "category",
       label: "Canvas Dashboard",
       items: [
-       "docs/canvas-dashboard/intro-canvas-dashboard",
+       "docs/canvas-dashboard/intro",
        "docs/canvas-dashboard/create-edit-canvas-dashboard",
        "docs/canvas-dashboard/interact-with-canvas-dashboard",
        "docs/canvas-dashboard/dashboard-themes",
@@ -799,10 +799,10 @@ module.exports = {
     //   type: "category",
     //   label: "Dashboard Building",
     //   items: [
-    //     "as-code/canvas-dashboard/reusable-components",
-    //     "as-code/canvas-dashboard/build-similar-dashboards",
-    //     "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-    //     "as-code/aml/use-cases/build-multiple-pre-aggregates",
+    //     // "as-code/canvas-dashboard/reusable-components",
+    //     // "as-code/canvas-dashboard/build-similar-dashboards",
+    //     // "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+       
     //   ]
     // },
     
@@ -905,6 +905,7 @@ module.exports = {
         'guides/performance/optimizations',
         'guides/performance/troubleshooting',
         'guides/performance/faqs',
+        "as-code/aml/use-cases/build-multiple-pre-aggregates",
       ],
     },
     {

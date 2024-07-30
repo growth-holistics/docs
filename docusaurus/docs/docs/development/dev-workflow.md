@@ -427,4 +427,4 @@ After your code has been successfully deployed, the new datasets will appear in 
 To learn about what you can do further with your dataset and how to create reports:, please refer to:
 
 - [Visualizations](/docs/visualizations/)
-- [Data Exploration](/docs/data-exploration-actions)
+- [Data Exploration](/docs/data-exploration)

@@ -998,7 +998,7 @@ redirects:
 
   # Jul 2024: Fix dead link
   - src: /docs/filter-data#limiting-data
-    dst: /docs/data-exploration-actions#limiting-data
+    dst: /docs/data-exploration#limiting-data
 
   - src: /docs/non-additive-measures
     dst: /docs/non-additive-metrics
@@ -1109,7 +1109,7 @@ redirects:
 
   # Canvas dashboard
   - src: /as-code/canvas-dashboard/intro-canvas-dashboard
-    dst: /docs/canvas-dashboard/intro-canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
 
   - src: /as-code/canvas-dashboard/create-edit-canvas-dashboard
     dst: /docs/canvas-dashboard/create-edit-canvas-dashboard

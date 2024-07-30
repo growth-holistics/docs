@@ -280,7 +280,7 @@ Dashboard client_dashboard = template_dashboard.extend({
 
 ```
 
-Please check out the docs [Build Reusable Dashboards for Multiple Clients](https://docs.holistics.io/as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients) for more information.
+Please check out the docs [Build Reusable Dashboards for Multiple Clients](https://docs.holistics.io/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients) for more information.
 
 ### 
 
