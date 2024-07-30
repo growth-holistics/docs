@@ -582,6 +582,7 @@ module.exports = {
     // ===== AML =====
     {type: "html", value: "<b>AML (Modeling Language)<b>", className: "title"},
   "as-code/aml/overview" ,
+  "as-code/aml/examples" ,
     {
       type: "category",
       label: "Types of Data Model",

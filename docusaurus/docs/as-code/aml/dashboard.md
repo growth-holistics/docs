@@ -137,5 +137,7 @@ Dashboard myDashboard {
   }
 }
 ```
-**The output**
+
+**Output:**
+
 ![aml-dashboard](https://cdn.holistics.io/product/canvas-dashboard-aml-dashboard.png)

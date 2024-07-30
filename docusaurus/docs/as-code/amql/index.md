@@ -18,6 +18,9 @@ AMQL consists of 2 inter-connected components:
 - A metrics / data semantic layer (**AML**): a declarative language used to describe data semantic model and business metrics.
 - A query language (**AQL**) that leverages data semantic model defined to query SQL databases in a higher abstraction manner, especially composing and reusing metric-based queries.
 
+<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/amql-overview.png" width="1840" height="664"/>
+
+
 AMQL is designed for data engineers, data analysts, analytics engineers, or anyone who works with analytics queries and want **better reusability, composability, development productivity** than currently possible with existing tools.
 
 AMQL allows you to quickly implement analytics use cases that are typically complicated in SQL. Things like Percent of Total, Nested Aggregations, Level of Details, among other things.
