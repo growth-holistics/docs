@@ -11,9 +11,9 @@ Aggregate Awareness is now in closed beta. [Request beta access](https://form.jo
 
 ## Introduction
 
-Aggregate Awareness is a query performance optimization functionality by Holistics. It inspects the query sent from Holistics BI and **intelligently rewrites the query to use the smaller, pre-aggregated table** instead of the raw table.
+Aggregate Awareness is a query performance optimization functionality by Holistics. It inspects the query sent from Holistics BI and **intelligently rewrites the query to use the smaller, pre-aggregated tables** instead of the raw tables.
 
-This results in less rows scanned, hence **improving both performance & cost while maintaining query accuracy**.
+This results in fewer rows scanned, hence **improving both performance & cost while maintaining query accuracy**.
 
 The aggregated tables can be either built using Aggregate Awareness, or using external transformation tools (dbt, Airflow, Dagster).
 
