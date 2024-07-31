@@ -488,12 +488,22 @@ Depending on the measure type being used in pre-aggregate and whether or not you
   - avg
 - In the case of `avg`, you can actually split it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
 
-## Holistics Persistence Behaviors
+## Holistics Persistence
 :::info INFO
-This section provides more details about the behaviors of **Holisticse Persistences** (`FullPersistence` and `IncrementalPersistence`).  
+This section provides more details about **Holisticse Persistences** (`FullPersistence` and `IncrementalPersistence`).  
 * To learn about setting up Holistics Persistence, please refer to [the section above](#creating-aggregated-tables-using-holistics-persistence).
-* These behaviors are **not** relevant to `ExternalPersistence` ([ref](#working-with-pre-aggregated-tables-built-externally)).
+* These details are **not** relevant to `ExternalPersistence` ([ref](#working-with-pre-aggregated-tables-built-externally)).
 :::
+
+### Configuring Holistics Persistence
+`PreAggregate` supports configuring `persistence` using `FullPersistence` and `IncrementalPersistence`.  
+
+In fact, these types of persistence configs are the same of those used for [Query Model Persistence](/docs/persistence).  
+Thus, you can refer to these doc sections to configure the Holistics Persistence of your Pre-Aggregates:
+* [AML Persistence](/as-code/aml/persistence) (AML Syntax Reference)
+    * **Note**: `on_cascade` is not relevant (not applicable) to Pre-Aggregate Persistence.
+* [Types of persistence config](/docs/persistence#types-of-persistence-config)
+* [Persistence Table Optimizations](/docs/persistence#persistence-table-optimizations)
 
 ### Uniqueness of Persisted Tables
 Holistics generates a key for each Pre-Aggregate based on its semantics. When running a Persistence, Holistics would associate that key to the persisted table.  
