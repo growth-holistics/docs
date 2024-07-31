@@ -78,7 +78,15 @@ module.exports = {
       items: [
         "docs/data-model",
         "docs/table-models",
-        "docs/query-models",
+        {
+          type: "category", 
+          label: "Query Models",
+          link: {type: "doc", id: "docs/query-models"},
+          items: [
+            "docs/modeling/persistence",
+            "docs/modeling/query-parameters",
+          ]
+        },
         "docs/relationships",
         "docs/model-fields",
         "docs/data-types",
@@ -105,16 +113,14 @@ module.exports = {
         "docs/modeling/non-additive-metrics",
       ]
     },
-    {
-      type: "category",
-      label: "Other Modeling Topics",
-      items: [
-        "docs/modeling/query-parameters",
-        "docs/modeling/persistence",
-        "docs/modeling/query-syntax",
-        // "guides/handle-nested-json",
-      ],
-    },
+    // {
+    //   type: "category",
+    //   label: "Other Modeling Topics",
+    //   items: [
+    //     "docs/modeling/query-syntax",
+    //     "guides/handle-nested-json",
+    //   ],
+    // },
     {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
     {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
@@ -570,7 +576,7 @@ module.exports = {
   "as-code/aml/examples" ,
     {
       type: "category",
-      label: "Types of Data Model",
+      label: "AML Models",
       link: { type: "doc", id: "as-code/aml/model" },
       items: [
         "as-code/aml/table-model",

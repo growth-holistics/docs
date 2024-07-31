@@ -12,16 +12,18 @@ slug: /docs/query-parameters
   and watch it with your favorite video player!
 </video>
 
-## Concept
+## Introduction
 
 When creating analytics queries, we often want the SQL query to be more dynamic based on user input. This allows for building complex analytics queries, reusing queries, and improving query performance.
 
 Holistics now offers the "**Query Parameters**" feature that supports this functionality. Query Parameters allow business users or end-users to apply values to a dashboard filter, which are then passed into the SQL definition of a model at runtime.
 
-## How to set up Query Parameters
+## Set up Query Parameters
+
 :::warning Limitation
-Query Parameters cannot currently be used in **`SQL definitions of Dimensions and Measures`**.
+At the moment, Query Parameters **`cannot be used in SQL definitions of Dimensions and Measures`**.
 :::
+
 Assume you have a model called `orders_listing` with a fixed condition on the `created_at` column, as shown below:
 
 ```jsx
@@ -43,7 +45,12 @@ Model orders_listing {
 }
 ```
 
-### Step 1: Define Parameters in the Model
+Setting up Query Parameters involve three steps:
+1. Define Parameters in the Model
+2. Modify your Query to use Parameters
+3. Use Parameters via a Dashboard Filter
+
+### 1. Define Parameters in the Model
 
 Within your model, define a field called `param` similar to how you define a dimension or measure. The param can be one of the following types:
 
@@ -61,7 +68,7 @@ param created_at_param {
 }
 ```
 
-### Step 2: Modify your Query to use Parameters
+### 2. Modify your Query to use Parameters
 
 Incorporate the parameter into your query using the following syntax:
 ```jsx
@@ -99,7 +106,7 @@ SELECT *
 FROM orders_partitioned
 ```
 
-### Step 3: Use Parameters via a Dashboard Filter
+### 3. Use Parameters via a Dashboard Filter
 
 The final step involve:
 
@@ -150,7 +157,7 @@ In the last case, if the user does not select any filter value, Holistics remove
 The filter tag `{% filter %}` is designed to be optional. If no filter values are provided, it will entirely skip the filter instead of requiring a value.
 :::
 
-## How to set up Suggestion Values for Parameters?
+## Set up Suggestion Values for Parameters
 
 When creating a parameter, you might notice that the parameter does not have any suggested values. To provide a list of suggestions, you need to set up suggestion values at the dashboard-filter level.
 
@@ -163,7 +170,7 @@ To do this:
 
 Example: The suggestion list is derived from the "Product" dimension, and the chosen value is passed to the "Product Param" parameter.
 
-## How to set up Dynamic Dimension with Parameters?
+## Set up Dynamic Dimension with Parameters
 Assuming that you have a model `model_with_2_dims` with 2 dimensions: `dim1` and `dim2`. You want your users to be able choose an option from a few selected values, then dynamically select `dim1` or `dim2` based on that input during runtime.
 
 ```jsx
@@ -173,9 +180,13 @@ Model model_with_2_dims {
 }
 ```
 
-This can be done following the steps below.
+This can be done following in four steps:
+1. Create a query model with a parameter
+2. Add the dynamic dimension
+3. Add the parameter to the SQL query
+4. Add the query model to the dataset
 
-### Step 1: Create a query model with a parameter
+### 1. Create a query model with a parameter
 You need to create a new query model to contain the parameter and the dynamic dimension. Then define a parameter to be exposed to end users:
 
 ```jsx
@@ -194,7 +205,7 @@ Model model_with_dynamic_dim {
 }
 ```
 
-### Step 2: Add the dynamic dimension
+### 2. Add the dynamic dimension
 ```jsx
 Model model_with_dynamic_dim {
   // ...
@@ -207,7 +218,7 @@ Model model_with_dynamic_dim {
 }
 ```
 
-### Step 3: Add the parameter to the SQL query
+### 3. Add the parameter to the SQL query
 ```jsx
 Model model_with_dynamic_dim {
   query: @sql
@@ -223,7 +234,7 @@ Model model_with_dynamic_dim {
 
 Notice the original model with 2 dimensions in the from clause of the SQL query.
 
-### Step 4: Add the query model to the dataset
+### 4. Add the query model to the dataset
 You can now just add the `model_with_dynamic_dim` to the orginal dataset that contains `model_with_2_dims` and your users can now use the dynamic dimension!
 
 The full code for the `model_with_dynamic_dim` is as followed:

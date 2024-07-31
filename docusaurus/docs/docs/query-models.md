@@ -7,7 +7,7 @@ description: "Go beyond what is provided in your database. Use Query Model to en
 
 When you have duplicate SQL logic in multiple reports, or a slow-running complex SQL query you want to speed up performance, one possible solution is to pre-transform the data and centralize the logic. Query Model is designed to help with that use case.
 
-In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQL `SELECT` statements that perform data transformations on other tables/models. Think of query model as a **view** (or **materialized view**) in your database.
+In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQL `select` statements that perform data transformations on other tables/models. Think of query model as a **view** (or **materialized view**) in your database.
 
 **Benefits:**
 - **Query performance:** Pre-aggregate large query that scan many rows into smaller table for performance improvement.
@@ -55,7 +55,7 @@ Model model_name {
 
   models: [model_a, model_b]
   query: @sql 
-    SELECT 
+    select 
       {{ #model_a.field_name }} 
     FROM {{ #model_a }};;
 
@@ -96,7 +96,7 @@ To turn on Persistence for your AML Model, add `persistence` param to your query
   data_source_name: 'demodata'
   owner: 'analyst@holistics.io'
 
-  query: @sql SELECT * FROM ecommerce.orders ;;
+  query: @sql select * FROM ecommerce.orders ;;
 
   // Specify persistence mode here
   persistence: FullPersistence {
@@ -204,28 +204,28 @@ values={[
 
 ```sql
 # 'order_aggregated' model
-SELECT
+select
   order_date,
-  COUNT(*) AS order_count
-FROM orders
+  count(*) as order_count
+from orders
 
-GROUP BY 1
+group by 1
 
 # Apply "Order Date = '2024-01-01'" filter from dashboard
-WITH order_aggregated AS (
-  SELECT
+with order_aggregated as (
+  select
     order_date,
-    COUNT(*) AS order_count
-  FROM orders
+    count(*) as order_count
+  from orders
 
-  GROUP BY 1  
+  group by 1  
 )
 
-SELECT
+select
   order_date,
   order_count
-FROM order_aggregated
-WHERE order_date = '2024-01-01'  # Filter outside of CTE
+from order_aggregated
+where order_date = '2024-01-01'  # Filter outside of CTE
 ```
 </TabItem>
 
@@ -233,27 +233,27 @@ WHERE order_date = '2024-01-01'  # Filter outside of CTE
 
 ```sql
 # 'order_aggregated' model
-SELECT
+select
   order_date,
-  COUNT(*) as order_count
-FROM orders
-WHERE {% filter(order_date_param) %} orders.order_date {% end %}
-GROUP BY 1
+  count(*) as order_count
+from orders
+where {% filter(order_date_param) %} orders.order_date {% end %}
+group by 1
 
 # Apply "Order Date = '2024-01-01'" filter from dashboard
-WITH order_aggregated AS (
-  SELECT
+with order_aggregated as (
+  select
     order_date,
-    COUNT(*) AS order_count
-  FROM orders
-  WHERE order_date = '2024-01-01'  # Filter inside of CTE
-  GROUP BY 1  
+    count(*) as order_count
+  from orders
+  where order_date = '2024-01-01'  # Filter inside of CTE
+  group by 1  
 )
 
-SELECT
+select
   order_date,
   order_count
-FROM order_aggregated
+from order_aggregated
 ```
 
 </TabItem>
@@ -283,7 +283,7 @@ with base as (
     , current_date - max( {{ #o.order_created_date }}) as days_from_last_order
   from {{ #orders_master oi }}
   left join {{ #ecommerce_orders o }} on {{ #o.id }} = {{ #oi.order_id }}
-  GROUP BY 1
+  group by 1
 )
 
 select

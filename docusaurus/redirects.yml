@@ -827,8 +827,6 @@ redirects:
     dst: /docs/persistence
   - src: /docs/model-dependency
     dst: /docs/query-models#model-dependencies
-  - src: /docs/query-syntax
-    dst: https://docs-v2.holistics.io/docs/query-syntax
 
   - src: /docs/azure-active-directory
     dst: /docs/sso-integration-with-azure
@@ -1128,3 +1126,7 @@ redirects:
 
   - src: /as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-client
     dst: /docs/canvas-dashboard/build-resuable-dashboards-for-multiple-client
+
+  # Rearrange Query model-related docs
+  - src: /docs/query-syntax
+    dst: /as-code/aml/query-model#query-syntax
