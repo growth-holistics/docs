@@ -19,8 +19,8 @@ When creating analytics queries, we often want the SQL query to be more dynamic 
 Holistics now offers the "**Query Parameters**" feature that supports this functionality. Query Parameters allow business users or end-users to apply values to a dashboard filter, which are then passed into the SQL definition of a model at runtime.
 
 ## How to set up Query Parameters
-:::warning Limitation
-Query Parameters cannot currently be used in **`SQL definitions of Dimensions and Measures`**.
+:::tip Knowledge Checkpoint
+Query Parameters syntax can only be used in **`SQL definitions of a Query Model`**. To use it for **Dimensions/Measures** please see this guide: https://docs.holistics.io/docs/query-parameters#how-to-set-up-dynamic-dimension-with-parameters
 :::
 Assume you have a model called `orders_listing` with a fixed condition on the `created_at` column, as shown below:
 
