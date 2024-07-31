@@ -7,7 +7,7 @@ toc_max_heading_level: 2
 ---
 
 :::info
-Themes is available to customers with access to Canvas Dashboard. If you don’t see the Canvas Dashboard in your account, please sign up here: **[Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)**
+Themes is available in Canvas Dashboard. Canvas Dashboard is now generally available to customers using [Holistics 4.0](/as-code/3.0-vs-4.0#what-is-holistics-40-as-code).
 :::
 
 ## Introduction
