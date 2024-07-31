@@ -3,7 +3,12 @@ title: AML Persistence
 description: Reference for Query Model persistence Syntax
 ---
 
-## Persistence settings in model
+:::tip Persistence can be found in
+- [Query Model](/docs/persistence)
+- [Pre-Aggregate](/docs/aggregate-awareness#creating-aggregated-tables-using-holistics-persistence)
+:::
+
+## Persistence settings
 
 ### Syntax format
 
@@ -29,7 +34,8 @@ persistence: FullPersistence | IncrementalPersistence {
 | view_name          | optional          | If specified, the persisted table will have this name. If not, Holistics will automatically generate a name for the table.                  |
 | incremental_column | optional/required | Values of this column will be used to check for new records. Only required in `IncrementalPersistence`                                      |
 | primary_key        | optional/required | Holistics will refer to this column to replaced changed records in the current persisted table.Only required in `IncrementalPersistence`    |
-| on_cascade         | optional          | Specify the behavior of a model persistence when being triggered by a downstream model. Options: `rebuild`, `reuse`. Default: `rebuild` |
+| on_cascade         | optional          | Specify the behavior of a model persistence when being triggered by a downstream model. Options: `rebuild`, `reuse`. Default: `rebuild`. [Learn more](/docs/persistence#flow-based-cascading-persistence) |
+| custom_ddl         | optional          | By declaring the `custom_ddl` (Custom Data Definition Language) in a persistence config, you can customize the way the persistence table is created in your Data Warehouse. [Learn more](/docs/persistence#persistence-table-optimizations) |
 
 
 ### FullPersistence
