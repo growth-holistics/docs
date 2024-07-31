@@ -78,7 +78,15 @@ module.exports = {
       items: [
         "docs/data-model",
         "docs/table-models",
-        "docs/query-models",
+        {
+          type: "category", 
+          label: "Query Models",
+          link: {type: "doc", id: "docs/query-models"},
+          items: [
+            "docs/modeling/persistence",
+            "docs/modeling/query-parameters",
+          ]
+        },
         "docs/relationships",
         "docs/model-fields",
         "docs/data-types",
@@ -105,16 +113,14 @@ module.exports = {
         "docs/modeling/non-additive-metrics",
       ]
     },
-    {
-      type: "category",
-      label: "Other Modeling Topics",
-      items: [
-        "docs/modeling/query-parameters",
-        "docs/modeling/persistence",
-        "docs/modeling/query-syntax",
-        // "guides/handle-nested-json",
-      ],
-    },
+    // {
+    //   type: "category",
+    //   label: "Other Modeling Topics",
+    //   items: [
+    //     "docs/modeling/query-syntax",
+    //     "guides/handle-nested-json",
+    //   ],
+    // },
     {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
     {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
@@ -153,65 +159,30 @@ module.exports = {
         ],
     },
 
-    // ===== Version Control & CI/CD =====
-    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
-    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
-    "as-code/git-version-control/branch-management",
-    "as-code/git-version-control/version-restore",
-    "as-code/git-version-control/resolve-merge-conflicts",
-    "as-code/git-version-control/external-git",
-    "as-code/git-version-control/code-review",
-    {
-      type: "category",
-      label: "Continuous Integration & Deployment (CI/CD)",
-      items: [
-        "docs/continuous-integration/index",
-        "docs/continuous-integration/dbt-holistics-validation",
-        "docs/continuous-integration/dynamic-dev-prod-environment",
-        "docs/continuous-integration/pr-workflow-auto-deploy",
-      ],
-    },
-    // Git basic?
-    
-    // ===== Data Exploration =====
-    {type: "html", value: "<b>Data Exploration<b>", className: "title"},
-    {type: "doc", id: "docs/data-exploration-actions"},
-    {type: "doc", label: "Explore with SQL", id: "docs/query-editor"},
-    {type: "doc", label: "Explore with AQL", id: "as-code/aql/getting-started"},
-    
     // ===== Reporting =====
     {type: "html", value: "<b>Reporting<b>", className: "title"},
+    {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
+    
     {
       type: "category",
       label: "Build Dashboards",
       items: [
-        // {
-        //   type: "category",
-        //   label: "Dashboard Overview",
-        //   items: [
-        //     "docs/dashboard-intro",
-        //     "docs/widget-types", 
-        //     "docs/add-widget",
-        //     "docs/interact-with-dashboard",
-        //   ],
-        // },
         "docs/dashboards/dashboards",
         "docs/drill-through",
         "docs/date-drills",
-        // 'docs/dashboards/disable-dashboard-autorun'
       ],
     },
     {
       type: "category",
       label: "Canvas Dashboard",
       items: [
-       "as-code/canvas-dashboard/intro-canvas-dashboard",
-       "as-code/canvas-dashboard/create-edit-canvas-dashboard",
-       "as-code/canvas-dashboard/interact-with-canvas-dashboard",
-       "as-code/canvas-dashboard/dashboard-themes",
-       "as-code/canvas-dashboard/reusable-components",
-       "as-code/canvas-dashboard/build-similar-dashboards",
-       "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+       "docs/canvas-dashboard/intro",
+       "docs/canvas-dashboard/create-edit-canvas-dashboard",
+       "docs/canvas-dashboard/interact-with-canvas-dashboard",
+       "docs/canvas-dashboard/dashboard-themes",
+       "docs/canvas-dashboard/reusable-components",
+       "docs/canvas-dashboard/build-similar-dashboards",
+       "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
       ]
     },
     {
@@ -268,6 +239,26 @@ module.exports = {
         "docs/reference-line",
       ],
     },
+
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
+    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
+    {type: "doc", id: "docs/git-version-control/branch-management"},
+    {type: "doc", id: "docs/git-version-control/version-restore"},
+    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
+    {type: "doc", id: "docs/git-version-control/external-git"},
+    {type: "doc", id: "docs/git-version-control/code-review"},
+    {
+      type: "category",
+      label: "Continuous Integration & Deployment (CI/CD)",
+      items: [
+        "docs/continuous-integration/index",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/pr-workflow-auto-deploy",
+      ],
+    },
+    // Git basic?
 
     // ===== Data Sharing =====
     {type: "html", value: "<b>Data Sharing<b>", className: "title"},
@@ -585,7 +576,7 @@ module.exports = {
   "as-code/aml/examples" ,
     {
       type: "category",
-      label: "Types of Data Model",
+      label: "AML Models",
       link: { type: "doc", id: "as-code/aml/model" },
       items: [
         "as-code/aml/table-model",
@@ -810,16 +801,16 @@ module.exports = {
         },
       ],
     },
-    {
-      type: "category",
-      label: "Dashboard Building",
-      items: [
-        "as-code/canvas-dashboard/reusable-components",
-        "as-code/canvas-dashboard/build-similar-dashboards",
-        "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-        "as-code/aml/use-cases/build-multiple-pre-aggregates",
-      ]
-    },
+    // {
+    //   type: "category",
+    //   label: "Dashboard Building",
+    //   items: [
+    //     // "as-code/canvas-dashboard/reusable-components",
+    //     // "as-code/canvas-dashboard/build-similar-dashboards",
+    //     // "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+       
+    //   ]
+    // },
     
     {
       label: "Reporting Use Cases",
@@ -920,6 +911,7 @@ module.exports = {
         'guides/performance/optimizations',
         'guides/performance/troubleshooting',
         'guides/performance/faqs',
+        "as-code/aml/use-cases/build-multiple-pre-aggregates",
       ],
     },
     {

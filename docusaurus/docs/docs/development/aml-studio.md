@@ -34,7 +34,7 @@ For more information, please refer to the dedicated [Development & Production mo
 
 Right next to the Production - Development toggle is the working branch selector. From here you will know which branch of the code you are on, and you can also create new branches.
 
-For more information, please refer to the dedicated [Branch Management](/as-code/git-version-control/branch-management#create-branch) document.
+For more information, please refer to the dedicated [Branch Management](/docs/git-version-control/branch-management#create-branch) document.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-branches.png" width="70%"/>
 
@@ -69,7 +69,7 @@ Two main panels of this screen are the **navigation tree** on the left, and the 
 
 Project Settings is the next item on the leftmost bar of your workspace.
 
-Project Settings screen is where you manage high level settings for your AML Project. For now, the only setting is to link/unlink your current AML Project with an external Git provider, like GitHub or GitLab. For more details, please refer to the dedicated [External Git](/as-code/git-version-control/external-git.md) document.
+Project Settings screen is where you manage high level settings for your AML Project. For now, the only setting is to link/unlink your current AML Project with an external Git provider, like GitHub or GitLab. For more details, please refer to the dedicated [External Git](/docs/git-version-control/external-git.md) document.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-settings.png" width="2114" height="730"/>
 
@@ -80,9 +80,9 @@ Source Control is the final item on the leftmost bar of your workspace.
 
 The Source Control screen is where you perform high-level operations with your code base, for example:
 
-- [Version Restore](/as-code/git-version-control/version-restore#version-restore)
-- Review and [discard changes](/as-code/git-version-control/version-restore#discard-changes)
-- [Delete branches](/as-code/git-version-control/branch-management#delete-branch)
+- [Version Restore](/docs/git-version-control/version-restore#version-restore)
+- Review and [discard changes](/docs/git-version-control/version-restore#discard-changes)
+- [Delete branches](/docs/git-version-control/branch-management#delete-branch)
 
 For more details about each operation, please refer to the dedicated docs.
 
@@ -168,7 +168,7 @@ Since Holistics follows the "Infrastructure as Code" paradigm, objects like mode
 | ------------------------ | ----------------------------------------------------------------------------------- |
 | model_name.model.aml     | [Data Model](/docs/data-model)                                                      |
 | dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                           |
-| dashboard_name.page.aml  | [Canvas Dashboard](/as-code/canvas-dashboard/)                                      |
+| dashboard_name.page.aml  | [Canvas Dashboard](/docs/canvas-dashboard/intro)                                      |
 | relationships.aml        | [Model Relationships](/docs/relationships)                                          |
 | schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#create-persistence-schedule) |
 | file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.           |

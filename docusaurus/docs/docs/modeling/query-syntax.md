@@ -2,13 +2,14 @@
 title: "Model Field Expression"
 ---
 
+<!-- Merged content into Query Models, AML Query Models and AML Fields docs -->
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Holistics Expression](/docs/expression/intro.md)
 :::
 
 ## Syntaxes
-
 
 While Holistics uses SQL as our underlying, final query language, we extend SQL to add our own little language on top. This page talks about the different syntax we put on top of SQL, and how they will be translated back to SQL.
 
@@ -86,7 +87,7 @@ When defining custom dimensions or measures, to refer to a dimension or measure 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png" width="912" height="591" />
 
-### {{#SOURCE.column_name }} syntax usage
+### {{#SOURCE.column_name}} syntax usage
 
 :::info
 This syntax is mostly used to create [4.0 Field definitions](/as-code/aml/field).

@@ -35,7 +35,7 @@ AMQL is Holistics's modeling and querying language. It consists of 2 inter-conne
 - **AML:** A declarative language used to describe data semantic model and business metrics.
 - **AQL:** A query language that leverages models defined in AML, to query SQL databases in a higher abstraction manner.
 
-## [Git Integration (Holistics 4.0)](/as-code/git-version-control/index)
+## [Git Integration (Holistics 4.0)](/docs/git-version-control/index)
 Your Holistics code base is now powered by Git, a version control system that allows users to track every change, create separate branches for development, and conduct code reviews.
 
 ## [Data Exploration](/docs/how-data-exploration-works)

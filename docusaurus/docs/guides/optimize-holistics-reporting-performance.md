@@ -23,8 +23,8 @@ In general, fewer data points will lead to
 * Faster visualization rendering on the end-user's browser
 
 Here are some ways you can reduce the number of data points on a report:
-* **Apply [Filtering](/docs/data-exploration-actions#filtering-data)**
-* **Apply [Limit](/docs/data-exploration-actions#limiting-data)**
+* **Apply [Filtering](/docs/data-exploration#filtering-data)**
+* **Apply [Limit](/docs/data-exploration#limiting-data)**
   * To control the default Limit, go to Admin Settings -> `Visualization` -> `Default Records Limit`
 * **Limit the number of series on a chart**: in Visualization Settings, go to `Styles` -> `Group small values into "Other"`
   * See [Line chart example](/docs/charts/line-chart#use-low-cardinality-dimension-in-legend)

@@ -130,5 +130,5 @@ const extended_users2 = users.extend({
 ## Use-cases
 
 - Define a set of variables and reuse them in multiple places
-- [Build a Dashboard with Multiple Similar Charts](/as-code/canvas-dashboard/build-similar-dashboards)
+- [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)
 

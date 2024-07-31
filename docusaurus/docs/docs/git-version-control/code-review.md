@@ -5,11 +5,11 @@ description: "Link Holistics project to GitHub/GitLab"
 
 ## Introduction
 
-After [connecting to an external Git repository](/as-code/git-version-control/external-git), to make full use of you new setup, you can enforce a pull request & code review process. 
+After [connecting to an external Git repository](/docs/git-version-control/external-git), to make full use of you new setup, you can enforce a pull request & code review process. 
 
 ## Example workflow with Code Review
 
-Aside from the steps in the [default workflow](/as-code/git-version-control#high-level-workflow) with version control in Holistics, the code review process should happen before **Deployment**.
+Aside from the steps in the [default workflow](/docs/git-version-control#high-level-workflow) with version control in Holistics, the code review process should happen before **Deployment**.
 
 <img alt="The workflow when using AML studio with External Git repository" title="" src="https://cdn.holistics.io/docs/external-git/aml-git-workflow.png" width="5120" height="2436" />
 

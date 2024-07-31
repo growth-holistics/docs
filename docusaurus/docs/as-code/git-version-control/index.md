@@ -1,6 +1,6 @@
 ---
 title: "Version Control with Git"
-slug: "/as-code/git-version-control"
+slug: "/docs/git-version-control"
 description: "Empower your Holistics codebase with Git. Perform code branching and conduct change reviews for a more effective analytics development workflow."
 ---
 
@@ -34,7 +34,7 @@ Simply go to Modeling 4.0 > Settings tab > click "Enable Git Workflow".
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/enable-git-workflow.png" width="832" height="275" />
 
-By default, Holistics will use a **System Repository** to keep track of code changes. You can also [connect to an external repository](/as-code/git-version-control/external-git) that you manage yourself.
+By default, Holistics will use a **System Repository** to keep track of code changes. You can also [connect to an external repository](/docs/git-version-control/external-git) that you manage yourself.
 
 ## High-level Workflow
 
@@ -42,11 +42,11 @@ A typical workflow in AML Studio involves the following operations:
 
 1. **Enable Development Mode:** In **Modeling 4.0** page, the **Production** mode is a "read-only" mode where you will see codes in the `master` branch which was already deployed to production. To start making changes, simply toggle to **Development mode**.
 
-2. [**Prepare your branch**](/as-code/git-version-control/branch-management): 
+2. [**Prepare your branch**](/docs/git-version-control/branch-management): 
     - **Work on an existing branch:** In case you return to work on an existing branch, and the branch's code is already out-dated comparing to production, you will need to click **Pull from production** to update your branch.
     - **Create a new branch:** You can also create a new branch out of the `master` branch to have access to the most up-to-date code, or create a new branch out of a development branch to further test your ideas.
 
-3. **Make changes & record changes**: After making changes in your code base, you need to **Commit and Push** to record the changes to your code base. You can easily **abort the changes** that you have not committed, or even [**restore**](/as-code/git-version-control/version-restore) a previously committed version.
+3. **Make changes & record changes**: After making changes in your code base, you need to **Commit and Push** to record the changes to your code base. You can easily **abort the changes** that you have not committed, or even [**restore**](/docs/git-version-control/version-restore) a previously committed version.
 
 4. [**Validate Reports**](/docs/development/reporting-validation): Before deploying your new changes to Production, it is advisable to use the **Report Validation** feature to check if the changes have broken any downstream reports.
 
@@ -54,8 +54,8 @@ A typical workflow in AML Studio involves the following operations:
 
 In reality, the development workflow may not be so straight-forward. Here are some other operations that you may need to know about:
 
-- [**Restore a version**](/as-code/git-version-control/version-restore)
-- [**Resolve merge conflicts**](/as-code/git-version-control/resolve-merge-conflicts)
+- [**Restore a version**](/docs/git-version-control/version-restore)
+- [**Resolve merge conflicts**](/docs/git-version-control/resolve-merge-conflicts)
 
 
 ## Mechanism
@@ -66,7 +66,7 @@ The version control feature of Holistics is powered by **Git**. Behind the scene
 - **User Repository**: A Holistics-managed repository for each user.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
-You can either use Holistics' default repository, or [connect to your own external Git repository](/as-code/git-version-control/external-git):
+You can either use Holistics' default repository, or [connect to your own external Git repository](/docs/git-version-control/external-git):
 
 <details open><summary><b>Without External Git repository</b></summary>
 <p>
