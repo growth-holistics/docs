@@ -6,7 +6,6 @@ sidebar_label: 'Table Model'
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Table Model](/docs/table-models)
-- [Create an AML Table Model](/docs/table-models#creating-a-40-table-model)
 :::
 
 <!-- ## Intro
@@ -49,23 +48,26 @@ Model model_name {
 }
 ``` -->
 
+## Introduction
+
+[Table Model](/docs/table-models) defines a data model that sits on top of a SQL table.
+
+
 ## Parameter definition
 
 Parameter name      | Description
 --------------      | ------------
-import              | Add files to a model
-models              | Add models to be used in the querying
-type                | Model type (whether it is Table model or SQL model)
-label               | Specifies how the model will appear in the Ready-to-explore Dataset
-description         | Add model description
+type                | Model type: `'table'` for Table Model, `'query'` for Query Model
+label               | User-friendly name for the model that appears in the Dataset exploration UI
+description         | Description of the model. Support Markdown.
+data_source_name    | The database on which Holistics will execute the SQL generated from this model
 owner               | Define who should be in charge of managing the current model
-table_name          | Changes the SQL table on which a model is based
-data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)
+table_name          | Path to the table underlying this model, in the form: `'"schema_name"."table_name"'`
 dimension           | Define a dimension.
 measure             | Define a measure.
 
-## Example Code
 
+## Code Example
 
 ```jsx
 Model users {
