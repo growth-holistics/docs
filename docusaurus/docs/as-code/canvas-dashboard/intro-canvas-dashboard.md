@@ -44,7 +44,7 @@ Canvas Dashboard is in Beta development phase. To get access:
 
 ### What’s the difference between Canvas Dashboard and Dashboard 3.0?
 
-<table>
+<table style={{width: '100%', tableLayout: 'auto'}}>
   <thead>
     <tr>
       <th></th>
@@ -54,7 +54,7 @@ Canvas Dashboard is in Beta development phase. To get access:
   </thead>
   <tbody>
     <tr>
-        <td colspan="3" style={{ backgroundColor: 'beige' }}><b>Development</b></td>
+        <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Development</b></td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }} >Layout</td>
@@ -78,11 +78,11 @@ Canvas Dashboard is in Beta development phase. To get access:
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Development experience</td>
-      <td>Develop dashboard in Modeling layer<br/>Changes are applied after deploying to production</td>
+      <td>Develop dashboard in Modeling layer<br/>Changes are applied after publishing to production</td>
       <td>Develop dashboard in Reporting layer<br/>Changes are automatically applied</td>
     </tr>
     <tr>
-        <td colspan="3" style={{ backgroundColor: 'beige' }}><b>View & Interaction</b></td>
+        <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>View & Interaction</b></td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Responsiveness & Scaling</td>
@@ -101,8 +101,8 @@ Canvas Dashboard is in Beta development phase. To get access:
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Drill-through</td>
-      <td>Coming soon in Q2 2024</td>
-      <td>Support Drill-through between multiple Dashboard 3.0</td>
+      <td>Coming soon in Q3 2024</td>
+      <td>Support Drill-through between multiple Dashboards 3.0</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Export</td>
@@ -135,4 +135,4 @@ Canvas Dashboard is in Beta development phase. To get access:
 
 ### We're currently using Dashboard 3.0. What will happen to our existing dashboards when we gain access to Canvas Dashboard?
 
-There will be no changes. All existing Dashboard 3.0 remain unaffected. You can continue to create new Dashboard 3.0 in the Reporting layer as usual.
+There will be no changes. All existing Dashboards 3.0 remain unaffected. You can continue to create new Dashboard 3.0 in the Reporting layer as usual.
