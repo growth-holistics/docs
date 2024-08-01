@@ -142,6 +142,56 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
       <td>"cover", "contain"</td>
     </tr>
     <tr>
+      <td><code>canvas.border.border_width</code></td>
+      <td>Sets the width of the canvas border</td>
+      <td>Number, String, or DetailedSpacing object</td>
+    </tr>
+    <tr>
+      <td><code>canvas.border.border_radius</code></td>
+      <td>Sets the roundness of the canvas corners</td>
+      <td>Number, String, or DetailedRadius object</td>
+    </tr>
+    <tr>
+      <td><code>canvas.border.border_color</code></td>
+      <td>Sets the color of the canvas border</td>
+      <td>Any valid color value</td>
+    </tr>
+    <tr>
+      <td><code>canvas.border.border_style</code></td>
+      <td>Sets the style of the canvas border</td>
+      <td>"none", "solid", "dotted", "dashed", "inset", "outset", "ridge", "groove", "double"</td>
+    </tr>
+    <tr>
+      <td><code>canvas.background.bg_color</code></td>
+      <td>Sets the background color of the canvas</td>
+      <td>Any valid color value</td>
+    </tr>
+    <tr>
+      <td><code>canvas.background.bg_image</code></td>
+      <td>Sets the URL for a background image</td>
+      <td>Valid image URL</td>
+    </tr>
+    <tr>
+      <td><code>canvas.background.bg_repeat</code></td>
+      <td>Determines how the background image repeats</td>
+      <td>false, true, "x", "y", "space", "round"</td>
+    </tr>
+    <tr>
+      <td><code>canvas.background.bg_size</code></td>
+      <td>Determines how the background image is sized</td>
+      <td>"cover", "contain"</td>
+    </tr>
+    <tr>
+      <td><code>canvas.shadow</code></td>
+      <td>Sets the shadow effect of the canvas</td>
+      <td>"none", "sm", "md", "lg"</td>
+    </tr>
+    <tr>
+      <td><code>canvas.opacity</code></td>
+      <td>Sets the opacity of the canvas</td>
+      <td>Number between 0 and 1</td>
+    </tr>
+    <tr>
       <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Block Theme</b></td>
     </tr>
     <tr>
