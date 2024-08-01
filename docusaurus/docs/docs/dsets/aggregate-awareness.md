@@ -345,11 +345,13 @@ In this section, we will explore the capabilities of Holistics Aggregate Awarene
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-dimension-awareness.png" width="1600" height="2104" alt="Use cases - Dimension awareness" />
 
 
-### Join-awareness based on foreign key
+### Join awareness (automatic Join substitution)
 
-Aggregate Awareness is also smart enough to perform aggregations with relationship joins if the pre-aggregated table contains the foreign key.
+Aggregate Awareness is also smart enough to perform aggregations with relationship joins if the Pre-Aggregate
+* contains the foreign key of a Many-to-One relationship
+* and is on the "Many" side of that relationship
 
-For example, assume we pull in `user_id` to the aggregated table with a relationship to the `users` model.
+For example, let's say in our Pre-Aggregate, we add the dimension `transactions.user_id` which has a Many-To-One relationship to the `users` model.
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-add-users-table.png" width="1600" height="1195" alt="Use cases - Join awareness - Add a foreign key to the pre-aggregated table" />
 
@@ -358,7 +360,7 @@ Dataset ecommerce {
   //... other settings
   models: [
     transactions,
-    users // ADD THIS
+    users
   ]
 
   pre_aggregates: {
@@ -380,13 +382,13 @@ Dataset ecommerce {
 }
 
 //------------------------------------------------------------
+// Existing setup
 
 Model transactions {
   //... other settings
   table_name: 'raw_transactions'
 }
 
-// ADD THIS
 Model users {
   //... other settings
   dimension gender
@@ -401,6 +403,8 @@ The following queries will automatically use the pre-aggregated table and perfor
 
 - Count transactions by gender
 - Count transactions by country, age_group
+
+even when your pre-aggregate does not contain gender, country, or age_group dimensions!
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-query-with-pre-aggregate-and-join-kuzqdhgvxqbntwrj.png" width="1600" height="2018" alt="Use cases - Join awareness - Query with pre-aggregate and join with foreign key to extend the dimension awareness capability" />
 
@@ -566,7 +570,7 @@ We recommend that you put the coarser-grained pre-aggregates before the finer-gr
 
 ### How can I use my existing AQL Measure in PreAggregate Measure?
 
-Currently, Holistics has not supported pre-aggregate with an AQL measure. But instead, you can pre-aggregate the underlying dimension.
+Currently, Holistics has not supported pre-aggregate with an AQL measure. But instead, you can pre-aggregate by "decomposing" that AQL measure.
 
 For example, the `transactions` model has an AQL measure named `count_transactions`:
 
@@ -601,7 +605,7 @@ Dataset ecommerce {
 ```
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-faq-aql-compatibility.png" width="1600" height="1221" alt="FAQ - How can I use my existing AQL measure in pre-aggregate measure?" />
 
-Instead, we can pre-aggregate using the underlying dimension, which is `transactions.id` in this case:
+Instead, we can decompose the measure into `count` + `ref('transactions', 'id')`:
 
 ```jsx
 Dataset ecommerce {
@@ -622,8 +626,20 @@ Dataset ecommerce {
 }
 ```
 
-What if my AQL Measure is composed of multiple AQL aggregations?
-- As mentioned above, Holistics currently only supports pre-aggregating these [aggregation types](#measures-types-in-pre-aggregate)
+#### What if my AQL measure composes of multiple AQL aggregations?
+**Answer**: As long as you can decompose your AQL measure into the supported [aggregation types](#measures-types-in-pre-aggregate), you can pre-aggregate it.
+
+For example, if you have an AQL measure that has the formular `@aql sum(model.a) * sum(model.b)`, you can decompose it and make 2 meaures in your Pre-Aggregate:
+```jsx
+measure sum_a {
+  for: ref('model', 'a')
+  aggregation_type: 'sum'
+}
+measure sum_b {
+  for: ref('model', 'b')
+  aggregation_type: 'sum'
+}
+```
 
 ### How could I handle timezone when querying with pre-aggregated tables?
 Currently, PreAggregates always use the [organization's timezone](/docs/datetimes/timezones#1-organization-timezone).
