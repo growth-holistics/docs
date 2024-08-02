@@ -46,7 +46,7 @@ dataset abc {
 
 // ---------------------
 // Approach 3: Relationship defined in a separated file
-// File relationship.aml
+// File relationships.aml
 relationship aa {
   ...
 }
@@ -112,9 +112,6 @@ Currently, this feature is available for the following databases:
 - MySQL
 - Microsoft SQL Server
 - Redshift
-
-*Note: At the moment, Automatic Relationship Creation is available in Holistics 3.0 only. It will also be introduced in Holistics 4.0 in the future.*
-
 
 ## Relationship on Composite Keys
 
@@ -190,12 +187,6 @@ If you create table models from those tables, we will rely on the foreign keys (
 
 ### Fan-out issues
 
-:::info Note
-
-This issue will not occur if you define your model measures using [Holistics AML](as-code/get-started#table-model)
-
-:::
-
 When you set relationships between models (many-to-one or one-to-one ), we assume that the fields at the "one" end is already unique.
 
 If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows.
@@ -204,4 +195,4 @@ This would result in the `fan-out error` in the Data Exploration window.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/explore_data/fan-out.png" width="1538" height="274" />
 
-Visit [Cannot combine fields due to fan-out issues?](/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.
+Visit [Cannot combine fields due to fan-out issues?](/docs/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.

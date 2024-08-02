@@ -106,7 +106,7 @@ After generating the unique embed link for the Dashboard, you will see the Embed
 
 Then click Preview to go to **Embedded Analytics Sandbox**.
 
-<img alt="" title="Preview Embed" src="https://cdn.holistics.io/docs/embedded/embedded-link.png" width="924" height="592" />
+<img alt="" title="Preview Embed" src="https://cdn.holistics.io/docs/embedded/enable-embedded.png" width="1982" height="1268" />
 
 ### 3. Generate Embed code with Embedded Analytics Sandbox
 

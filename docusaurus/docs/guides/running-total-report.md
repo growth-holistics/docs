@@ -1,6 +1,6 @@
 ---
-title: "Calculate Running Total (Cumulative Total)"
-description: "How to use the Holistics software to calculate the running or cumulative total of a particular set of data. This involves adding up a series of numbers or sums over a period of time, such as a budget or sales figures, to determine the total amount or value at any given point. The page provides instructions and information on using the Holistics platform's tools and functions to perform this type of calculation, allowing users to easily track and understand the cumulative total of their data over time."
+title: "Calculate Running (Cumulative) Total via SQL"
+description: "Use Holistics to calculate the running or cumulative total of a particular set of data. This involves adding up a series of numbers or sums over a period of time, such as a budget or sales figures, to determine the total amount or value at any given point. The page provides instructions and information on using the Holistics platform's tools and functions to perform this type of calculation, allowing users to easily track and understand the cumulative total of their data over time."
 ---
 
 :::info
@@ -15,7 +15,7 @@ A running total is a common metric to gain insight into how an amount has accumu
 
 ## Use Case
 
-We'll use a simple table `running_total_demo_data` that contains 3 fields: `date`, `sale`, and `product`. There are 1379 rows, dates range from Jan 2016 to Jun 2020 with no sales made on certain days, prices are random positive values, and the product is assigned randomly between A/B/C.
+We'll use a simple table `running_total_demo_data` that contains 3 fields: `date`, `sale`, and `product`. There are 1379 rows, dates range from Jan 2016 to Jun 2020 with no sales made on certain days, prices are random positive values, and the product is assigned randomly between A/B/C.
 
 <img alt="Use case" title="" src="https://cdn.holistics.io/docs/guides/running-total/bizcase.png" width="307" height="370" />
 

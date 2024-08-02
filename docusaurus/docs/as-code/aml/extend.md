@@ -140,9 +140,19 @@ You can also extend the base model and hide irrelevant fields for Finance team.
 ```tsx
 // highlight-next-line
 Model employeeInfoFinance = employeeInfo.extend({
-	dimension first_name { hidden: true }
-	dimension last_name { hidden: true }
-	dimension email { hidden: true }
+	// Note that you need to specify all properties
+	dimension first_name { 
+		// other properties
+		hidden: true 
+	}
+	dimension last_name {
+		// other properties
+		hidden: true 
+	}
+	dimension email { 
+		// other properties
+		hidden: true 
+	}
 	dimension performanceMetric {}
 })
 // Add this model into a dataset and then expose the dataset to Finance team
@@ -199,7 +209,7 @@ Dataset store_with_revenue = store.extend(revenue_metrics)
 
 A Partial Type is useful for defining a group of properties to be re-used in multiple extensions. 
 
-Initializing an object with `PartialDataset` type allows you to specify a subset of properties in a dataset, whereas normally you'd have to specify all properties (`label`, `data_source_name`, etc).
+Initializing an object with `PartialDataset	` type allows you to specify a subset of properties in a dataset, whereas normally you'd have to specify all properties (`label`, `data_source_name`, etc).
 
 Simialarly, you can also initialize an object with `PartialModel` to declare a group of dimensions which can be re-used in multiple extensions.
 
@@ -208,28 +218,34 @@ Simialarly, you can also initialize an object with `PartialModel` to declare a g
 You can define groups of reusable dimensions/measures, and combine them to create a new data model on the fly chaining extensions together.
 
 ```tsx
+
+// highlight-next-line
 PartialModel revenue_metrics {
 	measure gmv { ... }
 	measure mrr { ... }
 	measure arr { ... }
 }
 
+// highlight-next-line
 PartialModel location {
 	dimension city_name { ... }
 	dimension country_code { ... }
 }
 
+// highlight-next-line
 PartialModel date {
 	dimension created_at { ... }
 	dimension updated_at { ... }
 }
 
 // Chaining multiple extends
+// highlight-next-line
 Model merchant_full = company
 	.extend(revenue_metrics)
 	.extend(location)
 	.extend(date)
 
+// highlight-next-line
 Model merchant_secure = company
 	.extend(location)
 	.extend(date)
@@ -264,7 +280,7 @@ Dashboard client_dashboard = template_dashboard.extend({
 
 ```
 
-Please check out the docs [Build Reusable Dashboards for Multiple Clients](/as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients.md) for more information.
+Please check out the docs [Build Reusable Dashboards for Multiple Clients](https://docs.holistics.io/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients) for more information.
 
 ### 
 

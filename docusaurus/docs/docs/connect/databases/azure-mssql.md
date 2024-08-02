@@ -6,7 +6,7 @@ title: "Connect to Azure MS SQL"
 
 This page describes how to connect your Azure MS SQL database to Holistics as a data source.
 
-## The High-Level
+## High-level overview
 
 There are 3 main steps to get started using Azure MS SQL database with Holistics:
 

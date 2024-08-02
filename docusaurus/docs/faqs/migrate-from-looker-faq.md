@@ -20,7 +20,7 @@ Both Holistics and Looker are built on the insight that analytics development ha
 As a result, both Looker and Holistics enable **self-service analytics** through a **code-based semantic (or modeling) layer**. Both Holistics and Looker:
 * Use a **declarative language** (Holistics' [AMQL](/as-code/amql/) vs Looker's [LookML](https://cloud.google.com/looker/docs/what-is-lookml)) to describe both the semantic layer and the visualization layer
 * Provide a **self-served interface** for business users to explore data
-* Analysts can **use SQL to define dimension and measure** (in Holistics, you can additionally use [AQL](/as-code/amql/aql-learn-in-30-minutes))
+* Analysts can **use SQL to define dimension and measure** (in Holistics, you can additionally use [AQL](/as-code/aql/learn-in-30-minutes))
 * **SQL queries are dynamically generated** from semantic layer logic during the self-service process and get sent to customer data warehouses
 
 Consequently, both Holistics and Looker provides good support for:
@@ -57,7 +57,7 @@ Due to the nature of its canvas-based structure, Holistics' canvas dashboards ar
 In terms of **custom visualization**, both Holistics and Looker supports ways to build visualizations that are not supported natively by the platforms. In Looker, developing custom visualization requires [knowledge of Javascript](https://github.com/looker-open-source/custom_visualizations_v2/blob/master/docs/getting_started.md). Holistics, on the other hand, leverages [Vega-lite](https://vega.github.io/vega-lite/), which provides a declarative way to define [custom charts](/docs/charts/custom-charts). Both has their own advantages and disadvantages. Looker's approach is more flexible, but also takes a lot more effort compared to Holistics' approach. In addition, Holistics' custom charts integrate better with the platform as the inputs from end-user perspectice [are not different](/docs/charts/understand-custom-chart#field-definition) from built-in visualizations.
 
 ### Self-service analytics
-Both Holistics and Looker provide ability for business user to explore and build their own visualization through a drag-and-drop interface. Holistics, in addition, has built-in point-and-click GUI for common analytics needs such as [period comparison](/docs/dashboard-period-comparison).
+Both Holistics and Looker provide ability for business user to explore and build their own visualization through a drag-and-drop interface. Holistics, in addition, has built-in point-and-click GUI for common analytics needs such as [period comparison](/docs/period-comparison).
 
 Holistics previously had a feature similar to [Looker table calculation](https://cloud.google.com/looker/docs/table-calculations), but is now superseded by AQL, which acts as a more powerful/robust replacement as it can work on both the underlying SQL as well as the visible table results.
 

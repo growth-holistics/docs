@@ -5,17 +5,35 @@ sidebar_label: 'Query Model'
 
 :::tip Knowledge Checkpoint
 Related docs:
-- [Query Model](/docs/query-models.md)
+- [Query Model](/docs/query-models)
 :::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Intro
+## Introduction
 
-[Query Model](/docs/query-models.md) defines a data model that sits on top of a SQL query.
+[Query Model](/docs/query-models) defines a data model that sits on top of a query.
 
-## Syntax Construct
+## Parameter definition
+
+Parameter name      | Description
+--------------      | ------------
+type                | Model type: `'table'` for Table Model, `'query'` for Query Model
+label               | User-friendly name for the model that appears in the Dataset exploration UI
+description         | Description of the model. Support Markdown.
+data_source_name    | The database on which Holistics will execute the SQL generated from this model
+owner               | Define who should be in charge of managing the current model
+models              | Add models to be used in the querying
+query               | The query of the model
+dimension           | Define a dimension.
+measure             | Define a measure.
+param               | Define [Query Parameters](/docs/query-parameters) for the model's query.
+persistence         | Define [Persistence](/docs/persistence) settings for the model.
+
+
+<!-- ## Syntax Construct
+
 ```jsx
 Model model_name {
   type: 'query'
@@ -25,7 +43,10 @@ Model model_name {
   data_source_name: 'data_source_name'
 
   models: [model_a, model_b]
-  query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
+  query: @sql 
+    SELECT 
+      {{ #model_a.field_name }} 
+    FROM {{ #model_a }};;
 
   dimension dimension_name_1 {
     // dimension 1 definition
@@ -49,9 +70,87 @@ Model model_name {
   }
 
 }
+``` -->
+
+## Query Syntax
+
+The general form of a query is as follow:
+
+```jsx
+select 
+  {{ #model_1.field_name }}         as field_alias_1,
+  {{ #model_2_alias.field_name }}   as field_alias_2
+from {{ #model_1 }}
+left join {{ model_2 as model_2_alias }} 
+  on {{ #model_1_alias.field_name }} = {{ model_2.field_name }};;
 ```
 
-## Query Model Syntax Example
+Explanation:
+
+Syntax | Action 
+-------|--------
+`{{ #model_name }}` | Refer to another model. **REQUIRED** if you want to enforce [model dependency](/docs/query-models#model-dependencies).
+`{{ #model_name as alias }}` | Set an alias for a model reference (place alias inside the curly brackets)
+`{{ #model_name.field_name }}` or `{{ #alias.field_name }}` | Field selection (dimension or measure) 
+`{{ #model_name.* }}` | Get all fields of a model
+
+## Note on Field Selection syntax
+
+:::tip
+We recommend you **always use Field Selection syntax** for better query performance
+:::
+
+When converting from Holistics's query syntax to the final SQL, if you use the **Field Selection** syntax (`{{ #model_name.field_name }}`), Holistics's engine will be able to select only the table fields you require from the start. 
+
+Without the Field Selection syntax, the default behavior is to select all fields of the underlying table, and then select the required field from the result set. 
+
+<Tabs defaultValue="with"
+values={[
+  {label: "With Field Selection", value: 'with'},
+  {label: "Without Field Selection", value: 'without'},
+]}>
+
+<TabItem value="with">
+
+```jsx
+select
+  {{ #l.id }}
+  , {{ #l.name }}
+  , {{ #l.property_type }}
+  , {{ #l.room_type }}
+from {{ #homestay_listings as l }}
+```
+
+The resulted query includes only necessary fields:
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/205ede4-Selection_249.png" width="875" height="358" />
+
+</TabItem>
+
+
+<TabItem value="without">
+
+```jsx
+select
+  id
+  , name
+  , property_type
+  , room_type
+from {{ #homestay_listings }}
+```
+
+The resulted query includes all the fields:
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/944fc06-Selection_248.png" width="928" height="676" />
+
+</TabItem>
+
+</Tabs>
+
+This is particularly important when you query from "fat tables" with large number of columns.
+
+
+## Code Example
 ```jsx
 Model location {
   type: 'query'
@@ -60,14 +159,19 @@ Model location {
   models: [cities, countries]
 
   query: @sql
-    select {{ #ci.id }} as city_id
-        , {{ #ci.name }} as city_name
-        , {{ #co.code }} as country_code
-        , {{ #co.name }} as country_name
-        , {{ #co.continent_name }}
+    select 
+      {{ #ci.id }} as city_id,
+      {{ #ci.name }} as city_name,
+      {{ #co.code }} as country_code,
+      {{ #co.name }} as country_name,
+      {{ #co.continent_name }}
     from {{ #cities as ci }}
-      left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
+    left join {{ #countries as co }} on {{ #co.code }} = {{ #ci.country_code }};;
 
+  persistence: FullPersistence {
+    schema: 'scratch'
+    view_name: 'cities_countries'
+  }
 
   dimension city_id {
     label: 'City Id'
@@ -96,19 +200,3 @@ Model location {
 }
 ```
 
-## Parameter definition
-
-Parameter name      | Description
---------------      | ------------
-import              | Add files to a model
-models              | Add models to be used in the querying
-type                | Model type (whether it is Table model or SQL model)
-label               | Specifies how the model will appear in the Ready-to-explore Dataset
-description         | Add model description
-owner               | Define who should be in charge of managing the current model
-table_name          | Changes the SQL table on which a model is based
-data_source_name    | Specify the database that Holistics will execute the generated query against (in the current model)
-dimension           | Define a dimension.
-measure             | Define a measure.
-param               | Define [Query Parameters](/as-code/query-parameters) for the model's query.
-persistence         | Define [Persistence](/as-code/persistence) settings for the model.

@@ -11,7 +11,7 @@ If you want to explore your data from scratch, navigate to the **Datasets** sect
 
 ![](https://cdn.holistics.io/docs/v3/datasets/explore-from-dataset.png)
 
-Please go [here](data-exploration-actions) to learn more about what you can do with Holistics Dataset Exploration tool.
+Please go [here](data-exploration) to learn more about what you can do with Holistics Dataset Exploration tool.
 
 ### Explore a Dashboard Widget
 

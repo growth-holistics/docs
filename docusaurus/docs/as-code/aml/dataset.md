@@ -1,150 +1,110 @@
 ---
 title: "AML Dataset"
+description: "Introducing Dataset definition syntax in AML"
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Dataset](/docs/datasets)
-- [Create an AML Dataset](/docs/datasets#creating-40-dataset)
 :::
 
-:::info
-Please note that the dataset file has the extension `.dataset.aml`. Its full name is `dataset_name.dataset.aml`.
-:::
 
-_(This feature is currently in active development. Please reach out if you want to become beta tester)_
+## Introduction
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-## Dataset syntax definition
-
-Dataset syntax defines the Dataset inside a project which will be then deployed to production as Ready-to-explore Dataset for end users to explore and get insights.
-
-The syntax of Dataset includes 4 main components
+In Holistics, datasets are defined in `.dataset.aml` files. The full dataset file name has the form `dataset_name.dataset.aml`. The dataset definition typically contains the following information:
 
 - Dataset metadata: dataset labels, descriptions, owners
 - Data Source reference: users' exploration activities will use this source
 - Data models included
-- Relationship
+- Relationships
+- Metrics
+- Dataset view definition
 
-<!-- ## Dataset syntax
-
-```jsx
-import 'path/to/model_a.model.aml' { model_a }
-import 'path/to/model_b.model.aml' { model_b }
-
-Dataset dataset_name {
-  label: 'Dataset Label'
-  description: "Dataset description here"
-  owner: 'your_email@domain.com'
-
-  data_source_name: 'data_source_name'
-
-  models: [
-    model_a,
-    model_b
-  ]
-
-  relationships: [
-    // Relationship syntax go here
-
-    // relationship between model_a and model_b is many to one
-    rel(rel_expr: model_a.field_name > model_b.field_name, active: true, direction: 'two_way')
-
-    // relationship between model_a and model_b is one to one
-    rel(rel_expr: model_a.field_name - model_b.field_name, active: true, direction: 'two_way')
-
-  ]
-
-}
-```
-
-For more information about **relationship syntax**, please go to this [doc](/docs/as-code/aml/relationship.md) -->
+The following section will list out all current dataset parameters.
 
 
 ## Parameter definition
 
-Parameter name      | Description
---------------      | ------------
-import              | Add other files to the current dataset file
-dataset             | Create Dataset
-label               | Specifies how the dataset will appear in the Ready-to-explore Dataset
-description         | Add dataset description
-owner               | Define who should be in charge of managing the current dataset
-data_source_name    | Specify the database that Holistics will execute the generated query against (in dataset)
-relationships       | Specify relationship and their configuration among added models
-models              | Specify which models will be used in the dataset
-view                | Define how models and fields are displayed in Preview / Dataset Exploration
+Parameter name                              | Description
+--------------                              | ------------
+import                                      | Add other files to the current dataset file (Deprecated in AML 2.0)
+dataset                                     | Specify the dataset's unique name in the workspace
+label                                       | Specifies how the dataset will appear in the Ready-to-explore Dataset
+description                                 | Add dataset description
+owner                                       | Define who should be in charge of managing the current dataset
+data_source_name                            | Specify the database that Holistics will execute the generated query against (in dataset)
+[relationships](/as-code/aml/relationship)  | Specify relationship and their configuration among added models
+[models](/as-code/aml/model)                | Specify which models will be used in the dataset
+[view](/docs/dataset-view)               | Define how models and fields are displayed in Preview / Dataset Exploration
+[metric](/as-code/amql/aql-metrics)         | Define metrics to be used in the dataset
+
 
 ## Dataset syntax example
+
+Below is a sample dataset with all parameters filled out:
+
 ```jsx
-Dataset demo_ecommerce {
-  label: '[Demo] Ecommerce (Official)'
-  description: "Official dataset for demoing E-commerce use cases test"
-  owner: "demo@holistics.io"
-  data_source_name: 'demodb'
-
-  models: [
-    order_master,
-    ecommerce_orders,
-    ecommerce_users,
-    ecommerce_products,
-    ecommerce_merchants,
-    ecommerce_cities,
-    ecommerce_countries
-  ]
-  relationships: [
-    // define relationship between orders and users is many to one
-    relationship(ecommerce_cities_ecommerce_countries, true)
-  ]
-}
-```
-**The output**
-
-<img alt="dataset-aml" title="" src="https://cdn.holistics.io/docs/dataset/dataset-aml.png" width="1273" height="978" />
-
-## Dataset view example
-Holistics provides the capability to break down your datasets into smaller groups, curate specific fields and models, and present them using [Dataset view](/as-code/dataset-view)
-```jsx
-Dataset raw_ecommerce {
-  label: 'Raw Ecommerce'
-  description: "This Dataset is about Ecommerce data"
+Dataset simple_dataset {
+  label: '[Demo] Ecommerce'
+  description: 'Demo dataset for E-commerce use cases test'
   owner: 'demo@holistics.io'
   data_source_name: 'demodb'
 
-  models: [users, orders]
-  relationships: [relationship(orders.user_id > users.id, true)]
+  models: [
+    ecommerce_orders,
+    ecommerce_order_items,
+    ecommerce_users,
+    ecommerce_products,
+    ecommerce_categories
+  ]
+
+  relationships: [
+    relationship(ecommerce_orders.user_id > ecommerce_users.id, true),
+    relationship(ecommerce_order_items.order_id > ecommerce_orders.id, true),
+    relationship(ecommerce_order_items.product_id > ecommerce_products.id, true),
+    relationship(ecommerce_products.category_id > ecommerce_categories.id, true)
+  ]
+
+  metric count_orders {
+    label: 'Count Orders'
+    type: 'number'
+    definition: @aql ecommerce_orders.id | count() ;;
+  }
+
+  metric sum_order_value {
+    label: 'Sum Order Values'
+    type: 'number'
+    definition: @aql ecommerce_order_items | sum(ecommerce_order_items.quantity * ecommerce_products.price) ;;
+  }
+
+  metric average_order_value {
+    label: 'Average Order Value'
+    type: 'number'
+    definition: @aql sum_order_value / count_orders;;
+  }
 
   view {
-    model orders // Display all fields from model orders. Put model orders first
+    model ecommerce_orders { }
+    model ecommerce_users { }
 
-    model users {
-      field first_name
-      field last_name
-      field full_name
-      field id
-      field sign_up_at
-      field acquisition_cohort
-      field number_of_orders
+    // Create group "Order Master" containing two models Orders and Dates 
+    group relevant_models {
+      model ecommerce_products { }
+      model ecommerce_categories { }
+    }
+
+    group business_metrics {
+      metric sum_order_value
+      metric average_order_value
     }
   }
 }
+
 ```
-**The output**
+**Example dataset UI**
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/dataset-view/dataset-view.png" width="1920" height="1080" />
+<img alt="dataset-aml" title="" src="https://cdn.holistics.io/docs/dataset/dataset-aml.png" width="1273" height="978" />
 
-<!-- If you can explore your AML Datasets using Preview mode, but are not able to see them in actual Data Exploration, **chances are that you have not included them in the `index.aml` file**.
 
-To make AML Datasets available for Data Exploration, please follow these steps:
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/dataset-view/dataset-view.png" width="1920" height="1080" /> -->
 
-  > **Step 1:** If you do not have an `index.aml` file in your AML project, create one.
-
-  > **Step 2:** Include your AML Dataset paths in the `index.aml` file.
-
-  > **Step 3:** *Save* your changes.
-
-  > **Step 4:** *Deploy to production* to make the changes live.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/aml/index.aml.png" width="5608" height="880" /> -->
 

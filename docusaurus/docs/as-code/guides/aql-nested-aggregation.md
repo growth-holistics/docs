@@ -26,6 +26,12 @@ In this guide, we will walk through the steps to answer these questions using th
 
 ### Setup
 
+:::tip Measures and Metrics
+
+You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](https://docs.holistics.io/docs/what-is-a-metric)
+
+:::
+
 In this first simple example, we will only work with the `users` model in the `ecommerce` dataset:
 
 <Tabs defaultValue="1.0"
@@ -60,6 +66,7 @@ Model users {
   dimension id {...}
   dimension sign_up_at {...}
 	
+  // Note that metrics defined in models are called measures
   measure count_users {
     label: 'Count Users'
     type: 'number'
@@ -88,19 +95,20 @@ DataSet e_commerce {
 
 ### High-level flow
 
-1. **Create the first aggregation:** In the `users` model, create the `count_users` measure
-2. **Create the second aggregation:** Continue to create the `avg_of_monthly_singups` measure that specify the grouping grain to sign up month, and average the `count_users` measure
+1. **Create the first aggregation:** In the `users` model, create the `count_users` metric
+2. **Create the second aggregation:** Continue to create the `avg_of_monthly_singups` metric that specify the grouping grain to sign up month, and average the `count_users` metric
 3. **Use the second aggregation with a higher grain:** In the dataset exploration UI, pull in `avg_of_monthly_signups` and the `sign_up_at` transformed to the Year grain.
 
 ### Implementation
 
 #### 1. Create the first aggregation
 
-In the `users` model, create a simple `count_users` measure:
+In the `users` model, create a simple `count_users` metric:
 
 ```jsx
 Model users {
   ...
+  // Note that metrics defined in models are called measures
   measure count_users {
     label: 'Count Users'
     type: 'number'
@@ -117,12 +125,12 @@ Model users {
 
 #### 2. Create the second aggregation.
 
-The logic of the `avg_of_monthly_count` measure is as follows:
+The logic of the `avg_of_monthly_count` metric is as follows:
 
-- `users | group(month(users.sign_up_at)) | select(users.count_users)`: This part is to specify `users` as the root model to start  the calculation from. Next, we select the `count_users` measure, and group it using the month grain
+- `users | group(month(users.sign_up_at)) | select(users.count_users)`: This part is to specify `users` as the root model to start  the calculation from. Next, we select the `count_users` metric, and group it using the month grain
 - `average()`: The result of the previous part will be piped into this function and averaged.
 
-In this new measure, the `count_users` measure will always be a count by month, and then the monthly count will be averaged across the new dimension that we include when exploring data.
+In this new metric, the `count_users` metric will always be a count by month, and then the monthly count will be averaged across the new dimension that we include when exploring data.
 
 ```jsx
 Model users {
@@ -130,6 +138,7 @@ Model users {
   dimension id {...}
   dimension sign_up_at {...}
 	
+  // Note that metrics defined in models are called measures
   measure count_users {...}
 	
   measure avg_of_monthly_count {
@@ -146,7 +155,7 @@ Model users {
 
 #### 3. Use the second aggregation with a higher grain
 
-To see the effect of your setup, we can pull in the `avg_of_monthly_count` measure with the `sign_up_at` dimension which was transformed to the Year grain:
+To see the effect of your setup, we can pull in the `avg_of_monthly_count` metric with the `sign_up_at` dimension which was transformed to the Year grain:
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/nested-aggr-02.png" width="1548" height="364" />

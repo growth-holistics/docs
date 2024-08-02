@@ -2,7 +2,15 @@
 title: "Holistics Expression"
 description: "Learn how to define data, perform transformations, and make calculations with Holistics Expressions. Simplify SQL dialects and focus on your data logic"
 slug: '/docs/expression'
+sidebar_label: "Introduction"
 ---
+
+:::danger Legacy Feature
+Starting from **April 19, 2024**, Business Calculation and Holistics Expression are no longer supported for new user signups, and are only be available for legacy use cases. 
+
+Holistics Expression is now replaced by [AQL Expression](/as-code/aql/getting-started) with enhanced functionality.
+:::
+
 
 ## Definition
 

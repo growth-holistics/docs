@@ -9,9 +9,7 @@ Yes we are. Please see our [GDPR page](/docs/security-compliance/gdpr) for more 
 
 ## Is Holistics SOC2-compliant?
 
-Holistics is SOC2 Type 2 compliant. We’ve achieved our SOC 2 Report by partnering with Prescient Assurance, an independent auditor, and Vanta - the leading automated security platform - for continuous SOC2 compliance monitoring.
-
-You can read the [official blog post](https://www.holistics.io/blog/holistics-is-soc2-compliant/) or [community post](https://community.holistics.io/t/its-official-holistics-is-now-soc2-type-ii-compliant/1328) for more information. Please fill out [this form](https://r.holistics.io/soc2report) to get access to our SOC2 report.
+Yes we are. Please see our [SOC2 Compliance page](/docs/security-compliance/soc2) for more information.
 
 ## Where are Holistics' servers located?
 
@@ -44,7 +42,9 @@ Our cache server stores your query results in two instances:
 
 1. **Initial Retrieval**: When we first fetch the query result from your database, you can set the data caching duration in the Settings tab of the report.
 
+<p align="center">
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/05c111b-cache-duration.png" width="338" height="311" />
+</p>
 
 2. **Report Export**: When someone exports a report to Excel/CSV, we generate and store the file on our AWS S3 server. The encrypted files are automatically removed after 24 hours.
    For personalized storage on your S3 cloud, available in the Enterprise plan, please request this through your account admin(s) via an in-app support ticket.

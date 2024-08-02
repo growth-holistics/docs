@@ -23,34 +23,30 @@ module.exports = {
         "as-code/3.0-to-4.0-migration",
       ]
     },
-
-    // ===== Getting Started =====
-    {type: "html", value: "<b>Getting Started<b>", className: "title",},
     {type: "doc", id: "docs/key-concepts"},
-    {type: "doc", id: "as-code/get-started", label: "Quick Start"}, 
 
     // ===== Analytics Development =====
     {type: "html", value: "<b>Analytics Development<b>", className: "title",},
     {
       type: "category",
-      label: "Connecting Database",
+      label: "Getting Started",
       items: [
-        "docs/connect/connect",
+        {type: "doc", id: "docs/modeling/intro"},
+        {type: "doc", id: "docs/development/aml-studio",},
+        {type: "doc", id: "docs/development/dev-workflow"}, 
+        {type: "doc", id: "docs/development/project",},
+      ]
+    },
+    
+    {
+      type: "category",
+      label: "Connect Database",
+      items: [
+        {type: "doc", id: "docs/connect/connect"},
+        {type: "doc", id: "docs/connect/databases-supported"},
         {
           type: "category",
-          label: "Direct Connection",
-          link: { type: "doc", id: "docs/connect/connect-direct" },
-          items: [
-            "docs/connect/ip-whitelisting",
-            "docs/connect/allow-remote-connections",
-          ],
-        },
-        "docs/connect/connect-tunnel",
-        "docs/connect/create-db-user",
-        "docs/connect/databases-supported",
-        {
-          type: "category",
-          label: "By DBs",
+          label: "DB-specific guides",
           items: [
             "docs/connect/databases/amazon-athena",
             "docs/connect/databases/azure-mssql",
@@ -60,156 +56,138 @@ module.exports = {
             "docs/connect/databases/sql-server",
           ],
         },
+        {type: "doc", id: "docs/data-source-management"},
         {
           type: "category",
-          label: "Advanced Settings",
-
-          items: ["docs/connect/query-timeout"],
+          label: "Direct Connection",
+          link: { type: "doc", id: "docs/connect/connect-direct" },
+          items: [
+            "docs/connect/ip-whitelisting",
+            "docs/connect/allow-remote-connections",
+          ],
         },
-        "docs/connect/dont-have-sql-database",
+        {type: "doc", id: "docs/connect/connect-tunnel"},
+        {type: "doc", id: "docs/connect/create-db-user"},
+        {type: "doc", id: "docs/connect/query-timeout"},
+        {type: "doc", id: "docs/connect/dont-have-sql-database"},
       ],
     },
     {
       type: "category",
       label: "Build Data Models",
       items: [
-        "docs/modeling/intro",
         "docs/data-model",
         "docs/table-models",
         {
-          type: "category",
-          label: "Query Model",
-          link: { type: 'doc', id: 'docs/query-models' },
+          type: "category", 
+          label: "Query Models",
+          link: {type: "doc", id: "docs/query-models"},
           items: [
-            "as-code/query-parameters",
-          ],
+            "docs/modeling/persistence",
+            "docs/modeling/query-parameters",
+          ]
         },
-        "docs/add-metadata",
-        "docs/model-fields",
         "docs/relationships",
+        "docs/model-fields",
         "docs/data-types",
-        //'docs/persist-model',
-        "as-code/refresh-model",
-        {
-          type: "category",
-          label: "Advanced Modeling",
-          items: [
-            {
-              type: "category",
-              label: "Holistics Expression",
-              // link: { type: 'doc', id: 'docs/expression/intro' },
-              items: [
-                "docs/expression/intro",
-                "docs/expression/aggregator-functions",
-                "docs/expression/logical-functions",
-                "docs/expression/functions-that-handle-null-or-zero-value",
-                // 'docs/expression/filter-functions',
-                "docs/expression/time-intelligence-functions",
-              ],
-            },
-            "docs/modeling/query-syntax",
-            "docs/modeling/non-additive-measures",
-            "guides/handle-nested-json",
-            "docs/how-holistics-handles-joins",
-          ],
-        },
       ],
     },
     {
       type: "category",
       label: "Build Datasets",
       items: [
-        {type: "doc", label: "Datasets Basics", id: "docs/datasets"},
-        "as-code/aml/dataset",
-        "docs/relationships-in-dataset",
-        "as-code/dataset-view",
-        "as-code/pre-aggregation",
+        {type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics"},
+        {type: "doc", id: "docs/dsets/relationships-in-dataset"},
+        {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
+        {type: "doc", id: "docs/dsets/dataset-view"},
+        {type: "doc", id: "docs/dsets/aggregate-awareness"},
+        {type: "doc", id: "docs/dsets/best-practices"},
       ],
     },
-    {type: "doc", id: "as-code/reporting-validation", label: "Validate Reports"},
-    {type: "doc", id: "as-code/development/dev-prod-mode", label: "Code Deployment"},
+    {
+      type: "category",
+      label: "Build Metrics",
+      items: [
+        "docs/modeling/what-is-a-metric",
+        "docs/modeling/metrics-in-datasets",
+        "docs/modeling/non-additive-metrics",
+      ]
+    },
+    // {
+    //   type: "category",
+    //   label: "Other Modeling Topics",
+    //   items: [
+    //     "docs/modeling/query-syntax",
+    //     "guides/handle-nested-json",
+    //   ],
+    // },
+    {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
+    {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
       type: "category",
       label: "dbt Integration",
       items: [
-        "as-code/dbt-integration/index",
-        "as-code/dbt-integration/core",
-        "as-code/dbt-integration/cloud",
+        "docs/dbt-integration/index",
+        "docs/dbt-integration/core",
+        "docs/dbt-integration/cloud",
       ],
     },
     {
       type: "category",
-      label: "Advanced Topics",
+      label: "FAQs",
       items: [
-        "as-code/development/project",
-        // "as-code/development/index-aml-file",
-      ],
+        "docs/faqs/how-holistics-handles-joins",
+        "docs/faqs/fan-out-issue",
+      ]
     },
-
-
-    // ===== Version Control & CI/CD =====
-    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
-    {type: "doc", id: "as-code/git-version-control/index", label: "Version Control with Git"},
-    "as-code/git-version-control/branch-management",
-    "as-code/git-version-control/version-restore",
-    "as-code/git-version-control/resolve-merge-conflicts",
-    "as-code/git-version-control/external-git",
-    "as-code/git-version-control/code-review",
     {
       type: "category",
-      label: "Continuous Integration & Deployment (CI/CD)",
-      items: [
-        "docs/continuous-integration/index",
-        "docs/continuous-integration/dbt-holistics-validation",
-        "docs/continuous-integration/dynamic-dev-prod-environment",
-        "docs/continuous-integration/pr-workflow-auto-deploy",
-      ],
+      label: "Legacy Features",
+      items: 
+        [
+          {
+            type: "category",
+            label: "Holistics Expression (Legacy)",
+            items: [
+              "docs/expression/intro",
+              "docs/expression/aggregator-functions",
+              "docs/expression/logical-functions",
+              "docs/expression/functions-that-handle-null-or-zero-value",
+              "docs/expression/time-intelligence-functions",
+            ],
+          },
+        ],
     },
-    // Git basic?
-    
-    // ===== Data Exploration =====
-    {type: "html", value: "<b>Data Exploration<b>", className: "title"},
-    {type: "doc", id: "docs/data-exploration-actions"},
-    {type: "doc", label: "Explore with SQL", id: "docs/query-editor"},
-    {type: "doc", label: "Explore with AQL", id: "as-code/amql/aql-getting-started"},
-    
+
     // ===== Reporting =====
     {type: "html", value: "<b>Reporting<b>", className: "title"},
+    {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
+    
     {
       type: "category",
-      label: "Dashboard Basics",
+      label: "Build Dashboards",
       items: [
-        {
-          type: "category",
-          label: "Dashboard Overview",
-          items: [
-            "docs/dashboard-intro",
-            "docs/widget-types", 
-            "docs/add-widget",
-            "docs/interact-with-dashboard",
-          ],
-        },
+        "docs/dashboards/dashboards",
         "docs/drill-through",
         "docs/date-drills",
-        'docs/dashboards/disable-dashboard-autorun'
       ],
     },
     {
       type: "category",
       label: "Canvas Dashboard",
       items: [
-       "as-code/canvas-dashboard/intro-canvas-dashboard",
-       "as-code/canvas-dashboard/create-edit-canvas-dashboard",
-       "as-code/canvas-dashboard/interact-with-canvas-dashboard",
-       "as-code/canvas-dashboard/dashboard-themes",
-       "as-code/canvas-dashboard/reusable-components",
-       "as-code/canvas-dashboard/build-similar-dashboards",
-       "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+       "docs/canvas-dashboard/intro",
+       "docs/canvas-dashboard/create-edit-canvas-dashboard",
+       "docs/canvas-dashboard/interact-with-canvas-dashboard",
+       "docs/canvas-dashboard/dashboard-themes",
+       "docs/canvas-dashboard/reusable-components",
+       "docs/canvas-dashboard/build-similar-dashboards",
+       "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
       ]
     },
     {
       type: "category",
-      label: "Working with Filters",
+      label: "Work with Filters",
       items: [
         "docs/filters/index",
         "docs/filters/field-filters",
@@ -231,22 +209,9 @@ module.exports = {
         "docs/url-parameters",
       ],
     },
-    {type: "doc", id: "docs/data-format"},
     {
       type: "category",
-      label: "Analytics Use Cases",
-      items: [
-        "docs/reporting/period-comparison",
-        "docs/dashboard-period-comparison",
-        "docs/running-total",
-        "docs/trend-line",
-        "docs/reference-line",
-        "docs/percent-of-total",
-      ],
-    },
-    {
-      type: "category",
-      label: "Dealing with Date and Time",
+      label: "Work with Date and Time",
       items: [
         "docs/datetimes/timezones",
         "docs/datetimes/database-setup-for-timezones",
@@ -254,8 +219,46 @@ module.exports = {
         "docs/datetimes/week-start-day",
       ],
     },
-    { type: "doc", id: "docs/data-caching" },
-    { type: "doc", id: "docs/actions" },
+    {
+      type: "category",
+      label: "Other Reporting Topics",
+      items: [
+        {type: "doc", id: "docs/data-format"},
+        {type: "doc", id: "docs/data-caching"},
+        {type: "doc", id: "docs/actions"},
+      ]
+    },
+    {
+      type: "category",
+      label: "Analytics Use Cases",
+      items: [
+        "docs/reporting/period-comparison",
+        "docs/running-total",
+        "docs/percent-of-total",
+        "docs/trend-line",
+        "docs/reference-line",
+      ],
+    },
+
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
+    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
+    {type: "doc", id: "docs/git-version-control/branch-management"},
+    {type: "doc", id: "docs/git-version-control/version-restore"},
+    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
+    {type: "doc", id: "docs/git-version-control/external-git"},
+    {type: "doc", id: "docs/git-version-control/code-review"},
+    {
+      type: "category",
+      label: "Continuous Integration & Deployment (CI/CD)",
+      items: [
+        "docs/continuous-integration/index",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/pr-workflow-auto-deploy",
+      ],
+    },
+    // Git basic?
 
     // ===== Data Sharing =====
     {type: "html", value: "<b>Data Sharing<b>", className: "title"},
@@ -317,6 +320,7 @@ module.exports = {
     {type: "doc", id: "docs/security-compliance/intro", label: "Introduction"},
     {type: "doc", id: "docs/security-compliance/data-security"},
     {type: "doc", id: "docs/security-compliance/gdpr"},
+    {type: "doc", id: "docs/security-compliance/soc2"},
     {type: "doc", id: "docs/security-compliance/data-processing-agreement"},
     
     {
@@ -366,7 +370,7 @@ module.exports = {
         {
           type: 'ref',
           label: 'Monitoring',
-          id: 'docs/job-monitoring',
+          id: 'docs/monitoring/job-monitoring',
         },
         {
           type: 'doc',
@@ -413,14 +417,15 @@ module.exports = {
           label: "Monitoring",
           // link: { type: 'doc', id: 'docs/user-authentication' },
           items: [
-            "docs/monitoring-dashboard-intro",
-            "docs/activity-logs",
-            "docs/job-monitoring",
-            "docs/usage-monitoring",
+            "docs/monitoring/monitoring-dashboard-intro",
+            "docs/monitoring/activity-logs",
+            "docs/monitoring/usage-monitoring",
+            "docs/monitoring/job-monitoring",
+            "docs/monitoring/performance-monitoring"
           ],
         },
         "docs/impersonation-mode",
-        "docs/data-source-management",
+        // "docs/data-source-management",
         "docs/enterprise-features",
         "docs/default-configurations",
         "docs/account-setting",
@@ -564,31 +569,25 @@ module.exports = {
     {type: "html", value: "<b>Introduction<b>", className: "title"},
     "as-code/amql/index",
     "as-code/amql/design-principles",
-    ,
 
+    // ===== AML =====
     {type: "html", value: "<b>AML (Modeling Language)<b>", className: "title"},
-  "as-code/aml-quick-reference" ,
+  "as-code/aml/overview" ,
+  "as-code/aml/examples" ,
     {
       type: "category",
-      label: "Types of Data Model",
+      label: "AML Models",
       link: { type: "doc", id: "as-code/aml/model" },
       items: [
-        // 'docs/as-code/aml/model',
         "as-code/aml/table-model",
-        {
-          type: "category",
-          label: "Query Model",
-          link: { type: "doc", id: "as-code/aml/query-model" },
-          items: [
-            "as-code/query-parameters",
-            "as-code/persistence",
-          ]
-        },
-      ],
+        "as-code/aml/query-model",
+      ]
     },
+    "as-code/aml/persistence",
     "as-code/aml/field",
     "as-code/aml/dataset",
     "as-code/aml/relationship",
+    "as-code/aml/dashboard",
     "as-code/aml/module",
     {
       type: "category",
@@ -605,31 +604,15 @@ module.exports = {
         "as-code/aml/func",
         "as-code/aml/extend",
         "as-code/aml/string-interpolation",
-        {
-          type: "category",
-          label: "Use Cases",
-          items: [
-            "as-code/canvas-dashboard/reusable-components",
-            "as-code/canvas-dashboard/build-similar-dashboards",
-            "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
-          ]
-        },
       ]
     },
 
 
     {type: "html", value: "<b>AQL (Querying Language)<b>", className: "title"},
-    "as-code/amql/aql-learn-in-30-minutes",
+    'as-code/aql/overview',
+    "as-code/aql/getting-started",
+    "as-code/aql/learn-in-30-minutes",
     // Cheatsheet,
-    {
-      type: "category",
-      label: "Getting Started",
-      link: { type: "doc", id: "as-code/amql/aql-getting-started" },
-      items: [
-        "as-code/amql/enabling-aql",
-        "as-code/amql/defining-aql",
-      ],
-    },
     "as-code/amql/aql-basic-modeling",
     {
       type: "category",
@@ -643,12 +626,11 @@ module.exports = {
     },
 
     {type: "html", value: "<b>AQL Metrics<b>", className: "title"},
-    "as-code/amql/what-is-a-metric",
-    "as-code/amql/creating-using-metrics",
-    "as-code/amql/single-vs-multiple-aggregation-metrics",
+    "as-code/amql/aql-metrics",
     "as-code/amql/metrics-by-example",
     "as-code/amql/aql-concepts-context",
     "as-code/amql/level-of-detail",
+    "as-code/amql/single-vs-multiple-aggregation-metrics",
 
     { type: "html", value: "<b>AQL Components<b>", className: "title" },
 
@@ -767,17 +749,18 @@ module.exports = {
 
     "as-code/reference/aggregator-functions",
     "as-code/reference/logical-functions",
+    "as-code/reference/math-functions",
     "as-code/reference/time-intelligence-functions",
     "as-code/reference/null-and-zero-functions",
 
     {type: "html", value: "<b>Use Cases<b>", className: "title"},
     "as-code/guides/aql-percent-of-total",
     "as-code/guides/aql-cohort-analysis",
+    "as-code/guides/aql-cohort-retention",
     "as-code/guides/aql-customer-order-frequency",
     "as-code/guides/aql-cumulative-metrics",
     "as-code/guides/aql-rank",
     "as-code/guides/aql-cross-model-calculation",
-    "as-code/guides/aql-multi-relationships",
     "as-code/guides/aql-nested-aggregation",
     "as-code/guides/aql-semi-additive-calculation",
     "as-code/guides/aql-period-comparison",
@@ -800,7 +783,7 @@ module.exports = {
             "tutorials/add-custom-fields",
             "tutorials/create-explore-dataset",
             "tutorials/add-relationships",
-            "tutorials/using-pre-aggregations",
+            "tutorials/using-aggregate-awareness",
           ],
         },
         {
@@ -816,6 +799,119 @@ module.exports = {
             "tutorials/transform-data",
           ],
         },
+      ],
+    },
+    // {
+    //   type: "category",
+    //   label: "Dashboard Building",
+    //   items: [
+    //     // "as-code/canvas-dashboard/reusable-components",
+    //     // "as-code/canvas-dashboard/build-similar-dashboards",
+    //     // "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+       
+    //   ]
+    // },
+    
+    {
+      label: "Reporting Use Cases",
+      type: "category",
+      collapsed: true,
+      items: [
+        "guides/extract-subfields-from-datetime-value",
+        // "guides/how-to-rename-field",
+        "guides/filter-by-measure",
+        "guides/join-tables",
+        "guides/setting-goal-metric-in-holistics",
+        "guides/point-in-time-report",
+      ],
+    },
+    // Hide these until we figure out a better way to use them
+    // {
+    //   label: 'Model Data',
+    //   type: 'category',
+    //   items: [
+    //     // 'guides/what-is-data-modeling',
+    //     // 'guides/add-metadata-on-top-of-physical-tables',
+    //     // 'guides/add-and-manage-your-model-relationships',
+    //     // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
+    //     // 'guides/data-models',
+    //     // 'guides/datasets',
+    //   ],
+    // },
+    // {
+    //   type: 'category',
+    //   label: 'Explore and Visualize data',
+    //   items: [
+    //     // 'guides/use-datasets-to-explore-data',
+    //     // 'guides/filter-data-in-a-dashboard',
+    //     // 'guides/interact-with-dashboard',
+    //   ],
+    // },
+    // // {
+    // //   type: 'category',
+    // //   label: 'Publish and Share Data',
+    // //   items: [
+    // //     // 'guides/user-access',
+    // //     // 'guides/export-dashboards',
+    // //     // 'guides/schedule-reports-and-dashboards', TODO: can review this one.
+    // //   ]
+    // // },
+    // {
+    //   type: "category",
+    //   label: "Combining Data",
+    //   items: [
+    //     // 'guides/connect-to-data-warehouse',
+    //     // 'guides/third-party-models',
+    //     "guides/consolidate-data-from-different-sources",
+    //     "guides/import-data-from-google-sheet",
+    //     // 'docs/google-analytics-setup'
+    //   ],
+    // },
+    // {
+    //   label: "Working with NoSQL data",
+    //   type: "category",
+    //   items: [
+    //     "guides/mongodb-reporting",
+    //     "guides/handle-nested-json",
+    //     // 'guides/how-to-work-with-pipedrives-custom-fields',
+    //   ],
+    // },
+    //{
+    //label: 'Modeling Best Practices',
+    //type: 'category',
+    //items: [
+    //'guides/using-date-dim-model',
+    // 'guides/get-data-via-api',
+    //],
+    //},
+    // {
+    //   type: "category",
+    //   label: "Spinning up DBs",
+    //   items: ["guides/setup-db/bigquery", "guides/setup-db/google-cloud-sql"],
+    // },
+    
+    {
+      type: "category",
+      label: "Access Control",
+      items: [
+        {type: "doc", id: "guides/using-user-attributes-in-aml"},
+      ]
+    },
+    {
+      type: "category",
+      label: "Support",
+      items: [
+        'guides/jobs/slow-jobs-support',
+      ],
+    },
+    {
+      type: "category",
+      label: "Performance",
+      items: [
+        'guides/performance/optimizations',
+        'guides/performance/troubleshooting',
+        'guides/performance/faqs',
+        "as-code/aml/use-cases/build-multiple-pre-aggregates",
       ],
     },
     {
@@ -851,112 +947,10 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Dataset best practices",
-          // link: { type: 'doc', id: 'docs/how-data-exploration-works' },
-          items: ["guides/dataset-best-practices"],
-        },
-        {
-          type: "category",
           label: "Dashboard best practices",
           // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
           items: ["best-practices/dashboard"],
         },
-      ],
-    },
-    {
-      label: "Reporting",
-      type: "category",
-      collapsed: false,
-      items: [
-        "guides/extract-subfields-from-datetime-value",
-        "guides/how-to-rename-field",
-        "guides/filter-by-measure",
-        "guides/join-tables",
-        "guides/cohort-retention-report",
-        "guides/running-total-report",
-        "guides/setting-goal-metric-in-holistics",
-        "guides/calculate-percent-of-total",
-        "guides/point-in-time-report",
-      ],
-    },
-    // {
-    //   label: 'Model Data',
-    //   type: 'category',
-    //   items: [
-    //     // 'guides/what-is-data-modeling',
-    //     // 'guides/add-metadata-on-top-of-physical-tables',
-    //     // 'guides/add-and-manage-your-model-relationships',
-    //     // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
-    //     // 'guides/data-models',
-    //     // 'guides/datasets',
-    //   ],
-    // },
-    // {
-    //   type: 'category',
-    //   label: 'Explore and Visualize data',
-    //   items: [
-    //     // 'guides/use-datasets-to-explore-data',
-    //     // 'guides/filter-data-in-a-dashboard',
-    //     // 'guides/interact-with-dashboard',
-    //   ],
-    // },
-    // // {
-    // //   type: 'category',
-    // //   label: 'Publish and Share Data',
-    // //   items: [
-    // //     // 'guides/user-access',
-    // //     // 'guides/export-dashboards',
-    // //     // 'guides/schedule-reports-and-dashboards', TODO: can review this one.
-    // //   ]
-    // // },
-    {
-      type: "category",
-      label: "Combining Data",
-      items: [
-        // 'guides/connect-to-data-warehouse',
-        // 'guides/third-party-models',
-        "guides/consolidate-data-from-different-sources",
-        "guides/import-data-from-google-sheet",
-        // 'docs/google-analytics-setup'
-      ],
-    },
-    {
-      label: "Working with NoSQL data",
-      type: "category",
-      items: [
-        "guides/mongodb-reporting",
-        "guides/handle-nested-json",
-        // 'guides/how-to-work-with-pipedrives-custom-fields',
-      ],
-    },
-    //{
-    //label: 'Modeling Best Practices',
-    //type: 'category',
-    //items: [
-    //'guides/using-date-dim-model',
-    // 'guides/get-data-via-api',
-    //],
-    //},
-    {
-      type: "category",
-      label: "Spinning up DBs",
-      items: ["guides/setup-db/bigquery", "guides/setup-db/google-cloud-sql"],
-    },
-    "guides/using-user-attributes-in-aml",
-    {
-      type: "category",
-      label: "Support",
-      items: [
-        'guides/jobs/slow-jobs-support',
-      ],
-    },
-    {
-      type: "category",
-      label: "Performance",
-      items: [
-        'guides/performance/optimizations',
-        'guides/performance/troubleshooting',
-        'guides/performance/faqs',
       ],
     },
     {
@@ -966,7 +960,6 @@ module.exports = {
         "faqs/intro",
         // 'faqs/billing-and-subscriptions',
         "faqs/create-reports-from-sql",
-        "faqs/fan-out-issue",
         "faqs/troubleshoot-modeling",
         "faqs/troubleshoot-reporting",
         "faqs/view-options",
@@ -1009,11 +1002,11 @@ module.exports = {
           items: ["faqs/redshift-avg-function-rounds-results"],
         },
 
-        {
-          label: "Airflow",
-          type: "category",
-          items: ["faqs/flow-based-scheduling-with-airflow"],
-        },
+        // {
+        //   label: "Airflow",
+        //   type: "category",
+        //   items: ["faqs/flow-based-scheduling-with-airflow"],
+        // },
         // {
         //   label: 'Qubole',
         //   type: 'category',

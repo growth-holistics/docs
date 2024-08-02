@@ -4,6 +4,8 @@ description: "Holistics offers various widget types to help you visualize your d
 id: 'widget-types'
 ---
 
+<!-- Move to /docs/dashboards/dashboards.md -->
+
 In Holistics's dashboard, there are two types of widgets: **Report widget** and **Text widget**.
 
 ## Report widget

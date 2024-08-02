@@ -1,20 +1,13 @@
 ---
 title: "Query Model"
-description: "This document contains information on Holistics query model type, which includes query model definition, use case for query models and how to create them in Holistics"
+description: "Go beyond what is provided in your database. Use Query Model to encode complex business logic in the modeling layer."
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import Admonition from '@theme/Admonition';
-
-## Definition
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/aaf626f-Selection_179.png" width="868" height="587" /> -->
+## Introduction
 
 When you have duplicate SQL logic in multiple reports, or a slow-running complex SQL query you want to speed up performance, one possible solution is to pre-transform the data and centralize the logic. Query Model is designed to help with that use case.
 
-
-In Holistics, a Query Model (or SQL Model) is a data model created from a SQL `SELECT` statements that perform data transformations on other tables/models. Think of query model as a **view** (or **materialized view**) in your database.
+In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQL `select` statements that perform data transformations on other tables/models. Think of query model as a **view** (or **materialized view**) in your database.
 
 **Benefits:**
 - **Query performance:** Pre-aggregate large query that scan many rows into smaller table for performance improvement.
@@ -22,31 +15,35 @@ In Holistics, a Query Model (or SQL Model) is a data model created from a SQL `S
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png" width="636" height="361" />
 
+:::tip
+- **Store query result in the database:** By default the query result is calculated at run time and is not stored in your database. To store query result, you will need to use [**Model Persistence**](#model-persistence).
+- Holistics's Query Model is best used for **straight-forward, small scale transformation**. For more advanced transformation features (for example, incremental transformation), we recommend using a dedicated transformation tool.
+:::
 
-**Does the results of the query store back to my database?** By default it doesn't store the query results into your database. However, you can turn on **Persistence mode** and it will be written into your database table.
+## Create a Query Model
 
-> **Note:** Holistics's Query Model is best used for straight-forward, small scale transformation. For more advanced transformation capabilities, we recommend you leverage dedicated transformation tools.
+To create a new query model, go to the AML Studio, click on the `+` symbol next to a folder, and select **Add Query Model**. A new screen will appear, and from here you can write the query of the model.
 
-## Creating Query Model
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/modal-query-model.png" width="2398" height="1382"/> -->
 
-<Admonition type="info">
-    <p>  Please refer to <a href="/as-code/aml/query-model">AML Query Model Reference</a> to learn more about all available parameters and example usage.</p>
-</Admonition>
-
-
-Go to **Modeling** tab to create a Query Model:
-
-1. Go to Modeling page and navigate to a folder that you want to place your model in.
-2. Click the (+) button next to the folder's name on the left panel.
-3. Select Add Query Model, and the SQL editor will appear. From here you can start writing your transformation SQL.
-4. After finishing your SQL, Run & Validate to preview your transformed data, then click Save to finish the process.
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/v4/modeling/demo-sql-model.mp4" width="100%" controls autoplay loop>
   </video>
 </figure>
 
-#### Query Model Syntax
+After running the query and save the model, a new `.model.aml` file will be created.
+
+
+### Query Model Syntax
+
+:::info
+Please refer to [AML Query Model Reference](/as-code/aml/query-model) to learn more about all available parameters and example usage.
+:::
+
+
+Below is a sample of how the Query Model syntax will look like. All of these codes will be generated when you create the model using the graphical UI, but you can also create the query model manually by writing from scratch:
+
 
 ```jsx
 Model model_name {
@@ -57,7 +54,10 @@ Model model_name {
   data_source_name: 'data_source_name'
 
   models: [model_a, model_b]
-  query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
+  query: @sql 
+    select 
+      {{ #model_a.field_name }} 
+    FROM {{ #model_a }};;
 
   dimension dimension_name_1 {
     // dimension 1 definition
@@ -78,15 +78,16 @@ Model model_name {
 }
 ```
 
+
 ## Model Persistence
 
-When defining your Query Model, you have the option to write (persist) the data back to a table in your SQL database. That means at scheduled intervals, the models' SQL query will be executed, and write the results into a database table.
+:::info
+Please refer to [Query Model Persistence](/docs/persistence) document to learn more about all persistence modes and how they work.
+:::
 
-<Admonition type="info">
-    <p>  Please refer to <a href="../as-code/persistence">AML Persistence Query Model Reference</a> to learn more about all persistence modes and how they work in Holistics 4.0</p>
-</Admonition>
+With this feature, you can execute the model's query at scheduled intervals, and store the result in a database table.
 
-To turn on Persistence for your AML Model, simply add `persistence:` param to your query model
+To turn on Persistence for your AML Model, add `persistence` param to your query model:
 
 ```jsx
   Model orders {
@@ -95,9 +96,14 @@ To turn on Persistence for your AML Model, simply add `persistence:` param to yo
   data_source_name: 'demodata'
   owner: 'analyst@holistics.io'
 
-  query: @sql SELECT * FROM ecommerce.orders ;;
+  query: @sql select * FROM ecommerce.orders ;;
 
-  persistence: // ... your selected Persistence mode
+  // Specify persistence mode here
+  persistence: FullPersistence {
+      schema: 'persisted'
+      on_cascade: 'rebuild'
+    }
+  }
 
   dimension id {
     label: 'Id'
@@ -107,13 +113,20 @@ To turn on Persistence for your AML Model, simply add `persistence:` param to yo
 }
 ```
 
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/ee6490a-Screenshot_2.png" width="593" height="462" /> -->
+You will also need a `schedules.aml` file in the **root folder** of your AML project with the following content:
 
-This is **not** an option that you should enable by default, but you should base the decision on the nature of your model.
+```jsx
+const schedules = [
+  // Schedule orders model to run every 10 minutes
+  Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
+]
+```
 
-Refer to the sections below for the differences if you choose to turn on/off this setting.
+## Effects of Model Persistence
+The following sections will describe the effects of Model Persistence on the queries generated from your models.
 
-### If you choose to turn on Model Persistence
+
+### With Persistence
 
 The Query Model will now be backed by a physical table in your data warehouse. The table will be updated with new data following a schedule of your choice. Think of this similar to **"materialized view"** concept in standard SQL databases.
 
@@ -123,22 +136,13 @@ When you refer to a persisted model in another transformation, you will be query
 select field_1, field_2, calculation_1 from persisted_model_a
 ```
 
-<!-- - **Pros: ** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
-- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future) -->
-
-:::info
+:::info Pros & Cons
 - **Pros:** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
 - **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
 :::
 
-<!-- **Advise:** persist your query model when
-- It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
-- It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience. -->
 
-
-For more details on how the persistence works, please check our docs on [Model Persistence](../as-code/persistence).
-
-### If you choose to turn off Model Persistence
+### Without Persistence
 
 The model will now **resemble a "view" in your database**. When you refer to a non-persistence model, the model's full SQL will be inserted in the final SQL and you will rerun the whole transformation sequence.
 
@@ -160,29 +164,104 @@ select
 from model_a
 ```
 
-
-
-:::info
+:::info Pros & Cons
 - **Pros:** Have visibility of the whole transformation sequence
 - **Cons:** Possible higher load to your database, and slower query.
 :::
 
 
-<!-- **Advise:** keep your model not persisted when
-- The transformation makes little changes to the data (mostly renaming, concatenating...)
-- You need to ensure a series of data transformation use and produce absolutely up-to-date data. -->
+### When should I use Persistence?
 
-### When should I enable Model Persistence for my query models?
+Here is the general rule of thumb to help you decide whether to turn on Model Persistence for your models:
 
-Here is the general rule of thumb to help you decide whether to turn on [Model Persistence](../as-code/persistence) for your models:
-
-✔️ You *should* turn it on when:
+✔️ You **should** use Model Persistence when:
 - It is an upstream model that runs slowly (due to complex query, or large amount data is scanned)
 - It is a downstream model that your end users will explore frequently. This way they can have a faster exploration experience.
 
-❌ You *should not* turn it on when:
+❌ You **should not** use Model Persistence when:
 - The transformation makes little changes to the data (mostly renaming, concatenating...)
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
+
+
+## Query Parameters
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Typically, when you filter on a query model, the filtering happens as follow:
+1. Holistics executes the SQL of the model without filter, and returns a result set
+2. Filter condition is applied **on the result set**
+
+In many cases, this behavior is not desirable (for example, when the underlying table is large). With **Query Parameters**, users can insert the filtering condition directly into the model's query:
+
+<Tabs defaultValue="default"
+values={[
+  {label: "Default Behavior", value: 'default'},
+  {label: "With Query Parameter", value: 'queryparam'},
+]}>
+
+<TabItem value="default">
+
+```sql
+# 'order_aggregated' model
+select
+  order_date,
+  count(*) as order_count
+from orders
+
+group by 1
+
+# Apply "Order Date = '2024-01-01'" filter from dashboard
+with order_aggregated as (
+  select
+    order_date,
+    count(*) as order_count
+  from orders
+
+  group by 1  
+)
+
+select
+  order_date,
+  order_count
+from order_aggregated
+where order_date = '2024-01-01'  # Filter outside of CTE
+```
+</TabItem>
+
+<TabItem value="queryparam">
+
+```sql
+# 'order_aggregated' model
+select
+  order_date,
+  count(*) as order_count
+from orders
+where {% filter(order_date_param) %} orders.order_date {% end %}
+group by 1
+
+# Apply "Order Date = '2024-01-01'" filter from dashboard
+with order_aggregated as (
+  select
+    order_date,
+    count(*) as order_count
+  from orders
+  where order_date = '2024-01-01'  # Filter inside of CTE
+  group by 1  
+)
+
+select
+  order_date,
+  order_count
+from order_aggregated
+```
+
+</TabItem>
+</Tabs>
+
+:::info
+Please refer to [Query Parameters](/docs/query-parameters) document for more details about this feature.
+:::
 
 
 ## Model Dependencies
@@ -226,37 +305,6 @@ If you save the query to a model called `user_facts_aggr`, Holistics can generat
 <img alt="" title="" src="https://cdn.holistics.io/docs/v4/modeling/dependencies-graph.png" width="1499" height="876" />
 
 Changes you made in the parent model will be carried over subsequent models. If in model `orders_master` we changed the definition of `gmv` field and got different values, this change will reflect to `user_facts_aggr`.
-
-<!-- ## Reuse Calculated Fields / Measures in transformations
-
-In [previous doc](/docs/model-fields.md), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
-
-For example, in model **order_item_transform** and **ecommerce_orders**, I have created a few measures like **orders_count** and **delivered_orders_count** as follows:
-
-```
-//orders_count
-count({{#THIS.id}})
-
-// delivered_orders_count
-count(case when {{#THIS.status}} = 'delivered' then {{#THIS.id}} else null end)
-```
-
-Now I want to write a query model to aggregate some statistics of each user. Normally I will need to write the whole `CASE ... WHEN ...` clause again, but here I only need to refer to the easure's name:
-
-<img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_4_rolvvq.png" width="1573" height="897" />
-
-Calculated Fields can also be used in the same way:
-
-<img alt="calculated fields" title="calculated fields" src="https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_5_ophdrm.png" width="1603" height="917" />
-
-Holistics's SQL generation engine will parse the field and measure reference, and generate the appropriate query to be run against your database.
-
-**Notes:**
-
-* Measures and Calculated Fields are simply SQL snippets, so when you use them in queries you have to give them a name (alias), or the resulted column will be named by your database's engine.
-* Measures are still aggregations (`SUM`, `COUNT`, `MAX`, `MIN`...) so you still need the `GROUP BY` clause at the end of your query.
-
-Calculated Fields/Measures reference in your query is a very powerful tool, especially when you want to reuse your logic and improve your analytics code readability. In this article, we only briefly see what it can do. -->
 
 ## Troubleshooting
 

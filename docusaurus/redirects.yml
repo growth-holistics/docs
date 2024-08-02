@@ -1,14 +1,9 @@
 # yamllint disable rule:line-length rule:empty-lines
 ---
 redirects:
-  # 2024-06
-  - src: /as-code/reference/exclude
-    dst: /as-code/reference/of_all
 
-  # 2024-05
-  - src: /as-code/canvas-dashboard/page-themes
-    dst: /as-code/canvas-dashboard/dashboard-themes
-
+  # NOTICE:
+  # Please add new redirects at the end of the doc.
 
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
@@ -26,9 +21,6 @@ redirects:
     dst: /docs/date-drills
   - src: /docs/concurrent-workers
     dst: /docs/job-queues-and-workers
-
-  - src: /docs/dataset-view
-    dst: /as-code/dataset-view
 
   - src: /docs/other-widget-operations
     dst: /docs/add-widget#resize-widget
@@ -132,50 +124,23 @@ redirects:
   - src: /docs/charts/geo-heatmap
     dst: /guides/map/create-heatmap
 
-  - src: /docs/query-parameter
-    dst: /as-code/query-parameters
-
-  - src: /docs/query-parameters
-    dst: /as-code/query-parameters
-
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
 
-  - src: /docs/as-code/git-version-control
-    dst: /as-code/git-version-control/
-
-  - src: /docs/git-version-control
-    dst: /as-code/git-version-control/
-
-  - src: /docs/as-code/external-git
-    dst: /as-code/git-version-control/external-git
-
-  - src: /docs/external-git
-    dst: /as-code/git-version-control/external-git
-
-  - src: /docs/git-version-control/external-git
-    dst: /as-code/git-version-control/external-git
-
   - src: /docs/dbt-cli-integration
-    dst: /as-code/dbt-intergration/core
+    dst: /docs/dbt-intergration/core
 
-  - src: /docs/dbt-core-integration
-    dst: /as-code/dbt-integration/core
-
-  - src: /docs/dbt-integration/core
-    dst: /as-code/dbt-integration/core
+  - src: /as-code/dbt-integration/core
+    dst: /docs/dbt-core-integration
 
   - src: /docs/dbt-cloud-integration
-    dst: /as-code/dbt-integration/cloud
+    dst: /docs/dbt-integration/cloud
 
-  - src: /docs/dbt-integration/cloud
-    dst: /as-code/dbt-integration/cloud
+  - src: /as-code/dbt-integration/cloud
+    dst: /docs/dbt-integration/cloud
 
-  - src: /docs/dbt-integration
-    dst: /as-code/dbt-integration
-
-  - src: /docs/aml/dbt-integration
-    dst: /as-code/dbt-integration
+  - src: /as-code/dbt-integration/
+    dst: /docs/dbt-integration/
 
   - src: /docs/migrate-to-v4/check-product-version
     dst: /docs/check-product-version
@@ -220,7 +185,7 @@ redirects:
     dst: /docs/relationships
 
   - src: /docs/storage-mode
-    dst: /docs/storage-settings
+    dst: /docs/persistence
 
   - src: /guides/third-party-models
     dst: /guides/consolidate-data-from-different-sources
@@ -466,8 +431,6 @@ redirects:
     dst: /docs/create-holistics-db-user
   - src: /docs/holistics-data-flow-technical
     dst: /docs/holistics-data-flow-caching
-  - src: /docs/persistence
-    dst: /docs/storage-setting
   - src: /docs/holistics-data-flow-caching
     dst: /docs/holistics-mechanism
   - src: /docs/holistics-reports
@@ -482,8 +445,6 @@ redirects:
     dst: /docs/charts/index#section-visualization-settings
   - src: /docs/users-management
     dst: /docs/manage-users
-  - src: /docs/persistence-settings
-    dst: /docs/storage-settings
   - src: /docs/view-and-edit-as-other-users
     dst: /docs/manage-users#section-view-and-edit-as-other-users
   - src: /docs/dataset
@@ -813,8 +774,6 @@ redirects:
     dst: /docs/delivery/email-schedules
   - src: /tutorials/docs/delivery/google-sheets
     dst: /docs/delivery/google-sheets
-  - src: /docs/dashboards
-    dst: /docs/dashboard-intro
   - src: /tutorials/docs/filters/index
     dst: /docs/filters
   - src: /tutorials/docs/delivery/slack-schedules
@@ -865,11 +824,9 @@ redirects:
   - src: /guides/add-metadata-on-top-of-physical-tables
     dst: /docs/add-metadata
   - src: /docs/persist-model
-    dst: /docs/storage-settings
+    dst: /docs/persistence
   - src: /docs/model-dependency
     dst: /docs/query-models#model-dependencies
-  - src: /docs/query-syntax
-    dst: https://docs-v2.holistics.io/docs/query-syntax
 
   - src: /docs/azure-active-directory
     dst: /docs/sso-integration-with-azure
@@ -929,6 +886,10 @@ redirects:
   - src: /docs/charts/test
     dst: /docs/visualizations
 
+  # 2024-05
+  - src: /as-code/canvas-dashboard/page-themes
+    dst: /as-code/canvas-dashboard/dashboard-themes
+
   # Jun 2024: Embedded Analytics section update
   - src: /docs/embedded-analytics/filter-display-settings
     dst: /docs/embedded-analytics/controls-settings
@@ -957,3 +918,218 @@ redirects:
 
   - src: /docs/responsible-disclosure
     dst: /docs/security-compliance/responsible-disclosure
+
+  # 2024-06
+  - src: /as-code/reference/exclude
+    dst: /as-code/reference/of_all
+  - src: /tutorials/using-pre-aggregations
+    dst: /tutorials/using-aggregate-awareness
+  - src: /as-code/pre-aggregation
+    dst: /docs/aggregate-awareness
+  - src: /docs/dashboards/reusable-components
+    dst: /as-code/canvas-dashboard/reusable-components
+  - src: /guides/calculate-percent-of-total
+    dst: /guides/calculate-percent-of-total-sql
+
+  # Jun 2024: Rearrange Metrics-related docs
+  - src: /as-code/amql/what-is-a-metric
+    dst: /docs/metrics/what-is-a-metric
+
+  - src: /as-code/amql/creating-using-metrics
+    dst: /docs/metrics/metrics-in-datasets
+
+  - src: /as-code/dataset-view
+    dst: /docs/dataset-view
+
+  - src: /docs/metrics/what-is-a-metric
+    dst: /docs/what-is-a-metric
+
+  - src: /docs/metrics/metrics-in-datasets
+    dst: /docs/metrics-in-datasets
+
+  - src: /as-code/get-started
+    dst: /docs/development/get-started
+
+  - src: /as-code/development/dev-prod-mode
+    dst: /docs/development/dev-prod-mode
+
+  - src: /as-code/development/reporting-validation
+    dst: /docs/development/reporting-validation
+
+  - src: /as-code/dbt-intergration
+    dst: /docs/dbt-intergration
+
+  - src: /as-code/dbt-intergration/core
+    dst: /docs/dbt-intergration/core
+
+  - src: /as-code/dbt-intergration/cloud
+    dst: /docs/dbt-intergration/cloud
+
+  # Jul 2024: Rearrange docs
+  - src: /faqs/fan-out-issue
+    dst: /docs/faqs/fan-out-issue
+
+  - src: /docs/how-holistics-handle-joins
+    dst: /docs/faqs/how-holistics-handle-joins
+
+  - src: /docs/holistics-cli
+    dst: /api/#section/Holistics-CLI
+
+  - src: /faqs/flow-based-scheduling-with-airflow
+    dst: /as-code/persistence#flow-based-cascading-persistence
+
+  - src: /docs/development/get-started
+    dst: /docs/development/dev-workflow
+
+  # Jul 2024: Rearrange Build Data Models
+  - src: /docs/add-metadata
+    dst: /docs/docs/data-model#model-metadata
+
+  - src: /as-code/refresh-model
+    dst: /docs/docs/data-model#sync-schema-changes-from-database-table
+
+  - src: /as-code/query-parameters
+    dst: /docs/query-parameters
+
+  - src: /as-code/persistence
+    dst: /docs/persistence
+
+  # Jul 2024: Fix dead link
+  - src: /docs/filter-data#limiting-data
+    dst: /docs/data-exploration#limiting-data
+
+  - src: /docs/non-additive-measures
+    dst: /docs/non-additive-metrics
+
+  - src: /docs/modeling/non-additive-measures
+    dst: /docs/non-additive-metrics
+
+  - src: /docs/dashboard-period-comparison
+    dst: /docs/period-comparison
+
+  - src: /docs/reporting/period-comparison
+    dst: /docs/period-comparison
+
+  - src: /release-notes/xz3yhv/holistics-product-roadmap
+    dst: https://roadmap.holistics.io
+
+  - src: /as-code/guides/aql-multi-relationships
+    dst: /docs/dataset-path-ambiguity
+
+  # Jul 2024: Rearrange Reporting section
+  - src: /docs/dashboard-intro
+    dst: /docs/dashboards
+
+  - src: /docs/widget-types
+    dst: /docs/dashboards
+
+  - src: /docs/add-widget
+    dst: /docs/dashboards
+
+  - src: /docs/interact-with-dashboard
+    dst: /docs/dashboards
+
+  - src: /docs/dashboards/disable-dashboard-autorun
+    dst: /docs/dashboards
+
+  # Jul 2024: Handle out-dated docs
+  - src: /guides/running-total-report
+    dst: /docs/running-total
+
+  - src: /guides/calculate-percent-of-total-sql
+    dst: /docs/percent-of-total
+
+  - src: /guides/cohort-retention-report
+    dst: /as-code/guides/aql-cohort-analysis
+
+  # 2024-07-19
+  - src: /as-code/aggregate-awareness
+    dst: /docs/aggregate-awareness
+
+  # 2024-07: Reorganize AMQL
+  - src: /as-code/amql/aql-getting-started
+    dst: /as-code/aql/getting-started
+  - src: /as-code/amql/defining-aql
+    dst: /as-code/aql/getting-started
+  - src: /as-code/amql/enabling-aql
+    dst: /as-code/aql/getting-started
+
+  # 2024-07 Dataset best practices
+  - src: /guides/dataset-best-practices
+    dst: /docs/datasets/best-practices
+
+  # 2024-07 Redirect AQL Expression to main AQL
+  - src: /as-code/amql/aql-expressions
+    dst: /as-code/aql/
+
+  # Jul 2024: AML homepage
+  - src: /as-code/aml-quick-reference
+    dst: /as-code/aml/
+
+  # Jul 2024: Reorganize docs
+  # Git version control
+  - src: /docs/as-code/git-version-control
+    dst: /docs/git-version-control/intro
+
+  - src: /docs/git-version-control
+    dst: /docs/git-version-control/intro
+
+  - src: /docs/as-code/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /docs/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /as-code/git-version-control/
+    dst: /docs/git-version-control/intro
+
+  - src: /as-code/git-version-control/branch-management
+    dst: /docs/git-version-control/branch-management
+
+  - src: /as-code/git-version-control/version-restore
+    dst: /docs/git-version-control/version-restore
+
+  - src: /as-code/git-version-control/resolve-merge-conflicts
+    dst: /docs/git-version-control/resolve-merge-conflicts
+
+  - src: /as-code/git-version-control/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /as-code/git-version-control/code-review
+    dst: /docs/git-version-control/code-review
+
+  # Data exploration
+  - src: /docs/query-editor
+    dst: /docs/data-exploration#explore-with-sql
+
+  - src: /docs/data-exploration-actions
+    dst: /docs/data-exploration
+
+  # Canvas dashboard
+  - src: /as-code/canvas-dashboard/intro-canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
+
+  - src: /as-code/canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
+
+  - src: /as-code/canvas-dashboard/create-edit-canvas-dashboard
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard
+
+  - src: /as-code/canvas-dashboard/interact-with-canvas-dashboard
+    dst: /docs/canvas-dashboard/interact-with-canvas-dashboard
+
+  - src: /as-code/canvas-dashboard/dashboard-themes
+    dst: /docs/canvas-dashboard/dashboard-themes
+
+  - src: /as-code/canvas-dashboard/reusable-components
+    dst: /docs/canvas-dashboard/reusable-components
+
+  - src: /as-code/canvas-dashboard/build-similar-dashboards
+    dst: /docs/canvas-dashboard/build-similar-dashboards
+
+  - src: /as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-client
+    dst: /docs/canvas-dashboard/build-resuable-dashboards-for-multiple-client
+
+  # Rearrange Query model-related docs
+  - src: /docs/query-syntax
+    dst: /as-code/aml/query-model#query-syntax

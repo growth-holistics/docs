@@ -2,6 +2,8 @@
 title: "Add Report Widget to Dashboard"
 ---
 
+<!-- Move to docusaurus/docs/docs/dashboards/dashboards.md -->
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Holistics Dashboard concept](../docs/dashboard-intro)

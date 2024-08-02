@@ -21,7 +21,7 @@ description: "Learn how to use Embedded Analytics to create Holistics dashboards
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
 
-<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-in-app.png" width="1928" height="1173" />
+<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-example.png" width="2332" height="1460" />
 
 
 ## Video Guide
@@ -29,7 +29,8 @@ description: "Learn how to use Embedded Analytics to create Holistics dashboards
 Watch the below video to understand how we set up embedded dashboards step-by-step.
 
 <figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <video src="https://cdn.holistics.io/product/landing-page-embedded-demo-20240725-162.mp4" width="100%" controls autoplay loop>
+  </video>
 </figure>
 
 ## How to set up Embedded Analytics
@@ -37,16 +38,13 @@ Watch the below video to understand how we set up embedded dashboards step-by-st
 Here are some useful links which can help you set up your embedded dashboard:
 
 - [Tutorial: How to Embed your Holistics Dashboard](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
-
 - Configure your embedded dashboard:
   - [General Settings](/docs/embedded-analytics/other-configurations)
   - [Controls Settings](/docs/embedded-analytics/controls-settings)
   - [Permission Settings](/docs/embedded-analytics/permission-settings)
-
 - Other features:
   - [Embed Drill-Through](/docs/embedded-analytics/drill-through-embed)
   - [Timezone Settings](/docs/embedded-analytics/ea-timezone-settings)
-
 
 ## Security
 

@@ -1,5 +1,5 @@
 ---
-title: 'Actions'
+title: 'Dashboard Actions'
 description: "Learn how to define actions in Holistics"
 image: "https://cdn.holistics.io/docs/v4/actions/action-background.png"
 ---
@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 import Admonition from '@theme/Admonition';
 
 :::warning Coming Soon
-This feature is still **under development** and will be released at around the **end of June 2024**
+This feature is still **under development** and will be released at around the **end of August 2024**
 :::
 
 ## Introduction

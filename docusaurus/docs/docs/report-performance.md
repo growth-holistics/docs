@@ -11,7 +11,7 @@ This post explains potential reasons why your dashboards might take a long time 
 
 :::tip Note
 
-If the query result is [cached](data-caching#cache-duration), step 2 to 5 of this flow **would not be executed**.
+If the query result is [cached](/docs/data-caching#cache-duration), step 2 to 5 of this flow **would not be executed**.
 :::
 
 When a user opens a report in Holistics, it will typically go through these steps:
@@ -37,13 +37,13 @@ Below are common factors that contribute to the long execution time of a Holisti
 
 ### Job waiting in the Queue for a long time
 
-Holistics uses a [job queue system](job-queues-and-workers) to manage incoming report requests. There is a finite number of workers (to process jobs) in a queue.
+Holistics uses a [job queue system](/docs/job-queues-and-workers) to manage incoming report requests. There is a finite number of workers (to process jobs) in a queue.
 
 As a result, if there are many jobs filing to the system at the same time (more than your current job queue size can handle), new jobs will likely wait for a long time to be processed.
 
 <img alt="" title="" src="https://cdn.holistics.io/job-queue-management/job-queue-indicator.png" width="2136" height="564" />
 
-To troubleshoot, go to your [Jobs Monitoring](job-monitoring) dashboard and use the [Status Filter](job-monitoring#job-status-filter). `All unfinished statuses` and check the jobs which fall under that category.
+To troubleshoot, go to your [Jobs Monitoring](/docs/job-monitoring) dashboard and use the [Status Filter](/docs/job-monitoring#job-status-filter). `All unfinished statuses` and check the jobs which fall under that category.
 
 
 :::info 
@@ -140,8 +140,8 @@ Consider the <a href="/docs/report-performance#redundant-case-when-in-dimension"
 
 ## What should I do next?
 
-- Consult the [Best Practices to improve Reporting Performance](../guides/optimize-holistics-reporting-performance.md)
+- Consult the [Best Practices to improve Reporting Performance](/guides/optimize-holistics-reporting-performance)
 - Check out the available [Job Controls](/docs/jobs/job-controls)
 - If you have applied all of our best practices but are still unsatisfied with the performance, please help us:
-    - Collect jobs that you find underperforming on the [Job Monitoring page](job-monitoring).
+    - Collect jobs that you find underperforming on the [Job Monitoring page](/docs/job-monitoring).
     - Then, share it with us via support@holistics.io with [these details](/guides/jobs/slow-jobs-support). Our Support team is happy to assist you with your case.
