@@ -1133,3 +1133,8 @@ redirects:
   # Rearrange Query model-related docs
   - src: /docs/query-syntax
     dst: /as-code/aml/query-model#query-syntax
+
+  # Aug 2024: Mv 3.0-vs-4.0 to versions/
+  - src: /as-code/3.0-vs-4.0
+    dst: /docs/versions/3.0-vs-4.0
+

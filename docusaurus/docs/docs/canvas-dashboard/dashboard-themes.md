@@ -7,7 +7,7 @@ toc_max_heading_level: 2
 ---
 
 :::info
-Themes is available in Canvas Dashboard. Canvas Dashboard is now generally available to customers using [Holistics 4.0](/as-code/3.0-vs-4.0#what-is-holistics-40-as-code).
+Themes is available in Canvas Dashboard. Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/versions/3.0-vs-4.0#what-is-holistics-40-as-code).
 :::
 
 ## Introduction
