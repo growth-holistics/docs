@@ -1147,3 +1147,6 @@ redirects:
 
   - src: /best-practices/modeling/use-base-model-relationship
     dst: /best-practices/modeling/design-models
+
+  - src: /as-code/guides/aql-cohort-analysis
+    dst: /as-code/guides/aql-cohort-retention

@@ -816,7 +816,7 @@ module.exports = {
       type: "category",
       label: "Common Analytics Techniques",
       items: [
-        "as-code/guides/aql-cohort-analysis",
+        // "as-code/guides/aql-cohort-analysis",
         "as-code/guides/aql-cohort-retention",
         "as-code/guides/aql-cross-model-calculation",
         "as-code/guides/aql-cumulative-metrics",
