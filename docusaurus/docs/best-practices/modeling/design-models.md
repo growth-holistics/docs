@@ -9,7 +9,7 @@ In this document, you can find some tips and best practices in designing models 
 
 ## Declare reusable model relationships
 
-Aside from the option to specify [ad-hoc model relationships]((/docs/relationships-in-dataset)) when building dataset, you can also declare [reusable model relationships](/as-code/aml/relationship#defining-reusable-relationship) in a `relationships.aml` file
+Aside from the option to specify [ad-hoc model relationships](/docs/relationships-in-dataset) when building dataset, you can also declare [reusable model relationships](/as-code/aml/relationship#defining-reusable-relationship) in a `relationships.aml` file
 
 ## When to use custom metrics
 
@@ -27,7 +27,7 @@ Adding [metadata](/docs/data-model#model-metadata) (table description, field des
 
 It is important that your end-users are not confused by the large number of fields the models and datasets when they explore.  When you hide a field, it is only hidden from the Exploration interface of Datasets but can still be seen when you edit your models.
 
-By using the `hidden` parameter on [dimensions](/as-code/aml/field#parameter-definition) or [measures](/as-code/aml/field#parameter-definition-1), you can hide a field that will never be used in your Exploration to avoid confusion.
+You can hide a field by using the `hidden` parameter in the field definition.
 
 
 Below are our guidelines for when it is usually better to hide them or leave them visible.
