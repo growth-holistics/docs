@@ -793,12 +793,11 @@ module.exports = {
       label: "Modeling best practices",
       link: { type: "doc", id: "best-practices/modeling/intro" },
       items: [
-        "best-practices/modeling/use-base-model-relationship",
+        "best-practices/modeling/organize-project",
+        "best-practices/modeling/design-models",
         "best-practices/modeling/write-transform",
         "best-practices/modeling/meaning-name",
-        "best-practices/modeling/organize-model",
-        "best-practices/modeling/use-syntax",
-        "guides/using-date-dim-model",
+        // "best-practices/modeling/use-syntax",
       ],
     },
     
@@ -830,6 +829,7 @@ module.exports = {
         "as-code/guides/aql-semi-additive-calculation",
         "guides/extract-subfields-from-datetime-value",
         "guides/filter-by-measure",
+        "guides/using-date-dim-model",
         "guides/setting-goal-metric-in-holistics",
       ]
     },
