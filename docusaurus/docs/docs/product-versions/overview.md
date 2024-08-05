@@ -6,7 +6,7 @@ slug: "/docs/product-versions/"
 
 This document aims to give an overview of all active product versions in Holistics.
 
-**👉 [Check your current version](/docs/check-product-version)**
+**👉 [Check your current version](/docs/product-versions/check-version)**
 
 
 ## Main Versions

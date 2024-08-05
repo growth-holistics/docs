@@ -18,7 +18,7 @@ module.exports = {
       label: "Product Versions",
       items: [
         {type: "doc", id: "docs/product-versions/overview", label: "All Product Versions"},
-        "docs/check-product-version",
+        "docs/product-versions/check-version",
         "docs/product-versions/3.0-vs-4.0",
         "as-code/3.0-to-4.0-migration",
       ]
