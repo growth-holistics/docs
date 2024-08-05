@@ -1,6 +1,12 @@
 ---
-title: "Provide users with meaningful names"
+title: "Model & Field Naming Convention"
 ---
+
+## Introduction
+
+How you name your models and fields is, by itself, a type of documentation. A clear naming convention will help both navigation and understanding of the data.
+
+While there are several possible conventions that you can adopt, in this document, we offer some simple conventions for you to get started.
 
 ## Models & Datasets naming
 
@@ -9,16 +15,15 @@ This applies to both model and dataset files:
 ### General rules
 
 - **Naming:**
-    - File names and model names can reuse the name defined in the dbt project.
     - `use_lower_case_and_dash` For i.e: Use `first_name`, **not** `"First Name"`.
     - Entity name in the name of files should be in **plural form**
     - If verb is used in the name, they must follow the forms
         - verb (active voice) - entity: `map_users_visitors`
         - entity name - verb (passive voice): `search_results_unnested`
-- **Labeling:** Since the label is what the end-user sees, it should be descriptive and easy to understand
+- **Labeling:** Since the label is what the end-user sees, it should be descriptive and easy to understand:
     - Avoid too much abbreviation
     - Remove prefixes and suffixes (like dim, facts...)
-    - `Use Upper Case And No Dash`
+    - `Use Upper Case And No Underscore`
 
 ### Staging models
 
@@ -166,9 +171,9 @@ user_stats: {
 }
 ```
 
-### Field label in Holistics modeling layer
+### Field label
 
-- Case: `Please Use Capital`
+- Case: `Use Capital`
 - Field label is what the end-user see when exploring the dataset, so it should be descriptive
 - Fields that have the same base name across multiple models (id, created_at, updated_at...) should be labeled explicitly. For example:
     - Field `jobs.created_at` should have label **Job Created At**

@@ -50,8 +50,7 @@ An AML project is just a bunch of .aml files, so technically we can just order t
 
 ```
 
-Notes:
+**Explanation:**
 
 - `data_source`: Models and datasets from **different data sources** should be separated into different parent folders.
-- `datasets` folder contains `.dataset.aml` files. It can be grouped by their usage, or the teams that it mainly serves
-- `models` folder contains `.model.aml` files. It is best to mirror the dbt project structure here.
+``- `models` folder contains `.model.aml` files. It is best to mirror the dbt project structure here.

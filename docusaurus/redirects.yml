@@ -1130,3 +1130,10 @@ redirects:
   # Rearrange Query model-related docs
   - src: /docs/query-syntax
     dst: /as-code/aml/query-model#query-syntax
+
+  # 2024-08: Rearrange guides
+  - src: /best-practices/modeling/organize-model
+    dst: /best-practices/modeling/organize-project
+
+  - src: /best-practices/modeling/use-base-model-relationship 
+    dst: /best-practices/modeling/design-models

@@ -24,7 +24,7 @@ This step is needed for Holistics to build the right SQL query when you combine 
 
 For both versions, relationship is used to specify how data models are joined together. However, in **Holistics 3.0**, relationship is **dependent** on the data models. It cannot exist without predefined data models.
 
-In **Holistics 4.0**, relationship definition is **decoupled** from data model. This means Relationship definitions can be placed inside data model files, or dataset files or as separate files:
+In **Holistics 4.0**, relationship definition is **decoupled** from data model. This means Relationship definitions can be placed inside data model files, or dataset files or in a separate `relationships.aml` file:
 
 ```json
 // Approach 1: Relationship defined within the Data Model file
