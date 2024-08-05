@@ -6,7 +6,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::info
-Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/versions/3.0-vs-4.0#what-is-holistics-40-as-code).
+Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
 :::
 
 ## Introduction

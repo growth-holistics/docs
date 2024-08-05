@@ -4,7 +4,7 @@ description: "Data model created when you import when loading data from other so
 ---
 
 :::caution
-Since Holistics 4.0 [does not support Extract & Load use cases](/docs/versions/3.0-vs-4.0.md#notes), Import Model will not be available in Holistics 4.0.
+Since Holistics 4.0 [does not support Extract & Load use cases](/docs/product-versions/3.0-vs-4.0.md#notes), Import Model will not be available in Holistics 4.0.
 :::
 
 ## Definition
