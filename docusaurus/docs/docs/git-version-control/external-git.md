@@ -10,7 +10,7 @@ By default, your analytics code in Holistics is kept in an internal Git reposito
 Benefits of using an external repository:
 
 - You have direct access to a backup version of your analytics code.
-- You can apply proper data governance and quality control protocols by [**enforcing a code review process**](/docs/docs/git-version-control/code-review.md) before someone click **Deploy to production**.
+- You can apply proper data governance and quality control protocols by [**enforcing a code review process**](./code-review) before someone click **Deploy to production**.
 - You can leverage your own local editor (i.e VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently.
 
 ## How to connect to your external Git repository
@@ -52,4 +52,4 @@ Ensure that your external Git repository is **a bare repository**. It must not h
 - Any changes made in Holistics will be synced to the external repository at the corresponding branches
 - Any changes merged into the `master` branch in the external repository will be reflected in the Holistics. However, **it will not affect your production directly**. You will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can click **Deploy to production**.
 
-To make full use of you new setup with external Git repository, you can take an extra step and enforce a [**pull request & code review process**](/docs/docs/git-version-control/code-review.md).
+To make full use of you new setup with external Git repository, you can take an extra step and enforce a [**pull request & code review process**](./code-review).

@@ -1109,6 +1109,9 @@ redirects:
   - src: /as-code/canvas-dashboard/intro-canvas-dashboard
     dst: /docs/canvas-dashboard/intro
 
+  - src: /as-code/canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
+
   - src: /as-code/canvas-dashboard/create-edit-canvas-dashboard
     dst: /docs/canvas-dashboard/create-edit-canvas-dashboard
 
@@ -1131,9 +1134,16 @@ redirects:
   - src: /docs/query-syntax
     dst: /as-code/aml/query-model#query-syntax
 
-  # 2024-08: Rearrange guides
+  # Aug 2024: Move to product-versions/
+  - src: /as-code/3.0-vs-4.0
+    dst: /docs/product-versions/3.0-vs-4.0
+
+  - src: /docs/check-product-version
+    dst: /docs/product-versions/check-version
+
+  # Rearrange docs
   - src: /best-practices/modeling/organize-model
     dst: /best-practices/modeling/organize-project
 
-  - src: /best-practices/modeling/use-base-model-relationship 
+  - src: /best-practices/modeling/use-base-model-relationship
     dst: /best-practices/modeling/design-models
