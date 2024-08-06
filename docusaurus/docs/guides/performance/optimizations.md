@@ -2,10 +2,14 @@
 title: 'Performance Optimization Guide'
 ---
 
-# Troubleshooting
+## Introduction
+
+Here you can find useful links to help you improve the performance of your reports.
+
+## Troubleshooting
 See [Performance Troubleshooting](/guides/performance/troubleshooting)
 
-# Resources
+## Resources
 Please check out these resources:
 * Tips and best practices:
   * [Reporting Performance Tips](/guides/optimize-holistics-reporting-performance)
