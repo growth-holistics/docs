@@ -9,8 +9,8 @@ info:
     example:
 
 
-    - You can programmatically retrieve CSV, XLSX, etc. data from any Holistics
-    report.
+    - You can programmatically retrieve CSV, XLSX and JSON data from any
+    Holistics report.
 
     - You can use our API to trigger execution of an data schedule, transform or
     data import.
@@ -680,8 +680,9 @@ components:
         - type: object
           properties:
             dashboard_widget_id:
-              type: integer
-              nullable: true
+              anyOf:
+                - $ref: '#/components/schemas/NullableString'
+                - $ref: '#/components/schemas/NullableNumber'
               description: >-
                 The widget whose data will be exported to the SFTP destination.
                 Only available for dashboard data schedules.
@@ -762,6 +763,12 @@ components:
             - GsheetDest
       required:
         - type
+    NullableString:
+      type: string
+      nullable: true
+    NullableNumber:
+      type: integer
+      nullable: true
     DataScheduleDataAttachmentFormat:
       description: Attachment format.
       type: string
@@ -1182,23 +1189,32 @@ components:
         permissions:
           type: object
           properties:
-            explore:
+            can_explore:
               type: boolean
               description: Current User can explore the Widget's Data Set.
-            export:
+            can_export:
               type: boolean
               description: Current User can use the Export Feature on this Widget.
-            export_data:
+            can_export_data:
               type: boolean
               description: >-
                 Current User can export data as csv, xlsx. This is a
                 sub-permission of the `export` permission.
+          required:
+            - can_explore
+            - can_export
+            - can_export_data
         url:
           type: string
         dashboard:
           $ref: '#/components/schemas/Dashboard'
         query_report:
           $ref: '#/components/schemas/QueryReport'
+      required:
+        - id
+        - source_id
+        - source_type
+        - permissions
     Viz:
       type: object
       properties:
@@ -2506,6 +2522,27 @@ components:
         - queue
         - total_workers
         - busy_workers
+    SectionItem:
+      type: object
+      description: Homepage section item, currently only support Dashboard type
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum:
+            - Dashboard
+        title:
+          type: string
+        slug:
+          type: string
+        icon:
+          type: string
+          enum:
+            - dashboard
+            - canvas
+        data:
+          type: object
   parameters:
     Before:
       name: before
@@ -3416,6 +3453,8 @@ paths:
         '200':
           $ref: '#/components/responses/AsyncResult'
           description: Submit execute response.
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
   /data_sources/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -3596,53 +3635,51 @@ paths:
           $ref: '#/components/responses/NotFoundError'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
-  /data_models/{id}:
-    parameters:
-      - $ref: '#/components/parameters/IntResourceId'
+  /data_models:
     get:
-      operationId: DataModels_Get
-      summary: Get a Data Model
+      operationId: DataModels_List
+      summary: List Data Models
       tags:
         - Data Models
+      parameters:
+        - in: query
+          name: project_id
+          description: AML Project Id
+          schema:
+            type: integer
+          required: true
+        - name: branch_name
+          in: query
+          description: >-
+            Branch name to get list of models. branch_name param will be ignore
+            if commit_oid is available.
+          schema:
+            type: string
+          required: false
+        - name: commit_oid
+          in: query
+          description: Commit oid to get list of models.
+          schema:
+            type: string
+          required: false
       responses:
         '200':
-          description: A Data Model.
+          description: All Data Models.
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  data_model:
-                    $ref: '#/components/schemas/DataModel'
+                  data_models:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DataModel'
                 required:
-                  - data_model
+                  - data_models
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
-    delete:
-      operationId: DataModels_Delete
-      summary: Delete a Data Model
-      tags:
-        - Data Models
-      description: >-
-        Will return async result when requesting to drop the import table of a
-        data import model, otherwise, return the status of the action.
-      parameters:
-        - name: drop_import_table
-          in: query
-          description: Drop the relevant import table of this data model.
-          schema:
-            type: boolean
-      responses:
-        '200':
-          $ref: '#/components/responses/MessageOrAsyncResult'
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '404':
-          $ref: '#/components/responses/NotFoundError'
-        '422':
-          $ref: '#/components/responses/InvalidOperationError'
   /query_reports/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
