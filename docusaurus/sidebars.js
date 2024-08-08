@@ -591,6 +591,7 @@ module.exports = {
     {
       type: "category",
       label: "AML Reusability",
+      link: { type: "doc", id: "as-code/aml/reusability-overview" },
       items: [
         "as-code/aml/constant",
         "as-code/aml/func",
