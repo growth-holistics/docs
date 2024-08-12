@@ -3,10 +3,6 @@ title: "Percent of Total"
 description: "Calculate the Percent of Total to understand relative contributions."
 ---
 
-:::warning Coming soon
-This feature is under development and will be coming soon!
-:::
-
 :::info Feature Prerequisites
 
 - **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](https://docs.holistics.io/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
