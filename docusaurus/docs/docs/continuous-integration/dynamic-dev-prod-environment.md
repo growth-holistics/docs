@@ -84,20 +84,23 @@ const dynamic_schema = if (current_branch == 'master') {
                         }
 ```
 
-### 2. Use the dynamic_db in datasets/models
+### 2. Use the dynamic_db and dynamic_schema in datasets/models
 
 ```tsx
 Model users {
 	label: 'Users'
 	description: 'Info about Users'
-	data_source_name: **dynamic_db**  
+  // highlight-next-line
+	data_source_name: dynamic_db  
+  // highlight-next-line
 	table_name: '${dynamic_schema}.revenue'
 }
 
 Dataset ecommerce {
 	label: 'Ecommerce'
 	description: 'Dynamic Data Source Ecom Dataset'
-	data_source_name: **dynamic_db**
+  // highlight-next-line
+	data_source_name: dynamic_db
 	models: [users, orders]
 	relationships: [orders.user_id > users.id, true]
 }
