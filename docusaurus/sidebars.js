@@ -234,6 +234,7 @@ module.exports = {
       items: [
         "docs/reporting/period-comparison",
         "docs/running-total",
+        "docs/moving-calculation",
         "docs/percent-of-total",
         "docs/trend-line",
         "docs/reference-line",

@@ -4,13 +4,12 @@ description: "Calculate the Percent of Total to understand relative contribution
 ---
 
 :::info Feature Prerequisites
-
-- **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](https://docs.holistics.io/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
-- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](https://docs.holistics.io/as-code/amql/enabling-aql).
+- **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
+- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](/as-code/aql/getting-started#enabling-aql).
 :::
 
 :::tip Alternative
-This is the built-in, UI-centric functionality to calculate the Percent of Total. Alternatively, you can use AQL expressions with the of_all() function as detailed here: [Calculate Percent of Total using AQL](https://docs.holistics.io/as-code/guides/aql-percent-of-total).
+This is the built-in, UI-centric functionality to calculate the Percent of Total. Alternatively, you can use AQL expressions with the of_all() function as detailed here: [Calculate Percent of Total using AQL](/as-code/guides/aql-percent-of-total).
 :::
 
 Percent of Total allows you to see the distribution of a measure by specific dimensions, such as sales percentages by country or by product category.
