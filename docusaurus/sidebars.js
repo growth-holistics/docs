@@ -703,7 +703,7 @@ module.exports = {
       label: "LOD Functions",
       items: [
         "as-code/reference/exclude",
-        // 'as-code/reference/keep', // Not publish for now
+        'as-code/reference/keep',
         "as-code/reference/exact-grains",
         // 'as-code/reference/eval',
       ],
