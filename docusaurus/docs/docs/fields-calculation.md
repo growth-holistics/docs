@@ -3,6 +3,10 @@ title: "Field Types: Dimensions, Measures"
 description: "Holistics uses two field types for exploring and creating charts: Dimensions (non-aggregated) and Measures (aggregated)"
 ---
 
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 The basic structure for every report consists of dimension and measure fields. In Holistics, you will interact with two types of fields to explore and create charts:
 
 - **Dimensions** are non-aggregated data fields displayed in black. Dimensions can be of any data type.
