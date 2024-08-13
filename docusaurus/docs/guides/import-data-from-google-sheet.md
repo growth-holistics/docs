@@ -4,7 +4,7 @@ description: "Holistics allows you to import data from Google Sheets into your d
 ---
 
 :::caution Important
-Please note that this feature is currently not supported for **Holistics 4.0**. See note 1 in [Feature Comparison docs](/as-code/3.0-vs-4.0) for more information.
+Please note that this feature is currently not supported for **Holistics 4.0**. See note 1 in [Feature Comparison docs](/docs/product-versions/3.0-vs-4.0) for more information.
 :::
 
 ## Introduction

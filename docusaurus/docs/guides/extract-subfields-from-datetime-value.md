@@ -19,8 +19,9 @@ The recommended way would be to [create a custom dimension](/docs/model-fields#a
 
 ## Detail formulas
 
-> This section below uses **Postgres** dialect. If you do not use **Postgres**, please be mindful to adapt the syntax to fit your current database’s dialect.
-> 
+:::info
+This section below uses **Postgres** dialect. If you do not use **Postgres**, please be mindful to adapt the syntax to fit your current database’s dialect.
+:::
 
 ### hour_of_day
 

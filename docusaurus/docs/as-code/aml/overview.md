@@ -13,6 +13,8 @@ import TabItem from '@theme/TabItem';
 
 When users create a new object in the Modeling layer, base AML codes are automatically generated for the object. Users can extend on these bases either via the GUI, or manually write AML definitions (like dimension and measure definition, or model relationships...) which will also be reflected visually.
 
+For an example of AML, switch to "Code Mode" tab below to see the equivalent AML code of a dataset:
+
 <Tabs defaultValue="visual"
 values={[
   {label: "Visual Mode", value: 'visual'},

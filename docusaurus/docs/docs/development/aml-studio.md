@@ -69,7 +69,7 @@ Two main panels of this screen are the **navigation tree** on the left, and the 
 
 Project Settings is the next item on the leftmost bar of your workspace.
 
-Project Settings screen is where you manage high level settings for your AML Project. For now, the only setting is to link/unlink your current AML Project with an external Git provider, like GitHub or GitLab. For more details, please refer to the dedicated [External Git](/docs/git-version-control/external-git.md) document.
+Project Settings screen is where you manage high level settings for your AML Project. For now, the only setting is to link/unlink your current AML Project with an external Git provider, like GitHub or GitLab. For more details, please refer to the dedicated [External Git](/docs/git-version-control/external-git) document.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-settings.png" width="2114" height="730"/>
 

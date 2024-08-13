@@ -3,6 +3,9 @@ title: 'Metrics By Examples'
 ---
 
 ### Simple aggregation
+
+<iframe width="100%" height="412" src="https://www.youtube.com/embed/jJ024CxEC3M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 Simple aggregation works by taking a table and an expression to evaluate over each row of that table.
 
 ```js title="Total Price of all Products after Discount"

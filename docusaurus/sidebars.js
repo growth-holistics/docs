@@ -17,9 +17,9 @@ module.exports = {
       type: "category",
       label: "Product Versions",
       items: [
-        {type: "doc", id: "docs/product-versions", label: "All Product Versions"},
-        "docs/check-product-version",
-        "as-code/3.0-vs-4.0",
+        {type: "doc", id: "docs/product-versions/overview", label: "All Product Versions"},
+        "docs/product-versions/check-version",
+        "docs/product-versions/3.0-vs-4.0",
         "as-code/3.0-to-4.0-migration",
       ]
     },
@@ -457,16 +457,8 @@ module.exports = {
       ],
     },
     {type: "doc", id: "docs/data-centers"},
-    // {
-    //   type: "category",
-    //   label: "Internal Mechanism",
-    //   items: [
-        // "docs/data-centers",
-        // 'docs/concurrent-workers',
-        // 'docs/job-queue-management',
-    //   ],
-    // },
   ],
+
   visualizations: [
     // ===== Visualization & Formatting =====
     {type: "html", value: "<b>Holisitics Visualizations<b>", className: "title"},
@@ -600,6 +592,7 @@ module.exports = {
     {
       type: "category",
       label: "AML Reusability",
+      link: { type: "doc", id: "as-code/aml/reusability-overview" },
       items: [
         "as-code/aml/constant",
         "as-code/aml/func",
@@ -753,26 +746,17 @@ module.exports = {
     "as-code/reference/math-functions",
     "as-code/reference/time-intelligence-functions",
     "as-code/reference/null-and-zero-functions",
-
-    {type: "html", value: "<b>Use Cases<b>", className: "title"},
-    "as-code/guides/aql-percent-of-total",
-    "as-code/guides/aql-cohort-analysis",
-    "as-code/guides/aql-cohort-retention",
-    "as-code/guides/aql-customer-order-frequency",
-    "as-code/guides/aql-cumulative-metrics",
-    "as-code/guides/aql-rank",
-    "as-code/guides/aql-cross-model-calculation",
-    "as-code/guides/aql-nested-aggregation",
-    "as-code/guides/aql-semi-additive-calculation",
-    "as-code/guides/aql-period-comparison",
-    "as-code/guides/aql-moving-average",
-
+    
   ],
+
   guides: [
+    // ===== Guides - Intro =====
+    {type: "html", value: "<b>Getting Started with Holistics<b>", className: "title"},
+
     "guides/intro",
     {
       type: "category",
-      label: "Walkthrough Tutorial",
+      label: "Walkthroughs",
       items: [
         "tutorials/getting-started",
         "tutorials/access-demo-account",
@@ -802,30 +786,65 @@ module.exports = {
         },
       ],
     },
-    // {
-    //   type: "category",
-    //   label: "Dashboard Building",
-    //   items: [
-    //     // "as-code/canvas-dashboard/reusable-components",
-    //     // "as-code/canvas-dashboard/build-similar-dashboards",
-    //     // "as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-       
-    //   ]
-    // },
-    
+
+
+    // ===== Best Practices =====
+    {type: "html", value: "<b>Best Practices<b>", className: "title"},
     {
-      label: "Reporting Use Cases",
       type: "category",
-      collapsed: true,
+      label: "Modeling best practices",
+      link: { type: "doc", id: "best-practices/modeling/intro" },
       items: [
-        "guides/extract-subfields-from-datetime-value",
-        // "guides/how-to-rename-field",
-        "guides/filter-by-measure",
-        "guides/join-tables",
-        "guides/setting-goal-metric-in-holistics",
-        "guides/point-in-time-report",
+        "best-practices/modeling/organize-project",
+        "best-practices/modeling/design-models",
+        "best-practices/modeling/write-transform",
+        "best-practices/modeling/meaning-name",
+        // "best-practices/modeling/use-syntax",
       ],
     },
+    
+    {
+      type: "category",
+      label: "Dashboard best practices",
+      link: { type: 'doc', id: 'best-practices/dashboard'},
+      items: ["best-practices/dashboard"],
+    },
+
+
+    // ===== Reporting How-tos =====
+    {type: "html", value: "<b>Reporting & Analytics Guides<b>", className: "title"},
+
+    {
+      type: "category",
+      label: "Common Analytics Techniques",
+      items: [
+        // "as-code/guides/aql-cohort-analysis",
+        "as-code/guides/aql-cohort-retention",
+        "as-code/guides/aql-cross-model-calculation",
+        "as-code/guides/aql-cumulative-metrics",
+        "as-code/guides/aql-moving-average",
+        "as-code/guides/aql-nested-aggregation",
+        "as-code/guides/aql-percent-of-total",
+        "as-code/guides/aql-period-comparison",
+        "guides/point-in-time-report",
+        "as-code/guides/aql-rank",
+        "as-code/guides/aql-semi-additive-calculation",
+        "guides/extract-subfields-from-datetime-value",
+        "guides/filter-by-measure",
+        "guides/using-date-dim-model",
+        "guides/setting-goal-metric-in-holistics",
+      ]
+    },
+
+    {
+      type: "category",
+      label: "Specific Reporting Use Cases",
+      items: [
+        "as-code/guides/aql-customer-order-frequency",    
+        
+      ]
+    },
+    
     // Hide these until we figure out a better way to use them
     // {
     //   label: 'Model Data',
@@ -891,23 +910,13 @@ module.exports = {
     //   items: ["guides/setup-db/bigquery", "guides/setup-db/google-cloud-sql"],
     // },
     
+    
+    // ===== Performance =====
+    {type: "html", value: "<b>Performance<b>", className: "title"},
     {
       type: "category",
-      label: "Access Control",
-      items: [
-        {type: "doc", id: "guides/using-user-attributes-in-aml"},
-      ]
-    },
-    {
-      type: "category",
-      label: "Support",
-      items: [
-        'guides/jobs/slow-jobs-support',
-      ],
-    },
-    {
-      type: "category",
-      label: "Performance",
+      label: "General Optimization",
+      link: {type: "doc", id: "guides/performance/optimizations"},
       items: [
         'guides/performance/optimizations',
         'guides/performance/troubleshooting',
@@ -917,50 +926,47 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Best Practices",
+      label: "Reports Optimization",
+      link: {
+        type: "doc",
+        id: "guides/optimize-holistics-reporting-performance",
+      },
       items: [
-        {
-          type: "category",
-          label: "Modeling best practices",
-          link: { type: "doc", id: "best-practices/modeling/intro" },
-          items: [
-            "best-practices/modeling/use-base-model-relationship",
-            "best-practices/modeling/write-transform",
-            "best-practices/modeling/meaning-name",
-            "best-practices/modeling/organize-model",
-            "best-practices/modeling/use-syntax",
-            "guides/using-date-dim-model",
-          ],
-        },
-        {
-          type: "category",
-          label: "Reporting best practices",
-          link: {
-            type: "doc",
-            id: "guides/optimize-holistics-reporting-performance",
-          },
-          items: [
-            "guides/optimize-holistics-reporting-performance",
-            "docs/report-performance",
-            // "docs/job-queue-optimization",
-            "docs/investigate-and-troubleshoot-dw-issues",
-          ],
-        },
-        {
-          type: "category",
-          label: "Dashboard best practices",
-          // link: { type: 'doc', id: 'guides/optimize-holistics-reporting-performance' },
-          items: ["best-practices/dashboard"],
-        },
+        "guides/optimize-holistics-reporting-performance",
+        "docs/report-performance",
+        "docs/investigate-and-troubleshoot-dw-issues",
       ],
     },
+    {
+      type: "category",
+      label: "Support",
+      items: [
+        'guides/jobs/slow-jobs-support',
+      ],
+    },
+
+
+    // ===== Management =====
+    {type: "html", value: "<b>Management<b>", className: "title"},
+    {
+      type: "category",
+      label: "Access Control",
+      items: [
+        {type: "doc", id: "guides/using-user-attributes-in-aml"},
+      ]
+    },
+
+
+    // ===== Others =====
+    {type: "html", value: "<b>Others<b>", className: "title"},
+
     {
       label: "FAQs",
       type: "category",
       items: [
         "faqs/intro",
-        // 'faqs/billing-and-subscriptions',
         "faqs/create-reports-from-sql",
+        "guides/join-tables",
         "faqs/troubleshoot-modeling",
         "faqs/troubleshoot-reporting",
         "faqs/view-options",
@@ -1031,6 +1037,8 @@ module.exports = {
       ],
     },
   ],
+
+  
   api: [
     // {
     //   type: 'category',

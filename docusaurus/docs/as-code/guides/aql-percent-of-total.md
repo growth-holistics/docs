@@ -1,7 +1,9 @@
 ---
-title: "Calculate Percent of Total (using AQL)"
+title: "Calculate Percent of Total"
 description: "A detailed walkthrough on how to calculate the distribution of a metric using AQL."
+tags: [analysis-techniques]
 ---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import SampleCode from '@site/src/components/SampleCode';
@@ -13,7 +15,7 @@ Holistics also provides a UI-friendly solution: [Percent of Total](/docs/percent
 :::
 
 ## Introduction
-The Percent of Total analysis is a commonly used reporting technique that helps understand the contribution of each row value to the overall populatiion.
+The Percent of Total analysis is a commonly used reporting technique that helps understand the contribution of each row value to the overall population.
 
 In SQL, you have to divide your calculation into multiple CTEs (Common Table Expressions) and then cross-join those together to perform Percent of Total. Whereas with AQL, you can achieve this calculation in a more concise and reusable way by focusing on the business logic rather than the technical semantics.
 

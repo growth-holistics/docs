@@ -83,13 +83,15 @@ module.exports = {
         {
           to: '/as-code/amql/',
           label: 'AMQL',
-          activeBasePath: 'as-code',
+          // activeBasePath: 'as-code',
+          activeBaseRegex: 'as-code/[^guides]',
           position: 'left',
         },
         {
           to: '/guides/',
           label: 'Guides',
-          activeBasePath: 'guides',
+          // activeBasePath: 'guides',
+          activeBaseRegex: 'guides|best-practices|tutorials|faqs',
           position: 'left',
         },
         {

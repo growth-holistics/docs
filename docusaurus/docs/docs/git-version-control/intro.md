@@ -70,18 +70,19 @@ You can either use Holistics' default repository, or [connect to your own extern
 <details open><summary><b>Without External Git repository</b></summary>
 <p>
 
-<!-- ### Without External Git repository Diagram -->
-
 <img alt="" title="" src="https://cdn.holistics.io/docs/aml/without-external.png" width="1280" height="823" />
+</p>
+</details>
 
-<br/>
+<details open><summary><b>With External Git repository - Work on your local machine</b></summary>
+<p>
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/local-machine.png" width="8052" height="2256" />
 
 </p>
 </details>
 
-<details open><summary><b>With External Git repository - Holistics Cloud Editor </b></summary>
+<details open><summary><b>With External Git repository - Work on Holistics Cloud Editor </b></summary>
 <p>
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/cloud-editor.png" width="6039" height="1692" />

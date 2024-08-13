@@ -6,7 +6,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::info
-Canvas Dashboard is now generally available to customers using [Holistics 4.0](/as-code/3.0-vs-4.0#what-is-holistics-40-as-code).
+Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
 :::
 
 ## Introduction
@@ -38,7 +38,7 @@ Interactive Control blocks include Filters, Period Comparisons, and Date Drills 
 
 Canvas Dashboard is in Beta development phase. To get access:
 
-- Ensure you are using Version 4.0. [Check your current version here](/docs/check-product-version)
+- Ensure you are using Version 4.0. [Check your current version here](/docs/product-versions/check-version)
 - Sign up for the beta program by filling out the form: [Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)
 
 ### What’s the difference between Canvas Dashboard and Dashboard 3.0?
