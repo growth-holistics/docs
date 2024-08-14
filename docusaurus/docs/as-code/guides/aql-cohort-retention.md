@@ -22,6 +22,9 @@ We will provide a step-by-step walkthrough on how to build a report in Holistics
 
 <img alt="" title="" src="https://cdn.holistics.io/product/aql-final-aql-cohort-analysis-20240722-148.png" width="1019" height="215" />
 
+## Video Tutorial
+<iframe width="100%" height="412" src="https://www.youtube.com/embed/ZomIayb8kis?si=JzP09lIyyUxChctp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 ## Setup
 
 In order to gain insights into the lifetime value of groups of users who were acquired for each particular period of time, our objective is to define and analyze Acquisition Cohorts.
