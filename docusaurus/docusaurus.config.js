@@ -235,24 +235,15 @@ module.exports = {
     ],
     [
       path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
-      {
-        selector: '.markdown img'
-      }
     ],
     async function scrollSidebarIntoView(context, options) {
       return {
         name: 'scroll-sidebar-into-view',
-        injectHtmlTags ({content}) {
-          return {
-            postBodyTags: [`<script>
-               function scrollSidebarToActiveItem () {
-                  const activeItem = document.querySelector('.menu__link.menu__link--active');
-                  if (activeItem) activeItem.scrollIntoViewIfNeeded();
-               }
-               setTimeout(scrollSidebarToActiveItem, 500);
-            </script>`],
-          };
-        },
+        getClientModules () {
+          return [
+            require.resolve('./plugins/scrollToActiveItem.ts'),
+          ];
+        }
       };
     },
   ],
