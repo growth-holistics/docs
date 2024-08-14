@@ -233,9 +233,7 @@ module.exports = {
         id: 'GTM-P8VLLZP',
       }
     ],
-    [
-      path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
-    ],
+    path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
     async function scrollSidebarIntoView(context, options) {
       return {
         name: 'scroll-sidebar-into-view',
