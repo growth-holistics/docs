@@ -14,6 +14,7 @@ Here are the main function types of AQL:
 | [Logical Functions](/as-code/reference/logical-functions) | Return value based on some logical conditions such as and, or, not, in, etc. |
 | [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
 | [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions) | Make working with null and zero values easier |
+| [Miscellaneous Functions](/as-code/reference/miscellaneous-functions) | Other functions that don't fit into the above categories |
 
 
 
@@ -97,9 +98,17 @@ Time intelligence functions process date/time value such as truncating a timesta
 ### [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions)
 Null/Zero handling functions make working with null and zero values easier.
 
+| Function                                                              | Syntax                             | Purpose                                                                                                                       |
+|-----------------------------------------------------------------------|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| [coalesce](/as-code/reference/null-and-zero-functions#coalesce)       | `coalesce(value1, value2, [,...])` | returns the first non-null value in a list                                                                                    |
+| [nullif](/as-code/reference/null-and-zero-functions#nullif)           | `nullif(expr1, expr2)`             | returns NULL if two expressions are equal, otherwise, it returns the first expression.                                        |
+| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)`      | Equivalent to the division granulity operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
+
+### [Miscellaneous Functions](/as-code/reference/miscellaneous-functions)
+Other functions that don't fit into the above categories.
+
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [coalesce](/as-code/reference/null-and-zero-functions#coalesce) | `coalesce(value1, value2, [,...])` | returns the first non-null value in a list |
-| [nullif](/as-code/reference/null-and-zero-functions#nullif) | `nullif(expr1, expr2)` | returns NULL if two expressions are equal, otherwise, it returns the first expression. |
-| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)` | Equivalent to the division granulity operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
-
+| [cast](/as-code/reference/miscellaneous-functions#cast) | `cast(value, type)` | Converts a value to a specified data type. |
+| [concat](/as-code/reference/miscellaneous-functions#concat) | `concat(value1, value2, [,...])` | Concatenates two or more strings. |
+| [is_at_level](/as-code/reference/miscellaneous-functions#is_at_level) | `is_at_level(dimension)` | Returns true if the LoD context contains the specified dimension. |
