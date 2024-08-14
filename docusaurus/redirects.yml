@@ -1109,6 +1109,9 @@ redirects:
   - src: /as-code/canvas-dashboard/intro-canvas-dashboard
     dst: /docs/canvas-dashboard/intro
 
+  - src: /docs/canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
+
   - src: /as-code/canvas-dashboard
     dst: /docs/canvas-dashboard/intro
 
