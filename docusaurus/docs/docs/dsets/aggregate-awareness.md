@@ -5,7 +5,9 @@ slug: /docs/aggregate-awareness
 ---
 
 :::info Closed Beta
-Aggregate Awareness is now in closed beta. [Request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
+Aggregate Awareness is now in closed beta. **[Request Beta Access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e)**.
+
+You can also [read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/)
 :::
 
 
@@ -41,7 +43,7 @@ Before we dive deeper into aggregate awareness, let’s build the foundation and
         - `month` has coarser-grained (lower) granularity than `day`
         - (`country`, `city`) has finer-grained (higher) granularity than (`country`)
 
-## How it works
+## How It Works
 
 :::info KNOWLEDGE CHECKPOINT
 
@@ -63,9 +65,9 @@ Therefore, instead of processing millions of millions of records, it only needs 
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-query-with-pre-aggregate-zflsvtspmyewzcum.png" width="1600" height="2087" alt="How it works - Query with pre-aggregate" />
 
-## Quick example
+## Quick Example
 
-### Common queries with large raw table
+### Background
 
 Assume we’re working with the following `raw_transactions` table and a model on top of it residing in an `ecommerce` dataset
 
@@ -113,7 +115,7 @@ Given that, we know the common queries with this table are:
 
 This table is relatively big (billions of records). So, we know these analytical queries would take time.
 
-### Create the pre-aggregated table, including popular dimensions and measures
+### Create Pre-aggregated Table
 
 A good approach is to build a pre-aggregated table on the frequently used dimensions and measures to reduce the number of records
 
@@ -142,7 +144,7 @@ Table agg_transactions {
 }
 ```
 
-### Map pre-aggregated table with its model to prepare Aggregate Awareness
+### Map Pre-aggregated Table with Model
 
 After that, we use pre-aggregate to define which model dimensions & measures are equivalent to the respective pre-aggregated table fields
 
@@ -184,7 +186,7 @@ Dataset ecommerce {
 }
 ```
 
-### Automatically optimize the query by using the just-enough information pre-aggregated table
+### The Results
 
 When querying and exploring data, analysts and explorers only work with a single `transactions` model. They shouldn’t need to have knowledge about the underlying aggregation optimizations.
 
@@ -192,7 +194,7 @@ With Aggregate Awareness, Holistics can automatically choose the right underlyin
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-query-with-pre-aggregate.png" width="1600" height="2018" alt="Quick example - Query with pre-aggregate" />
 
-## How to set up
+## Setting up
 
 To set up Aggregate Awareness in Holistics, you can follow these two steps
 
@@ -241,7 +243,7 @@ Dataset ecommerce {
 }
 ```
 
-### Creating aggregated tables using Holistics Persistence
+### Persisting the aggregated tables
 
 The above setup assumes there are no physical tables created inside the data warehouse. In order for queries to use the aggregated table, an actual pre-aggregated table must be created.
 
@@ -271,7 +273,7 @@ Make sure that:
 - Holistics connection has proper [permission to create a table and write data to this schema](/docs/connect/create-db-user#read-only-or-write-permission).
 :::
 
-### Trigger creating table manually
+### Creating table manually
 
 To manually trigger the table creation (persistence process), go to Dataset’s Pre-aggregate section in the List tab to invoke the Run button and wait for it to finish.
 
@@ -305,7 +307,7 @@ const schedules = [
 
 Alternatively, you can also trigger to create and refresh pre-aggregated tables using API (coming soon).
 
-### Working with pre-aggregated tables built externally
+### Working with externally-built tables
 
 If you have a pipeline that builds the aggregated tables outside of Holistics (with tools like Airflow, dbt, etc.), you only need to map the table name to the pre-aggregate definition.
 
@@ -333,7 +335,7 @@ Dataset ecommerce {
 
 In this section, we will explore the capabilities of Holistics Aggregate Awareness in various scenarios.
 
-### Dimension awareness
+### Dimension Awareness
 
 - Basically, you can drill down with more details or go up to the higher category to grasp the overview using one or many dimensions within the pre-aggregate.
 - For example, Holistics will automatically use the pre-aggregated table `agg_transactions` to answer all of these below queries instead of the `raw_transactions` table.
@@ -345,7 +347,7 @@ In this section, we will explore the capabilities of Holistics Aggregate Awarene
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-dimension-awareness.png" width="1600" height="2104" alt="Use cases - Dimension awareness" />
 
 
-### Join awareness (automatic Join substitution)
+### Join Awareness (Smart Join Substitution)
 
 Aggregate Awareness is also smart enough to perform aggregations with relationship joins if the Pre-Aggregate
 * contains the foreign key of a Many-to-One relationship
@@ -408,7 +410,7 @@ even when your pre-aggregate does not contain gender, country, or age_group dime
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-query-with-pre-aggregate-and-join-kuzqdhgvxqbntwrj.png" width="1600" height="2018" alt="Use cases - Join awareness - Query with pre-aggregate and join with foreign key to extend the dimension awareness capability" />
 
-### Time granularity awareness
+### Time Granularity Awareness
 
 Holistics can identify the pre-aggregated table at the right time granularity level based on the option that you configure in the pre-aggregate (minute, hour, day, week, month, quarter, year)
 
@@ -464,7 +466,7 @@ We recommend that you put the coarser-grained pre-aggregates before the finer-gr
 
 :::
 
-## Measures types in pre-aggregate {#measures-types-in-pre-aggregate}
+## Measures Types in Pre-aggregates {#measures-types-in-pre-aggregate}
 
 :::info **KNOWLEDGE CHECKPOINT**
 Learn more about [Additive and Non Additive Measures](/docs/non-additive-metrics)
@@ -537,8 +539,8 @@ You can configure it in your [Holistics Settings](/docs/settings#how-to-access-a
 
 <img alt="performance-pre-aggregate-persistence-ttl" title="performance-pre-aggregate-persistence-ttl" src="https://cdn.holistics.io/product/performance-pre-aggregate-persistence-ttl-20240730-171.png" width="1783" height="324" />
 
-## Tips
-### Leveraging AML Reusability
+## Tip: Leveraging AML Reusability
+
 It is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
 
 To conveniently generate multiple PreAggregates for different time granularities, you can leverage AML Reusability.  
