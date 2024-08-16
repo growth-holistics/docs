@@ -572,7 +572,7 @@ We recommend that you put the coarser-grained pre-aggregates before the finer-gr
 
 ### How can I use my existing AQL Measure in PreAggregate Measure?
 
-Currently, Holistics has not supported pre-aggregate with an AQL measure. But instead, you can pre-aggregate by "decomposing" that AQL measure.
+Currently, Holistics does not allow putting an AQL measure directly inside a `PreAggregate.measure` definition. But instead, you can pre-aggregate by "decomposing" that AQL measure.
 
 For example, the `transactions` model has an AQL measure named `count_transactions`:
 
@@ -607,6 +607,11 @@ Dataset ecommerce {
 ```
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-faq-aql-compatibility.png" width="1600" height="1221" alt="FAQ - How can I use my existing AQL measure in pre-aggregate measure?" />
 
+```
+Invalid PreAggregate: `count_transactions` uses "count" aggregation
+but `transactions.count_transactions` is not a dimension.
+```
+
 Instead, we can decompose the measure into `count` + `ref('transactions', 'id')`:
 
 ```jsx
@@ -628,10 +633,17 @@ Dataset ecommerce {
 }
 ```
 
+Decomposing Measures and putting the base measures inside `PreAggregate` definitions will make your `PreAggregate` more robust.  
+For example, a `sum` PreAggregate can be used to answer queries for:
+* The Sum itself
+* Running Sum
+* Sum with Period Comparison
+* etc.
+
 #### What if my AQL measure composes of multiple AQL aggregations?
 **Answer**: As long as you can decompose your AQL measure into the supported [aggregation types](#measures-types-in-pre-aggregate), you can pre-aggregate it.
 
-For example, if you have an AQL measure that has the formular `@aql sum(model.a) * sum(model.b)`, you can decompose it and make 2 meaures in your Pre-Aggregate:
+For example, if you have an AQL measure that has the formular `@aql sum(model.a) * sum(model.b)`, you can decompose it and make 2 measures in your Pre-Aggregate:
 ```jsx
 measure sum_a {
   for: ref('model', 'a')
