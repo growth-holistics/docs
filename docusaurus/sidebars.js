@@ -848,6 +848,7 @@ module.exports = {
       type: "category",
       label: "Analytics Reusability Use Cases",
       items: [
+        "as-code/guides/const-reuse-sql-definitions",
         "as-code/guides/extend-role-playing-dimension",
         "as-code/guides/extend-metric-store",
         "as-code/guides/extend-reuse-modify-expose-data",
