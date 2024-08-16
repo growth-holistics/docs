@@ -844,6 +844,17 @@ module.exports = {
         
       ]
     },
+    {
+      type: "category",
+      label: "Analytics Reusability Use Cases",
+      items: [
+        "as-code/guides/extend-role-playing-dimension",
+        "as-code/guides/extend-metric-store",
+        "as-code/guides/extend-reuse-modify-expose-data",
+        "as-code/guides/extend-reuse-modify-values",
+        "as-code/guides/extend-create-new-models-on-the-fly"
+      ]
+    },
     
     // Hide these until we figure out a better way to use them
     // {
