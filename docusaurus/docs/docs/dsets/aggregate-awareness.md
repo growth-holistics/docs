@@ -482,7 +482,7 @@ Depending on the measure type being used in pre-aggregate and whether or not you
   - min
   - max
 
-- It means that you can sum several sums, count several counts, etc., using pre-aggregated tables.
+- For example, a pre-aggregate of "Sum Revenue by *Month*" can also be used for the query "Sum Revenue by *Year*".
 
 ### Non-additive measures
 
@@ -492,7 +492,27 @@ Depending on the measure type being used in pre-aggregate and whether or not you
   - stddev
   - variance
   - avg
-- In the case of `avg`, you can actually split it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
+- For example, a pre-aggregate of "Count Distinct User by *Month*" **cannot** be used for the query "Count Distinct User by *Year*".
+- In the case of `avg`, you can actually split (decompose) it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
+```jsx
+// For `avg`
+
+// ❗ Instead of pre-aggregating `avg` directly
+measure avg_a {
+  for: ref('model', 'a')
+  aggregation_type: 'avg'
+}
+
+// ✅ Pre-aggregate on `sum` and `count
+measure sum_a {
+  for: ref('model', 'a')
+  aggregation_type: 'sum'
+}
+measure count_a {
+  for: ref('model', 'a')
+  aggregation_type: 'count'
+}
+```
 
 ## Holistics Persistence
 :::info INFO
@@ -570,7 +590,7 @@ In the current version, if there are multiple pre-aggregates eligible for a quer
 
 We recommend that you put the coarser-grained pre-aggregates before the finer-grained pre-aggregates in the dataset configuration. (e.g. “month” first, then “week”, then “day”)
 
-### How can I use my existing AQL Measure in PreAggregate Measure?
+### How can I use my existing AQL measure in PreAggregate measure?
 
 Currently, Holistics does not allow putting an AQL measure directly inside a `PreAggregate.measure` definition. But instead, you can pre-aggregate by "decomposing" that AQL measure.
 
@@ -622,7 +642,7 @@ Dataset ecommerce {
     agg_transactions: PreAggregate {
       // ...other settings
       measure count_transactions {
-        for: ref('transactions', 'id') // ✅ SHOULD use this
+        for: ref('transactions', 'id') // ✅ DO use this
         aggregation_type: 'count'
       }
       persistence: FullPersistence {
@@ -652,6 +672,41 @@ measure sum_a {
 measure sum_b {
   for: ref('model', 'b')
   aggregation_type: 'sum'
+}
+```
+
+#### What if my measure is a SQL measure?
+We would strongly recommend you to convert your SQL measure into an [AQL](/as-code/aql/getting-started) measure (i.e. using `@aql` syntax instead of `@sql` syntax):
+```jsx
+// in Model definition
+measure sum_x {
+  label: 'Sum of X'
+  type: 'number'
+  definition: @aql sum(model.x);;
+}
+
+// in PreAggregate definition
+measure sum_x {
+  for: ref('model', 'x')
+  aggregation_type: 'sum'
+}
+```
+
+(This is the recommended setup that we described [earlier](#how-can-i-use-my-existing-aql-measure-in-preaggregate-measure).)
+
+Otherwise, you can still use `aggregation_type: 'custom'`, **but Metric awareness features won't apply and Holistics will always treat your measure as a [non-additive measure](#non-additive-measures)**.
+```jsx
+// in Model definition
+measure sum_x {
+  label: 'Sum of X'
+  type: 'number'
+  definition: @sql SUM({{ x }});;
+}
+
+// in PreAggregate definition
+measure sum_x {
+  for: ref('model', 'sum_x')
+  aggregation_type: 'custom'
 }
 ```
 
