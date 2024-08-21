@@ -42,7 +42,7 @@ For example:
 - We create a filter of **Category Name** and **City Name** at the target dashboard `Customer Demographic` so that they can take the value of **T-Shirts** (as category) and **New York** (as city).
 - When we click on the revenue column of **T-shirts** in **New York** from `Category Analysis`, we will navigate to the dashboard that contains customer demographics and information that buys **T-shirts in New York**.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f83ef39-Untitled.png" width="1165" height="390" />
+<img alt="" title="" src="https://cdn.holistics.io/product/reporting-drill-through-mechanism-2-20240821-198.png" width="1165" height="390" />
 
 ## Setting up Drill-through
 
