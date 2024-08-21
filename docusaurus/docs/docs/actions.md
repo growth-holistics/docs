@@ -34,10 +34,7 @@ To Add URLs to your Data Table report
 - Add Go To URL Actions to your Viz Fields in Viz Setting
 - Use Actions in the Report
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v4/actions/action-video-demo.mp4" width="100%" controls autoplay loop>
-  </video>
-</figure>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/BlbNrf1w9yc?si=cUx7DBHF5AW5MLCC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Defining the URL example
 
