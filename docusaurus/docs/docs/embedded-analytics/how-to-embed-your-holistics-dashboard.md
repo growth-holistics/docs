@@ -134,16 +134,16 @@ The following code snippet will be generated:
 
 ```ruby
 permissions = {
-  "row_based": [
+  row_based: [
     {
-      "path": {
-        "dataset": "ecommerce",
-        "model": "countries",
-        "field": "name"
+      path: {
+        dataset: "ecommerce",
+        model: "countries",
+        field: "name"
       },
-      "operator": "is",
-      "modifier": nil,
-      "values": [
+      operator: "is",
+      modifier: nil,
+      values: [
         "Vietnam"
       ]
     }
@@ -171,14 +171,14 @@ The following code snippet will be generated:
 
 ```ruby
 filters = {
-  "created_at": {
-    "hidden": false,
-    "default_condition": {
-      "operator": "matches",
-      "values": [
+  created_at: {
+    hidden: false,
+    default_condition: {
+      operator: "matches",
+      values: [
         "last 6 months"
       ],
-      "modifier": nil
+      modifier: nil
     }
   },
   ...
@@ -224,34 +224,30 @@ You will need to modify the sample code generated from the Embedded Analytics Sa
 To achieve the [expected result](#expected-result) mentioned earlier, we configured so that each user (logged in with a unique email) is associated with a different set of values for `country`, `city` and `store`:
 
 ```ruby
-var country = []
-var city = []
-var store = []
-var filters_country = []
+country = []
+city = []
+store = []
+filters_country = []
 
-// current_user() is to get the current user logged in
+# current_user is to get the current user logged in
 
-if (current_user().email == "general_manager@ecommerce.com") {
+if current_user.email == "general_manager@ecommerce.com"
   country = []
   city = []
   store = []
-} else if (current_user().email == "vn_manager@ecommerce.com") {
+elsif current_user.email == "vn_manager@ecommerce.com"
   country = ['Vietnam']
   city = ['Hanoi', 'HCMC']
   store = ['6', '7', '8']
-} else if (current_user().email == "hcm_manager@ecommerce.com") {
+elsif current_user.email == "hcm_manager@ecommerce.com"
   country = ['Vietnam']
   city = ['HCMC']
   store = ['7', '8']
-} else if (current_user().email == "consultant_admin@ecommerce.com") {
+elsif current_user.email == "consultant_admin@ecommerce.com"
   country = ['Vietnam', 'Singapore']
   city = ['Hanoi', 'HCMC', 'Singapore']
   store = ['6', '7', '8', '31']
-}
-
-var permissions
-var filters
-var payload
+end
 
 permissions = {
   row_based: [
@@ -274,52 +270,51 @@ permissions = {
 }
 
 filters = {
-  "city_name": {
-    "hidden": false,
-    "default_condition": {
-      "operator": "is",
-      "values": [],
-      "modifier": null
+  city_name: {
+    hidden: false,
+    default_condition: {
+      operator: "is",
+      values: [],
+      modifier: null
     }
   },
-  "country": {
-    "hidden": false,
-    "default_condition": {
-      "operator": "is",
-      "values": [],
-      "modifier": null
+  country: {
+    hidden: false,
+    default_condition: {
+      operator: "is",
+      values: [],
+      modifier: null
     }
   },
-  "merchant_id": {
-    "hidden": false,
-    "default_condition": {
-      "operator": "is",
-      "values": [],
-      "modifier": null
+  merchant_id: {
+    hidden: false,
+    default_condition: {
+      operator: "is",
+      values: [],
+      modifier: null
     }
   },
-  "order_date": {
-    "hidden": false,
-    "default_condition": {
-      "operator": "matches",
-      "values": [
+  order_date: {
+    hidden: false,
+    default_condition: {
+      operator: "matches",
+      values: [
         "last 6 months"
       ],
-      "modifier": null
+      modifier: null
     }
   },
-  "order_status": {
-    "hidden": true,
-    "default_condition": {
-      "operator": "is",
-      "values": [
+  order_status: {
+    hidden: true,
+    default_condition: {
+      operator: "is",
+      values: [
         "delivered"
       ],
-      "modifier": null
+      modifier: null
     }
   }
 }
-
 
 payload = {
   permissions: permissions,
