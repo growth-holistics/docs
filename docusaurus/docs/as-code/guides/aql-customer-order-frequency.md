@@ -21,6 +21,9 @@ In this guide, we will walk you through how to produce effectively reusable metr
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png" width="1501" height="1177" />
 </div>
 
+## Video Tutorial
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Tiy9gBcAgSc?si=yH4-9DWAqPY80iuo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 ## Setup 
 For this use case, we will work with `order_items` and `orders` tables from `e_commerce` datasets. `orders_items` has an N-1 relationship with orders 
 <Tabs defaultValue="1.0"
