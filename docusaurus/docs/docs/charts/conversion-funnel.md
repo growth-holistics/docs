@@ -3,10 +3,11 @@ title: "Conversion Funnel"
 description: Visualize and optimize your business processes with Conversion Funnel - a powerful tool to track and improve conversion rates.
 ---
 
+:::info
+Since 7th December 2020, we've applied a redesigned version of Conversion Funnel (see our announcement post here). If you are finding information about the legacy Conversion Funnel, please refer to [this document](/docs/charts/conversion-funnel-legacy).
+:::
+
 ## Introduction
-
-> Since 7th December 2020, we've applied a redesigned version of Conversion Funnel (see our announcement post here). If you are finding information about the legacy Conversion Funnel, please refer to [this document](/docs/charts/conversion-funnel-legacy).
-
 
 **Conversion Funnel** refers to a "journey" that a subject goes through in a particular business context. For example:
 

@@ -1,5 +1,5 @@
 ---
-title: "Table"
+title: "Data Table"
 description: "Quickly compare and style your data with the Table visualization in Holistics"
 ---
 Table is the default visualization to display your result set when your query finished processing. 

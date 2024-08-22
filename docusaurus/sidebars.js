@@ -467,7 +467,8 @@ module.exports = {
     {type: "html", value: "<b>Basic Visualizations<b>", className: "title"},
     {
       type: "category", 
-      label: "Table-like Visualizations", 
+      label: "Table",
+      collapsed: false, 
       items: [
         "docs/charts/table",
         "docs/charts/pivot-table",
@@ -478,7 +479,8 @@ module.exports = {
     },
     {
       type: "category", 
-      label: "Single-metric Visualizations",
+      label: "Metric",
+      collapsed: false, 
       items: [
         "docs/charts/metric-kpi",
         "docs/charts/gauge-chart",
@@ -486,7 +488,8 @@ module.exports = {
     }, 
     {
       type: "category",
-      label: "Shapes",
+      label: "Line, Bar and other charts",
+      collapsed: false, 
       items: [
         "docs/charts/line-chart",
         "docs/charts/area-chart",
