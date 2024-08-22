@@ -92,7 +92,7 @@ You should see changes being reflected in the client dashboard.
 ![Edit and propagate](https://holistics-cdn.s3.amazonaws.com/aql/edit-and-propagate.png)
 
 :::warning Important Note
-Please note that, **once you use [Extend](/as-code/aml/extend), [Const](/as-code/aml/const) or [Function](/as-code/aml/func), you need to define charts, layouts and positions as code instead of UI**. Editing in UI mode will not work if your code contains AML Extend. This is a known limitation that we're working on removing in the near future.
+Please note that, **once you use [Extend](/as-code/aml/extend), [Const](/as-code/aml/constant) or [Function](/as-code/aml/func), you need to define charts, layouts and positions as code instead of UI**. Editing in UI mode will not work if your code contains AML Extend. This is a known limitation that we're working on removing in the near future.
 :::
 
 By extending the master dashboard template, you can add/edit the template and have changes propagated to all client dashboards automatically.
