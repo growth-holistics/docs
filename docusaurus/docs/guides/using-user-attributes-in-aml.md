@@ -1,11 +1,11 @@
 ---
-title: Using User Attributes in AML
+title: Using User Attributes in AQL
 
 ---
 
 ## Introduction
 
-By using **[User Attribute](https://holistics.io/docs/user-attributes)** in AML, you can mask the data you don't want your users to see, or manipulate how the values will be returned based on User Attribute setup of the current logged in users. 
+By using **[User Attribute](https://holistics.io/docs/user-attributes)** in AQL, you can mask the data you don't want your users to see, or manipulate how the values will be returned based on User Attribute setup of the current logged in users. 
 
 Please follow our examples below to understand more how it works:
 
