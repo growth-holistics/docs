@@ -287,21 +287,26 @@ To manually trigger the table creation (persistence process), go to Dataset’s 
 
 When the original tables change, the pre-aggregate could become outdated. Instead of just using UI to manually trigger the persistence, you can use a schedule trigger to define the pre-aggregate cadence.
 
-In Holistics, you can create a `pre-aggregate-schedule.aml`  file **to run the scheduling**:
+In Holistics, you can create a `schedules.aml` file at the root of your AML project:
 
 ```jsx
-// IMPORTANT: Putting this file in the root folder to run properly
-
 const schedules = [
-  Schedule {
-    dataset: "ecommerce",
-    // Leave the array empty to schedule all pre-aggregate in the ecommerce dataset
-    pre_aggs: ['agg_transactions'],
-    // Config your cron expression, e.g., Run at 20:15 every day
-    cron: '15 20 * * *',
-  },
+  // Schedule for specific PreAggregates in a Dataset
+  PreAggregateSchedule {
+    object: ecommerce_dataset
+    pre_aggregates: ['agg_transactions'] // persist the PreAggregate 'agg_transactions' only
+    cron: '15 20 * * *'
+  }
+
+  // Schedule for all PreAggregates in a Dataset
+  PreAggregateSchedule {
+    object: ecommerce_dataset
+    cron: '15 20 * * *'
+  }
 ]
 ```
+
+You can find the full syntax reference [here](/as-code/aml/persistence#schedule-for-preaggregate-persistence).
 
 ### Trigger via API (coming soon)
 
