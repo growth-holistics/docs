@@ -79,21 +79,21 @@ To set schedules to run persistences
 
 | Parameter name | Requirement | Description                                           |
 | :------------- | :---------- | :---------------------------------------------------- |
-| models         | required    | List of Query Models to persist                       |
 | cron           | required    | [Cron schedule expression](#cron-schedule-expression) |
+| models         | required    | List of Query Models to persist                       |
 
 Sample content of a `schedules.aml` file for scheduling [Query Model Persistences](/docs/persistence):
 
 ```jsx
 const schedules = [
   // Schedule to persist the Model `model_a` every 10 minutes
-  Schedule { models: [model_a], cron: '0,10,20,30,40,50 * * * *' }
+  Schedule { cron: '0,10,20,30,40,50 * * * *', models: [model_a] }
 
   // We can define another schedule using a different interval
-  Schedule { models: [model_b], cron: '0 * * * *' }
+  Schedule { cron: '0 * * * *', models: [model_b] }
 
   // We can also set multiple models to use the same schedule
-  Schedule { models: [model_c, model_d], cron: '0 * * * *' }
+  Schedule { cron: '0 * * * *', models: [model_c, model_d] }
 ]
 ```
 
@@ -103,8 +103,8 @@ const schedules = [
 
 | Parameter name | Requirement | Description                                                                                                                         |
 | :------------- | :---------- | :---------------------------------------------------------------------------------------------------------------------------------- |
-| object         | required    | Object containing the PreAggregates<br/>(Currently, can only be a Dataset)                                                          |
 | cron           | required    | [Cron schedule expression](#cron-schedule-expression)                                                                               |
+| object         | required    | Object containing the PreAggregates<br/>(Currently, can only be a Dataset)                                                          |
 | pre_aggregates | optional    | List of PreAggregate names (in the `object`) to persist.<br/>Omit or leave this empty to persist all PreAggregates in the `object`. |
 
 Sample content of a `schedules.aml` file for scheduling [Pre-Aggregate Persistences](/docs/aggregate-awareness#creating-aggregated-tables-using-holistics-persistence):
@@ -112,15 +112,15 @@ Sample content of a `schedules.aml` file for scheduling [Pre-Aggregate Persisten
 const schedules = [
   // Schedule for specific PreAggregates in a Dataset
   PreAggregateSchedule {
+    cron: '15 20 * * *'
     object: ecommerce_dataset
     pre_aggregates: ['agg_transactions'] // persist the PreAggregate 'agg_transactions' only
-    cron: '15 20 * * *'
   }
 
   // Schedule for all PreAggregates in a Dataset
   PreAggregateSchedule {
-    object: ecommerce_dataset
     cron: '15 20 * * *'
+    object: ecommerce_dataset
   }
 ]
 ```
@@ -131,9 +131,15 @@ You can schedule multiple types of persistences within the `schedules` list.
 Sample content of a `schedules.aml` file with multiple types of schedules:
 ```jsx
 const schedules = [
-  Schedule { models: [model_c, model_d], cron: '0 * * * *' }
+  Schedule {
+    cron: '0 * * * *'
+    models: [model_c, model_d]
+  }
 
-  PreAggregateSchedule { object: ecommerce_dataset, cron: '15 20 * * *' }
+  PreAggregateSchedule {
+    cron: '15 20 * * *'
+    object: ecommerce_dataset
+  }
 ]
 ```
 

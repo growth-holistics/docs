@@ -293,15 +293,15 @@ In Holistics, you can create a `schedules.aml` file at the root of your AML proj
 const schedules = [
   // Schedule for specific PreAggregates in a Dataset
   PreAggregateSchedule {
+    cron: '15 20 * * *'
     object: ecommerce_dataset
     pre_aggregates: ['agg_transactions'] // persist the PreAggregate 'agg_transactions' only
-    cron: '15 20 * * *'
   }
 
   // Schedule for all PreAggregates in a Dataset
   PreAggregateSchedule {
-    object: ecommerce_dataset
     cron: '15 20 * * *'
+    object: ecommerce_dataset
   }
 ]
 ```
