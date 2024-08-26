@@ -4,36 +4,48 @@ description: "Discover the comprehensive documentation on visualizations in Holi
 slug: /docs/visualizations
 ---
 
-Visualization is the representation of your raw data in graphical form.
+Visualization is the representation of your raw data in graphical form. Please visit the following pages to find out more about our supported visualizations in Holistics.
 
-By default, Holistics displays your report data in a table. While this gives you a full view of your query result, sometimes interesting patterns only show themselves when you give them shapes and colors.
+## Types of Visualizations
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/8ef9e45-viz.png" width="1510" height="752" />
-
-Please visit the following pages to find out more about our supported visualizations.
-
-- [Table](/docs/charts/table)
+### Tables
+- [Data Table](/docs/charts/table)
 - [Pivot Table](/docs/charts/pivot-table)
-- [KPI Metric](/docs/charts/metric-kpi)
+- [Cohort Retention](/docs/charts/cohort-retention)
+- [Conversion Funnel](/docs/charts/conversion-funnel)
 - [Metric Sheets](/docs/charts/metric-sheets)
+
+### Single Value, KPI and Metrics
+- [KPI Metric](/docs/charts/metric-kpi)
+- [Gauge Chart](/docs/charts/gauge-chart)
+
+### Line, Bar and other charts
 - [Line Chart](/docs/charts/line-chart)
 - [Area Chart](/docs/charts/area-chart)
-- [Column Chart](/docs/charts/column-chart)
 - [Bar Chart](/docs/charts/bar-chart)
+- [Column Chart](/docs/charts/column-chart)
 - [Combination Chart](/docs/charts/combination-chart)
 - [Pie Chart & Donut Chart](/docs/charts/pie-chart-donut-chart)
 - [Scatter Chart](/docs/charts/scatter-chart)
 - [Bubble Chart](/docs/charts/bubble-chart)
-- [Retention Heatmap](/docs/charts/cohort-retention)
-- [Geo Map (Beta)](/docs/charts/map)
+- [Pyramid Chart & Funnel Chart](/docs/charts/pyramid-chart-funnel-chart)
+- [Radar Chart](/docs/charts/radar-chart)
+- [Word Cloud](/docs/charts/word-cloud)
+
+### Maps
+- [Geo Map](/docs/charts/map)
   - [Point Map](/guides/map/create-point-map)
   - [Heatmap](/docs/charts/geo-heatmap)
   - [Filled Map](/guides/map/create-filled-map)
-- [Conversion Funnel](/docs/charts/conversion-funnel)
-- [Radar Chart](/docs/charts/radar-chart)
-- [Word Cloud](/docs/charts/word-cloud)
-- [Gauge Chart](/docs/charts/gauge-chart)
-- [Pyramid Chart](/docs/charts/pyramid-chart-funnel-chart)
+
+### Custom Charts
+- [Custom Charts](/docs/charts/custom-charts)
+  - [Box Plot](/docs/charts/custom-charts/library/box-plot)
+  - [Candlestick Chart](/docs/charts/custom-charts/library/candlestick-chart)
+  - [Histogram](/docs/charts/custom-charts/library/histogram)
+  - [Waterfall Chart](/docs/charts/custom-charts/library/waterfall-chart)
+  - [See more...](/docs/charts/custom-charts/library/intro)
+
 
 <!--
 ## Visualization Settings
@@ -72,6 +84,11 @@ This is where you choose display format for your data. This tab is the same for 
 The visualization editor will default to variable character (varchar) type if it is unable to detect your column's data type. -->
 
 ## Operations with Visualizations
+
+By default, Holistics displays your report data in a table. While this gives you a full view of your query result, sometimes interesting patterns only show themselves when you give them shapes and colors.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/8ef9e45-viz.png" width="1510" height="752" />
+
 
 ### Enforce a custom order for your Visualization's legends
 

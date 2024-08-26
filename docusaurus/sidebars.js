@@ -461,13 +461,12 @@ module.exports = {
 
   visualizations: [
     // ===== Visualization & Formatting =====
-    {type: "html", value: "<b>Holisitics Visualizations<b>", className: "title"},
     {type: "doc", id: "docs/charts/index", label: "Introduction"},
 
-    {type: "html", value: "<b>Basic Visualizations<b>", className: "title"},
+    {type: "html", value: "<b>Basic Charts<b>", className: "title"},
     {
       type: "category", 
-      label: "Table",
+      label: "Tables",
       collapsed: false, 
       items: [
         "docs/charts/table",
@@ -479,7 +478,7 @@ module.exports = {
     },
     {
       type: "category", 
-      label: "Metric",
+      label: "Single Value, KPI and Metrics",
       collapsed: false, 
       items: [
         "docs/charts/metric-kpi",
@@ -506,7 +505,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Geo Map",
+      label: "Maps",
       items: [
         "docs/charts/map",
         "guides/map/create-filled-map",
@@ -526,6 +525,7 @@ module.exports = {
     {
       type: "category",
       label: "Custom Chart Library",
+      collapsed: false,
       link: {type: "doc", id: "docs/charts/custom-charts/library/intro",},
       items: [
         {type: "doc", id: "docs/charts/custom-charts/library/intro", label: "Introduction"},
