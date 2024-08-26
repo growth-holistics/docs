@@ -17,12 +17,11 @@ description: "This page will guide you through embedding your Holistics dashboar
 In this document, we will walk you through the steps to embed your Holistics dashboard into your application.
 
 :::info Notes:
-- The target audience for this guide is Developers.
-- We will use **Ruby** for this entire demo. The basic concepts will be the same no matter what language you use for your websites / applications.
+We will use **Ruby** for this entire demo. The basic concepts will be the same no matter what language you use for your websites / applications.
 :::
 
 
-## Working example
+<!-- ## Working example
 
 For ease of demonstration, we will work with a simple business use-case.
 
@@ -76,7 +75,7 @@ Dataset ecommerce {
 }
 ```
 
-</details>
+</details> -->
 
 ## Step-by-step guide
 
@@ -85,7 +84,7 @@ On the high level, these are the steps in the setting up process:
 1. Enable Embedded Analytics feature in your account
 2. Create Embed Link for the dashboard
 3. Generate embed script with Embedded Analytics Sandbox
-4. Add more fine-grained permissions
+4. Check for user identification in permission
 5. Add code to generate token
 6. Add the embed script to your websites / applications
 
@@ -118,7 +117,7 @@ This link will be included in the final HTML iframe snippet to be added to your 
 
 To obtain the `embed_code` value, from your Dashboard select **Settings** -> **Dashboard Preferences** -> **Embedded Analytics**, and click on **Generate Embed Link**. You will be presented with the **Embed Code** and **Secret Key**:
 
-<img alt="" title="Preview Embed" src="https://cdn.holistics.io/docs/embedded/enable-embedded.png" width="1982" height="1268" />
+<img alt="" title="Preview Embed" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-get-link.png" width="1806" height="1158" />
 
 The **Secret Key** will be used to [generate the embed token](#5-add-code-to-generate-token) later.
 
@@ -211,44 +210,29 @@ Your settings in this section will take precedence over the filter's default val
 </details>
 
 
-### 4. Add more fine-grained permissions
+### 4. Check for user identification in permission
 
-As mentioned earlier, you will need to modify the basic script generated from the Embedded Analytics Sandbox  to fit your business needs.
+If you want to show the user only the data they should have access to, you can make use of the `current_user` variable to write your permission rules. For example, in an E-commerce company, we want:
 
-For example, when users log in the admin page and view the dashboard, you expect the following behaviors:
+- **General Manager** can see data of all stores
+- **Vietnam Manager** can see data of stores in Vietnam only
 
-- **General Manager:** can see revenue of all stores
-- **Vietnam Manager:** can see revenue of all stores in Vietnam
-- **HCMC Manager:** can see revenue of stores in HCMC
-- **External consultant:** can have access to Vietnam stores and a store in Singapore
-
-To achieve this, we have to modify the embed script so that each user (logged in with a unique email) is associated with a different set of values for `country`, `city` and `store`:
+We will need make sure that that each user (logged in with a unique email) is associated with a different set of values for `country` and `store`:
 
 <details><summary><b>Ruby script</b></summary>
 
 ```ruby
 country = []
-city = []
 store = []
 
 # current_user is to get the current user logged in
 
 if current_user.email == "general_manager@ecommerce.com"
   country = []
-  city = []
   store = []
 elsif current_user.email == "vn_manager@ecommerce.com"
   country = ['Vietnam']
-  city = ['Hanoi', 'HCMC']
   store = ['6', '7', '8']
-elsif current_user.email == "hcm_manager@ecommerce.com"
-  country = ['Vietnam']
-  city = ['HCMC']
-  store = ['7', '8']
-elsif current_user.email == "consultant_admin@ecommerce.com"
-  country = ['Vietnam', 'Singapore']
-  city = ['Hanoi', 'HCMC', 'Singapore']
-  store = ['6', '7', '8', '31']
 end
 
 permissions = {
@@ -313,27 +297,16 @@ Finally, we have a full script that can be added to your websites / applications
 
 ```ruby
 country = []
-city = []
 store = []
 
 # current_user is to get the current user logged in
 
 if current_user.email == "general_manager@ecommerce.com"
   country = []
-  city = []
   store = []
 elsif current_user.email == "vn_manager@ecommerce.com"
   country = ['Vietnam']
-  city = ['Hanoi', 'HCMC']
   store = ['6', '7', '8']
-elsif current_user.email == "hcm_manager@ecommerce.com"
-  country = ['Vietnam']
-  city = ['HCMC']
-  store = ['7', '8']
-elsif current_user.email == "consultant_admin@ecommerce.com"
-  country = ['Vietnam', 'Singapore']
-  city = ['Hanoi', 'HCMC', 'Singapore']
-  store = ['6', '7', '8', '31']
 end
 
 # Define permissions
