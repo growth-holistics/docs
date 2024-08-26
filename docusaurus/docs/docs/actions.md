@@ -1,7 +1,7 @@
 ---
 title: 'Dashboard Actions'
 description: "Learn how to define actions in Holistics"
-image: "https://cdn.holistics.io/docs/v4/actions/action-background.png"
+image: "https://cdn.holistics.io/product/modeling-holistics-actions-background-20240826-201.png"
 ---
 
 import Tabs from '@theme/Tabs';
@@ -16,7 +16,7 @@ This feature is still **under development** and will be released at around the *
 
 When viewing Data Table reports, Holistics allows Report Builders to define specific actions that users can perform at the individual row level.
 
-![Action Background](https://cdn.holistics.io/docs/v4/actions/action-background.png)
+![Action Background](https://cdn.holistics.io/product/modeling-holistics-actions-background-20240826-201.png)
 
 This is useful for some scenarios such as
 
