@@ -1,5 +1,5 @@
 ---
-title: Dashboards Basics
+title: Dashboards (Legacy)
 description: Basic introduction to Holistics's dashboards
 slug: /docs/dashboards
 ---

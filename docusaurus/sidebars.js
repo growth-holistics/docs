@@ -161,8 +161,25 @@ module.exports = {
 
     // ===== Reporting =====
     {type: "html", value: "<b>Reporting<b>", className: "title"},
-    {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
-    
+    {
+      type: "category",
+      label: "Canvas Dashboard",
+      items: [
+        "docs/canvas-dashboard/intro",
+        "docs/canvas-dashboard/create-edit-canvas-dashboard",
+        "docs/canvas-dashboard/interact-with-canvas-dashboard",
+        "docs/canvas-dashboard/dashboard-themes",
+        {
+          type: "category",
+          label: "Guides",
+          items: [
+            "docs/canvas-dashboard/reusable-components",
+            "docs/canvas-dashboard/build-similar-dashboards",
+            "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+          ],
+        },
+      ]
+    },    
     {
       type: "category",
       label: "Build Dashboards",
@@ -171,19 +188,6 @@ module.exports = {
         "docs/drill-through",
         "docs/date-drills",
       ],
-    },
-    {
-      type: "category",
-      label: "Canvas Dashboard",
-      items: [
-       "docs/canvas-dashboard/intro",
-       "docs/canvas-dashboard/create-edit-canvas-dashboard",
-       "docs/canvas-dashboard/interact-with-canvas-dashboard",
-       "docs/canvas-dashboard/dashboard-themes",
-       "docs/canvas-dashboard/reusable-components",
-       "docs/canvas-dashboard/build-similar-dashboards",
-       "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
-      ]
     },
     {
       type: "category",
@@ -199,6 +203,7 @@ module.exports = {
             "docs/filters/number-filters",
             "docs/filters/truefalse-filters",
             "docs/filters/date-filters",
+            "docs/datetimes/relative-dates",
           ],
         },
         "docs/top-bottom-n-filter",
@@ -209,13 +214,13 @@ module.exports = {
         "docs/url-parameters",
       ],
     },
+    {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
     {
       type: "category",
       label: "Work with Date and Time",
       items: [
         "docs/datetimes/timezones",
         "docs/datetimes/database-setup-for-timezones",
-        "docs/datetimes/relative-dates",
         "docs/datetimes/week-start-day",
       ],
     },
