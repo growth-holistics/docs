@@ -264,7 +264,6 @@ module.exports = {
     // ===== Data Sharing =====
     {type: "html", value: "<b>Data Sharing<b>", className: "title"},
     {type: "doc", id: "docs/delivery/export-data",},
-    {type: "doc", id: "docs/delivery/shareable-links",},
     {
       type: "category",
       label: "Sharing Destinations",
@@ -281,6 +280,7 @@ module.exports = {
         "docs/delivery/notify-failed-deliveries",
       ],
     },
+    {type: "doc", id: "docs/delivery/shareable-links",},
     {type: "doc", id: "docs/delivery/data-alert",},
     {type: "doc", id: "docs/delivery/webhook",},
 

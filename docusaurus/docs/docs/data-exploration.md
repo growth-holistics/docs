@@ -11,7 +11,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## Introduction
 
-In Holistics, the two main ways to do ad-hoc data exploration are via Datasets and by SQL.
+In Holistics, the two main ways to do ad hoc data exploration are via Datasets and by SQL.
 
 ## Explore with Dataset
 
@@ -66,7 +66,7 @@ Without a set row limit, Holistics supports up to 1,000,000 rows for Data Explor
 :::
 
 
-## Show Items with No Data
+### Show Items with No Data
 
 When exploring two models with relationships, it is possible that a value in one model may not exist in another model. 
 

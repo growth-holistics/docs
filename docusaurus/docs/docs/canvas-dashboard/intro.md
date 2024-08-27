@@ -36,19 +36,16 @@ Interactive Control blocks include Filters, Period Comparisons, and Date Drills 
 ## FAQs
 ### How can I get access to the Canvas Dashboard?
 
-Canvas Dashboard is in Beta development phase. To get access:
+Canvas Dashboard is available to customers using Holistics 4.0. [Check your current version here](/docs/product-versions/check-version).
 
-- Ensure you are using Version 4.0. [Check your current version here](/docs/product-versions/check-version)
-- Sign up for the beta program by filling out the form: [Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)
-
-### What’s the difference between Canvas Dashboard and Dashboard 3.0?
+### What’s the difference between Canvas Dashboard and Dashboard (Legacy)?
 
 <table style={{width: '100%', tableLayout: 'auto'}}>
   <thead>
     <tr>
       <th></th>
       <th>Canvas Dashboard</th>
-      <th>Dashboard 3.0</th>
+      <th><a href="/docs/dashboards">Dashboard (Legacy)</a></th>
     </tr>
   </thead>
   <tbody>

@@ -1,6 +1,7 @@
 ---
 title: "🌎 Timezone Settings"
 description: "Automatically change your data's timezone to the one your business is operating in"
+sidebar_label: Timezone Settings
 ---
 
 <img alt="" title="" src="https://cdn.holistics.io/product-newsletter/may23/timezone.png" width="2589" height="1845" />
