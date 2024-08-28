@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [dimensionalize](/as-code/reference/exact-grains)
+- [dimensionalize](/as-code/reference/dimensionalize)
 
 :::
 
@@ -130,7 +130,7 @@ Let’s define the acquisition cohort as the year that users made their first pu
 
 Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/as-code/reference/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
 
-[`dimensionalize()`](/as-code/reference/exact-grains) is also applied to group users within the same acquisition period together
+[`dimensionalize()`](/as-code/reference/dimensionalize) is also applied to group users within the same acquisition period together
 
 ```jsx
 Dataset e_commerce {

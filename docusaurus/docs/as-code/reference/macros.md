@@ -9,4 +9,4 @@ Macros are a special type of function that receives expressions instead of value
 - [eval](/as-code/reference/eval)
 - [keep, keep_grains](/as-code/reference/keep) 
 - [exclude, exclude_grains, of_all](/as-code/reference/of_all)
-- [dimensionalize](/as-code/reference/exact-grains)
+- [dimensionalize](/as-code/reference/dimensionalize)

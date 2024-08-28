@@ -712,7 +712,7 @@ module.exports = {
       items: [
         "as-code/reference/exclude",
         'as-code/reference/keep',
-        "as-code/reference/exact-grains",
+        "as-code/reference/dimensionalize",
         // 'as-code/reference/eval',
       ],
     },

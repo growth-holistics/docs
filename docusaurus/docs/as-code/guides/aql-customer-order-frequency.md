@@ -8,11 +8,11 @@ import TabItem from '@theme/TabItem';
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [exact_grains](/as-code/reference/exact-grains)
+- [dimensionalize](/as-code/reference/dimensionalize)
 
 :::
 
-## Introduction
+## dimensionalize
 Understanding customer order frequency is essential for businesses seeking to optimize their sales and marketing strategies. By analyzing how often customers make purchases, businesses can uncover valuable insights into customer behavior, loyalty, and revenue potential. 
 
 In this guide, we will walk you through how to produce effectively reusable metrics and visualizations in Holistics to showcase *Order Frequency* metrics
@@ -88,7 +88,7 @@ Dataset e_commerce {
     type: "number"
     definition: @aql order_items 
       | sum(order_items.quantity) 
-      | exact_grains(orders.id)
+      | dimensionalize(orders.id)
     ;;
   }
 
@@ -133,7 +133,7 @@ Dataset e_commerce {
 ### 1. Dimensionalize the metric 
 Traditionally, in order to re-use an aggregation as a regular field within a model, the process requires pre-calculation in upstream modeling before bringing it to BI tool or either creating an additional Query Model at the BI layer. This constraint leads to a coupling between the BI and modeling layers.
 
-In AQL, you can leverage `exact_grains` along with cross-model calculation capability directly at the BI layer to bypass that constraint. In the definition of `cohort_quantity_per_order` below, `exact_grains` helps perform `sum(orders_item.quantity)` expression to the specific grain of `orders` , without being coerced to a scalar value like other metrics. Due to this reason, we’re allowed to materialize this expression as dimension
+In AQL, you can leverage `dimensionalize` along with cross-model calculation capability directly at the BI layer to bypass that constraint. In the definition of `cohort_quantity_per_order` below, `dimensionalize` helps perform `sum(orders_item.quantity)` expression to the specific grain of `orders` , without being coerced to a scalar value like other metrics. Due to this reason, we’re allowed to materialize this expression as dimension
 
 ```jsx
 Dataset e_commerce {
@@ -145,7 +145,7 @@ Dataset e_commerce {
     type: "number"
     definition: @aql order_items 
       | sum(order_items.quantity) 
-      | exact_grains(orders.id)
+      | dimensionalize(orders.id)
     ;;
   }
 }

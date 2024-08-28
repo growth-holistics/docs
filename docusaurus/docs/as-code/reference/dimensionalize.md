@@ -1,16 +1,16 @@
 ---
-title: 'dimensionalize'
+title: 'dimensionalize (previously exact_grains)'
 description: 'AQL Syntax: always evaluate an expression using certain grains; Dimensionalized Measure'
-slug: '/as-code/reference/exact-grains'
+slug: '/as-code/reference/dimensionalize'
 ---
 
 :::info
-We have renamed `exact_grains` to `dimensionalize` to align with how the function is used in practice. 
-While we will continue to support `exact_grains` for backward compatibility, please use `dimensionalize` to ensure that your code is readable.
+We have renamed `dimensionalize` to `dimensionalize` to align with how the function is used in practice. 
+While we will continue to support `dimensionalize` for backward compatibility, please use `dimensionalize` to ensure that your code is readable.
 :::
 
 ## Definition
-Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `dimensionalize` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---exact_grains) and [cohort analysis](/as-code/guides/aql-cohort-analysis).
+Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `dimensionalize` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---dimensionalize) and [cohort analysis](/as-code/guides/aql-cohort-analysis).
 
 :::caution
 This is only allowed in the definition of a Dimension, and not elsewhere.

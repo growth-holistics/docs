@@ -1153,3 +1153,6 @@ redirects:
 
   - src: /as-code/guides/aql-cohort-analysis
     dst: /as-code/guides/aql-cohort-retention
+
+  - src: /as-code/reference/exact-grains
+    dst: /as-code/reference/dimensionalize

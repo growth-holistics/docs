@@ -9,7 +9,7 @@ This documentation assumes you are familiar with the following concepts:
 - [Measure](/as-code/reference/type-measure.md)
 - [Dimension](/as-code/reference/type-dimension.md)
 - [Rank](/as-code/reference/rank.md)
-- [exact_grains](/as-code/reference/exact-grains.md)
+- [dimensionalize](/as-code/reference/dimensionalize.md)
 :::
 
 ## Introduction
@@ -485,7 +485,7 @@ Dataset e_commerce {
       label: 'Product Ranking (Dimension)'
       type: 'number'
       model: products
-      definition: @aql  rank(order: revenue | exact_grains(products.id) | desc());;
+      definition: @aql  rank(order: revenue | dimensionalize(products.id) | desc());;
     }
   
   }
@@ -521,12 +521,12 @@ Dataset e_commerce {
     label: 'Product Ranking (Dimension)'
     type: 'number'
     model: products
-    definition: @aql  rank(order: revenue | exact_grains(products.id) | desc());;
+    definition: @aql  rank(order: revenue | dimensionalize(products.id) | desc());;
   }
 }
 ```
 
-For more details about this process of **dimensionalize a metric**, please refer to our [exact_grains](/as-code/reference/exact-grains.md) doc.
+For more details about this process of **dimensionalize a metric**, please refer to our [dimensionalize](/as-code/reference/dimensionalize) doc.
 
 
 #### 2. Visualization

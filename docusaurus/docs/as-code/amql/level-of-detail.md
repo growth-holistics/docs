@@ -48,7 +48,7 @@ Currently, Holistics AQL supports the calculation on different LoD via the follo
 
 - [`of_all()` function](/as-code/reference/of_all): Used when your Calculation LoD is **lower** than Visualization LoD
 - **Nested Aggregation**: Used when your Calculation LoD is **higher** than Visualization LoD
-- [`dimensionalize() function`](/as-code/reference/exact-grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
+- [`dimensionalize() function`](/as-code/reference/dimensionalize): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
 
 In the next part, we will go through the usage of each feature.
 
