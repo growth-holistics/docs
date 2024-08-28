@@ -22,6 +22,7 @@ These operators serve to compare values and yield a [truefalse](/as-code/referen
 | `is not null` | `products.name is not null` | Include if the value is not null |
 
 ### List
+| Operator | Example | Description |
 | `in` | `products.name in ['Dandelion', 'Rock']` | Include if the value is in the list |
 | `not in` | `products.name not in ['Dandelion', 'Rock']` | Include if the value is not in the list |
 
