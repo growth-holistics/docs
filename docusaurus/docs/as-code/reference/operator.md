@@ -20,9 +20,10 @@ These operators serve to compare values and yield a [truefalse](/as-code/referen
 | `not ilike` | `products.name not ilike '%dan'` | Not match the pattern specified, case insensitive |
 | `is null` | `products.name is null` | Include if the value is null |
 | `is not null` | `products.name is not null` | Include if the value is not null |
+
+### List
 | `in` | `products.name in ['Dandelion', 'Rock']` | Include if the value is in the list |
 | `not in` | `products.name not in ['Dandelion', 'Rock']` | Include if the value is not in the list |
-
 
 
 ### Truefalse
