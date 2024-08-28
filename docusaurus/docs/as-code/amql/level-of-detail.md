@@ -48,7 +48,7 @@ Currently, Holistics AQL supports the calculation on different LoD via the follo
 
 - [`of_all()` function](/as-code/reference/of_all): Used when your Calculation LoD is **lower** than Visualization LoD
 - **Nested Aggregation**: Used when your Calculation LoD is **higher** than Visualization LoD
-- [`exact_grains() function`](/as-code/reference/exact-grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
+- [`dimensionalize() function`](/as-code/reference/exact-grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
 
 In the next part, we will go through the usage of each feature.
 
@@ -252,9 +252,9 @@ These are the different effects of the filter:
 - The measure **Max of (AOV Measure)** returns the maximum AOV calculated on **the orders that were placed last month.**. 
 - The measure **Max of (AOV Dimension)** returns the maximum AOV calculated on **all orders (of all time) that belongs to users having placed an order last month**.
 
-## Choosing between Nested Aggregation and `exact_grains()`
+## Choosing between Nested Aggregation and `dimensionalize()`
 
 As we can see in the example above, on the surface Nested Aggregation and Dimensionalized Measure can produce similar result, but their actual behaviors are very different. So, here are rules of thumb when to use what feature: 
 
-- You should use `exact_grains()` when you want to use the measure as a group-able dimension. This is particularly useful in use cases creating bins in histograms, doing cohort analysis...
+- You should use `dimensionalize()` when you want to use the measure as a group-able dimension. This is particularly useful in use cases creating bins in histograms, doing cohort analysis...
 - Other than that, it is better and more intuitive to stick to Nested Aggregation.
