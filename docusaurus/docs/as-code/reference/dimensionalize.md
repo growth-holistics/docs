@@ -5,8 +5,8 @@ slug: '/as-code/reference/dimensionalize'
 ---
 
 :::info
-We have renamed `dimensionalize` to `dimensionalize` to align with how the function is used in practice. 
-While we will continue to support `dimensionalize` for backward compatibility, please use `dimensionalize` to ensure that your code is readable.
+We have renamed `exact_grains` to `dimensionalize` to align with how the function is used in practice. 
+While we will continue to support `exact_grains` for backward compatibility, please use `dimensionalize` to ensure that your code is readable.
 :::
 
 ## Definition
