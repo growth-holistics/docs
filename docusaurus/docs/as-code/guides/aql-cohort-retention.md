@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [exact_grains](/as-code/reference/exact-grains)
+- [dimensionalize](/as-code/reference/exact-grains)
 - [of_all](/as-code/reference/of_all)
 
 :::
@@ -99,7 +99,7 @@ Dataset e_commerce {
     type: 'date'
     label: 'Acquisition Month Cohort'
     // highlight-next-line
-    definition: @aql min(orders.created_at | month()) | exact_grains(users.id);;
+    definition: @aql min(orders.created_at | month()) | dimensionalize(users.id);;
   }
 
   // Calculate the Total Users are in this Cohort
@@ -149,7 +149,7 @@ _Sample data _
 
 Let’s define the acquisition cohort as the month that users made their first purchase.
 
-Since 1 user can make multiple purchases on different days, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`exact_grains()`](/as-code/reference/exact-grains).
+Since 1 user can make multiple purchases on different days, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`dimensionalize()`](/as-code/reference/exact-grains).
 
 ```jsx
 Dataset e_commerce {
@@ -160,7 +160,7 @@ Dataset e_commerce {
     type: 'date'
     label: 'Acquisition Month Cohort'
     // highlight-next-line
-    definition: @aql min(orders.created_at | month()) | exact_grains(users.id);;
+    definition: @aql min(orders.created_at | month()) | dimensionalize(users.id);;
   }
 }
 ```

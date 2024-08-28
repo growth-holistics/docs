@@ -196,7 +196,7 @@ order_items
 
 <!-- TODO: Nested Aggregation docs -->
 
-### Use case 3: Involving a fixed LoD - `exact_grains()`
+### Use case 3: Involving a fixed LoD - `dimensionalize()`
 
 There are cases when you have a metric that will always be calculated against some specific dimensions, no matter what other dimensions you may include in the visualization. You may want to use that metric as a dimension, or as a “property” of a certain grain. For example:
 
@@ -204,7 +204,7 @@ There are cases when you have a metric that will always be calculated against so
 - The last-three-month return rate of a certain product
 - The “cohort size”, or the number of users registered in a particular month in a cohort analysis
 
-To achieve these effects, you can use the `exact_grains()` function to turn a measure into a dimension. 
+To achieve these effects, you can use the `dimensionalize()` function to turn a measure into a dimension. 
 
 In **Use case 2**, we have defined `aov` as a measure in the `users` model. We can also turn it into a dimension:
 
@@ -218,7 +218,7 @@ Model users {
     type: 'number'
     definition: @aql 
       sum(order_items, order_items.quantity * products.price) * 1.0
-        / count_distinct(orders.id) | exact_grains(users.id)
+        / count_distinct(orders.id) | dimensionalize(users.id)
     ;;
   }
 }
