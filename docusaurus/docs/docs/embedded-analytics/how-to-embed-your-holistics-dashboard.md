@@ -5,9 +5,6 @@ description: "This page will guide you through embedding your Holistics dashboar
 
 ## Introduction
 
-<iframe width="700" height="400" src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
-
 <!-- Embedded Analytics is the integration of analytical capabilities within your business platform to serve multiple purposes: build dashboards for your clients, your investors, or your managers, to deliver analytics right from within your own applications. For example:
 
 - Embed inside your CRM Application, set up the right dashboards for the right customers
@@ -17,8 +14,14 @@ description: "This page will guide you through embedding your Holistics dashboar
 In this document, we will walk you through the steps to embed your Holistics dashboard into your application.
 
 :::info Notes:
-We will use **Ruby** for this entire demo. The basic concepts will be the same no matter what language you use for your websites / applications.
+We will use **Ruby** for this demo. The basic concepts will be the same no matter what language you use for your websites / applications.
 :::
+
+## Video guide
+
+The following video will give you an overview of the workflow to embed Holistics Dashboard to your website / application.
+
+<iframe width="700" height="400" src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
 <!-- ## Working example

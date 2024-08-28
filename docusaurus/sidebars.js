@@ -287,11 +287,12 @@ module.exports = {
     // ===== Embedded Analytics =====
     {type: "html", value: "<b>Embedded Analytics<b>", className: "title"},
     {type: "doc", id: "docs/embedded-analytics/index", label: "Introduction"},
+    {type: "doc", id: "docs/embedded-analytics/how-to-embed-your-holistics-dashboard",},
     {
       type: "category", 
-      label: "Setting up",
+      label: "Settings",
       items: [
-        {type: "doc", id: "docs/embedded-analytics/how-to-embed-your-holistics-dashboard",},
+        
         {type: "doc", id: "docs/embedded-analytics/other-configurations",},
         {type: "doc", id: "docs/embedded-analytics/controls-settings", label: "Controls Settings",},
         {type: "doc", id: "docs/embedded-analytics/permission-settings",},
