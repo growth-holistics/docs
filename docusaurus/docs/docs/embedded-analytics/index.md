@@ -23,6 +23,17 @@ description: "Learn how to use Embedded Analytics to create Holistics dashboards
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
 
+## How it works
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/embedded/embedded-analytics-high-level.png" width="3510" height="1740" />
+
+On the front-end side, Holistics dashboard is embedded into your website or application using iframe. The source link of the iframe contains an identification code (`embed_code`) of the dashboard, and a `token` which define how your users can see the dashboard.
+
+On the backend side, you will need to generate the `token` while taking into account the settings of your dashboards, the permissions that you want to grant to your logged in user, the filters that you want them to use... With Holistics's Embedded Analytics Sandbox, you can interactively generate the code necessary for the token generation.
+
+For a more detailed walk-through, please refer to our [Embed Holistics Dashboard guide](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard).
+
+
 
 ## How to set up Embedded Analytics
 
