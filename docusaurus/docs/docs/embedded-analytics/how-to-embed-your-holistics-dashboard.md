@@ -5,12 +5,6 @@ description: "This page will guide you through embedding your Holistics dashboar
 
 ## Introduction
 
-<!-- Embedded Analytics is the integration of analytical capabilities within your business platform to serve multiple purposes: build dashboards for your clients, your investors, or your managers, to deliver analytics right from within your own applications. For example:
-
-- Embed inside your CRM Application, set up the right dashboards for the right customers
-- E-commerce/Retails: Embed dashboards into Web/Mobile App to deliver insights to each merchant
-- Include your Dashboard or Report publicly on your website -->
-
 In this document, we will walk you through the steps to embed your Holistics dashboard into your application.
 
 :::info Notes:
@@ -80,16 +74,18 @@ Dataset ecommerce {
 
 </details> -->
 
+## High-level flow
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/embedded/embedded-analytics-high-level.png" width="3510" height="1740" />
+
+On a high level, the workflow to embed a Holistics dashboard is as follow:
+
+1. **Create Embed Link for the dashboard:** This step will generate an `embed_code` to identify your dashboard, and a `secret_key` which will be used to generate a `token`
+2. **Generate token in backend**:  Using Embedded Analytics Sandbox, you can interactively generate backend code to produce a `token`. The token is contains information about your dashboard, like dashboard settings, filter's default values, user's permissions... These information is encoded with JSON Web Token (JWT).
+3. **Embed dashboard in frontend**: With `embed_code` and `token`, you can construct the dashboard's embed URL, and embed it to your frontend via an iframe. Code for the iframe is also provided in the Embedded Analytics Sandbox.
+
+
 ## Step-by-step guide
-
-On the high level, these are the steps in the setting up process:
-
-1. Enable Embedded Analytics feature in your account
-2. Create Embed Link for the dashboard
-3. Generate embed script with Embedded Analytics Sandbox
-4. Check for user identification in permission
-5. Add code to generate token
-6. Add the embed script to your websites / applications
 
 ### 1. Enable Embedded Analytics
 
@@ -106,12 +102,12 @@ Please refer to the [Embed Workers](/docs/embedded-analytics/embed-workers) docu
 <!-- <img alt="" title="Enable Embed 02" src="https://cdn.holistics.io/docs/embedded/embedded-enable-ea-02.png" width="993" height="172" /> -->
 
 
-### 2. Prepare dashboard for embedding
+### 2. Create Embed Link for the dashboard
 
 To embed the dashboard, you will need an Embed Link which looks something like this:
 
 ```
-https://demo.holistics.io/embed/<%= embed_code %>?_token=<%= token %>
+https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>
 ```
 
 This link will be included in the final HTML iframe snippet to be added to your websites / applications. Explanation for the variables in the link:
@@ -142,7 +138,7 @@ In the Embed Settings section, you can toggle and add various configurations to 
 - [Permission Settings](/docs/embedded-analytics/permission-settings): to set row-based permission for your data
 - [Control Setting](/docs/embedded-analytics/controls-settings): to override default behaviors of filters
 
-Your configuration here will be reflected to the script in the **Embed code** section:
+Your configuration here will be reflected to the script in the **Embed code** section. The following videos demonstrate the process:
 
 <details><summary><b>Permission Settings</b></summary>
 
