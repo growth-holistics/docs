@@ -5,6 +5,9 @@ redirects:
   # NOTICE:
   # Please add new redirects at the end of the doc.
 
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows
+
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
     dst: /release-notes/2023-10-dashboards-as-code-demo
