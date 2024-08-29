@@ -540,6 +540,7 @@ module.exports = {
         "docs/charts/custom-charts/library/candlestick-chart",
         "docs/charts/custom-charts/library/error-bar",
         "docs/charts/custom-charts/library/histogram",
+        "docs/charts/custom-charts/library/multi-value-gauge",
         "docs/charts/custom-charts/library/sankey-chart",
         "docs/charts/custom-charts/library/table-heatmap",
         "docs/charts/custom-charts/library/treemap",
