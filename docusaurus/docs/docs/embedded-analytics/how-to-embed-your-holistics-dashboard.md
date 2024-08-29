@@ -18,62 +18,6 @@ The following video will give you an overview of the workflow to embed Holistics
 <iframe width="700" height="400" src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
-<!-- ## Working example
-
-For ease of demonstration, we will work with a simple business use-case.
-
-An eCommerce company operates in 3 countries (Vietnam, China, Singapore). The company's Data Analyst need to builds an embedded dashboard so that the clients and branch managers can view their reports inside their web app/mobile app.
-
-While all the transactional data of 3 countries are consolidated in one single Data Warehouse, each branch is only allowed to see data from their branch. 
-
-<img alt="Ecommerce Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard.png" width="1835" height="929" />
-
-We have a model setup as follow:
-
-<img alt="Ecommerce Models" title="Ecommerce Models" src="https://cdn.holistics.io/docs/embedded/embedded-dataset-diagram.png" width="1088" height="712" />
-
-<details><summary><b>Model setting</b></summary>
-
-```jsx
-// Models and dataset definitions in AML
-Model orders {...}
-Model order_items {...}
-Model products {...}
-Model categories {...}
-Model users {...}
-Model countries {...}
-Model cities {...}
-Model merchants {...}
-
-Dataset ecommerce {
-  label: 'Ecommerce Dataset'
-  description: ''
-  data_source_name: 'demodb'
-  models: [
-    orders,
-    order_items,
-    products,
-    categories,
-    users,
-    countries,
-    cities,
-    merchants
-  ]
-  relationships: [
-    relationship(order_items.order_id > orders.id, true),
-    relationship(order_items.product_id > products.id, true),
-    relationship(orders.user_id > users.id, true),
-    relationship(products.category_id > categories.id, true),
-    relationship(products.merchant_id > merchants.id, true),
-    relationship(cities.country_code > countries.code, true),
-    relationship(users.city_id > ecommerce_cities.id, true)
-  ]
-  owner: 'analytics@ecommerce.com'
-}
-```
-
-</details> -->
-
 ## High-level flow
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/embedded/embedded-analytics-high-level.png" width="3510" height="1740" />
@@ -402,7 +346,5 @@ The HTML iframe to be included in your HTML file will look something like this:
   allowfullscreen>
 </iframe>
 ```
-
-<!-- <img alt="Embed Code" title="" src="https://cdn.holistics.io/docs/embedded/embedded-embed-code.png" width="497" height="371" /> -->
 
 
