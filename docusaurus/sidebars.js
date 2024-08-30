@@ -132,6 +132,7 @@ module.exports = {
         "docs/dbt-integration/cloud",
       ],
     },
+    {type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources"},
     {
       type: "category",
       label: "FAQs",
