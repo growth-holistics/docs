@@ -77,7 +77,15 @@ Model revenue {
 
 ![view as option](https://cdn.holistics.io/product/modeling-view-as-20240830-217.png)
 
-You can see that if Singapore users visit the Dashboard
+In this step, you can test how a specific group of users will view your dashboard by using the `View As` feature. 
+
+By selecting a particular user or user group, the corresponding value of their user attribute (in this case, the data source name) will be applied to the `data_source_name` property of the dataset (and model). This allows the same dashboards to display different data for different users.
+
+:::info
+
+The list of users and user groups available in the `View As` option is directly retrieved from the [User Management page](/docs/user-management).
+
+:::
 
 ### 4. If you want to setup dynamic Data Source for your Embedded Dashboards
 
