@@ -24,7 +24,7 @@ Holistics offers a global dynamic variable, `H.current_user.user_attribute_name`
 
 By integrating this global dynamic variable into the `data_source_name` property of your models and datasets, the data source name will automatically adjust according to the specific user accessing the data.
 
-## **Detailed Setup[](https://docs.holistics.io/docs/continuous-integration/dynamic-dev-prod-environment#detailed-setup)**
+## Detailed Setup
 
 ### 0. Pre-requisite: Connect to all of your Client Data Sources
 
@@ -36,7 +36,7 @@ Go to Users Management (or Group Management) in Holistics to define User Attribu
 
 You will then be able to define value for the user attribute for specific users (or user group)
 
-For more information, please refer to our [User Attributes Doc](https://docs.holistics.io/docs/user-attributes)
+For more information, please refer to our [User Attributes Doc](/docs/user-attributes)
 
 ![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
 
@@ -87,7 +87,7 @@ In the Embed Payload, you need to add another property for `user_attribute`.
 
 And from there, you can pass value from your platform to the user attribute defined in Holistics
 
-For more information, please refer to our doc here: https://docs.holistics.io/docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+For more information, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
 
 ```tsx
 // Embedded payload
