@@ -9,14 +9,20 @@ If your changes are minor and only affect a single dashboard, editing directly i
 
 ## Create Canvas Dashboard
 
-To create a Canvas Dashboard, go the the Modeling tab:
+- **Step 1:** Click the **(+)** button when hovering on the folder title to **Add Canvas Dashboard**
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-reporting-dashboard-creatation-20240830-210.gif" width="400" />
 
-- **Step 1:** Click the “Add (+)” button to add Canvas Dashboard. Alternatively, you can select the “Add” button located under the folder where you want to organize your Canvas Dashboard.
-- **Step 2:** Specify dashboard name and description and click Create.
+- **Step 2:** Specify the dashboard name and description and click Create.
 
+## Edit Canvas Dashboard
 
+To edit a Canvas Dashboard:
 
-## Save your Canvas Dashboard
+- **Step 1:** Click the **Edit** button on the Dashboard's header
+- **Step 2:** Edit your dashboard
+- **Step 3:** Click the **Save** button to publish your changes
 
-Once you’ve created or developed your Canvas Dashboard, pressing "Save" to publish your dashboard
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-edit-dashboard-save-button.png" width="2000" height="607" />
+<video autoplay="autoplay" muted loop width="1852" height="944">
+  <source src="https://cdn.holistics.io/product/modeling-reporting-edit-dashboard-20240830-211.mp4" />
+</video>
+
