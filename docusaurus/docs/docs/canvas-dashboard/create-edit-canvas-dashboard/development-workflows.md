@@ -14,7 +14,7 @@ Unlike Dashboard 3.0, Canvas Dashboard is created and store as-code. Developing 
 
 Create & Edit dashboards can be done in two main ways: either **directly in production (coming soon)** or **through the modeling phase**. This docs will guide you through both methods, helping you decide which one fits your situation best.
 
-## 1. Edit on Production (Coming soon)
+## 1. Development on Reporting (Coming soon)
 
 If your changes are minor and only affect a single dashboard, editing directly in production can be the quickest way to get them live.
 
@@ -35,12 +35,16 @@ https://holistics-cdn.s3.amazonaws.com/product/modeling-modeling-new-branch.png
 
 <img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-edit-dashboard-edit-button.png" width="2000" height="607" />
 
-**Step 3: Edit your dashboard right on production**
+**Step 3: Edit your dashboard right on Reporting**
 
 <img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-edit-dashboard-save-button.png" width="2000" height="607" />
 
+:::tip Development in Reporting 
+Please refer to the [Development in Reporting ](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting) document for more information.
+:::
 
-## 2. Edit In Modeling
+
+## 2. Development In Modeling
 
 For more complex updates involving multiple files or when you need team review, the modeling approach is recommended.
 
@@ -84,6 +88,11 @@ By handling features and fixes in separate branches, you can work on multiple up
 **Step 3: Update Your Dashboard:** Find and update your dashboard.
 
 **Step 4: Deploy Your Updates:** Merge and push the updates from the new branch to production.
+
+:::tip Development in Modeling
+Please refer to the [Development in Modeling](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling) document for more information.
+:::
+
 
 # Conclusion
 
