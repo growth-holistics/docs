@@ -25,7 +25,7 @@ You can also:
 - Drag and drop columns/fields to reorder them.
 - Customize the display name (label) of a field.
 - [Sort](/docs/charts/data-sort) table columns.
-- Apply [filters](/docs/data-exploration-actions#filtering-data) to the table.
+- Apply [filters](/docs/data-exploration#filtering-data) to the table.
 
 ## Styling Options
 
