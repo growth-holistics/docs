@@ -171,6 +171,7 @@ module.exports = {
         },
         "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/dashboard-themes",
+        "docs/drill-through",
         {
           type: "category",
           label: "Guides",
@@ -187,7 +188,6 @@ module.exports = {
       label: "Build Dashboards",
       items: [
         "docs/dashboards/dashboards",
-        "docs/drill-through",
         "docs/date-drills",
       ],
     },

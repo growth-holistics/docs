@@ -5,24 +5,18 @@ description: "Dive deeper into your data and uncover hidden patterns with Holist
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Dashboard Report Widget](/docs/dashboards#widget-types)
 - [Dashboard Filter](/docs/filters/index)
 :::
-
-<figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/rcvuQ1Kv1Fs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
-</figure>
-
-*If you have any questions or feedback regarding drill-through, let us know by [filling in this form](https://form.jotform.com/201550651125444)! We'll get back to you asap.*
-
 
 ## Introduction
 
 In Holistics, Drill-through allows viewers to explore additional data related to one or more data in the original report.
 
-For example, we are looking at the total revenue of the T-shirt in New York. We might wonder what the customer demographic and their contact info are. With drill-through, we can easily navigate to that data with a click.
+<video width="100%" height="240" controls autoplay loop>
+  <source src="https://cdn.holistics.io/product/reporting-drill-through-overview-20240904-244.mp4" type="video/mp4" />
+</video>
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/44db720-Untitled1.gif" width="1412" height="719" />
+For example, when looking at the total revenue of the Body Category in the United States, we want to see which cities are contributing to the revenue. We also want to know the customer demographics responsible for this revenue. With drill-through, viewers can easily click through and explore this detailed data.
 
 ## Mechanism
 
@@ -44,80 +38,73 @@ For example:
 
 <img alt="" title="" src="https://cdn.holistics.io/product/reporting-drill-through-mechanism-2-20240821-198.png" width="1165" height="390" />
 
-## Setting up Drill-through
+## How it works
 
-Before you set up drill-through, you should determine the [source dashboard](/docs/drill-through#holisticss-drill-through) that you want to drill from, and the target dashboard that you want to drill through to.
+### Set up drill-through at the target dashboard(s)
 
-In our example, we have a `Category Analysis` dashboard that contains the total sales revenue by year and by city. This is our target dashboard.
-<img alt="Category analysis dashboard" title="" src="https://cdn.holistics.io/docs/v3/Drill/cat-analysis.png" width="1666" height="851" />
+Before setting up drill-through, you should determine the source and target dashboards. In this example, we have the following dashboards:
+- Source dashboard: `Category Revenue by Country`    
+- Target dashboards:
+    - `Category Analysis`
+    - `Customer Demographic`
 
-On the other hand, our source dashboard is `Category revenue by country`
-<img alt="category sales revenue by country" title="" src="https://cdn.holistics.io/docs/v3/Drill/cat-sales-by-country.png" width="1659" height="808" />
+<img alt="reporting-set-up-drill-through-dashboards" title="reporting-set-up-drill-through-dashboards" src="https://cdn.holistics.io/product/reporting-set-up-drill-through-dashboards-20240904-245.png" width="2363" height="1038" />
 
-### Set up drill-through at the target dashboard
+#### Step 1: Create Filters at target dashboards
 
-&#8291;1. On the target dashboard `Category Analysis`, select **Add Filters,** and create a filter with the field **Category Name.** In **Update Reports,** select the widgets that you want to apply the filter to.
+On the target dashboard `Category Analysis`, create `Category` and `Country` filters and select all the visualizations you want to apply the filters to.
 
-Since we want to apply category T-shirts to both widgets, we will select both of them.
+By doing this, when you drill-through from the source dashboard `Category Revenue by Country`, you will be able to navigate to `Category Analysis` dashboard with filters `Category = Body` and `Country = United States` applied.
 
-<img alt="Setting up filter" title="" src="https://res.cloudinary.com/holistics/image/upload/v1590378521/drill_hgmlnq.png" width="630" height="669" />
+<img alt="reporting-set-up-drill-through-target-dashboard-1" title="reporting-set-up-drill-through-target-dashboard-1" src="https://cdn.holistics.io/product/reporting-set-up-drill-through-target-dashboard-1-20240904-246.png" width="2048" height="960" />
 
-We are doing this so that when we click on the revenue field of Category **T-shirts** in `Category revenue by country`, we will be able to navigate to `Category Analysis` with filter **Category Name = T-shirts**
+#### Step 2: Enable Drill-through in Filters
 
+:::info
+At the moment, we only support Drill-through for [Field Filters](/docs/filters/field-filters).
+::: 
 
-&#8291;2. In **Enable drill-through**, toggle on. After you complete this step, you can start drilling through from any widget (in any dashboard) that contain the field **Category.**
+To enable Drill-through, simply toggle on Drill-through option in your Filters. After completing this step, you can start drilling-through from any visualizations in any dashboard that contain the field **Category**. You can customize this behavior with [advanced configurations](#advanced-drill-through-configurations).
 
-<img alt="enable drill-through toggle" title="" src="https://res.cloudinary.com/holistics/image/upload/v1590376543/drill-through_t6qdvf.png" width="585" height="114" />
-
-> *At the moment, Holistics only supports fields that belong to the same dataset and has Field Type equals to **Field.** Therefore, if we change Field Type from **Field** to other types, it will automatically disable drill-through. To resolve this, simply change the Field Type to **Field**, then you can toggle drill-through on.*
-
-<img alt="drill-through filter type" title="" src="https://res.cloudinary.com/holistics/image/upload/v1590655087/warning_vmd5oc.gif" width="1412" height="794" />
-
-&#8291;3. Repeat this in other target dashboards.
-
-Suppose that when you are looking at sales revenue by city, you notice one that is under-performing. You might want to explore the `Customer Demographics` of that city to find customer's contacts, so that you can launch a segmented marketing campaign to boost sales.
-
-Now, the dashboard `Category Analysis` becomes a source dashboard and the dashboard `Customer Demographic` becomes a target dashboard.
-
-We will repeat all the above steps at the target dashboard. Since you want to see the Customer Demographics of people who bought T-shirts and are in a certain city, you will need to set up two filters at `Customer Demographics` dashboard: **Category Name** and **City Name.**
+<img alt="reporting-set-up-drill-through-enable" title="reporting-set-up-drill-through-enable" src="https://cdn.holistics.io/product/reporting-set-up-drill-through-enable-20240904-247.png" width="450" />
 
 ### Use drill-through from the source dashboard
 
-Now that you have enabled drill-through for filter **Category** at target dashboard, let's try drilling from the source dashboard `Category revenue by country`
+After setting up Drill-through at target dashboards, you can drill-through from the source dashboard by right-clicking on the data points.
 
-&#8291;1. At dashboard `Category revenue by country`, right-click on any field that relates to Category **T-Shirts.** Choose **Drill-through**, then click on **Category Analysis.** A pop-up opens, showing you a dashboard of `Category analysis` with **Category** = **T-Shirts.**
+<img alt="reporting-use-drill-through-source-dashboard" title="reporting-use-drill-through-source-dashboard" src="https://cdn.holistics.io/product/reporting-use-drill-through-source-dashboard-20240904-248.png" width="3195" height="1464" />
 
-<img alt="drill through from source to target dashboard " title="" src="https://res.cloudinary.com/holistics/image/upload/v1590655802/category_qso44o.gif" width="1412" height="719" />
+For example, when right-clicking on the Revenue of Body Category in the United States, the values `Category = Body` and `Country = United States` are passed as filter values on the target dashboard `Category Analysis`. Similarly, when right-clicking on the the Quantity Order in Chicago by users aging from 20 to 29, the values `City = Chicago` and `Age Group = From 20 to 29` are passed as filter values on the target dashboard `Customer Demographic`.
 
-T-shirts, despite being one of the top performers when it comes to revenue, actually has its sales going down in recent years.
+<video width="100%" height="240" controls autoplay loop>
+  <source src="https://cdn.holistics.io/product/reporting-drill-through-overview-20240904-244.mp4" type="video/mp4" />
+</video>
 
-&#8291;2. You see that Medan is performing slightly more poorly than other cities. Right-click on Medan's column to drill through one more time. You will navigate to the `Customer Demographic` dashboard where **Category = T-shirts** and **City = Medan** are applied as filters.
+When you set up drill-through filters at the target dashboard, you can drill from ***any*** source dashboards, as long as the source and the target dashboards containing reports that are created from the same dataset.
 
-<img alt="drill through one more time " title="" src="https://res.cloudinary.com/holistics/image/upload/v1590656034/guide_mzyx0s.gif" width="1412" height="719" />
+After navigating to the target dashboard, viewers can continue to drill-through to another target dashboard (if any) or explore the current data.
+- If viewers drill-through to another target dashboard, use the left/right arrow icon on the top right to go back and forth between dashboards.
+- In addition, viewers can share, download, or go to the main dashboard view to edit it by clicking on the options on the top-right corner.
 
-&#8291;3. Click the **left arrow button** (**←**) to go back to the previous `Category Analysis` dashboard. If you want to revisit `Customer Demographic` dashboard again, click the **right arrow button (→).** You can easily download or edit the drill-through dashboard by using the corresponding icons on the upper right.
+## Advanced Drill-through configurations
 
-<img alt="navigate between drilled dashboards " title="" src="https://res.cloudinary.com/holistics/image/upload/v1590656177/guide_-_navigate_gapp6r.gif" width="1412" height="719" />
+:::info
+The following configurations are only available in Canvas Dashboard.
+:::
 
-Remember that once you set up drill-through filter at the target dashboard, you can drill from any source dashboard, as long as (for now) the source and the target contains reports that are created from the same dataset.
+By default, Holistics automatically links all source dashboards containing widgets from the same dataset as filters on the target dashboards. To further customize this behavior, you have the following options:
 
-That's all for data drill-through! If you have any feedback or special use-case that you want us to cover, [let us know!](https://form.jotform.com/201550651125444)
+### Auto (default)
+  * Automatically links all source dashboards containing widgets from the same dataset as filters on the target dashboards.
+  * Provides a quick setup with minimal configuration.
+  * **Disabled dashboard option:** You can exclude specific dashboards from drill-through even if they contain relevant widgets. This is useful for dashboards that might technically qualify but aren't contextually relevant.
 
+### Custom
+  * Allows you to manually specify which dashboards should be linked to target dashboards.
+  * Holistics will only link the custom dashboards you select to target dashboards.
+  * Gives you precise control over drill-through behavior.
 
-## Using drill-through
-
-Go to the source dashboard and right-click on the data point that has been set as our drill-through filter. In our example, right-click on New York.
-
-A drill option menu will show up. Click on any option to navigate to the target dashboard.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d6f0ead-drill_menu.png" width="927" height="618" />
-
-After we navigate to the target dashboard, we can continue to drill through to another target dashboard (if any) or explore the current data.
-- If we drill-through to another target dashboard, use the left/right arrow icon on the top right to go back and forth between dashboards.
-- Also, we can share, download, or go to the main dashboard view to edit it by clicking on the corresponding icons.
-
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/54b034c-drill-last-2.gif" width="1412" height="719" />
+<img alt="reporting-set-up-drill-through-configurations" title="reporting-set-up-drill-through-configurations" src="https://cdn.holistics.io/product/reporting-set-up-drill-through-configurations-20240904-249.png" width="932" height="626" />
 
 ## Supported visualization types
 
