@@ -15,7 +15,7 @@ Because of this, Holistics also **[does not store or process your raw data](/doc
 
 ## Data teams define business logic through modeling layer
 
-Unlike other common BI tools where it allows you to write and run a SQL query and turn the result into a chart (aka [SQL-to-chart BI tools](/faqs/create-reports-from-sql.md)), Holistics introduces a **modeling layer** where metrics and data logics are being defined.
+Unlike other common BI tools where it allows you to write and run a SQL query and turn the result into a chart (aka [SQL-to-chart BI tools](/faqs/create-reports-from-sql)), Holistics introduces a **modeling layer** where metrics and data logics are being defined.
 
 Holistics Modeling is an abstract layer that stores the **mapping between business logics and the physical data warehouse**. Based on these logic mappings, when a non-technical user accesses certain metrics, Holistics uses them to construct SQL queries against your data warehouse.
 

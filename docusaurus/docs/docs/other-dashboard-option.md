@@ -14,7 +14,7 @@ If you click on the **...** (More) symbol, you can see there are a few more thin
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/more-options.png" width="403" height="248" />
 
 - **Dashboard Preferences:** This section contains all important configurations of your dashboard, including the ones we have mentioned above.
-- **Embedded Analytics**: Embed Holistics dashboard in your own application and make it available to your own customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics/index.md) documentation page.
+- **Embedded Analytics**: Embed Holistics dashboard in your own application and make it available to your own customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics/index) documentation page.
 - **Lock:** If you are an Admin, you can lock important dashboards to prevent other Analysts from making accidental changes.
 - **Duplicate:** Quickly replicate your whole dashboard to a new one. 
 - **Move to**: Move your dashboard to another folder. Note that:

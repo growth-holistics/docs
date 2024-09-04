@@ -28,5 +28,5 @@ Simply right-click then click **Explore**, or click on **More (...) -> Explore**
 
 ### Explore using Holistics SQL Editor
 
-In general, the exploration UI is great for the less technical-inclined members. If you are well-versed in SQL, probably you would love to write your own queries in our [SQL Editor](/docs/query-editor.md).
+In general, the exploration UI is great for the less technical-inclined members. If you are well-versed in SQL, probably you would love to write your own queries in our [SQL Editor](/docs/query-editor).
 

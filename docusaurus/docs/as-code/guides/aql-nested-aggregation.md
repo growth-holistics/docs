@@ -28,7 +28,7 @@ In this guide, we will walk through the steps to answer these questions using th
 
 :::tip Measures and Metrics
 
-You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](https://docs.holistics.io/docs/what-is-a-metric)
+You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](/docs/what-is-a-metric)
 
 :::
 

@@ -7,4 +7,4 @@ In the data model view, when you toggle on the persistence setting, a physical d
 
 ![](https://cdn.holistics.io/docs/readme/5195246-persistence.png)
 
-For more details about Persistence Settings, please check page [Storage settings](storage-settings.md)
+For more details about Persistence Settings, please check page [Persistence](/docs/modeling/persistence).

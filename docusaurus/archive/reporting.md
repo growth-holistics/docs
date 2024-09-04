@@ -5,7 +5,7 @@ title: "Reporting"
 
 In Holistics, the overall workflow from raw data to reporting is as follow:
 
-[Import data](import-data.md) -> [Model your data](data-modeling.md) -> [Create Datasets](datasets.md) -> [Explore your data](explore-data.md) -> Save as [Widgets](add-widget) 
+[Import data](/docs/import-data) -> [Model your data](/docs/data-modeling) -> [Create Datasets](/docs/datasets) -> [Explore your data](//docs/data-exploration) -> Save as Widgets
 
 ![](https://cdn.holistics.io/docs/readme/1c9038e-Selection_235.png)
 

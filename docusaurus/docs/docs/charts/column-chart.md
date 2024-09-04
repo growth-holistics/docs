@@ -86,7 +86,7 @@ With Column Chart you have standard styling options for X-axis, Legend and Y-axi
       - Totals only work if your measures (in Y-axes) are broken down by Legend; 
       - Totals are calculated per measures. 
     - **Group small values into "Others":** this is useful when you have too many groups. It will only show the most prominent ones, and gather groups with small values into the "Others" category. You can specify the number of original groups to be displayed.
-    - **Show rows with no data**: Read more about this option [here](../datasets#show-items-with-no-data).
+    - **Show rows with no data**: Read more about this option [here](/docs/datasets#show-items-with-no-data).
   
 ### Stack series 
 

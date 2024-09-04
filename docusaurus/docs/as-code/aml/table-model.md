@@ -10,7 +10,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 <!-- ## Intro
 
-[Table Model](/docs/table-models.md) defines a data model that sits on top of a database table.
+[Table Model](/docs/table-models) defines a data model that sits on top of a database table.
 
 ## Syntax Construct
 

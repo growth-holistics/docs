@@ -14,7 +14,7 @@ _This page is outdated, please refer to [this page](/api/v2/get-data) instead._
 
 There are several ways for working with APIs in Holistics, you can refer to the [full documentation here](/api/index.md).
 
-For getting data via API, you can use our [HTTP API](https://docs.holistics.io/reference#getting-report-data-api) methods and [Python package](https://docs.holistics.io/reference#package-for-python).
+For getting data via API, you can use our [HTTP API](/api#getting-report-data-api) methods and [Python package](/api#package-for-python).
 
 ## Reports API
 
@@ -22,7 +22,7 @@ This is useful especially if you need to pass live data to your other applicatio
 
 ### API Key
 
-Please see [guide](https://docs.holistics.io/api/#api-request-authorization) to setup your API key.
+Please see [guide](/api#section/Authentication) to setup your API key.
 
 ### Submit Report Query
 
@@ -88,7 +88,7 @@ Once the job status is 'success', you can download the result file via `exports/
 GET /exports/download?job_id=<job_id>
 ```
 ## Pushing CSV data back into Holistics via CLI
-For more details on setting up the Holistics gem for command line tools, you can refer to our [Holistics CLI documentation](https://docs.holistics.io/docs/holistics-cli).
+For more details on setting up the Holistics gem for command line tools, you can refer to our [Holistics CLI documentation](/api#section/Holistics-CLI/).
 
 Once you have setup the Holistics gem for your CLI tool, authenticate your API token in your CLI.
 
@@ -145,7 +145,7 @@ obj = HolisticsAPI(api_key = 'aerg454hoiaKJGlgku', url = 'demo.holistics.io')
 ```
 **Args:**
 - `api_key` **(str): **Your account's API-key. 
-    - [How to generate API-key](https://docs.holistics.io/api/)
+    - [How to generate API-key](/api/)
 - `url` **(str) (optional):** URL of your Holistics server 
     - Default value: 'https://secure.holistics.io
     

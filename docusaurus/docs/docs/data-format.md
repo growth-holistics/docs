@@ -99,7 +99,7 @@ A Boolean value of either a True or False. We do not support formatting for this
 
 ## Data format
 
-In Holistics, you can set a field’s data format in the **Visualization settings** or in **Data Modeling** layer. Please note that different [Data Types](data-types.md) will have different Data formats.
+In Holistics, you can set a field’s data format in the **Visualization settings** or in **Data Modeling** layer. Please note that different [Data Types](/docs/data-types) will have different Data formats.
 
 ### Data format in Visualization settings
 

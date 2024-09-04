@@ -5,7 +5,7 @@ youtube_code: MIUJlJgumFk
 ---
 Data Warehouse is a central **SQL database** to store data from different sources (BigQuery, MySQL, MongoDB, Google Analytics, Google Sheets...) and optimized for analytical purposes.
 
-To get started on Holistics, you **need to connect your own Data Warehouse** since Holistics itself does not serve as a data warehouse, and does not provide you any data warehouse in advance. Please check our official docs for the full list of supported data warehouse: [Data Warehouses](/docs/connect/connect.md).
+To get started on Holistics, you **need to connect your own Data Warehouse** since Holistics itself does not serve as a data warehouse, and does not provide you any data warehouse in advance. Please check our official docs for the full list of supported data warehouse: [Data Warehouses](/docs/connect).
 
 ![Connect Data Warehouse](https://res.cloudinary.com/holistics/image/upload/v1586755602/Screen_Shot_2020-04-07_at_5.48.07_PM_zrba3f.png "Connect Data Warehouse")
 
@@ -30,9 +30,9 @@ Later you can also connect to another data warehouse by going to **Data Modeling
 
 ![Connect Data Warehouse](https://res.cloudinary.com/holistics/image/upload/v1603426589/Group_2285_1_kngead.png "Connect Data Warehouse")
 
-In cases your organization restrict external access to your databases, you will need to whitelist the [IP addresses](/docs/connect/ip-whitelisting.md) so Holistics can connect to your system.
+In cases your organization restrict external access to your databases, you will need to whitelist the [IP addresses](/docs/connect/ip-whitelisting) so Holistics can connect to your system.
 
-For more technical details, please refer to our docs: [Connect Database](/docs/connect/connect.md)
+For more technical details, please refer to our docs: [Connect Database](/docs/connect)
 
 In the following example, I'm connecting to a PostgreSQL Database:
 
@@ -46,4 +46,4 @@ If you don't have access to your database, you can invite members who have datab
 
 Make sure to select **Admin** or **Analyst** role for the user before sending the invitation, since only these roles are allowed to establish connections to Data Warehouse.
 
-For more details about to user roles and their corresponding permissions, please refer to our document: [User Roles](../docs/user-types)
+For more details about to user roles and their corresponding permissions, please refer to our document: [User Roles](/docs/user-types)

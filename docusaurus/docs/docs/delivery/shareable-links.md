@@ -90,4 +90,4 @@ When you have many shareable links and need to keep track of every sharing, you 
 
 ### Drill-through feature is disabled
 
-Please note that [Drill-through feature](../drill-through) is disabled with dashboards from Shareable Links.
+Please note that [Drill-through feature](/docs/drill-through) is disabled with dashboards from Shareable Links.

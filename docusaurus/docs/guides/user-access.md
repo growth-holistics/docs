@@ -23,7 +23,7 @@ In contrast, if you want to publish my dashboard to all users, just simply toggl
 
 <img alt="" title="" src="https://res.cloudinary.com/holistics/image/upload/v1586849344/2_ec04fi.png" width="1774" height="1122" />
 
-For more information, please refer to our docs: [Permission System](https://docs.holistics.io/docs/permission-system#dashboard-permissions) 
+For more information, please refer to our docs: [Permission System](/docs/permission-system#dashboard-level-permission).
 
 ## Lock a dashboard
 

@@ -175,7 +175,7 @@ For more details, please refer to [Google Analytics's Filter Syntax docs](https:
 After that, click **Validate query** to Preview your data, then Execute.
 
 ##5. Advanced Settings
-From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 # Other Notes
 

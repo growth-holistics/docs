@@ -6,7 +6,7 @@ sidebar_label: "Implement a metric store"
 
 When you define metrics in separate datasets, you may not remember whether a metric already exists and end up re-building it to answer a new business question. 
 
-To avoid that situation, you can use [AML Extend](https://docs.holistics.io/as-code/aml/extend) to define metrics in a central place and and extend datasets to take on these metrics.
+To avoid that situation, you can use [AML Extend](/as-code/aml/extend) to define metrics in a central place and and extend datasets to take on these metrics.
 
 ```tsx
 // In metrics.aml

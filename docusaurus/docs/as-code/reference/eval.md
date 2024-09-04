@@ -21,7 +21,7 @@ eval(measure, metric_function)
 
 **Input**
 - *measure*: A define AQL measure
-- *metric_function* (repeated): A [metric functions](/as-code/reference/metric-function.md) to modify the measure. E.g. `with_relationships`, `dimensionalize`, etc.
+- *metric_function* (repeated): A [metric functions](/as-code/reference/metric-function) to modify the measure. E.g. `with_relationships`, `dimensionalize`, etc.
 
 **Output**
 

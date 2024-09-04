@@ -119,6 +119,6 @@ In Holistics, we have a clear distinction between **top/bottom N** and **first/l
 - **First/last N items** based on a value return the list of exactly N items with the highest/lowest values. There might be some items whose values belong to the top/bottom N but they will not be included.
     - Example: First 10 athletes by score return exactly 10 names. Assuming that A and B share the same low score, but only A is included in the list while B is not because A is the 10th name and B is the 11th name.
 
-If you want to find the t**op/bottom N items** as defined above, we would recommend using the [Top/Bottom N feature](https://docs.holistics.io/docs/top-bottom-n-filter).
+If you want to find the t**op/bottom N items** as defined above, we would recommend using the [Top/Bottom N feature](/docs/top-bottom-n-filter).
 
 If you want to find the first/last N items, we would recommend using the sorting function with row limit in tables and pivot tables only. For non-tabular visualizations, the sort is applied after the row limit, therefore the final result is the first/last N items of the partial dataset, which is unlikely the correct result.

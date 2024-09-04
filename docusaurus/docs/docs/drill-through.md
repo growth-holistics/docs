@@ -46,7 +46,7 @@ For example:
 
 ## Setting up Drill-through
 
-Before you set up drill-through, you should determine the [source dashboard](/docs/drill-through.md#holisticss-drill-through) that you want to drill from, and the target dashboard that you want to drill through to.
+Before you set up drill-through, you should determine the [source dashboard](/docs/drill-through#holisticss-drill-through) that you want to drill from, and the target dashboard that you want to drill through to.
 
 In our example, we have a `Category Analysis` dashboard that contains the total sales revenue by year and by city. This is our target dashboard.
 <img alt="Category analysis dashboard" title="" src="https://cdn.holistics.io/docs/v3/Drill/cat-analysis.png" width="1666" height="851" />

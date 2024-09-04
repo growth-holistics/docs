@@ -23,10 +23,10 @@ Table functions transform an input table expression into an output table result.
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [select](/as-code/reference/select.md)  | `select(table, field)` | Selects the fields to be returned in the query result. |
-| [group](/as-code/reference/group.md)  | `group(table, field)` | Groups the result set by the specified field(s). |
-| [filter](/as-code/reference/filter.md)  | `filter(table, field)` | Filters and return the results that satisfy the conditions |
-| [unique](/as-code/reference/unique.md) | `unique(table, field)` | Returns the unique values of the specified field(s). |
+| [select](/as-code/reference/select)  | `select(table, field)` | Selects the fields to be returned in the query result. |
+| [group](/as-code/reference/group)  | `group(table, field)` | Groups the result set by the specified field(s). |
+| [filter](/as-code/reference/filter)  | `filter(table, field)` | Filters and return the results that satisfy the conditions |
+| [unique](/as-code/reference/unique) | `unique(table, field)` | Returns the unique values of the specified field(s). |
 
 
 ### Metric Functions
@@ -69,7 +69,7 @@ Aggregation functions group values of multiple rows into a single summary value.
 Logical Functions return value based on some logical conditions such as and, or, not, in, etc.
 
 :::info
-Except for `case when` function, the rest of the logical functions are only available in [**Business Calculation**](/docs/business-calculation.md) due to legacy usage. Logical slice-and-dice can also be achieved by using [**AQL Operator**](/as-code/reference/operator.md)
+Except for `case when` function, the rest of the logical functions are only available in [**Business Calculation**](/docs/business-calculation) due to legacy usage. Logical slice-and-dice can also be achieved by using [**AQL Operator**](/as-code/reference/operator)
 :::
 | Function | Syntax | Purpose |
 | --- | --- | --- |

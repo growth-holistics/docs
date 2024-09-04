@@ -20,7 +20,7 @@ We recommend switching to [AQL Expression](/as-code/aql/getting-started), which 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Dataset field types: Dimensions and Measures](fields-calculation)
-- [Holistics Expression](/docs/expression/intro.md)
+- [Holistics Expression](/docs/expression)
 :::
 
 ## What is Business Calculation
@@ -33,7 +33,7 @@ Business Calculation is one type of the custom fields in Holistics computed on t
 
 When you create a Business Calculation, you are essentially creating a new field (or column) in your current report, the values of which are determined by a calculation that you control. This new field is saved to your report and can be used to create more robust visualizations. But don't worry: your data in the original data warehouse and modeling layer remains untouched.
 
-Business Calculation is based on the mechanism and concept of [Holistics Expression](/docs/expression/intro.md). Please refer to the doc for more information.
+Business Calculation is based on the mechanism and concept of [Holistics Expression](/docs/expression). Please refer to the doc for more information.
 
 You can use calculated fields for many, many reasons. Some examples might include:
 
@@ -57,7 +57,7 @@ Please note that in order to use Business Calculation in any datasets or reports
 In Exploration View (when you're exploring dataset or report), just simply click on `+Add Field` in Visualization Panel and select +Add Business Calculation
 <img alt="Add Business Calculation" title="" src="https://i.imgur.com/zg3cCbX.png" width="1858" height="856" />
 
-After that, you need to fill in Field Label and the Syntax/Expression to create the Calculation. The syntax of Business Calculation is based on [Holistics Expression](/docs/expression/intro.md)
+After that, you need to fill in Field Label and the Syntax/Expression to create the Calculation. The syntax of Business Calculation is based on [Holistics Expression](/docs/expression)
 <img alt="Business Calculation creation" title="" src="https://i.imgur.com/3MOrYBd.png" width="1853" height="852" />
 
 ## Some notes

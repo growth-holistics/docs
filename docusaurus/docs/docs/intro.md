@@ -21,15 +21,15 @@ Behind the scenes, Holistics translate these operations into SQL queries and run
 
 ## Getting Started
 
-Read [How Holistics works](/docs/how-holistics-works.md), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
+Read [How Holistics works](/docs/how-holistics-works), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
 
 You can also watch a short [1-minute Quickstart Video](https://youtu.be/SpqazdqRThw) about Holistics.
 
-Once you're ready, sign up for a trial, then head over to [Connect Database](/docs/connect/connect.md) to learn how to connect to your SQL database.
+Once you're ready, sign up for a trial, then head over to [Connect Database](/docs/connect) to learn how to connect to your SQL database.
 
 <!-- ## Walk-through Tutorial on Sample Database
 
-If you want a step-by-step walkthrough of the software on a sample database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started.md). Here we show you step-by-step on how to build reports on Holistics using a movies database. -->
+If you want a step-by-step walkthrough of the software on a sample database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started). Here we show you step-by-step on how to build reports on Holistics using a movies database. -->
 
 ## Sample Demo Environment
 

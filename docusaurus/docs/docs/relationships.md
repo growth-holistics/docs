@@ -149,7 +149,7 @@ join last_year ly
 
 ## Handling many-to-many (n-n) relationship
 
-It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationships, you will need a junction model, which you can create with a [Query Model](/docs/query-models.md), so that the relationship is interpreted as 1 - n - 1.
+It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationships, you will need a junction model, which you can create with a [Query Model](/docs/query-models), so that the relationship is interpreted as 1 - n - 1.
 
 Consider the following case where you have two models: `products` and `merchants`. Products can have multiple merchants, and a merchant can provide many products.
 

@@ -176,7 +176,7 @@ An experienced modeler might notice that we can create a ‘1 - n’ relationshi
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/join2.png" width="616" height="268" />
 
-The recommended way to deal with this is to create a `[date_dim` model](https://docs.holistics.io/guides/using-date-dim-model).
+The recommended way to deal with this is to create a [Date Dimension model](/guides/using-date-dim-model).
 
 ### Create Date Dims model
 

@@ -29,7 +29,7 @@ In Holistics, we will start at the Parent filter and link it to the Child filter
 
 **Notes:**
 
-- Some filters in the Child Filters section cannot be toggled on because the filter type is not [Field](https://docs.holistics.io/docs/filters/field-filters). For more information, please visit the Parent-child filter relationship section.
+- Some filters in the Child Filters section cannot be toggled on because the filter type is not [Field](/docs/filters/field-filters). For more information, please visit the Parent-child filter relationship section.
 - One Parent filter can have many Child filters and vice versa.
 
 ## How Does The Parent-Child Filter Work?

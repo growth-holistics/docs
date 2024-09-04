@@ -32,4 +32,4 @@ In order to include items with no data, you can toggle on the option `Show rows
 
 ## Related topics
 
-- [Show rows with no data when applying filter](/docs/filters/show-row-no-data-applying-filter.md)
+- [Show rows with no data when applying filter](/docs/filters/show-row-no-data-applying-filter)

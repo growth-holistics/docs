@@ -17,9 +17,9 @@ Point maps plot geographic latitude/longitude data to visualize the location of 
 
 ## Creating a Point Map
 :memo: **Goal**: Following these steps to visualize the listings of Airbnb homestays in Asheville (North Carolina, USA):
+
 ### Sample data
 * Dataset: [Google Sheet link](https://docs.google.com/spreadsheets/d/1I7SGRCXWpYjHlkqCePZvBtNRFp2WxXPP7X4QOCXoOe8/edit?usp=sharing).
-* For more information on importing data from the Google Sheet link into Holistics., see [How to import data](https://docs.holistics.io/docs/import-data).
 
 ### Step 1: Select the Point Map icon from the visualization pane
 

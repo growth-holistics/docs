@@ -24,7 +24,7 @@ Please note that this feature is currently not supported for **Holistics 4.0**. 
 
 The general workflow to import data from Google Sheets is:
 
-1. Prepare the Data Warehouse in which Holistics has been granted additional [WRITE permission](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission) to import data.
+1. Prepare the Data Warehouse in which Holistics has been granted additional [WRITE permission](/docs/connect/create-db-user#read-only-or-write-permission) to import data.
 2. Create an Import Model that links to the Google Spreadsheet
 3. Grant Holistics permission to connect to your Google account.
 4. Configure sync settings
@@ -36,7 +36,7 @@ Behind the scenes, Holistics connects through Google Sheets API, download the da
 
 ### 1. Prepare your Data Warehouse
 
-You should already connected to your Data Warehouse. Make sure your datawarehouse also have  [WRITE permission](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission).
+You should already connected to your Data Warehouse. Make sure your datawarehouse also have  [WRITE permission](/docs/connect/create-db-user#read-only-or-write-permission).
 
 Then go to Modeling and make sure the data warehouse is selected.
 
@@ -78,7 +78,7 @@ Please note that the old imports might fail if the new account does not have per
 
 ### 4. Advanced Settings
 
-From [Advanced Settings](https://docs.holistics.io/docs/import-data#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From Advanced Settings you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 - **Destination Settings:**
 
@@ -145,7 +145,7 @@ You can follow the instruction below:
 
 ## Limitation
 
-- Currently, Holistics doesn't support [incremental/upsert mode](https://docs.holistics.io/docs/storage-settings#incremental-mode) for Google Spreadsheet.
+- Currently, Holistics doesn't support [incremental/upsert mode](/docs/storage-settings#incremental-mode) for Google Spreadsheet.
 
     You will need to either use Full/Append import mode or if you want still to do incremental/upsert import, you could do it via other external tools like Fivetran or Stitch.
 
@@ -166,7 +166,7 @@ This error happens normally because the file was saved in .xlsx extension and yo
 
 Our recommended course of action is to create a designated schema in this database replica that does allow for WRITE access so you can specify that Holistics writes the Google Sheet to only this schema.
 
-If your team gives [WRITE access](https://docs.holistics.io/docs/connect/create-db-user#read-only-or-write-permission) only for this schema and keeps other schema access as READ-ONLY, Holistics will only be allowed to import tables and store query model tables in this schema, and the operation fails if it attempts to select any other schema for the table destination.
+If your team gives [WRITE access](/docs/connect/create-db-user#read-only-or-write-permission) only for this schema and keeps other schema access as READ-ONLY, Holistics will only be allowed to import tables and store query model tables in this schema, and the operation fails if it attempts to select any other schema for the table destination.
 
 Otherwise, your team needs to set up their own Extract-Load (EL) on your end to make this Google Sheet available in your database for querying.
 

@@ -11,7 +11,7 @@ description: "Data model created when you import when loading data from other so
 
 
 :::caution
-Since Holistics 4.0 [does not support Extract & Load use cases](/docs/product-versions/3.0-vs-4.0.md#notes), Import Model will not be available in Holistics 4.0.
+Since Holistics 4.0 [does not support Extract & Load use cases](/docs/product-versions/3.0-vs-4.0#notes), Import Model will not be available in Holistics 4.0.
 :::
 
 ## Definition
@@ -88,7 +88,7 @@ By setting the Refresh Schedule, the persisted table can be automatically update
 
 ### Import Modes
 
-Currently Holistics support Full, Append and Incremental/Upsert modes. For more details on how these modes work, please refer to our docs on [Storage Settings](/docs/storage-settings.md).
+Currently Holistics support Full, Append and Incremental/Upsert modes. For more details on how these modes work, please refer to our docs on [Storage Settings](/docs/storage-settings).
 
 ### Sync Configuration
 

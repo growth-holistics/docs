@@ -34,7 +34,7 @@ Let's go through the steps here.
 
 ### 1. Setting Up API Key
 
-Please see [guide](/api/index.md) to set up and retrieve your API key.
+Please see [guide](/api/index) to set up and retrieve your API key.
 
 ### 2. Initial code structure
 

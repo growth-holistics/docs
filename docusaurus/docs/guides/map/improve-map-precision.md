@@ -56,7 +56,7 @@ Awesome! Our Georgia state is back! Now we can start adding fields to add more m
 
 If your business operates on a hyper-local scale, the chance is you possess very complicated and specific geographical data of some regions which Holistics have not added to our library.
 
-To check if our library has already supported your data, please try to search for some location names in Holistics' [Supported location formats](https://docs.holistics.io/docs/supported-location-formats).
+To check if our library has already supported your data, please try to search for some location names in Holistics' [Supported location formats](/docs/charts/map/supported-location-formats).
 
 If we have not supported your location data, don't worry. We have designed Custom Maps so you can upload your own GeoJSON file and build unique maps with your geographical data. For more information, see [how to create a custom map](/guides/map/create-custom-map.md)
 
@@ -66,7 +66,7 @@ If we have not supported your location data, don't worry. We have designed Custo
 
 In this case, please follow these steps:
 
-* Refer to Holistics' [Supported location formats](https://docs.holistics.io/docs/supported-location-formats)
+* Refer to Holistics' [Supported location formats](/docs/charts/map/supported-location-formats)
 * Search for the location name that was not visualized on the map. You can hit **Command/Ctrl + F** and type the location name/ location code you have
 * See if we have already supported that location or that we're supporting a different format name. If no results are returned, it means we have not supported your location data. Please refer to Problem 2.
 * Modify your data so that the location name(s) match our database format

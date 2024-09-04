@@ -5,13 +5,13 @@ title: "Date Filter"
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Relative Date Syntax](../datetimes/relative-dates)
+- [Relative Date Syntax](/docs/datetimes/relative-dates)
   :::
 
 Holistics provides several date filtering operators that can be used with [Dashboard Filter](/docs/filters), Report Conditions, and Email Schedule Filters.
 
 :::info
-Date filters will recognise days in relation to the actively applied timezone. This may affect how reports will be seen by different viewers. Head over to [Timezone Settings](../datetimes/timezones) to learn more about the timezone settings available to your organization.
+Date filters will recognise days in relation to the actively applied timezone. This may affect how reports will be seen by different viewers. Head over to [Timezone Settings](/docs/datetimes/timezones) to learn more about the timezone settings available to your organization.
 :::
 
 ## What is Date Filter?

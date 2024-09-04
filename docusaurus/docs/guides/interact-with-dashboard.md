@@ -38,7 +38,7 @@ Here I just simply right-click on any chart/table and click **Explore**. Then, a
 
 Please note that changing the visualization in this view does not affect the report you are exploring unless you choose to override it. After you satisfy with your exploration result, you can click **Save**. 
 
-For more detailed information, please refer to our docs: [Explore data](https://docs.holistics.io/docs/explore-data)
+For more detailed information, please refer to our docs: [Explore data](/docs/data-exploration)
 
 ## Communication with team
 

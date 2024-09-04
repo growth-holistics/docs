@@ -82,7 +82,7 @@ Now that you can click **Test Connection** and connect to your facebook ads data
 
 
 ##4. Advanced Settings
-From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 ##5. Additional data
 Here are details of our supported tables.
