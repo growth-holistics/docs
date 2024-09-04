@@ -2,6 +2,14 @@
 title: "Create Cohort Analysis"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Analysis use case"
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -9,7 +17,7 @@ import TabItem from '@theme/TabItem';
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [dimensionalize](/as-code/reference/dimensionalize)
+- [Dimensionalize](/as-code/reference/dimensionalize)
 
 :::
 

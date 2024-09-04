@@ -3,6 +3,13 @@ title: "Facebook Ads Setup"
 id: facebook-ads-setup
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::warning Deprecation
 Since December 2021, we are no longer supporting the new version of importing data from Facebook Ads. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
 :::

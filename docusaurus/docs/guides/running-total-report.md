@@ -3,6 +3,13 @@ title: "Calculate Running (Cumulative) Total via SQL"
 description: "Use Holistics to calculate the running or cumulative total of a particular set of data. This involves adding up a series of numbers or sums over a period of time, such as a budget or sales figures, to determine the total amount or value at any given point. The page provides instructions and information on using the Holistics platform's tools and functions to perform this type of calculation, allowing users to easily track and understand the cumulative total of their data over time."
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::info
 Holistics has supported a native feature to calculate Running Total. Check out [our documentation here](/docs/running-total).
 :::

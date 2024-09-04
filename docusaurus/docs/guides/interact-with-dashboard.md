@@ -2,6 +2,14 @@
 title: "Interact with Dashboard "
 intro: Interact with Dashboard
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 A static dashboard does not seem to be useful for business users - what if they want to dig deeper into the numbers instead of viewing passively? That's where Holistics's Exploration function comes in.
 
 ## Data Exploration

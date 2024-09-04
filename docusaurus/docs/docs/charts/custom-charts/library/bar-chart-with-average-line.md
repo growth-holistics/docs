@@ -2,6 +2,13 @@
 title: Bar Chart with Average Line
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Repository
 
 https://github.com/holistics/custom-chart-library/tree/main/combo_bar_chart_with_average_line

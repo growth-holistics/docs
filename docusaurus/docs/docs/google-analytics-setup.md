@@ -3,6 +3,13 @@ title: "[Deprecated] Import Data from Google Analytics"
 id: google-analytics-setup
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::warning Deprecation Notice
 Please note that **support for new version of importing data from Google Analytics has ended since December 2021.** Check out the announcement and suggested solutions [here](https://docs.holistics.io/faqs/el-deprecation). 
 

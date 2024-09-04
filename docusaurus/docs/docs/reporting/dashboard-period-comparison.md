@@ -1,6 +1,12 @@
----
+v---
 title: "Dashboard Period Comparison"
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
 
 ## Introduction
 Holistics’s Period Comparison capability enables non-technical users to visually compare data from different time periods, e.g: comparing revenue data this quarter with same quarter last year.

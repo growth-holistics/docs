@@ -6,8 +6,8 @@ slug: /docs/cross-filtering
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Dashboard](dashboard-intro)
-- [Dashboard Filter](/docs/filters/index.md)
+- [Dashboard](/docs/dashboards)
+- [Dashboard Filter](/docs/filters/index)
 :::
 
 ## What is cross-filtering?

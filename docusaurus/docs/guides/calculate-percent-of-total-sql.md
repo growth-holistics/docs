@@ -3,6 +3,12 @@ title: "Calculate Percent of Total using SQL"
 description: "Use Holistics & SQL to calculate percent of total."
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 :::info Native Support
 Holistics now has native support for [Percent of Total](/as-code/guides/aql-percent-of-total) calculation. Use it for a simpler and faster experience.
 :::

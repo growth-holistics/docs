@@ -3,6 +3,13 @@ title: "Importing data from Google Sheets"
 description: "Holistics allows you to import data from Google Sheets into your data warehouse for BI & reporting purposes."
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::caution Important
 Please note that this feature is currently not supported for **Holistics 4.0**. See note 1 in [Feature Comparison docs](/docs/product-versions/3.0-vs-4.0) for more information.
 :::

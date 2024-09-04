@@ -22,6 +22,6 @@ If you are already browsing a Dashboard, you can also add a Widget, select a Dat
 
 When clicking on the **Explore Data** option in the widget's menu, the underlying Dataset will be opened for you to explore. This is particularly useful when you want to dig deeper into the numbers presented.
 
-For more details about data exploration, please refer to [Explore Data](how-data-exploration-works) page.
+For more details about data exploration, please refer to [Explore Data](/docs/data-exploration) page.
 
 ![](https://cdn.holistics.io/docs/readme/5aa3ef1-319316e-ExploreEverywhere_Explorer.gif)

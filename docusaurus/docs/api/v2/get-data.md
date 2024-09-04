@@ -2,6 +2,13 @@
 title: "Get Reporting Data via API"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Introduction
 
 This short tutorial shows you how to use the Holistics APIs to get report data in raw tabular form (CSV, Excel).

@@ -3,6 +3,8 @@ title: "Field Types: Dimensions, Measures"
 description: "Holistics uses two field types for exploring and creating charts: Dimensions (non-aggregated) and Measures (aggregated)"
 ---
 
+<!-- Deprecated -->
+
 <head>
    <meta name="robots" content="noindex, nofollow"/>
 </head>

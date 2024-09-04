@@ -1,6 +1,14 @@
 ---
 title: "Quickstart Holistics"
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 These steps outline what you need to do to start incorporating Holistics as your self-service Business Intelligence tool. 
 
 1. **Connect:** You connect Holistics to an existing SQL data warehouse.

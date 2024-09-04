@@ -2,6 +2,13 @@
 title: "Getting Report Data via API"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 _This page is outdated, please refer to [this page](/api/v2/get-data) instead._
 
 

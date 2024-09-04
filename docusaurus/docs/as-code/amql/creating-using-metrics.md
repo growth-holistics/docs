@@ -2,6 +2,13 @@
 title: 'Create and Use AQL Metrics'
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 <!-- TODO
 Places to use Metrics:
 - Dataset

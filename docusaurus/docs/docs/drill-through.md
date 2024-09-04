@@ -5,8 +5,8 @@ description: "Dive deeper into your data and uncover hidden patterns with Holist
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Dashboard Report Widget](widget-types#report-widget)
-- [Dashboard Filter](/docs/filters/index.md)
+- [Dashboard Report Widget](/docs/dashboards#widget-types)
+- [Dashboard Filter](/docs/filters/index)
 :::
 
 <figure class='video-container'>

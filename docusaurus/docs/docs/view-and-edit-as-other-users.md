@@ -1,6 +1,14 @@
 ---
 title: "View and Edit as other users"
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 As an Admin, you may need to *impersonate* other users on various occasions, for examples:
 - When you want to check you have correctly implemented some permission controls.
 - When you cannot reproduce a reporting problem that your end-user was facing.

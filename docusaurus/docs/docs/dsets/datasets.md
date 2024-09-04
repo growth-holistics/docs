@@ -4,7 +4,6 @@ description: "Learn how to create, explore, and share datasets with ease in Holi
 slug: /docs/datasets
 ---
 
-import Admonition from '@theme/Admonition';
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
@@ -116,7 +115,7 @@ If you want to start fresh, simply go to the **Dataset** section on Reporting pa
 
 When you are satisfied with the exploration result, you can save it as a widget in a dashboard.
 
-You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](how-data-exploration-works).
+You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](/docs/data-exploration).
 
 ## Share a Dataset
 

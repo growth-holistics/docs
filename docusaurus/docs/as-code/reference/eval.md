@@ -4,6 +4,13 @@ description: 'AQL Syntax: create a new context'
 slug: '/as-code/reference/eval'
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Definition
 Apply metric function(s) to modify the original measure 
 

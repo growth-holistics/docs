@@ -3,6 +3,13 @@ title: "Model Storage Settings"
 description: "This document contains information on Holistics data models' persistence modes (or Storage Settings)"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Persist Query Model](/docs/query-models.md#persisted-model)

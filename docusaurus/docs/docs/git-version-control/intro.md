@@ -6,7 +6,7 @@ description: "Empower your Holistics codebase with Git. Perform code branching a
 :::info
 This feature is only available on Holistics 4.0 (Analytics As-Code).
 - To migrate from an older version to Holistics 4.0, please fill in [this form](https://www.jotform.com/231550219234044)
-- To request a trial for Holistics 4.0, please contact [support@holistics.io](support@holistics.io)
+- To request a trial for Holistics 4.0, please contact support@holistics.io
 :::
 
 :::tip Knowledge Checkpoint

@@ -2,6 +2,12 @@
 title: Transforming data
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 After you import data from your sources, data is still in "raw" state and needs to be transformed to be usable in reports and explorations. For example:
 
 * You imported data from MongoDB, and the data you need is still in a nested field

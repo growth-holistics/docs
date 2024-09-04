@@ -2,6 +2,13 @@
 title: "Other Dashboard Options"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 If you click on the **...** (More) symbol, you can see there are a few more things you can do with your dashboard:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/more-options.png" width="403" height="248" />

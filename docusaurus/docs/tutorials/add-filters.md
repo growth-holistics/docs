@@ -4,8 +4,8 @@ title: "Add Filters to Dashboard"
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Holistics Dashboard concept](../docs/dashboard-intro)
-- [Dashboard component: Filters](docs/filters/index.md)
+- [Dashboard](docs/dashboards)
+- [Dashboard component: Filters](/docs/filters/index)
 :::
 
 A static dashboard may be good for a quick overview of the matter, but **it is not useful enough if your viewers cannot interact with it to explore the data themselves**. Let's add some [filters](docs/filters/index) to help them do that!

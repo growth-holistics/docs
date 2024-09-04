@@ -14,7 +14,7 @@ By default, **Data Modeling Preview** will load the first **100,000 rows**.
 ## Data Exploration & Export 
 
 :::info
-Read more about **Data Exploration** [here](how-data-exploration-works) or **Export Report** feature [here](delivery/export-data).
+Read more about [Data Exploration](/docs/data-exploration) or [Export Report](delivery/export-data).
 :::
 
 To avoid high load on your database and provide good user experience, the limits for data exploration and export are as below:

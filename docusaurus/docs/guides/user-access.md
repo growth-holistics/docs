@@ -2,6 +2,13 @@
 title: Control who can view or edit Dashboards
 intro: User Access for Dashboard
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 In a large organization, the amount of dashboards and reports can be overwhelming, and information security is a big concern. Holistics provides some simple ways to ensure users only have access to their relevant information.
 
 ## Share a dashboard

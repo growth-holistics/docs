@@ -2,6 +2,13 @@
 title: "Create Email Schedules using API"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Introduction
 
 In Holistics, you can set up schedules sending reports or dashboards to a group of recipients via email, Slack, SFTP, or Azure Blob. This concept is called **Data Schedule**.
@@ -35,7 +42,7 @@ You will need to create a master dashboard that contains the reports you want to
 - The **Customer ID filter** accepts a customer ID,  then passes it to the report within the dashboard. The report then replaces the ID with its placeholder in a prepared SQL query, reruns the query, and fetches only data that belongs to that customer. In other words, this filter helps **filter down to the usage data of that customer only**.
 - Similarly, the **Date Range filter**'s value accepts `"last 7 days"`, `"last 14 days"`, `"last 30 days"`, or `"any time"`. This filter helps **filter usage data by a date range**. Note that this filter can be optional.
 
-If you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](/docs/dashboard-intro).
+If you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](/docs/dashboards).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/guides/data-schedule-API/pic1.png" width="2164" height="1116" />
 

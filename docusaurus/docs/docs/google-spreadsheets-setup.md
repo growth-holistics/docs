@@ -2,6 +2,13 @@
 title: "Google Spreadsheets Setup"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## What is Google Sheet Data
 
 The **Google Spreadsheet Data Model** lets you load data from your Google Spreadsheets to your relational databases.

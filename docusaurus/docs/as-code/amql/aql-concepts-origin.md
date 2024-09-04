@@ -2,6 +2,13 @@
 title: 'Origin Model'
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 In AQL, when you apply transformations on a Table or a Field (like `select` or `filter`), it outputs a new Table or a Field object that still retains information about the first model that you used.
 
 For example, in the AML layer you have defined a model called `order_items`, and then you apply some transformations to it:

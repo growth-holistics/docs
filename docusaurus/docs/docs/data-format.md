@@ -4,7 +4,7 @@ description: "Holistics offers formatting options for custom display needs. User
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Data Exploration](how-data-exploration-works)
+- [Data Exploration](/docs/data-exploration)
 :::
 ## What is a data format?
 

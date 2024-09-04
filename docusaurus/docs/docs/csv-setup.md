@@ -3,6 +3,14 @@ title: "CSV Setup"
 description: "This page describes how to set up CSV in Holistics"
 id: csv-setup
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 # Model your CSV data
 
 :::warning

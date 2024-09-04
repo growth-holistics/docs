@@ -4,6 +4,13 @@ description: "Business Calculation is one type of the custom fields in Holistics
 id: business-calculation
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::danger Important Notice
 Starting **April 19, 2024**, Business Calculation will no longer be supported for new user signups and will only be available for legacy use cases. 
 

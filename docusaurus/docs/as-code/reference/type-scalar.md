@@ -2,6 +2,13 @@
 title: 'Scalar Type'
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 Scalar types are AQL’s generic equivalent of SQL predefined types (types that can be defined as the type of a column). All the currently fully supported scalar types are:
 
 

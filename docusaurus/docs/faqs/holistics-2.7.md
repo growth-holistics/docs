@@ -2,6 +2,12 @@
 title: "Holistics 2.7 FAQs"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 ### What this is about
 
 Starting 05 Jan 2021, Holistics will be opening up access of our data modelling to all
