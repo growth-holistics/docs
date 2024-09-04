@@ -8,36 +8,33 @@ Table is the default visualization to display your result set when your query fi
 
 Table works well when you want to have a feel of your raw data, for example, if you want to quickly compare several variables.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1df930d-table.png" width="916" height="728" />
+![](https://cdn.holistics.io/product/reporting-table-20240902-230.png)
 
-## Create a Table
+## How to create a Table
+1. Open **Report Builder** or **Dataset Exploration**.
+2. Select the Table Visualization option
+3. Drag and drop the fields you want to visualize.
+4. Click **Get Result** button
 
-By default, when you finish running your query, the result set will be displayed with all columns included, and their display name defaults to the name you gave them in the query.
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/product/reporting-create-table-20240902-231.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
+  </video>
+</figure>
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/e2411d0-create_table.gif" width="800" height="449" />
+You can also:
+- Drag and drop columns/fields to reorder them.
+- Customize the display name (label) of a field.
+- [Sort](/docs/charts/data-sort) table columns.
+- Apply [filters](/docs/data-exploration#filtering-data) to the table.
 
-If you want to display only some columns and change their display name, you can drag the fields in **Table fields** area and modify their labels.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/cea686e-3f0c6f2-dropToCreate.gif" width="800" height="447" />
-
-The table can be sorted along a column that was already dragged in. You can either specify the column and sort direction at Sort section in the Settings tab, or directly click on the column name.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/11ebbe4-sort_table.png" width="783" height="695" />
-
-## Styling options
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1d1fcc3-styling_table.png" width="248" height="565" />
+## Styling Options
 
 ### Display
-
-- Pagination Size: Number of rows displayed per page of table
-- Row Number: Display the row number in front of table rows
-- Row Height: Clip (single-line) or wrap (multiple-line) long-content cell. We recommend Single-line option for better performance 
-
-### Aggregation
-
-- Sum Row: Display a row with columns' sums
-- Average Row: Display a row with columns' averages
+![](https://cdn.holistics.io/product/reporting-table-styling-options-20240902-232.png)
+- **Pagination Size:** Define number of rows displayed per page in the table.
+- **Row Number:** Display the row number at the beginning of each table row.
+- **Row Height:** Clip (single-line) or wrap (multiple-line) long-content cell. We recommend Single-line option for better performance
+- **Column Freeze:** Specify the number of columns to be frozen from the left, excluding the Row Number column.
 
 ### Conditional Formatting
 
@@ -47,12 +44,18 @@ Conditional Formatting helps you color table cells based on their values just li
 
 Single Color Mode highlights only cells that satisfy a certain condition with the color you chose. This is useful when you want to single out some special values.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/763fa49-single_color.png" width="800" height="719" />
+![](https://cdn.holistics.io/product/reporting-conditional-formatting-single-color-20240902-233.png)
 
 #### Color Scale Mode
 
 With Color Scale Mode, you can color cells in a color gradient. The color will depend on the cell's value in your specified data range.
 Min and max points are required, and the mid point is optional.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f9c8402-color_scale.png" width="801" height="720" />
+![](https://cdn.holistics.io/product/reporting-conditional-formatting-color-scale-20240902-234.png)
 
+### Aggregation
+- Sum Row: Display a row with columns' sums
+- Average Row: Display a row with columns' averages
+
+### Others
+- [Show rows with no data](/docs/data-exploration#show-items-with-no-data)

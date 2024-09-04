@@ -354,6 +354,17 @@ In this section, we will explore the capabilities of Holistics Aggregate Awarene
 
 ### Join Awareness (Smart Join Substitution)
 
+<figure class='video-container'>
+  <iframe
+      src="https://www.youtube.com/embed/6zhdcwmNKmU?si=adDUQXxLtB33E8LZ"
+      frameborder="0"
+      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;"
+      allowfullscreen
+  >
+  </iframe>
+</figure>
+
+
 Aggregate Awareness is also smart enough to perform aggregations with relationship joins if the Pre-Aggregate
 * contains the foreign key of a Many-to-One relationship
 * and is on the "Many" side of that relationship

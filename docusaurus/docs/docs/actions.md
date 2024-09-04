@@ -8,10 +8,6 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Admonition from '@theme/Admonition';
 
-:::warning Coming Soon
-This feature is still **under development** and will be released at around the **end of August 2024**
-:::
-
 ## Introduction
 
 When viewing Data Table reports, Holistics allows Report Builders to define specific actions that users can perform at the individual row level.

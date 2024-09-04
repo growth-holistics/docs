@@ -132,6 +132,7 @@ module.exports = {
         "docs/dbt-integration/cloud",
       ],
     },
+    {type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources"},
     {
       type: "category",
       label: "FAQs",
@@ -166,7 +167,16 @@ module.exports = {
       label: "Canvas Dashboard",
       items: [
         "docs/canvas-dashboard/intro",
-        "docs/canvas-dashboard/create-edit-canvas-dashboard",
+        {
+          type: "category",
+          label: "Create & Edit Canvas Dashboard",
+          items: [
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
+          ],
+        },
         "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/dashboard-themes",
         "docs/drill-through",
@@ -180,7 +190,7 @@ module.exports = {
           ],
         },
       ]
-    },    
+    },
     {
       type: "category",
       label: "Build Dashboards",
