@@ -215,8 +215,8 @@ _Last Updated: 24 August 2022_
   <li>Legacy MCCs: The SCCs will, as of the Transition Date, supersede and terminate any Model Contract Clauses approved under Directive 95/46/EC and previously entered into by Customer and Holistics. The Transition Date means October 27, 2021 if (a) Customer&#39;s billing address is outside EMEA, and (b) the processing of Customer Personal Data is subject to European Data Protection Law. If both (a) and (b) do not apply, the Transition Date is September 27, 2021.</li>
   <li> Data Protection Impact Assessments and Consultation with Supervisory Authorities: Holistics will (taking into account the nature of the processing and the information available to Holistics) assist Customer in ensuring compliance with its (or, where Customer is a processor, the relevant controller&#39;s) obligations under Articles 35 and 36 of the GDPR, by:
    <ol type="a">
-      <li>Providing and updating our public documentation on technical security measures (https://docs.holistics.io/docs/data-security)</li>
-      <li>Providing public documentation on how Holistics caching and job queuing mechanism work (https://docs.holistics.io/docs/data-caching)</li>
+      <li>Providing and updating our public documentation on technical security measures (/docs/data-security)</li>
+      <li>Providing public documentation on how Holistics caching and job queuing mechanism work (/docs/data-caching)</li>
       <li>Providing the Security Measures (Annex 2) contained in the Agreement including these Terms; and</li>
       <li>if the above subsections are insufficient for Customer (or the relevant controller) to comply with such obligations, upon Customer&#39;s request, providing Customer with additional reasonable cooperation and assistance.</li>
    </ol>

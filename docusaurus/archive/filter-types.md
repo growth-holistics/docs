@@ -6,12 +6,12 @@ title: "Filter Types"
 
 In Holistics, filters are divided into two categories: 
 
-- **[Field filters](/docs/filters/field-filters.md)**: This category of filter gets information from a model field, and will take on the field's data type (Text, Number, Date, True/False)
+- **[Field filters](/docs/filters/field-filters)**: This category of filter gets information from a model field, and will take on the field's data type (Text, Number, Date, True/False)
 - **Manual filters**: This category of filter is not backed by any model fields, and need to be set up manually. This includes:
-  - [Text Filter](/docs/filters/text-filters.md)
-  - [Number Filter](/docs/filters/number-filters.md)
-  - [Date Filter](/docs/filters/date-filters.md)
-  - [True/False Filter](/docs/filters/truefalse-filters.md)
+  - [Text Filter](/docs/filters/text-filters)
+  - [Number Filter](/docs/filters/number-filters)
+  - [Date Filter](/docs/filters/date-filters)
+  - [True/False Filter](/docs/filters/truefalse-filters)
 
 Please follow the links to the docs page for detailed information about each filter type.
 
@@ -19,7 +19,7 @@ Please follow the links to the docs page for detailed information about each fil
 
 ## Field Filter or Manual Filter?
 
-In general, **Field filters** are recommended because of its ease to set up, and especially when you want to use [Drill-through](/docs/drill-through.md). Field filter's auto-mapping feature is also convenient when most of your dashboard widgets are created from the same dataset and **should be filtered on the same field**. 
+In general, **Field filters** are recommended because of its ease to set up, and especially when you want to use [Drill-through](/docs/drill-through). Field filter's auto-mapping feature is also convenient when most of your dashboard widgets are created from the same dataset and **should be filtered on the same field**. 
 
 On the other hand, **Manual filters** are recommended if your dashboard widgets are created from multiple different datasets, or if you want to be extra-careful when setting up filters. However, Manual filters do not have some convenient features like filter value suggestion or automatic mapping.
 
@@ -46,7 +46,7 @@ Note: Due to the setup, not all widgets are affected by this filter. You can loo
 
 <!-- ## Automatic filter suggestions
 
-By default, in dashboards or data explorations, when a user enters a value in a [text filter](text-filters.md), Holistics will suggest options that match what the user enters.
+By default, in dashboards or data explorations, when a user enters a value in a [text filter](text-filters), Holistics will suggest options that match what the user enters.
 
 ![](https://cdn.holistics.io/docs/readme/c8fa0eb-Filter_Suggestion.gif)
 

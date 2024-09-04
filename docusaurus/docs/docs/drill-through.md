@@ -5,7 +5,7 @@ description: "Dive deeper into your data and uncover hidden patterns with Holist
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Dashboard Filter](/docs/filters/index.md)
+- [Dashboard Filter](/docs/filters/index)
 :::
 
 ## Introduction

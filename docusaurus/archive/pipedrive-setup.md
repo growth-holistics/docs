@@ -2,6 +2,12 @@
 title: "Pipedrive Setup"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 :::warning Deprecation
 Since December 2021, we are no longer supporting the new version of importing data from Pipedrive. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
 :::
@@ -38,7 +44,7 @@ By default, your first Pipedrive connection in the list will be selected. If you
 ![](https://cdn.holistics.io/docs/readme/7c27ac9-pipedrive-integration.png)
 
 ### 4. Advanced Settings
-From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From Advanced Settings you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 ## Additional Data
 Here are the details for our supported API endpoints.

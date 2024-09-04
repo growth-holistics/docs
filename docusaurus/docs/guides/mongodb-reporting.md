@@ -2,6 +2,13 @@
 title: "Reporting with MongoDB"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::warning Deprecation
 From May 2022, the support for importing data from MongoDB has ended. Please check out the announcement and suggested solution [here](https://docs.holistics.io/faqs/el-deprecation).
 :::

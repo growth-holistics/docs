@@ -2,6 +2,13 @@
 title: The index.aml file
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::caution Disclaimer
 This page is applicable to **AML 1.0** only. **AML 2.0** has deprecated the use of `index.aml` file.
 :::

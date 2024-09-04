@@ -3,6 +3,13 @@ title: 'running_total! (deprecated)'
 description: 'AQL Syntax: Evaluate measures along a running dimension with all data'
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::info
 This function will be deprecated soon and replaced by another function
 :::

@@ -113,14 +113,6 @@ module.exports = {
         "docs/modeling/non-additive-metrics",
       ]
     },
-    // {
-    //   type: "category",
-    //   label: "Other Modeling Topics",
-    //   items: [
-    //     "docs/modeling/query-syntax",
-    //     "guides/handle-nested-json",
-    //   ],
-    // },
     {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
     {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
@@ -283,8 +275,8 @@ module.exports = {
       type: "category",
       label: "Sharing Destinations",
       link: {
-        type: 'generated-index',
-        slug: '/docs/scheduled-deliveries',
+        type: "generated-index",
+        slug: "/docs/scheduled-deliveries",
       },
       items: [
         "docs/delivery/email-schedules",
@@ -361,8 +353,8 @@ module.exports = {
       type: "category",
       label: "Data Access Control",
       link: {
-        type: 'generated-index',
-        slug: '/docs/data-access-control',
+        type: "generated-index",
+        slug: "/docs/data-access-control",
       },
       items: [
         "docs/permission-system",
@@ -380,31 +372,30 @@ module.exports = {
       label: "Job Queues and Workers",
       items: [
         {
-          type: 'doc',
-          label: 'Overview',
-          id: 'docs/job-queues-and-workers',
+          type: "doc",
+          label: "Overview",
+          id: "docs/job-queues-and-workers",
         },
         {
-          type: 'ref',
-          label: 'Monitoring',
-          id: 'docs/monitoring/job-monitoring',
+          type: "ref",
+          label: "Monitoring",
+          id: "docs/monitoring/job-monitoring",
         },
         {
-          type: 'doc',
-          label: 'Job Controls',
-          id: 'docs/jobs/job-controls',
+          type: "doc",
+          label: "Job Controls",
+          id: "docs/jobs/job-controls",
         },
         {
-          type: 'doc',
-          label: 'Job De-duplication',
-          id: 'docs/jobs/job-deduplication',
+          type: "doc",
+          label: "Job De-duplication",
+          id: "docs/jobs/job-deduplication",
         },
         {
-          type: 'ref',
-          label: 'Optimizations Guide',
-          id: 'guides/performance/optimizations',
+          type: "ref",
+          label: "Optimizations Guide",
+          id: "guides/performance/optimizations",
         },
-        // "docs/job-queue-optimization",
       ],
     },
     {
@@ -432,7 +423,6 @@ module.exports = {
         {
           type: "category",
           label: "Monitoring",
-          // link: { type: 'doc', id: 'docs/user-authentication' },
           items: [
             "docs/monitoring/monitoring-dashboard-intro",
             "docs/monitoring/activity-logs",
@@ -442,7 +432,6 @@ module.exports = {
           ],
         },
         "docs/impersonation-mode",
-        // "docs/data-source-management",
         "docs/enterprise-features",
         "docs/default-configurations",
         "docs/account-setting",
@@ -451,7 +440,6 @@ module.exports = {
     {
       type: "category",
       label: "Billing & Subscriptions",
-      // link: { type: 'doc', id: 'docs/billing-and-subscriptions/subscribe-to-a-plan' },
       items: [
         "docs/billing-and-subscriptions/subscribe-to-a-plan",
         "docs/billing-and-subscriptions/manage-subscription",
@@ -462,7 +450,6 @@ module.exports = {
     {
       type: "category",
       label: "Customer Support",
-      // link: { type: 'doc', id: 'docs/support-sla' },
       items: [
         "docs/customer-support/support-sla",
         "docs/customer-support/support-tips",
@@ -623,7 +610,7 @@ module.exports = {
 
 
     {type: "html", value: "<b>AQL (Querying Language)<b>", className: "title"},
-    'as-code/aql/overview',
+    "as-code/aql/overview",
     "as-code/aql/getting-started",
     "as-code/aql/learn-in-30-minutes",
     // Cheatsheet,
@@ -723,9 +710,8 @@ module.exports = {
       label: "LOD Functions",
       items: [
         "as-code/reference/exclude",
-        'as-code/reference/keep',
+        "as-code/reference/keep",
         "as-code/reference/dimensionalize",
-        // 'as-code/reference/eval',
       ],
     },
     {
@@ -733,7 +719,6 @@ module.exports = {
       label: "Time-based Functions",
       items: [
         "as-code/reference/running-total",
-        // "as-code/reference/running_total_all", -> hide this because this function will be deprecated
         "as-code/reference/period-to-date",
         "as-code/reference/exact-period",
         "as-code/reference/relative-period",
@@ -807,63 +792,25 @@ module.exports = {
       ],
     },
 
+    // ===== Common Analytics Techniques =====
+    {type: "html", value: "<b>Common Analytics Techniques<b>", className: "title"},
 
-    // ===== Best Practices =====
-    {type: "html", value: "<b>Best Practices<b>", className: "title"},
-    {
-      type: "category",
-      label: "Modeling best practices",
-      link: { type: "doc", id: "best-practices/modeling/intro" },
-      items: [
-        "best-practices/modeling/organize-project",
-        "best-practices/modeling/design-models",
-        "best-practices/modeling/write-transform",
-        "best-practices/modeling/meaning-name",
-        // "best-practices/modeling/use-syntax",
-      ],
-    },
+    "as-code/guides/aql-cohort-retention",
+    "as-code/guides/aql-cross-model-calculation",
+    "as-code/guides/aql-cumulative-metrics",
+    "as-code/guides/aql-moving-average",
+    "as-code/guides/aql-nested-aggregation",
+    "as-code/guides/aql-percent-of-total",
+    "as-code/guides/aql-period-comparison",
+    "guides/point-in-time-report",
+    "as-code/guides/aql-rank",
+    "as-code/guides/aql-semi-additive-calculation",
+    "guides/extract-subfields-from-datetime-value",
+    "guides/filter-by-measure",
+    "guides/using-date-dim-model",
+    "guides/setting-goal-metric-in-holistics",
+    "as-code/guides/aql-customer-order-frequency",    
     
-    {
-      type: "category",
-      label: "Dashboard best practices",
-      link: { type: 'doc', id: 'best-practices/dashboard'},
-      items: ["best-practices/dashboard"],
-    },
-
-
-    // ===== Reporting How-tos =====
-    {type: "html", value: "<b>Reporting & Analytics Guides<b>", className: "title"},
-
-    {
-      type: "category",
-      label: "Common Analytics Techniques",
-      items: [
-        // "as-code/guides/aql-cohort-analysis",
-        "as-code/guides/aql-cohort-retention",
-        "as-code/guides/aql-cross-model-calculation",
-        "as-code/guides/aql-cumulative-metrics",
-        "as-code/guides/aql-moving-average",
-        "as-code/guides/aql-nested-aggregation",
-        "as-code/guides/aql-percent-of-total",
-        "as-code/guides/aql-period-comparison",
-        "guides/point-in-time-report",
-        "as-code/guides/aql-rank",
-        "as-code/guides/aql-semi-additive-calculation",
-        "guides/extract-subfields-from-datetime-value",
-        "guides/filter-by-measure",
-        "guides/using-date-dim-model",
-        "guides/setting-goal-metric-in-holistics",
-      ]
-    },
-
-    {
-      type: "category",
-      label: "Specific Reporting Use Cases",
-      items: [
-        "as-code/guides/aql-customer-order-frequency",    
-        
-      ]
-    },
     {
       type: "category",
       label: "Analytics Reusability Use Cases",
@@ -876,73 +823,30 @@ module.exports = {
         "as-code/guides/extend-create-new-models-on-the-fly"
       ]
     },
+
+
+    // ===== Best Practices =====
+    {type: "html", value: "<b>Best Practices<b>", className: "title"},
+    {
+      type: "category",
+      label: "Modeling best practices",
+      link: { type: "doc", id: "best-practices/modeling/intro" },
+      items: [
+        "best-practices/modeling/organize-project",
+        "best-practices/modeling/design-models",
+        "best-practices/modeling/write-transform",
+        "best-practices/modeling/meaning-name",
+      ],
+    },
     
-    // Hide these until we figure out a better way to use them
-    // {
-    //   label: 'Model Data',
-    //   type: 'category',
-    //   items: [
-    //     // 'guides/what-is-data-modeling',
-    //     // 'guides/add-metadata-on-top-of-physical-tables',
-    //     // 'guides/add-and-manage-your-model-relationships',
-    //     // 'guides/add-custom-dimensions-and-measures', TODO: Review and use this content
-    //     // 'guides/data-models',
-    //     // 'guides/datasets',
-    //   ],
-    // },
-    // {
-    //   type: 'category',
-    //   label: 'Explore and Visualize data',
-    //   items: [
-    //     // 'guides/use-datasets-to-explore-data',
-    //     // 'guides/filter-data-in-a-dashboard',
-    //     // 'guides/interact-with-dashboard',
-    //   ],
-    // },
-    // // {
-    // //   type: 'category',
-    // //   label: 'Publish and Share Data',
-    // //   items: [
-    // //     // 'guides/user-access',
-    // //     // 'guides/export-dashboards',
-    // //     // 'guides/schedule-reports-and-dashboards', TODO: can review this one.
-    // //   ]
-    // // },
-    // {
-    //   type: "category",
-    //   label: "Combining Data",
-    //   items: [
-    //     // 'guides/connect-to-data-warehouse',
-    //     // 'guides/third-party-models',
-    //     "guides/consolidate-data-from-different-sources",
-    //     "guides/import-data-from-google-sheet",
-    //     // 'docs/google-analytics-setup'
-    //   ],
-    // },
-    // {
-    //   label: "Working with NoSQL data",
-    //   type: "category",
-    //   items: [
-    //     "guides/mongodb-reporting",
-    //     "guides/handle-nested-json",
-    //     // 'guides/how-to-work-with-pipedrives-custom-fields',
-    //   ],
-    // },
-    //{
-    //label: 'Modeling Best Practices',
-    //type: 'category',
-    //items: [
-    //'guides/using-date-dim-model',
-    // 'guides/get-data-via-api',
-    //],
-    //},
-    // {
-    //   type: "category",
-    //   label: "Spinning up DBs",
-    //   items: ["guides/setup-db/bigquery", "guides/setup-db/google-cloud-sql"],
-    // },
-    
-    
+    {
+      type: "category",
+      label: "Dashboard best practices",
+      link: { type: "doc", id: "best-practices/dashboard"},
+      items: ["best-practices/dashboard"],
+    },
+
+
     // ===== Performance =====
     {type: "html", value: "<b>Performance<b>", className: "title"},
     {
@@ -950,9 +854,9 @@ module.exports = {
       label: "General Optimization",
       link: {type: "doc", id: "guides/performance/optimizations"},
       items: [
-        'guides/performance/optimizations',
-        'guides/performance/troubleshooting',
-        'guides/performance/faqs',
+        "guides/performance/optimizations",
+        "guides/performance/troubleshooting",
+        "guides/performance/faqs",
         "as-code/aml/use-cases/build-multiple-pre-aggregates",
       ],
     },
@@ -973,7 +877,7 @@ module.exports = {
       type: "category",
       label: "Support",
       items: [
-        'guides/jobs/slow-jobs-support',
+        "guides/jobs/slow-jobs-support",
       ],
     },
 
@@ -1041,16 +945,6 @@ module.exports = {
           items: ["faqs/redshift-avg-function-rounds-results"],
         },
 
-        // {
-        //   label: "Airflow",
-        //   type: "category",
-        //   items: ["faqs/flow-based-scheduling-with-airflow"],
-        // },
-        // {
-        //   label: 'Qubole',
-        //   type: 'category',
-        //   items: ['faqs/quobe-query-errors'],
-        // },
         {
           label: "Google Spreadsheets",
           type: "category",
@@ -1072,16 +966,6 @@ module.exports = {
 
   
   api: [
-    // {
-    //   type: 'category',
-    //   collapsed: false,
-    //   label: 'API v1',
-    //   items: [
-    //     'api/jobs',
-    //   ]
-    // },
-    //
-    // 'docs/holistics-cli',
     {
       type: "link",
       label: "API V2 Docs",

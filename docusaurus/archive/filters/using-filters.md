@@ -10,5 +10,4 @@ This filters video guide shows you how to use date range filters, dropdown filte
 
 ![](https://cdn.holistics.io/guides/using-filters.png)
 
-Refer to the Holistics docs for more details on our 
- <a href="https://docs.holistics.io/docs/holistics-filters/">report filters</a>.
+For more information, please refer to our [Filters](/docs/filters/) doc.

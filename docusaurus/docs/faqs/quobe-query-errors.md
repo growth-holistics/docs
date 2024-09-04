@@ -1,6 +1,11 @@
 ---
 title: 'ERROR: "extra data after last expected column" with Qubole queries'
 ---
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
 
 
 Running query on Qubole data source, I encounter error <pre><code>ERROR: extra data after last expected column</code></pre>

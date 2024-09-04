@@ -11,8 +11,8 @@ A grasp of these concepts will help you understand this documentation better:
 
 :::info Feature Prerequisites
 
-- **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](https://docs.holistics.io/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
-- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](https://docs.holistics.io/as-code/amql/enabling-aql).
+- **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
+- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](/as-code/aql/getting-started#enabling-aql).
 :::
 
 ## Introduction

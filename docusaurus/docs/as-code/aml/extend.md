@@ -85,9 +85,9 @@ Model {
 As your Holistics project grows in size and complexity, you’ll likely encounter similar situations where it’s useful to define and extend new analytics logic based on existing ones without duplication.
 
 Some use cases for AML Extend:
-- [Implementing role-playing dimensions](https://docs.holistics.io/as-code/guides/extend-role-playing-dimension)
-- [Implement a metric store](https://docs.holistics.io/as-code/guides/extend-metric-store)
-- [Expose different data for different teams](https://docs.holistics.io/as-code/guides/extend-reuse-modify-expose-data)
-- [Reuse models but dynamically dimensions](https://docs.holistics.io/as-code/guides/extend-reuse-modify-values)
-- [Compose new data from existing dimensions and measure](https://docs.holistics.io/as-code/guides/extend-create-new-models-on-the-fly)
-- [Build Reusable Dashboards for Multiple Clients](https://docs.holistics.io/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients)
+- [Implementing role-playing dimensions](/as-code/guides/extend-role-playing-dimension)
+- [Implement a metric store](/as-code/guides/extend-metric-store)
+- [Expose different data for different teams](/as-code/guides/extend-reuse-modify-expose-data)
+- [Reuse models but dynamically dimensions](/as-code/guides/extend-reuse-modify-values)
+- [Compose new data from existing dimensions and measure](/as-code/guides/extend-create-new-models-on-the-fly)
+- [Build Reusable Dashboards for Multiple Clients](/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients)

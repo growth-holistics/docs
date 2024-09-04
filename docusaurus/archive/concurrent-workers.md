@@ -49,7 +49,7 @@ Embed Workers can be toggled and increased from the Embedded Analytics Manager (
 - Unlike internal workers, which cannot be manually increased by users, embed workers in embedded analytics can be activated and increased by the user.
 ::: 
 
-If you wish to find out more about Embedded Analytics, feel free to head to our documentation page ([link](https://docs.holistics.io/docs/embedded-analytics)). For  a quick overview, you can watch our short 4mins video guide:
+If you wish to find out more about [Embedded Analytics](/docs/embedded-analytics/index), please refer to our dedicated documentation page. For a quick overview, you can watch our short 4-minute video guide:
 <iframe width="560" height="315" src="https://www.youtube.com/embed/9ujTNLLxxVA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### Use case: How does caching work in different scenarios with our workers?

@@ -35,8 +35,6 @@ Custom Maps are designed to support dataset that contains geographical data type
 :memo: **Goal**: Following these steps to visualize the number of COVID-19 cases in the US by states:
 ### Sample Data
 * Dataset: [Google Sheet link](https://docs.google.com/spreadsheets/d/1FuCFuaGMGGqnvMA3BRhl5Zf5KDrW62o3uvfW3_6uMJ0/edit?usp=sharing) (updated 27th July 2020)
-* For more information on importing data from the Google Sheet link into Holistics., see [How to import data](https://docs.holistics.io/docs/import-data).
-
 
 **Step 1**: Select the filled map icon from the visualizations pane.
 

@@ -9,13 +9,37 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-**AML (Analytical Modeling Language)** is a declarative language used to define data semantic models and other analytical objects in Holistics, like datasets and dashboards. It allows users to add more meaning to data without modifying the underlying structure. 
+**AML (Analytical Modeling Language)** is a declarative language used to define data semantic models and other analytical objects in Holistics, like datasets and dashboards. It allows users to add more meaning to data without modifying the underlying structure, and make use of Holistics's powerful **Analytical Query Language (AQL)** to perform complex reports.
+
+
+## Using AML in Holistics
+
+AML are written in `.<object-type>.aml` files in the [AML Studio](/docs/development/aml-studio#supported-files). Currently the following objects are defined using AML:
+
+- [Model](/as-code/aml/model): `model_name.model.aml`
+- [Dataset](/as-code/aml/dataset): `dataset_name.dataset.aml`
+- [Relationships](/as-code/aml/relationship): `relationships.aml`
+- [Dashboard](/as-code/aml/dashboard): `dashboard_name.page.aml`
 
 When users create a new object in the Modeling layer, base AML codes are automatically generated for the object. Users can extend on these bases either via the GUI, or manually write AML definitions (like dimension and measure definition, or model relationships...) which will also be reflected visually.
 
-For an example of AML, switch to "Code Mode" tab below to see the equivalent AML code of a dataset:
+## Use cases highlights
 
-<Tabs defaultValue="visual"
+Some common reporting use cases that can be solved easily with AML and AQL includes:
+
+- [Cohort Retention](/as-code/guides/aql-cohort-retention)
+- [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics)
+- [Nested Aggregation](/as-code/guides/aql-nested-aggregation)
+- [Period comparison](/as-code/guides/aql-period-comparison)
+- [Role-playing dimension](/as-code/guides/extend-role-playing-dimension)
+- ...
+
+Please visit our [Guides](/guides/) for more examples of how to leverage AML and AQL to answer your business questions.
+
+
+<!-- For an example of AML, switch to "Code Mode" tab below to see the equivalent AML code of a dataset: -->
+
+<!-- <Tabs defaultValue="visual"
 values={[
   {label: "Visual Mode", value: 'visual'},
   {label: "Code Mode", value: 'code'},
@@ -33,12 +57,11 @@ values={[
 
 </TabItem>
 
-</Tabs>
-
-AML are written in `.<feature>.aml` files in the [AML Studio](/docs/development/aml-studio#supported-files), like `model_name.model.aml`, `dataset_name.dataset.aml`
+</Tabs> -->
 
 
-## Useful links
+
+## Quick start
 
 To quickly get used to AML, we suggest checking out the following pages:
 

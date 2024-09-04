@@ -7,7 +7,7 @@ I have set the my DATETIME field `created_date` on BigQuery as partition field. 
 
 
 ## Answer
-Because our platform relies on the TIMESTAMP type for precise [Time Zone Handling](https://docs.holistics.io/docs/datetimes/timezones). Storing data in TIMESTAMP ensures that the timestamp works across all time zones and correctly handles things like Daylight Saving Time, and historical changes in time zone.
+Because our platform relies on the TIMESTAMP type for precise [Time Zone Handling](/docs/datetimes/timezones). Storing data in TIMESTAMP ensures that the timestamp works across all time zones and correctly handles things like Daylight Saving Time, and historical changes in time zone.
 
 As a result, when executing a query in BigQuery, we perform a CAST operation to convert the DATETIME field to a TIMESTAMP field. This is the reason why the executed query cannot make use of the partition on BigQuery.  E.g.
 

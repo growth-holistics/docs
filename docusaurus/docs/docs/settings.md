@@ -1,6 +1,6 @@
 ---
 title: "Administration Settings"
-description: "A centralized hub for configuring various aspects of your account. Learn how you can personalize your Holistics experience in this documention."
+description: "A centralized hub for configuring various aspects of your account. Learn how you can personalize your Holistics experience in this document."
 ---
 
 ## How to access Administration Settings
@@ -21,18 +21,16 @@ menu </span> Menu -> Settings.
 
 ### Timezone
 
-Please refer to [Timezone](datetimes/timezones) for more information. 
+Please refer to [Timezone](/docs/datetimes/timezones) for more information. 
 
 
 ### Week Start Day
 
 
-Please refer to [Week Start Day](datetimes/week-start-day) for more information.
+Please refer to [Week Start Day](/docs/datetimes/week-start-day) for more information.
 
 
 ### Friendly Loading Message
-
-<!-- Please check [Friendly Loading Message](friendly-loading-messages.md) -->
 
 By default, Holistics will display friendly messages when a Dashboard, Widget or Report is being loaded. 
 
@@ -58,9 +56,7 @@ However, for some technical reason, after changing the Sender's Name, sometimes 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/color-settings.png" width="2392" height="770" />
 
-<div>
-<p>See <a href="https://docs.holistics.io/docs/themes-and-colors#color-palettes"> Color Palettes</a> for more information.</p>
-</div>
+Please refer to [Color Palettes](/docs/charts/themes-and-colors#color-palettes) for more information.
 
 
 
@@ -144,12 +140,9 @@ Toggle this option on to enable Single Sign On for your team.
 ## IP Whitelisting
 
 
-
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f319f18-Screenshot_6.png" width="995" height="523" />
 
 
-<div>
-  <p>Please check <a href="https://docs.holistics.io/docs/whitelist-ip-addresses">IP Whitelisting</a> for more information.</p>
-</div>
+Please refer to [IP Whitelisting](/docs/connect/ip-whitelisting) for more information.
 
 

@@ -1,6 +1,11 @@
 ---
 title: Bar Chart with Running Average Line
 ---
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
 
 ## Repository
 

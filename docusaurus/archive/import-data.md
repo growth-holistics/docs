@@ -5,7 +5,7 @@ title: "Importing Data from Other Sources"
 
 ![](https://cdn.holistics.io/docs/readme/e967fde-Group_1656_1.png)
 
-In Holistics, you can import data from other sources (new SQL sources have not been connected, CSVs, Google Sheets...) with [Import Models](import-models.md). The general workflow is:
+In Holistics, you can import data from other sources (new SQL sources have not been connected, CSVs, Google Sheets...) with Import Models. The general workflow is:
 
 1. Go to **Data Modeling** page, click **Create -> Add Import Model**, or click the **(+)** next to the folder that you want to put your Import Model in. 
 2. Select a data source type. If there is no available data source of that type, you will be prompted to connect a relevant source (visit [Data Sources](connect/#supported-databases) for more details)
@@ -53,7 +53,7 @@ By setting the Refresh Schedule, the persisted table can be automatically update
 #### Mode
 
 Holistics provides you with four loading modes (Full, Append, Incremental, Upsert) to accommodate your different needs.
-For more information, please refer to [Storage Mode](storage-mode.md).
+
 
 ### Sync Configuration
 
@@ -79,8 +79,6 @@ For example, you want to import data from SQL Server and your destination Data W
 
 
 ![](https://cdn.holistics.io/docs/readme/3afe710-Data_Type_Mapping.png)
-
-Please refer to [the Data Type Mappings section](import-data.md#data-type-mappings) for more details.
 
 In most cases, Holistics can interpret the data being loaded in and map your fields to data types supported by the destination database. However, in more complicated cases you can manually map data types by using the **Custom type** selection:
 

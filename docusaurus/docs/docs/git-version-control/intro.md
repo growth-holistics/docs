@@ -23,7 +23,7 @@ In Holistics, all of your analytics code are **version-controlled with Git**. Th
 - **Isolated environment:** Multiple data builders can work on different code branches without blocking each other
 - **Audit logging:** Keeping track of the changes made to your analytics code base, knowing who modified what
 - **Applying code review procedure** to double-check, approve and disapprove changes. Deploy only when you are confident with your changes
-- **"Time-travelling":** Reverting to a previous version in case something bad happens
+- **"Time-traveling":** Reverting to a previous version in case something bad happens
 
 The basic features of Git are made accessible via the friendly graphical interface of **AML Studio**. On the other hand, advanced users still have access to all underlying Git features by using the command line.
 

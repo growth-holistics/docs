@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 :::info NOTE
 Since December 2023, we have released a new version of Dashboard Date Drill (see our [**Release note**](https://community.holistics.io/t/beta-release-a-new-version-of-dashboard-date-drill/1750))
 
-If you are looking for information about the legacy Dashboard Date Drill, please refer to this [section](https://docs.holistics.io/docs/date-drills#dashboard-date-drill)
+If you are looking for information about the legacy Dashboard Date Drill, please refer to this [section](/docs/date-drills#dashboard-date-drill)
 
 :::
 ## Introduction
@@ -59,7 +59,7 @@ values={[
 
   **Date Transformation**
 
-  When using Date Drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](https://docs.holistics.io/docs/fields-calculation).
+  When using Date Drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](/docs/fields-calculation).
 
   **Mapping to a Wiget(s)**
   
@@ -114,7 +114,7 @@ Date Drill provides a temporary view of the data by different time levels. There
 - You can also quickly change the granularity at Widget level as temporary view.
 
 ### Mechanism
-Same as Dashboard Date Drill, user can change the date transformation of the date field in the report with Widget Date Drill, without having to change it inside the [Dataset Exploration view](https://docs.holistics.io/docs/fields-calculation).
+Same as Dashboard Date Drill, user can change the date transformation of the date field in the report with Widget Date Drill, without having to change it inside the [Dataset Exploration view](/docs/fields-calculation).
 
 However, Widget Date Drill only provides a temporary view of the data by different time levels. Therefore, if the viewer refreshes the dashboard, the report that they previously used Date Drill on will revert to the default date transformation or Dashboard Date Drill.
 
@@ -151,7 +151,7 @@ However, do note that only Dashboard Date-drill persists resulting in export.
 
 ### Permission
 
-Users of all [user roles](https://docs.holistics.io/docs/user-types) can use **Dashboard Date Drill** and **Report Date Drill** on internal dashboards (signed in using their Holistics accounts), [embedded dashboards](https://docs.holistics.io/docs/embedded-analytics), or [dashboards shared via shareable links](https://docs.holistics.io/guides/user-access#share-a-dashboard).
+Users of all [user roles](/docs/user-types) can use **Dashboard Date Drill** and **Report Date Drill** on internal dashboards (signed in using their Holistics accounts), [embedded dashboards](/docs/embedded-analytics), or [dashboards shared via shareable links](/guides/user-access#share-a-dashboard).
 
 ## FAQs
 ### After moving from the legacy version of Dashboard Date Drill to the new version, would I need to create Dashboard Date Drills in my existing dashboards?

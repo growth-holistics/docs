@@ -2,6 +2,13 @@
 title: Working with Pipedrive's custom fields
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 In [A Complete Guide to Analyze Pipedrive data with Holistics for Free](https://www.holistics.io/blog/a-complete-guide-to-analyze-pipedrive-data-with-holistics-for-free/) we have gone through the basics steps to work with Pipedrive data. However, things are more complicated when **custom fields** are involved.
 
 In this guide we will walk you through the steps to handle Pipedrive's custom fields, assuming that you are:

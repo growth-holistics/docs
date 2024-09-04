@@ -4,6 +4,13 @@ intro: No-code Data Exploration
 description: How to receive automatic email alerts when there are sudden changes, spikes, falls or other abnormal behavior in your data
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 _Please go to the new [Datasets](/docs/datasets) page_
 
 Let everyone get answers from the data, without needing any training! Datasets lets regular users ask intuitive business questions using a drag-and-drop interface, without needing to ask data analysts to build any queries.

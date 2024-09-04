@@ -18,7 +18,7 @@ For example, you might want to use a **running sum** to calculate the accumulate
 ## How to create a Running Total
 
 - Drag or type the field's name into the Visualization Settings
-- Click on it to display the [aggregation drop-down](https://docs.holistics.io/docs/holistics-expression#aggregators). Here you can choose among four currently supported types of Running Total: Sum, Average, Min, Max.
+- Click on it to display the [aggregation drop-down](/docs/expression#aggregator-functions). Here you can choose among four currently supported types of Running Total: Sum, Average, Min, Max.
 - Click Get Result.
 
 <figure class='video-container'>

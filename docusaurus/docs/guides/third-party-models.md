@@ -5,6 +5,12 @@ description: Unify and model your data from different sources, using SQL-based d
 youtube_code: iOyVAb3YTis
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/iOyVAb3YTis" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>

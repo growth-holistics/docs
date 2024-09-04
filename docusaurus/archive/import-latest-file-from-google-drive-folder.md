@@ -15,7 +15,7 @@ Here is a quick 3-step process for querying the latest file in your drive's fold
 ### 1. Set up a data source to allow data imports
 
 Set up your SQL database to allow write access for a given data source.
-Please check our docs on [how to connect your database to Holistics](/docs/connect/connect.md). 
+Please check our docs on [how to connect your database to Holistics](/docs/connect/connect). 
 
 ### 2. Set up files in Google Drive
 
@@ -41,7 +41,7 @@ Once the source is validated and you can see a preview of your data file, specif
 
 The column definitions are also automatically generated from the result of the downloaded file. The data type of each column can be modified as you see fit.
 
-Schedules and sync configurations (optional) can be specified. Import job types such as full, append and incremental will determine how the new data is added to your database table, read more about [Import Mode configurations here](imports-incremental.md).
+Schedules and sync configurations (optional) can be specified. Import job types such as full, append and incremental will determine how the new data is added to your database table, read more about [Import Mode configurations here](imports-incremental).
 
 ### 5. Schedule/Execute data import
 

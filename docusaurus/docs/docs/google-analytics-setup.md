@@ -3,6 +3,13 @@ title: "[Deprecated] Import Data from Google Analytics"
 id: google-analytics-setup
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::warning Deprecation Notice
 Please note that **support for new version of importing data from Google Analytics has ended since December 2021.** Check out the announcement and suggested solutions [here](https://docs.holistics.io/faqs/el-deprecation). 
 
@@ -168,7 +175,7 @@ For more details, please refer to [Google Analytics's Filter Syntax docs](https:
 After that, click **Validate query** to Preview your data, then Execute.
 
 ##5. Advanced Settings
-From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 # Other Notes
 
