@@ -12,7 +12,14 @@ This documentation assumes you are familiar with the following concepts:
 
 ## Introduction
 
-Normally in Holistics, when you drag and drop dimensions and measures in the Data Exploration UI, the measures will be evaluated against the dimensions you included in the visualization:
+In metric-based BI tools like Holistics, metrics are the foundational elements of your reports and dashboards. You begin by defining these metrics, and then you can create reports and dashboards by slicing and dicing them with **various dimensions**.
+
+Using more dimensions increases the granularity of the metrics, providing finer details and resulting in more rows of data. Conversely, using fewer dimensions leads to lower granularity, yielding coarser details and fewer rows. This concept is referred to as the **level of detail** applied to the metric.
+
+_Example: Various levels of detail applied to a metric_
+<img alt="Slice-and-dice" title="" src="https://cdn.holistics.io/docs/as-code/basic-modeling-4.png" width="2000" height="1759" />
+
+Normally in Holistics, when you drag and drop dimensions and measures in the Data Exploration UI, the measures will be evaluated against the **dimensions you included in the visualization**:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/lod-01.png" width="1178" height="648" />
 
@@ -32,7 +39,7 @@ For example, in this map we are showing the countries colored by the highest pos
 <figcaption>Map of countries and their highest possible customer AOV. AOV is a metric aggregated to the customer grain.</figcaption>
 </figure>
 
-In this document, we will provide you with a high-level overview of how Holistics and AQL help you handle these use cases. 
+In this document, we will provide you with a high-level overview of how Holistics and AQL help you handle these use cases, by allowing control over the **level of detail** applied to a metric.
 
 ## Some basic concepts
 
@@ -41,8 +48,8 @@ Before we dive into the details, we will need to establish some concepts and ter
 - **Level of Detail (LoD for short)**: This term expresses the property of your data, as in “how much detail your data provides”. For example, in an E-commerce dataset:
     - The `order_items` table has a **high level of detail** since it provides information down to the items level.
     - If you aggregate the data into a table called `monthly_sales`, the table has a **low level of detail**, since we will not know anything about each individual order from this table.
-- **Visualization LoD:** The level of details, or grains, that you include in your visualization/reports
-- **Calculation LoD:** The level of details, or grains, that you use to calculate your metrics. Normally it will be the same as the Visualization LoD, but in some cases, we would want the Calculation LoD to be different.
+- **Visualization LoD:** The level of details, or grains, that you **include in your visualization/reports**
+- **Calculation LoD:** The level of details, or grains, that you use to **calculate your metrics**. Normally it will be the same as the Visualization LoD, but in some cases, we would want the Calculation LoD to be different.
 
 Currently, Holistics AQL supports the calculation on different LoD via the following features:
 
