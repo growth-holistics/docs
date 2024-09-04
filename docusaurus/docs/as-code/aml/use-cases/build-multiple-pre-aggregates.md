@@ -7,18 +7,29 @@ sidebar_label: "Build multiple PreAggregates"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+## Introduction
 
-When setting up [Aggregate Awareness](/docs/aggregate-awareness), it is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
-
-For example
+When setting up [Aggregate Awareness](/docs/aggregate-awareness), it is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines. For example:
 * A PreAggregate with time granularity `month` only needs to be persisted once a month.
 * While PreAggregate with time granularity `week` needs to be persisted once a week.
 
 To conveniently generate multiple PreAggregates for different time granularities, you can leverage AML Reusability!  
 
-In the following example, let's use [AML Extend](/as-code/aml/extend).
+<figure class='video-container'>
+  <iframe
+      src="https://www.youtube.com/embed/iyMLCsY2D-c?si=WfI_fQMlYhK1w_qt"
+      frameborder="0"
+      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;"
+      allowfullscreen
+  >
+  </iframe>
+</figure>
 
-### Without AML Extend
+
+
+## Without reusability
+
+Here's how you define it without reusability.
 
 <Tabs defaultValue="codes"
 values={[
@@ -113,7 +124,10 @@ As shown in this example, we have to repeat many things: `persistence`, `highest
 * If we want to add more measures in the future, we have to add 3 times.
 * If we want to create more pre-aggregates in, for example, `year`, we again have to repeat almost everything.
 
-### With AML Extend
+## Refactoring using AML Extend
+
+Now let's refactor them more better reusability using [AML Extend](/as-code/aml/extend).
+
 We can update the above codes using 2 steps:
 
 **Step 1**: Pick one PreAggregate (e.g. `aggr_movie_ratings_daily`) and turn it into a variable.
