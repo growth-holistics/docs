@@ -807,6 +807,39 @@ module.exports = {
       ],
     },
 
+    // ===== Common Analytics Techniques =====
+    {type: "html", value: "<b>Common Analytics Techniques<b>", className: "title"},
+
+      // "as-code/guides/aql-cohort-analysis",
+    "as-code/guides/aql-cohort-retention",
+    "as-code/guides/aql-cross-model-calculation",
+    "as-code/guides/aql-cumulative-metrics",
+    "as-code/guides/aql-moving-average",
+    "as-code/guides/aql-nested-aggregation",
+    "as-code/guides/aql-percent-of-total",
+    "as-code/guides/aql-period-comparison",
+    "guides/point-in-time-report",
+    "as-code/guides/aql-rank",
+    "as-code/guides/aql-semi-additive-calculation",
+    "guides/extract-subfields-from-datetime-value",
+    "guides/filter-by-measure",
+    "guides/using-date-dim-model",
+    "guides/setting-goal-metric-in-holistics",
+    "as-code/guides/aql-customer-order-frequency",    
+    
+    {
+      type: "category",
+      label: "Analytics Reusability Use Cases",
+      items: [
+        "as-code/guides/const-reuse-sql-definitions",
+        "as-code/guides/extend-role-playing-dimension",
+        "as-code/guides/extend-metric-store",
+        "as-code/guides/extend-reuse-modify-expose-data",
+        "as-code/guides/extend-reuse-modify-values",
+        "as-code/guides/extend-create-new-models-on-the-fly"
+      ]
+    },
+
 
     // ===== Best Practices =====
     {type: "html", value: "<b>Best Practices<b>", className: "title"},
@@ -831,51 +864,7 @@ module.exports = {
     },
 
 
-    // ===== Reporting How-tos =====
-    {type: "html", value: "<b>Reporting & Analytics Guides<b>", className: "title"},
-
-    {
-      type: "category",
-      label: "Common Analytics Techniques",
-      items: [
-        // "as-code/guides/aql-cohort-analysis",
-        "as-code/guides/aql-cohort-retention",
-        "as-code/guides/aql-cross-model-calculation",
-        "as-code/guides/aql-cumulative-metrics",
-        "as-code/guides/aql-moving-average",
-        "as-code/guides/aql-nested-aggregation",
-        "as-code/guides/aql-percent-of-total",
-        "as-code/guides/aql-period-comparison",
-        "guides/point-in-time-report",
-        "as-code/guides/aql-rank",
-        "as-code/guides/aql-semi-additive-calculation",
-        "guides/extract-subfields-from-datetime-value",
-        "guides/filter-by-measure",
-        "guides/using-date-dim-model",
-        "guides/setting-goal-metric-in-holistics",
-      ]
-    },
-
-    {
-      type: "category",
-      label: "Specific Reporting Use Cases",
-      items: [
-        "as-code/guides/aql-customer-order-frequency",    
-        
-      ]
-    },
-    {
-      type: "category",
-      label: "Analytics Reusability Use Cases",
-      items: [
-        "as-code/guides/const-reuse-sql-definitions",
-        "as-code/guides/extend-role-playing-dimension",
-        "as-code/guides/extend-metric-store",
-        "as-code/guides/extend-reuse-modify-expose-data",
-        "as-code/guides/extend-reuse-modify-values",
-        "as-code/guides/extend-create-new-models-on-the-fly"
-      ]
-    },
+    
     
     // Hide these until we figure out a better way to use them
     // {
