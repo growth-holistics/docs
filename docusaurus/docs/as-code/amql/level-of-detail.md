@@ -46,9 +46,9 @@ Before we dive into the details, we will need to establish some concepts and ter
 
 Currently, Holistics AQL supports the calculation on different LoD via the following features:
 
-- [`of_all()` function](/as-code/reference/of_all): Used when your Calculation LoD is **lower** than Visualization LoD
-- **Nested Aggregation**: Used when your Calculation LoD is **higher** than Visualization LoD
-- [`dimensionalize() function`](/as-code/reference/dimensionalize): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
+- [`of_all()`](/as-code/reference/of_all) function: Used when your Calculation LoD is **lower** than Visualization LoD
+- [**Nested Aggregation**](/as-code/guides/aql-nested-aggregation): Used when your Calculation LoD is **higher** than Visualization LoD
+- [`dimensionalize()`](/as-code/reference/dimensionalize) function: Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
 
 In the next part, we will go through the usage of each feature.
 
