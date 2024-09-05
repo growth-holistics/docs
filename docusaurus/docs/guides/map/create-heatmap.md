@@ -12,18 +12,19 @@ In Holistics, you can use Heatmap to:
 - Visualize the magnitude of value of an object (i.e. how high is the temperature, revenue, population...) in certain areas
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/create-heatmap/us-pop-without-value.png" width="1330" height="858" />
+
 ## Types of Fields
 - **Latitude and Longitude:** represent the geographical coordinates of each location.
 - **Value**: The value field represents a numerical or quantitative attribute associated with each data point.
 - **Conditions**: The condition field allows for the application of filters to selectively view data points based on specific criteria or requirements.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/geo-map/heat-map-fields.png" width="544" height="597" />
+
 ## Creating a Heatmap
 :memo: **Goal**: Following these steps to visualize the population density of the United States and to answer the question: "How is the US population distributed geographically?"
+
 ### Sample Data
 * Dataset: [Google Sheet link.](https://docs.google.com/spreadsheets/d/1gOtr6I1fCvz6GyvL7y9POjPIbLa9cuBmz6BtsCFRqno/edit?usp=sharing)
-
-* For more information on importing data from the Google Sheet link into Holistics., see [How to import data](https://docs.holistics.io/docs/import-data).
 
 ### Step 1: Select the Heat Map icon from the visualization pane
 <img alt="" title="" src="https://cdn.holistics.io/docs/geo-map/heat-map-icon.png" width="1101" height="614" />

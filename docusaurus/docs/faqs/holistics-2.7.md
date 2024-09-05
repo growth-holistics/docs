@@ -2,6 +2,12 @@
 title: "Holistics 2.7 FAQs"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 ### What this is about
 
 Starting 05 Jan 2021, Holistics will be opening up access of our data modelling to all
@@ -62,9 +68,7 @@ What we recommend for a start is as below:
 
 ### Besides the report creation approach, what other known issues/gaps I need to be mindful of when building reports thorough data models?
 
-There are some features for Holistics 2.0 reports that are not yet available in Holistics 3.0, and we are porting them over to 3.0 gradually. The list of differences can be found here.
-
-[https://docs.holistics.io/docs/product-versions](https://docs.holistics.io/docs/product-versions)
+There are some features for Holistics 2.0 reports that are not yet available in Holistics 3.0, and we are porting them over to 3.0 gradually. The list of differences can be found in our [Product Versions Comparison](/docs/product-versions) doc.
 
 ### Do we really have to move to 2.7 or 3.0? Can we just remain in our current version?
 

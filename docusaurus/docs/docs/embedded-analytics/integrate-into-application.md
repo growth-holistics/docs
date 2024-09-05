@@ -4,6 +4,13 @@ title: "Embedded: Integrate Into your Application"
 description: "How to integrate Embedded Analytics into your application"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Generate Embed Tokens
 
 After generating `permissions`, `filters`, and `settings` you need to generate a token. The payload of the token should contain the **permissions**, **filters**, **settings** (which we had already generated above), and `expired time`, which specifies a time to expire your issued token.

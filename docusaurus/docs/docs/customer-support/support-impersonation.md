@@ -1,5 +1,5 @@
 ---
-title: " Support Impersonation"
+title: "Support Impersonation"
 description: This documentation describes the Support Impersonation mode in Holistics.
 ---
 
@@ -7,7 +7,7 @@ description: This documentation describes the Support Impersonation mode in Holi
 
 Support Impersonation mode allows Holistics agents to interact with your resources on your behalf. 
 
-For more information on Impersonation feature, please refer to [Log In As Another User](../log-in-as-another-user).
+For more information on Impersonation feature, please refer to [Log In As Another User](/docs/log-in-as-another-user).
 
 ## Why Support Impersonation is necessary
 
@@ -27,7 +27,7 @@ settings </span> Settings **>** [Security section](https://secure.holistics.io/m
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/customer-support/support-impersonation.png" width="1268" height="568" />
 
 
-During the impersonation process, Holsitics's Support Engineers might need to access your reports/dashboards in order to investigate your issues.
+During the impersonation process, Holistics's Support Engineers might need to access your reports/dashboards in order to investigate your issues.
 
 As per protocol, we will also ask for your permission in the support ticket.
 

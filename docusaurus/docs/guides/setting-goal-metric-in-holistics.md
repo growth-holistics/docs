@@ -73,7 +73,7 @@ If your desired outcome looks something like the table below:
 | Order Target | 2000       | 2000       | 2000       | 2000       |
 | Total Orders | 2288       | 2431       | 2949       | 1463       |
 ```
-Holistics' Metrics Sheet visualization will do the trick. This is the type of chart that brings all of your key metrics into a single spreadsheet, giving you a bird's-eye view of your business. You can find more details here: [https://docs.holistics.io/docs/charts/metric-sheets](https://docs.holistics.io/docs/charts/metric-sheets)
+Holistics' Metrics Sheet visualization will do the trick. This is the type of chart that brings all of your key metrics into a single spreadsheet, giving you a bird's-eye view of your business. Please refer to the [Metric Sheets doc](/docs/charts/metric-sheets) for more information.
 
 Choose Metric Sheet in the Visualization Settings and drag in the **Target** and **Actual Order Quantity** field.
 The result will look like this: 
@@ -91,7 +91,7 @@ If you just want to display the goal metric as a single value, Metric KPI is wha
 
 The result will look something like this:
 <img alt="" title="" src="https://cdn.holistics.io/guides/setting-goal-metric-kpi-result.png" width="1392" height="540" />
-Metric KPI also has different styling options for your preference. Please refer to this doc for more information: https://docs.holistics.io/docs/charts/metric-kpi#styling-options 
+Metric KPI also has different styling options for your preference. Please refer to the [Metric KPI docs](/docs/charts/metric-kpi#styling-options) for more information. 
 
 Result:
 <img alt="" title="" src="https://cdn.holistics.io/guides/setting-goal-metric-kpi-styling-options.png" width="2000" height="1000" />

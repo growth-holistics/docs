@@ -4,6 +4,13 @@ slug: "/docs/git-version-control"
 description: "Empower your Holistics codebase with Git. Perform code branching and conduct change reviews for a more effective analytics development workflow."
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::info
 This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://www.jotform.com/231550219234044) if you want access to Holistics 4.0.
 :::

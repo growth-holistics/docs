@@ -6,10 +6,10 @@ import TabItem from '@theme/TabItem';
 
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
-- [Measure](/as-code/reference/type-measure.md)
-- [Dimension](/as-code/reference/type-dimension.md)
-- [Rank](/as-code/reference/rank.md)
-- [dimensionalize](/as-code/reference/dimensionalize.md)
+- [Measure](/as-code/reference/type-measure)
+- [Dimension](/as-code/reference/type-dimension)
+- [Rank](/as-code/reference/rank)
+- [Dimensionalize](/as-code/reference/dimensionalize)
 :::
 
 ## Introduction

@@ -3,12 +3,18 @@ title: Use Datasets to Explore data
 intro: Explore with Datasets
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 _Please go to the new [Datasets](/docs/datasets) page_
 
 
 **Dataset** is the collection of data models that share the same interests. For example, you are working in an eCommerce company, doing analytics on one standalone model **users** can only answer certain questions about users (their age, group, gender).
 
-What if you want to know *How many orders they have bought*, *What are the delivery attempts for each user*, etc. that when **Dataset** jumps in, combine all related models (**users, orders, order_items**, etc.) to serve your data needs. For more detailed information, please refer to our docs: [Dataset](https://docs.holistics.io/docs/datasets) 
+What if you want to know *How many orders they have bought*, *What are the delivery attempts for each user*, etc. that when **Dataset** jumps in, combine all related models (**users, orders, order_items**, etc.) to serve your data needs. For more detailed information, please refer to our [Dataset](/docs/datasets) docs.
 
 <figure class='video-container'>
   <iframe src="https://www.youtube.com/embed/q3zWtNqtUnw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -53,7 +59,7 @@ Holistics will detect such cases and automatically disable some relationships. I
 * Deactivate a relationship in the undesired path to cut it off
 * Reactivate the relationships in your desired path
 
-For more information about path ambiguity, please check our [docs here](../docs/relationships-in-dataset#ambiguity-in-join-paths).
+For more information about path ambiguity, please check our [docs here](/docs/relationships-in-dataset#ambiguity-in-join-paths).
 
 ## Explore Dataset
 

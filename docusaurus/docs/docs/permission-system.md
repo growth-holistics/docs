@@ -326,7 +326,7 @@ All permissions of each role are listed below to help you decide which role to a
 
 ## Row-level Permission
 
-Row-level Permission allows you to grant filtered access for your users (aka record-level permission), please refer to [Row-level Permission](access-control/row-level-permission.md) to learn more.
+Row-level Permission allows you to grant filtered access for your users (aka record-level permission), please refer to [Row-level Permission](access-control/row-level-permission) to learn more.
 
 
  <ReactTooltip id="CRUD" type="dark">

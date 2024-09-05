@@ -2,6 +2,14 @@
 title: "Interact with Dashboard "
 intro: Interact with Dashboard
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 A static dashboard does not seem to be useful for business users - what if they want to dig deeper into the numbers instead of viewing passively? That's where Holistics's Exploration function comes in.
 
 ## Data Exploration
@@ -30,7 +38,7 @@ Here I just simply right-click on any chart/table and click **Explore**. Then, a
 
 Please note that changing the visualization in this view does not affect the report you are exploring unless you choose to override it. After you satisfy with your exploration result, you can click **Save**. 
 
-For more detailed information, please refer to our docs: [Explore data](https://docs.holistics.io/docs/explore-data)
+For more detailed information, please refer to our docs: [Explore data](/docs/data-exploration)
 
 ## Communication with team
 

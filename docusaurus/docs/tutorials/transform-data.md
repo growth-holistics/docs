@@ -4,11 +4,11 @@ title: "Transform your data"
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Data Model: Query Model](../docs/query-models.md)
+- [Data Model: Query Model](/docs/query-models.md)
 - [Holistics Expression](/docs/expression/intro.md)
 :::
 
-Sometimes your raw data is not in a format suitable for exploration and reporting. In such cases, you can do some light data preparation using Holsitics's [Query Model](../docs/query-models.md).
+Sometimes your raw data is not in a format suitable for exploration and reporting. In such cases, you can do some light data preparation using Holsitics's [Query Model](/docs/query-models.md).
 
 For example, in our Movies dataset, the `credits` table contains information about all credited members of the cast and crew in a movie in JSON arrays:
 
@@ -21,7 +21,7 @@ To make this data ready for exploration, we will need to normalized the nested a
 
     <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/transform-data-01.png" width="1271" height="518" />
 
-2. The **Create Query Model** will appear. Here you will enter the SQL code to transform your data. For full syntax reference, please check [Syntax for Querying Models](../docs/modeling/query-syntax.md)
+2. The **Create Query Model** will appear. Here you will enter the SQL code to transform your data. For full syntax reference, please check [Syntax for Querying Models](/docs/modeling/query-syntax.md)
 
     ```js
     select
@@ -110,7 +110,7 @@ To make this data ready for exploration, we will need to normalized the nested a
 
     <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/transform-data-12.png" width="1270" height="688" />
 
-    Click on the toggle, and the **Storage setings** modal will appear. Here you can specify details like, destination schema, destination table name, schedules, and storage mode. For the full details, please refer to the [Storage Settings](../docs/storage-settings.md) docs.
+    Click on the toggle, and the **Storage setings** modal will appear. Here you can specify details like, destination schema, destination table name, schedules, and storage mode. For the full details, please refer to the [Storage Settings](/docs/storage-settings.md) docs.
 
 12. Click on **Save and Run**. This will run the SQL and write the result into a table in the database.
 

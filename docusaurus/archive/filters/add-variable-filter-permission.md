@@ -85,6 +85,6 @@ permissions:
 
 **Notes:**
 
-* This can only be used for [dropdown filter](https://docs.holistics.io/docs/holistics-filters/#dropdown-filter) and [text filter](https://docs.holistics.io/docs/holistics-filters/#text-filter).
-* This *cannot* be used in [legacy syntax](https://docs.holistics.io/docs/permission-system#legacy-syntax).
+* This can only be used for dropdown filter and [text filter](/docs/filters/text-filters).
+* This *cannot* be used in legacy syntax.
 * Right now, we support variable `$user.email` only..

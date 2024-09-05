@@ -2,6 +2,12 @@
 title: Transforming data
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 After you import data from your sources, data is still in "raw" state and needs to be transformed to be usable in reports and explorations. For example:
 
 * You imported data from MongoDB, and the data you need is still in a nested field
@@ -48,7 +54,7 @@ You can also set schedules to periodically write your transformation result to t
 
 2. Configure settings for the transformation, like destination, run frequency or transformation mode on the Storage Settings modal.
 
-   For more detailed information, please refer to our docs: [Storage Settings](https://docs.holistics.io/docs/storage-settings)
+   For more detailed information, please refer to our docs: [Storage Settings](/docs/persistence)
 
 <img alt="storage settings" title="storage settings" src="https://res.cloudinary.com/holistics/image/upload/v1586774757/Untitled_2_zirhrv.png" width="722" height="554" />
 

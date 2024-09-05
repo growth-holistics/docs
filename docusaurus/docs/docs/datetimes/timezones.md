@@ -25,7 +25,7 @@ In a scenario where we aim to aggregate timestamps to calculate "Daily Orders," 
 
 ### Problem 2: Resolving Relative Dates
 
-Users can use [Relative Date Syntax](https://docs.holistics.io/docs/datetimes/relative-dates) to input expressions like `yesterday` or `1 week ago`, and Holistic will translate them into precise dates.
+Users can use [Relative Date Syntax](/docs/datetimes/relative-dates) to input expressions like `yesterday` or `1 week ago`, and Holistic will translate them into precise dates.
 
 However, if you are in timezone UTC+7, the expression `today` resolves to `n+1`, and `yesterday` resolves to `n`.
 
@@ -130,5 +130,5 @@ Due to differences in the working mechanism, we only support the new Timezone Se
 
 This feature might be disabled for the following reasons:
 
-1. You are using unsupported database versions, or haven’t set up your database yet: [Supported Databases](https://docs.holistics.io/docs/datetimes/timezones#supported-databases).
+1. You are using unsupported database versions, or haven’t set up your database yet: [Supported Databases](/docs/datetimes/timezones#supported-databases).
 2. Your team already converted the timezone outside Holistics and asked us to skip this feature for your account.

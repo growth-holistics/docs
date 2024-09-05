@@ -12,7 +12,7 @@ Holistics 3.0 can visualize these dependencies in a **Dependency map.** This map
 - Trace the data lineage of a model to have better context of your data
 - Trace data inaccuracies to parent models
 
-For more details on how to specify dependencies between models, please visit [this documentation](query-models.md).
+For more details on how to specify dependencies between models, please visit [this documentation](/docs/query-models).
 
 <!-- ## Interacting with Data Model
 

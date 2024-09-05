@@ -2,6 +2,13 @@
 title: "Create Email Schedules using API"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Introduction
 
 In Holistics, you can set up schedules sending reports or dashboards to a group of recipients via email, Slack, SFTP, or Azure Blob. This concept is called **Data Schedule**.
@@ -35,7 +42,7 @@ You will need to create a master dashboard that contains the reports you want to
 - The **Customer ID filter** accepts a customer ID,  then passes it to the report within the dashboard. The report then replaces the ID with its placeholder in a prepared SQL query, reruns the query, and fetches only data that belongs to that customer. In other words, this filter helps **filter down to the usage data of that customer only**.
 - Similarly, the **Date Range filter**'s value accepts `"last 7 days"`, `"last 14 days"`, `"last 30 days"`, or `"any time"`. This filter helps **filter usage data by a date range**. Note that this filter can be optional.
 
-If you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](/docs/dashboard-intro).
+If you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](/docs/dashboards).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/guides/data-schedule-API/pic1.png" width="2164" height="1116" />
 
@@ -69,7 +76,7 @@ Below is a sample request body. Refer to [Holistics API docs](/api#operation/Dat
 - `id` (integer): This is used to uniquely identified your object. Holistics automatically generates an id for you if you don't specify this.
 - `source_id` (integer): This tells Holistics which dashboard you want to send email to. To determine this value, view your dashboard link. For example, the link [`https://secure.holistics.io/dashboards/v3/16076-demo-my-beautiful-dashboard`](https://secure.holistics.io/dashboards/v3/16076-demo-my-beautiful-dashboard) will have the `source_id` of 16076.
 - `dest`: Specify the information regarding the recipients
-    - `title` (string): Note that Holistics support [dynamic variables](https://docs.holistics.io/docs/delivery/email-schedules#dynamic-variables-support) in email title. For example, the title `Sales report for {{$today}}` sent on 29/09/2021 will be rendered as `Sales report for 2021-09-29 Wed`.
+    - `title` (string): Note that Holistics support [dynamic variables](/docs/delivery/email-schedules#dynamic-variables-support) in email title. For example, the title `Sales report for {{$today}}` sent on 29/09/2021 will be rendered as `Sales report for 2021-09-29 Wed`.
 
 ### Schedule frequency
 

@@ -43,7 +43,6 @@ Follow these steps to create your KPI Metric chart:
     If you have added the `Comparison value` in step 2, hover over the Delta (represented as a small text above the KPI value) to see the raw numerical values and the Delta.
 
 
-
 ## Styling options
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/d529b0a-styling_metrickpi.png" width="270" height="448" />

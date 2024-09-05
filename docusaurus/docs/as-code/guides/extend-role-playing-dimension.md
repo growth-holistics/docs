@@ -4,7 +4,7 @@ description: "This document describes how to use AML Extend to implement role-pl
 sidebar_label: "Role-playing dimensions"
 ---
 
-[AML Extend](https://docs.holistics.io/as-code/aml/extend) enables you to implement role-playing dimensions in a concise way without duplication.
+[AML Extend](/as-code/aml/extend) enables you to implement role-playing dimensions in a concise way without duplication.
 
 Let’s say that you have an Order model that contains information about when an order is first created and delivered. You want to enable users to analyze how many orders are created or received on a given date.
 

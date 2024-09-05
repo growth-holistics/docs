@@ -95,7 +95,7 @@ A high latency network (usually due to long distances) will add to the report lo
 **How can I troubleshoot this issue?**
 
 - Check the number of records returned from the query’s result set.
-- Check and compare your DW server’s locations with Holistics’ server location and end user’s location. If you believe this is the problem, consider [migrating to another region](https://docs.holistics.io/docs/data-centers#migrating-to-another-region).
+- Check and compare your DW server’s locations with Holistics’ server location and end user’s location. If you believe this is the problem, consider [migrating to another region](/docs/data-centers#migrating-to-another-region).
 
 ### Additional overheads in pre-processing and post-processing on Holistics’ side
 

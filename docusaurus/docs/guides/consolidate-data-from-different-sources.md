@@ -1,6 +1,13 @@
 ---
 title: Consolidate data from different sources
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 To answer certain data questions for your organization, sometimes you need to pull data from different sources (CSV, Google Analytics, Google Spreadsheet or production data) to do analytics
 
 At Holistics, [Import Models](/docs/import-models.md) are models created to load data from other sources (e.g. CSV, Google Analytics, etc.) to your current Data Warehouse. In this tutorial, we will walk you through simple steps to create Import Model and consolidate your Data
@@ -31,7 +38,7 @@ If you cannot find your sources on our list, please contact us at [support@holis
 
 ### 3. Source Setup
 
-Please note that the setup process might be slightly different between SQL, non-SQL databases and applications. To check the difference, please refer to our [Integration](https://docs.holistics.io/docs/integrations) document.
+Please note that the setup process might be slightly different between SQL, non-SQL databases and applications. 
 
 For example, if you want to load data from **Google Spreadsheet**, simply paste the Spreadsheet link in, click **Validate URL** and choose a table/sheet you want to load into your Data Warehouse.
 
@@ -39,7 +46,7 @@ For example, if you want to load data from **Google Spreadsheet**, simply paste 
 
 You can also preview the structure of the destination table before proceeding.
 
-At this step, you can edit the destination table's schema and name, as well as set **Refresh Schedule** and **Import Mode.** For more information about the Advanced Settings, please check [our doc](https://docs.holistics.io/docs/import-data#advanced-settings).
+At this step, you can edit the destination table's schema and name, as well as set **Refresh Schedule** and **Import Mode.** 
 
 Please note that by default, all the columns in your Google Spreadsheet will be cast into TEXT/STRING type when loading to your databases. You can change the column type in **Sync Configuration**.
 
