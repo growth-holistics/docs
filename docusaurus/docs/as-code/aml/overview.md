@@ -11,6 +11,19 @@ import TabItem from '@theme/TabItem';
 
 **AML (Analytical Modeling Language)** is a declarative language used to define data semantic models and other analytical objects in Holistics, like datasets and dashboards. It allows users to add more meaning to data without modifying the underlying structure, and make use of Holistics's powerful **Analytical Query Language (AQL)** to perform complex reports.
 
+## Why AML
+We strongly believe in the vision of **analytics as-code** as the future of BI and analytics. However, in our opinion, there is not an adequate existing analytics-as-code language.
+
+While imperative languages like Python and R are powerful for complex logic, they are often overkill for defining semantic models. We advocate for a **declarative language** that is more suitable for defining semantic models and analytical objects. Unfortunately, existing declarative languages such as XML, JSON, and YAML have their limitations, including excessive **verbosity, ambiguity, and a lack of type checking**. Although LookML is a strong candidate, it is proprietary and only compatible with Looker.
+
+Moreover, we envision a language that is both **programmable** and **maintainable**. This includes the ability to **reuse and compose** every part of an analytical object consistently, enabling data teams to scale their analytical logic effortlessly as needs evolve. AML is designed from the ground up to incorporate features for **reusability, extensive parameterization, and modularization** to meet these requirements.
+
+## Design principles
+
+* **Friendly yet rigorous syntax**: AML syntax is crafted with data analysts in mind, drawing inspiration from familiar languages like JSON, YAML, and JavaScript. It strikes a balance between being strict and well-defined, which promotes clarity and minimizes ambiguity in data and configuration expressions.
+* **Static type checking**: AML features a robust built-in static type system that provides instant feedback, enhancing the developer experience with top-notch smart auto-completion and template suggestions directly within the IDE.
+* **Composability and Reusability**: Every component of the language is designed for reuse and composition, utilizing features such as [Constant](/as-code/aml/constant), [Function](/as-code/aml/func), [Module](/as-code/aml/module), [Extend](/as-code/aml/extend).
+
 
 ## Using AML in Holistics
 
