@@ -6,9 +6,15 @@ This section provides the "minimal viable instructions" to allow you to start wo
 
 ## Enabling AQL
 
+:::info
+Please note that users who sign up on or after **​April 19, 2024**​ will have AQL enabled by default and can skip this step.
+
+Users who signed up before this date will need to manually add the version flagging to the Dataset as instructed below.
+:::
+
 For now, enabling AQL for your dataset involves a simple process of adding version flagging at the dataset level. You just need to incorporate a version flag in your dataset definition as: `__engine__: 'aql'`.
 
-This will activate AQL within your specified dataset while other datasets continue to operate using the prior and stable engine.
+This will activate AQL within your specified dataset while other datasets continue to operate using the prior engine.
 
 ```tsx
 Dataset aql_dataset {
@@ -19,8 +25,8 @@ Dataset aql_dataset {
 }
 ```
 
-:::warning Beta Stage
-Note: As AQL is currently in its beta stage, we suggest creating a duplicate of the dataset you wish to apply AQL to for backward compatibility. You can then add version flags to this cloned dataset. Once you've tested AQL on the clone, you are free to enable AQL for your main dataset.
+:::warning Important Note
+If you signed up before **​April 19, 2024**, we suggest creating a duplicate of the dataset you wish to apply AQL to for backward compatibility. You can then add version flags to this cloned dataset. Once you've tested AQL on the clone, you are free to enable AQL for your main dataset.
 
 If you find that the new AQL engine impacts your existing reports, you can conveniently remove the version flags from the concerned dataset.
 :::
@@ -89,7 +95,7 @@ Model model_name {
 }
 ```
 
-### Adhoc via Dataset Exploration
+### Ad-hoc via Dataset Exploration
 
 When AQL Expressions are defined on an ad-hoc basis during Dataset Exploration, they're only retained if the exploration is saved as a Report.
 
