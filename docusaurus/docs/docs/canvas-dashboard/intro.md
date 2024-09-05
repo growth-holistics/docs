@@ -97,8 +97,8 @@ Canvas Dashboard is available to customers using Holistics 4.0. [Check your curr
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Drill-through</td>
-      <td>Coming soon in Q3 2024</td>
-      <td>Support Drill-through between multiple Dashboards 3.0</td>
+      <td>Support Drill-through between multiple Canvas Dashboards</td>
+      <td>Support Drill-through between multiple Dashboards (Legacy)</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Export</td>
@@ -123,7 +123,7 @@ Canvas Dashboard is available to customers using Holistics 4.0. [Check your curr
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Private dashboards</td>
-      <td>Not available yet</td>
+      <td>Not supported</td>
       <td><strong>Admin, Analyst, and Explorer</strong> can create new dashboards in private workspace</td>
     </tr>
   </tbody>
