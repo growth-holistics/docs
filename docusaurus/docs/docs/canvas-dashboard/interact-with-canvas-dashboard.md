@@ -11,7 +11,7 @@ Similar to Dashboard 3.0, Canvas dashboard offers you a wide range of interactio
 - [Period Comparison](/docs/period-comparison)
 - [Date Drill](/docs/date-drills)
 - [Cross-filtering](/docs/cross-filtering)
-- *Drill-through (coming soon)*
+- [Drill-through](/docs/drill-through)
 
 ## Applying controls on Canvas Dashboard
 
