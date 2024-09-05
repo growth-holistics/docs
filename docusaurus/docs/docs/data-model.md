@@ -1,6 +1,6 @@
 ---
-title: "Models Basics"
-description: "A data model is an abstract representation on top of a database table/SQL query that you may manipulate without directly affecting the underlying data"
+title: "Data Models Basics"
+description: "A data model in Holistics is an abstract representation on top of a database table/SQL query that you may manipulate without directly affecting the underlying data"
 ---
 
 import Tabs from '@theme/Tabs';
