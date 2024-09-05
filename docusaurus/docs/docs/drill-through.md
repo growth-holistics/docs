@@ -60,10 +60,6 @@ By doing this, when you drill-through from the source dashboard `Category Revenu
 
 #### Step 2: Enable Drill-through in Filters
 
-:::info
-At the moment, we only support Drill-through for [Field Filters](/docs/filters/field-filters).
-::: 
-
 To enable Drill-through, simply toggle on Drill-through option in your Filters. After completing this step, you can start drilling-through from any visualizations in any dashboard that contain the field **Category**. You can customize this behavior with [advanced configurations](#advanced-drill-through-configurations).
 
 <img alt="reporting-set-up-drill-through-enable" title="reporting-set-up-drill-through-enable" src="https://cdn.holistics.io/product/reporting-set-up-drill-through-enable-20240904-247.png" width="450" />
@@ -89,7 +85,7 @@ After navigating to the target dashboard, viewers can continue to drill-through 
 ## Advanced Drill-through configurations
 
 :::info
-The following configurations are only available in Canvas Dashboard.
+The following configurations are only available in Canvas Dashboard. Auto mode is only available to [Field Filters](/docs/filters/field-filters).
 :::
 
 By default, Holistics automatically links all source dashboards containing widgets from the same dataset as filters on the target dashboards. To further customize this behavior, you have the following options:
