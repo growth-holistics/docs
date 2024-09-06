@@ -4,7 +4,7 @@ description: "Reused blocks are user-defined Analytics Blocks that can be re-use
 sidebar_label: Reused Blocks
 ---
 
-A **Reused Block** is an Analytics Block that is explicitly and prorgrammatically defined by users to be used in Canvas Dashboards.
+A **Reused Block** is an Analytics Block that is explicitly and programmatically defined by users to be used in Canvas Dashboards.
 
 ## Why do you need Reused Blocks?
 Normally, when you use the Visual Editor to develop Canvas Dashboards, Holistics takes care of code generation under the hood to ensure that the generated code correctly reflects how your dashboard works. There are multiple ways to programmatically achieve the same outcome, so we pick a particular path to generate code so that you don't have to worry about it.
