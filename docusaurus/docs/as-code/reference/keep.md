@@ -34,7 +34,7 @@ users.total_spent | keep_grains(users)
 - `model` **(optional, repeatable)**: The model that contains the dimensions that you want to keep. If a model is specified, the function will keep all the dimensions in that model.
 - `dimension` **(optional, repeatable)**: The dimension that you want to keep. If a dimension was not specified here, it will be ignored.
 
-**Returns:**
+**Output:**
 
 A metric that was only evaluated against **at most** the specified grain(s)/dimension(s).
 

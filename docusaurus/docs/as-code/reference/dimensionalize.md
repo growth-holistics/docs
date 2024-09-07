@@ -42,7 +42,7 @@ dimension order_value {
 - `measure`: A measure that you want to evaluate against a specific LoD context.
 - `dimension` (**repeatable**): A dimension that you want to use as the LoD context.
 
-**Returns**
+**Output**
 
 A new dimension 
 
