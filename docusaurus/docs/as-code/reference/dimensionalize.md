@@ -10,7 +10,7 @@ While we will continue to support `exact_grains` for backward compatibility, ple
 :::
 
 ## Definition
-Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `dimensionalize` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---dimensionalize) and [cohort analysis](/as-code/guides/aql-cohort-analysis).
+Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `dimensionalize` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---dimensionalize) and [cohort analysis](/as-code/guides/aql-cohort-retention).
 
 :::caution
 This is only allowed in the definition of a Dimension, and not elsewhere.
@@ -42,7 +42,7 @@ dimension order_value {
 - `measure`: A measure that you want to evaluate against a specific LoD context.
 - `dimension` (**repeatable**): A dimension that you want to use as the LoD context.
 
-**Returns**
+**Output**
 
 A new dimension 
 

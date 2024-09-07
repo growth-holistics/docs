@@ -113,6 +113,7 @@ module.exports = {
         "docs/modeling/non-additive-metrics",
       ]
     },
+    {type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dimensions"},
     {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
     {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
@@ -710,7 +711,7 @@ module.exports = {
       type: "category",
       label: "LOD Functions",
       items: [
-        "as-code/reference/exclude",
+        "as-code/reference/of_all",
         "as-code/reference/keep",
         "as-code/reference/dimensionalize",
       ],
