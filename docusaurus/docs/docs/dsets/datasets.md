@@ -16,42 +16,30 @@ A grasp of these concepts will help you understand this documentation better:
 
 In Holistics, a **Dataset** is a "container" holding several [data models](/docs/data-model.md) together so they can be explored together, and dictating which join path to be used in a particular analytics use case.
 
-In other words, Dataset is like a mini **data mart** that enables two things:
+In other words, Dataset is like a mini **data mart** that enables:
 
 - **Data Exploration:** Dataset can be shared to Explorers (non-technical users) to do self-service exploration of the data.
-- **Creating Charts:** All Charts in Holistics have to be created from a dataset. This is done either by the Analyst or the Explorer
+- **Creating Charts:** All Charts in Holistics have to be created from a dataset.
 
-<img alt="" title="" src="https://cdn.holistics.io/features/datasets.gif" width="1058" height="669" />
-<i>UI of a dataset exploration</i>
+<!-- <img alt="" title="" src="https://cdn.holistics.io/features/datasets.gif" width="1058" height="669" /> -->
 
 
 ## Create a dataset
 
-Go to **Modeling 4.0** tab, click on the `+` symbol, select **Add Dataset**.
+To create a new dataset, go to the AML studio, click on the `+` symbol next to a folder, and select **Add Dataset**.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-add-dataset.png" width="663" height="325" />
 
-A new screen will appear, and here you can add more details to your datasets and select models to be included.
+A new screen will appear, and here you can add more details to your datasets and select models to be included. 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-model-selecting.png" width="992" height="1009" />
+After clicking **Create Dataset**, the new dataset will appear in your the folder tree as a file with the following format: `my_dataset_name.dataset.aml`.
 
-After clicking **Create Dataset**, the new dataset will appear in your the folder tree as a file with the following format: `my_dataset_name.dataset.aml.`.
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-model-selecting.png" width="992" height="1009" /> -->
 
-<!-- TODO: refactor this into a doc introducing the modeling workspace -->
-### Dataset view modes
+Alternatively, you can also write the `.dataset.aml` file from scratch. In the next section, we will briefly go through the items in the dataset's code representation.
 
-When working on a dataset, you will be presented with three view modes:
-- **List mode**: This mode displays information about the dataset visually, and provides graphical UI for basic actions like adding/removing models and relationships.
+## Dataset Components
 
-  <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-list-mode.png" width="918" height="483" />
-
-- **Code mode**: In this mode, you will see the code representation of all the elements in the List mode. Through this mode, you can define more complex features of the dataset, such as [Dataset Views](/docs/dataset-view) and [Dataset Metrics](/docs/what-is-a-metric). All of your changes in List mode will be reflected to the Code mode. and vice versa.
-
-  <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-code-mode.png" width="918" height="372" />
-
-- **Data mode** : In this mode, you can explore the data with the Data Exploration UI to quickly check if your dataset definitions work as expected.
-
-### Dataset definition syntax
 
 :::info
 Please refer to [AML Dataset Reference](/as-code/aml/dataset) to learn more about all available parameters and their example usage.
@@ -59,65 +47,101 @@ Please refer to [AML Dataset Reference](/as-code/aml/dataset) to learn more abou
 
 In general, a dataset has the following components:
 
-1. **Dataset metadata:** dataset labels, descriptions, owners, and the data source that the dataset will query from.
-2. [**Data models**](/docs/data-model) included in the model
-3. [**Relationships**](/as-code/aml/relationship) between data models
-4. [**Metrics**](/docs/what-is-a-metric): definition of cross-model aggregations
+- **Dataset metadata:** dataset labels, descriptions, owners, and the data source that the dataset will query from.
+- [**Data models**](/docs/data-model) included in the dataset.
+- [**Relationships**](/as-code/aml/relationship) between the included models.
+- [**Metrics**](/docs/what-is-a-metric) for complex aggregations.
+- [**Dimension**](/docs/datasets/dimension) for complex cross-model reporting use cases.
+- [**Dataset Views**](/docs/dataset-view) for customizing the look of the dataset.
 
 Putting together, a dataset definition has the following form: 
 
+<details ><summary><b>Dataset definition</b></summary>
+
 ```jsx
-// 1. Define your Dataset's metadata
-Dataset dataset_name {
-  label: 'Dataset Label'
-  description: "Dataset description here"
-  owner: 'your_email@domain.com'
-  data_source_name: 'data_source_name'
+// demo_ecommerce.dataset.aml
+Dataset simple_dataset {
 
-// 2. Define your Dataset's models
+  // Basic metadata
+  label: '[Demo] Ecommerce'
+  description: 'Demo dataset for E-commerce use cases test'
+  owner: 'demo@holistics.io'
+  data_source_name: 'demodb'
+
+  // List of models in the dataset
   models: [
-    model_a,
-    model_b
+    orders,
+    order_items,
+    users,
+    products,
+    categories
   ]
 
-  // 3. Define your Dataset's relationships
+  // Relationships between models
   relationships: [
-    // Define many-to-one relationship
-    relationship(model_a.field_name > model_b.field_name, true)
-
-    // Define one-to-one relationship
-    relationship(model_a.field_name - model_b.field_name, true)
+    relationship(orders.user_id > users.id, true),
+    relationship(order_items.order_id > orders.id, true),
+    relationship(order_items.product_id > products.id, true),
+    relationship(products.category_id > categories.id, true)
   ]
 
-  // 4. Define AQL Metrics here
-  metric aql_metric1 {
-    label: 'AQL Metric Label'
-    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
-    description: 'AQL Metric description'
-    definition: @aql
-      // AQL definition here
-    ;;
+  // Metrics
+  metric count_orders {
+    label: 'Count Orders'
+    type: 'number'
+    definition: @aql orders.id | count() ;;
   }
 
-  metric aql_metric2 {
-    // Metric definition here
+  metric sum_order_value {
+    label: 'Sum Order Values'
+    type: 'number'
+    definition: @aql order_items | sum(order_items.quantity * products.price) ;;
+  }
+
+  metric average_order_value {
+    label: 'Average Order Value'
+    type: 'number'
+    definition: @aql sum_order_value / count_orders;;
+  }
+
+  // Dimension
+  dimension acquisition_month_cohort {
+    model: users 
+    type: 'date'
+    label: 'Acquisition Month Cohort'
+    definition: @aql min(orders.created_at | month()) | dimensionalize(users.id);;
+  }
+
+  // Dataset view definition
+  view {
+    model orders { }
+    model users { }
+
+    group relevant_models {
+      model products { }
+      model categories { }
+    }
+
+    group business_metrics {
+      metric sum_order_value
+      metric average_order_value
+    }
   }
 }
 ```
+</details>
 
-## Explore a dataset
+## Interactions with dataset
 
-With Dataset, business users can ask and answer questions themselves without relying on the analyst to write SQL at every step in their exploration.
+### Explore Dataset
 
-If you want to start fresh, simply go to the **Dataset** section on Reporting page and click on a Dataset. You will be presented with the Explore screen where you can start dragging in fields, measures, apply conditions, and tweak the visualizations.
+Users can easily explore their data with the familiar drag-and-drop interface, and save the result as a widget in a dashboard.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/7bb2550-data_explore_3.0.1.gif" width="1058" height="669" />
 
-When you are satisfied with the exploration result, you can save it as a widget in a dashboard.
-
 You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](/docs/data-exploration).
 
-## Share a Dataset
+### Share Dataset
 
 Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
 

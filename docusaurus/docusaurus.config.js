@@ -92,7 +92,7 @@ module.exports = {
           to: '/guides/',
           label: 'Guides',
           // activeBasePath: 'guides',
-          activeBaseRegex: 'guides|best-practices|tutorials|faqs',
+          activeBaseRegex: '^/(guides|best-practices|tutorials|faqs)',
           position: 'left',
         },
         {
