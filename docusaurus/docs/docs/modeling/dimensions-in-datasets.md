@@ -1,6 +1,7 @@
 ---
 title: Dataset Dimension
 slug: /docs/dimensions-in-datasets
+description: Learn how to create cross-model dimension in datasets.
 ---
 
 :::tip Useful resources
