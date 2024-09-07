@@ -51,7 +51,7 @@ In general, a dataset has the following components:
 - [**Data models**](/docs/data-model) included in the dataset.
 - [**Relationships**](/as-code/aml/relationship) between the included models.
 - [**Metrics**](/docs/what-is-a-metric) for complex aggregations.
-- [**Dimension**](/docs/datasets/dimension) for complex cross-model reporting use cases.
+- [**Dimension**](/docs/dimensions-in-datasets) for complex cross-model reporting use cases.
 - [**Dataset Views**](/docs/dataset-view) for customizing the look of the dataset.
 
 Putting together, a dataset definition has the following form: 
