@@ -1159,3 +1159,7 @@ redirects:
 
   - src: /as-code/reference/exact-grains
     dst: /as-code/reference/dimensionalize
+
+  # Sep 2024: 
+  - src: /as-code/reporting-validation
+    dst: /docs/development/reporting-validation
