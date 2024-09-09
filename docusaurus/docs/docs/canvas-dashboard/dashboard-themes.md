@@ -3,7 +3,7 @@ title: "Themes in Canvas Dashboard"
 description: "Customize dashboard styles, define dashboard themes"
 sidebar_label: Themes in Dashboard
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
-toc_max_heading_level: 2
+toc_max_heading_level: 3
 ---
 
 :::info
@@ -20,13 +20,21 @@ Themes in Canvas Dashboard allow greater control over the styling and visual app
 
 With Themes, you can easily create visually appealing dashboards, align your dashboard's color scheme with your branding, and even design dark-themed dashboards.
 
-<video width="100%" height="240" controls autoplay loop>
+<!-- <video width="100%" controls autoplay loop>
   <source src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" type="video/mp4"/>
-</video>
+</video> -->
 
 ## How it works
 
-Themes add a layer of styling and customization on top of your Canvas Dashboard. In the dashboard code definition, themes are specified using the `theme` parameter at different levels to provide more granular customization.
+Themes provide an additional layer of styling and customization to your Canvas Dashboard. In the Themes menu, you can choose from Built-in Themes or [create and apply your own Custom Themes](#create-your-custom-themes).
+
+<video width="100%" controls autoplay loop>
+  <source src="https://cdn.holistics.io/product/reporting-themes-overview-20240909-258.mp4" type="video/mp4" />
+</video>
+
+## Create your Custom Themes
+
+In the dashboard code definition, themes are specified using the `theme` parameter at different levels to provide more granular customization.
 
 - **Page Theme:** Properties that apply to the entire canvas dashboard page
 - **Block Theme:** Properties that apply to individual blocks, overriding the Page Theme settings
@@ -35,74 +43,108 @@ Themes add a layer of styling and customization on top of your Canvas Dashboard.
   <source src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-how-to-20240729-165.mp4" type="video/mp4"/>
 </video>
 
-## Example themes
 
-<img alt="An example theme of canvas dashboard" title="canvas-dashboard-canvas-dashboard-theme-classic" src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-classic-20240729-167.png" width="1140" height="817" />
+### Step-by-step Guide
 
-```jsx title="ecommerce_dashboard.page.aml"
-Dashboard ecommerce {
+To create a reusable custom theme, simply follow these steps:
+
+* **Step 1:** Declare a reusable variable for the PageTheme using [AML Constant](/as-code/aml/constant). 
+* **Step 2:** Apply the Custom Theme from the Themes menu; or reference the constant within the dashboard's `theme` parameter.
+
+:::tip Best Practice
+While reusable themes can be declared anywhere in your project, we recommend organizing them in a separate file (e.g. `themes.aml`) for better file management. 
+:::
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+```mdx-code-block
+<Tabs defaultValue="themes.aml">
+<TabItem value="ecommerce_dashboard.page.aml">
+```
+
+```jsx
+Dashboard ecommerce_dashboard {
   title: "eCommerce dashboard"
+  
+  // highlight-next-line
+  theme: classic_blue
+  ...
+}
+```
 
-  // highlight-start
-  theme: PageTheme {
+```mdx-code-block
+</TabItem>
+<TabItem value="themes.aml">
+```
+
+```jsx
+// highlight-next-line
+const classic_blue = PageTheme {
+  background {
+    bg_color: "#FFFFFF"
+    bg_repeat: false
+    bg_size: "cover"
+    // bg_image:
+  }
+  canvas {
+    border {
+      border_radius: 4
+      border_width: 1
+      border_color: "#4896EA"
+      border_style: "solid"
+    }
     background {
-      bg_color: "#FFFFFF"
+      bg_color: "#D1E5FA"
       bg_repeat: false
       bg_size: "cover"
       // bg_image:
     }
-    canvas {
-      border {
-        border_radius: 4
-        border_width: 1
-        border_color: '#E8E8E8'
-        border_style: "solid"
-      }
-      background {
-        bg_color: '#F7F8F9'
-        bg_repeat: false
-        bg_size: "cover"
-        // bg_image:
-      }
-      shadow: "none"
-      opacity: 1
-    }
-    block {
-      label {
-        font_family: "Inter"
-        font_size: 14
-        font_color: "#53586A"
-        font_weight: "medium"
-        font_style: "normal"
-      }
-      text {
-        font_family: "Inter"
-        font_size: 12
-        font_color: "#53586A"
-        font_weight: "normal"
-        font_style: "normal"
-      }
-      border {
-        border_width: 1
-        border_radius: 8
-        border_color: '#E8E8E8'
-        border_style: "solid"
-      }
-      background {
-        bg_color: "#FFFFFF"
-        bg_repeat: false
-        bg_size: "cover"
-        // bg_image:
-      }
-      padding: 12
-      shadow: "none"
-      opacity: 1
-    }
+    shadow: "none"
+    opacity: 1
   }
-  // highlight-end
-  ...
+  block {
+    label {
+      font_family: "Inter"
+      font_size: 14
+      font_color: "#1357A0"
+      font_weight: "medium"
+      font_style: "normal"
+    }
+    text {
+      font_family: "Inter"
+      font_size: 12
+      font_color: "#1357A0"
+      font_weight: "normal"
+      font_style: "normal"
+    }
+    border {
+      border_width: 1
+      border_radius: 8
+      border_color: "#4896EA"
+      border_style: "solid"
+    }
+    background {
+      bg_color: "#E8F2FD"
+      bg_repeat: false
+      bg_size: "cover"
+      // bg_image:
+    }
+    padding: 12
+    shadow: "none"
+    opacity: 1
+  }
 }
 ```
+
+```mdx-code-block
+</TabItem>
+</Tabs>
+```
+
+### The Result
+<img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://cdn.holistics.io/product/reporting-themes-classic-blue-20240909-259.png" width="2082" height="1522" />
+
 ## Reference
 
 :::tip
@@ -302,7 +344,7 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
   </tbody>
 </table>
 
-### DetailedSpacing
+#### DetailedSpacing
 
 Used for specifying different spacing values for each side of an element.
 
@@ -324,7 +366,7 @@ Example:
 }
 ```
 
-### DetailedRadius
+#### DetailedRadius
 
 Used for specifying different border radius values for each corner of an element.
 
