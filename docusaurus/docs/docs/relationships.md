@@ -24,7 +24,7 @@ This step is needed for Holistics to build the right SQL query when you combine 
 
 For both versions, relationship is used to specify how data models are joined together. However, in **Holistics 3.0**, relationship is **dependent** on the data models. It cannot exist without predefined data models.
 
-In **Holistics 4.0**, relationship definition is **decoupled** from data model. This means Relationship definitions can be placed inside data model files, or dataset files or as separate files:
+In **Holistics 4.0**, relationship definition is **decoupled** from data model. This means Relationship definitions can be placed inside data model files, or dataset files or in a separate `relationships.aml` file:
 
 ```json
 // Approach 1: Relationship defined within the Data Model file
@@ -149,7 +149,7 @@ join last_year ly
 
 ## Handling many-to-many (n-n) relationship
 
-It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationships, you will need a junction model, which you can create with a [Query Model](/docs/query-models.md), so that the relationship is interpreted as 1 - n - 1.
+It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationships, you will need a junction model, which you can create with a [Query Model](/docs/query-models), so that the relationship is interpreted as 1 - n - 1.
 
 Consider the following case where you have two models: `products` and `merchants`. Products can have multiple merchants, and a merchant can provide many products.
 

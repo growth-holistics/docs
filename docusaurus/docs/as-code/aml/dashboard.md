@@ -4,7 +4,7 @@ description: "Reference syntax for AML Dashboard"
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Canvas Dashboard](/as-code/canvas-dashboard/)
+- [Canvas Dashboard](/docs/canvas-dashboard/intro)
 :::
 :::info
 Please note that dashboard files have the extension `.page.aml`. 
@@ -137,5 +137,7 @@ Dashboard myDashboard {
   }
 }
 ```
-**The output**
+
+**Output:**
+
 ![aml-dashboard](https://cdn.holistics.io/product/canvas-dashboard-aml-dashboard.png)

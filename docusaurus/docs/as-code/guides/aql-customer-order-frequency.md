@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [exact_grains](/as-code/reference/exact-grains)
+- [dimensionalize](/as-code/reference/dimensionalize)
 
 :::
 
@@ -20,6 +20,9 @@ In this guide, we will walk you through how to produce effectively reusable metr
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png" width="1501" height="1177" />
 </div>
+
+## Video Tutorial
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Tiy9gBcAgSc?si=yH4-9DWAqPY80iuo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Setup 
 For this use case, we will work with `order_items` and `orders` tables from `e_commerce` datasets. `orders_items` has an N-1 relationship with orders 
@@ -85,7 +88,7 @@ Dataset e_commerce {
     type: "number"
     definition: @aql order_items 
       | sum(order_items.quantity) 
-      | exact_grains(orders.id)
+      | dimensionalize(orders.id)
     ;;
   }
 
@@ -130,7 +133,7 @@ Dataset e_commerce {
 ### 1. Dimensionalize the metric 
 Traditionally, in order to re-use an aggregation as a regular field within a model, the process requires pre-calculation in upstream modeling before bringing it to BI tool or either creating an additional Query Model at the BI layer. This constraint leads to a coupling between the BI and modeling layers.
 
-In AQL, you can leverage `exact_grains` along with cross-model calculation capability directly at the BI layer to bypass that constraint. In the definition of `cohort_quantity_per_order` below, `exact_grains` helps perform `sum(orders_item.quantity)` expression to the specific grain of `orders` , without being coerced to a scalar value like other metrics. Due to this reason, we’re allowed to materialize this expression as dimension
+In AQL, you can leverage `dimensionalize` along with cross-model calculation capability directly at the BI layer to bypass that constraint. In the definition of `cohort_quantity_per_order` below, `dimensionalize` helps perform `sum(orders_item.quantity)` expression to the specific grain of `orders` , without being coerced to a scalar value like other metrics. Due to this reason, we’re allowed to materialize this expression as dimension
 
 ```jsx
 Dataset e_commerce {
@@ -142,7 +145,7 @@ Dataset e_commerce {
     type: "number"
     definition: @aql order_items 
       | sum(order_items.quantity) 
-      | exact_grains(orders.id)
+      | dimensionalize(orders.id)
     ;;
   }
 }

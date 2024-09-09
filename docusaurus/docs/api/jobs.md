@@ -2,6 +2,13 @@
 title: Jobs API
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## What is Job?
 
 Every time a user starts executing something in Holistics, a Job is created. It is then picked up and executed by

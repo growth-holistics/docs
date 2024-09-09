@@ -4,6 +4,13 @@ description: 'AQL Syntax: create a new context'
 slug: '/as-code/reference/eval'
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Definition
 Apply metric function(s) to modify the original measure 
 
@@ -14,7 +21,7 @@ eval(measure, metric_function)
 
 **Input**
 - *measure*: A define AQL measure
-- *metric_function* (repeated): A [metric functions](/as-code/reference/metric-function.md) to modify the measure. E.g. `with_relationships`, `exact_grains`, etc.
+- *metric_function* (repeated): A [metric functions](/as-code/reference/metric-function) to modify the measure. E.g. `with_relationships`, `dimensionalize`, etc.
 
 **Output**
 

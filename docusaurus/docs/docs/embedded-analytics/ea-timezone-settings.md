@@ -17,4 +17,3 @@ Similar to with normal dashboards, you can also set the default timezone for an 
     <video src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" autoplay="autoplay" muted loop controls width="2030" height="1080">
     </video>
 </figure>
-ưindowưindow

@@ -1,25 +1,30 @@
 ---
 title: "Percent of Total"
-description: "Calculate Percent of Total to understand relative contribution of revenue by region, expenditure by departments, and more."
+description: "Calculate the Percent of Total to understand relative contributions."
 ---
 
-:::warning Coming Soon
-This feature is under development and will be coming soon!
+:::info Feature Prerequisites
+- **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
+- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](/as-code/aql/getting-started#enabling-aql).
 :::
 
-:::info Alternative
-This is the in-built, UI-centric functionality to calculate Percent of Total.
-Alternatively, you can use AQL expressions with `of_all()` function as detailed here: [Calculate Percent of Total using AQL](/as-code/guides/aql-percent-of-total).
+:::tip Alternative
+This is the built-in, UI-centric functionality to calculate the Percent of Total. Alternatively, you can use AQL expressions with the of_all() function as detailed here: [Calculate Percent of Total using AQL](/as-code/guides/aql-percent-of-total).
 :::
 
-Percent of Total helps you quickly understand relative contributions such as revenue by regions, active users by plan subscriptions, or expenditure by departments, etc.
+Percent of Total allows you to see the distribution of a measure by specific dimensions, such as sales percentages by country or by product category.
 
-You can simply add Percent of Total for a measure in the visualization settings, as demonstrated in the video below.
+Percent of Total is supported in various visualizations:
 
-<video style={{ "margin-bottom": 'calc( 1.25 * 1rem)' }} src="https://holistics-cdn.s3.amazonaws.com/reporting/percent_of_total.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://holistics-cdn.s3.amazonaws.com/trendline/add-trendline.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>  
+- Table
+- Pivot table
+- Line chart family including line, column, bar, area, and combination charts
+- Metric sheet
 
-Percent of Total is supported in: Table, Pivot table, Line, Column, Bar, Area, Combination chart, and Metric sheet.
+For the best presentation of your analysis, we recommend using it in a **table** or a **pivot table**.
+
+In this video, we walk you through how to create the Percent of Total in both a table and a pivot table, using **grand total**, **row total**, **column total**, and **custom total**:
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/7JyaZYGG4oQ?si=H8_GL86X2lQRsaRA&rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
+</figure>

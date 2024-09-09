@@ -5,6 +5,9 @@ redirects:
   # NOTICE:
   # Please add new redirects at the end of the doc.
 
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
+
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
     dst: /release-notes/2023-10-dashboards-as-code-demo
@@ -126,21 +129,6 @@ redirects:
 
   - src: /guides/map/create-geo-heat-map
     dst: /guides/map/create-heatmap
-
-  - src: /docs/as-code/git-version-control
-    dst: /as-code/git-version-control/
-
-  - src: /docs/git-version-control
-    dst: /as-code/git-version-control/
-
-  - src: /docs/as-code/external-git
-    dst: /as-code/git-version-control/external-git
-
-  - src: /docs/external-git
-    dst: /as-code/git-version-control/external-git
-
-  - src: /docs/git-version-control/external-git
-    dst: /as-code/git-version-control/external-git
 
   - src: /docs/dbt-cli-integration
     dst: /docs/dbt-intergration/core
@@ -842,8 +830,6 @@ redirects:
     dst: /docs/persistence
   - src: /docs/model-dependency
     dst: /docs/query-models#model-dependencies
-  - src: /docs/query-syntax
-    dst: https://docs-v2.holistics.io/docs/query-syntax
 
   - src: /docs/azure-active-directory
     dst: /docs/sso-integration-with-azure
@@ -1013,7 +999,7 @@ redirects:
 
   # Jul 2024: Fix dead link
   - src: /docs/filter-data#limiting-data
-    dst: /docs/data-exploration-actions#limiting-data
+    dst: /docs/data-exploration#limiting-data
 
   - src: /docs/non-additive-measures
     dst: /docs/non-additive-metrics
@@ -1082,3 +1068,98 @@ redirects:
   # Jul 2024: AML homepage
   - src: /as-code/aml-quick-reference
     dst: /as-code/aml/
+
+  # Jul 2024: Reorganize docs
+  # Git version control
+  - src: /docs/as-code/git-version-control
+    dst: /docs/git-version-control/intro
+
+  - src: /docs/git-version-control
+    dst: /docs/git-version-control/intro
+
+  - src: /docs/as-code/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /docs/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /as-code/git-version-control/
+    dst: /docs/git-version-control/intro
+
+  - src: /as-code/git-version-control/branch-management
+    dst: /docs/git-version-control/branch-management
+
+  - src: /as-code/git-version-control/version-restore
+    dst: /docs/git-version-control/version-restore
+
+  - src: /as-code/git-version-control/resolve-merge-conflicts
+    dst: /docs/git-version-control/resolve-merge-conflicts
+
+  - src: /as-code/git-version-control/external-git
+    dst: /docs/git-version-control/external-git
+
+  - src: /as-code/git-version-control/code-review
+    dst: /docs/git-version-control/code-review
+
+  # Data exploration
+  - src: /docs/query-editor
+    dst: /docs/data-exploration#explore-with-sql
+
+  - src: /docs/data-exploration-actions
+    dst: /docs/data-exploration
+
+  # Canvas dashboard
+  - src: /as-code/canvas-dashboard/intro-canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
+
+  - src: /docs/canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
+
+  - src: /as-code/canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
+
+  - src: /as-code/canvas-dashboard/create-edit-canvas-dashboard
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard
+
+  - src: /as-code/canvas-dashboard/interact-with-canvas-dashboard
+    dst: /docs/canvas-dashboard/interact-with-canvas-dashboard
+
+  - src: /as-code/canvas-dashboard/dashboard-themes
+    dst: /docs/canvas-dashboard/dashboard-themes
+
+  - src: /as-code/canvas-dashboard/reusable-components
+    dst: /docs/canvas-dashboard/reusable-components
+
+  - src: /as-code/canvas-dashboard/build-similar-dashboards
+    dst: /docs/canvas-dashboard/build-similar-dashboards
+
+  - src: /as-code/canvas-dashboard/build-resuable-dashboards-for-multiple-client
+    dst: /docs/canvas-dashboard/build-resuable-dashboards-for-multiple-client
+
+  # Rearrange Query model-related docs
+  - src: /docs/query-syntax
+    dst: /as-code/aml/query-model#query-syntax
+
+  # Aug 2024: Move to product-versions/
+  - src: /as-code/3.0-vs-4.0
+    dst: /docs/product-versions/3.0-vs-4.0
+
+  - src: /docs/check-product-version
+    dst: /docs/product-versions/check-version
+
+  # Rearrange docs
+  - src: /best-practices/modeling/organize-model
+    dst: /best-practices/modeling/organize-project
+
+  - src: /best-practices/modeling/use-base-model-relationship
+    dst: /best-practices/modeling/design-models
+
+  - src: /as-code/guides/aql-cohort-analysis
+    dst: /as-code/guides/aql-cohort-retention
+
+  - src: /as-code/reference/exact-grains
+    dst: /as-code/reference/dimensionalize
+
+  # Sep 2024: Fix Reporting Validation broken doc link
+  - src: /as-code/reporting-validation
+    dst: /docs/development/reporting-validation

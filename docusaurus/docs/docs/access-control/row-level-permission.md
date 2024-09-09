@@ -225,7 +225,7 @@ In this case, let's say you already have a data structure like the one below, ea
 
 ### Invite Merchant Admins to Holistics
 
-Firstly, you need to [invite your admins](https://docs.holistics.io/docs/manage-users#invite-your-teammate-into-holistics) to Holistics with the same emails in your database.
+Firstly, you need to [invite your admins](/docs/manage-users#invite-your-teammate-into-holistics) to Holistics with the same emails in your database.
 
 For mass import, you can check out our API for inviting users (coming soon).
 

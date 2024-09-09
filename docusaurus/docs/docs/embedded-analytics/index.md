@@ -6,6 +6,8 @@ description: "Learn how to use Embedded Analytics to create Holistics dashboards
 
 ## Introduction
 
+<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-example.png" width="2332" height="1460" />
+
 **Embedded Analytics** feature helps you integrate a Holistics dashboard into your own web applications, as if the dashboard is a part of your application itself.
 
 **Use Cases**
@@ -16,28 +18,28 @@ description: "Learn how to use Embedded Analytics to create Holistics dashboards
 
 **Benefits**
 
-- Your Engineers don't have to waste time building the dashboard for your application from scratch.
-- Your Viewers/Users don't need to login inside Holistics to view your Dashboard.
+- Your Engineers do not need to build analytics dashboard for your application from scratch.
+- Your Viewers/Users can have access to their related statistics from your app without having to log into Holistics.t
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
 
-<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-example.png" width="2332" height="1460" />
+## How it works
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/embedded/embedded-analytics-high-level.png" width="3510" height="1740" />
+
+On the front-end side, Holistics dashboard is embedded into your website or application using iframe. The source link of the iframe contains an identification code (`embed_code`) of the dashboard, and a `token` which define how your users can see the dashboard.
+
+On the backend side, you will need to generate the `token` while taking into account the settings of your dashboards, the permissions that you want to grant to your logged in user, the filters that you want them to use... With Holistics's Embedded Analytics Sandbox, you can interactively generate the code necessary for the token generation.
+
+For a more detailed walk-through, please refer to our [Embed Holistics Dashboard guide](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard).
 
 
-## Video Guide
-
-Watch the below video to understand how we set up embedded dashboards step-by-step.
-
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/landing-page-embedded-demo-20240725-162.mp4" width="100%" controls autoplay loop>
-  </video>
-</figure>
 
 ## How to set up Embedded Analytics
 
 Here are some useful links which can help you set up your embedded dashboard:
 
-- [Tutorial: How to Embed your Holistics Dashboard](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
+- [Guide: Embed your Holistics Dashboard](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
 - Configure your embedded dashboard:
   - [General Settings](/docs/embedded-analytics/other-configurations)
   - [Controls Settings](/docs/embedded-analytics/controls-settings)
@@ -45,6 +47,17 @@ Here are some useful links which can help you set up your embedded dashboard:
 - Other features:
   - [Embed Drill-Through](/docs/embedded-analytics/drill-through-embed)
   - [Timezone Settings](/docs/embedded-analytics/ea-timezone-settings)
+
+
+## Video Guide
+
+<!-- Watch the below video to understand how we set up embedded dashboards step-by-step. -->
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/product/landing-page-embedded-demo-20240725-162.mp4" width="100%" controls autoplay loop>
+  </video>
+</figure>
+
 
 ## Security
 
@@ -55,7 +68,7 @@ Please refer to our [Security in Embedded Analytics](/docs/embedded-analytics/se
 For all the common questions about Holistics Embedded Analytics, please refer to our [FAQs](/docs/embedded-analytics/faqs) here.
 
 
-## Sample Code
+<!-- ## Sample Code
 
 Below is the sample code of Holistics Embedded Analytics, and we use `Ruby` as the example.
 
@@ -138,7 +151,7 @@ token = JWT.encode(payload, secret_key, 'HS256')
 After that, you need to include the HTML iframe in your application:
 
 ```html
-<!-- Embedded Ruby(erb) template -->
+
 <iframe
   src="https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
   style="width: 100%; height: 600px;"
@@ -146,4 +159,4 @@ After that, you need to include the HTML iframe in your application:
   allowfullscreen
 >
 </iframe>
-```
+``` -->

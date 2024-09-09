@@ -2,6 +2,14 @@
 title: "Create Cohort Analysis"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Analysis use case"
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -9,7 +17,7 @@ import TabItem from '@theme/TabItem';
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [exact_grains](/as-code/reference/exact-grains)
+- [Dimensionalize](/as-code/reference/dimensionalize)
 
 :::
 
@@ -96,7 +104,7 @@ Dataset e_commerce {
     label: 'Acquisition Year Cohort'
     definition: @aql orders
       | min(orders.created_at | year())
-      | exact_grains(users.id) 
+      | dimensionalize(users.id) 
     ;;
   }
   
@@ -130,7 +138,7 @@ Let’s define the acquisition cohort as the year that users made their first pu
 
 Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/as-code/reference/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
 
-[`exact_grains()`](/as-code/reference/exact-grains) is also applied to group users within the same acquisition period together
+[`dimensionalize()`](/as-code/reference/dimensionalize) is also applied to group users within the same acquisition period together
 
 ```jsx
 Dataset e_commerce {
@@ -142,7 +150,7 @@ Dataset e_commerce {
     label: 'Acquisition Year Cohort'
     definition: @aql orders
       | min(orders.created_at | year())
-      | exact_grains(users.id) 
+      | dimensionalize(users.id) 
     ;;
   }
 

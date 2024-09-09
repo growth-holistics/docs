@@ -82,9 +82,9 @@ Optionally, add in the `ON FUTURE` keyword to persist `GRANT` statements on 
     GRANT ROLE "HOLISTICS_ROLE" TO USER "HOLISTICS_USER";
     ```
 
-### Persist query model or import data to Snowflake
+### Persist query model
 
-For [persisting query model](/docs/query-models.md#persisting-materializing-query-result-into-the-database) or [importing data](https://docs.holistics.io/docs/import-models#import-modes) to Snowflake using Holistics, you should:
+To [persist query model](/docs/persistence) to Snowflake using Holistics, you should:
 
 - Create a schema for Holistics to write data back to your warehouse
 - Set up the Snowflake user account for Holistics which has full privileges on that schema to create, drop, rename, and alter tables.
@@ -122,7 +122,7 @@ Now you can start using Holistics to import, transform, and model data in your S
 
 ### Step 3: Timezone Setup for Timezone Settings feature
 
-If you want to use [**Timezone Settings**](../../datetimes/timezones) feature in Holistics, additional configurations are needed. Head over to [**Database Setup for Timezone Settings**](../../datetimes/database-setup-for-timezones) for detailed instructions on how to do this.
+If you want to use [**Timezone Settings**](/docs/datetimes/timezones) feature in Holistics, additional configurations are needed. Head over to [**Database Setup for Timezone Settings**](/docs/datetimes/database-setup-for-timezones) for detailed instructions on how to do this.
 
 
 ## FAQs

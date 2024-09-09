@@ -1,0 +1,31 @@
+---
+title: "AML Reusability Overview"
+description: "Overview of AML's Reusability Features and Use Cases"
+---
+
+# AML Reusability Overview
+
+## Introduction
+Analytics logic can become increasingly complex and difficult to maintain as more models, datasets, and dashboards are added. Analysts may end up reinventing the wheel, duplicating efforts and wasting time building similar functionality across different parts of the system.
+
+One of the key design goals of AML (Analytics Modeling Language) is to make the language highly reusable, addressing this common challenge. Unlike pure data serialization formats like XML, JSON, or YAML, AML provides the ability to **define reusable components directly within the language**.
+
+These reusability mechanisms enable analysts to factor out and abstract repeated logic, making it easy to share and reuse these components across different datasets and dashboards. This helps reduce duplication, improves maintainability, and increases overall efficiency in the analytics development process.
+
+## Features
+
+Here are the list of reusability features that AML supports:
+* [AML Constant](/as-code/aml/constant): An AML constant allows you to specify a value that can be reused throughout a project.
+* [AML Function](/as-code/aml/func): An AML function is a reusable block of code designed to perform a specific task.
+* [AML Module](/as-code/aml/module): An AML module is a directory containing related AML objects and functions together.
+* [AML Extend](/as-code/aml/extend): AML Extend is a function that can be applied on an analytics object to produce a new object that takes on the original properties.
+* [AML String Interpolation](/as-code/aml/string-interpolation): String interpolation is a feature that allows embedding variable values directly into strings.
+
+## Use Cases
+* [Role-playing dimension](/as-code/aml/extend#role-playing-dimension)
+* [Expose data with small modifications to different teams](/as-code/aml/extend#expose-data-with-small-modifications-to-different-teams)
+* [Combining values from a base model in extending models](/as-code/aml/extend#combining-values-from-a-base-model-in-extending-models)
+* [Implementing a metric store](/as-code/aml/extend#implementing-a-metric-store)
+* [Defining new models on the fly by combining existing dimensions/measures](/as-code/aml/extend#defining-new-models-on-the-fly-by-combining-existing-dimensionsmeasures)
+* [Re-using charts & visualizations](/as-code/aml/extend#re-using-charts--visualizations)
+

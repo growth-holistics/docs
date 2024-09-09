@@ -3,6 +3,12 @@ title: "Disable Dashboard Auto-run"
 description: "Disable Auto-run to reduce unnecessary queries sent to data warehouse."
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 <!-- Move to docusaurus/docs/docs/dashboards/dashboards.md -->
 
 ## Introduction

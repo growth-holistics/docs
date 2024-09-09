@@ -1,10 +1,10 @@
 ---
-title: "Best practices for building dashboards"
+title: "Best practices for designing dashboards"
 ---
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Working with Dashboard](../docs/dashboard-intro)
+- [Dashboard Basics](/docs/dashboards)
 :::
 
 This page outlines some best practices to follow when creating Holistics dashboards.
@@ -73,12 +73,12 @@ See:
 * [Preload Dashboard API](/api#tag/Dashboards/operation/Dashboards_SubmitPreload)
 
 #### Disable Dashboard Auto-run
-See [Disable Dashboard Auto-run](/docs/dashboards/disable-dashboard-autorun)
+See [Disable Dashboard Auto-run](/docs/dashboards#disable-dashboard-auto-runs)
 
 ## Other Tips
 
 - Your viewers can hide/unhide items on the chart by clicking on the legends
-- In addition to customizing click behavior, you can use [Text widgets](/docs/widget-types#text-widget) to provide additional context, links to related dashboards, questions, or other relevant sites. Moreover, let’s use the `HTML` in the Text widget to embed videos and images to your dashboard or just create some inline CSS to style the text.
+- In addition to customizing click behavior, you can use [Text widgets](/docs/dashboards#widget-types) to provide additional context, links to related dashboards, questions, or other relevant sites. Moreover, let’s use the `HTML` in the Text widget to embed videos and images to your dashboard or just create some inline CSS to style the text.
 
 ## Common challenges
 

@@ -12,7 +12,14 @@ This documentation assumes you are familiar with the following concepts:
 
 ## Introduction
 
-Normally in Holistics, when you drag and drop dimensions and measures in the Data Exploration UI, the measures will be evaluated against the dimensions you included in the visualization:
+In metric-based BI tools like Holistics, metrics are the foundational elements of your reports and dashboards. You begin by defining these metrics, and then you can create reports and dashboards by slicing and dicing them with **various dimensions**.
+
+Using more dimensions increases the granularity of the metrics, providing finer details and resulting in more rows of data. Conversely, using fewer dimensions leads to lower granularity, yielding coarser details and fewer rows. This concept is referred to as the **level of detail** applied to the metric.
+
+_Example: Various levels of detail applied to a metric_
+<img alt="Slice-and-dice" title="" src="https://cdn.holistics.io/docs/as-code/basic-modeling-4.png" width="2000" height="1759" />
+
+Normally in Holistics, when you drag and drop dimensions and measures in the Data Exploration UI, the measures will be evaluated against the **dimensions you included in the visualization**:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/lod-01.png" width="1178" height="648" />
 
@@ -32,7 +39,7 @@ For example, in this map we are showing the countries colored by the highest pos
 <figcaption>Map of countries and their highest possible customer AOV. AOV is a metric aggregated to the customer grain.</figcaption>
 </figure>
 
-In this document, we will provide you with a high-level overview of how Holistics and AQL help you handle these use cases. 
+In this document, we will provide you with a high-level overview of how Holistics and AQL help you handle these use cases, by allowing control over the **level of detail** applied to a metric.
 
 ## Some basic concepts
 
@@ -41,14 +48,14 @@ Before we dive into the details, we will need to establish some concepts and ter
 - **Level of Detail (LoD for short)**: This term expresses the property of your data, as in “how much detail your data provides”. For example, in an E-commerce dataset:
     - The `order_items` table has a **high level of detail** since it provides information down to the items level.
     - If you aggregate the data into a table called `monthly_sales`, the table has a **low level of detail**, since we will not know anything about each individual order from this table.
-- **Visualization LoD:** The level of details, or grains, that you include in your visualization/reports
-- **Calculation LoD:** The level of details, or grains, that you use to calculate your metrics. Normally it will be the same as the Visualization LoD, but in some cases, we would want the Calculation LoD to be different.
+- **Visualization LoD:** The level of details, or grains, that you **include in your visualization/reports**
+- **Calculation LoD:** The level of details, or grains, that you use to **calculate your metrics**. Normally it will be the same as the Visualization LoD, but in some cases, we would want the Calculation LoD to be different.
 
 Currently, Holistics AQL supports the calculation on different LoD via the following features:
 
-- [`of_all()` function](/as-code/reference/of_all): Used when your Calculation LoD is **lower** than Visualization LoD
-- **Nested Aggregation**: Used when your Calculation LoD is **higher** than Visualization LoD
-- [`exact_grains() function`](/as-code/reference/exact-grains): Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
+- [`of_all()`](/as-code/reference/of_all) function: Used when your Calculation LoD is **lower** than Visualization LoD
+- [**Nested Aggregation**](/as-code/guides/aql-nested-aggregation): Used when your Calculation LoD is **higher** than Visualization LoD
+- [`dimensionalize()`](/as-code/reference/dimensionalize) function: Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
 
 In the next part, we will go through the usage of each feature.
 
@@ -196,7 +203,7 @@ order_items
 
 <!-- TODO: Nested Aggregation docs -->
 
-### Use case 3: Involving a fixed LoD - `exact_grains()`
+### Use case 3: Involving a fixed LoD - `dimensionalize()`
 
 There are cases when you have a metric that will always be calculated against some specific dimensions, no matter what other dimensions you may include in the visualization. You may want to use that metric as a dimension, or as a “property” of a certain grain. For example:
 
@@ -204,7 +211,7 @@ There are cases when you have a metric that will always be calculated against so
 - The last-three-month return rate of a certain product
 - The “cohort size”, or the number of users registered in a particular month in a cohort analysis
 
-To achieve these effects, you can use the `exact_grains()` function to turn a measure into a dimension. 
+To achieve these effects, you can use the `dimensionalize()` function to turn a measure into a dimension. 
 
 In **Use case 2**, we have defined `aov` as a measure in the `users` model. We can also turn it into a dimension:
 
@@ -218,7 +225,7 @@ Model users {
     type: 'number'
     definition: @aql 
       sum(order_items, order_items.quantity * products.price) * 1.0
-        / count_distinct(orders.id) | exact_grains(users.id)
+        / count_distinct(orders.id) | dimensionalize(users.id)
     ;;
   }
 }
@@ -252,9 +259,9 @@ These are the different effects of the filter:
 - The measure **Max of (AOV Measure)** returns the maximum AOV calculated on **the orders that were placed last month.**. 
 - The measure **Max of (AOV Dimension)** returns the maximum AOV calculated on **all orders (of all time) that belongs to users having placed an order last month**.
 
-## Choosing between Nested Aggregation and `exact_grains()`
+## Choosing between Nested Aggregation and `dimensionalize()`
 
 As we can see in the example above, on the surface Nested Aggregation and Dimensionalized Measure can produce similar result, but their actual behaviors are very different. So, here are rules of thumb when to use what feature: 
 
-- You should use `exact_grains()` when you want to use the measure as a group-able dimension. This is particularly useful in use cases creating bins in histograms, doing cohort analysis...
+- You should use `dimensionalize()` when you want to use the measure as a group-able dimension. This is particularly useful in use cases creating bins in histograms, doing cohort analysis...
 - Other than that, it is better and more intuitive to stick to Nested Aggregation.

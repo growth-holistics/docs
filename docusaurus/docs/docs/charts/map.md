@@ -31,12 +31,12 @@ In Holistics, a map comprises of two components:
 
 In Holistics we support these types of Geo Map:
 
-- [Filled Map](../../guides/map/create-filled-map)
-- [Choropleth Map](../../guides/map/create-filled-map#choropleth-map-beta)
-- [Distribution Map (Incoming)](../../guides/map/create-filled-map#distribution-map-coming-soon)
-- [Point Map](../../guides/map/create-point-map.md)
-- [Heatmap](geo-heatmap.md)
-- [Custom Map](../../guides/map/create-custom-map.md)
+- [Filled Map](/guides/map/create-filled-map)
+- [Choropleth Map](/guides/map/create-filled-map#choropleth-map-beta)
+- [Distribution Map (Incoming)](/guides/map/create-filled-map#distribution-map-coming-soon)
+- [Point Map](/guides/map/create-point-map)
+- [Heatmap](/docs/charts/geo-heatmap)
+- [Custom Map](/guides/map/create-custom-map)
 
 <!-- ### 1. Filled Map
 
@@ -51,7 +51,7 @@ Choropleth Maps are Filled maps but the regions are colored based on a numerical
 
 More specifically, choropleth maps use color progression to represent the spatial difference, most common of which is a single hue progression (as in the image below) or a transition from a color to another.
 
-Choropleth Maps require at least one `Location` field and one `Value` field. Learn [how to set up Choropleth Maps here](/guides/map/create-filled-map.md).
+Choropleth Maps require at least one `Location` field and one `Value` field. Learn [how to set up Choropleth Maps here](/guides/map/create-filled-map).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/9a896b9-map-official.gif" width="1832" height="1016" />
 
@@ -65,11 +65,11 @@ Distribution Maps require at least one `Location` field and one `Legend` field. 
 
 #### **Custom Map**
 
-If your company has hyper-local geographical data that Holistics has not supported (see: [Supported location formats](/docs/charts/supported-location-formats.md), worry no more because you can use our Custom Map feature to build it.
+If your company has hyper-local geographical data that Holistics has not supported (see: [Supported location formats](/docs/charts/supported-location-formats), worry no more because you can use our Custom Map feature to build it.
 
 To build your custom map, you should prepare a GeoJSON file that contains the polygons of the locations you want to visualize on the map, upload it to Holistics and use it when building the map.
 
-For more information about how to create custom maps, [click here](/guides/map/create-custom-map.md).
+For more information about how to create custom maps, [click here](/guides/map/create-custom-map).
 
 <img alt="Custom map of Alabama counties' population" title="" src="https://cdn.holistics.io/docs/v3/custom-map-generated.png" width="1470" height="911" />
 
@@ -80,7 +80,7 @@ Point maps plot geographic latitude/longitude data to visualize the location of 
 
 Bubble Maps are Point Maps where points on the map are visualized by circles (or bubbles). The bubbles can communicate information using both their size and color.
 
-Learn [how to set up Point Maps here.](/guides/map/create-point-map.md)
+Learn [how to set up Point Maps here.](/guides/map/create-point-map)
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/Geo%20map%20Intro%20post/pointmap-demo.gif" width="1543" height="931" />
 
@@ -91,6 +91,6 @@ Heat Maps are basically Point Map but points on the map are not visualized by co
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/create-heatmap/us-pop-without-value.png" width="1330" height="858" />
 
-Learn more about [how to create a Heat Map here](/guides/map/create-heatmap.md).
+Learn more about [how to create a Heat Map here](/guides/map/create-heatmap).
 
 --- -->

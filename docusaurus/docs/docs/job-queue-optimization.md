@@ -1,6 +1,14 @@
 ---
 title: "Job Queue Optimization"
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 This page describes the techniques that Holistics employs to optimize its Job Queue and what you can do to optimize your Job Queue.
 
 :::tip Knowledge Checkpoint

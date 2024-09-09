@@ -4,18 +4,18 @@ title: "Add Relationships"
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Data Model concept](../docs/data-model)
-- [Data Model: Dimension and Measure](../docs/model-fields)
-- [Data Model Relationship](../docs/relationships)
+- [Data Model concept](/docs/data-model)
+- [Data Model: Dimension and Measure](/docs/model-fields)
+- [Data Model Relationship](/docs/relationships)
 :::
 
 In [Create and explore a Dataset](create-explore-dataset.md), we have used a single model to answer a simple question. What if we want to know, say, *the total revenue of movies released by companies in the year 2017?*
 
-The name of production companies are not in the `movies_metadata` model, but the `movies_production_companies` model. We will need to [add a relationship](../docs/relationships) to link these two together.
+The name of production companies are not in the `movies_metadata` model, but the `movies_production_companies` model. We will need to [add a relationship](/docs/relationships) to link these two together.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-relationships-00.png" width="1270" height="569" />
 
-<!-- To learn more about relationship between models in Holistics, refer to [Model Relationship](../docs/relationships).  -->
+<!-- To learn more about relationship between models in Holistics, refer to [Model Relationship](/docs/relationships).  -->
 
 Let's go through the steps to create relationship between our two models!
 

@@ -4,6 +4,13 @@ description: "Friendly Loading Messages will be showed when you load a dashboard
 id: friendly-loading-messages
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/e8dc3bd-Screenshot_1.png" width="1366" height="735" />
 
 

@@ -7,7 +7,7 @@ description: "Go beyond what is provided in your database. Use Query Model to en
 
 When you have duplicate SQL logic in multiple reports, or a slow-running complex SQL query you want to speed up performance, one possible solution is to pre-transform the data and centralize the logic. Query Model is designed to help with that use case.
 
-In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQL `SELECT` statements that perform data transformations on other tables/models. Think of query model as a **view** (or **materialized view**) in your database.
+In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQL `select` statements that perform data transformations on other tables/models. Think of query model as a **view** (or **materialized view**) in your database.
 
 **Benefits:**
 - **Query performance:** Pre-aggregate large query that scan many rows into smaller table for performance improvement.
@@ -35,7 +35,12 @@ To create a new query model, go to the AML Studio, click on the `+` symbol next 
 After running the query and save the model, a new `.model.aml` file will be created.
 
 
-#### Query Model Syntax
+### Query Model Syntax
+
+:::info
+Please refer to [AML Query Model Reference](/as-code/aml/query-model) to learn more about all available parameters and example usage.
+:::
+
 
 Below is a sample of how the Query Model syntax will look like. All of these codes will be generated when you create the model using the graphical UI, but you can also create the query model manually by writing from scratch:
 
@@ -49,7 +54,10 @@ Model model_name {
   data_source_name: 'data_source_name'
 
   models: [model_a, model_b]
-  query: @sql SELECT {{ #model_a.field_name }} FROM {{ #model_a }};;
+  query: @sql 
+    select 
+      {{ #model_a.field_name }} 
+    FROM {{ #model_a }};;
 
   dimension dimension_name_1 {
     // dimension 1 definition
@@ -70,12 +78,12 @@ Model model_name {
 }
 ```
 
-:::info
-Please refer to [AML Query Model Reference](/as-code/aml/query-model) to learn more about all available parameters and example usage.
-:::
-
 
 ## Model Persistence
+
+:::info
+Please refer to [Query Model Persistence](/docs/persistence) document to learn more about all persistence modes and how they work.
+:::
 
 With this feature, you can execute the model's query at scheduled intervals, and store the result in a database table.
 
@@ -88,7 +96,7 @@ To turn on Persistence for your AML Model, add `persistence` param to your query
   data_source_name: 'demodata'
   owner: 'analyst@holistics.io'
 
-  query: @sql SELECT * FROM ecommerce.orders ;;
+  query: @sql select * FROM ecommerce.orders ;;
 
   // Specify persistence mode here
   persistence: FullPersistence {
@@ -113,11 +121,6 @@ const schedules = [
   Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
 ]
 ```
-
-:::info
-Please refer to [Query Model Persistence](/docs/persistence) document to learn more about all persistence modes and how they work.
-:::
-
 
 ## Effects of Model Persistence
 The following sections will describe the effects of Model Persistence on the queries generated from your models.
@@ -180,6 +183,87 @@ Here is the general rule of thumb to help you decide whether to turn on Model Pe
 - You need to ensure a series of data transformation use and produce absolutely up-to-date data.
 
 
+## Query Parameters
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Typically, when you filter on a query model, the filtering happens as follow:
+1. Holistics executes the SQL of the model without filter, and returns a result set
+2. Filter condition is applied **on the result set**
+
+In many cases, this behavior is not desirable (for example, when the underlying table is large). With **Query Parameters**, users can insert the filtering condition directly into the model's query:
+
+<Tabs defaultValue="default"
+values={[
+  {label: "Default Behavior", value: 'default'},
+  {label: "With Query Parameter", value: 'queryparam'},
+]}>
+
+<TabItem value="default">
+
+```sql
+# 'order_aggregated' model
+select
+  order_date,
+  count(*) as order_count
+from orders
+
+group by 1
+
+# Apply "Order Date = '2024-01-01'" filter from dashboard
+with order_aggregated as (
+  select
+    order_date,
+    count(*) as order_count
+  from orders
+
+  group by 1  
+)
+
+select
+  order_date,
+  order_count
+from order_aggregated
+where order_date = '2024-01-01'  # Filter outside of CTE
+```
+</TabItem>
+
+<TabItem value="queryparam">
+
+```sql
+# 'order_aggregated' model
+select
+  order_date,
+  count(*) as order_count
+from orders
+where {% filter(order_date_param) %} orders.order_date {% end %}
+group by 1
+
+# Apply "Order Date = '2024-01-01'" filter from dashboard
+with order_aggregated as (
+  select
+    order_date,
+    count(*) as order_count
+  from orders
+  where order_date = '2024-01-01'  # Filter inside of CTE
+  group by 1  
+)
+
+select
+  order_date,
+  order_count
+from order_aggregated
+```
+
+</TabItem>
+</Tabs>
+
+:::info
+Please refer to [Query Parameters](/docs/query-parameters) document for more details about this feature.
+:::
+
+
 ## Model Dependencies
 
 Holistics uses the modeling syntax to know the dependencies between SQL models and determine the sequence of transformation.
@@ -221,37 +305,6 @@ If you save the query to a model called `user_facts_aggr`, Holistics can generat
 <img alt="" title="" src="https://cdn.holistics.io/docs/v4/modeling/dependencies-graph.png" width="1499" height="876" />
 
 Changes you made in the parent model will be carried over subsequent models. If in model `orders_master` we changed the definition of `gmv` field and got different values, this change will reflect to `user_facts_aggr`.
-
-<!-- ## Reuse Calculated Fields / Measures in transformations
-
-In [previous doc](/docs/model-fields.md), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
-
-For example, in model **order_item_transform** and **ecommerce_orders**, I have created a few measures like **orders_count** and **delivered_orders_count** as follows:
-
-```
-//orders_count
-count({{#THIS.id}})
-
-// delivered_orders_count
-count(case when {{#THIS.status}} = 'delivered' then {{#THIS.id}} else null end)
-```
-
-Now I want to write a query model to aggregate some statistics of each user. Normally I will need to write the whole `CASE ... WHEN ...` clause again, but here I only need to refer to the easure's name:
-
-<img alt="measures" title="measures" src="https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_4_rolvvq.png" width="1573" height="897" />
-
-Calculated Fields can also be used in the same way:
-
-<img alt="calculated fields" title="calculated fields" src="https://res.cloudinary.com/holistics/image/upload/v1586776077/Untitled_5_ophdrm.png" width="1603" height="917" />
-
-Holistics's SQL generation engine will parse the field and measure reference, and generate the appropriate query to be run against your database.
-
-**Notes:**
-
-* Measures and Calculated Fields are simply SQL snippets, so when you use them in queries you have to give them a name (alias), or the resulted column will be named by your database's engine.
-* Measures are still aggregations (`SUM`, `COUNT`, `MAX`, `MIN`...) so you still need the `GROUP BY` clause at the end of your query.
-
-Calculated Fields/Measures reference in your query is a very powerful tool, especially when you want to reuse your logic and improve your analytics code readability. In this article, we only briefly see what it can do. -->
 
 ## Troubleshooting
 
