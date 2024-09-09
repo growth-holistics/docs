@@ -20,6 +20,7 @@ Moreover, we envision a language that is both **programmable** and **maintainabl
 
 ## Design principles
 
+* **Declarative**: AML is designed for data analysts to declaratively specify the data semantic models and logic, not how to build those imperatively.
 * **Friendly yet rigorous syntax**: AML syntax is crafted with data analysts in mind, drawing inspiration from familiar languages like JSON, YAML, and JavaScript. It strikes a balance between being strict and well-defined, which promotes clarity and minimizes ambiguity in data and configuration expressions.
 * **Static type checking**: AML features a robust built-in static type system that provides instant feedback, enhancing the developer experience with top-notch smart auto-completion and template suggestions directly within the IDE.
 * **Composability and Reusability**: Every component of the language is designed for reuse and composition, utilizing features such as [Constant](/as-code/aml/constant), [Function](/as-code/aml/func), [Module](/as-code/aml/module), [Extend](/as-code/aml/extend).
