@@ -1,6 +1,6 @@
 ---
-title: "Dynamic Development/Production environment"
-description: "Learn how to setup Dynamic Dev/Prod environment in Holistics"
+title: "Dynamic Development/Production Environment"
+description: "Learn how to setup dynamic dev/prod environment in Holistics"
 image: "https://cdn.holistics.io/docs/v4/ci-cd/dynamic-dev-prod-intro.png"
 ---
 
