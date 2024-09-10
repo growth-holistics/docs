@@ -52,7 +52,7 @@ To create a reusable custom theme, simply follow these steps:
 * **Step 2:** Apply the Custom Theme from the Themes menu; or reference the constant within the dashboard's `theme` parameter.
 
 :::tip Best Practice
-While reusable themes can be declared anywhere in your project, we recommend organizing them in a separate file (e.g. `themes.aml`) for better file management. 
+While reusable themes can be declared anywhere in your project, we recommend organizing them in a separate file (e.g. `themes.aml`) for better management. 
 :::
 
 import Tabs from '@theme/Tabs';
@@ -80,7 +80,7 @@ Dashboard ecommerce_dashboard {
 
 ```jsx
 // highlight-next-line
-const classic_blue = PageTheme {
+PageTheme classic_blue {
   background {
     bg_color: "#FFFFFF"
     bg_repeat: false
