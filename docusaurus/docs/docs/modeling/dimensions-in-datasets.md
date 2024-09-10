@@ -10,7 +10,7 @@ The following resources may help you grasp the concept of this document better:
 - [Cross-Model Calculation](/as-code/amql/cross-model-reference)
 :::
 
-# Introduction
+## Introduction
 
 Typically, a dimension is defined as a [field](/docs/model-fields) inside a data model, and it reflects a certain attribute of the model's data.
 
