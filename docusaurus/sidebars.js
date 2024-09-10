@@ -153,6 +153,26 @@ module.exports = {
         ],
     },
 
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
+    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
+    {type: "doc", id: "docs/git-version-control/branch-management"},
+    {type: "doc", id: "docs/git-version-control/version-restore"},
+    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
+    {type: "doc", id: "docs/git-version-control/external-git"},
+    {type: "doc", id: "docs/git-version-control/code-review"},
+    {
+      type: "category",
+      label: "Continuous Integration & Deployment (CI/CD)",
+      items: [
+        "docs/continuous-integration/index",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/pr-workflow-auto-deploy",
+      ],
+    },
+    // Git basic?
+
     // ===== Reporting =====
     {type: "html", value: "<b>Reporting<b>", className: "title"},
     {
@@ -182,6 +202,11 @@ module.exports = {
             "docs/canvas-dashboard/build-similar-dashboards",
             "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
           ],
+        },
+        {
+          type: 'link',
+          label: 'Playground',
+          href: 'https://playground.holistics.io/play',
         },
       ]
     },
@@ -250,28 +275,8 @@ module.exports = {
       ],
     },
 
-    // ===== Version Control & CI/CD =====
-    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
-    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
-    {type: "doc", id: "docs/git-version-control/branch-management"},
-    {type: "doc", id: "docs/git-version-control/version-restore"},
-    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
-    {type: "doc", id: "docs/git-version-control/external-git"},
-    {type: "doc", id: "docs/git-version-control/code-review"},
-    {
-      type: "category",
-      label: "Continuous Integration & Deployment (CI/CD)",
-      items: [
-        "docs/continuous-integration/index",
-        "docs/continuous-integration/dbt-holistics-validation",
-        "docs/continuous-integration/dynamic-dev-prod-environment",
-        "docs/continuous-integration/pr-workflow-auto-deploy",
-      ],
-    },
-    // Git basic?
-
-    // ===== Data Sharing =====
-    {type: "html", value: "<b>Data Sharing<b>", className: "title"},
+    // ===== Sharing Data =====
+    {type: "html", value: "<b>Sharing Data<b>", className: "title"},
     {type: "doc", id: "docs/delivery/export-data",},
     {
       type: "category",
@@ -282,9 +287,9 @@ module.exports = {
       },
       items: [
         "docs/delivery/email-schedules",
-        "docs/delivery/sftp-schedules",
         "docs/delivery/slack-schedules",
         "docs/delivery/google-sheets",
+        "docs/delivery/sftp-schedules",
         "docs/delivery/azure-blob-schedules",
         "docs/delivery/notify-failed-deliveries",
       ],

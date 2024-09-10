@@ -1,5 +1,5 @@
 ---
-title: "Export & Delivery Options"
+title: "Export & Scheduled Delivery"
 description: "Learn how to export and scheduled delivery your Holistics reports and dashboards with ease"
 ---
 At times, you may come across important information that you would like to share with others or present at a meeting. Holistics offers various options to help you export and send scheduled reports and dashboards seamlessly:
@@ -57,15 +57,21 @@ You can save your dashboard as a **PDF** or **PNG** file
 
 <img alt="adhoc export data" title="" src="https://cdn.holistics.io/docs/data-delivery/export-screen.png" width="1865" height="801" />
 
-## Export to Email / Slack / Google Sheet / SFTP
+## Export to Email / Slack / Google Sheets / SFTP
 
-Beside downloading dashboard as a local file, you can also have them delivered to your colleagues or clients via **Email, Slack, Google Sheet, or SFTP**.
-
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
-</figure>
+Beside downloading dashboard as a local file, you can also have them delivered to your colleagues or clients via **Email, Slack, Google Sheets, or SFTP**.
 
 After configuring the required fields, click **Send** to export data to your preferred channels.
+
+<video autoplay="autoplay" muted loop controls width="100%" height="1080">
+  <source src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" type="video/mp4" />
+</video>
+
+For more information, check out sharing destinations:
+* [Send to Email](/docs/delivery/email-schedules)
+* [Send to Slack](/docs/delivery/slack-schedules)
+* [Send to Google Sheets](/docs/delivery/google-sheets)
+* [Send to SFTP](/docs/delivery/sftp-schedules)
 
 ## Scheduled Delivery
 Scheduled deliveries can also be set up to automatically send reports or dashboards to specified recipients via **Email, Slack, Google Sheets, or SFTP**.

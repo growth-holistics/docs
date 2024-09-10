@@ -1,6 +1,6 @@
 ---
 title: "Export Reports to SFTP"
-sidebar_label: "Push to SFTP"
+sidebar_label: "Send to SFTP"
 description: "Push report data to SFTP servers automatically"
 
 ---
