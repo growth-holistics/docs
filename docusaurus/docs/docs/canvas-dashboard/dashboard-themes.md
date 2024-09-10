@@ -49,7 +49,7 @@ In the dashboard code definition, themes are specified using the `theme` paramet
 To create a reusable custom theme, simply follow these steps:
 
 * **Step 1:** Declare a reusable variable for the PageTheme using [AML Constant](/as-code/aml/constant). 
-* **Step 2:** Apply the Custom Theme from the Themes menu; or reference the constant within the dashboard's `theme` parameter.
+* **Step 2:** Apply the Custom Theme from the Themes menu; or calling the variable at the dashboard's `theme` parameter.
 
 :::tip Best Practice
 While reusable themes can be declared anywhere in your project, we recommend organizing them in a separate file (e.g. `themes.aml`) for better management. 

@@ -14,7 +14,7 @@ With Shareable Links, you can:
 
 Go to the dashboard and click on menu **Share → Shareable Link**
 
-<video width="100%" height="800" autoplay loop muted>
+<video width="100%" height="800" autoplay="autoplay" loop muted>
     <source src="https://cdn.holistics.io/product/reporting-sharable-link-overview-20240910-261.mp4" type="video/mp4" />
 </video>
 
