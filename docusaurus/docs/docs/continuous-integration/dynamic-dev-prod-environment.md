@@ -10,6 +10,10 @@ This feature is under development and will be coming soon!
 
 ## Introduction
 
+:::info
+Holistics support this thanks to our ability to define [dynamic data sources](/docs/development/dynamic-data-source).
+:::
+
 ![Dynamic Development/Production environment](https://cdn.holistics.io/docs/v4/ci-cd/dynamic-dev-prod-intro.png)
 
 In a typical development workflow, you will have multiple environments 
