@@ -1,7 +1,7 @@
 ---
 title: "Dynamic Data Sources"
 description: "Point your dashboards/reports to different data source dynamically."
-image: "https://cdn.holistics.io/product/modeling-dynamic-source-intro-20240830-213.png"
+image: "https://cdn.holistics.io/product/modeling-dynamic-data-sources-20240910-263.png"
 ---
 
 :::warning Coming Soon
