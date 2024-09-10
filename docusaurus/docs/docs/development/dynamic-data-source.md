@@ -12,6 +12,8 @@ This feature is under active development and will be coming soon!
 
 In some scenario, you want to **point the dashboards to different data source (database or data warehouse) dynamically**, based on who's viewing the report or whether it's in production or dev mode.
 
+![Dynamically pointing dashboards to different data sources](https://cdn.holistics.io/product/modeling-dynamic-data-sources-20240910-263.png)
+
 Thanks to its programmable nature, Holistics can support this capability natively. This will enable popular use cases such as:
 - **[Clients Dashboarding](#client-dashboarding)**: Build the same set of models/datasets/dashboards for clients but different data source for each client underneath.
 - **[Dev/Prod environment](/docs/continuous-integration/dynamic-dev-prod-environment.md)**: Dynamically switch the underlying data sources (from dev → prod and vice versa) based on the environment that analysts are working on
