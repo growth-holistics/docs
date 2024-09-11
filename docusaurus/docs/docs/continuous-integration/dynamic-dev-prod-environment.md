@@ -1,7 +1,7 @@
 ---
 title: "Dynamic Development/Production Environment"
 description: "Learn how to setup dynamic dev/prod environment in Holistics"
-image: "https://cdn.holistics.io/docs/v4/ci-cd/dynamic-dev-prod-intro.png"
+image: "https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.png"
 ---
 
 :::warning Coming Soon
@@ -14,55 +14,25 @@ This feature is under development and will be coming soon!
 Holistics support this thanks to our ability to define [dynamic data sources](/docs/development/dynamic-data-source).
 :::
 
-![Dynamic Development/Production environment](https://cdn.holistics.io/docs/v4/ci-cd/dynamic-dev-prod-intro.png)
+![Dynamic Development/Production environment](https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.png)
 
-In a typical development workflow, you will have multiple environments 
+In a typical development workflow, you'll have several environments: Production, Development, and Staging, each using different data sources.
 
-- **Production Environment:** is the most stable environment where your End-users consume the Dashboards
-- **Development Environment(s):** isolated environment for your Data Analysts to develop and test their changes
-- **(Optional) Staging Environment**: is the environment where all of the work of your Data Analysts are merged together for the final review before publishing to Production
+This document will show you how to set up this workflow in Holistics.
 
-In this process, you might have multiple Data Sources (or Schemas) for each Environments
+## How it works
 
-- When you’re in **Production Environment**, all of your Dashboards (with Models + Datasets) point to the **Production Data Source (or Schema)**.
-- When you’re in **Development Environment**, all of your Dashboards (with Models + Datasets) point to the **Development Data Source (or Schema)**
-    - You might have multiple Development Data Sources (or Schemas) for your Data Analysts
-- When you’re in **Staging Environment**, all of your Dashboards (with Models + Datasets) point to the **Staging Data Source (or Schema)**.
-
-
-## High-level Solution
-
-:::info
-
-The Data Source (or Schema) will be dynamically switched based on branch.
-
-For example:
-* branch **develop**: auto switch the database (or schema) to **dev** 
-* branch **staging**: auto switch the database (or schema) to **stg**
-* branch **master** (or production): auto switch the database (or schema) to **prod**  
-
-:::
-
-![Dynamic Dev/Prod Solution](https://cdn.holistics.io/product/modeling-dynamic-devprod-20240813-189.png)
-
-Note that the pre-requisite of the flow is that you need to connect to all of your databases first (development, staging, production). Please refer to **[this link](/docs/connect/)** for more information
-
-At a high level, you will need to create a `database.aml` file to define the logic for dynamically switching databases based on the current branch.
+At a high level, the data source will dynamically switch based on which branch users are on.
 
 Holistics provides a global dynamic variable, `H_ENV.git.current_branch`, which returns the name of the current branch. 
 
 You can then use conditional statements (if-else) to dynamically switch the database or schema name based on the branch.
 
-:::note
+### 1. Connect databases
 
-One key note: the file `database.aml` will be stored in git, so please don’t store sensitive information / credentials there
+Note that the pre-requisite of the flow is that you need to connect to all of your databases first (development, staging, production). Please refer to **[this link](/docs/connect/)** for more information.
 
-:::
-
-
-##  Detailed Setup
-
-### 1. Create a `databases.aml` file to map the datasource based on the current branch
+### 2. Create a `databases.aml` file to map the datasource based on the current branch
 
 ```tsx
 // H_ENV.git.current_branch is a dynamic variable, injected by Holistics
@@ -87,8 +57,13 @@ const dynamic_schema = if (current_branch == 'master') {
                         else {'dev'
                         }
 ```
+:::info Note
 
-### 2. Use the dynamic_db and dynamic_schema in datasets/models
+The file `database.aml` will be stored in git, so please don’t store sensitive information credentials there
+
+:::
+
+### 3. Use the dynamic_db and dynamic_schema in datasets/models
 
 ```tsx
 Model users {
@@ -110,7 +85,7 @@ Dataset ecommerce {
 }
 ```
 
-### 3. Switching branch will switch the data source name of the related models and datasets
+### 4. Switching branch will switch the data source name of the related models and datasets
 
 For example:
 
