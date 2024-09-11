@@ -123,6 +123,7 @@ module.exports = {
         "docs/dbt-integration/index",
         "docs/dbt-integration/core",
         "docs/dbt-integration/cloud",
+        "docs/continuous-integration/dbt-holistics-validation",
       ],
     },
     {type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources"},
@@ -166,7 +167,6 @@ module.exports = {
       label: "Continuous Integration & Deployment (CI/CD)",
       items: [
         "docs/continuous-integration/index",
-        "docs/continuous-integration/dbt-holistics-validation",
         "docs/continuous-integration/dynamic-dev-prod-environment",
         "docs/continuous-integration/pr-workflow-auto-deploy",
       ],
