@@ -193,7 +193,6 @@ module.exports = {
         "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/dashboard-themes",
         "docs/drill-through",
-        "docs/canvas-dashboard/reused-blocks",
         {
           type: "category",
           label: "Guides",
