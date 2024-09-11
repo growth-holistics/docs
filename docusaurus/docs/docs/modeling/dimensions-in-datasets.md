@@ -22,6 +22,16 @@ Holistics's approach to solve this use case is to create a new **dimension at th
 Currently Holistics allows creating cross-model dimension **inside a model**, but we consider this a bad practice. In future versions we will deprecate this feature.
 ::: -->
 
+## How to create dimensions in datasets
+
+There are two ways to create dimensions in datasets:
+- Create dimensions via UI in the Data tab.
+- Create dimensions as-code in the Code tab.
+
+<img alt="aql-create-dataset-dims" title="aql-create-dataset-dims" src="https://cdn.holistics.io/product/aql-create-dataset-dims-20240911-267.png" width="3302" height="2007" />
+
+Please note that **dataset dimensions are persisted to datasets directly**. They can be viewed and used by anyone who has access to these datasets. If you are just exploring different ways to answer a business question, you may want to conside **creating Ad-hoc Fields** instead.
+
 ## Create Dataset Dimension
 
 A dimension can be declared inside a dataset using this syntax:
