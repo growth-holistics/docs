@@ -139,9 +139,12 @@ There are two requirements for Date Drill to be available:
     - Line-family chart: [Line chart](/docs/charts/line-chart), [Area chart](/docs/charts/area-chart), [Bar chart](/docs/charts/bar-chart), [Column chart](/docs/charts/column-chart), [Combination chart](/docs/charts/combination-chart)
     - Pie-family chart: [Pie chart](/docs/charts/pie-chart-donut-chart), [Pyramid chart](/docs/charts/pyramid-chart-funnel-chart#pyramid-chart), [Funnel chart](/docs/charts/pyramid-chart-funnel-chart#funnel-chart)
 
+### Date Drill vs. Report interaction
+Date Drill will override the default format of the mapped date fields in your report, unless you set the transform to "Default".
+
 ### Dashboard Date Drill mapping
 
-Each widget can be mapped to only one Dashboard Date Drill at the same time.
+Each report can be mapped to only one Dashboard Date Drill at the same time.
 
 ### Widget vs. Dashboard Date Drill interaction
 
