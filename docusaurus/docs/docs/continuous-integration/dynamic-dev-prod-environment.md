@@ -1,5 +1,5 @@
 ---
-title: "Dynamic Development/Production Environment"
+title: "Dynamic Data Sources for Development/Production"
 description: "Learn how to setup dynamic dev/prod environment in Holistics"
 image: "https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.png"
 ---
@@ -8,17 +8,17 @@ image: "https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.pn
 This feature is under development and will be coming soon!
 :::
 
-## Introduction
-
 :::info
 Holistics support this thanks to our ability to define [dynamic data sources](/docs/development/dynamic-data-source).
 :::
 
-![Dynamic Development/Production environment](https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.png)
+## Introduction
 
 In a typical development workflow, you'll have several environments: Production, Development, and Staging, each using different data sources.
 
 This document will show you how to set up this workflow in Holistics.
+
+![Dynamic Development/Production environment](https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.png)
 
 ## How it works
 
