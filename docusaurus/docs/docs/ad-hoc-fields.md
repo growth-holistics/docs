@@ -3,23 +3,24 @@ title: "Ad-hoc Fields"
 description: "Define ad-hoc Fields when building reports"
 ---
 
-## What are Ad-hoc Fields?
-
 Ad-hoc Fields are metrics or dimensions that are persisted to your reports instead of in datasets and models. Ad-hoc Fields can either be Ad-hoc Metrics or Ad-hoc Dimensions.
 
-## When to define Ad-hoc Fields?
+This video walks you through a scenario where Ad-hoc Metrics and Ad-hoc Dimensions:
 
-When you're building a report to answer a particular business question, you may want to define Ad-hoc Metrics or Dimensions that are used in that report only. 
 
-Defining dataset metrics and dimensions would make them available to end users of that dataset. If you have not designed these fields to be reusable, you would not want them to be used incorrectly by accident.
+<iframe width="560" height="315" src="https://www.youtube.com/embed/aZLzlbCwA-U?si=1y2QQEkrABZ35PjV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 
 ## How to create define Ad-hoc Fields?
 
-There are two places where you can create Ad-hoc Fields:
-- When you are creating or editing a report within a Canvas Dashboard.
-- When you are exploring a dataset in Production.
+### Create an Ad-hoc Metric
 
-<img alt="aql-create-ad-hoc-fields" title="aql-create-ad-hoc-fields" src="https://cdn.holistics.io/product/aql-create-ad-hoc-fields-20240912-272.png" width="2230" height="1820" />
+<img alt="aql-create-adhoc-metrics" title="aql-create-adhoc-metrics" src="https://cdn.holistics.io/product/aql-create-adhoc-metrics-20240913-275.gif" width="963" height="820" />
+
+### Create an Ad-hoc Dimension
+
+<img alt="aql-create-adhoc-dims" title="aql-create-adhoc-dims" src="https://cdn.holistics.io/product/aql-create-adhoc-dims-20240913-276.gif" width="963" height="820" />
+
 
 ## How to distinguish between Ad-hoc Fields and Dataset Fields?
 
