@@ -1,6 +1,7 @@
 ---
 title: 'Dashboard Actions'
-description: "Learn how to define actions in Holistics"
+description: "Define specific actions that users can perform at the individual row level in Holistics"
+sidebar_label: 'Actions'
 image: "https://cdn.holistics.io/product/modeling-holistics-actions-background-20240826-201.png"
 ---
 

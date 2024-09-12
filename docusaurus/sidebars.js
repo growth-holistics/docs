@@ -121,7 +121,7 @@ module.exports = {
         "docs/canvas-dashboard/intro",
         {
           type: "category",
-          label: "Create & Edit Canvas Dashboard",
+          label: "Create & Edit",
           items: [
             "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
@@ -129,8 +129,9 @@ module.exports = {
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
           ],
         },
-        "docs/canvas-dashboard/interact-with-canvas-dashboard",
+        // "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/dashboard-themes",
+        "docs/actions",
         "docs/date-drills",
         "docs/drill-through",
         {
@@ -253,7 +254,6 @@ module.exports = {
       items: [
         {type: "doc", id: "docs/data-format"},
         {type: "doc", id: "docs/data-caching"},
-        {type: "doc", id: "docs/actions"},
       ]
     },
     {
