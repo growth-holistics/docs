@@ -177,7 +177,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Quick Analysis",
+      label: "Advanced Analysis Functions",
       items: [
         "docs/reporting/period-comparison",
         "docs/running-total",
