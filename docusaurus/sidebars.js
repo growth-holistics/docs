@@ -144,11 +144,6 @@ module.exports = {
             "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
           ],
         },
-        {
-          type: 'link',
-          label: 'Playground',
-          href: 'https://playground.holistics.io/play',
-        },
       ]
     },
     {
@@ -797,6 +792,11 @@ module.exports = {
           ],
         },
       ],
+    },
+    {
+      type: 'link',
+      label: 'Playground',
+      href: 'https://playground.holistics.io/play',
     },
 
     // ===== Common Analytics Techniques =====
