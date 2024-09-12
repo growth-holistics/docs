@@ -1,6 +1,6 @@
 ---
-title: "Ad-hoc fields"
-description: "Define ad-hoc fields when building reports"
+title: "Ad-hoc Fields"
+description: "Define ad-hoc Fields when building reports"
 ---
 
 ## What are Ad-hoc Fields?
@@ -40,9 +40,9 @@ Yes, your Ad-hoc Fields will be deployed along with your Canvas Dashboard to Pro
 
 Yes, when you edit a report in Production, modify their Ad-hoc Fields and save the report, changes made to Ad-hoc Fields will be saved to the report in Development.
 
-**If I define Ad-hoc Fields in a report, and then duplicate that report, will my Ad-hoc fields be duplicated as well?**
+**If I define Ad-hoc Fields in a report, and then duplicate that report, will my Ad-hoc Fields be duplicated as well?**
 
-Yes, your Ad-hoc Fields will be duplicated along with your report. However, the Ad-hoc Fields in the duplicated report are not **synchronized** with the original report. If you edit Ad-hoc Fields in the duplicated report, it doesn't affect Ad-hoc fields in the original one.
+Yes, your Ad-hoc Fields will be duplicated along with your report. However, the Ad-hoc Fields in the duplicated report are not **synchronized** with the original report. If you edit Ad-hoc Fields in the duplicated report, it doesn't affect Ad-hoc Fields in the original one.
 
 **Can I connvert Ad-hoc Fields into Dataset Fields?**
 
