@@ -6,7 +6,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 :::info NOTE
-Since December 2023, we have released a new version of Dashboard Date Drill (see our [**Release note**](https://community.holistics.io/t/beta-release-a-new-version-of-dashboard-date-drill/1750))
+Since December 2023, we have released a new version of Dashboard Date Drill (see [**release note**](https://community.holistics.io/t/beta-release-a-new-version-of-dashboard-date-drill/1750))
 
 If you are looking for information about the legacy Dashboard Date Drill, please refer to this [section](/docs/date-drills#dashboard-date-drill)
 

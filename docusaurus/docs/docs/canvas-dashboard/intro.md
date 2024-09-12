@@ -1,12 +1,13 @@
 ---
 title: "Canvas Dashboard"
 description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
-sidebar_label: Introduction
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::info
-Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
+Canvas Dashboard is the new dashboard feature, replacing the deprecating [grid-based dashboard](/docs/dashboards/dashboards.md).
+
+Canvas Dashboard is available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
 :::
 
 ## Introduction

@@ -1,12 +1,15 @@
 ---
 title: Dashboards (Legacy)
-description: Basic introduction to Holistics's dashboards
+description: "(legacy) Basics to Holistics's dashboards concept"
 slug: /docs/dashboards
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+:::warning Deprecating Feature
+This Dashboard feature (grid-based) is being phased out in favor of the newer [Canvas Dashboard](/docs/canvas-dashboard/intro).
+:::
 
 ## Introduction
 

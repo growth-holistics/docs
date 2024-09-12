@@ -114,8 +114,75 @@ module.exports = {
       ]
     },
     {type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dimensions"},
-    {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
-    {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
+    {
+      type: "category",
+      label: "Build Dashboards",
+      items: [
+        "docs/canvas-dashboard/intro",
+        {
+          type: "category",
+          label: "Create & Edit Canvas Dashboard",
+          items: [
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
+          ],
+        },
+        "docs/canvas-dashboard/interact-with-canvas-dashboard",
+        "docs/canvas-dashboard/dashboard-themes",
+        "docs/date-drills",
+        "docs/drill-through",
+        {
+          type: "category",
+          label: "Guides",
+          items: [
+            "docs/canvas-dashboard/reusable-components",
+            "docs/canvas-dashboard/build-similar-dashboards",
+            "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+          ],
+        },
+        {
+          type: 'link',
+          label: 'Playground',
+          href: 'https://playground.holistics.io/play',
+        },
+      ]
+    },
+    {
+      type: "category",
+      label: "Work with Filters",
+      items: [
+        "docs/filters/index",
+        "docs/filters/field-filters",
+        {
+          type: "category",
+          label: "Manual Filters",
+          items: [
+            "docs/filters/text-filters",
+            "docs/filters/number-filters",
+            "docs/filters/truefalse-filters",
+            "docs/filters/date-filters",
+            "docs/datetimes/relative-dates",
+          ],
+        },
+        "docs/top-bottom-n-filter",
+        "docs/filters/parent-child",
+        "docs/cross-filtering",
+        "docs/filters/show-row-no-data-applying-filter",
+        "docs/filter-with-condition-group",
+        "docs/url-parameters",
+      ],
+    },
+    {
+      type: "category",
+      label: "Work with Date and Time",
+      items: [
+        "docs/datetimes/timezones",
+        "docs/datetimes/database-setup-for-timezones",
+        "docs/datetimes/week-start-day",
+      ],
+    },
     {
       type: "category",
       label: "dbt Integration",
@@ -151,17 +218,21 @@ module.exports = {
               "docs/expression/time-intelligence-functions",
             ],
           },
+          "docs/dashboards/dashboards",
         ],
-    },
+        
+      },
 
     // ===== Version Control & CI/CD =====
-    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
+    {type: "html", value: "<b>Deployment & CI/CD<b>", className: "title",},
     {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
     {type: "doc", id: "docs/git-version-control/branch-management"},
     {type: "doc", id: "docs/git-version-control/version-restore"},
     {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
     {type: "doc", id: "docs/git-version-control/external-git"},
     {type: "doc", id: "docs/git-version-control/code-review"},
+    {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
+    {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
     {
       type: "category",
       label: "Continuous Integration & Deployment (CI/CD)",
@@ -175,83 +246,7 @@ module.exports = {
 
     // ===== Reporting =====
     {type: "html", value: "<b>Reporting<b>", className: "title"},
-    {
-      type: "category",
-      label: "Canvas Dashboard",
-      items: [
-        "docs/canvas-dashboard/intro",
-        {
-          type: "category",
-          label: "Create & Edit Canvas Dashboard",
-          items: [
-            "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
-            "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
-            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
-            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
-          ],
-        },
-        "docs/canvas-dashboard/interact-with-canvas-dashboard",
-        "docs/canvas-dashboard/dashboard-themes",
-        "docs/drill-through",
-        {
-          type: "category",
-          label: "Guides",
-          items: [
-            "docs/canvas-dashboard/reusable-components",
-            "docs/canvas-dashboard/build-similar-dashboards",
-            "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
-          ],
-        },
-        {
-          type: 'link',
-          label: 'Playground',
-          href: 'https://playground.holistics.io/play',
-        },
-      ]
-    },
-    {
-      type: "category",
-      label: "Build Dashboards",
-      items: [
-        "docs/dashboards/dashboards",
-        "docs/date-drills",
-      ],
-    },
-    {
-      type: "category",
-      label: "Work with Filters",
-      items: [
-        "docs/filters/index",
-        "docs/filters/field-filters",
-        {
-          type: "category",
-          label: "Manual Filters",
-          items: [
-            "docs/filters/text-filters",
-            "docs/filters/number-filters",
-            "docs/filters/truefalse-filters",
-            "docs/filters/date-filters",
-            "docs/datetimes/relative-dates",
-          ],
-        },
-        "docs/top-bottom-n-filter",
-        "docs/filters/parent-child",
-        "docs/cross-filtering",
-        "docs/filters/show-row-no-data-applying-filter",
-        "docs/filter-with-condition-group",
-        "docs/url-parameters",
-      ],
-    },
     {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
-    {
-      type: "category",
-      label: "Work with Date and Time",
-      items: [
-        "docs/datetimes/timezones",
-        "docs/datetimes/database-setup-for-timezones",
-        "docs/datetimes/week-start-day",
-      ],
-    },
     {
       type: "category",
       label: "Other Reporting Topics",
