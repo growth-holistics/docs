@@ -134,6 +134,7 @@ module.exports = {
         "docs/actions",
         "docs/date-drills",
         "docs/drill-through",
+        'docs/ad-hoc-fields',
         {
           type: "category",
           label: "Guides",
