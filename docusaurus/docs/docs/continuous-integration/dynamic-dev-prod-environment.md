@@ -1,5 +1,6 @@
 ---
-title: "Dynamic Data Sources for Development/Production"
+title: "Dynamic Data Sources for Development/Production Environment"
+sidebar_label: "Dynamic Dev/Prod Environment"
 description: "Learn how to setup dynamic dev/prod environment in Holistics"
 image: "https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.png"
 ---

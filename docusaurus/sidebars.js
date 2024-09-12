@@ -98,7 +98,6 @@ module.exports = {
       items: [
         {type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics"},
         {type: "doc", id: "docs/dsets/relationships-in-dataset"},
-        {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
         {type: "doc", id: "docs/dsets/dataset-view"},
         {type: "doc", id: "docs/dsets/aggregate-awareness"},
         {type: "doc", id: "docs/dsets/best-practices"},
@@ -114,6 +113,7 @@ module.exports = {
       ]
     },
     {type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dimensions"},
+    'docs/data-exploration',
     {
       type: "category",
       label: "Build Dashboards",
@@ -177,28 +177,38 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Work with Date and Time",
+      label: "Quick Analysis",
       items: [
-        "docs/datetimes/timezones",
-        "docs/datetimes/database-setup-for-timezones",
-        "docs/datetimes/week-start-day",
+        "docs/reporting/period-comparison",
+        "docs/running-total",
+        "docs/moving-calculation",
+        "docs/percent-of-total",
+        "docs/trend-line",
+        "docs/reference-line",
       ],
     },
     {
       type: "category",
-      label: "dbt Integration",
+      label: "Configurations",
       items: [
-        "docs/dbt-integration/index",
-        "docs/dbt-integration/core",
-        "docs/dbt-integration/cloud",
-        "docs/continuous-integration/dbt-holistics-validation",
-      ],
+        {
+          type: "category",
+          label: "Date & Time",
+          items: [
+            "docs/datetimes/timezones",
+            "docs/datetimes/database-setup-for-timezones",
+            "docs/datetimes/week-start-day",
+          ],
+        },
+        {type: "doc", id: "docs/data-format"},
+        {type: "doc", id: "docs/data-caching"},
+      ]
     },
-    {type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources"},
     {
       type: "category",
-      label: "FAQs",
+      label: "Advanced Topics",
       items: [
+        {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
         "docs/faqs/how-holistics-handles-joins",
         "docs/faqs/fan-out-issue",
       ]
@@ -224,48 +234,43 @@ module.exports = {
         
       },
 
-    // ===== Version Control & CI/CD =====
-    {type: "html", value: "<b>Deployment & CI/CD<b>", className: "title",},
-    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
-    {type: "doc", id: "docs/git-version-control/branch-management"},
-    {type: "doc", id: "docs/git-version-control/version-restore"},
-    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
-    {type: "doc", id: "docs/git-version-control/external-git"},
-    {type: "doc", id: "docs/git-version-control/code-review"},
-    {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
-    {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
-    {
-      type: "category",
-      label: "Continuous Integration & Deployment (CI/CD)",
-      items: [
-        "docs/continuous-integration/index",
-        "docs/continuous-integration/dynamic-dev-prod-environment",
-        "docs/continuous-integration/pr-workflow-auto-deploy",
-      ],
-    },
-    // Git basic?
-
     // ===== Reporting =====
-    {type: "html", value: "<b>Reporting<b>", className: "title"},
-    {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
+
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Development Workflow<b>", className: "title",},
+
     {
       type: "category",
-      label: "Other Reporting Topics",
+      label: "Version Control",
       items: [
-        {type: "doc", id: "docs/data-format"},
-        {type: "doc", id: "docs/data-caching"},
+        {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
+        {type: "doc", id: "docs/git-version-control/external-git"},
+        {type: "doc", id: "docs/git-version-control/branch-management"},
+        {type: "doc", id: "docs/git-version-control/version-restore"},
+        {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
       ]
     },
     {
       type: "category",
-      label: "Analytics Use Cases",
+      label: "CI/CD",
       items: [
-        "docs/reporting/period-comparison",
-        "docs/running-total",
-        "docs/moving-calculation",
-        "docs/percent-of-total",
-        "docs/trend-line",
-        "docs/reference-line",
+        "docs/continuous-integration/index",
+        {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
+        {type: "doc", id: "docs/git-version-control/code-review"},
+        "docs/continuous-integration/pr-workflow-auto-deploy",
+            {type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation"},
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+      ]
+    },
+    "docs/development/dynamic-data-source",
+    {
+      type: "category",
+      label: "Integrate with dbt",
+      items: [
+        "docs/dbt-integration/index",
+        "docs/dbt-integration/core",
+        "docs/dbt-integration/cloud",
+        "docs/continuous-integration/dbt-holistics-validation",
       ],
     },
 
