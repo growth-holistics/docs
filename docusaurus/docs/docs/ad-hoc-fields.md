@@ -5,7 +5,7 @@ description: "Define ad-hoc Fields when building reports"
 
 Ad-hoc Fields are metrics or dimensions that are persisted to your reports instead of in datasets and models. Ad-hoc Fields can either be Ad-hoc Metrics or Ad-hoc Dimensions.
 
-This video walks you through a scenario where Ad-hoc Metrics and Ad-hoc Dimensions:
+This video walks you through a scenario where Ad-hoc Metrics and Ad-hoc Dimensions are useful:
 
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/aZLzlbCwA-U?si=1y2QQEkrABZ35PjV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
