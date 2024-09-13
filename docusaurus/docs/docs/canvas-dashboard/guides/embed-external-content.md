@@ -9,7 +9,12 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 
 Enrich your Holistics dashboards with context and storytelling by embedding external content alongside your reports. 
 
-In Holistics, you can embed various external resources, such as Google Slides presentations, FigJam brainstorm boards, web pages, videos, and more, directly into your dashboard layout.
+In Holistics, you can embed various external resources, such as Google Slides, Google Forms, FigJam boards, web pages, videos, and more, directly into your dashboard layout.
+
+<video width="100%" height="240" autoplay="autoplay" loop muted>
+    <source src="https://cdn.holistics.io/product/reporting-embed-external-content-view-20240913-280.mp4" type="video/mp4" />
+</video>
+
 
 ## How it works
 
