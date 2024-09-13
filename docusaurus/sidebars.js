@@ -141,7 +141,8 @@ module.exports = {
           items: [
             "docs/canvas-dashboard/reusable-components",
             "docs/canvas-dashboard/build-similar-dashboards",
-            "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+            "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+            "docs/canvas-dashboard/guides/embed-external-content"
           ],
         },
       ]
