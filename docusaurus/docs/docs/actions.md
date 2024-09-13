@@ -31,7 +31,9 @@ To Add URLs to your Data Table report
 - Add Go To URL Actions to your Viz Fields in Viz Setting
 - Use Actions in the Report
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/RYKEZEbAxm8?si=61_4hZ700st0YksO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/RYKEZEbAxm8?si=61_4hZ700st0YksO" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
+</figure>
 
 ## Defining the URL example
 
