@@ -4,6 +4,12 @@ sidebar_label: "Authentication"
 description: "How authentication works in Holistics embedded dashboards"
 ---
 
+<!-- Deprecated -->
+
+<head>
+  <meta name="robots" content="noindex, nofollow"/>
+</head>
+
 
 We use JWT (JSON Web Token) as a mechanism of user authentication. This is how it works:
 
