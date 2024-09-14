@@ -7,7 +7,7 @@ description: "Dig deeper into your data with drill-through in Embedded Analytics
 :::tip Knowledge Checkpoint
 This documentation assumes you have gone through the following documentations:
 - [Drill-Through](/docs/drill-through)
-- [How to embed your Holistics Dashboard](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
+- [How to embed your Holistics Dashboard](/docs/embedded-analytics)
 :::
 
 ## Introduction
@@ -28,13 +28,13 @@ You must have already set up drill-through for the dashboard inside Holistics..
 
 To enable drill-through in your embedded dashboard, add the `drillthroughs` value to the payload (alongside with other settings like `permissions` or `filters`).
 
-```json
+```ruby
 payload = {
-	settings: settings,
-	permissions: permissions,
-	filters: filters, 
-	drillthroughs: drillthroughs,
-	exp: expired_time
+  settings: settings,
+  permissions: permissions,
+  filters: filters, 
+  drillthroughs: drillthroughs,
+  exp: expired_time
 }
 ```
 
@@ -49,7 +49,7 @@ Your dashboard inside Holistics may be able to drill to multiple dashboards. To 
 
 For example, your dashboard **A inside Holistics** can drill to dashboard **B, C, D, E** with id **123, 456, 789, and 111** respectively. If you want your users to drill from your **embedded dashboard A** to dashboard B, C, D only, simply include id 123, 456, 789 inside `drillthroughs` value `drillthroughs = { }`:
 
-```sql
+```ruby
 drillthroughs = {
 	"123": { 
 		# other settings of dashboard 123 go here 
@@ -74,27 +74,27 @@ You can get the dashboard ID from its URL:
 
 In case you want to hide or overwrite the default filter value for your destination dashboard, just simply add value `filter = { }` nested under the destination dashboard_id and add the filter_name you want to overwrite or hide.
 
-```sql
+```ruby
 drillthroughs = {
-"123": {
-    filters = {
-	"city_name": {
-	   "hidden": true,
-	   "default_condition": {
-	      "operator": "is",
-	      "values": [],
-	      "modifier": null
-	      }
-	   },
-	"country": {
-	   "hidden": true,
-	   "default_condition": {
-	       "operator": "is",
-	       "values": ['Vietnam'],
-	       "modifier": null
-	      }
-	   }
+  "123": {
+    filters: {
+	    city_name: {
+	      hidden: true,
+	      default_condition: {
+	        operator: "is",
+	        values: [],
+	        modifier: null
+        }
+      },
+	    country: {
+	      hidden: true,
+	      default_condition: {
+          operator: "is",
+          values: ['Vietnam'],
+          modifier: null
+        }
      }
+    }
   },
   
   "456": { 

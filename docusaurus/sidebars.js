@@ -296,7 +296,7 @@ module.exports = {
 
     // ===== Embedded Analytics =====
     {type: "html", value: "<b>Embedded Analytics<b>", className: "title"},
-    {type: "doc", id: "docs/embedded-analytics/index", label: "Introduction"},
+    // {type: "doc", id: "docs/embedded-analytics/index", label: "Introduction"},
     {type: "doc", id: "docs/embedded-analytics/how-to-embed-your-holistics-dashboard",},
     {
       type: "category", 
@@ -306,6 +306,7 @@ module.exports = {
         {type: "doc", id: "docs/embedded-analytics/other-configurations",},
         {type: "doc", id: "docs/embedded-analytics/controls-settings", label: "Controls Settings",},
         {type: "doc", id: "docs/embedded-analytics/permission-settings",},
+        {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
       ]
     },
     {
@@ -313,17 +314,10 @@ module.exports = {
       label: "Other Features",
       items: [
         {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
-        {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
+        // TODO: Dynamic data source for embedded analytics
       ]
     },
-    {
-      type: "category",
-      label: "How it works",
-      items: [
-        {type: "doc", id: "docs/embedded-analytics/embed-workers",},
-        {type: "doc", id: "docs/embedded-analytics/ea-authentication",},
-      ]
-    },
+    {type: "doc", id: "docs/embedded-analytics/embed-workers",},
     {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},
 
