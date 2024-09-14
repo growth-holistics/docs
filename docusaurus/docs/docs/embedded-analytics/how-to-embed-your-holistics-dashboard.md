@@ -1,6 +1,6 @@
 ---
 title: "Guide: Embed your Holistics Dashboard"
-slug: /docs/embedded-analytics/
+slug: /docs/embedded-analytics
 description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
 ---
 
@@ -255,6 +255,8 @@ Variables used in this snippet:
 ### 6. Add the embed script to your websites / applications
 
 Finally, we have a full script that can be added to your websites / applications.
+
+#### Sample code
 
 <details><summary><b>Full Ruby script (Example)</b></summary>
 
