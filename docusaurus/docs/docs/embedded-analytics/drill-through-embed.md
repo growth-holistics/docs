@@ -7,7 +7,7 @@ description: "Dig deeper into your data with drill-through in Embedded Analytics
 :::tip Knowledge Checkpoint
 This documentation assumes you have gone through the following documentations:
 - [Drill-Through](/docs/drill-through)
-- [How to embed your Holistics Dashboard](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
+- [How to embed your Holistics Dashboard](/docs/embedded-analytics)
 :::
 
 ## Introduction
