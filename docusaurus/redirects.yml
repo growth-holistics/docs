@@ -1165,8 +1165,8 @@ redirects:
     dst: /docs/development/reporting-validation
 
   # Update embedded analytics docs
-  - src: docs/embedded-analytics/how-to-embed-your-holistics-dashboard
-    dst: docs/embedded-analytics
+  - src: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+    dst: /docs/embedded-analytics
 
-  - src: docs/embedded-analytics/ea-authentication
-    dst: docs/embedded-analytics/security#authentication
+  - src: /docs/embedded-analytics/ea-authentication
+    dst: /docs/embedded-analytics/security#authentication
