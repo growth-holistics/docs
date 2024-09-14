@@ -1,35 +1,57 @@
 ---
 title: "Guide: Embed your Holistics Dashboard"
+slug: /docs/embedded-analytics/
 description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
 ---
 
 ## Introduction
 
-In this document, we will walk you through the steps to embed your Holistics dashboard into your application.
 
-:::info Notes:
-We will use **Ruby** for this demo. The basic concepts will be the same no matter what language you use for your websites / applications.
-:::
+<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-example.png" width="2332" height="1460" />
 
-## Video guide
+**Embedded Analytics** feature helps you integrate a Holistics dashboard into your own web applications, as if the dashboard is a part of your application itself.
 
-The following video will give you an overview of the workflow to embed Holistics Dashboard to your website / application.
+**Use Cases**
 
-<iframe width="700" height="400" src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+- Embed inside your CRM Application, set up the right dashboards for the right customers
+- E-commerce/Retails: Embed dashboards into Web/Mobile App to deliver insights to each merchant
+- Include your Dashboard or Report publicly on your website
 
+**Benefits**
 
-## High-level flow
+- Your Engineers do not need to build analytics dashboard for your application from scratch.
+- Your Viewers/Users can have access to their related statistics from your app without having to log into Holistics.t
+- Prevent data leakage: your viewers can only see data that you allow them to see.
+- White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
+
+## How it works
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/embedded/embedded-analytics-high-level.png" width="3510" height="1740" />
 
-On a high level, the workflow to embed a Holistics dashboard is as follow:
+On the front-end side, Holistics dashboard is embedded into your website or application using **iframe**. The source link of the iframe contains an identification code (`embed_code`) of the dashboard, and a `token` which define how your users can see the dashboard.
+
+On the backend side, you will need to generate the `token` while taking into account the settings of your dashboards, the permissions that you want to grant to your logged in user, the filters that you want them to use... With Holistics's Embedded Analytics Sandbox, you can interactively produce the code necessary for the token generation process.
+
+
+## High-level flow to embed your dashboard
+
+The high-level workflow to embed a Holistics dashboard is as follow:
 
 1. **Create Embed Link for the dashboard:** This step will generate an `embed_code` to identify your dashboard, and a `secret_key` which will be used to generate a `token`
 2. **Generate token in backend**:  Using Embedded Analytics Sandbox, you can interactively generate backend code to produce a `token`. The token is contains information about your dashboard, like dashboard settings, filter's default values, user's permissions... These information is encoded with JSON Web Token (JWT).
 3. **Embed dashboard in frontend**: With `embed_code` and `token`, you can construct the dashboard's embed URL, and embed it to your frontend via an iframe. Code for the iframe is also provided in the Embedded Analytics Sandbox.
 
+The following video will give you an overview of the workflow to embed Holistics Dashboard to your websites/applications.
+
+<iframe width="700" height="400" src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 
 ## Step-by-step guide
+
+:::info Notes:
+We will use **Ruby** in this guide, but the basic concepts will be the same no matter what language you use for your websites/applications.
+:::
+
 
 ### 1. Enable Embedded Analytics
 
@@ -42,8 +64,6 @@ From here you can toggle Embedded Analytics feature on or off, or set the amount
 :::tip Embed Workers
 Please refer to the [Embed Workers](/docs/embedded-analytics/embed-workers) document for more information on this topic.
 :::
-
-<!-- <img alt="" title="Enable Embed 02" src="https://cdn.holistics.io/docs/embedded/embedded-enable-ea-02.png" width="993" height="172" /> -->
 
 
 ### 2. Create Embed Link for the dashboard

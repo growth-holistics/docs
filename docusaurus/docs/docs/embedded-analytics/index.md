@@ -4,6 +4,13 @@ slug: /docs/embedded-analytics/
 description: "Learn how to use Embedded Analytics to create Holistics dashboards in your web application for customized data visualization and access control"
 ---
 
+<!-- Deprecated -->
+
+<head>
+  <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Introduction
 
 <img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-example.png" width="2332" height="1460" />

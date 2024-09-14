@@ -898,7 +898,7 @@ redirects:
     dst: /docs/embedded-analytics/controls-settings
 
   - src: /docs/how-to-embed-your-holistics-dashboard
-    dst: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+    dst: /docs/embedded-analytics
 
   # Jun 2024: Security & Legal Compliance section update
   - src: /docs/security-and-compliance
@@ -1163,3 +1163,7 @@ redirects:
   # Sep 2024: Fix Reporting Validation broken doc link
   - src: /as-code/reporting-validation
     dst: /docs/development/reporting-validation
+
+  # Merge embedded analytics intro and guide
+  - src: docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+    dst: docs/embedded-analytics
