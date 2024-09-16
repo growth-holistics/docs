@@ -8,17 +8,13 @@ description: "This page will guide you through embedding your Holistics dashboar
 
 <img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-example.png" width="2332" height="1460" />
 
-**Embedded Analytics** feature helps you integrate a Holistics dashboard into your own web applications, as if the dashboard is a part of your application itself.
+**Embedded Analytics** helps you integrate a Holistics dashboard into your own web application, as if the dashboard is a part of your application itself. This is a popular use case for B2B companies where you need to deliver analytics to your customers.
 
 - Your engineers do not need to build custom analytics dashboard from scratch.
 - Your viewers/users can have access to their app statistics from your app without logging into Holistics.
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
 
-**Use Cases**
-
-- Embed inside your CRM Application, set up the right dashboards for the right customers
-- E-commerce/Retails: Embed dashboards into Web/Mobile App to deliver insights to each merchant
 
 ## How it works
 
@@ -51,16 +47,14 @@ We will use **Ruby** in this guide, but the basic concepts will be the same no m
 
 ### 0. Enable Embedded Analytics
 
-By default, Embedded Analytics feature is not enabled in your account. To enable it, click on **Tools** (the wrench icon) -> **Embedded Analytics** to open the Embedded Analytics manager:
+By default, Embedded Analytics feature is not enabled in your account. To enable it, click on **Tools** -> **Embedded Analytics** -> Turn on Embedded Analytics feature.
 
-<img alt="" title="Enable Embed 01" src="https://cdn.holistics.io/docs/embedded/embedded-enable-ea-01.png" width="965" height="253" />
+Once enabled, you can also set the amount of [embed workers](/docs/embedded-analytics/embed-workers) that you want to employ.
 
-From here you can toggle Embedded Analytics feature on or off, or set the amount of Embed Workers that you want to employ. 
-
-:::tip Embed Workers
-Please refer to the [Embed Workers](/docs/embedded-analytics/embed-workers) document for more information on this topic.
-:::
-
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/product/embedded-enable-embedded-20240916-281.mp4" width="100%" autoplay="autoplay" muted loop>
+  </video>
+</figure>
 
 ### 1. Create Embedded Link
 

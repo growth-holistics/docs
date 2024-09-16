@@ -308,14 +308,7 @@ module.exports = {
         {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
       ]
     },
-    {
-      type: "category",
-      label: "Other Features",
-      items: [
-        {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
-        // TODO: Dynamic data source for embedded analytics
-      ]
-    },
+    {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
     {type: "doc", id: "docs/embedded-analytics/embed-workers",},
     {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},
