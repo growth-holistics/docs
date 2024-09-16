@@ -34,10 +34,6 @@ The high-level workflow to embed a Holistics dashboard is as follow:
 2. **Generate token in backend**:  Using Embedded Analytics Sandbox, you can interactively generate backend code to produce a `token`. The token is contains information about your dashboard, like dashboard settings, filter's default values, user's permissions... These information is encoded with JSON Web Token (JWT).
 3. **Embed dashboard in frontend**: With `embed_code` and `token`, you can construct the dashboard's embed URL, and embed it to your frontend via an iframe. Code for the iframe is also provided in the Embedded Analytics Sandbox.
 
-The following video will give you an overview of the workflow to embed Holistics Dashboard to your websites/applications.
-
-<iframe width="700" height="400" src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
 
 ## Step-by-step Guide
 
