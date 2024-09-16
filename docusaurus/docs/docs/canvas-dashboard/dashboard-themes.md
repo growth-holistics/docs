@@ -145,7 +145,7 @@ PageTheme classic_blue {
 ### The Result
 <img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://cdn.holistics.io/product/reporting-themes-classic-blue-20240909-259.png" width="2082" height="1522" />
 
-### Tip: Reusing themes with AML Reusability
+## Tip: Reusing themes with AML Reusability
 You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
 
 **Make it easier to change color and font family without worrying about consistency**
