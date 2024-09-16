@@ -1,7 +1,7 @@
 ---
 title: "Embed Workers"
 description: "Learn about our Embed Worker and how it can help with your Embedded Dashboard"
-image: "https://cdn.holistics.io/product/embedded-og-image-20240916-283.png"
+image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 
 ---
 
