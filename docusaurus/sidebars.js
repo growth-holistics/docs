@@ -291,6 +291,7 @@ module.exports = {
       ],
     },
     {type: "doc", id: "docs/delivery/shareable-links",},
+    {type: "doc", id: "docs/delivery/public-embedding",},
     {type: "doc", id: "docs/delivery/data-alert",},
     {type: "doc", id: "docs/delivery/webhook",},
 
