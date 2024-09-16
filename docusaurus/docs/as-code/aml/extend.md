@@ -79,7 +79,7 @@ Model {
 }
 
 ```
-## AML Partials
+## Reuse extended logic with AML Partials
 When you want to **reuse the extended logic**, you can use **AML Partial**, which represents a partial AML object. For example, you can create a `PartialDataset` that contains a bunch of metrics, then reuse them in other datasets, like below:
 
 ```tsx
@@ -99,7 +99,7 @@ Dataset store_with_revenue = store.extend(revenue_metrics)
 
 AML Partials ensure that the extended object structure matches the type of the target object, thus improve correctness.
 
-Many Holistics' built-in types are supported: `PartialModel`, `PartialTableModel`, `PartialQueryModel`, `PartialDataset`, `PartialDashboard`, `PartialVizBlock`, `PartialPageTheme` and `PartialBlockTheme`.
+Many Holistics' built-in types support AML Partial: `PartialModel`, `PartialTableModel`, `PartialQueryModel`, `PartialDataset`, `PartialDashboard`, `PartialVizBlock`, `PartialPageTheme` and `PartialBlockTheme`.
 
 
 ## Use cases for AML Extend

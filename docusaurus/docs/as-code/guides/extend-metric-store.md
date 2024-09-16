@@ -27,7 +27,7 @@ Dataset company_with_revenue = company.extend(revenue_metrics)
 Dataset store_with_revenue = store.extend(revenue_metrics)
 ```
 
-A Partial Type is useful for defining a group of properties to be re-used in multiple extensions. 
+A [Partial Type](/as-code/aml/extend#reuse-extended-logic-with-aml-partials) is useful for defining a group of properties to be re-used in multiple extensions.
 
 Initializing an object with `PartialDataset	` type allows you to specify a subset of properties in a dataset, whereas normally you'd have to specify all properties (`label`, `data_source_name`, etc).
 
