@@ -17,7 +17,7 @@ In some scenario, you want to **point the dashboards to different data source (d
 Thanks to its programmable nature, Holistics can support this capability natively. This will enable popular use cases such as:
 - **[Clients Dashboarding](#client-dashboarding)**: Build the same set of models/datasets/dashboards for clients but different data source for each client underneath.
 - **[Dev/Prod environment](/docs/continuous-integration/dynamic-dev-prod-environment.md)**: Dynamically switch the underlying data sources (from dev → prod and vice versa) based on the environment that analysts are working on
-- **[Dynamic data sources for embedded analytics](#embedded)**: Embedded analytics but different customers use different databases.
+- **[Dynamic data sources for embedded analytics](/docs/embedded-analytics/dynamic-data-sources.md)**: Embedded analytics but different customers use different databases.
 
 ## Approach
 
@@ -119,43 +119,5 @@ In this step, you can test how a specific group of users will view your dashboar
 By selecting a particular user or user group, the corresponding value of their user attribute (in this case, the data source name) will be applied to the `data_source_name` property of the dataset (and model). This allows the same dashboards to display different data for different users.
 
 :::info
-
 The list of users and user groups available in the `View As` option is directly retrieved from the [User Management page](/docs/user-management).
-
 :::
-
-## Example: Dynamic data sources for Embedded Analytics {#embedded}
-
-![dynamic data source embed](https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png)
-
-If you want to set up dynamic data sources when using Embedded Analytics, here's one way to do so.
-
-Similar to above, create a `data_source` custom attribute in users (note: the name can be anything since it's a custom user attribute).
-
-Modify the dataset code to use this attribute from the user.
-
-```tsx
-Dataset dynamic_client_dataset {
-  label: 'Dynamic Client Dataset'
-
-	// highlight-next-line
-  data_source_name: if (H.current_user.data_source) { H.current_user.data_source } else { 'dev_datasource')
-
-  models: [ orders ]
-  relationships: [ ]
-}
-```
-
-When generating the embedded token from your backend, you can calculate and pass the correct value to Holistics.
-
-```tsx
-// Embedded payload
-embedded_payload = {
-  permissions: {},
-  user_attribute: {
-    data_source: your_variable_here // set this value here from your backend when generating the token.
-    schema: 'Hanoi'
-  }
-}
-```
-
