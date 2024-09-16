@@ -1,12 +1,13 @@
 ---
 title: "Embedded Analytics"
 slug: /docs/embedded-analytics
+image: "https://cdn.holistics.io/product/embedded-og-image-20240916-283.png"
 description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
 ---
 
 ## Introduction
 
-<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-example.png" width="2332" height="1460" />
+<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/product/embedded-og-image-20240916-283.png" />
 
 **Embedded Analytics** helps you integrate a Holistics dashboard into your own web application, as if the dashboard is a part of your application itself. This is a popular use case for B2B companies where you need to deliver analytics to your customers.
 
