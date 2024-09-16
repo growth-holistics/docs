@@ -58,7 +58,7 @@ Model users {
 // highlight-next-line
 Model activatedUsers = users.extend({
 	label: 'Activated users'
-  dimension activated_at { ... }
+    dimension activated_at { ... }
 })
 
 // Steps:
