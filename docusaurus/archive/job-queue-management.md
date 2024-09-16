@@ -4,7 +4,7 @@ id: job-queue-management
 ---
 :::tip Knowledge Checkpoint
 We think it would be best if you have a clear understanding of these concepts before reading this documentation: 
-- [Job Monitoring Dashboard](../docs/docs/monitoring-dashboard-intro)
+- [Job Monitoring Dashboard](/docs/monitoring-dashboard-intro)
 :::
 
 
@@ -145,7 +145,7 @@ Below is the current list of queues (and their default slots, i.e. number of job
 
 Please note that these limitations of your tenant might be slightly different from the list above if we have already increased the concurrent worker for you. If you want to know your default slots for specific job queues, please contact us via [support@holistics.io](mailto:support@holistics.io).
 
-If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index.md) for more information.
+If you want to enabled our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index) for more information.
 
 ## Reasons that cause slow jobs
 

@@ -2,6 +2,13 @@
 title: "Data Modeling"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 _This is an old modeling page. Please refer to [the new modeling page](/docs/modeling/)_
 
 Data modeling refers to the process of applying business logic to make sense of physical data. This process aims to:

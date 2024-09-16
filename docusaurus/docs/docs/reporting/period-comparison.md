@@ -1,5 +1,6 @@
 ---
-title: "Period Comparison"
+title: "Period-over-period Comparison"
+sidebar_label: "Period Comparison"
 description: "Compare a time period with another time period easily with Holistics BI"
 slug: /docs/period-comparison
 ---

@@ -3,6 +3,14 @@ title: "Commenting System"
 description: "Holistics offers a commenting system that enables users to provide feedback, ask questions, and discuss results directly on reports and dashboards"
 id: commenting-on-reports-and-dashboards
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 You can comment directly on reports/dashboards to ask questions, provide information or discuss the results.
 
 Anyone with access to a Report/Dashboard can see its comments

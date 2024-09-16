@@ -26,6 +26,7 @@ module.exports = {
     "https://fonts.googleapis.com/icon?family=Material+Icons",
   ],
   themeConfig: {
+    image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
     hubspot: {
       accountId: 7231626,
     },
@@ -91,7 +92,7 @@ module.exports = {
           to: '/guides/',
           label: 'Guides',
           // activeBasePath: 'guides',
-          activeBaseRegex: 'guides|best-practices|tutorials|faqs',
+          activeBaseRegex: '^/(guides|best-practices|tutorials|faqs)',
           position: 'left',
         },
         {
@@ -233,26 +234,15 @@ module.exports = {
         id: 'GTM-P8VLLZP',
       }
     ],
-    [
-      path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
-      {
-        selector: '.markdown img'
-      }
-    ],
+    path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
     async function scrollSidebarIntoView(context, options) {
       return {
         name: 'scroll-sidebar-into-view',
-        injectHtmlTags ({content}) {
-          return {
-            postBodyTags: [`<script>
-               function scrollSidebarToActiveItem () {
-                  const activeItem = document.querySelector('.menu__link.menu__link--active');
-                  if (activeItem) activeItem.scrollIntoViewIfNeeded();
-               }
-               setTimeout(scrollSidebarToActiveItem, 500);
-            </script>`],
-          };
-        },
+        getClientModules () {
+          return [
+            require.resolve('./plugins/scrollToActiveItem.ts'),
+          ];
+        }
       };
     },
   ],

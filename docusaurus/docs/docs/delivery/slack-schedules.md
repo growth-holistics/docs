@@ -1,6 +1,6 @@
 ---
 title: "Export to Slack"
-sidebar_label: "Push to Slack"
+sidebar_label: "Send to Slack"
 
 ---
 

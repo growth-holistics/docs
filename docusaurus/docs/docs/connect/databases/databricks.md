@@ -66,7 +66,7 @@ While Holistics can execute queries on data warehouse in a legacy Hive metastore
 Suggested Solutions/Workarounds:
     
 - Databricks recommends migrating tables managed by the Hive metastore to the Unity Catalog metastore. Guidelines for this process can be found [here](https://docs.databricks.com/en/data-governance/unity-catalog/migrate.html).
-- Although fetching the database schema is not possible, users can construct the modeling by creating [Query Models](https://docs.holistics.io/as-code/aml/query-model). However, creating [Table Models](https://docs.holistics.io/as-code/aml/table-model) will not be feasible without the database schema.
+- Although fetching the database schema is not possible, users can construct the modeling by creating [Query Models](/as-code/aml/query-model). However, creating [Table Models](/as-code/aml/table-model) will not be feasible without the database schema.
 
 ### How to query tables from multiple catalogs in Databricks?
 
@@ -74,7 +74,7 @@ Databricks supports querying across multiple catalogs using a [three-level names
 
 **Workaround**: 
 
-Assuming your current catalog (in DataSource connection form) is catalog1, and you want to join with data in catalog2, create a Query Model that refers to tables in Catalog2. Create a [Query Model](https://docs.holistics.io/docs/query-models) instead of a 'table model' to link to your database table:
+Assuming your current catalog (in DataSource connection form) is catalog1, and you want to join with data in catalog2, create a Query Model that refers to tables in Catalog2. Create a [Query Model](/docs/query-models) instead of a 'table model' to link to your database table:
 
 ```jsx
 Model catalog2 {
@@ -99,4 +99,4 @@ Note: Ensure you have [USE CATALOG](https://docs.databricks.com/en/sql/language-
 There are some common reasons:
     
 - Databricks has a feature to [terminate the database/cluster after it goes idle](https://docs.databricks.com/en/clusters/clusters-manage.html#automatic-termination). After termination, a new query may take a few **minutes** to [restart](https://docs.databricks.com/en/clusters/clusters-manage) the database before execution.html#cluster-autostart-for-jobs-and-jdbcodbc-queries) the database first before actually getting executed.
-- You can also check out **[Common reasons that make your report job slow](https://docs.holistics.io/docs/report-performance#common-reasons-that-make-your-report-job-slow)** documentation.
+- You can also check out **[Common reasons that make your report job slow](/docs/report-performance#common-reasons-that-make-your-report-job-slow)** documentation.

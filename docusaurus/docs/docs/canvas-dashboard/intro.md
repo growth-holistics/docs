@@ -1,12 +1,13 @@
 ---
 title: "Canvas Dashboard"
 description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
-sidebar_label: Introduction
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::info
-Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
+Canvas Dashboard is the new dashboard feature, replacing the deprecating [grid-based dashboard](/docs/dashboards/dashboards.md).
+
+Canvas Dashboard is available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
 :::
 
 ## Introduction
@@ -25,7 +26,7 @@ Canvas Dashboard helps you create versatile and interactive data presentations. 
 Canvas Dashboard contains a collection of Analytics Blocks on a plain canvas. There are three analytics block types: [Text](#text-block), [Visualization](#visualization-block), and [Interactive Controls](#control-block) (such as Filters, Period Comparisons, and Date Drills). Together, analytics blocks allow you to present, engage with, and enhance the context of your data in a robust way.
 
 ### Text Block
-Text blocks allow you to incorporate context and information to your Canvas Dashboard. They are Markdown-supported, which should serve your most common formatting requirements. For more information, you can refer to [Text widget](/docs/widget-types#text-widget).
+Text blocks allow you to incorporate context and information to your Canvas Dashboard. They are Markdown-supported, which should serve your most common formatting requirements.
 
 ### Visualization Block
 Visualization blocks allow you to add basic visualizations and custom charts to Canvas Dashboard. Each block contain a single visualization. A canvas dashboard can have multiple visualization blocks created from different datasets. For more information, you can refer to [Visualizations](/docs/visualizations/).
@@ -33,22 +34,22 @@ Visualization blocks allow you to add basic visualizations and custom charts to 
 ### Control Block
 Interactive Control blocks include Filters, Period Comparisons, and Date Drills that can be used to manipulate data and add interactivity to your Canvas Dashboard. For more information, you can refer to [Filter](/docs/filters/), [Period Comparison](/docs/period-comparison), [Date Drill](/docs/date-drills).
 
+### Reused Block
+Reused Blocks are Analytics Blocks that are explicitly defined as-code. Normally you would leverage our visual editor to develop your Canvas Dashboard, and Holistics generates the code under the hood. But there are use cases when you would want to define Analytics Blocks as-code yourself. For more information, you can refer to [Reused blocks](/docs/canvas-dashboard/reusable-components#reused-blocks).
+
 ## FAQs
 ### How can I get access to the Canvas Dashboard?
 
-Canvas Dashboard is in Beta development phase. To get access:
+Canvas Dashboard is available to customers using Holistics 4.0. [Check your current version here](/docs/product-versions/check-version).
 
-- Ensure you are using Version 4.0. [Check your current version here](/docs/product-versions/check-version)
-- Sign up for the beta program by filling out the form: [Canvas Dashboard Early Interest Form](https://form.jotform.com/232952418893467)
-
-### What’s the difference between Canvas Dashboard and Dashboard 3.0?
+### What’s the difference between Canvas Dashboard and Dashboard (Legacy)?
 
 <table style={{width: '100%', tableLayout: 'auto'}}>
   <thead>
     <tr>
       <th></th>
       <th>Canvas Dashboard</th>
-      <th>Dashboard 3.0</th>
+      <th><a href="/docs/dashboards">Dashboard (Legacy)</a></th>
     </tr>
   </thead>
   <tbody>
@@ -100,8 +101,8 @@ Canvas Dashboard is in Beta development phase. To get access:
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Drill-through</td>
-      <td>Coming soon in Q3 2024</td>
-      <td>Support Drill-through between multiple Dashboards 3.0</td>
+      <td>Support Drill-through between multiple Canvas Dashboards</td>
+      <td>Support Drill-through between multiple Dashboards (Legacy)</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Export</td>
@@ -126,7 +127,7 @@ Canvas Dashboard is in Beta development phase. To get access:
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Private dashboards</td>
-      <td>Not available yet</td>
+      <td>Not supported</td>
       <td><strong>Admin, Analyst, and Explorer</strong> can create new dashboards in private workspace</td>
     </tr>
   </tbody>

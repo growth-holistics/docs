@@ -1,11 +1,16 @@
 ---
-title: 'exact_grains'
+title: 'dimensionalize (previously exact_grains)'
 description: 'AQL Syntax: always evaluate an expression using certain grains; Dimensionalized Measure'
-slug: '/as-code/reference/exact-grains'
+slug: '/as-code/reference/dimensionalize'
 ---
 
+:::info
+We have renamed `exact_grains` to `dimensionalize` to align with how the function is used in practice. 
+While we will continue to support `exact_grains` for backward compatibility, please use `dimensionalize` to ensure that your code is readable.
+:::
+
 ## Definition
-Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `exact_grains` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---exact_grains) and [cohort analysis](/as-code/guides/aql-cohort-analysis).
+Evaluate an expression using a specific Level of Detail (LoD) context, regardless of the outer context. You can use `dimensionalize` for use cases like [dimensionalized measure](/as-code/amql/level-of-detail#use-case-3-involving-a-fixed-lod---dimensionalize) and [cohort analysis](/as-code/guides/aql-cohort-retention).
 
 :::caution
 This is only allowed in the definition of a Dimension, and not elsewhere.
@@ -15,19 +20,19 @@ This is only allowed in the definition of a Dimension, and not elsewhere.
 **Syntax**
 
 ```jsx
-exact_grains(measure, dimension, ...)
+dimensionalize(measure, dimension, ...)
 ```
 
 ```jsx title="Examples"
 dimension order_value {
   description: "Total order value of this user"
-  definition: @aql exact_grains(sum(order_items.order_value), users.id) ;;
+  definition: @aql dimensionalize(sum(order_items.order_value), users.id) ;;
 }
 
 // with pipe
 dimension order_value {
   description: "Total order value of this user"
-  definition: @aql sum(order_items.order_value) | exact_grains(users.id) ;;
+  definition: @aql sum(order_items.order_value) | dimensionalize(users.id) ;;
 }
 ```
 
@@ -37,7 +42,7 @@ dimension order_value {
 - `measure`: A measure that you want to evaluate against a specific LoD context.
 - `dimension` (**repeatable**): A dimension that you want to use as the LoD context.
 
-**Returns**
+**Output**
 
 A new dimension 
 
@@ -47,7 +52,7 @@ The following example creates a dimension `customer_lifetime_value`, by dimenson
 ```jsx
 dimension customer_lifetime_value {
   ...
-  definition: @aql sum(orders.amount) | exact_grains(users.id) ;;
+  definition: @aql sum(orders.amount) | dimensionalize(users.id) ;;
 } 
 ```
 Total orders *amount* of this *user* equal to *customer lifetime value* field

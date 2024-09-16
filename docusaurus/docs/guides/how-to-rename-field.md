@@ -2,15 +2,22 @@
 title: "How to rename a field name or field values?"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 Some things that happen commonly are that you want to rename a field or rename the field values;  so that they can be displayed as end-user friendly results.
 
 In this guide, I will walk you through the approaches to do that.
 
 ## Case #1: Rename or change a field name
 
-You could customize [field labels](/docs/add-metadata#field-label) to affect how field names appear in the *Reporting tab; the change does not affect the database itself.* 
+You could customize field labels to affect how field names appear in the *Reporting tab; the change does not affect the database itself.* 
 
-*For example*, you want to display label of legends as **`A`, `B`, `C`** insteading of 'A Running Total', 'B Running Total' and 'C Running Total’.
+*For example*, you want to display label of legends as **`A`, `B`, `C`** instead of 'A Running Total', 'B Running Total' and 'C Running Total’.
 
 <img alt="Rename or change a field name" title="" src="https://cdn.holistics.io/docs/guides/rename-field/rename_field.png" width="2000" height="1059" />
 

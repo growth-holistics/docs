@@ -5,9 +5,8 @@ slug: use-drill-through
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Holistics Dashboard concept](../docs/dashboard-intro)
-- [Dashboard component: Report Widgets](../docs/widget-types#report-widget)
-- [Dashboard component: Filters](../docs/filters)
+- [Dashboard](/docs/dashboards)
+- [Dashboard component: Filters](/docs/filters)
 :::
 
 In the previous tutorials, we have created the `Movies Statistics Overview` dashboard which gives an overview of the whole movie industry.

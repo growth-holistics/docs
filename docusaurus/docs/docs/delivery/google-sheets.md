@@ -1,6 +1,6 @@
 ---
 title: "Export Reports to Google Sheets"
-sidebar_label: "Push to Google Sheets"
+sidebar_label: "Send to Google Sheets"
 description: "Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet."
 ---
 
@@ -27,7 +27,7 @@ In the dashboard view page, click on **Export > <span class="material-icons">da
 <img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/step1.png" width="4560" height="2608" />
 
 :::info Note
-You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](https://docs.holistics.io/docs/permission-system).
+You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/permission-system).
 :::
 
 ### 2. Authorizing Holistics to Export to your Google Account

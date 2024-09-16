@@ -2,6 +2,7 @@
 title: "Embedded Analytics - General Settings"
 sidebar_label: "General Settings"
 description: "Configure export settings for your Embedded Analytics"
+image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 ---
 
 ## Introduction

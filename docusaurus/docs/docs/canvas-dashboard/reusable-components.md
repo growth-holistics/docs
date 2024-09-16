@@ -7,7 +7,8 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 
 With Canvas Dashboard, you can define reusable visuals and components within the dashboard. This doc goes through a simple example to demonstrate the reusability capability.
 
-## The Setup
+## Reusable Component Example
+### The Setup
 
 Let's say you have a dashboard with the following syntax:
 
@@ -62,7 +63,7 @@ Dashboard {
 }
 ```
 
-## Reusing Block and Filters
+### Reusing Block and Filters
 You can reuse block and filter with [AML Constant](/as-code/aml/constant) like so:
 ```tsx title="my_reusable_blocks.aml"
 const myviz = VizBlock {
@@ -100,7 +101,7 @@ Dashboard {
 }
 ```
 
-## Parameterizing components
+### Parameterizing components
 You can also use [Func](/as-code/aml/func) to parameterize your component, like so:
 ```tsx title="my_functions.aml"
 Func myvizBlockWithDataset(dataset: String) {
@@ -127,3 +128,21 @@ Dashboard {
 ...
 }
 ```
+
+## Reused blocks
+
+A **Reused Block** is an Analytics Block that is explicitly and programmatically defined by users to be used in Canvas Dashboards.
+
+### Why do you need Reused Blocks?
+Normally, when you use the Visual Editor to develop Canvas Dashboards, Holistics takes care of code generation under the hood to ensure that the generated code correctly reflects how your dashboard works. There are multiple ways to programmatically achieve the same outcome, so we pick a particular path to generate code so that you don't have to worry about it.
+
+But there are cases where you may want to explicitly define Analytics Blocks as-code yourself:
+- [Build Reusable Components in Canvas Dashboard](/docs/canvas-dashboard/reusable-components)
+- [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)
+- [Build Reusable Dashboards for Multiple Clients](/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients)
+
+### What happens when you define Reused Blocks?
+
+When you explicitly define an Analytics Block as a reusable piece of code, it becomes a **Reused Block** which cannot be edited using the Visual Editor. You must switch to code mode and edit the code yourself. This behavior aims to avoid accidentally replacing user-defined code with auto-generated code.
+
+<img alt="aml-reused-block-cannot-be-edited-in-visual-editor" title="aml-reused-block-cannot-be-edited-in-visual-editor" src="https://cdn.holistics.io/product/aml-reused-block-cannot-be-edited-in-visual-editor-20240906-251.png" width="2126" height="1622" />

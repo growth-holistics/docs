@@ -3,20 +3,26 @@ title: "Storage Mode"
 id: storage-mode
 ---
 
-(Merged to [Storage Settings](/docs/storage-settings.md))
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+<!-- Merged to [Storage Settings](/docs/storage-settings) -->
 
 When loading data from another source to or materializing a SQL Model in your data warehouse, there are 4 types of storage mode including:
 
-- [Full](storage-mode.md#full)
-- [Append](storage-mode.md#append)
-- [Incremental](storage-mode.md#incremental)
-- [Upsert](storage-mode.md#upsert)
+- [Full](storage-mode#full)
+- [Append](storage-mode#append)
+- [Incremental](storage-mode#incremental)
+- [Upsert](storage-mode#upsert)
 
 ## Configure Storage Settings
 
 At this moment, Storage Settings are enable for Import Model or when you want to materialize/store a SQL model in your Data Warehouse.
 
-For more details, please refer to [Storage Settings](storage-settings.md)
+For more details, please refer to [Storage Settings](storage-settings)
 
 ## Full
 
@@ -72,7 +78,7 @@ This should be used if your data is large, but past records do not change. New r
 - **Advice (when to use):**
     - Source data tables have millions, or even billions, of rows.
     - The transformations on the source data are computationally expensive (that is, take a long time to execute), for example, complex Regex functions, or UDFs are being used to transform data.
-    - Only use this if your past data doesn't change. If there are changes in past record, you should refer to [Upsert](storage-mode.md#upsert).
+    - Only use this if your past data doesn't change. If there are changes in past record, you should refer to [Upsert](storage-mode#upsert).
 
 ## Upsert
 

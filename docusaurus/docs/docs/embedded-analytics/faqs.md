@@ -2,6 +2,7 @@
 title: "Embedded Analytics - FAQs"
 sidebar_label: "FAQs"
 description: "Embedded Analytics frequently asked questions"
+image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 ---
 
 ## I cannot embed Holistics within my localhost site
@@ -57,7 +58,7 @@ This is the default behavior of Holistics, but you can easily configure the embe
 
 Since Holistics needs to render the dashboards in your websites, there are some default rules applied to prevent Holistics from taking controls of your websites, and "copying" is one of the rules. These rules are implicitly specified by Web Standards to make the web safer.
 
-To enable copying, you need to add `allow="clipboard-read"` to the embedded HTML code of the embedded iframe. Considering the example [here](/docs/embedded-analytics/index.md#sample-code), the HTML iframe with copying enabled should look like this:
+To enable copying, you need to add `allow="clipboard-read"` to the embedded HTML code of the embedded iframe. Considering the example [here](/docs/embedded-analytics#sample-code), the HTML iframe with copying enabled should look like this:
 
 ```html
 <iframe

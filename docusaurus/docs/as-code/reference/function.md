@@ -14,6 +14,7 @@ Here are the main function types of AQL:
 | [Logical Functions](/as-code/reference/logical-functions) | Return value based on some logical conditions such as and, or, not, in, etc. |
 | [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
 | [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions) | Make working with null and zero values easier |
+| [Miscellaneous Functions](/as-code/reference/miscellaneous-functions) | Other functions that don't fit into the above categories |
 
 
 
@@ -22,10 +23,10 @@ Table functions transform an input table expression into an output table result.
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [select](/as-code/reference/select.md)  | `select(table, field)` | Selects the fields to be returned in the query result. |
-| [group](/as-code/reference/group.md)  | `group(table, field)` | Groups the result set by the specified field(s). |
-| [filter](/as-code/reference/filter.md)  | `filter(table, field)` | Filters and return the results that satisfy the conditions |
-| [unique](/as-code/reference/unique.md) | `unique(table, field)` | Returns the unique values of the specified field(s). |
+| [select](/as-code/reference/select)  | `select(table, field)` | Selects the fields to be returned in the query result. |
+| [group](/as-code/reference/group)  | `group(table, field)` | Groups the result set by the specified field(s). |
+| [filter](/as-code/reference/filter)  | `filter(table, field)` | Filters and return the results that satisfy the conditions |
+| [unique](/as-code/reference/unique) | `unique(table, field)` | Returns the unique values of the specified field(s). |
 
 
 ### Metric Functions
@@ -36,7 +37,7 @@ Metric functions transform an input metric expression into another metric expres
 | [where](/as-code/reference/where) | `where(measure, condition)` | Apply condition(s) to original measure|
 | [eval](/as-code/reference/eval) | `eval(measure, metric_function)` | Apply metric function(s) to modify the original measure|
 | [exclude, exclude_grains, of_all](/as-code/reference/of_all)  | `exclude_grains(measure, model, dim)`<br /> <br />`of_all(expression, model, dim)`  | Exclude dimension(s) from a measure calculation|
-| [exact_grains](/as-code/reference/exact-grains) | `exact_grains(measure, model, dim)` | Choose exact dimension(s) for this measure calculation |
+| [dimensionalize](/as-code/reference/dimensionalize) | `dimensionalize(measure, model, dim)` | Choose exact dimension(s) for this measure calculation |
 | [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
 | [exact_period](/as-code/reference/exact-period) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
 | [relative_period](/as-code/reference/relative-period) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
@@ -68,7 +69,7 @@ Aggregation functions group values of multiple rows into a single summary value.
 Logical Functions return value based on some logical conditions such as and, or, not, in, etc.
 
 :::info
-Except for `case when` function, the rest of the logical functions are only available in [**Business Calculation**](/docs/business-calculation.md) due to legacy usage. Logical slice-and-dice can also be achieved by using [**AQL Operator**](/as-code/reference/operator.md)
+Except for `case when` function, the rest of the logical functions are only available in [**Business Calculation**](/docs/business-calculation) due to legacy usage. Logical slice-and-dice can also be achieved by using [**AQL Operator**](/as-code/reference/operator)
 :::
 | Function | Syntax | Purpose |
 | --- | --- | --- |
@@ -97,9 +98,17 @@ Time intelligence functions process date/time value such as truncating a timesta
 ### [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions)
 Null/Zero handling functions make working with null and zero values easier.
 
+| Function                                                              | Syntax                             | Purpose                                                                                                                       |
+|-----------------------------------------------------------------------|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| [coalesce](/as-code/reference/null-and-zero-functions#coalesce)       | `coalesce(value1, value2, [,...])` | returns the first non-null value in a list                                                                                    |
+| [nullif](/as-code/reference/null-and-zero-functions#nullif)           | `nullif(expr1, expr2)`             | returns NULL if two expressions are equal, otherwise, it returns the first expression.                                        |
+| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)`      | Equivalent to the division granulity operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
+
+### [Miscellaneous Functions](/as-code/reference/miscellaneous-functions)
+Other functions that don't fit into the above categories.
+
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [coalesce](/as-code/reference/null-and-zero-functions#coalesce) | `coalesce(value1, value2, [,...])` | returns the first non-null value in a list |
-| [nullif](/as-code/reference/null-and-zero-functions#nullif) | `nullif(expr1, expr2)` | returns NULL if two expressions are equal, otherwise, it returns the first expression. |
-| [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)` | Equivalent to the division granulity operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
-
+| [cast](/as-code/reference/miscellaneous-functions#cast) | `cast(value, type)` | Converts a value to a specified data type. |
+| [concat](/as-code/reference/miscellaneous-functions#concat) | `concat(value1, value2, [,...])` | Concatenates two or more strings. |
+| [is_at_level](/as-code/reference/miscellaneous-functions#is_at_level) | `is_at_level(dimension)` | Returns true if the LoD context contains the specified dimension. |

@@ -4,7 +4,7 @@ description: "Empower your Holistics codebase with Git. Perform code branching a
 ---
 
 :::info
-This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://www.jotform.com/231550219234044) if you want access to Holistics 4.0.
+This feature is only available on Holistics 4.0 (Analytics As-Code). [Learn more](/docs/as-code/3.0-to-4.0-migration.md) about migrating.
 :::
 
 :::tip Knowledge Checkpoint
@@ -18,14 +18,14 @@ This section assumes that you are familiar with Git and Version Control concepts
 
 In Holistics, all of your analytics code are **version-controlled with Git**. This means you can enjoy the benefits of Git within the Holistics development environment, such as:
 
-- **Isolated Environment:** Multiple data builders can work on different code branches without blocking each other.
-- **Audit logging:** Keeping track of the changes made to your analytics code base, knowing who modified what, 
-- **Applying code review procedure** to double-check, approve and disapprove changes. Deploy only when you are confident with your changes.
-- **"Time-travelling":** Reverting to a previous version in case something bad happens.
+- **Isolated environment:** Multiple data builders can work on different code branches without blocking each other
+- **Audit logging:** Keeping track of the changes made to your analytics code base, knowing who modified what
+- **Applying code review procedure** to double-check, approve and disapprove changes. Deploy only when you are confident with your changes
+- **"Time-traveling":** Reverting to a previous version in case something bad happens
 
-The basic features of Git are made accessible via the friendly graphical interface of of **AML Studio**. On the other hand, advanced users still have access to all underlying Git features by using the command line.
+The basic features of Git are made accessible via the friendly graphical interface of **AML Studio**. On the other hand, advanced users still have access to all underlying Git features by using the command line.
 
-![](https://cdn.holistics.io/docs/aml/40-homescreen.png)
+![](https://cdn.holistics.io/product/modeling-aml-studio-ui-1-20240904-243.png)
 
 ## Enable Git Work Flow
 
@@ -33,7 +33,7 @@ Simply go to Modeling 4.0 > Settings tab > click "Enable Git Workflow".
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/enable-git-workflow.png" width="832" height="275" />
 
-By default, Holistics will use a **System Repository** to keep track of code changes. You can also [connect to an external repository](/docs/git-version-control/external-git) that you manage yourself.
+By default, Holistics will use the **Holistics Repository** to keep track of code changes. You can also [connect to an external repository](/docs/git-version-control/external-git) that you manage yourself.
 
 ## High-level Workflow
 
@@ -47,9 +47,9 @@ A typical workflow in AML Studio involves the following operations:
 
 3. **Make changes & record changes**: After making changes in your code base, you need to **Commit and Push** to record the changes to your code base. You can easily **abort the changes** that you have not committed, or even [**restore**](/docs/git-version-control/version-restore) a previously committed version.
 
-4. [**Validate Reports**](/docs/development/reporting-validation): Before deploying your new changes to Production, it is advisable to use the **Report Validation** feature to check if the changes have broken any downstream reports.
+4. [**Validate Reports**](/docs/development/reporting-validation): Before publishing your new changes to Production, it is advisable to use the **Report Validation** feature to check if the changes have broken any downstream reports.
 
-5. [**Deploy**](/docs/development/dev-prod-mode): After you have [**validated**](/docs/development/reporting-validation) your code and committed all changes, click **Deploy to production** to make your new and updated models & datasets available to end-users.
+5. [**Publish**](/docs/development/dev-prod-mode): After you have [**validated**](/docs/development/reporting-validation) your code and committed all changes, click **Publish** to deploy your changes to Production, and so available to end-users.
 
 In reality, the development workflow may not be so straight-forward. Here are some other operations that you may need to know about:
 
@@ -61,34 +61,39 @@ In reality, the development workflow may not be so straight-forward. Here are so
 
 The version control feature of Holistics is powered by **Git**. Behind the scenes, Holistics tracks analytics code changes with one of the following:
 
-- **System Repository**: A Git repository that Holistics maintains internally on the server.
-- **User Repository**: A Holistics-managed repository for each user.
+- **Holistics (System) Repository**: A Git repository that Holistics hosts and maintains internally on the server.
 - **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
 
-You can either use Holistics' default repository, or [connect to your own external Git repository](/docs/git-version-control/external-git):
+The Holistics Repository is in use by default. However, once you have [connected to your own external Git repository](/docs/git-version-control/external-git), Holistics will only use the external one.
+
+![](https://cdn.holistics.io/product/modeling-repo-concept-1-20240904-238.png)
 
 <details open><summary><b>Without External Git repository</b></summary>
 <p>
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/aml/without-external.png" width="1280" height="823" />
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-without-external-git-1-20240904-239.png" width="2014" height="684" />
 </p>
 </details>
 
-<details open><summary><b>With External Git repository - Work on your local machine</b></summary>
+<details open><summary><b>With External Git repository</b></summary>
 <p>
 
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-with-external-git-1-20240904-240.png" width="2094" height="1286" />
+
+</p>
+</details>
+
+<!-- <details open><summary><b>With External Git repository - Work on your local machine</b></summary>
+<p>
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/local-machine.png" width="8052" height="2256" />
-
 </p>
-</details>
+</details> -->
 
-<details open><summary><b>With External Git repository - Work on Holistics Cloud Editor </b></summary>
+<!-- <details open><summary><b>With External Git repository - Work on Holistics Cloud Editor </b></summary>
 <p>
-
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/cloud-editor.png" width="6039" height="1692" />
-
 </p>
-</details>
+</details> -->
 
 <!-- ## How it works
 

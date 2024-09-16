@@ -3,6 +3,13 @@ title: "Migrating to Holistics 3.0"
 slug: /docs/migrate-to-v3/
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 :::info 
 To request an upgrade to **Holistics 3.0**, please fill in this [form](https://form.jotform.com/210551703814448).
 :::

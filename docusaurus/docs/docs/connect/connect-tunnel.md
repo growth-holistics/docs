@@ -10,14 +10,22 @@ import TabItem from '@theme/TabItem';
 
 If your database is behind a firewall/closed network you don't want to modify any firewall rules, you can consider setting up a reverse SSH tunnel.
 
-This will open a dedicated secure connection from your [bastion server](https://en.wikipedia.org/wiki/Bastion_host) to our tunnel server. This way, all connections to your DB will look as if it originates from your bastion server, and all data transfer will securely go through the tunnel.
+This will open a dedicated secure connection from within your private network to our Holistics network. Holistics BI will connect to the your database via this active secure connection (tunnel).
+
+In term of security:
+- **No Exposing of Private Network:** This method doesn't require customers to expose any database/server to the public internet (e.g either via IP whitelisting or changing firewall rules). Not even the server that runs the tunnel script.
+- **Data Encryption in Transit:** Data transferring between the connection is encrypted
+
+## Setting Up
 
 Holistics provides 2 methods to set up reverse SSH tunnels:
-* Automated tunnel script generation
-* Manual step-by-step
+* Automated Script
+* Manual Setup
 
-Unless you have special requirements or configurations, we strongly recommend you follow the automated tunnel script generation right below.
-## Tunnel servers
+Unless you have special requirements, we strongly recommend you follow the automated tunnel script generation right below.
+
+## Tunnel Servers
+
 Holistics provides tunnel service from these tunnel servers according to your region:
 * For [APAC](https://secure.holistics.io): tunnel.holistics.io / apac-tunnel.holistics.io
 * For [EU](https://eu.holistics.io): eu-tunnel.holistics.io

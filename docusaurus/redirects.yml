@@ -5,6 +5,9 @@ redirects:
   # NOTICE:
   # Please add new redirects at the end of the doc.
 
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
+
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
     dst: /release-notes/2023-10-dashboards-as-code-demo
@@ -895,7 +898,7 @@ redirects:
     dst: /docs/embedded-analytics/controls-settings
 
   - src: /docs/how-to-embed-your-holistics-dashboard
-    dst: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+    dst: /docs/embedded-analytics
 
   # Jun 2024: Security & Legal Compliance section update
   - src: /docs/security-and-compliance
@@ -1109,6 +1112,9 @@ redirects:
   - src: /as-code/canvas-dashboard/intro-canvas-dashboard
     dst: /docs/canvas-dashboard/intro
 
+  - src: /docs/canvas-dashboard
+    dst: /docs/canvas-dashboard/intro
+
   - src: /as-code/canvas-dashboard
     dst: /docs/canvas-dashboard/intro
 
@@ -1150,3 +1156,17 @@ redirects:
 
   - src: /as-code/guides/aql-cohort-analysis
     dst: /as-code/guides/aql-cohort-retention
+
+  - src: /as-code/reference/exact-grains
+    dst: /as-code/reference/dimensionalize
+
+  # Sep 2024: Fix Reporting Validation broken doc link
+  - src: /as-code/reporting-validation
+    dst: /docs/development/reporting-validation
+
+  # Update embedded analytics docs
+  - src: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+    dst: /docs/embedded-analytics
+
+  - src: /docs/embedded-analytics/ea-authentication
+    dst: /docs/embedded-analytics/security#authentication

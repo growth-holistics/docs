@@ -16,7 +16,7 @@ description: "Underlying principles and philosophy behind how AMQL is designed"
 - In the future, AMQL will also include a built-in testing system that allows analytics logic to be properly tested before deploying to production.
 
 ## Developer experience
-- It is 2023 and data analysts should expect their analytics logic code to have excellent developer experience like their programming language counterparts with features such as:
+- It is 2024 and data analysts should expect their analytics logic code to have excellent developer experience like their programming language counterparts with features such as:
     - Smart syntax highlighting
     - Auto-completion and suggestion
     - Automated refactoring

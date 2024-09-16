@@ -1,12 +1,13 @@
 ---
-title: 'keep'
-description: 'AQL syntax: always evaluate expression with certain dimensions or grains'
+title: 'keep_grains'
+description: 'AQL syntax: Evaluate a metric against specific grain(s)/dimension(s), excluding others.'
 slug: '/as-code/reference/keep'
 ---
 
-:::warning Warning
-This doc is still in construction.
-:::
+### Definition
+
+The `keep_grains()` function is used when you want your metric to **only be evaluated against some specific grain(s)/dimension(s)**, excluding any other dimensions presented in the query. If the specified grain(s) are not included in the query, the metric will be **evaluated against the whole dataset**. Note that **all filters applied on the excluded dimensions are also ignored**.
+
 
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
@@ -14,23 +15,28 @@ This documentation assumes you are familiar with the following concepts:
 - [Context](/as-code/amql/aql-concepts-context)
 :::
 
-### Definition
+### Syntax
 
 ```jsx
-keep(expression, Dimension | Model, Dimension | Model, ...) -> expression
-(aliases: keep_grains)                                 
+keep_grains(metric, model, ..., dimension, ...)
 ```
 
-<!-- TODO: Rephrase this definition -->
-The `keep()` function is used when you are defining a Measure, and you want an aggregation expression to **only be evaluated against some specific grain(s)/dimension(s)**, when your exploration includes both the grains that you want to aggregate to, and the grains that you want to exclude.
+```jsx title="Examples"
+keep_grains(users.total_spent, users.email)
+users.total_spent | keep_grains(users.email)
 
-*Parameters*:
+keep_grains(users.total_spent, users)
+users.total_spent | keep_grains(users)
+```
 
-- **expression**: the expression that you want to evaluate
-- **Dimension | Model**: the grain or grains that you want your expression to always be evaluated with. If the grain is a model, then the function will keep all the dimensions in that model. If the grain is a dimension, it must be written in the field reference form (like `orders.status`)
+**Input**:
+- `metric`: An AQL Metric
+- `model` **(optional, repeatable)**: The model that contains the dimensions that you want to keep. If a model is specified, the function will keep all the dimensions in that model.
+- `dimension` **(optional, repeatable)**: The dimension that you want to keep. If a dimension was not specified here, it will be ignored.
 
-*Returns:*
-Expression
+**Output:**
+
+A metric that was only evaluated against **at most** the specified grain(s)/dimension(s).
 
 ### Behaviors
 
@@ -40,12 +46,15 @@ Let's say that you have defined a measure called `total_spent` in side model `us
 
 ```jsx
 Model users {
-    dimension id {}
-    dimension name {}
-    dimension email {}
-    measure total_spent {
-        definition: @aql sum(order_items.order_value) | keep_grains(users.email) ;; // Use a specific field as the dimension to keep
-    }
+  dimension id {}
+  dimension name {}
+  dimension email {}
+  measure total_spent {
+    definition: @aql
+      // Use a specific field as the dimension to keep
+      sum(order_items.order_value) | keep_grains(users.email)
+    ;;
+  }
 }
 ```
 
@@ -157,26 +166,26 @@ Suppose that you have a dataset containing the `order_items` and `users` model:
 
 ```jsx
 Model order_items {
-    dimension user_id {}
-    dimension quantity {}
-    dimension price {}
-    dimension order_status {}
-    
-    dimension order_value {
-        definition: @aql order_items.price * order_items.quantity
-    }
-    
-    measures total_amount {
-        definition: @aql sum(order_items.order_value) ;;
-    }
-    
-    measures total_orders {
-        definition: @aql count_distinct(order_items.order_id) ;;
-    }
+  dimension user_id {}
+  dimension quantity {}
+  dimension price {}
+  dimension order_status {}
+
+  dimension order_value {
+    definition: @aql order_items.price * order_items.quantity
+  }
+
+  measures total_amount {
+    definition: @aql sum(order_items.order_value) ;;
+  }
+
+  measures total_orders {
+    definition: @aql count_distinct(order_items.order_id) ;;
+  }
 }
 
 Model users {
-    dimension full_name {}
+  dimension full_name {}
 }
 ```
     
@@ -192,29 +201,29 @@ The metric will be defined in the ecommerce dataset like this:
 
 ```jsx
 Dataset ecommerce {
-	...
-	
-	models: [order_items, users]
+  ...
+
+  models: [order_items, users]
   relationships: [
     relationship(order_items_ext.user_id > users.id, true)
   ]
 
-	// AOV measure definition
-	measure customer_aov {
-	    label: 'Customer AOV'
-	    type: 'number'
-	    definition: @aql 
-	      (order_items.total_amount * 1.0 / order_items.total_orders) | keep_grains(users) ;;
-	  }
-	
-	// With distributive property, you can also use keep_grains() on each measure:
-	measure customer_aov_dist {
-	    label: 'Customer AOV'
-	    type: 'number'
-	    definition: @aql 
-	      (order_items.total_amount * 1.0 | keep_grains(users)) 
-				/ (order_items.total_orders | keep_grains(users));;
-	  }
+  // AOV measure definition
+  measure customer_aov {
+      label: 'Customer AOV'
+      type: 'number'
+      definition: @aql
+        (order_items.total_amount * 1.0 / order_items.total_orders) | keep_grains(users) ;;
+    }
+
+  // With distributive property, you can also use keep_grains() on each measure:
+  measure customer_aov_dist {
+      label: 'Customer AOV'
+      type: 'number'
+      definition: @aql
+        (order_items.total_amount * 1.0 | keep_grains(users))
+        / (order_items.total_orders | keep_grains(users));;
+    }
 }
 ```
 

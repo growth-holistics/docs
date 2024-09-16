@@ -4,6 +4,16 @@ description: Introducing basic steps to create Metrics in datasets.
 slug: /docs/metrics-in-datasets
 ---
 
+## How to create metrics in datasets
+
+There are two ways to create metrics in datasets:
+- Create metrics via UI in the Data tab.
+- Create metrics as-code in the Code tab.
+
+<img alt="aql-create-dataset-metrics" title="aql-create-dataset-metrics" src="https://cdn.holistics.io/product/aql-create-dataset-metrics-20240911-266.png" width="4166" height="1904" />
+
+Please note that **dataset metrics are persisted to datasets directly**. They can be viewed and used by anyone who has access to these datasets. If you are just exploring different ways to answer a business question, you may want to conside **creating Ad-hoc Fields** instead.
+
 ## Common Metrics use cases
 
 The next step after [defining a Dataset](/docs/datasets) is to add Metrics.

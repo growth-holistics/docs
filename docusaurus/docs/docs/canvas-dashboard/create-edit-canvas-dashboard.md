@@ -5,6 +5,13 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 sidebar_label: Create & Edit Dashboard
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Development workflow
 
 ### High-level Workflow

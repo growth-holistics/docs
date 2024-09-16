@@ -2,6 +2,7 @@
 title: "dbt Core Integration"
 sidebar_label: dbt Core Integration
 description: "This page explains the high level mechanism of dbt integration in Holistics"
+image: "https://cdn.holistics.io/docs/dbt-integration/core/core-high-level-concept.png"
 ---
 
 
@@ -25,7 +26,7 @@ Some of the metadata from dbt that can be presented in Holistics includes Tables
 
 Currently, Holistics only support pushing dbt metadata to Holistics via CLI.
 
-Please follow [this doc](https://docs.holistics.io/docs/holistics-cli) to set up the CLI for Holistics. Make sure you generate an API Access Key and authenticate the CLI with that key.
+Please refer to the [Holistics CLI doc](/docs/holistics-cli) to set up the CLI for Holistics. Make sure you generate an API Access Key and authenticate the CLI with that key.
 
 ### Step 2: Pushing manifest.json file to Holistics
 

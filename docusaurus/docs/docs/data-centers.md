@@ -14,7 +14,7 @@ Holistics currently offers three data centers. All of them are hosted with reput
 
 ## Whitelist Holistics’ Data Center IP Addresses
 
-If you're using [Direct Connection](https://docs.holistics.io/docs/connect/connect-direct) method, you might need to whitelist Holistics' IP addresses to connect properly.
+If you're using [Direct Connection](/docs/connect/connect-direct) method, you might need to whitelist Holistics' IP addresses to connect properly.
 
 Here are the IP addresses to whitelist depending on your data center:
 
@@ -34,7 +34,7 @@ Alternatively, find them in your **Data Source Connection Form.**
 
 <br/>
 
-If you are not sure how to whitelist an IP address, check out our guide [here](connect/ip-whitelisting.md).
+If you are not sure how to whitelist an IP address, check out our guide [here](/docs/connect/ip-whitelisting).
 
 ## How do I know which data center I'm on?
 

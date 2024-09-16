@@ -3,6 +3,13 @@ title: "Creating an Exploration"
 description: "Learn how you can build custom charts and reports through adding fields, setting row limit; and avoid fan-out issue"
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## Start exploring by dragging fields
 
 You can start exploring and building charts/ reports by adding fields from the Data panel to the **Visualization Settings** panel, and click **Get Result**. As you build a chart, you can add as many fields as necessary, and then move those fields around as you explore your data.

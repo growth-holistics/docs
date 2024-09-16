@@ -23,8 +23,8 @@ When interacting with a dashboard filter (selecting operators, filter values...)
 ## Structure of a filter
 
 - **Operator**: specify the comparison type, for example IS, IS NOT...
-- **Value**: the value of the filter. The value you can select/input depends on the [data type](/docs/data-types.md) of the filter.
-- **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years.
+- **Value**: the value of the filter. The value you can select/input depends on the [data type](/docs/data-types) of the filter.
+- **Modifier** (optional): only available for some of the operators in Date filter (for example, `next`, `last` X days/months/years).
 
 ![](https://cdn.holistics.io/docs/readme/f0318e7-Selection_187.png)
 
@@ -47,25 +47,25 @@ In Holistics, filters are divided into two categories:
 
 ![](https://cdn.holistics.io/docs/v3/filters/filter-types.png)
 
-- **[Field filters](/docs/filters/field-filters.md)**: This category of filter gets information from a model field, and will take on the field's data type (Text, Number, Date, True/False)
+- **[Field filters](/docs/filters/field-filters)**: This category of filter gets information from a model field, and will take on the field's data type (Text, Number, Date, True/False)
 - **Manual filters**: This category of filter is not backed by any model fields, and need to be set up manually. This includes:
-  - [Text Filter](/docs/filters/text-filters.md)
-  - [Number Filter](/docs/filters/number-filters.md)
-  - [Date Filter](/docs/filters/date-filters.md)
-  - [True/False Filter](/docs/filters/truefalse-filters.md)
+  - [Text Filter](/docs/filters/text-filters)
+  - [Number Filter](/docs/filters/number-filters)
+  - [Date Filter](/docs/filters/date-filters)
+  - [True/False Filter](/docs/filters/truefalse-filters)
 
 Please follow the links to the docs page for detailed information about each filter type.
 
 ### Field filter or Manual filter?
 
-In general, **Field filters** are recommended because of its ease to set up, and especially when you want to use [Drill-through](/docs/drill-through.md). Field filter's auto-mapping feature is also convenient when most of your dashboard widgets are created from the same dataset and **should be filtered on the same field**. 
+In general, **Field filters** are recommended because of its ease to set up, and especially when you want to use [Drill-through](/docs/drill-through). Field filter's auto-mapping feature is also convenient when most of your dashboard widgets are created from the same dataset and **should be filtered on the same field**. 
 
 On the other hand, **Manual filters** are recommended if your dashboard widgets are created from multiple different datasets, or if you want to be extra-careful when setting up filters. However, Manual filters do not have some convenient features like filter value suggestion or automatic mapping.
 
 
 ## Dashboard filters & Widget filters
 
-As mentioned in the [Data Exploration](/docs/explore-data.md#saving-exploration-as-a-report) docs page, when you save an exploration as a dashboard widget, any filtering condition at the moment will be retained as a widget filter. 
+As mentioned in the [Data Exploration](/docs/explore-data#saving-exploration-as-a-report) docs page, when you save an exploration as a dashboard widget, any filtering condition at the moment will be retained as a widget filter. 
 
 In other words, widget filter is a filtering condition pre-applied to a widget. It will not be overridden by the dashboard filter. Instead, the two filtering conditions will be combined with an AND operator.
 
@@ -86,7 +86,7 @@ Note: Due to the setup, not all widgets are affected by this filter. You can loo
 
 <!-- ## Automatic filter suggestions
 
-By default, in dashboards or data explorations, when a user enters a value in a [text filter](text-filters.md), Holistics will suggest options that match what the user enters.
+By default, in dashboards or data explorations, when a user enters a value in a [text filter](text-filters), Holistics will suggest options that match what the user enters.
 
 ![](https://cdn.holistics.io/docs/readme/c8fa0eb-Filter_Suggestion.gif)
 

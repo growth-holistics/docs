@@ -1,5 +1,5 @@
 ---
-title: "Data Exploration Options"
+title: "Explore Data"
 description: "Explore data with ease in Holistics."
 ---
 
@@ -10,10 +10,6 @@ A grasp of these concepts will help you understand this documentation better:
 
 
 ## Introduction
-
-In Holistics, the two main ways to do ad-hoc data exploration are via Datasets and by SQL.
-
-## Explore with Dataset
 
 Exploring data from a dataset is the starting point toward building a dashboard. Using datasets, users can slice and dice your data with a familiar drag-and-drop interface.
 
@@ -44,7 +40,7 @@ Different field types will have different sets of operators, for example, condit
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operators.png" width="275" height="440" />
 
-For more on basic filtering operations in Holistics, visit the [Filters](/docs/filters/index.md) documentation page
+For more on basic filtering operations in Holistics, visit the [Filters](/docs/filters/index) documentation page
 
 You can also check out the following for more advanced filter features:
 - [Top/Bottom N filter](/docs/top-bottom-n-filter)
@@ -66,7 +62,7 @@ Without a set row limit, Holistics supports up to 1,000,000 rows for Data Explor
 :::
 
 
-## Show Items with No Data
+### Show Items with No Data
 
 When exploring two models with relationships, it is possible that a value in one model may not exist in another model. 
 
@@ -92,6 +88,10 @@ You might also want to check out how to [show rows with no data when applying fi
 
 
 ## Explore with SQL 
+
+:::info
+SQL Editor is only available to **analysts** role.
+:::
 
 Beside the [Dataset](/docs/datasets), Holistics also has the **SQL Editor** as another way to explore your data. This tool is suitable for running simple SQL queries to do ad-hoc analysis, to understand the shape of your data, or to prototype a data model setup. 
 

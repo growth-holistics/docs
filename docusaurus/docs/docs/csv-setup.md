@@ -3,6 +3,14 @@ title: "CSV Setup"
 description: "This page describes how to set up CSV in Holistics"
 id: csv-setup
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 # Model your CSV data
 
 :::warning
@@ -25,7 +33,7 @@ You can click, or simply drag your CSV file into the blank space to upload your 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/dbbf8c8-preview-csv.png" width="892" height="676" />
 
 ## 4. Advance Settings
-From [Advanced Settings](import-models.md#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
+From [Advanced Settings](import-models#advanced-settings) you can modify the destination table from Destination Settings, and control how column types will be cast from Sync Configuration. Please visit the dedicated page for more details.
 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/1252448-sync-config-csv.png" width="888" height="674" />

@@ -7,14 +7,14 @@ Normally database tables and columns are not end-user friendly. Their names can 
 
 Model name is the **unique identifier** of your model within a data warehouse.
 
-* With [Table Models](/docs/table-models.md) created from database tables, the name is automatically generated and cannot be changed.
-* With [Import Models](/docs/import-models.md), the name is automatically generated but you can edit it to your likings when using Data Import.
+* With [Table Models](/docs/table-models) created from database tables, the name is automatically generated and cannot be changed.
+* With [Import Models](/docs/import-models), the name is automatically generated but you can edit it to your likings when using Data Import.
 
   Here I simply click on **Model name** to rename my import model:
 
 ![Rename model](https://res.cloudinary.com/holistics/image/upload/v1586765811/Untitled_1_sxwmjp.png "Rename model")
 
-* As for [Query Model](https://docs.holistics.io/docs/query-models), you can click on the "Input Model Name" box to name a model when you first created it. Please note that Holistics has not supported renaming a transform model after you have created it.  .
+* As for [Query Model](/docs/query-models), you can click on the "Input Model Name" box to name a model when you first created it. Please note that Holistics has not supported renaming a transform model after you have created it.  .
 
 ![Rename model](https://holistics-cdn.s3.amazonaws.com/docs/data_transform/doc-create-transform-model-edit-name.png "Name transform model")
 

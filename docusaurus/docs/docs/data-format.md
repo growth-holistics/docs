@@ -4,7 +4,7 @@ description: "Holistics offers formatting options for custom display needs. User
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Data Exploration](how-data-exploration-works)
+- [Data Exploration](/docs/data-exploration)
 :::
 ## What is a data format?
 
@@ -99,7 +99,7 @@ A Boolean value of either a True or False. We do not support formatting for this
 
 ## Data format
 
-In Holistics, you can set a field’s data format in the **Visualization settings** or in **Data Modeling** layer. Please note that different [Data Types](data-types.md) will have different Data formats.
+In Holistics, you can set a field’s data format in the **Visualization settings** or in **Data Modeling** layer. Please note that different [Data Types](/docs/data-types) will have different Data formats.
 
 ### Data format in Visualization settings
 

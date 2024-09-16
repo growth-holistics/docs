@@ -2,6 +2,14 @@
 title: "Holistics Mechanism"
 id: holistics-mechanism
 ---
+
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 # How Holistics interacts with your data
 
 As shared in [Data Security](/docs/security-compliance/data-security), Holistics does not store a copy of your raw database data - what we save is mainly your metadata. For example, when you save a report, you are essentially saving a set of metadata on Holistics (including report query syntax, title, visualization settings, etc.)

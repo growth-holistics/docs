@@ -56,11 +56,11 @@ The Usage Monitoring dashboard offers several interactive features, which are us
 :::info
 According to our [**Data Rentention Policy**](/docs/data-retention-period), Holistics will retain your data for **180 days** before removing it from the system. Therefore, there will be no usage data prior to this 180-day mark.
 :::
-- You can also use [**Cross-filtering**](https://docs.holistics.io/docs/cross-filtering) feature to interact with the data points.
+- You can also use [**Cross-filtering**](/docs/cross-filtering) feature to interact with the data points.
 
 ### Date-drill 
 
-You can utilize the [Date-drill](https://docs.holistics.io/docs/date-drill) feature to quickly change the time granularity of Usage data as well.
+You can utilize the [Date-drill](/docs/date-drills) feature to quickly change the time granularity of Usage data as well.
 
 *Date-drill is available in Standard Plan & above.*
 

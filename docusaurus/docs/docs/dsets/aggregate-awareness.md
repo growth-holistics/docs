@@ -5,7 +5,9 @@ slug: /docs/aggregate-awareness
 ---
 
 :::info Closed Beta
-Aggregate Awareness is now in closed beta. [Request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) and try it out.
+Aggregate Awareness is now in closed beta. **[Request Beta Access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e)**.
+
+You can also [read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/)
 :::
 
 
@@ -41,7 +43,7 @@ Before we dive deeper into aggregate awareness, let’s build the foundation and
         - `month` has coarser-grained (lower) granularity than `day`
         - (`country`, `city`) has finer-grained (higher) granularity than (`country`)
 
-## How it works
+## How It Works
 
 :::info KNOWLEDGE CHECKPOINT
 
@@ -63,9 +65,9 @@ Therefore, instead of processing millions of millions of records, it only needs 
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-query-with-pre-aggregate-zflsvtspmyewzcum.png" width="1600" height="2087" alt="How it works - Query with pre-aggregate" />
 
-## Quick example
+## Quick Example
 
-### Common queries with large raw table
+### Background
 
 Assume we’re working with the following `raw_transactions` table and a model on top of it residing in an `ecommerce` dataset
 
@@ -113,7 +115,7 @@ Given that, we know the common queries with this table are:
 
 This table is relatively big (billions of records). So, we know these analytical queries would take time.
 
-### Create the pre-aggregated table, including popular dimensions and measures
+### Create Pre-aggregated Table
 
 A good approach is to build a pre-aggregated table on the frequently used dimensions and measures to reduce the number of records
 
@@ -142,7 +144,7 @@ Table agg_transactions {
 }
 ```
 
-### Map pre-aggregated table with its model to prepare Aggregate Awareness
+### Map Pre-aggregated Table with Model
 
 After that, we use pre-aggregate to define which model dimensions & measures are equivalent to the respective pre-aggregated table fields
 
@@ -184,7 +186,7 @@ Dataset ecommerce {
 }
 ```
 
-### Automatically optimize the query by using the just-enough information pre-aggregated table
+### The Results
 
 When querying and exploring data, analysts and explorers only work with a single `transactions` model. They shouldn’t need to have knowledge about the underlying aggregation optimizations.
 
@@ -192,7 +194,7 @@ With Aggregate Awareness, Holistics can automatically choose the right underlyin
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-query-with-pre-aggregate.png" width="1600" height="2018" alt="Quick example - Query with pre-aggregate" />
 
-## How to set up
+## Setting up
 
 To set up Aggregate Awareness in Holistics, you can follow these two steps
 
@@ -241,7 +243,7 @@ Dataset ecommerce {
 }
 ```
 
-### Creating aggregated tables using Holistics Persistence
+### Persisting the aggregated tables
 
 The above setup assumes there are no physical tables created inside the data warehouse. In order for queries to use the aggregated table, an actual pre-aggregated table must be created.
 
@@ -271,7 +273,7 @@ Make sure that:
 - Holistics connection has proper [permission to create a table and write data to this schema](/docs/connect/create-db-user#read-only-or-write-permission).
 :::
 
-### Trigger creating table manually
+### Creating table manually
 
 To manually trigger the table creation (persistence process), go to Dataset’s Pre-aggregate section in the List tab to invoke the Run button and wait for it to finish.
 
@@ -285,27 +287,32 @@ To manually trigger the table creation (persistence process), go to Dataset’s 
 
 When the original tables change, the pre-aggregate could become outdated. Instead of just using UI to manually trigger the persistence, you can use a schedule trigger to define the pre-aggregate cadence.
 
-In Holistics, you can create a `pre-aggregate-schedule.aml`  file **to run the scheduling**:
+In Holistics, you can create a `schedules.aml` file at the root of your AML project:
 
 ```jsx
-// IMPORTANT: Putting this file in the root folder to run properly
-
 const schedules = [
-  Schedule {
-    dataset: "ecommerce",
-    // Leave the array empty to schedule all pre-aggregate in the ecommerce dataset
-    pre_aggs: ['agg_transactions'],
-    // Config your cron expression, e.g., Run at 20:15 every day
-    cron: '15 20 * * *',
-  },
+  // Schedule for specific PreAggregates in a Dataset
+  PreAggregateSchedule {
+    cron: '15 20 * * *'
+    object: ecommerce_dataset
+    pre_aggregates: ['agg_transactions'] // persist the PreAggregate 'agg_transactions' only
+  }
+
+  // Schedule for all PreAggregates in a Dataset
+  PreAggregateSchedule {
+    cron: '15 20 * * *'
+    object: ecommerce_dataset
+  }
 ]
 ```
+
+You can find the full syntax reference [here](/as-code/aml/persistence#schedule-for-preaggregate-persistence).
 
 ### Trigger via API (coming soon)
 
 Alternatively, you can also trigger to create and refresh pre-aggregated tables using API (coming soon).
 
-### Working with pre-aggregated tables built externally
+### Working with externally-built tables
 
 If you have a pipeline that builds the aggregated tables outside of Holistics (with tools like Airflow, dbt, etc.), you only need to map the table name to the pre-aggregate definition.
 
@@ -333,7 +340,7 @@ Dataset ecommerce {
 
 In this section, we will explore the capabilities of Holistics Aggregate Awareness in various scenarios.
 
-### Dimension awareness
+### Dimension Awareness
 
 - Basically, you can drill down with more details or go up to the higher category to grasp the overview using one or many dimensions within the pre-aggregate.
 - For example, Holistics will automatically use the pre-aggregated table `agg_transactions` to answer all of these below queries instead of the `raw_transactions` table.
@@ -345,7 +352,18 @@ In this section, we will explore the capabilities of Holistics Aggregate Awarene
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-dimension-awareness.png" width="1600" height="2104" alt="Use cases - Dimension awareness" />
 
 
-### Join awareness (automatic Join substitution)
+### Join Awareness (Smart Join Substitution)
+
+<figure class='video-container'>
+  <iframe
+      src="https://www.youtube.com/embed/6zhdcwmNKmU?si=adDUQXxLtB33E8LZ"
+      frameborder="0"
+      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;"
+      allowfullscreen
+  >
+  </iframe>
+</figure>
+
 
 Aggregate Awareness is also smart enough to perform aggregations with relationship joins if the Pre-Aggregate
 * contains the foreign key of a Many-to-One relationship
@@ -408,7 +426,7 @@ even when your pre-aggregate does not contain gender, country, or age_group dime
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-query-with-pre-aggregate-and-join-kuzqdhgvxqbntwrj.png" width="1600" height="2018" alt="Use cases - Join awareness - Query with pre-aggregate and join with foreign key to extend the dimension awareness capability" />
 
-### Time granularity awareness
+### Time Granularity Awareness
 
 Holistics can identify the pre-aggregated table at the right time granularity level based on the option that you configure in the pre-aggregate (minute, hour, day, week, month, quarter, year)
 
@@ -464,7 +482,7 @@ We recommend that you put the coarser-grained pre-aggregates before the finer-gr
 
 :::
 
-## Measures types in pre-aggregate {#measures-types-in-pre-aggregate}
+## Measures Types in Pre-aggregates {#measures-types-in-pre-aggregate}
 
 :::info **KNOWLEDGE CHECKPOINT**
 Learn more about [Additive and Non Additive Measures](/docs/non-additive-metrics)
@@ -480,7 +498,7 @@ Depending on the measure type being used in pre-aggregate and whether or not you
   - min
   - max
 
-- It means that you can sum several sums, count several counts, etc., using pre-aggregated tables.
+- For example, a pre-aggregate of "Sum Revenue by *Month*" can also be used for the query "Sum Revenue by *Year*".
 
 ### Non-additive measures
 
@@ -490,7 +508,27 @@ Depending on the measure type being used in pre-aggregate and whether or not you
   - stddev
   - variance
   - avg
-- In the case of `avg`, you can actually split it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
+- For example, a pre-aggregate of "Count Distinct User by *Month*" **cannot** be used for the query "Count Distinct User by *Year*".
+- In the case of `avg`, you can actually split (decompose) it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
+```jsx
+// For `avg`
+
+// ❗ Instead of pre-aggregating `avg` directly
+measure avg_a {
+  for: ref('model', 'a')
+  aggregation_type: 'avg'
+}
+
+// ✅ Pre-aggregate on `sum` and `count
+measure sum_a {
+  for: ref('model', 'a')
+  aggregation_type: 'sum'
+}
+measure count_a {
+  for: ref('model', 'a')
+  aggregation_type: 'count'
+}
+```
 
 ## Holistics Persistence
 :::info INFO
@@ -537,8 +575,8 @@ You can configure it in your [Holistics Settings](/docs/settings#how-to-access-a
 
 <img alt="performance-pre-aggregate-persistence-ttl" title="performance-pre-aggregate-persistence-ttl" src="https://cdn.holistics.io/product/performance-pre-aggregate-persistence-ttl-20240730-171.png" width="1783" height="324" />
 
-## Tips
-### Leveraging AML Reusability
+## Tip: Leveraging AML Reusability
+
 It is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
 
 To conveniently generate multiple PreAggregates for different time granularities, you can leverage AML Reusability.  
@@ -568,9 +606,9 @@ In the current version, if there are multiple pre-aggregates eligible for a quer
 
 We recommend that you put the coarser-grained pre-aggregates before the finer-grained pre-aggregates in the dataset configuration. (e.g. “month” first, then “week”, then “day”)
 
-### How can I use my existing AQL Measure in PreAggregate Measure?
+### How can I use my existing AQL measure in PreAggregate measure?
 
-Currently, Holistics has not supported pre-aggregate with an AQL measure. But instead, you can pre-aggregate by "decomposing" that AQL measure.
+Currently, Holistics does not allow putting an AQL measure directly inside a `PreAggregate.measure` definition. But instead, you can pre-aggregate by "decomposing" that AQL measure.
 
 For example, the `transactions` model has an AQL measure named `count_transactions`:
 
@@ -605,6 +643,11 @@ Dataset ecommerce {
 ```
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-faq-aql-compatibility.png" width="1600" height="1221" alt="FAQ - How can I use my existing AQL measure in pre-aggregate measure?" />
 
+```
+Invalid PreAggregate: `count_transactions` uses "count" aggregation
+but `transactions.count_transactions` is not a dimension.
+```
+
 Instead, we can decompose the measure into `count` + `ref('transactions', 'id')`:
 
 ```jsx
@@ -615,7 +658,7 @@ Dataset ecommerce {
     agg_transactions: PreAggregate {
       // ...other settings
       measure count_transactions {
-        for: ref('transactions', 'id') // ✅ SHOULD use this
+        for: ref('transactions', 'id') // ✅ DO use this
         aggregation_type: 'count'
       }
       persistence: FullPersistence {
@@ -626,10 +669,17 @@ Dataset ecommerce {
 }
 ```
 
+Decomposing Measures and putting the base measures inside `PreAggregate` definitions will make your `PreAggregate` more robust.  
+For example, a `sum` PreAggregate can be used to answer queries for:
+* The Sum itself
+* Running Sum
+* Sum with Period Comparison
+* etc.
+
 #### What if my AQL measure composes of multiple AQL aggregations?
 **Answer**: As long as you can decompose your AQL measure into the supported [aggregation types](#measures-types-in-pre-aggregate), you can pre-aggregate it.
 
-For example, if you have an AQL measure that has the formular `@aql sum(model.a) * sum(model.b)`, you can decompose it and make 2 meaures in your Pre-Aggregate:
+For example, if you have an AQL measure that has the formular `@aql sum(model.a) * sum(model.b)`, you can decompose it and make 2 measures in your Pre-Aggregate:
 ```jsx
 measure sum_a {
   for: ref('model', 'a')
@@ -638,6 +688,41 @@ measure sum_a {
 measure sum_b {
   for: ref('model', 'b')
   aggregation_type: 'sum'
+}
+```
+
+#### What if my measure is a SQL measure?
+We would strongly recommend you to convert your SQL measure into an [AQL](/as-code/aql/getting-started) measure (i.e. using `@aql` syntax instead of `@sql` syntax):
+```jsx
+// in Model definition
+measure sum_x {
+  label: 'Sum of X'
+  type: 'number'
+  definition: @aql sum(model.x);;
+}
+
+// in PreAggregate definition
+measure sum_x {
+  for: ref('model', 'x')
+  aggregation_type: 'sum'
+}
+```
+
+(This is the recommended setup that we described [earlier](#how-can-i-use-my-existing-aql-measure-in-preaggregate-measure).)
+
+Otherwise, you can still use `aggregation_type: 'custom'`, **but Metric awareness features won't apply and Holistics will always treat your measure as a [non-additive measure](#non-additive-measures)**.
+```jsx
+// in Model definition
+measure sum_x {
+  label: 'Sum of X'
+  type: 'number'
+  definition: @sql SUM({{ x }});;
+}
+
+// in PreAggregate definition
+measure sum_x {
+  for: ref('model', 'sum_x')
+  aggregation_type: 'custom'
 }
 ```
 

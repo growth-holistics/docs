@@ -13,7 +13,7 @@ In Holistics, KPI Metric visualization presents your data as a single number. Th
 Sometimes, a number is worth a thousand words.
 KPI Metric visualization is the best choice when you just want a snapshot of your performance, or quickly compare your number with another value (for example, past performance, goals...)
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/e035cb2-Selection_436.png" width="939" height="569" />
+<img alt="reporting-kpi-metric-types" title="reporting-kpi-metric-types" src="https://cdn.holistics.io/product/reporting-kpi-metric-types-20240822-199.png" width="985" height="645" />
 
 ## Create a KPI Metric Visualization
 
@@ -41,7 +41,6 @@ Follow these steps to create your KPI Metric chart:
 4. Click `Get Result`.
     
     If you have added the `Comparison value` in step 2, hover over the Delta (represented as a small text above the KPI value) to see the raw numerical values and the Delta.
-
 
 
 ## Styling options

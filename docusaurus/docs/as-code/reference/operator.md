@@ -20,9 +20,12 @@ These operators serve to compare values and yield a [truefalse](/as-code/referen
 | `not ilike` | `products.name not ilike '%dan'` | Not match the pattern specified, case insensitive |
 | `is null` | `products.name is null` | Include if the value is null |
 | `is not null` | `products.name is not null` | Include if the value is not null |
+
+### List
+| Operator | Example | Description |
+| --- | --- | --- |
 | `in` | `products.name in ['Dandelion', 'Rock']` | Include if the value is in the list |
 | `not in` | `products.name not in ['Dandelion', 'Rock']` | Include if the value is not in the list |
-
 
 
 ### Truefalse
@@ -45,7 +48,7 @@ These operators serve to compare values and yield a [truefalse](/as-code/referen
 
 
 ### Datetime
-Right hand side of datetime operator takes a [datetime scalar type](/docs/as-code/date-format.md) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or [relative datetime](/docs/datetimes/relative-dates.md)
+Right hand side of datetime operator takes a [datetime scalar type](/as-code/date-format) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or [relative datetime](/docs/datetimes/relative-dates)
 
 <table>
   <thead>
@@ -118,4 +121,4 @@ _Example_:
 orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
 ```
 
-Check [AQL Pipe](/as-code/reference/pipe.md) for more information on using pipe
+Check [AQL Pipe](/as-code/reference/pipe) for more information on using pipe

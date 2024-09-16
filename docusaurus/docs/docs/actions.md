@@ -1,22 +1,19 @@
 ---
 title: 'Dashboard Actions'
-description: "Learn how to define actions in Holistics"
-image: "https://cdn.holistics.io/docs/v4/actions/action-background.png"
+description: "Define specific actions that users can perform at the individual row level in Holistics"
+sidebar_label: 'Actions'
+image: "https://cdn.holistics.io/product/modeling-holistics-actions-background-20240826-201.png"
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Admonition from '@theme/Admonition';
 
-:::warning Coming Soon
-This feature is still **under development** and will be released at around the **end of August 2024**
-:::
-
 ## Introduction
 
 When viewing Data Table reports, Holistics allows Report Builders to define specific actions that users can perform at the individual row level.
 
-![Action Background](https://cdn.holistics.io/docs/v4/actions/action-background.png)
+![Action Background](https://cdn.holistics.io/product/modeling-holistics-actions-background-20240826-201.png)
 
 This is useful for some scenarios such as
 
@@ -35,8 +32,7 @@ To Add URLs to your Data Table report
 - Use Actions in the Report
 
 <figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v4/actions/action-video-demo.mp4" width="100%" controls autoplay loop>
-  </video>
+  <iframe src="https://www.youtube.com/embed/RYKEZEbAxm8?si=61_4hZ700st0YksO" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
 </figure>
 
 ## Defining the URL example

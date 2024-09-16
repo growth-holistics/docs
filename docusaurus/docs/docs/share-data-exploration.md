@@ -3,6 +3,13 @@ title: "Share your data exploration"
 id: share-data-exploration
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 While exploring a dataset, you may want to share interesting tidbits that you found with others in your organization. There are two ways to do so:
 
 #### Sharing your exploration state

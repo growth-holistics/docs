@@ -5,10 +5,6 @@ description: "Learn how to create a CI/CD workflow in Holistics so that they can
 image: "https://cdn.holistics.io/docs/v4/ci-cd/ci-cd-overview-setup.png"
 ---
 
-:::warning Coming Soon
-This feature is under development and will be coming soon!
-:::
-
 ## Introduction
 Advanced users may want to create a CI/CD workflow in Holistics so that they can develop and manage Holistics project in a formal software development manner.
 

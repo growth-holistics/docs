@@ -2,7 +2,13 @@
 title: "Widgets"
 ---
 
-<!-- (Merged with [Dashboards docs](/docs/dashboard-intro)) -->
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+<!-- (Merged with [Dashboards docs](/docs/dashboards)) -->
 
 ## Types of widget
 
@@ -51,7 +57,7 @@ You can access the full set of widget options by clicking the (...) icon on top:
 
 This will open the exploration screen where users can drag and drop fields to dig deeper into the report data. The exploration screen is also accessible by right-clicking the widget.
 
-For more details on this feature, please visit the [Explore Data](docs/how-data-exploration-works) page.
+For more details on this feature, please visit the [Explore Data](/docs/data-exploration) page.
 
 ![](https://cdn.holistics.io/docs/readme/70d8d4f-319316e-ExploreEverywhere_Explorer.gif)
 
