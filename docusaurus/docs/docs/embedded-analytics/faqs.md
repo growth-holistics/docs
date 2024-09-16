@@ -2,6 +2,7 @@
 title: "Embedded Analytics - FAQs"
 sidebar_label: "FAQs"
 description: "Embedded Analytics frequently asked questions"
+image: "https://cdn.holistics.io/product/embedded-og-image-20240916-283.png"
 ---
 
 ## I cannot embed Holistics within my localhost site

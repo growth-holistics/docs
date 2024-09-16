@@ -2,6 +2,8 @@
 title: "Embedded Analytics - Authentication"
 sidebar_label: "Authentication"
 description: "How authentication works in Holistics embedded dashboards"
+image: "https://cdn.holistics.io/product/embedded-og-image-20240916-283.png"
+
 ---
 
 <!-- Deprecated -->

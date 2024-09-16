@@ -2,6 +2,8 @@
 title: "Embedded Analytics - Drill-Through"
 sidebar_label: "Embedded Drill-Through"
 description: "Dig deeper into your data with drill-through in Embedded Analytics"
+image: "https://cdn.holistics.io/product/embedded-og-image-20240916-283.png"
+
 ---
 
 :::tip Knowledge Checkpoint
