@@ -24,12 +24,12 @@ description: "This page will guide you through embedding your Holistics dashboar
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/embedded/embedded-analytics-high-level.png" width="3510" height="1740" />
 
-On the front-end side, Holistics dashboard is embedded into your website or application using **iframe**. The source link of the iframe contains an identification code (`embed_code`) of the dashboard, and a `token` which define how your users can see the dashboard.
+On the front-end side, Holistics dashboard is embedded into your application using **iframe**. The iframe's URL contains an identification code (`embed_code`), and a time-sensitive `token` which define how viewers see the dashboard.
 
-On the backend side, you will need to generate the `token` while taking into account the settings of your dashboards, the permissions that you want to grant to your logged in user, the filters that you want them to use... With Holistics's Embedded Analytics Sandbox, you can interactively produce the code necessary for the token generation process.
+On the backend side, you need to generate the `token` based on the settings of your dashboards, the permissions that you want to grant to your logged in user, the filters that you want them to use... With our Embedded Sandbox, you can interactively produce the backend code to generate the token.
 
 
-## High-level flow to embed your dashboard
+## High-level Mechanism
 
 The high-level workflow to embed a Holistics dashboard is as follow:
 
@@ -42,14 +42,14 @@ The following video will give you an overview of the workflow to embed Holistics
 <iframe width="700" height="400" src="https://www.youtube.com/embed/GOQBLQXzeo8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
-## Step-by-step guide
+## Step-by-step Guide
 
 :::info Notes:
 We will use **Ruby** in this guide, but the basic concepts will be the same no matter what language you use for your websites/applications.
 :::
 
 
-### 1. Enable Embedded Analytics
+### 0. Enable Embedded Analytics
 
 By default, Embedded Analytics feature is not enabled in your account. To enable it, click on **Tools** (the wrench icon) -> **Embedded Analytics** to open the Embedded Analytics manager:
 
@@ -62,7 +62,7 @@ Please refer to the [Embed Workers](/docs/embedded-analytics/embed-workers) docu
 :::
 
 
-### 2. Create Embed Link for the dashboard
+### 1. Create Embedded Link
 
 To embed the dashboard, you will need an Embed Link which looks something like this:
 
@@ -83,13 +83,9 @@ The **Secret Key** will be used to [generate the embed token](#5-add-code-to-gen
 Next, we can start generating the embed script with the **Embedded Analytics Sandbox**
 
 
-### 3. Generate embed script with Embedded Analytics Sandbox
+### 2a. Build Payload Code (Backend)
 
 The **Embedded Analytics Sandbox** is where you can interactively generate the basic embed script.
-
-:::caution The generated script is not production-ready 
-You will need to **customize it to suit your business needs** before adding it to your websites / applications.
-:::
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/embedded/ea-sandbox.png" width="1197" height="957"/>
 
@@ -130,14 +126,12 @@ permissions = {
   ]
 }
 ```
-
 </details>
 
 <details><summary><b>Controls Settings</b></summary>
 
 <video controls="true" allowfullscreen="true" width="700" height="400">
     <source src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" type="video/mp4" />
-
 </video>
 
 For example, for the **Created At** filter, if you set the default value to **matches last 6 months**:
@@ -169,61 +163,16 @@ Your settings in this section will take precedence over the filter's default val
 </details>
 
 
-### 4. Check for user identification in permission
-
-If you want to show the user only the data they should have access to, you can make use of the `current_user` variable to write your permission rules. For example, in an E-commerce company, we want:
-
-- **General Manager** can see data of all stores
-- **Vietnam Manager** can see data of stores in Vietnam only
-
-We will need make sure that that each user (logged in with a unique email) is associated with a different set of values for `country` and `store`:
-
-<details><summary><b>Ruby script</b></summary>
-
-```ruby
-country = []
-store = []
-
-# current_user is to get the current user logged in
-
-if current_user.email == "general_manager@ecommerce.com"
-  country = []
-  store = []
-elsif current_user.email == "vn_manager@ecommerce.com"
-  country = ['Vietnam']
-  store = ['6', '7', '8']
-end
-
-permissions = {
-  row_based: [
-    {
-      path: "ecommerce.ecommerce_countries.name",
-      operator: 'is',
-      values: country
-    },
-    {
-      path: "ecommerce.ecommerce_cities.name",
-      operator: 'is',
-      values: city
-    },
-    {
-      path: "ecommerce.ecommerce_merchants.id",
-      operator: 'is',
-      values: store
-    }
-  ]
-}
-
-```
-
-</details>
+:::caution The generated script is not production-ready 
+You will need to **customize it to suit your business needs** before adding it to your websites / applications.
+:::
 
 
-### 5. Add code to generate token
+### 2b. Generate Token (Backend)
 
 After configuring all settings, you need to generate a token to be included in the final embed link. You can do so by adding the following snippet to the embed script:
 
-```ruby
+```ruby title=backend.rb
 # Will expire after 1 day, change it to the value you want.
 # Note that expired_time is of type Unix Time. E.g 1498795702
 
@@ -238,21 +187,18 @@ payload = {
 }
 
 token = JWT.encode(payload, secret_key, 'HS256')
-
 ```
 
 Variables used in this snippet: 
 - `expired_time`: The time you set the token to be expired
-- `secret_key`: Obtained from [**Embedded Analytics setting**](#2-create-embed-link-for-the-dashboard) of the dashboard
+- `secret_key`: Obtained from earlier of the dashboard
 - `settings`, `permissions`, `filters`: Defined in the previous section
 
 <!-- <img alt="Secret Key" title="" src="https://cdn.holistics.io/docs/embedded/embedded-secret-key.png" width="495" height="370" /> -->
 
-### 6. Add the embed script to your websites / applications
+### 3. Integrate iFrame to App (Frontend)
 
 Finally, we have a full script that can be added to your websites / applications.
-
-#### Sample code
 
 <details><summary><b>Full Ruby script (Example)</b></summary>
 
@@ -356,8 +302,7 @@ token = JWT.encode(payload, secret_key, 'HS256')
 
 The HTML iframe to be included in your HTML file will look something like this:
 
-```html
-<!-- Embedded Ruby(erb) template -->
+```html title="embedded_frontend.html.erb - Your frontend code"
 <iframe src="https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
   style="width: 100%; height: 600px;"
   frameborder="0"
@@ -366,3 +311,50 @@ The HTML iframe to be included in your HTML file will look something like this:
 ```
 
 
+## Configure User-level Permission (Advanced)
+
+If you want to show the user only the data they should have access to, you can make use of the `current_user` variable to write your permission rules. For example, in an E-commerce company, we want:
+
+- **General Manager** can see data of all stores
+- **Vietnam Manager** can see data of stores in Vietnam only
+
+We will need make sure that that each user (logged in with a unique email) is associated with a different set of values for `country` and `store`:
+
+<details><summary><b>Ruby script</b></summary>
+
+```ruby
+country = []
+store = []
+
+# current_user is to get the current user logged in
+
+if current_user.email == "general_manager@ecommerce.com"
+  country = []
+  store = []
+elsif current_user.email == "vn_manager@ecommerce.com"
+  country = ['Vietnam']
+  store = ['6', '7', '8']
+end
+
+permissions = {
+  row_based: [
+    {
+      path: "ecommerce.ecommerce_countries.name",
+      operator: 'is',
+      values: country
+    },
+    {
+      path: "ecommerce.ecommerce_cities.name",
+      operator: 'is',
+      values: city
+    },
+    {
+      path: "ecommerce.ecommerce_merchants.id",
+      operator: 'is',
+      values: store
+    }
+  ]
+}
+
+```
+</details>
