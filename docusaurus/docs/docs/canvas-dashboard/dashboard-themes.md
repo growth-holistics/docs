@@ -145,6 +145,67 @@ PageTheme classic_blue {
 ### The Result
 <img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://cdn.holistics.io/product/reporting-themes-classic-blue-20240909-259.png" width="2082" height="1522" />
 
+### Tip: Reusing themes with AML Reusability
+You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
+
+**Make it easier to change color and font family without worrying about consistency**
+```tsx
+const classic_blue_border_color = "#4896EA"
+const classic_blue_font_color = "#1357A0"
+const classic_blue_font_family = "Inter"
+
+PageTheme classic_blue {
+  // other properties omitted...
+  canvas {
+    border {
+      // other properties omitted...
+      border_color: classic_blue_border_color
+    }
+  }
+  block {
+    // other properties omitted...
+    label {
+      // other properties omitted...
+      font_family: classic_blue_font_family
+    }
+    text {
+      // other properties omitted...
+      font_family: classic_blue_font_family
+    }
+    border {
+      // other properties omitted...
+      border_color: classic_blue_border_color
+    }
+  }
+}
+```
+
+**Use AML Dict to avoid polluting project namespace**
+```tsx
+// Instead of separate constant for each variable
+// const classic_blue_border_color = "#4896EA"
+// const classic_blue_font_color = "#1357A0"
+// const classic_blue_font_family = "Inter"
+
+// You can use an AML Dict instead
+const classic_blue_vars = {
+    border_color: "#4896EA"
+    font_color: "#1357A0"
+    font_family: "Inter"
+}
+// then use it like this
+PageTheme classic_blue {
+  // other properties omitted...
+  canvas {
+    border {
+      // other properties omitted...
+      border_color: classic_blue_vars("border_color")
+    }
+  }
+}
+```
+
+
 ## Reference
 
 :::tip
