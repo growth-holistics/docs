@@ -2,6 +2,7 @@
 title: "Dataset's Custom Views"
 description: 'Curate personalized dataset views by arranging fields and models intuitively'
 slug: /docs/dataset-view
+image: "https://cdn.holistics.io/docs/dataset-view/datasetview-exploration.gif"
 ---
 
 :::info Note

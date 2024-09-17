@@ -291,6 +291,7 @@ module.exports = {
       ],
     },
     {type: "doc", id: "docs/delivery/shareable-links",},
+    {type: "doc", id: "docs/delivery/public-embedding",},
     {type: "doc", id: "docs/delivery/data-alert",},
     {type: "doc", id: "docs/delivery/webhook",},
 
@@ -309,6 +310,7 @@ module.exports = {
       ]
     },
     {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
+    {type: "doc", id: "docs/embedded-analytics/dynamic-data-sources",},
     {type: "doc", id: "docs/embedded-analytics/embed-workers",},
     {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},

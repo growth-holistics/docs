@@ -44,10 +44,10 @@ This concept provides a user-friendly interface for exploring and visualizing da
 ### [Dataset](/docs/datasets)
 A selected collection of data models and their relationships. Dataset is needed to explore data, and creating charts/dashboards.
 
-### [Metrics](/docs/what-is-a-metric)
+### [Metric](/docs/what-is-a-metric)
 
 Metric is a full-fledged aggregation query written in Holistics's Analytics Query Language (AQL) to calculate measurements that a business is interested in. Typically, Metrics are defined within Datasets.
 
-### [Dashboard](/docs/dashboards)
+### [Dashboard](/docs/canvas-dashboard/intro)
 
 A Dashboard is a collection of charts to visually present data to business users. User's immediate interactions with dashboards are streamlined with [Dashboard Filters](/docs/filters/index), while power users can still dive deeper using the **Explore** action at the individual charts.
