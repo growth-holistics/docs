@@ -43,7 +43,7 @@ This is beneficial for you to:
 - See how they are affected/modified by the new AML changes.
 - Check for models, datasets, reports, and row-level permissions that depend on or can be affected by AML models being developed in the current working directory.
 
-However, while you are in the Development, you cannot modify any Reporting Items (Filters or Report Widgets) or Data Delivery Items (Email Schedules, Slack Schedules, or Alerts).
+However, while you are in the Development, you cannot modify any non-code Reporting Items (Holistics 3.0 Widgets, or Filters) or Data Delivery Items (Email Schedules, Slack Schedules, or Alerts).
 
 ## Publishing to Production (Go Live)
 
@@ -51,11 +51,9 @@ When you are happy with your changes in your development branch, click **Publish
 
 Changes published to **Production** (master branch) are automatically applied to the Reports, Dashboards (in Reporting tab).
 
-There are some notes about Holistics publication
+Some notes about Holistics publication:
 
-- If you do not integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), while the project is being published, other people cannot save their changes.
-- In order to publish to production, your current branch needs to be ahead of the Production branch. If not, you will be asked to **Pull changes from Production** before proceeding with the publication.
-
+- If you do not integrate your project with any 3rd-party git hosting service (GitHub, GitLab,...), while the project is being published, other people cannot save their changes. In other words, the last person to publish wins. 
 
 <img alt="" title="" src="https://cdn.holistics.io/product/modeling-publish-20240917-290.png"/>
 
