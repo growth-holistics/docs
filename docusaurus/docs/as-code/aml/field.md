@@ -79,14 +79,14 @@ label               | Specifies how the measure will appear in the Ready-to-expl
 type                | Specifies the data type you want to apply to the measure (currently Holistics only support number/date/datetime)
 description         | Add measure description
 hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
-aggregation_type    | Specify aggregate function of Measure. Currently we only support: **count, count, distinct, sum, avg, max, min, max, median, stdev, stdevp, var, varp, custom**
+aggregation_type    | Specify aggregate function of Measure. Currently we only support: **count, count distinct, sum, avg, max, min, max, median, stdev, stdevp, var, varp, custom**
 definition          | Determines how the measure will be defined or calculated based on SQL queries. Learn more about the definition parameter below. 👇
 
 ### SQL Definition of Measure
 
 **Forms:** There are two primary forms that definition for measures can take:
 
-1. **Native Holistics Aggregation Type**: Use aggregation type that Holistics natively supports such as sum, count, count_distinct, avg, etc.. For example:
+1. **Native Holistics Aggregation Type**: Use aggregation type that Holistics natively supports such as sum, count, count distinct, avg, etc.. For example:
 
     ```jsx
     measure total_users {
