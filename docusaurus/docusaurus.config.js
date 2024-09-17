@@ -26,7 +26,7 @@ module.exports = {
     "https://fonts.googleapis.com/icon?family=Material+Icons",
   ],
   themeConfig: {
-    image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
+    // image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
     hubspot: {
       accountId: 7231626,
     },
