@@ -3,12 +3,22 @@ title: "Ad-hoc Fields"
 description: "Define ad-hoc Fields when building reports"
 ---
 
-Ad-hoc Fields are metrics or dimensions that are persisted to your reports instead of in datasets and models. Ad-hoc Fields can either be Ad-hoc Metrics or Ad-hoc Dimensions.
+## Introduction
+You're building a report to answer a business question, but you notice that the formula you need is not available in the current dataset yet, which means you either have to ask the Data Team to add that formula for you, or you have to add it yourself. In both cases, it takes longer, and the formula is exposed to other dataset users who may it confusing.
 
-This video walks you through a scenario where Ad-hoc Metrics and Ad-hoc Dimensions are useful:
+Now, you can define custom formula directly within a report/exploration with our AQL Ad-hoc Fields, so that you can answer more business questions yourself.
 
+Ad-hoc Fields are Ad-hoc Dimensions and Ad-hoc Metrics which are defined within a report (unlike [Dataset Dimensions](/docs/dimensions-in-datasets) and [Dataset Metrics](/docs/metrics-in-datasets) which are defined in datasets)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/aZLzlbCwA-U?si=1y2QQEkrABZ35PjV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<video autoplay="autoplay" muted loop width="1852" height="944">
+      <source src="https://cdn.holistics.io/product/aql-aql-adhoc-fields-demo-video-20240917-287.mp4" type="video/mp4" />
+    </video>
+
+## Walkthrough video
+
+This video walks you through an example where defining AQL Ad-hoc Fields is useful:
+
+<iframe width="850" height="500" src="https://www.youtube.com/embed/aZLzlbCwA-U?si=1y2QQEkrABZ35PjV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 
 ## How to create define Ad-hoc Fields?
