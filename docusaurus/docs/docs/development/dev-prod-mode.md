@@ -1,5 +1,5 @@
 ---
-title: "Development Mode, Production Mode and Deployment"
+title: "Development Mode, Production Mode and Deployment (Publication)"
 description: "Different view modes in Holistics's AML studio for codes in development and production."
 ---
 
@@ -25,7 +25,7 @@ If you decide to integrate your project with a third-party Git hosting service s
 
 In **Production Mode**, you have access to the finalized version of your data models and datasets that are ready for end-users to explore and build reports. It's important to note that Production Mode is **read-only**, meaning you cannot make any changes to project files in this mode. This ensures that any changes made to your project are properly tested and verified before they are released to your end-users.
 
-## Preview Reporting Before Deploying
+## Preview Reporting Before Publishing
 
 <video src="https://cdn.holistics.io/docs/v4/preview-reporting/demo-preview-reporting.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,
@@ -35,7 +35,7 @@ In **Production Mode**, you have access to the finalized version of your data mo
 
 In Development Mode, you can see the effects of your modeling changes in the Reporting layer while developing.
 
-Once you're happy with your changes, you can save and deploy them into production, where they then will be viewable by everyone.
+Once you're happy with your changes, you can publish them into production, where they then will be viewable by everyone.
 
 This is beneficial for you to:
 
@@ -45,18 +45,18 @@ This is beneficial for you to:
 
 However, while you are in the Development, you cannot modify any Reporting Items (Filters or Report Widgets) or Data Delivery Items (Email Schedules, Slack Schedules, or Alerts).
 
-## Deploying to Production (Go Live)
+## Publishing to Production (Go Live)
 
-When you are happy with your changes in your development branch, click **Deploy to production** on top top right corner of the page to bring your changes to the end-user.
+When you are happy with your changes in your development branch, click **Publish** on top top right corner of the page to bring your changes to the end-user.
 
-Changes pushed to **Production** (master branch) are automatically applied to the Reports, Dashboards (Reporting tab).
+Changes published to **Production** (master branch) are automatically applied to the Reports, Dashboards (in Reporting tab).
 
-There are some notes about Holistics deployment
+There are some notes about Holistics publication
 
-- If you do not integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), while the project is being deployed, other people cannot save their changes.
-- In order to deploy to production, your current branch needs to be ahead of the Production branch. If not, you will be asked to **Pull changes from Production** before proceeding with the deployment.
+- If you do not integrate your project with any 3rd party git hosting service (GitHub, GitLab,...), while the project is being published, other people cannot save their changes.
+- In order to publish to production, your current branch needs to be ahead of the Production branch. If not, you will be asked to **Pull changes from Production** before proceeding with the publication.
 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/git/deploy.png" width="5120" height="2104" />
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-publish-20240917-290.png"/>
 
 
