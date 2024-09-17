@@ -53,7 +53,7 @@ Changes published to **Production** (master branch) are automatically applied to
 
 Some notes about Holistics publication:
 
-- If you do not integrate your project with any 3rd-party git hosting service (GitHub, GitLab,...), while the project is being published, other people cannot save their changes. In other words, the last person to publish wins. 
+- If you do not integrate your project with any 3rd-party git hosting service (GitHub, GitLab,...), other people who publish around the same time as you might not keep their changes. In other words, the last person to publish wins. 
 
 <img alt="" title="" src="https://cdn.holistics.io/product/modeling-publish-20240917-290.png"/>
 
