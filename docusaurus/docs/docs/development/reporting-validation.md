@@ -55,7 +55,7 @@ Changes that might cause this error:
 - Altering the dataset name in Data Modeling
 - Removing one of the existing datasets in Modeling 4.0.
 
-For example, if you change your dataset name from `ecommerce` to `ecommerce_1` in your dataset file and index.aml file.
+For example, if you change your dataset name from `ecommerce` to `ecommerce_1` in your dataset file.
 
 After clicking `Deploy to production`, an error will be raised because there are reports created from that dataset in Reporting.
 
@@ -63,7 +63,7 @@ After clicking `Deploy to production`, an error will be raised because there are
 
 You will need to either **fix the error** or **cancel the deployment** to continue.
 
-By clicking on Update, you will be able to update your widgets and point them to another dataset listed in the file `index.aml`.
+By clicking on Update, you will be able to update your widgets and point them to another dataset in Modeling.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v4/reporting-validation/replace-ds.png" width="864" height="750" />
 
