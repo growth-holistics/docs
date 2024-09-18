@@ -5,7 +5,7 @@ sidebar_label: Build Reusable Dashboard Components
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-With Canvas Dashboard, you can define reusable visuals and components within the dashboard. This doc goes through a simple example to demonstrate the reusability capability.
+With Canvas Dashboard, you can define visuals and components once and reuse them across multiple dashboards. This document goes through a simple example to demonstrate the reusability capability.
 
 ## Reusable Component Example
 ### The Setup
@@ -13,7 +13,7 @@ With Canvas Dashboard, you can define reusable visuals and components within the
 Let's say you have a dashboard with the following syntax:
 
 ```tsx title="my_canvas_dashboard.page.aml"
-Dashboard {
+Dashboard my_dashboard {
   // metadata
   title: 'My Canvas Dashboard'
   description: 'My new canvas dashboard'
@@ -63,10 +63,50 @@ Dashboard {
 }
 ```
 
-### Reusing Block and Filters
-You can reuse block and filter with [AML Constant](/as-code/aml/constant) like so:
+### Reusing Block and Filters within another dashboard
+You can refer to your existing viz and filter blocks using the syntax `my_original_dashboard.block.block_name`. For example:
+
+```tsx title="another_dashboard.page.aml"
+Dashboard another_dashboard {
+  // metadata
+  title: 'Another Canvas Dashboard'
+  description: 'Another canvas dashboard'
+
+  // collection of reused blocks from my_dashboard
+  block t1: my_dashboard.block.t1
+  block f1: my_dashboard.block.f1
+  block v1: my_dashboard.block.v1
+
+  // layout
+  view: CanvasLayout {
+    width: 1200
+    height: 1200
+    margin: 10
+    block f1 {
+      position: pos(600, 0, 300, 70)
+    }
+    block v1 {
+      position: pos(0, 70, 600, 600)
+    }
+  }
+}
+```
+
+With [AML Extend](/as-code/aml/extend), you can also customize the reused block like below
+```tsx title="another_dashboard.page.aml"
+Dashboard another_dashboard {
+    // other properties ommitted
+    block v1: my_dashboard.block.v1.extend({
+        label: "A different label"
+    })
+}
+```
+
+### Reusing independent Block and Filters
+
+Alternatively, you can put the viz block and filter in a separate file and reuse them with [AML Constant](/as-code/aml/constant) like so:
 ```tsx title="my_reusable_blocks.aml"
-const myviz = VizBlock {
+VizBlock myviz {
   label: 'A pie chart'
   viz: PieChart {
     dataset: 'tenant_user'
@@ -80,7 +120,7 @@ const myviz = VizBlock {
   }
 }
 
-const myfilter = FilterBlock {
+FilterBlock myfilter {
   type: 'field'
   label: 'User role'
   source: FieldFilterSource {
@@ -92,7 +132,7 @@ const myfilter = FilterBlock {
 Then you can create a new dashboard
 
 ```tsx title="my_canvas_dashboard.page.aml"
-Dashboard {
+Dashboard my_reused_dashboard {
   title: 'My reused Dashboard'
 
   block f1: myfilter
@@ -100,6 +140,8 @@ Dashboard {
 ...
 }
 ```
+
+Compared to the previous method, placing the reused blocks in a separate file offers a cleaner structure. However, it can make editing those blocks more challenging as you need to put them in a concrete dashboard to edit them in the UI. Ultimately, the choice between methods depends on your preferences and specific needs.
 
 ### Parameterizing components
 You can also use [Func](/as-code/aml/func) to parameterize your component, like so:
@@ -122,7 +164,7 @@ Func myvizBlockWithDataset(dataset: String) {
 ```
 and use it like this
 ```tsx title="my_canvas_dashboard.page.aml"
-Dashboard {
+Dashboard my_reused_dashboard {
 ...
   block v1: myvizBLockWithDataset('tenant_user')
 ...
