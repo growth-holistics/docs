@@ -421,7 +421,7 @@ html[data-theme="dark"] aside.theme-doc-sidebar-container {
 }
 
 details {
-  width: 700px;
+  width: 100%;
 }
 main {
   padding-right: calc((100% - 1480px) / 2);
@@ -516,6 +516,7 @@ body[data-rh] .redocusaurus {
 video {
   max-width: 100%;
   height: auto;
+  border-radius: 4px;
 }
 
 iframe {

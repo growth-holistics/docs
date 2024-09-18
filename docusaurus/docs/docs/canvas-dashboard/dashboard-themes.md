@@ -28,7 +28,7 @@ With Themes, you can easily create visually appealing dashboards, align your das
 
 Themes provide an additional layer of styling and customization to your Canvas Dashboard. In the Themes menu, you can choose from Built-in Themes or [create and apply your own Custom Themes](#create-your-custom-themes).
 
-<video width="100%" controls autoplay loop>
+<video width="100%" controls autoplay="autoplay" loop>
   <source src="https://cdn.holistics.io/product/reporting-themes-overview-20240909-258.mp4" type="video/mp4" />
 </video>
 
@@ -217,7 +217,7 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
     <tr>
       <th>Parameter</th>
       <th>Effects on Dashboard</th>
-      <th>Options</th>
+      <th>Accepted Values</th>
     </tr>
   </thead>
   <tbody>
@@ -226,72 +226,77 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
     </tr>
     <tr>
       <td><code>background.bg_color</code></td>
-      <td>Sets the background color for the area surrounding the canvas</td>
-      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+      <td>Set the background color for the page</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value" target="_blank">CSS &lt;color&gt; values</a> 
+          <br /> e.g. <code>"rebeccapurple"</code>, <code>"#ff0099"</code>, <code>"rgb(255 0 153)"</code> </td>
     </tr>
     <tr>
       <td><code>background.bg_image</code></td>
-      <td>Sets the URL for a background image</td>
-      <td>Valid image URL</td>
+      <td>Set the background image for the page</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/image" target="_blank">CSS &lt;image&gt; values</a>
+          <br /> e.g. <code>"https://docs.holistics.io/img/logo.png"</code>, <code>"linear-gradient(blue, red)"</code></td>
     </tr>
     <tr>
       <td><code>background.bg_repeat</code></td>
-      <td>Determines how the background image repeats</td>
-      <td>false, true, "x", "y", "space", "round"</td>
+      <td>Determine how the background image repeats</td>
+      <td><code>false</code>, <code>true</code>, <code>"x"</code>, <code>"y"</code>, <code>"space"</code>, <code>"round"</code></td>
     </tr>
     <tr>
       <td><code>background.bg_size</code></td>
-      <td>Determines how the background image is sized</td>
-      <td>"cover", "contain"</td>
+      <td>Determine how the background image is sized</td>
+      <td><code>"cover"</code>, <code>"contain"</code></td>
     </tr>
     <tr>
       <td><code>canvas.border.border_width</code></td>
-      <td>Sets the width of the canvas border</td>
-      <td>Number, String, or DetailedSpacing object</td>
+      <td>Set the width of the canvas border</td>
+      <td>Number, String, or <a href="#detailedspacing">DetailedSpacing</a></td>
     </tr>
     <tr>
       <td><code>canvas.border.border_radius</code></td>
-      <td>Sets the roundness of the canvas corners</td>
-      <td>Number, String, or DetailedRadius object</td>
+      <td>Set the roundness of the canvas corners</td>
+      <td>Number, String, or <a href="#detailedradius">DetailedRadius</a></td>
     </tr>
     <tr>
       <td><code>canvas.border.border_color</code></td>
-      <td>Sets the color of the canvas border</td>
-      <td>Any valid color value</td>
+      <td>Set the color of the canvas border</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value" target="_blank">CSS &lt;color&gt; values</a> 
+          <br /> e.g. <code>"rebeccapurple"</code>, <code>"#ff0099"</code>, <code>"rgb(255 0 153)"</code> </td>
     </tr>
     <tr>
       <td><code>canvas.border.border_style</code></td>
-      <td>Sets the style of the canvas border</td>
-      <td>"none", "solid", "dotted", "dashed", "inset", "outset", "ridge", "groove", "double"</td>
+      <td>Set the style of the canvas border</td>
+      <td><code>"none"</code>, <code>"solid"</code>, <code>"dotted"</code>, <code>"dashed"</code>, <code>"inset"</code>, <code>"outset"</code>, <code>"ridge"</code>, <code>"groove"</code>, <code>"double"</code></td>
     </tr>
     <tr>
       <td><code>canvas.background.bg_color</code></td>
-      <td>Sets the background color of the canvas</td>
-      <td>Any valid color value</td>
+      <td>Set the background color of the canvas</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value" target="_blank">CSS &lt;color&gt; values</a> 
+          <br /> e.g. <code>"rebeccapurple"</code>, <code>"#ff0099"</code>, <code>"rgb(255 0 153)"</code> </td>
     </tr>
     <tr>
       <td><code>canvas.background.bg_image</code></td>
-      <td>Sets the URL for a background image</td>
-      <td>Valid image URL</td>
+      <td>Set the background image of the canvas</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/image" target="_blank">CSS &lt;image&gt; values</a>
+          <br /> e.g. <code>"https://docs.holistics.io/img/logo.png"</code>, <code>"linear-gradient(blue, red)"</code></td>
     </tr>
     <tr>
       <td><code>canvas.background.bg_repeat</code></td>
-      <td>Determines how the background image repeats</td>
-      <td>false, true, "x", "y", "space", "round"</td>
+      <td>Determine how the background image repeats</td>
+      <td><code>false</code>, <code>true</code>, <code>"x"</code>, <code>"y"</code>, <code>"space"</code>, <code>"round"</code></td>
     </tr>
     <tr>
       <td><code>canvas.background.bg_size</code></td>
-      <td>Determines how the background image is sized</td>
-      <td>"cover", "contain"</td>
+      <td>Determine how the background image is sized</td>
+      <td><code>"cover"</code>, <code>"contain"</code></td>
     </tr>
     <tr>
       <td><code>canvas.shadow</code></td>
       <td>Sets the shadow effect of the canvas</td>
-      <td>"none", "sm", "md", "lg"</td>
+      <td><code>"none"</code>, <code>"sm"</code>, <code>"md"</code>, <code>"lg"</code></td>
     </tr>
     <tr>
       <td><code>canvas.opacity</code></td>
-      <td>Sets the opacity of the canvas</td>
+      <td>Set the opacity of the canvas</td>
       <td>Number between 0 and 1</td>
     </tr>
     <tr>
@@ -299,107 +304,116 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
     </tr>
     <tr>
       <td><code>block.label.font_family</code></td>
-      <td>Sets the font family for block labels/titles</td>
-      <td>Any valid font family name</td>
+      <td>Set the font family for block labels/titles</td>
+      <td>Web-safe fonts or Custom fonts. <a href="/docs/canvas-dashboard/guides/use-custom-fonts">Learn more</a> 
+          <br /> e.g. <code>"Inter"</code>, <code>"Arial, sans-serif"</code>, <code>"serif"</code> </td>
     </tr>
     <tr>
       <td><code>block.label.font_size</code></td>
-      <td>Sets the font size for block labels/titles</td>
-      <td>Number or String (e.g., "14px")</td>
+      <td>Set the font size for block labels/titles</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length" target="_blank">CSS &lt;length&gt; values</a> 
+          <br /> e.g. <code>14</code>, <code>"14px"</code>, <code>"2em"</code> </td>
     </tr>
     <tr>
       <td><code>block.label.font_color</code></td>
-      <td>Sets the font color for block labels/titles</td>
-      <td>Any valid color value</td>
+      <td>Set the font color for block labels/titles</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value" target="_blank">CSS &lt;color&gt; values</a> 
+          <br /> e.g. <code>"rebeccapurple"</code>, <code>"#ff0099"</code>, <code>"rgb(255 0 153)"</code> </td>
     </tr>
     <tr>
       <td><code>block.label.font_weight</code></td>
-      <td>Sets the font weight for block labels/titles</td>
-      <td>"light", "normal", "medium", "semibold", "bold", "extrabold"</td>
+      <td>Set the font weight for block labels/titles</td>
+      <td><code>"light"</code>, <code>"normal"</code>, <code>"medium"</code>, <code>"semibold"</code>, <code>"bold"</code>, <code>"extrabold"</code></td>
     </tr>
     <tr>
       <td><code>block.label.font_style</code></td>
-      <td>Sets the font style for block labels/titles</td>
-      <td>"normal", "italic"</td>
+      <td>Set the font style for block labels/titles</td>
+      <td><code>"normal"</code>, <code>"italic"</code></td>
     </tr>
     <tr>
       <td><code>block.text.font_family</code></td>
-      <td>Sets the font family for block text content</td>
-      <td>Any valid font family name</td>
+      <td>Set the font family for block text content</td>
+      <td>Web-safe fonts or Custom fonts. <a href="/docs/canvas-dashboard/guides/use-custom-fonts">Learn more</a> 
+          <br /> e.g. <code>"Inter"</code>, <code>"Arial, sans-serif"</code>, <code>"serif"</code> </td>
     </tr>
     <tr>
       <td><code>block.text.font_size</code></td>
-      <td>Sets the font size for block text content</td>
-      <td>Number or String (e.g., "12px")</td>
+      <td>Set the font size for block text content</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length" target="_blank">CSS &lt;length&gt; values</a> 
+          <br /> e.g. <code>14</code>, <code>"14px"</code>, <code>"2em"</code> </td>
     </tr>
     <tr>
       <td><code>block.text.font_color</code></td>
-      <td>Sets the font color for block text content</td>
-      <td>Any valid color value</td>
+      <td>Set the font color for block text content</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value" target="_blank">CSS &lt;color&gt; values</a> 
+          <br /> e.g. <code>"rebeccapurple"</code>, <code>"#ff0099"</code>, <code>"rgb(255 0 153)"</code> </td>
     </tr>
     <tr>
       <td><code>block.text.font_weight</code></td>
-      <td>Sets the font weight for block text content</td>
-      <td>"light", "normal", "medium", "semibold", "bold", "extrabold"</td>
+      <td>Set the font weight for block text content</td>
+      <td><code>"light"</code>, <code>"normal"</code>, <code>"medium"</code>, <code>"semibold"</code>, <code>"bold"</code>, <code>"extrabold"</code></td>
     </tr>
     <tr>
       <td><code>block.text.font_style</code></td>
-      <td>Sets the font style for block text content</td>
-      <td>"normal", "italic"</td>
+      <td>Set the font style for block text content</td>
+      <td><code>"normal"</code>, <code>"italic"</code></td>
     </tr>
     <tr>
       <td><code>block.border.border_width</code></td>
-      <td>Sets the width of block borders</td>
-      <td>Number, String, or DetailedSpacing object</td>
+      <td>Set the width of block borders</td>
+      <td>Number, String, or <a href="#detailedspacing">DetailedSpacing</a></td>
     </tr>
     <tr>
       <td><code>block.border.border_radius</code></td>
-      <td>Sets the roundness of block corners</td>
-      <td>Number, String, or DetailedRadius object</td>
+      <td>Set the roundness of block corners</td>
+      <td>Number, String, or <a href="#detailedradius">DetailedRadius</a></td>
     </tr>
     <tr>
       <td><code>block.border.border_color</code></td>
-      <td>Sets the color of block borders</td>
-      <td>Any valid color value</td>
+      <td>Set the color of block borders</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value" target="_blank">CSS &lt;color&gt; values</a> 
+          <br /> e.g. <code>"rebeccapurple"</code>, <code>"#ff0099"</code>, <code>"rgb(255 0 153)"</code> </td>
     </tr>
     <tr>
       <td><code>block.border.border_style</code></td>
-      <td>Sets the style of block borders</td>
-      <td>"none", "solid", "dotted", "dashed", "inset", "outset", "ridge", "groove", "double"</td>
+      <td>Set the style of block borders</td>
+      <td><code>"none"</code>, <code>"solid"</code>, <code>"dotted"</code>, <code>"dashed"</code>, <code>"inset"</code>, <code>"outset"</code>, <code>"ridge"</code>, <code>"groove"</code>, <code>"double"</code></td>
     </tr>
     <tr>
       <td><code>block.background.bg_color</code></td>
-      <td>Sets the background color of blocks</td>
-      <td>Any valid color value</td>
+      <td>Set the background color of blocks</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value" target="_blank">CSS &lt;color&gt; values</a> 
+          <br /> e.g. <code>"rebeccapurple"</code>, <code>"#ff0099"</code>, <code>"rgb(255 0 153)"</code> </td>
     </tr>
     <tr>
       <td><code>block.background.bg_image</code></td>
-      <td>Sets the URL for a background image</td>
-      <td>Valid image URL</td>
+      <td>Set the background image of blocks</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/image" target="_blank">CSS &lt;image&gt; values</a>
+          <br /> e.g. <code>"https://docs.holistics.io/img/logo.png"</code>, <code>"linear-gradient(blue, red)"</code></td>
     </tr>
     <tr>
       <td><code>block.background.bg_repeat</code></td>
-      <td>Determines how the background image repeats</td>
-      <td>false, true, "x", "y", "space", "round"</td>
+      <td>Determine how the background image repeats</td>
+      <td><code>false</code>, <code>true</code>, <code>"x"</code>, <code>"y"</code>, <code>"space"</code>, <code>"round"</code></td>
     </tr>
     <tr>
       <td><code>block.background.bg_size</code></td>
-      <td>Determines how the background image is sized</td>
-      <td>"cover", "contain"</td>
+      <td>Determine how the background image is sized</td>
+      <td><code>"cover"</code>, <code>"contain"</code></td>
     </tr>
     <tr>
       <td><code>block.padding</code></td>
-      <td>Sets the internal padding of blocks</td>
-      <td>Number, String, or DetailedSpacing object</td>
+      <td>Set the internal padding of blocks</td>
+      <td>Number, String, or <a href="#detailedspacing">DetailedSpacing</a></td>
     </tr>
     <tr>
       <td><code>block.shadow</code></td>
-      <td>Sets the shadow effect of blocks</td>
-      <td>"none", "sm", "md", "lg"</td>
+      <td>Set the shadow effect of blocks</td>
+      <td><code>"none"</code>, <code>"sm"</code>, <code>"md"</code>, <code>"lg"</code></td>
     </tr>
     <tr>
       <td><code>block.opacity</code></td>
-      <td>Sets the opacity of blocks</td>
+      <td>Set the opacity of blocks</td>
       <td>Number between 0 and 1</td>
     </tr>
   </tbody>

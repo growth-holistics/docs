@@ -5,8 +5,6 @@ sidebar_label: Embed External Content in Dashboards
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-## Introduction
-
 Enrich your Holistics dashboards with context and storytelling by embedding external content alongside your reports. 
 
 In Holistics, you can embed various external resources, such as Google Slides, Google Forms, FigJam boards, web pages, videos, and more, directly into your dashboard layout.

@@ -139,10 +139,11 @@ module.exports = {
           type: "category",
           label: "Guides",
           items: [
+            "docs/canvas-dashboard/guides/embed-external-content",
+            "docs/canvas-dashboard/guides/use-custom-fonts",
             "docs/canvas-dashboard/reusable-components",
             "docs/canvas-dashboard/build-similar-dashboards",
             "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-            "docs/canvas-dashboard/guides/embed-external-content"
           ],
         },
       ]
