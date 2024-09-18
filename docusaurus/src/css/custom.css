@@ -526,3 +526,7 @@ iframe {
 pre {
   max-width: 800px;
 }
+
+.menu {
+  scroll-padding-bottom: 20%;
+}
