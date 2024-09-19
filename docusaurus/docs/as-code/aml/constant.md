@@ -76,7 +76,8 @@ models(1) // 'countries'
 models(2) // 'orders'
 
 // AML dictionary
-Dict<String, String> modelDict = {
+Type StringDict = Dict<String, String>
+StringDict modelDict = {
 	users: 'users'
 	countries: 'countries'
 	orders: 'orders'
