@@ -269,6 +269,7 @@ module.exports = {
         "docs/dbt-integration/core",
         "docs/dbt-integration/cloud",
         "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/automatic-dbt-integration"
       ],
     },
 
