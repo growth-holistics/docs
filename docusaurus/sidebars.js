@@ -266,6 +266,7 @@ module.exports = {
       label: "Integrate with dbt",
       items: [
         "docs/dbt-integration/index",
+        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
         "docs/dbt-integration/core",
         "docs/dbt-integration/cloud",
         "docs/continuous-integration/dbt-holistics-validation",
