@@ -4,7 +4,7 @@ description: "Guide to utilize AML's Reusability Features"
 ---
 
 # AML Reusability Guide
-AML provides several features to reuse code and logic across different objects, improving maintainability and efficiency in analytics development. By reusing logic, you can avoid duplication, reduce errors, and make your code more modular and scalable. This page acts as a guide to provide an overview of the steps to reuse logic in AML.
+AML provides several features to reuse code and logic across different objects, improving maintainability and efficiency in analytics development. By reusing logic, you can avoid duplication, reduce errors, and make your code more modular and scalable. This page acts as a guide to provide an overview of the general steps needed to reuse logic in AML.
 
 ## The Reusability Process
 * Step 1: **Identify** the logic to be reused and the resulting object that will reuse said logic.
@@ -23,7 +23,7 @@ In order to reuse logic in AML, you should first identify **the logic to be reus
 * etc.
 
 ## Step 2: Extract the reused logic to const or Partial
-Top level objects in AML with explicit types (e.g. DataModel, Dataset, Dashboard, etc.) are already **AML constants** and ready to be reused, thus **no further extraction** is needed. An object's properties are also ready to be **reused individually** (see [step 3](/as-code/aml/reusability-guide#step-3-refer-to-the-reused-object-or-its-properties) for details).
+Top level objects in AML with explicit types (e.g. DataModel, Dataset, Dashboard, etc.) are already **AML constants** and ready to be reused, thus **no further extraction** is needed. An object's properties (Dashboard's blocks, Model's dimensions, etc.) are also ready to be **reused individually** (see [step 3](/as-code/aml/reusability-guide#step-3-refer-to-the-reused-object-or-its-properties) for details).
 
 There are 3 cases when extracting reused logic is necessary:
 * For reusing primitive values such as numbers, strings, etc.
@@ -37,7 +37,9 @@ const my_const = 123
 const my_string = "Hello, World!"
 ```
 
-**Non-top level objects with explicit types** can be extracted to a const object.
+
+Non-top level objects are sub-objects that are part of another object, such as a `VizBlock` or `PageTheme` in a `Dashboard`. **Non-top level objects with explicit types** can be extracted to a const object.
+
 ```jsx title="Extracting a dashboard block to const"
 // Equivalent: const my_block = VizBlock {...}
 VizBlock my_block {
