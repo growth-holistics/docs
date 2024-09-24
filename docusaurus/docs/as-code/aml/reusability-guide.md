@@ -47,7 +47,7 @@ VizBlock my_block {
 }
 ```
 
-**Multiple properties of objects** (such as dataset's metrics, data model's fields) can be extracted together, at once, to a [Partial](/as-code/aml/partial) object. Note that **any subset of an object**'s properties can be put in a partial.
+**Multiple properties of objects** (such as dataset's metrics, data model's fields) can be extracted together, at once, to a [Partial](/as-code/aml/extend#reuse-extended-logic-with-aml-partials) object. Note that **any subset of an object**'s properties can be put in a partial.
 
 ```jsx title="Extracting a group of dataset metrics to a PartialDataset"
 PartialDataset my_dataset {
