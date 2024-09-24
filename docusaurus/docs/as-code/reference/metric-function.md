@@ -48,8 +48,8 @@ AQL Window Functions provide ways to do secondary calculations like navigating (
 
 | Function                                          | Syntax                                        | Purpose                                                        |
 |---------------------------------------------------|-----------------------------------------------|----------------------------------------------------------------|
-| [rank](as-code/reference/rank)                    | `rank(order, partition)`                      | Calculates the (skip) rank of a value                          |
-| [dense_rank](as-code/reference/dense_rank)        | `dense_rank(order, partition)`                | Calculates the dense rank of a value                           |
+| [rank](/as-code/reference/rank)                    | `rank(order, partition)`                      | Calculates the (skip) rank of a value                          |
+| [dense_rank](/as-code/reference/dense_rank)        | `dense_rank(order, partition)`                | Calculates the dense rank of a value                           |
 | [previous](/as-code/reference/previous)           | `previous(value, order_by)`                   | Calculates the value in the previous row                       |
 | [next](/as-code/reference/next)                   | `next(value, order_by)`                       | Calculates the value in the next row                           |
 | [window_sum](/as-code/reference/window_sum)       | `window_sum(measure, order_by, partition)`    | Calculates the sum of measure values                           |
