@@ -73,6 +73,10 @@ PartialModel my_model {
 
 To reuse `Partial` objects, you can use `extend` function. Please refer to [step 4](/as-code/aml/reusability-guide#step-4-optional-extend-an-existing-object) for details.
 
+:::tip Use AML Module to group extracted objects
+Extracted objects can quickly clutter your project files, making it difficult to navigate your work. To improve organization, consider grouping extracted AML objects and functions into an [AML module](/as-code/aml/module). An AML module is essentially a directory that serves as a container for these related items, helping you maintain a cleaner and more structured project.
+:::
+
 ## Step 3: Refer to the reused object or its properties
 For **primitive values**, you can refer to them directly by their name, or use [string interpolation](/as-code/aml/string-interpolation) feature.
 ```jsx title="Refer to a const value"
