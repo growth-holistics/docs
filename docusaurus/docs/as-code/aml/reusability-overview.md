@@ -29,3 +29,5 @@ Here are the list of reusability features that AML supports:
 * [Defining new models on the fly by combining existing dimensions/measures](/as-code/aml/extend#defining-new-models-on-the-fly-by-combining-existing-dimensionsmeasures)
 * [Re-using charts & visualizations](/as-code/aml/extend#re-using-charts--visualizations)
 
+## Guide
+Please refer to the [AML Reusability Guide](/as-code/aml/reusability-guide) for detailed steps on how to utilize AML's reusability features.
