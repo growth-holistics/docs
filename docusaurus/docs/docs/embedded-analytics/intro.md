@@ -69,7 +69,7 @@ To obtain the `embed_code` value, from your Dashboard select **Settings** -> **D
 
 <img alt="" title="Preview Embed" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-get-link.png" width="1806" height="1158" />
 
-The **Secret Key** will be used to [generate the embed token](#5-add-code-to-generate-token) later.
+The **Secret Key** will be used to generate the embed token later.
 
 Next, we can start generating the embed script with the **Embedded Analytics Sandbox**
 
@@ -155,7 +155,7 @@ Your settings in this section will take precedence over the filter's default val
 
 
 :::caution The generated script is not production-ready 
-You will need to **customize it to suit your business needs** before adding it to your websites / applications.
+You will need to **customize it to suit your business needs** before adding it to your websites/applications.
 :::
 
 
