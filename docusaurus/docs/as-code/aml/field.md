@@ -1,29 +1,26 @@
 ---
-title: "AML Dimension & Measure"
+title: "AML Model Fields"
 description: "This documentation helps you understand the basic syntax of Dimensions and Measures used in Holistics 4.0"
-sidebar_label: "AML Dimension & Measure"
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Dimensions & Measure](/docs/model-fields)
-- [Create an AML Dimension](/docs/model-fields#adding-40-dimension-to-data-model)
-- [Create an AML Measure](/docs/model-fields#adding-40-measure-to-data-model)
 :::
 
 
 ## Dimension
 
-Dimension syntax defines the dimension of a data model. Dimension represents a column in a table or a calculation.
+Dimension represents a column in a table or a calculation. You can combine dimensions in the current model into a new dimension.
 
 ### Parameter Definition
 
 Parameter name      | Description
 --------------      | ------------
 label               | Specifies how the dimension will appear in the Ready-to-explore Dataset
-type                | Specifies the data type you want to apply to the dimension (currently Holistics only support text/number/date/datetime/truefalse)
-description         | Add dimension description
+type                | Specifies the data type you want to apply to the dimension. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`
+description         | Describes the semantic of the dimension
 hidden              | Hides dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
-definition          | Determines how the dimension will be defined or calculated based on SQL queries. Learn more about the definition parameter below. 👇
+definition          | Determines how the dimension will be calculated using SQL-based syntax or AML syntax.
 
 ### SQL Definition of Dimension
 
@@ -69,18 +66,18 @@ Model orders {
 
 ## Measure
 
-Measure syntax defines the measure of a data model. Measure represents an aggregated dimension in a model.
+Measure represents an aggregation operation in a model.
 
 ### Parameter Definition
 
 Parameter name      | Description
 --------------      | ------------
 label               | Specifies how the measure will appear in the Ready-to-explore Dataset
-type                | Specifies the data type you want to apply to the measure (currently Holistics only support number/date/datetime)
-description         | Add measure description
+type                | Specifies the data type you want to apply to the dimension. Possible values: `'number'`, `'date'`, `'datetime'`
+description         | Describes the semantic of the measure
 hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
-aggregation_type    | Specify aggregate function of Measure. Currently we only support: **count, count distinct, sum, avg, max, min, max, median, stdev, stdevp, var, varp, custom**
-definition          | Determines how the measure will be defined or calculated based on SQL queries. Learn more about the definition parameter below. 👇
+aggregation_type    | Specify the aggregate function of the Measure. Supported functions: **count, count distinct, sum, avg, max, min, max, median, stdev, stdevp, var, varp, custom** (for when the expression in `definition` is not already an aggregation). This is optional.
+definition          | Determines how the measure will be calculated using SQL or AQL expressions. Learn more about the definition parameter below.
 
 ### SQL Definition of Measure
 
