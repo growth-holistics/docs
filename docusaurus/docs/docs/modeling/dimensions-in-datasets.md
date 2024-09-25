@@ -49,7 +49,7 @@ Dataset dataset_name {
 }
 ```
 
-The `model` parameter define the **source model** from which you will start referencing fields.
+The `model` parameter defines the **source model** from which you will start referencing fields.
 
 :::tip
 For more details relating to **source model** and **field referencing**, please refer to the [Cross-Model Reference](/as-code/amql/cross-model-reference#cross-model-reference) document.
