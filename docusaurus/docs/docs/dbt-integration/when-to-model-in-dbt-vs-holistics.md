@@ -36,12 +36,33 @@ When should you model in dbt versus in Holistics? It’s not a this versus that 
 
 You should use dbt to transform raw data into structured data, and use Holistics to turn these structured data into models that are meaningful to your business.
 
-| **Scenario** | **When to Model in dbt** | **When to Model in Holistics** |
-| --- | --- | --- |
-| **Transforming raw data into cleaned data** | dbt excels at transforming raw data into cleaned, structured data by writing SQL transformations to handle data type casting, filtering, and standardization. | Holistics does offer features to transform and clean data. But it’s not as powerful as dbt. |
-| **Creating fact and dimension tables** | dbt is great for transforming data into fact and dimension tables, providing a solid foundation for further analysis. | Holistics does offer features to transform data into fact and dimension tables. But it’s not as powerful as dbt. |
-| **Calculating simple metrics dynamically** | dbt can calculate simple metrics, but it has limitations: metrics are tied to specific time grains and require separate models for each combination of metrics/dimensions. | Holistics is better for calculating metrics dynamically without being tied to specific time grains, making it more flexible and easier to manage. |
-| **Calculating complex metrics (e.g., cohort analysis)** | dbt struggles with complex metrics due to the need for intricate SQL logic, rigid time grain adjustments, and rewriting SQL for new dimensions. | Holistics excels in handling complex metrics with its high-level, declarative AQL syntax, allowing for dynamic adjustments and reusable metric definitions. |
+<table class="comparison-table">
+  <tr>
+    <th>Scenario</th>
+    <th>When to Model in dbt</th>
+    <th>When to Model in Holistics</th>
+  </tr>
+  <tr>
+    <td><strong>Transforming raw data into cleaned data</strong></td>
+    <td class="better">dbt excels at transforming raw data into cleaned, structured data by writing SQL transformations to handle data type casting, filtering, and standardization.</td>
+    <td>Holistics does offer features to transform and clean data. But it's not as powerful as dbt.</td>
+  </tr>
+  <tr>
+    <td><strong>Creating fact and dimension tables</strong></td>
+    <td class="better">dbt is great for transforming data into fact and dimension tables, providing a solid foundation for further analysis.</td>
+    <td>Holistics does offer features to transform data into fact and dimension tables. But it's not as powerful as dbt.</td>
+  </tr>
+  <tr>
+    <td><strong>Calculating simple metrics dynamically</strong></td>
+    <td>dbt can calculate simple metrics, but it has limitations: metrics are tied to specific time grains and require separate models for each combination of metrics/dimensions.</td>
+    <td class="better">Holistics is better for calculating metrics dynamically without being tied to specific time grains, making it more flexible and easier to manage.</td>
+  </tr>
+  <tr>
+    <td><strong>Calculating complex metrics (e.g., cohort analysis)</strong></td>
+    <td>dbt struggles with complex metrics due to the need for intricate SQL logic, rigid time grain adjustments, and rewriting SQL for new dimensions.</td>
+    <td class="better">Holistics excels in handling complex metrics with its high-level, declarative AQL syntax, allowing for dynamic adjustments and reusable metric definitions.</td>
+  </tr>
+</table>
 
 ## A Practical Example
 
