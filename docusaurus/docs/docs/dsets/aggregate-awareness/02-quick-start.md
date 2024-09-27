@@ -1,9 +1,13 @@
 ---
 title: "Quick Start"
 description: "Set up Aggregate Awareness in Holistics"
+pagination_label: "Aggregate Awareness - Quick Start"
 slug: /docs/aggregate-awareness/quick-start
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
+<head>
+  <title>Quick Start - Aggregate Awareness</title>
+</head>
 
 To set up Aggregate Awareness in Holistics, you can follow these two steps
 
@@ -12,7 +16,7 @@ To set up Aggregate Awareness in Holistics, you can follow these two steps
     - Creating aggregated tables using Holistics Persistence, OR
     - Bringing in external pre-aggregated tables created in advance using data tools like dbt, Airflow, etc.
 
-### Define the pre-aggregate
+## Define the pre-aggregate {#define-the-pre-aggregate}
 
 In the dataset file, add the `pre_aggregates` config to map model dimensions and measures to the respective pre-aggregated table fields.
 
@@ -52,7 +56,7 @@ Dataset ecommerce {
 }
 ```
 
-### Persisting the aggregated tables
+## Persist the aggregated table {#persisting-the-aggregated-tables}
 
 The above setup assumes there are no physical tables created inside the data warehouse. In order for queries to use the aggregated table, an actual pre-aggregated table must be created.
 
@@ -82,7 +86,7 @@ Make sure that:
 - Holistics connection has proper [permission to create a table and write data to this schema](/docs/connect/create-db-user#read-only-or-write-permission).
 :::
 
-### Creating table manually
+### Create table manually {#persisting-tables-manually}
 
 To manually trigger the table creation (persistence process), go to Dataset’s Pre-aggregate section in the List tab to invoke the Run button and wait for it to finish.
 
@@ -92,31 +96,36 @@ To manually trigger the table creation (persistence process), go to Dataset’s 
   and watch it with your favorite video player!
 </video>
 
-### Setting up scheduled refreshes
+### Set up scheduled refreshes {#setting-up-scheduled-refreshes}
 
 When the original tables change, the pre-aggregate could become outdated. Instead of just using UI to manually trigger the persistence, you can use a schedule trigger to define the pre-aggregate cadence.
 
-In Holistics, you can create a `pre-aggregate-schedule.aml`  file **to run the scheduling**:
+In Holistics, you can create a `schedules.aml` file at the root of your AML project:
 
 ```jsx
-// IMPORTANT: Putting this file in the root folder to run properly
-
 const schedules = [
-  Schedule {
-    dataset: "ecommerce",
-    // Leave the array empty to schedule all pre-aggregate in the ecommerce dataset
-    pre_aggs: ['agg_transactions'],
-    // Config your cron expression, e.g., Run at 20:15 every day
-    cron: '15 20 * * *',
-  },
+  // Schedule for specific PreAggregates in a Dataset
+  PreAggregateSchedule {
+    cron: '15 20 * * *'
+    object: ecommerce_dataset
+    pre_aggregates: ['agg_transactions'] // persist the PreAggregate 'agg_transactions' only
+  }
+  
+  // Schedule for all PreAggregates in a Dataset
+  PreAggregateSchedule {
+    cron: '15 20 * * *'
+    object: ecommerce_dataset
+  }
 ]
 ```
 
-### Trigger via API (coming soon)
+You can find the full syntax reference [here](/as-code/aml/persistence#schedule-for-preaggregate-persistence).
+
+### Trigger via API (coming soon) {#trigger-persistence-via-api}
 
 Alternatively, you can also trigger to create and refresh pre-aggregated tables using API (coming soon).
 
-### Working with externally-built tables
+### Work with externally-built tables {#working-with-external-built-table}
 
 If you have a pipeline that builds the aggregated tables outside of Holistics (with tools like Airflow, dbt, etc.), you only need to map the table name to the pre-aggregate definition.
 
@@ -140,7 +149,7 @@ Dataset ecommerce {
 }
 ```
 
-## Tip: Leveraging AML Reusability
+## Tip: Leverage AML Reusability {#leveraging-aml-reusability}
 
 It is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
 

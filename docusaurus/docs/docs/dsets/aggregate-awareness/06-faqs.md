@@ -1,9 +1,13 @@
 ---
 title: "FAQs"
 description: "Aggregate Awareness - Frequently Asked Questions"
+pagination_label: "Aggregate Awareness - FAQs"
 slug: /docs/aggregate-awareness/faqs
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
+<head>
+  <title>FAQs - Aggregate Awareness</title>
+</head>
 
 ### Why is pre-aggregate defined inside a dataset? Can I just define it in the model?
 

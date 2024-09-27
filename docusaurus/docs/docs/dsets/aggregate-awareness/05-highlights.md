@@ -1,9 +1,13 @@
 ---
 title: "Highlights"
 description: "Holistics Aggregate Awareness includes industry-standard features, but we go further, making it easier and more effective for analysts to use"
+pagination_label: "Aggregate Awareness - Highlights"
 slug: /docs/aggregate-awareness/highlights
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
+<head>
+  <title>Highlights - Aggregate Awareness</title>
+</head>
 
 :::info
 Holistics Aggregate Awareness includes industry-standard features, but we go further, making it easier and more effective for analysts to use.

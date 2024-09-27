@@ -1,16 +1,20 @@
 ---
-title: "Awareness Capabilities"
+title: "Aggregate Awareness Capabilities"
 description: "Explore the capabilities of Holistics Aggregate Awareness in various scenarios"
+pagination_label: "Aggregate Awareness Capabilities"
 slug: /docs/aggregate-awareness/capabilities
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
+<head>
+  <title>Capabilities - Aggregate Awareness</title>
+</head>
 
 In this section, we will explore the capabilities of Holistics Aggregate Awareness in various scenarios.
 
 ### Dimension Awareness {#dimension-awareness}
 
 :::info
-Basically, you can drill down with more details or go up to the higher category to grasp the overview using one or many dimensions within the pre-aggregate.
+Being aware of the dimensions and their granularity used in your queries, Holistics can automatically substitute PreAggregates with accurate dimensions and granularity into your queries.
 :::
 
 For example, Holistics will automatically use the pre-aggregated table `agg_transactions` to answer all of these below queries instead of the `raw_transactions` table.
@@ -23,6 +27,16 @@ For example, Holistics will automatically use the pre-aggregated table `agg_tran
 
 
 ### Join Awareness (Smart Join Substitution) {#join-awareness}
+
+<figure class='video-container'>
+  <iframe
+      src="https://www.youtube.com/embed/6zhdcwmNKmU?si=adDUQXxLtB33E8LZ"
+      frameborder="0"
+      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;"
+      allowfullscreen
+  >
+  </iframe>
+</figure>
 
 :::info
 Aggregate Awareness is also smart enough to perform aggregations with relationship joins if the Pre-Aggregate
@@ -170,7 +184,7 @@ Aggregate Awareness will use the pre-aggregated measure `count_transactions` at 
 Learn more about [Additive and Non-additive Measures](/docs/non-additive-metrics)
 :::
 
-Depending on the measure type being used in pre-aggregate and whether or not you re-aggregate the measure in the current query, the pre-aggregated tables will be hit or missed
+Depending on the measure type being used in pre-aggregate and whether or not you re-aggregate the measure in the current query, the pre-aggregated tables will be hit or missed.
 
 ### Additive measures {#additive-measures}
 

@@ -1,14 +1,18 @@
 ---
-title: "Pre-aggregate Persistence"
+title: "Built-in Pre-aggregate Persistence"
 description: "Holistics supports configuring persistence using FullPersistence and IncrementalPersistence."
+pagination_label: "Built-in Pre-aggregate Persistence"
 slug: /docs/aggregate-awareness/persistence
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
+<head>
+  <title>Built-in Pre-aggregate Persistence - Aggregate Awareness</title>
+</head>
 
 :::info INFO
-This section provides more details about **Holisticse Persistences** (`FullPersistence` and `IncrementalPersistence`).  
-* To learn about setting up Holistics Persistence, please refer to [the section above](#creating-aggregated-tables-using-holistics-persistence).
-* These details are **not** relevant to `ExternalPersistence` ([ref](#working-with-pre-aggregated-tables-built-externally)).
+Pre-aggregates need to be persisted as respective tables in the data warehouse before Aggregate Awareness can leverage them. This section provides more details about **Built-in Holistics Persistence** (`FullPersistence` and `IncrementalPersistence`).  
+* To learn about setting up Holistics Persistence, please refer to [the Quick Start setup](/docs/aggregate-awareness/quick-start#persisting-the-aggregated-tables).
+* These details are **not** relevant to `ExternalPersistence` ([ref](/docs/aggregate-awareness/quick-start#working-with-external-built-table)).
 :::
 
 ### Configuring Holistics Persistence
