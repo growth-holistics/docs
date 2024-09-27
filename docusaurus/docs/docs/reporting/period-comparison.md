@@ -5,6 +5,11 @@ description: "Compare a time period with another time period easily with Holisti
 slug: /docs/period-comparison
 ---
 
+:::info Alternative
+If you want more flexibility, check out our [Period Comparison Guide using AQL](/as-code/guides/aql-period-comparison.md).
+:::
+
+
 ## Introduction
 
 With Period Comparison feature, users can quickly visualize and compare data of different periods without complicated modeling steps.

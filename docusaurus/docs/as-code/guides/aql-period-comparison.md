@@ -5,6 +5,10 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import SampleCode from '@site/src/components/SampleCode';
 
+:::info Alternative
+We also support [native GUI-based time period comparison](/docs/reporting/period-comparison.md).
+:::
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
