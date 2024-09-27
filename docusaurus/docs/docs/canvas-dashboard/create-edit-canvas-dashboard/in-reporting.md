@@ -23,6 +23,6 @@ To edit a Canvas Dashboard:
 - **Step 3:** Click the **Save** button to publish your changes
 
 <video autoplay="autoplay" muted loop width="1852" height="944">
-  <source src="https://cdn.holistics.io/product/modeling-reporting-edit-dashboard-20240830-211.mp4" />
+  <source src="https://cdn.holistics.io/product/modeling-modeling-reporting-edit-dashboard-doc-20240927-298.mp4" />
 </video>
 
