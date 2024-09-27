@@ -1,12 +1,13 @@
 ---
 title: "Canvas Dashboard"
 description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
-sidebar_label: Introduction
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::info
-Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
+Canvas Dashboard is the new dashboard feature, replacing the deprecating [grid-based dashboard](/docs/dashboards/dashboards.md).
+
+Canvas Dashboard is available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
 :::
 
 ## Introduction
@@ -34,7 +35,7 @@ Visualization blocks allow you to add basic visualizations and custom charts to 
 Interactive Control blocks include Filters, Period Comparisons, and Date Drills that can be used to manipulate data and add interactivity to your Canvas Dashboard. For more information, you can refer to [Filter](/docs/filters/), [Period Comparison](/docs/period-comparison), [Date Drill](/docs/date-drills).
 
 ### Reused Block
-Reused Blocks are Analytics Blocks that are explicitly defined as-code. Normally you would leverage our visual editor to develop your Canvas Dashboard, and Holistics generates the code under the hood. But there are use cases when you would want to define Analytics Blocks as-code yourself. For more information, you can refer to [Reused blocks](/docs/canvas-dashboard/reused-blocks).
+Reused Blocks are Analytics Blocks that are explicitly defined as-code. Normally you would leverage our visual editor to develop your Canvas Dashboard, and Holistics generates the code under the hood. But there are use cases when you would want to define Analytics Blocks as-code yourself. For more information, you can refer to [Reused blocks](/docs/canvas-dashboard/reusable-components#reused-blocks).
 
 ## FAQs
 ### How can I get access to the Canvas Dashboard?

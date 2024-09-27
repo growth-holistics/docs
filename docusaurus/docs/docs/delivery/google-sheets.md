@@ -1,6 +1,6 @@
 ---
 title: "Export Reports to Google Sheets"
-sidebar_label: "Push to Google Sheets"
+sidebar_label: "Send to Google Sheets"
 description: "Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet."
 ---
 

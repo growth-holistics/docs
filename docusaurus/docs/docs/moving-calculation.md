@@ -3,9 +3,7 @@ title: "Moving Calculations"
 description: "Use Moving Calculations to add a moving average trend line or cumulative sum to your visualizations."
 ---
 
-:::warning Coming soon
-This feature is under development. Our target release is in Q3, 2024.
-:::
+
 
 :::info Feature Prerequisites
 
@@ -17,7 +15,15 @@ This feature is under development. Our target release is in Q3, 2024.
 This is the built-in, UI-centric functionality to calculate the Moving Calculations. Alternatively, you can use AQL expressions with the window functions as detailed here: [AQL Window Functions](/as-code/reference/window-function).
 :::
 
-Our Moving Calculations will cover the most common analytics use cases such as displaying a moving average trend line or cumulative sum, and more!
+The **Moving Calculation** feature is flexible and covers many common analytic use cases, such as:
+
+- Drawing a moving average line to smooth out trends when there are wide fluctuations in your sales data;
+- Calculating the cumulative total sales over time to keep track of how close you are to your sales target.
+
+<video autoplay="autoplay" muted loop width="1852" height="944">
+  <source src="https://cdn.holistics.io/product/reporting-movcal-short-video-v2-final-20240917-292.mp4" />
+</video>
+
 
 Moving Calculations are supported in various visualizations:
 
@@ -26,8 +32,8 @@ Moving Calculations are supported in various visualizations:
 - Line chart family including line, column, bar, area, and combination charts
 - Metric sheet
 
-<video src="https://holistics-cdn.s3.amazonaws.com/product/moving_cal_drag_demo.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://holistics-cdn.s3.amazonaws.com/product/moving_cal_drag_demo.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+You can learn more about how to use this feature in our tutorial video below:
+
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/JYTPXZfDHPo?si=HyTXqPinQ3Hap1VN" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;" allowfullscreen></iframe>
+</figure>

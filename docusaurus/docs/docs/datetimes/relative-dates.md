@@ -195,3 +195,57 @@ In Holistics, **All schedules** (email schedules, imports, data transforms, et
 
 On the other hand, **Relative date/time** are calculated using the Global Time Zone that is set in the [Settings](https://secure.holistics.io/manage/settings) page. This is the organization-wide timezone.
  -->
+
+## Caching implications
+When using relative dates, your SQL will be dynamically generated according to the current time.  
+Therefore, relative dates can affect how Holistics caches your SQL results.  
+
+For example, let's say we have this filter that uses `now`  
+<img alt="modeling-matches-filter" title="modeling-matches-filter" src="https://cdn.holistics.io/product/modeling-matches-filter-20240917-288.png" width="270" height="247" />
+
+When we open the report (containing the above filter) at `2024-09-17 01:09:38.000 -07:00`, the report generates a SQL with this WHERE clause:
+```sql {6}
+WHERE
+  (CAST ( "order_master"."order_created_at" AS timestamptz )
+    >= CAST ( '2024-09-14T00:00:00.000-07:00' AS timestamptz ))
+  AND
+  (CAST ( "order_master"."order_created_at" AS timestamptz )
+    < CAST ( '2024-09-17T01:09:38.000-07:00' AS timestamptz ))
+```
+
+Then when we open the report at `2024-09-17 01:17:33.000 -07:00`, the report generates another SQL with this WHERE clause:
+```sql {6}
+WHERE
+  (CAST ( "order_master"."order_created_at" AS timestamptz )
+    >= CAST ( '2024-09-14T00:00:00.000-07:00' AS timestamptz ))
+  AND
+  (CAST ( "order_master"."order_created_at" AS timestamptz )
+    < CAST ( '2024-09-17T01:17:33.000-07:00' AS timestamptz ))
+```
+
+Because the above 2 SQLs are different, Holistics will **not** re-use cache in the latter run, _regardless of the report's cache settings_.
+
+<hr/>
+
+If we used `today` instead of `now`:  
+<img alt="modeling-matches-filter-today" title="modeling-matches-filter-today" src="https://cdn.holistics.io/product/modeling-matches-filter-today-20240917-289.png" width="270" height="247" />
+
+The report would generate this **same** SQL when we visit it at **both** `2024-09-17 01:09:38.000 -07:00` and `2024-09-17 01:17:33.000 -07:00`:
+```sql {6}
+WHERE
+  (CAST ( "order_master"."order_created_at" AS timestamptz )
+    >= CAST ( '2024-09-14T00:00:00.000-07:00' AS timestamptz ))
+  AND
+  (CAST ( "order_master"."order_created_at" AS timestamptz )
+    < CAST ( '2024-09-18T00:00:00.000-07:00' AS timestamptz ))
+```
+And Holistics would be able to re-use cache in both runs.
+
+:::tip Conclusion
+Be mindful of the caching implications when using Relative Date syntax.
+
+Only use high-freshness values like `now` when you really need high freshness.  
+Otherwise, you can choose lower-freshness values like `today`, `this hour`, `last hour`, etc.
+:::
+
+Learn more about Holistics Report Caching [here](/docs/data-caching#how-holistics-cache-data).

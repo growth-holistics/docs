@@ -1,7 +1,6 @@
 ---
-title: "Define global SQL definitions and reuse them in multiple data models"
+title: "Define & reuse global SQL definitions"
 description: "This document describes how to use AML Constant to define SQL definitions globally and reuse them in data models"
-sidebar_label: "Define global SQL definitions and reuse them in multiple data models"
 ---
 
 Let's say that you define a dimension called `price_category` using SQL in one data model. As you work on other data models, you notice that the same SQL definition is also needed. 

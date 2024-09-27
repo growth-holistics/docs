@@ -2,6 +2,7 @@
 title: Database Setup for Timezone Settings
 slug: /docs/datetimes/database-setup-for-timezones/
 description: "Configure your database to use Holistics Timezone Settings"
+image: "https://cdn.holistics.io/timezone/snowflake-timezone.png"
 
 ---
 In order to use our [Timezone Settings](/docs/datetimes/timezones.md), some special databases require an additional setup for timezone information. 

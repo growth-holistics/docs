@@ -98,7 +98,6 @@ module.exports = {
       items: [
         {type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics"},
         {type: "doc", id: "docs/dsets/relationships-in-dataset"},
-        {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
         {type: "doc", id: "docs/dsets/dataset-view"},
         {
           type: 'category',
@@ -125,55 +124,15 @@ module.exports = {
       ]
     },
     {type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dimensions"},
-    {type: "doc", id: "docs/development/reporting-validation", label: "Validate Reports"},
-    {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
+    'docs/data-exploration',
     {
       type: "category",
-      label: "dbt Integration",
-      items: [
-        "docs/dbt-integration/index",
-        "docs/dbt-integration/core",
-        "docs/dbt-integration/cloud",
-      ],
-    },
-    {type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources"},
-    {
-      type: "category",
-      label: "FAQs",
-      items: [
-        "docs/faqs/how-holistics-handles-joins",
-        "docs/faqs/fan-out-issue",
-      ]
-    },
-    {
-      type: "category",
-      label: "Legacy Features",
-      items: 
-        [
-          {
-            type: "category",
-            label: "Holistics Expression (Legacy)",
-            items: [
-              "docs/expression/intro",
-              "docs/expression/aggregator-functions",
-              "docs/expression/logical-functions",
-              "docs/expression/functions-that-handle-null-or-zero-value",
-              "docs/expression/time-intelligence-functions",
-            ],
-          },
-        ],
-    },
-
-    // ===== Reporting =====
-    {type: "html", value: "<b>Reporting<b>", className: "title"},
-    {
-      type: "category",
-      label: "Canvas Dashboard",
+      label: "Build Dashboards",
       items: [
         "docs/canvas-dashboard/intro",
         {
           type: "category",
-          label: "Create & Edit Canvas Dashboard",
+          label: "Create & Edit",
           items: [
             "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
@@ -181,28 +140,24 @@ module.exports = {
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
           ],
         },
-        "docs/canvas-dashboard/interact-with-canvas-dashboard",
+        // "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/dashboard-themes",
+        "docs/actions",
+        "docs/date-drills",
         "docs/drill-through",
-        "docs/canvas-dashboard/reused-blocks",
+        'docs/ad-hoc-fields',
         {
           type: "category",
           label: "Guides",
           items: [
+            "docs/canvas-dashboard/guides/embed-external-content",
+            "docs/canvas-dashboard/guides/use-custom-fonts",
             "docs/canvas-dashboard/reusable-components",
             "docs/canvas-dashboard/build-similar-dashboards",
-            "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients"
+            "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
           ],
         },
       ]
-    },
-    {
-      type: "category",
-      label: "Build Dashboards",
-      items: [
-        "docs/dashboards/dashboards",
-        "docs/date-drills",
-      ],
     },
     {
       type: "category",
@@ -229,28 +184,9 @@ module.exports = {
         "docs/url-parameters",
       ],
     },
-    {type: "doc", label: "Explore Data", id: "docs/data-exploration"},
     {
       type: "category",
-      label: "Work with Date and Time",
-      items: [
-        "docs/datetimes/timezones",
-        "docs/datetimes/database-setup-for-timezones",
-        "docs/datetimes/week-start-day",
-      ],
-    },
-    {
-      type: "category",
-      label: "Other Reporting Topics",
-      items: [
-        {type: "doc", id: "docs/data-format"},
-        {type: "doc", id: "docs/data-caching"},
-        {type: "doc", id: "docs/actions"},
-      ]
-    },
-    {
-      type: "category",
-      label: "Analytics Use Cases",
+      label: "Analytic Functions",
       items: [
         "docs/reporting/period-comparison",
         "docs/running-total",
@@ -260,29 +196,97 @@ module.exports = {
         "docs/reference-line",
       ],
     },
-
-    // ===== Version Control & CI/CD =====
-    {type: "html", value: "<b>Version Control & CI/CD<b>", className: "title",},
-    {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
-    {type: "doc", id: "docs/git-version-control/branch-management"},
-    {type: "doc", id: "docs/git-version-control/version-restore"},
-    {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
-    {type: "doc", id: "docs/git-version-control/external-git"},
-    {type: "doc", id: "docs/git-version-control/code-review"},
     {
       type: "category",
-      label: "Continuous Integration & Deployment (CI/CD)",
+      label: "Configurations",
+      items: [
+        {
+          type: "category",
+          label: "Date & Time",
+          items: [
+            "docs/datetimes/timezones",
+            "docs/datetimes/database-setup-for-timezones",
+            "docs/datetimes/week-start-day",
+          ],
+        },
+        {type: "doc", id: "docs/data-format"},
+        {type: "doc", id: "docs/data-caching"},
+      ]
+    },
+    {
+      type: "category",
+      label: "Advanced Topics",
+      items: [
+        {type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity"},
+        "docs/faqs/how-holistics-handles-joins",
+        "docs/faqs/fan-out-issue",
+      ]
+    },
+    {
+      type: "category",
+      label: "Legacy Features",
+      items: 
+        [
+          {
+            type: "category",
+            label: "Holistics Expression (Legacy)",
+            items: [
+              "docs/expression/intro",
+              "docs/expression/aggregator-functions",
+              "docs/expression/logical-functions",
+              "docs/expression/functions-that-handle-null-or-zero-value",
+              "docs/expression/time-intelligence-functions",
+            ],
+          },
+          "docs/dashboards/dashboards",
+        ],
+        
+      },
+
+    // ===== Reporting =====
+
+    // ===== Version Control & CI/CD =====
+    {type: "html", value: "<b>Development Workflow<b>", className: "title",},
+
+    {
+      type: "category",
+      label: "Version Control",
+      items: [
+        {type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git"},
+        {type: "doc", id: "docs/git-version-control/external-git"},
+        {type: "doc", id: "docs/git-version-control/branch-management"},
+        {type: "doc", id: "docs/git-version-control/version-restore"},
+        {type: "doc", id: "docs/git-version-control/resolve-merge-conflicts"},
+      ]
+    },
+    {
+      type: "category",
+      label: "CI/CD",
       items: [
         "docs/continuous-integration/index",
-        "docs/continuous-integration/dbt-holistics-validation",
-        "docs/continuous-integration/dynamic-dev-prod-environment",
+        {type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment"},
+        {type: "doc", id: "docs/git-version-control/code-review"},
         "docs/continuous-integration/pr-workflow-auto-deploy",
+            {type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation"},
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+      ]
+    },
+    "docs/development/dynamic-data-source",
+    {
+      type: "category",
+      label: "Integrate with dbt",
+      items: [
+        "docs/dbt-integration/index",
+        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
+        "docs/dbt-integration/core",
+        "docs/dbt-integration/cloud",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/automatic-dbt-integration"
       ],
     },
-    // Git basic?
 
-    // ===== Data Sharing =====
-    {type: "html", value: "<b>Data Sharing<b>", className: "title"},
+    // ===== Sharing Data =====
+    {type: "html", value: "<b>Sharing Data<b>", className: "title"},
     {type: "doc", id: "docs/delivery/export-data",},
     {
       type: "category",
@@ -293,21 +297,21 @@ module.exports = {
       },
       items: [
         "docs/delivery/email-schedules",
-        "docs/delivery/sftp-schedules",
         "docs/delivery/slack-schedules",
         "docs/delivery/google-sheets",
+        "docs/delivery/sftp-schedules",
         "docs/delivery/azure-blob-schedules",
         "docs/delivery/notify-failed-deliveries",
       ],
     },
     {type: "doc", id: "docs/delivery/shareable-links",},
+    {type: "doc", id: "docs/delivery/public-embedding",},
     {type: "doc", id: "docs/delivery/data-alert",},
     {type: "doc", id: "docs/delivery/webhook",},
 
     // ===== Embedded Analytics =====
     {type: "html", value: "<b>Embedded Analytics<b>", className: "title"},
-    {type: "doc", id: "docs/embedded-analytics/index", label: "Introduction"},
-    {type: "doc", id: "docs/embedded-analytics/how-to-embed-your-holistics-dashboard",},
+    {type: "doc", id: "docs/embedded-analytics/intro",},
     {
       type: "category", 
       label: "Settings",
@@ -316,24 +320,12 @@ module.exports = {
         {type: "doc", id: "docs/embedded-analytics/other-configurations",},
         {type: "doc", id: "docs/embedded-analytics/controls-settings", label: "Controls Settings",},
         {type: "doc", id: "docs/embedded-analytics/permission-settings",},
-      ]
-    },
-    {
-      type: "category",
-      label: "Other Features",
-      items: [
-        {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
         {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
       ]
     },
-    {
-      type: "category",
-      label: "How it works",
-      items: [
-        {type: "doc", id: "docs/embedded-analytics/embed-workers",},
-        {type: "doc", id: "docs/embedded-analytics/ea-authentication",},
-      ]
-    },
+    {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},
+    {type: "doc", id: "docs/embedded-analytics/dynamic-data-sources",},
+    {type: "doc", id: "docs/embedded-analytics/embed-workers",},
     {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},
 
@@ -599,6 +591,7 @@ module.exports = {
     "as-code/aml/persistence",
     "as-code/aml/field",
     "as-code/aml/dataset",
+    "as-code/aml/dataset-field",
     "as-code/aml/relationship",
     "as-code/aml/dashboard",
     "as-code/aml/module",
@@ -614,6 +607,7 @@ module.exports = {
       label: "AML Reusability",
       link: { type: "doc", id: "as-code/aml/reusability-overview" },
       items: [
+        "as-code/aml/reusability-guide",
         "as-code/aml/constant",
         "as-code/aml/func",
         "as-code/aml/extend",
@@ -803,6 +797,11 @@ module.exports = {
           ],
         },
       ],
+    },
+    {
+      type: 'link',
+      label: 'Playground',
+      href: 'https://playground.holistics.io/play',
     },
 
     // ===== Common Analytics Techniques =====

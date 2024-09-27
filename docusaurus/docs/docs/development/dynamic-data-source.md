@@ -1,53 +1,105 @@
 ---
 title: "Dynamic Data Sources"
-description: "Learn how to setup Dynamic Data Sources in Holistics"
-image: "https://cdn.holistics.io/product/modeling-dynamic-source-intro-20240830-213.png"
+description: "Point your dashboards/reports to different data source dynamically."
+image: "https://cdn.holistics.io/product/modeling-dynamic-data-sources-20240912-269.png"
 ---
 
 :::warning Coming Soon
-This feature is under development and will be coming soon!
+This feature is under active development and will be coming soon!
 :::
 
-## Introduction
+## Use Case
 
-When creating dashboards for multiple clients who share the same modeling and dashboard setup but have different underlying data sources (or schemas), you can utilize Holistics' dynamic data source feature through user attributes to address this challenge effectively.
+In some scenario, you want to **point the dashboards to different data source (database or data warehouse) dynamically**, based on who's viewing the report or whether it's in production or dev mode.
 
-![dynamic data source introduction](https://cdn.holistics.io/product/modeling-dynamic-source-intro-20240830-213.png)
+![Dynamically pointing Holistics to different data sources](https://cdn.holistics.io/product/modeling-dynamic-data-sources-20240912-269.png)
 
-## High-level Solution
+Thanks to its programmable nature, Holistics can support this capability natively. This will enable popular use cases such as:
+- **[Clients Dashboarding](#client-dashboarding)**: Build the same set of models/datasets/dashboards for clients but different data source for each client underneath.
+- **[Dev/Prod environment](/docs/continuous-integration/dynamic-dev-prod-environment.md)**: Dynamically switch the underlying data sources (from dev → prod and vice versa) based on the environment that analysts are working on
+- **[Dynamic data sources for embedded analytics](/docs/embedded-analytics/dynamic-data-sources.md)**: Embedded analytics but different customers use different databases.
+
+## Approach
+
+In Holistics, you can **specify a function/expression in the data source definition** (of dataset or data model).
+
+```tsx
+// In a dataset
+Dataset sales {
+  models: [ orders ]
+  // highlight-next-line
+  data_source_name: function_or_expression_here
+}
+
+// Or in a data model
+Model orders {
+  // highlight-next-line
+  data_source_name: function_or_expression_here
+
+  dimension order_id { ... }
+  dimension user_id { ... }
+  ...
+}
+```
+
+The below example use an "if expression" to tell Holistics to use different database when doing development vs when deployed.
+
+```tsx
+Dataset sales {
+	label: 'Dynamic Client Dataset'
+	models: [ ... ]
+	relationships: [ ... ]
+	
+	// highlight-start
+	data_source_name:
+		if (H_ENV.git.current_branch == 'master') {
+			'production'
+		} else if (H_ENV.git.current_branch == 'staging') {
+			'staging'
+		} else {
+			'develop'
+		}
+	// highlight-end
+}
+```
+
+Notes:
+- **Ensure data sources connected:** You need to make sure you have defined the 3 data sources named `production`, `staging`, and `develop`.
+- **Run-time evaluation:** The expression is evaluated at run-time (i.e when dashboard is viewed, or queries are generated to send to database.
+- `data_source_name` is only available when defining data model or dataset, not dashboard. The dataset's data source will override whatever defined in data model.
+
+## Available Variables
+
+While not exhaustive, here are some common system variables you can use:
+
+* `H.current_user.user_attribute` → this will return the **user_attribute** value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
+* `H.env.git.current_branch`  → this will return the name of the current branch
+
+## Example: Dynamical Data Source at User Level {#client-dashboarding}
+
+Suppose you have many different customers who want the same set of reports. You maintain different data source for each customer. You want each customer when logging in to Holistics will be able to see the same reports but pointing to their respective database.
+
+Here's how you can utilize user attributes in Holistics to achive that.
 
 ![dynamic data source high-level solutions](https://cdn.holistics.io/product/modeling-dynamic-source-high-level-20240830-214.png)
 
-The data source for your models and datasets will dynamically update based on the user's attribute value.
+### 1. Connect databases
 
-Holistics offers a global dynamic variable, `H.current_user.user_attribute_name`, which retrieves the attribute value of the user currently viewing the data on the Dashboard.
+First, **[connect](/docs/connect/)** to all of your customers' databases.
 
-By integrating this global dynamic variable into the `data_source_name` property of your models and datasets, the data source name will automatically adjust according to the specific user accessing the data.
+### 2. Define new user attribute & set values for each user
 
-## Detailed Setup
-
-### 0. Pre-requisite: Connect to all of your Client Data Sources
-
-Note that the pre-requisite of the flow is that you need to connect to all of your databases first. Please refer to **[this link](/docs/connect/)** for more information
-
-### 1. Define User Attribute for your Users (and/or User Group)
-
-Go to Users Management (or Group Management) in Holistics to define User Attribute for your users (or your user Group) 
-
-You will then be able to define value for the user attribute for specific users (or user group)
-
-For more information, please refer to our [User Attributes Doc](/docs/user-attributes)
+Go to Users (or Group Management) in Holistics, define a new attribute name `data_source`. You can do this either at the user level, or usergroup's level.
 
 ![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
 
-![user attributes values](https://cdn.holistics.io/product/modeling-user-attribute-values-20240830-216.png)
+Once done, to go each user and set the corresponding `data_source` value for them. For more information, refer to [User Attributes](/docs/user-attributes)
 
-### 2. Add user_attribute to the data_source_name property of model/dataset
+### 3. Write dynamic code to set data source
 
 ```tsx
 Dataset dynamic_client_dataset {
 	label: 'Dynamic Client Dataset'
-	description: 'Dynamic Data Source Dataset '
 	
 	// The underlying data source will be dynamically switched based on who use it 
 	// highlight-next-line
@@ -55,25 +107,10 @@ Dataset dynamic_client_dataset {
 	
 	models: [ revenue ]
 	relationships: [ ]
-	owner: 'admin@domain.com'
-}
-
-Model revenue {
-	label: 'Revenue'
-	description: ' '
-	
-	// The underlying data source will be dynamically switched based on who use it
-	// highlight-next-line
-    data_source_name: H.current_user.data_source
-	
-	// The underlying schema will be dynamically switched based on who use it
-	// highlight-next-line
-    table_name: '${H.current_user.schema}.revenue'
-
 }
 ```
 
-### 3. Test your setup by using our View As feature
+### 4. Test your setup by using our View As feature
 
 ![view as option](https://cdn.holistics.io/product/modeling-view-as-20240830-217.png)
 
@@ -82,28 +119,5 @@ In this step, you can test how a specific group of users will view your dashboar
 By selecting a particular user or user group, the corresponding value of their user attribute (in this case, the data source name) will be applied to the `data_source_name` property of the dataset (and model). This allows the same dashboards to display different data for different users.
 
 :::info
-
 The list of users and user groups available in the `View As` option is directly retrieved from the [User Management page](/docs/user-management).
-
 :::
-
-### 4. If you want to setup dynamic Data Source for your Embedded Dashboards
-
-![dynamic data source embed](https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png)
-
-In the Embed Payload, you need to add another property for `user_attribute`. 
-
-And from there, you can pass value from your platform to the user attribute defined in Holistics
-
-For more information, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/how-to-embed-your-holistics-dashboard)
-
-```tsx
-// Embedded payload
-embedded_payload = {
-  permissions: {},
-  user_attribute: {
-    data_source: 'Vietnam'
-    schema: 'Hanoi'
-  }
-}
-```

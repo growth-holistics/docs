@@ -1,5 +1,5 @@
 ---
-title: "Data Exploration Options"
+title: "Explore Data"
 description: "Explore data with ease in Holistics."
 ---
 
@@ -10,10 +10,6 @@ A grasp of these concepts will help you understand this documentation better:
 
 
 ## Introduction
-
-In Holistics, the two main ways to do ad hoc data exploration are via Datasets and by SQL.
-
-## Explore with Dataset
 
 Exploring data from a dataset is the starting point toward building a dashboard. Using datasets, users can slice and dice your data with a familiar drag-and-drop interface.
 
@@ -92,6 +88,10 @@ You might also want to check out how to [show rows with no data when applying fi
 
 
 ## Explore with SQL 
+
+:::info
+SQL Editor is only available to **analysts** role.
+:::
 
 Beside the [Dataset](/docs/datasets), Holistics also has the **SQL Editor** as another way to explore your data. This tool is suitable for running simple SQL queries to do ad-hoc analysis, to understand the shape of your data, or to prototype a data model setup. 
 

@@ -76,7 +76,8 @@ models(1) // 'countries'
 models(2) // 'orders'
 
 // AML dictionary
-Dict<String, String> modelDict = {
+Type StringDict = Dict<String, String>
+StringDict modelDict = {
 	users: 'users'
 	countries: 'countries'
 	orders: 'orders'
@@ -129,5 +130,5 @@ const extended_users2 = users.extend({
 
 ## Use-cases
 - Define a set of variables and reuse them in multiple places
-- [Define global SQL definitions and reuse them in multiple data models](/as-code/guides/const-reuse-sql-definitions)
+- [Define & reuse global SQL definitions](/as-code/guides/const-reuse-sql-definitions)
 - [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)

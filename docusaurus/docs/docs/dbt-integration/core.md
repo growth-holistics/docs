@@ -2,6 +2,7 @@
 title: "dbt Core Integration"
 sidebar_label: dbt Core Integration
 description: "This page explains the high level mechanism of dbt integration in Holistics"
+image: "https://cdn.holistics.io/docs/dbt-integration/core/core-high-level-concept.png"
 ---
 
 

@@ -1,6 +1,7 @@
 ---
 title: "Caching Mechanism (Cache)"
 description: "Optimize your query performance and reduce costs with Holistics' data caching feature. Learn how to manage caching settings for efficient data management and analysis."
+image: "https://cdn.holistics.io/docs/cache/cache1.png"
 ---
 ## Introduction 
 
@@ -119,6 +120,9 @@ In reports/dashboards, when clicking on the Refresh button, end-users will see t
 **Answer:**
 When the filter value changes, the underlying query changed thus invalidated the cache. 
 What we can suggest is that you can use our [Query Model](/docs/query-models) functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
+
+### How does caching work with relative date syntax?
+Please refer to this [doc](/docs/datetimes/relative-dates#caching-implications).
 
 ### Is the cache invalidated when I explore/edit the widget? 
 

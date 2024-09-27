@@ -10,7 +10,7 @@ The following resources may help you grasp the concept of this document better:
 - [Cross-Model Calculation](/as-code/amql/cross-model-reference)
 :::
 
-# Introduction
+## Introduction
 
 Typically, a dimension is defined as a [field](/docs/model-fields) inside a data model, and it reflects a certain attribute of the model's data.
 
@@ -21,6 +21,16 @@ Holistics's approach to solve this use case is to create a new **dimension at th
 <!-- :::caution 
 Currently Holistics allows creating cross-model dimension **inside a model**, but we consider this a bad practice. In future versions we will deprecate this feature.
 ::: -->
+
+## How to create dimensions in datasets
+
+There are two ways to create dimensions in datasets:
+- Create dimensions via UI in the Data tab.
+- Create dimensions as-code in the Code tab.
+
+<img alt="aql-create-dataset-dims" title="aql-create-dataset-dims" src="https://cdn.holistics.io/product/aql-create-dataset-dims-20240911-267.png" width="3302" height="2007" />
+
+Please note that **dataset dimensions are persisted to datasets directly**. They can be viewed and used by anyone who has access to these datasets. If you are just exploring different ways to answer a business question, you may want to conside **creating Ad-hoc Fields** instead.
 
 ## Create Dataset Dimension
 
@@ -39,7 +49,7 @@ Dataset dataset_name {
 }
 ```
 
-The `model` parameter define the **source model** from which you will start referencing fields.
+The `model` parameter defines the **source model** from which you will start referencing fields.
 
 :::tip
 For more details relating to **source model** and **field referencing**, please refer to the [Cross-Model Reference](/as-code/amql/cross-model-reference#cross-model-reference) document.

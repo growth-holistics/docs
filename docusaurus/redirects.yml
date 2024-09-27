@@ -898,7 +898,7 @@ redirects:
     dst: /docs/embedded-analytics/controls-settings
 
   - src: /docs/how-to-embed-your-holistics-dashboard
-    dst: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+    dst: /docs/embedded-analytics
 
   # Jun 2024: Security & Legal Compliance section update
   - src: /docs/security-and-compliance
@@ -1160,10 +1160,21 @@ redirects:
   - src: /as-code/reference/exact-grains
     dst: /as-code/reference/dimensionalize
 
-  # Sep 2024: Fix Reporting Validation broken doc link
+  # Sep 08, 2024: Fix Reporting Validation broken doc link
   - src: /as-code/reporting-validation
     dst: /docs/development/reporting-validation
 
   # 2024-09-09: Redirect the old Aggregate Awareness link to the new Introduction sub-doc (split)
   - src: /docs/aggregate-awareness
     dst: /docs/aggregate-awareness/overview
+
+  # Sep 18, 2024: Fix Resolve Merge Conflict broken doc link
+  - src: /docs/aml-studio/resolve-conflicts
+    dst: /docs/git-version-control/resolve-merge-conflicts
+
+  # Update embedded analytics docs
+  - src: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
+    dst: /docs/embedded-analytics
+
+  - src: /docs/embedded-analytics/ea-authentication
+    dst: /docs/embedded-analytics/security#authentication

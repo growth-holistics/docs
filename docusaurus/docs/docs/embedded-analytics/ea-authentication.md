@@ -2,7 +2,15 @@
 title: "Embedded Analytics - Authentication"
 sidebar_label: "Authentication"
 description: "How authentication works in Holistics embedded dashboards"
+image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
+
 ---
+
+<!-- Deprecated -->
+
+<head>
+  <meta name="robots" content="noindex, nofollow"/>
+</head>
 
 
 We use JWT (JSON Web Token) as a mechanism of user authentication. This is how it works:

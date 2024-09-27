@@ -1,6 +1,6 @@
 ---
 title: "Email Schedules"
-sidebar_label: "Push to Emails"
+sidebar_label: "Send to Email"
 description: "Send regular email reports to your customers/users via Holistics BI"
 ---
 
