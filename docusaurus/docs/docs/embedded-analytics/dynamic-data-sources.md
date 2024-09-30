@@ -13,7 +13,7 @@ This feature is under active development and will be coming soon!
 
 ![dynamic data source embed](https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png)
 
-When implementing embedded, sometimes each of your each of your customers has a different database. You want to set up your embedded dashboard such that, depending on the viewing user, the tool will connect to a different database.
+When implementing embedded, sometimes each of your customers has a different database. You want to set up your embedded dashboard such that, depending on the viewing user, the tool will connect to a different database.
 
 This post explains how to do that using our [Dynamic Data Sources](/docs/development/dynamic-data-source.md) mechanism.
 
