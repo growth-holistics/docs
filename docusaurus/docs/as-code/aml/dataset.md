@@ -36,7 +36,7 @@ data_source_name                            | Specify the database that Holistic
 [models](/as-code/aml/model)                | Specify which models will be used in the dataset
 [view](/docs/dataset-view)                  | Define how models and fields are displayed in Preview / Dataset Exploration
 [dimension](/as-code/aml/dataset-field#dimension)   | Define cross-model dimensions in the dataset |
-[metric](/as-code/amql/dataset-field#metric)        | Define metrics to be used in the dataset
+[metric](/as-code/aml/dataset-field#metric)        | Define metrics to be used in the dataset
 
 
 ## Dataset syntax example
