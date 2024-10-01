@@ -258,6 +258,7 @@ module.exports = {
         "docs/continuous-integration/pr-workflow-auto-deploy",
             {type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation"},
         "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/auto-deployment",
       ]
     },
     "docs/development/dynamic-data-source",
