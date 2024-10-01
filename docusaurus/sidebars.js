@@ -307,10 +307,8 @@ module.exports = {
       label: "Settings",
       items: [
         
-        {type: "doc", id: "docs/embedded-analytics/other-configurations",},
-        {type: "doc", id: "docs/embedded-analytics/controls-settings", label: "Controls Settings",},
+        {type: "doc", id: "docs/embedded-analytics/basic-settings",},
         {type: "doc", id: "docs/embedded-analytics/permission-settings",},
-        {type: "doc", id: "docs/embedded-analytics/ea-timezone-settings",},
       ]
     },
     {type: "doc", id: "docs/embedded-analytics/drill-through-embed",},

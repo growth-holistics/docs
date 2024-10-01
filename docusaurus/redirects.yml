@@ -1174,3 +1174,13 @@ redirects:
 
   - src: /docs/embedded-analytics/ea-authentication
     dst: /docs/embedded-analytics/security#authentication
+
+  # Oct 01, 2024: Merge embedded analytics setting docs
+  - src: /docs/embedded-analytics/other-configurations
+    dst: /docs/embedded-analytics/basic-settings#other-configurations
+
+  - src: /docs/embedded-analytics/controls-settings
+    dst: /docs/embedded-analytics/basic-settings#control-settings
+
+  - src: /docs/embedded-analytics/ea-timezone-settings
+    dst: /docs/embedded-analytics/basic-settings#timezone-settings
