@@ -3284,27 +3284,25 @@ paths:
         API](#tag/Exports/operation/Exports_Download).
       tags:
         - Dashboard Widgets
-      parameters:
-        - name: output
-          in: query
-          description: Output file type.
-          schema:
-            type: string
-            enum:
-              - csv
-              - xlsx
-              - pdf
-          required: true
       requestBody:
         content:
           application/json:
             schema:
               type: object
               properties:
+                output:
+                  type: string
+                  description: Output file type.
+                  enum:
+                    - csv
+                    - xlsx
+                    - pdf
                 dashboard_filter_conditions:
                   type: array
                   items:
                     $ref: '#/components/schemas/DynamicFilterCondition'
+              required:
+                - output
       responses:
         '200':
           $ref: '#/components/responses/AsyncResult'
