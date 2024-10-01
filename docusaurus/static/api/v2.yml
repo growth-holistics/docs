@@ -748,9 +748,11 @@ components:
       enum:
         - csv
         - xlsx
+        - excel
         - pdf
         - png
         - excel_dashboard
+        - csv_formatted_data
     DataScheduleDest:
       type: object
       properties:
@@ -1415,6 +1417,7 @@ components:
           type: string
           enum:
             - FilterInteraction
+            - DateDrillInteraction
         from:
           type: string
         to:
@@ -1666,14 +1669,83 @@ components:
                 job_id:
                   type: integer
             - $ref: '#/components/schemas/JobStatus'
+        objects_status:
+          type: object
+          properties:
+            id:
+              type: integer
+              description: id of object in Reporting
+            type:
+              type: string
+              enum:
+                - Dataset
+                - Dashboard
+            uname:
+              type: string
+              description: uname of object in Modeling
+            title:
+              type: string
+            status:
+              type: string
+              enum:
+                - created
+                - updated
+        target_commit:
+          type: string
+          description: target commit of the deployment
     FailedDeploy:
       type: object
       properties:
         status:
           type: string
           enum:
-            - failed
-        error:
+            - error
+        error_type:
+          type: string
+          enum:
+            - syntax_error
+            - dataset_mapping
+            - dashboard_mapping
+            - dashboard_deployment
+            - aml_server_error
+        error_details:
+          oneOf:
+            - $ref: '#/components/schemas/SyntaxError'
+            - $ref: '#/components/schemas/DatasetMapping'
+            - $ref: '#/components/schemas/DashboardMapping'
+            - $ref: '#/components/schemas/DashboardDeployment'
+            - $ref: '#/components/schemas/AmlServerError'
+        target_commit:
+          type: string
+          description: target commit of the deployment
+    SyntaxError:
+      type: object
+      properties:
+        diagnostics:
+          type: array
+          items:
+            type: object
+            properties:
+              category:
+                type: string
+                enum:
+                  - Error
+              code:
+                type: integer
+              message:
+                type: string
+              file_path:
+                type: string
+              start:
+                type: integer
+                description: start offset
+              end:
+                type: integer
+                description: end offset
+    DatasetMapping:
+      type: object
+      properties:
+        message:
           type: string
         is_orphaned:
           type: boolean
@@ -1685,6 +1757,43 @@ components:
           type: array
           items:
             type: object
+    DashboardMapping:
+      type: array
+      items:
+        type: object
+        properties:
+          type:
+            type: string
+            enum:
+              - Dataset
+              - Dashboard
+          id:
+            type: integer
+          uname:
+            type: string
+          title:
+            type: string
+          dependencies:
+            type: array
+            items:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - EmbedLink
+                    - ShareableLink
+                id:
+                  type: integer
+    DashboardDeployment:
+      type: string
+      description: Error message
+    AmlServerError:
+      type: object
+      properties:
+        message:
+          type: string
+          description: error message
     SubmitDeployResult:
       type: object
       properties:
@@ -1698,7 +1807,7 @@ components:
             propertyName: status
             mapping:
               success: '#/components/schemas/SuccessDeploy'
-              failed: '#/components/schemas/FailedDeploy'
+              error: '#/components/schemas/FailedDeploy'
           oneOf:
             - $ref: '#/components/schemas/FailedDeploy'
             - $ref: '#/components/schemas/SuccessDeploy'
@@ -3244,6 +3353,17 @@ paths:
   /jobs/{id}/result:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
+    get:
+      operationId: Jobs_GetResult
+      summary: Get Job result
+      x-holistics-internal: false
+      tags:
+        - Jobs
+      responses:
+        '200':
+          $ref: '#/components/responses/JobResult'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /exports/download:
     get:
       operationId: Exports_Download
@@ -4366,6 +4486,37 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /aml_studio/projects/submit_deploy:
+    post:
+      operationId: AmlStudioProjects_SubmitDeploy
+      summary: Deploy the AML Project to Production
+      tags:
+        - AML Studio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                object_mapping:
+                  type: object
+                  description: >-
+                    associate an deploying object with an orphan reporting
+                    object
+                  properties:
+                    datasets:
+                      type: object
+                      description: '{ "\<dataset_id\>": "\<dataset_uname\>" }'
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+          description: go go go
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /shareable_links:
     post:
       operationId: ShareableLinks_Create
