@@ -4,9 +4,9 @@ sidebar_label: "Send to Azure Blob"
 description: "Send regular data to Azure Blob services via Holistics BI"
 ---
 
-:::info Note
-This feature will be enabled only for version 2.0, 2.5 and 2.7.
-Refer to [this doc](/docs/product-versions) to check your product version.
+:::warning DEPRECATED
+This feature is deprecated.  
+If you would like to use it, please make a feature request on [Holistics Community](https://community.holistics.io/c/feature-suggestions/13) or to support@holistics.io.
 :::
 
 Using Azure Storage schedules to send your report to your **Azure Blob Storage**.
