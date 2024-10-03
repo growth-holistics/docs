@@ -7,7 +7,7 @@ descriptions: "Learn about Holistics's Terms of Service"
 To download our Terms of Service, visit:  https://go.holistics.io/terms. Click on **File >** <span style= {{ verticalAlign: "middle" }} class="material-icons">download </span> **Download As** then select your preferred format.  
 :::
 
-_Last Updated: 24 May 2024 (from 20 March 2023)_
+_Last Updated: 3 October 2024 (from 24 May 2024)_
 
 
 ## 1. Definitions
