@@ -38,8 +38,11 @@ Dataset dynamic_client_dataset {
   label: 'Dynamic Client Dataset'
 
   // highlight-next-line
-  data_source_name: if (H.current_user.data_source) { H.current_user.data_source } else { 'dev_datasource')
-
+  data_source_name: if (H.current_user.data_source) {
+                      H.current_user.data_source
+                    } else {
+                      'dev_datasource'
+                    }
   models: [ orders ]
   relationships: [ ]
 }
