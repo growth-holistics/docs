@@ -94,12 +94,23 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Build Datasets",
+    label: "Build Datasets",
       items: [
         {type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics"},
         {type: "doc", id: "docs/dsets/relationships-in-dataset"},
         {type: "doc", id: "docs/dsets/dataset-view"},
-        {type: "doc", id: "docs/dsets/aggregate-awareness"},
+        {
+          type: "category",
+          label: "Aggregate Awareness",
+          items: [
+            "docs/dsets/aggregate-awareness/overview",
+            "docs/dsets/aggregate-awareness/quick-start",
+            "docs/dsets/aggregate-awareness/capabilities",
+            "docs/dsets/aggregate-awareness/persistence",
+            "docs/dsets/aggregate-awareness/highlights",
+            "docs/dsets/aggregate-awareness/faqs",
+          ],
+        },
         {type: "doc", id: "docs/dsets/best-practices"},
       ],
     },
