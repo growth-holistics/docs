@@ -16,6 +16,6 @@ With Holistics, you get a self-service & data modeling platform covering each st
 
 Remember to [invite your team to join you on the platform](https://secure.holistics.io/manage/users), to get more done together. Let's get started!
 
-<figure class='video-container'>
+<!-- <figure class='video-container'>
   <iframe width="100%" src="https://www.youtube.com/embed/POhcv45-jh0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
+</figure> -->

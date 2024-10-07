@@ -72,7 +72,7 @@ Notes:
 
 While not exhaustive, here are some common system variables you can use:
 
-* `H.current_users.user_attribute` → this will return the **user_attribute** value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
+* `H.current_user.user_attribute` → this will return the **user_attribute** value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
 * `H.env.git.current_branch`  → this will return the name of the current branch
 
 ## Example: Dynamical Data Source at User Level {#client-dashboarding}

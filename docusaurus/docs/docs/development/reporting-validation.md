@@ -57,7 +57,7 @@ Changes that might cause this error:
 
 For example, if you change your dataset name from `ecommerce` to `ecommerce_1` in your dataset file.
 
-After clicking `Deploy to production`, an error will be raised because there are reports created from that dataset in Reporting.
+After clicking `Publish`, an error will be raised because there are reports created from that dataset in Reporting.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v4/reporting-validation/map-ds.png" width="868" height="564" />
 

@@ -5,6 +5,10 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import SampleCode from '@site/src/components/SampleCode';
 
+:::info Alternative
+We also support [native GUI-based time period comparison](/docs/reporting/period-comparison.md).
+:::
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
@@ -23,11 +27,12 @@ Period Comparison is an analytic technique to compare metrics from different tim
 
 ```jsx
 # e_commerce.dataset.aml
-dataset e_commerce {
+Dataset e_commerce {
   models: [orders, countries]
   relationships: [
     relationship(orders.country_id > countries.id, true),
   ]
+}
 
 # orders.model.aml
 ...
@@ -37,7 +42,23 @@ dataset e_commerce {
 
 ```
 
-<iframe className='aspect-ratio-16/9' src='https://dbdiagram.io/e/65bc9eb4ac844320ae4a62a1/65bc9f43ac844320ae4a6ea2'> </iframe>
+<!-- 
+Table orders {
+  id int [pk, not null] // Primary key
+  country_id int
+  created_at timestamp // Timestamp for when the order was created
+  count_orders measure
+}
+Table countries {
+  id int [pk, not null] // Primary key
+  country_name varchar
+  continent_name varchar
+}
+Ref: orders.country_id > countries.id
+
+-->
+
+<iframe className='aspect-ratio-16/9' src='https://dbdiagram.io/e/65a4e765ac844320aeeb5137/66f662993430cb846cce663b'> </iframe>
 
 ## Method 1: Relative period
 You may consider writing measure that relatively changes based on the present period or the conditioned period. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period()](/as-code/reference/relative-period) to perform that result 

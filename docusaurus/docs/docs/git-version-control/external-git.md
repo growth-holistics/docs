@@ -5,7 +5,7 @@ description: "Link Holistics project to GitHub/GitLab"
 
 ## Introduction
 
-By default, your analytics code in Holistics is kept in an internal Git repository that Holistics maintains. In case you want to have more granular control of your code base, you can easily connect your Holistics account with an **external repository** in GitHub or GitLab
+By default, your analytics code in Holistics is kept in an internal Git repository that Holistics maintains. In case you want to have more granular control of your code base, you can easily connect your Holistics account with an **external repository** in GitHub or GitLab.
 
 Benefits of using an external repository:
 
@@ -53,3 +53,8 @@ Ensure that your external Git repository is **a bare repository**. It must not h
 - Any changes merged into the `master` branch in the external repository will be reflected in the Holistics. However, **it will not affect your production directly**. You will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can click **Deploy to production**.
 
 To make full use of you new setup with external Git repository, you can take an extra step and enforce a [**pull request & code review process**](./code-review).
+
+
+:::danger Important note
+You **should not modify the commit history** (for e.g., force push) via GitHub or GitLab since it could cause unexpected behavior in Holistics as our "git syncing actions" depends on the commit history.
+:::

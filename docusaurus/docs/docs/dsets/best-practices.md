@@ -77,7 +77,7 @@ Click [here](/guides/performance/optimizations) to see the central page of Perfo
 
 ### Pre-aggregate your data
 
-Instead of exploring from large raw tables, it is better to pre-aggregate and leverage [Aggregate Awareness](/docs/aggregate-awareness) for smoother exploration experience.  
+Instead of exploring from large raw tables, it is better to pre-aggregate and leverage [Aggregate Awareness](/docs/aggregate-awareness/overview) for smoother exploration experience.  
 
 ### Persist your queries
 Query Models may contain costly data computations or transformations. Instead of having to compute the Query Models every time, you can [persist](/docs/query-models#storage-settings-or-model-persistence) the Query Model results into the database and let Holistics automatically reuse the persisted results.

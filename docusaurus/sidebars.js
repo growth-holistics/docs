@@ -94,12 +94,23 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Build Datasets",
+    label: "Build Datasets",
       items: [
         {type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics"},
         {type: "doc", id: "docs/dsets/relationships-in-dataset"},
         {type: "doc", id: "docs/dsets/dataset-view"},
-        {type: "doc", id: "docs/dsets/aggregate-awareness"},
+        {
+          type: "category",
+          label: "Aggregate Awareness",
+          items: [
+            "docs/dsets/aggregate-awareness/overview",
+            "docs/dsets/aggregate-awareness/quick-start",
+            "docs/dsets/aggregate-awareness/capabilities",
+            "docs/dsets/aggregate-awareness/persistence",
+            "docs/dsets/aggregate-awareness/highlights",
+            "docs/dsets/aggregate-awareness/faqs",
+          ],
+        },
         {type: "doc", id: "docs/dsets/best-practices"},
       ],
     },
@@ -139,10 +150,11 @@ module.exports = {
           type: "category",
           label: "Guides",
           items: [
+            "docs/canvas-dashboard/guides/embed-external-content",
+            "docs/canvas-dashboard/guides/use-custom-fonts",
             "docs/canvas-dashboard/reusable-components",
             "docs/canvas-dashboard/build-similar-dashboards",
             "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-            "docs/canvas-dashboard/guides/embed-external-content"
           ],
         },
       ]
@@ -257,6 +269,7 @@ module.exports = {
         "docs/continuous-integration/pr-workflow-auto-deploy",
             {type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation"},
         "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/auto-deployment",
       ]
     },
     "docs/development/dynamic-data-source",
@@ -265,9 +278,11 @@ module.exports = {
       label: "Integrate with dbt",
       items: [
         "docs/dbt-integration/index",
+        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
         "docs/dbt-integration/core",
         "docs/dbt-integration/cloud",
         "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/automatic-dbt-integration"
       ],
     },
 
@@ -577,6 +592,7 @@ module.exports = {
     "as-code/aml/persistence",
     "as-code/aml/field",
     "as-code/aml/dataset",
+    "as-code/aml/dataset-field",
     "as-code/aml/relationship",
     "as-code/aml/dashboard",
     "as-code/aml/module",
@@ -592,6 +608,7 @@ module.exports = {
       label: "AML Reusability",
       link: { type: "doc", id: "as-code/aml/reusability-overview" },
       items: [
+        "as-code/aml/reusability-guide",
         "as-code/aml/constant",
         "as-code/aml/func",
         "as-code/aml/extend",

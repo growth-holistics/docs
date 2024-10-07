@@ -421,7 +421,7 @@ html[data-theme="dark"] aside.theme-doc-sidebar-container {
 }
 
 details {
-  width: 700px;
+  width: 100%;
 }
 main {
   padding-right: calc((100% - 1480px) / 2);
@@ -516,6 +516,7 @@ body[data-rh] .redocusaurus {
 video {
   max-width: 100%;
   height: auto;
+  border-radius: 4px;
 }
 
 iframe {
@@ -524,4 +525,32 @@ iframe {
 
 pre {
   max-width: 800px;
+}
+
+.menu {
+  scroll-padding-bottom: 20%;
+}
+
+.comparison-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  border: 1px solid #e0e0e0;
+}
+
+.comparison-table th,
+.comparison-table td {
+  border: 1px solid #e0e0e0;
+  padding: 12px;
+  text-align: left;
+}
+
+.comparison-table th {
+  background-color: #f8f8f8;
+  font-weight: bold;
+}
+
+.comparison-table .better {
+  background-color: #e6f3e6;  /* Light green color similar to the image */
 }

@@ -34,8 +34,9 @@ owner                                       | Define who should be in charge of 
 data_source_name                            | Specify the database that Holistics will execute the generated query against (in dataset)
 [relationships](/as-code/aml/relationship)  | Specify relationship and their configuration among added models
 [models](/as-code/aml/model)                | Specify which models will be used in the dataset
-[view](/docs/dataset-view)               | Define how models and fields are displayed in Preview / Dataset Exploration
-[metric](/as-code/amql/aql-metrics)         | Define metrics to be used in the dataset
+[view](/docs/dataset-view)                  | Define how models and fields are displayed in Preview / Dataset Exploration
+[dimension](/as-code/aml/dataset-field#dimension)   | Define cross-model dimensions in the dataset |
+[metric](/as-code/aml/dataset-field#metric)        | Define metrics to be used in the dataset
 
 
 ## Dataset syntax example
@@ -64,6 +65,22 @@ Dataset simple_dataset {
     relationship(ecommerce_products.category_id > ecommerce_categories.id, true)
   ]
 
+  // Dimensions definition
+  dimension full_name {
+    model: users 
+    type: 'text'
+    label: 'Full name'
+    definition: @aql concat(users.first_name, ' ', users.last_name);;
+  }
+
+  dimension age_by_year {
+    model: users 
+    type: 'text'
+    label: 'Full name'
+    definition: @aql date_diff('day', users.birth_date, @now) / 365;;
+  }  
+
+  // Metrics definition
   metric count_orders {
     label: 'Count Orders'
     type: 'number'
@@ -82,6 +99,7 @@ Dataset simple_dataset {
     definition: @aql sum_order_value / count_orders;;
   }
 
+  // View definition
   view {
     model ecommerce_orders { }
     model ecommerce_users { }

@@ -27,6 +27,23 @@ You can also:
 - [Sort](/docs/charts/data-sort) table columns.
 - Apply [filters](/docs/data-exploration#filtering-data) to the table.
 
+## Show / Hide Columns
+
+You can hide a column from the table in two ways:
+1. **Right-click** on any field in the Visualization Settings and select **Hide fields**.
+2. **Open the Context Menu** of any column in the table and choose **Hide in view**.
+To unhide a column, right-click on the field in the Visualization Settings and select **Show fields**.
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/product/reporting-table-hide-fields-doc-20241003-301.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
+  </video>
+</figure>
+
+:::info Note
+This is an aesthetics feature, not a security feature.
+Hiding a column will remove it from the user’s report view and export, but the data is still accessible and not restricted in any way.
+:::
+
 ## Styling Options
 
 ### Display
@@ -34,7 +51,7 @@ You can also:
 - **Pagination Size:** Define number of rows displayed per page in the table.
 - **Row Number:** Display the row number at the beginning of each table row.
 - **Row Height:** Clip (single-line) or wrap (multiple-line) long-content cell. We recommend Single-line option for better performance
-- **Column Freeze:** Specify the number of columns to be frozen from the left, excluding the Row Number column.
+- **Column Freeze:** Specify the number of columns to freeze from the left, including [hidden columns](/docs/charts/table#show--hide-columns), while excluding the Row Number column. 
 
 ### Conditional Formatting
 
