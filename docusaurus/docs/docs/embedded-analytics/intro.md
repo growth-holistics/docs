@@ -83,9 +83,17 @@ The **Embedded Analytics Sandbox** is where you can interactively generate the b
 In the Embed Settings section, you can toggle and add various configurations to the embedded dashboard. Please refer to the dedicated documentations for details on these settings:
 
 - [Permission Settings](/docs/embedded-analytics/permission-settings): to set row-based permission for your data
-- [Control Setting](/docs/embedded-analytics/controls-settings): to override default behaviors of filters
+- [Control Setting](/docs/embedded-analytics/basic-settings#controls-settings): to override default behaviors of filters
 
-Your configuration here will be reflected to the script in the **Embed code** section. The following videos demonstrate the process:
+Your configuration here will be reflected to the script in the **Embed code** section. 
+
+<figure class='video-container'>
+    <video src="https://cdn.holistics.io/docs/embedded/general-setings-20241003.mp4" autoplay="autoplay" muted loop width="100%">
+    </video>
+</figure>
+
+
+<!-- The following videos demonstrate the process:
 
 <details><summary><b>Permission Settings</b></summary>
 
@@ -151,7 +159,7 @@ filters = {
 
 Your settings in this section will take precedence over the filter's default values in the original dashboard.
 
-</details>
+</details> -->
 
 
 :::caution The generated script is not production-ready 
@@ -168,7 +176,7 @@ After configuring all settings, you need to generate a token to be included in t
 # Note that expired_time is of type Unix Time. E.g 1498795702
 
 expired_time = Time.now.to_i + 24 - 60
-secret_key = '43fec4fXXXXXXX'
+secret_key = '382fXXXXXXXX'
 
 payload = {
   settings: settings,
@@ -194,41 +202,27 @@ Finally, we have a full script that can be added to your websites / applications
 <details><summary><b>Full Ruby script (Example)</b></summary>
 
 ```ruby
-country = []
-store = []
+# Example code below uses JWT for encoding
+# Execute 'gem install jwt' (or add gem 'jwt' to your GemFile) to install it first
 
-# current_user is to get the current user logged in
+# These two values are obtained from dashboard's embed settings
+embed_code = '275XXXXXXXXX'
+secret_key = '382fXXXXXXXX' 
 
-if current_user.email == "general_manager@ecommerce.com"
-  country = []
-  store = []
-elsif current_user.email == "vn_manager@ecommerce.com"
-  country = ['Vietnam']
-  store = ['6', '7', '8']
-end
-
-# Define permissions
-permissions = {
-  row_based: [
-    {
-      path: "ecommerce.ecommerce_countries.name",
-      operator: 'is',
-      values: country
-    },
-    {
-      path: "ecommerce.ecommerce_cities.name",
-      operator: 'is',
-      values: city
-    },
-    {
-      path: "ecommerce.ecommerce_merchants.id",
-      operator: 'is',
-      values: store
-    }
-  ]
+# Will expire after 1 day, change it to the value you want.
+expired_time = Time.now.to_i + 24 * 60 * 60
+settings = {
+  "enable_export_data": false,
+  "default_timezone": nil,
+  "allow_to_change_timezone": false,
+  "hide_header_panel": false,
+  "hide_control_panel": false
 }
 
-# Configure filters
+permissions = {
+  "row_based": []
+}
+
 filters = {
   city_name: {
     hidden: false,
@@ -246,48 +240,16 @@ filters = {
       modifier: null
     }
   },
-  merchant_id: {
-    hidden: false,
-    default_condition: {
-      operator: "is",
-      values: [],
-      modifier: null
-    }
-  },
-  order_date: {
-    hidden: false,
-    default_condition: {
-      operator: "matches",
-      values: [
-        "last 6 months"
-      ],
-      modifier: null
-    }
-  },
-  order_status: {
-    hidden: true,
-    default_condition: {
-      operator: "is",
-      values: [
-        "delivered"
-      ],
-      modifier: null
-    }
-  }
 }
-
-
-# Generate token
-expired_time = Time.now.to_i + 24 - 60
-secret_key = '43fec4fXXXXXXX'  # Obtained from dashboard's embed settings
 
 payload = {
+  settings: settings,
   permissions: permissions,
   filters: filters,
-  exp: expired_time
+  exp: expired_time,
 }
-
 token = JWT.encode(payload, secret_key, 'HS256')
+
 ```
 </details>
 
