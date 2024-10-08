@@ -56,6 +56,55 @@ module.exports = {
             "docs/connect/databases/sql-server",
           ],
         },
+        {
+          type: "category",
+          label: "DB-specific FAQs",
+          items: [
+            {
+              label: "MySQL",
+              type: "category",
+              items: ["docs/connect/faqs/unicode-character-display-error-with-mysql"],
+            },
+            {
+              label: "BigQuery",
+              type: "category",
+              items: [
+                "docs/connect/faqs/bigquery-too-many-subqueries-query-too-complex",
+                "docs/connect/faqs/bigquery-date-sharded-table",
+                "docs/connect/faqs/bigquery-datetime-partition-handling",
+                "docs/connect/faqs/handle-record-type-in-bigquery",
+              ],
+            },
+            {
+              label: "Snowflake",
+              type: "category",
+              items: ["docs/connect/faqs/snowflake-query-multiple-databases"],
+            },
+            {
+              label: "PostgreSQL",
+              type: "category",
+              items: [
+                "docs/connect/faqs/postgresql-cancelling-statement-conflict-recovery",
+                "docs/connect/faqs/postgresql-use-materialized-views",
+              ],
+            },
+            {
+              label: "Redshift",
+              type: "category",
+              items: ["docs/connect/faqs/redshift-avg-function-rounds-results"],
+            },
+            {
+              label: "Presto",
+              type: "category",
+              items: ["docs/connect/faqs/catalogue-must-be-specified-error-with-presto"],
+            },
+            {
+              label: "Clickhouse",
+              type: "category",
+              items: ["docs/connect/faqs/clickhouse-limitations"],
+            },
+          ]
+        },
         {type: "doc", id: "docs/data-source-management"},
         {
           type: "category",
@@ -924,53 +973,9 @@ module.exports = {
           items: ["faqs/migrate-from-looker-faq"],
         },
         {
-          label: "MySQL",
-          type: "category",
-          items: ["faqs/unicode-character-display-error-with-mysql"],
-        },
-        {
-          label: "BigQuery",
-          type: "category",
-          items: [
-            "faqs/bigquery-too-many-subqueries-query-too-complex",
-            "faqs/bigquery-date-sharded-table",
-            "faqs/bigquery-datetime-partition-handling",
-            "faqs/handle-record-type-in-bigquery",
-          ],
-        },
-        {
-          label: "Snowflake",
-          type: "category",
-          items: ["faqs/snowflake-query-multiple-databases"],
-        },
-        {
-          label: "PostgreSQL",
-          type: "category",
-          items: [
-            "faqs/postgresql-cancelling-statement-conflict-recovery",
-            "faqs/postgresql-use-materialized-views",
-          ],
-        },
-        {
-          label: "Redshift",
-          type: "category",
-          items: ["faqs/redshift-avg-function-rounds-results"],
-        },
-
-        {
           label: "Google Spreadsheets",
           type: "category",
           items: ["faqs/error-when-working-with-google-spreadsheet"],
-        },
-        {
-          label: "Presto",
-          type: "category",
-          items: ["faqs/catalogue-must-be-specified-error-with-presto"],
-        },
-        {
-          label: "Clickhouse",
-          type: "category",
-          items: ["faqs/clickhouse-limitations"],
         },
       ],
     },

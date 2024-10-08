@@ -1188,3 +1188,27 @@ redirects:
 
   - src: /docs/embedded-analytics/ea-timezone-settings
     dst: /docs/embedded-analytics/basic-settings#timezone-settings
+
+  # Oct 08, 2024: Move db-specific faqs to docs
+  - src: /faqs/unicode-character-display-error-with-mysql
+    dst: /docs/connect/faqs/unicode-character-display-error-with-mysql
+  - src: /faqs/bigquery-too-many-subqueries-query-too-complex
+    dst: /docs/connect/faqs/bigquery-too-many-subqueries-query-too-complex
+  - src: /faqs/bigquery-date-sharded-table
+    dst: /docs/connect/faqs/bigquery-date-sharded-table
+  - src: /faqs/bigquery-datetime-partition-handling
+    dst: /docs/connect/faqs/bigquery-datetime-partition-handling
+  - src: /faqs/handle-record-type-in-bigquery
+    dst: /docs/connect/faqs/handle-record-type-in-bigquery
+  - src: /faqs/snowflake-query-multiple-databases
+    dst: /docs/connect/faqs/snowflake-query-multiple-databases
+  - src: /faqs/postgresql-cancelling-statement-conflict-recovery
+    dst: /docs/connect/faqs/postgresql-cancelling-statement-conflict-recovery
+  - src: /faqs/postgresql-use-materialized-views
+    dst: /docs/connect/faqs/postgresql-use-materialized-views
+  - src: /faqs/redshift-avg-function-rounds-results
+    dst: /docs/connect/faqs/redshift-avg-function-rounds-results
+  - src: /faqs/catalogue-must-be-specified-error-with-presto
+    dst: /docs/connect/faqs/catalogue-must-be-specified-error-with-presto
+  - src: /faqs/clickhouse-limitations
+    dst: /docs/connect/faqs/clickhouse-limitations
