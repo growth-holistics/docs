@@ -19,12 +19,11 @@ The **General Settings** controls some general aspect of the embedded dashboard,
 
 When you toggle on/off the options, the generated embedding script will be updated accordingly.
 
-<!-- <figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/other-config/Hide_headerfilter.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080">
+<figure class='video-container'>
+    <video src="https://cdn.holistics.io/docs/embedded/general-setings-20241003.mp4" autoplay="autoplay" muted loop width="100%">
     </video>
-</figure> -->
+</figure>
 
-<!-- TODO: New gif -->
 
 
 ## Timezone settings
