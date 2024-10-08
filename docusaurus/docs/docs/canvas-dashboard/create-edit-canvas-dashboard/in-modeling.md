@@ -19,10 +19,12 @@ To create a Canvas Dashboard, go the the Modeling tab:
 </video>
 
 
-## Deploy Canvas Dashboard to Reporting 
-Once you’ve developed your Canvas Dashboard, deploy it to production to make it available for viewing. 
+## Publish Canvas Dashboard to Reporting 
+Once you’ve developed your Canvas Dashboard, publish it to production to make it available for viewing. 
 
-After successfully deployed, you can view a list of deployed canvas dashboards. Click on the title to view the dashboard in Reporting.
+After it has been successfully published, you can view a list of published Canvas Dashboards. Click on the title to view the dashboard in Reporting.
+
+On the Reporting page, you can find the newly created dashboard in the root folder of the Reporting directory. Please note that the folder structures for Reporting and Modeling are entirely separate.
 
 <video autoplay="autoplay" muted loop width="1852" height="944">
   <source src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-2.mp4" />
