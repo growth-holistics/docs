@@ -5,7 +5,7 @@ description: Reference for Query Model persistence Syntax
 
 :::tip Persistence can be found in
 - [Query Model](/docs/persistence)
-- [Pre-Aggregate](/docs/aggregate-awareness#creating-aggregated-tables-using-holistics-persistence)
+- [Pre-Aggregate](/docs/aggregate-awareness/quick-start#persisting-the-aggregated-tables)
 :::
 
 ## Persistence settings
@@ -107,7 +107,7 @@ const schedules = [
 | object         | required    | Object containing the PreAggregates<br/>(Currently, can only be a Dataset)                                                          |
 | pre_aggregates | optional    | List of PreAggregate names (in the `object`) to persist.<br/>Omit or leave this empty to persist all PreAggregates in the `object`. |
 
-Sample content of a `schedules.aml` file for scheduling [Pre-Aggregate Persistences](/docs/aggregate-awareness#creating-aggregated-tables-using-holistics-persistence):
+Sample content of a `schedules.aml` file for scheduling [Pre-Aggregate Persistences](/docs/aggregate-awareness/quick-start#persisting-the-aggregated-tables):
 ```jsx
 const schedules = [
   // Schedule for specific PreAggregates in a Dataset

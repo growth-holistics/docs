@@ -19,7 +19,7 @@ description: "This page will guide you through embedding your Holistics dashboar
 
 ## How it works
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/embedded/embedded-analytics-high-level.png" width="3510" height="1740" />
+<img alt="" title="" src="https://cdn.holistics.io/product/embedded-doc-how-it-works-20241007-305.png" width="3510" height="1740" />
 
 On the front-end side, Holistics dashboard is embedded into your application using **iframe**. The iframe's URL contains an identification code (`embed_code`), and a time-sensitive `token` which define how viewers see the dashboard.
 

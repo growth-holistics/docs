@@ -43,3 +43,12 @@ Think of a curved line that shows something **increasing faster and faster over
 Imagine a steep curved line, like rocket launching speed or user’s productivity when first using Holistics 😉 This is useful when things are **growing or shrinking incredibly fast at first, then the speed of change keeps increasing**. An exponential trend line won’t work if your data contains zero or negative values.
 
 <img alt="" title="" src="https://cdn.holistics.io/trendline/trendline-exponential.png" width="1280" height="561" />
+
+### Moving Average
+A moving average trend line **smoothes out data fluctuations** to reveal a clearer pattern or trend.
+
+<img alt="" title="" src="https://cdn.holistics.io/product/reporting-moving-average-trend-line-illustration-20241007-303.png" width="1280" height="561" />
+
+**Tip**: for "Number of periods", we show the quick options of up to 3, but you can type in any number you want (e.g. 7 or 15).
+
+**Note**: Moving Average is only available in Holistics 4.0.

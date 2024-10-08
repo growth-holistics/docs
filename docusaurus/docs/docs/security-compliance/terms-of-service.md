@@ -7,7 +7,7 @@ descriptions: "Learn about Holistics's Terms of Service"
 To download our Terms of Service, visit:  https://go.holistics.io/terms. Click on **File >** <span style= {{ verticalAlign: "middle" }} class="material-icons">download </span> **Download As** then select your preferred format.  
 :::
 
-_Last Updated: 24 May 2024 (from 20 March 2023)_
+_Last Updated: 3 October 2024 (from 24 May 2024)_
 
 
 ## 1. Definitions
@@ -226,7 +226,7 @@ Holistics does not warrant that the Subscription Service will be uninterrupted o
 
 **10.2 Disclaimer of Warranties**: Holistics provides the Free Services on an "as is" and "as available" basis without any warranties of any kind, either express or implied. Holistics expressly disclaims all warranties, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement.
 
-**10.3 Restrictions on Use**: Access to Free Services is solely for evaluating the potential purchase of a Holistics Service subscription, prohibiting use for competitive analysis or any commercial purposes.
+**10.3 Restrictions on Use**: Access to Free Services is intended solely for evaluating the potential purchase of a Holistics Service subscription. Use of the Free Services for business purposes is permitted; however, any use for competitive analysis, resale, or any form of commercialization of Holistics' services is strictly prohibited.
 
 **10.4 Typical Use Limitations**: Customers agree not to use the Free Services in any manner that substantially exceeds typical use projections. This includes, but is not limited to, excessive storage and bandwidth consumption, to ensure fair access and resource allocation for all users of the Free Services.
 

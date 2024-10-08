@@ -128,28 +128,28 @@ The deployment is successful, you can go to the Reporting page to see your lates
 
 ```json
 {
-    "status": "success", // Job Status
+    "status": "success", // job status
     "error": null,
-    "result": { // Result of the Deployment
+    "result": { // result of the deployment
         "type": "Deploy",
         "data": {
-        "status": "success", // Deployment Status
-        "data": {
-            "preparing_production_job": {
-            "job_id": 1445236,
-            "status": "created"
+            "status": "success", // deployment status
+            "data": {
+                "preparing_production_job": {
+                "job_id": 1445236,
+                "status": "created"
+                },
+                "objects_status": [
+                    {
+                        "id": 27711,
+                        "type": "Dashboard",
+                        "uname": "ecommerce_dashboard",
+                        "title": "Ecommerce",
+                        "status": "updated"
+                    }
+                ]
             },
-            "objects_status": [
-                {
-                    "id": 27711,
-                    "type": "Dashboard",
-                    "uname": "ecommerce_dashboard",
-                    "title": "Ecommerce",
-                    "status": "updated"
-                }
-            ]
-        },
-        "target_commit": "78ad9632735f8be605d71f6da4ccc762dc501efa"
+            "target_commit": "78ad9632735f8be605d71f6da4ccc762dc501efa"
         }
     }
 }
@@ -169,12 +169,12 @@ There is a syntax error in your project. Please correct it and try deploying aga
 
 ```json
 {
-    "status": "success",
+    "status": "success", // job status
     "error": null,
-    "result": {
+    "result": { // result of the deployment
         "type": "Deploy",
         "data": {
-            "status": "error",
+            "status": "error",  // deployment status
             "error_type": "syntax_error",
             "error_details": {
                 "diagnostics": [
@@ -205,31 +205,31 @@ This error occurs when attempting to delete a Dashboard with dependencies (such 
 
 ```json
 {
-    "status": "success",
+    "status": "success",  // job status
     "error": null,
-    "result": {
+    "result": { // result of the deployment
         "type": "Deploy",
         "data": {
-        "status": "error",
-        "error_type": "dashboard_mapping",
-        "error_details": {
-            "dependants": [
-            {
-                "type": "Dashboard",
-                "id": 27711,
-                "uname": "ecommerce_dashboard", // the dashboard that is being deleted
-                "title": "Ecommerce",
-                "dependencies": [
-                {
-                    "type": "ShareableLink",
-                    "id": 27700
-                }
-                ]
-            }
-            ],
-            "message": "Failed to delete objects with dependencies"
-        },
-        "target_commit": "8ca2bad5fb0e7a9f1c37e92b42f29ddcf5c022d3"
+            "status": "error", // deployment status
+            "error_type": "dashboard_mapping",
+            "error_details": {
+                "dependants": [
+                    {
+                        "type": "Dashboard",
+                        "id": 27711,
+                        "uname": "ecommerce_dashboard", // the dashboard that is being deleted
+                        "title": "Ecommerce",
+                        "dependencies": [
+                            {
+                                "type": "ShareableLink",
+                                "id": 27700
+                            }
+                        ]
+                    }
+                ],
+                "message": "Failed to delete objects with dependencies"
+            },
+            "target_commit": "8ca2bad5fb0e7a9f1c37e92b42f29ddcf5c022d3"
         }
     }
 }
@@ -248,35 +248,35 @@ This error occurs when attempting to delete a dataset that is currently in use b
 
 ```json
 {
-    "status": "success",
+    "status": "success", // job status
     "error": null,
-    "result": {
+    "result": { // result of the deployment
         "type": "Deploy",
         "data": {
-        "status": "error",
-        "error_type": "dataset_mapping",
-        "error_details": {
-            "message": "Failed to deploy: Need to map production dataset to deploying dataset",
-            "is_orphaned": true,
-            "orphaned_dataset": [
-                {
-                    "id": 27678,
-                    "uname": "ecommerce", // being deleted dataset
-                    "title": "Ecommerce Dataset",
-                    "reports": [ // this dataset is being consumed in some reports
-                        {
-                            "id": 28943,
-                            "title": "Email",
-                        }
-                    ],
-                }
-            ],
-            "deploying_datasets": [
-                // list of deploying dataset
-                "ecommerce_rename"
-            ]
-        },
-        "target_commit": "c3901ea88f86c7293bced31452a88e19a22b8731"
+            "status": "error", // deployment status
+            "error_type": "dataset_mapping",
+            "error_details": {
+                "message": "Failed to deploy: Need to map production dataset to deploying dataset",
+                "is_orphaned": true,
+                "orphaned_dataset": [
+                    {
+                        "id": 27678,
+                        "uname": "ecommerce", // being deleted dataset
+                        "title": "Ecommerce Dataset",
+                        "reports": [ // this dataset is being consumed in some reports
+                            {
+                                "id": 28943,
+                                "title": "Email",
+                            }
+                        ],
+                    }
+                ],
+                "deploying_datasets": [
+                    // list of deploying dataset
+                    "ecommerce_rename"
+                ]
+            },
+            "target_commit": "c3901ea88f86c7293bced31452a88e19a22b8731"
         }
     }
 }

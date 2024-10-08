@@ -1,6 +1,7 @@
 ---
 title: "Code Review Process"
-description: "Link Holistics project to GitHub/GitLab"
+description: "Implement a pull request/code review process for analytics development in Holistics, just like software development."
+image: "https://cdn.holistics.io/docs/external-git/aml-git-workflow.png"
 ---
 
 ## Introduction

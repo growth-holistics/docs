@@ -5,12 +5,12 @@ description: "Simplify your data analysis with Date Drill. Learn how to filter a
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info NOTE
+<!-- :::info NOTE
 Since December 2023, we have released a new version of Dashboard Date Drill (see [**release note**](https://community.holistics.io/t/beta-release-a-new-version-of-dashboard-date-drill/1750))
 
 If you are looking for information about the legacy Dashboard Date Drill, please refer to this [section](/docs/date-drills#dashboard-date-drill)
+::: -->
 
-:::
 ## Introduction
 Date Drills allow viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports.
 
@@ -23,7 +23,43 @@ In Holistics, Date Drill will be available at two levels:
 
 ## Dashboard Date Drill
 
-<Tabs defaultValue="1.0"
+<figure class='video-container'>
+    <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls width="1920" height="1126">
+    </video>
+</figure>
+
+  ### When is Dashboard Date Drill useful?
+  As Dashboard Date Drill operates on the dashboard level, it offers certain flexibilities of a dashboard interactive feature, similar to Dashboard Filter. These include:
+
+  - Creators can selectively map several widgets to the same Date Drill at once
+  - The Date Drill result will persist in Export files, and it can also be set up in Schedules 
+
+
+  ### How to set up Dashboard Date Drill
+  Follow these steps to set up a Dashboard Date Drill:
+
+  1. **On Dashboard**: Click on the “Add Control” button, and choose “Date Drill” from the drop-down menu
+  2. **On the “Add Date Drill” modal**: 
+        - (Optional) Choose a default time granularity for transformation 
+        - Enable the widgets you want to map to 
+        - Choose a date field for comparison in each enabled widget
+
+
+  ### Mechanism
+
+  **Date Transformation**
+
+  When using Date Drill, the viewer is actually changing the date transformation of the date field in the report, without having to change it inside the [Dataset Exploration view](/docs/fields-calculation).
+
+  **Mapping to a Widget(s)**
+  
+  <img alt="" title="" src="https://cdn.holistics.io/docs/date-drill/datedrill-mapping-mech.png" width="2796" height="1460" />
+
+  Once enabled for a widget(s), Dashboard Date Drill will apply date transformation to any Date fields it is mapped to.
+
+<!-- (NO LONGER NEEDED) Split tabs for IC Date Drill & Legacy Dashboard Date Drill -->
+
+<!-- <Tabs defaultValue="1.0"
 values={[
 {label: "Dashboard Date Drill (New)", value: '1.0'},
 {label: "Dashboard Date Drill (Legacy)", value: '2.0'},
@@ -98,7 +134,7 @@ Date Drill provides a temporary view of the data by different time levels. There
 
   </TabItem>
 
-</Tabs>
+</Tabs> -->
 
 ## Widget Date Drill
 <video src="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4" width="600" autoplay="autoplay" muted loop controls>
@@ -134,7 +170,7 @@ There are two ways to use Widget Date Drill:
 There are two requirements for Date Drill to be available:
 
 1. The report must contain a date field in the X-axis/Legend (depending on the chart type)
-2. (Only for Widget Date Drill & Dashboard Date Drill legacy) The report must be created from one of the following visualization types:
+2. (Only for Widget Date Drill) The report must be created from one of the following visualization types:
     - Tabular visualization: [Table](/docs/charts/table), [Pivot table](/docs/charts/pivot-table)
     - Line-family chart: [Line chart](/docs/charts/line-chart), [Area chart](/docs/charts/area-chart), [Bar chart](/docs/charts/bar-chart), [Column chart](/docs/charts/column-chart), [Combination chart](/docs/charts/combination-chart)
     - Pie-family chart: [Pie chart](/docs/charts/pie-chart-donut-chart), [Pyramid chart](/docs/charts/pyramid-chart-funnel-chart#pyramid-chart), [Funnel chart](/docs/charts/pyramid-chart-funnel-chart#funnel-chart)
@@ -150,17 +186,24 @@ Each report can be mapped to only one Dashboard Date Drill at the same time.
 
 Whichever Date Drill is submitted last will apply on the widget, regardless of whether it’s a Widget or Dashboard Date Drill.
 
-However, do note that only Dashboard Date-drill persists resulting in export.
+However, do note that only Dashboard Date Drill persists resulting in export.
 
 ### Permission
 
 Users of all [user roles](/docs/user-types) can use **Dashboard Date Drill** and **Report Date Drill** on internal dashboards (signed in using their Holistics accounts), [embedded dashboards](/docs/embedded-analytics), or [dashboards shared via shareable links](/guides/user-access#share-a-dashboard).
 
 ## FAQs
-### After moving from the legacy version of Dashboard Date Drill to the new version, would I need to create Dashboard Date Drills in my existing dashboards?
 
-- Holistics helps create a Dashboard Date Drill in all your existing dashboards in advance. This Dashboard Date Drill will map to all widgets that meet the requirements.
-  - This way, your viewers can use the feature right away, without waiting for analysts to come back and create it. Analysts can edit it at any time, of course.
-- However, for new dashboards created AFTER the new version is enabled, you will need to add date drills yourself.
 ### What if I have two date dimensions in the same table?
 The date drill will be applied to the first date dimension it detects, usually the one in the left-most column.
+
+### The Legacy version of Dashboard Date Drill
+Previously, we had a legacy version of Dashboard Date Drill, where users had very limited control over it. 
+
+Since December 2023, a new version has been released with multiple improvements. Refer to our [**release note**](https://community.holistics.io/t/beta-release-a-new-version-of-dashboard-date-drill/1750) for details.
+
+<!-- ### Transition from the legacy version to the new version
+- Holistics automatically creates a Dashboard Date Drill in all existing dashboards, mapping it to compatible widgets. 
+  - This allows viewers to use the feature immediately without waiting for analysts
+  - Analysts can still edit it anytime. 
+- For new dashboards created AFTER the new version is enabled, you will need to add Date Drills manually. -->

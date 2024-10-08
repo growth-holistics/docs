@@ -6,10 +6,10 @@ description: "Tutorial on how to optimize the query time by using Aggregate Awar
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::warning Notice!
+:::info Closed Beta
 Aggregate Awareness is now in Closed Beta!
 
-You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) to try it out or read more in the [Aggregate Awareness doc](/docs/aggregate-awareness).
+You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) to try it out or read more in the [Aggregate Awareness doc](/docs/aggregate-awareness/overview).
 :::
 
 ## Introduction

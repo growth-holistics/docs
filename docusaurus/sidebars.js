@@ -94,12 +94,23 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Build Datasets",
+    label: "Build Datasets",
       items: [
         {type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics"},
         {type: "doc", id: "docs/dsets/relationships-in-dataset"},
         {type: "doc", id: "docs/dsets/dataset-view"},
-        {type: "doc", id: "docs/dsets/aggregate-awareness"},
+        {
+          type: "category",
+          label: "Aggregate Awareness",
+          items: [
+            "docs/dsets/aggregate-awareness/overview",
+            "docs/dsets/aggregate-awareness/quick-start",
+            "docs/dsets/aggregate-awareness/capabilities",
+            "docs/dsets/aggregate-awareness/persistence",
+            "docs/dsets/aggregate-awareness/highlights",
+            "docs/dsets/aggregate-awareness/faqs",
+          ],
+        },
         {type: "doc", id: "docs/dsets/best-practices"},
       ],
     },
@@ -809,20 +820,7 @@ module.exports = {
     "guides/filter-by-measure",
     "guides/using-date-dim-model",
     "guides/setting-goal-metric-in-holistics",
-    "as-code/guides/aql-customer-order-frequency",    
-    
-    {
-      type: "category",
-      label: "Analytics Reusability Use Cases",
-      items: [
-        "as-code/guides/const-reuse-sql-definitions",
-        "as-code/guides/extend-role-playing-dimension",
-        "as-code/guides/extend-metric-store",
-        "as-code/guides/extend-reuse-modify-expose-data",
-        "as-code/guides/extend-reuse-modify-values",
-        "as-code/guides/extend-create-new-models-on-the-fly"
-      ]
-    },
+    "as-code/guides/aql-customer-order-frequency",   
 
 
     // ===== Best Practices =====
@@ -844,6 +842,20 @@ module.exports = {
       label: "Dashboard best practices",
       link: { type: "doc", id: "best-practices/dashboard"},
       items: ["best-practices/dashboard"],
+    },
+    {
+      type: "category",
+      label: "Analytics Reusability Use Cases",
+      items: [
+        "as-code/guides/const-reuse-sql-definitions",
+        "as-code/guides/extend-role-playing-dimension",
+        "as-code/guides/extend-metric-store",
+        "as-code/guides/extend-reuse-modify-expose-data",
+        "as-code/guides/extend-reuse-modify-values",
+        "as-code/guides/extend-create-new-models-on-the-fly",
+        "docs/canvas-dashboard/build-similar-dashboards",
+        "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+      ],
     },
 
 
