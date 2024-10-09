@@ -1216,4 +1216,3 @@ redirects:
   # Oct 09, 2024: Auto Publish redirect
   - src: /docs/continuous-integration/auto-deployment
     dst: /docs/continuous-integration/auto-publish
-    
