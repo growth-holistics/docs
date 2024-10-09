@@ -1212,3 +1212,7 @@ redirects:
     dst: /docs/connect/faqs/catalogue-must-be-specified-error-with-presto
   - src: /faqs/clickhouse-limitations
     dst: /docs/connect/faqs/clickhouse-limitations
+
+  # Oct 09, 2024: Auto Publish redirect
+  - src: /docs/continuous-integration/auto-deployment
+    dst: /docs/continuous-integration/auto-publish
