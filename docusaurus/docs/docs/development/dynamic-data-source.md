@@ -110,14 +110,17 @@ Dataset dynamic_client_dataset {
 }
 ```
 
-### 4. Test your setup by using our View As feature
+### 4. Making sure that it works as expected
 
-![view as option](https://cdn.holistics.io/product/modeling-view-as-20240830-217.png)
+To make sure your setup work correctly, go to **"Organization Settings > View and Edit as"** under App Settings to test with each account.
+For more details, please refer to [Log In As Another User](/docs/log-in-as-another-user)
 
-In this step, you can test how a specific group of users will view your dashboard by using the `View As` feature. 
+![](https://cdn.holistics.io/product/modeling-view-edit-as-20241009-310.png)
 
 By selecting a particular user or user group, the corresponding value of their user attribute (in this case, the data source name) will be applied to the `data_source_name` property of the dataset (and model). This allows the same dashboards to display different data for different users.
 
-:::info
-The list of users and user groups available in the `View As` option is directly retrieved from the [User Management page](/docs/user-management).
+:::info Important note
+Please be aware that testing this setup in the Development environment is not possible, particularly for users without access to the Modeling layer (such as Explorers or Viewers). 
+
+Therefore, you must first publish your changes to the Production environment before utilizing the **"View and Edit as"** option.
 :::
