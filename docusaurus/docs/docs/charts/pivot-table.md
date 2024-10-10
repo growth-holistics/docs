@@ -18,6 +18,24 @@ It is very easy to create Pivot Table in Holistics. A Pivot Table has to contain
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/pivots/pivot_gif.gif" width="1920" height="1035" />
 
+## Show / Hide Columns
+
+You can hide a Row Field column from a pivot table in two ways:
+1. **Click** on any Row Fields in the Visualization Settings and select **Hide field**.
+2. **Click to open the Context Menu** (arrow icon) of any Row Field column in the pivot table and choose **Hide in view**.
+
+To unhide a Row Field column, click on that field in the Visualization Settings and select **Show field**.
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/product/reporting-pivot-hide-field-doc-20241010-311.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
+  </video>
+</figure>
+
+:::info Note
+- Currently, we only support hiding Row Field columns.
+- This is an aesthetics feature, not a security feature. Hiding a column will remove it from the user’s report view and export, but the data is still accessible and not restricted in any way.
+:::
+
 ## Filter / Condition
 
 You can use our Conditions to filter out your data:  

@@ -29,10 +29,11 @@ You can also:
 
 ## Show / Hide Columns
 
-You can hide a column from the table in two ways:
-1. **Right-click** on any field in the Visualization Settings and select **Hide fields**.
-2. **Open the Context Menu** of any column in the table and choose **Hide in view**.
-To unhide a column, right-click on the field in the Visualization Settings and select **Show fields**.
+You can hide a column from a table in two ways:
+1. **Click** on any fields in the Visualization Settings and select **Hide field**.
+2. **Click to open the Context Menu** (arrow icon) of any columns in the table and choose **Hide in view**.
+
+To unhide a column, click on that field in the Visualization Settings and select **Show field**.
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/product/reporting-table-hide-fields-doc-20241003-301.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
