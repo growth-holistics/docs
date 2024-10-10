@@ -52,9 +52,9 @@ Dataset sales {
 	
 	// highlight-start
 	data_source_name:
-		if (H_ENV.git.current_branch == 'master') {
+		if (H.git.current_branch == 'master') {
 			'production'
-		} else if (H_ENV.git.current_branch == 'staging') {
+		} else if (H.git.current_branch == 'staging') {
 			'staging'
 		} else {
 			'develop'
