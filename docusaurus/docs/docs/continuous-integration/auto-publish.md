@@ -28,14 +28,14 @@ To use our Publish API or GitHub Action, you need to set up the Holistics API fi
 
 ### Using GitHub Action
 
-In addition to the Publish API, we offer a [GitHub Action](https://github.com/holistics/deploy-aml) that simplifies the integration of publishing process into your workflow.
+In addition to the Publish API, we offer a [GitHub Action](https://github.com/holistics/publish-aml) that simplifies the integration of publishing process into your workflow.
 
-The setup is quite simple, use the `@holistics/deploy-aml` action in your GitHub Action config.
+The setup is quite simple, use the `@holistics/publish-aml` action in your GitHub Action config.
 
 Here is an example:
 
 ```yml
-name: Deploy AML
+name: Publish AML
 
 on:
   push:
@@ -48,7 +48,7 @@ on:
       - closed
 
 jobs:
-  deploy-aml:
+  publish-aml:
     if: github.event.pull_request.merged == true || github.event_name == 'push'
     runs-on: ubuntu-latest
 
@@ -62,8 +62,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy AML
-        uses: holistics/deploy-aml@v1.0
+      - name: Publish AML
+        uses: holistics/publish-aml@v1.0
 ```
 
 This GitHub Action use the Publish API. See the [Publishing Result](/docs/continuous-integration/auto-publish#publishing-results) for more details.
