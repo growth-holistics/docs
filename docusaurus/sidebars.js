@@ -189,7 +189,7 @@ module.exports = {
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
           ],
         },
-        // "docs/canvas-dashboard/interact-with-canvas-dashboard",
+        "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/dashboard-themes",
         "docs/actions",
         "docs/date-drills",
