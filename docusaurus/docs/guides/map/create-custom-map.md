@@ -28,7 +28,7 @@ You need to have Admin role to be able to upload the Custom map data to Holistic
 
 ### Sample data
 
--   For demonstration purposes, we'll try to visualize the population of Alabama's counties. (Data source: [Github](https://github.com/deldersveld/topojson)) You can download the already converted GeoJSON file here.
+-   For demonstration purposes, we'll try to visualize the population of Alabama's counties. (Data source: [Github](https://github.com/topojson/topojson) You can download the already converted GeoJSON file here.
 -   Create a dataset using our [sample data](https://docs.google.com/spreadsheets/d/1-W-ybn2dFM9cjvhRuJYrVCEkprQ42nY18gDfN07kwDY/edit?usp=sharing) on Google Sheet here. Let's name our dataset Alabama_pop.
 
 ### Steps

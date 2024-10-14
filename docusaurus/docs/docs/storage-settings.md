@@ -236,5 +236,5 @@ To resolve this issue, you will need to change the schema of your persisted mode
 
 ### What if I still want to do incremental transform?
 
-As stated in [Query Models docs](/docs/query-models.md), we do not intend to make this feature a full-fledged ETL solution. Normally for more advanced data transformation use cases, we recommend our customers to checkout dedicated transformation tools like [dbt](https://www.getdbt.com/) or [Dataform](https://dataform.co/).
+As stated in [Query Models docs](/docs/query-models.md), we do not intend to make this feature a full-fledged ETL solution. Normally for more advanced data transformation use cases, we recommend our customers to checkout dedicated transformation tools like [dbt](https://www.getdbt.com/) or [Dataform](https://cloud.google.com/dataform).
 

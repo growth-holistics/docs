@@ -13,7 +13,7 @@ After you import data from your sources, data is still in "raw" state and needs 
 * You imported data from MongoDB, and the data you need is still in a nested field
 * You imported data from two financial platforms of your company, and need to combine them to have a full view of your customer activities.
 
-This guide will walk you through the steps to transform your data with [Holistics's Query Model](/docs/query-models.md).
+This guide will walk you through the steps to transform your data with [Holistics's Query Model](/docs/query-models).
 
 ## What is a Query Model?
 
@@ -60,7 +60,7 @@ You can also set schedules to periodically write your transformation result to t
 
 ## Reuse Calculated Fields / Measures in transformations
 
-In [Calculated Fields and Measures guide](https://holistics.io/guides/add-custom-dimensions-and-measures), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
+In [Calculated Fields and Measures guide](/tutorials/add-custom-fields), we have already known that they are virtual fields created on a model to combine existing fields/measures. These fields and measures are normally used in the drag-and-drop exploration interface, but you can also use them to make your analytics code cleaner.
 
 For example, in model **order_item_transform** and **ecommerce_orders**,I have created a few measures like **orders_count** and **delivered_orders_count** as follows:
 
