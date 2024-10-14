@@ -7,7 +7,7 @@ In a time-series report, you might want to group data by different time interval
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/datetime/group_by_day_of_week.jpg" width="782" height="599" />
 
-Currently, Holistics only support date-aggregation by Year, Quarter, Month, Week, Day, Hour, and Minute. Unfortunately, there are no time-related [AQL functions](//as-code/reference/time-intelligence-functions) to calculate datetime values, so you can't extract subfields from date fields. 
+Currently, Holistics only support date-aggregation by Year, Quarter, Month, Week, Day, Hour, and Minute. Unfortunately, there are no time-related [AQL functions](/as-code/reference/time-intelligence-functions) to calculate datetime values, so you can't extract subfields from date fields.
 
 Here are workarounds for some typical date/time functions that get subfields from date/datetime values.
 

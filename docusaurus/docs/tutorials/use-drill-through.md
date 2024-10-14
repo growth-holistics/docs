@@ -11,7 +11,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 In the previous tutorials, we have created the `Movies Statistics Overview` dashboard which gives an overview of the whole movie industry.
 
-While looking at the big picture, it is natural for dashboard viewers to want to explore more on things that they find interesting. Let's set up a [drill-through](docs/drill-through) so that they can learn about, say  `Warner Bros`, who is the top perfomer in the industry while viewing our report.
+While looking at the big picture, it is natural for dashboard viewers to want to explore more on things that they find interesting. Let's set up a [drill-through](/docs/drill-through) so that they can learn about, say  `Warner Bros`, who is the top perfomer in the industry while viewing our report.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/drill-through-00.png" width="1240" height="632" />
 

@@ -28,7 +28,7 @@ In general, **As-code** or **Infrastructure as Code** paradigm refers to the pro
 
 In Holistics's context, **As-code** refers to our modeling mechanism which allows users to model their business data with code beside the usual point-and-click experience.
 
-## [AMQL](as-code/amql/)
+## [AMQL](/as-code/amql/)
 
 AMQL is Holistics's modeling and querying language. It consists of 2 inter-connected components:
 
