@@ -100,13 +100,13 @@ Dataset ecommerce {
 
 ### Dataset Dimension vs. Model Dimension
 
-Even though it is possible to define dimensions in both Dataset and and Model, we recommend the following:
+Even though it is possible to define dimensions in both Dataset and Model, we recommend the following:
 - If the dimension transforms **fields within the same model**, it should be a **Model Dimension**.
 - If the dimension transforms **fields across multiple models**, it should be a **Dataset Dimension**.
 
 ### Dataset Metric vs. Model Measure
 
-Similarly, even though it is possible to define a certain aggregation in both Dataset and Model level, we recommend the following:
+Similarly, even though it is possible to define a certain aggregation in both the Dataset and Model levels, we recommend the following:
 - If the aggregation transforms **fields within the same model**, it should be a **Model Measure**.
 - If the aggregation transforms **fields across multiple models**, it should be a **Dataset Metric**
 
