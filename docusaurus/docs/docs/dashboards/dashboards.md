@@ -7,8 +7,10 @@ slug: /docs/dashboards
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::warning Deprecating Feature
-This Dashboard feature (grid-based) is being phased out in favor of the newer [Canvas Dashboard](/docs/canvas-dashboard/intro).
+:::warning Important
+* Holistics recommends using **[Canvas Dashboard](/docs/canvas-dashboard)**.
+
+* Holistics Dashboard 3.0 are now called **legacy dashboards**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-legacy-dashboard-to-canvas-dashboard) on how to convert legacy dashboards into Canvas Dashboards. 
 :::
 
 ## Introduction

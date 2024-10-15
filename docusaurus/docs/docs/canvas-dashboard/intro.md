@@ -5,9 +5,9 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 :::info
-Canvas Dashboard is the new dashboard feature, replacing the deprecating [grid-based dashboard](/docs/dashboards/dashboards.md).
+* Holistics recommends using **Canvas Dashboards**.
 
-Canvas Dashboard is available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
+* Holistics Dashboard 3.0 are now called **[legacy dashboards](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-legacy-dashboard-to-canvas-dashboard) on how to convert legacy dashboards into Canvas Dashboards. 
 :::
 
 ## Introduction
@@ -33,7 +33,7 @@ Visualization blocks allow you to add basic visualizations and custom charts to 
 ### Text Block
 <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-Text blocks allow you to incorporate context and information to your Canvas Dashboard. They are Markdown-supported, which should serve your most common formatting requirements.
+Text blocks allow you to incorporate context and information to your Canvas Dashboard. They are Markdown-supported, which should serve your most common formatting requirements. For more information, you can refer to [Text Block](/docs/canvas-dashboard/text-block).
 
 ### Control Block
 <img alt="reporting-intro-to-blocks-ic-blocks" title="reporting-intro-to-blocks-ic-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-ic-blocks-20241011-315.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />

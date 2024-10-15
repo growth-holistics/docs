@@ -1,0 +1,96 @@
+---
+title: "Text Block in Canvas Dashboard"
+description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
+image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
+sidebar_label: Text, Markdown, HTML
+---
+
+## Introduction
+
+Text blocks allow you to incorporate context and information to your Canvas Dashboard. 
+
+In Holistics, text blocks support Markdown, a markup language for formatting text in a plain text editor. You can use markdown in text blocks to format text, insert links, add images, and embed external content to your dashboard.
+
+For more information on markdown syntax, see [this guide](https://www.markdownguide.org/cheat-sheet/).
+
+<img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
+
+## Using HTML
+You can use the `HTML` in Text block to have Holistics render HTML instead of just showing a text value. Common use-cases can be:
+- Use HTML to style text with in-line CSS.
+- use HTML's `img/video` tag to embed videos and images in your dashboard.
+
+Here is an example code of how to add an image/video into Holistics dashboard:
+
+```markdown
+<img src="insert-link" width="50%" height="50%"/>
+
+<video width="290" height="130" controls autoplay> <controls> <source src="insert-link" type="video/mp4"> </video>
+```
+
+### Using Markdown inside HTML
+Since our markdown engine follow the CommonMark convention if the content has markdown inside an HTML block you need to specify HTML (followed by start condition and end condition as described [here](https://spec.commonmark.org/0.28/#html-blocks)) to ensure the content renders correctly.
+
+Here is an example of text widget content that has markdown inside HTML:
+```markdown
+<div style="width: 500px; height: 500px; background-color: pink">
+# Heading level 1
+</div>
+```
+
+## Examples
+
+### Add images
+
+You can add **publically hosted images** with the following syntax `![desciption](url)`.
+
+```markdown
+<!-- replace with the description and URL of the image you want to show -->
+
+![Holistics Logo](https://cdn.holistics.io/landing/logo-color.svg)
+```
+
+<img alt="reporting-text-block-add-images" title="reporting-text-block-add-images" src="https://cdn.holistics.io/product/reporting-text-block-add-images-20241015-322.png" width="1428" height="632" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
+
+### Add Youtube videos
+
+```markdown
+<iframe width="600" height="400" src="https://www.youtube.com/embed/Pj81XFRaNBM"></iframe>
+```
+
+<img alt="reporting-text-block-add-videos" title="reporting-text-block-add-videos" src="https://cdn.holistics.io/product/reporting-text-block-add-videos-20241015-323.png" width="1372" height="930" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
+
+
+### Add Mermaid diagrams
+
+````markdown
+```mermaid
+flowchart LR
+%% Nodes
+A("Project Idea"):::green
+B("Initial Planning"):::orange
+C("Detailed Design <br> & <br> Requirements"):::blue
+D{"Decision: Continue or Stop?"}:::yellow
+E("Development Phase"):::pink
+F("Testing Phase"):::purple
+G("Deployment"):::green
+H("Feedback and Improvement"):::orange
+
+%% Edges
+A --> B --> C --> D
+D -- Continue --> E --> F --> G
+D -- Stop --> H
+G --> H
+H --> B
+
+%% Styling
+classDef green fill:#B2DFDB,stroke:#00897B,stroke-width:2px;
+classDef orange fill:#FFE0B2,stroke:#FB8C00,stroke-width:2px;
+classDef blue fill:#BBDEFB,stroke:#1976D2,stroke-width:2px;
+classDef yellow fill:#FFF9C4,stroke:#FBC02D,stroke-width:2px;
+classDef pink fill:#F8BBD0,stroke:#C2185B,stroke-width:2px;
+classDef purple fill:#E1BEE7,stroke:#8E24AA,stroke-width:2px;
+```
+````
+
+<img alt="reporting-text-block-add-mermaid-diagrams" title="reporting-text-block-add-mermaid-diagrams" src="https://cdn.holistics.io/product/reporting-text-block-add-mermaid-diagrams-20241015-324.png" width="2236" height="706" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />

@@ -190,6 +190,7 @@ module.exports = {
           ],
         },
         "docs/canvas-dashboard/interact-with-canvas-dashboard",
+        "docs/canvas-dashboard/text-block",
         "docs/canvas-dashboard/dashboard-themes",
         "docs/actions",
         "docs/date-drills",
