@@ -7,7 +7,7 @@ description: “”
 
 Typically, when you move your cursor over a point on a chart, it shows you the value of that point. 
 
-However, there are occasions where you may want to add extra fields into the chart, providing users with additional context and details without cluttering the visualization. This is where the Customizable Tooltips function comes in.
+However, there are occasions when you may want to add extra fields to the chart, providing users with additional context and details without cluttering the visualization. This is where the Customizable Tooltips function comes in.
 
 ## How to customize Chart's Tooltips
 
