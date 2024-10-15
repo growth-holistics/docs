@@ -205,6 +205,25 @@ PageTheme classic_blue {
 }
 ```
 
+## Tip: Add a theme for a specific block using BlockTheme
+
+For cases that you want to style a specific block quickly or override the global dashboard theme for a block, you can then directly define the theme inside a block:
+
+```tsx
+Dashboard ecommerce_dashboard {
+  block text_block: TextBlock {
+
+    theme: BlockTheme {
+      text: {
+        font-color: '#1357A0' // blue
+      }
+    }
+
+  }
+}
+```
+
+
 
 ## Reference
 
