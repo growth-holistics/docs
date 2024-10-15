@@ -29,7 +29,7 @@ Go to Users in Holistics, define a new attribute name `data_source`
 
 ![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
 
-### 3. Modify embedded dashboard's dataset code
+### 3. Modify the embedded dashboard's dataset code
 
 Modify the dataset code that powers the embedded dashboard to use this attribute from the user:
 
@@ -48,7 +48,7 @@ Dataset dynamic_client_dataset {
 }
 ```
 
-### 4. Pass data source name in backend
+### 4. Pass data source name in the backend
 
 When generating the embedded payload on your backend app, you can calculate and pass in the appropriate data source depending on your currently logged-in user to Holistics.
 
