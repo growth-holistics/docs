@@ -214,7 +214,7 @@ Here, we see several issues:
 - **Adding new dimensions requires rewriting SQL**. If we want to perform cohort analysis by a different dimension (e.g., region or product category), we would have to modify the SQL significantly. This lack of flexibility makes it hard to iterate and experiment with different analyses. The SQL queries become highly coupled to specific data structures, and the effort to refactor them grows exponentially with each added dimension.
 - **Changes in metric definitions lead to multiple updates across models**. If the definition of cohort retention changes (e.g., including only certain types of customers or orders), the SQL must be updated in multiple places. This requirement for repeated updates introduces the risk of inconsistencies and bugs, as changes might be applied incorrectly or overlooked in some models.
 
-While dbt can technically handle complex metric calculations, it is not well-suited for calculating complex metrics that are used in different situations. The limitations in handling complex metrics stem from its reliance on static SQL transformation code, which lack the flexibility, manageability, and adaptability needed for more sophisticated analytical use cases.
+While dbt can technically handle complex metric calculations, it is not well-suited for calculating complex metrics that are used in different situations. The limitations in handling complex metrics stem from its reliance on static SQL transformation code, which lacks the flexibility, manageability, and adaptability needed for more sophisticated analytical use cases.
 
 ## How would Holistics handle Complex Metrics Modeling?
 
@@ -261,9 +261,9 @@ Dataset e_commerce {
 }
 ```
 
-What are the advantages compared to dbt when using Holistics to perform complex modeling.
+What are the advantages compared to dbt when using Holistics to perform complex modeling?
 
-**Dynamic Metric Definitions without Complex SQL.** Unlike dbt, which requires writing intricate SQL for complex metrics, Holistics comes with Analytics Querying Language (AQL short) that allows users to define metrics and dimensions using a high-level, declarative syntax. This approach abstracts away the complexity of the underlying SQL, allowing users to focus on business logic rather than technical implementation details. For example, the definition of the `acquisition_month_cohort` dimension in AQL uses a simple expression to compute the cohort month based on user acquisition date.
+**Dynamic Metric Definitions without Complex SQL.** Unlike dbt, which requires writing intricate SQL for complex metrics, Holistics comes with Analytics Querying Language (AQL short) that allows users to define metrics and dimensions using a high-level, declarative syntax. This approach abstracts away the complexity of the underlying SQL, allowing users to focus on business logic rather than technical implementation details. For example, the definition of the `acquisition_month_cohort` dimension in AQL uses a simple expression to compute the cohort month based on the user acquisition date.
 
 ```sql
 dimension acquisition_month_cohort {
