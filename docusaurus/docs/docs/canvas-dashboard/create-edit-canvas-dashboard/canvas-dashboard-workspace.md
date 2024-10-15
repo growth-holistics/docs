@@ -7,7 +7,7 @@ sidebar_label: Create Dashboard
 
 ## Create new dashboards
 
-You can create new canvas dashboard from Modeling or from top navigation panel.
+You can create a new canvas dashboard from Modeling or the top navigation panel.
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -27,7 +27,7 @@ import TabItem from '@theme/TabItem';
 
 ## Converting Legacy Dashboard to Canvas Dashboard
 
-You can also convert existing Dashboard (Legacy) into a Canvas Dashboard.
+You can also convert the existing Dashboard (Legacy) into a Canvas Dashboard.
 Open an existing Legacy Dashboard and click on `More` > `Generate Canvas Dashboard` and click on `Generate`. A new dashboard is created in Modeling.
 
 :::info
@@ -44,19 +44,19 @@ The Canvas Dashboard workspace is where you develop your canvas dashboard. It su
 <img alt="" title="" src="https://cdn.holistics.io/canvas/canvas-dashboard-workspace.png"/>
 
 1. **Edit modes:** toggle between Code, Dual, and Visual editor
-2. **Code editor:** view and edit your dashboard in code. Click Update to view changes in Visual editor
-3. **Visual editor:** view and edit your dashboard in GUI. Changes automatically updates dashboard code
-4. **Toolbar:** add analytics blocks to enrich your Canvas Dashboard. You can drag the toolbar around the visual editor
-5. **Settings:** view and edit dashboard settings such as Cache, Time zone, and more
-6. **Interactive controls:** view all applied interactive controls (filters, cross-filters, period comparisons, and date drills). You can click Reset to get back to dashboard defaut state
+2. **Code editor:** View and edit your dashboard in code. Click Update to view changes in the Visual editor
+3. **Visual editor:** View and edit your dashboard in GUI. Changes automatically update the dashboard code
+4. **Toolbar:** Add analytics blocks to enrich your Canvas Dashboard. You can drag the toolbar around the visual editor
+5. **Settings:** View and edit dashboard settings such as Cache, Time zone, and more
+6. **Interactive controls:** View all applied interactive controls (filters, cross-filters, period comparisons, and date drills). You can click Reset to get back to the dashboard's default state
 7. **Other settings:** view other dashboard settings such
-8. **View and Zoom controls:** configure grids and zoom levels.
-9. **Block’s context menu:** When hover on a block, a context menu appears on the top left corner of that block. It contains settings and operations relating to the selected block.
+8. **View and Zoom controls:** Configure grids and zoom levels.
+9. **Block’s context menu:** When hovering over a block, a context menu appears on the top left corner of that block. It contains settings and operations relating to the selected block.
 
 ## Working with Analytics Blocks
 <!-- ### Add Blocks from Toolbar
 
-In the Visual Editor, you can add analytics blocks to Canvas Dashboard using Toolbar.
+In the Visual Editor, you can add analytics blocks to the Canvas Dashboard using the Toolbar.
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/canvas-toolbar.png" width="200"/>
 
@@ -66,11 +66,11 @@ Alternatively, you can also add new blocks by duplicating existing ones. Simply 
 
 <!-- ### Move and Arrange Blocks
 
-Blocks can be arranged freely on your canvas. By default, blocks are snapped to grid but you can change this in View options found at the bottom right of your workspace.
+Blocks can be arranged freely on your canvas. By default, blocks are snapped to the grid but you can change this in the View options found at the bottom right of your workspace.
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/view-controls.png" width="300" />
 
-In addition, blocks can be stacked on each other. You can control the order of blocks by click on a block’s context menu > `More` > `Arrange`
+In addition, blocks can be stacked on each other. You can control the order of blocks by clicking on a block’s context menu > `More` > `Arrange`
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/arrange-block.png" width="300"/> -->
 
@@ -91,6 +91,6 @@ To customize the title, description, and display of a block, click on `More` > `
 
 <!-- ### Delete Blocks
 
-To delete blocks from your canvas, click on a block’s context menu > `More` > `Delete` or use `Del` as keyboard shortcut.
+To delete blocks from your canvas, click on a block’s context menu > `More` > `Delete` or use `Del` as the keyboard shortcut.
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/delete-block.png" width="300" /> -->
