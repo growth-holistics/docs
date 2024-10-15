@@ -39,7 +39,7 @@ Let us assume we want to build 2 reports that can:
 
 - Find out the sales percentage of each `category` with respect to the total sales (based on `quantity`).
 - Find out the percent of total sales per category and country for each individual day. This will affect the denominator of the percentage that the total sales are grouped by each day.
-- Filter the report by any dimension (category, date...) and when using a filter, percent of total does not reflect the percent of filtered records to the total records in the data.
+- Filter the report by any dimension (category, date...) and when using a filter, the percentage of total does not reflect the percent of filtered records to the total records in the data.
 
 This is how the 1st report would finally appear:
 
@@ -55,7 +55,7 @@ We perform some SQL transformations to enable granular calculations of the perce
 - Create Model 1 or Subquery 1: Calculate the numerator of the percentage in which the total value is grouped by one or many dimensions.
 - Create Model 2 or Subquery 2: Determine the whole or total amount of what you want to find a percentage for in the denominator of the percentage.
 - Link these models or join these subqueries and add them to the exploration.
-- And finally, you need to divide the sub amount by the total using a business calculation to get the percentage.
+- And finally, you need to divide the sub-amount by the total using a business calculation to get the percentage.
 
 ## Use case 1: The simple percent of total sales per category
 
@@ -97,7 +97,7 @@ $\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨�
     from pt_all join pt_sale_by_cate on true
     ```
 
-2. Put the data model in a data set and calculate percentage with business calculation
+2. Put the data model in a data set and calculate percentages with business calculation
 
     To get the **percent of total per category**, we will create a new measure called **% per category** which divides **`total_by_cate`** by **`total`**
 
@@ -110,7 +110,7 @@ $\large percentage = { 𝐒𝐮𝐦\space(quantity)\space \space 𝐠𝐫𝐨�
 ### Building the chart
 
 #### Using Pivot Table
-Drag your `category` to "Rows" and `percentage_of_total_raw.quantity` to "Values" with setting to Sum.
+Drag your `category` to "Rows" and `percentage_of_total_raw.quantity` to "Values" with the setting to Sum.
 
 Add the calculation `% per category` to "Values".
 
@@ -197,9 +197,9 @@ Now `orders_total_not_broke_down_by_category` returns the total for the day rega
 
 ### Create the dataset and calculate the percentage
 
-Now, create the dataset, add the `orders_total_not_broke_down_by_category`,  `percentage_of_total_raw`  and `date_dim` model to the dataset and it will be ready to be explored.
+Now, create the dataset, add the `orders_total_not_broke_down_by_category`,  `percentage_of_total_raw`  and `date_dim` models to the dataset and it will be ready to be explored.
 
-Calculate percentage `% for each day` with business calculation as below:
+Calculate the percentage `% for each day` with business calculation as below:
 
 ```tsx
 sum(percentage_of_total_raw.quantity) / sum(orders_total_not_broke_down_by_category.quantity)
@@ -221,9 +221,9 @@ When you need both the partial amount and the percent of the total in the visual
 - Table and Pivot Table
 - Combination Chart.
 
-### Displaying using Column chart
+### Displaying using a Column chart
 
-Here is an example to show how the chart looks and acts using Column chart with "**Stack Series**" option.
+Here is an example to show how the chart looks and acts using the Column chart with "**Stack Series**" option.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/chart1.png" width="1255" height="744" />
 
@@ -239,7 +239,7 @@ Go to "Styles" to enable your Column Totals and Sub Total. Now you have all your
 
 ### Dashboard filters
 
-Right now, the filter can only be mapped to one field in one data model of the dataset so you'll have to create two filters, one to filter the numerator, one to filter the denominator.
+Right now, the filter can only be mapped to one field in one data model of the dataset so you'll have to create two filters, one to filter the numerator, and one to filter the denominator.
 
 ## Other Notes
 
@@ -249,12 +249,12 @@ Computing a percentage involves specifying a total on which the percentage is ba
 
 For example, in use case 2, each measure on the table is expressed as a percentage of the total for the column. The values within the "percentage" column add up to 100%. Based on the ways that you build the query models and link them, you can also set each measure on the worksheet so that it is expressed as a percentage of the total for the row or for the entire table.
 
-### Preserve “Percent of Total” when using dashboard filter
+### Preserve “Percent of Total” when using the dashboard filter
 
 If you want to filter out one or more of your dimensions, the ‘percent of total figure’ changes because the ‘total’ which is used in the denominator computation changes too to reflect the loss of the dimension members.
 
 In some cases, you will want to keep the original percentage (of the whole underlying data) while just displaying the dimension members you are interested in.
-or example, we have a table for Sales per category.
+For example, we have a table for Sales per category.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/intro.png" width="249" height="200" />
 
@@ -262,4 +262,4 @@ When we set a dashboard filter to only show Category = Category1, then the perce
 
 Suppose that you want to keep the original percent of Category1 (25%).
 
-What you can do is set up a filter that only filters the numerator. So the % of the total calculation will not change when you adjust the filter. This is due to the ‘total’ computed in the denominator isn't being changed.
+What you can do is set up a filter that only filters the numerator. So the % of the total calculation will not change when you adjust the filter. This is due to the ‘total’ computed in the denominator not being changed.
