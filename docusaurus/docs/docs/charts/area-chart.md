@@ -1,14 +1,14 @@
 ---
 title: "Area Chart"
 id: area-chart
-description: "This documentation contains information on what is an area chart, when to use area chart visualization, how to create a bar chart in Holistics and types of area chart available in Holistics"
+description: "This documentation contains information on what is an area chart, when to use area chart visualization, how to create a bar chart in Holistics, and types of area charts available in Holistics"
 
 ---
-Area Chart is an extension of Line Chart. It not only displays the series of data points, but also gives you a visual representation of volume. 
+Area Chart is an extension of Line Chart. It not only displays the series of data points but also gives you a visual representation of volume. 
 
 ## When to use Area Chart?
 
-Area Chart is used when you want to compare the change of volumes over time **between categories,** or the distribution of categories as parts of a whole. Different area chart types will serve different purposes.
+An area Chart is used when you want to compare the change of volumes over time **between categories,** or the distribution of categories as parts of a whole. Different area chart types will serve different purposes.
 
 ### Standard Area Chart
 
@@ -18,19 +18,19 @@ This is best used to grasp the quantity progression over time.
 
 ### Stacked Area Chart
 
-Stacked Area Chart is best when you want to monitor the contribution of categories over time.
+A stacked Area Chart is best when you want to monitor the contribution of categories over time.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/cc4ed0b-Selection_459.png" width="1346" height="845" />
 
 ### 100% Stacked Area Chart
 
-This is best used to visualize the contribution of categories, when you do not care for the actual raw number.
+This is best used to visualize the contribution of categories when you do not care for the actual raw number.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/911c57a-Selection_460.png" width="1349" height="847" />
 
 ## Create an Area Chart
 
-All settings for Area Chart are the same as Line Chart. However, their use is a bit different due to the strong visual impact that Area Chart can bring to your audience.
+All settings for the Area Chart are the same as the Line Chart. However, their use is a bit different due to the strong visual impact that Area Chart can bring to your audience.
 
 Start with a series split by a dimension:
 
@@ -47,7 +47,7 @@ It is possible to add multiple Y-axes to an Area Chart, but it is **not recommen
 
 ## Styling options
 
-To make full use of Area Chart, remember to select your desired stacking option.
+To make full use of the Area Chart, remember to select your desired stacking option.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/c706220-styling_area.png" width="1343" height="847" />
 
