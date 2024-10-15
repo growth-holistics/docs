@@ -1,18 +1,18 @@
 ---
 title: "Development Workflows"
-description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
+description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports, and beyond."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 sidebar_label: Development Workflows
 ---
 
 ### High-level Workflow
 
-Unlike Dashboard 3.0, Canvas Dashboard is created and store as-code. Developing Canvas Dashboard goes through the same process of creating Data Models and Datasets. For more information, you can refer to [Development Workflow](/docs/development/dev-workflow).
+Unlike Dashboard 3.0, Canvas Dashboard is created and stored as code. Developing Canvas Dashboard goes through the same process of creating Data Models and Datasets. For more information, you can refer to [Development Workflow](/docs/development/dev-workflow).
 
 <img alt="" title="" src="https://cdn.holistics.io/assets/workflow-diagram.png" width="2000" height="607" />
 
 
-Create & Edit dashboards can be done in two main ways: either **directly in production (coming soon)** or **through the modeling phase**. This docs will guide you through both methods, helping you decide which one fits your situation best.
+Create & Edit dashboards can be done in two main ways: either **directly in production (coming soon)** or **through the modeling phase**. This documentation will guide you through both methods, helping you decide which one fits your situation best.
 
 ## 1. Development on Reporting (Coming soon)
 
@@ -31,7 +31,7 @@ https://holistics-cdn.s3.amazonaws.com/product/modeling-modeling-new-branch.png
 
 **Step 1: Navigate to the dashboard you wish to update**
 
-**Step 2: Click Edit button**
+**Step 2: Click the Edit button**
 
 <img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-edit-dashboard-edit-button.png" width="2000" height="607" />
 
