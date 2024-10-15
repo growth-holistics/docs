@@ -29,15 +29,15 @@ There are 2 reasons
 
 *Uncaught SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document*
 
-If you have an issue showing the embed, please check browser's console log for the error:
+If you have an issue showing the embed, please check the browser's console log for the error:
 
 1. Please open Chrome settings, type "third" in the search box, click
-the Content Settings button and view the fourth item under Cookies.
+the Content Settings button, and view the fourth item under Cookies.
 2. Make sure that the option **Block third-party cookies and site data** is unchecked.
 
 If this setting is checked, third-party scripts cookies are disallowed and access to localStorage may result in thrown SecurityError exceptions.
 
-## I saw a blank page when try to use the embedded frame at my local PC
+## I saw a blank page when trying to use the embedded frame on my local PC
 
 Due to our security policy, using HTTPS is enforced to prevent token leakage that might lead to your data leakage. It could be the case that your local environment doesn't set up HTTPS.
 
