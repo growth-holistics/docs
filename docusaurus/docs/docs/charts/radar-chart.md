@@ -2,11 +2,11 @@
 title: "Radar Chart"
 description: "This documentation contains information on what a radar chart is, when to use radar chart visualization, and how to create a radar chart in Holistics"
 ---
-Radar Chart presents your multivariate data on axes starting from the same point. Values on the axes of the same subject are connected with a straight line, which makes the visualization looks like a "radar".
+Radar Chart presents your multivariate data on axes starting from the same point. Values on the axes of the same subject are connected with a straight line, which makes the visualization look like "radar".
 
 ## When to use Radar Chart?
 
-Radar Chart is a visually striking means to show outliers and commonality between objects, or to show that a subject is superior to others in every variable. 
+A Radar Chart is a visually striking means to show outliers and commonalities between objects or to show that a subject is superior to others in every variable. 
 
 Radar Chart is only suitable for **ordinal measurements,** for example ranking or ratings.
 
