@@ -7,15 +7,15 @@ image: https://cdn.holistics.io/product/embedded-og-image-20240916-284.png
 
 ## Introduction
 
-In this document, we will walk you through the basic settings that you can configure interactively through the **Embedded Analytics Sandbox**.
+This document will walk you through the basic settings you can configure interactively through the **Embedded Analytics Sandbox**.
 
 
 ## General Settings
 
-The **General Settings** controls some general aspect of the embedded dashboard, including:
+The **General Settings** controls some general aspects of the embedded dashboard, including:
 - Allowing users to export raw data or not
-- Showing or hiding dashboard header panel
-- Showing or hiding dashboard control panel.
+- Showing or hiding the dashboard header panel
+- Showing or hiding the dashboard control panel.
 
 When you toggle on/off the options, the generated embedding script will be updated accordingly.
 
@@ -28,7 +28,7 @@ When you toggle on/off the options, the generated embedding script will be updat
 
 ## Timezone settings
 
-Similar to with normal dashboards, you can also set the default timezone for an embedded dashboard, and allow viewers to flexibly change the timezone as follows:
+Similar to normal dashboards, you can also set the default timezone for an embedded dashboard, and allow viewers to flexibly change the timezone as follows:
 
 <figure class='video-container'>
     <video src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" autoplay="autoplay" muted loop controls width="2030" height="1080">
@@ -59,9 +59,9 @@ The **Controls Settings** section allows you to override the default settings of
   <iframe src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
-Similar with other settings, when you change the default values and operators in the graphical filter list, your choice will be reflected to the embedding code.
+Similar to other settings, when you change the default values and operators in the graphical filter list, your choice will be reflected in the embedding code.
 
-The code representation of each Control Setting has the follow form:
+The code representation of each Control Setting has the following form:
 
 ```jsx
 filters = {
@@ -84,5 +84,5 @@ Explanations:
 - **default_condition**: contains the default configurations for this filter, including:
   - **operator**: the operator used in the filter
   - **values:** the value you want to apply to this filter in the embedded dashboard
-  - **modifier (optional):** only available for some of the operators in Date filter (for example, next, last X days/months/years.)
-- **hidden:** has boolean type, by setting it to `true`, the filter will be hidden in the embedded dashboard (but the default value has already been applied). This option will make your dashboard nicer and cleaner. 
+  - **modifier (optional):** only available for some of the operators in the Date filter (for example, next, last X days/months/years.)
+- **hidden:** has a boolean type, by setting it to `true`, the filter will be hidden in the embedded dashboard (but the default value has already been applied). This option will make your dashboard nicer and cleaner. 
