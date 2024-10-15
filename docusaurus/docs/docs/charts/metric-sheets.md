@@ -1,13 +1,13 @@
 ---
 title: "Metric Sheets"
 id: metric-sheets
-description: Metric Sheets brings all of your key metrics into a spreadsheet-like view, allowing you to easily track and compare performance across time periods and within hierarchies. Get a bird's-eye view of your organization's performance and customize to fit your needs.
+description: Metric Sheets brings all of your key metrics into a spreadsheet-like view, allowing you to easily track and compare performance across time periods and within hierarchies. Get a bird's-eye view of your organization's performance and customize it to fit your needs.
 ---
-Tired of collating your key metrics from different dashboards or charts to create an executive report? Fret no more - Holistics's Metric Sheets brings all of your key metrics into a spreadsheet, gives you a bird's-eye view of your organization's performance and allows simple yet powerful customizations.
+Tired of collating your key metrics from different dashboards or charts to create an executive report? Fret no more - Holistics's Metric Sheets brings all of your key metrics into a spreadsheet, gives you a bird's-eye view of your organization's performance, and allows simple yet powerful customizations.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/d1616c1-metricsheetsdemo.gif" width="1390" height="904" />
 
-## How Metric Sheets works
+## How Metric Sheets Works
 
 One of the most common reporting formats is something that:
   - Shows all important metrics in **one place**
@@ -15,7 +15,7 @@ One of the most common reporting formats is something that:
   - Each column shows data aggregated to a certain time period (daily, weekly, monthly, quarterly, yearly...)
   - Arrange metrics in a **hierarchy**
   - Let you easily change report start time, end time, aggregation time period
-  - Automatically update with latest data
+  - Automatically update with the latest data
 
 This is often done in an Excel sheet like so:
 
@@ -23,7 +23,7 @@ This is often done in an Excel sheet like so:
 
 But:
 - You don't have access to fresh data, because you need to periodically query and dump your raw data into an external sheet and manipulate it.
-- You need different sheets for different aggregation period, especially for non-additive metrics (like unique counts, averages or ratios)
+- You need different sheets for different aggregation periods, especially for non-additive metrics (like unique counts, averages, or ratios)
 
 Normal SQL-based reporting can give you access to fresh data, but emulating the same format with SQL is tricky.
 
@@ -67,13 +67,13 @@ Check out [When and how to use a Date Dimension Model?](/guides/using-date-dim-m
 
 ## Set up Filters for Metric Sheet
 
-You can add filters for the Metric Sheet by creating a dashboard filter and apply that filter to the Metric Sheet.
+You can add filters for the Metric Sheet by creating a dashboard filter and applying that filter to the Metric Sheet.
 
 Changing the filters in the dashboard will then affect the data in the Metric Sheet.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/a58d7ec-Screen_Shot_2020-08-19_at_11.43.35.png" width="704" height="826" />
 
-How date filters and display settings works on the final result:
+How date filters and display settings work on the final result:
 
 - **Filtering on the exact field** that you chose as the Date Field will define the **base time range to query your underlying data.**
 - **Aggregation Period** and **Number of Columns** in visualization settings may filter your data one more time if their combination produces a shorter time range.
@@ -99,7 +99,7 @@ Since the Metric Sheet is a part of the dashboard, you can schedule it to be sen
 
 **Yes, provided that you have access to non-aggregated data**.
 
-With Metric Sheets, non-additive metrics like unique count of users, average revenue of each time period etc... is calculated correctly when you change time aggregation period (Daily to Weekly, Monthly, Yearly... and vice versa)
+With Metric Sheets, non-additive metrics like unique count of users, average revenue of each time period etc... are calculated correctly when you change the time aggregation period (Daily to Weekly, Monthly, Yearly... and vice versa)
 
 For example, we have the following `user_activities` dataset. In model `activities`, each row is an event created by a user:
 ```jsx
