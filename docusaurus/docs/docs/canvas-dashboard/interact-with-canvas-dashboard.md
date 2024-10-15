@@ -1,6 +1,6 @@
 ---
 title: "Interact with Canvas Dashboard"
-description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
+description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports, and beyond."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 sidebar_label: Interact with Dashboard
 ---
@@ -11,8 +11,8 @@ You can find useful information about your dashboard by clicking on **More Info*
 - Dashboard description
 - Created time & person
 - Last edited time & person
-- Frequent viewers - Top 5 users who view the dashboard most frequently in last 30 days (excluding public users)
-- Views - The number of dashboard views in last 30 days
+- Frequent viewers - Top 5 users who view the dashboard most frequently in the last 30 days (excluding public users)
+- Views - The number of dashboard views in the last 30 days
 - Favorites
 
 <!-- <video src="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4" width="600" autoplay="autoplay" muted loop controls>
@@ -31,7 +31,7 @@ If you click on the **... (More)** symbol, you can see there are a few more thin
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/more-options.png" width="403" height="248" /> -->
 
 - **Dashboard Preferences:** This section contains all important configurations of your dashboard, including the ones we have mentioned above.
-- **Embedded Analytics**: Embed Holistics dashboard in your own application and make it available to your own customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
+- **Embedded Analytics**: Embed the Holistics dashboard in your application and make it available to your customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
 - **Move to**: Move your dashboard to another folder. Note that:
     - If the dashboard is in the public workspace, it can only be moved within the public workspace.
     - If the dashboard is in your private workspace, it can be moved out to the public workspace.
@@ -41,13 +41,13 @@ If you click on the **... (More)** symbol, you can see there are a few more thin
 
 After altering the values of your controls, click `Apply` to apply the filters, cross-filters, period comparison, or date drill on your dashboard.
 
-You can view all applied controls on dashboard footer.
+You can view all applied controls on the dashboard footer.
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/interact-canvas-dashboard.gif" width="2000" height="607" />
 
 ## Export Dashboard
 
-You can either download your dashboard as a static PNG/PDF snapshot, or set a schedule to deliver the snapshot regularly to you. Please refer to the [Data Export](/docs/delivery/export-data) for more details about this feature.
+You can either download your dashboard as a static PNG/PDF snapshot or set a schedule to deliver the snapshot regularly to you. Please refer to the [Data Export](/docs/delivery/export-data) for more details about this feature.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/export-dashboard.png" width="456" height="311" />
 
@@ -57,7 +57,7 @@ You can give users in your organization access to a dashboard, or share it with 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/share-dashboard.png" width="468" height="200" />
 
-## Disable dashboard auto runs
+## Disable dashboard autoruns
 
 Holistics Dashboards, by default, automatically run its widgets when a user visits the Dashboard. Sometimes this is not a desirable behavior, since auto-run dashboards will:
 - cost the user unnecessary wait time
@@ -82,9 +82,9 @@ To disable this behavior:
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/dashboard/disable-dashboard-autorun-demo.png" width="2282" height="1211" /> -->
 
 With Disabled Auto-run, the Dashboard will not run any widget until the user makes an explicit run action such as:
-- Click Run Dashboard button at the bottom
+- Click the Run Dashboard button at the bottom
 - Submit Filters
-- Click Refresh button on the right side of Dashboard Title
+- Click the Refresh button on the right side of the Dashboard Title
 
 :::caution
 Note that this setting will **NOT** be applied in
@@ -121,11 +121,11 @@ If a pinned dashboard isn't shared with all users, the system will prompt you wi
 4. **Pinned Dashboard Display Order:** Recently pinned dashboards will show up first on the left side of the Homepage.
 
 ## Using HTML
-You can use the `HTML` in Text widget to have Holistics render HTML instead of just showing a text value. Common use-cases can be:
+You can use the `HTML` in the Text widget to have Holistics render HTML instead of just showing a text value. Common use cases can be:
 - Use HTML to style text with in-line CSS.
 - use HTML's `img/video` tag to embed videos and images in your dashboard.
 
-Here is an example code of how to add an image/video into Holistics dashboard:
+Here is an example code of how to add an image/video to the Holistics dashboard:
 
 ```html
 <img src="insert-link" width="50%" height="50%"/>;
@@ -134,9 +134,9 @@ Here is an example code of how to add an image/video into Holistics dashboard:
 ```
 
 ## Using Markdown inside HTML
-Since our markdown engine follow the CommonMark convention if the content has markdown inside an HTML block you need to specify HTML (followed by start condition and end condition as described [here](https://spec.commonmark.org/0.28/#html-blocks)) to ensure the content renders correctly.
+Since our markdown engine follows the CommonMark convention if the content has markdown inside an HTML block you need to specify HTML (followed by the start condition and end condition as described [here](https://spec.commonmark.org/0.28/#html-blocks)) to ensure the content renders correctly.
 
-Here is an example of text widget content that has markdown inside HTML:
+Here is an example of text widget content that has a markdown inside HTML:
 ```
 <div style="width: 500px; height: 500px; background-color: pink">;
 
