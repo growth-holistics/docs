@@ -25,7 +25,7 @@ To create a Geo Heat map, the following fields are required:
 - **Latitude**: The latitude value of your data point
 - **Longitude**: The longitude value of your data point
 - **Weight**: The weight, or "intensity" of the point.
-- **Label**: Label to be displayed on the tool tip when you click on a point's market
+- **Label**: Label to be displayed on the tooltip when you click on a point's market
 
 Latitude and Longitude are compulsory fields, while Weight and Label are optional.
 
