@@ -4,15 +4,15 @@ description: "How to use the powerful pivot table in Holistics"
 ---
 **Pivot Table**, which is similar to Excel Pivot, is a visualization type that aggregates data in a meaningful way by combinations of dimensions and measures.
 
-It is particularly useful if you still want to present your data in table form, but with more meaningful aggregations like sum, average, min, max...
+It is particularly useful if you still want to present your data in table form but with more meaningful aggregations like sum, average, min, max...
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/pivots/pivot_1.png" width="1040" height="669" />
 
-In general, pivoting data is a useful and essential technique in the business world, so we have written a dedicated blog post detailedy explaining [What is a Pivot Table](https://www.holistics.io/blog/what-is-a-pivot-table/) and how to use it.
+In general, pivoting data is a useful and essential technique in the business world, so we have written a dedicated blog post detailed explaining [What is a Pivot Table](https://www.holistics.io/blog/what-is-a-pivot-table/) and how to use it.
 
 ## Basic Setup
 
-It is very easy to create Pivot Table in Holistics. A Pivot Table has to contain at least 1 row (or column) field and 1 Value field: 
+It is very easy to create a Pivot Table in Holistics. A Pivot Table has to contain at least 1 row (or column) field and 1 Value field: 
 - In **Rows** and **Columns** fields, select the dimensions that you want to aggregate your data on.
 - In **Values** field, select the column that you want to aggregate. Note that the Values field always contains an aggregation.
 
@@ -33,7 +33,7 @@ To unhide a Row Field column, click on that field in the Visualization Settings 
 
 :::info Note
 - Currently, we only support hiding Row Field columns.
-- This is an aesthetics feature, not a security feature. Hiding a column will remove it from the user’s report view and export, but the data is still accessible and not restricted in any way.
+- This is an aesthetic feature, not a security feature. Hiding a column will remove it from the user’s report view and export, but the data is still accessible and not restricted in any way.
 :::
 
 ## Filter / Condition
@@ -42,19 +42,19 @@ You can use our Conditions to filter out your data:
 <img alt="" title="" src="https://cdn.holistics.io/docs/pivots/pivot_filter.gif" width="1920" height="1035" />
 
 :::caution
-Holistics will first applies the filter, and then pivot the data. 
+Holistics will first apply the filter, and then pivot the data. 
 :::
 
 ## Sort
 
 **Sort function in Pivot** allows you to get insights by re-ordering your pivot table in a more meaningful way. 
-There are two ways to sort data in Pivot Table:
+There are two ways to sort data in the Pivot Table:
 - Go to Pivot Table → Add field to sort, and select sort order on Viz Settings → Get Result; or
-- Click on Angle icon on Pivot Header
+- Click on the Angle icon on Pivot Header
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f0de943-Untitled.gif" width="1416" height="900" />
 
-Note that you are only able to sort fields that are using in Pivot Table. 
+Note that you are only able to sort fields that are used in the Pivot Table. 
 
 ## Totals and Sub-totals
 ### Grand totals
@@ -63,8 +63,8 @@ Grand totals are the final amounts aggregating all values in a pivot table:
 - **Row Grand total** is the column that displays summary totals calculated against all columns.
 To enable Grand totals for Pivot Table, you can **open the Styling tab** **> Enable Row total / Column total toggle.**  
 
-### Sub total
-Similarly, Holistics also supports **Sub-totals** in Pivot Table. Sub-totals are the amount aggregating values in a specific sub-category. <br/>
+### Subtotal
+Similarly, Holistics also supports **Sub-totals** in the Pivot Table. Sub-totals are the amount aggregating values in a specific sub-category. <br/>
 To enable Sub-totals for Pivot Table, you can **open the Styling tab** **> Enable Sub-totals toggle.**
 
 ## Styling options 
@@ -72,28 +72,28 @@ To enable Sub-totals for Pivot Table, you can **open the Styling tab** **> Enabl
 ![](https://cdn.holistics.io/product/reporting-pivot-styling-options-20240913-278.png)
 
 ### Display
-- **Pagination Size:** Define number of rows displayed per page in the table.
+- **Pagination Size:** Define the number of rows displayed per page in the table.
 - **Display empty cell as 0:** Enable it if you want to convert your empty cell to zero.
 - **Row Number:** Display the row number at the beginning of each table row.
-- **Row Height:** Clip (single-line) or wrap (multiple-line) long-content cell. We recommend Single-line option for better performance.
+- **Row Height:** Clip (single-line) or wrap (multiple-line) long-content cell. We recommend a Single-line option for better performance.
 - **Column Freeze:** Specify how many **Row Field columns** to be frozen from the left. 
 
 ### Conditional Formatting
 
-Conditional Formatting in Pivot Table works the same as in [Table](table.md).
+Conditional Formatting in the Pivot Table works the same as in [Table](table.md).
 
 ## How Holistics calculates Totals / Sub-totals
 
 Technically, the Total concept refers to the total value of a measure within a category (a category is a group of zero or more dimension values).
 - When the category has all the dimensions of the Explore, **Total** is the Measure (Value field) itself
-- When the category has less dimensions than the Explore, **Totals** are the Sub-totals. The biggest Sub-totals are called **Row Totals** or **Column Totals** according to their placement in the result. 
+- When the category has fewer dimensions than the Explore, **Totals** are the Sub-totals. The biggest Subtotals are called **Row Totals** or **Column Totals** according to their placement in the result. 
 - When the category has zero dimensions, **Totals** are the Grand totals.
-Thus, Holistics calculates Totals by running additional queries which contain less dimensions than the original Explore.
+Thus, Holistics calculates Totals by running additional queries that contain fewer dimensions than the original Explore.
 
 ## FAQs
 
-**1. I want to enable / disable Row sub-totals and Column sub-total separately. How should I do?** <br/>
-Currently, we haven't supported turning on/off these two types of sub-totals independently. If it has high impact on your business, you can share with us more details about your case via support ticket.
+**1. I want to enable/disable Row sub-totals and Column sub-totals separately. How should I do?** <br/>
+Currently, we haven't supported turning on/off these two types of sub-totals independently. If it has a high impact on your business, you can share with us more details about your case via a support ticket.
 
-**2.  I want to use some Pivot functions, such as collapsing rows/columns, resizing...,  but I can find them in Holistics. How can I use it?** <br/>
-Currently we haven't supported these functions yet, but our team is actively developing them. If it has high impact on your business, you can share with us more details about your case via support ticket.
+**2.  I want to use some Pivot functions, such as collapsing rows/columns, and resizing...,  but I can find them in Holistics. How can I use it?** <br/>
+Currently, we haven't supported these functions yet, but our team is actively developing them. If it has a high impact on your business, you can share with us more details about your case via a support ticket.
