@@ -6,11 +6,11 @@ slug: /docs/charts/map/supported-location-formats
 ---
 When your location data matches Holistics' map data, both in terms of name and format, Holistics will display your location data correctly. 
 
-In case your location data does not match, you can correct them before importing into Holistics. We believe having one correct source of truth is more maintainable and usable in the long-term than letting you edit your data or manually map them with our pre-defined list of data every time you want to create a new map.
+In case your location data does not match, you can correct them before importing them into Holistics. We believe having one correct source of truth is more maintainable and usable in the long term than letting you edit your data or manually map them with our pre-defined list of data every time you want to create a new map.
 
 # How to use this document
 - Hit *Command/Ctrl + F* on your browser. Search for the location name/code that you want to check if we have supported or not. 
-- If we do support the location data, but our format is different from yours (i.e. Holistics supports "Australia" but not "Aus") then please correct your data and re-import into Holistics.
+- If we do support the location data, but our format is different from yours (i.e. Holistics supports "Australia" but not "Aus") then please correct your data and re-import it into Holistics.
 - If we have not supported the location data, please fill in [this request form](https://forms.gle/q6b1dtqJ56fWDBFt7) so we can help add your map data into Holistics. 
 
 # Supported location formats 
@@ -30,14 +30,14 @@ Therefore, if your continent name is Australia, Holistics will not recognize it 
 :::
 
 ## All countries
-Holistics supports all countries' full names, full names (short), Alpha-2 code and Alpha-3 code.
+Holistics supports all countries' full names, full names (short), Alpha-2 code, and Alpha-3 code.
 <iframe src="https://docs.google.com/spreadsheets/d/1zmKwwVmqrb1_RigXgyxD_R-RrNrsAzzrF934UOZDkTg/gviz/tq?tqx=out:html&tq&gid=0"></iframe>
 
 
 
 ## States/ Provinces of The United States, Canada, Australia, and Vietnam
 ### States of The United States 
-Holistics supports all states' full names and state code.
+Holistics supports all states' full names and state codes.
 <iframe src="https://docs.google.com/spreadsheets/d/1SPetNzC5Os6IwEfCj5qgKQcCcbBZLSWYifs5BQDf32o/gviz/tq?tqx=out:html&tq&gid=0"></iframe>
 
 ### States of Canada
