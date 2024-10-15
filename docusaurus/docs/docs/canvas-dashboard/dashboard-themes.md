@@ -44,7 +44,7 @@ In the dashboard code definition, themes are specified using the `theme` paramet
 </video>
 
 
-### Step-by-step Guide
+**Step-by-step Guide**
 
 To create a reusable custom theme, simply follow these steps:
 
@@ -142,10 +142,10 @@ PageTheme classic_blue {
 </Tabs>
 ```
 
-### The Result
+**The Result**
 <img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://cdn.holistics.io/product/reporting-themes-classic-blue-20240909-259.png" width="2082" height="1522" />
 
-## Tip: Reusing themes with AML Reusability
+## Reusing themes with AML Reusability
 You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
 
 **Make it easier to change color and font family without worrying about consistency**
@@ -205,20 +205,25 @@ PageTheme classic_blue {
 }
 ```
 
-## Tip: Add a theme for a specific block using BlockTheme
+## Add themes for a specific block using BlockTheme
+
+<video width="100%" controls autoplay autoplay="autoplay" loop>
+  <source src="https://cdn.holistics.io/product/reporting-edit-block-theme-20241015-318.mp4" type="video/mp4" />
+</video>
 
 For cases that you want to style a specific block quickly or override the global dashboard theme for a block, you can then directly define the theme inside a block:
 
 ```tsx
 Dashboard ecommerce_dashboard {
   block text_block: TextBlock {
-
+    ...
+    // highlight-start
     theme: BlockTheme {
-      text: {
-        font-color: '#1357A0' // blue
+      background {
+        bg_color: 'transparent'
       }
     }
-
+    // highlight-end
   }
 }
 ```
