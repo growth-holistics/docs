@@ -11,9 +11,9 @@ image: "https://cdn.holistics.io/product/modeling-modeling-in-dbt-vs-holistics-2
 
 ## **What is dbt, what is Holistics?**
 
-dbt lets you write transformation code in SQL to turn raw data into transformed data that’s ready for downstream consumptions. Holistics occupies a different place - the BI layer, that helps organizations answer business questions and arrive at insights.
+dbt lets you write transformation code in SQL to turn raw data into transformed data that are ready for downstream consumption. Holistics occupies a different place - the BI layer, which helps organizations answer business questions and arrive at insights.
 
-However, both dbt and Holistics support modeling. So what is the difference between then?
+However, both dbt and Holistics support modeling. So what is the difference between them?
 
 ## What is Modeling?
 
@@ -23,18 +23,18 @@ First, what is modeling? Modeling is ultimately about encoding business logic an
 
 There are two important steps in Modeling:
 
-- **ETL Modeling:** Representing the core business elements and logics within raw data, translating them into structured data formats.
+- **ETL Modeling:** Representing the core business elements and logic within raw data, translating them into structured data formats.
 - **Semantics Modeling**: Encoding contextual business elements and logics as relationships and formulas, serving them as user-facing datasets that can be self-serviced.
 
 So back to the topic at hand: modeling in dbt vs modeling in Holistics:
-- **dbt is great at transforming raw data into cleaned and structured data.** dbt lets you write transformation code to ensure that data represents accurate business entities. It helps data teams kickstart the modeling process and produces outputs for BI tools to make use.
-- **Holistics is great at embedding contextual business elements and logics into self-service datasets.** Holistics lets you define dynamic relationships between business entities and quickly create additional business formulas as needed. It helps data teams take what dbt produces and completes the modeling process, enabling companies to make data-driven decisions.
+- **dbt is great at transforming raw data into cleaned and structured data.** dbt lets you write transformation code to ensure that data represents accurate business entities. It helps data teams kickstart the modeling process and produces outputs for BI tools to make use of.
+- **Holistics is great at embedding contextual business elements and logic into self-service datasets.** Holistics lets you define dynamic relationships between business entities and quickly create additional business formulas as needed. It helps data teams take what dbt produces and completes the modeling process, enabling companies to make data-driven decisions.
 
-When should you model in dbt versus in Holistics? It’s not a this versus that situation. You should use dbt and Holistics together to do modeling: use dbt to clean and provide structures to data, then use Holistics to define relationships and business logics within data.
+When should you model in dbt versus in Holistics? It’s not a this versus that situation. You should use dbt and Holistics together to do modeling: use dbt to clean and provide structures to data, then use Holistics to define relationships and business logic within data.
 
 ## TLDR: When to model in Holistics and when to model in dbt?
 
-You should use dbt to transform raw data into structured data, and use Holistics to turn these structured data into models that are meaningful to your business.
+You should use dbt to transform raw data into structured data and use Holistics to turn these structured data into models that are meaningful to your business.
 
 <table class="comparison-table">
   <tr>
@@ -44,7 +44,7 @@ You should use dbt to transform raw data into structured data, and use Holistics
   </tr>
   <tr>
     <td><strong>Transforming raw data into cleaned data</strong></td>
-    <td class="better">dbt excels at transforming raw data into cleaned, structured data by writing SQL transformations to handle data type casting, filtering, and standardization.</td>
+    <td class="better">dbt excels at transforming raw data into clean, structured data by writing SQL transformations to handle data type casting, filtering, and standardization.</td>
     <td>Holistics does offer features to transform and clean data. But it's not as powerful as dbt.</td>
   </tr>
   <tr>
@@ -66,11 +66,11 @@ You should use dbt to transform raw data into structured data, and use Holistics
 
 ## A Practical Example
 
-Let's consider a hypothetical e-commerce company and see how dbt handles increasingly complex analytics scenario.
+Let's consider a hypothetical e-commerce company and see how dbt handles increasingly complex analytics scenarios.
 
 ### Transforming raw data into cleaned data - dbt excels here
 
-Your business allow consumers to place orders over an e-commerce website. The raw data contain all the necessary information about the orders, but with inconsistent formats and unstandardized values. You want your data to represent e-commerce orders that include an Order ID, who made the order, on what date, and whether the order has been completed successfully or not.
+Your business allows consumers to place orders over an e-commerce website. The raw data contain all the necessary information about the orders but with inconsistent formats and unstandardized values. You want your data to represent e-commerce orders that include an Order ID, who made the order, on what date, and whether the order has been completed successfully or not.
 
 ```sql
 -- models/raw_orders.sql
