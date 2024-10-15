@@ -1,13 +1,13 @@
 ---
 title: "Text Block in Canvas Dashboard"
-description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports and beyond."
+description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports, and beyond."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 sidebar_label: Text, Markdown, HTML
 ---
 
 ## Introduction
 
-Text blocks allow you to incorporate context and information to your Canvas Dashboard. 
+Text blocks allow you to incorporate context and information into your Canvas Dashboard. 
 
 In Holistics, text blocks support Markdown, a markup language for formatting text in a plain text editor. You can use markdown in text blocks to format text, insert links, add images, and embed external content to your dashboard.
 
@@ -16,11 +16,11 @@ For more information on markdown syntax, see [this guide](https://www.markdowngu
 <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
 ## Using HTML
-You can use the `HTML` in Text block to have Holistics render HTML instead of just showing a text value. Common use-cases can be:
+You can use the `HTML` in the Text block to have Holistics render HTML instead of just showing a text value. Common use cases can be:
 - Use HTML to style text with in-line CSS.
 - use HTML's `img/video` tag to embed videos and images in your dashboard.
 
-Here is an example code of how to add an image/video into Holistics dashboard:
+Here is an example code of how to add an image/video to the Holistics dashboard:
 
 ```markdown
 <img src="insert-link" width="50%" height="50%"/>
@@ -29,9 +29,9 @@ Here is an example code of how to add an image/video into Holistics dashboard:
 ```
 
 ### Using Markdown inside HTML
-Since our markdown engine follow the CommonMark convention if the content has markdown inside an HTML block you need to specify HTML (followed by start condition and end condition as described [here](https://spec.commonmark.org/0.28/#html-blocks)) to ensure the content renders correctly.
+Since our markdown engine follows the CommonMark convention if the content has markdown inside an HTML block you need to specify HTML (followed by the start condition and end condition as described [here](https://spec.commonmark.org/0.28/#html-blocks)) to ensure the content renders correctly.
 
-Here is an example of text widget content that has markdown inside HTML:
+Here is an example of text widget content that has a markdown inside HTML:
 ```markdown
 <div style="width: 500px; height: 500px; background-color: pink">
 # Heading level 1
