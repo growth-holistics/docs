@@ -6,11 +6,11 @@ image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 
 ## HTTPs
 
-For security purpose, it is recommended to use HTTPS when embedding Holistics in your side.
+For security purposes, it is recommended to use HTTPS when embedding Holistics on your side.
 
 ## Secret Key
 
-The key we issue you in step 2 is to sign your payload with **HMAC 256** signature mechanism. This signature is for us to check the payload's integrity and prevent people from tampering and modifying your payload during the request.
+The key we issue you in step 2 is to sign your payload with **HMAC 256** signature mechanism. This signature is for us to check the payload's integrity and prevent people from tampering with and modifying your payload during the request.
 
 <!-- ## Reset Secret Key
 
@@ -24,7 +24,7 @@ In case your secret key is leaked, you can go to the embed analytics editing sec
 
 We use **JSON Web Token (JWT)** for user authentication. This is how it works:
 
-- On the front-end side, Holistics dashboard is embedded into your website or application using **iframe**. The source link of the iframe contains an identification code (`embed_code`) of the dashboard, and a `token` which define how your users can see the dashboard.
+- On the front-end side, Holistics dashboard is embedded into your website or application using **iframe**. The source link of the iframe contains an identification code (`embed_code`) of the dashboard, and a `token` which defines how your users can see the dashboard.
 - The `token` is generated using JWT, from a payload containing your user's login name, dashboard settings, user permissions, filters, expired time... and the `secret_key` obtained when you enable embedding for your dashboard.
 - Holistics then use this `token` to authenticate and figure out which user is logging in, and display your dashboard with only that customer's data.
 
@@ -36,9 +36,9 @@ With a token generated with JWT, you can identify your users and ensure they can
 
 ### Token Expiration
 
-You must specify a time to expire your issued JWT. The recommended expired time is 24 hours after you issue the token.
+You must specify a time to expire your issued JWT. The recommended expiration time is 24 hours after you issue the token.
 
-This is a precaution against the situation when someone steals your user's token (which is not difficult to do), use it to assume your user's identity and access their data illegally.
+This is a precaution against the situation when someone steals your user's token (which is not difficult to do), uses it to assume your user's identity, and accesses their data illegally.
 
 When the token has a short expiration time, the damage is minimized.
 
@@ -53,18 +53,18 @@ Please do not include any sensitive data (for example, user's password) inside t
 
 ## Enforcing Data Access Control the right way
 
-Although it seems that both [**Permission Settings**](/docs/embedded-analytics/permission-settings) and [**Controls Settings**](/docs/embedded-analytics/controls-settings) have the ability to restrict user's access to data, in reality they serve two different purposes.
+Although it seems that both [**Permission Settings**](/docs/embedded-analytics/permission-settings) and [**Controls Settings**](/docs/embedded-analytics/controls-settings) can restrict user's access to data, in reality, they serve two different purposes.
 
 Here is the general rule of thumb to help you decide which one to use:
 
 - **Permission Settings** should be used if you want to **enforce data access restriction** on your embedded analytics viewers so that they can only view a subset of your data.
 :::tip Notes
-**Permission Settings** should always be used for security best practice.
+**Permission Settings** should always be used for security best practices.
 :::
 
 - **Controls Settings** is a convenient method to set up default new values for your embedded dashboard. It helps you override existing dashboard filters' default values, as well as hide some filters to make your customer-facing dashboards cleaner. 
 :::danger Important
-Although we do not provide the UI for the embedded viewers to modify this settings' values, it is still **possible for users to tamper with these values** on their ends.
+Although we do not provide the UI for the embedded viewers to modify these settings' values, it is still **possible for users to tamper with these values** on their ends.
 :::
 
 The differences between the two settings are summarized below.
@@ -77,6 +77,6 @@ The differences between the two settings are summarized below.
 
 Let's demonstrate their key differences by inspecting a dashboard with multiple country values as shown in the example below. If you set the **Permission Setting** for `country_name` to Vietnam, your country filter will only show the value Vietnam. It will return no value if you try to change the filter value to another value other than Vietnam. 
 
-By contrast, if you pick **Controls Settings** to restrict access, clever users can tamper with the `country_name` and are able to access unauthorized data from other countries. 
+By contrast, if you pick **Controls Settings** to restrict access, clever users can tamper with the `country_name` and can access unauthorized data from other countries. 
 
 <img alt="Filter vs Permission" title="" src="https://i.imgur.com/rgDKrql.png" width="1035" height="897" />
