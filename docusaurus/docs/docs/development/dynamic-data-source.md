@@ -1,7 +1,7 @@
 ---
 title: "Dynamic Data Sources"
 description: "Point your dashboards/reports to different data source dynamically."
-image: "https://cdn.holistics.io/product/modeling-dynamic-data-sources-20240912-269.png"
+image: "https://cdn.holistics.io/product/modeling-dynamic-data-source-background-20241015-319.png"
 ---
 
 :::warning Coming Soon
@@ -12,7 +12,7 @@ This feature is under active development and will be coming soon!
 
 In some scenario, you want to **point the dashboards to different data source (database or data warehouse) dynamically**, based on who's viewing the report or whether it's in production or dev mode.
 
-![Dynamically pointing Holistics to different data sources](https://cdn.holistics.io/product/modeling-dynamic-data-sources-20240912-269.png)
+![Dynamically pointing Holistics to different data sources](https://cdn.holistics.io/product/modeling-dynamic-data-source-background-20241015-319.png)
 
 Thanks to its programmable nature, Holistics can support this capability natively. This will enable popular use cases such as:
 - **[Clients Dashboarding](#client-dashboarding)**: Build the same set of models/datasets/dashboards for clients but different data source for each client underneath.
