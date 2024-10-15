@@ -1,14 +1,14 @@
 ---
 title: "dbt Core Integration"
 sidebar_label: dbt Core Integration
-description: "This page explains the high level mechanism of dbt integration in Holistics"
+description: "This page explains the high-level mechanism of dbt integration in Holistics"
 image: "https://cdn.holistics.io/docs/dbt-integration/core/core-high-level-concept.png"
 ---
 
 
 ## High-level Concept
 
-How this works on the high-level:
+How this works on the high level:
 
 - dbt is run and generates a `manifest.json` file that contains metadata related to the dbt project.
 - Users can push dbt's `manifest.json` file to Holistics using Holistics CLI
@@ -24,7 +24,7 @@ Some of the metadata from dbt that can be presented in Holistics includes Tables
 
 ### Step 1: Install & Configure Holistics CLI
 
-Currently, Holistics only support pushing dbt metadata to Holistics via CLI.
+Currently, Holistics only supports pushing dbt metadata to Holistics via CLI.
 
 Please refer to the [Holistics CLI doc](/docs/holistics-cli) to set up the CLI for Holistics. Make sure you generate an API Access Key and authenticate the CLI with that key.
 
@@ -125,7 +125,7 @@ No. Currently, we don't support this yet.
 
 If you have updated your dbt's metadata, you will need to re-push your latest `manifest.json` to Holistics. Once done, the dbt's metadata in Holistics is automatically updated.
 
-We recommend that you should set up a re-sync strategy from your side so the file `manifest.json` is automatically pushed to Holistics on a regular (or trigger) basis.
+We recommend that you set up a re-sync strategy from your side so the file `manifest.json` is automatically pushed to Holistics on a regular (or trigger) basis.
 
 ### I am using dbt Cloud, how can I integrate with Holistics?
 
@@ -138,7 +138,7 @@ Sometimes, when you have done setting up the dbt integration, your dbt descripti
 
 This is probably because your **targeted schema** when executing dbt run is different from the schema of the Holistics Model.
 
-This issue happens quite frequently when you have 2 tables with the same name but in different schema in your Database (for e.g, `prod.users` table and `dev.users` table). And then when creating Holistics, you have accidentally selected the users table in `dev` schema, while your dbt model has targeted to `prod` schema.
+This issue happens quite frequently when you have 2 tables with the same name but in different schema in your Database (for e.g, `prod.users` table and `dev.users` table). Then when creating Holistics, you have accidentally selected the users table in `dev` schema, while your dbt model has targeted to `prod` schema.
 
 <img alt="dbt target schema incorrectly" title="" src="https://cdn.holistics.io/docs/dbt-integration/core/core-faqs.png" width="1280" height="1482" />
 
