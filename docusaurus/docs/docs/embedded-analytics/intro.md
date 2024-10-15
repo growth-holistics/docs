@@ -9,9 +9,9 @@ description: "This page will guide you through embedding your Holistics dashboar
 
 <img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/product/embedded-og-image-20240916-284.png" />
 
-**Embedded Analytics** helps you integrate a Holistics dashboard into your own web application, as if the dashboard is a part of your application itself. This is a popular use case for B2B companies where you need to deliver analytics to your customers.
+**Embedded Analytics** helps you integrate a Holistics dashboard into your own web application as if the dashboard is a part of your application itself. This is a popular use case for B2B companies where you need to deliver analytics to your customers.
 
-- Your engineers do not need to build custom analytics dashboard from scratch.
+- Your engineers do not need to build a custom analytics dashboard from scratch.
 - Your viewers/users can have access to their app statistics from your app without logging into Holistics.
 - Prevent data leakage: your viewers can only see data that you allow them to see.
 - White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
@@ -21,17 +21,17 @@ description: "This page will guide you through embedding your Holistics dashboar
 
 <img alt="" title="" src="https://cdn.holistics.io/product/embedded-doc-how-it-works-20241007-305.png" width="3510" height="1740" />
 
-On the front-end side, Holistics dashboard is embedded into your application using **iframe**. The iframe's URL contains an identification code (`embed_code`), and a time-sensitive `token` which define how viewers see the dashboard.
+On the front-end side, the Holistics dashboard is embedded into your application using **iframe**. The iframe's URL contains an identification code (`embed_code`), and a time-sensitive `token` which defines how viewers see the dashboard.
 
-On the backend side, you need to generate the `token` based on the settings of your dashboards, the permissions that you want to grant to your logged in user, the filters that you want them to use... With our Embedded Sandbox, you can interactively produce the backend code to generate the token.
+On the backend side, you need to generate the `token` based on the settings of your dashboards, the permissions that you want to grant to your logged-in user, the filters that you want them to use... With our Embedded Sandbox, you can interactively produce the backend code to generate the token.
 
 
 ## High-level Mechanism
 
-The high-level workflow to embed a Holistics dashboard is as follow:
+The high-level workflow to embed a Holistics dashboard is as follows:
 
-1. **Create Embed Link for the dashboard:** This step will generate an `embed_code` to identify your dashboard, and a `secret_key` which will be used to generate a `token`
-2. **Generate token in backend**:  Using Embedded Analytics Sandbox, you can interactively generate backend code to produce a `token`. The token is contains information about your dashboard, like dashboard settings, filter's default values, user's permissions... These information is encoded with JSON Web Token (JWT).
+1. **Create Embed Link for the dashboard:** This step will generate an `embed_code` to identify your dashboard and a `secret_key` which will be used to generate a `token`
+2. **Generate token in backend**:  Using Embedded Analytics Sandbox, you can interactively generate backend code to produce a `token`. The token contains information about your dashboard, like dashboard settings, the filter's default values, and user permissions... This information is encoded with JSON Web Token (JWT).
 3. **Embed dashboard in frontend**: With `embed_code` and `token`, you can construct the dashboard's embed URL, and embed it to your frontend via an iframe. Code for the iframe is also provided in the Embedded Analytics Sandbox.
 
 
@@ -44,7 +44,7 @@ We will use **Ruby** in this guide, but the basic concepts will be the same no m
 
 ### 0. Enable Embedded Analytics
 
-By default, Embedded Analytics feature is not enabled in your account. To enable it, click on **Tools** -> **Embedded Analytics** -> Turn on Embedded Analytics feature.
+By default, the Embedded Analytics feature is not enabled in your account. To enable it, click on **Tools** -> **Embedded Analytics** -> Turn on the Embedded Analytics feature.
 
 Once enabled, you can also set the amount of [embed workers](/docs/embedded-analytics/embed-workers) that you want to employ.
 
@@ -61,7 +61,7 @@ To embed the dashboard, you will need an Embed Link which looks something like t
 https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>
 ```
 
-This link will be included in the final HTML iframe snippet to be added to your websites / applications. Explanation for the variables in the link:
+This link will be included in the final HTML iframe snippet to be added to your websites/applications. Explanation for the variables in the link:
 - `embed_code`: the unique identification code for the dashboard you want to embed.
 - `token`: the embed token controls what users can see, and what permissions they have. 
 
@@ -80,12 +80,12 @@ The **Embedded Analytics Sandbox** is where you can interactively generate the b
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/embedded/ea-sandbox.png" width="1197" height="957"/>
 
-In the Embed Settings section, you can toggle and add various configurations to the embedded dashboard. Please refer to the dedicated documentations for details on these settings:
+In the Embed Settings section, you can toggle and add various configurations to the embedded dashboard. Please refer to the dedicated documentation for details on these settings:
 
 - [Permission Settings](/docs/embedded-analytics/permission-settings): to set row-based permission for your data
 - [Control Setting](/docs/embedded-analytics/basic-settings#controls-settings): to override default behaviors of filters
 
-Your configuration here will be reflected to the script in the **Embed code** section. 
+Your configuration here will be reflected in the script in the **Embed code** section. 
 
 <figure class='video-container'>
     <video src="https://cdn.holistics.io/docs/embedded/general-setings-20241003.mp4" autoplay="autoplay" muted loop width="100%">
@@ -271,7 +271,7 @@ If you want to show the user only the data they should have access to, you can m
 - **General Manager** can see data of all stores
 - **Vietnam Manager** can see data of stores in Vietnam only
 
-We will need make sure that that each user (logged in with a unique email) is associated with a different set of values for `country` and `store`:
+We will need to make sure that each user (logged in with a unique email) is associated with a different set of values for `country` and `store`:
 
 <details><summary><b>Ruby script</b></summary>
 
