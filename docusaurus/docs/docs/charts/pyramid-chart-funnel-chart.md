@@ -14,7 +14,7 @@ Use a pyramid chart to visualize your data hierarchically; each segment is displ
 
 A funnel chart is essentially an inverted form of the pyramid chart type so points display in the reverse order.
 
-Funnel charts are often used to represent stages of a process and their performance, and has often been used to represent drop-offs or proportional quantities at each stage of a process. 
+Funnel charts are often used to represent stages of a process and their performance, and have often been used to represent drop-offs or proportional quantities at each stage of a process. 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/funnel_chart.png" width="785" height="520" />
 
@@ -25,11 +25,11 @@ Data required:
 - Legend (categorical data, e.g. **Activity type**)
 - Y-Axis (numerical data, e.g. **Sum of activity counts**)
 
-To create a Pyramid Chart, simply drag in the categorical variable into the Legend Field and the measure into the Y-axis field.
+To create a Pyramid Chart, simply drag the categorical variable into the Legend Field and the measure into the Y-axis field.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/create_pyramid_chart.png" width="318" height="688" />
 
-To build a Funnel chart, follow the same steps for building a Pyramid chart, making sure to select Funnel chart from the Visualization menu.
+To build a Funnel chart, follow the same steps for building a Pyramid chart, making sure to select the Funnel chart from the Visualization menu.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/basic-chart/pyramid-funnel/create_funnel_chart.png" width="327" height="482" />
 
