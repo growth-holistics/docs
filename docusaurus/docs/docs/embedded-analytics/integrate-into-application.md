@@ -15,7 +15,7 @@ description: "How to integrate Embedded Analytics into your application"
 
 After generating `permissions`, `filters`, and `settings` you need to generate a token. The payload of the token should contain the **permissions**, **filters**, **settings** (which we had already generated above), and `expired time`, which specifies a time to expire your issued token.
 
-Note that: permissions, filters and settings must be in JSON type.
+Note that: permissions, filters, and settings must be in JSON type.
 
 Example:
 
@@ -38,7 +38,7 @@ We use JWT (JSON Web Token) as a mechanism to authenticate the code.
 token = JWT.encode(payload, secret_key, 'HS256')
 ```
 
-You can get the `secret_key` of the embed link by opening Embedded Analytics Sandbox and looking for `secret_key` in the `Embed code` section
+You can get the `secret_key` of the embed link by opening Embedded Analytics Sandbox and look for `secret_key` in the `Embed code` section
 
 <img alt="Secret Key" title="" src="https://i.imgur.com/oOV7hDF.png" width="495" height="370" />
 
@@ -52,7 +52,7 @@ Generate embed URL with `embed_code` and `token` (we had already generated `toke
 embed_url = 'https://secure.holistics.io/embed/' + embed_code + '?_token=' + token
 ```
 
-You can get `embed_code` in Embed code section in Embedded Analytics Sandbox.
+You can get `embed_code` in the Embed code section in Embedded Analytics Sandbox.
 
 <img alt="Embed Code" title="" src="https://i.imgur.com/jZqrDOC.png" width="497" height="371" />
 
