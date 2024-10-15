@@ -24,9 +24,9 @@ Then fill in the following sections:
 ## How to manage alerts
 There are two ways to manage the alerts you have created.
 
-- To manage **all the alerts of a report**, click on the menu icon "..." in the top right of a report, select Data Alert.
+- To manage **all the alerts of a report**, click on the menu icon "..." in the top right of a report, and select Data Alert.
 
-  At the Data Alert modal, you can view basic information of an alert: Title, Frequency, and Destination. Clicking on the menu icon "..." will give you 3 options: Edit, pause or delete an alert.
+  At the Data Alert modal, you can view basic information about an alert: Title, Frequency, and Destination. Clicking on the menu icon "..." will give you 3 options: Edit, pause, or delete an alert.
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-report.png" width="1792" height="1142" />
 
@@ -37,7 +37,7 @@ There are two ways to manage the alerts you have created.
 
 ## How Data Alert works
 ### High level
-Holistics Data Alert will be applied on each individual widget. Holistics will check the widget results at a user-specified frequency.
+Holistics Data Alert will be applied on each widget. Holistics will check the widget results at a user-specified frequency.
 
 Then, if the results match a certain set of conditions, our system will send an alert to users via the selected channel.
 
@@ -52,11 +52,11 @@ Holistics Data Alert comprises of three main components:
 #### 1. Alert Conditions
 
 Alert Conditions are the criteria that the data must meet in order for the alert to be triggered. It contains a field (including **Business Calculations fields**), an operator, and a value.
-The fields that you can select are limited to fields used in the widgets settings.
+The fields that you can select are limited to fields used in the widget's settings.
 
-> If a field is removed from the widget settings, it will also be removed from the Alert Condition and displayed as "Invalid field". The alert will still run, but it will fail and will notify you via email.
+> If a field is removed from the widget settings, it will also be removed from the Alert Condition and displayed as an "Invalid field". The alert will still run, but it will fail and will notify you via email.
 
-Note: When the alert runs, it will scan the complete explore result, then send an alert if any record in the result matches the conditions
+Note: When the alert runs, it will scan the complete explore result, and then send an alert if any record in the result matches the conditions
 
 #### 2. Alert Frequency
 
@@ -77,7 +77,7 @@ You can set up Webhooks as a destination for your data alerts to enable seamless
 
 ## FAQ
 ### 1. Which role can add or edit a Data Alert?
-Users with Admin and Analyst role can add or edit any Data Alerts
+Users with Admin and Analyst roles can add or edit any Data Alerts
 
 ### 2. Can I edit/remove the Data Alert created by another person?
 Yes, if your role in Holistics is Admin or Analyst, you can do that.
@@ -87,11 +87,11 @@ It's best to use Dashboard filters when you want to limit the widget results bef
 
 Also, you might consider using Dashboard filters as an alternative to Alert Conditions when the field you want to set as Alert Conditions does not exist in the widget settings.
 
-### 4.How many data alerts can I setup for a particular widget?
-Actually, you can freely create data alerts in Holistics as many as possible. However, to normally run the alerts, you need to ensure the total object usage of your account does not exceed the usage quota of your pricing plan. *For example:*
+### 4. How many data alerts can I set up for a particular widget?
+You can freely create data alerts in Holistics as many as possible. However, to normally run the alerts, you need to ensure the total object usage of your account does not exceed the usage quota of your pricing plan. *For example:*
 
-- Your pricing plan provides you with total 200 objects
-- You currently have total 5 reports. Each report is equal to 4 object. So you have used total 4x5 = 20 objects.
-- Since 1 data alert = 5 objects, you can create maximum (200-20)/5 = 36 alerts.
+- Your pricing plan provides you with a total of 200 objects
+- You currently have a total of 5 reports. Each report is equal to 4 objects. So you have used a total of 4x5 = 20 objects.
+- Since 1 data alert = 5 objects, you can create a maximum (200-20)/5 = 36 alerts.
 
 
