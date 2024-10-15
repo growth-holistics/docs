@@ -38,7 +38,7 @@ Or you can create a custom role that includes the following permissions: `bigque
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq03-create-service-accounts.png" width="955" height="421" />
 
-  The service account allows you to control the features that Holistics have access to. Fill in the account details and click **Create**.
+  The service account allows you to control the features that Holistics has access to. Fill in the account details and click **Create**.
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq04-service-account-details.png" width="822" height="727" />
 
@@ -62,7 +62,7 @@ Or you can create a custom role that includes the following permissions: `bigque
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/connect/databases/bigquery/bq08-holistics-datasources.png" width="1220" height="759" />
 
-- Click **New Data Source** button, and select **Google BigQuery** as the database type. Fill in the display name for the data source, the project ID of your BigQuery project. The project ID can be found in the JSON key file.
+- Click **New Data Source** button, and select **Google BigQuery** as the database type. Fill in the display name for the data source, and the project ID of your BigQuery project. The project ID can be found in the JSON key file.
 
   In the JSON credentials box, paste in the content of the JSON file downloaded in the previous step.
 
@@ -70,7 +70,7 @@ Or you can create a custom role that includes the following permissions: `bigque
 
 - Click on **Test connection** to ensure the connection works, and then **Save** to finish.
 
-Now you can start using Holistics to import, transform and model data in your BigQuery data warehouse.
+Now you can start using Holistics to import, transform, and model data in your BigQuery data warehouse.
 
 ## Settings
 ### Use Storage API
