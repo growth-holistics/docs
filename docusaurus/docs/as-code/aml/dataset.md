@@ -19,7 +19,7 @@ In Holistics, datasets are defined in `.dataset.aml` files. The full dataset fil
 - Metrics
 - Dataset view definition
 
-The following section will list out all current dataset parameters.
+The following section will list all current dataset parameters.
 
 
 ## Parameter definition
@@ -31,7 +31,7 @@ dataset                                     | Specify the dataset's unique name 
 label                                       | Specifies how the dataset will appear in the Ready-to-explore Dataset
 description                                 | Add dataset description
 owner                                       | Define who should be in charge of managing the current dataset
-data_source_name                            | Specify the database that Holistics will execute the generated query against (in dataset)
+data_source_name                            | Specify the database that Holistics will execute the generated query against (in the dataset)
 [relationships](/as-code/aml/relationship)  | Specify relationship and their configuration among added models
 [models](/as-code/aml/model)                | Specify which models will be used in the dataset
 [view](/docs/dataset-view)                  | Define how models and fields are displayed in Preview / Dataset Exploration
