@@ -200,7 +200,7 @@ Model users {
 
 ### Should I use the 'Hidden' Property in Dimension/Measure for Data Restriction Purposes? 
 
-The short answer is: **you should not**. The proper way to setup permission control is via **[Column-level Permission](/docs/access-control/column-level-permission)**.
+The short answer is: **you should not**. The proper way to set up permission control is via **[Column-level Permission](/docs/access-control/column-level-permission)**.
 
 To explain, you can use the `hidden: true` property if you would like a dimension/measure to be accessible for modeling but concealed from users in reporting. This is achieved by hiding it within the Dimension/Measure Selection of the Dataset. 
 
@@ -213,7 +213,7 @@ dimension id {
 }
 ```
 
-However, this method should not be applied as a mean to restrict others from using these dimensions/measures in Reporting. 
+However, this method should not be applied as a means to restrict others from using these dimensions/measures in Reporting. 
 
 Despite being hidden, these dimensions/measures remain accessible through [Dashboard Filters](/docs/filters/field-filters), [Dataset Relationship](/docs/relationships-in-dataset), or [AQL Expression](/as-code/aql/getting-started/). 
 
