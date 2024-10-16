@@ -166,7 +166,7 @@ module.exports = {
         //   ],
         // },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Holistics Data.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Holistics Software.`,
     },
   },
   presets: [
