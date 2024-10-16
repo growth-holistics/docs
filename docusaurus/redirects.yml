@@ -1033,7 +1033,7 @@ redirects:
     dst: /docs/dashboards
 
   - src: /docs/dashboards/disable-dashboard-autorun
-    dst: /docs/dashboards
+    dst: /docs/canvas-dashboard/interact-with-canvas-dashboard#disable-dashboard-autoruns
 
   # Jul 2024: Handle out-dated docs
   - src: /guides/running-total-report
