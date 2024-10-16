@@ -13,20 +13,17 @@ If you are looking for information about the legacy Dashboard Date Drill, please
 
 ## Introduction
 Date Drills allow viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports.
-
-This feature proves valuable when you need to **zoom out** to identify a trend or **zoom in** to examine the details in day-to-day operations.
+This is useful when you need to **zoom out** to identify a trend or **zoom in** to examine the details in day-to-day operations.
 
 In Holistics, Date Drill will be available at two levels:
 
-- **Dashboard level**: Requires data builder to set up
-- **Widget level**: Always available for widgets that meet some requirements
+- **[Dashboard Date Drill](#dashboard-date-drill)**: Requires analysts to set up
+- **[Block / Widget Date Drill](#widget-date-drill)**: Always available for blocks and widgets that meet the [requirements](#date-drill-requirements)
 
 ## Dashboard Date Drill
 
-<figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls width="1920" height="1126">
-    </video>
-</figure>
+<video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls width="1920" height="1126">
+</video>
 
   ### When is Dashboard Date Drill useful?
   As Dashboard Date Drill operates on the dashboard level, it offers certain flexibilities of a dashboard interactive feature, similar to Dashboard Filter. These include:
@@ -137,7 +134,8 @@ Date Drill provides a temporary view of the data by different time levels. There
 </Tabs> -->
 
 ## Widget Date Drill
-<video src="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4" width="600" autoplay="autoplay" muted loop controls>
+
+<video src="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4" width="100%" autoplay="autoplay" muted loop controls>
 
  Sorry, your browser doesn't support embedded videos,
   but don't worry, you can go to <a href="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4">download it</a>
@@ -147,7 +145,7 @@ Date Drill provides a temporary view of the data by different time levels. There
 
 ### When is Widget Date Drill useful
 
-- You can also quickly change the granularity at Widget level as temporary view.
+- You can quickly change the time granularity for a particular report as a temporary view.
 
 ### Mechanism
 Same as Dashboard Date Drill, user can change the date transformation of the date field in the report with Widget Date Drill, without having to change it inside the [Dataset Exploration view](/docs/fields-calculation).
@@ -163,7 +161,7 @@ There are two ways to use Widget Date Drill:
 1. Simply right-click on the report > select Date Drill > select the time granularity.
 2. Hover on the report you want to Date Drill > select the Date Drill options under the report name > select the time granularity.
 
-## Acknowledgments
+## Considerations
 
 ### Date Drill requirements
 
