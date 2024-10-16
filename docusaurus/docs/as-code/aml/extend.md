@@ -5,7 +5,7 @@ sidebar_label: "AML Extend"
 ---
 
 ## Introduction
-AML Extend is a function that is applied on an analytics object to produce a new object that takes on the original properties.
+AML Extend is a function that is applied to an analytics object to produce a new object that takes on the original properties.
 
 Consider the following example where a User model is extended for two use cases with different requirements:
 
@@ -97,7 +97,7 @@ Dataset company_with_revenue = company.extend(revenue_metrics)
 Dataset store_with_revenue = store.extend(revenue_metrics)
 ```
 
-AML Partials ensure that the extended object structure matches the type of the target object, thus improve correctness.
+AML Partials ensure that the extended object structure matches the type of the target object, thus improving correctness.
 
 Many Holistics' built-in types support AML Partial: `PartialModel`, `PartialTableModel`, `PartialQueryModel`, `PartialDataset`, `PartialDashboard`, `PartialVizBlock`, `PartialPageTheme` and `PartialBlockTheme`.
 
@@ -105,7 +105,7 @@ Many Holistics' built-in types support AML Partial: `PartialModel`, `PartialTabl
 
 You can extend an object and add or modify only the properties that you're interested in, without having to re-declare other required properties.
 
-Let's say that you have a data model for employees that contain sensitive information about salary. Certain HR team members request data about current employees, including joining dates, to celebrate their anniversaries. But they don't need the salary dimension and are not authorized to access such information. You can extend the original model and hide away the salary dimension by overriding the `hidden` attribute only.
+Let's say that you have a data model for employees that contains sensitive salary information. Certain HR team members request data about current employees, including joining dates, to celebrate their anniversaries. But they don't need the salary dimension and are not authorized to access such information. You can extend the original model and hide away the salary dimension by overriding the `hidden` attribute only.
 
 ```tsx
 
