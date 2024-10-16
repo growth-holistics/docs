@@ -145,6 +145,29 @@ PageTheme classic_blue {
 **The Result**
 <img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://cdn.holistics.io/product/reporting-themes-classic-blue-20240909-259.png" width="2082" height="1522" />
 
+## Add themes for a specific block using BlockTheme
+
+<video width="100%" controls autoplay autoplay="autoplay" loop>
+  <source src="https://cdn.holistics.io/product/reporting-edit-block-theme-20241015-318.mp4" type="video/mp4" />
+</video>
+
+For cases where you want to style a specific block quickly or override the global dashboard theme for a block, you can then directly define the theme inside a block:
+
+```tsx
+Dashboard ecommerce_dashboard {
+  block text_block: TextBlock {
+    ...
+    // highlight-start
+    theme: BlockTheme {
+      background {
+        bg_color: 'transparent'
+      }
+    }
+    // highlight-end
+  }
+}
+```
+
 ## Reusing themes with AML Reusability
 You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
 
@@ -205,32 +228,7 @@ PageTheme classic_blue {
 }
 ```
 
-## Add themes for a specific block using BlockTheme
-
-<video width="100%" controls autoplay autoplay="autoplay" loop>
-  <source src="https://cdn.holistics.io/product/reporting-edit-block-theme-20241015-318.mp4" type="video/mp4" />
-</video>
-
-For cases where you want to style a specific block quickly or override the global dashboard theme for a block, you can then directly define the theme inside a block:
-
-```tsx
-Dashboard ecommerce_dashboard {
-  block text_block: TextBlock {
-    ...
-    // highlight-start
-    theme: BlockTheme {
-      background {
-        bg_color: 'transparent'
-      }
-    }
-    // highlight-end
-  }
-}
-```
-
-
-
-## Reference
+## Syntax Reference
 
 :::tip
 Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for available parameters.

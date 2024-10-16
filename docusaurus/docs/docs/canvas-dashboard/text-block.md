@@ -13,7 +13,7 @@ In Holistics, text blocks support Markdown, a markup language for formatting tex
 
 For more information on markdown syntax, see [this guide](https://www.markdownguide.org/cheat-sheet/).
 
-<img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
+<img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" />
 
 ## Using HTML
 You can use the `HTML` in the Text block to have Holistics render HTML instead of just showing a text value. Common use cases can be:
@@ -25,7 +25,10 @@ Here is an example code of how to add an image/video to the Holistics dashboard:
 ```markdown
 <img src="insert-link" width="50%" height="50%"/>
 
-<video width="290" height="130" controls autoplay> <controls> <source src="insert-link" type="video/mp4"> </video>
+<video width="290" height="130" controls autoplay> 
+    <controls> 
+    <source src="insert-link" type="video/mp4"> 
+</video>
 ```
 
 ### Using Markdown inside HTML
@@ -40,13 +43,22 @@ Here is an example of text widget content that has a markdown inside HTML:
 
 ## Examples
 
+### Add Table of Contents
+
+```markdown
+# Table of Contents
+- [Section 1](#block-v1)
+- [Section 2](#block-t1)
+- [Section 3](#block-uname) 
+<!-- Link to the block uname -->
+```
+
 ### Add images
 
-You can add **publically hosted images** with the following syntax `![desciption](url)`.
+You can add **publicly hosted images** with the following syntax `![description](url)`.
 
 ```markdown
 <!-- replace with the description and URL of the image you want to show -->
-
 ![Holistics Logo](https://cdn.holistics.io/landing/logo-color.svg)
 ```
 

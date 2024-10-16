@@ -5,39 +5,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 sidebar_label: Interact with Dashboard
 ---
 
-## Dashboard metadata
-You can find useful information about your dashboard by clicking on **More Info**, which includes:
-
-- Dashboard description
-- Created time & person
-- Last edited time & person
-- Frequent viewers - Top 5 users who view the dashboard most frequently in the last 30 days (excluding public users)
-- Views - The number of dashboard views in the last 30 days
-- Favorites
-
-<!-- <video src="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4" width="600" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4">download it</a>
-  and watch it with your favorite video player!
-</video> -->
-
-Admins can hide the metadata in case of security risks. Find the option in `Organization Settings` > `General Settings`.
-
-## Dashboard options
-
-If you click on the **... (More)** symbol, you can see there are a few more things you can do with your dashboard:
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/more-options.png" width="403" height="248" /> -->
-
-- **Dashboard Preferences:** This section contains all important configurations of your dashboard, including the ones we have mentioned above.
-- **Embedded Analytics**: Embed the Holistics dashboard in your application and make it available to your customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
-- **Move to**: Move your dashboard to another folder. Note that:
-    - If the dashboard is in the public workspace, it can only be moved within the public workspace.
-    - If the dashboard is in your private workspace, it can be moved out to the public workspace.
-- **Delete:** **Permanently** remove your dashboard from the workspace. This action is irreversible.
-
-## Applying controls
+## Applying Controls
 
 After altering the values of your controls, click `Apply` to apply the filters, cross-filters, period comparison, or date drill on your dashboard.
 
@@ -47,15 +15,40 @@ You can view all applied controls on the dashboard footer.
 
 ## Export Dashboard
 
-You can either download your dashboard as a static PNG/PDF snapshot or set a schedule to deliver the snapshot regularly to you. Please refer to the [Data Export](/docs/delivery/export-data) for more details about this feature.
+You can download your dashboard as a static PNG/PDF snapshot or set a schedule to deliver the snapshot regularly to you. Please refer to the [Data Export](/docs/delivery/export-data) for more details.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/export-dashboard.png" width="456" height="311" />
+<img alt="reporting-export-dashboard" title="reporting-export-dashboard" src="https://cdn.holistics.io/product/reporting-export-dashboard-20241016-327.png" width="413" height="324" />
 
 ## Share Dashboard
 
-You can give users in your organization access to a dashboard, or share it with an external party with a shareable link. For more details, please refer to the [Permission System](/docs/permission-system) and [Shareable Links](/docs/delivery/shareable-links) documentation pages.
+You can give users in your organization access to a dashboard, or share it with external viewers with a shareable link. For more details, please refer to the [Permission System](/docs/permission-system) and [Shareable Links](/docs/delivery/shareable-links).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/share-dashboard.png" width="468" height="200" />
+
+## Dashboard Metadata
+You can find useful information about your dashboard by hovering on the 🛈 icon next to the dashboard title. The information includes:
+* Owner & Created time
+* Last edited time & person
+* Frequent viewers - Top 5 users who view the dashboard most frequently in the last 30 days (excluding public users)
+* Favorites - The number of users who have added the dashboard to their favorites
+* Views - The number of dashboard views in the last 30 days
+* Dashboard description
+
+<video width="100%" height="240" autoplay autoplay="autoplay" loop style={{}}>
+  <source src="https://cdn.holistics.io/product/reporting-dashboard-metadata-20241016-326.mp4" type="video/mp4" />
+</video>
+
+
+Admins can hide the metadata in case of security risks. Find the `Enable Dashboard Metadata` option in `Organization Settings` > `General Settings`.
+
+## Dashboard Settings & Options
+
+- **Settings**: View general settings of the dashboard, Cache Settings, and Timezone Settings. They can only be edited in Modeling.
+
+Click on the **...** symbol to view more options:
+- **Embedded Analytics**: Embed the Holistics dashboard in your application and make it available to your customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
+- **Pin to Org Homepage**: Pin the dashboard to the organization homepage. For more information, please refer to the [Pin Dashboards to Homepage](/docs/canvas-dashboard/interact-with-canvas-dashboard#pin-dashboards-to-homepage).
+- **Move to**: Move your dashboard to another folder. Note that Canvas Dashboard can only be moved within the public workspace.
 
 ## Disable dashboard autoruns
 
@@ -115,12 +108,13 @@ For example, a pinned dashboard might only be shared with a user group in the Si
 1. **Pinning Permissions:** Currently, only users with the "Admin" role can pin and unpin dashboards to the Homepage.
 2. **Workspace Restrictions:** Only dashboards located in [Public Workspace](/docs/workspaces#public-workspace) can be pinned. If you want to pin [Shared](/docs/workspaces#shared-with-me) or [Private](/docs/workspaces#private-workspace) dashboards, please move them to the Public Workspace.
 3. **User Access:** As we shared above, not all users are allowed to see the pinned dashboards — it depends on their access permission.
-If a pinned dashboard isn't shared with all users, the system will prompt you with the "Edit User Access" modal. This allows you to adjust user permissions if necessary.  
+If a pinned dashboard isn't shared with all users, the system will prompt you with the "Edit User Access" modal. This allows you to adjust user permissions if necessary.
+  
 ![](https://cdn.holistics.io/product/reporting-permission-of-pinned-dashboard-20240719-133.png)
 
 4. **Pinned Dashboard Display Order:** Recently pinned dashboards will show up first on the left side of the Homepage.
 
-## Using HTML
+<!-- ## Using HTML
 You can use the `HTML` in the Text widget to have Holistics render HTML instead of just showing a text value. Common use cases can be:
 - Use HTML to style text with in-line CSS.
 - use HTML's `img/video` tag to embed videos and images in your dashboard.
@@ -142,4 +136,4 @@ Here is an example of text widget content that has a markdown inside HTML:
 
 # Heading level 1
 </div>
-```
+``` -->
