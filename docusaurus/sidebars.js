@@ -60,7 +60,7 @@ module.exports = {
       type: "category",
       label: "Migrating from other BI tools",
       items: [
-        "faqs/migrate-from-looker-faq",
+        "docs/migration/from-looker",
       ]
     },
     {
