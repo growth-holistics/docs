@@ -25,7 +25,7 @@ This operation is not reversible. Once you **discarded your uncommitted changes*
 
 :::info Note
 - **Version Restore maintains version history**. This means Holistics will take the code of the older version and apply it on top of your current code as if is a new version. Your version history will not be altered.
-- **Version restore is reversible**. You can choose to restore again to get back to where you started.
+- **Version restore is reversible**. You can choose to restore to get back to where you started.
 :::
 
 <video src="https://cdn.holistics.io/version-control/restore_demo.mp4" width="85%" autoplay="autoplay" muted loop controls/>
@@ -41,9 +41,9 @@ Go to “Source control” tab on the left toolbar to view previous versions of 
 
 If you have identified the version in which you implemented some undesirable changes, most likely you will want to revert to the **immediate previous version.**
 
-:::tip Commit frequently with clear message
-- It is beneficial to commit frequently, so that when you have to revert, you do not need to re-implement too much.
-- Clear commit message and descriptions will help you identify versions easier.
+:::tip Commit frequently with a clear message
+- It is beneficial to commit frequently so that when you have to revert, you do not need to re-implement too much.
+- Clear commit messages and descriptions will help you identify versions more easily.
 :::
 
 <img alt="Identify the version.png" title="" src="https://cdn.holistics.io/version-control/identify_the_version.png" width="1280" height="463" />
@@ -62,6 +62,6 @@ You can initiate a version restore when viewing a particular version, or when vi
 
 After a version restore is completed, your current version now contains the code of the previous "clean" version. 
 
-You can go to the latest version and jump to relevant files in AML studio using the link on each file.
+You can go to the latest version and jump to relevant files in AML Studio using the link on each file.
 
 <img alt="AML studio.png" title="" src="https://cdn.holistics.io/version-control/aml_studio.png" width="1280" height="683" />
