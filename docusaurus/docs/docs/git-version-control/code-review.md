@@ -6,7 +6,7 @@ image: "https://cdn.holistics.io/docs/external-git/aml-git-workflow.png"
 
 ## Introduction
 
-After [connecting to an external Git repository](/docs/git-version-control/external-git), to make full use of you new setup, you can enforce a pull request & code review process. 
+After [connecting to an external Git repository](/docs/git-version-control/external-git), to make full use of your new setup, you can enforce a pull request & code review process. 
 
 ## Example workflow with Code Review
 
@@ -14,20 +14,20 @@ Aside from the steps in the [default workflow](/docs/git-version-control#high-le
 
 <img alt="The workflow when using AML studio with External Git repository" title="" src="https://cdn.holistics.io/docs/external-git/aml-git-workflow.png" width="5120" height="2436" />
 
-In AML Studio, after a data developer **Commit and Push** their code, instead of clicking **Deploy to production** right away, they should go through the code review process as follow:
+In AML Studio, after a data developer **Commit and Push** their code, instead of clicking **Deploy to production** right away, they should go through the code review process as follows:
 
-1. The data developer goes to the external Git repository, and create a Pull Request (PR), then ask for a review from another team member.
+1. The data developer goes to the external Git repository, and creates a Pull Request (PR), then asks for a review from another team member.
 2. If the PR is approved, the developer merges the PR to the `master` / `main` branch. Then go back to Holistics AML studio and click **Deploy to Production**.
-3. If the reviewer requests some changes, the developer should go back to AML studio, modifies as requested, and push again. 
+3. If the reviewer requests some changes, the developer should go back to AML studio, modify as requested, and push again. 
 
 
 ## How to enforce the Code Review process
 
-Currently, Holistics **have not implemented** an internal code review feature similar to that of GitHub/GitLab, and users can deploy directly to production right after committing. 
+Currently, Holistics **has not implemented** an internal code review feature similar to that of GitHub/GitLab, and users can deploy directly to production right after committing. 
 
 To make sure the changes must go through a review before deployment, you can use the **Branch Protection** feature of GitHub / GitLab. For example, in GitHub:
 
-1. Go to your GitHub repository, go to **Settings -> Branches -> Add branch protection rule**. Input `master` to the **Branch name pattern** field, and select any protection rule you need. **Require a pull request before emerging** is a must.
+1. Go to your GitHub repository, go to **Settings -> Branches -> Add branch protection rule**. Input `master` to the **Branch name pattern** field, and select any protection rule you need. **Require a pull request before merging** is a must.
 
    ![](https://cdn.holistics.io/docs/v4/git-integration/branch-protection.png)
 
