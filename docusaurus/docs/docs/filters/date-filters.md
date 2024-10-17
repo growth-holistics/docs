@@ -11,10 +11,10 @@ A grasp of these concepts will help you understand this documentation better:
 Holistics provides several date filtering operators that can be used with [Dashboard Filter](/docs/filters), Report Conditions, and Email Schedule Filters.
 
 :::info
-Date filters will recognise days in relation to the actively applied timezone. This may affect how reports will be seen by different viewers. Head over to [Timezone Settings](/docs/datetimes/timezones) to learn more about the timezone settings available to your organization.
+Date filters will recognize days in relation to the actively applied timezone. This may affect how reports will be seen by different viewers. Head over to [Timezone Settings](/docs/datetimes/timezones) to learn more about the timezone settings available to your organization.
 :::
 
-## What is Date Filter?
+## What is a Date Filter?
 
 Date Filter allows you to filter your data using conditions on time values.
 
@@ -34,7 +34,7 @@ Holistics provides a few basic date comparison operators:
 
   By default, this operator selects historical data and calculates the time range based on the **complete time period**, which means it will **exclude the *current* incomplete period.**
 
-  - For example: If today is `2021-06-20` (June 20th 2021) then `last 3 days` would include June 17th, 18th, and 19th. The current day, June 20th, is excluded.
+  - For example: If today is `2021-06-20` (June 20th, 2021) then the `last 3 days` would include June 17th, 18th, and 19th. The current day, June 20th, is excluded.
 
   However, we also provide an option to **include the incomplete period** called **“Up to now / Up to today”**
 
@@ -42,7 +42,7 @@ Holistics provides a few basic date comparison operators:
 
   This operator selects future data and calculates the time range based on the **complete time period**, which means it will **exclude the *current* incomplete period** by default.
 
-  - For example: If today is `2021-06-20` (June 20th 2021) then `next 3 days` would include June 21st, 22nd, and 23rd. The current day, June 20th, is excluded.
+  - For example: If today is `2021-06-20` (June 20th, 2021) then `the next 3 days` would include June 21st, 22nd, and 23rd. The current day, June 20th, is excluded.
 
   However, we also provide an option to **include the incomplete period** called **“From now / From today”**.
 
@@ -60,7 +60,7 @@ Holistics provides a few basic date comparison operators:
 
 - `is null`
 
-  This operator **selects all dates that are unavailable (null)**. If my date filter is `is null` on a record like below:
+  This operator **selects all unavailable dates (null)**. If my date filter is `is null` on a record like below:
 
   ```markdown
   | Sales item | Date       |
@@ -74,7 +74,7 @@ Holistics provides a few basic date comparison operators:
 
 - `is not null`
 
-  This operator **selects all dates that are available (not null)**. If my date filter is `is not null` on a record like below:
+  This operator **selects all available dates (not null)**. If my date filter is `is not null` on a record like below:
 
   ```markdown
   | Sales item | Date       |
@@ -86,13 +86,13 @@ Holistics provides a few basic date comparison operators:
 
   then **every date except for the last row** would be selected.
 
-The following section describes in details the behavior of each operator on your data.
+The following section describes in detail the behavior of each operator on your data.
 
 > **Note:** The samples below are from a PostgreSQL database. The syntax may differ from the database you are working with.
 
 ### Last, Next
 
-When selecting these operators, you can specify a number of time units (day, week, month, year) to look back/look forward. For example:
+When selecting these operators, you can specify the number of time units (day, week, month, year) to look back/look forward. For example:
 
 - Last 180 days
 - Last 3 months up to today
@@ -104,15 +104,15 @@ When selecting these operators, you can specify a number of time units (day, wee
 
 For example, **last 2 months** will be resolved into "2 complete past months", which:
 
-- **is not equivalent to last 60 days or last 61 days**, etc., because different months have different numbers of days
+- **is not equivalent to the last 60 days or last 61 days**, etc., because different months have different numbers of days
 - **and does not include the current month** because the current month is not complete.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/time-unit-whole-partial.png" width="833" height="235" />
 
-For example, here we filter `last 3 months`: If today is June 15th, you will get data of March, April, May, and **no data of June**.
+For example, here we filter `last 3 months`: If today is June 15th, you will get data for March, April, and May, and **no data for June**.
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png" width="973" height="729" />
 
-#### 2. But, you have an option to include the current partial (incomplete) period for `last` operator
+#### 2. But, you have an option to include the current partial (incomplete) period for the `last` operator
 
 - For “minutes” & “hours”: The option **“Up to now”** extends the end point of your selected time range up to this very second.
 - For “days”, “weeks” or longer: The option “**Up to today**” extends the end point of your selected time range up to the end of today.
@@ -125,17 +125,17 @@ You can also use [**matches**](#matches) operator to include the current parti
 For example, use `last 3 months - today` syntax to include both **data of the past 3 complete months** and **this partial month** up to the current date.
 :::
 
-For example, assuming that it’s 20:01:04 on June 30 right now, if we filter `last 6 hours` with “Up to now” option, we will get data from 14:00:00 to 20:01:04 of June 30.
+For example, assuming that it’s 20:01:04 on June 30 right now, if we filter `last 6 hours` with the “Up to now” option, we will get data from 14:00:00 to 20:01:04 on June 30.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-hour-utn.png" width="1013" height="733" />
 
-Similarly, assuming that today is June 30, 2022, if we filter `last 3 years` with “Up to today” option, we will get data from 2019 to the end of today - June 30, 2022.
+Similarly, assuming that today is June 30, 2022, if we filter the `last 3 years` with the “Up to today” option, we will get data from 2019 to the end of today - June 30, 2022.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-year-utt.png" width="1013" height="733" />
 
 ### Before, After
 
-With `before` and `after` operator, any data points that lie on the date selected will be excluded:
+With `before` and `after` operators, any data points that lie on the date selected will be excluded:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-before.png" width="869" height="845" />
 
@@ -145,11 +145,11 @@ With `between` operator, data points that lie on the boundaries will be included
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-between.png" width="859" height="847" />
 
-In case you would like to exclude data points that lie on the boundaries, you can use [matches](date-filters.md#matches) operator instead.
+In case you would like to exclude data points that lie on the boundaries, you can use the [matches](date-filters.md#matches) operator instead.
 
 ### Is on
 
-With `is on` operator, you will get the data of the exact date that you selected
+With the `is on` operator, you will get the data of the exact date that you selected
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png" width="881" height="857" />
 
@@ -162,7 +162,7 @@ With `is on` operator, you will get the data of the exact date that you selected
 Examples of valid syntax:
 
 - yesterday
-- monday last week
+- Monday last week
 - last 2 months
 - last 3 months - today
 - 3 weeks ago till today
@@ -316,7 +316,7 @@ Note: there must be spaces around the hyphen</p>
 You can create a Date filter in two ways:
 
 1. At Filter Type, select **Field** filter, and point to a Date/ Datetime field in a model
-2. Select **Date** filter to create a manual-input filter
+2. Select the **Date** filter to create a manual input filter
 
 <img alt="Creating a Date Filter" title="" src="https://cdn.holistics.io/docs/filter/create_date_filter.png" width="751" height="409" />
 
