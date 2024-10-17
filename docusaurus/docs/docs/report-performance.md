@@ -3,34 +3,12 @@ title: Troubleshoot slow reports
 description: "Learn how to improve your dashboard's performance in Holistics"
 ---
 
-Are you experiencing performance problems with your Holistics dashboards?
+Are you experiencing performance problems with your Holistics dashboards? This post explains potential reasons why your dashboards might take a long time to load, and what can you do about it.
 
-This post explains potential reasons why your dashboards might take a long time to load, and what can you do about it.
-
-## What happens when you open a report
-
-:::tip Note
-
-If the query result is [cached](/docs/data-caching#cache-duration), step 2 to 5 of this flow **would not be executed**.
+:::info
+Make sure you understand [what happens behind the scene when a report runs](/docs/performance/report-running-mechanism).
 :::
 
-When a user opens a report in Holistics, it will typically go through these steps:
-
-1. **Pre-Query Processing:** Pre-query processing tasks like parsing the modeling layer, applying permission rules, building the query plan, etc. 
-2. **Job Queuing:** A new job is pushed into the Job Queue, waiting for the next available worker.
-3. **Query Execution:** SQL query is executed against the customer’s Data Warehouse.
-4. **Transfer the result set to Holistics server:** Once the query finishes, the result set is transferred to Holistics servers. 
-5. **Post-Query Processing:** Once the query is finished, the result set then goes through additional processing, mainly consisting of caching operations.
-6. **Transfer the result set to user’s browser:** The result set (or a part of it) is transferred to the user’s browser.
-7. **Visualize the result set on user's browser:** The visualizations are rendered from the result set on the user's browser. 
-
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/report-performance/01.png" width="10188" height="4208" />
-
-
-Understanding the above process will help us pinpoint the bottlenecks and factors that cause performance problems with your reports. It is important to determine which steps are causing the problem, then troubleshoot the underlying issues.
-
-Below are common factors that contribute to the long execution time of a Holistics report.
 
 ## Common reasons that make your report job slow
 

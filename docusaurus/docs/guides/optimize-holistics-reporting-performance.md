@@ -11,8 +11,7 @@ Click [here](/guides/performance/optimizations) to see the central page of Perfo
 :::
 
 ## Optimize the underlying datasets and models
-Optimizing datasets and models will help optimize the report's SQL execution.  
-And SQL execution is often the biggest bottleneck of a report's performance.
+Optimizing datasets and models will help optimize the report's SQL execution. And SQL execution is often the biggest bottleneck of a report's performance.
 
 Please refer to [Dataset Performance Tips](/docs/datasets/best-practices#performance-tips).
 

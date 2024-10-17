@@ -319,50 +319,6 @@ module.exports = {
       ]
     },
 
-    {type: "html", value: "<b>Performance & Job Queues<b>", className: "title"},
-
-    {
-      type: "category",
-      label: "Performance Optimization",
-      items: [
-        "guides/performance/optimizations",
-        "guides/performance/troubleshooting",
-        "guides/performance/faqs",
-        "docs/report-performance",
-        "docs/investigate-and-troubleshoot-dw-issues",
-        "guides/optimize-holistics-reporting-performance",
-        "guides/jobs/slow-jobs-support",
-      ]
-    },
-    {
-      type: "category",
-      label: "Job Queues and Workers",
-      items: [
-        {
-          type: "doc",
-          label: "Overview",
-          id: "docs/job-queues-and-workers",
-        },
-        {
-          type: "ref",
-          label: "Monitoring",
-          id: "docs/monitoring/job-monitoring",
-        },
-        {
-          type: "doc",
-          label: "Job Controls",
-          id: "docs/jobs/job-controls",
-        },
-        {
-          type: "doc",
-          label: "Job De-duplication",
-          id: "docs/jobs/job-deduplication",
-        },
-      ],
-    },
-
-
-
 
     // ===== Use Cases =====
     {type: "html", value: "<b>Use Cases & Best Practices<b>", className: "title"},
@@ -494,6 +450,58 @@ module.exports = {
         {type: "doc", id: "docs/delivery/webhook"},    
       ]
     },
+
+
+    {type: "html", value: "<b>Performance & Job Queues<b>", className: "title"},
+    {
+      type: "category",
+      label: "Performance Optimization",
+      items: [
+        "guides/performance/optimizations",
+        "docs/performance/report-running-mechanism",
+        {
+          type: "category",
+          label: "Troubleshooting",
+          items: [
+            "guides/performance/troubleshooting",
+            "docs/report-performance",
+            "docs/investigate-and-troubleshoot-dw-issues",    
+          ]
+        },
+        "guides/optimize-holistics-reporting-performance",
+        "guides/jobs/slow-jobs-support",
+      ]
+    },
+    {
+      type: "category",
+      label: "Job Queues and Workers",
+      items: [
+        {
+          type: "doc",
+          label: "Overview",
+          id: "docs/job-queues-and-workers",
+        },
+        {
+          type: "ref",
+          label: "Monitoring",
+          id: "docs/monitoring/job-monitoring",
+        },
+        {
+          type: "doc",
+          label: "Job Controls",
+          id: "docs/jobs/job-controls",
+        },
+        {
+          type: "doc",
+          label: "Job De-duplication",
+          id: "docs/jobs/job-deduplication",
+        },
+      ],
+    },
+
+
+
+
     // ===== Embedded Analytics =====
     {type: "html", value: "<b>Embedded Analytics<b>", className: "title"},
     {type: "doc", id: "docs/embedded-analytics/intro",},
