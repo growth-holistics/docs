@@ -17,42 +17,6 @@ Once you've created your data models, you can specify **how they should be joine
 
 This step is needed for Holistics to build the right SQL query when you combine fields from different models to create a report.
 
-## Differences between relationship in Holistics 3.0 and 4.0
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/relationship/differences.png" width="1784" height="968" />
-
-
-For both versions, relationship is used to specify how data models are joined together. However, in **Holistics 3.0**, relationship is **dependent** on the data models. It cannot exist without predefined data models.
-
-In **Holistics 4.0**, relationship definition is **decoupled** from data model. This means Relationship definitions can be placed inside data model files, or dataset files or in a separate `relationships.aml` file:
-
-```json
-// Approach 1: Relationship defined within the Data Model file
-// File ecommerce.model.aml
-model my_model {
-  ...
-}
-relationship my_relationship {
-  ...
-}
-
-// ---------------------
-// Approach 2: Relationship defined in a Dataset file
-// File ecommerce.dataset.aml
-dataset abc {
-  models: [model_1, model_2]
-  relationships: [ relationship_config ]
-}
-
-// ---------------------
-// Approach 3: Relationship defined in a separated file
-// File relationships.aml
-relationship aa {
-  ...
-}
-```
-
-When you delete your data models, the relationships between them are not deleted unless you explicitly do so.
 
 ## Creating Relationship
 
