@@ -9,8 +9,41 @@ module.exports = {
       label: "How Holistics works",
       items: [
         "docs/how-holistics-works",
+        "docs/key-concepts",
         "docs/difference",
         "docs/how-holistics-fits-data-stack",
+      ],
+    },
+    {
+      type: "category",
+      label: "Walkthroughs",
+      items: [
+        "tutorials/getting-started",
+        "tutorials/access-demo-account",
+        {
+          type: "category",
+          label: "Develop a Dataset",
+          items: [
+            "tutorials/create-table-models",
+            "tutorials/add-custom-fields",
+            "tutorials/create-explore-dataset",
+            "tutorials/add-relationships",
+            "tutorials/using-aggregate-awareness",
+          ],
+        },
+        {
+          type: "category",
+          label: "Develop a Dashboard",
+          items: [
+            "tutorials/create-a-dashboard",
+            "tutorials/add-widgets",
+            "tutorials/add-filters",
+            "tutorials/interact-dashboard",
+            "tutorials/use-drill-through",
+            "tutorials/schedule-dashboard",
+            "tutorials/transform-data",
+          ],
+        },
       ],
     },
     {
@@ -23,7 +56,18 @@ module.exports = {
         "as-code/3.0-to-4.0-migration",
       ]
     },
-    {type: "doc", id: "docs/key-concepts"},
+    {
+      type: "category",
+      label: "Migrating from other BI tools",
+      items: [
+        "faqs/migrate-from-looker-faq",
+      ]
+    },
+    {
+      type: 'link',
+      label: 'Playground',
+      href: 'https://playground.holistics.io/play',
+    },
 
     // ===== Analytics Development =====
     {type: "html", value: "<b>Analytics Development<b>", className: "title",},
@@ -157,10 +201,10 @@ module.exports = {
             "docs/dsets/aggregate-awareness/capabilities",
             "docs/dsets/aggregate-awareness/persistence",
             "docs/dsets/aggregate-awareness/highlights",
+            "as-code/aml/use-cases/build-multiple-pre-aggregates",
             "docs/dsets/aggregate-awareness/faqs",
           ],
         },
-        {type: "doc", id: "docs/dsets/best-practices"},
       ],
     },
     {
@@ -231,6 +275,7 @@ module.exports = {
         "docs/cross-filtering",
         "docs/filters/show-row-no-data-applying-filter",
         "docs/filter-with-condition-group",
+        "guides/filter-by-measure",
         "docs/url-parameters",
       ],
     },
@@ -257,6 +302,7 @@ module.exports = {
             "docs/datetimes/timezones",
             "docs/datetimes/database-setup-for-timezones",
             "docs/datetimes/week-start-day",
+            "guides/extract-subfields-from-datetime-value",
           ],
         },
         {type: "doc", id: "docs/data-format"},
@@ -272,28 +318,117 @@ module.exports = {
         "docs/faqs/fan-out-issue",
       ]
     },
+
+    {type: "html", value: "<b>Performance & Job Queues<b>", className: "title"},
+
     {
       type: "category",
-      label: "Legacy Features",
-      items: 
-        [
-          {
-            type: "category",
-            label: "Holistics Expression (Legacy)",
-            items: [
-              "docs/expression/intro",
-              "docs/expression/aggregator-functions",
-              "docs/expression/logical-functions",
-              "docs/expression/functions-that-handle-null-or-zero-value",
-              "docs/expression/time-intelligence-functions",
-            ],
-          },
-          "docs/dashboards/dashboards",
-        ],
-        
-      },
+      label: "Performance Optimization",
+      items: [
+        "guides/performance/optimizations",
+        "guides/performance/troubleshooting",
+        "guides/performance/faqs",
+        "docs/report-performance",
+        "docs/investigate-and-troubleshoot-dw-issues",
+        "guides/optimize-holistics-reporting-performance",
+        "guides/jobs/slow-jobs-support",
+      ]
+    },
+    {
+      type: "category",
+      label: "Job Queues and Workers",
+      items: [
+        {
+          type: "doc",
+          label: "Overview",
+          id: "docs/job-queues-and-workers",
+        },
+        {
+          type: "ref",
+          label: "Monitoring",
+          id: "docs/monitoring/job-monitoring",
+        },
+        {
+          type: "doc",
+          label: "Job Controls",
+          id: "docs/jobs/job-controls",
+        },
+        {
+          type: "doc",
+          label: "Job De-duplication",
+          id: "docs/jobs/job-deduplication",
+        },
+      ],
+    },
 
-    // ===== Reporting =====
+
+
+
+    // ===== Use Cases =====
+    {type: "html", value: "<b>Use Cases & Best Practices<b>", className: "title"},
+
+    {
+      type: "category",
+      label: "Time-based Calculations",
+      items: [
+        "as-code/guides/aql-moving-average",
+        "as-code/guides/aql-period-comparison",
+        "as-code/guides/aql-cohort-retention",
+        // "guides/point-in-time-report",
+      ]
+    },
+    {
+      type: "category",
+      label: "Aggregations & Metrics",
+      items: [
+        "as-code/guides/aql-percent-of-total",
+        "as-code/guides/aql-cross-model-calculation",
+        "as-code/guides/aql-semi-additive-calculation",
+        "as-code/guides/aql-cumulative-metrics",
+        "as-code/guides/aql-nested-aggregation",
+        "as-code/guides/aql-rank",
+      ]
+    },
+    {
+      type: "category",
+      label: "Analytics Reusability Use Cases",
+      items: [
+        "as-code/guides/const-reuse-sql-definitions",
+        "as-code/guides/extend-role-playing-dimension",
+        "as-code/guides/extend-metric-store",
+        "as-code/guides/extend-reuse-modify-expose-data",
+        "as-code/guides/extend-reuse-modify-values",
+        "as-code/guides/extend-create-new-models-on-the-fly",
+        "docs/canvas-dashboard/build-similar-dashboards",
+        "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+      ],
+    },
+    "guides/setting-goal-metric-in-holistics",
+    "as-code/guides/aql-customer-order-frequency",   
+    {
+      type: "category",
+      label: "Best Practices",
+      items: [
+        {
+          type: "category",
+          label: "Modeling best practices",
+          link: { type: "doc", id: "best-practices/modeling/intro" },
+          items: [
+            "guides/using-date-dim-model",
+            "best-practices/modeling/organize-project",
+            "best-practices/modeling/design-models",
+            "best-practices/modeling/write-transform",
+            "best-practices/modeling/meaning-name",
+          ],
+        },
+        "docs/dsets/best-practices",
+        "best-practices/dashboard",
+      ]
+    },
+
+
+
+
 
     // ===== Version Control & CI/CD =====
     {type: "html", value: "<b>Development Workflow<b>", className: "title",},
@@ -339,27 +474,26 @@ module.exports = {
     // ===== Sharing Data =====
     {type: "html", value: "<b>Sharing Data<b>", className: "title"},
     {type: "doc", id: "docs/delivery/export-data",},
+    {type: "doc", id: "docs/delivery/shareable-links",},
+    {type: "doc", id: "docs/delivery/public-embedding",},
     {
       type: "category",
-      label: "Sharing Destinations",
-      link: {
-        type: "generated-index",
-        slug: "/docs/scheduled-deliveries",
-      },
+      label: "External Destinations",
       items: [
         "docs/delivery/email-schedules",
         "docs/delivery/slack-schedules",
         "docs/delivery/google-sheets",
         "docs/delivery/sftp-schedules",
-        "docs/delivery/azure-blob-schedules",
         "docs/delivery/notify-failed-deliveries",
       ],
     },
-    {type: "doc", id: "docs/delivery/shareable-links",},
-    {type: "doc", id: "docs/delivery/public-embedding",},
-    {type: "doc", id: "docs/delivery/data-alert",},
-    {type: "doc", id: "docs/delivery/webhook",},
-
+    {
+      type: "category", label: "Data Alerts",
+      items: [
+        {type: "doc", id: "docs/delivery/data-alert",},
+        {type: "doc", id: "docs/delivery/webhook"},    
+      ]
+    },
     // ===== Embedded Analytics =====
     {type: "html", value: "<b>Embedded Analytics<b>", className: "title"},
     {type: "doc", id: "docs/embedded-analytics/intro",},
@@ -378,22 +512,21 @@ module.exports = {
     {type: "doc", id: "docs/embedded-analytics/security", label: "Security",},
     {type: "doc", id: "docs/embedded-analytics/faqs",},
 
-    // ===== Security & Legal Compliance =====
-    {type: "html", value: "<b>Security & Legal Compliance<b>", className: "title"},
-    {type: "doc", id: "docs/security-compliance/intro", label: "Introduction"},
+    // ===== Security & Compliance =====
+    {type: "html", value: "<b>Security & Compliance<b>", className: "title"},
     {type: "doc", id: "docs/security-compliance/data-security"},
     {type: "doc", id: "docs/security-compliance/gdpr"},
     {type: "doc", id: "docs/security-compliance/soc2"},
-    {type: "doc", id: "docs/security-compliance/data-processing-agreement"},
     
     {
-      type: "category", 
-      label: "DPA Annexes", 
+      type: "category",
+      label: "Data Processing Agreement",
       items: [
+        "docs/security-compliance/data-processing-agreement",
         {type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter"},
         {type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures"},
         {type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors"},
-      ]
+      ],
     },
     
     {type: "doc", id: "docs/security-compliance/privacy-policy"},
@@ -419,37 +552,7 @@ module.exports = {
         "docs/access-control/column-level-permission",
         "docs/access-control/date-based-access-control",
         "docs/restrict-access-by-ip",
-      ],
-    },
-    {
-      type: "category",
-      label: "Job Queues and Workers",
-      items: [
-        {
-          type: "doc",
-          label: "Overview",
-          id: "docs/job-queues-and-workers",
-        },
-        {
-          type: "ref",
-          label: "Monitoring",
-          id: "docs/monitoring/job-monitoring",
-        },
-        {
-          type: "doc",
-          label: "Job Controls",
-          id: "docs/jobs/job-controls",
-        },
-        {
-          type: "doc",
-          label: "Job De-duplication",
-          id: "docs/jobs/job-deduplication",
-        },
-        {
-          type: "ref",
-          label: "Optimizations Guide",
-          id: "guides/performance/optimizations",
-        },
+        "guides/using-user-attributes-in-aml",
       ],
     },
     {
@@ -514,6 +617,48 @@ module.exports = {
       ],
     },
     {type: "doc", id: "docs/data-centers"},
+
+
+
+    // ===== Others =====
+    {type: "html", value: "<b>Others<b>", className: "title"},
+    {
+      type: "category",
+      label: "Legacy Features",
+      items: 
+        [
+          "docs/dashboards/dashboards",
+          {
+            type: "category",
+            label: "Holistics Expression (Legacy)",
+            items: [
+              "docs/expression/intro",
+              "docs/expression/aggregator-functions",
+              "docs/expression/logical-functions",
+              "docs/expression/functions-that-handle-null-or-zero-value",
+              "docs/expression/time-intelligence-functions",
+            ],
+          },
+        ],
+    },
+    {
+      label: "FAQs",
+      type: "category",
+      items: [
+        "faqs/intro",
+        "faqs/create-reports-from-sql",
+        "guides/join-tables",
+        "faqs/troubleshoot-modeling",
+        "faqs/troubleshoot-reporting",
+        "faqs/view-options",
+        {
+          label: "Google Spreadsheets",
+          type: "category",
+          items: ["faqs/error-when-working-with-google-spreadsheet"],
+        },
+      ],
+    },
+
   ],
 
   visualizations: [
@@ -809,179 +954,6 @@ module.exports = {
     "as-code/reference/null-and-zero-functions",
     "as-code/reference/miscellaneous-functions",
   ],
-
-  guides: [
-    // ===== Guides - Intro =====
-    {type: "html", value: "<b>Getting Started with Holistics<b>", className: "title"},
-
-    "guides/intro",
-    {
-      type: "category",
-      label: "Walkthroughs",
-      items: [
-        "tutorials/getting-started",
-        "tutorials/access-demo-account",
-        {
-          type: "category",
-          label: "Develop a Dataset",
-          items: [
-            "tutorials/create-table-models",
-            "tutorials/add-custom-fields",
-            "tutorials/create-explore-dataset",
-            "tutorials/add-relationships",
-            "tutorials/using-aggregate-awareness",
-          ],
-        },
-        {
-          type: "category",
-          label: "Develop a Dashboard",
-          items: [
-            "tutorials/create-a-dashboard",
-            "tutorials/add-widgets",
-            "tutorials/add-filters",
-            "tutorials/interact-dashboard",
-            "tutorials/use-drill-through",
-            "tutorials/schedule-dashboard",
-            "tutorials/transform-data",
-          ],
-        },
-      ],
-    },
-    {
-      type: 'link',
-      label: 'Playground',
-      href: 'https://playground.holistics.io/play',
-    },
-
-    // ===== Common Analytics Techniques =====
-    {type: "html", value: "<b>Common Analytics Techniques<b>", className: "title"},
-
-    "as-code/guides/aql-cohort-retention",
-    "as-code/guides/aql-cross-model-calculation",
-    "as-code/guides/aql-cumulative-metrics",
-    "as-code/guides/aql-moving-average",
-    "as-code/guides/aql-nested-aggregation",
-    "as-code/guides/aql-percent-of-total",
-    "as-code/guides/aql-period-comparison",
-    "guides/point-in-time-report",
-    "as-code/guides/aql-rank",
-    "as-code/guides/aql-semi-additive-calculation",
-    "guides/extract-subfields-from-datetime-value",
-    "guides/filter-by-measure",
-    "guides/using-date-dim-model",
-    "guides/setting-goal-metric-in-holistics",
-    "as-code/guides/aql-customer-order-frequency",   
-
-
-    // ===== Best Practices =====
-    {type: "html", value: "<b>Best Practices<b>", className: "title"},
-    {
-      type: "category",
-      label: "Modeling best practices",
-      link: { type: "doc", id: "best-practices/modeling/intro" },
-      items: [
-        "best-practices/modeling/organize-project",
-        "best-practices/modeling/design-models",
-        "best-practices/modeling/write-transform",
-        "best-practices/modeling/meaning-name",
-      ],
-    },
-    
-    {
-      type: "category",
-      label: "Dashboard best practices",
-      link: { type: "doc", id: "best-practices/dashboard"},
-      items: ["best-practices/dashboard"],
-    },
-    {
-      type: "category",
-      label: "Analytics Reusability Use Cases",
-      items: [
-        "as-code/guides/const-reuse-sql-definitions",
-        "as-code/guides/extend-role-playing-dimension",
-        "as-code/guides/extend-metric-store",
-        "as-code/guides/extend-reuse-modify-expose-data",
-        "as-code/guides/extend-reuse-modify-values",
-        "as-code/guides/extend-create-new-models-on-the-fly",
-        "docs/canvas-dashboard/build-similar-dashboards",
-        "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-      ],
-    },
-
-
-    // ===== Performance =====
-    {type: "html", value: "<b>Performance<b>", className: "title"},
-    {
-      type: "category",
-      label: "General Optimization",
-      link: {type: "doc", id: "guides/performance/optimizations"},
-      items: [
-        "guides/performance/optimizations",
-        "guides/performance/troubleshooting",
-        "guides/performance/faqs",
-        "as-code/aml/use-cases/build-multiple-pre-aggregates",
-      ],
-    },
-    {
-      type: "category",
-      label: "Reports Optimization",
-      link: {
-        type: "doc",
-        id: "guides/optimize-holistics-reporting-performance",
-      },
-      items: [
-        "guides/optimize-holistics-reporting-performance",
-        "docs/report-performance",
-        "docs/investigate-and-troubleshoot-dw-issues",
-      ],
-    },
-    {
-      type: "category",
-      label: "Support",
-      items: [
-        "guides/jobs/slow-jobs-support",
-      ],
-    },
-
-
-    // ===== Management =====
-    {type: "html", value: "<b>Management<b>", className: "title"},
-    {
-      type: "category",
-      label: "Access Control",
-      items: [
-        {type: "doc", id: "guides/using-user-attributes-in-aml"},
-      ]
-    },
-
-
-    // ===== Others =====
-    {type: "html", value: "<b>Others<b>", className: "title"},
-
-    {
-      label: "FAQs",
-      type: "category",
-      items: [
-        "faqs/intro",
-        "faqs/create-reports-from-sql",
-        "guides/join-tables",
-        "faqs/troubleshoot-modeling",
-        "faqs/troubleshoot-reporting",
-        "faqs/view-options",
-        {
-          label: "Looker",
-          type: "category",
-          items: ["faqs/migrate-from-looker-faq"],
-        },
-        {
-          label: "Google Spreadsheets",
-          type: "category",
-          items: ["faqs/error-when-working-with-google-spreadsheet"],
-        },
-      ],
-    },
-  ],
-
   
   api: [
     {

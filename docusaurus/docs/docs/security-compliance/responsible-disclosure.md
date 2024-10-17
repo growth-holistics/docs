@@ -1,5 +1,6 @@
 ---
-title: Responsible Disclosure Policy
+title: "Responsible Disclosure"
+description: "Policy around working with skilled security researchers on finding Holistics vulnerabilities."
 ---
 
 # Software Responsible Disclosure/Bug Bounty Policy

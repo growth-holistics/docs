@@ -1,11 +1,6 @@
 ---
-title: "Best practices for designing dashboards"
+title: "Dashboard best practices"
 ---
-
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Dashboard Basics](/docs/dashboards)
-:::
 
 This page outlines some best practices to follow when creating Holistics dashboards.
 

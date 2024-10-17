@@ -1,5 +1,5 @@
 ---
-title: "Extract subfields from date/datetime values"
+title: "Extract Subfields from Dates"
 description: "How to extract the Day of Week, Day of Month, etc from a timestamp/full date in Holistics"
 ---
 

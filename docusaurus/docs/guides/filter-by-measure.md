@@ -1,5 +1,5 @@
 ---
-title: How to filter by a measure
+title: "Filter by a measure"
 slug: /guides/filter-by-measure
 ---
 

@@ -1,7 +1,7 @@
 ---
-title: Dataset's Best Practices
+title: "Dataset's Best Practices"
 description: "Tips & best practices for when working with datasets"
-sidebar_label: "Best Practices"
+sidebar_label: "Dataset best practices"
 slug: /docs/datasets/best-practices
 ---
 

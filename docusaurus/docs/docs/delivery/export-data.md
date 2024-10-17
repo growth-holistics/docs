@@ -1,6 +1,6 @@
 ---
-title: "Export & Scheduled Delivery"
-description: "Learn how to export and schedule delivery your Holistics reports and dashboards with ease"
+title: "Export & Sharing Data"
+description: "Learn how to export and share data of Holistics dashboards with ease"
 ---
 At times, you may come across important information that you would like to share with others or present at a meeting. Holistics offers various options to help you export and send scheduled reports and dashboards seamlessly:
 * Download as a local file

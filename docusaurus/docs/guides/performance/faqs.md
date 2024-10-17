@@ -1,12 +1,8 @@
 ---
-title: 'Performance FAQs'
+title: 'Can Holistics work with large volumes of data?'
+sidebar_label: "Working with Large Data Volume?"
 ---
 
-:::info Related resources
-Click [here](/guides/performance/optimizations) to see the central page of Performance Guides.
-:::
-
-## Can Holistics Reports work with large volumes of data?
 To answer this question, let's look at this _simplified_ flow of a **single Report execution**:
 <img alt="" title="" src="https://cdn.holistics.io/docs/report-performance/simplified-report-execution.png" width="4380" height="1929" />
 
@@ -24,6 +20,3 @@ To answer this question, let's look at this _simplified_ flow of a **single Repo
     * For non-table visualizations (e.g. Column Chart, Pie Chart):
         * It can get slower when there are more data points to visualize (e.g. > 10K rows/data points), as it negatively affects the browser performance.
         * In general, having fewer data points in charts will make them faster and more usable/readable to end-users.
-
-## Caching FAQs
-Please refer to this [doc](/docs/data-caching#faqs).

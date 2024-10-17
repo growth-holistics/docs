@@ -10,6 +10,7 @@ Webhook for Data Alert simplifies the process of delivering data alerts, allowin
 <img src="https://cdn.holistics.io/docs/webhook/webhook.png" width="80%"></img>
 
 ## How to Setup
+
 To use Webhook, you have to setup Webhook’s destination:
 
 Webhook Endpoint (required field): Your webhook URL (must be https). Holistics will send a POST request to this URL when your data matches alert conditions.

@@ -1,5 +1,5 @@
 ---
-title: 'Performance Optimization Guide'
+title: 'Performance Optimization'
 ---
 
 ## Introduction

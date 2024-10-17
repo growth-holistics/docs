@@ -1,5 +1,5 @@
 ---
-title: 'Passing Filter Parameters via URL Query String'
+title: 'Passing Filter Parameters via URL'
 description: "How to build pre-filtered dashboard by directly manipulating the dashboard's URL"
 image: "https://cdn.holistics.io/docs/url-control/url_parameter_1.png"
 ---
