@@ -435,6 +435,10 @@ module.exports = {
     {
       type: "category",
       label: "External Destinations",
+      link: {
+        type: "generated-index",
+        slug: "/docs/delivery/external",
+      },
       items: [
         "docs/delivery/email-schedules",
         "docs/delivery/slack-schedules",

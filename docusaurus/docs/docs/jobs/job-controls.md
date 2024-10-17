@@ -66,7 +66,7 @@ In the <a href="/docs/settings#how-to-access-administration-settings" target="_b
     * Thus, if it's really necessary, please advise your users to do these instead:
         * Run Holistics in multiple browser tabs
         * Use [Dashboard Preload](/api/#tag/Dashboards/operation/Dashboards_SubmitPreload)
-        * Use [Scheduled Deliveries](/docs/scheduled-deliveries)
+        * Use [Scheduled Deliveries](/docs/delivery/external)
 
 ## Disable Dashboard Auto-run
 Disable Dashboard Auto-run also help avoid spawning unnecessary Jobs.
