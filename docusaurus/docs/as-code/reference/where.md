@@ -5,7 +5,7 @@ slug: '/as-code/reference/where'
 ---
 
 ## Definition
-Apply condition(s) to modify the measure 
+Apply condition(s) to modify a measure/metric.
 
 **Syntax**
 
@@ -70,6 +70,35 @@ import { example3 } from './where.js';
 
 ## FAQ 
 
-<h4> What is the difference between <code>where()</code> vs <code>filter()</code> </h4> 
+### What is the difference between `where()` vs `filter()`
 
 To understand when should you use `where()` or `filter()` to apply filtering condition to a transformation, please visit this document: [where vs filter](/as-code/reference/where-vs-filter)
+
+### I can't apply `where()` to a dimensionalized measure?
+
+`where()` cannot be applied to a dimension. If you want to dimensionalize a measure (i.e turning a measure into a dimension), and you want to apply `where()` to the resulting dimension, **don't do this**:
+
+```tsx
+// DON't do this
+dimension dimesionalized_measure {
+    // ... 
+    definition: @aql min(orders.created_at | month()) | dimensionalize(users.id);;
+}
+
+dimension another_dimension {
+  // ...
+    definition: @aql dimesionalized_measure | where(orders.country == 'Vietnam');; 
+}
+
+```
+
+If you do this, you won't get the desired result.
+
+Instead, **do this**:
+
+```
+dimension dimesionalized_measure {
+    // ... 
+    definition: @aql min(orders.created_at | month()) | where(orders.country == 'Vietnam') | dimensionalize(users.id);;
+}
+```
