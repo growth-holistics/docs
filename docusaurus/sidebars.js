@@ -61,6 +61,7 @@ module.exports = {
       label: "Coming from other BI tools",
       items: [
         "docs/from-others/from-looker",
+        // "docs/from-others/from-tableau",
       ]
     },
     {
