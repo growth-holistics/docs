@@ -330,6 +330,7 @@ module.exports = {
         "as-code/guides/aql-moving-average",
         "as-code/guides/aql-period-comparison",
         "as-code/guides/aql-cohort-retention",
+        "as-code/guides/aql-cumulative-metrics",
         // "guides/point-in-time-report",
       ]
     },
@@ -340,7 +341,6 @@ module.exports = {
         "as-code/guides/aql-percent-of-total",
         "as-code/guides/aql-cross-model-calculation",
         "as-code/guides/aql-semi-additive-calculation",
-        "as-code/guides/aql-cumulative-metrics",
         "as-code/guides/aql-nested-aggregation",
         "as-code/guides/aql-rank",
       ]
