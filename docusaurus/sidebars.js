@@ -58,9 +58,9 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Migrating from other BI tools",
+      label: "Coming from other BI tools",
       items: [
-        "docs/migration/from-looker",
+        "docs/from-others/from-looker",
       ]
     },
     {

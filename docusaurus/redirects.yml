@@ -1219,5 +1219,7 @@ redirects:
 
   # Oct 17, 2024: Migration
   - src: /faqs/migrate-from-looker-faq
-    dst: /docs/migration/from-looker
+    dst: /docs/from-others/from-looker
+  - src: /docs/migration/from-looker
+    dst: /docs/from-others/from-looker
 

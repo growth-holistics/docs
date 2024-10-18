@@ -1,6 +1,6 @@
 ---
 title: "From Looker to Holistics"
-description: "Learn the difference and similarities between Looker and Holistics while migrating from Looker over."
+description: "If you come from Looker background, learn the difference and similarities between Looker and Holistics."
 ---
 
 :::caution
@@ -16,6 +16,7 @@ This document was written in June 2024, and may have become inaccurate as Holist
 This document aims to give a high level comparison between Holistics and Looker, and to smoothen to the transition for existing Looker customers to Holistics by showing how you can achieve common Looker use cases using Holistics features.
 
 ## High level similarities
+
 Both Holistics and Looker are built on the insight that analytics development has **two main types** of stakeholders: **analysts** who develop the analytics foundation for an organization, and **business users** who want to consume and **self-serve** their analytics needs. Both understand the similarities between analytics development and software development, and thus **borrow practices from the latter** in their product design.
 
 As a result, both Looker and Holistics enable **self-service analytics** through a **code-based semantic (or modeling) layer**. Both Holistics and Looker:
