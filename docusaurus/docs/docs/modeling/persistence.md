@@ -133,7 +133,13 @@ persistence: PersistenceType {
 
 Explanation: 
 - `schema`: Schema name that the persisted table will be written into
-- `view_name` (optional): If specified, the persisted table will have this name. If not, Holistics will automatically generate a name for the table.
+- `view_name` (optional): If specified, Holistics will create a view with a consistent name in your database schema, allowing you to reliably query it outside of Holistics.
+
+:::info Note
+By default, each execution of a persistence job generates new names for persisted tables, as these tables function as a caching layer to boost query performance and are not intended for direct reuse.
+
+If you want to reuse tables created through Holistics Persistence, we recommend specifying the `view_name` and using that view instead of the persisted table
+:::
 
 We will go into more details with each persistence type.
 
