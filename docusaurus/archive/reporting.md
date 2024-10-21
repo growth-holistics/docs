@@ -3,7 +3,7 @@ title: "Reporting"
 ---
 ## Overall Workflow
 
-In Holistics, the overall workflow from raw data to reporting is as follow:
+In Holistics, the overall workflow from raw data to reporting is as follows:
 
 [Import data](/docs/import-data) -> [Model your data](/docs/data-modeling) -> [Create Datasets](/docs/datasets) -> [Explore your data](//docs/data-exploration) -> Save as Widgets
 
