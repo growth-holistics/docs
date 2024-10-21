@@ -22,10 +22,6 @@ Holistics's approach to solve this use case is to create a new **dimension at th
 Currently Holistics allows creating cross-model dimension **inside a model**, but we consider this a bad practice. In future versions we will deprecate this feature.
 ::: -->
 
-:::info
-Unlike [model fields](/docs/model-fields), you can only use [AQL](/as-code/aql/) to define dimensions and metrics in datasets, SQL definitions are not supported.
-:::
-
 ## How to create dimensions in datasets
 
 There are two ways to create dimensions in datasets:
@@ -37,6 +33,10 @@ There are two ways to create dimensions in datasets:
 Please note that **dataset dimensions are persisted to datasets directly**. They can be viewed and used by anyone who has access to these datasets. If you are just exploring different ways to answer a business question, you may want to conside **creating Ad-hoc Fields** instead.
 
 ## Create Dataset Dimension
+
+:::info
+Unlike [model fields](/docs/model-fields), you can only use [AQL](/as-code/aql/) to define dimensions and metrics in datasets, SQL definitions are not supported.
+:::
 
 A dimension can be declared inside a dataset using this syntax:
 
@@ -88,7 +88,7 @@ Dataset e_commerce {
 
 In this case, we recommend defining these dimensions **at the model level**, so that information relating to a model is centralized in one place.
 
-:::tip Single-model dimension
+:::tip Best Practices
 Single-model dimension should be defined **at the model level** instead of dataset level.
 :::
 
