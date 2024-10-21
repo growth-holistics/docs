@@ -29,24 +29,24 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
       <tbody>
         <tr>
           <td colspan="2"><b>Supported</b></td>
-          <td>✅Yes<br/><br/>PostgreSQL &gt;= 12 (not end-of-life)</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
+          <td>✅ Yes<br/><br/>PostgreSQL &gt;= 12<br/>(not end-of-life)</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Connection Pooling</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Parallel Download</b></td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>✅Yes</td>
+          <td>❌ No</td>
+          <td>❌ No</td>
+          <td>❌ No</td>
+          <td>✅ Yes</td>
         </tr>
     </tbody>
   </StickyTable>
@@ -55,7 +55,8 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
 ### Sub-features
 
 #### Connection Pooling
-When a "canal" (or connection) has been constructed between Holistics and your Data Warehouse, Holistics will try to re-use that same connection for multiple queries.  
+When a "canal" (or connection) has been constructed between Holistics and your Data Warehouse, Holistics will try to re-use that same connection for multiple queries.
+[Learn more](/docs/performance/holistics-canal#connection-pooling)
 
 #### Parallel Download
 Some databases provide a mechanism to download the result of a single query in multiple parts in parallel.  
@@ -69,7 +70,7 @@ Please make sure to read through these notes before enabling Holistics Canal.
 ### Data Type Handling
 #### Goals
 The Goals of Canal Data Type Handling are:
-* **Precise**: Data precision should be preserved as much as possible
+* **Precise**: Data precision should be preserved as much as possible.
 * **Consumable**: The data must be adequately readable by end-users and processible by Holistics post-processing.
 * **Efficient**: The data must be stored and processed in efficient data structures so that they are fast to retrieve and process.
 
@@ -90,7 +91,7 @@ With the above goals in mind, below are some special data type handlings in Cana
     * Convert into `double` (i.e. 64-bit float) -> lose some precision but can still display and apply numeric calculations.
 
 #### Time precision
-Holistics only process Time and Timestamp/Datetime values in upto **microsecond** precision. Values that have higher precision will be rounded to microsecond precision.  
+Holistics only process Time and Timestamp/Datetime values in upto **microsecond** precision. Values that have higher precisions will be rounded to microsecond precision.  
 
 We believe that microsecond precision is adequately _precise_ and _efficient_ for most analytical use cases. But please let us know if it does not suit your needs.
 
