@@ -108,7 +108,7 @@ We believe that microsecond precision is adequately _precise_ and _efficient_ fo
 ## How to enable Holistics Canal
 First, please register via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will enable Holistics Canal in your workspace when it is released.
 
-Then, in your Data Source settings, open **Advanced Holistics Settings**, and check **Enable Holistics Canal**:
+Then, in your Data Source settings, open **Advanced Holistics Settings**, check **Enable Holistics Canal** (and then **Save** it):
 <img alt="performance-enable-holistics-canal" title="performance-enable-holistics-canal" src="https://cdn.holistics.io/product/performance-enable-holistics-canal-20241021-339.png" width="1194" height="1765" style={{ width: '600px' }} />
 
 Holistics Canal will be enabled by default in the future when it is stable.
