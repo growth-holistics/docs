@@ -40,7 +40,7 @@ Dimensions can also be added manually:
   </video>
 </figure>
 
-Below is the general form of the dimension's syntax. You can define dimension in either SQL or AQL. For more details on how to define dimension with AQL, please refer to [single model dimension](/docs/dimensions-in-datasets#single-model-dimension).
+Below is the general form of the dimension's syntax. You can define dimension in **either SQL or [AQL](/as-code/aql)**. For more details on how to define dimension with AQL, please refer to [single model dimension](/docs/dimensions-in-datasets#single-model-dimension).
 
 ```jsx
 // SQL-based dimension
@@ -117,7 +117,7 @@ To add a Measure in your Data Model:
 </figure>
 
 
-You can define a measure using either SQL or AQL. For more details on how to use AQL to define measure, please refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
+You can define a measure using **either SQL or [AQL](/as-code/aql)**. For more details on how to use AQL to define measure, please refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
 
 ```jsx
 // you can define measure using SQL aggregation functions
@@ -206,5 +206,5 @@ COUNT(
 
 ## Important Notes
 
-- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a cross-model field, you can use a [Query Model](/docs/query-models) to join the related models and combine fields in the SQL. Alternatively, you can use Holistics's [Cross-model Calculation feature](/as-code/guides/aql-cross-model-calculation) with AQL metrics. More details about AQL metrics can be found in [creating metrics in datasets](/docs/what-is-a-metric).
+- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a **cross-model field**, you can use a [Query Model](/docs/query-models) to join the related models and combine fields in the SQL. Alternatively, you can use Holistics's [Cross-model Calculation feature](/as-code/guides/aql-cross-model-calculation) with AQL metrics. More details about AQL metrics can be found in [creating metrics in datasets](/docs/what-is-a-metric).
 - The value of manually defined dimensions and measures are calculated **at run time**, and when you use Persistence feature, they are not recorded to your database.

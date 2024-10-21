@@ -22,6 +22,10 @@ Holistics's approach to solve this use case is to create a new **dimension at th
 Currently Holistics allows creating cross-model dimension **inside a model**, but we consider this a bad practice. In future versions we will deprecate this feature.
 ::: -->
 
+:::info
+Unlike [model fields](/docs/model-fields), you can only use [AQL](/as-code/aql/) to define dimensions and metrics in datasets, SQL definitions are not supported.
+:::
+
 ## How to create dimensions in datasets
 
 There are two ways to create dimensions in datasets:

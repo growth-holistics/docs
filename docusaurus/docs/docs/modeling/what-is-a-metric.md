@@ -11,7 +11,7 @@ First, let’s clarify the difference between “metric” and “measure”, so
 
 In the Business Intelligence (BI) world, the words “metric” and “measure” are often used interchangeably. Some BI tools use the term “metric”, while others use “measure”. However, in general, these terms are intended to convey the same meaning. This makes sense, as the word “metric” is derived from the Greek word “metron”, which translates to “a means of measure”.
 
-In AMQL (AML + AQL), we have both “metric” and “measure”, where “measure” is defined in a model, while “metric” is defined at the dataset level. But for the purpose of this article, **we will use the term “metric” to refer to both “metric” and “measure”**.
+In AMQL ([AML](/as-code/aml) + [AQL](/as-code/aql/)), we have both “metric” and “measure”, where “measure” is defined in a model, while “metric” is defined at the dataset level. But for the purpose of this article, **we will use the term “metric” to refer to both “metric” and “measure”**.
 
 ## General definitions
 
