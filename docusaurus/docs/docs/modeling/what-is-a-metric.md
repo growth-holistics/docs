@@ -79,6 +79,9 @@ But there's a problem with this approach. **The subset of SQL that can appear in
 
 Imagine, what if we can define the metric like this instead? Utilizing the full power of SQL to define the metric logic.
 
+:::info
+The example code below is **not supported** in Holistics, but to illustrate how the solution would look like in SQL. Please read the next section on how Holistics supports these use cases using AQL.
+:::
 ```sql
 measure number_of_sales_in_last_30_days {
   definition: @sql
@@ -134,7 +137,7 @@ avg(
 )
 ```
 
-And any of these AQL can run by itself, or be used as a building block for more complex metrics.
+And any of these AQL can run by itself, or be used as a building block for more complex metrics. Below are examples of how you can define a model's [measures](/docs/model-fields#measures) using AQL.
 
 ```jsx title="sales.model.aml"
 measure total_orders {
@@ -155,6 +158,8 @@ measure country_orders_pct {
   definition: @aql orders.total_orders * 1.0 / orders.total_orders_of_all_countries ;;
 }
 ```
+
+In the next document, [Create Metrics in Datasets](/docs/metrics-in-datasets), we will show you how to define metrics in datasets, which allows for more powerful [cross-model calculation](/as-code/guides/aql-cross-model-calculation).
 
 ## Conclusion
 In conclusion, metric in AQL is **a query that can contains complex logic with aggregation, join, group by and more, while still being dynamic and reusable across different contexts**. It’s a powerful concept that allows you to define and manipulate metrics with ease, and this is one of the core objective of AQL.
