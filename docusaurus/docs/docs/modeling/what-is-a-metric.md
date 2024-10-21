@@ -44,7 +44,7 @@ Defining metrics beforehand allows you to reuse them across your whole organizat
 
 ## Metrics before AQL
 
-Before AQL, metrics in Holistics are defined in the modeling layer (AML), using a subset of SQL that can appear in the SELECT clause.
+Before AQL, metrics in Holistics are [defined in the modeling layer (AML)](/docs/model-fields#measures), using a subset of SQL that can appear in the SELECT clause.
 
 ```jsx title="sales.model.aml"
 Model sales {

@@ -6,6 +6,10 @@ slug: /docs/metrics-in-datasets
 
 ## How to create metrics in datasets
 
+:::info
+Unlike [model fields](/docs/model-fields), you can only use [AQL](/as-code/aql/) to define dimensions and metrics in datasets, SQL definitions are not supported.
+:::
+
 There are two ways to create metrics in datasets:
 - Create metrics via UI in the Data tab.
 - Create metrics as-code in the Code tab.

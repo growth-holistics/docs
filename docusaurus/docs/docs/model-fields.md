@@ -14,6 +14,11 @@ Each data model in Holistics has two types of field:
 - **Measures**: These are created by using **aggregate functions** (SUM, COUNT, etc) and do not need to pre-define grouping dimension. Instead, the grouping will be added dynamically to the generated SQL when you combine Dimensions and Measures.
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="3006" height="1244" /> -->
+:::info
+In the Business Intelligence (BI) world, the words “metric” and “measure” are often used interchangeably. Some BI tools use the term “metric”, while others use “measure”. However, in general, these terms are intended to convey the same meaning. This makes sense, as the word “metric” is derived from the Greek word “metron”, which translates to “a means of measure”.
+
+In Holistics, we have **both “metric” and “measure”**, where “measure” is defined in a model, while [“metric” is defined at the dataset level](/docs/metrics-in-datasets).
+:::
 
 ## Dimensions
 
