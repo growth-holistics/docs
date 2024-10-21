@@ -3,6 +3,10 @@ title: "Query Model"
 description: "Go beyond what is provided in your database. Use Query Model to encode complex business logic in the modeling layer."
 ---
 
+:::info
+If you are familiar with dimension modeling tools like [dbt](https://www.getdbt.com/) or [Dataform](https://cloud.google.com/dataform), Holistics' query models serve similar purpose to those tools, providing a light weight way to do dimensional modeling. For more details on when to model in dbt vs Holistics, please refer to [this document](/docs/dbt-integration/when-to-model-in-dbt-vs-holistics).
+:::
+
 ## Introduction
 
 When you have duplicate SQL logic in multiple reports, or a slow-running complex SQL query you want to speed up performance, one possible solution is to pre-transform the data and centralize the logic. Query Model is designed to help with that use case.
