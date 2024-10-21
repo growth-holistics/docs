@@ -86,7 +86,7 @@ Model orders {
   }
   measure unique_users {
     type: 'number'
-    definition: @@sql COUNT(DISTINCT {{user_id}}) ;;
+    definition: @sql COUNT(DISTINCT {{user_id}}) ;;
   }
 }
 ```
