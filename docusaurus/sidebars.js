@@ -87,7 +87,29 @@ module.exports = {
       type: "category",
       label: "Connect Database",
       items: [
-        { type: "doc", id: "docs/connect/connect" },
+        {
+          type: "category",
+          label: "Connect Database",
+          link: {
+            type: "generated-index",
+            slug: "/docs/connect/index",
+          },
+          items: [
+            {type: "doc", id: "docs/connect/connect", label: "Quickstart"},
+            {
+              type: "category",
+              label: "Direct Connection",
+              link: { type: "doc", id: "docs/connect/connect-direct" },
+              items: [
+                "docs/connect/ip-whitelisting",
+                "docs/connect/allow-remote-connections",
+              ],
+            },
+            {type: "doc", id: "docs/connect/connect-tunnel"},
+            {type: "doc", id: "docs/connect/create-db-user"},
+            {type: "doc", id: "docs/connect/dont-have-sql-database"},
+          ],
+        },
         { type: "doc", id: "docs/connect/databases-supported" },
         {
           type: "category",
@@ -150,20 +172,19 @@ module.exports = {
             },
           ]
         },
-        { type: "doc", id: "docs/data-source-management" },
+        { type: "doc", id: "docs/data-source-management", label: "Connection Management" },
         {
           type: "category",
-          label: "Direct Connection",
-          link: { type: "doc", id: "docs/connect/connect-direct" },
+          label: "Connection Settings",
+          link: {
+            type: "generated-index",
+            slug: "/docs/connect/settings",
+          },
           items: [
-            "docs/connect/ip-whitelisting",
-            "docs/connect/allow-remote-connections",
+            {type: "doc", id: "docs/connect/query-timeout", label: "Query Timeout"},
+            {type: "doc", id: "docs/connect/settings/enable-holistics-canal"},
           ],
         },
-        { type: "doc", id: "docs/connect/connect-tunnel" },
-        { type: "doc", id: "docs/connect/create-db-user" },
-        { type: "doc", id: "docs/connect/query-timeout" },
-        { type: "doc", id: "docs/connect/dont-have-sql-database" },
       ],
     },
     {
@@ -309,7 +330,6 @@ module.exports = {
           ],
         },
         { type: "doc", id: "docs/data-format" },
-        { type: "doc", id: "docs/data-caching" },
       ]
     },
     {
@@ -504,6 +524,11 @@ module.exports = {
           id: "docs/jobs/job-deduplication",
         },
       ],
+    },
+    {type: "doc", id: "docs/data-caching", label: "Data Caching"},
+    {
+      type: "doc",
+      id: "docs/performance/holistics-canal",
     },
 
 

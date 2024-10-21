@@ -1,5 +1,5 @@
 ---
-title: "Connection Timeout Setting"
+title: "Query Timeout Setting"
 id: query-timeout
 ---
 # Query Timeout
