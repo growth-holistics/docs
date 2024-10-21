@@ -77,11 +77,8 @@ This is the power of metrics in Holistics. They are defined once, and can be reu
 
 But there's a problem with this approach. **The subset of SQL that can appear in the SELECT clause is very limited**, and it’s not enough to express all the metrics that business users want to see. We cannot add WHERE clauses to filter the data, we cannot join with other tables, we cannot add GROUP BY clauses for nested aggregation, etc.
 
-Imagine, what if we can define the metric like this instead? Utilizing the full power of SQL to define the metric logic.
+Imagine, what if we can define the metric like this instead? Utilizing the full power of SQL to define the metric logic:
 
-:::info
-The example code below is **not supported** in Holistics, but to illustrate how the solution would look like in SQL. Please read the next section on how Holistics supports these use cases using AQL.
-:::
 ```sql
 measure number_of_sales_in_last_30_days {
   definition: @sql
@@ -104,6 +101,8 @@ measure sales_value {
   ;;
 }
 ```
+Note that the example code above is **not supported** in Holistics, but to illustrate how the solution would look like in SQL.
+With the introduction of AQL, Holistics **still supports** simple measure definition using SQL, but also allows you to **define these complex aggregation** use cases using **AQL-based metrics**.
 
 ## How are metrics defined in AQL?
 In an ideal world, we would love to define metrics like the above. However, the problem is that SQL is not designed to be a metric definition language. Even though SQL is a declarative language, **it’s still too precise in how it wants the data to be aggregated, joined, and grouped**.

@@ -20,7 +20,7 @@ label               | Specifies how the dimension will appear in the Ready-to-ex
 type                | Specifies the data type you want to apply to the dimension. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`
 description         | Describes the semantic of the dimension
 hidden              | Hides dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
-definition          | Determines how the dimension will be calculated using SQL-based syntax or AML syntax.
+definition          | Determines how the dimension will be calculated using SQL-based syntax or AQL syntax.
 
 ### SQL Definition of Dimension
 

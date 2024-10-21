@@ -40,15 +40,25 @@ Dimensions can also be added manually:
   </video>
 </figure>
 
-Below is the general form of the dimension's syntax:
+Below is the general form of the dimension's syntax. You can define dimension in either SQL or AQL. For more details on how to define dimension with AQL, please refer to [single model dimension](/docs/dimensions-in-datasets#single-model-dimension).
 
 ```jsx
+// SQL-based dimension
 dimension dimension_name {
   label: 'Dimension Label'
   type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
   description: 'Field Description'
   hidden: true|false
   definition: @sql {{ dimension }};;
+}
+
+// AQL based dimension
+dimension dimension_name {
+  label: 'Dimension Label'
+  type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
+  description: 'Field Description'
+  hidden: true|false
+  definition: @aql aql_expression ;;
 }
 ```
 
@@ -107,19 +117,44 @@ To add a Measure in your Data Model:
 </figure>
 
 
+You can define a measure using either SQL or AQL. For more details on how to use AQL to define measure, please refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
+
 ```jsx
+// you can define measure using SQL aggregation functions
 measure measure_name {
 	label: 'Measure Name'
 	type: 'number' | 'date' | 'datetime'
 	definition: @sql count( {{ dimension }} );;
  }
 
+// alternatively, you can explicitly use `aggregation_type` to declare the aggregation
 measure measure_name {
 	label: 'Measure Name'
 	type: 'number | date | datetime'
 	definition: @sql {{ dimension }};;
 	aggregation_type: 'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'
  }
+
+// you can also use AQL instead of SQL for measure definition
+measure total_orders {
+  label: 'Total Orders'
+  type: 'number'
+  definition: @aql count(orders.id) ;;
+}
+
+// AQL measure allows more complex use case not available in SQL measure, such as percent
+// of total use case below
+measure total_orders_of_all_countries {
+  label: 'Total Orders of all Countries'
+  type: 'number'
+  definition: @aql orders.total_orders | of_all(countries) ;;
+}
+
+measure country_orders_pct {
+  label: 'Country Orders Pct'
+  type: 'number'
+  definition: @aql orders.total_orders * 1.0 / orders.total_orders_of_all_countries ;;
+}
 ```
 
 ### When to use measures
