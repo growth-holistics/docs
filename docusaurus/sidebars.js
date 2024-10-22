@@ -359,11 +359,18 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Aggregations & Metrics",
+      label: "Non and Semi-Additive Metrics",
+      items: [
+        "docs/modeling/non-additive-metrics",
+        "as-code/guides/aql-semi-additive-calculation",
+      ]
+
+    },
+    {
+      type: "category",
+      label: "Multiple-aggregations Metrics",
       items: [
         "as-code/guides/aql-percent-of-total",
-        "as-code/guides/aql-cross-model-calculation",
-        "as-code/guides/aql-semi-additive-calculation",
         "as-code/guides/aql-nested-aggregation",
         "as-code/guides/aql-rank",
       ]
@@ -372,6 +379,7 @@ module.exports = {
       type: "category",
       label: "Analytics Reusability Use Cases",
       items: [
+        "as-code/aml/reusability-guide",
         "as-code/guides/const-reuse-sql-definitions",
         "as-code/guides/extend-role-playing-dimension",
         "as-code/guides/extend-metric-store",
@@ -848,7 +856,6 @@ module.exports = {
       label: "AML Reusability",
       link: { type: "doc", id: "as-code/aml/reusability-overview" },
       items: [
-        "as-code/aml/reusability-guide",
         "as-code/aml/constant",
         "as-code/aml/func",
         "as-code/aml/extend",

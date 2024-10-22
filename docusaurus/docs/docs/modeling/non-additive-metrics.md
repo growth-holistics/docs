@@ -1,5 +1,5 @@
 ---
-title: "Handling Non-additive Metrics"
+title: "Handle Non-additive Metrics"
 description: How Holistics deals with additive and non-additive metrics
 slug: /docs/non-additive-metrics
 ---

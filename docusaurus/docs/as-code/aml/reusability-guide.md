@@ -4,7 +4,7 @@ description: "Guide to utilize AML's Reusability Features"
 ---
 
 # AML Reusability Guide
-AML provides several features to reuse code and logic across different objects, improving maintainability and efficiency in analytics development. Almost _anything_ created in AML can be defined once and reused by any other AML object.
+[AML](/as-code/aml/) provides several features to reuse code and logic across different objects, improving maintainability and efficiency in analytics development. Almost _anything_ created in AML can be defined once and reused by any other AML object.
 
 For example:
 * [Create a chart once and use it in multiple dashboards](/docs/canvas-dashboard/reusable-components)
