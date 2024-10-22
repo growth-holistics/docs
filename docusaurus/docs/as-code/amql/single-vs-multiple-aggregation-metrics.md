@@ -24,7 +24,7 @@ Try to determine the relationships between aggregations and follow table below:
 | --- | --- | --- |
 | Simple/scalar combinations `(+/-/*/:)`? | Average Price of Product:<br/><code>sum(products.price) / count(products.id)</code> | Just write them normally e.g. `metric_a / metric_b` |
 | Related through some conditions | Bank balance:<br/><code>sum(balances.bank_balance) \| where(dim_dates.date == max(balances.record_date))</code> | Follow [Semi-additive calculation](/as-code/guides/aql-semi-additive-calculation) |
-| Calculated in different subgroups | Percent of total:<br/><code>(order_items.total_sales\*1.0) / (order_items.total_sales \| of_all(order_items))</code> | Use [of_all](/as-code/reference/of_all) function with specific dimensions |
+| Calculated in different subgroups ([Level of Detail](/as-code/amql/level-of-detail))| Percent of total:<br/><code>(order_items.total_sales\*1.0) / (order_items.total_sales \| of_all(order_items))</code> | Use [of_all](/as-code/reference/of_all) function with specific dimensions |
 | Nested aggregations | Average of monthly sign-ups:<br/><code>users \| group(month(users.sign_up_at)) \| select(count(users.id)) \| avg()</code> | Follow [Create Nested Aggregation](/as-code/guides/aql-nested-aggregation) |
 
 Once the relationship between aggregations are clear, you can refer back to [Single-aggregation metrics](/as-code/amql/single-vs-multiple-aggregation-metrics#single-aggregation-metrics) to work on each independent aggregation.
