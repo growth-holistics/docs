@@ -75,7 +75,7 @@ GROUP BY category
 
 This is the power of metrics in Holistics. They are defined once, and can be reused across different contexts, ensuring consistency and accuracy in your reports and dashboards.
 
-But there's a problem with this approach. **The subset of SQL that can appear in the SELECT clause is very limited**, and it’s not enough to express all the metrics that business users want to see. We cannot add WHERE clauses to filter the data, we cannot join with other tables, we cannot add GROUP BY clauses for nested aggregation, etc.
+But there's a problem with this approach. **The subset of SQL that can appear in the SELECT clause is [very limited](https://www.holistics.io/blog/metrics-deserve-better-composition/#composition-in-sql)**, and it’s not enough to express all the metrics that business users want to see. We cannot add WHERE clauses to filter the data, we cannot join with other tables, we cannot add GROUP BY clauses for nested aggregation, etc.
 
 Imagine, what if we can define the metric like this instead? Utilizing the full power of SQL to define the metric logic:
 
