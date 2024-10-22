@@ -34,12 +34,24 @@ In the first case, the type of const variable is **automatically inferred** from
 ```tsx
 const a = 'hello' // a's type is String
 const b = 2 // b's type is Number
+const signup_threshold = 0.6  // signup_threshold's type is Number
 
 // Explicit type declaration
 String c = 'world'
 Number d = 2.5 + b // 4.5
 Int e = 3
+
+// Use the constant with string interpolation
+Dataset my_dataset {
+  metric count {
+    definition: @aql count(*) | where users.signup_threshold < ${signup_threshold} ;;
+  }
+}
 ```
+
+:::tip
+[String interpolation](/as-code/aml/string-interpolation) is a common way to reuse basic constant types.
+:::
 
 ### Lists and dictionaries
 
