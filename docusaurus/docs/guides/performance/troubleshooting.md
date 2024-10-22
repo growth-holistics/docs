@@ -72,6 +72,8 @@ Possible causes:
     * You are physically distant from Holistics Data Center -> You can [migrate to a Holistics Data Center](/docs/data-centers#migrating-to-another-region) that is physically closer to you.
     * And/or your Modeling code is large
 
+For the cases where your Modeling code is large or complex, Holistics is continuously improving to make this "Loading" step faster.
+
 In any case, you can reach out to us at support@holistics.io and share with us:
 * The URL of the page you are visiting
 * The title of the Report or Dashboard that is taking too long at **Loading** status
