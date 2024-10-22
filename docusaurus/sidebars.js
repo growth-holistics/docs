@@ -95,7 +95,7 @@ module.exports = {
             id: "docs/connect/connect",
           },
           items: [
-            {type: "doc", id: "docs/connect/connect", label: "Quickstart"},
+            { type: "doc", id: "docs/connect/connect", label: "Quickstart" },
             {
               type: "category",
               label: "Direct Connection",
@@ -105,9 +105,9 @@ module.exports = {
                 "docs/connect/allow-remote-connections",
               ],
             },
-            {type: "doc", id: "docs/connect/connect-tunnel"},
-            {type: "doc", id: "docs/connect/create-db-user"},
-            {type: "doc", id: "docs/connect/dont-have-sql-database"},
+            { type: "doc", id: "docs/connect/connect-tunnel" },
+            { type: "doc", id: "docs/connect/create-db-user" },
+            { type: "doc", id: "docs/connect/dont-have-sql-database" },
           ],
         },
         { type: "doc", id: "docs/connect/databases-supported" },
@@ -181,8 +181,8 @@ module.exports = {
             slug: "/docs/connect/settings",
           },
           items: [
-            {type: "doc", id: "docs/connect/query-timeout", label: "Query Timeout"},
-            {type: "doc", id: "docs/connect/settings/enable-holistics-canal"},
+            { type: "doc", id: "docs/connect/query-timeout", label: "Query Timeout" },
+            { type: "doc", id: "docs/connect/settings/enable-holistics-canal" },
           ],
         },
       ],
@@ -237,10 +237,10 @@ module.exports = {
         "docs/modeling/metrics-in-datasets",
         "as-code/amql/single-vs-multiple-aggregation-metrics",
         "as-code/amql/level-of-detail",
-        "docs/modeling/non-additive-metrics"
+        "as-code/guides/aql-cross-model-calculation"
       ]
     },
-    { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dimensions" },
+    { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dataset Dimensions" },
     'docs/data-exploration',
     {
       type: "category",
@@ -532,7 +532,7 @@ module.exports = {
         },
       ],
     },
-    {type: "doc", id: "docs/data-caching", label: "Data Caching"},
+    { type: "doc", id: "docs/data-caching", label: "Data Caching" },
     {
       type: "doc",
       id: "docs/performance/holistics-canal",
