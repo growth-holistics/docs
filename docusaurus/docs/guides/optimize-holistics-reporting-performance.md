@@ -6,8 +6,9 @@ Since Holistics runs all of the calculations against your database, your reports
 
 While we are continuously working on improving Holistics's performance, you can also use the following tips to optimize your datasets, reports and dashboards. 
 
-:::info Related resources
-Click [here](/guides/performance/optimizations) to see the central page of Performance Guides.
+## Troubleshooting
+:::tip Important
+Click [here](/guides/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
 :::
 
 ## Optimize the underlying datasets and models
@@ -36,6 +37,9 @@ When you open a dashboard without cache or refresh a dashboard, each widget will
 Besides, [Drill-Through](/docs/drill-through.md) is a great way to provide additional details without jamming more visuals onto the current dashboard.
 
 Therefore, it is advisable to have **maximum 10 - 15 widgets** per dashboard for better report performance. This will also make your dashboards easier to navigate.
+
+## Optimize your Data Warehouse
+Please refer to this [doc](/docs/investigate-and-troubleshoot-dw-issues#improvement-methods).
 
 ## Report poor performance incidents with Holistics
 If you believe the above steps are not the underlying causes of your performance issues, feel free to reach out to our support team. It is helpful to refer to this document on [Best practices when reporting slow-running queries](/guides/jobs/slow-jobs-support) when creating a support ticket.

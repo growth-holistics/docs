@@ -48,7 +48,7 @@ This is often the most effective and sustainable way to optimize your Job Queue.
 Slow queries/reports are often the biggest culprit that occupies and blocks your Job Workers.
 Thus, optimizing the slow queries/reports will help your Job Queue performance tremendously.
 Please refer to our documentations on optimizing reports:
-1. [Optimizing database execution](report-performance#query-taking-a-long-time-to-run-on-your-database)
+1. [Optimizing database execution](/docs/investigate-and-troubleshoot-dw-issues#improvement-methods)
 2. [Tips to improve reporting performance](/guides/optimize-holistics-reporting-performance)
 
 ### Cancel Running Jobs

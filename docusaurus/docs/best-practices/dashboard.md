@@ -53,8 +53,9 @@ Moreover, Holistics provides some visualization types by default for common anal
 
 ### Performance Tips
 
-:::info Related resources
-Click [here](/guides/performance/optimizations) to see the central page of Performance Guides.
+#### Troubleshooting
+:::tip Important
+Click [here](/guides/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
 :::
 
 #### Reduce number of widgets

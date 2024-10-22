@@ -91,8 +91,8 @@ module.exports = {
           type: "category",
           label: "Connect Database",
           link: {
-            type: "generated-index",
-            slug: "/docs/connect/index",
+            type: "doc",
+            id: "docs/connect/connect",
           },
           items: [
             {type: "doc", id: "docs/connect/connect", label: "Quickstart"},
@@ -483,15 +483,21 @@ module.exports = {
     {
       type: "category",
       label: "Performance Optimization",
+      link: {
+        type: "doc",
+        id: "guides/performance/optimizations",
+      },
       items: [
         "guides/performance/optimizations",
-        "docs/performance/report-running-mechanism",
         {
           type: "category",
           label: "Troubleshooting",
+          link: {
+            type: "doc",
+            id: "guides/performance/troubleshooting",
+          },
           items: [
             "guides/performance/troubleshooting",
-            "docs/report-performance",
             "docs/investigate-and-troubleshoot-dw-issues",
           ]
         },
@@ -499,6 +505,7 @@ module.exports = {
         "guides/jobs/slow-jobs-support",
       ]
     },
+    "docs/performance/report-running-mechanism",
     {
       type: "category",
       label: "Job Queues and Workers",

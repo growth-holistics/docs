@@ -2,11 +2,19 @@
 title: 'Performance Troubleshooting'
 ---
 
+:::tip Central Doc
+Visit [Performance Optimizations](/guides/performance/optimizations) to see the central doc on Performance.
+:::
+
 ## A. "My report takes too long to load"
-Try to narrow down to symptom B, C, or E.
+Try to narrow down to symptom B, C, E, or F.
 
 ## B. "My report takes too long at **Pending** status"
-### Cause(s):
+<img alt="performance-perf-pending" title="performance-perf-pending" src="https://cdn.holistics.io/product/performance-perf-pending-20241022-342.png" width="1734" height="776" />
+
+<img alt="performance-perf-pending3" title="performance-perf-pending3" src="https://cdn.holistics.io/product/performance-perf-pending3-20241022-345.png" width="1734" height="776" />
+
+### Causes:
 * Your Report [job queue](/docs/job-queues-and-workers) is overloaded
 * And/or this user has reached their [Per-user Report Job Limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user)
 ### Resolution:
@@ -19,12 +27,15 @@ Try to narrow down to symptom B, C, or E.
     * Adjust [Unused Job Timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs)
 
 ## C. "My report takes too long at **Running query...** status"
-### Cause(s):
+<img alt="performance-perf-running" title="performance-perf-running" src="https://cdn.holistics.io/product/performance-perf-running-20241022-344.png" width="1734" height="776" />
+
+### Causes:
 * The query execution is taking long on your Data Warehouse
     -> Go to section D
-* The query result is too big and hence it is slow to fetch the result to Holistics -> Try to
+* And/or the query result is too big and hence it is slow to fetch the result to Holistics -> Try to
     * [Migrate to a Holistics Data Center](/docs/data-centers#migrating-to-another-region) that is physically closer to your Data Warehouse
     * [Reduce the number of data points](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-data-points-on-a-report)
+    * [Enable Holistics Canal](/docs/connect/settings/enable-holistics-canal)
 ### Notes:
 * How to validate the cause?
     * Compare Holistics Job Logs against your Data Warehouse logs. (Holistics Job Logs are accessible in [Job Monitoring page](/docs/job-monitoring#monitoring-jobs))
@@ -36,17 +47,37 @@ Try to narrow down to symptom B, C, or E.
 * The query is costly/complex and hence it is slow by itself
     * -> Check the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](#checking-executionquery-plan-on-data-warehouse)
     * Possible optimizations:
-      * Pre-aggregate data
-      * Use [Query Parameters](/docs/query-parameters) to push down predicates and utilize database indexing more efficiently.
+      * Pre-aggregate data, either manually or by using Holistics [Aggregate Awareness](/docs/aggregate-awareness/overview)
+      * Use [Query Parameters](/docs/query-parameters) to push down predicates and utilize database indexing more efficiently
       * Add indexes/clustering/partitioning on the Data Warehouse. [Learn more](#indexingclusteringpartitioning)
 * The Data Warehouse is overloaded
     * -> Increase resources (e.g. CPU, Memory) of the Data Warehouse
 
+Head over to [Investigate and troubleshoot data warehouse issues](/docs/investigate-and-troubleshoot-dw-issues) for detailed instructions on how to deal with this issue.
+
 ## E. "My report takes too long at **Processing result** status"
+<img alt="performance-perf-process-result" title="performance-perf-process-result" src="https://cdn.holistics.io/product/performance-perf-process-result-20241022-346.png" width="1734" height="776" />
+
 * The query result is too big and hence it is slow to fetch the result to Holistics
     -> Try to [Reduce the number of data points](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-data-points-on-a-report)
+* [Enable Holistics Canal](/docs/connect/settings/enable-holistics-canal)
 
-## F. "My users complain about performance but I don't know where to start"
+## F. "My report takes too long at **Loading** status"
+<img alt="performance-perf-loading" title="performance-perf-loading" src="https://cdn.holistics.io/product/performance-perf-loading-20241022-341.png" width="1734" height="776" />
+
+Possible causes:
+* Holistics is taking long to perform pre-processing on your report. Usually, this is because your Modeling code is large or complex.
+* The browser is taking long to communicate with Holistics servers, typically because:
+    * Of your internet connection
+    * You are physically distant from Holistics Data Center -> You can [migrate to a Holistics Data Center](/docs/data-centers#migrating-to-another-region) that is physically closer to you.
+    * And/or your Modeling code is large
+
+In any case, you can reach out to us at support@holistics.io and share with us:
+* The URL of the page you are visiting
+* The title of the Report or Dashboard that is taking too long at **Loading** status
+* The duration of the **Loading** status
+
+## G. "My users complain about performance but I don't know where to start"
 Use [Job Performance Analytics](/docs/job-monitoring#job-performance-analytics)
 
 
@@ -56,17 +87,3 @@ If:
 * Or the suggested solutions do not work for you
 
 Please reach out to [Support for Slow Jobs](/guides/jobs/slow-jobs-support).
-
-## Appendix
-### Checking execution/query plan on Data Warehouse
-* Tips:
-  * You can find the Executed Query in the bottom section of an expanded widget, or in your Job Logs
-  * You can run `EXPLAIN ANALYZE` directly in Holistics SQL Editor with option `Non-select query` enabled
-* References:
-  * [Postgresql](https://www.postgresql.org/docs/current/sql-explain.html)
-  * [BigQuery](https://cloud.google.com/bigquery/docs/query-plan-explanation)
-  * [Snowflake](https://docs.snowflake.com/en/sql-reference/sql/explain)
-  * [Redshift](https://docs.aws.amazon.com/redshift/latest/dg/r_EXPLAIN.html)
-  * [Athena](https://docs.aws.amazon.com/athena/latest/ug/athena-explain-statement.html)
-
-### Indexing/Clustering/Partitioning
