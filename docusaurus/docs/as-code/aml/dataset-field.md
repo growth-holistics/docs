@@ -8,13 +8,12 @@ This documentation assumes you are familiar with the following concepts:
 - [Dimension in Dataset](/docs/dimensions-in-datasets)
 - [Metrics introduction](/docs/what-is-a-metric)
 - [Cross-model Reference](/as-code/amql/cross-model-reference)
-- [Cross-model Calculations](/as-code/guides/aql-cross-model-calculation)
 :::
 
 
 ## Introduction
 
-To enable [cross-model calculations](/as-code/guides/aql-cross-model-calculation) and have a logical structure for the analytics codebase, we can also create **Dimensions** and **Metrics** within a Dataset:
+To enable [cross-model calculations](/as-code/amql/cross-model-reference) and have a logical structure for the analytics codebase, we can also create **Dimensions** and **Metrics** within a Dataset:
 
 - **Dataset Dimension** is analogous to Model Dimension
 - **Dataset Metric** is analogous to Model Measure. However, Dataset Metric has more functionalities than Model Measure.
@@ -34,7 +33,7 @@ type                | Specifies the data type you want to apply to the dimension
 description         | Describes the semantic of the dimension
 hidden              | Hides the dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature**
 model               | Specifies the **source model** of the cross-model reference. The dimension will also appear under this model in the exploration UI.
-definition          | Determines how the dimension will be calculated using SQL-based syntax or AML syntax.
+definition          | Determines how the dimension will be calculated using SQL-based syntax or [AQL](/as-code/aql/) syntax.
 
 ### Example of Dataset Dimension Definition
 
