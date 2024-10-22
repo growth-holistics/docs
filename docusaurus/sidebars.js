@@ -368,7 +368,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Multiple-aggregations Metrics",
+      label: "Multiple-aggregation Metrics",
       items: [
         "as-code/guides/aql-percent-of-total",
         "as-code/guides/aql-nested-aggregation",
