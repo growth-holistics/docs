@@ -193,7 +193,7 @@ Here is the general rule of thumb to help you decide whether to turn on Model Pe
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Typically, when you filter on a query model, the filtering happens as follow:
+Typically, when you filter on a query model, the filtering happens as follows:
 1. Holistics executes the SQL of the model without filter, and returns a result set
 2. Filter condition is applied **on the result set**
 

@@ -4,6 +4,11 @@ description: "Query Parameters allow passing user inputs directly into modeling 
 slug: /docs/query-parameters
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+
+## Introduction
 
 <video src="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4" width="85%" autoplay="autoplay" muted loop controls>
 
@@ -12,238 +17,248 @@ slug: /docs/query-parameters
   and watch it with your favorite video player!
 </video>
 
-## Introduction
 
-When creating analytics queries, we often want the SQL query to be more dynamic based on user input. This allows for building complex analytics queries, reusing queries, and improving query performance.
+By default, when you filter data when exploring a data model via the Exploration UI or via a Dashboard, what happens behind the scene is as follows:
 
-Holistics now offers the "**Query Parameters**" feature that supports this functionality. Query Parameters allow business users or end-users to apply values to a dashboard filter, which are then passed into the SQL definition of a model at runtime.
+1. Your model is compiled into a full SQL statement. 
+2. The SQL is run against your database and returns a result set
+3. The filtering condition is applied **on the result set**, and the final result is displayed to you.
 
-## How to set up Query Parameters
-:::tip Knowledge Checkpoint
-Query Parameters syntax can only be used in **`SQL definitions of a Query Model`**. To use it for **Dimensions/Measures** please check: [Set up Dynamic Dimension with Parameters?](#set-up-dynamic-dimension-with-parameters)
-:::
+However, there are cases in which you require the filtering condition to be **included in the model's SQL in step 1** instead of being applied only in step 3. 
 
-Assume you have a model called `orders_listing` with a fixed condition on the `created_at` column, as shown below:
+## Example use cases
 
-```jsx
-Model orders_listing {
+- To draw a histogram representing the revenue distribution of customers from city X, you will need to calculate revenues of customers from city X first, and then have a second aggregation to group their revenue values into various bins and calculate bin size. The filter condition `WHERE city = 'X'` needs to be included in the first aggregation.
+
+- In an international company, to calculate and display monetary values (like revenue) in different currencies, it is intuitive to allow end-users to freely insert exchange rate into the calculation from the familiar dashboard interface. With only static SQL, you will need to aggregate the revenue into one currency and then cross-join the result with an exchange rates table to intentionally create a "fan-out" situation. This is often a computationally expensive operation.
+
+These complex analytics use cases can now be solved efficiently with Holistics's **Query Parameters** feature.
+
+## How it works
+
+For example, you have an `order_items_aggr` model which counts how many orders have a certain number of items:
+
+<Tabs defaultValue="queryparam"
+values={[
+  {label: "With Query Parameter", value: 'queryparam'},
+  {label: "No Query Parameter", value: 'default'},
+]}>
+
+<TabItem value="default">
+
+```jsx title=order_items_aggr.model.aml
+Model order_items_aggr {
+  ...
   query: @sql
-    WITH orders_partitioned AS (
-      SELECT *
-      FROM orders
-      WHERE
-        orders.created_at > '2023-01-01'   <-- we want to make this dynamic
-      GROUP BY 1
+    with aggr as (
+      select
+        oi.order_id
+        , count(*) as items_count
+      from ecommerce.order_items  oi
+      left join ecommerce.orders o on oi.order_id = o.id
+      
+      group by 1
     )
-    SELECT *
-    FROM orders_partitioned
+
+    select
+      items_count
+      , count(*) as orders_count
+    from aggr
+    group by 1
+  ;;
+}
+```
+</TabItem>
+
+<TabItem value="queryparam">
+
+```jsx title=order_items_aggr.model.aml
+Model order_items_aggr {
+  ...
+  query: @sql
+    with aggr as (
+      select
+        oi.order_id
+        , count(*) as items_count
+      from ecommerce.order_items  oi
+      left join ecommerce.orders o on oi.order_id = o.id
+      where {% filter(order_date_param) %} o.created_at {% end %}
+      group by 1
+    )
+
+    select
+      items_count
+      , count(*) as orders_count
+    from aggr
+    group by 1
   ;;
 
-  dimensions { ... }
-  measures { ... }
+  // Query param declaration
+  param order_date_param {
+    label: 'Order Created At'
+    type: 'datetime'
+  }
 }
 ```
+</TabItem>
+</Tabs>
 
-Setting up Query Parameters involve three steps:
-1. Define Parameters in the Model
-2. Modify your Query to use Parameters
-3. Use Parameters via a Dashboard Filter
+If you only want to check orders created on the date `'2024-10-01'`, by default this is not possible because the final model does not have an "Order Created At" field to filter on. With Query Parameters, you can insert the filter condition inside the SQL:
 
-### 1. Define Parameters in the Model
+<Tabs defaultValue="queryparam"
+values={[
+  {label: "With Query Parameter", value: 'queryparam'},
+  {label: "No Query Parameter", value: 'default'},
+]}>
 
-Within your model, define a field called `param` similar to how you define a dimension or measure. The param can be one of the following types:
+<TabItem value="default">
 
-- Text
-- Number
-- Date
-- DateTime
-- True/False
+```sql
+# order_items_aggr model
+with order_items_aggr as (
+  with aggr as (
+      select
+        oi.order_id
+        , count(*) as items_count
+      from ecommerce.order_items  oi
+      left join ecommerce.orders o on oi.order_id = o.id
+      
 
-For example:
-```jsx
-param created_at_param {
-  label: 'Created At'
-  type: 'date'
-}
-```
 
-### 2. Modify your Query to use Parameters
+      group by 1
+    )
 
-Incorporate the parameter into your query using the following syntax:
-```jsx
-{% filter(param) %} column name {% end %}
-```
-
-Then replace the `param` and `column name` with your:
-
-- param that defined in Step 1
-- and the column to which you want to apply the filter.
-
-For example, the orginal query:
-
-```jsx
-WHERE orders.created_at > '2023-01-01'
-```
-
-will be rewritten as:
-
-```jsx
-WHERE {% filter(created_at_param) %} orders.created_at {% end %}
-```
-
-The complete query will look like this:
-
-```jsx
-WITH orders_partitioned AS (
-  SELECT *
-  FROM orders
-  WHERE
-		{% filter(created_at_param) %} orders.created_at {% end %}
-  GROUP BY 1
+    select
+      items_count
+      , count(*) as orders_count
+    from aggr
+    group by 1 
 )
-SELECT *
-FROM orders_partitioned
+
+select
+  items_count,
+  orders_count
+from order_items_aggr 
+# Not possible to filter orders by date
 ```
 
-### 3. Use Parameters via a Dashboard Filter
+</TabItem>
 
-The final step involve:
+<TabItem value="queryparam">
 
-- Adding our model to a dataset
-- Creating a report based on the model
-- **Creating a filter in the dashboard that maps to that parameter**
+```sql
+# order_items_aggr model
+with order_items_aggr as (
+  with aggr as (
+      select
+        oi.order_id
+        , count(*) as items_count
+      from ecommerce.order_items  oi
+      left join ecommerce.orders o on oi.order_id = o.id
+      
+      # date filter from dashboard is applied INSIDE of the CTE
+      where date(o.created_at) = '2024-10-01'
+      group by 1
+    )
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/query-param/add-filter-1.png" width="2000" height="1847" />
+    select
+      items_count
+      , count(*) as orders_count
+    from aggr
+    group by 1 
+)
 
-Example: The “**Created At**” param in the “Orders Listing” report is mapped using this filter
+select
+  items_count,
+  orders_count
+from order_items_aggr 
 
-The final result is a filtered report with the value "July 2023”
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/query-param/example.png" width="2000" height="1495" />
-
-## How SQL is generated?
-When using the filter syntax in your query, Holistics automatically generates SQL based on the filter logic defined in the dashboard.
-
-For example:
-
-```jsx
-WHERE {% filter(created_at_param) %} u.created_at {% end %}
 ```
 
-… will be translated to the following SQL when executed:
-<table>
-  <tr>
-    <th>Dashboard filter</th>
-    <th>Generated SQL (simplified)</th>
-  </tr>
-  <tr>
-    <td>before 2023</td>
-    <td>WHERE u.created_at &lt; 2023-01-01</td>
-  </tr>
-  <tr>
-    <td>between 2023-2024</td>
-    <td>WHERE u.created_at ≥ 2023-01-01 AND u.created_at &lt; 2024-01-01</td>
-  </tr>
-  <tr>
-    <td>user choose nothing</td>
-    <td>WHERE 1 = 1</td>
-  </tr>
-</table>
+</TabItem>
+</Tabs>
 
-In the last case, if the user does not select any filter value, Holistics removes the filter and uses an always true expression (1 = 1).
+In the following section, we will walk you through the steps to set up and use query parameters.
 
-:::tip TIP
-The filter tag `{% filter %}` is designed to be optional. If no filter values are provided, it will entirely skip the filter instead of requiring a value.
+## Set up 
+
+To use Query Parameters in your analytics setup, you need to declare it in the Query Model first, and then (optionally) link your dashboard filters to the Query Parameters.
+
+### 1. Declare Query Parameters in Query Model
+
+To use Query Parameters in a Query Model, you will need to:
+1. Declare the parameters in the model definition with `param` parameter
+2. Incorporate the query parameter in the main SQL using the `{% filter(param) %} column_name {% end %}` expression as "placeholder" for the incoming filter.
+
+In the example above, we have the following model definition:
+
+```jsx title=order_items_aggr.model.aml
+Model order_items_aggr {
+  ...
+  // Query param declaration
+  param order_date_param {
+    label: 'Order Created At'
+    type: 'datetime'
+  }
+
+  query: @sql
+    with aggr as (
+      select
+        oi.order_id
+        , count(*) as items_count
+      from ecommerce.order_items  oi
+      left join ecommerce.orders o on oi.order_id = o.id
+
+      // Placeholder for end-user filter
+      where {% filter(order_date_param) %} o.created_at {% end %}
+      group by 1
+    )
+
+    select
+      items_count
+      , count(*) as orders_count
+    from aggr
+    group by 1
+  ;;
+}
+```
+
+When you include your model in a dataset, you will see the parameter appears under the **Fields** list. You can drag it into the **Conditions** area, and use it similarly to how you use a filter with normal fields.
+
+<video src="https://cdn.holistics.io/docs/query-param/query-param-setup.mp4" width="85%" autoplay="autoplay" muted loop controls>
+
+ Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/query-param/query-param-setup.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+
+:::tip
+The full list of Query Model's parameters is documented in the [AML Models - Query Model](https://docs.holistics.io/as-code/aml/query-model) reference page.
 :::
 
-## Set up Suggestion Values for Parameters
+### 2. Link Dashboard Filters to Query Parameters
 
-When creating a parameter, you might notice that the parameter does not have any suggested values. To provide a list of suggestions, you need to set up suggestion values at the dashboard-filter level.
+If you need to interact with a Query Parameter from a dashboard, the process is similar to how you create a filter from a dataset field:
 
-To do this:
+<video src="https://cdn.holistics.io/docs/query-param/query-param-dashboard-filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
 
-1. The **`Field`** input should refer to a normal dimension (not a parameter) to fetch the list of suggestions.
-2. Map the filter to the parameter in the **`Update Reports`** section.
+ Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/query-param/query-param-dashboard-filter.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/query-param/add-filter-2.png" width="2000" height="2079" />
 
-Example: The suggestion list is derived from the "Product" dimension, and the chosen value is passed to the "Product Param" parameter.
+## Advanced Use Case: Dynamic Dimension Selection
 
-## Set up Dynamic Dimension with Parameters
-Assuming that you have a model `model_with_2_dims` with 2 dimensions: `dim1` and `dim2`. You want your users to be able choose an option from a few selected values, then dynamically select `dim1` or `dim2` based on that input during runtime.
+Assuming that you have a model with two dimensions: `dim1` and `dim2`, and you want to use a dashboard filter to dynamically choose `dim1` or `dim2` to include in your calculation. This can be implemented using Query Parameter and the `CASE` statement as follows:
 
-```jsx
-Model model_with_2_dims {
-  dimension dim1 { ... }
-  dimension dim2 { ... }
-}
-```
 
-This can be done following in four steps:
-1. Create a query model with a parameter
-2. Add the dynamic dimension
-3. Add the parameter to the SQL query
-4. Add the query model to the dataset
-
-### 1. Create a query model with a parameter
-You need to create a new query model to contain the parameter and the dynamic dimension. Then define a parameter to be exposed to end users:
-
-```jsx
+```jsx title=model_with_dynamic_dim.model.aml
 Model model_with_dynamic_dim {
   type: 'query'
   label: 'Model with dynamic dim'
-  description: ''
-  data_source_name: 'my_ds'
-  owner: 'my_email'
-
-  param dimension_choice {
-    label: 'Selected Dimension'
-    type: 'text'
-    allowed_values: ["choice1", "choice2"]
-  }
-}
-```
-
-### 2. Add the dynamic dimension
-```jsx
-Model model_with_dynamic_dim {
-  // ...
-  dimension dynamic_dimension {
-    label: 'Dynamic Dimension'
-    type: 'text'
-    hidden: false
-    definition: @sql {{ #SOURCE.dynamic_dimension }};;
-  }
-}
-```
-
-### 3. Add the parameter to the SQL query
-```jsx
-Model model_with_dynamic_dim {
-  query: @sql
-    select CASE
-        WHEN {% filter(dimension_choice) %} 'choice1' {% end %} THEN dim1
-        WHEN {% filter(dimension_choice) %} 'choice2' {% end %} THEN dim2
-        ELSE 'unknown'
-    END as dynamic_dimension
-    from {{ #model_with_2_dims }}
-  ;;
-}
-```
-
-Notice the original model with 2 dimensions in the from clause of the SQL query.
-
-### 4. Add the query model to the dataset
-You can now just add the `model_with_dynamic_dim` to the orginal dataset that contains `model_with_2_dims` and your users can now use the dynamic dimension!
-
-The full code for the `model_with_dynamic_dim` is as followed:
-```jsx
-Model model_with_dynamic_dim {
-  type: 'query'
-  label: 'Model with dynamic dim'
-  description: ''
-  data_source_name: 'my_ds'
-  owner: 'my_email'
+  ...
 
   param dimension_choice {
       label: 'Selected Dimension'
@@ -269,27 +284,18 @@ Model model_with_dynamic_dim {
 }
 ```
 
-## FAQs
+After that, you can create a dashboard filter from the `dimension_choice` Query Parameter. Depending on the choice, either `dim1` or `dim2` will be selected thanks to the `CASE` statement.
 
-### Can we make the behavior of **`{% filter %}`** required by default, rather than optional?
 
-This use case is currently under development. Please reach out to us for updates on its progress.
-### How can I use multiple values for the filter?
 
-The **`{% filter %}`** syntax automatically supports multiple values selection.
+<!-- TODO: By default users need to manually input query param values. If you want users to be able to select from some pre-defined values, you can map a filter to a Query Parameter as follows: -->
 
-For example:
-<table>
-    <tr>
-    <th>Dashboard filter</th>
-    <th>Generated queries (simplified)</th>
-    </tr>
-    <tr>
-        <td>is one</td>
-        <td>WHERE column = 'one'</td>
-    </tr>
-    <tr>
-        <td>one, two, three</td>
-        <td>WHERE column in ('one', 'two', 'three')</td>
-    </tr>
-    </table>
+
+<!-- TODO: Rephrase these parts if necessary 
+
+### Behavior of `{% filter %}` is currently optional
+
+### Multiple filter values is automatically handled
+-->
+
+

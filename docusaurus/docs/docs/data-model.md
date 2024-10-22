@@ -112,7 +112,7 @@ To initiate the sync, navigate to **Modeling 4.0 > Your Data Model > <span style
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/refresh-model.png" width="2480" height="700"/>
 
-The effect of this sync is as follow:
+The effect of this sync is as follows:
 
 - When you **add a new table column**, a new corresponding model field will be added in the model
 - When you **delete a table column**, the corresponding model field will be still remain, but Holistics will through an error if you include the field in an exploration.

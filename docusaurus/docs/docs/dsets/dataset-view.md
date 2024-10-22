@@ -57,7 +57,7 @@ The following properties are accepted in the view definition:
   - `group`: within a model, this is used to create a group of fields.
 - `group`: to create a group containing other objects, like `model` and `metric`.
 
-The hierarchy of the properties can be visualized as follow:
+The hierarchy of the properties can be visualized as follows:
 
 ```
 Dataset
@@ -88,7 +88,7 @@ Dataset
 
 ### Syntax
 
-Suppose we have the following models and datasets setup as follow:
+Suppose we have the following models and datasets setup as follows:
 
 <details>
 <summary><b>Setup</b></summary>
