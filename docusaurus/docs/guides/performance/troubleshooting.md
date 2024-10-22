@@ -39,17 +39,17 @@ Try to narrow down to symptom B, C, E, or F.
 ### Notes:
 * How to validate the cause?
     * Compare Holistics Job Logs against your Data Warehouse logs. (Holistics Job Logs are accessible in [Job Monitoring page](/docs/job-monitoring#monitoring-jobs))
-    * Compare against the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](#checking-executionquery-plan-on-data-warehouse)
+    * Compare against the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](/docs/investigate-and-troubleshoot-dw-issues#run-explain-analyze-on-slowsuspected-queries)
     * Try downloading the data from the Data Warehouse console and time the download
 
 ## D. "My query takes too long to run on the Data Warehouse"
 ### Cause(s):
 * The query is costly/complex and hence it is slow by itself
-    * -> Check the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](#checking-executionquery-plan-on-data-warehouse)
+    * -> Check the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](/docs/investigate-and-troubleshoot-dw-issues#run-explain-analyze-on-slowsuspected-queries)
     * Possible optimizations:
       * Pre-aggregate data, either manually or by using Holistics [Aggregate Awareness](/docs/aggregate-awareness/overview)
       * Use [Query Parameters](/docs/query-parameters) to push down predicates and utilize database indexing more efficiently
-      * Add indexes/clustering/partitioning on the Data Warehouse. [Learn more](#indexingclusteringpartitioning)
+      * Add indexes/clustering/partitioning on the Data Warehouse.
 * The Data Warehouse is overloaded
     * -> Increase resources (e.g. CPU, Memory) of the Data Warehouse
 
