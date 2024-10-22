@@ -30,7 +30,7 @@ sum(products.price) / count(products.id)
 products | sum(products.price * products.discount)
 ```
 
-### Metrics that involve multiple models
+### Metrics that involve [multiple models](/as-code/amql/cross-model-reference)
 
 ```js title="Gross Merchandise Value (GMV)"
 order_items | select(order_items.quantity * products.price) | sum()
@@ -46,7 +46,7 @@ order_items
 | where(orders.status != 'refunded')
 ```
 
-### Metrics with window functions
+### Metrics with [cumulative metrics](/as-code/guides/aql-cumulative-metrics)
 ```js title="Cumulative Sum of GMV"
 // orders.value = order_items | sum(order_items.quantity * products.price)
 sum(orders.value) | running_total()
@@ -56,7 +56,21 @@ sum(orders.value) | running_total()
 (sum(orders.value) | running_total() | where(continents.name == 'Asia')) / (sum(orders.value) | running_total())
 ```
 
-### Metrics with multiple aggregation levels
+### Metrics with [window functions](/as-code/reference/window-function)
+
+```js title="Running Sum of Count over Order Status"
+window_sum(count(orders.id), order: orders.status)
+```
+
+### Metrics with [multiple aggregation levels](/as-code/guides/aql-nested-aggregation)
 ```js title="Average GMV per Customer"
 orders | group(users.id) | select(sum(orders.value)) | avg()
+```
+### Metrics with [custom relationships](/as-code/reference/with-relationships)
+```js title="Sum of revenue using custom relationships"
+sum(order_items.revenue)
+| with_relationships(
+    order_items.order_id > orders.id,
+    order_items.country_id > countries.id,
+  )
 ```

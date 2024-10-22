@@ -95,11 +95,11 @@ Dataset ecommerce {
 <!-- TODO: Bring this to a general Metric high-level doc? -->
 
 A basic Metric in Holistics **is required to have** the following components:
-- The **table** that we will run the aggregation on
-- The **field** to be aggregated
-- The **aggregation function**
+- The **[table expression](/as-code/reference/table-expression)** that we will run the aggregation on
+- The **[field](/docs/model-fields)** to be aggregated
+- The **[aggregation function](/as-code/reference/aggregator-functions)**
 
-These three components are combined into an **aggregation expression**. All of the following syntax are equivalent:
+These three components are combined into an **[aggregation expression](/as-code/reference/metric-expression#aggregation-expression)**. All of the following syntax are equivalent:
 
 ```jsx
 // Full form
@@ -218,6 +218,7 @@ Useful documents that you should check out:
 - [**where**](/as-code/reference/where): For more details on condition functions
 - [**AQL Operators**](/as-code/reference/operator): List of logical operators that you can use in the conditions
 - [**AQL Operators - Datetime section**](/as-code/reference/operator#datetime): How to write datetime filtering conditions
+- **[Metrics By Examples](/as-code/amql/metrics-by-example)**: more examples of metrics expressions
 :::
 
 ## Using Metrics
