@@ -236,7 +236,8 @@ module.exports = {
         "docs/modeling/what-is-a-metric",
         "docs/modeling/metrics-in-datasets",
         "as-code/amql/single-vs-multiple-aggregation-metrics",
-        "as-code/amql/level-of-detail"
+        "as-code/amql/level-of-detail",
+        "as-code/amql/metrics-by-example"
       ]
     },
     { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dataset Dimensions" },
@@ -877,13 +878,10 @@ module.exports = {
         "as-code/amql/aql-concepts-row",
         "as-code/amql/cross-model-reference",
         "as-code/amql/aql-concepts-grouping",
+        "as-code/amql/aql-concepts-context"
       ],
     },
 
-    { type: "html", value: "<b>AQL Metrics<b>", className: "title" },
-    "as-code/amql/aql-metrics",
-    "as-code/amql/metrics-by-example",
-    "as-code/amql/aql-concepts-context",
 
     { type: "html", value: "<b>AQL Components<b>", className: "title" },
 
