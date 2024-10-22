@@ -88,4 +88,9 @@ If:
 * Your performance issue does not match any symptom above
 * Or the suggested solutions do not work for you
 
-Please reach out to [Support for Slow Jobs](/guides/jobs/slow-jobs-support).
+Please reach out to Holistics Support, and make sure to include these details, as many as possible:
+* The URL of the page where you experienced the issue.
+* The duration of the loading time that you experienced, and your expectation of the loading time.
+* Screen recordings or screenshots of the issue.
+* The steps that you took that led to the issue.
+* If a Job is involved, please also follow [Support for slow Jobs](/guides/jobs/slow-jobs-support).
