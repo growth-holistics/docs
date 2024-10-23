@@ -16,6 +16,8 @@ In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQ
 **Benefits:**
 - **Query performance:** Pre-aggregate large query that scan many rows into smaller table for performance improvement.
 - **Reusability of logic:** Building reusable models to be used in multiple places, avoid repeating the same SQL query/logic.
+- **Maintainability of logic:** Breaking down complex logic to multiple query models make it easier to understand and modify the query/logic.
+- **Custom join logic**: Allowing custom join logic by creating a query model that joins multiple models together.
 - **Query parameters**: Allows the model's logic to by dynamic based on user inputs.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png" width="636" height="361" />
