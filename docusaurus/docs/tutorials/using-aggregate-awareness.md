@@ -6,10 +6,8 @@ description: "Tutorial on how to optimize the query time by using Aggregate Awar
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info Closed Beta
-Aggregate Awareness is now in Closed Beta!
-
-You can [request beta access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e) to try it out or read more in the [Aggregate Awareness doc](/docs/aggregate-awareness/overview).
+:::tip Important
+Please refer to [Aggregate Awareness](/docs/aggregate-awareness/overview) to see the full documentations.
 :::
 
 ## Introduction
@@ -137,17 +135,19 @@ values={[
 <TabItem value="codes">
 
 ```jsx
-pre_aggregate aggregated_quantity {
-  dimension pa_created_at {
-    for: ref('demo_orders', 'created_at')
-    time_granularity: 'year'
-  }
-  measure pa_sum_quantity {
-    for: ref('demo_order_items', 'quantity')
-    aggregation_type: 'sum'
-  }
-  persistence: FullPersistence {
-    schema: 'persisted'
+pre_aggregates: {
+  aggregated_quantity: PreAggregate {
+    dimension pa_created_at {
+      for: ref('demo_orders', 'created_at')
+      time_granularity: 'year'
+    }
+    measure pa_sum_quantity {
+      for: ref('demo_order_items', 'quantity')
+      aggregation_type: 'sum'
+    }
+    persistence: FullPersistence {
+      schema: 'persisted'
+    }
   }
 }
 ```
@@ -272,22 +272,24 @@ If we look again at the Relationships, we would notice that `Categories` is on t
 Therefore, we only need to add `demo_products.id` into our Pre-Aggregate and Holistics will take care of the rest!
 
 ```jsx
-pre_aggregate aggregated_quantity {
-  dimension pa_created_at {
-    for: ref('demo_orders', 'created_at')
-    time_granularity: 'year'
-  }
-  // BEGIN new codes
-  dimension pa_product_id {
-    for: ref('demo_products', 'id')
-  }
-  // END new codes
-  measure pa_sum_quantity {
-    for: ref('demo_order_items', 'quantity')
-    aggregation_type: 'sum'
-  }
-  persistence: FullPersistence {
-    schema: 'persisted'
+pre_aggregates: {
+  aggregated_quantity: PreAggregate {
+    dimension pa_created_at {
+      for: ref('demo_orders', 'created_at')
+      time_granularity: 'year'
+    }
+    // BEGIN new codes
+    dimension pa_product_id {
+      for: ref('demo_products', 'id')
+    }
+    // END new codes
+    measure pa_sum_quantity {
+      for: ref('demo_order_items', 'quantity')
+      aggregation_type: 'sum'
+    }
+    persistence: FullPersistence {
+      schema: 'persisted'
+    }
   }
 }
 ```
@@ -362,23 +364,25 @@ This example uses Postgresql SQL Dialect in `persistence.table_name` and in the 
 #### 1. Define Holistics Pre-Aggregate
 To let Holistics know that you will be handling the persistence yourself, use `ExternalPersistence`:
 ```jsx
-pre_aggregate aggregated_quantity {
-  dimension pa_created_at {
-    for: ref('demo_orders', 'created_at')
-    time_granularity: 'year'
+pre_aggregates: {
+  aggregated_quantity: PreAggregate {
+    dimension pa_created_at {
+      for: ref('demo_orders', 'created_at')
+      time_granularity: 'year'
+    }
+    dimension pa_product_id {
+      for: ref('demo_products', 'id')
+    }
+    measure pa_sum_quantity {
+      for: ref('demo_order_items', 'quantity')
+      aggregation_type: 'sum'
+    }
+    // BEGIN new codes
+    persistence: ExternalPersistence {
+      table_name: '"persisted"."aggregated_quantity"'
+    }
+    // END new codes
   }
-  dimension pa_product_id {
-    for: ref('demo_products', 'id')
-  }
-  measure pa_sum_quantity {
-    for: ref('demo_order_items', 'quantity')
-    aggregation_type: 'sum'
-  }
-  // BEGIN new codes
-  persistence: ExternalPersistence {
-    table_name: '"persisted"."aggregated_quantity"'
-  }
-  // END new codes
 }
 ```
 #### 2. Persists the Pre-Aggregate using dbt
@@ -416,19 +420,21 @@ values={[
 <TabItem value="modify">
 
 ```jsx
-pre_aggregate aggregated_quantity {
-  dimension pa_created_at {
-    for: ref('demo_orders', 'created_at')
-    // BEGIN new codes
-    time_granularity: 'month'
-    // END new codes
-  }
-  measure pa_sum_quantity {
-    for: ref('demo_order_items', 'quantity')
-    aggregation_type: 'sum'
-  }
-  persistence: FullPersistence {
-    schema: 'persisted'
+pre_aggregates: {
+  aggregated_quantity: PreAggregate {
+    dimension pa_created_at {
+      for: ref('demo_orders', 'created_at')
+      // BEGIN new codes
+      time_granularity: 'month'
+      // END new codes
+    }
+    measure pa_sum_quantity {
+      for: ref('demo_order_items', 'quantity')
+      aggregation_type: 'sum'
+    }
+    persistence: FullPersistence {
+      schema: 'persisted'
+    }
   }
 }
 ```
@@ -438,34 +444,36 @@ pre_aggregate aggregated_quantity {
 <TabItem value="create">
 
 ```jsx
-pre_aggregate aggregated_quantity {
-  dimension pa_created_at {
-    for: ref('demo_orders', 'created_at')
-    time_granularity: 'year'
+pre_aggregates: {
+  aggregated_quantity: PreAggregate {
+    dimension pa_created_at {
+      for: ref('demo_orders', 'created_at')
+      time_granularity: 'year'
+    }
+    measure pa_sum_quantity {
+      for: ref('demo_order_items', 'quantity')
+      aggregation_type: 'sum'
+    }
+    persistence: FullPersistence {
+      schema: 'persisted'
+    }
   }
-  measure pa_sum_quantity {
-    for: ref('demo_order_items', 'quantity')
-    aggregation_type: 'sum'
+  // BEGIN new codes
+  aggregated_quantity_by_month: PreAggregate {
+    dimension pa_created_at {
+      for: ref('demo_orders', 'created_at')
+      time_granularity: 'month'
+    }
+    measure pa_sum_quantity {
+      for: ref('demo_order_items', 'quantity')
+      aggregation_type: 'sum'
+    }
+    persistence: FullPersistence {
+      schema: 'persisted'
+    }
   }
-  persistence: FullPersistence {
-    schema: 'persisted'
-  }
+  // END new codes
 }
-// BEGIN new codes
-pre_aggregate aggregated_quantity_by_month {
-  dimension pa_created_at {
-    for: ref('demo_orders', 'created_at')
-    time_granularity: 'month'
-  }
-  measure pa_sum_quantity {
-    for: ref('demo_order_items', 'quantity')
-    aggregation_type: 'sum'
-  }
-  persistence: FullPersistence {
-    schema: 'persisted'
-  }
-}
-// END new codes
 ```
 
 </TabItem>
