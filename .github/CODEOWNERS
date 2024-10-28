@@ -1,0 +1,52 @@
+###
+# Trigger:
+# - https://www.notion.so/holistics/Lack-of-enforced-reviews-cause-wrong-content-to-be-published-12df89dc7e498031bd15f05a7a6cc7e7?pvs=4#12df89dc7e4980d795dfd3452bdaf75f
+###
+
+# Root - To make sure all files are owned. Ownership can be transferred at lower folder/file level
+* @nvquanghuy @9diov @hoanghapham
+
+# Docs
+## API
+/docusaurus/docs/api @datbth
+
+
+## As-code
+/docusaurus/docs/as-code/ @minhthanh3145
+/docusaurus/docs/as-code/amql/ @danhuynhdev 
+/docusaurus/docs/as-code/aql/ @danhuynhdev @9diov
+/docusaurus/docs/as-code/git-version-control/ @tan-nguyen-holistics
+/docusaurus/docs/as-code/guides/
+/docusaurus/docs/as-code/reference/
+
+## Docs
+/docusaurus/docs/docs/access-control/
+/docusaurus/docs/docs/billing-and-subscriptions/
+/docusaurus/docs/docs/canvas-dashboard/
+/docusaurus/docs/docs/charts/ @nkhdo
+/docusaurus/docs/docs/connect/ @datbth
+/docusaurus/docs/docs/continuous-integration/ @khaito241 @khanh-tran-quoc
+/docusaurus/docs/docs/customer-support/ @doanhthong @9diov
+/docusaurus/docs/docs/dashboards/ 
+/docusaurus/docs/docs/datetimes/ 
+/docusaurus/docs/docs/dbt-integration/ @khaito241
+/docusaurus/docs/docs/delivery/
+/docusaurus/docs/docs/development/
+/docusaurus/docs/docs/dsets/
+/docusaurus/docs/docs/embedded-analytics/ 
+/docusaurus/docs/docs/expression/ @danhuynhdev
+/docusaurus/docs/docs/faqs/
+/docusaurus/docs/docs/filters/
+/docusaurus/docs/docs/from-others/ @khaito241 @9diov
+/docusaurus/docs/docs/git-version-control/ @vudqholistics
+/docusaurus/docs/docs/jobs/ @datbth
+/docusaurus/docs/docs/migrate-to-v3/ @khaito241
+/docusaurus/docs/docs/modeling/ @khaito241
+/docusaurus/docs/docs/monitoring/ @datbth
+/docusaurus/docs/docs/performance/ @datbth
+/docusaurus/docs/docs/product-versions/ @khaito241
+/docusaurus/docs/docs/reporting/ 
+/docusaurus/docs/docs/security-compliance/ @trietphm @9diov
+
+## Best practices
+/docusaurus/best-practices @datbth @khaito241
