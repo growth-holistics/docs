@@ -20,23 +20,23 @@
 /docusaurus/docs/as-code/reference/
 
 ## Docs
-/docusaurus/docs/docs/access-control/
-/docusaurus/docs/docs/billing-and-subscriptions/
-/docusaurus/docs/docs/canvas-dashboard/
+/docusaurus/docs/docs/access-control/ @datbth @trietphm
+/docusaurus/docs/docs/billing-and-subscriptions/ @khanhhuy
+/docusaurus/docs/docs/canvas-dashboard/ @heidi0506
 /docusaurus/docs/docs/charts/ @nkhdo
 /docusaurus/docs/docs/connect/ @datbth
 /docusaurus/docs/docs/continuous-integration/ @khaito241 @khanh-tran-quoc
 /docusaurus/docs/docs/customer-support/ @doanhthong @9diov
-/docusaurus/docs/docs/dashboards/ 
-/docusaurus/docs/docs/datetimes/ 
+/docusaurus/docs/docs/dashboards/ @heidi0506
+/docusaurus/docs/docs/datetimes/ @heidi0506 @dthongvl
 /docusaurus/docs/docs/dbt-integration/ @khaito241
-/docusaurus/docs/docs/delivery/
-/docusaurus/docs/docs/development/
-/docusaurus/docs/docs/dsets/
+/docusaurus/docs/docs/delivery/ @heidi0506
+/docusaurus/docs/docs/development/ @khaito241
+/docusaurus/docs/docs/dsets/ @khaito241
 /docusaurus/docs/docs/embedded-analytics/ 
 /docusaurus/docs/docs/expression/ @danhuynhdev
 /docusaurus/docs/docs/faqs/
-/docusaurus/docs/docs/filters/
+/docusaurus/docs/docs/filters/ @heidi0506
 /docusaurus/docs/docs/from-others/ @khaito241 @9diov
 /docusaurus/docs/docs/git-version-control/ @vudqholistics
 /docusaurus/docs/docs/jobs/ @datbth
@@ -45,7 +45,7 @@
 /docusaurus/docs/docs/monitoring/ @datbth
 /docusaurus/docs/docs/performance/ @datbth
 /docusaurus/docs/docs/product-versions/ @khaito241
-/docusaurus/docs/docs/reporting/ 
+/docusaurus/docs/docs/reporting/ @heidi0506
 /docusaurus/docs/docs/security-compliance/ @trietphm @9diov
 
 ## Best practices
