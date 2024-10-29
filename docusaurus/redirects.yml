@@ -1225,3 +1225,6 @@ redirects:
 
   - src: /as-code/amql/aql-learn-in-30-minutes
     dst: /as-code/aql/learn-in-30-minutes
+
+  - src: /docs/filter-data
+    dst: /data-exploration#limiting-data
