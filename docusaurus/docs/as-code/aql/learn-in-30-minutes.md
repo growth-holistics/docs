@@ -182,6 +182,10 @@ users
 
 Can you see the benefits? By pushing the logic into the reused metric definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated.
 
+:::tip Best Practices
+While we began this tutorial with table expressions, it's generally advisable to use a metrics expression with `where` instead of a table expression with `filter` when defining metrics. In general, metrics expressions tend to be more flexible and reusable in most situations. Typically, you only need to use table expression for more complicated cases such as [nested aggregation](/as-code/guides/aql-nested-aggregation).
+:::
+
 ### What is a metric
 A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/as-code/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/as-code/amql/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
 
