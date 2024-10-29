@@ -1223,3 +1223,5 @@ redirects:
   - src: /docs/migration/from-looker
     dst: /docs/from-others/from-looker
 
+  - src: /as-code/amql/aql-learn-in-30-minutes
+    dst: /as-code/aql/learn-in-30-minutes
