@@ -7,7 +7,7 @@ Visit [Performance Optimizations](/guides/performance/optimizations) to see the 
 :::
 
 ## A. "My report takes too long to load"
-Try to narrow down to symptom B, C, E, or F.
+Try to narrow down to symptom B, C, E, F, or G.
 
 ## B. "My report takes too long at **Pending** status"
 <img alt="performance-perf-pending" title="performance-perf-pending" src="https://cdn.holistics.io/product/performance-perf-pending-20241022-342.png" width="1734" height="776" />
@@ -30,12 +30,17 @@ Try to narrow down to symptom B, C, E, or F.
 <img alt="performance-perf-running" title="performance-perf-running" src="https://cdn.holistics.io/product/performance-perf-running-20241022-344.png" width="1734" height="776" />
 
 ### Causes:
+#### Without Holistics Canal
 * The query execution is taking long on your Data Warehouse
     -> Go to section D
 * And/or the query result is too big and hence it is slow to fetch the result to Holistics -> Try to
     * [Migrate to a Holistics Data Center](/docs/data-centers#migrating-to-another-region) that is physically closer to your Data Warehouse
     * [Reduce the number of data points](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-data-points-on-a-report)
     * [Enable Holistics Canal](/docs/connect/settings/enable-holistics-canal)
+
+#### With Holistics Canal
+* The query execution is taking long on your Data Warehouse
+    -> Go to section D
 ### Notes:
 * How to validate the cause?
     * Compare Holistics Job Logs against your Data Warehouse logs. (Holistics Job Logs are accessible in [Job Monitoring page](/docs/job-monitoring#monitoring-jobs))
@@ -43,7 +48,7 @@ Try to narrow down to symptom B, C, E, or F.
     * Try downloading the data from the Data Warehouse console and time the download
 
 ## D. "My query takes too long to run on the Data Warehouse"
-### Cause(s):
+### Causes:
 * The query is costly/complex and hence it is slow by itself
     * -> Check the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](/docs/investigate-and-troubleshoot-dw-issues#run-explain-analyze-on-slowsuspected-queries)
     * Possible optimizations:
@@ -58,8 +63,10 @@ Head over to [Investigate and troubleshoot data warehouse issues](/docs/investig
 ## E. "My report takes too long at **Processing result** status"
 <img alt="performance-perf-process-result" title="performance-perf-process-result" src="https://cdn.holistics.io/product/performance-perf-process-result-20241022-346.png" width="1734" height="776" />
 
-* The query result is too big and hence it is slow to fetch the result to Holistics
-    -> Try to [Reduce the number of data points](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-data-points-on-a-report)
+### Causes:
+* The query result is too big and hence it is slow to cache or render the result in Holistics
+### Resolution:
+* [Reduce the number of data points](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-data-points-on-a-report)
 * [Enable Holistics Canal](/docs/connect/settings/enable-holistics-canal)
 
 ## F. "My report takes too long at **Loading** status"
@@ -79,7 +86,20 @@ In any case, you can reach out to us at support@holistics.io and share with us:
 * The title of the Report or Dashboard that is taking too long at **Loading** status
 * The duration of the **Loading** status
 
-## G. "My users complain about performance but I don't know where to start"
+## G. "My report takes too long at **Fetching result...** status"
+<img alt="performance-perf-fetching-result3" title="performance-perf-fetching-result3" src="https://cdn.holistics.io/product/performance-perf-fetching-result3-20241030-351.png" width="1536" height="843" style={{ height: 300, width: 'auto' }} />
+
+:::info Note
+This loading status only appears when [Holistics Canal is enabled](/docs/connect/settings/enable-holistics-canal).
+:::
+
+### Causes:
+* The query result is too big and hence it is slow to fetch the result to Holistics.
+### Resolution:
+* [Migrate to a Holistics Data Center](/docs/data-centers#migrating-to-another-region) that is physically closer to your Data Warehouse
+* [Reduce the number of data points](/guides/optimize-holistics-reporting-performance#reduce-the-number-of-data-points-on-a-report)
+
+## "My users complain about performance but I don't know where to start"
 Use [Job Performance Analytics](/docs/job-monitoring#job-performance-analytics)
 
 

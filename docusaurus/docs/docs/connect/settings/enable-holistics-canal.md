@@ -105,10 +105,29 @@ We believe that microsecond precision is adequately _precise_ and _efficient_ fo
 #### Unsupported Databases:
 * If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
 
+### What performance improvement can I expect when enabling Canal?
+Canal typically speeds up **Steps 4 and 5** of Holistics [Report/Query Execution](/docs/performance/report-running-mechanism).
+* It reduces the time between when **the query is finished** and the time **the result is delivered to the end-users**. In other words, it reduces Holistics **latency** in query executions.
+* It does **not** make the Data Warehouse execute a query faster.
+  * To optimize queries, please refer to this [doc](/guides/performance/troubleshooting#d-my-query-takes-too-long-to-run-on-the-data-warehouse).
+
+Below is an example comparison taken from our [Community Post](https://community.holistics.io/t/upcoming-holistics-canal-fast-connector-and-caching-system/2132#benchmarks-15).
+Note that the query itself takes < 300ms to run in the database.
+
+<img alt="performance-canal-demo" title="performance-canal-demo" src="https://cdn.holistics.io/product/performance-canal-demo-20241030-352.gif" width="2166" height="1254" />
+
 ## How to enable Holistics Canal
 First, please register via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will enable Holistics Canal in your workspace when it is released.
 
 Then, in your Data Source settings, open **Advanced Holistics Settings**, check **Enable Holistics Canal** (and then **Save** it):
 <img alt="performance-enable-holistics-canal" title="performance-enable-holistics-canal" src="https://cdn.holistics.io/product/performance-enable-holistics-canal-20241021-339.png" width="1194" height="1765" style={{ width: '600px' }} />
 
+If you find any issues (typically with "Canal" in the error message), please reach out to Holistics Support.  
+In case it's urgent, please
+1. Make sure to screenshot the error first
+2. Disable Canal on your Data Source
+3. Report the error (with screenshot) to Holistics Support
+
+:::info Note
 Holistics Canal will be enabled by default in the future when it is stable.
+:::

@@ -172,7 +172,6 @@ module.exports = {
             },
           ]
         },
-        { type: "doc", id: "docs/data-source-management", label: "Connection Management" },
         {
           type: "category",
           label: "Connection Settings",
@@ -185,6 +184,7 @@ module.exports = {
             { type: "doc", id: "docs/connect/settings/enable-holistics-canal" },
           ],
         },
+        { type: "doc", id: "docs/data-source-management", label: "Connection Management" },
       ],
     },
     {
