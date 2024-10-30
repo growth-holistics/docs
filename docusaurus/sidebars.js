@@ -438,7 +438,6 @@ module.exports = {
         "docs/continuous-integration/index",
         { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" },
         { type: "doc", id: "docs/git-version-control/code-review" },
-        "docs/continuous-integration/pr-workflow-auto-deploy",
         { type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation" },
         "docs/continuous-integration/dynamic-dev-prod-environment",
         "docs/continuous-integration/auto-publish",
