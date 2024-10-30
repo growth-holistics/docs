@@ -29,7 +29,7 @@ To make sure the changes must go through a review before deployment, you can use
 
 1. Go to your GitHub repository, go to **Settings -> Branches -> Add branch protection rule**. Input `master` to the **Branch name pattern** field, and select any protection rule you need. **Require a pull request before merging** is a must.
 
-   ![](https://cdn.holistics.io/docs/v4/git-integration/branch-protection.png)
+   ![](https://cdn.holistics.io/product/modeling-branch-production-rule-20241030-353.png)
 
 2. Now you will not be able to to deploy to production without first creating a Pull Request (PR). In this step, you **must use option** `Create a merge commit` instead of `Squash and merge` or `Rebase and merge`. 
    
@@ -37,9 +37,14 @@ To make sure the changes must go through a review before deployment, you can use
 
    ![Merge Pull Request](https://cdn.holistics.io/docs/v4/git-integration/merge-pull-request.png)
 
-3. After the PR has been successfully merged to `master`, return to Holistics and click **Deploy to Production**.
+3. After the PR has been successfully merged to `master`, you have 2 options to Publish your changes to Production:
 
-Here is a video demonstrating the whole process:
+   a. **Manual approach**: return to Holistics and click **Deploy to Production**.
+
+   b. **Auto-publish**: or you can leverage our **[Publish API](/docs/continuous-integration/auto-publish)** to auto Publish your changes whenever your PR is merged to master (via your GitHub)
+
+
+Here is a video demonstrating the whole process (using Manual Approach):
 
 <video src="https://cdn.holistics.io/docs/v4/git-integration/Demo%20-%20PR%20Workflow%20-%20Workaround.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
