@@ -14,7 +14,7 @@ function CardContainer({href, children}) {
   return (
     <Link
       href={href}
-      className={clsx('card', styles.cardContainer)}>
+      className={styles.cardContainer}>
       {children}
     </Link>
   );
@@ -34,6 +34,7 @@ function CardLayout({href, icon, title, description, image}) {
           />
         </div>
       )}
+    <a className={styles.cardTitle}>{title}</a>
     </CardContainer>
   );
 }
@@ -70,7 +71,7 @@ function CardLink({ item }) {
   const customProps = item.customProps || {};
   const image = customProps.image;
   // Use fallback image if no image is defined
-  const fallbackImage = 'https://picsum.photos/seed/picsum/200/300';
+  const fallbackImage = 'https://cdn.holistics.io/product/reporting-custom-chart/placeholder-20241031-362.png';
   const imageUrl = image || fallbackImage;
 
   return (

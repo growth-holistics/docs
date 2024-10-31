@@ -18,7 +18,7 @@ export default function DocCardList(props) {
   return (
     <section className={clsx('row', className)}>
       {filteredItems.map((item, index) => (
-          <div key={index} className="col col--3 margin-bottom--md" style={{paddingLeft: '0.5rem', paddingRight: '0.5rem'}}>
+          <div key={index} className="col col--4 margin-bottom--lg" style={{paddingLeft: '0.5rem', paddingRight: '0.5rem'}}>
             <CustomChartCard item={item} />
           </div>
       ))}
