@@ -1,6 +1,7 @@
 ---
 title: Table Heatmap
 description: "Table Heatmap uses color to visualize the magnitude or intensity of a measurement in relation to two other dimensions."
+image: https://cdn.holistics.io/docs/custom-chart/library/table-heatmap.png
 ---
 
 ## Introduction

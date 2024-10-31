@@ -1,6 +1,7 @@
 ---
 title: Treemap
 description: "Treemap displays hierarchical data as a set of nested rectangles."
+image: https://cdn.holistics.io/docs/custom-chart/library/treemap.png
 ---
 
 ## Introduction

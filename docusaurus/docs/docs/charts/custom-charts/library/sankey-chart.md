@@ -1,6 +1,7 @@
 ---
 title: Sankey Chart
 description: "Sankey Chart visualizes the movement of a subject between its states, in which the width of the line between states correspond to the flow rate."
+image: https://cdn.holistics.io/docs/custom-chart/library/sankey.png
 ---
 
 ## Introduction

@@ -1,6 +1,7 @@
 ---
 title: Histogram
 description: "Histogram group numerical values into discrete ranges (bins) and use bars to visualize the number of members in the bins."
+image: https://cdn.holistics.io/docs/custom-chart/library/histogram.png
 ---
 
 ## Introduction

@@ -1,6 +1,7 @@
 ---
 title: Waterfall Chart
 description: "Waterfall Chart visualizes the cumulative effects of a sequence of positive and negative changes to a quantity."
+image: https://cdn.holistics.io/docs/custom-chart/library/waterfall.png
 ---
 
 ## Introduction

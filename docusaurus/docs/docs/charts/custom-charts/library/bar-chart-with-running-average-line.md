@@ -1,5 +1,6 @@
 ---
 title: Bar Chart with Running Average Line
+image: https://cdn.holistics.io/docs/custom-chart/library/combo-bar-running-avg-line.png
 ---
 <!-- Deprecated -->
 

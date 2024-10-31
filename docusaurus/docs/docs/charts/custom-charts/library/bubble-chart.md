@@ -1,6 +1,7 @@
 ---
 title: Bubble Plot
 description: "Bubble plot visualize the magnitude of a measurement using the size of the circle."
+image: https://cdn.holistics.io/docs/custom-chart/library/bubble-plot.png
 ---
 
 ## Introduction

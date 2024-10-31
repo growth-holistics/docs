@@ -1,11 +1,12 @@
 ---
 title: Box Plot
-description: "Box plot summarize the distribution of quantitive values by visualizing the median, first and third quartile in a single chart."
+description: "Box plot summarize the distribution of quantitative values by visualizing the median, first and third quartile in a single chart."
+image: https://cdn.holistics.io/docs/custom-chart/library/box-plot-basic.png
 ---
 
 ## Introduction
 
-Box plot summarize the distribution of quantitive values by visualizing the median, first and third quartile in a single chart.
+Box plot summarize the distribution of quantitative values by visualizing the median, first and third quartile in a single chart.
 
 ## Repository
 
