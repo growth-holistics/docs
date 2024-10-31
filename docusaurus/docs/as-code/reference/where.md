@@ -68,6 +68,27 @@ import { example3 } from './where.js';
   rawResult={example3}
 />
 
+## When not to use `where()`?
+
+Sometimes you want to filter an arbitrary expression that haven't been explicitly defined as a dimension yet. For example, you want to know which country has at least 100,000 users who have placed at least 1 order:
+
+```jsx
+orders
+| group(orders.country)
+| select(orders.country, users_count: count_distinct(orders.user_id))
+// This will error
+| where(users_count >= 100000) // `where` here will be invalid
+```
+
+In this case, `where()` cannot be used, because by definition, `where()` have to filter on an existing dimension of `orders`, while the field `users_count` is an aggregation that has not been defined and calculated before. You can use `filter()` function instead.
+
+```jsx
+orders
+| group(orders.country)
+| select(orders.country, users_count: count_distinct(orders.user_id))
+// highlight-next-line
+| where(users_count >= 100000) // `filter` works here because it acts on table 
+```
 ## FAQ 
 
 ### What is the difference between `where()` vs `filter()`
