@@ -180,11 +180,11 @@ users
 | select(countries.name, users.female_user_count)
 ```
 
-Can you see the benefits? By pushing the logic into the reused metric definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated.
+Can you see the benefits? By pushing the logic into the reused metric definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated. Thus, it's generally advisable to use a metric expression with `where` instead of a table expression with `filter` inside metric definitions as it is more reusable. The exception, for example, is when you want to precisely control the filtering condition such as the case of [nested aggregation](/as-code/guides/aql-nested-aggregation).
 
 
-:::tip Best Practices
-Unlike in SQL where everything revolves around tables, in AQL, a table expression is just a mean to an end: **defining metrics**. As part of the [metric expression](/as-code/reference/metric-expression) definition, a table expression is typically used as the [source table expression](/as-code/reference/metric-expression#source-table-expression) for that metric. While we began this tutorial with table expressions, it's generally advisable to use a metric expression with `where` instead of a table expression with `filter` inside metric definitions as it is more reusable. The exception, for example, is when you want to precisely control the filtering condition such as the case of [nested aggregation](/as-code/guides/aql-nested-aggregation).
+:::info
+In contrast to SQL, where the focus is primarily on tables, AQL treats table expressions as a means to an end: **defining metrics**. In particular, a table expression often serves as the [source table expression](/as-code/reference/metric-expression#source-table-expression) within the metric expression definition. Although we started this tutorial with table expressions to cater to SQL users' familiarity, it’s important to emphasize that [metric expressions](/as-code/reference/metric-expression) are the central component of AQL.
 :::
 
 ### What is a metric
