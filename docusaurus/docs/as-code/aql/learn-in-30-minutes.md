@@ -183,7 +183,7 @@ users
 Can you see the benefits? By pushing the logic into the reused metric definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated.
 
 :::tip Best Practices
-While we began this tutorial with table expressions, it's generally advisable to use a metrics expression with `where` instead of a table expression with `filter` when defining metrics. In general, metrics expressions tend to be more flexible and reusable in most situations. Typically, you only need to use table expression for more complicated cases such as [nested aggregation](/as-code/guides/aql-nested-aggregation).
+While we began this tutorial with table expressions, it's generally advisable to use a metrics expression with `where` instead of a table expression with `filter` when defining metrics. In general, metrics expressions tend to be more flexible and reusable in most situations. Typically, you only need to use table expression where you want to precisely control the filtering condition such as the case of [nested aggregation](/as-code/guides/aql-nested-aggregation).
 :::
 
 ### What is a metric
@@ -192,7 +192,7 @@ A metric is basically just a piece of aggregation logic (represented by [aggrega
 There are [other functions](/as-code/reference/metric-function) that allow you to manipulate the context of a metric. You can change the condition, the relationship, adding window logic to a metrics with these functions. In the next part we will discuss another type of context modifier called **Level of Detail**.
 
 ### Level of Detail
-A metric by itself is basically just an a piece of aggregation calculation logic and can't returns data. Only when used in the context of a query with accompanying `group` and `select` that we can get a table data result. When we allow  defining an independent metric with metric expression, however, sometimes it makes sense to add a fixed "grouping" to  that metrics, which we call "grains". 
+A metric by itself is basically just a piece of aggregation calculation logic and can't returns data. Only when used in the context of a query with accompanying `group` and `select` that we can get a table data result. When we allow  defining an independent metric with metric expression, however, sometimes it makes sense to add a fixed "grouping" to  that metrics, which we call "grains".
 
 For example, we want to calculate "Percentage of users by country over total users". In SQL, you can solve this using [a CTE, a subquery or the `over` window function](https://www.sqlshack.com/sql-percentage-calculation-examples-in-sql-server/). These solutions work, but the aggregation logic is coupled with the implementation details of each solution.
 
