@@ -38,18 +38,33 @@ The result would be:
 --- 
 
 ### date_trunc
+
 ```jsx
 date_trunc(datetime, datetime_part)
 ```
 
+Let's say that `orders.created_at` is `2021-05-28 10:30:39`
+
+| Function                                | Result               |
+|-----------------------------------------|----------------------|
+| `orders.created_at`                     | 2021-05-28 10:30:39 |
+| `date_trunc(orders.created_at, 'day')`   | 2021-05-28 00:00:00 |
+| `date_trunc(orders.created_at, 'month')` | 2021-05-01 00:00:00 |
+| `date_trunc(orders.created_at, 'year')`  | 2021-01-01 00:00:00 |
+| `date_trunc(orders.created_at, 'quarter')` | 2021-04-01 00:00:00 |
+| `date_trunc(orders.created_at, 'week')`  | 2021-05-24 00:00:00 |
+| `date_trunc(orders.created_at, 'hour')`  | 2021-05-28 10:00:00 |
+| `date_trunc(orders.created_at, 'minute')` | 2021-05-28 10:30:00 |
+
 ```jsx title="Examples"
-date_trunc(orders.created_at, 'day')
-date_trunc(orders.created_at, 'month')
-date_trunc(orders.created_at, 'year')
-date_trunc(orders.created_at, 'quarter')
-date_trunc(orders.created_at, 'week')
-date_trunc(orders.created_at, 'hour')
-date_trunc(orders.created_at, 'minute')
+// orders.created_at -> 2021-05-28 10:30:39
+date_trunc(orders.created_at, 'day') // -> 2021-05-28 00:00:00
+date_trunc(orders.created_at, 'month') // -> 2021-05-01 00:00:00
+date_trunc(orders.created_at, 'year') // -> 2021-01-01 00:00:00
+date_trunc(orders.created_at, 'quarter') // -> 2021-04-01 00:00:00
+date_trunc(orders.created_at, 'week') // -> 2021-05-24 00:00:00
+date_trunc(orders.created_at, 'hour') // -> 2021-05-28 10:00:00
+date_trunc(orders.created_at, 'minute') // -> 2021-05-28 10:30:00
 ```
 
 **Description**
