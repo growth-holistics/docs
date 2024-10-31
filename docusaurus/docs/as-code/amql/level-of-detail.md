@@ -56,6 +56,7 @@ Currently, Holistics AQL supports the calculation on different LoD via the follo
 - [`of_all()`](/as-code/reference/of_all) function: Used when your Calculation LoD is **lower** than Visualization LoD
 - [**Nested Aggregation**](/as-code/guides/aql-nested-aggregation): Used when your Calculation LoD is **higher** than Visualization LoD
 - [`dimensionalize()`](/as-code/reference/dimensionalize) function: Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
+- [`is_at_level()`](/as-code/reference/miscellaneous-functions#is_at_level) function: Used when you want to conditionally modify the behavior of a measure based on the active dimensions in the Level of Detail (LoD) context.
 
 In the next part, we will go through the usage of each feature.
 
@@ -258,6 +259,49 @@ For example, if we add a "orders.created_at matches 'last month'" filter conditi
 These are the different effects of the filter:
 - The measure **Max of (AOV Measure)** returns the maximum AOV calculated on **the orders that were placed last month.**. 
 - The measure **Max of (AOV Dimension)** returns the maximum AOV calculated on **all orders (of all time) that belongs to users having placed an order last month**.
+
+
+### Use case 4: Calculating Percentage Contributions in a Pivot Table uing `is_at_level()`
+
+Imagine you have a Pivot Table with three hierarchical levels: `Continent`, `Country`, and `City`. You want to calculate the percentage of sales contribution at each level:
+
+- **City to Country**
+- **Country to Continent**
+- **Continent to Grand Total**
+
+To achieve this, the [`is_at_level`](/as-code/reference/miscellaneous-functions#is_at_level) function can identify the active dimension in the LoD context, allowing you to compute the correct percentage.
+
+Here's how you can implement this logic:
+
+```jsx
+case(
+  when: is_at_level(cities.name)
+  , then: sum(sales.amount) / (sum(sales.amount) | of_all(cities.name))
+
+  , when: is_at_level(countries.name)
+  , then: sum(sales.amount) / (sum(sales.amount) | of_all(countries.name))
+
+  , when: is_at_level(countries.continent)
+  , then: sum(sales.amount) / (sum(sales.amount) | of_all(countries.continent))
+
+  , else: 1
+)
+```
+
+**Explanation**:
+
+- **`is_at_level(cities.name)`**: Checks if the current dimension level is `City`. If true, the calculation returns the percentage of sales for each city relative to the total sales of all cities. Since `of_all` is only applied to `cities.name`, this will be all cities within the same country.
+
+- **`is_at_level(countries.name)`**: Checks if the current dimension level is `Country`. If true, the calculation returns the percentage of sales for each country relative to the total sales of all countries within the same continent. Note that we don't need to include `cities.name` in the `of_all` function because if it's active, it would've been caught by the first condition.
+
+- **`is_at_level(countries.continent)`**: Checks if the current dimension level is `Continent`. If true, the calculation returns the percentage of sales for each continent relative to the total sales of all continents.
+
+- **`else`**: If none of the conditions are met, it simply returns 1. This is useful for the Grand Total row, where we don't need to calculate the percentage.
+
+This approach allows you to dynamically adjust the measure based on the active dimension, ensuring accurate percentage calculations across different hierarchical levels.
+
+<img src="https://cdn.holistics.io/docs/as-code/miscellaneous/is_at_level-v4.png" width="931" height="785" />
+
 
 ## Choosing between Nested Aggregation and `dimensionalize()`
 
