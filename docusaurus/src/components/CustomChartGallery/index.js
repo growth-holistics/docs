@@ -17,17 +17,11 @@ export default function DocCardList(props) {
   const filteredItems = filterDocCardListItems(items);
   return (
     <section className={clsx('row', className)}>
-      {filteredItems.map((item, index) => {
-        const frontMatter = item.frontMatter || {};
-        const image = frontMatter.image;
-        console.log(frontMatter);
-
-        return (
+      {filteredItems.map((item, index) => (
           <div key={index} className="col col--3 margin-bottom--md" style={{paddingLeft: '0.5rem', paddingRight: '0.5rem'}}>
-            <CustomChartCard item={item} image={image} />
+            <CustomChartCard item={item} />
           </div>
-        );
-      })}
+      ))}
     </section>
   );
 }

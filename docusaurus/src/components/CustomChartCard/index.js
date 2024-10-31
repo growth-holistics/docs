@@ -63,16 +63,16 @@ function CardCategory({item}) {
     />
   );
 }
-function CardLink({item}) {
+function CardLink({ item }) {
   const icon = isInternalUrl(item.href) ? '📄️' : '🔗';
   const docMetadata = useDocById(item.docId ?? undefined);
-  console.log(useDoc());
-  
-  
+
+  const customProps = item.customProps || {};
+  const image = customProps.image;
   // Use fallback image if no image is defined
   const fallbackImage = 'https://picsum.photos/seed/picsum/200/300';
-  const imageUrl = docMetadata?.frontMatter?.image || fallbackImage;
-  
+  const imageUrl = image || fallbackImage;
+
   return (
     <CardLayout
       href={item.href}
@@ -86,7 +86,7 @@ function CardLink({item}) {
 export default function DocCard({item}) {
   switch (item.type) {
     case 'link':
-      return <CardLink item={item} />;
+      return <CardLink item={item}  />;
     case 'category':
       return <CardCategory item={item} />;
     default:
