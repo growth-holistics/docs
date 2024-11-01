@@ -6,29 +6,38 @@ title: "Date Filter"
 A grasp of these concepts will help you understand this documentation better:
 
 - [Relative Date Syntax](/docs/datetimes/relative-dates)
-  :::
+:::
 
 Holistics provides several date filtering operators that can be used with [Dashboard Filter](/docs/filters), Report Conditions, and Email Schedule Filters.
 
-:::info
+<!-- TODO: Move this down -->
+:::info Note
 Date filters will recognize days in relation to the actively applied timezone. This may affect how reports will be seen by different viewers. Head over to [Timezone Settings](/docs/datetimes/timezones) to learn more about the timezone settings available to your organization.
 :::
 
-## What is a Date Filter?
+## Introduction
 
-Date Filter allows you to filter your data using conditions on time values.
+Date Filter can be applied to fields of Date and Datetime [data types](/docs/data-types). Currently we support the following date comparison operators:
 
-Date Filter can be applied to fields of both Date and Datetime [data types](/docs/data-types.md).
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/b02d061-Selection_193.png" width="356" height="323" /> -->
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b02d061-Selection_193.png" width="356" height="323" />
 
-## Basic date comparison operators
 
-Holistics provides a few basic date comparison operators:
+| Operator                  | Description                                                                                                                            | Example                                                       | Dates selected                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [is on](#is-on)           | Select the exact date                                                                                                                  | `is on 2024-01-01`                                            | 2024-01-01                                                                                          |
+| [between](#between)       | Select a date range between two dates, including the boundaries                                                                        | `between 2024-01-01 and 2024-01-03`                           | 2024-01-01, 2024-01-02, 2024-01-03                                                                  |
+| [before](#before-after)   | Select all dates before (not including) a particular date                                                                              | `before 2024-01-31`                                           | all dates up to 2024-01-30                                                                          |
+| [after](#before-after)    | Select all dates after (not including) a particular date                                                                               | `after 2024-01-01`                                            | all dates from 2024-01-02 onward                                                                    |
+| [last](#last-next)        | Select the previous N **complete** time periods. By default, the current incomplete time period is excluded, but can also be included. | The current date is 2024-01-15, and we select `last 3 months` | All dates in the months: Oct 2023, Nov 2023, Dec 2023. Jan 2024 is excluded since it is incomplete. |
+| [next](#last-next)        | Select the next N **complete** time periods. By default, the current incomplete time period is excluded, but can also be included.     | The current date is 2024-01-15, and we select `last 3 months` | All dates in the months: Feb 2024, Mar 2024, Apr 2024. Jan 2024 is excluded since it is incomplete. |
+| [matches](#matches)       | Select the dates matching a date expression based on natural language, like "yesterday", "last 3 months", "7 days ago"                 | Please click to the link for more detailed examples           |                                                                                                     |
+| is null                   | Select the records that do not have date data                                                                                          |                                                               |                                                                                                     |
+| is not null               | Select all records that have date data                                                                                                 |                                                               |                                                                                                     |
 
-- `is on`
+<!-- - `is on`
 
-  This operator **selects the exact date**. If my date filter is `is on 2021-07-05`, only `2021-07-05` would be selected.
+This operator **selects the exact date**. If my date filter is `is on 2021-07-05`, only `2021-07-05` would be selected.
 
 - `last`
 
@@ -84,23 +93,51 @@ Holistics provides a few basic date comparison operators:
   | Scarf      | null       |
   ```
 
-  then **every date except for the last row** would be selected.
+  then **every date except for the last row** would be selected. -->
 
-The following section describes in detail the behavior of each operator on your data.
 
-> **Note:** The samples below are from a PostgreSQL database. The syntax may differ from the database you are working with.
 
-### Last, Next
+<!-- The following section describes in detail the behavior of each operator on your data. -->
 
-When selecting these operators, you can specify the number of time units (day, week, month, year) to look back/look forward. For example:
+<!-- > **Note:** The samples below are from a PostgreSQL database. The syntax may differ from the database you are working with. -->
+
+## Is on
+
+With the `is on` operator, you will get the data of the exact date that you selected
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png" width="881" height="857" />
+
+
+## Between
+
+With `between` operator, data points that lie on the boundaries will be included:
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-between.png" width="859" height="847" />
+
+In case you would like to exclude data points that lie on the boundaries, you can use the [matches](#matches) operator instead.
+
+
+## Before, After
+
+With `before` and `after` operators, any data points that lie on the date selected will be excluded:
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-before.png" width="869" height="845" />
+
+
+## Last, Next
+
+When selecting these operators, you can specify the number of time periods (day, week, month, year) to look back/look forward. For example:
 
 - Last 180 days
 - Last 3 months up to today
 - Last 1 year
 
-#### Important Notes
+By default, the periods are resolved into **complete time periods** by the current date. 
+For example, if today is **2024-01-15**, then **December 2023** and **February 2024** are considered **complete months**, and January 2024 is considered **incomplete**.
 
-#### 1. The filtering time period defaults to be a complete period according to the time unit
+The following sections will go into more details of this concept.
+
+### Complete and incomplete time periods
 
 For example, **last 2 months** will be resolved into "2 complete past months", which:
 
@@ -112,7 +149,10 @@ For example, **last 2 months** will be resolved into "2 complete past months",
 For example, here we filter `last 3 months`: If today is June 15th, you will get data for March, April, and May, and **no data for June**.
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png" width="973" height="729" />
 
-#### 2. But, you have an option to include the current partial (incomplete) period for the `last` operator
+
+### How to include current partial (incomplete) period
+
+When using `last` operator:
 
 - For “minutes” & “hours”: The option **“Up to now”** extends the end point of your selected time range up to this very second.
 - For “days”, “weeks” or longer: The option “**Up to today**” extends the end point of your selected time range up to the end of today.
@@ -133,25 +173,6 @@ Similarly, assuming that today is June 30, 2022, if we filter the `last 3 years`
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-year-utt.png" width="1013" height="733" />
 
-### Before, After
-
-With `before` and `after` operators, any data points that lie on the date selected will be excluded:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-before.png" width="869" height="845" />
-
-### Between
-
-With `between` operator, data points that lie on the boundaries will be included:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-between.png" width="859" height="847" />
-
-In case you would like to exclude data points that lie on the boundaries, you can use the [matches](date-filters.md#matches) operator instead.
-
-### Is on
-
-With the `is on` operator, you will get the data of the exact date that you selected
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png" width="881" height="857" />
 
 ## Matches
 
@@ -173,6 +194,7 @@ Examples of valid syntax:
 - 1998 - 2018
 
 The `matches` operator can be used for exact date matching and date range matching.
+
 
 ### Exact date
 
@@ -312,6 +334,8 @@ Note: there must be spaces around the hyphen</p>
 > **Note:** We only support Date range matching at the moment. Please [leave us a note](https://form.jotform.com/201562151159045) if **Time range matching** is critical to you.
 
 ## Creating a Date Filter
+
+<!-- TODO: add GIF -->
 
 You can create a Date filter in two ways:
 
