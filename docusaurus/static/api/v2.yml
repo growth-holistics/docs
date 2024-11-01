@@ -1633,7 +1633,7 @@ components:
           discriminator:
             propertyName: type
             mapping:
-              SubmitDeployJobResult: '#/components/schemas/SubmitDeployResult'
+              SubmitPublishJobResult: '#/components/schemas/SubmitDeployResult'
           oneOf:
             - $ref: '#/components/schemas/SubmitDeployResult'
     EmptyData:
@@ -1800,7 +1800,7 @@ components:
         type:
           type: string
           enum:
-            - SubmitDeployJobResult
+            - SubmitPublishJobResult
         data:
           type: object
           discriminator:
@@ -3967,9 +3967,6 @@ paths:
                 user:
                   type: object
                   properties:
-                    email:
-                      description: User email.
-                      type: string
                     password:
                       description: User password.
                       type: string
@@ -4008,6 +4005,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
     delete:
@@ -4484,10 +4483,10 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
-  /aml_studio/projects/submit_deploy:
+  /aml_studio/projects/submit_publish:
     post:
       operationId: AmlStudioProjects_SubmitDeploy
-      summary: Deploy the AML Project to Production
+      summary: Publish the AML Project to Production
       tags:
         - AML Studio
       requestBody:
