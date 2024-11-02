@@ -1,204 +1,248 @@
 ---
-title: "Relative Date Syntax"
-description: "Relative Date Syntax helps you translate the text your input to a time range."
+title: "Natural Time Expression"
+description: "Natural Time Expression is used to express time-related filtering condition in natural language."
 ---
 
-Using NLP, matches operator can smartly translate the text you input to a time range. Usually it works in the [Date Filter](/docs/filters/date-filters.md).
+Using the [matches](/docs/filters/date-filters#matches) filter operator and our natural time expressions, you can construct flexible time filtering conditions for your report. We categorize the time expressions by their functionality:
 
-## Matches
+- **Select exactly one time unit:** The expression helps users selecting one particular time unit, like a certain year, day, or hour. 
+- **Select a time span:** The expression helps users selecting more than one time unit (like 2 years, 3 days, 4 hours), or a range from one to another time point.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/b4199b6-smart_date_filters.gif" width="495" height="367" />
 
-Using NLP, `matches` operator can smartly translate the text you input to a time range. Do note that the `matches` operator resolves condition values at runtime, not when saving the report.
+## Select exactly one time unit
 
-Examples of valid syntax:
-- yesterday
-- monday last week
-- last 2 months
-- 3 weeks ago till today
-- next 3 years in the future
-- 19:00 yesterday to now
-- Dec 2018 - 1/1/2020
-- 1998 - 2018
+### Absolute time expressions
 
-### Exact date
-
-Both absolute and relative date values are acceptable.
 <table>
   <thead>
-    <th>Format</th>
-<th>Description</th>
-<th>Example</th>
+    <tr>
+      <th>Pattern</th>
+      <th>Example</th>
+      <th>Time covered</th>
+      <th>Notes</th>
+    </tr>
   </thead>
   <tbody>
-    <tr><td><p><code>DD MMM YYYY</code>, <code>MMM DD YYYY</code></p>
-</td>
-<td>
-</td>
-<td><p>01 April 2020, April 01 2020</p>
-</td></tr>
-<tr><td><p><code>DD-MM-YYYY</code>, <code>YYYY-MM-DD</code></p>
-</td>
-<td>
-</td>
-<td><p>01-04-2020, 2020-04-01</p>
-</td></tr>
-<tr><td><p><code>DD/MM/YYYY</code>, <code>YYYY/MM/DD</code></p>
-</td>
-<td>
-</td>
-<td><p>01/04/2020, 2020/04/01</p>
-</td></tr>
-<tr><td><p><code>today</code>, <code>yesterday</code>, <code>tomorrow</code></p>
-</td>
-<td>
-</td>
-<td>
-</td></tr>
-<tr><td><p><code>[weekday] this week</code></p>
-</td>
-<td>
-</td>
-<td><p>monday this week, wed this week</p>
-</td></tr>
-<tr><td><p><code>[weekday] next/last x week(s)</code></p>
-</td>
-<td>
-</td>
-<td><p>tuesday last 2 weeks, fri last 3 weeks</p>
-</td></tr>
-<tr><td><p><code>[time period] begin/end</code></p>
-</td>
-<td><p>The first/last day of the time period. Time period can include:
-  - this year/ month/ week
-  - last x year(s)/ month(s)/ week(s)
-  - next x year(s)/ month(s)/ week(s)</p>
-</td>
-<td><p>Today is Mar 15, 2020. 
-<code>last month begin</code> will translate to Feb 01, 2020.</p>
-</td></tr>
-<tr><td><p><code>x day(s) ago </code></p>
-</td>
-<td>
-</td>
-<td><p>1 day ago, 2 days ago</p>
-</td></tr>
-<tr><td><p><code>beginning </code></p>
-</td>
-<td><p>This equal to “1970-01-01” which is the earliest day for our system</p>
-</td>
-<td>
-</td></tr>
-  </tbody>
-</table>
-
-### Date / Time range
-
-Note: We only support Date Range at the moment, please [leave us a note](https://form.jotform.com/201562151159045) if Time range is critical to you.
-<table>
-  <thead>
-    <th>Format</th>
-<th>Description</th>
-<th>Example</th>
-  </thead>
-  <tbody>
-    <tr><td><p><code>MMM YYYY</code></p>
-</td>
-<td><p>Cover all dates in a month.</p>
-</td>
-<td><p>April 2020, Mar 2020</p>
-</td></tr>
-<tr><td><p><code>YYYY</code></p>
-</td>
-<td><p>Cover all dates in a year.</p>
-</td>
-<td><p>2019, 2020</p>
-</td></tr>
-<tr><td><p><code>[start date] -/to [end date]</code></p>
-</td>
-<td><p>Cover all dates in range, <em>including end date</em>. <code>[date]</code> accepts both absolute and relative values.
-Note: there must be spaces around the hyphen</p>
-</td>
-<td><p>2020-03-01 to 2020-04-01, last month end - today</p>
-</td></tr>
-<tr><td><p><code>[start date] till/until [end date]</code></p>
-</td>
-<td><p>Cover all dates in range, <strong>excluding end date</strong>.</p>
-</td>
-<td><p>2020-03-01 till 2020-04-01, last month end until today</p>
-</td></tr>
-<tr><td><p><code>last x year(s)/ month(s)/ week(s)/ day(s)</code></p>
-</td>
-<td><p>Cover all dates in the previous x units, except the current year/ month/ week/ date.</p>
-</td>
-<td><p>Today is Mar 15 2020. <code>last 2 years</code> covers 2018 and 2019, <code>last 2 months</code> covers Jan and Feb 2020</p>
-</td></tr>
-<tr><td><p><code>x year(s)/ month(s) /week(s) ago</code></p>
-</td>
-<td><p>Cover all dates in a single year/month/week at <strong>x units</strong> before the current time.</p>
-</td>
-<td><p>Today is Mar 15 2020. <code>2 months ago</code> covers the whole January 2020, <code>2 years ago</code> covers 2018.</p>
-</td></tr>
-<tr><td><p><code>this year/month/week</code></p>
-</td>
-<td><p>Cover all dates within the same year/month/week with the current time.</p>
-</td>
-<td><p>Today is Mar 15 2020. <code>this month</code> covers the whole March 2020, <code>this year</code> covers 2020.</p>
-</td></tr>
-<tr><td><p><code>next x year(s)/ month(s)/ week(s)/ day(s)</code></p>
-</td>
-<td><p>Cover all dates in the next x units, except the current year/month/week/date</p>
-</td>
-<td><p>Today is Mar 15 2020. <code>next 2 years</code> cover 2021 and 2022, <code>next 2 days</code> cover Mar 16 and 17.</p>
-</td></tr>
+    <tr>
+      <td><code>YYYY</code></td>
+      <td><code>2024</code></td>
+      <td>All time in the year 2024</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>MMM YYYY</code>, <code>MMMM YYYY</code></td>
+      <td><code>Apr 2024</code>, <code>April 2024</code></td>
+      <td>All time in April of 2024</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>DD MMM YYYY</code>, <code>MMM DD YYYY</code></td>
+      <td><code>30 April 2024</code>, <code>April 30 2024</code></td>
+      <td>2024-04-30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>DD-MM-YYYY</code>, <code>YYYY-MM-DD</code></td>
+      <td><code>30-04-2024</code>, <code>2024-04-30</code></td>
+      <td>2024-04-30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>DD/MM/YYYY</code>, <code>YYYY/MM/DD</code></td>
+      <td><code>30/04/2024</code>, <code>2024/04/30</code></td>
+      <td>2024-04-30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>HH</code><br></br><code>HH:MM</code><br></br><code>HH:MM:SS</code></td>
+      <td><code>15</code><br></br><code>15:00</code><br></br><code>15:00:30</code></td>
+      <td>From the beginning the time expression to just before the <strong>next smallest unit of the expression</strong> starts.<br></br><code>15:00</code> covers 60 seconds from 15:00:00 to just before the next minute (15:01:00) starts, because minute is the smallest unit mentioned.</td>
+      <td>Without a <code>[date]</code> part, the time is interpreted as <strong>of the current date</strong>.</td>
+    </tr>
+    <tr>
+      <td><code>[date] [time]</code></td>
+      <td><code>2024-04-30 15</code><br></br><code>2024-04-30 15:00</code><br></br><code>2024-04-30 15:00:30</code></td>
+      <td>The time period of the mentioned date</td>
+      <td>Only accepted <code>[date]</code> formats: DD-MM-YYYY, YYYY-MM-DD, DD/MM/YYYY, YYYY/MM/DD.</td>
+    </tr>
   </tbody>
 </table>
 
 
+### Relative time expressions
 
-<!-- ## Relative Date Syntax in Data Import
+Relative time expression's resolution to an exact time will depend on the current time.
 
-When importing data from some sources (for example, Google Analytics) you can specify the start/end date with relative date syntax:
+<table>
+  <thead>
+    <tr>
+      <th>Pattern</th>
+      <th>Example</th>
+      <th>Time covered</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>beginning</code></td>
+      <td></td>
+      <td>1970-01-01</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>today</code></td>
+      <td>Today is 2024-04-01, and we use <code>today</code></td>
+      <td>2024-04-01</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>yesterday</code></td>
+      <td>Today is 2024-04-01, and we use <code>yesterday</code></td>
+      <td>2024-03-31</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>tomorrow</code></td>
+      <td>Today is 2024-04-01, and we use <code>tomorrow</code></td>
+      <td>2024-04-02</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>now</code></td>
+      <td>Today is 2024-04-01, the current time is 15:00:30, and we use <code>now</code></td>
+      <td>2024-04-01 15:00:30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>[weekday] this week</code></td>
+      <td>Today is Thursday 2024-04-18, and we use <code>monday this week</code> or <code>mon this week</code></td>
+      <td>2024-04-15</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>[weekday] last x week(s)</code></td>
+      <td>Today is Thursday 2024-04-18, and we use <code>monday last 1 week</code></td>
+      <td>2024-04-08</td>
+      <td rowspan="2"><code>last/next</code> keywords behave the same as the <a href="#last-next">last/next operators</a></td>
+    </tr>
+    <tr>
+      <td><code>[weekday] next x week(s)</code></td>
+      <td>Today is Thursday 2024-04-18, and we use <code>monday next 1 week</code></td>
+      <td>2024-04-22</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>[time period] begin</code></td>
+      <td>Today is 2024-04-15, and we use <code>this month begin</code></td>
+      <td>2024-04-01</td>
+      <td rowspan="4">[time period] = this/next/last + [quantity] + time unit.<br></br>Unit values: <code>year(s)</code>, <code>month(s)</code>, <code>week(s)</code>, <code>days(s)</code>, <code>hour(s)</code>, <code>minute(s)</code>, <code>second(s)</code>.<br></br>Examples of [time period]: <code>this year</code>, <code>this month</code>, <code>last 2 weeks</code>, <code>this hour</code>, <code>next 10 minutes</code>...</td>
+    </tr>
+    <tr>
+      <td>The current time is 2024-01-01 15:30, and we use <code>this hour begin</code></td>
+      <td>One second from 2024-01-01 15:00:00 to before 2024-01-01 15:00:01 starts</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>[time period] end</code></td>
+      <td>Today is 2024-04-15, and we use <code>this month end</code></td>
+      <td>2024-04-30</td>
+    </tr>
+    <tr>
+      <td>The current time is 2024-01-01 15:30, and we use <code>this hour end</code></td>
+      <td>One second from 2024-01-01 15:59:59 to before 2024-01-01 16:00:00 starts</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>x [unit] ago</code></td>
+      <td>Today is 2024-04-15, and we use <code>5 days ago</code></td>
+      <td>2024-04-10</td>
+      <td rowspan="2">Cover a time unit that happened <strong>x complete time units</strong> before now.<br></br>Unit values: <code>year(s)</code>, <code>month(s)</code>, <code>week(s)</code>, <code>days(s)</code>, <code>hour(s)</code>, <code>minute(s)</code>, <code>second(s)</code>.</td>
+    </tr>
+    <tr>
+      <td>The current time is 2024-04-15 15:30:00, and we use <code>5 hours ago</code></td>
+      <td>All time within 2024-04-15, 10am</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>this [unit]</code></td>
+      <td>Today is 2024-04-15, and we use <code>this month</code></td>
+      <td>All time within Apr 2024</td>
+      <td rowspan="2">Cover all time within the <strong>same time <code>[unit]</code></strong> with the current moment.<br></br>Unit values: <code>year(s)</code>, <code>month(s)</code>, <code>week(s)</code>, <code>days(s)</code>, <code>hour(s)</code>, <code>minute(s)</code>, <code>second(s)</code>.</td>
+    </tr>
+    <tr>
+      <td>The current time is 2024-04-15 15:30:00, and we use <code>this hour</code></td>
+      <td>All time within 2024-04-15, 15pm</td>
+    </tr>
+  </tbody>
+</table>
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/1c95bd1-Selection_980.png" width="493" height="417" />
-
-For examples:
-- yesterday
-- today
-- 2 weeks ago
-- 1 month ago
-- 30 days ago
-- 2 weeks from now
-- last week Tuesday
-- 3rd Wednesday in November
-- last month end (the last day of the previous month)
-- last month begin (the first day of the previous month)
-
-We also support "begin" or "end" to indicate the beginning/end of each week/month/year. -->
-
-<!-- ## Date Format
-
-We currently support the following date format when displaying in charts:
-* Day
-* Week
-* Month
-* Quarter
-* Year
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/10f8fa2-bd69670-date-format.png" width="254" height="295" />
- -->
+<!-- :::tip [time period] Examples
+- this year, this month, this week, this day
+- next 1 month
+- last 2 weeks
+- next 2 days
+- this hour, this minute, this second
+- next 10 minutes
+- last 120 seconds
+::: -->
 
 
-<!-- ## Global Time Zone
+## Select a time span
 
-In Holistics, **All schedules** (email schedules, imports, data transforms, etc...) are based on your browser's timezone. 
+These expressions help users to select a time range between two points, or select a span of N time units.
 
-On the other hand, **Relative date/time** are calculated using the Global Time Zone that is set in the [Settings](https://secure.holistics.io/manage/settings) page. This is the organization-wide timezone.
- -->
+<table>
+  <thead>
+    <th>Pattern</th>
+      <th>Example</th>
+      <th>Time covered</th>
+      <th>Notes</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2"><code>[start] -/to [end]</code></td>
+      <td>Today is 2024-04-15, and we use <code>2024-04-15 - this month end</code> or <code>today to this month end</code></td>
+      <td>All dates from 2024-04-15 to <strong>2024-04-30</strong></td>
+      <td rowspan="2">Cover all time between two points <strong>including the end point</strong>.<br></br><code>[start]</code> and <code>[end]</code> can be any <a href="#select-exactly-one-time-unit">exact-unit expression</a>. Their time granularity can be different.</td>
+    </tr>
+    <tr>
+      <td>Current time is 2024-01-01 15:35:00, and we use <code>last 3 hours to this minute</code></td>
+      <td>All time from 2024-01-01 12:00:00 to (and including) 2024-01-01 15:35</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>[start] till/until [end]</code></td>
+      <td>Today is 2024-04-15, and we use <code>today till this month end</code></td>
+      <td>All dates from 2024-04-15 to <strong>2024-04-29</strong></td>
+      <td rowspan="2">Cover all time between two points, <strong>excluding the end point</strong>.<br></br><code>[start]</code> and <code>[end]</code> can be any <a href="#select-exactly-one-time-unit">exact-unit expression</a>. Their time granularity can be different.</td>
+    </tr>
+    <tr>
+      <td>Current time is 2024-01-01 15:35:00, and we use <code>last 3 hours to this minute</code></td>
+      <td>All time from 2024-01-01 12:00:00 to before 2024-01-01 15:35:00 starts</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>last x [unit]</code></td>
+      <td>Today is 2024-04-15, and we use <code>last 2 months</code></td>
+      <td>All dates in <strong>Feb 2024</strong> and <strong>Mar 2024</strong>, since Apr 2024 is incomplete</td>
+      <td rowspan="2">Cover all time in the previous x complete units.<br></br>Unit values: <code>year(s)</code>, <code>month(s)</code>, <code>week(s)</code>, <code>days(s)</code>, <code>hour(s)</code>, <code>minute(s)</code>, <code>second(s)</code>.</td>
+    </tr>
+    <tr>
+      <td>Current time is 2024-01-01 15:35, and we use <code>last 3 hours</code></td>
+      <td>All time from 2024-01-01 12:00 to (and including) 2024-01-01 14pm</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>next x [unit]</code></td>
+      <td>Today is 2024-04-15, and we use <code>next 2 months</code></td>
+      <td>All dates in <strong>May 2024</strong> and <strong>Jun 2024</strong>, since Apr 2024 is incomplete</td>
+      <td rowspan="2">Cover all dates in the next x complete units. Unit values: <code>year(s)</code>, <code>month(s)</code>, <code>week(s)</code>, <code>days(s)</code>, <code>hour(s)</code>, <code>minute(s)</code>, <code>second(s)</code>.</td>
+    </tr>
+    <tr>
+      <td>Current time is 2024-01-01 15:35, and we use <code>next 3 hours</code></td>
+      <td>All time from 2024-01-01 16:00 to (and including) 2024-01-01 18pm</td>
+    </tr>
+  </tbody>
+</table>
+
+
 
 ## Caching implications
-When using relative dates, your SQL will be dynamically generated according to the current time.  
-Therefore, relative dates can affect how Holistics caches your SQL results.  
+When using relative time expressions, your SQL will be dynamically generated according to the current time.  
+Therefore, relative time expressions can affect how Holistics caches your SQL results.  
 
 For example, let's say we have this filter that uses `now`  
 <img alt="modeling-matches-filter" title="modeling-matches-filter" src="https://cdn.holistics.io/product/modeling-matches-filter-20240917-288.png" width="270" height="247" />

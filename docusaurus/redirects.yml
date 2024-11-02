@@ -1228,3 +1228,16 @@ redirects:
 
   - src: /docs/filter-data
     dst: /data-exploration#limiting-data
+
+  # Nov 02, 2024: Revamp Date filter-related docs
+  - src: /docs/filters/date-filters#exact-date
+    dst: /docs/datetimes/relative-dates#select-exactly-one-time-unit
+
+  - src: /docs/filters/date-filters#date-range
+    dst: /docs/datetimes/relative-dates#select-a-time-span
+
+  - src: /docs/datetimes/relative-dates#exact-date
+    dst: /docs/datetimes/relative-dates#select-exactly-one-time-unit
+
+  - src: /docs/datetimes/relative-dates#date--time-range
+    dst: /docs/datetimes/relative-dates#select-a-time-span
