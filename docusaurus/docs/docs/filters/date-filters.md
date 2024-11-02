@@ -195,9 +195,9 @@ The `matches` operator can be used for exact date, date range and time range mat
 - 1998 - 2018
 ...
 
-For more information, please refer to the dedicated [Natural Time Expression docs](/docs/datetimes/relative-dates)
+For more information, please refer to the dedicated [Natural Time Expression docs](/docs/datetimes/relative-dates).
 
-:::infoNote
+:::info Note
 The `matches` operator resolves condition values at runtime, not when saving the report.
 :::
 
