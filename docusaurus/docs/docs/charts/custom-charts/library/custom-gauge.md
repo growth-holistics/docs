@@ -1,18 +1,23 @@
 ---
-title: Custom Gauge Chart
-description: "Custom Gauge Chart is effective in visualizing metrics in relation to a target value"
+title: Custom Gauge Charts
+description: "Gauge charts are effective in visualizing metrics in comparison to a threshold to monitor progress or benchmark against a target."
 sidebar_position: 2
 sidebar_custom_props:
-  image: https://cdn.holistics.io/product/reporting-custom-chart/custom_gauge_chart-20241031-355.png
+  image: https://cdn.holistics.io/product/reporting-custom-chart/simple-gauge-chart-20241102-375.png
 ---
 
-## Introduction
+Gauge charts are effective in visualizing metrics in comparison to a threshold to monitor progress or benchmark against a target.
 
-Custom Gauge Chart is effective in visualizing metrics in relation to a target value
+:::info Get Template 
 
-## Repository
 https://github.com/holistics/custom-chart-library/tree/main/custom_gauge_chart
 
-## Illustration
+:::
 
-<img alt="reporting-custom-chart/custom_gauge_chart" title="reporting-custom-chart/custom_gauge_chart" src="https://cdn.holistics.io/product/reporting-custom-chart/custom_gauge_chart-20241031-355.png" width="900" height="600" />
+### Simple Gauge Chart
+
+<img alt="reporting-custom-chart/simple-gauge-chart" title="reporting-custom-chart/simple-gauge-chart" src="https://cdn.holistics.io/product/reporting-custom-chart/simple-gauge-chart-20241102-375.png" width="900" height="600" />
+
+### Gauge Chart with Target
+
+<img alt="reporting-custom-chart/gauge-chart-with-target" title="reporting-custom-chart/gauge-chart-with-target" src="https://cdn.holistics.io/product/reporting-custom-chart/gauge-chart-with-target-20241102-376.png" width="900" height="600" />
