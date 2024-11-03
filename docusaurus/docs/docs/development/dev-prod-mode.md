@@ -25,26 +25,6 @@ If you decide to integrate your project with a third-party Git hosting service s
 
 In **Production Mode**, you have access to the finalized version of your data models and datasets that are ready for end-users to explore and build reports. It's important to note that Production Mode is **read-only**, meaning you cannot make any changes to project files in this mode. This ensures that any changes made to your project are properly tested and verified before they are released to your end-users.
 
-## Preview Reporting Before Publishing
-
-<video src="https://cdn.holistics.io/docs/v4/preview-reporting/demo-preview-reporting.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/v4/preview-reporting/demo-preview-reporting.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
-
-In Development Mode, you can see the effects of your modeling changes in the Reporting layer while developing.
-
-Once you're happy with your changes, you can publish them into production, where they then will be viewable by everyone.
-
-This is beneficial for you to:
-
-- Check out all reporting items (in development mode) in the current working directory.
-- See how they are affected/modified by the new AML changes.
-- Check for models, datasets, reports, and row-level permissions that depend on or can be affected by AML models being developed in the current working directory.
-
-However, while you are in the Development, you cannot modify any non-code Reporting Items (Holistics 3.0 Widgets, or Filters) or Data Delivery Items (Email Schedules, Slack Schedules, or Alerts).
-
 ## Publishing to Production (Go Live)
 
 When you are happy with your changes in your development branch, click **Publish** on top top right corner of the page to bring your changes to the end-user.
