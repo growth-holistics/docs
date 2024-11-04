@@ -1,52 +1,61 @@
 ---
-title: 'Order of Executions'
-description: "This page explains the order of executions in Holistics "
+title: 'Order of Operations'
+description: "This page explains the order of operations in Holistics "
 ---
 
-Sometimes you may expect things in Holistics to happen in a particular order, but the **Order Of Operations** occurs in a different manner that produces unexpected results. By operations, we refer to applying filters, calculating dimension and metrics when you're exploring data or building reports in Holistics.
+Sometimes you expect operations to be carried in a particular order, but the **Order Of Operations** dictates a different order which may produce unexpected results. We use operations to refer to actions such as applying filters, calculating dimension/metrics that are performed by Holistics as you explore data or build reports.
 
-This article presents the **Order Of Operations** concept, walks you through a particular scenario where this order may lead to unexpected results, and how you can correct them.
+This article presents the concept of **Order Of Operations**, walks you through a particular scenario where it may lead to unexpected results, and how you can get the correct results.
 
 ## Order of Operations
 
-Here's a high-level overview of the Order of Operations. This sequence of operations takes place whenever you retrieve data using Holistics.
+Here's a high-level overview of the **Order of Operations**. This sequence of operations is in action whenever you retrieve data or perform calculations.
 
-<img src="https://cdn.holistics.io/product/aql-order-of-operations-20241101-364.png" width="300" height="400" alt="Order of Operations" />
 
-Note that CTE means [Common Table Expressions](https://www.atlassian.com/data/sql/using-common-table-expressions), which is a temporary set of query resultst to be used in subsequent executions. Holistics will construct CTE for models first before going executing other steps.
+<img alt="aql-order-of-operations-ver-2" title="aql-order-of-operations-ver-2" src="https://cdn.holistics.io/product/aql-order-of-operations-ver-2-20241104-380.png" width="400" height="300" />
 
-Let's jump straight to an example to demonstrate how this concept instantiate.
+In the diagram above, CTE means [Common Table Expressions](https://www.atlassian.com/data/sql/using-common-table-expressions), which is a set of temporary query results to be used in subsequent execution. Holistics will construct CTE for models first before executing other steps.
+
+Let's walk through an example to demonstrate how this concept instantiates.
 
 ## Example: total orders per Category for a specific Merchant
 
-Let’s say that you run an E-commerce store with the following data set-up:
+Let's say that you run an Ecommerce store with the following data setup:
 
 ![https://cdn.holistics.io/product/aql-order-of-operations-data-setup-20241101-365.png](https://cdn.holistics.io/product/aql-order-of-operations-data-setup-20241101-365.png)
 
-You want to calculate a total orders metric, and you want to group it by Category and Merchant. You also want to compare the total orders for each Category and Merchant, against the total orders for each Category across all Merchants.
-
-In order to calculate the total orders for a given Category independently from any merchants, you can use `of_all` LOD function to ignore that Merchant dimension.
+You want to calculate a Total Orders metric that's grouped by Category and Merchant. You also want to compare it against the Total Orders for each Category across all Merchants.
+- Total Orders is a simple `count()`.
+- Total Orders for a given Category independently from any Merchants: use the `of_all` [LOD function](/as-code/reference/of_all) to ignore the Merchant dimension when performing `count()`.
 
 ```tsx
+// Total Orders
+count(orders.id)
+
+// Total Orders Per Category
 count(orders.id) | of_all(merchants.name) 
 // this ignores "Merchant name" dimension being used in the exploration
 ```
 
 ![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-20241101-366.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-20241101-366.png)
 
-The Total Orders metric is grouped automatically by Category Name and Merchant Name (the dimensions that we are using in this exploration). The Total Orders Per Category metric is grouped by Category Name, but not Merchant Name. This is due to the usage of `of_all` function.
+The Total Orders metric is grouped automatically by Category Name and Merchant Name (the dimensions that we are using in this exploration). The Total Orders Per Category metric is grouped by Category Name, but ignoring Merchant Name as dictated by `of_all`.
 
 ### Problem: Filters on Merchant name dimension still show empty Merchant data
 
-Next, let’s say you want to filter data for a particular Merchant named `Abernathy Group` You may expect Holistics to only display rows for that Merchant, but the result also shows categories with empty Merchant names.
+Let's say you want to see data only for a particular Merchant named `Abernathy Group`, and you apply a filter on the Merchant Name dimension to do so. You may expect Holistics to only display rows for that particular Merchant, but the result also shows categories with empty Merchant names.
 
 ![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-dim-filters-20241101-367.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-dim-filters-20241101-367.png)
 
-What happened? Here we see the Order of Operations concept in action. In particular, it dictates that, if an aggregation contains LOD functions that exclude certain dimensions, then any filter on these dimensions will be ignored in the final result. This explains why you still see categories displayed even though there is no Merchant named “Abernathy Group” that sells anything in these categories.
+What happened? Her, wwe see the **Order of Operations** concept in action. 
 
-![https://cdn.holistics.io/product/aql-order-of-operations-ignore-excluded-dims-20241101-368.png](https://cdn.holistics.io/product/aql-order-of-operations-ignore-excluded-dims-20241101-368.png)
+If an aggregation contains LOD functions that exclude certain dimensions (such as `of_all` being used on Merchant Name), then any filter on these dimensions will be ignored as well. 
 
-What does the SQL look like that leads to this result? Please note the low is a simplified version of the generated query that roughly demonstrates the Order of Operations. In this sequence of executions, step 4 explains why we still see categories for which no merchants named “Abernathy Group” is present.
+This explains why you still see categories displayed even though there is no Merchant named “Abernathy Group” that sells anything in these categories. Here's the **Order of Operations** diagram (with some steps hidden for brevity):
+
+<img alt="aql-order-of-operations-ignore-excluded-dims-ver-2" title="aql-order-of-operations-ignore-excluded-dims-ver-2" src="https://cdn.holistics.io/product/aql-order-of-operations-ignore-excluded-dims-ver-2-20241104-381.png" width="1477" height="2140" />
+
+What does the generated query roughly look like? Step 4 explains why we still see categories for which no merchants named `Abernathy Group` is present.
 
 ```sql
 -- Step 1: Get orders specifically for "Abernathy Group"
@@ -111,13 +120,14 @@ LIMIT 10000;
 
 ### Solution 1: Create a metric and apply filters on that metric
 
-How to leverage the Order of Operations concept to achieve what we want? Instead of using a filter on dimensions, we can create a new metric that simply refers to the Merchant Name, and apply a filter on this metric.
+How to leverage the **Order of Operations** concept to achieve what we want? Instead of using a filter on dimensions, we can create a new metric that simply refers to the Merchant Name, and apply a filter on this metric instead.
 
 ![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png)
 
-This produces the correct result because the Order of Operations dictates that filters on measures or metrics get applied to the final result.
+This produces the correct result because the **Order of Operations** dictates that filters on measures or metrics get applied to the final result. Here's the diagram with some steps hidden for brevity:
 
-![https://cdn.holistics.io/product/aql-order-of-operations-filter-metrics-20241101-370.png](https://cdn.holistics.io/product/aql-order-of-operations-filter-metrics-20241101-370.png)
+
+<img alt="aql-order-of-operations-filter-metrics-ver-2" title="aql-order-of-operations-filter-metrics-ver-2" src="https://cdn.holistics.io/product/aql-order-of-operations-filter-metrics-ver-2-20241104-382.png" width="1460" height="1960" />
 
 Here’s roughly the generated SQL. Notice that the filter on the metric is added at the end of the query.
 
@@ -193,7 +203,7 @@ LIMIT 10000;
 
 ### Solution 2: Incorporate filter into the metric
 
-If you don’t want to create a separate metric, then you can rewrite the total orders per Category as followed:
+If you don't want to create a separate metric, then you can rewrite the Total Orders Per Category as followed:
 
 ```tsx
 case(
@@ -202,13 +212,13 @@ case(
   , else: null)
 ```
 
-This AQL expression calculates total orders per Category only for Merchant with a specific name, otherwise it’ll return null. Then you can apply a filter on this metric to specify that it must not be null.
+This AQL expression calculates total orders only for Merchant with the specified name. For Merchants with other names, it'll return null. Finally, you can apply a filter on this metric to specify that it must be not null.
 
 ![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png)
 
-Here’s the concept of Order of Operation in action.
+Here’s the concept of **Order of Operations** in action again, as illustrated in this diagram with certain steps hidden for brevity:
 
-![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-execute-aggregations-apply-filter-metrics-20241101-372.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-execute-aggregations-apply-filter-metrics-20241101-372.png)
+<img alt="aql-order-of-operations-total-orders-execute-aggregations-apply-filter-metrics-ver-3" title="aql-order-of-operations-total-orders-execute-aggregations-apply-filter-metrics-ver-3" src="https://cdn.holistics.io/product/aql-order-of-operations-total-orders-execute-aggregations-apply-filter-metrics-ver-3-20241104-385.png" width="1558" height="1992" />
 
 Similarly, here’s roughly the generated query. 
 
@@ -285,8 +295,8 @@ LIMIT 10000;
 This query first calculates the Total Order metric and returns a number only for the specified Merchants, otherwise it returns null. The condition at the final query filters out rows where Total Order metric is null.
 
 ## FAQ
-### Q: Are filters on dimensions and metrics executed at the same time when I use thme in Conditions UI?
-No, filters on dimensions are applied before aggregation is calculated, and filters on metrics or measures are applied within the aggregation itself, and for the final result. So while they may appear to be at the same place in UI, they are executed at different phases.
+### Q: Are filters on dimensions and metrics executed at the same time because they're defined in the same place on UI?
+No, filters on dimensions are applied before aggregation is calculated, and filters on metrics or measures are applied within the aggregation itself, and on the final result. While they are defined in the same place in UI, they are executed at different times.
 
-### Q: Is there a way to filter data even before any dimension is computed?
+### Q: Is there a way to filter data before any dimension is computed?
 Yes, you can use [Query Model](/docs/query-models) and set up [Query Params](/docs/query-parameters) to filter data before any dimension or metric is computed. 
