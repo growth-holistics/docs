@@ -11,10 +11,15 @@ This article presents the concept of **Order Of Operations**, walks you through 
 
 Here's a high-level overview of the **Order of Operations**. This sequence of operations is in action whenever you retrieve data or perform calculations.
 
+1. Create model [Common Table Expressions](https://www.atlassian.com/data/sql/using-common-table-expressions).
+2. Apply [query params](/docs/query-parameters) (for [query models](/docs/query-models) only).
+3. Execute AQL dim (if AQL dim is used).
+4. Ignore excluded dimensions from filters.
+5. Appl filters to dimensions that are not excluded.
+6. Execute aggregation & [filters on measures/metrics](/guides/filter-by-measure)
+7. Apply any filters on measures/metrics (created via UI).
 
-<img alt="aql-order-of-operations-ver-2" title="aql-order-of-operations-ver-2" src="https://cdn.holistics.io/product/aql-order-of-operations-ver-2-20241104-380.png" width="400" height="300" />
 
-In the diagram above, CTE means [Common Table Expressions](https://www.atlassian.com/data/sql/using-common-table-expressions), which is a set of temporary query results to be used in subsequent execution. Holistics will construct CTE for models first before executing other steps.
 
 Let's walk through an example to demonstrate how this concept instantiates.
 
@@ -49,11 +54,19 @@ Let's say you want to see data only for a particular Merchant named `Abernathy G
 
 What happened? Herem, we see the **Order of Operations** concept in action. 
 
-If an aggregation contains LOD functions that exclude certain dimensions (such as `of_all` being used on Merchant Name), then any filter on these dimensions will be ignored as well. 
 
-This explains why you still see categories displayed even though there is no Merchant named “Abernathy Group” that sells anything in these categories. Here's the **Order of Operations** diagram (with some steps hidden for brevity):
+1. Create model CTE.
+2. Apply query params (for query models only).
+3. Execute AQL dim (if AQL dim is used).
+4. **Ignore excluded dimensions from filters**: this step is ignoring the filter on the dimension Merchant Name, because the Total Order Per Category metric is excluding the Merchant Name dimension (using the `of_all` function).
+5. Appl filters to dimensions that are not excluded.
+6. Execute aggregation & filters on measures/metrics.
+7. Apply any filters on measures/metrics (created via UI).
 
-<img alt="aql-order-of-operations-ignore-excluded-dims-ver-2" title="aql-order-of-operations-ignore-excluded-dims-ver-2" src="https://cdn.holistics.io/product/aql-order-of-operations-ignore-excluded-dims-ver-2-20241104-381.png" width="1477" height="2140" />
+
+If an aggregation contains [LOD functions](/as-code/reference/of_all) that exclude certain dimensions (such as `of_all` being used on Merchant Name), then any filter on these dimensions will be ignored as well. 
+
+This explains why you still see categories displayed even though there is no Merchant named “Abernathy Group” that sells anything in these categories. 
 
 What does the generated query roughly look like? Step 4 explains why we still see categories for which no merchants named `Abernathy Group` is present.
 
@@ -124,10 +137,16 @@ How to leverage the **Order of Operations** concept to achieve what we want? Ins
 
 ![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png)
 
-This produces the correct result because the **Order of Operations** dictates that filters on measures or metrics get applied to the final result. Here's the diagram with some steps hidden for brevity:
+This produces the correct result because the **Order of Operations** dictates that filters on measures or metrics get applied to the final result.
 
+1. Create model CTE.
+2. Apply query params (for query models only).
+3. Execute AQL dim (if AQL dim is used).
+4. Ignore excluded dimensions from filters.
+5. Appl filters to dimensions that are not excluded.
+6. Execute aggregation & filters on measures/metrics.
+7. **Apply any filters on measures/metrics (created via UI)**: this step applies filters on the metric "Merchant Name Metric", which filters out rows at which the metric does not evaluate to "Abernathy Group".
 
-<img alt="aql-order-of-operations-filter-metrics-ver-2" title="aql-order-of-operations-filter-metrics-ver-2" src="https://cdn.holistics.io/product/aql-order-of-operations-filter-metrics-ver-2-20241104-382.png" width="1460" height="1960" />
 
 Here’s roughly the generated SQL. Notice that the filter on the metric is added at the end of the query.
 
@@ -216,9 +235,15 @@ This AQL expression calculates total orders only for Merchant with the specified
 
 ![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png)
 
-Here’s the concept of **Order of Operations** in action again, as illustrated in this diagram with certain steps hidden for brevity:
+Here’s the concept of **Order of Operations** in action again:
 
-<img alt="aql-order-of-operations-total-orders-execute-aggregations-apply-filter-metrics-ver-3" title="aql-order-of-operations-total-orders-execute-aggregations-apply-filter-metrics-ver-3" src="https://cdn.holistics.io/product/aql-order-of-operations-total-orders-execute-aggregations-apply-filter-metrics-ver-3-20241104-385.png" width="1558" height="1992" />
+1. Create model CTE.
+2. Apply query params (for query models only).
+3. Execute AQL dim (if AQL dim is used).
+4. Ignore excluded dimensions from filters.
+5. Appl filters to dimensions that are not excluded.
+6. **Execute aggregation & filters on measures/metrics:** this step applies filters on the metric Total Orders Per Category, and returns a number only for merchants with name "Abernathy Group". Otherwise, it will return null.
+7. **Apply any filters on measures/metrics (created via UI)**: this step filters out rows in which the metric is evaluated to null.
 
 Similarly, here’s roughly the generated query. 
 
