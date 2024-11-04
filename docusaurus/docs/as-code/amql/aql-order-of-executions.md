@@ -15,7 +15,7 @@ Here's a high-level overview of the **Order of Operations**. This sequence of op
 2. Apply [query params](/docs/query-parameters) (for [query models](/docs/query-models) only).
 3. Execute AQL dim (if AQL dim is used).
 4. Ignore excluded dimensions from filters.
-5. Appl filters to dimensions that are not excluded.
+5. Apply filters to dimensions that are not excluded.
 6. Execute aggregation & [filters on measures/metrics](/guides/filter-by-measure)
 7. Apply any filters on measures/metrics (created via UI).
 
@@ -59,7 +59,7 @@ What happened? Herem, we see the **Order of Operations** concept in action.
 2. Apply query params (for query models only).
 3. Execute AQL dim (if AQL dim is used).
 4. **Ignore excluded dimensions from filters**: this step is ignoring the filter on the dimension Merchant Name, because the Total Order Per Category metric is excluding the Merchant Name dimension (using the `of_all` function).
-5. Appl filters to dimensions that are not excluded.
+5. Apply filters to dimensions that are not excluded.
 6. Execute aggregation & filters on measures/metrics.
 7. Apply any filters on measures/metrics (created via UI).
 
@@ -143,7 +143,7 @@ This produces the correct result because the **Order of Operations** dictates th
 2. Apply query params (for query models only).
 3. Execute AQL dim (if AQL dim is used).
 4. Ignore excluded dimensions from filters.
-5. Appl filters to dimensions that are not excluded.
+5. Apply filters to dimensions that are not excluded.
 6. Execute aggregation & filters on measures/metrics.
 7. **Apply any filters on measures/metrics (created via UI)**: this step applies filters on the metric "Merchant Name Metric", which filters out rows at which the metric does not evaluate to "Abernathy Group".
 
@@ -241,7 +241,7 @@ Here’s the concept of **Order of Operations** in action again:
 2. Apply query params (for query models only).
 3. Execute AQL dim (if AQL dim is used).
 4. Ignore excluded dimensions from filters.
-5. Appl filters to dimensions that are not excluded.
+5. Apply filters to dimensions that are not excluded.
 6. **Execute aggregation & filters on measures/metrics:** this step applies filters on the metric Total Orders Per Category, and returns a number only for merchants with name "Abernathy Group". Otherwise, it will return null.
 7. **Apply any filters on measures/metrics (created via UI)**: this step filters out rows in which the metric is evaluated to null.
 
