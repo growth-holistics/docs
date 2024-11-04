@@ -47,7 +47,7 @@ Let's say you want to see data only for a particular Merchant named `Abernathy G
 
 ![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-dim-filters-20241101-367.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-dim-filters-20241101-367.png)
 
-What happened? Her, wwe see the **Order of Operations** concept in action. 
+What happened? Herem, we see the **Order of Operations** concept in action. 
 
 If an aggregation contains LOD functions that exclude certain dimensions (such as `of_all` being used on Merchant Name), then any filter on these dimensions will be ignored as well. 
 
