@@ -4,8 +4,8 @@ id: enable-holistics-canal
 description: "Enable Holistics Canal - Fast Connector and Caching Engine - for your Data Connection"
 ---
 
-:::tip Coming Soon!
-The first version of Holistics Canal has been completed and will be released very soon!
+:::tip Closed Beta
+Holistics Canal is now in Closed Beta!
 
 If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will try to notify you with our new updates and Beta release!
 P.S. Make sure to mention the Database type that you would like Canal to support next. :wink:
@@ -117,7 +117,7 @@ Note that the query itself takes < 300ms to run in the database.
 <img alt="performance-canal-demo" title="performance-canal-demo" src="https://cdn.holistics.io/product/performance-canal-demo-20241030-352.gif" width="2166" height="1254" />
 
 ## How to enable Holistics Canal
-First, please register via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will enable Holistics Canal in your workspace when it is released.
+First, please register via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will enable Holistics Canal in your workspace if applicable.
 
 Then, in your Data Source settings, open **Advanced Holistics Settings**, check **Enable Holistics Canal** (and then **Save** it):
 <img alt="performance-enable-holistics-canal" title="performance-enable-holistics-canal" src="https://cdn.holistics.io/product/performance-enable-holistics-canal-20241021-339.png" width="1194" height="1765" style={{ width: '600px' }} />

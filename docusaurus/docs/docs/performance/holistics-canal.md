@@ -13,8 +13,8 @@ Its responsibility is to **connect to your Data Warehouses**, **trigger queries*
 
 ## How to enable Holistics Canal
 
-:::tip Coming Soon!
-The first version of Holistics Canal has been completed and will be released very soon!
+:::tip Closed Beta
+Holistics Canal is now in Closed Beta!
 
 If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will try to notify you with our new updates and Beta release!
 P.S. Make sure to mention the Database type that you would like Canal to support next. :wink:
