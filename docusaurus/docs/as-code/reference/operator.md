@@ -48,7 +48,14 @@ These operators serve to compare values and yield a [truefalse](/as-code/referen
 
 
 ### Datetime
-Right hand side of datetime operator takes a [datetime scalar type](/as-code/date-format) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or [relative datetime](/docs/datetimes/relative-dates)
+Right hand side of datetime operator takes a [datetime scalar type](/as-code/date-format) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or a relative datetime (relative to the current real world time) like `@(last 7 days)`.
+
+:::tip
+For more information on datetime, please refer to:
+- [Datetime Literals](/as-code/reference/datetime-literal)
+- [Natural Time Expression](/docs/datetimes/relative-dates)
+:::
+
 
 <table>
   <thead>
