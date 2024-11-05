@@ -87,7 +87,7 @@ orders
 | group(orders.country)
 | select(orders.country, users_count: count_distinct(orders.user_id))
 // highlight-next-line
-| where(users_count >= 100000) // `filter` works here because it acts on table 
+| filter(users_count >= 100000) // `filter` works here because it acts on table 
 ```
 ## FAQ 
 
