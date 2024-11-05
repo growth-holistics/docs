@@ -243,7 +243,7 @@ Here’s the concept of **Order of Operations** in action again:
 6. **Execute aggregation/metric.** This step calculates the metric Total Orders Per Category, and returns a number only for merchants with name "Abernathy Group". Otherwise, it will return null. 
 7. **Apply any filters on measures/metrics (created via UI)**: This step filters out rows in which the metric is evaluated to null.
 
-Similarly, heren roughly the generated query. 
+Similarly, here's roughly the generated query. 
 
 ```sql
 -- Step 1: List order items with associated categories and merchants
