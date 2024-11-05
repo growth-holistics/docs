@@ -29,7 +29,7 @@ Let's say that you run an Ecommerce store with the following data setup:
 
 You want to calculate a Total Orders metric that's grouped by Category and Merchant. You also want to compare it against the Total Orders for each Category across all Merchants.
 - Total Orders is a simple `count()`.
-- Total Orders for a given Category independently from any Merchants: use the `of_all` [LOD function](/as-code/reference/of_all) to ignore the Merchant dimension when performing `count()`.
+- Total Orders for a given Category independently of any Merchants: use the `of_all` [LOD function](/as-code/reference/of_all) to ignore the Merchant dimension when performing `count()`.
 
 ```tsx
 // Total Orders
@@ -56,7 +56,7 @@ What happened? Here, we see the **Order of Operations** concept in action.
 1. Create model CTE.
 2. Apply query params (for query models only).
 3. Execute AQL dim (if AQL dim is used).
-4. **Ignore excluded dimensions from filters**: this step is ignoring the filter on the dimension Merchant Name, because the Total Order Per Category metric is excluding the Merchant Name dimension (using the `of_all` function).
+4. **Ignore excluded dimensions from filters**: This step is ignoring the filter on the dimension Merchant Name, because the Total Order Per Category metric is excluding the Merchant Name dimension (using the `of_all` function).
 5. Apply filters to dimensions that are not excluded.
 6. Execute aggregation/metric logic.
 7.  Apply any filters on measures/metrics (created via UI).
@@ -143,7 +143,7 @@ This produces the correct result because the **Order of Operations** dictates th
 4. Ignore excluded dimensions from filters.
 5. Apply filters to dimensions that are not excluded.
 6. Execute aggregation.
-7. **Apply any filters on measures/metrics (created via UI)**: this step applies filters on the metric "Merchant Name Metric", which filters out rows at which the metric does not evaluate to "Abernathy Group".
+7. **Apply any filters on measures/metrics (created via UI)**: This applies filters on the metric "Merchant Name Metric", which filters out rows at which the metric does not evaluate to "Abernathy Group".
 
 
 Here’s roughly the generated SQL. Notice that the filter on the metric is added at the end of the query.
@@ -240,10 +240,10 @@ Here’s the concept of **Order of Operations** in action again:
 3. Execute AQL dim (if AQL dim is used).
 4. Ignore excluded dimensions from filters.
 5. Apply filters to dimensions that are not excluded.
-6. **Execute aggregation/metric.** this step calculates the metric Total Orders Per Category, and returns a number only for merchants with name "Abernathy Group". Otherwise, it will return null. 
+6. **Execute aggregation/metric.** This step calculates the metric Total Orders Per Category, and returns a number only for merchants with name "Abernathy Group". Otherwise, it will return null. 
 7. **Apply any filters on measures/metrics (created via UI)**: This step filters out rows in which the metric is evaluated to null.
 
-Similarly, here’s roughly the generated query. 
+Similarly, heren roughly the generated query. 
 
 ```sql
 -- Step 1: List order items with associated categories and merchants
