@@ -66,7 +66,6 @@ The code representation of each Control Setting has the following form:
 ```jsx
 filters = {
   "filter_uname": {
-    "hidden": false,
     "default_condition": {
       "operator": "expected_operator",
       "values": [
@@ -85,4 +84,3 @@ Explanations:
   - **operator**: the operator used in the filter
   - **values:** the value you want to apply to this filter in the embedded dashboard
   - **modifier (optional):** only available for some of the operators in the Date filter (for example, next, last X days/months/years.)
-- **hidden:** has a boolean type, by setting it to `true`, the filter will be hidden in the embedded dashboard (but the default value has already been applied). This option will make your dashboard nicer and cleaner. 
