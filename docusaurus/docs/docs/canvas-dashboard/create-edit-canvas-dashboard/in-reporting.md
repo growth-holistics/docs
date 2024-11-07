@@ -7,7 +7,7 @@ sidebar_label: Development in Reporting
 
 If your changes are minor and only affect a single dashboard, editing directly in production can be the quickest way to get them live.
 
-## Create Canvas Dashboard
+## Create Canvas Dashboard (Coming soon)
 
 - **Step 1:** Click the **(+)** button when hovering on the folder title to **Add Canvas Dashboard**
 <img alt="" title="" src="https://cdn.holistics.io/product/modeling-reporting-dashboard-creatation-20240830-210.gif" width="400" />
