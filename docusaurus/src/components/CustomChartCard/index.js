@@ -71,7 +71,7 @@ function CardLink({ item }) {
   const customProps = item.customProps || {};
   const image = customProps.image;
   // Use fallback image if no image is defined
-  const fallbackImage = 'https://cdn.holistics.io/product/reporting-custom-chart/placeholder-20241031-362.png';
+  const fallbackImage = 'https://cdn.holistics.io/product/reporting-custom-chart/thumbnail-20241112-393.png';
   const imageUrl = image || fallbackImage;
 
   return (
