@@ -440,6 +440,7 @@ module.exports = {
         { type: "doc", id: "docs/git-version-control/code-review" },
         { type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation" },
         "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/validation-api",
         "docs/continuous-integration/auto-publish",
       ]
     },
