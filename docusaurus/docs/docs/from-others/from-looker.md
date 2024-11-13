@@ -70,14 +70,3 @@ Holistics previously had a feature similar to [Looker table calculation](https:/
 Both Holistics and Looker provide secure embedded analytics insider customers' own applications using iframes. Holistics' approach [uses JWT](/docs/embedded-analytics/#mechanism), and is similar to Looker's [signed embedding](https://cloud.google.com/looker/docs/signed-embedding).
 
 Currently Holistics hasn't yet supported programmable interaction between the host application and the embedded iframes while Looker has support for this feature through [JavaScript event](https://cloud.google.com/looker/docs/embedded-javascript-events) or [Looker Embed SDK](https://cloud.google.com/looker/docs/embed-sdk-intro).
-
-
-## Feature-specific guides
-
-### Looker's Merged Result
-
-[Looker’s Merge Result](https://cloud.google.com/looker/docs/merged-results) lets you view results from different datasets even if relationships haven’t been set up among them. 
-
-In Holistics, you can replicate the same effect with [Date Dimension model](/guides/using-date-dim-model). By using date as the common dimension, you would be able to create a unified view that combines result from different datasets. 
-
-Refer to the example [here](/guides/using-date-dim-model#use-case-compare-metrics-from-different-tables-by-date) to learn how to use this feature.
