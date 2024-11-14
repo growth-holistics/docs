@@ -24,7 +24,7 @@ There are 3 main steps to get started using Azure MS SQL database with Holistics
 
 <img alt="Azure Overview" title="" src="https://cdn.holistics.io/docs/connection_settings/azure/azure_overview.png" width="1602" height="536" />
 
-We then chose TLS 1.2 and add [firewall rule](https://docs.microsoft.com/en-us/azure/azure-sql/database/firewall-configure)
+We then chose TLS 1.2 and added [firewall rule](https://docs.microsoft.com/en-us/azure/azure-sql/database/firewall-configure)
 
 - Specify the Rule name
 - Specify Holistics’s IP addresses in the **Start IP** and **End IP** fields as per your [region](/docs/connect/ip-whitelisting) (the IP addresses are also listed in the [Data Source Connection Form](https://secure.holistics.io/manage/data_sources))
@@ -62,7 +62,7 @@ EXEC sp_addrolemember 'db_datareader', 'holistics';
 EXEC sp_addrolemember 'db_datawriter', 'holistics';
 ```
 
-Otherwise, if you only want to grant schema-level permission to the user, you could choose to transfer the ownership of a dedicated schema to user `holistic` or create a new schema owned by the Holistics user.
+Otherwise, if you only want to grant schema-level permission to the user, you could choose to transfer the ownership of a dedicated schema to the user `holistic` or create a new schema owned by the Holistics user.
 
 ```sql
 --transfer the ownership of a dedicated schema to user holistic
@@ -80,7 +80,7 @@ CREATE SCHEMA holistic_data AUTHORIZATION holistics;
 - Click **New Data Source** button, and select **Microsoft SQL Server** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
     - **Connection Mode** - Direct connection.
-    - **Host** - The Azure MS SQL server name, you can get the name in the Overview page of your Azure server in the Portal. See the screenshot in **Step 1**.
+    - **Host** - The Azure MS SQL server name, you can get the name on the Overview page of your Azure server in the Portal. See the screenshot in **Step 1**.
     - **Port** - The default port number is 1433.
     - **Database Name** - The database that you wish to replicate.
     - **Username** - user name for dedicated Holistics user.

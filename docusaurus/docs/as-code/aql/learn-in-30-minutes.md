@@ -140,12 +140,12 @@ users
 
 The previous change doesn't seem to gain much benefit for us given the hassle of modifying the AML code. We will see, however, the benefits in subsequent examples.
 
-### Table expression vs Metrics expression
-In the previous query examples, we always start with a table and end with a table. Those are a kind of AQL expression called _[Table Expression](/as-code/reference/table-expression)_. Functions like `select`, `filter`, `group` works on table and returns new table and so they are called [Table Functions](/as-code/reference/table-function).
+### Table expression vs Metric expression
+In the previous query examples, we always started with a table and ended with a table. Those are a kind of AQL expression called _[Table Expression](/as-code/reference/table-expression)_. Functions like `select`, `filter`, `group` works on table and returns new table and so they are called [Table Functions](/as-code/reference/table-function).
 
-We also saw how an aggegration i.e. `count(users.id)` can be reused by putting it into the AML measure definition. This kind of aggregation code is call _[Metrics Expression](/as-code/reference/metric-expression)_, representing a reusable business metric. In addition, the functions that work on metrics and returns new metrics are called [Metrics Functions](/as-code/reference/metric-function). We will learn more complex examples of metrics expressions and functions in the next examples.
+We also saw how an aggregation i.e. `count(users.id)` can be reused by putting it into the AML measure definition. This kind of aggregation code is call _[Metric Expression](/as-code/reference/metric-expression)_, representing a reusable business metric. In addition, the functions that work on metrics and returns new metrics are called [Metrics Functions](/as-code/reference/metric-function). We will learn more complex examples of metric expressions and functions in the next examples.
 
-Let's say we want to count number of female users, grouped by country. You can use table expression like so:
+Let's say we want to count number of female users, grouped by country. You can use **table expression** like so:
 
 ```jsx
 // Filtering aggregation with `where`
@@ -180,15 +180,20 @@ users
 | select(countries.name, users.female_user_count)
 ```
 
-Can you see the benefits? By pushing the logic into the reused metric definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated.
+Can you see the benefits? By pushing the logic into the reused metric definition, you don't need to worry about where to put the `filter` function later on, especially when the query gets more complicated. Thus, it's generally advisable to use a metric expression with `where` instead of a table expression with `filter` inside metric definitions as it is more reusable. The exception, for example, is when you want to precisely control the filtering condition such as the case of [nested aggregation](/as-code/guides/aql-nested-aggregation).
+
+
+:::info
+In contrast to SQL, where the focus is primarily on tables, AQL treats table expressions as a means to an end: **defining metrics**. In particular, a table expression often serves as the [source table expression](/as-code/reference/metric-expression#source-table-expression) within the metric expression definition. Although we started this tutorial with table expressions to cater to SQL users' familiarity, it’s important to emphasize that [metric expressions](/as-code/reference/metric-expression) are the central component of AQL.
+:::
 
 ### What is a metric
 A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/as-code/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/as-code/amql/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
 
-There are [other functions](/as-code/reference/metric-function) that allow you to manipulate the context of a metric. You can change the condition, the relationship, adding window logic to a metrics with these functions. In the next part we will discuss another type of context modifier called **Level of Detail**.
+There are [other functions](/as-code/reference/metric-function) that allow you to manipulate the context of a metric. You can [change the condition](/as-code/reference/where), the [relationship](/as-code/reference/with-relationships), adding window logic to a metrics with these functions. In the next part we will discuss another type of context modifier called **Level of Detail**.
 
 ### Level of Detail
-A metric by itself is basically just an a piece of aggregation calculation logic and can't returns data. Only when used in the context of a query with accompanying `group` and `select` that we can get a table data result. When we allow  defining an independent metric with metric expression, however, sometimes it makes sense to add a fixed "grouping" to  that metrics, which we call "grains". 
+A metric by itself is basically just a piece of aggregation calculation logic and can't returns data. Only when used in the context of a query with accompanying `group` and `select` that we can get a table data result. When we allow  defining an independent metric with metric expression, however, sometimes it makes sense to add a fixed "grouping" to  that metrics, which we call "grains".
 
 For example, we want to calculate "Percentage of users by country over total users". In SQL, you can solve this using [a CTE, a subquery or the `over` window function](https://www.sqlshack.com/sql-percentage-calculation-examples-in-sql-server/). These solutions work, but the aggregation logic is coupled with the implementation details of each solution.
 
@@ -207,7 +212,7 @@ Notice 2 things from the above example:
 * We can create a new metric by creating a ratio of two metrics
 * [`of_all`](/as-code/reference/of_all) is a [metric function](/as-code/reference/metric-function) that allow a metric to "ignore" all the grouping/filtering part of the query. In this case, it allows the users count to be calculated across all countries and makes percentage calculation possible.
 
-The key advantage of this over the SQL solutions is the fact that with this new approach, it is crystal clear that the requirement is basically about creating a new ratio metric where **the denominator is the same as the numerator except for the "grains", or "level of detail"**. The logic also totally decoupled from how it is calculated and can even be maded reusable:
+The key advantage of this over the SQL solutions is the fact that with this new approach, it is crystal clear that the requirement is basically about creating a new ratio metric where **the denominator is the same as the numerator except for the "grains", or "level of detail"**. The logic also totally decoupled from how it is calculated and can even be made reusable:
 
 ```tsx
 Dataset users_countries {

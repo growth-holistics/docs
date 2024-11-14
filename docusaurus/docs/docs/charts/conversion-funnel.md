@@ -12,13 +12,13 @@ Since 7th December 2020, we've applied a redesigned version of Conversion Funnel
 **Conversion Funnel** refers to a "journey" that a subject goes through in a particular business context. For example:
 
 - A lead's progress in a sales funnel: lead sourcing  → lead qualified with a sales call → follow-ups → lead becomes customers
-- A customer's progress in an e-commerce's funnel: visits website → browses for products → adds products to cart → purchases → becomes repeated customers
+- A customer's progress in an e-commerce funnel: visits website → browses for products → adds products to cart → purchases → becomes repeated customers
 
 The Conversion Funnel Chart helps you visualize such journeys and the **conversion rates** between the steps.
 
 ## When to use Conversion Funnel?
 
-Conversion Funnel is useful when you want to have full visibility on a process, identify opportunities to improve a drop between steps in the funnel.
+Conversion Funnel is useful when you want to have full visibility of a process and identify opportunities to improve a drop between steps in the funnel.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/conversion-funnel/doc-conversion-funnel.png" width="1871" height="937" />
 
@@ -26,7 +26,7 @@ Conversion Funnel is useful when you want to have full visibility on a process, 
 
 The Conversion Funnel Chart has two components to visualize your funnel: the chart and the table.
 
-The chart will display the overall funnel, while the table shows a detailed break-down of the funnel over multiple legends.
+The chart will display the overall funnel, while the table shows a detailed breakdown of the funnel over multiple legends.
 - **Breakdown**: help you break your funnel down by one dimension. In our example, we want to see this conversion funnel by country so we dragged the Country field in.
 - **Values**: each value field you drag in here will represent a step in the funnel. In our example, we used 4 values to build that funnel: Number of people who visited the page (`Sum of Visited`), Number of people who signed in (`Sum of Signed In`), number of people who viewed listings (`Sum of Viewed Listings`), number of people who booked a hotel (`Sum of Booked Hotel`).
 

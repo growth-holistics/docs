@@ -25,7 +25,7 @@ This document will show you how to set up this workflow in Holistics.
 
 At a high level, the data source will dynamically switch based on which branch users are on.
 
-Holistics provides a global dynamic variable, `H_ENV.git.current_branch`, which returns the name of the current branch. 
+Holistics provides a global dynamic variable, `H.git.current_branch`, which returns the name of the current branch. 
 
 You can then use conditional statements (if-else) to dynamically switch the database or schema name based on the branch.
 
@@ -36,9 +36,9 @@ Note that the pre-requisite of the flow is that you need to connect to all of yo
 ### 2. Create a `databases.aml` file to map the datasource based on the current branch
 
 ```tsx
-// H_ENV.git.current_branch is a dynamic variable, injected by Holistics
+// H.git.current_branch is a dynamic variable, injected by Holistics
 
-const current_branch = H_ENV.git.current_branch
+const current_branch = H.git.current_branch
 
 // This is for dynamic database use case by branch
 const dynamic_db = if (current_branch == 'master') {

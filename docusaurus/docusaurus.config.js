@@ -76,12 +76,6 @@ module.exports = {
           position: 'left',
         },
         {
-          to: '/docs/visualizations/',
-          activeBaseRegex: 'docs/(charts|visualizations)',
-          label: 'Visualizations',
-          position: 'left',
-        },
-        {
           to: '/as-code/amql/',
           label: 'AMQL',
           // activeBasePath: 'as-code',
@@ -89,12 +83,18 @@ module.exports = {
           position: 'left',
         },
         {
-          to: '/guides/',
-          label: 'Guides',
-          // activeBasePath: 'guides',
-          activeBaseRegex: '^/(guides|best-practices|tutorials|faqs)',
+          to: '/docs/visualizations/',
+          activeBaseRegex: 'docs/(charts|visualizations)',
+          label: 'Visualizations',
           position: 'left',
         },
+        // {
+        //   to: '/guides/',
+        //   label: 'Guides',
+        //   // activeBasePath: 'guides',
+        //   activeBaseRegex: '^/(guides|best-practices|tutorials|faqs)',
+        //   position: 'left',
+        // },
         {
           to: '/api/',
           label: 'API',
@@ -166,7 +166,7 @@ module.exports = {
         //   ],
         // },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Holistics Data.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Holistics Software.`,
     },
   },
   presets: [

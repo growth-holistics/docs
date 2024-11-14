@@ -1,11 +1,6 @@
 ---
-title: "Best practices for designing dashboards"
+title: "Dashboard best practices"
 ---
-
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Dashboard Basics](/docs/dashboards)
-:::
 
 This page outlines some best practices to follow when creating Holistics dashboards.
 
@@ -58,8 +53,9 @@ Moreover, Holistics provides some visualization types by default for common anal
 
 ### Performance Tips
 
-:::info Related resources
-Click [here](/guides/performance/optimizations) to see the central page of Performance Guides.
+#### Troubleshooting
+:::tip Important
+Click [here](/guides/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
 :::
 
 #### Reduce number of widgets

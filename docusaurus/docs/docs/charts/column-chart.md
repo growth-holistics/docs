@@ -31,7 +31,7 @@ When adding a categorical field into the Legend area, each column will be split 
 
 ### Include multiple measures
 
-If you want to include different measures **of the same scale** (for example Gross Merchandise Value & Net Merchandise Value), you can put them in the same Y-axis:
+If you want to include different measures **of the same scale** (for example Gross Merchandise Value & Net Merchandise Value), you can put them on the same Y-axis:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/2a0f944-column_multi.png" width="1452" height="801" />
 
@@ -39,7 +39,7 @@ If you want to include different measures **of the same scale** (for example Gro
 
 ### Use (Horizontal) Bar Chart if you have too many categories
 
-While Column Chart is great to compare a few categories, it is not easy to use when there are more. Your users can be distracted when there are too many unordered vertical columns. Column labels are also tilted and hard to read because there is not enough space:
+While the Column Chart is great to compare a few categories, it is not easy to use when there are more. Your users can be distracted when there are too many unordered vertical columns. Column labels are also tilted and hard to read because there is not enough space:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/3c97c47-too_many_columns.png" width="1548" height="848" />
 
@@ -61,31 +61,31 @@ It makes more sense to put the Gender in Legend field instead of Category:
 
 ### Measures in the same cluster should be of the same scale
 
-It may be tempting to put measures of different scales on the same chart to convey as much information as possible. However, we recommend against this practice because it may cause confusion to your users. 
+It may be tempting to put measures of different scales on the same chart to convey as much information as possible. However, we recommend against this practice because it may confuse your users. 
 
-For example, here we put Orders Count and Cancelled Order Ratio together on the same chart. It is confusing to look at a column of raw counts and a column of percentage next to each other.
+For example, here we put the Orders Count and Cancelled Order Ratio together on the same chart. It is confusing to look at a column of raw counts and a column of percentages next to each other.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/83d02ea-E65D69F7-DAFD-4A57-AA3A-38333F842043.png" width="1447" height="797" />
 
 ## Styling options
 
-With Column Chart you have standard styling options for X-axis, Legend and Y-axis. 
+With Column Chart, you have standard styling options for X-axis, Legend, and Y-axis. 
 
 - **X-axis - Title:** set the title of your X-axis
 - **Legend:**
     - Display label: choose to show or hide the legend
     - Alignment: choose the position you want to display your legend
 - **Y-axis:**
-    - **Title:** set the title of your Y-axis
-    - **Align:** choose the position you want to display your Y-axis (left or right of the chart). This is particularly useful when you have multiple Y-axes.
-    - **Scale:** choose **Linear** to position your data points normally, or choose **Logarithmic** to position your data points at **log(x)**. This is a useful display option when your data have a large difference between min and max value.
-    - **Min, Max:** by default, this will choose the min and max value of your data, but here you can specify the minimum and maximum limit of your Y-axis
+    - **Title:** Set the title of your Y-axis
+    - **Align:** Choose the position you want to display your Y-axis (left or right of the chart). This is particularly useful when you have multiple Y-axes.
+    - **Scale:** choose **Linear** to position your data points normally, or choose **Logarithmic** to position your data points at **log(x)**. This is a useful display option when your data has a large difference between min and max values.
+    - **Min, Max:** By default, this will choose the min and max value of your data, but here you can specify the minimum and maximum limit of your Y-axis
     - **Show data label:** show the raw number of data points in your series
-    - **Stack series:** when a series is split into different groups, this option will stack your groups on one another. You can either display the stack using raw value, or use percentage. 
+    - **Stack series:** When a series is split into different groups, this option will stack your groups on one another. You can either display the stack using raw value or use percentage. 
     - **Display "Total" value in tooltip** 
       - Totals only work if your measures (in Y-axes) are broken down by Legend; 
-      - Totals are calculated per measures. 
-    - **Group small values into "Others":** this is useful when you have too many groups. It will only show the most prominent ones, and gather groups with small values into the "Others" category. You can specify the number of original groups to be displayed.
+      - Totals are calculated per measure. 
+    - **Group small values into "Others":** This is useful when you have too many groups. It will only show the most prominent ones and gather groups with small values into the "Others" category. You can specify the number of original groups to be displayed.
     - **Show rows with no data**: Read more about this option [here](/docs/datasets#show-items-with-no-data).
   
 ### Stack series 

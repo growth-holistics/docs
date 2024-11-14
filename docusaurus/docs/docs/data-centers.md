@@ -160,11 +160,16 @@ For more information, please contact us at support@holistics.io, and we will ass
 
 ### Does migrating to another data center help with my report performance?
 
-There are [many factors that affect report performance](report-performance#common-reasons-that-make-your-report-job-slow) such as query complexity, the size of processing data, the network latency to Holistics data centers, etc. As such, **migrating to a data center in close proximity to your data warehouse would certainly decrease the response time, but we would not be able to predict how significantly it would improve your performance**.
+There are many factors that affect report performance such as query complexity, the size of processing data, the network latency to Holistics data centers, etc. As such, **migrating to a data center in close proximity to your data warehouse would certainly decrease the response time, but we would not be able to predict how significantly it would improve your performance**.
 
-For example, let's say your query takes 10 seconds, with data transfer to SGP taking 2 seconds, and data transfer to EU taking 1 second. Migrating to the EU data center would reduce the total loading time from 12 seconds to 11 seconds, which is an 8.3% improvement. However, if your query takes 100 seconds, the migration would only give a 0.83% improvement.
+For example, let's say:
+* Your query takes 10 seconds to run on your database.
+* Data transfer from your database to APAC region takes 2 seconds.
+* Data transfer from your database to EU region takes 1 second.
 
-Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](report-performance#common-reasons-that-make-your-report-job-slow). **Migration decisions for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
+-> Migrating to the EU data center would reduce the total loading time from 12 seconds to 11 seconds, which is an 8.3% improvement. However, if your query takes 100 seconds, the migration would only give a 0.83% improvement.
+
+Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](/guides/performance/troubleshooting). **Migration decisions for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
 
 
 

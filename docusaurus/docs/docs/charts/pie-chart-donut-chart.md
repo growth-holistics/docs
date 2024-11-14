@@ -2,13 +2,13 @@
 title: "Pie Chart & Donut Chart"
 description: "This documentation contains information on what a pie chart/ donut chart is, when to use pie chart/ donut chart visualization, how to create a pie chart/ donut chart in Holistics"
 ---
-Pie Chart presents your data as a circle divided into sectors that represent proportions of the whole.
+The Pie Chart presents your data as a circle divided into sectors that represent the proportions of the whole.
 
-## When to use Pie Chart?
+## When to use a Pie Chart?
 
-Pie Chart fits into use cases where you want to attract end-users to a **large difference** between a few sectors, help users to have a feel of the data distribution and encourage them to do further exploration.
+Pie Chart fits into use cases where you want to attract end-users to a **large difference** between a few sectors, help users to have a feel of the data distribution, and encourage them to do further exploration.
 
-Pie Chart is, however, unsuitable in cases:
+The Pie Chart is, however, unsuitable in the cases:
 
 - When you want to have an accurate comparison of values between categories, especially when the differences are small.
 - When there are too many categories.
@@ -23,13 +23,13 @@ To create a Pie Chart, simply drag in the categorical variable in the Legend Fie
 
 ## The Dos and Don'ts
 
-### Do not use Pie Chart for accurate comparisons
+### Do not use a Pie Chart for accurate comparisons
 
-Using angles to compare values is much less accurate than using heights or lengths. For example, the different contribution of orders from different cities are hard to see with Pie Chart when the difference is small, even when we display the underlying data:
+Using angles to compare values is much less accurate than using heights or lengths. For example, the different contributions of orders from different cities are hard to see with a Pie Chart when the difference is small, even when we display the underlying data:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/d63e972-Selection_482.png" width="1483" height="890" />
 
-Using Column Chart can give us a clearer picture:
+Using a Column Chart can give us a clearer picture:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/c3e1774-Selection_483.png" width="1458" height="812" />
 

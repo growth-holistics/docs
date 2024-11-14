@@ -1,0 +1,133 @@
+---
+title: "Enable Holistics Canal"
+id: enable-holistics-canal
+description: "Enable Holistics Canal - Fast Connector and Caching Engine - for your Data Connection"
+---
+
+:::tip Closed Beta
+Holistics Canal is now in Closed Beta!
+
+If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will try to notify you with our new updates and Beta release!
+P.S. Make sure to mention the Database type that you would like Canal to support next. :wink:
+:::
+
+:::tip Knowledge Checkpoint
+To learn about **Holistics Canal**, please head to this [doc](/docs/performance/holistics-canal).
+:::
+
+## Supported Databases
+<table>
+  <StickyTable style={{ width:'100%' }}>
+    <thead style={{ background: "#009F6F", color: "white" }}>
+      <tr>
+        <th colspan="2">Feature</th>
+        <th>PostgreSQL</th>
+        <th>Redshift</th>
+        <th>BigQuery</th>
+        <th>Snowflake</th>
+      </tr>	</thead>
+      <tbody>
+        <tr>
+          <td colspan="2"><b>Supported</b></td>
+          <td>✅ Yes<br/><br/>PostgreSQL &gt;= 12<br/>(not end-of-life)</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Connection Pooling</b></td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
+          <td>✅ Yes</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Parallel Download</b></td>
+          <td>❌ No</td>
+          <td>❌ No</td>
+          <td>❌ No</td>
+          <td>✅ Yes</td>
+        </tr>
+    </tbody>
+  </StickyTable>
+</table>
+
+### Sub-features
+
+#### Connection Pooling
+When a "canal" (or connection) has been constructed between Holistics and your Data Warehouse, Holistics will try to re-use that same connection for multiple queries.
+[Learn more](/docs/performance/holistics-canal#connection-pooling)
+
+#### Parallel Download
+Some databases provide a mechanism to download the result of a single query in multiple parts in parallel.  
+Note that this feature typically only makes a difference when your resultset has more than 5,000 rows.
+
+## Notes
+:::caution Important Notes
+Please make sure to read through these notes before enabling Holistics Canal.
+:::
+
+### Data Type Handling
+#### Goals
+The Goals of Canal Data Type Handling are:
+* **Precise**: Data precision should be preserved as much as possible.
+* **Consumable**: The data must be adequately readable by end-users and processible by Holistics post-processing.
+* **Efficient**: The data must be stored and processed in efficient data structures so that they are fast to retrieve and process.
+
+With the above goals in mind, below are some special data type handlings in Canal:
+
+#### Number precision
+* **Floats**: Canal supports **upto 64-bit** floating-point numbers.
+* **Decimals**: For the "decimal" or "numeric" data types that have a fixed/arbitrary precision (non-floating precision), Canal supports **upto decimal(38, 9)**.
+  * For **PostgreSQL** and **Redshift**:
+    * This means that a decimal number can only have upto 38 digits, including 29 whole digits and 9 fractional digits.
+      * Numbers that have more than 29 whole digits _will raise an error_ in Canal.
+      * Numbers that have more than 9 fractional digits _will be rounded_ to 9 fractional digits.
+  * For **BigQuery**:
+    * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ are _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
+  * Workarounds for decimals that are larger than `decimal(38, 9)`:
+    * Truncate/round to make them smaller: For example, instead of processing in meters, convert your data into kilometers. Canal only operates on the _result_ of your data, so you can still perform big computations first, then convert the result to smaller numbers later before returning the query result.
+    * Convert into `text` -> cannot apply numeric calculations but can still display them.
+    * Convert into `double` (i.e. 64-bit float) -> lose some precision but can still display and apply numeric calculations.
+
+#### Time precision
+Holistics only process Time and Timestamp/Datetime values in upto **microsecond** precision. Values that have higher precisions will be rounded to microsecond precision.  
+
+We believe that microsecond precision is adequately _precise_ and _efficient_ for most analytical use cases. But please let us know if it does not suit your needs.
+
+### Database-specific Notes
+#### PostgreSQL and Redshift
+* Holistics Canal might still work with PostgreSQL < 12, but it is not guaranteed because PostgreSQL versions below 12 are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
+* See [Number precision](#number-precision) above.
+#### BigQuery
+* When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
+* See [Number precision](#number-precision) above.
+#### Unsupported Databases:
+* If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
+
+### What performance improvement can I expect when enabling Canal?
+Canal typically speeds up **Steps 4 and 5** of Holistics [Report/Query Execution](/docs/performance/report-running-mechanism).
+* It reduces the time between when **the query is finished** and the time **the result is delivered to the end-users**. In other words, it reduces Holistics **latency** in query executions.
+* It does **not** make the Data Warehouse execute a query faster.
+  * To optimize queries, please refer to this [doc](/guides/performance/troubleshooting#d-my-query-takes-too-long-to-run-on-the-data-warehouse).
+
+Below is an example comparison taken from our [Community Post](https://community.holistics.io/t/upcoming-holistics-canal-fast-connector-and-caching-system/2132#benchmarks-15).
+Note that the query itself takes < 300ms to run in the database.
+
+<img alt="performance-canal-demo" title="performance-canal-demo" src="https://cdn.holistics.io/product/performance-canal-demo-20241030-352.gif" width="2166" height="1254" />
+
+## How to enable Holistics Canal
+First, please register via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will enable Holistics Canal in your workspace if applicable.
+
+Then, in your Data Source settings, open **Advanced Holistics Settings**, check **Enable Holistics Canal** (and then **Save** it):
+<img alt="performance-enable-holistics-canal" title="performance-enable-holistics-canal" src="https://cdn.holistics.io/product/performance-enable-holistics-canal-20241021-339.png" width="1194" height="1765" style={{ width: '600px' }} />
+
+If you find any issues (typically with "Canal" in the error message), please reach out to Holistics Support.  
+In case it's urgent, please
+1. Make sure to screenshot the error first
+2. Disable Canal on your Data Source
+3. Report the error (with screenshot) to Holistics Support
+
+:::info Note
+Holistics Canal will be enabled by default in the future when it is stable.
+:::

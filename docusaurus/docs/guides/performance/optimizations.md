@@ -1,5 +1,5 @@
 ---
-title: 'Performance Optimization Guide'
+title: 'Performance Optimization'
 ---
 
 ## Introduction
@@ -7,7 +7,9 @@ title: 'Performance Optimization Guide'
 Here you can find useful links to help you improve the performance of your reports.
 
 ## Troubleshooting
+:::tip Important
 See [Performance Troubleshooting](/guides/performance/troubleshooting)
+:::
 
 ## Resources
 Please check out these resources:
@@ -18,11 +20,11 @@ Please check out these resources:
 * Guides:
   * [Support for Slow Jobs](/guides/jobs/slow-jobs-support)
 * Docs:
+  * [Report Running Mechanism](/docs/performance/report-running-mechanism)
   * [Job Queues and Workers](/docs/job-queues-and-workers)
     * [Job Controls](/docs/jobs/job-controls)
   * [Data Caching](/docs/data-caching)
   * [Model Persistence](/docs/query-models.md#storage-settings-or-model-persistence)
   * [Aggregate Awareness](/docs/aggregate-awareness/overview)
-* [FAQs](/guides/performance/faqs)
 * [Status Page](https://status.holistics.io/)
 

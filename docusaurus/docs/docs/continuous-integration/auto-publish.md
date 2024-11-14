@@ -1,14 +1,16 @@
 ---
-title: "Auto Deployment with Deploy API"
-description: "Learn how to leverage Holistics Deploy API to set up Auto Deployment in CI/CD Workflow"
+title: "Auto Publish (with Publish API)"
+description: "Learn how to leverage Holistics Publish API to set up Auto Publish in CI/CD Workflow"
 ---
 
 ## Introduction
 
-The Deploy API allows you to deploy your AML project outside of AML Studio, making integrating with CI/CD workflows easier. This integration unlocks the full potential of an 'as-code' approach, enhancing automation and scalability. This is useful for scenarios like:
+The Publish API enables you to publish your project externally from Holistics, facilitating seamless integration with CI/CD workflows. By doing so, it leverages the full potential of an as-code approach, enhancing both automation and scalability. 
 
-- Deploying the latest update after merging PR into the `master` branch by integrating Deploy API with the CICD workflow.
-- Deploying the latest update after new changes are pushed to `master` branch.
+This capability is particularly beneficial in scenarios such as:
+
+- Publish the latest update after merging PR into the `master` branch by integrating **Publish API** with the CI/CD workflow.
+- Publish the latest update after new changes are pushed to `master` branch.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/wIS_-dq6ptU?si=C4F_4eEoQ_pguWbT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -16,24 +18,24 @@ The Deploy API allows you to deploy your AML project outside of AML Studio, maki
 
 ### Prerequisite - Set up the Holistics API
 
-To use our Deploy API or GitHub Action, you need to set up the Holistics API first. See [Holistics API](/api) to set up the API correctly.
+To use our Publish API or GitHub Action, you need to set up the Holistics API first. See [Holistics API](/api) to set up the API correctly.
 
 
 :::info
-- For a simple and straightforward integration with your Git workflow, use the [GitHub Action](/docs/continuous-integration/auto-deployment#using-github-action).
-- For more customization and programmatic control over your deployment flow, use the [Deploy and Job API](/docs/continuous-integration/auto-deployment#using-deploy-api).
+- For a simple and straightforward integration with your Git workflow, use the [GitHub Action](/docs/continuous-integration/auto-publish#using-github-action).
+- For more customization and programmatic control over your publishing flow, use the [Publish and Job API](/docs/continuous-integration/auto-publish#using-publish-api).
 :::
 
 ### Using GitHub Action
 
-Besides the Deploy API, we also provide a [GitHub Action](https://github.com/holistics/deploy-aml) that makes it easy to integrate the deployment with your workflow.
+In addition to the Publish API, we offer a [GitHub Action](https://github.com/holistics/publish-aml) that simplifies the integration of publishing process into your workflow.
 
-The setup is quite simple, use the `@holistics/deploy-aml` action in your GitHub Action config.
+The setup is quite simple, use the `@holistics/publish-aml` action in your GitHub Action config.
 
 Here is an example:
 
 ```yml
-name: Deploy AML
+name: Publish AML
 
 on:
   push:
@@ -46,7 +48,7 @@ on:
       - closed
 
 jobs:
-  deploy-aml:
+  publish-aml:
     if: github.event.pull_request.merged == true || github.event_name == 'push'
     runs-on: ubuntu-latest
 
@@ -60,33 +62,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy AML
-        uses: holistics/deploy-aml@v1.0
+      - name: Publish AML
+        uses: holistics/publish-aml@v1.0
 ```
 
-This GitHub Action use the Deploy API. See the [Deployment Result](/docs/continuous-integration/auto-deployment#deployment-result) to understand the result.
+This GitHub Action use the Publish API. See the [Publishing Result](/docs/continuous-integration/auto-publish#publishing-results) for more details.
 
 
-### Using Deploy API
+### Using Publish API
 
-To submit and retrieve the result of the Deploy API
+To submit and retrieve the result of the Publish API
 
-1. Submit the Deploy API (link to API doc) and receive a Job.
-2. Poll the Job result using Job API (link to API doc) until finished.
+1. Submit the [Publish API](/api/#tag/AML-Studio/operation/AmlStudioProjects_SubmitDeploy) and receive a Job.
+2. Poll the Job result using [Job API](/api/#tag/Jobs) until finished.
 
-![Deploy API Flow](https://cdn.holistics.io/product/modeling-deploy-api-flow-20241001-300.png)
+![Publish API Flow](https://cdn.holistics.io/product/modeling-deploy-api-flow-20241001-300.png)
 
-See our example [deploy script](https://github.com/holistics/deploy-aml/blob/master/src/index.ts) to have a detailed look.
+See our example of [publish script](https://github.com/holistics/deploy-aml/blob/master/src/index.ts) to have a detailed look.
 
-## Deploy API
+## Publish API
 
-Start the deployment by submitting this API
+Start the Publishing Flow by submitting this API
 
 :::info
 POST `<holistics domain>/api/v2/aml_studio/projects/submit_deploy`
 :::
 
-This API triggers the deployment in Holistics at the **latest commit** on your **`master` branch** - the default production branch in AML Studio - and returns a Job.
+This API triggers the publishing process in Holistics at the **latest commit** on your **`master` branch** - the default production branch in Holistics - and returns a Job.
 
 ```json
 {
@@ -97,9 +99,9 @@ This API triggers the deployment in Holistics at the **latest commit** on your *
 
 [*See API doc*](/api/#tag/AML-Studio/operation/AmlStudioProjects_SubmitDeploy)
 
-### Retrieve Deployment Result
+### Retrieve Publishing Results
 
-The deployment result can be retrieved via Job API. Keep polling until you receive the result.
+The publishing results can be retrieved via Job API. Keep polling until you receive the result.
 
 :::info
 GET `jobs/<job_id>/result`
@@ -107,7 +109,7 @@ GET `jobs/<job_id>/result`
 
 [*See API doc*](/api/#tag/Jobs/operation/Jobs_GetResult)
 
-- If the deployment hasn’t been finished, it returns the status
+- If the publishing process hasn’t been finished, it returns the status
     
     ```json
     {
@@ -115,14 +117,14 @@ GET `jobs/<job_id>/result`
     }
     ```
     
-- If the deployment is finished, it returns the deployment result
+- If the publishing process is complete, it returns the publishing result
 
 
-### Deployment Result
+### Publishing Results
 
-#### Deploy Success
+#### Publish Success
 
-The deployment is successful, you can go to the Reporting page to see your latest changes.
+The publishing process is successful, you can go to the Reporting page to see your latest changes.
 
 <details close><summary><b>example</b></summary>
 
@@ -130,10 +132,10 @@ The deployment is successful, you can go to the Reporting page to see your lates
 {
     "status": "success", // job status
     "error": null,
-    "result": { // result of the deployment
+    "result": { // result of the publishing process
         "type": "Deploy",
         "data": {
-            "status": "success", // deployment status
+            "status": "success", // publish status
             "data": {
                 "preparing_production_job": {
                 "job_id": 1445236,
@@ -157,13 +159,13 @@ The deployment is successful, you can go to the Reporting page to see your lates
 </details>
 
 
-* `object_status`: indicate objects that are updated or created in this deployment. Currently, Holistics only supports status for the Canvas Dashboard.
-* `target_commit`: target version of the deployment.
+* `object_status`: indicate objects that are updated or created in this publishing process. Currently, Holistics only supports status for the Canvas Dashboard.
+* `target_commit`: target version of the publishing process.
 
 
 #### Error - Syntax Error
 
-There is a syntax error in your project. Please correct it and try deploying again.
+There is a syntax error in your project. Please correct it and try publishing again.
 
 <details close><summary><b>example</b></summary>
 
@@ -171,10 +173,10 @@ There is a syntax error in your project. Please correct it and try deploying aga
 {
     "status": "success", // job status
     "error": null,
-    "result": { // result of the deployment
+    "result": { // result of the publishing process
         "type": "Deploy",
         "data": {
-            "status": "error",  // deployment status
+            "status": "error",  // publish status
             "error_type": "syntax_error",
             "error_details": {
                 "diagnostics": [
@@ -207,10 +209,10 @@ This error occurs when attempting to delete a Dashboard with dependencies (such 
 {
     "status": "success",  // job status
     "error": null,
-    "result": { // result of the deployment
+    "result": { // result of the publishing process
         "type": "Deploy",
         "data": {
-            "status": "error", // deployment status
+            "status": "error", // publish status
             "error_type": "dashboard_mapping",
             "error_details": {
                 "dependants": [
@@ -250,10 +252,10 @@ This error occurs when attempting to delete a dataset that is currently in use b
 {
     "status": "success", // job status
     "error": null,
-    "result": { // result of the deployment
+    "result": { // result of the publishing process
         "type": "Deploy",
         "data": {
-            "status": "error", // deployment status
+            "status": "error", // publish status
             "error_type": "dataset_mapping",
             "error_details": {
                 "message": "Failed to deploy: Need to map production dataset to deploying dataset",
@@ -272,7 +274,7 @@ This error occurs when attempting to delete a dataset that is currently in use b
                     }
                 ],
                 "deploying_datasets": [
-                    // list of deploying dataset
+                    // list of publishing dataset
                     "ecommerce_rename"
                 ]
             },

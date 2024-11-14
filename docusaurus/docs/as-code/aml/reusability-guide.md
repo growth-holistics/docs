@@ -4,7 +4,7 @@ description: "Guide to utilize AML's Reusability Features"
 ---
 
 # AML Reusability Guide
-AML provides several features to reuse code and logic across different objects, improving maintainability and efficiency in analytics development. Almost _anything_ created in AML can be defined once and reused by any other AML object.
+[AML](/as-code/aml/) provides [several features](/as-code/aml/reusability-overview#features) to reuse code and logic across different objects, improving maintainability and efficiency in analytics development. Almost _anything_ created in AML can be defined once and reused by any other AML object.
 
 For example:
 * [Create a chart once and use it in multiple dashboards](/docs/canvas-dashboard/reusable-components)
@@ -24,10 +24,10 @@ By reusing logic, you can avoid duplication, reduce errors, and make your code m
 ## Step 1: Identify the logic to be reused
 In order to reuse logic in AML, you should first identify **the logic to be reused**, and the **resulting object that reuse said logic**. Examples of reused logic include:
 
-* SQL and AQL code snippets, reused in metrics and dimensions' definitions
-* Dataset's metrics, reused in other datasets
+* [SQL and AQL code snippets](/as-code/guides/const-reuse-sql-definitions), reused in metrics and dimensions' definitions
+* Dataset's metrics, [reused in other datasets](/as-code/guides/extend-metric-store)
 * Model's dimensions, reused in other models
-* Dashboard's blocks and themes, reused in other dashboards
+* Dashboard's blocks and themes, [reused in other dashboards](/docs/canvas-dashboard/reusable-components)
 * etc.
 
 ## Step 2: Extract the reused logic to const or Partial

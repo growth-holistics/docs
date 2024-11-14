@@ -6,13 +6,13 @@ sidebar_label: Branch Management
 
 ## Introduction
 
-One of the biggest benefits of the Version Control feature is that your team members can work on different branches of the code at the same time to test new ideas without blocking one another, or disrupting end-users with constant changes to the reports.
+One of the biggest benefits of the Version Control feature is that your team members can work on different branches of the code at the same time to test new ideas without blocking one another or disrupting end-users with constant changes to the reports.
 
 ## Create branch
 
 To start making changes to your analytics code base, you need to create a new branch in the **Development mode**. It is not possible to make changes directly to your Production environment.
 
-From the dialogue, you can either create a new branch from the **master** branch to start from your production code, or choose one of the development brands you are working on to experiment further.
+From the dialogue, you can either create a new branch from the **master** branch to start from your production code or choose one of the development brands you are working on to experiment further.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/newbranch.png" width="5120" height="2868" />
 

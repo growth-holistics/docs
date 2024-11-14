@@ -11,7 +11,7 @@ description: ""
 * Internal tools (e.g., Notion, Coda, wikis)
 * Any platform supporting iframes
 
-With no-code/low-code setup, you can easily embed, edit, and refresh your dashboards. This feature ensures that both internal teams and external stakeholders always have access to the latest data, right where they need it.
+With a no-code/low-code setup, you can easily embed, edit, and refresh your dashboards. This feature ensures that both internal teams and external stakeholders always have access to the latest data, right where they need it.
 
 <video width="100%" controls autoplay="autoplay" loop>
     <source src="https://cdn.holistics.io/product/reporting-public-embed-20240912-270.mp4" type="video/mp4" />

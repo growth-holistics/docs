@@ -11,7 +11,7 @@ First, let’s clarify the difference between “metric” and “measure”, so
 
 In the Business Intelligence (BI) world, the words “metric” and “measure” are often used interchangeably. Some BI tools use the term “metric”, while others use “measure”. However, in general, these terms are intended to convey the same meaning. This makes sense, as the word “metric” is derived from the Greek word “metron”, which translates to “a means of measure”.
 
-In AMQL (AML + AQL), we have both “metric” and “measure”, where “measure” is defined in a model, while “metric” is defined at the dataset level. But for the purpose of this article, **we will use the term “metric” to refer to both “metric” and “measure”**.
+In AMQL ([AML](/as-code/aml) + [AQL](/as-code/aql/)), we have both “metric” and “measure”, where “measure” is defined in a model, while “metric” is defined at the dataset level. But for the purpose of this article, **we will use the term “metric” to refer to both “metric” and “measure”**.
 
 ## General definitions
 
@@ -44,7 +44,7 @@ Defining metrics beforehand allows you to reuse them across your whole organizat
 
 ## Metrics before AQL
 
-Before AQL, metrics in Holistics are defined in the modeling layer (AML), using a subset of SQL that can appear in the SELECT clause.
+Before AQL, metrics in Holistics are [defined in the modeling layer (AML)](/docs/model-fields#measures), using a subset of SQL that can appear in the SELECT clause.
 
 ```jsx title="sales.model.aml"
 Model sales {
@@ -75,9 +75,9 @@ GROUP BY category
 
 This is the power of metrics in Holistics. They are defined once, and can be reused across different contexts, ensuring consistency and accuracy in your reports and dashboards.
 
-But there's a problem with this approach. **The subset of SQL that can appear in the SELECT clause is very limited**, and it’s not enough to express all the metrics that business users want to see. We cannot add WHERE clauses to filter the data, we cannot join with other tables, we cannot add GROUP BY clauses for nested aggregation, etc.
+But there's a problem with this approach. **The subset of SQL that can appear in the SELECT clause is [very limited](https://www.holistics.io/blog/metrics-deserve-better-composition/#composition-in-sql)**, and it’s not enough to express all the metrics that business users want to see. We cannot add WHERE clauses to filter the data, we cannot join with other tables, we cannot add GROUP BY clauses for nested aggregation, etc.
 
-Imagine, what if we can define the metric like this instead? Utilizing the full power of SQL to define the metric logic.
+Imagine, what if we can define the metric like this instead? Utilizing the full power of SQL to define the metric logic:
 
 ```sql
 measure number_of_sales_in_last_30_days {
@@ -101,6 +101,8 @@ measure sales_value {
   ;;
 }
 ```
+Note that the example code above is **not supported** in Holistics, but to illustrate how the solution would look like in SQL.
+With the introduction of AQL, Holistics **still supports** simple measure definition using SQL, but also allows you to **define these complex aggregation** use cases using **AQL-based metrics**.
 
 ## How are metrics defined in AQL?
 In an ideal world, we would love to define metrics like the above. However, the problem is that SQL is not designed to be a metric definition language. Even though SQL is a declarative language, **it’s still too precise in how it wants the data to be aggregated, joined, and grouped**.
@@ -134,7 +136,7 @@ avg(
 )
 ```
 
-And any of these AQL can run by itself, or be used as a building block for more complex metrics.
+And any of these AQL can run by itself, or be used as a building block for more complex metrics. Below are examples of how you can define a model's [measures](/docs/model-fields#measures) using AQL.
 
 ```jsx title="sales.model.aml"
 measure total_orders {
@@ -155,6 +157,8 @@ measure country_orders_pct {
   definition: @aql orders.total_orders * 1.0 / orders.total_orders_of_all_countries ;;
 }
 ```
+
+In the next document, [Create Metrics in Datasets](/docs/metrics-in-datasets), we will show you how to define metrics in datasets, which allows for more powerful [cross-model calculation](/as-code/amql/cross-model-reference).
 
 ## Conclusion
 In conclusion, metric in AQL is **a query that can contains complex logic with aggregation, join, group by and more, while still being dynamic and reusable across different contexts**. It’s a powerful concept that allows you to define and manipulate metrics with ease, and this is one of the core objective of AQL.

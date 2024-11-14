@@ -11,7 +11,7 @@ In the previous tutorials, we built a `Movie Statistics Dashboard`. Let's say yo
 
 :::info Did you know
 
-Apart from [email export schedule](/docs/delivery/email-schedules.md), Holistics also offers a variety of dashboard schedule methods such as [Slack export schedule](/docs/delivery/slack-schedules), [Google Sheets export schedule](/docs/delivery/google-sheets), etc. Head over to the **Sharing Data Externally** section to learn more!
+Apart from [email export schedule](/docs/delivery/email-schedules), Holistics also offers a variety of dashboard schedule methods such as [Slack export schedule](/docs/delivery/slack-schedules), [Google Sheets export schedule](/docs/delivery/google-sheets), etc. Head over to the **Sharing Data Externally** section to learn more!
 :::
 
 Let's review the steps to schedule an email export on our dashboard!

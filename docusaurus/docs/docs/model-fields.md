@@ -14,6 +14,11 @@ Each data model in Holistics has two types of field:
 - **Measures**: These are created by using **aggregate functions** (SUM, COUNT, etc) and do not need to pre-define grouping dimension. Instead, the grouping will be added dynamically to the generated SQL when you combine Dimensions and Measures.
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="3006" height="1244" /> -->
+:::info
+In the Business Intelligence (BI) world, the words “metric” and “measure” are often used interchangeably. Some BI tools use the term “metric”, while others use “measure”. However, in general, these terms are intended to convey the same meaning. This makes sense, as the word “metric” is derived from the Greek word “metron”, which translates to “a means of measure”.
+
+In Holistics, we have **both “metric” and “measure”**, where “measure” is defined in a model, while [“metric” is defined at the dataset level](/docs/metrics-in-datasets).
+:::
 
 ## Dimensions
 
@@ -40,15 +45,25 @@ Dimensions can also be added manually:
   </video>
 </figure>
 
-Below is the general form of the dimension's syntax:
+Below is the general form of the dimension's syntax. You can define dimension in **either SQL or [AQL](/as-code/aql)**. For more details on how to define dimension with AQL, please refer to [single model dimension](/docs/dimensions-in-datasets#single-model-dimension).
 
 ```jsx
+// SQL-based dimension
 dimension dimension_name {
   label: 'Dimension Label'
   type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
   description: 'Field Description'
   hidden: true|false
   definition: @sql {{ dimension }};;
+}
+
+// AQL based dimension
+dimension dimension_name {
+  label: 'Dimension Label'
+  type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
+  description: 'Field Description'
+  hidden: true|false
+  definition: @aql aql_expression ;;
 }
 ```
 
@@ -107,19 +122,44 @@ To add a Measure in your Data Model:
 </figure>
 
 
+You can define a measure using **either SQL or [AQL](/as-code/aql)**. For more details on how to use AQL to define measure, please refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
+
 ```jsx
+// you can define measure using SQL aggregation functions
 measure measure_name {
 	label: 'Measure Name'
 	type: 'number' | 'date' | 'datetime'
 	definition: @sql count( {{ dimension }} );;
  }
 
+// alternatively, you can explicitly use `aggregation_type` to declare the aggregation
 measure measure_name {
 	label: 'Measure Name'
 	type: 'number | date | datetime'
 	definition: @sql {{ dimension }};;
 	aggregation_type: 'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'
  }
+
+// you can also use AQL instead of SQL for measure definition
+measure total_orders {
+  label: 'Total Orders'
+  type: 'number'
+  definition: @aql count(orders.id) ;;
+}
+
+// AQL measure allows more complex use case not available in SQL measure, such as percent
+// of total use case below
+measure total_orders_of_all_countries {
+  label: 'Total Orders of all Countries'
+  type: 'number'
+  definition: @aql orders.total_orders | of_all(countries) ;;
+}
+
+measure country_orders_pct {
+  label: 'Country Orders Pct'
+  type: 'number'
+  definition: @aql orders.total_orders * 1.0 / orders.total_orders_of_all_countries ;;
+}
 ```
 
 ### When to use measures
@@ -171,5 +211,5 @@ COUNT(
 
 ## Important Notes
 
-- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a cross-model field, you can use a [Query Model](/docs/query-models) to join the related models and combine fields in the SQL. Alternatively, you can use Holistics's [Cross-model Calculation feature](/as-code/guides/aql-cross-model-calculation) with AQL or [creating metrics in datasets](/as-code/aql/getting-started#aql-metrics).
+- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a **cross-model field**, you can use a [Query Model](/docs/query-models) to join the related models and combine fields in the SQL. Alternatively, you can use Holistics's [Cross-model Calculation feature](/as-code/amql/cross-model-reference) with AQL metrics. More details about AQL metrics can be found in [creating metrics in datasets](/docs/what-is-a-metric).
 - The value of manually defined dimensions and measures are calculated **at run time**, and when you use Persistence feature, they are not recorded to your database.

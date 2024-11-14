@@ -24,7 +24,7 @@ There are five components that form a dashboard:
 ## Parameter Definition
 
 <details>
-<summary><b>Tips:</b> Hover over any text to see supported parameters in tooltip.</summary>
+<summary><b>Tips:</b> Hover over any text to see supported parameters in the tooltip.</summary>
 
 ![hover-to-see-supported-paramters](https://cdn.holistics.io/product/canvas-dashboard-aml-dashboard-hover-help-text.png)
 
@@ -33,7 +33,7 @@ There are five components that form a dashboard:
 Parameter name                              | Description
 --------------                              | ------------
 dashboard                                   | Specify the dashboard's unique name in the workspace
-title                                       | Specify the dashboard’s display name in Reporting layer
+title                                       | Specify the dashboard’s display name in the Reporting layer
 description                                 | Specify dashboard description
 block                                       | Define blocks in the dashboard
 interactions                                | Define how blocks interact with each other in the dashboard

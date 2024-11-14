@@ -4,7 +4,7 @@ sidebar_label: "Send to SFTP"
 description: "Push report data to SFTP servers automatically"
 
 ---
-Using SFTP schedules to setup report/dashboard to be sent to your SFTP folders every day. SFTP Schedules allow admins/analysts to schedule a report/dashboard to be sent to an SFTP destination.
+Use SFTP schedules to set up reports/dashboards to be sent to your SFTP folders every day. SFTP Schedules allow admins/analysts to schedule a report/dashboard to be sent to an SFTP destination.
 
 **Some common use cases:**
 * Backup report data periodically to an SFTP server
@@ -23,7 +23,7 @@ To manage your SFTP connections, please visit <a href="https://secure.holistics.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-1.png" width="1356" height="440" />
 
-To add new SFTP connection, click **Add SFTP Connection** and fill the required information below
+To add a new SFTP connection, click **Add SFTP Connection** and fill in the required information below
 - **Display Name**: Add integration title to manage your different connections
 - **Host, Port**: Address of the SFTP server
 - **Root Path**: Destination files will be preceded by this path
@@ -33,7 +33,7 @@ To add new SFTP connection, click **Add SFTP Connection** and fill the required 
 <img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png" width="598" height="855" />
 
 ### SFTP User Permissions
-You will need to restrict the permissions of the SFTP user on your side. Typically, you would create an user dedicated for SFTP purpose, and allow this user to only read and write files within the root path. [Example here](#how-to-setup-sftp-user-on-your-server).
+You will need to restrict the permissions of the SFTP user on your side. Typically, you would create a user dedicated for SFTP purposes, and allow this user to only read and write files within the root path. [Example here](#how-to-setup-sftp-user-on-your-server).
 
 ## Setup an SFTP Schedule
 
@@ -42,9 +42,9 @@ In any report, click **Export** on the toolbar, choose **Manage Schedules**, the
 <img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-3.png" width="1919" height="908" />
 <img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-4.png" width="1919" height="908" />
 
-Then fill the required information below for your schedule export
+Then fill in the required information below for your scheduled export
 - **Exported Widget**: Choose the widget you want to create Export Schedule
-- **SFTP Connection**: Choose the connection you want to create Export Schedule, you can manage it at [Integrations Page](https://secure.holistics.io/manage/integrations)
+- **SFTP Connection**: Choose the connection you want to create the Export Schedule, you can manage it at [Integrations Page](https://secure.holistics.io/manage/integrations)
 - **File Name**:  The path of the destination file. Holistics will create folders/files if they do not exist. Otherwise, that file will be overwritten (CSV/Excel files are supported). You are able to include/exclude headers and choose the suitable separator.
 - **Frequency**: Besides sending Once/Hourly/Daily/Weekly/Monthly, Holistics also offers an option for users to customize their own frequency (e.g. every 10 minutes)
 - **Filter**: Set the filter values for the report
@@ -54,16 +54,16 @@ Then fill the required information below for your schedule export
 
 ## SFTP Schedule Execution Flow
 
-A SFTP Schedule execution follows these steps:
+An SFTP Schedule execution follows these steps:
 
-1. Execute the Query Report to get result data
+1. Execute the Query Report to get the result data
 2. Write the result data to a temporary file in `$REMOTE_PATH/.holistics_tmp/` (`$REMOTE_PATH` is configured in the SFTP connection)
 3. Prepare the destination path: create the non-existing directories in the destination path
-4. Move the temporary file to destination path
+4. Move the temporary file to the destination path
 
 ## Export Sequential Files based on Timestamp
 
-Sometimes when writing to destination, you want the system to add new files (based on date/timestamp) instead of overwriting existing files. 
+Sometimes when writing to the destination, you want the system to add new files (based on date/timestamp) instead of overwriting existing files. 
 ```
 {{$today}}/{{$source_title}}_{{$timestamp}}.xlsx
 ```
@@ -81,24 +81,24 @@ The variables you can use are:
 * `$source_title_uppercase`: Similiar to `$source_title` but in uppercase.
 
 ## How to Setup SFTP User on Your Server
-This section will give you a step-by-step instruction on setting up a new user on your SFTP server that is dedicated for SFTP purpose. The new user will be restricted to access a specific directory and use SFTP commands only.
+This section will give you a step-by-step instruction on setting up a new user on your SFTP server that is dedicated to SFTP purposes. The new user will be restricted from accessing a specific directory and use SFTP commands only.
 
 **Run the following commands as root.**  
 
-- Create the new user
+- Create a new user
 
 ```bash
 adduser holistics_sftp
 ```
 
-- Create a new directory. Later, we will make sure the SFTP user can only access this directory by configuring `ChrootDirectory`. It needs to be owned by user `root` in order for the `ChrootDirectory` configuration to work
+- Create a new directory. Later, we will make sure the SFTP user can only access this directory by configuring `ChrootDirectory`. It needs to be owned by the user `root` for the `ChrootDirectory` configuration to work
 
 ```bash
 mkdir -p /holistics
 chown root: /holistics
 ```
 
-- Since `/holistics` is owned by `root`, new user `holistics_sftp` should not be allowed to write to that directory. Thus, we will create an inner directory where `holistics_sftp` can write to.
+- Since `/holistics` is owned by `root`, new user `holistics_sftp` should not be allowed to write to that directory. Thus, we will create an inner directory that `holistics_sftp` can write to.
 In this example, we are creating a new folder named `exported`. Later when you fill in the settings of the SFTP Connection in Holistics, you should input `exported` in Root Path, so that all output files will reside within this directory.
 
 ```bash
@@ -107,7 +107,7 @@ chown holistics_sftp: /holistics/exported
 chmod 0755 /holistics/exported
 ```
 
-Restrict the access of new user by editing `/etc/ssh/sshd_config`
+Restrict the access of new users by editing `/etc/ssh/sshd_config`
 
 ```
 # override default of no subsystems

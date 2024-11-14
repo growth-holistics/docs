@@ -3,7 +3,7 @@ title: "Notify Delivery Failures"
 description: "Stay informed of any delivery failures, and get notified along with your team."
 ---
 
-If for some reason, the email schedule fails to run and deliver, the schedule owner and the report/dashboard owner will be notified via email on the failure.
+If for some reason, the email schedule fails to run and deliver, the schedule owner and the report/dashboard owner will be notified via email of the failure.
 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/223f807-failure-email-notif.png" width="844" height="660" />

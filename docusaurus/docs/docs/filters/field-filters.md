@@ -18,7 +18,7 @@ Next, map the filter to the widgets that you want to control. Widgets created fr
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/filter-auto-map.gif" width="958" height="1028" />
 
-### Choose Input Type for your Filter
+### Choose the Input Type for your Filter
 
 If the **Field value** for your Field Filter is either **Boolean** or **Text**, you can configure your Filter to accept a single value or multiple values by selecting **Single-select List** or **Multi-operator Input**, respectively.
 
@@ -39,7 +39,7 @@ You can also configure Single-select List to either:
 
 #### Multi-operator Input
 
-If you choose **Multi-operator Input**, your Filter is able to accept a combination of multiple filter values.
+If you choose **Multi-operator Input**, your Filter can accept a combination of multiple filter values.
 
 <img src="https://cdn.holistics.io/docs/filter/multi-operator.png" width="300" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
@@ -59,7 +59,7 @@ For more details on the properties of filters on each data type, please visit th
 
 ### Holistics will suggest the value of field filters based on your source field's values
 
-If the source field is of **Text** type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your own values.
+If the source field is of **Text** type, the filter will fetch the values from the source field to give you suggestions, along with the option of entering your values.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/filter-value-suggestion.png" width="314" height="306" />
 
@@ -77,5 +77,5 @@ To refresh filter values, click on the **Refresh** button at the bottom of the s
 :::info Note
 
 - Since the mapping is automated, please make sure that the mapping is exactly what you need. You may want to map the filter to a different field of the widget.
-- It is **not required** to map the field filter to the exact same field in the widget. You can **map it to any fields** of the same data type.
+- It is **not required** to map the field filter to the same field in the widget. You can **map it to any field** of the same data type.
   :::

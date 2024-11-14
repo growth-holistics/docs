@@ -22,7 +22,7 @@ The **Facebook Ads Data Model** lets you load data from your Facebook Ads to you
 # Model your Facebook Ads data
 
 :::warning Requirement
-Please note that you need a SQL database to load your Facebook Ads data into. If you don't have any, please check out our guide [here](https://docs.holistics.io/docs/data-warehouses#check-out-these-guides-if-you-dont-have-a-data-warehouse-yet).
+Please note that you need a SQL database to load your Facebook Ads data into. If you don't have any, please check out our guide [here](/docs/connect/dont-have-sql-database).
 :::
 
 ## 1. Go to Data Modeling page

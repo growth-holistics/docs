@@ -7,15 +7,15 @@ toc_max_heading_level: 3
 ---
 
 :::info
-Themes is available in Canvas Dashboard. Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
+Themes are available in the Canvas Dashboard. Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
 :::
 
 ## Introduction
 
-Themes in Canvas Dashboard allow greater control over the styling and visual appearance of your dashboards. This feature lets you to customize a wide range of elements, including:
+Themes in Canvas Dashboard allow greater control over the styling and visual appearance of your dashboards. This feature lets you customize a wide range of elements, including:
 
 - **Typography:** Modify the font family, font size of text and data labels
-- **Colors:** Customize color of dashboard backgrounds, borders, and other elements
+- **Colors:** Customize the color of dashboard backgrounds, borders, and other elements
 - **Canvas & block styling:** Add paddings, shadows, or even use custom images as backgrounds
 
 With Themes, you can easily create visually appealing dashboards, align your dashboard's color scheme with your branding, and even design dark-themed dashboards.
@@ -44,12 +44,12 @@ In the dashboard code definition, themes are specified using the `theme` paramet
 </video>
 
 
-### Step-by-step Guide
+**Step-by-step Guide**
 
 To create a reusable custom theme, simply follow these steps:
 
 * **Step 1:** Declare a reusable variable for the PageTheme using [AML Constant](/as-code/aml/constant). 
-* **Step 2:** Apply the Custom Theme from the Themes menu; or calling the variable at the dashboard's `theme` parameter.
+* **Step 2:** Apply the Custom Theme from the Themes menu; or call the variable at the dashboard's `theme` parameter.
 
 :::tip Best Practice
 While reusable themes can be declared anywhere in your project, we recommend organizing them in a separate file (e.g. `themes.aml`) for better management. 
@@ -142,10 +142,33 @@ PageTheme classic_blue {
 </Tabs>
 ```
 
-### The Result
+**The Result**
 <img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://cdn.holistics.io/product/reporting-themes-classic-blue-20240909-259.png" width="2082" height="1522" />
 
-## Tip: Reusing themes with AML Reusability
+## Add themes for a specific block using BlockTheme
+
+<video width="100%" controls autoplay autoplay="autoplay" loop>
+  <source src="https://cdn.holistics.io/product/reporting-edit-block-theme-20241015-318.mp4" type="video/mp4" />
+</video>
+
+For cases where you want to style a specific block quickly or override the global dashboard theme for a block, you can then directly define the theme inside a block:
+
+```tsx
+Dashboard ecommerce_dashboard {
+  block text_block: TextBlock {
+    ...
+    // highlight-start
+    theme: BlockTheme {
+      background {
+        bg_color: 'transparent'
+      }
+    }
+    // highlight-end
+  }
+}
+```
+
+## Reusing themes with AML Reusability
 You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
 
 **Make it easier to change color and font family without worrying about consistency**
@@ -205,8 +228,7 @@ PageTheme classic_blue {
 }
 ```
 
-
-## Reference
+## Syntax Reference
 
 :::tip
 Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for available parameters.
@@ -443,7 +465,7 @@ Example:
 
 #### DetailedRadius
 
-Used for specifying different border radius values for each corner of an element.
+Used for specifying different border-radius values for each corner of an element.
 
 | Property | Description | Type |
 | --- | --- | --- |

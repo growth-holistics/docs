@@ -6,7 +6,7 @@ description: "Google Sheets Schedules allow you to automatically export data fro
 
 Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet.
 
-This is useful when you want to push raw data from your database into Google Sheets, so that you can perform further reporting calculation within Google Sheets itself.
+This is useful when you want to push raw data from your database into Google Sheets so that you can perform further reporting calculations within Google Sheets itself.
 
 <video src="https://cdn.holistics.io/docs/data-delivery/google-export-demo.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
@@ -50,13 +50,13 @@ When scheduling a Google Sheet export you will be presented with this dialog.
 <img src="https://cdn.holistics.io/docs/data-delivery/step3.png"  width="610" height="400"   style={{ display: 'block', margin: "0 auto" }} />
 
 <br/>
-Let’s fill in the required information for your Schedule Export.
+Let’s fill in the required information for your scheduled export.
 <br/>
 <br/>
 
 **1. Spreadsheet**: Select a spreadsheet to which you want to export data.
 
-**2. Exported widget**: Select the widget(s) and the worksheet page(s) that you want to export your widget to the spreadsheet. Please note that **we support exporting multiple widgets** in the same data delivery, and **each widget must have its own worksheet page**.
+**2. Exported widget**: Select the widget(s) and the worksheet page(s) that you want to export your widget to the spreadsheet. Please note that **we support exporting multiple widgets** in the same data delivery, and **each widget must have its worksheet page**.
 
 **3. Frequency**: Either choose a specific time of the day or an interval such as *"Every 6 hours"*
 
@@ -66,7 +66,7 @@ Finally, click **Save** and you have scheduled an export of data from Holistics 
 
 ## Caveats
 
-- The maximum number of records that are pushed to Google Sheet is 15,000 per execution. This is a limit imposed to prevent timeout and over-exceeding quota on Google Sheets API.
+- The maximum number of records that are pushed to Google Sheets is 15,000 per execution. This is a limit imposed to prevent timeout and over-exceeding quota on Google Sheets API.
 - At the moment, only the underlying data behind the charts/widgets will be exported. No charts or pivot tables will be exported.
 
 ## FAQs
@@ -77,22 +77,22 @@ No. Each schedule will export data from a single chart widget into a single shee
 ### How can I export more than 15000 rows on Google Sheet Export?
 
 - You can split your report result into smaller results using a filter. Then create multiple Google Sheet exports for each page.
-- Otherwise, please contact us via [support@holistics.io](mailto:support@holistics.io) for raising the Google sheet export limit for your Holistics account.
+- Otherwise, please contact us via [support@holistics.io](mailto:support@holistics.io) to raise the Google sheet export limit for your Holistics account.
     
     Kindly specify the new limit you would like to have, and kindly note that higher limits might negatively affect the performance and reliability of the exporting. But we can still adjust later if there is any issue.
     
 
-### I face “Google Authentication Permission Error”, what should I do?
+### I face a “Google Authentication Permission Error”, what should I do?
 
-If you encounter any permission issues (For example: `forbidden: the caller does not have permission` error which means you do not have permission to access to the google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the [**Edit**](#editdeletepauserun-your-schedule) schedule dialog and click **refresh the token.**
+If you encounter any permission issues (For example the `forbidden: the caller does not have permission` error which means you do not have permission to access the Google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the [**Edit**](#editdeletepauserun-your-schedule) schedule dialog and click **refresh the token.**
 <img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-ggs/faq.gif" width="1908" height="916" />
 
 :::info Note
-- You only need to refresh the token one time for all schedules are created by one account.
+- You only need to refresh the token one time for all schedules created by one account.
 
 - Make sure that your browser is ***allowing third-party cookies***. If you are using Chrome, you should be able to find the settings under chrome://settings/cookies.
 :::
 
-### Can other Holistics' users use my Google authentication credentials?
+### Can other Holistics users use my Google authentication credentials?
 
 We link the Google credential token only to your Holistics account and will not share the token with anyone. It means if your colleagues also have a Holistics account, they will not reuse your token but instead, they will need to go through the process of generating their own token.

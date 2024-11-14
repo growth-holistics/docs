@@ -19,9 +19,9 @@ There are 2 main steps to get started using Snowflake with Holistics:
 
 ### Step 1: Create a Holistics user on Snowflake
 
-To avoid conflicts with other regular operations in your cluster, we recommend creating a new role and a new user just for Holistics operates, but this is not mandatory.
+To avoid conflicts with other regular operations in your cluster, we recommend creating a new role and a new user just for Holistics operations, but this is not mandatory.
 
-Let's go to Snowflake Console page, click on Worksheets and run the following commands for creating the Holistics user. 
+Let's go to the Snowflake Console page, click on Worksheets, and run the following commands for creating the Holistics user. 
 
 1. **Change role to `ACCOUNTADMIN`**
     
@@ -38,7 +38,7 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
     
 - Assign privileges of the data warehouse to that role
     
-    Assume you are using predefined warehouse (`DEMO_WH`) and database (`HDEMO`)
+    Assume you are using a predefined warehouse (`DEMO_WH`) and database (`HDEMO`)
     
     You should grant the **2 privileges: OPERATE** and **USAGE** to the `HOLISTICS_ROLE`
     
@@ -47,7 +47,7 @@ Let's go to Snowflake Console page, click on Worksheets and run the following c
     GRANT OPERATE ON WAREHOUSE "DEMO_WH" TO "HOLISTICS_ROLE";
     ```
     
-    When you visit the warehouse's tab (console#/warehouses), click on the `DEMO_WH` warehouse, you can see the privileges of this warehouse have been granted to  `HOLISTICS_ROLE`
+    When you visit the warehouse's tab (console#/warehouses), and click on the `DEMO_WH` warehouse, you can see the privileges of this warehouse have been granted to  `HOLISTICS_ROLE`
     
     <img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/snowflake/wh.png" width="1917" height="430" />
     
@@ -106,7 +106,7 @@ GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
     
 - Click **New Data Source** button, and select **Snowflake** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
-    - **Host** - Enter the Snowflake hostname without http prefix. It will look like `<account_name>.snowflakecomputing.com` (i.e: [holistics.ap-southeast-2.snowflakecomputing.com](https://holistics.ap-southeast-2.snowflakecomputing.com/))
+    - **Host** - Enter the Snowflake hostname without the http prefix. It will look like `<account_name>.snowflakecomputing.com` (i.e: [holistics.ap-southeast-2.snowflakecomputing.com](https://holistics.ap-southeast-2.snowflakecomputing.com/))
     - **Port** - The default is 443.
     - **Database Name** - Snowflake database on which the user has been granted USAGE rights in Snowflake `HDEMO`
     - **Username** - Snowflake user name for dedicated Holistics user.
@@ -138,6 +138,6 @@ If you want to use [**Timezone Settings**](/docs/datetimes/timezones) feature in
     
 ## Troubleshooting
 
-1. **I get when "The warehouse name is not available. Please check your account again!" when trying to connect Snowflake to Holistics, even if the role `HOLISTICS_ROLE` is correctly set up. It contains the "OPERATE, USAGE" privileges for the data warehouse.**
+1. **I get "The warehouse name is not available. Please check your account again!" when trying to connect Snowflake to Holistics, even if the role `HOLISTICS_ROLE` is correctly set up. It contains the "OPERATE, USAGE" privileges for the data warehouse.**
     
     Please check to ensure that the `DEFAULT_ROLE` of the user is the `HOLISTICS_ROLE`, isn't written in lower case `holistics_role` (or other string). Remember that Snowflake is case-sensitive.  

@@ -16,7 +16,7 @@ The **Controls Settings** is used to override the default filters' value when yo
 
 ## General structure of Controls Settings code
 
-Holistics Controls Setting syntax includes: filter name, hidden, default value and modifier. It has the follow form:
+Holistics Controls Setting syntax includes: filter name, hidden, default value, and modifier. It has the following form:
 
 ```jsx
 filters = {
@@ -37,8 +37,8 @@ Explanations:
 
 - **filter_uname:** define which filter you want to override in the embedded dashboard. We have auto-generated the filter name in our sample code.
 - **values:** the value you want to auto-apply in the embedded dashboard
-- **hidden:** has boolean type, by setting it to `true`, the filter will be hidden in the embedded dashboard (but the default value has already been applied). This option will make your dashboard nicer and cleaner. 
-- **modifier (optional):** only available for some of the operators in Date filter (for example, next, last X days/months/years.
+- **hidden:** has a boolean type, by setting it to `true`, the filter will be hidden in the embedded dashboard (but the default value has already been applied). This option will make your dashboard nicer and cleaner. 
+- **modifier (optional):** only available for some of the operators in the Date filter (for example, next, last X days/months/years.
 
 ## How to add Controls Setting
 
@@ -59,7 +59,7 @@ Let's say you want your embedded dashboard by default to present data in the las
 
 To make your dashboard nicer, you can change the `hidden` property to `true`. 
 
-The sample code shows below:
+The sample code is shown below:
 
 ```jsx
 filters = {

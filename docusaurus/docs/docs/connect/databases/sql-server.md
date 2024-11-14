@@ -46,7 +46,7 @@ You need to configure the MS SQL Server instance with a specific fixed port to e
 - In the SQL Server Configuration Manager, expand **SQL Server Network Configuration** and click **Protocols for `instanced name`**
 - In the list of protocol names, right-click **TCP/IP** and select **Properties**.
 - On the **Protocol** tab, from the **Enabled** list, select **Yes**.
-- On the **IP Addresses** tab, find the interface that your workstation uses and see the connection port. By default, the port is 1433. Verify that other running applications do not use the same port. To configure for all IP, scroll down to **IPAII** section, and set the value *1433* for the TCP port.
+- On the **IP Addresses** tab, find the interface that your workstation uses and see the connection port. By default, the port is 1433. Verify that other running applications do not use the same port. To configure for all IPs, scroll down to **IPAII** section, and set the value *1433* for the TCP port.
 
 <img alt="Enable TCP/IP connection" title="" src="https://cdn.holistics.io/docs/connection_settings/sqlserver/EnableTCPIP.png" width="1532" height="1079" />
 
@@ -86,11 +86,11 @@ If your SQL Server instance is behind the firewall, you need to whitelist the Ho
 
 **1. On Windows, you need to configure Windows Firewall to allow these IP Address.**
 
-Let’s select the **Inbound rule** that you’ve created in Step 3, click on the **Properties** at the right pane. Then, under the **Scope** tab, specify the **IP address** to connect your database remotely.
+Let’s select the **Inbound rule** that you’ve created in Step 3, and click on the **Properties** at the right pane. Then, under the **Scope** tab, specify the **IP address** to connect your database remotely.
 
 <img alt="Whitelist the Holistics’ IP address" title="" src="https://cdn.holistics.io/docs/connection_settings/sqlserver/WhitelistIP.png" width="1824" height="1125" />
 
-**2. On Linux, you can set whitelist IP addresses through tools as UFW (*Uncomplicated Firewall*) or Firewall-cmd.** See guideline of each tool for more information.
+**2. On Linux, you can set whitelist IP addresses through tools such as UFW (*Uncomplicated Firewall*) or Firewall-cmd.** See the guidelines of each tool for more information.
 
 ### Step 5: Create a dedicated User for the Holistics connection.
 
@@ -101,7 +101,7 @@ To create this user, please follow [this instruction](/docs/connect/databases/az
 - Click **New Data Source** button, and select **Microsoft SQL Server** as the database type. Then fill in the form:
     - **Display Name** - Give the connection a name.
     - **Connection Mode** - Direct connection.
-    - **Host** - The MS SQL server local or public IP Address.
+    - **Host** - The MS SQL server's local or public IP Address.
     - **Port** - The default port number is 1433.
     - **Database Name** - The database that you wish to replicate.
     - **Username** - user name for dedicated Holistics user.

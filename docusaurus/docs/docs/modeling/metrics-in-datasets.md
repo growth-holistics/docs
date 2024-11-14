@@ -89,19 +89,26 @@ Dataset ecommerce {
 
 ## Components of a Metric
 <!-- TODO: Bring this to a general Metric high-level doc? -->
+:::info
+Unlike [model fields](/docs/model-fields), you can only use [AQL](/as-code/aql/) to define dimensions and metrics in datasets, SQL definitions are not supported.
 
-A basic Metric in Holistics **is required to have** the following components:
-- The **table** that we will run the aggregation on
-- The **field** to be aggregated
-- The **aggregation function**
+It is highly recommended to go through [AQL in 30 minutes](/as-code/aql/learn-in-30-minutes) to familiarize yourself with AQL before continue reading.
+:::
 
-These three components are combined into an **aggregation expression**. All of the following syntax are equivalent:
+A basic AQL Metric in Holistics **is required to have** the following components:
+- The **[table expression](/as-code/reference/table-expression)** that we will run the aggregation on e.g. `table`, `table | filter() | group() | select() ...`
+- The **[field](/docs/model-fields)** to be aggregated e.g. `table.field`
+- The **[aggregation function](/as-code/reference/aggregator-functions)** e.g. `sum`, `count`, `min`, `max`, etc.
 
+And optionally:
+- The **[meric context](/as-code/amql/aql-concepts-context)** that provides more advanced functionality for metrics e.g. filtering, level of details, window functions etc.
+
+These four components are combined into a **[metric expression](/as-code/reference/metric-expression)**. All of the following syntax are equivalent:
 ```jsx
 // Full form
 aggregate_function(table, table.field)
 
-// Shorthand form
+// Shorthand form - where table is automatically used as the first argument
 aggregate_function(table.field)
 
 // With pipe operator
@@ -111,7 +118,7 @@ table | aggregate_function(table.field)
 :::info Notes
 - Please refer to [**Aggregate Functions**](/as-code/reference/aggregator-functions) document for more details on different forms of aggregation functions.
 - Please refer to [**Table Expression**](/as-code/reference/table-expression) document for more details on how to construct table expressions. In this guide, we will work with a simple table expression consisting of **only a model name**.
-- The `|` symbol is the [**pipe operator**](/as-code/reference/pipe) that take the result of the expression on the left and pass it to the expression on the right.
+- The `|` symbol is the [**pipe operator**](/as-code/reference/pipe) that take the result of the expression on the left and pass it as the first argument to the function on the right.
 :::
 
 ## Create Metrics
@@ -137,8 +144,8 @@ Here we want to calculate the **value of orders**, which equals to **quantity of
 metric sum_order_value {
   label: 'Sum Order Values'
   type: 'number'
-  definition: @aql sum(order_items, order_items.quantity * products.price) ;;
-  // This is also valid: order_items | sum(order_items.quantity * products.price)
+  definition: @aql order_items | sum(order_items.quantity * products.price);;
+  // This is also valid: sum(order_items, order_items.quantity * products.price)
 }
 ```
 
@@ -170,7 +177,7 @@ There are two specific requirements to make cross-model aggregation works correc
   you will encounter a [**fan-out error**](/docs/faqs/fan-out-issue).
 :::
 
-This is a very simple example of cross-model calculation. For more details about this feature, please check out the dedicated [Cross-model Calculation](/as-code/guides/aql-cross-model-calculation) doc.
+This is a very simple example of cross-model calculation. For more details about this feature, please check out the dedicated [Cross-model Calculation](/as-code/amql/cross-model-reference) doc.
 
 ### 3. Multiple aggregations in one Metric
 
@@ -214,6 +221,7 @@ Useful documents that you should check out:
 - [**where**](/as-code/reference/where): For more details on condition functions
 - [**AQL Operators**](/as-code/reference/operator): List of logical operators that you can use in the conditions
 - [**AQL Operators - Datetime section**](/as-code/reference/operator#datetime): How to write datetime filtering conditions
+- **[Metrics By Examples](/as-code/amql/metrics-by-example)**: more examples of metrics expressions
 :::
 
 ## Using Metrics
@@ -232,4 +240,4 @@ Metrics in Holistics is a powerful tool that allows complex calculations. Here a
 - [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics)
 - [Moving Average](/as-code/guides/aql-moving-average)
 - [Nested Aggregation](/as-code/guides/aql-nested-aggregation)
-- [Cross-model Calculation](/as-code/guides/aql-cross-model-calculation)
+- [Cross-model Calculation](/as-code/amql/cross-model-reference)

@@ -7,9 +7,9 @@ description: "Build reusable chart components that can be customized for each cl
 Let's say that you're creating reports for multiple clients with the following requirements:
 - **Reusability**. Reuse a standard dashboard template for all clients. Updating the template and all client dashboards should be updated at once.
 - **Client-specific customizations**. Customize charts in a specific client dashboard without affecting other clients.
-- **Dynamic datasource**. Each client has a separate datasource that is used in their respective dashboards.
+- **Dynamic datasource**. Each client has a separate data source that is used in their respective dashboards.
 
-This docs shows you how to build a resuable dashboard for all clients but can be customized for specific purposes.
+This documentation will show you how to build a reusable dashboard for all clients but can be customized for specific purposes.
 
 ![Overview](
 https://holistics-cdn.s3.amazonaws.com/aql/overview.png)
@@ -17,11 +17,11 @@ https://holistics-cdn.s3.amazonaws.com/aql/overview.png)
 ## Step-by-step solution
 1. **Define a master dashboard template** with reusable chart components.
 2. **Build client dashboards from master dashboard template**. Updating the template should propagate changes to all client dashboards.
-3. **Customize specific client dashboards**. Point each client dashboard to respective client's datasource and add new charts into client dashboard.
+3. **Customize specific client dashboards**. Point each client dashboard to the respective client's data source and add new charts to the client dashboard.
 
 ### Define a master dashboard template
 
-Create a master dashboard template as followed:
+Create a master dashboard template as follows:
 
 ```tsx
 // In master_template.page.aml
@@ -52,7 +52,7 @@ Dashboard master_dashboard_template {
 
 ### Build client dashboards from the master dashboard template
 
-Once you define a dashboard template, use [**AML Extend**](/as-code/aml/extend) to build client dashboards. Extending a dashboard lets you inherit all of its properties, including title, charts, filters and settings.
+Once you define a dashboard template, use [**AML Extend**](/as-code/aml/extend) to build client dashboards. Extending a dashboard lets you inherit all of its properties, including titles, charts, filters, and settings.
 
 ```tsx
 // In client_dashboard.page.aml
@@ -71,7 +71,7 @@ Dashboard master_dashboard_template {
   title: 'eCommerce Business Metrics'
   block v1: VizBlock {
     viz: PieChart {
-      // A default dataset. Can refer to client's dataset later
+      // A default dataset. Can refer to the client's dataset later
       dataset: default_dataset
       //...
       settings {
@@ -92,7 +92,7 @@ You should see changes being reflected in the client dashboard.
 ![Edit and propagate](https://holistics-cdn.s3.amazonaws.com/aql/edit-and-propagate.png)
 
 :::warning Important Note
-Please note that, **once you use [Extend](/as-code/aml/extend), [Const](/as-code/aml/constant) or [Function](/as-code/aml/func), you need to define charts, layouts and positions as code instead of UI**. Editing in UI mode will not work if your code contains AML Extend. This is a known limitation that we're working on removing in the near future.
+Please note that, **once you use [Extend](/as-code/aml/extend), [Const](/as-code/aml/constant), or [Function](/as-code/aml/func), you need to define charts, layouts, and positions as code instead of UI**. Editing in UI mode will not work if your code contains AML Extend. This is a known limitation that we're working on removing in the near future.
 :::
 
 By extending the master dashboard template, you can add/edit the template and have changes propagated to all client dashboards automatically.
@@ -116,11 +116,11 @@ Dashboard client_dashboard = master_dashboard_template.extend({
 
 ```
 
-Now the client dashboard will use the bar chart instead of the pie chart. This doesn't affect the dashboard template any other client dashboards you may have.
+Now the client dashboard will use the bar chart instead of the pie chart. This doesn't affect the dashboard template or any other client dashboards you may have.
 
 ![Replace pie chart with bar chart](https://holistics-cdn.s3.amazonaws.com/aql/customize_replace_pie_with_bar_chart.png)
 
-Finally, you can use [AML Function](/as-code/aml/func) that accepts a dataset parameter and returns a pie chart. This will allow you to dynamically point any chart to a specific client's datasource.
+Finally, you can use [AML Function](/as-code/aml/func) that accepts a dataset parameter and returns a pie chart. This will allow you to dynamically point any chart to a specific client's data source.
 
 ```tsx
 // In client_dashboard.page.aml
@@ -138,7 +138,7 @@ Func getRevenueShareBarChart(dataset_param) {
 }
 
 Dashboard client_dashboard = master_dashboard_template.extend({
-  // Call the function with client's actual datasource
+  // Call the function with the client's actual data source
 // highlight-next-line
   block v1: getRevenueShareBarChart(client_dataset);
 })

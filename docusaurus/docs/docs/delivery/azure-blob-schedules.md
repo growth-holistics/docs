@@ -5,8 +5,7 @@ description: "Send regular data to Azure Blob services via Holistics BI"
 ---
 
 :::warning DEPRECATED
-This feature is deprecated.  
-If you would like to use it, please make a feature request on [Holistics Community](https://community.holistics.io/c/feature-suggestions/13) or to support@holistics.io.
+This feature is deprecated. If you would like to use it, please make a feature request on [Holistics Community](https://community.holistics.io/c/feature-suggestions/13) or to support@holistics.io.
 :::
 
 Using Azure Storage schedules to send your report to your **Azure Blob Storage**.
@@ -43,7 +42,7 @@ To add a new Azure Blob Storage connection, click **Add Azure Blob Storage** and
 
 We need at least the CREATE/WRITE blob permission.
 
-If possible, please give us permission to delete blob to delete temporary file created by Holistics for connection test.
+If possible, please permit us to delete the blob to delete the temporary file created by Holistics for the connection test.
 
 ## Setup an Azure Blob Schedule
 
@@ -51,7 +50,7 @@ In any report, click **Schedules** on the toolbar, then choose **New Azure Blob 
 
 <img alt="Create schedule" title="" src="https://i.imgur.com/E9y9ygn.png" width="1337" height="666" />
 
-Then fill in the required information below for your schedule export
+Then fill in the required information below for your scheduled export
 
 - **Azure Blob Connection**: Choose the connection you want to create an export schedule, you can manage it at [Integrations Page](https://secure.holistics.io/manage/integrations)
 - **File path**: The path of the destination file. Holistics will create folders/files if they do not exist. Otherwise, that file will be overwritten (CSV/Excel files are supported)
@@ -85,5 +84,5 @@ replaced by underscores. E.g. 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table'
 
 An **Azure Blob** Schedule execution follows these steps:
 
-1. Execute the Query Report to get result data
+1. Execute the Query Report to get the result data
 2. Move the file (storing the result data) to the destination path of the container. 

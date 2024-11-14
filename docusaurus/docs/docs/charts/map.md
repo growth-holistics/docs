@@ -12,7 +12,7 @@ You may consider using a Geo Map when seeking answers to questions like: "What i
 
 ## Holistics Map Components
 
-In Holistics, a map comprises of two components:
+In Holistics, a map comprises two components:
 - **A base map**: Providing geographical information and serves as the background for your analytical data. The base map doesn't provide any analytical information. Holistics uses [OpenStreetMap](https://www.openstreetmap.org/) as our base map provider.
 - **A data layer:** Visualizing your raw data on top of the base map. It helps answer spatial questions by presenting a comprehensive picture. Holistics uses [LeafletJS](https://leafletjs.com/) to draw these data layers.
 
@@ -49,7 +49,7 @@ In Holistics we support 2 sub-categories of Filled Map based on the fields requi
 
 Choropleth Maps are Filled maps but the regions are colored based on a numerical value, most typically ratio data like per-capita income or population density.
 
-More specifically, choropleth maps use color progression to represent the spatial difference, most common of which is a single hue progression (as in the image below) or a transition from a color to another.
+More specifically, choropleth maps use color progression to represent the spatial difference, the most common of which is a single hue progression (as in the image below) or a transition from one color to another.
 
 Choropleth Maps require at least one `Location` field and one `Value` field. Learn [how to set up Choropleth Maps here](/guides/map/create-filled-map).
 
@@ -67,7 +67,7 @@ Distribution Maps require at least one `Location` field and one `Legend` field. 
 
 If your company has hyper-local geographical data that Holistics has not supported (see: [Supported location formats](/docs/charts/supported-location-formats), worry no more because you can use our Custom Map feature to build it.
 
-To build your custom map, you should prepare a GeoJSON file that contains the polygons of the locations you want to visualize on the map, upload it to Holistics and use it when building the map.
+To build your custom map, you should prepare a GeoJSON file that contains the polygons of the locations you want to visualize on the map, upload it to Holistics, and use it when building the map.
 
 For more information about how to create custom maps, [click here](/guides/map/create-custom-map).
 

@@ -10,13 +10,13 @@ By default, your analytics code in Holistics is kept in an internal Git reposito
 Benefits of using an external repository:
 
 - You have direct access to a backup version of your analytics code.
-- You can apply proper data governance and quality control protocols by [**enforcing a code review process**](./code-review) before someone click **Deploy to production**.
-- You can leverage your own local editor (i.e VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently.
+- You can apply proper data governance and quality control protocols by [**enforcing a code review process**](./code-review) before someone clicks **Deploy to production**.
+- You can leverage your own local editor (i.e. VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently.
 
 ## How to connect to your external Git repository
 
 :::info
-Ensure that your external Git repository is **a bare repository**. It must not have any commits, or contain any default file like `README.md`, `LICENSE.md`, etc.
+Ensure that your external Git repository is **a bare repository**. It must not have any commits, or contain any default files like `README.md`, `LICENSE.md`, etc.
 :::
 
 
@@ -40,7 +40,7 @@ Ensure that your external Git repository is **a bare repository**. It must not h
    <!-- ![](https://cdn.holistics.io/docs/external-git/provider.png) -->
    <img alt="" title="" src="https://cdn.holistics.io/docs/external-git/provider.png" width="5120" height="4176" />
    
-   Make sure to select the **Allow write access** option because Holistics requires this setting in order to make and deploy changes.
+   Make sure to select the **Allow write access** option because Holistics requires this setting to make and deploy changes.
    
    <img alt="" title="" src="https://cdn.holistics.io/docs/external-git/allow-write.png" width="5120" height="2720" />
    
@@ -50,11 +50,11 @@ Ensure that your external Git repository is **a bare repository**. It must not h
 **Notes:**
 
 - Any changes made in Holistics will be synced to the external repository at the corresponding branches
-- Any changes merged into the `master` branch in the external repository will be reflected in the Holistics. However, **it will not affect your production directly**. You will need to pull changes from master branch and merge to your current branch in Holistics. After that, you can click **Deploy to production**.
+- Any changes merged into the `master` branch in the external repository will be reflected in the Holistics. However, **it will not affect your production directly**. You will need to pull changes from the master branch and merge to your current branch in Holistics. After that, you can click **Deploy to production**.
 
-To make full use of you new setup with external Git repository, you can take an extra step and enforce a [**pull request & code review process**](./code-review).
+To make full use of your new setup with an external Git repository, you can take an extra step and enforce a [**pull request & code review process**](./code-review).
 
 
 :::danger Important note
-You **should not modify the commit history** (for e.g., force push) via GitHub or GitLab since it could cause unexpected behavior in Holistics as our "git syncing actions" depends on the commit history.
+You **should not modify the commit history** (for e.g., force push) via GitHub or GitLab since it could cause unexpected behavior in Holistics as our "git syncing actions" depend on the commit history.
 :::

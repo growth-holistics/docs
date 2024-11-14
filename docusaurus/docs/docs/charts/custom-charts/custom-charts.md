@@ -6,7 +6,7 @@ slug: /docs/charts/custom-charts
 
 :::info Note 
 - Custom Chart feature is available to all customers in **Standard Plan and above**
-* For customers who are eligible for this feature but cannot find it in-app, or customers in **Entry Plan** and would like to give this feature a spin, please let us know via this form:  <a href="https://form.jotform.com/230850524458053"> Holistics's New Features - Enquiry Form</a>
+* For customers who are eligible for this feature but cannot find it in-app, or customers in **Entry Plan** and would like to give this feature a spin, please let us know via this form:  <a href="https://form.jotform.com/201562151159045"> Holistics's Support Ticket</a>
 :::
 
 ## Introduction

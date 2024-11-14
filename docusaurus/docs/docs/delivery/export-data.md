@@ -1,6 +1,6 @@
 ---
-title: "Export & Scheduled Delivery"
-description: "Learn how to export and scheduled delivery your Holistics reports and dashboards with ease"
+title: "Export & Sharing Data"
+description: "Learn how to export and share data of Holistics dashboards with ease"
 ---
 At times, you may come across important information that you would like to share with others or present at a meeting. Holistics offers various options to help you export and send scheduled reports and dashboards seamlessly:
 * Download as a local file
@@ -49,7 +49,7 @@ At times, you may come across important information that you would like to share
 ## Data Freshness
 When exporting, Holistics will use **cached** dashboard data when available.
 
-While, Scheduled delivery always uses **updated data** from the user's database. It **does not** fetch data from our cache.
+While Scheduled delivery always uses **updated data** from the user's database. It **does not** fetch data from our cache.
 
 ## Export to a Local File
 
@@ -59,7 +59,7 @@ You can save your dashboard as a **PDF** or **PNG** file
 
 ## Export to Email / Slack / Google Sheets / SFTP
 
-Beside downloading dashboard as a local file, you can also have them delivered to your colleagues or clients via **Email, Slack, Google Sheets, or SFTP**.
+Besides downloading the dashboard as a local file, you can also have them delivered to your colleagues or clients via **Email, Slack, Google Sheets, or SFTP**.
 
 After configuring the required fields, click **Send** to export data to your preferred channels.
 
@@ -97,7 +97,7 @@ You can open an existing scheduled report for editing or deleting by following t
 
 We understand that data security is always a top-priority concern, especially for large organizations. 
 
-Since Disable Data Download feature is available in our **Security Compliance Suite (SCS)** and **Enterprise** plans, please contact us at [support@holistics.io](mailto:support@holistics.io) to implement this.
+Since the Disable Data Download feature is available in our **Security Compliance Suite (SCS)** and **Enterprise** plans, please contact us at [support@holistics.io](mailto:support@holistics.io) to implement this.
 
 ## Row limits on export operations
 

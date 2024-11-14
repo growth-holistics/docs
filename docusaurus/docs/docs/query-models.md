@@ -3,6 +3,10 @@ title: "Query Model"
 description: "Go beyond what is provided in your database. Use Query Model to encode complex business logic in the modeling layer."
 ---
 
+:::info
+If you are familiar with dimension modeling tools like [dbt](https://www.getdbt.com/) or [Dataform](https://cloud.google.com/dataform), Holistics' query models serve similar purpose to those tools, providing a light weight way to do dimensional modeling. For more details on when to model in dbt vs Holistics, please refer to [this document](/docs/dbt-integration/when-to-model-in-dbt-vs-holistics). We also support [dbt integration](/docs/dbt-integration/) that allows you to use both dbt and Holistics seamlessly.
+:::
+
 ## Introduction
 
 When you have duplicate SQL logic in multiple reports, or a slow-running complex SQL query you want to speed up performance, one possible solution is to pre-transform the data and centralize the logic. Query Model is designed to help with that use case.
@@ -12,12 +16,15 @@ In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQ
 **Benefits:**
 - **Query performance:** Pre-aggregate large query that scan many rows into smaller table for performance improvement.
 - **Reusability of logic:** Building reusable models to be used in multiple places, avoid repeating the same SQL query/logic.
+- **Maintainability of logic:** Breaking down complex logic to multiple query models make it easier to understand and modify the query/logic.
+- **Custom join logic**: Allowing custom join logic by creating a query model that joins multiple models together.
+- **Query parameters**: Allows the model's logic to by dynamic based on user inputs.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/fef2615-Group_1654.png" width="636" height="361" />
 
 :::tip
 - **Store query result in the database:** By default the query result is calculated at run time and is not stored in your database. To store query result, you will need to use [**Model Persistence**](#model-persistence).
-- Holistics's Query Model is best used for **straight-forward, small scale transformation**. For more advanced transformation features (for example, incremental transformation), we recommend using a dedicated transformation tool.
+- Holistics's Query Model is best used for **straight-forward, small scale transformation**. For more advanced transformation features (for example, incremental transformation), we recommend using a dedicated transformation tool, such as [dbt](https://www.getdbt.com/) or [Dataform](https://cloud.google.com/dataform).
 :::
 
 ## Create a Query Model
@@ -188,7 +195,7 @@ Here is the general rule of thumb to help you decide whether to turn on Model Pe
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Typically, when you filter on a query model, the filtering happens as follow:
+Typically, when you filter on a query model, the filtering happens as follows:
 1. Holistics executes the SQL of the model without filter, and returns a result set
 2. Filter condition is applied **on the result set**
 

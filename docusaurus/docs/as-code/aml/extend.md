@@ -5,7 +5,7 @@ sidebar_label: "AML Extend"
 ---
 
 ## Introduction
-AML Extend is a function that is applied on an analytics object to produce a new object that takes on the original properties.
+AML Extend is a function that is applied to an analytics object to produce a new object that takes on the original properties.
 
 Consider the following example where a User model is extended for two use cases with different requirements:
 
@@ -97,9 +97,49 @@ Dataset company_with_revenue = company.extend(revenue_metrics)
 Dataset store_with_revenue = store.extend(revenue_metrics)
 ```
 
-AML Partials ensure that the extended object structure matches the type of the target object, thus improve correctness.
+AML Partials ensure that the extended object structure matches the type of the target object, thus improving correctness.
 
 Many Holistics' built-in types support AML Partial: `PartialModel`, `PartialTableModel`, `PartialQueryModel`, `PartialDataset`, `PartialDashboard`, `PartialVizBlock`, `PartialPageTheme` and `PartialBlockTheme`.
+
+## Override nested properties 
+
+You can extend an object and add or modify only the properties that you're interested in, without having to re-declare other required properties.
+
+Let's say that you have a data model for employees that contains sensitive salary information. Certain HR team members request data about current employees, including joining dates, to celebrate their anniversaries. But they don't need the salary dimension and are not authorized to access such information. You can extend the original model and hide away the salary dimension by overriding the `hidden` attribute only.
+
+```tsx
+
+// This model contains sensitive employee salary information
+Model employeeInfo {
+  dimension salary {
+    label: 'Salary'
+    type: 'number'
+    hidden: false
+    definition: @sql {{ #SOURCE.salary }} ;;
+  }
+    dimension joining_date {
+    label: 'Joining Date'
+    type: 'date'
+    hidden: false
+    definition: @sql {{ #SOURCE.joining_date }} ;;
+  }
+}
+
+// This model is exposed to HR team members that need just enough info
+// to celebrate employee anniversaries 
+// highlight-next-line
+Model employeeInfoWithoutSalary = employeeInfo.extend({
+	dimension salary {
+		// override hidden property without having to re-declare other properties
+		// highlight-next-line
+		hidden: true
+	}
+});
+```
+
+:::caution Extend cannot be used to remove properties
+Extend cannot be used to completely remove properties from objects. The above example only hides the dimension away by modifying its existing hidden property.
+:::
 
 
 ## Use cases for AML Extend

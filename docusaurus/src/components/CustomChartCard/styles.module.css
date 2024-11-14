@@ -1,0 +1,37 @@
+.cardContainer {
+  margin-bottom: 0;
+}
+
+.cardTitle {
+  font-size: 0.8rem;
+}
+
+.cardImage {
+  --ifm-link-color: var(--ifm-color-emphasis-800);
+  --ifm-link-hover-color: var(--ifm-color-emphasis-700);
+  --ifm-link-hover-decoration: none;
+
+  box-shadow: 0 1.5px 3px 0 rgb(0 0 0 / 15%);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 4px;
+  transition: all var(--ifm-transition-fast) ease;
+  transition-property: border, box-shadow;
+  overflow: hidden;
+  display: block;
+  transition: transform 0.3s ease-in-out;
+}
+
+.cardImage img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  pointer-events: none !important;
+  display: block;
+}
+
+.cardContainer:hover .cardImage {
+  border-color: var(--ifm-color-primary);
+  border-radius: 4px;
+  box-shadow: 0 3px 6px 0 rgb(0 0 0 / 20%);
+  transform: scale(1.05);
+}

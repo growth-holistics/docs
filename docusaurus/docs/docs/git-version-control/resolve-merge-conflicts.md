@@ -8,7 +8,7 @@ sidebar_label: Resolve Merge Conflicts
 ## Introduction
 
 :::tip You should know
-A **merge conflict** arises when two Analysts make changes in the same line in a file, or one Analyst deletes a file but other Analyst makes edits in the same file.
+A **merge conflict** arises when two Analysts make changes in the same line in a file, or one Analyst deletes a file but another Analyst makes edits in the same file.
 :::
 
 Merge conflicts are bound to happen when you pull changes from other branches. Should this happen, Holistics will use the standard Git syntax [conflict markers](https://git-scm.com/docs/gitattributes#Documentation/gitattributes.txt-text) to display conflicts during merging.

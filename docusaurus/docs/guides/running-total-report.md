@@ -37,7 +37,7 @@ Given the above demo data, we want to build 2 reports:
 
 Currently, Holistics doesn't support native running total calculation, so we need to do some transformations using SQL queries to calculate the running totals.
 
-We will create two query models that calculate running totals as follow:
+We will create two query models that calculate running totals as follows:
 
 - We create `rt_all (ordering, date, sales, running_all)` where *running_all* is the cumulative sum of all products' sales.
 

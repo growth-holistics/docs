@@ -1,7 +1,7 @@
 ---
 title: "Dynamic Data Sources"
 description: "Point your dashboards/reports to different data source dynamically."
-image: "https://cdn.holistics.io/product/modeling-dynamic-data-sources-20240912-269.png"
+image: "https://cdn.holistics.io/product/modeling-dynamic-ds-new-20241021-332.png"
 ---
 
 :::warning Coming Soon
@@ -12,7 +12,7 @@ This feature is under active development and will be coming soon!
 
 In some scenario, you want to **point the dashboards to different data source (database or data warehouse) dynamically**, based on who's viewing the report or whether it's in production or dev mode.
 
-![Dynamically pointing Holistics to different data sources](https://cdn.holistics.io/product/modeling-dynamic-data-sources-20240912-269.png)
+![Dynamically pointing Holistics to different data sources](https://cdn.holistics.io/product/modeling-dynamic-ds-new-20241021-332.png)
 
 Thanks to its programmable nature, Holistics can support this capability natively. This will enable popular use cases such as:
 - **[Clients Dashboarding](#client-dashboarding)**: Build the same set of models/datasets/dashboards for clients but different data source for each client underneath.
@@ -52,9 +52,9 @@ Dataset sales {
 	
 	// highlight-start
 	data_source_name:
-		if (H_ENV.git.current_branch == 'master') {
+		if (H.git.current_branch == 'master') {
 			'production'
-		} else if (H_ENV.git.current_branch == 'staging') {
+		} else if (H.git.current_branch == 'staging') {
 			'staging'
 		} else {
 			'develop'
@@ -110,14 +110,17 @@ Dataset dynamic_client_dataset {
 }
 ```
 
-### 4. Test your setup by using our View As feature
+### 4. Making sure that it works as expected
 
-![view as option](https://cdn.holistics.io/product/modeling-view-as-20240830-217.png)
+To make sure your setup work correctly, go to **"Organization Settings > View and Edit as"** under App Settings to test with each account.
+For more details, please refer to [Log In As Another User](/docs/log-in-as-another-user)
 
-In this step, you can test how a specific group of users will view your dashboard by using the `View As` feature. 
+![](https://cdn.holistics.io/product/modeling-view-edit-as-20241009-310.png)
 
 By selecting a particular user or user group, the corresponding value of their user attribute (in this case, the data source name) will be applied to the `data_source_name` property of the dataset (and model). This allows the same dashboards to display different data for different users.
 
-:::info
-The list of users and user groups available in the `View As` option is directly retrieved from the [User Management page](/docs/user-management).
+:::info Important note
+Please be aware that testing this setup in the Development environment is not possible, particularly for users without access to the Modeling layer (such as Explorers or Viewers). 
+
+Therefore, you must first publish your changes to the Production environment before utilizing the **"View and Edit as"** option.
 :::

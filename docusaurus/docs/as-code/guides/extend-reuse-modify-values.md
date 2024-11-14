@@ -1,7 +1,7 @@
 ---
 title: "Reuse models but dynamically modify dimensions"
 description: "This document describes how to use AML Extend to reuse a data model but modify its fields"
-sidebar_label: "Reuse models but dynamically modify dimensionss"
+sidebar_label: "Reuse models but dynamically modify dimensions"
 ---
 
 You can use [AML Extend](/as-code/aml/extend) to reuse the same model but modify its dimensions.

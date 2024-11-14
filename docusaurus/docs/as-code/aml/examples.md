@@ -240,14 +240,14 @@ Relationship relationship_name {
 
 ### Short-form Relationship
 
-#### Many to One relationship
+#### Many-to-One relationship
 ```jsx
 
 // Relationship short form defined in dataset file, relationship type > is many_to_one
 rel(rel_expr: orders.user_id > users.id, active: true)
 
 ```
-#### One to One relationship
+#### One-to-One relationship
 
 ```jsx
 // Relationship short form defined in dataset file, relationship type - is one_to_one

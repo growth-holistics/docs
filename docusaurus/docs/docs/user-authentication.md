@@ -74,7 +74,7 @@ If you want to enforce 2FA for all users in your Tenant, we recommend you to **e
 These resources may come in handy for you:
 
 - [Enforce 2-Step Verification Guide for Google Workspace Admin](https://support.google.com/a/answer/9176657)
-- [Enforce Multifactor Authentication for Okta Admin](https://help.okta.com/en/prod/Content/Topics/Security/MFA.htm)
+- [Enforce Multifactor Authentication for Okta Admin](https://help.okta.com/en-us/content/topics/security/mfa/mfa-home.htm)
 
 Please note that Holistics does not support 2FA for Password-based Authentication.
 

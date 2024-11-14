@@ -34,6 +34,10 @@ Please note that **dataset dimensions are persisted to datasets directly**. They
 
 ## Create Dataset Dimension
 
+:::info
+Unlike [model fields](/docs/model-fields), you can only use [AQL](/as-code/aql/) to define dimensions and metrics in datasets, SQL definitions are not supported.
+:::
+
 A dimension can be declared inside a dataset using this syntax:
 
 ```jsx
@@ -84,7 +88,7 @@ Dataset e_commerce {
 
 In this case, we recommend defining these dimensions **at the model level**, so that information relating to a model is centralized in one place.
 
-:::tip Single-model dimension
+:::tip Best Practices
 Single-model dimension should be defined **at the model level** instead of dataset level.
 :::
 

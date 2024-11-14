@@ -27,7 +27,7 @@ You can learn more about the main caching mechanism, which is the Reporting cach
 
 If 2 users (A and B) open the same report within a short amount of time, there's a high chance a duplicate query will be sent to the system while the first query is still running. This unnecessarily overloads the system, and increases the waiting time of both users.
 
-To avoid this from happening, Holistics has a built-in de-duplication mechanism, which works as follow:
+To avoid this from happening, Holistics has a built-in de-duplication mechanism, which works as follows:
 
 - Every time a query job is submitted, the query hash is used to look up concurrent running jobs within the last 10 minutes to find the same query currently being executed at customer database
 - If found, the job status is set to "already existed" and the job result is routed to the previous running
@@ -48,7 +48,7 @@ This is often the most effective and sustainable way to optimize your Job Queue.
 Slow queries/reports are often the biggest culprit that occupies and blocks your Job Workers.
 Thus, optimizing the slow queries/reports will help your Job Queue performance tremendously.
 Please refer to our documentations on optimizing reports:
-1. [Optimizing database execution](report-performance#query-taking-a-long-time-to-run-on-your-database)
+1. [Optimizing database execution](/docs/investigate-and-troubleshoot-dw-issues#improvement-methods)
 2. [Tips to improve reporting performance](/guides/optimize-holistics-reporting-performance)
 
 ### Cancel Running Jobs

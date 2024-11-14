@@ -1,7 +1,7 @@
 ---
 title: "Cohort Retention"
 id: cohort-retention
-description: "This documentation contains information on what cohort retention visualisation is, when should cohort retention be used and how to create a cohort retention heatmap in Holistics"
+description: "This documentation contains information on what cohort retention visualization is, when should cohort retention be used, and how to create a cohort retention heatmap in Holistics"
 
 ---
 **Cohort Retention** is an important measurement that reflects a business's health. Retention metric is often analyzed across groups of customers that share some common properties, hence the name **Cohort Retention Analysis.**
@@ -20,13 +20,13 @@ Displaying cohort retention can be done with Table visualization and conditional
 
 To create a Retention Heatmap, you need to fill up the following fields:
 
-- **Cohort:** the dimension that defines your cohort. For example: users' registration month, user's age group... This dimension is placed vertically.
-- **Cohort Size:** the variable contains number of users in the cohort
+- **Cohort:** the dimension that defines your cohort. For example, users' registration month, user's age group... This dimension is placed vertically.
+- **Cohort Size:** The variable contains number of users in the cohort
 - **Duration:** the second dimension used to organize the data points. Typically this is "the Nth month after registration".
 - **Value:** the raw count of your "returned customers". This will be **divided by Cohort Size** to get the retention rate.
 
 **Note**:
-When the cohort size is not selected, the first month would become the cohort size
+When the cohort size is not selected, the first month will become the cohort size
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/9c441fe-Selection_493.png" width="1523" height="705" />
 
@@ -42,7 +42,7 @@ The columns will appear in the alphabetical order, which is not exactly what you
 ```
     'Apr 2019', 'Feb 2019', 'Jan 2019', 'Mar 2019'...
 ```
-To have your columns in your desired order, instead of using the month names, you can use month's numerical representation:
+To have your columns in your desired order, instead of using the month names, you can use the month's numerical representation:
 ```
     '2019-01', '2019-02', '2019-03', '2019-04'...
 ```

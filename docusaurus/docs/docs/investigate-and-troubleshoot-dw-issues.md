@@ -2,18 +2,16 @@
 title: "Troubleshoot data warehouse issues"
 description: "This page provides information on how to identify and resolve errors for optimal data reliability in Holistics"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Job Monitoring Dashboard](/docs/monitoring-dashboard-intro)
-- [Troubleshoot slow-loading reports](/docs/report-performance)
-:::
 
+:::tip Central Doc
+Visit [Performance Optimizations](/guides/performance/optimizations) to see the central doc on Performance.
+:::
 
 :::caution
 Note that we do not cover **SQL Optimization** in this guide. Head over to [Best practices to improve Holistics reporting performance](/guides/optimize-holistics-reporting-performance) for optimization tips.
 :::
 
-This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjunction with [Troubleshoot slow-loading reports](/docs/report-performance) for the best results.
+This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjunction with [Performance Troubleshooting](/guides/performance/troubleshooting) for the best results.
 
 ## Investigation Methods
 ### Identify long-running jobs in Job Monitoring
@@ -30,7 +28,7 @@ If you have multiple failed jobs within a short timeframe, it may be because the
 - DB connection refused
 - DB connection timed out
 - ...
--
+
 #### Instructions
 
 1. Open [Job Monitoring Dashboard](/docs/job-monitoring).
@@ -124,6 +122,13 @@ EXPLAIN ANALYZE on a SQL query reveals the query plan of that query. It is usefu
     Then, navigate to the **Query Profile** tab, which will show you in detail what operations get executed for each step. There can be many profile tabs, so be sure to check out all of them.
     <img alt="" title="" src="https://cdn.holistics.io/docs/db-performance/07.png" width="2756" height="1232" />
 
+#### References
+* [Postgresql](https://www.postgresql.org/docs/current/sql-explain.html)
+* [BigQuery](https://cloud.google.com/bigquery/docs/query-plan-explanation)
+* [Snowflake](https://docs.snowflake.com/en/sql-reference/sql/explain)
+* [Redshift](https://docs.aws.amazon.com/redshift/latest/dg/r_EXPLAIN.html)
+* [Athena](https://docs.aws.amazon.com/athena/latest/ug/athena-explain-statement.html)
+
 
 ## Mitigation methods
 
@@ -158,7 +163,7 @@ select pg_cancel_backend(the_pid_collected_from_step_1)
 
 ## Improvement methods
 
-### Add table indexes/clustering keys where relevant
+### Add table indexing/partitioning/clustering keys where relevant
 
 #### Description
 
@@ -172,9 +177,6 @@ Indices can greatly improve query speed and reduce high CPU Usage issue in your 
 
 Please consider carefully before adding indexes. It will boost READ operations speed, but slow down INSERT operations. There is also a need for additional disk space to store them. For more information, refer to [this article](https://www.scaler.com/topics/sql/advantages-and-disadvantages-of-indexing-in-sql/#disadvantages-of-indexes-in-sql).
 
-### Persist/materialize your queries
-Please refer to this [section](/best-practices/modeling/write-transform#set-up-materialized-views-to-automatically-persist-the-results-of-complex-transform-models).
-
 ### Increase Data Warehouse computing resources
 Depending on the Data Warehouse (DW) that you are using, there will be a variety of methods to scale the DW up and increase its computing resources (CPU, memory, etc.).
 
@@ -182,3 +184,6 @@ Here are a few of the methods:
 * **Redshift**:
     * [Resizing clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-operations.html#rs-resize-tutorial)
     * [Concurrency scaling](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-operations.html#rs-resize-tutorial)
+
+### Optimize your reports
+Please refer to [Tips to improve reporting performance](/guides/optimize-holistics-reporting-performance).

@@ -1,6 +1,6 @@
 ---
 title: "Shareable Links"
-description: "In Holistics, Shareable Links allow you to share dashboard access to external users with strict access control measures in place, so that they only see the data specifically prepared for them. Viewers also don't need a Holistics account to access the dashboard."
+description: "In Holistics, Shareable Links allow you to share dashboard access to external users with strict access control measures in place so that they only see the data specifically prepared for them. Viewers also don't need a Holistics account to access the dashboard."
 
 ---
 
@@ -21,14 +21,14 @@ Go to the dashboard and click on menu **Share → Shareable Link**
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/7f46637-get-shareable-links.gif" width="1416" height="900" /> -->
 
 ## Manage Shareable Links
-To keep track of all sharable links, you can navigate to **Tools > Shareable Links** on the app header. You can quickly search, sort and visit the reports and dashboards.
+To keep track of all shareable links, you can navigate to **Tools > Shareable Links** on the app header. You can quickly search, sort, and visit the reports and dashboards.
 
 <img alt="Manage Shareable Links in Holistics" title="Manage Shareable Links in Holistics" src="https://cdn.holistics.io/product/reporting-manage-sharable-link-20240910-262.png" width="1801" height="1031" />
 
 ## Protect Shareable Links with Password
-Since the link is publicly accessible, anyone with the link can access the underlying data, and this is not secure. To overcome this, Holistics allow you to set a password for the shareable link.
+Since the link is publicly accessible, anyone with the link can access the underlying data, and this is not secure. To overcome this, Holistics allows you to set a password for the shareable link.
 
-When a public user visit the a password-protected link, he/she will have to enter the password to proceed.
+When a public user visits the password-protected link, he/she will have to enter the password to proceed.
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f442ef5-Screen_Shot_2020-02-25_at_5.37.15_PM.png" width="594" height="471" /> -->
 <img alt="" title="" src="https://cdn.holistics.io/docs/shareable-links/password-protection.png" width="1772" height="1216" />
@@ -48,7 +48,7 @@ Consequently, if you want both Admin and Analyst to be able to generate shareabl
 
 ## User Access Control in Shareable Links (Row-level Permission)
 
-One crucial feature of Shareable Links is ability to **restrict report data for each link generated**. You can do that by applying the proper "Permission Settings". 
+One crucial feature of Shareable Links is the ability to **restrict report data for each link generated**. You can do that by applying the proper "Permission Settings". 
 
 For example, given a generic Revenue dashboard, you have 2 external customers that you want to share data such that:
 - Customer A can only see Revenue data in country A.
@@ -63,7 +63,7 @@ How this works:
 
 
 
-<!-- The example below generate a shareable link that restricts data to only country Vietnam. -->
+<!-- The example below generates a shareable link that restricts data to only country Vietnam. -->
 
 <!-- TODO: Change to a video -->
 
@@ -71,7 +71,7 @@ How this works:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/61160ad-dashboard.png" width="1863" height="831" />
 
-If I want whoever access my Shareable Link can only see data from Vietnam (because this Link is meant to send to my Vietnam Manager), I will set the country_name in Countries model inside Ecommerce Dataset to `Vietnam`. 
+If I want whoever accesses my Shareable Link can only see data from Vietnam (because this Link is meant to be sent to my Vietnam Manager), I will set the country_name in the Countries model inside the Ecommerce Dataset to `Vietnam`. 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/3c03040-rlp-vietnam.png" width="1115" height="751" />
 

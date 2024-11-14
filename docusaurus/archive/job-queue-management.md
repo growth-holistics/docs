@@ -191,7 +191,7 @@ For `QueryReport` jobs (`execute`, `preview`), there are also `Cancel` buttons i
 
 If 2 users (A and B) open the same report within short amount of time, there's a high chance a duplicate query will be sent to the system while the first query is still running. This unnecessarily overloads the system, and increases the waiting time of both users.
 
-To avoid this happens, Holistics have a built-in de-duplication mechanism, works as follow:
+To avoid this happens, Holistics have a built-in de-duplication mechanism, works as follows:
 
 - Every time a query job is submitted, the query hash is used to look up concurrent running jobs within the last 10 minutes to find the same query currently being executed at customer database
 - If found, the job status is set to "already existed" and the job result is routed to the previous running

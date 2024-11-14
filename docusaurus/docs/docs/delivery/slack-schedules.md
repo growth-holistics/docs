@@ -4,7 +4,7 @@ sidebar_label: "Send to Slack"
 
 ---
 
-Enabling Slack integration to deliver scheduled reports/dashboards to your Slack team. This helps your team keeps in touch with the latest data change as well as starts discussing data questions instantly from Slack.
+Enabling Slack integration to deliver scheduled reports/dashboards to your Slack team. This helps your team keep in touch with the latest data changes as well as start discussing data questions instantly from Slack.
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/docs/data-delivery/slack/slack-schedule.mp4" width="100%" autoplay="autoplay" muted loop controls>
@@ -33,7 +33,7 @@ To manage your Slack connections, please visit [Integrations Page](https://secu
 
 <img alt="Slack Integration" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/integration_page.png" width="2000" height="939" />
 
-Just Click **Connect to Slack** and you will be redirected to Slack authorization page and asked for a Slack team you want to send to. This authorization process is required for any user since Holistics can only post to Slack channels which user has access to.
+Just Click **Connect to Slack** and you will be redirected to the Slack authorization page and asked for a Slack team you want to send to. This authorization process is required for any user since Holistics can only post to Slack channels to which the user has access.
 
 <img alt="Slack authorization" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_authorization.png" width="408" height="489" />
 
@@ -54,13 +54,13 @@ To change your Slack team or disable Slack integration please visit: [Integratio
 
 ### Slack Schedule for Report
 
-This feature allows scheduling reports and sending the result to Slack channel.
+This feature allows scheduling reports and sending the results to the Slack channel.
 
 From the Report you want to set Slack Schedule, select **Schedules > New Slack Schedules**
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_button.png" width="1353" height="610" />
 
-You will be presented with the Slack schedule form. Choose public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
+You will be presented with the Slack schedule form. Choose the public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_form1.png" width="891" height="538" />
 
@@ -91,7 +91,7 @@ Please refer to the following Slack documentation: https://api.slack.com/messagi
 
 ## Report Expiration
 :::info Note
-The reports sent to Slack Channel gets expired after **a week**.
+The reports sent to Slack Channel expired after **a week**.
 :::
 
 Right now, by default, the images posted to Slack are stored in our storage. But the image may contain your sensitive data, so for security reasons,  we don't store it infinitely but will automatically expire the link after 1 week.
@@ -102,11 +102,11 @@ We'll also support uploading the image directly to your Slack workspace, and the
 If you would love to upload the image directly to Slack, please contact support@holistics.io  and we can enable it for you.
 
 
-Note that you may need to re-authorize the Slack in Holistics in order to grant the image uploading permission. Visit [Integration Settings](https://secure.holistics.io/manage/integrations) page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
+Note that you may need to re-authorize the Slack in Holistics in order to grant the image uploading permission. Visit the [Integration Settings](https://secure.holistics.io/manage/integrations) page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
 
 ## Managing all Holistics Slack authorizations of your team
 
-In order to view and manage all Holistics Slack authorizations of your team, please follow these steps:
+To view and manage all Holistics Slack authorizations of your team, please follow these steps:
 
 1. Visit [Holistics on Slack App Directory](https://holistics.slack.com/apps/A8KKGBABX-holistics) 
 2. Make sure you have selected the correct Slack workspace in the top-right corner

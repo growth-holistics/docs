@@ -1,5 +1,5 @@
 ---
-title: "Handling Non-additive Metrics"
+title: "Handle Non-additive Metrics"
 description: How Holistics deals with additive and non-additive metrics
 slug: /docs/non-additive-metrics
 ---
@@ -86,7 +86,7 @@ Model orders {
   }
   measure unique_users {
     type: 'number'
-    definition: @@sql COUNT(DISTINCT {{user_id}}) ;;
+    definition: @sql COUNT(DISTINCT {{user_id}}) ;;
   }
 }
 ```

@@ -7,7 +7,7 @@ image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 ---
 
 :::tip Knowledge Checkpoint
-This documentation assumes you have gone through the following documentations:
+This documentation assumes you have gone through the following documentation:
 - [Drill-Through](/docs/drill-through)
 - [How to embed your Holistics Dashboard](/docs/embedded-analytics)
 :::
@@ -19,12 +19,12 @@ This documentation assumes you have gone through the following documentations:
 ## How to set up Drill-Through in Embedded Dashboard
 
 :::info **Pre-requisite**
-You must have already set up drill-through for the dashboard inside Holistics..
+You must have already set up a drill-through for the dashboard inside Holistics.
 :::
 
 ### Add `drillthroughs` to the payload
 
-To enable drill-through in your embedded dashboard, add the `drillthroughs` value to the payload (alongside with other settings like `permissions` or `filters`).
+To enable drill-through in your embedded dashboard, add the `drillthroughs` value to the payload (alongside other settings like `permissions` or `filters`).
 
 ```ruby
 payload = {
@@ -45,7 +45,7 @@ The `drillthroughs` value comprises of the id(s) of the dashboard that you allow
 Your dashboard inside Holistics may be able to drill to multiple dashboards. To control which dashboard you allow your embed users to drill to, you need to **explicitly** add the drill-able dashboard's ID to the `drillthroughs` value. 
 :::
 
-For example, your dashboard **A inside Holistics** can drill to dashboard **B, C, D, E** with id **123, 456, 789, and 111** respectively. If you want your users to drill from your **embedded dashboard A** to dashboard B, C, D only, simply include id 123, 456, 789 inside `drillthroughs` value `drillthroughs = { }`:
+For example, your dashboard **A inside Holistics** can drill to dashboard **B, C, D, E** with id **123, 456, 789, and 111** respectively. If you want your users to drill from your **embedded dashboard A** to dashboard B, C, and D only, simply include id 123, 456, 789 inside `drillthroughs` value `drillthroughs = { }`:
 
 ```ruby
 drillthroughs = {
@@ -106,5 +106,5 @@ drillthroughs = {
 }
 ```
 
-In the example above, we want to hide both filter city and country in the destination dashboard and overwrite the default filter value of country (set to Vietnam), I changed the **hidden** value to `true` and change the value inside **default_condition** to `Vietnam`.
+In the example above, we want to hide both filter city and country in the destination dashboard and overwrite the default filter value of country (set to Vietnam), I changed the **hidden** value to `true` and changed the value inside **default_condition** to `Vietnam`.
 

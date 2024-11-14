@@ -10,6 +10,7 @@ Webhook for Data Alert simplifies the process of delivering data alerts, allowin
 <img src="https://cdn.holistics.io/docs/webhook/webhook.png" width="80%"></img>
 
 ## How to Setup
+
 To use Webhook, you have to setup Webhook’s destination:
 
 Webhook Endpoint (required field): Your webhook URL (must be https). Holistics will send a POST request to this URL when your data matches alert conditions.
@@ -113,12 +114,12 @@ values={[
 
   For Zapier, you can use a JavaScript (JS) Code Block:
 
-  **Step 1**: Create a Catch Webhook step with Catch Raw Hook event
+  **Step 1**: Create a Catch Webhook step with a Catch Raw Hook event
   <img src="https://cdn.holistics.io/docs/webhook/zapier-1st.png" width="500" height="500"></img>
 
   **Step 2**: Create a [JS code step](https://help.zapier.com/hc/en-us/articles/8496310939021#2-set-up-your-code-step-0-1)
 
-  First, you retrieve the IP from `headers__http_x_real_ip` in webhook HTTP request from Catch Webhook step as inputData
+  First, you retrieve the IP from `headers__http_x_real_ip` in the webhook HTTP request from the Catch Webhook step as inputData
   <img src="https://cdn.holistics.io/docs/webhook/zapier-2nd.png" width="500" height="500"></img>
 
   Then, use  the following code to check if the webhook provider's IP is whitelisted:
@@ -126,7 +127,7 @@ values={[
 ```javascript
 const ip_whitelist = <array_of_your_ips_whitelist>;
 const ip = inputData.ip;
-const is_whitelisted_ip = ip_whitelist.includes(ip);
+const is_whitelisted_ip = ip_whitelist.includes(IP);
 
 output = { accepted_ip: is_whitelisted_ip }
 ```

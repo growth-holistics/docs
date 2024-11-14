@@ -1,6 +1,6 @@
 ---
 title: "Building Reusable Components in Canvas Dashboard"  
-description: "With Canvas Dashboards As Code, you can define and reuse components in dashboard like charts and filters."
+description: "With Canvas Dashboards As Code, you can define and reuse components in the dashboard like charts and filters."
 sidebar_label: Build Reusable Dashboard Components
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
@@ -95,7 +95,7 @@ Dashboard another_dashboard {
 With [AML Extend](/as-code/aml/extend), you can also customize the reused block like below
 ```tsx title="another_dashboard.page.aml"
 Dashboard another_dashboard {
-    // other properties ommitted
+    // other properties omitted
     block v1: my_dashboard.block.v1.extend({
         label: "A different label"
     })
@@ -176,9 +176,9 @@ Dashboard my_reused_dashboard {
 A **Reused Block** is an Analytics Block that is explicitly and programmatically defined by users to be used in Canvas Dashboards.
 
 ### Why do you need Reused Blocks?
-Normally, when you use the Visual Editor to develop Canvas Dashboards, Holistics takes care of code generation under the hood to ensure that the generated code correctly reflects how your dashboard works. There are multiple ways to programmatically achieve the same outcome, so we pick a particular path to generate code so that you don't have to worry about it.
+Normally, when you use Visual Editor to develop Canvas Dashboards, Holistics takes care of code generation under the hood to ensure that the generated code correctly reflects how your dashboard works. There are multiple ways to programmatically achieve the same outcome, so we pick a particular path to generate code so that you don't have to worry about it.
 
-But there are cases where you may want to explicitly define Analytics Blocks as-code yourself:
+But there are cases where you may want to explicitly define Analytics Blocks as code yourself:
 - [Build Reusable Components in Canvas Dashboard](/docs/canvas-dashboard/reusable-components)
 - [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)
 - [Build Reusable Dashboards for Multiple Clients](/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients)

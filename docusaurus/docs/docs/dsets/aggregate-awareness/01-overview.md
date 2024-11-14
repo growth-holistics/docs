@@ -1,16 +1,13 @@
 ---
-title: "Overview"
+title: "Aggregate Awareness"
 description: "Optimize the query time by automatically using the right pre-aggregates"
-pagination_label: "Aggregate Awareness - Overview"
+sidebar_label: "Overview"
 slug: /docs/aggregate-awareness/overview
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
-<head>
-  <title>Overview - Aggregate Awareness</title>
-</head>
 
-:::info Closed Beta
-Aggregate Awareness is now in closed beta. **[Request Beta Access](https://form.jotform.com/230511857392457/prefill/664c2fcc633961c7bed679d6969e)**.
+:::info Open Beta
+Aggregate Awareness is now in open beta.
 
 You can also [read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/).
 :::

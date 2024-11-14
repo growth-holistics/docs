@@ -112,10 +112,10 @@ To initiate the sync, navigate to **Modeling 4.0 > Your Data Model > <span style
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/refresh-model.png" width="2480" height="700"/>
 
-The effect of this sync is as follow:
+The effect of this sync is as follows:
 
 - When you **add a new table column**, a new corresponding model field will be added in the model
 - When you **delete a table column**, the corresponding model field will be still remain, but Holistics will through an error if you include the field in an exploration.
 - When you **rename a table column**, a new model field with the new column name will be added. The field with the old column name will remain, so you need to manually remove it.
 - **Changing data type of table columns** in the database will change the data type of the model fields.
-- WHen you **delete the underlying table**, the model itself is unaffected. You can change the source table of the model, but make sure the new table's schema is compatible with the model.
+- When you **delete the underlying table**, the model itself is unaffected. You can change the source table of the model, but make sure the new table's schema is compatible with the model.

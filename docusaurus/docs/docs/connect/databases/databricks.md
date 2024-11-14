@@ -24,17 +24,17 @@ This documentation provides a comprehensive guide on connecting Databricks to Ho
 
 - Grant [SELECT](https://docs.databricks.com/en/data-governance/unity-catalog/index.html#tables) privilege on the tables, it is required for users to query a table. Refer to the [Tables Guide](https://docs.databricks.com/en/data-governance/unity-catalog/index.html#tables) for more information.
 
-For further insights, we recommened reading about [Databricks permission](https://docs.databricks.com/en/data-governance/unity-catalog/index.html#what-is-unity-catalog).
+For further insights, we recommend reading about [Databricks permission](https://docs.databricks.com/en/data-governance/unity-catalog/index.html#what-is-unity-catalog).
 
 ## Obtain Databricks Connection Details
 Obtain these details by following [Databricks Doc](https://docs.databricks.com/en/integrations/compute-details.html).  
-You will need these details when creating Databricks data source [below](#connect-databricks-to-holistics-as-a-data-source).
+You will need these details when creating a Databricks data source [below](#connect-databricks-to-holistics-as-a-data-source).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/connection_settings/databricks/databricks-connection-details.png" width="2003" height="907" />
 
 ## Connect Databricks to Holistics as a data source
 
-From Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
+From the Holistics app's header bar, open **Organization Settings** menu -> **Data Sources**.
 
 <img src="https://cdn.holistics.io/docs/connection_settings/databricks/data-source-menu.png" width="400" height="656" style={{ width: 300 }}></img>
 
@@ -47,7 +47,7 @@ Click **New Data Source** button and fill in the details:
 - **Host**: Databricks Server hostname (from [Databricks Connection Details](#obtain-databricks-connection-details))
 - **Port**: Databricks Port (from [Databricks Connection Details](#obtain-databricks-connection-details))
 - **Username**: Databricks username of the dedicated Holistics user (created [above](#create-databricks-personal-access-token-for-holistics)).
-  * **NOTE**: If you are using Personal Access Token, input the text `token` in this field.
+  * **NOTE**: If you are using a Personal Access Token, input the text `token` in this field.
 - **Password**: Databricks Personal Access Token or password of the dedicated Holistics user (created [above](#create-databricks-personal-access-token-for-holistics)).
 - **HTTP Path**: Databricks HTTP path (from [Databricks Connection Details](#obtain-databricks-connection-details))
 - **Catalog**: The Databricks Catalog that you want to connect Holistics to.
@@ -61,7 +61,7 @@ Now you can start using your Databricks data source within Holistics.
 
 ### Does Holistics support legacy Hive metastore?
     
-While Holistics can execute queries on data warehouse in a legacy Hive metastore, it does not provide support for fetching the database schema from it.
+While Holistics can execute queries on a data warehouse in a legacy Hive metastore, it does not provide support for fetching the database schema from it.
     
 Suggested Solutions/Workarounds:
     
@@ -99,4 +99,4 @@ Note: Ensure you have [USE CATALOG](https://docs.databricks.com/en/sql/language-
 There are some common reasons:
     
 - Databricks has a feature to [terminate the database/cluster after it goes idle](https://docs.databricks.com/en/clusters/clusters-manage.html#automatic-termination). After termination, a new query may take a few **minutes** to [restart](https://docs.databricks.com/en/clusters/clusters-manage) the database before execution.html#cluster-autostart-for-jobs-and-jdbcodbc-queries) the database first before actually getting executed.
-- You can also check out **[Common reasons that make your report job slow](/docs/report-performance#common-reasons-that-make-your-report-job-slow)** documentation.
+- You can also check out **[Performance Troubleshooting](/guides/performance/troubleshooting)** documentation.

@@ -39,7 +39,7 @@ We will go into details in the sections below.
 
 ### 1. Add `persistence` config
 
-The `persistence` config is added to the model definition as follow:
+The `persistence` config is added to the model definition as follows:
 
 ```jsx
 Model orders {
@@ -81,7 +81,7 @@ To set schedules to run persistences, you will need to create a `schedules.aml` 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/persistence-schedules-loc.png" width="75%"/>
 
 
-Schedule definition syntax is as follow:
+Schedule definition syntax is as follows:
 
 ```jsx
 const schedules = [
@@ -133,7 +133,13 @@ persistence: PersistenceType {
 
 Explanation: 
 - `schema`: Schema name that the persisted table will be written into
-- `view_name` (optional): If specified, the persisted table will have this name. If not, Holistics will automatically generate a name for the table.
+- `view_name` (optional): If specified, Holistics will create a view with a consistent name in your database schema, allowing you to reliably query it outside of Holistics.
+
+:::info Note
+By default, each execution of a persistence job generates new names for persisted tables, as these tables function as a caching layer to boost query performance and are not intended for direct reuse.
+
+If you want to reuse tables created through Holistics Persistence, we recommend specifying the `view_name` and using that view instead of the persisted table
+:::
 
 We will go into more details with each persistence type.
 
@@ -148,7 +154,7 @@ Full Persistence rebuilds the whole table each time it is triggered.
 
 <img alt="Full Persistence" title="" src="https://cdn.holistics.io/docs/data_import/full-load.png" width="945" height="735" />
 
-The Full Persistence config is specified as follow:
+The Full Persistence config is specified as follows:
 
 ```jsx
 Model cancelled_orders {
@@ -184,7 +190,7 @@ With Incremental Persistence, Holistics will execute the query, compare the curr
 
 <img alt="Incremental Persistence" title="" src="https://cdn.holistics.io/docs/data_import/incremental.png" width="945" height="472" />
 
-The Full Persistence config is specified as follow:
+The Full Persistence config is specified as follows:
 
 ```jsx
 Model cancelled_orders {
@@ -429,7 +435,7 @@ const schedules = [
 ]
 ```
 
-The behavior of the persistence will be as follow:
+The behavior of the persistence will be as follows:
 
 - With **Schedule 1**, persistence of `model_d` is triggered, `model_a` and `model_c` are rebuilt. `model_b` is reused.
 - With **Schedule 2**, persistence of `model_b` is triggered using `FullPersistence` (`on_cascade` option is ignored). Persistence of `model_a` is triggered (`on_cascade: 'rebuilt'` is respected).

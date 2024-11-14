@@ -74,7 +74,7 @@ Model model_name {
 
 ## Query Syntax
 
-The general form of a query is as follow:
+The general form of a query is as follows:
 
 ```jsx
 select 

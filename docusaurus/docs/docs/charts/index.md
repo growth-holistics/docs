@@ -15,11 +15,11 @@ Visualization is the representation of your raw data in graphical form. Please v
 - [Conversion Funnel](/docs/charts/conversion-funnel)
 - [Metric Sheets](/docs/charts/metric-sheets)
 
-### Single Value, KPI and Metrics
+### Single Value, KPI, and Metrics
 - [KPI Metric](/docs/charts/metric-kpi)
 - [Gauge Chart](/docs/charts/gauge-chart)
 
-### Line, Bar and other charts
+### Line, Bar, and other charts
 - [Line Chart](/docs/charts/line-chart)
 - [Area Chart](/docs/charts/area-chart)
 - [Bar Chart](/docs/charts/bar-chart)
@@ -80,8 +80,8 @@ This is where you control the graphical styling of your charts. The options will
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/228b8e5-Selection_517.png" width="760" height="689" />
 
-This is where you choose display format for your data. This tab is the same for all chart types.
-The visualization editor will default to variable character (varchar) type if it is unable to detect your column's data type. -->
+This is where you choose the display format for your data. This tab is the same for all chart types.
+The visualization editor will default to the variable character (varchar) type if it is unable to detect your column's data type. -->
 
 ## Operations with Visualizations
 
@@ -102,7 +102,7 @@ By default, Holistics would sort the legends in your Visualizations alphabetical
 ## FAQs
 
 ### Error: Too many columns, not showing all data
-This error happens when you add a field (which contains **more than 100 values**) to the **Column Field **(of Pivot Table) or to **Legend Field** (of other charts) in the Viz Setting.
+This error happens when you add a field (which contains **more than 100 values**) to the **Column Field **(of Pivot Table) or **Legend Field** (of other charts) in the Viz Setting.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/05b7812-8baade9-too_many_columns.png" width="1366" height="752" />
 

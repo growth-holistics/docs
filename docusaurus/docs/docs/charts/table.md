@@ -2,11 +2,11 @@
 title: "Data Table"
 description: "Quickly compare and style your data with the Table visualization in Holistics"
 ---
-Table is the default visualization to display your result set when your query finished processing. 
+The table is the default visualization to display your result set when your query is finished processing. 
 
 ## When to use Table?
 
-Table works well when you want to have a feel of your raw data, for example, if you want to quickly compare several variables.
+A table works well when you want to have a feel of your raw data, for example, if you want to quickly compare several variables.
 
 ![](https://cdn.holistics.io/product/reporting-table-20240902-230.png)
 
@@ -29,10 +29,11 @@ You can also:
 
 ## Show / Hide Columns
 
-You can hide a column from the table in two ways:
-1. **Right-click** on any field in the Visualization Settings and select **Hide fields**.
-2. **Open the Context Menu** of any column in the table and choose **Hide in view**.
-To unhide a column, right-click on the field in the Visualization Settings and select **Show fields**.
+You can hide a column from a table in two ways:
+1. **Click** on any fields in the Visualization Settings and select **Hide field**.
+2. **Click to open the Context Menu** (arrow icon) of any columns in the table and choose **Hide in view**.
+
+To unhide a column, click on that field in the Visualization Settings and select **Show field**.
 
 <figure class='video-container'>
   <video src="https://cdn.holistics.io/product/reporting-table-hide-fields-doc-20241003-301.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
@@ -40,7 +41,7 @@ To unhide a column, right-click on the field in the Visualization Settings and s
 </figure>
 
 :::info Note
-This is an aesthetics feature, not a security feature.
+This is an aesthetic feature, not a security feature.
 Hiding a column will remove it from the user’s report view and export, but the data is still accessible and not restricted in any way.
 :::
 
@@ -48,9 +49,9 @@ Hiding a column will remove it from the user’s report view and export, but the
 
 ### Display
 ![](https://cdn.holistics.io/product/reporting-table-styling-options-20240902-232.png)
-- **Pagination Size:** Define number of rows displayed per page in the table.
+- **Pagination Size:** Define the number of rows displayed per page in the table.
 - **Row Number:** Display the row number at the beginning of each table row.
-- **Row Height:** Clip (single-line) or wrap (multiple-line) long-content cell. We recommend Single-line option for better performance
+- **Row Height:** Clip (single-line) or wrap (multiple-line) long-content cell. We recommend a Single-line option for better performance
 - **Column Freeze:** Specify the number of columns to freeze from the left, including [hidden columns](/docs/charts/table#show--hide-columns), while excluding the Row Number column. 
 
 ### Conditional Formatting
@@ -66,7 +67,7 @@ Single Color Mode highlights only cells that satisfy a certain condition with th
 #### Color Scale Mode
 
 With Color Scale Mode, you can color cells in a color gradient. The color will depend on the cell's value in your specified data range.
-Min and max points are required, and the mid point is optional.
+Min and max points are required, and the midpoint is optional.
 
 ![](https://cdn.holistics.io/product/reporting-conditional-formatting-color-scale-20240902-234.png)
 
