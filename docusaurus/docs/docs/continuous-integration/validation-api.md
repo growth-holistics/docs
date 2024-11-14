@@ -32,7 +32,7 @@ To use our Validate API or GitHub Action, you need to set up the Holistics API f
 
 ### Using GitHub Action
 
-In addition to the Validation API, we offer a [GitHub Action](https://github.com/holistics/publish-aml) that simplifies the integration of the validating process into your workflow.
+In addition to the Validation API, we offer a [GitHub Action](https://github.com/holistics/validate-project) that simplifies the integration of the validating process into your workflow.
 
 The setup is quite simple, use the `@holistics/validate-project` action in your GitHub Action config.
 
