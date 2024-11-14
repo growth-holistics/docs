@@ -9,8 +9,8 @@ info:
     example:
 
 
-    - You can programmatically retrieve CSV, XLSX and JSON data from any
-    Holistics report.
+    - You can programmatically retrieve CSV, XLSX, etc. data from any Holistics
+    report.
 
     - You can use our API to trigger execution of an data schedule, transform or
     data import.
@@ -1634,8 +1634,10 @@ components:
             propertyName: type
             mapping:
               SubmitPublishJobResult: '#/components/schemas/SubmitDeployResult'
+              SubmitValidateJobResult: '#/components/schemas/SubmitValidateResult'
           oneOf:
             - $ref: '#/components/schemas/SubmitDeployResult'
+            - $ref: '#/components/schemas/SubmitValidateResult'
     EmptyData:
       type: object
       properties:
@@ -1811,6 +1813,42 @@ components:
           oneOf:
             - $ref: '#/components/schemas/FailedDeploy'
             - $ref: '#/components/schemas/SuccessDeploy'
+    SuccessValidate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - success
+    FailedValidate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - error
+        errors:
+          description: List of errors
+          type: array
+          items:
+            type: object
+    SubmitValidateResult:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - SubmitPublishJobResult
+        data:
+          type: object
+          discriminator:
+            propertyName: status
+            mapping:
+              success: '#/components/schemas/SuccessValidate'
+              error: '#/components/schemas/FailedValidate'
+          oneOf:
+            - $ref: '#/components/schemas/FailedValidate'
+            - $ref: '#/components/schemas/SuccessValidate'
     JobResult:
       type: object
       discriminator:
@@ -4514,6 +4552,34 @@ paths:
           $ref: '#/components/responses/NotFoundError'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
+  /aml_studio/projects/submit_validate:
+    post:
+      operationId: AmlStudioProjects_SubmitValidate
+      summary: Validate AML Project
+      tags:
+        - AML Studio
+      parameters:
+        - name: branch_name
+          in: query
+          description: Branch name to run validation
+          schema:
+            type: string
+          required: true
+        - name: commit_oid
+          in: query
+          description: Commit oid to run validation
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /shareable_links:
     post:
       operationId: ShareableLinks_Create
@@ -4995,6 +5061,48 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
+  /embed/{hashcode}/shorten_token:
+    post:
+      operationId: Embed_ShortenToken
+      summary: Create a Shortened embed token
+      description: >-
+        Use this API to shorten the embed token if the URL exceeds the browser's
+        size limit.
+      tags:
+        - Embed
+      parameters:
+        - in: path
+          name: hashcode
+          required: true
+          schema:
+            type: string
+          description: The embed code of the dashboard for shortening the token.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+              required:
+                - token
+      responses:
+        '201':
+          description: Shortened token was created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shortened_token:
+                    type: string
+        '400':
+          $ref: '#/components/responses/InvalidParametersError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
 tags:
   - name: Errors
     description: >
@@ -5155,3 +5263,5 @@ tags:
   - name: Data Model Persistences
     x-holistics-internal: true
     description: Data Model Persistences
+  - name: Embed
+    description: Embedded Analytics
