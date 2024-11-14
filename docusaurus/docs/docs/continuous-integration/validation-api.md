@@ -9,6 +9,8 @@ This feature is under development and will be coming soon!
 
 ## Introduction
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/XfN-HfMMI5M?si=e9nspFXBU9uhsKdD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 The Validation API allows you to validate your projects outside of Holistics, enabling smooth integration with CI/CD workflows. This feature is particularly useful in scenarios such as:
 
 - Validating updates before merging a pull request into the `master` branch by incorporating the **Validation API** within the CI/CD pipeline.
