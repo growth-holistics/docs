@@ -3,7 +3,7 @@ name: Notify Slack on Commit
 on:
   push:
     branches:
-      - automations/ping-slack-on-commit
+      - master
 
 jobs:
   ping_slack:
