@@ -6,8 +6,8 @@ on:
       - automations/ping-slack-on-commit
 
 jobs:
-  build:
-    name: Sonar scan
+  ping_slack:
+    name: Ping code owners on Slack
     runs-on: ubuntu-22.04
     steps:
       - name: Load secret
@@ -23,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Get user
-        if: failure()
+        if: always()
         id: get-slack-user
         uses: actions/github-script@v6 # https://github.com/actions/github-script
         with:
@@ -43,7 +43,7 @@ jobs:
           mv codeowners /usr/local/bin/
       - name: Notify slack
         uses: ravsamhq/notify-slack-action@v2
-        if: failure()
+        if: always()
         with:
           status: ${{ job.status }}
           token: ${{ secrets.GITHUB_TOKEN }}
