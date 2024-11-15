@@ -57,7 +57,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           notification_title: "New commit to Holistics Public Documentation repo"
           message_format: |
-              "A new commit has been pushed to {branch} by Github user ${{ github.actor }}. Codeowners of the files that changed, please review the commit."
+              "A new commit has been pushed to <{repo_url}/commit/${{ github.sha }}|{branch}> by Github user ${{ github.actor }}. Codeowners of the files that changed, please review the commit."
           footer: "Linked Repo <{repo_url}|{repo}> | <{workflow_url}|View Workflow>"
           mention_users: "${{ steps.get-slack-user.outputs.result }}"
         env:
