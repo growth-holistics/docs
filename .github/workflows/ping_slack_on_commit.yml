@@ -47,7 +47,7 @@ jobs:
           script: |
             const users_mapping = JSON.parse('${{ env.SLACK_MAPPING }}')
             const owners = JSON.parse('${{ env.OWNERS }}')
-            const user_slack_ids = owners.map(owner => users_mapping[owner]).join(",")
+            const user_slack_ids = owners.map((owner) => users_mapping[owner]).join(",")
             return user_slack_ids
       - name: Notify slack
         uses: ravsamhq/notify-slack-action@v2
