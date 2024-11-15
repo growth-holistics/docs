@@ -7,7 +7,7 @@ description: "Learn how to leverage Holistics Publish API to set up Auto Publish
 
 The Publish API enables you to publish your project externally from Holistics, facilitating seamless integration with CI/CD workflows. By doing so, it leverages the full potential of an as-code approach, enhancing both automation and scalability. 
 
-This capability is particularly beneficial in scenarios such as:
+This capability is particularly beneficial in scenarios such as below:
 
 - Publish the latest update after merging PR into the `master` branch by integrating **Publish API** with the CI/CD workflow.
 - Publish the latest update after new changes are pushed to `master` branch.
