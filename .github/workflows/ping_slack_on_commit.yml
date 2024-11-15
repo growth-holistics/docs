@@ -17,7 +17,7 @@ jobs:
           export-env: true
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_HOLISTICS_SERVICE_ACCOUNT_TOKEN }}
-          WEBHOOK: op://github-action-holistics-team/holistics-code-scan-webhook/credential
+          WEBHOOK: op://github-action-holistics-team/public-docs-slack-bot-webhook/credential
           SLACK_MAPPING: op://github-action-holistics-team/slack-mapping-list/text
       - uses: actions/checkout@v2
         with:
@@ -57,7 +57,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           notification_title: "New commit to Holistics Public Documentation repo"
           message_format: |
-              "A new commit has been pushed to {branch} by ${{ github.actor }}"
+              "A new commit has been pushed to {branch} by Github user ${{ github.actor }}. Codeowners of the files that changed, please review the commit."
           footer: "Linked Repo <{repo_url}|{repo}> | <{workflow_url}|View Workflow>"
           mention_users: "${{ steps.get-slack-user.outputs.result }}"
         env:
