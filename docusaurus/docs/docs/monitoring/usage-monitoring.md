@@ -73,8 +73,8 @@ You can download the data (Excel, CSV) of Usage Monitoring dashboard & its widge
 ## Acknowledgements
 
 - Usage Monitoring contains the usage data of **dashboards**, particularly:
-    - Dashboard 3.0
-    - *(coming soon)* Canvas Dashboard
+    - Legacy Dashboard (Dashboard 3.0)
+    - Canvas Dashboard
 - However, for other objects such as **datasets** or **data models**, their usage is not included.
 
 *If you have any requests of other usage metrics, please reach out to us via Usage Monitoring dashboard’s Feedback form or Support tickets.*
