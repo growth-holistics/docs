@@ -3,10 +3,6 @@ title: "Validate Projects (with Validation API)"
 description: "Learn how to leverage Holistics Validation API to set up Project Validation in CI/CD Workflow"
 ---
 
-:::warning Coming Soon
-This feature is under development and will be coming soon!
-:::
-
 ## Introduction
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/XfN-HfMMI5M?si=e9nspFXBU9uhsKdD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
