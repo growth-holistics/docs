@@ -46,20 +46,20 @@ The below example use an "if expression" to tell Holistics to use different data
 
 ```tsx
 Dataset sales {
-	label: 'Dynamic Client Dataset'
-	models: [ ... ]
-	relationships: [ ... ]
-	
-	// highlight-start
-	data_source_name:
-		if (H.git.current_branch == 'master') {
-			'production'
-		} else if (H.git.current_branch == 'staging') {
-			'staging'
-		} else {
-			'develop'
-		}
-	// highlight-end
+  label: 'Dynamic Client Dataset'
+  models: [ ... ]
+  relationships: [ ... ]
+  
+  // highlight-start
+  data_source_name:
+    if (H.git.current_branch == 'master') {
+      'production'
+    } else if (H.git.current_branch == 'staging') {
+      'staging'
+    } else {
+      'develop'
+    }
+  // highlight-end
 }
 ```
 
@@ -73,7 +73,28 @@ Notes:
 While not exhaustive, here are some common system variables you can use:
 
 * `H.current_user.user_attribute` → this will return the **user_attribute** value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
-* `H.env.git.current_branch`  → this will return the name of the current branch
+  * **Note**: currently, only `H.current_user.data_source` attribute is supported. We plan to support more attributes in the future.
+* `H.git.current_branch`  → this will return the name of the current branch
+* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development tab with production mode enabled.
+
+</br>
+</br>
+
+For example, this is a sample setup that:
+- In Production: use the data source based on the user's attribute
+- In Development: use the data source `develop`
+```tsx
+Dataset sales {
+  // highlight-start
+  data_source_name:
+    if (H.git.current_branch == 'master') {
+      H.current_user.data_source
+    } else {
+      'develop'
+    }
+  // highlight-end
+}
+```
 
 ## Example: Dynamical Data Source at User Level {#client-dashboarding}
 

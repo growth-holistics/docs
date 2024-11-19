@@ -1,0 +1,64 @@
+name: Notify Slack on Commit
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  ping_slack:
+    name: Ping code owners on Slack
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Load secret
+        id: op-load-secret
+        uses: 1password/load-secrets-action@v1
+        with:
+          export-env: true
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_HOLISTICS_SERVICE_ACCOUNT_TOKEN }}
+          WEBHOOK: op://github-action-holistics-team/public-docs-slack-bot-webhook/credential
+          SLACK_MAPPING: op://github-action-holistics-team/slack-mapping-list/text
+      - uses: actions/checkout@v2
+        with:
+          fetch-depth: 0
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v45
+      - name: Download codeowners CLI tool
+        run: |
+          wget "https://github.com/hmarr/codeowners/releases/download/v1.2.1/codeowners_1.2.1_linux_amd64.tar.gz"
+          tar xzf codeowners_1.2.1_linux_amd64.tar.gz
+          chmod +x codeowners
+          mv codeowners /usr/local/bin/
+      - name: List all relevant code owners of all changed files
+        env:
+          ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        run: |
+          echo "OWNERS<<EOF" >> $GITHUB_ENV
+          echo "$(codeowners ${ALL_CHANGED_FILES} | awk '{for(i=2;i<=NF;i++) print $i}' | sort -u | jq -R . | jq -s .)" >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+      - name: Get user
+        if: always()
+        id: get-slack-user
+        uses: actions/github-script@v6 # https://github.com/actions/github-script
+        with:
+          result-encoding: string
+          script: |
+            const users_mapping = JSON.parse(`${{ env.SLACK_MAPPING }}`);
+            const owners = JSON.parse(`${{ env.OWNERS }}`).map((owner) => owner.slice(1));
+            const user_slack_ids = owners.map((owner) => users_mapping[owner]).filter(el => el !== undefined).join(",");
+            return user_slack_ids;
+      - name: Notify slack
+        uses: ravsamhq/notify-slack-action@v2
+        if: always()
+        with:
+          status: ${{ job.status }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          notification_title: "New commit to Holistics Public Documentation repo"
+          message_format: |
+              "A new commit has been pushed to <{repo_url}/commit/${{ github.sha }}|{branch}> by Github user ${{ github.actor }}. Codeowners of the files that changed, please review the commit."
+          footer: "Linked Repo <{repo_url}|{repo}> | <{workflow_url}|View Workflow>"
+          mention_users: "${{ steps.get-slack-user.outputs.result }}"
+        env:
+          SLACK_WEBHOOK_URL: ${{ env.WEBHOOK }}

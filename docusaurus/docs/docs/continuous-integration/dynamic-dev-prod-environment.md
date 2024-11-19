@@ -37,26 +37,25 @@ Note that the pre-requisite of the flow is that you need to connect to all of yo
 
 ```tsx
 // H.git.current_branch is a dynamic variable, injected by Holistics
-
 const current_branch = H.git.current_branch
 
 // This is for dynamic database use case by branch
-const dynamic_db = if (current_branch == 'master') {
+const dynamic_db = if (H.git.current_branch == 'master') {
                      'production'
-                   } else if (current_branch == 'staging') {
+                   } else if (H.git.current_branch == 'staging') {
                      'staging'
                    } else {
                      'develop'
                    }
 
 // This is for dynamic schema use case by branch                
-const dynamic_schema = if (current_branch == 'master') {
-                        'prod'
-                        } else if (current_branch == 'staging') {
-                        'stg'
-                        }
-                        else {'dev'
-                        }
+const dynamic_schema = if (H.git.current_branch == 'master') {
+                         'prod'
+                       } else if (H.git.current_branch == 'staging') {
+                         'stg'
+                       } else {
+                         'dev'
+                       }
 ```
 :::info Note
 
@@ -93,3 +92,9 @@ For example:
 - If you change to `develop` branch => your database will be `develop`
 - If you change to `staging` branch => your database will be `staging`
 - If you deploy => your project on `master` branch will use the database `production`
+
+## Available Variables
+
+While not exhaustive, here are some common system variables you can use:
+* `H.git.current_branch`  → this will return the name of the current branch
+* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development tab with production mode enabled.

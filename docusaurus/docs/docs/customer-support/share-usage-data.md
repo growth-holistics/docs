@@ -3,7 +3,7 @@ title: "Data Usage Requests"
 description: "Gain insights into data usage with Holistics' support information sharing request guidelines"
 ---
 
-This guide will give insights into what information would generally be useful to Holistics support agents when sending sharing usage data requests.
+This guide provides insights into what information would generally be useful to Holistics support agents when sending sharing usage data requests.
 
 ## Suggested support information
 

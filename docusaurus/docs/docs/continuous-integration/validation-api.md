@@ -3,13 +3,9 @@ title: "Validate Projects (with Validation API)"
 description: "Learn how to leverage Holistics Validation API to set up Project Validation in CI/CD Workflow"
 ---
 
-:::warning Coming Soon
-This feature is under development and will be coming soon!
-:::
-
 ## Introduction
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/XfN-HfMMI5M?si=e9nspFXBU9uhsKdD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+![](https://cdn.holistics.io/product/modeling-validation-and-publish-overview-20241118-407.png)
 
 The Validation API allows you to validate your projects outside of Holistics, enabling smooth integration with CI/CD workflows. This feature is particularly useful in scenarios such as:
 
@@ -17,7 +13,7 @@ The Validation API allows you to validate your projects outside of Holistics, en
 - Validating changes immediately after updates are pushed to the `master` branch.
 - Running validations prior to using the [Publish API](/docs/continuous-integration/auto-publish) to ensure a successful publish.
 
-![](https://cdn.holistics.io/product/modeling-validation-high-level-flow-20241112-395.png)
+<iframe width="560" height="315" src="https://www.youtube.com/embed/XfN-HfMMI5M?si=e9nspFXBU9uhsKdD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Setting up
 
