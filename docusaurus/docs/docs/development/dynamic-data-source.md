@@ -77,8 +77,8 @@ While not exhaustive, here are some common system variables you can use:
 * `H.git.current_branch`  → this will return the name of the current branch
 * `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development tab with production mode enabled.
 
-</br>
-</br>
+<br />
+<br />
 
 For example, this is a sample setup that:
 - In Production: use the data source based on the user's attribute
