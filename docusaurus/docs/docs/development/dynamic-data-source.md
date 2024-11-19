@@ -72,16 +72,20 @@ Notes:
 
 While not exhaustive, here are some common system variables you can use:
 
-* `H.current_user.user_attribute` → this will return the **user_attribute** value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
-  * **Note**: currently, only `H.current_user.data_source` attribute is supported. We plan to support more attributes in the future.
+### User Attributes
+
+* `H.current_user.data_source` → this will return the `data_source` user attribute value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
+* Currently, only `H.current_user.data_source` attribute is supported. We plan to support more attributes in the future.
+* Note that you need to define this user attribute first in the [**Users Management**](https://docs.holistics.io/docs/user-attributes#add-new-user-attributes) (/manage/users) before you can use it.
+
+### Holistics built-in variables
 * `H.git.current_branch`  → this will return the name of the current branch
 * `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development tab with production mode enabled.
 
 <br />
-<br />
 
 For example, this is a sample setup that:
-- In Production: use the data source based on the user's attribute
+- In Production: use the `data_source` user attribute value of the current user
 - In Development: use the data source `develop`
 ```tsx
 Dataset sales {
