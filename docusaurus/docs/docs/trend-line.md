@@ -54,7 +54,9 @@ A moving average trend line **smoothes out data fluctuations** to reveal a clear
 **Note**: Moving Average is only available in Holistics 4.0.
 
 ## Displaying one or multiple trend lines
-When a Legend is present in the chart, Holistics will, by default, display a separate trend line for each legend value, resulting in multiple trend lines. However, you have the two options, represented by two toggles **break down by legend** and **merge into one line**, to display one single trend line to better suit your analytical needs.
+When a Legend is present in the chart, Holistics will, by default, display a separate trend line for each legend value, resulting in multiple trend lines. However, you have two toggles, **break down by legend** and **merge into one line**, to turn them into one single trend line that better suits your analytical needs.
+
+Please note that both toggles are available only in AQL-enabled datasets.
 
 ### Option 1: Turn off the “break down by legend” toggle
   - This toggle disables the effect of the Legend on the trend line. With the "Break down by legend" toggle turned off, the trend line will be the same as it would be in a chart without a legend.
@@ -72,9 +74,9 @@ When a Legend is present in the chart, Holistics will, by default, display a sep
   - This option is ideal if, after breaking down the total values, you wish to see the trend line among those segmented values.
   - Here’s an example for the comparison of Option 1 and Option 2:
     - Image 1 is the visualization with a Legend “Gender”, but the trend line’s toggle “break down by legend” is turned off.
-      <img alt="" title="" src="https://cdn.holistics.io/product/reporting-trend-line-no-legend-20241114-401.png" width="1280" height="561" />
+      <img alt="" title="" src="https://cdn.holistics.io/product/reporting-trend-line-turn-off-break-down-20241114-402.png" width="1280" height="561" />
 
-    - Image 2 is a visualization where we turn off both toggles “break down by legend” and “merge into one line” for the trend line.
+    - Image 2 is a visualization where we turn on both toggles “break down by legend” and “merge into one line” for the trend line.
       <img alt="" title="" src="https://cdn.holistics.io/product/reporting-trend-line-merged-into-one-line-20241114-403.png" width="1280" height="561" />
 
-    - You’ll see that the orange trend line in the second image are generally lower than the those of the purple trend line in the first image.
+    - You’ll see that the orange trend line in the second image are generally lower than the those of the purple trend line in the first image. This is because the orange trend line is calculated based on every segmented data point of the blue "f" line and the green "m" line.

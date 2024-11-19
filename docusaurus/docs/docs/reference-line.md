@@ -22,6 +22,8 @@ You can add a Reference Line in the visualization with just a few clicks, and yo
 
 In charts with a Legend, Holistics automatically generates individual reference lines for each legend value, which results in multiple lines. You can choose to display a "global" reference line by using either **break down by legend** toggle or **merge into one line** toggle, whichever suits your analytical needs.
 
+Please note that both toggles are available only in AQL-enabled datasets.
+
 ### Option 1: Turn off the “break down by legend” toggle
   - This setting removes the Legend’s influence on the reference line. When the "Break down by legend" toggle is off, the reference line mimics what you would see in a chart without any legend.
   - Opt for this when your goal is to display the reference line for overall totals, ignoring the segmentation by the Legend. For example, comparing the performance of each category against the average of the monthly totals.
@@ -39,9 +41,9 @@ In charts with a Legend, Holistics automatically generates individual reference 
   - It is ideal for presenting a comprehensive reference line that spans across the segmented values. For example, comparing the performance of each category against the average of all categories within each month.
   - Here’s an example for the comparison of Option 1 and Option 2:
     - Image 1 is the visualization with a Legend “Gender”, but the reference line’s toggle “break down by legend” is turned off.
-      <img alt="" title="" src="https://cdn.holistics.io/product/reporting-ref-line-no-legend-20241114-404.png" width="1280" height="561" />
+      <img alt="" title="" src="https://cdn.holistics.io/product/reporting-ref-line-turn-off-break-down-20241114-405.png" width="1280" height="561" />
 
-    - Image 2 is a visualization where we turn off both toggles “break down by legend” and “merge into one line” for the reference line.
+    - Image 2 is a visualization where we turn on both toggles “break down by legend” and “merge into one line” for the reference line.
       <img alt="" title="" src="https://cdn.holistics.io/product/reporting-ref-line-merged-into-one-line-20241114-406.png" width="1280" height="561" />
 
-    - You’ll see that the navy reference line in the second image has value of 259 compared to the purple reference line of 494 in the first image.
+    - You’ll see that the dark blue reference line in the second image has a value of 259, compared to the purple reference line, which is 494 in the first image. This is because the dark blue reference line is calculated as the average of all the segmented data points in the blue and green columns. 
