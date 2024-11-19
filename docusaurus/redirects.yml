@@ -1241,3 +1241,7 @@ redirects:
 
   - src: /docs/datetimes/relative-dates#date--time-range
     dst: /docs/datetimes/relative-dates#select-a-time-span
+
+  # Nov 19, 2024: Redirect to the correct embed control settings doc
+  - src: /docs/embedded-analytics/controls-settings
+    dst: /docs/embedded-analytics/basic-settings#control-settings
