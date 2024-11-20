@@ -53,7 +53,7 @@ Please do not include any sensitive data (for example, user's password) inside t
 
 ## Enforcing Data Access Control the right way
 
-Although it seems that both [**Permission Settings**](/docs/embedded-analytics/permission-settings) and [**Controls Settings**](/docs/embedded-analytics/controls-settings) can restrict user's access to data, in reality, they serve two different purposes.
+Although it seems that both [**Permission Settings**](/docs/embedded-analytics/permission-settings) and [**Controls Settings**](/docs/embedded-analytics/basic-settings#control-settings) can restrict user's access to data, in reality, they serve two different purposes.
 
 Here is the general rule of thumb to help you decide which one to use:
 
