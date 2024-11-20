@@ -342,6 +342,46 @@ module.exports = {
       ]
     },
 
+    { type: "html", value: "<b>Development Workflow<b>", className: "title", },
+
+    {
+      type: "category",
+      label: "Version Control",
+      items: [
+        { type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git" },
+        { type: "doc", id: "docs/git-version-control/external-git" },
+        { type: "doc", id: "docs/git-version-control/branch-management" },
+        { type: "doc", id: "docs/git-version-control/version-restore" },
+        { type: "doc", id: "docs/git-version-control/resolve-merge-conflicts" },
+      ]
+    },
+    {
+      type: "category",
+      label: "CI/CD",
+      items: [
+        "docs/continuous-integration/index",
+        { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" },
+        { type: "doc", id: "docs/git-version-control/code-review" },
+        { type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation" },
+        "docs/continuous-integration/dynamic-dev-prod-environment",
+        "docs/continuous-integration/validation-api",
+        "docs/continuous-integration/auto-publish",
+      ]
+    },
+    "docs/development/dynamic-data-source",
+    {
+      type: "category",
+      label: "Integrate with dbt",
+      items: [
+        "docs/dbt-integration/index",
+        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
+        "docs/dbt-integration/core",
+        "docs/dbt-integration/cloud",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/automatic-dbt-integration"
+      ],
+    },
+
 
     // ===== Use Cases =====
     { type: "html", value: "<b>Use Cases & Best Practices<b>", className: "title" },
@@ -414,49 +454,6 @@ module.exports = {
     },
 
 
-
-
-
-    // ===== Version Control & CI/CD =====
-    { type: "html", value: "<b>Development Workflow<b>", className: "title", },
-
-    {
-      type: "category",
-      label: "Version Control",
-      items: [
-        { type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git" },
-        { type: "doc", id: "docs/git-version-control/external-git" },
-        { type: "doc", id: "docs/git-version-control/branch-management" },
-        { type: "doc", id: "docs/git-version-control/version-restore" },
-        { type: "doc", id: "docs/git-version-control/resolve-merge-conflicts" },
-      ]
-    },
-    {
-      type: "category",
-      label: "CI/CD",
-      items: [
-        "docs/continuous-integration/index",
-        { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" },
-        { type: "doc", id: "docs/git-version-control/code-review" },
-        { type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation" },
-        "docs/continuous-integration/dynamic-dev-prod-environment",
-        "docs/continuous-integration/validation-api",
-        "docs/continuous-integration/auto-publish",
-      ]
-    },
-    "docs/development/dynamic-data-source",
-    {
-      type: "category",
-      label: "Integrate with dbt",
-      items: [
-        "docs/dbt-integration/index",
-        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
-        "docs/dbt-integration/core",
-        "docs/dbt-integration/cloud",
-        "docs/continuous-integration/dbt-holistics-validation",
-        "docs/continuous-integration/automatic-dbt-integration"
-      ],
-    },
 
     // ===== Sharing Data =====
     { type: "html", value: "<b>Sharing Data<b>", className: "title" },
