@@ -870,7 +870,7 @@ module.exports = {
     "as-code/aql/getting-started",
     "as-code/aql/learn-in-30-minutes",
     // Cheatsheet,
-    "as-code/amql/aql-basic-modeling",
+    // "as-code/amql/aql-basic-modeling",
     {
       type: "category",
       label: "Concepts",
