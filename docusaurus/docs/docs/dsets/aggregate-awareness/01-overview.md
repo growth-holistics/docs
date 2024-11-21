@@ -7,16 +7,21 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbna
 ---
 
 :::info Open Beta
-Aggregate Awareness is now in open beta.
-
-You can also [read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/).
+Aggregate Awareness is now in open beta. You can [read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/).
 :::
 
-Aggregate Awareness is a query performance optimization functionality by Holistics. It inspects the query sent from Holistics BI and **intelligently rewrites the query to use the smaller, pre-aggregated tables** instead of the raw tables.
+## Introduction
 
-This results in fewer rows scanned, hence **improving both performance & cost while maintaining query accuracy**.
 
-The aggregated tables can be either built using Aggregate Awareness, or using external transformation tools (dbt, Airflow, Dagster).
+As data volumes grow, large raw tables with millions to billions of rows can slow down query runtime. To optimize performance, data analysts often build pre-aggregated tables. These tables store condensed versions of the data and are used frequently to reduce query time.
+
+However, manually maintaining these tables requires significant effort. Depending on what fields each query needs, users need to manually pick the correct table for accuracy and maximum performance.
+
+Aggregate Awareness is designed to address this problem. With Aggregate Awareness, the query engine **automatically selects the appropriate table** based on the query dimensions. It inspects the query sent from Holistics BI and **intelligently rewrites the query to use the smaller, pre-aggregated tables** instead of the raw tables. This results in fewer rows scanned, hence **improving both performance & cost while maintaining query accuracy**.
+
+
+![](https://www.holistics.io/blog/content/images/size/w1000/2024/08/agg-awareness.png)
+
 
 <figure class='video-container'>
     <iframe
@@ -27,6 +32,8 @@ The aggregated tables can be either built using Aggregate Awareness, or using ex
     >
     </iframe>
 </figure>
+
+
 
 ## Glossary
 
@@ -49,12 +56,12 @@ Before we dive deeper into aggregate awareness, let’s build the foundation and
 You should know the concepts of [Data Model](/docs/data-model.md) and [Dataset](/docs/dsets/datasets.md).
 :::
 
-To make Holistics Aggregate Awareness know which pre-aggregate can be used in the query, there are two jobs to be done**:**
+Aggregate Awareness can be set up in just two simple steps:
 
-- Define the Pre-Aggregate in the dataset to map between the raw tables/models and the pre-aggregated table.
-- Create the pre-aggregated table by using either
-    - The external tools (like dbt, Airflow, etc.) or
-    - The built-in persistence option in Holistics
+- Define the Pre-Aggregate in the dataset to map between the raw tables/models and the pre-aggregated tables.
+- Create the pre-aggregated table by using either the external tools (like dbt, Airflow, etc.) or the built-in persistence option in Holistics
+
+When you run a query, Holistics will automatically pick the right pre-aggregated tables with just enough information to answer the data question. Therefore, instead of processing millions or billions of raw records, the query only needs to process fewer aggregated rows, leading to faster results.
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-pre-aggregate-ysvfgomggfxiapcl.png" width="1600" height="1071" alt="How it works - Pre-aggregate" />
 
