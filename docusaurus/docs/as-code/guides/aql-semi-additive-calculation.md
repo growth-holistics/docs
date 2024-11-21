@@ -55,7 +55,7 @@ You will get the below result, the Total Balance of Quarter is the Total Balance
 
 <img alt="Untitled" title="" src="https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance.png" width="1276" height="740" />
 
-However, you might notice that the Total Balance of all Customers looks wrong. It doesn’t taking the sum balance of all Customers.
+However, you might notice that the Total Balance of all Customers looks wrong. It doesn’t take the sum balance of all Customers.
 
 <img alt="Untitled" title="" src="https://cdn.holistics.io/docs/v4/amql/semi-additive/bank-balance-check.png" width="1121" height="738" />
 
