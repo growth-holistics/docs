@@ -11,11 +11,9 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbna
 
 In this section, we will explore the capabilities of Holistics Aggregate Awareness in various scenarios.
 
-### Dimension Awareness {#dimension-awareness}
+## Dimension Awareness {#dimension-awareness}
 
-:::info
-Being aware of the dimensions and their granularity used in your queries, Holistics can automatically substitute PreAggregates with accurate dimensions and granularity into your queries.
-:::
+Being aware of the dimensions and their granularity used in your queries, Holistics can **automatically substitute PreAggregates with accurate dimensions** and granularity into your queries.
 
 For example, Holistics will automatically use the pre-aggregated table `agg_transactions` to answer all of these below queries instead of the `raw_transactions` table.
   - Count transactions by day and status
@@ -26,7 +24,7 @@ For example, Holistics will automatically use the pre-aggregated table `agg_tran
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-dimension-awareness.png" width="1600" height="2104" alt="Awareness Capabilities - Dimension awareness" />
 
 
-### Join Awareness (Smart Join Substitution) {#join-awareness}
+## Join Awareness (Smart Join Substitution) {#join-awareness}
 
 <figure class='video-container'>
   <iframe
@@ -38,11 +36,10 @@ For example, Holistics will automatically use the pre-aggregated table `agg_tran
   </iframe>
 </figure>
 
-:::info
 Aggregate Awareness is also smart enough to perform aggregations with relationship joins if the Pre-Aggregate
 * contains the foreign key of a Many-to-One relationship
 * and is on the "Many" side of that relationship
-:::info
+
 
 For example, let's say in our Pre-Aggregate, we add the dimension `transactions.user_id` which has a Many-To-One relationship to the `users` model.
 
@@ -101,7 +98,7 @@ even when your pre-aggregate does not contain gender, country, or age_group dime
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-query-with-pre-aggregate-and-join-kuzqdhgvxqbntwrj.png" width="1600" height="2018" alt="Awareness Capabilities - Join awareness - Query with pre-aggregate and join with foreign key to extend the dimension awareness capability" />
 
-### Time Granularity Awareness {#time-granularity-awareness}
+## Time Granularity Awareness {#time-granularity-awareness}
 
 :::info
 Holistics can identify the pre-aggregated table at the right time granularity level based on the option that you configure in the pre-aggregate (minute, hour, day, week, month, quarter, year)
