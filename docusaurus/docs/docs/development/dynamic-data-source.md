@@ -8,6 +8,10 @@ image: "https://cdn.holistics.io/product/modeling-dynamic-ds-new-20241021-332.pn
 This feature is under active development and will be coming soon!
 :::
 
+:::info Requesting for beta
+We are kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.
+:::
+
 ## Use Case
 
 In some scenario, you want to **point the dashboards to different data source (database or data warehouse) dynamically**, based on who's viewing the report or whether it's in production or dev mode.
