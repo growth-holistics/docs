@@ -156,7 +156,7 @@ Below is the default list of job queues and their default worker count. This is 
 </tbody>
 </table>
 
-If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index) for more information.
+If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/) for more information.
 
 Your account’s configuration might be different from the default above. Please contact us by sending an email to [support@holistics.io](mailto:support@holistics.io) to find out your current setup.
 
