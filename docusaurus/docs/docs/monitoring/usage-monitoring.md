@@ -76,8 +76,8 @@ You can download the data (Excel, CSV) of Usage Monitoring dashboard & its widge
     - Legacy Dashboard (Dashboard 3.0)
     - Canvas Dashboard
 - Usage Monitoring counts both the **in-app views** and the **public views** (embedded and shareable links) of dashboards
-    - However, since public viewers of Shareable Links are anonymous, Holistics will accumulate all Shareable Link views count for that dashboard under one single user ID *(example: `public_abcdef123456@holistics.io`)*
-    - The same goes for Embedded Analytics view count for a dashboard *(example: `embed_abcdef123456@holistics.io`)*.
+    - However, since public viewers of Shareable Links are anonymous, Holistics will accumulate all Shareable Link views count of that dashboard under one single user ID *(example: `public_abcdef123456@holistics.io`)*
+    - The same goes for Embedded Analytics view count of a dashboard *(example: `embed_abcdef123456@holistics.io`)*.
 - For other objects such as **datasets** or **data models**, their usage is not included.
 
 *If you have any requests of other usage metrics, please reach out to us via Usage Monitoring dashboard’s Feedback form or Support tickets.*
