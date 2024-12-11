@@ -14,14 +14,11 @@ Unlike Dashboard 3.0, Canvas Dashboard is created and stored as code. Developing
 
 Create & Edit dashboards can be done in two main ways: either **directly in production (coming soon)** or **through the modeling phase**. This documentation will guide you through both methods, helping you decide which one fits your situation best.
 
-## 1. Development on Reporting (Coming soon)
+## 1. Development on Reporting
 
 If your changes are minor and only affect a single dashboard, editing directly in production can be the quickest way to get them live.
 
 **Use this method when:**
-
-
-https://holistics-cdn.s3.amazonaws.com/product/modeling-modeling-new-branch.png
 
 - Your changes are minor and affect only one dashboard.
 - You’re confident with your changes and want them available immediately.
