@@ -25,6 +25,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <th>Redshift</th>
         <th>BigQuery</th>
         <th>Snowflake</th>
+        <th>Mysql</th>
       </tr>	</thead>
       <tbody>
         <tr>
@@ -33,9 +34,11 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
           <td>✅ Yes</td>
           <td>✅ Yes</td>
           <td>✅ Yes</td>
+          <td>⚠️ Comming soon!<br/><br/>Mysql 8.0, 8.4, 9.1<br/>(not end-of-life)</td>
         </tr>
         <tr>
           <td colspan="2"><b>Connection Pooling</b></td>
+          <td>✅ Yes</td>
           <td>✅ Yes</td>
           <td>✅ Yes</td>
           <td>✅ Yes</td>
@@ -47,6 +50,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
           <td>❌ No</td>
           <td>❌ No</td>
           <td>✅ Yes</td>
+          <td>❌ No</td>
         </tr>
     </tbody>
   </StickyTable>
@@ -67,6 +71,21 @@ Note that this feature typically only makes a difference when your resultset has
 Please make sure to read through these notes before enabling Holistics Canal.
 :::
 
+### Database-specific Notes
+#### PostgreSQL and Redshift
+* Holistics Canal might still work with PostgreSQL < 12, but it is not guaranteed because PostgreSQL versions below 12 are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
+* See [Number precision](#number-precision) below.
+#### BigQuery
+* When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
+* See [Number precision](#number-precision) below.
+#### Mysql
+* **Coming soon!**
+* Holistics Canal might still work with older versions like MySQL 5.7, but it is not guaranteed when those versions are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
+    * For example, MySQL 5.7 may typically have TLS/SSL issues.
+* See [Number precision](#number-precision) below.
+#### Unsupported Databases:
+* If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
+
 ### Data Type Handling
 #### Goals
 The Goals of Canal Data Type Handling are:
@@ -84,7 +103,9 @@ With the above goals in mind, below are some special data type handlings in Cana
       * Numbers that have more than 29 whole digits _will raise an error_ in Canal.
       * Numbers that have more than 9 fractional digits _will be rounded_ to 9 fractional digits.
   * For **BigQuery**:
-    * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ are _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
+    * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ and _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
+  * For **Mysql**:
+    * **Decimal/Numeric** data with precision **> 38** are _cached_ and _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
   * Workarounds for decimals that are larger than `decimal(38, 9)`:
     * Truncate/round to make them smaller: For example, instead of processing in meters, convert your data into kilometers. Canal only operates on the _result_ of your data, so you can still perform big computations first, then convert the result to smaller numbers later before returning the query result.
     * Convert into `text` -> cannot apply numeric calculations but can still display them.
@@ -95,15 +116,6 @@ Holistics only process Time and Timestamp/Datetime values in upto **microsecond*
 
 We believe that microsecond precision is adequately _precise_ and _efficient_ for most analytical use cases. But please let us know if it does not suit your needs.
 
-### Database-specific Notes
-#### PostgreSQL and Redshift
-* Holistics Canal might still work with PostgreSQL < 12, but it is not guaranteed because PostgreSQL versions below 12 are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
-* See [Number precision](#number-precision) above.
-#### BigQuery
-* When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
-* See [Number precision](#number-precision) above.
-#### Unsupported Databases:
-* If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
 
 ### What performance improvement can I expect when enabling Canal?
 Canal typically speeds up **Steps 4 and 5** of Holistics [Report/Query Execution](/docs/performance/report-running-mechanism).
