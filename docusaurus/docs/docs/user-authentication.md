@@ -69,14 +69,9 @@ settings </span> **Settings** > **General Settings** > **Security** > **Login Me
 **Two-Factor Authentication** provides an added layer of security by forcing login attempts to include an extra authentication information, usually a code or token from an authenticator app like Google or Microsoft Authenticator, alongside with the usual account credentials.
 :::
 
-If you want to enforce 2FA for all users in your Tenant, we recommend you to **enable only Google Sign-In and/ or Single Sign On login methods**. Then, you can enforce 2FA for these workspaces.
+Holistics supports 2FA for [Password-based Authentication](/docs/user-authentication#password-based-authentication). For SSO and Google 2FA login methods, please visit the respective identity provider to set up. To learn more, please go to [Two-factor Authentication](/docs/two-factor-authentication).
 
-These resources may come in handy for you:
-
-- [Enforce 2-Step Verification Guide for Google Workspace Admin](https://support.google.com/a/answer/9176657)
-- [Enforce Multifactor Authentication for Okta Admin](https://help.okta.com/en-us/content/topics/security/mfa/mfa-home.htm)
-
-Please note that Holistics does not support 2FA for Password-based Authentication.
+If you want to enforce 2FA for all users in your Tenant, go to [Two-factor Authentication Enforcement](/docs/two-factor-authentication#enforcement) for more settings.
 
 ## FAQs
 
