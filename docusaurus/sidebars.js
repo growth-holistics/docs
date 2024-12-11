@@ -893,6 +893,7 @@ module.exports = {
         "as-code/reference/metric-expression",
         "as-code/reference/datetime-literal",
         "as-code/reference/explore-expression",
+        "as-code/reference/aql-condition",
       ],
     },
     "as-code/reference/operator",
