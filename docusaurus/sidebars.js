@@ -618,6 +618,7 @@ module.exports = {
           label: "User Authentication",
           items: [
             "docs/user-authentication",
+            "docs/two-factor-authentication",
             {
               type: "category",
               label: "SAML/SSO Authentication",
