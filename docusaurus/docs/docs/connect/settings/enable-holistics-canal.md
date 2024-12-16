@@ -16,48 +16,59 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
 :::
 
 ## Supported Databases
-<table>
-  <StickyTable style={{ width:'100%' }}>
+<StickyTable style={{ width:'100%' }}>
+  <table>
     <thead style={{ background: "#009F6F", color: "white" }}>
       <tr>
-        <th colspan="2">Feature</th>
-        <th>PostgreSQL</th>
-        <th>Redshift</th>
-        <th>BigQuery</th>
-        <th>Snowflake</th>
-        <th>Mysql</th>
-      </tr>	</thead>
-      <tbody>
-        <tr>
-          <td colspan="2"><b>Supported</b></td>
-          <td>✅ Yes<br/><br/>PostgreSQL &gt;= 12<br/>(not end-of-life)</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>⚠️ Comming soon!<br/><br/>Mysql 8.0, 8.4, 9.1<br/>(not end-of-life)</td>
-          <td>⚠️ Comming soon!<br/><br/>Amazon Athena</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Connection Pooling</b></td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Parallel Download</b></td>
-          <td>❌ No</td>
-          <td>❌ No</td>
-          <td>❌ No</td>
-          <td>✅ Yes</td>
-          <td>❌ No</td>
-          <td>❌ No</td>
-        </tr>
+        <th>&nbsp;</th>
+        <th style={{ width: 200 }}>PostgreSQL</th>
+        <th style={{ width: 200 }}>Redshift</th>
+        <th style={{ width: 200 }}>BigQuery</th>
+        <th style={{ width: 200 }}>Snowflake</th>
+        <th style={{ width: 200 }}>Mysql</th>
+        <th style={{ width: 200 }}>Amazon Athena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Status</b></td>
+        <td>✅ Stable</td>
+        <td>✅ Stable</td>
+        <td>✅ Stable</td>
+        <td>✅ Stable</td>
+        <td>⚠️ Comming soon!</td>
+        <td>⚠️ Comming soon!</td>
+      </tr>
+      <tr>
+        <td><b>Officially Supported Version</b></td>
+        <td>PostgreSQL &gt;= 12<br/>(not end-of-life)</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>Mysql 8.0, 8.4, 9.1<br/>(not end-of-life)</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><b>Connection Pooling</b></td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+      </tr>
+      <tr>
+        <td><b>Parallel Download</b></td>
+        <td>❌ No</td>
+        <td>❌ No</td>
+        <td>❌ No</td>
+        <td>✅ Yes</td>
+        <td>❌ No</td>
+        <td>❌ No</td>
+      </tr>
     </tbody>
-  </StickyTable>
-</table>
+  </table>
+</StickyTable>
 
 ### Sub-features
 
