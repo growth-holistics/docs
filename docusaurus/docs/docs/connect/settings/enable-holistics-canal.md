@@ -35,9 +35,11 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
           <td>✅ Yes</td>
           <td>✅ Yes</td>
           <td>⚠️ Comming soon!<br/><br/>Mysql 8.0, 8.4, 9.1<br/>(not end-of-life)</td>
+          <td>⚠️ Comming soon!<br/><br/>Amazon Athena</td>
         </tr>
         <tr>
           <td colspan="2"><b>Connection Pooling</b></td>
+          <td>✅ Yes</td>
           <td>✅ Yes</td>
           <td>✅ Yes</td>
           <td>✅ Yes</td>
@@ -50,6 +52,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
           <td>❌ No</td>
           <td>❌ No</td>
           <td>✅ Yes</td>
+          <td>❌ No</td>
           <td>❌ No</td>
         </tr>
     </tbody>
