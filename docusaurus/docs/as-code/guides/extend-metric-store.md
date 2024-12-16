@@ -93,7 +93,7 @@ In essence, the formula to calculate the Order Value metric is the same. The onl
 // Declare a function to parameterize your reusable metrics
 Func getRevenuMetrics(product_model: Model) {
 	PartialDataset revenue_metrics {
-		metric order_value_uk {
+		metric order_value {
 			label: "Order Value"
 			type: "number"
 			hidden: false
