@@ -13,7 +13,7 @@ In the Holistics's demo account, you will have access to the `demo_database` Dat
 
 In Holistics, the first step to access the tables in your database is to create [Table Models](/docs/table-models). Table Models are like views created on top that allow you to add more functionality to your physical tables without actually modifying them.
 
-The video below demonstrate the steps to create table models:
+The video below demonstrates the steps to create table models:
 
 <video src="https://cdn.holistics.io/docs/tutorials/create-table-models.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
