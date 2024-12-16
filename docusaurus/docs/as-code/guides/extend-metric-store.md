@@ -91,7 +91,7 @@ In essence, the formula to calculate the Order Value metric is the same. The onl
 
 ```tsx
 // Declare a function to parameterize your reusable metrics
-Func getRevenuMetrics(product_model: Model) {
+Func getRevenueMetrics(product_model: Model) {
 	PartialDataset revenue_metrics {
 		metric order_value {
 			label: "Order Value"
@@ -114,7 +114,7 @@ Dataset us_market {
 }
 
 // highlight-next-line
-Dataset us_market_with_revenue = us_market.extend(getRevenuMetrics(products_us))
+Dataset us_market_with_revenue = us_market.extend(getRevenueMetrics(products_us))
 
 // In uk_data.dataset.aml
 Dataset uk_market {
@@ -122,7 +122,7 @@ Dataset uk_market {
 }
 
 // highlight-next-line
-Dataset uk_market_with_revenue = uk_market.extend(getRevenuMetrics(products_uk))
+Dataset uk_market_with_revenue = uk_market.extend(getRevenueMetrics(products_uk))
 
 
 ```
