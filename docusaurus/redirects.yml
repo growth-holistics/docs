@@ -1245,3 +1245,7 @@ redirects:
   # Nov 19, 2024: Redirect to the correct embed control settings doc
   - src: /docs/embedded-analytics/controls-settings
     dst: /docs/embedded-analytics/basic-settings#control-settings
+
+  # Dev 17, 2024: Redirect 2FA enforcement to the new link
+  - src: /docs/two-factor-authentication-enforcement
+    dst: /docs/two-factor-authentication#enforcement
