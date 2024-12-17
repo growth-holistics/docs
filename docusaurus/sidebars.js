@@ -384,7 +384,7 @@ module.exports = {
 
 
     // ===== Use Cases =====
-    { type: "html", value: "<b>Use Cases & Best Practices<b>", className: "title" },
+    { type: "html", value: "<b>Use Cases<b>", className: "title" },
 
     {
       type: "category",
@@ -432,26 +432,22 @@ module.exports = {
     },
     "guides/setting-goal-metric-in-holistics",
     "as-code/guides/aql-customer-order-frequency",
+
+    { type: "html", value: "<b>Best Practices<b>", className: "title" },
     {
       type: "category",
-      label: "Best Practices",
+      label: "Modeling best practices",
+      link: { type: "doc", id: "best-practices/modeling/intro" },
       items: [
-        {
-          type: "category",
-          label: "Modeling best practices",
-          link: { type: "doc", id: "best-practices/modeling/intro" },
-          items: [
-            "guides/using-date-dim-model",
-            "best-practices/modeling/organize-project",
-            "best-practices/modeling/design-models",
-            "best-practices/modeling/write-transform",
-            "best-practices/modeling/meaning-name",
-          ],
-        },
-        "docs/dsets/best-practices",
-        "best-practices/dashboard",
-      ]
+        "guides/using-date-dim-model",
+        "best-practices/modeling/organize-project",
+        "best-practices/modeling/design-models",
+        "best-practices/modeling/write-transform",
+        "best-practices/modeling/meaning-name",
+      ],
     },
+    "docs/dsets/best-practices",
+    "best-practices/dashboard",
 
 
 
