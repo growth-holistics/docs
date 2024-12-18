@@ -18,7 +18,23 @@ The merge cannot be executed automatically because **Git** cannot determine whic
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/merge-conflict.png" width="5120" height="2276" />
 
 ## How to resolve merge conflicts
+<figure class="video-container">
+    <iframe src="https://www.youtube.com/embed/6o7HaSnOBEE?si=8t4E6AjyVjS3zdPq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
-1. **Select which changes you want to keep**: their branches, your branches or both. If you want to discard a change, simply delete the corresponding code section.
-2. Then, **Delete** the conflict markers.
-3. **Commit** your changes.
+1. **Navigate to the conflicted files**: 
+    - Click on the "Show Conflicts" button to see the list of conflicted files
+    - You can jump to each file from this list
+2. **Quickly choose which version you want to keep for a file**
+    - Upon arriving at a conflicted file, you will open the **Quick resolve** option by default
+    - From here, you can choose to keep your version or the incoming version for this file
+    - Click Resolve, and Confirm to finish resolving the file
+3. **Manually resolve the conflict for a file**
+    - Aside from the **Quick resolve** option, you can always switch to the **Manual resolve** option to work in the code editor
+    - Remember to delete the conflict markers as well
+    - Click Resolve, and Confirm to finish resolving the file
+4. **Quickly choose which version you want to keep for all files**
+    - From the "Show Conflicts" button, click on the "Resolve all" button
+    - Then, choose to apply either your version, or the incoming version for all files.
+    - Confirm to finish
+
