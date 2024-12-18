@@ -31,7 +31,6 @@ The merge cannot be executed automatically because **Git** cannot determine whic
     - Click Resolve, and Confirm to finish resolving the file
 3. **Manually resolve the conflict for a file**
     - Aside from the **Quick resolve** option, you can always switch to the **Manual resolve** option to work in the code editor
-    - Remember to delete the conflict markers as well
     - Click Resolve, and Confirm to finish resolving the file
 4. **Quickly choose which version you want to keep for all files**
     - From the "Show Conflicts" button, click on the "Resolve all" button
