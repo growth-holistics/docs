@@ -4231,7 +4231,7 @@ paths:
       operationId: UserAttributes_Create
       summary: Create a User Attribute
       tags:
-        - User Attributes (Beta)
+        - User Attributes
       requestBody:
         content:
           application/json:
@@ -4270,7 +4270,7 @@ paths:
         including [System
         Attributes](https://docs.holistics.io/docs/user-attributes#system-user-attributes)
       tags:
-        - User Attributes (Beta)
+        - User Attributes
       parameters:
         - $ref: '#/components/parameters/Before'
         - $ref: '#/components/parameters/After'
@@ -4302,7 +4302,7 @@ paths:
       operationId: UserAttributes_Update
       summary: Update a User Attribute
       tags:
-        - User Attributes (Beta)
+        - User Attributes
       requestBody:
         content:
           application/json:
@@ -4335,7 +4335,7 @@ paths:
       operationId: UserAttributes_Delete
       summary: Delete a User Attribute
       tags:
-        - User Attributes (Beta)
+        - User Attributes
       responses:
         '200':
           description: User Attribute was deleted successfully.
@@ -4356,7 +4356,7 @@ paths:
       operationId: UserAttributeEntries_List
       summary: List User Attribute Entries
       tags:
-        - User Attributes (Beta)
+        - User Attributes
       parameters:
         - name: subject_type
           in: query
@@ -4397,7 +4397,7 @@ paths:
       operationId: UserAttributeEntries_ComputedValues
       summary: Compute User Attribute Values
       tags:
-        - User Attributes (Beta)
+        - User Attributes
       parameters:
         - name: subject_type
           in: query
@@ -4441,7 +4441,7 @@ paths:
       operationId: UserAttributeEntries_Upsert
       summary: Upsert User Attribute Entries
       tags:
-        - User Attributes (Beta)
+        - User Attributes
       requestBody:
         required: true
         content:
@@ -5065,6 +5065,7 @@ paths:
           $ref: '#/components/responses/InvalidOperationError'
   /embed/{hashcode}/shorten_token:
     post:
+      security: []
       operationId: Embed_ShortenToken
       summary: Create a Shortened embed token
       description: >-
