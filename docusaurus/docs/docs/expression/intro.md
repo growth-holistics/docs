@@ -451,12 +451,12 @@ in(field_expression, value_expression, value...)
 
 Example
 ```
-in(users.name, 'bob', 'alice', 'jack)
+in(users.name, 'bob', 'alice', 'jack')
 ```
 
 SQL output
 ```
-user.name in ('bob', 'alice', 'jack)
+user.name in ('bob', 'alice', 'jack')
 ```
 
 Return

@@ -232,7 +232,7 @@ Boolean
 Given an AQL expression as below:
 
 ```
-in(users.name, 'bob', 'alice', 'jack)
+in(users.name, 'bob', 'alice', 'jack')
 ```
 
 And the result would be:
