@@ -1249,3 +1249,10 @@ redirects:
   # Dev 17, 2024: Redirect 2FA enforcement to the new link
   - src: /docs/two-factor-authentication-enforcement
     dst: /docs/two-factor-authentication#enforcement
+
+  # Dec 25, 2024: Redirect to the correct dashboard themes doc
+  - src: /docs/canvas-dashboard/dashboard-themes
+    dst: /docs/canvas-dashboard/themes/dashboard-themes
+
+  - src: /docs/canvas-dashboard/guides/use-custom-fonts
+    dst: /docs/canvas-dashboard/themes/use-custom-fonts

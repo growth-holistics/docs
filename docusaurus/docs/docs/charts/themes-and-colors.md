@@ -11,7 +11,9 @@ The Holistics app allows users to create custom color palettes to be applied to 
 
 ## Dashboard Themes
 
-Holistics allows you to define and customize dashboard themes. For more info, please see: [Dashboard Themes](/docs/docs/canvas-dashboard/dashboard-themes.md)
+Holistics allows you to define and customize dashboard themes. 
+
+For more info, please see: [Dashboard Themes](/docs/canvas-dashboard/themes/dashboard-themes)
 
 ## Setting Chart Colors
 

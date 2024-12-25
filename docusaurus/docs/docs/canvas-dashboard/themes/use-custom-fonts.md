@@ -1,11 +1,11 @@
 ---
 title: "Using Custom Fonts in Dashboard Themes"
 description: "Learn how to use custom fonts to give your dashboards a unique appearance"
-sidebar_label: Using Custom Fonts in Dashboard Themes
+sidebar_label: Using Custom Fonts
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-[Themes in Canvas Dashboard](/docs/canvas-dashboard/dashboard-themes) allow you to customize the look and feel of your dashboards, including the fonts used for various text elements. This guide will show you how to use both web-safe fonts and custom fonts to give your dashboards a unique appearance.
+[Themes in Canvas Dashboard](/docs/canvas-dashboard/themes/dashboard-themes) allow you to customize the look and feel of your dashboards, including the fonts used for various text elements. This guide will show you how to use both web-safe fonts and custom fonts to give your dashboards a unique appearance.
 
 <video width="100%" controls muted autoplay="autoplay" loop>
     <source src="https://cdn.holistics.io/product/reporting-themes-custom-fonts-20240917-293.mp4" type="video/mp4" />
@@ -45,27 +45,21 @@ theme: PageTheme {
 
 ## Using Custom Fonts
 
-For more unique typography, you can import and use custom fonts in your Canvas Dashboard. This process involves two steps:
+For more unique typography, you can import and use custom fonts in your Canvas Dashboard with two steps:
 
-1. Importing the font
-2. Using the font in your theme
+1. [Importing custom fonts](#step-1-importing-a-custom-font)
+2. [Using custom fonts in your theme](#step-2-using-the-custom-font-in-your-theme)
 
-### Step 1: Importing a Custom Font
+### Step 1: Importing custom fonts
 
-To import a custom font, you'll need to add a CSS `@import` statement to your dashboard. This is done by creating a TextBlock with the import statement. 
+To import a custom font, you'll need to add a CSS `@import` statement to your dashboard. This is done by adding the `@import` statement to the custom_css property in the theme.
 
 This example imports the 'Silkscreen' font from Google Fonts. You can replace the URL with any other font import URL you wish to use.
 
-:::tip
-You can drag this TextBlock outside of the canvas to hide it from view
-:::
-
 ```tsx
-block css: TextBlock {
-  content: @md
-    <style>
+theme: PageTheme {
+  custom_css: @css
     @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
-    </style>
   ;;
 }
 ```
@@ -99,6 +93,9 @@ theme: PageTheme {
       font_family: "Silkscreen"
     }
   }
+  custom_css: @css
+    @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+  ;;
 }
 ```
 This will apply the `Silkscreen` font to all block labels and text in your dashboard.
@@ -123,4 +120,4 @@ If you encounter issues with custom fonts:
 1. Ensure the font URL is correct and accessible.
 2. Check if the font name in your theme matches exactly with the imported font name.
 3. Refresh your browser and the dashboard.
-4. Verify that the TextBlock with the `@import` statement is present in your dashboard.
+4. Verify the `@import` statement is present in the `custom_css` property of your theme.
