@@ -103,6 +103,11 @@ info:
     email: support@holistics.io
 servers:
   - url: https://secure.holistics.io/api/v2
+    description: APAC-region API
+  - url: https://us.holistics.io/api/v2
+    description: US-region API
+  - url: https://eu.holistics.io/api/v2
+    description: EU-region API
 security:
   - ApiKeyAuthentication: []
 components:
@@ -1604,6 +1609,67 @@ components:
               description: The last ERROR-level log of the Job.
               type: string
               nullable: true
+            data_source_stats:
+              description: >
+                Data Source statistics collected when running queries in this
+                Job.  
+
+
+                Note: Only available in Jobs which run queries on Data Sources
+                that
+
+                * support Data Source statistics
+
+                * and have Holistics Canal enabled
+
+
+                Otherwise, this field will be `null`.
+              type: array
+              nullable: true
+              items:
+                type: object
+                properties:
+                  id:
+                    description: |
+                      Identifier of the execution unit in the Data Source.
+                      * BigQuery: BigQuery Job ID
+                      * Amazon Athena: Athena query ID
+                    type: string
+                  cost:
+                    description: Cost of execution in the Data Source
+                    type: string
+                  cost_unit:
+                    type: string
+                example:
+                  id: XoBDpSVo2mMsHiQHNrPtEtfnozm
+                  cost: 1681980
+                  cost_unit: B
+            source:
+              description: Information of the source where the Job is created
+              type: object
+              nullable: true
+              properties:
+                type:
+                  type: string
+                id:
+                  anyOf:
+                    - type: string
+                    - type: integer
+                  nullable: true
+                action:
+                  type: string
+                details:
+                  description: Additional details about the Job source, if any
+                  type: object
+                  nullable: true
+              example:
+                type: Dashboard
+                id: '1'
+                action: view_viz
+                details:
+                  block_id: v1
+                  block_type: VizBlock
+                  block_display_title: Yearly Report
         - $ref: '#/components/schemas/JobStatus'
     JobLog:
       type: object
@@ -3344,6 +3410,51 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/AsyncResult'
+  /jobs:
+    get:
+      operationId: Jobs_List
+      summary: List Jobs
+      tags:
+        - Jobs
+      parameters:
+        - name: ids
+          in: query
+          description: >
+            IDs of the Jobs that you want to list. Non-existent IDs will be
+            ignored.  
+
+            Limit: 100
+          schema:
+            type: array
+            items:
+              type: integer
+          required: true
+        - name: include_data_source_stats
+          in: query
+          description: |
+            Include `data_source_stats` in the response
+          schema:
+            type: boolean
+        - name: include_source
+          in: query
+          description: |
+            Include `source` in the response
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of details about the requested Jobs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jobs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/InvalidParametersError'
   /jobs/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -3352,9 +3463,22 @@ paths:
       summary: Get a Job
       tags:
         - Jobs
+      parameters:
+        - name: include_data_source_stats
+          in: query
+          description: |
+            Include `data_source_stats` in the response
+          schema:
+            type: boolean
+        - name: include_source
+          in: query
+          description: |
+            Include `source` in the response
+          schema:
+            type: boolean
       responses:
         '200':
-          description: A Job.
+          description: Details about the requested Job
           content:
             application/json:
               schema:
@@ -4231,7 +4355,7 @@ paths:
       operationId: UserAttributes_Create
       summary: Create a User Attribute
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       requestBody:
         content:
           application/json:
@@ -4270,7 +4394,7 @@ paths:
         including [System
         Attributes](https://docs.holistics.io/docs/user-attributes#system-user-attributes)
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       parameters:
         - $ref: '#/components/parameters/Before'
         - $ref: '#/components/parameters/After'
@@ -4302,7 +4426,7 @@ paths:
       operationId: UserAttributes_Update
       summary: Update a User Attribute
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       requestBody:
         content:
           application/json:
@@ -4335,7 +4459,7 @@ paths:
       operationId: UserAttributes_Delete
       summary: Delete a User Attribute
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       responses:
         '200':
           description: User Attribute was deleted successfully.
@@ -4356,7 +4480,7 @@ paths:
       operationId: UserAttributeEntries_List
       summary: List User Attribute Entries
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       parameters:
         - name: subject_type
           in: query
@@ -4397,7 +4521,7 @@ paths:
       operationId: UserAttributeEntries_ComputedValues
       summary: Compute User Attribute Values
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       parameters:
         - name: subject_type
           in: query
@@ -4441,7 +4565,7 @@ paths:
       operationId: UserAttributeEntries_Upsert
       summary: Upsert User Attribute Entries
       tags:
-        - User Attributes
+        - User Attributes (Beta)
       requestBody:
         required: true
         content:
