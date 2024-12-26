@@ -5,6 +5,11 @@ sidebar_label: "Dynamic Data Sources"
 image: "https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png"
 ---
 
+:::warning Coming Soon
+This feature is under active development and will be coming soon!
+:::
+
+
 ## Introduction
 
 ![dynamic data source embed](https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png)
