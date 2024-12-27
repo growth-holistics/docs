@@ -62,6 +62,12 @@ To prevent unnecessary dashboard loading when users initially open it, we advise
 
 For timezone settings for Embedded dashboards, please visit [Embedded Analytics Timezone Settings](/docs/embedded-analytics/basic-settings#timezone-settings) doc.
 
+:::caution
+Our Timezone Settings are not applied to **Adhoc Query** and **Transform Model Creation View:**
+- We keep your original query untouched to ensure that the data result matches the query logic. It not only enables the users to access raw data with minor modification but also allows them to define any query logic without interfering with Holistics logic.
+- However, the settings still affect all of your reports although they are built from transform models.
+:::
+
 ## Supported Databases
 
 We support **all DBs** for this feature. Below details the database-specific notes:
