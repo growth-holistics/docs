@@ -249,44 +249,121 @@ If you need to interact with a Query Parameter from a dashboard, the process is 
 </video>
 
 
-## Advanced Use Case: Dynamic Dimension Selection
+## Advanced Use Case
 
-Assuming that you have a model with two dimensions: `dim1` and `dim2`, and you want to use a dashboard filter to dynamically choose `dim1` or `dim2` to include in your calculation. This can be implemented using Query Parameter and the `CASE` statement as follows:
+### Dynamic Dimension Selection
 
+<video src="https://cdn.holistics.io/product/aql-demo-dynamic-dim-20241219-510.mp4" width="100%" autoplay="autoplay" muted loop>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/product/aql-demo-dynamic-dim-20241219-510.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
-```jsx title=model_with_dynamic_dim.model.aml
-Model model_with_dynamic_dim {
-  type: 'query'
-  label: 'Model with dynamic dim'
-  ...
+Assuming that you have a model with two dimensions: `dim1` and `dim2`, and you want to use a dashboard filter to dynamically choose `dim1` or `dim2` to include in your calculation. This can be implemented using Query Parameter and AQL Expression
 
-  param dimension_choice {
-      label: 'Selected Dimension'
-      type: 'text'
-      allowed_values: ["choice1", "choice2"]
-  }
+In the video, you want your metric to be dynamically broken down by Countries, Cities, and Genders
 
-  dimension dynamic_dimension {
-    label: 'Dynamic Dimension'
+<video src="https://cdn.holistics.io/product/aql-dynamic-dim-selection-20241219-507.mp4" width="100%" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/product/aql-dynamic-dim-selection-20241219-507.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+First, create a Query Parameter in the model. Then, use AQL to create a Dimension that dynamically switches based on the user's selection through a Dashboard filter.
+
+```typescript
+Model dynamic_model {
+  
+  dimension country_name { }
+  dimension city_name { }
+  dimension gender { }
+  
+  param dim_choice {
+    label: 'Dim Choice'
     type: 'text'
-    hidden: false
-    definition: @sql {{ #SOURCE.dynamic_dimension }};;
+    allowed_values: ['Countries', 'Cities', 'Gender']
   }
 
-  query: @sql
-    select CASE
-        WHEN {% filter(dimension_choice) %} 'choice1' {% end %} THEN dim1
-        WHEN {% filter(dimension_choice) %} 'choice2' {% end %} THEN dim2
-        ELSE 'unknown'
-    END as dynamic_dimension
-    from {{ #model_with_2_dims }}
-  ;;
+  dimension dynamic_dim {
+    label: 'Dynamic Dim'
+    type: 'text'
+    definition: @aql case(
+      when: 'Countries' in dynamic_dim_model.dim_choice
+      , then: dynamic_dim_model.country_name
+      , when: 'Cities' in dynamic_dim_model.dim_choice
+      , then: dynamic_dim_model.city_name
+      , when: 'Gender' in dynamic_dim_model.dim_choice
+      , then: dynamic_dim_model.gender
+    ) ;;
+  }
 }
 ```
 
-After that, you can create a dashboard filter from the `dimension_choice` Query Parameter. Depending on the choice, either `dim1` or `dim2` will be selected thanks to the `CASE` statement.
 
+### Dynamic Metrics Selection
 
+<video src="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4" width="100%" autoplay="autoplay" muted loop>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+Similar to dynamic dimension selection, you can also use Query Parameters to switch the metrics displayed in the visualization.
+
+<video src="https://cdn.holistics.io/product/aql-dynamic-metrics-selection-20241217-503.mp4" width="100%" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/product/aql-dynamic-metrics-selection-20241217-503.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
+```typescript
+Model param_model {
+  param metric_selection {
+    label: 'Metric Selection'
+    type: 'text'
+    allowed_values: ['Revenue', 'Total Orders', 'Total Users']
+  }
+}
+
+Dataset ecommerce {
+
+  models: [ your_models, param_model ]
+  relationships: [ ]
+
+  metric revenue {
+    label: 'Revenue'
+    type: 'number'
+    definition: @aql sum(order_items, order_items.quantity * products.price) ;;
+  }
+
+  metric total_orders {
+    label: 'Total Orders'
+    type: 'number'
+    definition: @aql count(orders.id) ;;
+  }
+
+  metric total_users {
+    label: 'Total Users'
+    type: 'number'
+    definition: @aql count(users.id) ;;
+  }
+
+  metric dynamic_metric {
+    label: 'Dynamic Metric'
+    type: 'number'
+    definition: @aql
+      case(
+        when: 'Revenue' in param_model.metric_selection
+        , then: revenue
+        , when: 'Total Orders' in param_model.metric_selection
+        , then: total_orders
+        , when: 'Total Users' in param_model.metric_selection
+        , then: total_users
+      )
+     ;;
+  }
+} 
+```
 
 <!-- TODO: By default users need to manually input query param values. If you want users to be able to select from some pre-defined values, you can map a filter to a Query Parameter as follows: -->
 
