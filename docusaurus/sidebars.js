@@ -259,7 +259,16 @@ module.exports = {
         },
         "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/text-block",
-        "docs/canvas-dashboard/dashboard-themes",
+        // "docs/canvas-dashboard/dashboard-themes",
+        {
+          type: "category",
+          label: "Themes",
+          link: { type: "doc", id: "docs/canvas-dashboard/themes/dashboard-themes" },
+          items: [
+            "docs/canvas-dashboard/themes/dashboard-themes",
+            "docs/canvas-dashboard/themes/use-custom-fonts",
+          ],
+        },
         "docs/actions",
         "docs/date-drills",
         "docs/drill-through",
@@ -269,7 +278,6 @@ module.exports = {
           label: "Guides",
           items: [
             "docs/canvas-dashboard/guides/embed-external-content",
-            "docs/canvas-dashboard/guides/use-custom-fonts",
             "docs/canvas-dashboard/reusable-components",
             "docs/canvas-dashboard/build-similar-dashboards",
             "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",

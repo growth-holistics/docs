@@ -205,36 +205,36 @@ And the result would be:
 | 3   | false  |
 | 4   | false  |
 
---- 
+---
 
 
 
 
-## in()			
-    in(field_expression, value_expression, value...)	
+## in()
+    in(field_expression, value_expression, value...)
 
-**Description**	
+**Description**
 
 `in` operator takes a field expression and a list of values. Return true if that list of values contains the value of that field expression.
 
 **Return type**
 
-Boolean	
+Boolean
 
 **Example**
 
 Given a Holistics expression as below:
 
 ```
-in(users.name, 'bob', 'alice', 'jack)
+in(users.name, 'bob', 'alice', 'jack')
 ```
 
-The SQL output would be: 
+The SQL output would be:
 ```
-user.name in ('bob', 'alice', 'jack)
+user.name in ('bob', 'alice', 'jack')
 ```
 
-And the result would be:  
+And the result would be:
 
 | name  | in    |
 | ----- | ----- |

@@ -36,8 +36,8 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>✅ Stable</td>
         <td>✅ Stable</td>
         <td>✅ Stable</td>
-        <td>⚠️ Comming soon!</td>
-        <td>⚠️ Comming soon!</td>
+        <td>️🆕 Beta</td>
+        <td>🆕 Beta</td>
       </tr>
       <tr>
         <td><b>Officially Supported Version</b></td>
@@ -93,7 +93,6 @@ Please make sure to read through these notes before enabling Holistics Canal.
 * When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
 * See [Number precision](#number-precision) below.
 #### Mysql
-* **Coming soon!**
 * Holistics Canal might still work with older versions like MySQL 5.7, but it is not guaranteed when those versions are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
     * For example, MySQL 5.7 may typically have TLS/SSL issues.
 * See [Number precision](#number-precision) below.

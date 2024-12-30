@@ -1,7 +1,7 @@
 ---
 title: "Themes in Canvas Dashboard"
 description: "Customize dashboard styles, define dashboard themes"
-sidebar_label: Themes
+sidebar_label: Overview
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
@@ -32,7 +32,7 @@ Themes provide an additional layer of styling and customization to your Canvas D
   <source src="https://cdn.holistics.io/product/reporting-themes-overview-20240909-258.mp4" type="video/mp4" />
 </video>
 
-## Create your Custom Themes
+## Create your custom dashboard themes
 
 In the dashboard code definition, themes are specified using the `theme` parameter at different levels to provide more granular customization.
 
@@ -238,13 +238,13 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
   <thead>
     <tr>
       <th>Parameter</th>
-      <th>Effects on Dashboard</th>
+      <th>Description</th>
       <th>Accepted Values</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Page Theme</b></td>
+      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Background</b></td>
     </tr>
     <tr>
       <td><code>background.bg_color</code></td>
@@ -267,6 +267,9 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
       <td><code>background.bg_size</code></td>
       <td>Determine how the background image is sized</td>
       <td><code>"cover"</code>, <code>"contain"</code></td>
+    </tr>
+    <tr>
+      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Canvas</b></td>
     </tr>
     <tr>
       <td><code>canvas.border.border_width</code></td>
@@ -322,12 +325,12 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
       <td>Number between 0 and 1</td>
     </tr>
     <tr>
-      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Block Theme</b></td>
+      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Block</b></td>
     </tr>
     <tr>
       <td><code>block.label.font_family</code></td>
       <td>Set the font family for block labels/titles</td>
-      <td>Web-safe fonts or Custom fonts. <a href="/docs/canvas-dashboard/guides/use-custom-fonts">Learn more</a> 
+      <td>Web-safe fonts or Custom fonts. <a href="/docs/canvas-dashboard/themes/use-custom-fonts">Learn more</a> 
           <br /> e.g. <code>"Inter"</code>, <code>"Arial, sans-serif"</code>, <code>"serif"</code> </td>
     </tr>
     <tr>
@@ -355,7 +358,7 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
     <tr>
       <td><code>block.text.font_family</code></td>
       <td>Set the font family for block text content</td>
-      <td>Web-safe fonts or Custom fonts. <a href="/docs/canvas-dashboard/guides/use-custom-fonts">Learn more</a> 
+      <td>Web-safe fonts or Custom fonts. <a href="/docs/canvas-dashboard/themes/use-custom-fonts">Learn more</a> 
           <br /> e.g. <code>"Inter"</code>, <code>"Arial, sans-serif"</code>, <code>"serif"</code> </td>
     </tr>
     <tr>
@@ -437,6 +440,14 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
       <td><code>block.opacity</code></td>
       <td>Set the opacity of blocks</td>
       <td>Number between 0 and 1</td>
+    </tr>
+    <tr>
+      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Custom CSS</b></td>
+    </tr>
+    <tr>
+      <td><code>custom_css</code></td>
+      <td>Set the custom CSS for entire dashboard</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">CSS</a> code</td>
     </tr>
   </tbody>
 </table>
