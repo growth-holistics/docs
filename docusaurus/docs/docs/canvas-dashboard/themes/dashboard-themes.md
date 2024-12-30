@@ -230,6 +230,8 @@ PageTheme classic_blue {
 
 ## Syntax Reference
 
+<img alt="reporting-themes-syntax-explainer" title="reporting-themes-syntax-explainer" src="https://cdn.holistics.io/product/reporting-themes-syntax-explainer-20241230-526.png" width="1875" height="916" />
+
 :::tip
 Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for available parameters.
 :::
