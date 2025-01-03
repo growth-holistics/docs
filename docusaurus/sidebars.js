@@ -202,11 +202,11 @@ module.exports = {
             "docs/modeling/query-parameters",
           ]
         },
-        "docs/relationships",
         "docs/model-fields",
         "docs/data-types",
       ],
     },
+    { type: "doc", id: "docs/relationships", label: "Build Relationships" },
     {
       type: "category",
       label: "Build Datasets",
