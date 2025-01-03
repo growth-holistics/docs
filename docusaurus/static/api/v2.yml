@@ -3898,7 +3898,7 @@ paths:
       summary: Delete a Data Set.
       description: >-
         We do not support deleting data set created from AML yet, try deleting
-        it from AML Studio. Send your request to support@holistics.io if you
+        it from Development. Send your request to support@holistics.io if you
         have any concern.
       tags:
         - Data Sets
@@ -4650,7 +4650,7 @@ paths:
       operationId: AmlStudioProjects_SubmitDeploy
       summary: Publish the AML Project to Production
       tags:
-        - AML Studio
+        - Development
       requestBody:
         content:
           application/json:
@@ -4681,7 +4681,7 @@ paths:
       operationId: AmlStudioProjects_SubmitValidate
       summary: Validate AML Project
       tags:
-        - AML Studio
+        - Development
       requestBody:
         content:
           application/json:
@@ -5355,8 +5355,8 @@ tags:
       AsyncResult response containing the background Job info.  
 
       You can use the bellow APIs to poll for the updated Job status.  
-  - name: AML Studio
-    description: AML Studio APIs
+  - name: Development 
+    description: Development APIs
   - name: Dashboards
     description: Reporting Dashboards
   - name: Dashboard Widgets
