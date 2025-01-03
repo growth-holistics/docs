@@ -48,11 +48,8 @@ After navigating to the **Development workspace** page, click the toggle to swit
 
 For more information about the two modes, please refer to [Mode & Deployment](/docs/development/dev-prod-mode) docs.
 
-<video src="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4" width="600" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4">download it</a>
-  and watch it with your favorite video player!
+<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+  <source src="https://cdn.holistics.io/product/modeling-enable-dev-mode-20250103-534.mp4" type="video/mp4" />
 </video>
 
 ## 3. Develop Data Models
