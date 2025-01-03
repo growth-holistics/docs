@@ -16,7 +16,7 @@ label               | Specifies how the measure will appear in the Ready-to-expl
 type                | Specifies the data type you want to apply to the measure (currently Holistics only support number/date/datetime)
 description         | Add measure description
 hidden              | Hides measure from the Exploration interface of Dataset and Report
-aggregation_type    | Specify aggregate function of Measure. Currently we only support: **count, count, distinct, sum, avg, max, min, max, median, stdev, stdevp, var, varp, custom**
+aggregation_type    | Specify aggregate function of Measure. Currently we only support: **count, count distinct, sum, avg, max, min, median, stdev (sample standard deviation), stdevp (population standard deviation), var (sample variance), varp (population variance), custom (custom sql aggregation)**
 definition          | Determines how the measure will be defined or calculated based on SQL queries. Learn more about the definition parameter below. 👇
 
 ## SQL Definition of Measure
