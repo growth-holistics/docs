@@ -94,7 +94,7 @@ Please refer to [Query Model Persistence](/docs/persistence) document to learn m
 
 With this feature, you can execute the model's query at scheduled intervals, and store the result in a database table.
 
-To turn on Persistence for your AML Model, add `persistence` param to your query model:
+To turn on Persistence for your Model, add `persistence` param to your query model:
 
 ```jsx
   Model orders {
@@ -145,7 +145,7 @@ select field_1, field_2, calculation_1 from persisted_model_a
 
 :::info Pros & Cons
 - **Pros:** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
-- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
+- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results.
 :::
 
 
