@@ -38,7 +38,7 @@ There are two types of data models in Holistics:
 
 ## Create a model
 
-To create a new model, go to the AML Studio, click on the `+` symbol next to a folder, and select the type of model you want to create.
+To create a new model, go to the Development, click on the `+` symbol next to a folder, and select the type of model you want to create.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/create-models-visual.png" width="75%"/>
 
@@ -108,7 +108,7 @@ As a result, this model will be displayed as **Users** in a dataset:
 
 When you make changes to the schema of the underlying database tables (like adding new columns, delete columns, change column's data type...), you can sync those changes to the model's metadata.
 
-To initiate the sync, navigate to **Modeling 4.0 > Your Data Model > <span style= {{ verticalAlign: "middle" }} class="material-icons">refresh</span> Refresh model**.
+To initiate the sync, navigate to **Development workspace > Your Data Model > <span style= {{ verticalAlign: "middle" }} class="material-icons">refresh</span> Refresh model**.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/refresh-model.png" width="2480" height="700"/>
 

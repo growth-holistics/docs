@@ -31,13 +31,13 @@ In Holistics, all of your analytics code are **version-controlled with Git**. Th
 - **Applying code review procedure** to double-check, approve and disapprove changes. Deploy only when you are confident with your changes.
 - **"Time-travelling":** Reverting to a previous version in case something bad happens.
 
-The basic features of Git are made accessible via the friendly graphical interface of of **AML Studio**. On the other hand, advanced users still have access to all underlying Git features by using the command line.
+The basic features of Git are made accessible via the friendly graphical interface inside **Development**. On the other hand, advanced users still have access to all underlying Git features by using the command line.
 
 ![](https://cdn.holistics.io/docs/aml/40-homescreen.png)
 
 ## Enable Git Work Flow
 
-Simply go to Modeling 4.0 > Settings tab > click "Enable Git Workflow".
+Simply go to Development workspace > Settings tab > click "Enable Git Workflow".
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/enable-git-workflow.png" width="832" height="275" />
 
@@ -45,9 +45,9 @@ By default, Holistics will use a **System Repository** to keep track of code cha
 
 ## High-level Workflow
 
-A typical workflow in AML Studio involves the following operations:
+A typical workflow in Development workspace involves the following operations:
 
-1. **Enable Development Mode:** In **Modeling 4.0** page, the **Production** mode is a "read-only" mode where you will see codes in the `master` branch which was already deployed to production. To start making changes, simply toggle to **Development mode**.
+1. **Enable Development Mode:** In **Development workspace** page, the **Production** mode is a "read-only" mode where you will see codes in the `master` branch which was already deployed to production. To start making changes, simply toggle to **Development mode**.
 
 2. [**Prepare your branch**](/docs/git-version-control/branch-management): 
     - **Work on an existing branch:** In case you return to work on an existing branch, and the branch's code is already out-dated comparing to production, you will need to click **Pull from production** to update your branch.

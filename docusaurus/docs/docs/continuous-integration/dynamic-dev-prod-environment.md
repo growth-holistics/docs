@@ -98,7 +98,7 @@ For example:
 
 While not exhaustive, here are some common system variables you can use:
 * `H.git.current_branch`  → this will return the name of the current branch
-* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development tab with production mode enabled.
+* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development workspace with production mode enabled.
 
 :::info Requesting for beta
 We are kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.

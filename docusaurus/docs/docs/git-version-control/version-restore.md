@@ -58,10 +58,10 @@ You can initiate a version restore when viewing a particular version, or when vi
 
 <img alt="Restore.png" title="" src="https://cdn.holistics.io/version-control/restore.png" width="1280" height="658" />
 
-### Step 4: View restored files in AML studio
+### Step 4: View restored files in Development workspace
 
 After a version restore is completed, your current version now contains the code of the previous "clean" version. 
 
-You can go to the latest version and jump to relevant files in AML Studio using the link on each file.
+You can go to the latest version and jump to relevant files in Development workspace using the link on each file.
 
 <img alt="AML studio.png" title="" src="https://cdn.holistics.io/version-control/aml_studio.png" width="1280" height="683" />

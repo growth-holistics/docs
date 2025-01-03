@@ -87,7 +87,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Data Model</b></td>
          </tr>
          <tr>
-            <td>Access Modeling 4.0</td>
+            <td>Access Development workspace</td>
             <td >❌</td>
             <td >❌</td>
             <td >✅</td>

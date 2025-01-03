@@ -1,6 +1,6 @@
 ---
 title: "Development Mode, Production Mode and Deployment (Publication)"
-description: "Different view modes in Holistics's AML studio for codes in development and production."
+description: "Different view modes in Holistics's Development workspace for codes in development and production."
 ---
 
 ## Introduction

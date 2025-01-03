@@ -84,7 +84,7 @@ While not exhaustive, here are some common system variables you can use:
 
 ### Holistics built-in variables
 * `H.git.current_branch`  → this will return the name of the current branch
-* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development tab with production mode enabled.
+* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development workspace with production mode enabled.
 
 <br />
 

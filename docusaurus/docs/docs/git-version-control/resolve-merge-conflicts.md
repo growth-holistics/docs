@@ -1,6 +1,6 @@
 ---
 title: "Resolve Merge Conflicts"
-description: "Learn how to resolve merge conflicts in AML Studio when updating from a remote branch"
+description: "Learn how to resolve merge conflicts in Development workspace when updating from a remote branch"
 sidebar_label: Resolve Merge Conflicts
 ---
 

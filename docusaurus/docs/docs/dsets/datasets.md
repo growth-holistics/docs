@@ -26,7 +26,7 @@ In other words, Dataset is like a mini **data mart** that enables:
 
 ## Create a dataset
 
-To create a new dataset, go to the AML studio, click on the `+` symbol next to a folder, and select **Add Dataset**.
+To create a new dataset, go to the Development, click on the `+` symbol next to a folder, and select **Add Dataset**.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-add-dataset.png" width="663" height="325" />
 

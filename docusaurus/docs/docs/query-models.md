@@ -29,7 +29,7 @@ In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQ
 
 ## Create a Query Model
 
-To create a new query model, go to the AML Studio, click on the `+` symbol next to a folder, and select **Add Query Model**. A new screen will appear, and from here you can write the query of the model.
+To create a new query model, go to the Development, click on the `+` symbol next to a folder, and select **Add Query Model**. A new screen will appear, and from here you can write the query of the model.
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/modal-query-model.png" width="2398" height="1382"/> -->
 

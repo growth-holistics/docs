@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [AML Studio](/docs/development/aml-studio)
+- [Development workspace](/docs/development/aml-studio)
 - [Dimension and Measure](/docs/model-fields)
 - [Data Model](/docs/data-model)
 - [Dataset](/docs/datasets)
@@ -44,7 +44,7 @@ Since Holistics only works with databases, make sure you have [connected to at l
 
 ## 2. Enable Development Mode
 
-After navigating to the **Modeling 4.0** page, click the toggle to switch from **Production Mode** to **Development Mode**. In the Development Mode, you can freely change your models and datasets without affecting the reports your end-users are viewing.
+After navigating to the **Development workspace** page, click the toggle to switch from **Production Mode** to **Development Mode**. In the Development Mode, you can freely change your models and datasets without affecting the reports your end-users are viewing.
 
 For more information about the two modes, please refer to [Mode & Deployment](/docs/development/dev-prod-mode) docs.
 

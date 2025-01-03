@@ -1,7 +1,7 @@
 ---
-title: Developing with AML Studio
-sidebar_label: AML Studio
-description: Introducing AML Studio, Holistics's model & dataset development environment
+title: Developing in Development workspace
+sidebar_label: Development workspace
+description: Introducing Holistics's development environment
 ---
 
 import Tabs from '@theme/Tabs';
@@ -10,13 +10,13 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-While business users will spend most of their time with dashboards and datasets, data asset builders (like data analysts, analytics engineers...) will spend a large portion of their time in the **AML Studio** to develop models, datasets and dashboards.
+While business users will spend most of their time with dashboards and datasets, data asset builders (like data analysts, analytics engineers...) will spend a large portion of their time in the **Development workspace** to develop models, datasets and dashboards.
 
-In this document, we will walk you through the components of the AML Studio.
+In this document, we will walk you through the components of the Holistics Development workspace.
 
-## AML Studio Components
+## Components inside Development workspace
 
-When you clicked on the **Modeling** button on the header, you will be navigated to the AML Studio. This is where you will work with the files in your analytics code base.
+When you clicked on the **Development** button on the header, you will be navigated to the Development workspace. This is where you will work with the files in your analytics code base.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-overview.png" width="3018" height="1648"/>
 
@@ -89,11 +89,11 @@ For more details about each operation, please refer to the dedicated docs.
 <img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-source-control.png" width="3024" height="946"/>
 
 
-## Working with files in AML Studio
+## Working with files in Development workspace
 
 ### File names
 
-Files in AML studio can have arbitrary name. For example, all of the following file names are valid:
+Files in Development workspace can have arbitrary name. For example, all of the following file names are valid:
 
 ```
 orders_master.model.aml
@@ -140,7 +140,7 @@ However, we recommend using `snake_case` for all object names.
 - You **can freely change file names** without worrying about breakage, as long as the names of contained object is not changed.
 :::
 
-In AML Studio, file names and the names of the contained model/dataset do not need to match. A typical usage of this feature is to have two (or several) different folders containing similar models & datasets files:
+In Development workspace, file names and the names of the contained model/dataset do not need to match. A typical usage of this feature is to have two (or several) different folders containing similar models & datasets files:
 
 ```
 // Note that all models and dataset names still need to be unique in the project
@@ -162,7 +162,7 @@ To effectively implement this structure, you will need a convention and have a s
 
 ### Supported files
 
-Since Holistics follows the "Infrastructure as Code" paradigm, objects like models, datasets, dashboards... can be defined in plain text files with `.<feature>.aml` extensions. Below is the list of files currently supported in Holistics's AML Studio.
+Since Holistics follows the "Infrastructure as Code" paradigm, objects like models, datasets, dashboards... can be defined in plain text files with `.<feature>.aml` extensions. Below is the list of files currently supported in Holistics's Development workspace.
 
 | File name                | Corresponding Feature                                                               |
 | ------------------------ | ----------------------------------------------------------------------------------- |
@@ -173,7 +173,7 @@ Since Holistics follows the "Infrastructure as Code" paradigm, objects like mode
 | schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#create-persistence-schedule) |
 | file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.           |
 
-You can create files of arbitrary extension in AML studio, but only files with these extensions have meanings to Holistics, and their contents are rendered correctly in the UI.
+You can create files of arbitrary extension in Development workspace, but only files with these extensions have meanings to Holistics, and their contents are rendered correctly in the UI.
 
 For more details about each feature, please refer to the dedicated document.
 
