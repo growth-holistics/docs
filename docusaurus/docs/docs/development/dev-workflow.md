@@ -391,35 +391,32 @@ For more information about this feature, please refer to the [Reporting Validati
 <img alt="" title="" src="https://cdn.holistics.io/product-newsletter/aug23/report-validation.gif" width="1080" height="608" />
 
 
-## 6. Commit changes and Deploy to Production
+## 6. Commit changes and Publish
 
 :::info
 If you have not connected to an external Git repository, you can **skip the Commit and Push step**. You only need to **Save changes** and then select **Deploy to Production**. To learn more about external Git provider integration, please refer to the [Github/Gitlab Integration](/docs/git-version-control/external-git) doc.
 :::
 
-### Commit and Push
+### Commit changes
 
 While developing your AML files, your changes will be automatically saved. If you have connected to an external Git repository, these changes need to be **committed** to your AML code base to be deployed. 
 
-<img src="https://cdn.holistics.io/docs/get-started/autosave-changes.png" width="80%"></img>
+<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+  <source src="https://cdn.holistics.io/product/modeling-demo-commit-20250103-535.mp4" type="video/mp4" />
+</video>
 
 After you have validated your models and dataset, click **Commit changes & Push**, change the commit message and description if necessary, and then **Commit and push**.
 
-### Deploy to Production
+### Publish
 
-Finally, to have your prepared data available for exploration and insights in Reporting tab, simply click **Deploy to Production**.
+Finally, to have your prepared data available for exploration and insights in Reporting tab, simply click **Publish**.
 
-<video src="https://cdn.holistics.io/docs/get-started/deploy-to-prod.mp4" width="85%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/deploy-to-prod.mp4">download it</a>
-  and watch it with your favorite video player!
+<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+  <source src="https://cdn.holistics.io/product/modeling-demo-publish-20250103-536.mp4" type="video/mp4" />
 </video>
 
 ## 7. Data Exploration & Reporting
 After your code has been successfully deployed, the new datasets will appear in the **Reporting** tab. You can now begin exploring and analyzing your data.
-<img src="https://cdn.holistics.io/docs/get-started/endresult.png" width="400" height="400"></img>
-
 
 To learn about what you can do further with your dataset and how to create reports:, please refer to:
 
