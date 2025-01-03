@@ -18,7 +18,9 @@ In this document, we will walk you through the components of the Holistics Devel
 
 When you clicked on the **Development** button on the header, you will be navigated to the Development workspace. This is where you will work with the files in your analytics code base.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-overview.png" width="3018" height="1648"/>
+<video width="100%" height="240" controls autoplay autoplay="autoplay" loop muted>
+  <source src="https://cdn.holistics.io/product/modeling-development-workspace-walkthrough-20250103-530.mp4" type="video/mp4" />
+</video>
 
 
 ### Production & Development Modes
@@ -41,10 +43,9 @@ For more information, please refer to the dedicated [Branch Management](/docs/gi
 
 ### Code action button
 
-On the top right of the screen is a button to perform actions on your code base. Depending on the context, the button will serve a different function. 
+On the top of the screen is a group of buttons to perform actions on your code base. Depending on the context, the button will serve a different function. 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-action-button.png" width="50%"/>
-
+![code action button](https://cdn.holistics.io/product/modeling-code-action-button-20250103-531.png)
 
 For example: 
 
@@ -53,8 +54,8 @@ For example:
 | Inactive                    | When you have just created a new development from the `master` branch, the button is inactive. The message "Up-to-date with production" is displayed. |
 | Pull from production        | When you switch to a development that is out-dated comparing to `master` branch.                                                                      |
 | Commit and resolve conflict | When you pull code from `master` into your current branch, and there are code conflicts.                                                              |
-| Commit changes and Push     | When you have made changes to the current branch.                                                                                                     |
-| Deploy to production        | When you have committed all changes.                                                                                                                  |
+| Commit changes     | When you have made changes to the current branch.                                                                                                     |
+| Publish        | When you want to Publish all of your changes to Reporting (for end-users to consume).                                                                                                                  |
 
 ### Project Explore
 

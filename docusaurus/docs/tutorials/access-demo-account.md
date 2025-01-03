@@ -7,6 +7,6 @@ This account is for testing Holistics 4.0 features only, and it will be deleted 
 :::a
 To access our sandbox account of a shared public instance, please click visit: **https://demo4.holistics.io/demo**
 
-<img alt="" title="" src="https://cdn.holistics.io/guides/demo-account/demo-page-3.png" width="1906" height="1029" />
+![](https://cdn.holistics.io/product/modeling-demo4-intro-20250103-529.png)
 
 The demo account is already connected to a demo database. If you want to connect to your own database, please consider using our [Free Trial](https://www.holistics.io/request-trial/).
