@@ -26,13 +26,13 @@ This documentation aims to guide you through the process of getting started with
 
 These are the basic steps of the development workflow in Holistics:
 
-1. Connect to a Database
-2. Enable Development Mode
-3. Develop Data Models
-4. Develop Datasets
-5. Validate Reports
-6. Commit Changes & Deploy
-7. Data Exploration & Reporting
+1. [Connect to a Database](/docs/development/dev-workflow#1-connect-to-a-database)
+2. [Enable Development Mode](/docs/development/dev-workflow#2-enable-development-mode)
+3. [Develop Data Models](/docs/development/dev-workflow#3-develop-data-models)
+4. [Develop Datasets](/docs/development/dev-workflow#4-develop-datasets)
+5. [Validate Reports](/docs/development/dev-workflow#5-validate-your-reports)
+6. [Commit Changes & Deploy](/docs/development/dev-workflow#6-commit-changes-and-publish)
+7. [Data Exploration & Reporting](/docs/development/dev-workflow#7-data-exploration--reporting)
 
 In this document, we will briefly walk through each step.
 
@@ -402,11 +402,11 @@ For more information about this feature, please refer to the [Reporting Validati
 
 ## 6. Commit changes and Publish
 
-:::info
-If you have not connected to an external Git repository, you can **skip the Commit and Push step**. You only need to **Save changes** and then select **Deploy to Production**. To learn more about external Git provider integration, please refer to the [Github/Gitlab Integration](/docs/git-version-control/external-git) doc.
-:::
-
 ### Commit changes
+
+:::info
+This step is necessary only if you're using the [Holistics Git Flow](/docs/git-version-control/intro). Otherwise, you may skip it and proceed directly to the [Public step](/docs/development/dev-workflow#publish).
+:::
 
 While developing your AML files, your changes will be automatically saved. If you have connected to an external Git repository, these changes need to be **committed** to your AML code base to be deployed. 
 
