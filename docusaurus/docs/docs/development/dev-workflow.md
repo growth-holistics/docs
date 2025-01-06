@@ -55,7 +55,7 @@ For more information about the two modes, please refer to [Mode & Deployment](/
 ## 3. Develop Data Models
 
 :::info
-For more information, please refer to [Model Syntax](/as-code/aml/model.md) doc
+For more information, please refer to [Data Model](/docs/data-model) doc
 :::
 <!-- Both of them consist of this metadata:
 ``` jsx
@@ -76,11 +76,11 @@ A Table Model is used to make a table in your database available in Holistics's 
 
 <Tabs defaultValue="1.0"
 values={[
-{label: "With code", value: '1.0'},
-{label: "With GUI", value: '2.0'},
+{label: "With GUI", value: '1.0'},
+{label: "With Code", value: '2.0'},
 ]}>
 
-  <TabItem value = "1.0">
+  <TabItem value = "2.0">
 
   **Step 1**: Add a model object in the model file and name it:
   ```jsx
@@ -142,11 +142,11 @@ Model users {
 }
 ```
   </TabItem>
-  <TabItem value = "2.0">
-<video src="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4" width="80%" autoplay="autoplay" muted loop controls>
+  <TabItem value = "1.0">
+<video src="https://cdn.holistics.io/product/modeling-table-model-creation-demo-20250106-540.mp4" width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
 
  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4">download it</a>
+  but don't worry, you can go to <a href="https://cdn.holistics.io/product/modeling-table-model-creation-demo-20250106-540.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -171,11 +171,11 @@ A Query Model is used to centralize SQL logic and data transformations into a re
 
 <Tabs defaultValue="1.0"
 values={[
-{label: "With code", value: '1.0'},
-{label: "With GUI", value: '2.0'},
+{label: "With GUI", value: '1.0'},
+{label: "With Code", value: '2.0'},
 ]}>
 
-<TabItem value = "1.0">
+<TabItem value = "2.0">
 
 
 **Step 1**: Add a model object in the model file and name it:
@@ -263,7 +263,14 @@ Model location {
 
 </TabItem>
 
-<TabItem value="2.0">
+<TabItem value="1.0">
+
+<video src="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4" width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+
+ Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can go to <a href="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 **Step 1**: Click the “Add (+)” button to add Query Model. Alternatively, you can select “Add” button located under the folder where you want to organize your Data Models
 
@@ -289,13 +296,18 @@ LEFT JOIN {{ #ecommerce_countries as co }} ON {{ #co.code }} = {{ #ci.country_co
 
 
 ## 4. Develop Datasets
+
+:::info
+For more information, please refer to [Dataset](/docs/datasets) doc
+:::
+
 <Tabs defaultValue="1.0"
 values={[
-{label: "With code", value: '1.0'},
-{label: "With GUI", value: '2.0'},
+{label: "With GUI", value: '1.0'},
+{label: "With Code", value: '2.0'},
 ]}>
 
-<TabItem value="1.0">
+<TabItem value="2.0">
 
 :::info
 For more information, please refer to [Dataset Syntax](/as-code/aml/dataset.md) doc
@@ -356,7 +368,7 @@ Dataset demo_dataset {
 
   </TabItem>
 
-  <TabItem value="2.0">
+  <TabItem value="1.0">
 
   **Step 1**: Click the “Add (+)” button to add Dataset. Alternatively, you can select “+” button located under the folder where you want to organize your Data Models
 
@@ -374,9 +386,6 @@ Dataset demo_dataset {
 Once you have created a dataset, you can also create relationships between data models to allow more flexible data exploration.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/get-started/relationship.png" width="1212" height="318" />
-:::info
-At the moment, we do not have the option to set-up multiple relationships at once.
-:::
 
   </TabItem>
 
