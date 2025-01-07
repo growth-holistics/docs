@@ -1,6 +1,6 @@
 ---
-title: Developing in Development workspace
-sidebar_label: Development workspace
+title: Developing in Development Workspace
+sidebar_label: Development Workspace
 description: Introducing Holistics's development environment
 ---
 
