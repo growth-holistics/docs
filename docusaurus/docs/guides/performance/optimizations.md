@@ -24,7 +24,7 @@ Please check out these resources:
   * [Job Queues and Workers](/docs/job-queues-and-workers)
     * [Job Controls](/docs/jobs/job-controls)
   * [Data Caching](/docs/data-caching)
-  * [Model Persistence](/docs/query-models.md#storage-settings-or-model-persistence)
+  * [Model Persistence](/docs/query-models#model-persistence)
   * [Aggregate Awareness](/docs/aggregate-awareness/overview)
 * [Status Page](https://status.holistics.io/)
 

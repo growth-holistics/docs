@@ -54,6 +54,7 @@ Try to narrow down to symptom B, C, E, F, or G.
     * Possible optimizations:
       * Pre-aggregate data, either manually or by using Holistics [Aggregate Awareness](/docs/aggregate-awareness/overview)
       * Use [Query Parameters](/docs/query-parameters) to push down predicates and utilize database indexing more efficiently
+      * Persist your query by using [Model Persistence](/docs/query-models#model-persistence) (or database materialized views, dbt persistence, etc.)
       * Add indexes/clustering/partitioning on the Data Warehouse.
 * The Data Warehouse is overloaded
     * -> Increase resources (e.g. CPU, Memory) of the Data Warehouse
