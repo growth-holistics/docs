@@ -131,7 +131,7 @@ You can find the full syntax reference [here](/as-code/aml/persistence#schedule-
 Alternatively, you can also trigger to create and refresh pre-aggregated tables using API (coming soon).
 
 :::tip Learn more
-Learn more about Holistics Built-in Pre-Aggregate Persistence [here](/docs/aggregate-awareness/persistence)
+Learn more about Holistics Built-in Pre-Aggregate Persistence [here](/docs/aggregate-awareness/persistence).
 :::
 
 ### Using externally-built tables {#using-externally-built-table}
@@ -158,7 +158,7 @@ Dataset ecommerce {
         aggregation_type: 'count'
       }
 
-      // Map external pre-aggregated table with this option
+      // Map to external pre-aggregated table using ExternalPersistence
       persistence: ExternalPersistence {
         table_name: 'persisted.agg_transactions'
       }
