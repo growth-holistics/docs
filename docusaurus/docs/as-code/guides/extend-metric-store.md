@@ -1,7 +1,7 @@
 ---
 title: "Implement Reusable Metric Store"
 description: "This document describes how to use AML Extend to reuse metrics"
-sidebar_label: "Implemen Reusable Metric Store"
+sidebar_label: "Implement Reusable Metric Store"
 ---
 
 ## Overview
