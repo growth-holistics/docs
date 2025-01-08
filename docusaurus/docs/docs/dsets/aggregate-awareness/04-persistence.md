@@ -10,7 +10,7 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbna
 
 Pre-aggregates need to be persisted as respective tables in the data warehouse before Aggregate Awareness can leverage them. This section provides more details about **Built-in Holistics Persistence** (`FullPersistence` and `IncrementalPersistence`).  
 * To learn about setting up Holistics Persistence, please refer to [the Quick Start setup](/docs/aggregate-awareness/quick-start#persisting-the-aggregated-tables).
-* These details are **not** relevant to `ExternalPersistence` ([ref](/docs/aggregate-awareness/quick-start#working-with-external-built-table)).
+* These details are **not** relevant to `ExternalPersistence` ([ref](/docs/aggregate-awareness/quick-start#using-externally-built-table)).
 
 
 
