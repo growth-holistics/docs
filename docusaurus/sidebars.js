@@ -254,7 +254,7 @@ module.exports = {
             "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
-            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
           ],
         },
         "docs/canvas-dashboard/interact-with-canvas-dashboard",
