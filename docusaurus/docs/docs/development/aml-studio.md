@@ -59,7 +59,7 @@ For example:
 
 ### Project Explore
 
-When you first click on the **Modeling** button on the header, you are greeted with the **Project Explore** screen
+When you first click on the **Development** page on the header, you are greeted with the **Project Explore** screen
 
 Two main panels of this screen are the **navigation tree** on the left, and the **file content viewer** on the right. Depending on which file type you clicked on, the content viewer will have a different view. For example, this is the screen when you are viewing a Dataset file:
 

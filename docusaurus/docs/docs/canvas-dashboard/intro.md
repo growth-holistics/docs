@@ -18,7 +18,7 @@ Canvas Dashboard helps you create versatile and interactive data presentations. 
 
 * **Definition As Code**: Define your dashboard as code in AMQL for version control with Git integration, reusable components, and bulk editing at scale.
 
-* **Dedicated Development Space**: Build dashboards in the Modeling layer and deploy your dashboards to production, while preventing in-progress changes disrupt the end-user's experience.
+* **Dedicated Development Space**: Build dashboards in the Development workspace and deploy your dashboards to production, while preventing in-progress changes disrupt the end-user's experience.
 
 ![Canvas Dashboard](https://cdn.holistics.io/canvas/canvas-dashboard-img.gif)
 

@@ -22,7 +22,7 @@ Unlike Dashboard 3.0, Canvas Dashboard is created in the Modeling layer. Develop
 
 ### Create Canvas Dashboard
 
-To create a Canvas Dashboard, go the the Modeling tab:
+To create a Canvas Dashboard, go the the Development workspace:
 
 - **Step 1:** Click the “Add (+)” button to add Canvas Dashboard. Alternatively, you can select the “Add” button located under the folder where you want to organize your Canvas Dashboard.
 - **Step 2:** Specify the dashboard name and description and click Create.
@@ -46,7 +46,7 @@ Alternatively, you can click on the canvas dashboard filename, and click on View
 <img alt="" title="" src="https://cdn.holistics.io/canvas/view-in-reporting.png"/>
 
 :::info 
-Canvas Dashboards created in Modeling cannot be edited in the Reporting layer. To edit the dashboard, go to the Modeling layer to make your changes and redeploy.
+Canvas Dashboards created in the Development workspace cannot be edited in Reporting. To edit the dashboard, go to Development to make your changes and redeploy.
 :::
 
 ## Canvas Dashboard Workspace

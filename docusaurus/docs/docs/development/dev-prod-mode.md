@@ -5,7 +5,7 @@ description: "Different view modes in Holistics's Development workspace for code
 
 ## Introduction
 
-In Holistics, **Development Mode** and **Production Modes** are two views of your analytics code base that you can toggle in the Modeling page.
+In Holistics, **Development Mode** and **Production Modes** are two views of your analytics code base that you can toggle in the Development page.
 
 <video src="https://cdn.holistics.io/docs/as-code/Development-Mode.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,

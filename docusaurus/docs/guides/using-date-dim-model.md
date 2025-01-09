@@ -17,7 +17,7 @@ In Holistics, you can create and use Date Dimension through 3 steps:
 
 ### 1. Create Date Model
 
-Go to Data Modeling and create a SQL model name `dim_dates` (you can name it whatever you want):
+Go to the Development workspace and create a SQL model name `dim_dates` (you can name it whatever you want):
 
 ```sql
 SELECT
