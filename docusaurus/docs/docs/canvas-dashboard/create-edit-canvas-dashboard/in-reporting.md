@@ -1,5 +1,5 @@
 ---
-title: "Development in Reporting"
+title: "Developing in Reporting"
 description: "If your changes are minor and only affect a single dashboard, editing directly in production can be the quickest way to get them live."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 sidebar_label: Developing in Reporting
