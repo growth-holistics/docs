@@ -2,7 +2,7 @@
 title: "Developing in the Development workspace"
 description: "For more complex updates involving multiple files or when you need team review, it's recommended to work in the Development workspace."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
-sidebar_label: Developing in the Development workspace
+sidebar_label: Developing in Development
 ---
 
 For more complex updates involving multiple files or when you need team review, it's recommended to work in the Development workspace.
