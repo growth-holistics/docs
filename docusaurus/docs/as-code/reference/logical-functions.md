@@ -48,6 +48,25 @@ And the result would be:
 | f      | female |
 | m      | male   |
 
+You can also use unicode within a CASE statement to make your metric returns emoji:
+
+```jsx
+case(
+  when: count(orders.id) > 10
+  , then: '✅'
+  , else:  cast(count(orders.id), 'text')
+)
+```
+
+When used with the gender dimension, the above expression result in:
+
+| gender | order_count  |
+| ------ | ------ |
+| m      | ✅   |
+| f      | 5 |
+| m      | ✅   |
+
+
 ---
 
 ### and
