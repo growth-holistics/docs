@@ -377,6 +377,7 @@ module.exports = {
       ]
     },
     "docs/development/dynamic-data-source",
+    "docs/development/dynamic-schema",
     {
       type: "category",
       label: "Integrate with dbt",
