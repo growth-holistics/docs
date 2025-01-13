@@ -7,13 +7,13 @@ sidebar_label: Create Dashboard
 
 ## Create new dashboards
 
-You can create a new canvas dashboard from Modeling or the top navigation panel.
+You can create a new canvas dashboard from the Development workspace, or the top navigation panel.
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 <Tabs>
-  <TabItem value="Modeling" default>
+  <TabItem value="Development workspace" default>
     <p></p>
     <video autoplay="autoplay" muted loop width="1852" height="944">
         <source src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/create-canvas.mp4" />
@@ -28,7 +28,7 @@ import TabItem from '@theme/TabItem';
 ## Converting Legacy Dashboard to Canvas Dashboard
 
 You can also convert the existing Dashboard (Legacy) into a Canvas Dashboard.
-Open an existing Legacy Dashboard and click on `More` > `Generate Canvas Dashboard` and click on `Generate`. A new dashboard is created in Modeling.
+Open an existing Legacy Dashboard and click on `More` > `Generate Canvas Dashboard` and click on `Generate`. A new dashboard is created in Development.
 
 :::info
 The existing dashboard will not be affected by this process. You will now have two dashboards: the original Legacy Dashboard and the new Canvas Dashboard.

@@ -1256,3 +1256,7 @@ redirects:
 
   - src: /docs/canvas-dashboard/guides/use-custom-fonts
     dst: /docs/canvas-dashboard/themes/use-custom-fonts
+
+  # Jan 09, 2025: Canvas docs. Redirect old 'in-modeling' doc to 'in-development' doc
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/in-development

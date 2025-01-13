@@ -254,7 +254,7 @@ module.exports = {
             "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
-            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
           ],
         },
         "docs/canvas-dashboard/interact-with-canvas-dashboard",
@@ -377,6 +377,7 @@ module.exports = {
       ]
     },
     "docs/development/dynamic-data-source",
+    "docs/development/dynamic-schema",
     {
       type: "category",
       label: "Integrate with dbt",

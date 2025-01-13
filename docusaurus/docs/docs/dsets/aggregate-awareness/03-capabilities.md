@@ -56,8 +56,14 @@ Dataset ecommerce {
   pre_aggregates: {
     agg_transactions: PreAggregate {
       //... other settings
-      dimension created_at_day
-      measure count_transactions
+      dimension created_at_day {
+        for: ref('transactions', 'created_at'),
+        time_granularity: "day"
+      }
+      measure count_transactions {
+        for: ref('transactions', 'id')
+        aggregation_type: 'count'
+      }
 
       // ADD THIS
       dimension user_id {

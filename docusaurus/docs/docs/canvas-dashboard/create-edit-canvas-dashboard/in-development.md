@@ -1,15 +1,15 @@
 ---
-title: "Development in Modeling"
-description: "For more complex updates involving multiple files or when you need team review, the modeling approach is recommended."
+title: "Developing in the Development workspace"
+description: "For more complex updates involving multiple files or when you need team review, it's recommended to work in the Development workspace."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
-sidebar_label: Development in Modeling
+sidebar_label: Developing in Development
 ---
 
-For more complex updates involving multiple files or when you need team review, the modeling approach is recommended.
+For more complex updates involving multiple files or when you need team review, it's recommended to work in the Development workspace.
 
 ## Create Canvas Dashboard
 
-To create a Canvas Dashboard, go the the Modeling tab:
+To create a Canvas Dashboard, go the the Development tab:
 
 - **Step 1:** Click the “Add (+)” button to add Canvas Dashboard. Alternatively, you can select the “Add” button located under the folder where you want to organize your Canvas Dashboard.
 - **Step 2:** Specify the dashboard name and description and click Create.
@@ -24,7 +24,7 @@ Once you’ve developed your Canvas Dashboard, publish it to production to make 
 
 After it has been successfully published, you can view a list of published Canvas Dashboards. Click on the title to view the dashboard in Reporting.
 
-On the Reporting page, you can find the newly created dashboard in the root folder of the Reporting directory. Please note that the folder structures for Reporting and Modeling are entirely separate.
+On the Reporting page, you can find the newly created dashboard in the root folder of the Reporting directory. Please note that the folder structures for Reporting and Development are entirely separate.
 
 <video autoplay="autoplay" muted loop width="1852" height="944">
   <source src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-2.mp4" />
