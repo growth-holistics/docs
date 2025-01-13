@@ -233,7 +233,7 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td >Copy &amp; Move dashboard/widget</td>
             <td >❌</td>
-            <td >✅ in private workspace only, or shared Edit permission on dashboard </td>
+            <td >✅ in private workspace only, or shared Edit permission on dashboard & destination folder </td>
             <td >✅ between private and team workspace</td>
             <td >✅ between private and team workspace</td>
          </tr>
@@ -275,14 +275,14 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td >Edit Cache Settings</td>
             <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
+            <td >✅ if user is dashboard owner or is granted Edit permission</td>
             <td >✅</td>
             <td >✅</td>
          </tr>
          <tr>
             <td >Enable / disable Drill-through / Cross-filtering</td>
             <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
+            <td >✅ if user is dashboard owner (only 3.0 dashboard)</td>
             <td >✅</td>
             <td >✅</td>
          </tr>
