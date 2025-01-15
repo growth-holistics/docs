@@ -11,7 +11,8 @@ Holistics' Embedded Analytics feature uses a specific worker type called an **Em
 
 As you scale your business, you will have more simultaneous embedded dashboard viewers. With more Embed Workers, more viewers can be served at the same time without being blocked by other viewers.
 
-For more details about how Holistics handles concurrent reporting jobs, please refer to the [Job Queue System and Workers](/docs/job-queues-and-workers) documentation.
+:::tip For more details about how Holistics handles concurrent reporting jobs, please refer to the [Job Queue System and Workers](/docs/job-queues-and-workers) documentation. :::
+
 
 :::info Embed Workers vs. internal workers
 - The Embed Workers only impact external-facing embedded dashboards and do not handle internal reporting jobs.
