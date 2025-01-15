@@ -5193,8 +5193,10 @@ paths:
       operationId: Embed_ShortenToken
       summary: Create a Shortened embed token
       description: >-
-        Use this API to shorten the embed token if the URL exceeds the browser's
-        size limit.
+        Use this API to <a
+        href='docs/embedded-analytics/faqs#i-received-an-error-414-request-uri-too-large-error'
+        target='_blank'>shorten the embed token</a> if the URL exceeds the
+        browser's size limit.
       tags:
         - Embed
       parameters:
