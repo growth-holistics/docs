@@ -1260,3 +1260,7 @@ redirects:
   # Jan 09, 2025: Canvas docs. Redirect old 'in-modeling' doc to 'in-development' doc
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling
     dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/in-development
+  
+  # Jan 15, 2025: Redirect to the correct dataset exploration row limit doc 
+  - src: /data-exploration#limiting-data
+    dst: /docs/data-exploration#limiting-data
