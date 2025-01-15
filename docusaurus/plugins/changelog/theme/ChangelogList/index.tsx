@@ -5,6 +5,7 @@ import {
   HtmlClassNameProvider,
   ThemeClassNames,
 } from '@docusaurus/theme-common';
+import Link from '@docusaurus/Link';
 import BlogLayout from '@theme/BlogLayout';
 import BlogListPaginator from '@theme/BlogListPaginator';
 import BlogPostItems from '@theme/BlogPostItems';
@@ -28,6 +29,9 @@ function ChangelogListContent(props: Props): JSX.Element {
   const {blogTitle} = metadata;
   return (
     <BlogLayout sidebar={sidebar}>
+      <div className="margin-horiz--md margin-top--xs margin-bottom--md">
+        <Link to="https://roadmap.holistics.io/">Go to Roadmap →</Link>
+      </div>
       <BlogPostItems items={items} component={ChangelogItem} />
       <BlogListPaginator metadata={metadata} />
     </BlogLayout>
