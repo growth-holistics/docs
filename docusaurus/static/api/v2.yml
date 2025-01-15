@@ -5194,7 +5194,7 @@ paths:
       summary: Create a Shortened embed token
       description: >-
         Use this API to <a
-        href='docs/embedded-analytics/faqs#i-received-an-error-414-request-uri-too-large-error'
+        href='https://docs.holistics.io/docs/embedded-analytics/faqs#i-received-an-error-414-request-uri-too-large-error'
         target='_blank'>shorten the embed token</a> if the URL exceeds the
         browser's size limit.
       tags:
