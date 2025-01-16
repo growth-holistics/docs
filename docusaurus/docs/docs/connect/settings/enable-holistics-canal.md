@@ -27,6 +27,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <th style={{ width: 200 }}>Snowflake</th>
         <th style={{ width: 200 }}>Mysql</th>
         <th style={{ width: 200 }}>Amazon Athena</th>
+        <th style={{ width: 200 }}>Microsoft SQL Server</th>
       </tr>
     </thead>
     <tbody>
@@ -38,6 +39,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>✅ Stable</td>
         <td>️🆕 Beta</td>
         <td>🆕 Beta</td>
+        <td>🆕 Beta</td>
       </tr>
       <tr>
         <td><b>Officially Supported Version</b></td>
@@ -47,9 +49,11 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td></td>
         <td>Mysql 8.0, 8.4, 9.1<br/>(not end-of-life)</td>
         <td></td>
+        <td>SQL Server 2016 or later<br/>(not end-of-life)</td>
       </tr>
       <tr>
         <td><b>Connection Pooling</b></td>
+        <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
@@ -63,6 +67,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>❌ No</td>
         <td>❌ No</td>
         <td>✅ Yes</td>
+        <td>❌ No</td>
         <td>❌ No</td>
         <td>❌ No</td>
       </tr>
@@ -93,9 +98,11 @@ Please make sure to read through these notes before enabling Holistics Canal.
 * When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
 * See [Number precision](#number-precision) below.
 #### Mysql
-* Holistics Canal might still work with older versions like MySQL 5.7, but it is not guaranteed when those versions are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
+* Holistics Canal might still work with older versions like MySQL 5.7, but it is not guaranteed because those versions are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
     * For example, MySQL 5.7 may typically have TLS/SSL issues.
 * See [Number precision](#number-precision) below.
+#### SQL Server
+* Holisitics Canal might still work with older versions like SQL Server 2014, but it is not guaranteed because those versions are end-of-life ([ref](https://learn.microsoft.com/en-us/sql/sql-server/end-of-support/sql-server-end-of-support-overview?view=sql-server-ver16#lifecycle-dates))
 #### Unsupported Databases:
 * If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
 
