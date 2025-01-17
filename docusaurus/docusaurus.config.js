@@ -110,7 +110,8 @@ module.exports = {
         {
           href: 'https://roadmap.holistics.io/',
           label: 'Roadmap',
-          position: 'right',
+          position: 'left',
+          className: 'navbar-item-no-icon',
         },
         {
           href: 'https://docs-v3.holistics.io',

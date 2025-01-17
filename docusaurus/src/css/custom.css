@@ -559,3 +559,7 @@ html[data-theme="dark"] {
 .comparison-table .better {
   background-color: var(--comparision-table-better-background-color);  /* Light green color similar to the image */
 }
+
+.navbar-item-no-icon svg {
+  display: none;
+}
