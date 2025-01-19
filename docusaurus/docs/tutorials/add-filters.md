@@ -23,34 +23,11 @@ In Holistics, there are two filter categories: **[Field Filters](/docs/filters/f
 Field Filter works best when your dashboard has multiple widgets created from the same Dataset, while Manual Filter suits the situation when you have widgets coming from different Datasets.
 :::
 
-<!-- To learn more about Holistics Filters, head over to [What is a Filter?](docs/filters/index) -->
+In the following example, we will add a `Release Date filter` to our dashboard:
 
 
-<!-- comment this out as I'm not sure what this pic do -->
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-01.png" width="597" height="752" /> -->
-
-Without further ado, let's try adding a `Release Date filter` to our dashboard!
-
-1. From the dashboard page click **Add → Add Filter**.
-
-    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-02.png" width="745" height="476" />
-
-    The **Add Filter** modal will appear with **Field Filter Type** pre-selected.
-
-2. Cllick on the **Field** area, and select **Movies Analysis** Dataset to use fields in this dataset as a filter.
-
-    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-03.png" width="721" height="753" />
-
-3. The field **Release Date** is in the **Metadata** model, so we will select that.
-
-    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-04.png" width="597" height="754" />
-
-4. Click **OK**, and you will see the filter being mapped to all the widgets in the dashboard since they are all created from the **Movies Analysis** dataset.
-
-    Enter the Filter Label, and select *"Last 20 Years"* as the default filter condition.
-
-    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-05.png" width="595" height="756" />
-
-5. Click **Submit** to finish. Since we have a default filter condition, the dashboard will be refreshed to show the filtered result.
-    <!-- TODO: add annotation to pic -->
-    <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-06.png" width="1266" height="867" />
+<video src="https://cdn.holistics.io/product/tutorials-add-filter-20250119-552.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/product/tutorials-add-filter-20250119-552.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
