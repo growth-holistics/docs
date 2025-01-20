@@ -1,5 +1,5 @@
 ---
-title: "Dynamic Data Sources for Embedded Analytics"
+title: "Dynamic Data Sources & Schema for Embedded Analytics"
 description: "Point your embedded dashboards to different database dynamically for each customer"
 sidebar_label: "Dynamic Data Sources"
 image: "https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png"
@@ -14,33 +14,38 @@ This feature is under active development and will be coming soon!
 
 ![dynamic data source embed](https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png)
 
-When implementing embedded, sometimes each of your customers has a different database. You want to set up your embedded dashboard such that, depending on the viewing user, the tool will connect to a different database.
+When implementing embedded analytics, you may have customers with their own separate databases (or schemas). In this case, you'll want to configure your embedded dashboard to dynamically connect to the appropriate database based on which user is viewing it.
 
 This post explains how to do that using our [Dynamic Data Sources](/docs/development/dynamic-data-source.md) mechanism.
 
-## How To
+## Use Case: Dynamic Data Source
 
 ### 1. Connect databases
 
 First, make sure you **[connect](/docs/connect/)** all databases of your customers to Holistics.
 
-### 2. Define `data_source` user attribute
+The data source name will be used to identify which database to connect to at later steps, so you should use a unique and meaningful name for each data source.
 
-Go to Users in Holistics, define a new attribute name `data_source`
+### 2. Create a `data_source` variable in your AML codes
 
-![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
+Go to the **Development** tab, create a new file `embedded_variables.aml` and add the following code:
+```tsx
+const client_data_source = create_slot<String>({
+  path: 'H.embed.attributes.data_source'
+})
+```
 
 ### 3. Modify the embedded dashboard's dataset code
 
-Modify the dataset code that powers the embedded dashboard to use this attribute from the user:
+Modify the dataset code that powers the embedded dashboard to use this `data_source` variable:
 
 ```tsx
 Dataset dynamic_client_dataset {
   label: 'Dynamic Client Dataset'
 
   // highlight-next-line
-  data_source_name: if (H.current_user.data_source) {
-                      H.current_user.data_source
+  data_source_name: if (client_data_source) {
+                      client_data_source
                     } else {
                       'dev_datasource'
                     }
@@ -51,16 +56,179 @@ Dataset dynamic_client_dataset {
 
 ### 4. Pass data source name in the backend
 
-When generating the embedded payload on your backend app, you can calculate and pass in the appropriate data source depending on your currently logged-in user to Holistics.
+When generating the embedded payload on your backend app, you can calculate and pass in the appropriate data source depending on your currently logged-in user.
 
 ```tsx
 // Embedded payload
 embedded_payload = {
   permissions: {},
-  user_attribute: {
-    data_source: your_variable_here // set this value here from your backend when generating the token.
-    schema: 'Hanoi'
+  attributes: {
+    data_source: 'your_data_source_name'
   }
 }
 ```
 
+## Use case: Dynamic Schema
+
+### 1. Create a `schema` variable in your AML codes
+
+```tsx
+const client_schema = create_slot<String>({ path: 'H.embed.attributes.schema' })
+```
+
+### 2. Modify the schema path in your data models
+
+- **For TableModel**
+```tsx
+Model dynamic_client_cities {
+  type: 'table'
+  data_source_name: 'hdemo'
+  table_name: '${client_schema}.cities'
+}
+```
+
+- **For QueryModel**
+```tsx
+Model dynamic_query_cities {
+  type: 'query'
+  data_source_name: 'hdemo'
+  query: @sql
+    select *
+    from ${client_schema}.cities
+  ;;
+  models: []
+}
+```
+
+### 3. Pass schema name in the backend
+```tsx
+// Embedded payload
+embedded_payload = {
+  permissions: {},
+  attributes: {
+    schema: 'your_schema_name'
+  }
+}
+```
+
+## How it works
+
+The dynamic feature works through a simple two-step process:
+
+1. First, it creates a variable with a predefined `path` that acts as a placeholder
+2. Then, when you send a JSON payload to Holistics, the system locates the variable using this `path` and dynamically replaces it with the actual value from your payload
+
+This allows you to flexibly change data sources/schemas at runtime based on the values you provide.
+
+### Supported Paths
+
+1. **`H.embed.attributes.*`**
+
+The `H.embed.attributes.*` path allows you to define custom attributes that can be dynamically set through the embedded payload. The `*` represents any valid attribute name of your choice.
+
+Here's an example demonstrating how to use custom attributes for 2 data sources:
+
+First, you create 2 variables:
+```tsx
+const client_a_data_source = create_slot<String>({
+  path: 'H.embed.attributes.client_a_data_source'
+})
+
+const client_b_data_source = create_slot<String>({
+  path: 'H.embed.attributes.client_b_data_source'
+})
+```
+
+Then, you pass those values in the embedded payload:
+```tsx
+embedded_payload = {
+  permissions: {},
+  attributes: {
+    client_a_data_source: 'client_a_data_source',
+    client_b_data_source: 'client_b_data_source'
+  }
+}
+```
+
+<br/>
+
+2. **`H.embed.is_embedded`**
+
+This is a built-in variable that will be `true` if the dashboard is viewed in the embedded mode, and `false` if it's not. This is useful when you want to test this dashboard in your Development environment.
+
+Example:
+```tsx
+const is_embedded = create_slot<Boolean>({ path: 'H.embed.is_embedded' })
+const client_data_source = create_slot<String>({ path: 'H.embed.attributes.data_source' })
+
+const data_source_name = if (is_embedded) {
+                           client_data_source
+                         } else {
+                           'dev_datasource'
+                         }
+```
+
+### Supported Data Types
+
+Currently, you can pass these JSON data types in the embedded payload:
+<table>
+  <tr>
+    <th>JSON Type</th>
+    <th>Holistics Type</th>
+  </tr>
+  <tr>
+    <td>string</td>
+    <td>String</td>
+  </tr>
+  <tr>
+    <td>boolean</td>
+    <td>Boolean</td>
+  </tr>
+  <tr>
+    <td>number</td>
+    <td>Number</td>
+  </tr>
+  <tr>
+    <td>array</td>
+    <td>🛠️ To be supported soon</td>
+  </tr>
+</table>
+
+## Advanced example
+
+```tsx
+// Define a custom type to group data source and schema into a single object for easier access
+Type DynamicSource {
+  data_source: Slot<String>
+  schema: Slot<String>
+}
+
+const dynamic_data_source = create_slot<String>({
+  path: 'H.embed.attributes.data_source'
+})
+
+const dynamic_schema = create_slot<String>({
+  path: 'H.embed.attributes.schema'
+})
+
+const is_embedded = create_slot<String>({ path: 'H.embed.is_embedded' })
+
+DynamicSource dynamic_source {
+  data_source: if (is_embedded) { dynamic_data_source } else { 'dev_datasource' }
+  schema:      if (is_embedded) { dynamic_schema }      else { 'dev_schema' }
+}
+
+// In a Dataset
+Dataset dynamic_dataset {
+  data_source_name: dynamic_source.data_source  // dynamic data source
+  // ...omit for brevity
+}
+
+// In a TableModel
+Model dynamic_model {
+  type: 'table'
+  data_source_name: dynamic_source.data_source   // dynamic data source
+  table_name: '${dynamic_source.schema}.orders'  // dynamic schema
+  // ...omit for brevity
+}
+```
