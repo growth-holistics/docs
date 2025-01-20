@@ -34,6 +34,7 @@ const client_data_source = create_slot<String>({
   path: 'H.embed.attributes.data_source'
 })
 ```
+Tip: you can name the file anything you want, as long as it ends with `.aml`.
 
 ### 3. Modify the embedded dashboard's dataset code
 
@@ -49,6 +50,7 @@ Dataset dynamic_client_dataset {
                     } else {
                       'dev_datasource'
                     }
+
   models: [ orders ]
   relationships: [ ]
 }
@@ -76,24 +78,26 @@ embedded_payload = {
 const client_schema = create_slot<String>({ path: 'H.embed.attributes.schema' })
 ```
 
-### 2. Modify the schema path in your data models
+### 2. Modify the embedded dashboard's data models
 
 - **For TableModel**
 ```tsx
-Model dynamic_client_cities {
+Model dynamic_model {
   type: 'table'
-  data_source_name: 'hdemo'
+  data_source_name: 'my_wh'
+  // highlight-next-line
   table_name: '${client_schema}.cities'
 }
 ```
 
 - **For QueryModel**
 ```tsx
-Model dynamic_query_cities {
+Model dynamic_model {
   type: 'query'
-  data_source_name: 'hdemo'
+  data_source_name: 'my_wh'
   query: @sql
     select *
+    // highlight-next-line
     from ${client_schema}.cities
   ;;
   models: []
@@ -106,6 +110,7 @@ Model dynamic_query_cities {
 embedded_payload = {
   permissions: {},
   attributes: {
+    // highlight-next-line
     schema: 'your_schema_name'
   }
 }
@@ -197,12 +202,6 @@ Currently, you can pass these JSON data types in the embedded payload:
 ## Advanced example
 
 ```tsx
-// Define a custom type to group data source and schema into a single object for easier access
-Type DynamicSource {
-  data_source: Slot<String>
-  schema: Slot<String>
-}
-
 const dynamic_data_source = create_slot<String>({
   path: 'H.embed.attributes.data_source'
 })
@@ -212,6 +211,12 @@ const dynamic_schema = create_slot<String>({
 })
 
 const is_embedded = create_slot<String>({ path: 'H.embed.is_embedded' })
+
+// Define a custom type to group data source and schema into a single object for easier access
+Type DynamicSource {
+  data_source: Slot<String>
+  schema: Slot<String>
+}  
 
 DynamicSource dynamic_source {
   data_source: if (is_embedded) { dynamic_data_source } else { 'dev_datasource' }
