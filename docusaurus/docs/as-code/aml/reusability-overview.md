@@ -12,6 +12,10 @@ One of the key design goals of AML (Analytics Modeling Language) is to make the 
 
 These reusability mechanisms enable analysts to factor out and abstract repeated logic, making it easy to share and reuse these components across different datasets and dashboards. This helps reduce duplication, improves maintainability, and increases overall efficiency in the analytics development process.
 
+
+<img alt="aml-holistics-reusability-overview" title="aml-holistics-reusability-overview" src="https://cdn.holistics.io/product/aml-holistics-reusability-overview-20250120-555.png" width="2110" height="1476" />
+
+
 ## Features
 
 Here are the list of reusability features that AML supports:
