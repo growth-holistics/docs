@@ -1,5 +1,5 @@
 ---
-title: "Dynamic Data Sources & Schema for Embedded Analytics"
+title: "Dynamic Data Sources & Schemas for Embedded Analytics"
 description: "Point your embedded dashboards to different database dynamically for each customer"
 sidebar_label: "Dynamic Data Sources"
 image: "https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png"
