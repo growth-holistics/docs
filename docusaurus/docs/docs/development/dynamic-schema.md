@@ -1,6 +1,7 @@
 ---
 title: "Dynamic Schemas"
-description: "Point your dashboards/reports to different data source dynamically."
+description: "Point your dashboards/reports to different schema dynamically."
+image: "https://cdn.holistics.io/product/modeling-dynamic-schema-20250124-562.png"
 ---
 
 :::info Requesting for beta
@@ -10,6 +11,8 @@ We are kicking off a beta and would love for you to be involved! **[Sign up here
 ## Introduction
 
 The Dynamic Schema feature also supports all the use cases mentioned in [Dynamic Data Sources](/docs/development/dynamic-data-source#use-case). 
+
+![Dynamically pointing Holistics to different schemas](https://cdn.holistics.io/product/modeling-dynamic-schema-20250124-562.png)
 
 Unlike those who differentiate their data by data sources, some users prefer to organize data by `schema` (or in BigQuery, they call it `dataset`) within a single source. For these users, the Dynamic Schemas feature has got you covered.
 
