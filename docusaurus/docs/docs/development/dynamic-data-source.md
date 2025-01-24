@@ -46,7 +46,7 @@ Model orders {
 }
 ```
 
-The below example use an "if expression" to tell Holistics to use different database when doing development vs when deployed.
+The below example use an "if expression" to tell Holistics to use different database when doing development vs when being published.
 
 ```tsx
 Dataset sales {
@@ -56,21 +56,52 @@ Dataset sales {
   
   // highlight-start
   data_source_name:
-    if (H.git.current_branch == 'master') {
-      'production'
+    if (H.git.is_production) {
+      'production_data_source'
     } else if (H.git.current_branch == 'staging') {
-      'staging'
+      'staging_data_source'
     } else {
-      'develop'
+      'development_data_source'
     }
   // highlight-end
 }
 ```
 
-Notes:
-- **Ensure data sources connected:** You need to make sure you have defined the 3 data sources named `production`, `staging`, and `develop`.
+### Some notes
+
+- **Ensure data sources connected:** You need to make sure you have defined the 3 data sources named `production_data_source`, `staging_data_source`, and `development_data_source`.
+
+  ![](https://cdn.holistics.io/product/modeling-connected_source-20250124-563.png)
+
 - **Run-time evaluation:** The expression is evaluated at run-time (i.e when dashboard is viewed, or queries are generated to send to database.
+
 - `data_source_name` is only available when defining data model or dataset, not dashboard. The dataset's data source will override whatever defined in data model.
+
+- It is recommended to create a **separate file named `database.aml`** to store your dynamic data sources' logic, rather than defining it directly within your dataset or model file. 
+  ```typescript
+  // database.aml file
+  const dynamic_db = if (H.git.is_production) {
+                     'production_data_source'
+                   } else if (H.git.current_branch == 'staging') {
+                     'staging_data_source'
+                   } else {
+                     'development_data_source'
+                   }
+  ```
+
+  ```tsx
+  // your model file
+  Model users {
+    // highlight-next-line
+	  data_source_name: dynamic_db
+  }
+
+  // your dataset file
+  Dataset ecommerce {
+    // highlight-next-line
+	  data_source_name: dynamic_db
+  }
+  ```
 
 ## Available Variables
 
@@ -95,10 +126,10 @@ For example, this is a sample setup that:
 Dataset sales {
   // highlight-start
   data_source_name:
-    if (H.git.current_branch == 'master') {
+    if (H.git.is_production) {
       H.current_user.data_source
     } else {
-      'develop'
+      'development_data_source'
     }
   // highlight-end
 }

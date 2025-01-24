@@ -24,12 +24,10 @@ Here’s a quick example to show how it works (in the use case where you separat
 
 ```typescript
 // This is for dynamic schema use case by branch  
-
-const current_branch = H.git.current_branch
               
 const dynamic_schema = 
-  if (current_branch == 'master') { 'prod' } 
-  else if (current_branch == 'staging') { 'stg' } 
+  if (H.git.is_production) { 'prod' } 
+  else if (H.git.current_branch == 'staging') { 'stg' } 
   else { 'dev' }
 
 // in Table Model

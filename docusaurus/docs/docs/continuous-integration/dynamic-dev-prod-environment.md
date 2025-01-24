@@ -37,20 +37,18 @@ Note that the pre-requisite of the flow is that you need to connect to all of yo
 ### 2. Create a `databases.aml` file to map the datasource based on the current branch
 
 ```tsx
-// H.git.current_branch is a dynamic variable, injected by Holistics
-const current_branch = H.git.current_branch
 
 // This is for dynamic database use case by branch
-const dynamic_db = if (H.git.current_branch == 'master') {
-                     'production'
+const dynamic_db = if (H.git.is_production) {
+                     'production_data_source'
                    } else if (H.git.current_branch == 'staging') {
-                     'staging'
+                     'staging_data_source'
                    } else {
-                     'develop'
+                     'development_data_source'
                    }
 
 // This is for dynamic schema use case by branch                
-const dynamic_schema = if (H.git.current_branch == 'master') {
+const dynamic_schema = if (H.git.is_production) {
                          'prod'
                        } else if (H.git.current_branch == 'staging') {
                          'stg'
