@@ -365,19 +365,37 @@ module.exports = {
     },
     {
       type: "category",
+      label: "Development",
+      items: [
+        { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
+        { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
+        { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environment" },
+      ]
+    },
+    {
+      type: "category",
+      label: "Validation / Testing",
+      items: [
+        { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
+        { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review"},
+      ]
+    },
+    {
+      type: "category",
+      label: "Publish to Production",
+      items: [
+        { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" }
+      ]
+    },
+    {
+      type: "category",
       label: "CI/CD",
       items: [
         "docs/continuous-integration/index",
-        { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" },
-        { type: "doc", id: "docs/git-version-control/code-review" },
-        { type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation" },
-        "docs/continuous-integration/dynamic-dev-prod-environment",
         "docs/continuous-integration/validation-api",
         "docs/continuous-integration/auto-publish",
       ]
     },
-    "docs/development/dynamic-data-source",
-    "docs/development/dynamic-schema",
     {
       type: "category",
       label: "Integrate with dbt",
