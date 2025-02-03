@@ -31,6 +31,11 @@ This video walks you through an example where defining AQL Ad-hoc Fields is usef
 
 <img alt="aql-create-adhoc-dims" title="aql-create-adhoc-dims" src="https://cdn.holistics.io/product/aql-create-adhoc-dims-20240913-276.gif" width="963" height="820" />
 
+## Reference Ad-hoc Fields
+
+Once created, Ad-hoc Fields can be referenced by their field names in other AQL fields:
+
+<img alt="aql-adhoc_aql_usage" title="aql-adhoc_aql_usage" src="https://cdn.holistics.io/product/aql-adhoc_aql_usage-20250203-584.gif" width="883" height="493" />
 
 ## How to distinguish between Ad-hoc Fields and Dataset Fields?
 
