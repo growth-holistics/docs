@@ -7,7 +7,7 @@ descriptions: "Learn about Holistics's Terms of Service"
 To download our Terms of Service, visit:  https://go.holistics.io/terms. Click on **File >** <span style= {{ verticalAlign: "middle" }} class="material-icons">download </span> **Download As** then select your preferred format.  
 :::
 
-_Last Updated: 3 October 2024 (from 24 May 2024)_
+_Last Updated: 24 December 2024 (from 3 October 2024)_
 
 
 ## 1. Definitions
@@ -194,6 +194,8 @@ If the Customer terminates this Agreement for cause, Holistics will promptly ref
 **8.6. Customer Data Protection**: Holistics is dedicated to the security and confidentiality of Customer Data defined in our Individual Product Terms. We employ robust technical and organizational measures to protect against unauthorized access and loss. This commitment extends to maintaining commercially appropriate administrative, physical, and technical safeguards, as detailed in our Data Processing Agreement (DPA), including the Security Measures outlined in Annex 2 of the DPA. Further, we process Customer Data with a rigorously evaluated and approved list of sub-processors, specified in the DPA, chosen for their compliance with applicable data protection laws and standards, ensuring the highest level of security and confidentiality.
 
 **8.7 Notification of Breach**: In the event of any breach of confidentiality or a data breach affecting Confidential Data, the Receiving Party shall promptly notify the Disclosing Party without unreasonable delay, considering the severity and volume of the breach in line with applicable regulations. The notification will include details of the breach, the steps taken to address it, efforts to regain possession of Confidential Information, and prevent its further unauthorized use, and any actions that affected parties should consider to protect themselves.
+
+**8.8 Supersession of Prior NDAs**: The confidentiality obligations outlined in Section 8 of this TOS shall apply to all Confidential Information disclosed between the parties, including disclosures made prior to the effective date of this TOS. This TOS supersedes any previously executed non-disclosure agreements (NDAs) or confidentiality agreements between the parties, and all such agreements are hereby terminated in their entirety.
 
 ## 9. Warranty and Indemnity
 

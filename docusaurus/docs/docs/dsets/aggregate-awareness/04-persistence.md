@@ -5,17 +5,16 @@ pagination_label: "Built-in Pre-aggregate Persistence"
 slug: /docs/aggregate-awareness/persistence
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
-<head>
-  <title>Built-in Pre-aggregate Persistence - Aggregate Awareness</title>
-</head>
 
-:::info INFO
+## Introduction
+
 Pre-aggregates need to be persisted as respective tables in the data warehouse before Aggregate Awareness can leverage them. This section provides more details about **Built-in Holistics Persistence** (`FullPersistence` and `IncrementalPersistence`).  
 * To learn about setting up Holistics Persistence, please refer to [the Quick Start setup](/docs/aggregate-awareness/quick-start#persisting-the-aggregated-tables).
-* These details are **not** relevant to `ExternalPersistence` ([ref](/docs/aggregate-awareness/quick-start#working-with-external-built-table)).
-:::
+* These details are **not** relevant to `ExternalPersistence` ([ref](/docs/aggregate-awareness/quick-start#using-externally-built-table)).
 
-### Configuring Holistics Persistence
+
+
+## Configuring Holistics Persistence
 `PreAggregate` supports configuring `persistence` using `FullPersistence` and `IncrementalPersistence`.  
 
 In fact, these types of persistence configs are the same of those used for [Query Model Persistence](/docs/persistence).  
@@ -25,7 +24,7 @@ Thus, you can refer to these doc sections to configure the Holistics Persistence
 * [Types of persistence config](/docs/persistence#types-of-persistence-config)
 * [Persistence Table Optimizations](/docs/persistence#persistence-table-optimizations)
 
-### Uniqueness of Persisted Tables
+## Uniqueness of Persisted Tables
 Holistics generates a key for each Pre-Aggregate based on its semantics. When running a Persistence, Holistics would associate that key to the persisted table.  
 
 The semantics of a Pre-Aggregate includes (but is not limited to):
@@ -40,7 +39,7 @@ Therefore, if you make semantic changes to your Pre-Aggregate (for example, by c
 Additional notes:
 * Pre-Aggregates defined in different git branches of your project can re-use the same persisted tables if (and only if) they have the same semantics.
 
-### Cleanup for Persisted Tables {#cleanup-for-persisted-tables}
+## Cleanup for Persisted Tables {#cleanup-for-persisted-tables}
 Persisted Tables are automatically cleaned up from your Database after a _period of time_.
 That _period of time_ is called the **Time-To-Live (TTL)**.
 

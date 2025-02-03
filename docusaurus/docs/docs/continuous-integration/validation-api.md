@@ -74,7 +74,7 @@ Start the Validation Flow by submitting this API
 :::info
 POST `<holistics domain>/api/v2/aml_studio/projects/submit_validate`
 
-Params
+Request Body
 
 - `commit_oid`: commit to run the validation
 - `branch_name`: branch name to run the validation

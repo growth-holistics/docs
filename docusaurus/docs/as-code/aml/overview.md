@@ -28,7 +28,7 @@ Moreover, we envision a language that is both **programmable** and **maintainabl
 
 ## Using AML in Holistics
 
-AML are written in `.<object-type>.aml` files in the [AML Studio](/docs/development/aml-studio#supported-files). Currently the following objects are defined using AML:
+AML are written in `.<object-type>.aml` files in the [Development workspace](/docs/development/aml-studio#supported-files). Currently the following objects are defined using AML:
 
 - [Model](/as-code/aml/model): `model_name.model.aml`
 - [Dataset](/as-code/aml/dataset): `dataset_name.dataset.aml`

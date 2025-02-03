@@ -42,7 +42,7 @@ Model model_name {
     label: 'Measure Name 1'
     type: 'number | date | datetime'
     definition: @sql {{#SOURCE.column_name}};;
-    aggregation_type: 'count | count_distinct | sum | avg'
+    aggregation_type: 'count | count distinct | sum | avg'
   }
 
 }

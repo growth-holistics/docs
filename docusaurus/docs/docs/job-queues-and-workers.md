@@ -156,7 +156,7 @@ Below is the default list of job queues and their default worker count. This is 
 </tbody>
 </table>
 
-If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/index) for more information.
+If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/docs/embedded-analytics/) for more information.
 
 Your account’s configuration might be different from the default above. Please contact us by sending an email to [support@holistics.io](mailto:support@holistics.io) to find out your current setup.
 
@@ -255,6 +255,8 @@ To monitor your Holistics Jobs and Job Workers in real-time, please head to [**J
 
 Our core business model revolves around **internal self-service analytics**, with embedded analytics serving as a complementary add-on. We **have not**, from a commercial perspective, **accommodated** the transfer of workers or focused on supporting embedded dashboards.
 
-Additionally, you can also configure up to 8 concurrent workers for your embedded dashboards on your current plan. This can be a practical way for you to assess their effectiveness. By doing so, you'll ensure sufficient spare capacity, preventing customers from waiting for workers to be freed up when using the dashboard concurrently.
+You can purchase additional embedded workers for your embedded dashboards. By doing so, you'll ensure sufficient spare capacity, preventing customers from waiting for workers to be freed up when using the dashboard concurrently.
+
+If your plan does not cater for embedded analytics, please <a href="https://form.jotform.com/222891687756070">fill out this form</a> and our team will contact you regarding your options.
 
 <!-- ### How to optimize my Job Queues and Workers? -->

@@ -11,15 +11,12 @@ AMQL is the analytical language powering Holistics 4.0
 
 ## What is AMQL?
 
-AMQL (Analytics Modeling and Querying Language) is an analytical language centered around metrics. Using AMQL, analysts define analytics logic in our **centralized metrics layer**, and query them using our **metrics-centric query language**. AMQL is designed to be business-friendly, easy to use and highly reusable.
+AMQL (Analytics Modeling and Querying Language) is an analytical language centered around metrics. Using AMQL, analysts define analytics logic in our **centralized metrics layer**, and query them using our **metrics-centric query language**. AMQL is designed to be analyst-friendly, easy to use and highly reusable.
 
 AMQL consists of 2 inter-connected components:
 
 - A metrics / data semantic layer (**AML - Analytics Modeling Language**): a declarative language used to describe data semantic model and business metrics.
 - A query language (**AQL - Analytics Querying Language**) that leverages data semantic model defined to query SQL databases in a higher abstraction manner, especially composing and reusing metric-based queries.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/amql-overview.png" width="1840" height="664"/>
-
 
 AMQL is designed for data engineers, data analysts, analytics engineers, or anyone who works with analytics queries and want **better reusability, composability, development productivity** than currently possible with existing tools.
 

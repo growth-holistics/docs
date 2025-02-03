@@ -43,7 +43,7 @@ Admins can hide the metadata in case of security risks. Find the `Enable Dashboa
 
 ## Dashboard Settings & Options
 
-- **Settings**: View general settings of the dashboard, Cache Settings, and Timezone Settings. They can only be edited in Modeling.
+- **Settings**: View general settings of the dashboard, Cache Settings, and Timezone Settings. They can only be edited in the Development workspace.
 
 Click on the **...** symbol to view more options:
 - **Embedded Analytics**: Embed the Holistics dashboard in your application and make it available to your customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.

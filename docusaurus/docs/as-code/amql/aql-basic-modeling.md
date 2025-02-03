@@ -2,6 +2,13 @@
 title: 'Data Modeling with AQL'
 ---
 
+<!-- Deprecated -->
+
+<head>
+   <meta name="robots" content="noindex, nofollow"/>
+</head>
+
+
 ## What is a data model
 > A data model is an abstract representation on top of a database table/SQL query that you may manipulate without directly affecting the underlying data.
 >

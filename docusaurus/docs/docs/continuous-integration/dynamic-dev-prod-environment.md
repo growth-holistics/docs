@@ -7,6 +7,7 @@ image: "https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.pn
 
 :::warning Coming Soon
 This feature is under development and will be coming soon!
+If you want to request for beta testing, please **[sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)**
 :::
 
 :::info
@@ -36,20 +37,18 @@ Note that the pre-requisite of the flow is that you need to connect to all of yo
 ### 2. Create a `databases.aml` file to map the datasource based on the current branch
 
 ```tsx
-// H.git.current_branch is a dynamic variable, injected by Holistics
-const current_branch = H.git.current_branch
 
 // This is for dynamic database use case by branch
-const dynamic_db = if (H.git.current_branch == 'master') {
-                     'production'
+const dynamic_db = if (H.git.is_production) {
+                     'production_data_source'
                    } else if (H.git.current_branch == 'staging') {
-                     'staging'
+                     'staging_data_source'
                    } else {
-                     'develop'
+                     'development_data_source'
                    }
 
 // This is for dynamic schema use case by branch                
-const dynamic_schema = if (H.git.current_branch == 'master') {
+const dynamic_schema = if (H.git.is_production) {
                          'prod'
                        } else if (H.git.current_branch == 'staging') {
                          'stg'
@@ -97,4 +96,8 @@ For example:
 
 While not exhaustive, here are some common system variables you can use:
 * `H.git.current_branch`  → this will return the name of the current branch
-* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development tab with production mode enabled.
+* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development workspace with production mode enabled.
+
+:::info Requesting for beta
+We are kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.
+:::

@@ -109,6 +109,7 @@ The following visualization types are supported for drill-through:
 - Pivot Table
 - Line chart family: Line/Bar/Column/Area/Combination chart
 - Pie chart family: Pie/Funnel/Pyramid chart
+- Scatter chart family: Scatter/Bubble chart
 - Custom charts (with proper setup following this [guide](/guides/create-interactive-custom-charts))
 
 All other charts are not supported.

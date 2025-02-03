@@ -1,11 +1,11 @@
 ---
 title: "Development Mode, Production Mode and Deployment (Publication)"
-description: "Different view modes in Holistics's AML studio for codes in development and production."
+description: "Different view modes in Holistics's Development workspace for codes in development and production."
 ---
 
 ## Introduction
 
-In Holistics, **Development Mode** and **Production Modes** are two views of your analytics code base that you can toggle in the Modeling page.
+In Holistics, **Development Mode** and **Production Modes** are two views of your analytics code base that you can toggle in the Development page.
 
 <video src="https://cdn.holistics.io/docs/as-code/Development-Mode.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos,

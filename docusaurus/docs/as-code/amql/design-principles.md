@@ -22,7 +22,7 @@ description: "Underlying principles and philosophy behind how AMQL is designed"
     - Automated refactoring
     - Real time feedback
 - AMQL is designed from the ground up to be able to support these features smoothly and effectively
-- AML Studio and Holistics Lite’s VSCode extension provides dual code-UI mode, which not only softens the learning curve but also makes the experience more intuitive
+- Holistics Development workspace and Holistics Lite’s VSCode extension provides dual code-UI mode, which not only softens the learning curve but also makes the experience more intuitive
 
 ## Reusability
 - Using reusable code makes it significantly easier and quicker to create new analytics logic. Additionally, defining analytics logic in reusable code simplifies maintenance and updates, ensuring that reports and dashboards more likely to remain up-to-date.

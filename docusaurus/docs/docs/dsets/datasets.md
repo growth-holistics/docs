@@ -26,7 +26,7 @@ In other words, Dataset is like a mini **data mart** that enables:
 
 ## Create a dataset
 
-To create a new dataset, go to the AML studio, click on the `+` symbol next to a folder, and select **Add Dataset**.
+To create a new dataset, go to the Development, click on the `+` symbol next to a folder, and select **Add Dataset**.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/datasets-add-dataset.png" width="663" height="325" />
 
@@ -145,4 +145,10 @@ You can also explore a report / dashboard widget's result by clicking on it and 
 
 Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png" width="786" height="474" />
+<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png" width="786" height="474" /> -->
+
+<video src="https://cdn.holistics.io/docs/modeling/share-dataset.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/docs/modeling/share-dataset">download it</a>
+  and watch it with your favorite video player!
+</video>

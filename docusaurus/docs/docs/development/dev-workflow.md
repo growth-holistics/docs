@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [AML Studio](/docs/development/aml-studio)
+- [Development workspace](/docs/development/aml-studio)
 - [Dimension and Measure](/docs/model-fields)
 - [Data Model](/docs/data-model)
 - [Dataset](/docs/datasets)
@@ -26,13 +26,13 @@ This documentation aims to guide you through the process of getting started with
 
 These are the basic steps of the development workflow in Holistics:
 
-1. Connect to a Database
-2. Enable Development Mode
-3. Develop Data Models
-4. Develop Datasets
-5. Validate Reports
-6. Commit Changes & Deploy
-7. Data Exploration & Reporting
+1. [Connect to a Database](/docs/development/dev-workflow#1-connect-to-a-database)
+2. [Enable Development Mode](/docs/development/dev-workflow#2-enable-development-mode)
+3. [Develop Data Models](/docs/development/dev-workflow#3-develop-data-models)
+4. [Develop Datasets](/docs/development/dev-workflow#4-develop-datasets)
+5. [Validate Reports](/docs/development/dev-workflow#5-validate-your-reports)
+6. [Commit Changes & Deploy](/docs/development/dev-workflow#6-commit-changes-and-publish)
+7. [Data Exploration & Reporting](/docs/development/dev-workflow#7-data-exploration--reporting)
 
 In this document, we will briefly walk through each step.
 
@@ -44,21 +44,18 @@ Since Holistics only works with databases, make sure you have [connected to at l
 
 ## 2. Enable Development Mode
 
-After navigating to the **Modeling 4.0** page, click the toggle to switch from **Production Mode** to **Development Mode**. In the Development Mode, you can freely change your models and datasets without affecting the reports your end-users are viewing.
+After navigating to the **Development workspace** page, click the toggle to switch from **Production Mode** to **Development Mode**. In the Development Mode, you can freely change your models and datasets without affecting the reports your end-users are viewing.
 
 For more information about the two modes, please refer to [Mode & Deployment](/docs/development/dev-prod-mode) docs.
 
-<video src="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4" width="600" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/produc-enabling.mp4">download it</a>
-  and watch it with your favorite video player!
+<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+  <source src="https://cdn.holistics.io/product/modeling-enable-dev-mode-20250103-534.mp4" type="video/mp4" />
 </video>
 
 ## 3. Develop Data Models
 
 :::info
-For more information, please refer to [Model Syntax](/as-code/aml/model.md) doc
+For more information, please refer to [Data Model](/docs/data-model) doc
 :::
 <!-- Both of them consist of this metadata:
 ``` jsx
@@ -79,11 +76,11 @@ A Table Model is used to make a table in your database available in Holistics's 
 
 <Tabs defaultValue="1.0"
 values={[
-{label: "With code", value: '1.0'},
-{label: "With GUI", value: '2.0'},
+{label: "With GUI", value: '1.0'},
+{label: "With Code", value: '2.0'},
 ]}>
 
-  <TabItem value = "1.0">
+  <TabItem value = "2.0">
 
   **Step 1**: Add a model object in the model file and name it:
   ```jsx
@@ -145,11 +142,11 @@ Model users {
 }
 ```
   </TabItem>
-  <TabItem value = "2.0">
-<video src="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4" width="80%" autoplay="autoplay" muted loop controls>
+  <TabItem value = "1.0">
+<video src="https://cdn.holistics.io/product/modeling-table-model-creation-demo-20250106-540.mp4" width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
 
  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/table-model-tutorial.mp4">download it</a>
+  but don't worry, you can go to <a href="https://cdn.holistics.io/product/modeling-table-model-creation-demo-20250106-540.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
@@ -174,11 +171,11 @@ A Query Model is used to centralize SQL logic and data transformations into a re
 
 <Tabs defaultValue="1.0"
 values={[
-{label: "With code", value: '1.0'},
-{label: "With GUI", value: '2.0'},
+{label: "With GUI", value: '1.0'},
+{label: "With Code", value: '2.0'},
 ]}>
 
-<TabItem value = "1.0">
+<TabItem value = "2.0">
 
 
 **Step 1**: Add a model object in the model file and name it:
@@ -266,7 +263,14 @@ Model location {
 
 </TabItem>
 
-<TabItem value="2.0">
+<TabItem value="1.0">
+
+<video src="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4" width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+
+ Sorry, your browser doesn't support embedded videos,
+  but don't worry, you can go to <a href="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 **Step 1**: Click the “Add (+)” button to add Query Model. Alternatively, you can select “Add” button located under the folder where you want to organize your Data Models
 
@@ -292,13 +296,18 @@ LEFT JOIN {{ #ecommerce_countries as co }} ON {{ #co.code }} = {{ #ci.country_co
 
 
 ## 4. Develop Datasets
+
+:::info
+For more information, please refer to [Dataset](/docs/datasets) doc
+:::
+
 <Tabs defaultValue="1.0"
 values={[
-{label: "With code", value: '1.0'},
-{label: "With GUI", value: '2.0'},
+{label: "With GUI", value: '1.0'},
+{label: "With Code", value: '2.0'},
 ]}>
 
-<TabItem value="1.0">
+<TabItem value="2.0">
 
 :::info
 For more information, please refer to [Dataset Syntax](/as-code/aml/dataset.md) doc
@@ -359,7 +368,7 @@ Dataset demo_dataset {
 
   </TabItem>
 
-  <TabItem value="2.0">
+  <TabItem value="1.0">
 
   **Step 1**: Click the “Add (+)” button to add Dataset. Alternatively, you can select “+” button located under the folder where you want to organize your Data Models
 
@@ -377,9 +386,6 @@ Dataset demo_dataset {
 Once you have created a dataset, you can also create relationships between data models to allow more flexible data exploration.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/get-started/relationship.png" width="1212" height="318" />
-:::info
-At the moment, we do not have the option to set-up multiple relationships at once.
-:::
 
   </TabItem>
 
@@ -394,35 +400,32 @@ For more information about this feature, please refer to the [Reporting Validati
 <img alt="" title="" src="https://cdn.holistics.io/product-newsletter/aug23/report-validation.gif" width="1080" height="608" />
 
 
-## 6. Commit changes and Deploy to Production
+## 6. Commit changes and Publish
+
+### Commit changes
 
 :::info
-If you have not connected to an external Git repository, you can **skip the Commit and Push step**. You only need to **Save changes** and then select **Deploy to Production**. To learn more about external Git provider integration, please refer to the [Github/Gitlab Integration](/docs/git-version-control/external-git) doc.
+This step is necessary only if you're using the [Holistics Git Flow](/docs/git-version-control/intro). Otherwise, you may skip it and proceed directly to the [Public step](/docs/development/dev-workflow#publish).
 :::
-
-### Commit and Push
 
 While developing your AML files, your changes will be automatically saved. If you have connected to an external Git repository, these changes need to be **committed** to your AML code base to be deployed. 
 
-<img src="https://cdn.holistics.io/docs/get-started/autosave-changes.png" width="80%"></img>
+<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+  <source src="https://cdn.holistics.io/product/modeling-demo-commit-20250103-535.mp4" type="video/mp4" />
+</video>
 
 After you have validated your models and dataset, click **Commit changes & Push**, change the commit message and description if necessary, and then **Commit and push**.
 
-### Deploy to Production
+### Publish
 
-Finally, to have your prepared data available for exploration and insights in Reporting tab, simply click **Deploy to Production**.
+Finally, to have your prepared data available for exploration and insights in Reporting tab, simply click **Publish**.
 
-<video src="https://cdn.holistics.io/docs/get-started/deploy-to-prod.mp4" width="85%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/get-started/deploy-to-prod.mp4">download it</a>
-  and watch it with your favorite video player!
+<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+  <source src="https://cdn.holistics.io/product/modeling-demo-publish-20250103-536.mp4" type="video/mp4" />
 </video>
 
 ## 7. Data Exploration & Reporting
 After your code has been successfully deployed, the new datasets will appear in the **Reporting** tab. You can now begin exploring and analyzing your data.
-<img src="https://cdn.holistics.io/docs/get-started/endresult.png" width="400" height="400"></img>
-
 
 To learn about what you can do further with your dataset and how to create reports:, please refer to:
 

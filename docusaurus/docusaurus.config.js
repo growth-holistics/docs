@@ -63,9 +63,10 @@ module.exports = {
       searchParameters: {},
     },
     navbar: {
-      title: 'Holistics Docs (4.0)',
+      title: 'Holistics',
       logo: {
         alt: 'Holistics',
+        href: 'https://holistics.io',
         src: 'img/logo.png',
       },
       items: [
@@ -107,6 +108,12 @@ module.exports = {
           position: 'left' 
         },
         {
+          href: 'https://roadmap.holistics.io/',
+          label: 'Roadmap',
+          position: 'left',
+          className: 'navbar-item-no-icon',
+        },
+        {
           href: 'https://docs-v3.holistics.io',
           label: 'v3.0 Docs',
           position: 'right',
@@ -114,11 +121,6 @@ module.exports = {
         {
           href: 'https://community.holistics.io',
           label: 'Forum',
-          position: 'right',
-        },
-        {
-          href: 'https://holistics.io',
-          label: 'Homepage',
           position: 'right',
         },
       ],

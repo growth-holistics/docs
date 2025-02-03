@@ -80,8 +80,6 @@ case(
 <img alt="Create dimension using AML" title="" src="https://cdn.holistics.io/docs/aml/custom_dim_aml.png" width="793" height="606" />
 
 
-Also go ahead and Hide the original `customer_email` so that it won't appear in the Dataset.
-
 
 ### 4. Profit
 

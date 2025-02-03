@@ -249,45 +249,6 @@ If you need to interact with a Query Parameter from a dashboard, the process is 
 </video>
 
 
-## Advanced Use Case: Dynamic Dimension Selection
-
-Assuming that you have a model with two dimensions: `dim1` and `dim2`, and you want to use a dashboard filter to dynamically choose `dim1` or `dim2` to include in your calculation. This can be implemented using Query Parameter and the `CASE` statement as follows:
-
-
-```jsx title=model_with_dynamic_dim.model.aml
-Model model_with_dynamic_dim {
-  type: 'query'
-  label: 'Model with dynamic dim'
-  ...
-
-  param dimension_choice {
-      label: 'Selected Dimension'
-      type: 'text'
-      allowed_values: ["choice1", "choice2"]
-  }
-
-  dimension dynamic_dimension {
-    label: 'Dynamic Dimension'
-    type: 'text'
-    hidden: false
-    definition: @sql {{ #SOURCE.dynamic_dimension }};;
-  }
-
-  query: @sql
-    select CASE
-        WHEN {% filter(dimension_choice) %} 'choice1' {% end %} THEN dim1
-        WHEN {% filter(dimension_choice) %} 'choice2' {% end %} THEN dim2
-        ELSE 'unknown'
-    END as dynamic_dimension
-    from {{ #model_with_2_dims }}
-  ;;
-}
-```
-
-After that, you can create a dashboard filter from the `dimension_choice` Query Parameter. Depending on the choice, either `dim1` or `dim2` will be selected thanks to the `CASE` statement.
-
-
-
 <!-- TODO: By default users need to manually input query param values. If you want users to be able to select from some pre-defined values, you can map a filter to a Query Parameter as follows: -->
 
 

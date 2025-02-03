@@ -31,7 +31,7 @@ Dataset ecommerce {
     agg_transactions: PreAggregate {
       // This dimension is in the pre-aggregated table `agg_transactions`
       dimension created_at_day {
-        // This reference is in the `transactions` model
+        // It references the field `created_at` in model `transactions`
         for: ref('transactions', 'created_at'),
         time_granularity: "day"
       }
@@ -45,11 +45,8 @@ Dataset ecommerce {
         for: ref('transactions', 'city')
       }
       measure count_transactions {
-        for: ref('transactions', 'count_transactions')
+        for: ref('transactions', 'id')
         aggregation_type: 'count'
-      }
-      persistence: FullPersistence {
-        schema: 'persisted'
       }
     },
   }
@@ -58,17 +55,21 @@ Dataset ecommerce {
 
 ## Persist the aggregated table {#persisting-the-aggregated-tables}
 
-The above setup assumes there are no physical tables created inside the data warehouse. In order for queries to use the aggregated table, an actual pre-aggregated table must be created.
+The above setup only defines the mapping between your model fields and the pre-aggregate fields. In order for queries to use the pre-aggregate, an actual pre-aggregated table must be created/persisted in your Data Warehouse.
 
-Holistics supports the creation of this table through Holistics Persistence:
+To define how the pre-aggregate is persisted, specify the `persistence` attribute in your PreAggregate.
+
+### Using Holistics built-in persistence
+Holistics supports the creation of pre-aggregate tables through Holistics built-in Persistence:
 
 - You specify a writeable schema in the data warehouse.
 - Holistics handles persisting and refreshing of tables behind the scenes.
 
+For example, you can use a `FullPersistence` config for your PreAggregate's `persistence`:
 ```jsx
   pre_aggregates: {
     transactions_agg: PreAggregate {
-      //... other pre-aggregate config
+      //... other pre-aggregate configs
       
       // PERSISTENCE CONFIG
       persistence: FullPersistence {
@@ -78,6 +79,8 @@ Holistics supports the creation of this table through Holistics Persistence:
   }
 ```
 
+This config instructs Holistics to use Full Persistence to create pre-aggregated tables for `transactions_agg` in the schema named `persisted` in your Data Warehouse.
+
 :::info **NOTES**
 
 Make sure that:
@@ -86,7 +89,9 @@ Make sure that:
 - Holistics connection has proper [permission to create a table and write data to this schema](/docs/connect/create-db-user#read-only-or-write-permission).
 :::
 
-### Create table manually {#persisting-tables-manually}
+Then, you will need to run the persistence process.
+
+#### Trigger persistence manually {#trigger-persistence-manually}
 
 To manually trigger the table creation (persistence process), go to Dataset’s Pre-aggregate section in the List tab to invoke the Run button and wait for it to finish.
 
@@ -96,7 +101,7 @@ To manually trigger the table creation (persistence process), go to Dataset’s 
   and watch it with your favorite video player!
 </video>
 
-### Set up scheduled refreshes {#setting-up-scheduled-refreshes}
+#### Set up scheduled refreshes {#setting-up-scheduled-refreshes}
 
 When the original tables change, the pre-aggregate could become outdated. Instead of just using UI to manually trigger the persistence, you can use a schedule trigger to define the pre-aggregate cadence.
 
@@ -121,26 +126,39 @@ const schedules = [
 
 You can find the full syntax reference [here](/as-code/aml/persistence#schedule-for-preaggregate-persistence).
 
-### Trigger via API (coming soon) {#trigger-persistence-via-api}
+#### Trigger via API (coming soon) {#trigger-persistence-via-api}
 
 Alternatively, you can also trigger to create and refresh pre-aggregated tables using API (coming soon).
 
-### Work with externally-built tables {#working-with-external-built-table}
+:::tip Learn more
+Learn more about Holistics Built-in Pre-Aggregate Persistence [here](/docs/aggregate-awareness/persistence).
+:::
 
-If you have a pipeline that builds the aggregated tables outside of Holistics (with tools like Airflow, dbt, etc.), you only need to map the table name to the pre-aggregate definition.
+### Using externally-built tables {#using-externally-built-table}
 
-Use `ExternalPersistence` to let Holistics know you’re using an external table.
+If you prefer to build the aggregated tables outside of Holistics (with tools like Airflow, dbt, etc.),
+you can use `ExternalPersistence` to map those tables to your PreAggregate definitions.
 
+For example, given that we have an externally-built pre-aggregated table named `persisted.agg_transactions` that contains 2 columns:
+* `created_at_day`
+* `count_transactions`
+
+We can define the PreAggregate like this:
 ```jsx
 Dataset ecommerce {
   // ... other settings
   pre_aggregates: {
     agg_transactions: PreAggregate {
-      //... other settings
-      dimension created_at_day
-      measure count_transactions
+      dimension created_at_day { // This dimension name (`created_at_day`) must match the column name in the pre-aggregated table (`persisted.agg_transactions`)
+        for: ref('transactions', 'created_at'),
+        time_granularity: "day"
+      }
+      measure count_transactions { // This measure name (`count_transactions`) must match the column name in the pre-aggregated table (`persisted.agg_transactions`)
+        for: ref('transactions', 'id')
+        aggregation_type: 'count'
+      }
 
-      // Map external pre-aggregated table with this option
+      // Map to external pre-aggregated table using ExternalPersistence
       persistence: ExternalPersistence {
         table_name: 'persisted.agg_transactions'
       }
@@ -148,6 +166,10 @@ Dataset ecommerce {
   }
 }
 ```
+
+:::info NOTES
+* Ensure that the names of `dimension` and `measure` of your PreAggregate are the same as the column names in your external pre-aggregated tables.
+:::
 
 ## Tip: Leverage AML Reusability {#leveraging-aml-reusability}
 

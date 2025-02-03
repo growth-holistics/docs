@@ -4,10 +4,10 @@ id: enable-holistics-canal
 description: "Enable Holistics Canal - Fast Connector and Caching Engine - for your Data Connection"
 ---
 
-:::tip Closed Beta
-Holistics Canal is now in Closed Beta!
+:::tip Open Beta
+Holistics Canal is now in Open Beta!
 
-If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will try to notify you with our new updates and Beta release!
+If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will try to notify you with our new updates!
 P.S. Make sure to mention the Database type that you would like Canal to support next. :wink:
 :::
 
@@ -16,41 +16,64 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
 :::
 
 ## Supported Databases
-<table>
-  <StickyTable style={{ width:'100%' }}>
+<StickyTable style={{ width:'100%' }}>
+  <table>
     <thead style={{ background: "#009F6F", color: "white" }}>
       <tr>
-        <th colspan="2">Feature</th>
-        <th>PostgreSQL</th>
-        <th>Redshift</th>
-        <th>BigQuery</th>
-        <th>Snowflake</th>
-      </tr>	</thead>
-      <tbody>
-        <tr>
-          <td colspan="2"><b>Supported</b></td>
-          <td>✅ Yes<br/><br/>PostgreSQL &gt;= 12<br/>(not end-of-life)</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Connection Pooling</b></td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-          <td>✅ Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Parallel Download</b></td>
-          <td>❌ No</td>
-          <td>❌ No</td>
-          <td>❌ No</td>
-          <td>✅ Yes</td>
-        </tr>
+        <th>&nbsp;</th>
+        <th style={{ width: 200 }}>PostgreSQL</th>
+        <th style={{ width: 200 }}>Redshift</th>
+        <th style={{ width: 200 }}>BigQuery</th>
+        <th style={{ width: 200 }}>Snowflake</th>
+        <th style={{ width: 200 }}>Mysql</th>
+        <th style={{ width: 200 }}>Amazon Athena</th>
+        <th style={{ width: 200 }}>Microsoft SQL Server</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Status</b></td>
+        <td>✅ Stable</td>
+        <td>✅ Stable</td>
+        <td>✅ Stable</td>
+        <td>✅ Stable</td>
+        <td>️🆕 Beta</td>
+        <td>🆕 Beta</td>
+        <td>🆕 Beta</td>
+      </tr>
+      <tr>
+        <td><b>Officially Supported Version</b></td>
+        <td>PostgreSQL &gt;= 12<br/>(not end-of-life)</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>Mysql 8.0, 8.4, 9.1<br/>(not end-of-life)</td>
+        <td></td>
+        <td>SQL Server 2016 or later<br/>(not end-of-life)</td>
+      </tr>
+      <tr>
+        <td><b>Connection Pooling</b></td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+        <td>✅ Yes</td>
+      </tr>
+      <tr>
+        <td><b>Parallel Download</b></td>
+        <td>❌ No</td>
+        <td>❌ No</td>
+        <td>❌ No</td>
+        <td>✅ Yes</td>
+        <td>❌ No</td>
+        <td>❌ No</td>
+        <td>❌ No</td>
+      </tr>
     </tbody>
-  </StickyTable>
-</table>
+  </table>
+</StickyTable>
 
 ### Sub-features
 
@@ -66,6 +89,22 @@ Note that this feature typically only makes a difference when your resultset has
 :::caution Important Notes
 Please make sure to read through these notes before enabling Holistics Canal.
 :::
+
+### Database-specific Notes
+#### PostgreSQL and Redshift
+* Holistics Canal might still work with PostgreSQL < 12, but it is not guaranteed because PostgreSQL versions below 12 are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
+* See [Number precision](#number-precision) below.
+#### BigQuery
+* When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
+* See [Number precision](#number-precision) below.
+#### Mysql
+* Holistics Canal might still work with older versions like MySQL 5.7, but it is not guaranteed because those versions are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
+    * For example, MySQL 5.7 may typically have TLS/SSL issues.
+* See [Number precision](#number-precision) below.
+#### SQL Server
+* Holisitics Canal might still work with older versions like SQL Server 2014, but it is not guaranteed because those versions are end-of-life ([ref](https://learn.microsoft.com/en-us/sql/sql-server/end-of-support/sql-server-end-of-support-overview?view=sql-server-ver16#lifecycle-dates))
+#### Unsupported Databases:
+* If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
 
 ### Data Type Handling
 #### Goals
@@ -84,7 +123,9 @@ With the above goals in mind, below are some special data type handlings in Cana
       * Numbers that have more than 29 whole digits _will raise an error_ in Canal.
       * Numbers that have more than 9 fractional digits _will be rounded_ to 9 fractional digits.
   * For **BigQuery**:
-    * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ are _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
+    * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ and _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
+  * For **Mysql**:
+    * **Decimal/Numeric** data with precision **> 38** are _cached_ and _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
   * Workarounds for decimals that are larger than `decimal(38, 9)`:
     * Truncate/round to make them smaller: For example, instead of processing in meters, convert your data into kilometers. Canal only operates on the _result_ of your data, so you can still perform big computations first, then convert the result to smaller numbers later before returning the query result.
     * Convert into `text` -> cannot apply numeric calculations but can still display them.
@@ -95,15 +136,6 @@ Holistics only process Time and Timestamp/Datetime values in upto **microsecond*
 
 We believe that microsecond precision is adequately _precise_ and _efficient_ for most analytical use cases. But please let us know if it does not suit your needs.
 
-### Database-specific Notes
-#### PostgreSQL and Redshift
-* Holistics Canal might still work with PostgreSQL < 12, but it is not guaranteed because PostgreSQL versions below 12 are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
-* See [Number precision](#number-precision) above.
-#### BigQuery
-* When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
-* See [Number precision](#number-precision) above.
-#### Unsupported Databases:
-* If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
 
 ### What performance improvement can I expect when enabling Canal?
 Canal typically speeds up **Steps 4 and 5** of Holistics [Report/Query Execution](/docs/performance/report-running-mechanism).

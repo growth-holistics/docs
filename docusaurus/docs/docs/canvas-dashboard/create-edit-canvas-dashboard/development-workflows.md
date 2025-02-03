@@ -12,16 +12,13 @@ Unlike Dashboard 3.0, Canvas Dashboard is created and stored as code. Developing
 <img alt="" title="" src="https://cdn.holistics.io/assets/workflow-diagram.png" width="2000" height="607" />
 
 
-Create & Edit dashboards can be done in two main ways: either **directly in production (coming soon)** or **through the modeling phase**. This documentation will guide you through both methods, helping you decide which one fits your situation best.
+Create & Edit dashboards can be done in two main ways: either **directly in production (coming soon)** or **in the Development workspace**. This documentation will guide you through both methods, helping you decide which one fits your situation best.
 
-## 1. Development on Reporting (Coming soon)
+## 1. Developing in Reporting
 
 If your changes are minor and only affect a single dashboard, editing directly in production can be the quickest way to get them live.
 
 **Use this method when:**
-
-
-https://holistics-cdn.s3.amazonaws.com/product/modeling-modeling-new-branch.png
 
 - Your changes are minor and affect only one dashboard.
 - You’re confident with your changes and want them available immediately.
@@ -44,9 +41,9 @@ Please refer to the [Development in Reporting ](/docs/canvas-dashboard/create-ed
 :::
 
 
-## 2. Development In Modeling
+## 2. Developing in Development
 
-For more complex updates involving multiple files or when you need team review, the modeling approach is recommended.
+For more complex updates involving multiple files or when you need team review, it's recommended to work in the Development workspace.
 
 **When to Use This Method:**
 
@@ -89,8 +86,8 @@ By handling features and fixes in separate branches, you can work on multiple up
 
 **Step 4: Deploy Your Updates:** Merge and push the updates from the new branch to production.
 
-:::tip Development in Modeling
-Please refer to the [Development in Modeling](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling) document for more information.
+:::tip Developing in Development
+Please refer to the [Developing in Development](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development) document for more information.
 :::
 
 
@@ -101,5 +98,5 @@ Choosing the right method for updating your dashboard depends on:
 - the complexity of your changes
 - whether or not you need team collaboration.
 
-**Direct editing is quick for simple changes while using modeling helps manage larger, more uncertain updates efficiently.**
+**Direct editing is quick for simple changes while using Development workspace helps manage larger, more uncertain updates efficiently.**
 

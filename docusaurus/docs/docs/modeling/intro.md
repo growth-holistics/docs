@@ -22,7 +22,7 @@ Holistics's Data Modeling Layer is the interface between your SQL database and t
 ## Start modeling
 
 To get started with modeling in Holistics, please refer to the following documents:
-- [AML Studio](/docs/development/aml-studio): Overview of the workspace in which you will model your data
+- [Development workspace](/docs/development/aml-studio): Overview of the workspace in which you will model your data
 - [Data Models](/docs/data-model): Introducing the concept of Data Model in Holistics
 - [Datasets](/docs/datasets): Introducing the concept of Dataset in Holistics
 

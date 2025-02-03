@@ -4,8 +4,8 @@ description: "Point your dashboards/reports to different data source dynamically
 image: "https://cdn.holistics.io/product/modeling-dynamic-ds-new-20241021-332.png"
 ---
 
-:::warning Coming Soon
-This feature is under active development and will be coming soon!
+:::info Requesting for beta
+We are kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.
 :::
 
 ## Use Case
@@ -18,6 +18,10 @@ Thanks to its programmable nature, Holistics can support this capability nativel
 - **[Clients Dashboarding](#client-dashboarding)**: Build the same set of models/datasets/dashboards for clients but different data source for each client underneath.
 - **[Dev/Prod environment](/docs/continuous-integration/dynamic-dev-prod-environment.md)**: Dynamically switch the underlying data sources (from dev → prod and vice versa) based on the environment that analysts are working on
 - **[Dynamic data sources for embedded analytics](/docs/embedded-analytics/dynamic-data-sources.md)**: Embedded analytics but different customers use different databases.
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/_rS7fXbuS2g?si=x-HoEzUjKbMDbJ4p" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 
 ## Approach
 
@@ -42,7 +46,7 @@ Model orders {
 }
 ```
 
-The below example use an "if expression" to tell Holistics to use different database when doing development vs when deployed.
+The below example use an "if expression" to tell Holistics to use different database when doing development vs when being published.
 
 ```tsx
 Dataset sales {
@@ -52,45 +56,80 @@ Dataset sales {
   
   // highlight-start
   data_source_name:
-    if (H.git.current_branch == 'master') {
-      'production'
+    if (H.git.is_production) {
+      'production_data_source'
     } else if (H.git.current_branch == 'staging') {
-      'staging'
+      'staging_data_source'
     } else {
-      'develop'
+      'development_data_source'
     }
   // highlight-end
 }
 ```
 
-Notes:
-- **Ensure data sources connected:** You need to make sure you have defined the 3 data sources named `production`, `staging`, and `develop`.
+### Some notes
+
+- **Ensure data sources connected:** You need to make sure you have defined the 3 data sources named `production_data_source`, `staging_data_source`, and `development_data_source`.
+
+  ![](https://cdn.holistics.io/product/modeling-connected_source-20250124-563.png)
+
 - **Run-time evaluation:** The expression is evaluated at run-time (i.e when dashboard is viewed, or queries are generated to send to database.
+
 - `data_source_name` is only available when defining data model or dataset, not dashboard. The dataset's data source will override whatever defined in data model.
+
+- It is recommended to create a **separate file named `database.aml`** to store your dynamic data sources' logic, rather than defining it directly within your dataset or model file. 
+  ```typescript
+  // database.aml file
+  const dynamic_db = if (H.git.is_production) {
+                     'production_data_source'
+                   } else if (H.git.current_branch == 'staging') {
+                     'staging_data_source'
+                   } else {
+                     'development_data_source'
+                   }
+  ```
+
+  ```tsx
+  // your model file
+  Model users {
+    // highlight-next-line
+	  data_source_name: dynamic_db
+  }
+
+  // your dataset file
+  Dataset ecommerce {
+    // highlight-next-line
+	  data_source_name: dynamic_db
+  }
+  ```
 
 ## Available Variables
 
 While not exhaustive, here are some common system variables you can use:
 
-* `H.current_user.user_attribute` → this will return the **user_attribute** value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
-  * **Note**: currently, only `H.current_user.data_source` attribute is supported. We plan to support more attributes in the future.
-* `H.git.current_branch`  → this will return the name of the current branch
-* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development tab with production mode enabled.
+### User Attributes
 
-<br />
+* `H.current_user.data_source` → this will return the `data_source` user attribute value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
+* Currently, only `H.current_user.data_source` attribute is supported. We plan to support more attributes in the future.
+* Note that you need to define this user attribute first in the [**Users Management**](https://docs.holistics.io/docs/user-attributes#add-new-user-attributes) (/manage/users) before you can use it.
+
+### Holistics built-in variables
+* `H.git.current_branch`  → this will return the name of the current branch
+* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development workspace with production mode enabled.
+
 <br />
 
 For example, this is a sample setup that:
-- In Production: use the data source based on the user's attribute
+- In Production: use the `data_source` user attribute value of the current user
 - In Development: use the data source `develop`
 ```tsx
 Dataset sales {
   // highlight-start
   data_source_name:
-    if (H.git.current_branch == 'master') {
+    if (H.git.is_production) {
       H.current_user.data_source
     } else {
-      'develop'
+      'development_data_source'
     }
   // highlight-end
 }

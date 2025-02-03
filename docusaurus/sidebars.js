@@ -36,12 +36,12 @@ module.exports = {
           label: "Develop a Dashboard",
           items: [
             "tutorials/create-a-dashboard",
-            "tutorials/add-widgets",
+            // "tutorials/add-widgets",
             "tutorials/add-filters",
             "tutorials/interact-dashboard",
             "tutorials/use-drill-through",
             "tutorials/schedule-dashboard",
-            "tutorials/transform-data",
+            // "tutorials/transform-data",
           ],
         },
       ],
@@ -202,11 +202,11 @@ module.exports = {
             "docs/modeling/query-parameters",
           ]
         },
-        "docs/relationships",
         "docs/model-fields",
         "docs/data-types",
       ],
     },
+    { type: "doc", id: "docs/relationships", label: "Build Relationships" },
     {
       type: "category",
       label: "Build Datasets",
@@ -254,12 +254,21 @@ module.exports = {
             "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
-            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
           ],
         },
         "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/text-block",
-        "docs/canvas-dashboard/dashboard-themes",
+        // "docs/canvas-dashboard/dashboard-themes",
+        {
+          type: "category",
+          label: "Themes",
+          link: { type: "doc", id: "docs/canvas-dashboard/themes/dashboard-themes" },
+          items: [
+            "docs/canvas-dashboard/themes/dashboard-themes",
+            "docs/canvas-dashboard/themes/use-custom-fonts",
+          ],
+        },
         "docs/actions",
         "docs/date-drills",
         "docs/drill-through",
@@ -269,7 +278,6 @@ module.exports = {
           label: "Guides",
           items: [
             "docs/canvas-dashboard/guides/embed-external-content",
-            "docs/canvas-dashboard/guides/use-custom-fonts",
             "docs/canvas-dashboard/reusable-components",
             "docs/canvas-dashboard/build-similar-dashboards",
             "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
@@ -342,9 +350,68 @@ module.exports = {
       ]
     },
 
+    { type: "html", value: "<b>Development Workflow<b>", className: "title", },
+
+    {
+      type: "category",
+      label: "Version Control",
+      items: [
+        { type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git" },
+        { type: "doc", id: "docs/git-version-control/external-git" },
+        { type: "doc", id: "docs/git-version-control/branch-management" },
+        { type: "doc", id: "docs/git-version-control/version-restore" },
+        { type: "doc", id: "docs/git-version-control/resolve-merge-conflicts" },
+      ]
+    },
+    {
+      type: "category",
+      label: "Development",
+      items: [
+        { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
+        { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
+        { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environment" },
+      ]
+    },
+    {
+      type: "category",
+      label: "Validation / Testing",
+      items: [
+        { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
+        { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review"},
+      ]
+    },
+    {
+      type: "category",
+      label: "Publish to Production",
+      items: [
+        { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" }
+      ]
+    },
+    {
+      type: "category",
+      label: "CI/CD",
+      items: [
+        "docs/continuous-integration/index",
+        "docs/continuous-integration/validation-api",
+        "docs/continuous-integration/auto-publish",
+      ]
+    },
+    {
+      type: "category",
+      label: "Integrate with dbt",
+      items: [
+        "docs/dbt-integration/index",
+        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
+        "docs/dbt-integration/core",
+        "docs/dbt-integration/cloud",
+        "docs/continuous-integration/dbt-holistics-validation",
+        "docs/continuous-integration/automatic-dbt-integration"
+      ],
+    },
+
 
     // ===== Use Cases =====
-    { type: "html", value: "<b>Use Cases & Best Practices<b>", className: "title" },
+    { type: "html", value: "<b>Use Cases<b>", className: "title" },
 
     {
       type: "category",
@@ -392,71 +459,24 @@ module.exports = {
     },
     "guides/setting-goal-metric-in-holistics",
     "as-code/guides/aql-customer-order-frequency",
+
+    { type: "html", value: "<b>Best Practices<b>", className: "title" },
     {
       type: "category",
-      label: "Best Practices",
+      label: "Modeling best practices",
+      link: { type: "doc", id: "best-practices/modeling/intro" },
       items: [
-        {
-          type: "category",
-          label: "Modeling best practices",
-          link: { type: "doc", id: "best-practices/modeling/intro" },
-          items: [
-            "guides/using-date-dim-model",
-            "best-practices/modeling/organize-project",
-            "best-practices/modeling/design-models",
-            "best-practices/modeling/write-transform",
-            "best-practices/modeling/meaning-name",
-          ],
-        },
-        "docs/dsets/best-practices",
-        "best-practices/dashboard",
-      ]
-    },
-
-
-
-
-
-    // ===== Version Control & CI/CD =====
-    { type: "html", value: "<b>Development Workflow<b>", className: "title", },
-
-    {
-      type: "category",
-      label: "Version Control",
-      items: [
-        { type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git" },
-        { type: "doc", id: "docs/git-version-control/external-git" },
-        { type: "doc", id: "docs/git-version-control/branch-management" },
-        { type: "doc", id: "docs/git-version-control/version-restore" },
-        { type: "doc", id: "docs/git-version-control/resolve-merge-conflicts" },
-      ]
-    },
-    {
-      type: "category",
-      label: "CI/CD",
-      items: [
-        "docs/continuous-integration/index",
-        { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" },
-        { type: "doc", id: "docs/git-version-control/code-review" },
-        { type: "doc", id: "docs/development/reporting-validation", label: "Reports Validation" },
-        "docs/continuous-integration/dynamic-dev-prod-environment",
-        "docs/continuous-integration/validation-api",
-        "docs/continuous-integration/auto-publish",
-      ]
-    },
-    "docs/development/dynamic-data-source",
-    {
-      type: "category",
-      label: "Integrate with dbt",
-      items: [
-        "docs/dbt-integration/index",
-        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
-        "docs/dbt-integration/core",
-        "docs/dbt-integration/cloud",
-        "docs/continuous-integration/dbt-holistics-validation",
-        "docs/continuous-integration/automatic-dbt-integration"
+        "guides/using-date-dim-model",
+        "best-practices/modeling/organize-project",
+        "best-practices/modeling/design-models",
+        "best-practices/modeling/write-transform",
+        "best-practices/modeling/meaning-name",
       ],
     },
+    "docs/dsets/best-practices",
+    "best-practices/dashboard",
+
+
 
     // ===== Sharing Data =====
     { type: "html", value: "<b>Sharing Data<b>", className: "title" },
@@ -621,6 +641,7 @@ module.exports = {
           label: "User Authentication",
           items: [
             "docs/user-authentication",
+            "docs/two-factor-authentication",
             {
               type: "category",
               label: "SAML/SSO Authentication",
@@ -870,7 +891,7 @@ module.exports = {
     "as-code/aql/getting-started",
     "as-code/aql/learn-in-30-minutes",
     // Cheatsheet,
-    "as-code/amql/aql-basic-modeling",
+    // "as-code/amql/aql-basic-modeling",
     {
       type: "category",
       label: "Concepts",
@@ -896,6 +917,7 @@ module.exports = {
         "as-code/reference/metric-expression",
         "as-code/reference/datetime-literal",
         "as-code/reference/explore-expression",
+        "as-code/reference/aql-condition",
       ],
     },
     "as-code/reference/operator",

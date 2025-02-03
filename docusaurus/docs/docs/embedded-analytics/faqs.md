@@ -46,7 +46,44 @@ To solve this problem, please embed the iframe inside a webpage that is served w
 
 ## Would the embedded dashboards be mobile-friendly (responsive) when viewed outside of Holistics? 
 
-Yes. You can view our release note here: [New Feature: Mobile Responsive View](https://releases.holistics.io/jz4h92/new-feature-mobile-responsive-view)
+Yes, we offer a mobile-responsive view for embedded dashboards.
+
+## I received an error: “414 Request-URI Too-Large Error”
+
+This error occurs when the URI exceeds the browser's length limit. In Embedded Analytics, it usually happens if the token settings are too large, such as when using permission rules with many values in the `is` condition.
+
+To resolve this issue, Holistics provides you with an [API to shorten your embed token](/api#tag/Embed/operation/Embed_ShortenToken) as follows:
+
+### Step 1: Obtain a Shortened Token
+
+Submit a POST request to the appropriate URL for [your region's domain](/docs/data-centers#how-do-i-know-which-data-center-im-on): 
+
+```
+POST https://secure.holistics.io/api/v2/embed/<%= embed_code %>/shorten_token
+```
+
+**Request Body:**
+
+```json
+{
+	"token": "<%= token %>"
+}
+```
+
+**Expected Response:**
+
+```json
+{
+	"shortened_token": "the_shorten_embed_token"
+}
+```
+
+### Step 2: Use the Shortened Token
+
+Once you have received the `shortened_token`, use it as a regular token in your requests.
+```
+GET https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= shortened_token %>
+```
 
 ## I received an error: "To protect your security, us.holistics.io will not allow Firefox Developer Edition to display the page if another site has embedded it. To see this page, you need to open it in a new window." 
 

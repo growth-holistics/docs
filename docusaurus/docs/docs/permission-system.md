@@ -87,7 +87,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Data Model</b></td>
          </tr>
          <tr>
-            <td>Access Modeling 4.0</td>
+            <td>Access Development workspace</td>
             <td >❌</td>
             <td >❌</td>
             <td >✅</td>
@@ -174,9 +174,9 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td >CRUD folder and its child folders/reports/dashboards</td>
+            <td >Create, Update, Delete folder and its child folders/reports/dashboards</td>
             <td >❌</td>
-            <td >❌</td>
+            <td >✅ if the folder is shared with Edit permission</td>
             <td >✅</td>
             <td >✅</td>
          </tr>
@@ -187,7 +187,7 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td> Create dashboard</td>
             <td> ❌ </td>
-            <td> ✅ in private workspace only</td>
+            <td> ✅ in private workspace, or folder is shared with Edit permission</td>
             <td> ✅</td>
             <td> ✅</td>
          </tr>
@@ -205,7 +205,7 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td >Edit dashboard's meta data (title, description)</td>
             <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
+            <td >✅ If the user is the dashboard owner or is granted Edit permission</td>
             <td >✅</td>
             <td >✅</td>
          </tr>
@@ -219,21 +219,21 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td data-tip data-for="CRUD">CRUD filters</td>
             <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
+            <td >✅ If the user is the dashboard owner or is granted Edit permission</td>
             <td >✅ if its datasource / dataset is shared</td>
             <td >✅</td>
          </tr>
          <tr>
             <td data-tip data-for="CRUD" >CRUD widgets</td>
             <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
+            <td >✅ If the user is the dashboard owner or is granted Edit permission</td>
             <td >✅ if its datasource / dataset is shared</td>
             <td >✅</td>
          </tr>
          <tr>
             <td >Copy &amp; Move dashboard/widget</td>
             <td >❌</td>
-            <td >✅ in private workspace only</td>
+            <td >✅ in private workspace only, or shared Edit permission on dashboard & destination folder </td>
             <td >✅ between private and team workspace</td>
             <td >✅ between private and team workspace</td>
          </tr>
@@ -275,14 +275,14 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td >Edit Cache Settings</td>
             <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
+            <td >✅ if user is dashboard owner or is granted Edit permission</td>
             <td >✅</td>
             <td >✅</td>
          </tr>
          <tr>
             <td >Enable / disable Drill-through / Cross-filtering</td>
             <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
+            <td >✅ if user is dashboard owner (only 3.0 dashboard)</td>
             <td >✅</td>
             <td >✅</td>
          </tr>

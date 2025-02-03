@@ -1,6 +1,6 @@
 ---
 title: "Branch Management"
-description: "Learn how to manage code branch in AML Studio"
+description: "Learn how to manage code branch in Development workspace"
 sidebar_label: Branch Management
 ---
 

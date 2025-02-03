@@ -51,7 +51,7 @@ jobs:
     steps:
       - run:
           name: Install awxkit
-          command: pip3 install awxkit~=15.0.0
+          command: pip3 install awxkit
       - run:
           name: Prepare extra variables
           command: |

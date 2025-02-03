@@ -1,5 +1,5 @@
 ---
-title: "Model Relationship"
+title: "Build Relationship"
 description: "Holistics's Relationships feature visualizes connections between your data. Learn how to use this feature to gain valuable insights"
 ---
 
@@ -13,7 +13,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Admonition from '@theme/Admonition';
 
-Once you've created your data models, you can specify **how they should be joined together** by setting up Relationships.
+Once you've created your data models, you can specify **how they should be linked together** by setting up Relationships.
 
 This step is needed for Holistics to build the right SQL query when you combine fields from different models to create a report.
 
@@ -47,24 +47,83 @@ Once you define the relationships, Holistics shows you how the models are linked
 Please refer to [AML Relationship](/as-code/aml/relationship) to learn more about all available parameters and their example usage.
 :::
 
-In **Holistics 4.0**, a relationship can be defined **in a dataset**, **in a model** or **as separate relationship files**. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax.
+In **Holistics 4.0**, a relationship can be defined **within a dataset** or **as separate relationship files**. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax.
 
-- **Using the interactive UI to define Relationship:**
+### Define Relationship inside Dataset (using Interactive UI)
 
-  Note that the current UI only supports defining dataset-level relationships, so this UI will only appear in dataset files, i.e files ending with `.dataset.aml`.
+This option is only available inside a **[Dataset](/docs/datasets)**
 
-<video src="https://cdn.holistics.io/docs/relationship/add-relationship-40.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/relationship/add-relationship-40.mp4">download it</a>
-  and watch it with your favorite video player!
+<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
+  <source src="https://cdn.holistics.io/product/modeling-demo-relationship-creation-20250103-537.mp4" type="video/mp4" />
 </video>
 
+The generated AML syntax will be like below:
 
-- **Using AML syntax to define Relationship programmatically:**
+```typescript
+Dataset ecommerce {
 
-  You can define the relationship in a model file, or [define the relationship as a separate file](/as-code/aml/relationship#defining-reusable-relationship) or [directly inside the dataset file](/as-code/aml/relationship#defining-the-relationship-inside-the-dataset-file).
+  ...
 
-  Learn more about Relationship AML syntax by visiting [AML Relationship](/as-code/aml/relationship).
+  models: [
+    orders,
+    users,
+    order_items,
+    countries,
+    merchants,
+    products,
+    cities,
+    param_model
+  ]
+
+  relationships: [
+    relationship(order_items.order_id > orders.id, true),
+    relationship(order_items.product_id > products.id, true),
+    relationship(products.merchant_id > merchants.id, true),
+    relationship(merchants.city_id > cities.id, false),
+    relationship(orders.user_id > users.id, true),
+    relationship(users.city_id > cities.id, true),
+    relationship(cities.country_code > countries.code, true)
+  ]
+
+}
+```
+
+For more details, please refer to [Relationship in Dataset](/docs/relationships-in-dataset)
+
+### Define Relationship in a separated file (using AML syntax)
+
+You can define the relationship in a model file or [define the relationship as a separate file](/as-code/aml/relationship#defining-reusable-relationship).
+
+```typescript
+//Relationship defined in relationship file: relationships.aml
+
+Relationship order_items_products {
+  type: 'many_to_one'
+  from: FieldRef {
+    model: 'order_items'
+    field: 'product_id'
+  }
+  to: FieldRef {
+    model: 'products'
+    field: 'id'
+  }
+}
+```
+
+And then, when you want to add that relationship to the Dataset, simply reference the relationship name and indicate whether you want it enabled or disabled. 
+
+```typescript
+Dataset ecommerce {
+  ...
+  models: [order_items, products]
+  relationships: [
+    //highlight-next-line
+    relationship(order_items_products, true),
+  ]
+}
+```
+
+Learn more about Relationship AML syntax by visiting [AML Relationship](/as-code/aml/relationship).
 
 
 ## Automatic Relationship Creation

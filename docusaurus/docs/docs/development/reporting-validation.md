@@ -52,8 +52,8 @@ On the other hand, if you make changes to your dataset, you will need to fix the
 
 Changes that might cause this error:
 
-- Altering the dataset name in Data Modeling
-- Removing one of the existing datasets in Modeling 4.0.
+- Altering the dataset name in the Development workspace
+- Removing one of the existing datasets in Development workspace.
 
 For example, if you change your dataset name from `ecommerce` to `ecommerce_1` in your dataset file.
 
@@ -63,7 +63,7 @@ After clicking `Publish`, an error will be raised because there are reports crea
 
 You will need to either **fix the error** or **cancel the deployment** to continue.
 
-By clicking on Update, you will be able to update your widgets and point them to another dataset in Modeling.
+By clicking on Update, you will be able to update your widgets and point them to another dataset in Development.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v4/reporting-validation/replace-ds.png" width="864" height="750" />
 

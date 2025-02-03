@@ -29,7 +29,7 @@ In Holistics, a **Query Model** (or SQL Model) is a data model created from a SQ
 
 ## Create a Query Model
 
-To create a new query model, go to the AML Studio, click on the `+` symbol next to a folder, and select **Add Query Model**. A new screen will appear, and from here you can write the query of the model.
+To create a new query model, go to the Development, click on the `+` symbol next to a folder, and select **Add Query Model**. A new screen will appear, and from here you can write the query of the model.
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/modal-query-model.png" width="2398" height="1382"/> -->
 
@@ -80,7 +80,7 @@ Model model_name {
     label: 'Measure Name'
     type: 'number | date | datetime'
     definition: @sql {{#SOURCE.column_name}};;
-    aggregation_type: 'count | count_distinct | sum | avg'
+    aggregation_type: 'count | count distinct | sum | avg'
   }
 }
 ```
@@ -94,7 +94,7 @@ Please refer to [Query Model Persistence](/docs/persistence) document to learn m
 
 With this feature, you can execute the model's query at scheduled intervals, and store the result in a database table.
 
-To turn on Persistence for your AML Model, add `persistence` param to your query model:
+To turn on Persistence for your Model, add `persistence` param to your query model:
 
 ```jsx
   Model orders {
@@ -145,7 +145,7 @@ select field_1, field_2, calculation_1 from persisted_model_a
 
 :::info Pros & Cons
 - **Pros:** Reduce the amount of actual data scanned when you explore data from this model -> lighter load on your system, and shorter query time.
-- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results. (Flow-based persistence will be available in the future)
+- **Cons:** Data can be stale or persistence schedule between models can be mismatch, which produces wrong results.
 :::
 
 

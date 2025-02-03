@@ -13,10 +13,10 @@ Its responsibility is to **connect to your Data Warehouses**, **trigger queries*
 
 ## How to enable Holistics Canal
 
-:::tip Closed Beta
-Holistics Canal is now in Closed Beta!
+:::tip Open Beta
+Holistics Canal is now in Open Beta!
 
-If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will try to notify you with our new updates and Beta release!
+If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will try to notify you with our new updates!
 P.S. Make sure to mention the Database type that you would like Canal to support next. :wink:
 :::
 

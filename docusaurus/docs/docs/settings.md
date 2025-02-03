@@ -117,7 +117,7 @@ Non-admin members will see a maintenance notice upon logging in.
 
 ## Security Settings
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/security.png" width="2350" height="756" />
+<img alt="Security Settings" title="" src="https://cdn.holistics.io/product/settings-security-settings-20241210-474.png" width="861" height="393" />
 
 ### Login Mechanism 
 
@@ -125,7 +125,11 @@ You can choose to allow password-based login and/ or (just) Google login by sele
 
 ### Allow Support Impersonation
 
-Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation](customer-support/support-impersonation) doc.
+Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation doc](customer-support/support-impersonation).
+
+### Enforce Two-factor Authentication (2FA)
+
+Admins can enforce 2FA for password-based authentication across the entire organization by requiring all users to set it up. Learn more in the [Two-factor Authentication Enforcement doc](/docs/two-factor-authentication#enforcement).
 
 
 ## Single Sign On 

@@ -27,9 +27,20 @@ Currently, Holistics **has not implemented** an internal code review feature sim
 
 To make sure the changes must go through a review before publishing, you can use the **Branch Protection** feature of GitHub / GitLab. For example, in GitHub:
 
-1. Go to your GitHub repository, go to **Settings -> Branches -> Add branch protection rule**. Input `master` to the **Branch name pattern** field, and select any protection rule you need. **Require a pull request before merging** is a must.
+1. Go to **your GitHub repository**. After that: 
 
-   ![](https://cdn.holistics.io/product/modeling-branch-production-rule-20241030-353.png)
+   a. go to **Settings -> Branches -> Add branch protection rule**. 
+      ![add-branch-protection-rule](https://cdn.holistics.io/product/modeling-branch-protection-rule-20241120-413.png)
+
+   b. Input `master` to the **Branch name pattern** field, and select any protection rule you need. 
+      ![add-branch-name-pattern](https://cdn.holistics.io/product/modeling-add-branch-name-pattern-20241120-414.png)
+
+   c. Select **Require a pull request before merging** 
+      ![](https://cdn.holistics.io/product/modeling-branch-production-rule-20241030-353.png)
+
+   d. Select **Do not allow bypassing the above settings**
+      ![](https://cdn.holistics.io/product/modeling-code-review-not-bypassing-20241120-412.png)
+
 
 2. Now you will not be able to to publish to production without first creating a Pull Request (PR). In this step, you **must use option** `Create a merge commit` instead of `Squash and merge` or `Rebase and merge`. 
    
