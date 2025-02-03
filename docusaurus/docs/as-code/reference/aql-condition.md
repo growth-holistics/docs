@@ -5,9 +5,46 @@ description: "Leverage AQL Condition for advanced filtering use cases"
 
 ## Introduction
 
-The AQL Filter Expression feature is designed to enhance the querying capabilities of your analytics environment. 
+AQL Condition is an expression that lets you apply complex criteria to all metrics in your [explore](/as-code/reference/explore-expression). It follows the structure of the `condition` parameter in the **[where](/as-code/reference/where#definition)** function.
 
-It provides you with the flexibility to apply sophisticated filtering logic, enriching your ability to obtain precise insights from complex datasets.
+Here's an example of an explore with AQL metrics:
+
+```ts
+explore {
+  dimensions {
+      // your_dimensions
+  }
+  measures {
+    orders: total_orders | where(users.gender == 'female' or countries.name == 'Vietnam'),
+    revenue: revenue | where(users.gender == 'female' or countries.name == 'Vietnam')  ,
+    users: total_users | where(users.gender == 'female' or countries.name == 'Vietnam')
+  }
+  filters {
+    // your_condition
+  }
+}
+```
+
+With AQL Condition, you can streamline the explore like this:
+
+```ts
+explore {
+  dimensions {
+      // your_dimensions
+  }
+  measures {
+    orders: total_orders,
+    revenue: revenue,
+    users: total_users
+  }
+  filters {
+    //highlight-next-line
+    users.gender == 'female' or countries.name == 'Vietnam'
+  }
+}
+```
+
+This approach lets you easily apply advanced filtering to all metrics, helping you get accurate insights from complex data.
 
 For example, you will be able to do:
 
@@ -83,9 +120,9 @@ sellers.seller_gender == 'male'
 </video>
 
 
-And if you want your users to apply filter for the Gender of both Buyers and Sellers via Dashboard Filter, you can set up Query Parameter and use it inside AQL Filter Expression (like below) 
+And if you want your users to apply filter for the Gender of both Buyers and Sellers via Dashboard Filter, you can set up [Query Parameter](/docs/query-parameters) and use it inside AQL Filter Expression (like below) 
 
-- **(1) Create a Query Model**:
+- **(1) Create a Query Model to store your parameters**:
     
     ```tsx
     model param_model {
