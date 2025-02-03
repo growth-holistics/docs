@@ -1,14 +1,9 @@
 ---
 title: "Period-over-period Comparison"
-sidebar_label: "Period Comparison"
+sidebar_label: "Period-over-period Comparison"
 description: "Compare a time period with another time period easily with Holistics BI"
 slug: /docs/period-comparison
 ---
-
-:::info Alternative
-If you want more flexibility, check out our [Period Comparison Guide using AQL](/as-code/guides/aql-period-comparison.md).
-:::
-
 
 ## Introduction
 
@@ -25,9 +20,58 @@ For example, comparing sales of this year with the previous year:
 
 ## Set up
 
-Period Comparison can be set up both when you work with dashboards and dataset exploration, though the steps can be a bit different. We will go through each scenarios in the following sections.
+You can set up Period Comparison as part of a visualization, allowing users to see the comparison immediately when they visit the dashboard. Additionally, you can set up Period Comparison as a control on your dashboard, enabling users to interact with it for different timeframe comparisons.
 
-### When working dashboards
+### When exploring a dataset or building a visualization
+
+In the dataset exploration (or visualization editing) interface, there are two options to set up Period Comparison:
+
+1. Click on a measure/metric in the Settings and choose **Add calculation: Period-over-period comparison.**
+2. Turn on **Quick period comparison toggle** at the bottom of the Settings.
+
+*In all cases, we recommend using the first option.* Here's why:
+
+- The second option, the Quick Period Comparison toggle, is an early feature designed to support period-over-period (PoP) analysis. However, from customer feedback over time, we've found it to be limited in flexibility and customizability.
+- With our robust AQL foundation, the Period-over-period comparison calculation utilizes AQL's power and an intuitive UI to accommodate all use cases that the Quick Period Comparison cannot. For instance:
+<img alt="" title="" src="https://cdn.holistics.io/product/reporting-aqlpopvslegacypop-20250203-578.png" width="2022" height="706" />
+
+Please see below for detailed instructions for each option.
+
+**Period-over-period Comparison Calculation:**
+
+1. Input at least one measure/metric in your visualization.
+2. Click **Add calculation: Period-over-period comparison.**
+3. Choose one option from our quick suggestions, or select Custom to create your own.
+4. Adjust the field label, styling, or formatting as desired.
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/product/reporting-aqlpopdemo-20250203-577.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
+  </video>
+</figure>
+
+:::info Feature Prerequisites
+
+- **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
+- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](/as-code/aql/getting-started#enabling-aql).
+:::
+
+:::tip Alternative
+This is the built-in, UI-centric functionality to create period-over-period comparisons. Alternatively, you can use AQL expressions as detailed here: [Period Comparison Guide using AQL](/as-code/guides/aql-period-comparison).
+:::
+
+**Quick period comparison toggle:**
+
+1. Input at least one measure/metric in your visualization
+2. Toggle on **Quick Period Comparison** in Visualization Settings
+3. Select a date/time field to act as the **time dimension of the comparison**
+4. Select Comparison Type & Period to compare
+
+<figure class='video-container'>
+  <video src="https://cdn.holistics.io/docs/v3/pop/demo.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
+  </video>
+</figure>
+
+### When building a dashboard
 
 1. **On Dashboard**: Click on the **Add Control** button, and choose **Period Comparison**.
 2. **On the “Add Period Comparison” modal**:
@@ -44,21 +88,10 @@ Period Comparison can be set up both when you work with dashboards and dataset e
 
 
 :::info Notes
+- Currently, the Period Comparison control on dashboards is similar to the Quick period comparison toggle in the dataset exploration flow described above. We are working on an improved version for dashboards.
 - Each widget can be mapped to only one Dashboard Period Comparison at a time
 - If a widget already has Period Comparison in its settings, Dashboard Period Comparison will take precedence when you view it in dashboard mode. The widget's Period Comparison remains in tact, and will show when you Explore or Edit the widget.
 :::
-
-### When exploring datasets
-
-1. Select at least one measure/metric from dataset, or create an aggregation
-2. Toggle on **Period Comparison** in Visualization Settings
-3. Select a date/time field to act as the **time dimension of the comparison**
-4. Select Comparison Type & Period to compare
-
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/pop/demo.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
-  </video>
-</figure>
 
 ### For non-time series charts
 
@@ -163,14 +196,3 @@ In other words, Week 1 of this year may not be aligned with the days of Week 1 l
 For example, when comparing weekly Revenue of January  2021 and February 2021 with their previous 1 year. The Week Start Day is Monday.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/pop/yoy_by_week.png" width="545" height="229" />
-
-
-## On the Roadmap
-
-Below is the list of features that are to be implemented in the future:
-
-- Select preceding period
-- Compare more than two periods
-- Select Delta, Growth Rate, etc, between two values
-
-The order above is not our prioritized order. Feel free to reach out to us at support@holistics.io if you have any suggestions for improvement.
