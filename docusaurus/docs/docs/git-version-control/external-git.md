@@ -58,3 +58,28 @@ To make full use of your new setup with an external Git repository, you can take
 :::danger Important note
 You **should not modify the commit history** (for e.g., force push) via GitHub or GitLab since it could cause unexpected behavior in Holistics as our "git syncing actions" depend on the commit history.
 :::
+
+
+## Frequently Asked Questions 
+
+### 1. What happens if I unlink my connection to an external repository?
+
+![](https://cdn.holistics.io/product/modeling-unlink-external-git-20250203-580.png)
+
+Unlinking your external repository won’t delete your changes or break your project and dashboard. All changes and project logic are stored safely in our Internal System Repository. **You can unlink safely without affecting anything in Holistics**.
+
+### 2. Can I connect Holistics to an existing repository?
+
+Yes, you can connect Holistics to an existing repository if it:
+- Is empty, or
+- Has the same commit ancestor as the Holistics repository.
+
+This ensures compatibility between the repositories.
+
+### 3. How can I migrate my repository (for e.g., from GitHub to GitLab)?
+
+To migrate your repository:
+
+1. Import your project from the old repository to the new one (for example, from [GitHub to GitLab](https://docs.gitlab.com/ee/user/project/import/github.html))
+2. Unlink the current connection to the old repository.
+3. Connect to your new repository (in step 1).
