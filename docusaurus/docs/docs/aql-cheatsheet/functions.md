@@ -1,14 +1,20 @@
 ## select
 
 ### Syntax
+ 
+  ```tsx type="Original"
+  select(table, field1, [field2, ...])
+  ```
 
 
-select(table, field1, [field2, ...])
+  ```tsx type="Pipe"
+  table | select(field1, [field2, ...])
+  ```
 
 ### Description
 
 
-Selects the specified fields to be included in the query result.
+Run expressions (selecting a field or calculating a metric) over a table and return the result as a new table. The `select` function serves as an intermediate step for subsequent transformations. You should use table functions before `select` to filter data, and use metric functions after `select` to calculate the final result.
 
 ### Tags
 
@@ -16,37 +22,26 @@ Selects the specified fields to be included in the query result.
 AQL Function, Table Function
 
 ### Examples
-
  
-  ```tsx title="Selects the 'date' field from the 'sales_data' model."
+  ```tsx title="Selects date and return it as a table."
   sales_data | select(sales_data.date) 
   ```
-  
-
  
-  ```tsx title="Selects 'date' and 'amount' fields from the 'sales_data' model."
-  sales_data | select(sales_data.date, sales_data.amount) 
+  ```tsx title="Selects date and sales customer ID and return them as a table."
+  sales_data | select(sales_data.date, customer_data.id) 
   ```
   
-
  
-  ```tsx title="Filters customers older than 30, and selects 'name' and 'email' fields."
-  customer_data | filter(customer_data.age > 30) | select(customer_data.name, customer_data.email) 
+  ```tsx title="Counts the number of customers for each age group above 18 and return the result as a table."
+  customer_data | filter(customer_data.age > 18) | select(customer_data.age_group, customer_count: count(customer_data.id)) 
   ```
-  
-
- 
-  ```tsx title="Groups by 'product_id' and selects 'product_id' and 'total_sales' fields."
-  order_data | group(order_data.product_id) | select(order_data.product_id, order_data.total_sales) 
-  ```
-  
 
 ### Inputs
 
 
- - table (table: required): The input table expression to query from.
- - field1 (field: required): The first field to select from the table.
- - [field2, ...] (field: optional): Additional fields to select from the table.
+ - table (required): The input table expression to query from.
+ - field1 (required): The first field to select from the table.
+ - [field2, ...] (field: optional, repeatable): Additional fields to select from the table.
 
 ### Output
 
@@ -63,13 +58,20 @@ Returns a table with only the specified fields.
 
 ### Syntax
 
+  ```tsx type="Original"
+  group(table, field1, [field2, ...])
+  ```
 
-group(table, field1, [field2, ...])
+
+  ```tsx type="Pipe"
+  table | group(field1, [field2, ...])
+  ```
+
 
 ### Description
 
 
-Groups the result set by the specified field(s).
+Group data by one or multiple dimensions. The `group` function serves as an intermediate step for subsequent transformations, so you should always follow `group` with other table functions for further table processing, and metric functions for calculating the final result.
 
 ### Tags
 
@@ -78,36 +80,22 @@ AQL Function, Table Function
 
 ### Examples
 
- 
-  ```tsx title="Groups the sales data by the 'region' field."
-  sales_data | group(sales_data.region) 
+  ```tsx title="Counts the number of customers for each region and return the result as a table."
+  sales_data | group(sales_data.region) | select(sales_data.region, customer_count: count(customer_data.id))
   ```
-  
 
  
-  ```tsx title="Groups the sales data by 'region' and 'category' fields."
-  sales_data | group(sales_data.region, sales_data.category) 
-  ```
-  
-
- 
-  ```tsx title="Selects 'month' and 'sales', then groups by 'month'."
-  sales_summary | select(sales_summary.month, sales_summary.sales) | group(sales_summary.month) 
-  ```
-  
-
- 
-  ```tsx title="Filters orders greater than 500, and groups by 'customer_id'."
-  customer_orders | filter(customer_orders.amount > 500) | group(customer_orders.customer_id) 
+  ```tsx title="Counts the number of orders with more than 1 deliver attempts for each month."
+  orders | filter(orders.delivery_attempts > 1) | group(orders.month_no, orders.id) | count(orders.id)
   ```
   
 
 ### Inputs
 
 
- - table (table: required): The input table expression to group.
- - field1 (field: required): The first field to group by.
- - [field2, ...] (field: optional): Additional fields to group by.
+ - table (required): The input table expression to group.
+ - field1 (required): The first field to group by.
+ - [field2, ...] (optional, repeatable): Additional fields to group by.
 
 ### Output
 
@@ -124,13 +112,19 @@ Returns a table grouped by the specified fields.
 
 ### Syntax
 
+  ```tsx type="Original"
+  filter(table, condition1, [condition2, ...])
+  ```
 
-filter(table, condition1, [condition2, ...])
+
+  ```tsx type="Pipe"
+  table | filter(condition1, [condition2, ...])
+  ```
+
 
 ### Description
 
-
-Filters the result set to include only rows that satisfy the specified conditions.
+Return a subset of rows from a table that match one or more conditions. The `filter` function serves as an intermediate step for subsequent transformations, so you should always follow `filter` with other table functions for further table processing, and metric functions for calculating the final result.
 
 ### Tags
 
@@ -140,35 +134,22 @@ AQL Function, Table Function
 ### Examples
 
  
-  ```tsx title="Filters the sales data to include only records where the amount is greater than 1000."
-  sales_data | filter(sales_data.amount > 1000) 
+  ```tsx title="Count the number of sales records with amount greater than 1000."
+  sales_data | filter(sales_data.amount > 1000) | count(sales_data.id) 
   ```
-  
 
  
-  ```tsx title="Filters employees who are in HR department and older than 30 years."
-  employee_data | filter(employee_data.department == 'HR', employee_data.age > 30) 
-  ```
-  
-
- 
-  ```tsx title="Selects 'product_id' and 'price', then filters products with price less than 50."
-  product_data | select(product_data.product_id, product_data.price) | filter(product_data.price < 50) 
-  ```
-  
-
- 
-  ```tsx title="Groups by 'date', then filters for dates with more than 100 visits."
-  visit_data | group(visit_data.date) | filter(visit_data.count > 100) 
+  ```tsx title="Filters employees who are in HR department, older than 30 years, and return the result as a table."
+  employee_data | filter(employee_data.department == 'HR', employee_data.age > 30) | select(employee_data.department, employee_data.employee_id)
   ```
   
 
 ### Inputs
 
 
- - table (table: required): The input table expression to filter.
- - condition1 (condition: required): The first condition to apply in the filter.
- - [condition2, ...] (condition: optional): Additional filter conditions.
+ - table (required): The input table expression to filter.
+ - condition1 (required): The first condition to apply in the filter.
+ - [condition2, ...] (optional, repeatable): Additional filter conditions.
 
 ### Output
 
@@ -185,13 +166,21 @@ Returns a table with rows that satisfy the filter conditions.
 
 ### Syntax
 
+  ```tsx type="Original"
+  unique(dimension, [dimension2, ...])
+  ```
 
-unique(table, field1, [field2, ...])
+
+  ```tsx type="Pipe"
+unique(dimension1, [dimension2, ...])
+  ```
+
 
 ### Description
 
 
-Returns the unique values of the specified field(s).
+Return a new table with all unique combination of values in the specified dimensions. It is similar to `group` but without the need to specify a source table. The difference is that `group` will only return combination of values that exist with respect to the source table, while `unique` will choose the source table with the most number of rows.
+
 
 ### Tags
 
@@ -201,40 +190,82 @@ AQL Function, Table Function
 ### Examples
 
  
-  ```tsx title="Returns unique countries from the 'customer_data' model."
-  customer_data | unique(customer_data.country) 
+  ```tsx title="Returns unique countries as a table."
+  unique(customer_data.country) 
   ```
-  
 
  
-  ```tsx title="Returns unique combinations of 'category' and 'brand'."
-  product_catalog | unique(product_catalog.category, product_catalog.brand) 
-  ```
-  
+  ```tsx title="Returns the total product by product category as a table."
+  unique(products.name) | select(products.name, count(products.id))
 
- 
-  ```tsx title="Filters shipped orders, then retrieves unique product IDs."
-  order_data | filter(order_data.status == 'shipped') | unique(order_data.product_id) 
   ```
-  
 
- 
-  ```tsx title="Groups by 'year', then retrieves unique years."
-  sales_data | group(sales_data.year) | unique(sales_data.year) 
-  ```
   
 
 ### Inputs
 
-
- - table (table: required): The input table expression to retrieve unique values from.
- - field1 (field: required): The field to get unique values from.
- - [field2, ...] (field: optional): Additional fields to get unique values from.
+ - dimension (required): The field to get unique values from.
+ - [dimension2, ...] (optional, repeatable): Additional fields to get unique values from.
 
 ### Output
 
 
 Returns a table with unique values of the specified fields.
+
+### Learn more
+
+[Learn more](/as-code/reference/unique)
+
+## top
+
+### Syntax
+
+  ```tsx type="Original"
+  top(n, dimension, by: [measure_expr, ...], logic: logic)
+  ```
+
+
+  ```tsx type="Pipe"
+  top(n, dimension, by: [measure_expr, ...], logic: logic)
+  ```
+
+
+### Description
+
+
+Return a new table with all unique combination of values in the specified dimensions. It is similar to `group` but without the need to specify a source table. The difference is that `group` will only return combination of values that exist with respect to the source table, while `unique` will choose the source table with the most number of rows.
+
+
+### Tags
+
+
+AQL Function, Table Function
+
+### Examples
+
+ 
+  ```tsx title="Returns the top 10 users by order count."
+top(10, users.name, by: count(orders.id))
+  ```
+
+ 
+  ```tsx title="Returns the top 10 users by order count and average age."
+top(10, users.name, by: count(orders.id), by: average(users.age))
+  ```
+
+  
+
+### Inputs
+
+ - n (required): the number of top values to return.
+ - dimension (required): a fully-qualified reference to a dimension. The output table will have one row for each top value of the specified dimension.
+ - by (required, repeatable): A measure that is used for ranking. The top rows are determined by the specified measure, in descending order. E.g. `top(10, users.name, by: count(orders.id))`
+ - logic (optional): The logic to use for ranking. Default to 'skip'. To use 'dense' logic, use `logic: 'dense'`. E.g. `top(10, users.name, by: count(orders.id), logic: 'dense')`
+
+### Output
+
+A new table with one row for each top value of the specified dimension.
+
 
 ### Learn more
 
