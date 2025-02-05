@@ -14,7 +14,7 @@
 ### Description
 
 
-Run expressions (selecting a field or calculating a metric) over a table and return the result as a new table. The `select` function serves as an intermediate step for subsequent transformations. You should use table functions before `select` to filter data, and use metric functions after `select` to calculate the final result.
+Select fields or evaluate expressions over a table and return the result as a new table. The `select` function serves as an intermediate step for subsequent transformations. You should use table functions before `select` to process data, and use metric functions after `select` to calculate the final result.
 
 ### Tags
 
