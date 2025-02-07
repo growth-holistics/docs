@@ -271,6 +271,8 @@ module.exports = {
         },
         "docs/actions",
         "docs/date-drills",
+        "docs/view-underlying-data",
+        "docs/drill-down",
         "docs/drill-through",
         'docs/ad-hoc-fields',
         {
