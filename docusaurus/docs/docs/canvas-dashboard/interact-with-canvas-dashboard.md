@@ -38,7 +38,6 @@ You can find useful information about your dashboard by hovering on the 🛈 ico
   <source src="https://cdn.holistics.io/product/reporting-dashboard-metadata-20241016-326.mp4" type="video/mp4" />
 </video>
 
-
 Admins can hide the metadata in case of security risks. Find the `Enable Dashboard Metadata` option in `Organization Settings` > `General Settings`.
 
 ## Dashboard Settings & Options
@@ -50,12 +49,13 @@ Click on the **...** symbol to view more options:
 - **Pin to Org Homepage**: Pin the dashboard to the organization homepage. For more information, please refer to the [Pin Dashboards to Homepage](/docs/canvas-dashboard/interact-with-canvas-dashboard#pin-dashboards-to-homepage).
 - **Move to**: Move your dashboard to another folder. Note that Canvas Dashboard can only be moved within the public workspace.
 
-## Disable dashboard autoruns
+## Disable Dashboard Auto-run
 
 Holistics Dashboards, by default, automatically run its widgets when a user visits the Dashboard. Sometimes this is not a desirable behavior, since auto-run dashboards will:
 - cost the user unnecessary wait time
 - yield unnecessary load on your Data Warehouse
 - spawn unnecessary jobs that occupy your [Job Workers](/docs/job-queues-and-workers)
+
 
 To disable this behavior:
 
