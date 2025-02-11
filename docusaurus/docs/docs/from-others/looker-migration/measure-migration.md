@@ -17,7 +17,7 @@ description: "Learn how Looker Measure and Holistics Measure are different on ea
 | hidden | Hide a measure in the Explore page | ✅ Yes | Via `hidden: true` |
 | filters__all | | ❌ No | No direct equivalent in Holistics |
 | sql_distinct_key | | ❌ No | No direct equivalent in Holistics |
-| html | | ❌ Yes | See [Holistics Actions](https://docs.holistics.io/docs/actions#defining-the-url-example), for example: `@aql concat('https://organization.zendesk.com/api/v2/tickets/', ticket.id) ;;` |
+| html | | ✅ Yes | See [Holistics Actions](https://docs.holistics.io/docs/actions#defining-the-url-example), for example: `@aql concat('https://organization.zendesk.com/api/v2/tickets/', ticket.id) ;;` |
 | links | | ❌ No | No direct equivalent in Holistics |
 | group_item_label | | ❌ No | No direct equivalent in Holistics |
 | alias | | ❌ No | No direct equivalent in Holistics |
