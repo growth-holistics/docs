@@ -25,11 +25,20 @@ Looker's explore feature is a SQL generation interface that creates a series of 
 
 This means that, even when you only select fields in `users` view (via Field Picker UI), Looker will always generate the SQL starting from `order_items` to `users` via your specified joins.
 
-[Screen Recording 2025-01-14 at 11.59.21.mov](https://prod-files-secure.s3.us-west-2.amazonaws.com/33813f80-b032-46c8-9f05-eb8db1160d6d/a5913ee4-3b9c-4883-90fa-321ec4e3fd59/Screen_Recording_2025-01-14_at_11.59.21.mov)
+<video src="https://cdn.holistics.io/product/modeling-looker-root-model-20250211-614.mp4" width="100%" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/product/modeling-looker-root-model-20250211-614.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
+
 
 In Holistics, the table in the from clause is dynamic based on which fields are selected in the our Explore UI
 
-[Screen Recording 2025-01-14 at 12.04.15.mov](https://prod-files-secure.s3.us-west-2.amazonaws.com/33813f80-b032-46c8-9f05-eb8db1160d6d/c2a3bc30-f5ce-4843-aa28-2bc45b22ceac/Screen_Recording_2025-01-14_at_12.04.15.mov)
+<video src="https://cdn.holistics.io/product/modeling-holistics-dynamic-root-model-20250211-615.mp4" width="100%" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://cdn.holistics.io/product/modeling-holistics-dynamic-root-model-20250211-615.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ### **Relationships over Joins**
 

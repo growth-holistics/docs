@@ -3,7 +3,7 @@ title: "Looker Dimension vs Holistics Dimension"
 description: "Learn how Looker Dimension and Holistics Dimension are different on each other, and how to convert from Looker dimension to Holistics dimnesion"
 ---
 
-## LookML vs Holistics AMQL Dimension Parameters Comparison
+## Table Comparison
 
 | LookML Parameter | Purpose | Supported in Holistics | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
