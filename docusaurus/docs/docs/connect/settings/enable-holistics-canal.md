@@ -21,13 +21,14 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
     <thead style={{ background: "#009F6F", color: "white" }}>
       <tr>
         <th>&nbsp;</th>
-        <th style={{ width: 200 }}>PostgreSQL</th>
-        <th style={{ width: 200 }}>Redshift</th>
-        <th style={{ width: 200 }}>BigQuery</th>
-        <th style={{ width: 200 }}>Snowflake</th>
-        <th style={{ width: 200 }}>Mysql</th>
-        <th style={{ width: 200 }}>Amazon Athena</th>
-        <th style={{ width: 200 }}>Microsoft SQL Server</th>
+        <th style={{ 'min-width': 150 }}>PostgreSQL</th>
+        <th style={{ 'min-width': 150 }}>Redshift</th>
+        <th style={{ 'min-width': 150 }}>BigQuery</th>
+        <th style={{ 'min-width': 150 }}>Snowflake</th>
+        <th style={{ 'min-width': 150 }}>Mysql</th>
+        <th style={{ 'min-width': 150 }}>Amazon Athena</th>
+        <th style={{ 'min-width': 150 }}>Microsoft SQL Server</th>
+        <th style={{ 'min-width': 150 }}>ClickHouse</th>
       </tr>
     </thead>
     <tbody>
@@ -40,6 +41,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>️🆕 Beta</td>
         <td>🆕 Beta</td>
         <td>🆕 Beta</td>
+        <td>🆕 Beta</td>
       </tr>
       <tr>
         <td><b>Officially Supported Version</b></td>
@@ -50,9 +52,11 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>Mysql 8.0, 8.4, 9.1<br/>(not end-of-life)</td>
         <td></td>
         <td>SQL Server 2016 or later<br/>(not end-of-life)</td>
+        <td>See ClickHouse's<br/><a href="https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md" target="_blank">Supported Versions</a></td>
       </tr>
       <tr>
         <td><b>Connection Pooling</b></td>
+        <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
@@ -67,6 +71,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>❌ No</td>
         <td>❌ No</td>
         <td>✅ Yes</td>
+        <td>❌ No</td>
         <td>❌ No</td>
         <td>❌ No</td>
         <td>❌ No</td>
@@ -103,6 +108,10 @@ Please make sure to read through these notes before enabling Holistics Canal.
 * See [Number precision](#number-precision) below.
 #### SQL Server
 * Holisitics Canal might still work with older versions like SQL Server 2014, but it is not guaranteed because those versions are end-of-life ([ref](https://learn.microsoft.com/en-us/sql/sql-server/end-of-support/sql-server-end-of-support-overview?view=sql-server-ver16#lifecycle-dates))
+#### ClickHouse
+* Holistics Canal connects to ClickHouse using its **native protocol**, which is accessible at **port 9000** (without SSL/TLS) or **port 9440** (with SSL/TLS) [by default](https://clickhouse.com/docs/en/guides/sre/network-ports).
+* Holistics Canal does **not** support using [`FORMAT` clause](https://clickhouse.com/docs/en/sql-reference/statements/select/format). Using `FORMAT` clause in your queries would result in errors.
+
 #### Unsupported Databases:
 * If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
 
