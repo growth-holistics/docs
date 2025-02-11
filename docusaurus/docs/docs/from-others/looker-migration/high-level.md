@@ -13,15 +13,15 @@ In principle, a single view in Looker corresponds to a model in Holistics, while
 
 However, there are certain nuances that prevent them from being exactly equivalent on a conceptual level, which I will clarify with an example later on.
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/33813f80-b032-46c8-9f05-eb8db1160d6d/2155d74c-a966-4f1a-a59b-5ee024072aee/image.png)
+![Looker View to Holistics Models](https://cdn.holistics.io/product/modeling-looker-view-holistics-model-20250211-611.png)
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/33813f80-b032-46c8-9f05-eb8db1160d6d/0569f738-6db0-4ed6-9e09-b0dd7b2513fc/image.png)
+![Looker Explore to Holistics Dataset](https://cdn.holistics.io/product/modeling-looker-explore-holistics-dataset-20250211-610.png)
 
 ### **Dynamic Root Models vs. Root Models**
 
 Looker's explore feature is a SQL generation interface that creates a series of JOINs based on the fields you select. The first table in the FROM clause of the generated query represents the initial view in Looker’s explore (or in Holistics, we call it root model).
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/33813f80-b032-46c8-9f05-eb8db1160d6d/b048c24a-68d2-4661-aa68-c3fc39b88d44/image.png)
+![Looker root model](https://cdn.holistics.io/product/modeling-looker-root-model-20250211-612.png)
 
 This means that, even when you only select fields in `users` view (via Field Picker UI), Looker will always generate the SQL starting from `order_items` to `users` via your specified joins.
 
@@ -35,7 +35,7 @@ In Holistics, the table in the from clause is dynamic based on which fields are 
 
 A key distinction between Looker and Holistics lies in how they handle joins. Holistics uses relationships to automatically generate appropriate joins, whereas Looker requires users to pre-define the joins in advance within their explores.
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/33813f80-b032-46c8-9f05-eb8db1160d6d/a89740a7-4ee4-40d7-9111-7010b19fce10/image.png)
+![Relationships over Joins](https://cdn.holistics.io/product/modeling-relationship-over-join-20250211-613.png)
 
 ## **Step-by-Step Migration Process**
 
@@ -45,7 +45,7 @@ List down all the objects that you want to replicate in Holistics (views, explor
 
 ### Create Holistics Models from Looker Views
 
-**#### Table View**
+**Table View**
 
 For example, you have a Looker view like below
 
@@ -113,7 +113,7 @@ Model countries {
 
 Unlike Looker, Holistics incorporates the data source directly within its model, allowing you to preview data from the model itself. In contrast, Looker requires adding the view to an explore for data preview.
 
-**#### Derived View**
+**Derived View**
 
 If you have the derived view built from a SQL, like below
 
