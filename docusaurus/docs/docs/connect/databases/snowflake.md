@@ -143,7 +143,7 @@ First, make sure that you have already [configured key-pair authentication for y
 
 Then, fill in the **Private Key** of your Snowflake User that you have already generated.
 
-<img alt="connections-snowflake-canal-key-pair" title="connections-snowflake-canal-key-pair" src="https://cdn.holistics.io/product/modeling-snowflake-key-pair-authen-20250212-616.png" width="1182" height="2075" style={{ maxWidth: 600 }} />
+<img alt="connections-snowflake-canal-key-pair" title="connections-snowflake-canal-key-pair" src="https://cdn.holistics.io/product/modeling-snowflake-key-pair-authentication-20250212-617.png" width="1182" height="2075" style={{ maxWidth: 600 }} />
 
 
 ### Step 3: Timezone Setup for Timezone Settings feature
