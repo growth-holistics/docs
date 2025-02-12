@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 ## High-level Comparison
 
-Looker View represents a database table or a derived table. In Holistics, this is equivalent to a [TableModel or QueryModel](/as-code/aml/model)
+Looker View represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/as-code/aml/model)
 
 <Tabs defaultValue="looker"
 values={[
@@ -21,22 +21,18 @@ values={[
 ```tsx
 view: countries {
   sql_table_name: ecommerce.countries ;;
-
   dimension: code {
     type: string
     sql: ${TABLE}.code ;;
   }
-
   dimension: continent_name {
     type: string
     sql: ${TABLE}.continent_name ;;
   }
-
   dimension: name {
     type: string
     sql: ${TABLE}.name ;;
   }
-
   measure: count {
     type: count
     drill_fields: [name, continent_name]
@@ -53,7 +49,7 @@ Model countries {
   type: 'table'
   label: 'Countries'
   data_source_name: 'demodb'
- 
+
   dimension code {
     label: 'Code'
     type: 'text'
@@ -69,7 +65,7 @@ Model countries {
     type: 'text'
     definition: @sql {{ #SOURCE.continent_name }};;
   }
-  
+
   measure count {
 	  label: 'Count'
 	  type: 'number'
@@ -178,8 +174,22 @@ Model customer_order_summary {
 
 </Tabs>
 
+## Detailed Comparison
 
-## Details Comparison
+<div class="table-condensed" />
 
-| LookML Parameter | Purpose | Supported in Holistics | Holistics Equivalent & Implementation |
+| LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
+| sql_table_name | Specify the schema and table name for the View | ✅ | - `data_source_name`: for specifying the data source name<br/>- `table_name`: for specifying the table name in TableModel<br/>- Holistics supports dynamic data source as well as schema, see [Dynamic DataSource](docs/embedded-analytics/dynamic-data-sources)|
+| dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker-migration/dimension-migration) |
+| measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker-migration/measure-migration) |
+| dimension_group | | ❌ | |
+| derived_table | A table based on a query | ✅ | [Query Model](/as-code/aml/model) |
+| sets | Group of fields with a name for reusability | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: [Constant, Function, Extend and String Interpolation](/as-code/aml/constant) |
+| drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/drill-through), but we haven't supported field-level control yet |
+| extend | Build a new View based on an existing View | ✅ | [Extend](/as-code/aml/extend) |
+| parameter, filter for Templated filters | Pass a user selection value via a filter to the SQL query | ✅ | [Query Parameter](/docs/query-parameters) |
+| extension | Force using `extends` on a view | ❌ | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
+| fields_hidden_by_default | Hide fields by default | ❌ | Holistics doesn't support this exact concept but we can [extend](/as-code/aml/extend#override-nested-properties) a Model to hide fields |
+| suggestions | | ❌ ||
+| required_access_grants | | ❌ ||
