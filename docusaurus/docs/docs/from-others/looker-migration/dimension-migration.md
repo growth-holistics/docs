@@ -1,5 +1,5 @@
 ---
-title: "Looker Dimension vs Holistics Dimension"
+title: "— Dimensions"
 description: "Learn how Looker Dimension and Holistics Dimension are different on each other, and how to convert from Looker dimension to Holistics dimnesion"
 ---
 
