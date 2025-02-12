@@ -66,9 +66,9 @@ module.exports = {
           type: "category",
           label: "Looker Migration Guides",
           items: [
-            "docs/from-others/looker-migration/views-migration",
-            "docs/from-others/looker-migration/dimension-migration",
-            "docs/from-others/looker-migration/measure-migration",
+            { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "Views" },
+            { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "— Dimensions" },
+            { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "— Measure" },
           ]
         }
         // "docs/from-others/from-tableau",
