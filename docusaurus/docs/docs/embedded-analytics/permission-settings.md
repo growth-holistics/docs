@@ -33,20 +33,20 @@ In general, the generated code with have this structure:
 
 ```jsx
 permissions = {
-  "row_based": [
-    {
-      "path": {
-        "dataset": "dataset_name"
-        "model": "model_name"
-        "field": "field_name"
-      },
-      "operator": "expected_operator",
-      "modifier": null,
-      "values": [
-        "your_expected_value"
-      ]
-    }
-  ]
+	"row_based": [
+		{
+			"path": {
+				"dataset": "dataset_name"
+				"model": "model_name"
+				"field": "field_name"
+			},
+			"operator": "expected_operator",
+			"modifier": null,
+			"values": [
+				"your_expected_value"
+			]
+		}
+	]
 }
 ```
 
@@ -76,28 +76,28 @@ country = []
 cities = []
 
 if (current_user().email == "vn_manager@ecommerce.com") {
-    country = ['Vietnam']
+	country = ['Vietnam']
 } else if (current_user().email = "consultant@ecommerce.com") {
-		country = ['Vietnam']
-		cities = ['Ha Noi']
+	country = ['Vietnam']
+	cities = ['Ha Noi']
 }
 
 permissions = {
     row_based: [
     {
         path: {
-          "dataset": "ecommerce"
-          "model": "ecommerce_countries"
-          "field": "country_name"
+			"dataset": "ecommerce"
+			"model": "ecommerce_countries"
+			"field": "country_name"
         },
         operator: 'is',
         values: country
     },
     {
         path: {
-          "dataset": "ecommerce"
-          "model": "ecommerce_cities"
-          "field": "city_name"
+			"dataset": "ecommerce"
+			"model": "ecommerce_cities"
+			"field": "city_name"
         },
         operator: 'is',
         values: cities
