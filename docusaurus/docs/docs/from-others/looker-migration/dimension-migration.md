@@ -3,7 +3,100 @@ title: "Dimensions"
 description: "Learn how Looker Dimension and Holistics Dimension are different on each other, and how to convert from Looker dimension to Holistics dimnesion"
 ---
 
-## Table Comparison
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+## High-level Comparison
+
+<Tabs defaultValue="looker"
+values={[
+  {label: "Looker Dimension", value: 'looker'},
+  {label: "Holistics Dimension", value: 'holistics'}
+]}>
+
+<TabItem value = "looker">
+
+```tsx
+view: countries {
+
+  dimension: first_name {
+    label: "First Name"
+    description: "First Name of User"
+    type: string  // can be number, string, time, yesno, etc.
+    hidden: no 
+    sql: ${TABLE}.first_name ;;
+  }
+
+  dimension: last_name {
+    label: "Last Name"
+    description: "Last Name of User"
+    type: string  // can be number, string, time, yesno, etc.
+    hidden: no 
+    sql: ${TABLE}.last_name ;;
+  }
+
+  dimension: full_name {
+    label: "User Full Name"
+    description: "Full Name of User"
+    type: string  // can be number, string, time, yesno, etc.
+    hidden: no 
+    sql: CONCAT(${first_name}, ' ', ${last_name}) ;;
+  }
+
+}
+```
+
+</TabItem>
+
+<TabItem value = "holistics">
+
+```tsx
+Model users {
+  // Other properties of a model
+
+  dimension first_name {
+    label: 'First Name'
+    description: 'First Name of User'
+    type: 'text'      // string in LookML converts to 'text' in Holistics
+    hidden: false
+    definition: @sql {{ #SOURCE.first_name }};;   // ${TABLE} becomes #SOURCE in Holistics
+  }
+
+  dimension last_name {
+    label: 'Last Name'
+    description: 'Last Name of User'
+    type: 'text'      // string in LookML converts to 'text' in Holistics
+    hidden: false
+    definition: @sql {{ #SOURCE.last_name }};;   // ${TABLE} becomes #SOURCE in Holistics
+  }
+
+  // using SQL in the definition of field
+  dimension full_name {
+    label: 'Full Name'
+    description: 'Full Name of User'
+    type: 'text'      
+    hidden: false
+    definition: @sql CONCAT( {{ first_name }}, ' ', {{ last_name }} );;  // ${dimension_name} becomes {{ dimension_name }} in Holistics
+  }
+
+  // using AQL in the definition of field
+  dimension full_name {
+    label: 'Full Name'
+    description: 'Full Name of User'
+    type: 'text'      
+    hidden: false
+    definition: @aql concat(users.first_name , ' ', users.first_name);; 
+  }
+}
+
+```
+
+</TabItem>
+
+
+</Tabs>
+
+## Detailed Comparison
 
 | LookML Parameter | Purpose | Supported in Holistics | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
@@ -44,61 +137,3 @@ description: "Learn how Looker Dimension and Holistics Dimension are different o
 | `map_layer_name` | Specifies custom map for geographic data | ❌ No | No direct equivalent in Holistics |
 | `html` | Modifies HTML output using Liquid templating | ❌ No | No direct equivalent in Holistics |
 | `required_fields` | Requires additional fields when this field is chosen | ❌ No | No direct equivalent in Holistics |
-
-## Special Notes for Time-Based Dimensions:
-1. In LookML, time-based dimensions often use dimension groups with timeframes
-2. Holistics handles time dimensions through standard dimensions with specific timeframe configurations
-3. LookML's timeframe options are more extensive than Holistics
-4. Example of Holistics time dimension:
-
-```ts
-dimension order_date {
-  type: 'date'
-  timeframe: ['raw', 'date', 'week', 'month', 'quarter', 'year']
-  definition: @sql {{ #SOURCE.created_at }};;
-}
-```
-
-## Holistics Time Dimension Specific Features:
-- Supports basic time intervals (raw, hour, date, week, month, quarter, year)
-- Time conversion is handled at the database level rather than the semantic layer
-- Does not support as many specialized time functions as LookML
-- Time formatting is generally handled through standard SQL date functions
-
-## Key Differences in Syntax:
-
-### LookML Basic Dimension:
-
-```ts
-dimension: field_name {
-  type: number
-  sql: ${TABLE}.field_name ;;
-  label: "User Friendly Name"
-}
-```
-
-### Holistics AMQL Basic Dimension:
-```ts
-dimension field_name {
-  type: 'number'
-  definition: @sql {{ #SOURCE.field_name }};;
-  label: 'User Friendly Name'
-}
-```
-
-## Notable Differences:
-1. Holistics uses `definition` instead of `sql` for defining the field expression
-2. Holistics requires string values to be in quotes
-3. Holistics uses `@sql` or `@aql` tags to specify the query language
-4. Holistics doesn't support many of LookML's advanced features like drill_fields and actions
-5. LookML uses `${TABLE}` reference while Holistics uses `{{ #SOURCE }}`
-6. Holistics focuses on simpler, more streamlined dimension definitions
-7. LookML has more built-in features for enterprise BI functionality
-
-## Syntax Differences:
-- LookML uses `;;` at the end of SQL statements
-- Holistics uses `;;` at the end of definitions
-- LookML uses `${TABLE}` for table references
-- Holistics uses `{{ #SOURCE }}` for source references
-- LookML type values don't require quotes
-- Holistics type values must be quoted ('text', 'number', etc.)

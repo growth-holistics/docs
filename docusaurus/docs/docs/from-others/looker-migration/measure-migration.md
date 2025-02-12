@@ -3,7 +3,10 @@ title: "Measures"
 description: "Learn how Looker Measure and Holistics Measure are different on each other, and how to convert from Looker measure to Holistics measure"
 ---
 
-## Table Comparison
+## High-level Comparison
+
+
+## Detailed Comparison
 
 | LookML Parameter | Purpose | Supported in Holistics | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|

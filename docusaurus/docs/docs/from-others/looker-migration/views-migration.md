@@ -6,6 +6,8 @@ description: "Learn how Looker View and Holistics Model are different on each ot
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+## High-level Comparison
+
 Looker View represents a database table or a derived table. In Holistics, this is equivalent to a [TableModel or QueryModel](/as-code/aml/model)
 
 <Tabs defaultValue="looker"
