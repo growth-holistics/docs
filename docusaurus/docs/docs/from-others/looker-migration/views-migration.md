@@ -193,3 +193,5 @@ Model customer_order_summary {
 | fields_hidden_by_default | Hide fields by default | ❌ | Holistics doesn't support this exact concept but we can [extend](/as-code/aml/extend#override-nested-properties) a Model to hide fields |
 | suggestions | | ❌ ||
 | required_access_grants | | ❌ ||
+| sql_create | Custom Data Definition Language (DDL) for persistent derived tables | ✅ | [Custom Persistence DDL](docs/persistence#persistence-table-optimizations)
+(*) Looker Parameters that are not mentioned in this table are generally not supported
