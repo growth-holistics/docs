@@ -563,3 +563,25 @@ html[data-theme="dark"] {
 .navbar-item-no-icon svg {
   display: none;
 }
+
+/* Condensed table style, to use this on your markdown table:
+
+<div class="table-condensed" />
+
+| ... your markdown table ... |
+
+Note there is a newline between the div and the table, this is important, don't remove it.
+*/
+
+div.table-condensed + table {
+  font-size: 14px;
+}
+
+div.table-condensed + table th,
+div.table-condensed + table td {
+  padding: 0.5rem 0.75rem;
+}
+
+div.table-condensed + table thead tr th {
+  font-weight: 600;
+}
