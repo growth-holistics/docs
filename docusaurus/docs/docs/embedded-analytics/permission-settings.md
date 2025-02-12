@@ -36,8 +36,8 @@ permissions = {
 	"row_based": [
 		{
 			"path": {
-				"dataset": "dataset_name"
-				"model": "model_name"
+				"dataset": "dataset_name",
+				"model": "model_name",
 				"field": "field_name"
 			},
 			"operator": "expected_operator",
@@ -86,8 +86,8 @@ permissions = {
     row_based: [
     {
         path: {
-			"dataset": "ecommerce"
-			"model": "ecommerce_countries"
+			"dataset": "ecommerce",
+			"model": "ecommerce_countries",
 			"field": "country_name"
         },
         operator: 'is',
@@ -95,8 +95,8 @@ permissions = {
     },
     {
         path: {
-			"dataset": "ecommerce"
-			"model": "ecommerce_cities"
+			"dataset": "ecommerce",
+			"model": "ecommerce_cities",
 			"field": "city_name"
         },
         operator: 'is',
