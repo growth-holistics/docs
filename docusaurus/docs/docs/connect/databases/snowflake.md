@@ -83,9 +83,6 @@ Optionally, add in the `ON FUTURE` keyword to persist `GRANT` statements on 
     ```
 
 #### Configure Key-pair Authentication for Snowflake User
-:::caution Notice
-Currently, Snowflake key-pair authentication is **only available when** [Holistics Canal is enabled](/docs/connect/settings/enable-holistics-canal).
-:::
 
 To use [Snowflake key pair authentication](https://docs.snowflake.com/en/user-guide/key-pair-auth) for **enhanced authentication security**, follow these additional steps to configure your Snowflake User:
 1. Generate your key pair
@@ -141,18 +138,12 @@ GRANT ALL ON SCHEMA "HOLISTICS_DERIVED_MODEL" TO ROLE "HOLISTICS_ROLE";
 Now you can start using Holistics to import, transform, and model data in your Snowflake data warehouse.
 
 #### Configure Key-pair Authentication in Holistics Data Source
-:::caution Notice
-Currently, Snowflake key-pair authentication is **only available when** [Holistics Canal is enabled](/docs/connect/settings/enable-holistics-canal).
-:::
 
 First, make sure that you have already [configured key-pair authentication for your Snowflake User](#configure-key-pair-authentication-for-snowflake-user).
 
-Then, follow these steps to configure your Holistics Data Source:
-1. Because [Holistics Canal](/docs/connect/settings/enable-holistics-canal) is still in Beta, you need to manually enable it first. Click **Advanced Holistics Settings**
-2. Check **Enable Holistics Canal**
-3. Fill in the **Private Key** of your Snowflake User that you have already generated.
+Then, fill in the **Private Key** of your Snowflake User that you have already generated.
 
-<img alt="connections-snowflake-canal-key-pair" title="connections-snowflake-canal-key-pair" src="https://cdn.holistics.io/product/connections-snowflake-canal-key-pair-20241212-495.png" width="1182" height="2075" style={{ maxWidth: 600 }} />
+<img alt="connections-snowflake-canal-key-pair" title="connections-snowflake-canal-key-pair" src="https://cdn.holistics.io/product/modeling-snowflake-key-pair-authen-20250212-616.png" width="1182" height="2075" style={{ maxWidth: 600 }} />
 
 
 ### Step 3: Timezone Setup for Timezone Settings feature
