@@ -17,7 +17,7 @@ values={[
 <TabItem value = "looker">
 
 ```tsx
-view: countries {
+view: users {
 
   dimension: first_name {
     label: "First Name"
@@ -70,7 +70,7 @@ Model users {
     definition: @sql {{ #SOURCE.last_name }};;   // ${TABLE} becomes #SOURCE in Holistics
   }
 
-  // using SQL in the definition of field
+  // using SQL in the definition of dimension
   dimension full_name {
     label: 'Full Name'
     description: 'Full Name of User'
@@ -79,7 +79,7 @@ Model users {
     definition: @sql CONCAT( {{ first_name }}, ' ', {{ last_name }} );;  // ${dimension_name} becomes {{ dimension_name }} in Holistics
   }
 
-  // using AQL in the definition of field
+  // using AQL in the definition of dimension
   dimension full_name {
     label: 'Full Name'
     description: 'Full Name of User'

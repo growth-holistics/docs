@@ -3,9 +3,13 @@ title: "Looker to Holistics: Key Differences"
 description: "If you come from Looker background, learn the difference and similarities between Looker and Holistics."
 ---
 
+:::caution
+Whenever Looker is mentioned in this document, we are talking about [Looker Core](https://cloud.google.com/looker/docs/looker-core-overview), which is a BI product [acquired by Google in 2020](https://techcrunch.com/2020/02/13/google-closes-2-6b-looker-acquisition/), and **not about** [Looker Studio](https://lookerstudio.google.com/u/0/) (previously known as Google Data Studio).
+:::
+
 ## Understand the key conceptual difference
 
-### **Models and Datasets vs. Views and Explores**
+### Models and Datasets vs. Views and Explores
 
 In principle, a single view in Looker corresponds to a model in Holistics, while an explore in Looker aligns with a dataset in Holistics.
 
@@ -15,7 +19,7 @@ However, there are certain nuances that prevent them from being exactly equivale
 
 ![Looker Explore to Holistics Dataset](https://cdn.holistics.io/product/modeling-looker-explore-holistics-dataset-20250211-610.png)
 
-### **Dynamic Root Models vs. Root Models**
+### Dynamic Root Models vs. Root Models
 
 Looker's explore feature is a SQL generation interface that creates a series of JOINs based on the fields you select. The first table in the FROM clause of the generated query represents the initial view in Looker’s explore (or in Holistics, we call it root model).
 
@@ -38,13 +42,13 @@ In Holistics, the table in the from clause is dynamic based on which fields are 
   and watch it with your favorite video player!
 </video>
 
-### **Relationships over Joins**
+### Relationships over Joins
 
 A key distinction between Looker and Holistics lies in how they handle joins. Holistics uses relationships to automatically generate appropriate joins, whereas Looker requires users to pre-define the joins in advance within their explores.
 
 ![Relationships over Joins](https://cdn.holistics.io/product/modeling-relationship-over-join-20250211-613.png)
 
-## **Step-by-Step Migration Process**
+## Step-by-Step Migration Process
 
 ### Prepration
 
@@ -250,13 +254,13 @@ explore: ecommerce {
 
 To break down this explore, you find out that
 
-- your data_source_name is: demodb
-- the list of views in this explore are: order_items, orders, products, merchants, users
-- the relationship among them
-    - order_items n-1 orders
-    - orders n-1 users
-    - order_items n-1 products
-    - products n-1 merchants
+- your **data_source_name** is: `demodb`
+- the list of **views** in this explore are: `order_items`, `orders`, `products`, `merchants`, `users`
+- the **relationship** among them
+    - `order_items` n-1 `orders`
+    - `orders` n-1 `users`
+    - `order_items` n-1 `products`
+    - `products` n-1 `merchants`
 
 With the above breakdown, you can create the Dataset in Holistics as below
 
