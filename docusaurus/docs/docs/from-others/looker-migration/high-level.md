@@ -1,5 +1,5 @@
 ---
-title: "From Looker to Holistics"
+title: "Looker to Holistics (High-level Overview)"
 description: "If you come from Looker background, learn the difference and similarities between Looker and Holistics."
 ---
 
