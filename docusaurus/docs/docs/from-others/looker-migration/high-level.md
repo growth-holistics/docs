@@ -1,9 +1,7 @@
 ---
-title: "Looker to Holistics (High-level Overview)"
+title: "Looker to Holistics (High-level Guide)"
 description: "If you come from Looker background, learn the difference and similarities between Looker and Holistics."
 ---
-
-## Introduction
 
 ## Understand the key conceptual difference
 
@@ -23,7 +21,7 @@ Looker's explore feature is a SQL generation interface that creates a series of 
 
 ![Looker root model](https://cdn.holistics.io/product/modeling-looker-root-model-20250211-612.png)
 
-This means that, even when you only select fields in `users` view (via Field Picker UI), Looker will always generate the SQL starting from `order_items` to `users` via your specified joins.
+This means that, even when you only select fields in `users` view (via Field Picker UI), Looker will always generate the SQL starting from the root model `events` to `users` via your specified joins.
 
 <video src="https://cdn.holistics.io/product/modeling-looker-root-model-20250211-614.mp4" width="100%" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
@@ -31,7 +29,7 @@ This means that, even when you only select fields in `users` view (via Field Pic
   and watch it with your favorite video player!
 </video>
 
-
+<br/><br/><br/>
 In Holistics, the table in the from clause is dynamic based on which fields are selected in the our Explore UI
 
 <video src="https://cdn.holistics.io/product/modeling-holistics-dynamic-root-model-20250211-615.mp4" width="100%" muted loop controls>
@@ -53,6 +51,8 @@ A key distinction between Looker and Holistics lies in how they handle joins. Ho
 List down all the objects that you want to replicate in Holistics (views, explores, lookml dashboard, etc.)
 
 ### Create Holistics Models from Looker Views
+
+<br/>
 
 **Table View**
 
@@ -121,6 +121,8 @@ Model countries {
 ```
 
 Unlike Looker, Holistics incorporates the data source directly within its model, allowing you to preview data from the model itself. In contrast, Looker requires adding the view to an explore for data preview.
+
+<br/>
 
 **Derived View**
 

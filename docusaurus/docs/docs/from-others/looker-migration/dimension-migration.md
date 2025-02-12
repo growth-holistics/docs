@@ -50,7 +50,8 @@ description: "Learn how Looker Dimension and Holistics Dimension are different o
 2. Holistics handles time dimensions through standard dimensions with specific timeframe configurations
 3. LookML's timeframe options are more extensive than Holistics
 4. Example of Holistics time dimension:
-```sql
+
+```ts
 dimension order_date {
   type: 'date'
   timeframe: ['raw', 'date', 'week', 'month', 'quarter', 'year']
@@ -67,7 +68,8 @@ dimension order_date {
 ## Key Differences in Syntax:
 
 ### LookML Basic Dimension:
-```lookml
+
+```ts
 dimension: field_name {
   type: number
   sql: ${TABLE}.field_name ;;
@@ -76,7 +78,7 @@ dimension: field_name {
 ```
 
 ### Holistics AMQL Basic Dimension:
-```sql
+```ts
 dimension field_name {
   type: 'number'
   definition: @sql {{ #SOURCE.field_name }};;
