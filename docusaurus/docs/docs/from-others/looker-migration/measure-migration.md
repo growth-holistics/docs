@@ -7,8 +7,8 @@ description: "Learn how Looker Measure and Holistics Measure are different on ea
 
 | LookML Parameter | Purpose | Supported in Holistics | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
-| sql | Determines how the measure will be defined or calculated based on SQL queries | ✅ Yes | Via SQL `definition: @sql {{ user_id }};;`<br> Or [AQL](https://docs.holistics.io/as-code/reference/aggregator-functions) `definition: @aql count(users.id)` |
-|type| The aggregate function of Measure | ✅ Yes | If using **SQL**, Holistics supports: count, count distinct, sum, avg, max, min, median, stdev (sample standard deviation), stdevp (population standard deviation), var (sample variance), varp (population variance), custom (custom sql aggregation) <br> Leave this empty if using [AQL](https://docs.holistics.io/as-code/reference/aggregator-functions). 
+| sql | Determines how the measure will be defined or calculated based on SQL queries | ✅ Yes | Via SQL `definition: @sql {{ user_id }};;` <br/> <br/> Or [AQL](https://docs.holistics.io/as-code/reference/aggregator-functions) `definition: @aql count(users.id)` |
+|type| The aggregate function of Measure | ✅ Yes | If using **SQL**, Holistics supports: count, count distinct, sum, avg, max, min, median, stdev (sample standard deviation), stdevp (population standard deviation), var (sample variance), varp (population variance), custom (custom sql aggregation) <br/> <br/> Leave this empty if using [AQL](https://docs.holistics.io/as-code/reference/aggregator-functions). 
 | hidden | Hide a measure in the Explore page | ✅ Yes | Via `hidden: true` |
 | html | Format the value using HTML | ✔️ Partially | See [Holistics Actions](https://docs.holistics.io/docs/actions#defining-the-url-example), for example: `@aql concat('https://organization.zendesk.com/api/v2/tickets/', ticket.id);;` |
 | value_format | Format the value of the measure | ✅ Yes | Via [Data Format](https://docs.holistics.io/as-code/data-format) |
