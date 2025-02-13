@@ -1,5 +1,5 @@
 ---
-title: "Views (LookML to AMQL)"
+title: "View (LookML to AMQL)"
 description: "Learn how Looker View and Holistics Model are different on each other, and how to convert from Looker view to Holistics model"
 ---
 
@@ -8,7 +8,9 @@ import TabItem from '@theme/TabItem';
 
 ## High-level Comparison
 
-Looker View represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/as-code/aml/model)
+Looker View represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/as-code/aml/model).
+Holistics Model has the equivalent common concepts like table name, dimension, and measure, so that you can create the corresponding models in Holistics 
+
 
 <Tabs defaultValue="looker"
 values={[
@@ -81,10 +83,6 @@ Model countries {
 
 
 </Tabs>
-
-Holistics has the equivalent concept for table name, dimension, and measure, so that you can create the corresponding models in Holistics 
-
-Unlike Looker, Holistics incorporates the data source directly within its model, allowing you to preview data from the model itself. In contrast, Looker requires adding the view to an explore for data preview.
 
 <Tabs defaultValue="looker"
 values={[
@@ -176,11 +174,17 @@ Model customer_order_summary {
 
 ## Detailed Comparison
 
+To migrate a Looker View to Holistics Model, we suggest:
+- Using our below automatic tool to convert similar parameters
+- Then, manually adjust the converted result based on the detailed comparison table below
+
+<br/>
+
 <div class="table-condensed" />
 
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
-| sql_table_name | Specify the schema and table name for the View | ✅ | - `data_source_name`: for specifying the data source name<br/>- `table_name`: for specifying the table name in TableModel<br/>- Holistics supports dynamic data source as well as schema, see [Dynamic DataSource](docs/embedded-analytics/dynamic-data-sources)|
+| sql_table_name | Specify the schema and table name for the View | ✅ | - `data_source_name`: for specifying the data source name<br/>- `table_name`: for specifying the table name in TableModel<br/>- Holistics supports dynamic data source and dynamic schema, see [Dynamic DataSource](docs/embedded-analytics/dynamic-data-sources)|
 | dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker-migration/dimension-migration) |
 | measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker-migration/measure-migration) |
 | dimension_group | | ❌ | |
@@ -189,8 +193,8 @@ Model customer_order_summary {
 | drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/drill-through), but we haven't supported field-level control yet |
 | extend | Build a new View based on an existing View | ✅ | [Extend](/as-code/aml/extend) |
 | parameter, filter for Templated filters | Pass a user selection value via a filter to the SQL query | ✅ | [Query Parameter](/docs/query-parameters) |
-| extension | Force using `extends` on a view | ❌ | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
-| fields_hidden_by_default | Hide fields by default | ❌ | Holistics doesn't support this exact concept but we can [extend](/as-code/aml/extend#override-nested-properties) a Model to hide fields |
+| extension | Force using `extends` on a view | 🧪 (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
+| fields_hidden_by_default | Hide fields by default | 🧪 (partial) | Holistics doesn't support this exact concept but we can [extend](/as-code/aml/extend#override-nested-properties) a Model to hide fields |
 | suggestions | | ❌ ||
 | required_access_grants | | ❌ ||
 | sql_create | Custom Data Definition Language (DDL) for persistent derived tables | ✅ | [Custom Persistence DDL](docs/persistence#persistence-table-optimizations)
