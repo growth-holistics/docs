@@ -97,7 +97,7 @@ Dataset ecommerce {
 |-----------------|---------|----------------------|-----------------------------------|
 | access_filter | apply user-specific data restrictions | ✅ | Holistics [Row-level Permission](/docs/access-control/row-level-permission) |
 | always_filter | require users to include a certain set of filters that you define | ❌ | | 
-| aggregate_table | create aggregate tables that will minimize the number of queries required for the large tables in your database | ✅ | Aggregated Awareness ([Pre-aggregate](/docs/aggregate-awareness/persistence)) |
+| aggregate_table | create aggregate tables that will minimize the number of queries required for the large tables in your database | ✅ | Aggregated Awareness ([Pre-aggregate](/docs/aggregate-awareness/quick-start#define-the-pre-aggregate)) |
 | description | add information about the Explore to the UI, so users can get additional information while creating Explore queries | ✅ | Dataset description: `description: "your_description"` |
 | always_join: [field-ref] | forces one or more joins to be included in the SQL that Looker generates, even if the user has not selected a field from that joined view | ❌ | | 
 | cancel_grouping_fields: [field-ref] | stop Looker from adding a `GROUP BY` clause to the SQL that it generates. | ❌ | |
