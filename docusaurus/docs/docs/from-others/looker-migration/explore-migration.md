@@ -8,7 +8,88 @@ import TabItem from '@theme/TabItem';
 
 ## High-level Comparison
 
+<Tabs defaultValue="looker"
+values={[
+  {label: "Looker Explore", value: 'looker'},
+  {label: "Holistics Dataset", value: 'holistics'}
+]}>
 
+<TabItem value = "looker">
+
+```tsx
+connection: "demodb"
+
+# include all the views
+include: "*.view"
+
+
+explore: ecommerce {
+
+  view_name:  order_items
+
+  join: products {
+    type: left_outer
+    sql_on: ${order_items.product_id} = ${products.id} ;;
+    relationship: many_to_one
+  }
+
+  join: orders {
+    type: left_outer
+    sql_on: ${order_items.order_id} = ${orders.id} ;;
+    relationship: many_to_one
+  }
+
+  join: merchants {
+    type: left_outer
+    sql_on: ${products.merchant_id} = ${merchants.id} ;;
+    relationship: many_to_one
+  }
+
+  join: users {
+    type: left_outer
+    sql_on: ${orders.user_id} = ${users.id} ;;
+    relationship: many_to_one
+  }
+
+}
+```
+
+</TabItem>
+
+<TabItem value = "holistics">
+
+```tsx
+Dataset ecommerce {
+  label: 'Ecommerce'
+  description: "This is Dataset for AQL testing"
+
+  data_source_name: "demodb"
+
+  
+  models: [
+    orders,
+    users,
+    order_items,
+    merchants,
+    products,
+  ]
+
+  relationships: [
+    relationship(orders.user_id > users.id, true),
+    relationship(order_items.order_id > orders.id, true),
+    relationship(order_items.product_id > products.id, true),
+    relationship(products.merchant_id > merchants.id, true),
+  ]
+
+
+  owner: 'khai.to+demo4@holistics.io'
+
+```
+
+</TabItem>
+
+
+</Tabs>
 
 ## Detailed Comparison
 
