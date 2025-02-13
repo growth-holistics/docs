@@ -69,6 +69,7 @@ module.exports = {
             { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "Views" },
             { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "— Dimensions" },
             { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "— Measure" },
+            { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Explores" },
           ]
         }
         // "docs/from-others/from-tableau",
