@@ -96,7 +96,10 @@ Model users {
 
 </Tabs>
 
+
 ## Detailed Comparison
+
+<div class="table-condensed" />
 
 | LookML Parameter | Purpose | Supported in Holistics | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|

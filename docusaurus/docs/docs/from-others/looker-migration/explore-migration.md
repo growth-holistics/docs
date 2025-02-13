@@ -93,6 +93,8 @@ Dataset ecommerce {
 
 ## Detailed Comparison
 
+<div class="table-condensed" />
+
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
 | access_filter | apply user-specific data restrictions | ✅ | Holistics [Row-level Permission](/docs/access-control/row-level-permission) |

@@ -9,23 +9,6 @@ It is not a full-featured converter, but it can convert the most common LookML c
 For the features that it doesn't support, the tool will point you to the corresponding Holistics documentation for you to manually adjust.
 
 
-<table>
-  <tr>
-    <td>
-      Paste your LookML codes here
-    </td>
-    <td>
-      <textarea></textarea>
-    </td>
-    <td>
-      The converted Holistics codes will be shown here
-    </td>
-    <td>
-      <textarea></textarea>
-    </td>
-  </tr>
-</table>  
-
-
+(Under development)
 
 
