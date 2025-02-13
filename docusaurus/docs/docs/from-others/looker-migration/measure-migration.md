@@ -103,6 +103,8 @@ Model users {
 
 ## Detailed Comparison
 
+<div class="table-condensed" />
+
 | LookML Parameter | Purpose | Supported in Holistics | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
 | sql | Determines how the measure will be defined or calculated based on SQL queries | ✅ Yes | Via SQL `definition: @sql {{ user_id }};;` <br/> <br/> Or [AQL](/as-code/reference/aggregator-functions) `definition: @aql count(users.id)` |
