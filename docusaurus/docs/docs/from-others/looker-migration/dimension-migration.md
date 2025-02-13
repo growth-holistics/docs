@@ -1,5 +1,5 @@
 ---
-title: "Dimensions (LookML to AMQL)"
+title: "Dimension (LookML to AMQL)"
 description: "Learn how Looker Dimension and Holistics Dimension are different on each other, and how to convert from Looker dimension to Holistics dimnesion"
 ---
 
