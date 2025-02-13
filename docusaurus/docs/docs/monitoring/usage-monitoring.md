@@ -79,7 +79,7 @@ You can download the data (Excel, CSV) of Usage Monitoring dashboard & its widge
     - However, since public viewers of Shareable Links are anonymous, Holistics will accumulate all Shareable Link views count of that dashboard under one single user ID *(example: `public_abcde12345@holistics.io`)*
         - For example: If 3 public users visited a shareable link 10 times in total, there will be only one *`public_abcde12345@holistics.io`* email responsible for the 10 views.
     - The same goes for Embedded Analytics view count of a dashboard *(example: `embed_abcde12345@holistics.io`)*.
-<img alt="" title="" src="https://cdn.holistics.io/product/docs-usage-monitoring-public-embed-users-20250213-625.png" />
+    <img alt="" title="" src="https://cdn.holistics.io/product/docs-usage-monitoring-public-embed-users-20250213-625.png" width="800" />
 
 - For other objects such as **datasets** or **data models**, their usage is not included.
 
