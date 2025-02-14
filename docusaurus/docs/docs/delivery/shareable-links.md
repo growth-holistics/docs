@@ -91,6 +91,6 @@ Note: To avoid unintended changes, when you update the default filter values on 
 
 ## FAQs
 
-### Can I use Drill-through in Sharable Links?
+### Can I use Drill-through in Shareable Links?
 
 Please note that [Drill-through feature](/docs/drill-through) is disabled with dashboards from Shareable Links.
