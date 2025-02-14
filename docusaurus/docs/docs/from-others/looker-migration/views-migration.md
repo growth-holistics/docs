@@ -51,6 +51,7 @@ Model countries {
   type: 'table'
   label: 'Countries'
   data_source_name: 'demodb'
+  table_name: 'ecommerce.countries'
 
   dimension code {
     label: 'Code'
@@ -75,7 +76,6 @@ Model countries {
   }
 
   owner: 'your_email@domain.com'
-  table_name: '"ecommerce"."countries"'
 }
 ```
 
@@ -134,6 +134,17 @@ Model customer_order_summary {
   label: 'Customer Order Summary'
   data_source_name: 'demodb'
 
+  query: @sql
+    SELECT
+      o.user_id as user_id,
+      MIN(DATE(o.created_at)) AS first_order,
+      SUM(oi.quantity) AS total_amount
+    FROM
+      ecommerce.order_items oi
+    LEFT JOIN ecommerce.orders o on oi.order_id = o.id
+    GROUP BY
+      o.user_id;;
+
   dimension user_id {
     label: 'User Id'
     type: 'number'
@@ -152,18 +163,7 @@ Model customer_order_summary {
 
   owner: 'your_email@domain.com'
   
-  query: @sql
-    SELECT
-      o.user_id as user_id,
-      MIN(DATE(o.created_at)) AS first_order,
-      SUM(oi.quantity) AS total_amount
-    FROM
-      ecommerce.order_items oi
-    LEFT JOIN ecommerce.orders o on oi.order_id = o.id
-    GROUP BY
-      o.user_id;;
-  
-  models: [ ]
+  models: []
 }
 
 ```
@@ -173,10 +173,6 @@ Model customer_order_summary {
 </Tabs>
 
 ## Detailed Comparison
-
-To migrate a Looker View to Holistics Model, we suggest:
-- Using our below automatic tool to convert similar parameters
-- Then, manually adjust the converted result based on the detailed comparison table below
 
 <br/>
 

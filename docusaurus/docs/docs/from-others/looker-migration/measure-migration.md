@@ -105,24 +105,24 @@ Model users {
 
 <div class="table-condensed" />
 
-| LookML Parameter | Purpose | Supported in Holistics | Holistics Equivalent & Implementation |
+| LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
-| sql | Determines how the measure will be defined or calculated based on SQL queries | ✅ Yes | Via SQL `definition: @sql {{ user_id }};;` <br/> <br/> Or [AQL](/as-code/reference/aggregator-functions) `definition: @aql count(users.id)` |
-|type| The aggregate function of Measure | ✅ Yes | If using **SQL**, Holistics supports: count, count distinct, sum, avg, max, min, median, stdev (sample standard deviation), stdevp (population standard deviation), var (sample variance), varp (population variance), custom (custom sql aggregation) <br/> <br/> Leave this empty if using [AQL](/as-code/reference/aggregator-functions). 
-| hidden | Hide a measure in the Explore page | ✅ Yes | Via `hidden: true` |
-| html | Format the value using HTML | ✔️ Partially | See [Holistics Actions](/docs/actions#defining-the-url-example), for example: `@aql concat('https://organization.zendesk.com/api/v2/tickets/', ticket.id);;` |
-| value_format | Format the value of the measure | ✅ Yes | Via [Data Format](/as-code/data-format) |
-| value_format_name | Reuse a format by defining a name for it | ✅ Yes | Via [AML Constant](/as-code/aml/constant) |
-| alias | | ❌ No | No direct equivalent in Holistics |
-| convert_tz | | ❌ No | Holistics supporots timezone at organization-level or dashboard-level but not at field-level, see [Timezone](/docs/datetimes/timezones) |
-| drill_fields || ❌ No | No direct equivalent in Holistics |
-| filters__all | | ❌ No | No direct equivalent in Holistics |
-| group_label | | ❌ No | No direct equivalent in Holistics |
-| label_from_parameter | | ❌ No | No direct equivalent in Holistics |
-| list_field | | ❌ No | No direct equivalent in Holistics |
-| links | | ❌ No | No direct equivalent in Holistics |
-| group_item_label | | ❌ No | No direct equivalent in Holistics |
-| percentile | | ❌ No | No direct equivalent in Holistics |
-| required_access_grants | | ❌ No | No direct equivalent in Holistics |
-| sql_distinct_key | | ❌ No | No direct equivalent in Holistics |
-| view_label | | ❌ No | No direct equivalent in Holistics |
+| sql | Determines how the measure will be defined or calculated based on SQL queries | ✅ | Via SQL `definition: @sql {{ user_id }};;` <br/> <br/> Or [AQL](/as-code/reference/aggregator-functions) `definition: @aql count(users.id)` |
+|type| The aggregate function of Measure | ✅ | If using **SQL**, Holistics supports: count, count distinct, sum, avg, max, min, median, stdev (sample standard deviation), stdevp (population standard deviation), var (sample variance), varp (population variance), custom (custom sql aggregation) <br/> <br/> Leave this empty if using [AQL](/as-code/reference/aggregator-functions). 
+| hidden | Hide a measure in the Explore page | ✅ | Via `hidden: true` |
+| html | Format the value using HTML | ✔️ Partially | See [Holistics Actions](/docs/actions#defining-the-url-example)|
+| value_format | Format the value of the measure | ✅ | Via [Data Format](/as-code/data-format) |
+| value_format_name | Reuse a format by defining a name for it | ✅ | Via [AML Constant](/as-code/aml/constant) |
+| alias | | ❌ | No direct equivalent in Holistics |
+| convert_tz | | ❌ | Holistics supporots timezone at organization-level or dashboard-level but not at field-level, see [Timezone](/docs/datetimes/timezones) |
+| drill_fields | | ❌ | No direct equivalent in Holistics |
+| filters__all | | ❌ | No direct equivalent in Holistics |
+| group_label | | ❌ | No direct equivalent in Holistics |
+| label_from_parameter | | ❌ | No direct equivalent in Holistics |
+| list_field | | ❌ | No direct equivalent in Holistics |
+| links | | ❌ | No direct equivalent in Holistics |
+| group_item_label | | ❌ | No direct equivalent in Holistics |
+| percentile | | ❌ | No direct equivalent in Holistics |
+| required_access_grants | | ❌ | No direct equivalent in Holistics |
+| sql_distinct_key | | ❌ | No direct equivalent in Holistics |
+| view_label | | ❌ | No direct equivalent in Holistics |

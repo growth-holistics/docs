@@ -64,7 +64,6 @@ Dataset ecommerce {
   description: "This is Dataset for AQL testing"
 
   data_source_name: "demodb"
-
   
   models: [
     orders,
@@ -81,9 +80,7 @@ Dataset ecommerce {
     relationship(products.merchant_id > merchants.id, true),
   ]
 
-
   owner: 'khai.to+demo4@holistics.io'
-
 ```
 
 </TabItem>
