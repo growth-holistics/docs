@@ -180,14 +180,14 @@ Model customer_order_summary {
 
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
-| sql_table_name | Specify the schema and table name for the View | ✅ | - `data_source_name`: for specifying the data source name<br/>- `table_name`: for specifying the table name in TableModel<br/>- Holistics supports dynamic data source and dynamic schema, see [Dynamic DataSource](docs/embedded-analytics/dynamic-data-sources)|
+| sql_table_name | Specify the schema and table name for the View | ✅ | - `data_source_name`: for specifying the data source name<br/>- `table_name`: for specifying the table name in TableModel<br/>- For dynamic schema, see [our doc here](/docs/development/dynamic-schema)|
 | dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker-migration/dimension-migration) |
 | measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker-migration/measure-migration) |
-| dimension_group | | ❌ | |
+| dimension_group | Create a set of time-based or duration-based dimensions all at once | ❌ | |
 | derived_table | A table based on a query | ✅ | [Query Model](/as-code/aml/model) |
-| sets | Group of fields with a name for reusability | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: [Constant, Function, Extend and String Interpolation](/as-code/aml/constant) |
+| sets | Group of fields with a name for reusability | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: <br/>- [Constant](/as-code/aml/constant)<br/>- [Function](/as-code/aml/func)<br/>- [Extend](/as-code/aml/extend)<br/>- [String Interpolation](/as-code/aml/string-interpolation) |
 | drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/drill-through), but we haven't supported field-level control yet |
-| extend | Build a new View based on an existing View | ✅ | [Extend](/as-code/aml/extend) |
+| extend | Build a new View based on an existing View | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
 | parameter, filter for Templated filters | Pass a user selection value via a filter to the SQL query | ✅ | [Query Parameter](/docs/query-parameters) |
 | extension | Force using `extends` on a view | 🧪 (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
 | fields_hidden_by_default | Hide fields by default | 🧪 (partial) | Holistics doesn't support this exact concept but we can [extend](/as-code/aml/extend#override-nested-properties) a Model to hide fields |

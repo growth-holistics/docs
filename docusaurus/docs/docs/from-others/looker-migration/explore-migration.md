@@ -96,12 +96,12 @@ Dataset ecommerce {
 |-----------------|---------|----------------------|-----------------------------------|
 | **Structural Parameters** | | | |
 | extends | The extends parameter lets you build upon the content and settings from another Explore, using the other Explore as a starting point. | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
-| extension: required | flags an Explore as requiring extension, which means that the Explore cannot be used on its own. | ❌ | |
+| extension: required | flags an Explore as requiring extension, which means that the Explore cannot be used on its own. | ✔️ <br/> (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
 | fields: [field-ref] | specify which fields from an Explore are exposed in the Explore UI | ✅ | Holistics [Dataset Custom View](/docs/dataset-view) |
 | tags: ["string"] | Specifies text that can be passed to other applications | 🕑 <br/> Coming Soon | |
 | **Display Parameters** | | | |
 | description | add information about the Explore to the UI, so users can get additional information while creating Explore queries | ✅ | Dataset description: `description: "your_description"` |
-| group_label | change the default organization of the [Explore menu](https://cloud.google.com/looker/docs/changing-explore-menu-and-field-picker). | ❌ | |
+| group_label | change the default organization of the [Explore menu](https://cloud.google.com/looker/docs/changing-explore-menu-and-field-picker). | ✔️ <br/> (partially) | Holistics doesn't have the exact concept, but users can manually organize the Dataset to appropriate folders in Reporting layer |
 | hidden: yes or no | Hides an Explore from the Explore menu | ❌ | |
 | label | Changes the way an Explore appears in the Explore menu | ✅ | Holistics Dataset Label: `label: "Your Dataset"` |
 | query | Creates a predefined query for users to select in an Explore's Quick Start menu | ❌ | |
@@ -120,7 +120,7 @@ Dataset ecommerce {
 | from: view-ref | Determines the view that will define the fields of an Explore. <br/> <br/> If `from` is omitted, Looker will assume that the underlying view name is the same as the Explore name. | ❌ | Holistics doesn't have root model concept |
 | persist_for | modify the amount of time that cached query results are used for a given Explore | ❌ | |
 | persist_with | Use `persist_with` under the `explore` parameter to specify a `datagroup` caching policy to use for that specific Explore. | ❌ | |
-| required_access_grants: [access-grant-ref] | Limits access to the Explore to only users whose user attribute values match the access grants | ✔️ <br/> Solved Partially | Share Dataset with Explorers and Viewers to explore. <br/> Check our [Permission System](/docs/permission-system#roles-and-resource-permissions-matrix) |
+| required_access_grants: [access-grant-ref] | Limits access to the Explore to only users whose user attribute values match the access grants | ✔️ <br/> (partially) | Share Dataset with Explorers and Viewers to explore. <br/> Check our ["Dataset Sharing" document](/docs/datasets#share-dataset) |
 | sql_table_name: `sql-block ;;` | Specifies the database table on which an Explore will be based | ❌ | |
 | view_name: view-ref | Specifies the view on which an Explore will be based, and references the fields of that view by the view's name | ❌ | Holistics doesn't have root model concept |
 | **Aggregate Table Parameters** | | | |
