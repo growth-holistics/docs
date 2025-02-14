@@ -106,15 +106,15 @@ Dataset ecommerce {
 | extension: required | flags an Explore as requiring extension, which means that the Explore cannot be used on its own. | ❌ | |
 | from: view-ref | Determines the view that will define the fields of an Explore. <br/> <br/> If `from` is omitted, Looker will assume that the underlying view name is the same as the Explore name. | ❌ | Holistics doesn't have root model concept |
 | fields: [field-ref] | specify which fields from an Explore are exposed in the Explore UI | ✅ | Holistics [Dataset Custom View](/docs/dataset-view) |
-| final: yes or no | | | |
-| hidden: yes or no | | | |
-| join: identifier | define the join relationship between an Explore and a view | | |
-| label | | | |
-| query | | | |
+| final: yes or no | Indicates that the current refinement is the final refinement allowed for the Explore. | ❌ | |
+| hidden: yes or no | Hides an Explore from the Explore menu | ❌ | |
+| join: identifier | define the join relationship between an Explore and a view | ❌ | Holistics uses [relationship](/docs/relationships) instead of pre-defined joins |
+| label | Changes the way an Explore appears in the Explore menu | ✅ | Holistics Dataset Label: `label: "Your Dataset"` |
+| query | Creates a predefined query for users to select in an Explore's Quick Start menu | ❌ | |
 | persist_for | modify the amount of time that cached query results are used for a given Explore | ❌ | |
 | persist_with | Use `persist_with` under the `explore` parameter to specify a `datagroup` caching policy to use for that specific Explore. | ❌ | |
 | required_access_grants: [access-grant-ref] | | | |
-| sql_always_where: `sql-block ;;` | | | |
+| sql_always_where: `sql-block ;;` |  | | |
 | sql_always_having: `sql-block ;;` | | | |
 | sql_table_name: `sql-block ;;` | | | |
 | tags: ["string"] | | | |
