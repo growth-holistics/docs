@@ -61,6 +61,22 @@ module.exports = {
       label: "Coming from other BI tools",
       items: [
         "docs/from-others/from-looker",
+        {
+          type: "doc", id: "docs/from-others/looker-migration/high-level", label: "Modeling and Semantic Layer"
+        },
+        {
+          type: "doc", id: "docs/from-others/looker-migration/looker2holistics_script", label: "Automatic Converter"
+        },
+        {
+          type: "category",
+          label: "Concepts Reference",
+          items: [
+            { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "View" },
+            { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "Dimension" },
+            { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "Measure" },
+            { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Explore" },
+          ]
+        }
         // "docs/from-others/from-tableau",
       ]
     },
