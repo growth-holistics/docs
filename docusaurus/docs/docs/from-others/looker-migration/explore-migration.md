@@ -94,29 +94,36 @@ Dataset ecommerce {
 
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
-| access_filter | apply user-specific data restrictions | ✅ | Holistics [Row-level Permission](/docs/access-control/row-level-permission) |
-| always_filter | require users to include a certain set of filters that you define | ❌ | | 
-| aggregate_table | create aggregate tables that will minimize the number of queries required for the large tables in your database | ✅ | Aggregated Awareness ([Pre-aggregate](/docs/aggregate-awareness/quick-start#define-the-pre-aggregate)) |
-| description | add information about the Explore to the UI, so users can get additional information while creating Explore queries | ✅ | Dataset description: `description: "your_description"` |
-| always_join: [field-ref] | forces one or more joins to be included in the SQL that Looker generates, even if the user has not selected a field from that joined view | ❌ | | 
-| cancel_grouping_fields: [field-ref] | stop Looker from adding a `GROUP BY` clause to the SQL that it generates. | ❌ | |
-| case_sensitive | determines whether or not filters will be treated as case-sensitive on a given Explore | ❌ | |
-| group_label | change the default organization of the [Explore menu](https://cloud.google.com/looker/docs/changing-explore-menu-and-field-picker). | ❌ | |
+| **Structural Parameters** | | | |
 | extends | The extends parameter lets you build upon the content and settings from another Explore, using the other Explore as a starting point. | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
 | extension: required | flags an Explore as requiring extension, which means that the Explore cannot be used on its own. | ❌ | |
-| from: view-ref | Determines the view that will define the fields of an Explore. <br/> <br/> If `from` is omitted, Looker will assume that the underlying view name is the same as the Explore name. | ❌ | Holistics doesn't have root model concept |
 | fields: [field-ref] | specify which fields from an Explore are exposed in the Explore UI | ✅ | Holistics [Dataset Custom View](/docs/dataset-view) |
-| final: yes or no | Indicates that the current refinement is the final refinement allowed for the Explore. | ❌ | |
+| tags: ["string"] | Specifies text that can be passed to other applications | 🕑 <br/> Coming Soon | |
+| **Display Parameters** | | | |
+| description | add information about the Explore to the UI, so users can get additional information while creating Explore queries | ✅ | Dataset description: `description: "your_description"` |
+| group_label | change the default organization of the [Explore menu](https://cloud.google.com/looker/docs/changing-explore-menu-and-field-picker). | ❌ | |
 | hidden: yes or no | Hides an Explore from the Explore menu | ❌ | |
-| join: identifier | define the join relationship between an Explore and a view | ❌ | Holistics uses [relationship](/docs/relationships) instead of pre-defined joins |
 | label | Changes the way an Explore appears in the Explore menu | ✅ | Holistics Dataset Label: `label: "Your Dataset"` |
 | query | Creates a predefined query for users to select in an Explore's Quick Start menu | ❌ | |
+| view_label | Specifies how a group of fields from the Explore's base view will be labeled in the field picker | ❌ | |
+| **Filter Parameters** | | | |
+| access_filter | Adds user-specific filters to an Explore | ✅ | Holistics [Row-level Permission](/docs/access-control/row-level-permission) |
+| always_filter | Adds filters a user can change, but not remove, to an Explore | ❌ | |
+| case_sensitive | Specifies whether filters are case-sensitive for an Explore | ❌ | |
+| sql_always_where: `sql-block ;;` | Inserts conditions into the query's **WHERE** clause that a user cannot change or remove for this Explore | ❌ | |
+| sql_always_having: `sql-block ;;` | Inserts conditions into the query's **HAVING** clause that a user cannot change or remove for this Explore | ❌ | |
+| **Join Parameters** | | | |
+| always_join: [field-ref] | forces one or more joins to be included in the SQL that Looker generates, even if the user has not selected a field from that joined view | ❌ | |
+| join: identifier | define the join relationship between an Explore and a view | ❌ | Holistics uses [relationship](/docs/relationships) instead of pre-defined joins |
+| **Query Parameters** | | | |
+| cancel_grouping_fields: [field-ref] | stop Looker from adding a `GROUP BY` clause to the SQL that it generates. | ❌ | |
+| from: view-ref | Determines the view that will define the fields of an Explore. <br/> <br/> If `from` is omitted, Looker will assume that the underlying view name is the same as the Explore name. | ❌ | Holistics doesn't have root model concept |
 | persist_for | modify the amount of time that cached query results are used for a given Explore | ❌ | |
 | persist_with | Use `persist_with` under the `explore` parameter to specify a `datagroup` caching policy to use for that specific Explore. | ❌ | |
-| required_access_grants: [access-grant-ref] | | | |
-| sql_always_where: `sql-block ;;` |  | | |
-| sql_always_having: `sql-block ;;` | | | |
-| sql_table_name: `sql-block ;;` | | | |
-| tags: ["string"] | | | |
-| view_label | | | |
-| view_name: view-ref | | | |
+| required_access_grants: [access-grant-ref] | Limits access to the Explore to only users whose user attribute values match the access grants | ✔️ <br/> Solved Partially | Share Dataset with Explorers and Viewers to explore. <br/> Check our [Permission System](/docs/permission-system#roles-and-resource-permissions-matrix) |
+| sql_table_name: `sql-block ;;` | Specifies the database table on which an Explore will be based | ❌ | |
+| view_name: view-ref | Specifies the view on which an Explore will be based, and references the fields of that view by the view's name | ❌ | Holistics doesn't have root model concept |
+| **Aggregate Table Parameters** | | | |
+| aggregate_table | create aggregate tables that will minimize the number of queries required for the large tables in your database | ✅ | Aggregated Awareness ([Pre-aggregate](/docs/aggregate-awareness/quick-start#define-the-pre-aggregate)) |
+| **Refinement Parameters** | | | |  
+| final: yes or no | Indicates that the current refinement is the final refinement allowed for the Explore. | ❌ | |
