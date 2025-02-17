@@ -125,7 +125,7 @@ And if you want your users to apply filter for the Gender of both Buyers and Sel
 - **(1) Create a Query Model to store your parameters**:
     
     ```tsx
-    model param_model {
+    Model param_model {
     	label: 'Param Model'
     	type: 'query'
     	data_source_name: 'your_db'
@@ -142,7 +142,7 @@ And if you want your users to apply filter for the Gender of both Buyers and Sel
 - **(2) Add the Query Model to Your Dataset**:
     
     ```tsx
-    dataset your_dataset {
+    Dataset your_dataset {
     	label: 'Your Dataset'
     	data_source_name: 'your_db'
     	models: [model_1, model_2, param_model]
