@@ -116,13 +116,13 @@ Model employeeInfo {
     	type: 'number'
     	hidden: false
     	definition: @sql {{ #SOURCE.salary }} ;;
-  }
-  dimension joining_date {
+	}
+  	dimension joining_date {
     	label: 'Joining Date'
     	type: 'date'
     	hidden: false
     	definition: @sql {{ #SOURCE.joining_date }} ;;
-  }
+	}
 }
 
 // This model is exposed to HR team members that need just enough info
