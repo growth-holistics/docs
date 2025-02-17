@@ -111,17 +111,17 @@ Let's say that you have a data model for employees that contains sensitive salar
 
 // This model contains sensitive employee salary information
 Model employeeInfo {
-  dimension salary {
-    label: 'Salary'
-    type: 'number'
-    hidden: false
-    definition: @sql {{ #SOURCE.salary }} ;;
+	dimension salary {
+		label: 'Salary'
+    	type: 'number'
+    	hidden: false
+    	definition: @sql {{ #SOURCE.salary }} ;;
   }
-    dimension joining_date {
-    label: 'Joining Date'
-    type: 'date'
-    hidden: false
-    definition: @sql {{ #SOURCE.joining_date }} ;;
+  dimension joining_date {
+    	label: 'Joining Date'
+    	type: 'date'
+    	hidden: false
+    	definition: @sql {{ #SOURCE.joining_date }} ;;
   }
 }
 
