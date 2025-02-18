@@ -22,72 +22,42 @@ Enabling Slack integration to deliver scheduled reports/dashboards to your Slack
     and watch it with your favorite video player!
   </video>
 </figure>-->
+
 ## Data Freshness
 Slack Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
 
-## How to Setup
+## Setting Up Slack Schedules
 
 ### Configuring Slack Integration
+To integrate Slack with Holistics, please visit **Organization Settings > Integrations**:
+![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-1-20250218-635.png)
 
-To manage your Slack connections, please visit [Integrations Page](https://secure.holistics.io/manage/integrations)
-
-<img alt="Slack Integration" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/integration_page.png" width="2000" height="939" />
-
-Just Click **Connect to Slack** and you will be redirected to the Slack authorization page and asked for a Slack team you want to send to. This authorization process is required for any user since Holistics can only post to Slack channels to which the user has access.
-
-<img alt="Slack authorization" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_authorization.png" width="408" height="489" />
+- Just Click **Connect to Slack** and you will be redirected to the Slack authorization page and asked for a Slack team you want to send to. This authorization process is required for any user since Holistics can only post to Slack channels to which the user has access.
+  <img alt="Slack authorization" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_authorization.png" width="408" height="489" />
 
 <!--<img alt="" title="" src="https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-button.png" width="190" height="124" />-->
-
 <!--<img alt="" title="" src="https://cdn.holistics.io/docs-images/integrations/slack/slack-authorization.png" width="444" height="580" />-->
 
-
-### Selecting Team
-The first authorization with Slack requires an **admin role**. This authorization determines the Slack team connecting to the Holistics tenant. A Holistics tenant can connect to only 1 Slack team at a time.
-
-<img alt="Chose Slack team" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_team.png" width="204" height="132" />
+- The first authorization with Slack requires an **admin role**. This authorization determines the Slack team connecting to the Holistics tenant. A Holistics tenant can connect to only 1 Slack team at a time.
+  <img alt="Chose Slack team" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_team.png" width="204" height="132" />
+  
+  To change your Slack team or disable Slack integration, please go back to **Organization Settings > Integrations**.
 
 <!--<img alt="" title="" src="https://cdn.holistics.io/docs-images/integrations/slack/slack-team.png" width="209" height="50" />-->
 
+### Setting up data schedules
 
-To change your Slack team or disable Slack integration please visit: [Integration Settings](https://secure.holistics.io/manage/integrations)
+To set a Slack schedule for a dashboard, in the dashboard view page, click on **Export > Send to Slack**:
+![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-2-20250218-636.png)
 
-### Slack Schedule for Report
-
-This feature allows scheduling reports and sending the results to the Slack channel.
-
-From the Report you want to set Slack Schedule, select **Schedules > New Slack Schedules**
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_button.png" width="1353" height="610" />
-
-You will be presented with the Slack schedule form. Choose the public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_form1.png" width="891" height="538" />
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_preview.png" width="480" height="361" />
-
-<!--<img alt="" title="" src="https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-form-1.png" width="595" height="580" />
-
-
-<img alt="" title="" src="https://cdn.holistics.io/docs-images/integrations/slack/slack-message-preview.png" width="532" height="480" />-->
-
-### Slack Schedule for Dashboard
-From the Dashboard you want to set Slack Schedule, select **Export > Send to Slack**
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/send_to_slack.png" width="1351" height="654" />
-
-<!--<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ee813fc-Screen_Shot_2020-03-04_at_4.16.42_PM.png" width="1060" height="620" />-->
-
-After selecting **Channel, Frequency, Filters** and **Message**, click **Save** to submit your Slack Schedules. 
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_schedule_form2.png" width="476" height="597" />
-
-<!--<img alt="" title="" src="https://cdn.holistics.io/docs/readme/20a7d81-Screen_Shot_2020-03-04_at_4.53.42_PM.png" width="600" height="630" />-->
-
-
-## Formatting Message
-
-Please refer to the following Slack documentation: https://api.slack.com/messaging/composing/formatting
+You'll see the following form:
+![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-3-20250218-637.png)
+- **Channels**: Choose the public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
+- **Controls (optional)**: Customize dashboard controls before sending schedules. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/date-drills).
+    - Changes made here **will not** affect the main dashboard.
+    - You can only modify **existing** controls. New controls **cannot** be created.
+- **Frequency**: Set the schedule interval (e.g., every X hours, daily, weekly, monthly, etc.).
+- **Message Content**: You can customize Slack message using [Slack markup](https://api.slack.com/reference/surfaces/formatting#basic-formatting) and dynamic variables like `{{dashboard_title}}`, `{{today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
 
 ## Report Expiration
 :::info Note
@@ -102,9 +72,13 @@ We'll also support uploading the image directly to your Slack workspace, and the
 If you would love to upload the image directly to Slack, please contact support@holistics.io  and we can enable it for you.
 
 
-Note that you may need to re-authorize the Slack in Holistics in order to grant the image uploading permission. Visit the [Integration Settings](https://secure.holistics.io/manage/integrations) page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
+Note that you may need to re-authorize the Slack in Holistics in order to grant the image uploading permission. Visit the **Integration Settings** page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
 
-## Managing all Holistics Slack authorizations of your team
+## Managing all Slack Schedules
+
+Similar to Email, you can track all of your Slack Schedule from an individual dashboard, or from the global Schedules Management page. Refer to [this section](/docs/delivery/email-schedules#managing-all-email-schedules) for more details.
+
+# Managing all Holistics Slack authorizations of your team
 
 To view and manage all Holistics Slack authorizations of your team, please follow these steps:
 
