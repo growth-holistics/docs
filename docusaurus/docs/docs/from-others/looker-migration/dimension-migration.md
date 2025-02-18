@@ -104,14 +104,13 @@ Model users {
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
 | **Structural Parameters** | | | |
-| `dimension` | Creates a dimension field | ✅ | Holistics [dimension](/as-code/aml/field) | 
+| `dimension` | Creates a dimension field | ✅ | Holistics [dimension](/as-code/aml/field) |
+| `dimension_group` | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/date-drills) <br/>- [Date Part](/guides/extract-subfields-from-datetime-value) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) | 
 | **Action and Linking Parameters** | | | |
-| `action` | Creates clickable actions on dimension values | ❌ | No direct equivalent in Holistics |
-| `drill_fields` | Specifies fields to show when drilling into dimension | ❌ | No direct equivalent in Holistics |
+| `action` | Creates clickable actions on dimension values | ✔️ <br/> (patial) | Holistics [Actions](/docs/actions) <hr/> Note: Holistics Actions, for now, can only be defined in Dashboard layer, not yet in Model or Dataset |
+| `drill_fields` | Specifies fields to show when drilling into dimension | 🛠️ <br/> (will support soon) | Holistics [Drill Down](/docs/drill-down) |
 | `tags` | Adds text that can be passed to other applications | ❌ | No direct equivalent in Holistics |
 | `link` | Creates links to other Looker content or external URLs | ❌ | No direct equivalent in Holistics |
-| `timeframes` | For dimension groups: defines the set of timeframe dimensions for time type | ✅ | Used in dimension group via the timeframe parameter. Works similarly to LookML |
-| `intervals` | For dimension groups: defines the set of duration dimensions for duration type | ✅ | Used in dimension group to define time intervals. Example: `timeframe: ['raw', 'hour', 'date', 'week', 'month', 'quarter', 'year']` |
 | **Display Parameters** | | | |
 | `alias` | Creates alternate names for backward compatibility | ❌ | No direct equivalent in Holistics |
 | `alpha_sort` | Makes case parameter sort conditions alphabetically | ❌ | No direct equivalent in Holistics |
