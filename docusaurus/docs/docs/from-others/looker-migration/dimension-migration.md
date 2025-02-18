@@ -110,7 +110,7 @@ Model users {
 | `action` | Creates clickable actions on dimension values | ✔️ <br/> (patial) | Holistics [Actions](/docs/actions) <hr/> Note: Holistics Actions, for now, can only be defined in Dashboard layer, not yet in Model or Dataset |
 | `drill_fields` | Specifies fields to show when drilling into dimension | 🛠️ <br/> (will support soon) | Holistics [Drill Down](/docs/drill-down) |
 | `tags` | Adds text that can be passed to other applications | ❌ | No direct equivalent in Holistics |
-| `link` | Creates links to other Looker content or external URLs | ❌ | No direct equivalent in Holistics |
+| `link` | Creates links to other Looker content or external URLs | ✅ | Can be solved with Holistics [Actions](/docs/actions) |
 | **Display Parameters** | | | |
 | `alias` | Creates alternate names for backward compatibility | ❌ | No direct equivalent in Holistics |
 | `alpha_sort` | Makes case parameter sort conditions alphabetically | ❌ | No direct equivalent in Holistics |
