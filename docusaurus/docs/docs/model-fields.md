@@ -253,12 +253,12 @@ Model dynamic_model {
     label: 'Dynamic Dim'
     type: 'text'
     definition: @aql case(
-      when: 'Countries' in dynamic_dim_model.dim_choice
-      , then: dynamic_dim_model.country_name
-      , when: 'Cities' in dynamic_dim_model.dim_choice
-      , then: dynamic_dim_model.city_name
-      , when: 'Gender' in dynamic_dim_model.dim_choice
-      , then: dynamic_dim_model.gender
+      when: 'Countries' in dynamic_model.dim_choice
+      , then: dynamic_model.country_name
+      , when: 'Cities' in dynamic_model.dim_choice
+      , then: dynamic_model.city_name
+      , when: 'Gender' in dynamic_model.dim_choice
+      , then: dynamic_model.gender
     ) ;;
   }
 }
