@@ -18,5 +18,4 @@ It works in 4 simple steps
 
 This will be very useful for users who prefer working with spreadsheets, yet need the reliability of a centralized BI system.
 
-Note: This is an experimental project (born out of our recent hackathon). If you’re a customer of Holistics and interested, reach out and we’ll let you know when it’s available for beta.
-
+Note: This is an experimental project (born out of our recent hackathon). If you’re a customer of Holistics and interested, fill our [Early Request Form here](https://www.jotform.com/230511857392457?betaFeature=Sheety) and we’ll let you know when it’s available for beta.
