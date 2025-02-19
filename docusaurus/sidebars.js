@@ -65,9 +65,9 @@ module.exports = {
           label: "Looker",
           items: [
             "docs/from-others/from-looker",
-            {
-              type: "doc", id: "docs/from-others/looker-migration/high-level", label: "Modeling and Semantic Layer"
-            },
+            // {
+            //   type: "doc", id: "docs/from-others/looker-migration/high-level", label: "Modeling and Semantic Layer"
+            // },
             {
               type: "category",
               label: "Migrating Guide",

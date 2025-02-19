@@ -1,5 +1,5 @@
 ---
-title: "View (LookML to AMQL)"
+title: "View (Looker to Holistics)"
 description: "Learn how Looker View and Holistics Model are different on each other, and how to convert from Looker view to Holistics model"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Migrating Looker Dimensions to Holistics"
+title: "Dimensions (Looker to Holistics)"
 description: "A practical guide on how to migrate your Looker dimensions to Holistics dimensions"
 ---
 
