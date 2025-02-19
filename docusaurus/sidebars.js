@@ -69,9 +69,6 @@ module.exports = {
               type: "doc", id: "docs/from-others/looker-migration/high-level", label: "Modeling and Semantic Layer"
             },
             {
-              type: "doc", id: "docs/from-others/looker-migration/looker2holistics_script", label: "Automatic Converter"
-            },
-            {
               type: "category",
               label: "Migrating Guide",
               items: [
