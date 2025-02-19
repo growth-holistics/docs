@@ -21,4 +21,4 @@ You can now fully customize Schedule and Alert messages with system variables! T
 
 ## Documentation
 - [Data Schedule](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support)
-- [Data Alert](/docs/delivery/email-alerts#data-alert-dynamic-variables-support)
+- [Data Alert](/docs/delivery/data-alert#data-alert-dynamic-variable-support)
