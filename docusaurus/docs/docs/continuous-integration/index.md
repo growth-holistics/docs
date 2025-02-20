@@ -35,3 +35,7 @@ This document discusses the 4 main use cases:
 4. **PR Workflow and Auto-deployment:**
     - Auto create a PR when developing in Holistics
     - Auto deploy new codes when the PR is merged (in Github/Gitlab)
+
+## Process Overview
+
+![](https://cdn.holistics.io/docs/v4/ci-cd/ci-cd-process-overview.png)
