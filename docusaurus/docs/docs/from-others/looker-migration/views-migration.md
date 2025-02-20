@@ -1,178 +1,179 @@
 ---
-title: "View (Looker to Holistics)"
-description: "Learn how Looker View and Holistics Model are different on each other, and how to convert from Looker view to Holistics model"
+title: "Views (Looker to Holistics)"
+description: "A practical guide on how to migrate your Looker views to Holistics models"
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+## High-level Overview
 
-## High-level Comparison
+### Looker View vs Holistics Model
 
-Looker View represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/as-code/aml/model).
-Holistics Model has the equivalent common concepts like table name, dimension, and measure, so that you can create the corresponding models in Holistics 
+In principle, a view in Looker corresponds to a model in Holistics.
 
+![Looker View to Holistics Model](https://cdn.holistics.io/product/modeling-looker-view-holistics-model-20250211-611.png)
 
-<Tabs defaultValue="looker"
-values={[
-  {label: "Looker View", value: 'looker'},
-  {label: "Holistics Table Model", value: 'holistics'}
-]}>
+A view in Looker represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/as-code/aml/model). Holistics Model has the equivalent common concepts like table name, dimension, and measure.
 
-<TabItem value = "looker">
+## Step-by-Step Migration Tutorial
 
+### Step 1: Identify View Type
+1. Determine if the view is based on a table or a derived query:
+   - Table-based view → Table Model
+   - Derived view → Query Model
+
+### Step 2: Create Model Structure
+
+**For table-based views:**
 ```tsx
-view: countries {
-  sql_table_name: ecommerce.countries ;;
-  dimension: code {
-    type: string
-    sql: ${TABLE}.code ;;
-  }
-  dimension: continent_name {
-    type: string
-    sql: ${TABLE}.continent_name ;;
-  }
-  dimension: name {
-    type: string
-    sql: ${TABLE}.name ;;
-  }
-  measure: count {
-    type: count
-    drill_fields: [name, continent_name]
-  }
-}
-```
-
-</TabItem>
-
-<TabItem value = "holistics">
-
-```tsx
-Model countries {
-  type: 'table'
-  label: 'Countries'
-  data_source_name: 'demodb'
-  table_name: 'ecommerce.countries'
-
-  dimension code {
-    label: 'Code'
-    type: 'text'
-    definition: @sql {{ #SOURCE.code }};;
-  }
-  dimension name {
-    label: 'Name'
-    type: 'text'
-    definition: @sql {{ #SOURCE.name }};;
-  }
-  dimension continent_name {
-    label: 'Continent Name'
-    type: 'text'
-    definition: @sql {{ #SOURCE.continent_name }};;
-  }
-
-  measure count {
-	  label: 'Count'
-	  type: 'number'
-	  definition: @sql count({{ code }}) ;;
-  }
-
-  owner: 'your_email@domain.com'
-}
-```
-
-</TabItem>
-
-
-</Tabs>
-
-<Tabs defaultValue="looker"
-values={[
-  {label: "Looker Derived View", value: 'looker'},
-  {label: "Holistics Query Model", value: 'holistics'}
-]}>
-
-<TabItem value = "looker">
-
-```tsx
-view: customer_order_summary {
-  derived_table: {
-    sql:
-      SELECT
-        o.user_id as user_id,
-        MIN(DATE(o.created_at)) AS first_order,
-        SUM(oi.quantity) AS total_amount
-      FROM
-        ecommerce.order_items oi
-      LEFT JOIN ecommerce.orders o on oi.order_id = o.id
-      GROUP BY
-        o.user_id ;;
-  }
-  dimension: user_id {
-    type: number
-    primary_key: yes
-    sql: ${TABLE}.user_id ;;
-  }
-  dimension_group: first_order {
-    type: time
-    timeframes: [date, week, month]
-    sql: ${TABLE}.first_order ;;
-  }
-  dimension: total_amount {
-    type: number
-    value_format: "0.00"
-    sql: ${TABLE}.total_amount ;;
-  }
-}
-```
-
-</TabItem>
-
-<TabItem value = "holistics">
-
-```tsx
-Model customer_order_summary {
-  type: 'query'
-  label: 'Customer Order Summary'
-  data_source_name: 'demodb'
-
-  query: @sql
-    SELECT
-      o.user_id as user_id,
-      MIN(DATE(o.created_at)) AS first_order,
-      SUM(oi.quantity) AS total_amount
-    FROM
-      ecommerce.order_items oi
-    LEFT JOIN ecommerce.orders o on oi.order_id = o.id
-    GROUP BY
-      o.user_id;;
-
-  dimension user_id {
-    label: 'User Id'
-    type: 'number'
-    definition: @sql {{ #SOURCE.user_id }};;
-  }
-  dimension first_order {
-    label: 'First Order'
-    type: 'date'
-    definition: @sql {{ #SOURCE.first_order }};;
-  }
-  dimension total_amount {
-    label: 'Total Amount'
-    type: 'number'
-    definition: @sql {{ #SOURCE.total_amount }};;
-  }
-
-  owner: 'your_email@domain.com'
+// Looker
+view: orders {
+  sql_table_name: public.orders ;;
   
-  models: []
+  # fields defined here...
 }
 
+// Holistics
+Model orders {
+  type: 'table'
+  data_source_name: 'warehouse'
+  table_name: 'public.orders'
+  
+  // fields defined here...
+}
 ```
 
-</TabItem>
+**For derived views:**
+```tsx
+// Looker
+view: active_users {
+  derived_table: {
+    sql: SELECT 
+      user_id,
+      COUNT(DISTINCT order_id) as order_count
+      FROM orders 
+      WHERE status = 'completed'
+      GROUP BY 1 ;;
+  }
+}
 
-</Tabs>
+// Holistics
+Model active_users {
+  type: 'query'
+  data_source_name: 'warehouse'
+  query: @sql 
+    SELECT 
+      user_id,
+      COUNT(DISTINCT order_id) as order_count
+    FROM orders 
+    WHERE status = 'completed'
+    GROUP BY 1;;
+}
+```
 
-## Detailed Comparison
+### Step 3: Migrate Fields
+
+After setting up the model structure, migrate the fields following these dedicated guides:
+- For dimensions, follow the [Dimension Migration Guide](/docs/from-others/looker-migration/dimension-migration)
+- For measures, follow the [Measure Migration Guide](/docs/from-others/looker-migration/measure-migration)
+
+These guides provide detailed instructions for converting different types of fields and their properties.
+
+### Step 4: Handle Persistence (for derived views)
+
+**In Looker**, persistence is configured within the derived table:
+```tsx
+// Looker
+view: order_summary {
+  derived_table: {
+    sql: SELECT 
+          user_id,
+          COUNT(*) as order_count,
+          SUM(amount) as total_amount
+        FROM orders 
+        GROUP BY user_id ;;
+    interval_trigger: "24 hours"
+  }
+}
+```
+
+**In Holistics**, we handle this with Query Model persistence and schedules:
+
+1. Define persistence in the Query Model:
+```tsx
+// in models/order_summary.model.aml
+Model order_summary {
+  type: 'query'
+  query: @sql 
+    SELECT 
+      user_id,
+      COUNT(*) as order_count,
+      SUM(amount) as total_amount
+    FROM orders 
+    GROUP BY user_id;;
+    
+  persistence: FullPersistence {
+    schema: 'persisted'
+    view_name: 'order_summary'
+  }
+}
+```
+
+2. Set up refresh schedule:
+```tsx
+// in schedules.aml
+const schedules = [
+  // Refresh order_summary daily at midnight
+  Schedule { 
+    models: [order_summary], 
+    cron: '0 0 * * *'  // daily at midnight
+  }
+]
+```
+
+For more details on persistence options in Holistics, see our [Persistence documentation](/docs/persistence).
+
+### Step 5: Test and Validate
+1. Verify all fields are correctly migrated
+2. Check data types are properly mapped
+3. Test derived calculations
+4. Compare query results with Looker
+
+## Reference Manual
+
+### Model Types
+
+| Looker View Type | Holistics Model Type | When to Use |
+|-----------------|---------------------|-------------|
+| Regular View | Table Model | For direct table access |
+| Derived View | Query Model | For custom SQL queries |
+| Extended View | Extended Model | For reusing existing models |
+
+### Common Patterns
+
+1. **Extension**
+   ```tsx
+   // Looker
+   view: extended_orders {
+     extends: [orders]
+     
+     dimension: is_high_value {
+       type: yesno
+       sql: ${amount} > 1000 ;;
+     }
+   }
+   
+   // Holistics
+   Model extended_orders = orders.extend({
+     label: 'Extended Orders',
+     dimension is_high_value {
+       type: 'truefalse'
+       definition: @sql {{ amount }} > 1000;;
+     }
+   })
+   ```
+
+   More details about extension can be found in [AML Extension](/as-code/aml/extend)
+
+## Detailed Feature Comparison
 
 <br/>
 
@@ -180,18 +181,37 @@ Model customer_order_summary {
 
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
-| sql_table_name | Specify the schema and table name for the View | ✅ | - `data_source_name`: for specifying the data source name<br/>- `table_name`: for specifying the table name in TableModel<br/>- For dynamic schema, see [our doc here](/docs/development/dynamic-schema)|
+| **Structural Parameters** | | | |
+| drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/drill-through), but we haven't supported field-level control yet |
+| extend (for view) | Build a new View based on an existing View | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
+| extension | Force using `extends` on a view | 🧪 (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
+| include | Add files to a view |  |  |
+| test | Creates a data test to verify your model's logic. | ❌ | Holistics doesn't support this feature yet. |
+| set | Defines a set of dimensions and measures to be used in other parameters | ❌ | Holistics doesn't support this feature yet. |
+| view | Create a view | ✅ | Holistics [data model](/as-code/aml/model) |
+| **Display Parameters** | | | |
+| label | The label of the view | ✅ | Holistics model's label `label: 'Your Model Label'` |
+| fields_hidden_by_default | When set to yes, hides all fields in the view by default. | 🧪 (partial) | Holistics doesn't support this exact concept but we can [extend](/as-code/aml/extend#override-nested-properties) a Model to hide fields |
+| **Field Parameters** | | | |
+| suggestions (for view) | Enables or disables suggestions for all dimensions on this view | ❌ | |
+| **Query Parameters** | | | |
+| required_access_grants (for view) | 	Limits access to the view to only users whose user attribute values match the access grants | ❌ | |
+| sql_table_name (for view) | Changes the SQL table on which a view is based | ✅ | - `data_source_name`: for specifying the data source name<br/>- `table_name`: for specifying the table name in TableModel<br/>- For dynamic schema, see [our doc here](/docs/development/dynamic-schema)|
+| **Derived Table Parameters** | | | |
+| derived_table | A table based on a query | ✅ | [Query Model](/as-code/aml/query-model) |
+| sql (for derived_table) | Declares the SQL query for a derived table | ✅ | Using `query: @sql your_query_here ;;` parameter in [Query Model](/as-code/aml/query-model) |
+| explore_source | Defines a native derived table based on an [Explore](https://cloud.google.com/looker/docs/creating-ndts) | ❌ | Holistics doesn't support this feature yet. |
+| sql_create | Defines a SQL CREATE statement to create a PDT on a database dialect that requires custom DDL commands | ✅ | [Custom Persistence DDL](/docs/persistence#custom-persistence-ddl)
+| datagroup_trigger | Specifies the datagroup to use for the PDT rebuilding policy | ✔️ <br/> (partial) | Holistics doesn't have the exact concept of [datagroup](https://cloud.google.com/looker/docs/reference/param-model-datagroup), but we can set [schedule trigger](/docs/persistence#2-create-persistence-schedule) on individual query model | 
+| interval_trigger | Specifies the interval to use for the PDT rebuilding policy | ✅ | Using Holistics schedule trigger defined in [`schedules.aml`](/docs/persistence#2-create-persistence-schedule) file | 
+| sql_trigger_value | Specifies the condition that causes a PDT to be regenerated | ❌ | Not supported yet in Holistics. |
+| persist_for (for derived_table)	| Sets the maximum age of a PDT before it is regenerated | ✔️ <br/> (partial) | Users cannot control this in Holistics yet, and the default value is [24 hours](/docs/persistence#when-will-the-persisted-table-be-invalidated) | 
+| increment_key | The increment_key specifies the time increment for which fresh data should be queried and appended to the PDT. | ✅ | Using `increment_column: 'your_column'` parameter in [`persistence: IncrementalPersistence { }`](/docs/persistence#incremental-persistence) |
+| **Field Reference Parameters** | | | |
 | dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker-migration/dimension-migration) |
 | measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker-migration/measure-migration) |
-| dimension_group | Create a set of time-based or duration-based dimensions all at once | ❌ | |
-| derived_table | A table based on a query | ✅ | [Query Model](/as-code/aml/model) |
-| sets | Group of fields with a name for reusability | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: <br/>- [Constant](/as-code/aml/constant)<br/>- [Function](/as-code/aml/func)<br/>- [Extend](/as-code/aml/extend)<br/>- [String Interpolation](/as-code/aml/string-interpolation) |
-| drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/drill-through), but we haven't supported field-level control yet |
-| extend | Build a new View based on an existing View | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
-| parameter, filter for Templated filters | Pass a user selection value via a filter to the SQL query | ✅ | [Query Parameter](/docs/query-parameters) |
-| extension | Force using `extends` on a view | 🧪 (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
-| fields_hidden_by_default | Hide fields by default | 🧪 (partial) | Holistics doesn't support this exact concept but we can [extend](/as-code/aml/extend#override-nested-properties) a Model to hide fields |
-| suggestions | | ❌ ||
-| required_access_grants | | ❌ ||
-| sql_create | Custom Data Definition Language (DDL) for persistent derived tables | ✅ | [Custom Persistence DDL](docs/persistence#persistence-table-optimizations)
+| dimension_group | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/date-drills) <br/>- [Date Part](/guides/extract-subfields-from-datetime-value) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) |
+| sets | Define a set of dimensions and measures to be used in other parameters | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: <br/>- [Constant](/as-code/aml/constant)<br/>- [Function](/as-code/aml/func)<br/>- [Extend](/as-code/aml/extend)<br/>- [String Interpolation](/as-code/aml/string-interpolation) |
+| parameter, filter for Templated filters | Creates a filter-only field that can be used to filter Explores, Looks, and dashboards but that cannot be added to a result set. | ✅ | [Query Parameter](/docs/query-parameters) |
+
 (*) Looker Parameters that are not mentioned in this table are generally not supported
