@@ -3,7 +3,7 @@ slug: 2025-02-custom-schedule-alert-messages
 date: 2025-02-18
 ---
 
-# 🔔 Custom Schedule & Alert Messages
+# 🔔 Custom Messages for Report Schedules & Alerts
 
 You can now fully customize Schedule and Alert messages with system variables! This gives you complete control over notification content while saving time with dynamic variables.
 
