@@ -1,5 +1,5 @@
 ---
-slug: 2025-01-google-sheets-extension
+slug: upcoming-google-sheets-extension
 date: 2025-02-03
 ---
 

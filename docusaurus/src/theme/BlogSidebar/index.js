@@ -5,9 +5,12 @@ import BlogSidebarMobile from '@theme/BlogSidebar/Mobile';
 
 /** BEGIN SWIZZLE */
 function groupSidebarByMonth(sidebar) {
-  const groups = {
-    New: [],
-  };
+
+  const UPCOMING_LABEL = "Upcoming / Experimental";
+
+  const groups = {}
+  groups[UPCOMING_LABEL] = [];
+
   const regex = /^\/release-notes\/(\d{4}-\d{2})-/
   sidebar.items.forEach(item => {
     const { permalink } = item;
@@ -17,12 +20,12 @@ function groupSidebarByMonth(sidebar) {
       if (!groups[month]) groups[month] = [];
       groups[month].push(item);
     } else {
-      groups['New'].push(item);
+      groups[UPCOMING_LABEL].push(item);
     }
   });
 
-  const sortedGroupTitles = Object.keys(groups).filter(g => g !== 'New').sort().reverse();
-  const sortedGroups = ['New'].concat(sortedGroupTitles).map(title => (
+  const sortedGroupTitles = Object.keys(groups).filter(g => g !== UPCOMING_LABEL).sort().reverse();
+  const sortedGroups = [UPCOMING_LABEL].concat(sortedGroupTitles).map(title => (
     {
       title,
       items: groups[title],
