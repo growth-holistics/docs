@@ -1,3 +1,9 @@
+---
+title: 'AQL Cheatsheet'
+description: "This guide contains AQL cheatsheet for quick reference"
+---
+
+
 ## select
 
 ### Syntax
@@ -14,7 +20,7 @@
 ### Description
 
 
-Select fields or evaluate expressions over a table and return the result as a new table. The `select` function serves as an intermediate step for subsequent transformations. You should use table functions before `select` to process data, and use metric functions after `select` to calculate the final result.
+Returns a table with only the specified fields. `select` is typically used to limit the output of a dataset or to define calculated fields for further transformations. It is often the first step after loading a dataset and should be followed by metric or aggregation functions.
 
 ### Tags
 
@@ -23,25 +29,28 @@ AQL Function, Table Function
 
 ### Examples
  
-  ```tsx title="Selects date and return it as a table."
-  sales_data | select(sales_data.date) 
+  ```tsx title="Select user ID and email from the users dataset"
+users | select(users.id, users.email)
   ```
  
-  ```tsx title="Selects date and sales customer ID and return them as a table."
-  sales_data | select(sales_data.date, customer_data.id) 
+  ```tsx title="Average total order value for each user ID"
+orders 
+| group(orders.user_id) 
+| select(orders.user_id, total_value: sum(orders.value)) 
+| average(total_value)
   ```
   
  
-  ```tsx title="Counts the number of customers for each age group above 18 and return the result as a table."
-  customer_data | filter(customer_data.age > 18) | select(customer_data.age_group, customer_count: count(customer_data.id)) 
+  ```tsx title="Select user ID and email for male users"
+users | filter(users.gender == 'm') | select(users.id, users.email)
   ```
 
 ### Inputs
 
 
- - table (required): The input table expression to query from.
- - field1 (required): The first field to select from the table.
- - [field2, ...] (field: optional, repeatable): Additional fields to select from the table.
+ - table (table:required): The input table expression to query from.
+ - field1 (field:required): The first field to select from the table.
+ - [field2, ...] (field:optional, repeatable): Additional fields to select from the table.
 
 ### Output
 
@@ -69,9 +78,7 @@ Returns a table with only the specified fields.
 
 
 ### Description
-
-
-Group data by one or multiple dimensions. The `group` function serves as an intermediate step for subsequent transformations, so you should always follow `group` with other table functions for further table processing, and metric functions for calculating the final result.
+Returns a table grouped by one or more specified fields. `group` is typically used to aggregate data by categories or dimensions, preparing the dataset for subsequent metric calculations. It must be followed by `select` or other aggregation functions.
 
 ### Tags
 
@@ -80,27 +87,28 @@ AQL Function, Table Function
 
 ### Examples
 
-  ```tsx title="Counts the number of customers for each region and return the result as a table."
-  sales_data | group(sales_data.region) | select(sales_data.region, customer_count: count(customer_data.id))
+  ```tsx title="Group users by country and count the number of users per country"
+users | group(users.country) | select(users.country, user_count: count(users.id))
+  ```
+ 
+  ```tsx title="Group users by country and gender"
+users | group(users.country, users.gender) | select(users.country, users.gender, user_count: count(users.id))
   ```
 
- 
-  ```tsx title="Counts the number of orders with more than 1 deliver attempts for each month."
-  orders | filter(orders.delivery_attempts > 1) | group(orders.month_no, orders.id) | count(orders.id)
+
+  ```tsx title="GGroup active users by sign-up month"
+  users | filter(users.status == 'active') | group(month(users.sign_up_at)) | select(sign_up_month: month(users.sign_up_at), active_user_count: count(users.id))
   ```
   
 
 ### Inputs
-
 
  - table (required): The input table expression to group.
  - field1 (required): The first field to group by.
  - [field2, ...] (optional, repeatable): Additional fields to group by.
 
 ### Output
-
-
-Returns a table grouped by the specified fields.
+- table: a table grouped by the specified fields.
 
 ### Learn more
 
@@ -124,7 +132,9 @@ Returns a table grouped by the specified fields.
 
 ### Description
 
-Return a subset of rows from a table that match one or more conditions. The `filter` function serves as an intermediate step for subsequent transformations, so you should always follow `filter` with other table functions for further table processing, and metric functions for calculating the final result.
+Returns a table containing only the rows that satisfy one or more specified conditions. `filter` is commonly used to narrow down datasets based on specific criteria before applying further transformations or aggregations.
+
+**Key Difference**: While `where` filters metrics by conditions applied to measures, `filter` works at the row level of a table, allowing conditions on any expression valid within the table context.
 
 ### Tags
 
@@ -134,13 +144,17 @@ AQL Function, Table Function
 ### Examples
 
  
-  ```tsx title="Count the number of sales records with amount greater than 1000."
-  sales_data | filter(sales_data.amount > 1000) | count(sales_data.id) 
+  ```tsx title="Filter users from Canada"
+users | filter(users.country == 'Canada')
   ```
 
  
-  ```tsx title="Filters employees who are in HR department, older than 30 years, and return the result as a table."
-  employee_data | filter(employee_data.department == 'HR', employee_data.age > 30) | select(employee_data.department, employee_data.employee_id)
+  ```tsx title="Filter users from Canada and age above 30"
+users | filter(users.country == 'Canada', users.age > 30)
+  ```
+
+  ```tsx title="Filter users with premium orders"
+  users | filter(sum(orders.value) > 1000)
   ```
   
 
@@ -154,7 +168,7 @@ AQL Function, Table Function
 ### Output
 
 
-Returns a table with rows that satisfy the filter conditions.
+- table: a table containing rows that meet the specified conditions.
 
 ### Learn more
 
@@ -178,9 +192,7 @@ unique(dimension1, [dimension2, ...])
 
 ### Description
 
-
-Return a new table with all unique combination of values in the specified dimensions. It is similar to `group` but without the need to specify a source table. The difference is that `group` will only return combination of values that exist with respect to the source table, while `unique` will choose the source table with the most number of rows.
-
+Returns a table with unique combinations of the specified dimensions. `unique` is commonly used to identify distinct values in one or more fields, providing a foundation for further analysis or filtering.
 
 ### Tags
 
@@ -190,12 +202,12 @@ AQL Function, Table Function
 ### Examples
 
  
-  ```tsx title="Returns unique countries as a table."
+  ```tsx title="Get unique countries from the users dataset"
   unique(customer_data.country) 
   ```
 
  
-  ```tsx title="Returns the total product by product category as a table."
+  ```tsx title="Returns the total number of products by product name"
   unique(products.name) | select(products.name, count(products.id))
 
   ```
@@ -204,13 +216,13 @@ AQL Function, Table Function
 
 ### Inputs
 
- - dimension (required): The field to get unique values from.
- - [dimension2, ...] (optional, repeatable): Additional fields to get unique values from.
+ - dimension (dimension: required): The field to get unique values from.
+ - [dimension2, ...] (dimension, optional, repeatable): Additional fields to get unique values from.
 
 ### Output
 
 
-Returns a table with unique values of the specified fields.
+- table: a table with unique values of the specified fields.
 
 ### Learn more
 
@@ -221,19 +233,13 @@ Returns a table with unique values of the specified fields.
 ### Syntax
 
   ```tsx type="Original"
-  top(n, dimension, by: [measure_expr, ...], logic: logic)
-  ```
-
-
-  ```tsx type="Pipe"
-  top(n, dimension, by: [measure_expr, ...], logic: logic)
-  ```
+top(n, dimension, by: measure, [logic]) => table
+```
 
 
 ### Description
 
-
-Return a new table with all unique combination of values in the specified dimensions. It is similar to `group` but without the need to specify a source table. The difference is that `group` will only return combination of values that exist with respect to the source table, while `unique` will choose the source table with the most number of rows.
+Returns the top N values of a specified dimension based on one or more measures. The rows are sorted in descending order by the specified measure. By default, the `top` function uses the 'skip' ranking logic, similar to the rank function. You can switch to 'dense' logic using the `logic: 'dense'` parameter
 
 
 ### Tags
@@ -244,27 +250,32 @@ AQL Function, Table Function
 ### Examples
 
  
-  ```tsx title="Returns the top 10 users by order count."
-top(10, users.name, by: count(orders.id))
+  ```tsx title="Get top 5 users based on order count"
+top(5, users.name, by: count(orders.id))
   ```
 
  
-  ```tsx title="Returns the top 10 users by order count and average age."
-top(10, users.name, by: count(orders.id), by: average(users.age))
+  ```tsx title="Top 10 products based on total sales value"
+top(10, products.name, by: sum(order_items.order_value))
   ```
 
+```tsx title="Top 5 users using dense ranking"
+top(5, users.name, by: count(orders.id), logic: 'dense')
+```
+
+```tsx title="Average age of top 5 users by order count"
+top(5, users.name, by: count(orders.id)) | select(average(users.age))
+```
   
 
 ### Inputs
-
- - n (required): the number of top values to return.
- - dimension (required): a fully-qualified reference to a dimension. The output table will have one row for each top value of the specified dimension.
- - by (required, repeatable): A measure that is used for ranking. The top rows are determined by the specified measure, in descending order. E.g. `top(10, users.name, by: count(orders.id))`
- - logic (optional): The logic to use for ranking. Default to 'skip'. To use 'dense' logic, use `logic: 'dense'`. E.g. `top(10, users.name, by: count(orders.id), logic: 'dense')`
+- n (number:required): The number of top values to return.
+- dimension (dimension:required): field - The dimension used to determine the top values.
+- by (metric:required): The measure to rank by.
+- logic (string:optional): The ranking logic ('skip' or 'dense'). Default is 'skip'.
 
 ### Output
-
-A new table with one row for each top value of the specified dimension.
+- table (table): return a new table with one row for each top value of the specified dimension.
 
 
 ### Learn more
@@ -277,55 +288,46 @@ A new table with one row for each top value of the specified dimension.
 
 ### Syntax
 
+  ```tsx type="Original"
+  where(measure, condition)
+  ```
 
-where(measure, condition)
+  ```tsx type="Pipe"
+  table | where(measure, condition)
+  ```
+
 
 ### Description
 
+Returns a metric filtered by the specified condition. The `where` function is commonly used to narrow down metric calculations based on specific criteria, making it easier to define conditional metrics.
 
-Restricts the values to be aggregated for a metric based on specified conditions.
+**Key Difference**: While `filter` operates on tables and filters rows based on conditions, `where` operates on metrics, applying conditions within the context of an existing measure.
 
 ### Tags
-
 
 AQL Function, Metric Function, Condition
 
 ### Examples
 
  
-  ```tsx title="Filters the measure to only include sales from the North region."
-  sales | where(sales.amount, sales.region = 'North') 
+  ```tsx title="Calculate total order value for completed orders"
+sum(orders.value) | where(orders.status == 'completed')
   ```
   
-
  
-  ```tsx title="Filters the measure to only include employees' salaries from the Engineering department."
-  employees | where(employees.salary, employees.department = 'Engineering') 
+  ```tsx title="Sum of sales for electronics products"
+order_items | sum(order_items.quantity * products.price) | where(products.category == 'Electronics')
   ```
   
-
  
-  ```tsx title="Filters orders to only include completed ones and evaluate total excluding the date dimension."
-  orders | where(orders.total, orders.status = 'Completed') | eval(orders.total, exclude(orders.date)) 
-  ```
-  
-
- 
-  ```tsx title="Filters products to only include Electronics category and keeps the region dimension."
-  products | where(products.stock, products.category = 'Electronics') | keep_grains(products.stock, products, region) 
-  ```
-  
-
- 
-  ```tsx title="Filters transactions to include only those with Credit Card payment and specifies relationship with customers."
-  transactions | where(transactions.amount, transactions.payment_method = 'Credit Card') | with_relationships(transactions.amount, transactions.customer) 
+  ```tsx title="Revenue generated in the last 30 days"
+sum(orders.value) | where(orders.created_at >= (@today - interval(30 days)))
   ```
   
 
 ### Inputs
 
-
- - measure (measure: required): The original measure to which the condition will be applied.
+ - metric (metric: required): The original measure to which the condition will be applied.
  - condition (condition: required): The condition to restrict the measure values.
 
 ### Output
@@ -343,13 +345,19 @@ A metric expression with conditions applied to the measure.
 
 ### Syntax
 
+  ```tsx type="Original"
 
 with_relationships(measure, relationship)
+  ```
+
+  ```tsx type="Pipe"
+metric | with_relationships(relationship1, [relationship2, ...])
+  ```
+
 
 ### Description
 
-
-Specifies what existing relationship(s) to use for a measure calculation, changing the default relationships defined at the dataset level for a specific metric.
+Returns a metric evaluated using [specific relationships that are not active by default](/docs/relationships-in-dataset#using-with_relationships). The `with_relationships` function is commonly used to calculate metrics involving inactive relationships, such as [role-playing dimensions](/docs/dataset-path-ambiguity#example-1-role-playing-dimension) or fact constellation schemas.
 
 ### Tags
 
@@ -359,117 +367,44 @@ AQL Function, Metric Function, Relationship
 ### Examples
 
  
-  ```tsx title="Counts orders that have been delivered according to the specified relationship."
-  orders | count(orders.id) | with_relationships(orders.delivered_at > dim_dates.date) 
+  ```tsx title="Count of orders delivered"
+count(orders.id) | with_relationships(orders.delivered_at > dim_dates.date)
   ```
-  
 
  
-  ```tsx title="Sums the order amounts based on the creation date relationship."
-  orders | sum(orders.amount) | with_relationships(orders.created_at > dim_dates.date) 
-  ```
-  
-
- 
-  ```tsx title="Calculates average revenue for sales closed at a certain date, excluding the region dimension."
-  sales | avg(sales.revenue) | with_relationships(sales.closed_at > dim_dates.date) | exclude(sales.region) 
-  ```
-  
-
- 
-  ```tsx title="Finds the max total invoices issued at a certain date, focusing on product type dimension."
-  invoices | max(invoices.total) | with_relationships(invoices.issued_at > dim_dates.date) | dimensionalize(invoices, dim_products, product_type) 
-  ```
-  
-
- 
-  ```tsx title="Finds the minimum payment amount based on the paid date relationship, keeping specific customer dimensions."
-  payments | min(payments.amount) | with_relationships(payments.paid_at > dim_dates.date) | keep_grains(payments.amount, dim_customers, customer_id, customer_segment) 
+  ```tsx title="Total order value considering both order and delivery dates"
+sum(orders.value) | with_relationships(orders.created_at > dim_dates.date, orders.delivered_at > dim_dates.date)
   ```
   
 
 ### Inputs
-
-
- - measure (measure: required): The original measure to which the specified relationship(s) will apply.
+ - metric (metric: required): The original measure to which the specified relationship(s) will apply.
  - relationship (relationship: required): The pre-defined relationship(s) to apply to the measure calculation.
 
 ### Output
 
-
-A metric expression with specified relationships applied for measure calculations.
+- A metric expression with specified relationships applied for measure calculations.
 
 ### Learn more
 
 [Learn more](https://www.holistics.io/docs/as-code/reference/with-relationships)
 
 
-
-## eval
-
-### Syntax
-
-
-eval(measure, condition)
-
-### Description
-
-
-Evaluates a measure with specific conditions applied, often to modify or filter the scope of the calculations.
-
-### Tags
-
-
-AQL Function, Metric Function, Level of Detail
-
-### Examples
-
- 
-  ```tsx title="Evaluates sales amount only for the West region."
-  sales | eval(sales.amount, sales.region = 'West') 
-  ```
-  
-
- 
-  ```tsx title="Evaluates employees' bonuses in HR department while excluding budget dimension."
-  employees | eval(employees.bonus, employees.department = 'HR') | exclude(employees.budget) 
-  ```
-  
-
- 
-  ```tsx title="Filters tickets resolved with high priority across all regions."
-  tickets | eval(tickets.resolved, tickets.priority = 'High') | of_all(tickets.region) 
-  ```
-  
-
-### Inputs
-
-
- - measure (measure: required): The measure to evaluate based on condition.
- - condition (condition: required): The condition that limits or specifies the scope of measure evaluation.
-
-### Output
-
-
-A metric expression with a condition applied for specific measure evaluation.
-
-### Learn more
-
-[Learn more](https://www.holistics.io/docs/as-code/reference/eval)
-
-
-
 ## exclude
 
 ### Syntax
 
+  ```tsx type="Original"
+exclude(metric, model, [dimension, ...], keep_filters: false) => metric
+  ```
 
-exclude(measure, dimension)
+  ```tsx type="Pipe"
+metric | exclude(model, [dimension, ...], keep_filters: false) => metric
+  ```
 
 ### Description
 
-
-Excludes specified dimensions from a measure to change the level of detail for metric calculations.
+Returns a metric evaluated without certain dimensions or grains. The `exclude` function, an alias of `of_all()`, is commonly used to calculate metrics without being affected by specific groupings or filters.
 
 ### Tags
 
@@ -478,34 +413,28 @@ AQL Function, Metric Function, Level of Detail
 
 ### Examples
 
- 
-  ```tsx title="Sums revenue amount excluding each month's contribution."
-  revenue | sum(revenue.amount) | exclude(revenue.month) 
-  ```
-  
 
- 
-  ```tsx title="Counts orders excluding category dimension and evaluates active regions."
-  orders | count(orders.id) | exclude(orders.category) | eval(orders.region, orders.active = true) 
+  ```tsx title="Total sales ignoring country grouping"
+  sum(order_items.order_value) | exclude(order_items.country)
   ```
-  
+ 
+  ```tsx title="Counts orders excluding category dimension"
+  orders | count(orders.id) | of_all(orders.category) // of_all is an alias for exclude
+  ```
 
- 
-  ```tsx title="Calculates average expenses recorded each year excluding department data."
-  expenses | avg(expenses.amount) | with_relationships(expenses.recorded_at > dim_dates.year) | exclude(expenses.department) 
+  ```tsx title="Percent of total across all countries (i.e ignoring country dimension)"
+  sum(order_items.order_value) / (sum(order_items.order_value) | exclude(order_items.country)) 
   ```
-  
+
 
 ### Inputs
-
-
- - measure (measure: required): The measure to exclude dimension from.
- - dimension (dimension: required): The dimension to be excluded from the measure.
+- metric (metric:required): The measure to exclude dimension from.
+- model (model:optional, repeatable): model - Model whose dimensions should be excluded.
+- dimension (dimension:optional, repeatable): dimension - Specific dimensions to exclude.
+- keep_filters (boolean: optional): Whether to keep filters applied on excluded dimensions. Default is false.
 
 ### Output
-
-
-A metric expression after excluding specified dimension(s).
+- metric (metric): a metric expression after excluding specified dimension(s).
 
 ### Learn more
 
@@ -513,236 +442,80 @@ A metric expression after excluding specified dimension(s).
 
 
 
-## exclude_grains
-
-### Syntax
-
-
-exclude_grains(measure, dimension, [dimension, ...])
-
-### Description
-
-
-Excludes specified grain dimensions from the calculations, altering the final granularity of results.
-
-### Tags
-
-
-AQL Function, Metric Function, Level of Detail
-
-### Examples
-
- 
-  ```tsx title="Sums transaction amounts excluding individual date granularity."
-  transactions | sum(transactions.amount) | exclude_grains(transactions.date) 
-  ```
-  
-
- 
-  ```tsx title="Averages project costs, excluding month and department grains."
-  proj_cost | avg(proj_cost.cost) | exclude_grains(proj_cost.month, proj_cost.department) 
-  ```
-  
-
- 
-  ```tsx title="Total sales quantity across category, removing time and region grains."
-  product_sales | total(product_sales.quantity) | keep_grains(product_sales.category) | exclude_grains(product_sales.time, product_sales.region) 
-  ```
-  
-
-### Inputs
-
-
- - measure (measure: required): The measure to exclude grain dimensions from.
- - dimension (dimension: required): The grain dimension to be excluded from the measure.
- - [dimension, ...] (dimension list: optional): Additional grain dimensions to exclude from the measure.
-
-### Output
-
-
-A metric expression without specified grain dimensions.
-
-### Learn more
-
-[Learn more](https://www.holistics.io/docs/as-code/reference/exclude-grains)
-
-
-
-## of_all
-
-### Syntax
-
-
-of_all(measure, dimension, [dimension, ...])
-
-### Description
-
-
-Aggregates a measure across all values of specified dimensions, effectively ignoring them in the final output.
-
-### Tags
-
-
-AQL Function, Metric Function, Level of Detail
-
-### Examples
-
- 
-  ```tsx title="Aggregates customer revenue across all cities."
-  customers | sum(customers.revenue) | of_all(customers.city) 
-  ```
-  
-
- 
-  ```tsx title="Counts product reviews disregarding individual product and season."
-  product_reviews | count(product_reviews.id) | of_all(product_reviews.product, product_reviews.season) 
-  ```
-  
-
- 
-  ```tsx title="Finds max scores per semester across all classes."
-  student_scores | max(student_scores.score) | with_relationships(student_scores.test_date > dim_dates.semester) | of_all(student_scores.class) 
-  ```
-  
-
-### Inputs
-
-
- - measure (measure: required): The measure to aggregate across all dimension values.
- - dimension (dimension: required): The dimension whose individual values will be ignored.
- - [dimension, ...] (dimension list: optional): Additional dimensions whose values will be ignored.
-
-### Output
-
-
-A metric expression aggregating over all values of specified dimensions.
-
-### Learn more
-
-[Learn more](https://www.holistics.io/docs/as-code/reference/of-all)
-
-
-
 ## keep
 
 ### Syntax
 
+  ```tsx type="Original"
+keep(metric, model, [dimension, ...]) => metric
+  ```
 
-keep(measure, dimension)
+  ```tsx type="Pipe"
+metric | keep(model, [dimension, ...]) => metric
+  ```
 
 ### Description
 
 
-Keeps specified dimensions in the measure calculations, altering the final level of detail to include only these dimensions.
+Returns a metric evaluated only against the specified dimensions or grains, ignoring all other dimensions. The `keep` function ensures that calculations remain at a consistent level of detail, unaffected by additional fields in the query.
+
+**Key Difference**: `keep` is for keeping metric calculation at certain dimensions or grains, while `exlclude` is about ignoring specific dimensions or grains.
 
 ### Tags
-
 
 AQL Function, Metric Function, Level of Detail
 
 ### Examples
 
  
-  ```tsx title="Totals inventory stock while keeping the warehouse dimension."
-  inventory | total(inventory.stock) | keep(inventory.warehouse) 
+  ```tsx title="Total spent by user email"
+sum(order_items.order_value) | keep(users.email)
   ```
   
 
  
-  ```tsx title="Calculates median salaries, keeping role and years of experience details."
-  salaries | median(salaries.amount) | keep(salaries.role, salaries.years_experience) 
+  ```tsx title="Total spent grouped by users model"
+// This keeps the grain of the entire user model during the metric calculation
+sum(order_items.order_value) | keep_grains(users)
   ```
   
-
  
-  ```tsx title="Counts shipments per order, excluding daily granularity but keeping destinations."
-  shipments | count(shipments.order_id) | exclude_grains(shipments.day) | keep(shipments.destination) 
+  ```tsx title="AOV calculation per user"
+(sum(order_items.order_value) / count(order_items.order_id)) | keep_grains(users)
   ```
   
 
 ### Inputs
-
-
- - measure (measure: required): The measure to keep specific dimensions in.
- - dimension (dimension: required): The dimension to retain in measure calculations.
+- metric (metric:required): metric - The input metric to modify.
+- model (model:optional, repeatable): model - Model whose dimensions should be kept.
+- dimension (dimension:optional, repeatable): dimension - Specific dimensions to keep.
 
 ### Output
-
-
-A metric expression focused on retaining specified dimensions.
+- metric (metric): A metric expression focused on retaining specified dimensions.
 
 ### Learn more
 
 [Learn more](https://www.holistics.io/docs/as-code/reference/keep)
 
 
-
-## keep_grains
-
-### Syntax
-
-
-keep_grains(measure, dimension, [dimension, ...])
-
-### Description
-
-
-Keeps only the specified grain dimensions in measure calculations, altering the output granularity accordingly.
-
-### Tags
-
-
-AQL Function, Metric Function, Level of Detail
-
-### Examples
-
- 
-  ```tsx title="Averages marketing spent per campaign."
-  marketing | avg(marketing.spent) | keep_grains(marketing.campaign) 
-  ```
-  
-
- 
-  ```tsx title="Counts website visits, keeping browser and country detail."
-  visits | count(visits.id) | keep_grains(visits.browser, visits.country) 
-  ```
-  
-
- 
-  ```tsx title="Totals production output, excluding hourly granularity, keeping machine detail."
-  production | total(production.output) | exclude_grains(production.hour) | keep_grains(production.machine) 
-  ```
-  
-
-### Inputs
-
-
- - measure (measure: required): The measure to keep specific grain dimensions in.
- - dimension (dimension: required): The grain dimension to retain in measure calculations.
- - [dimension, ...] (dimension list: optional): Additional grain dimensions to retain.
-
-### Output
-
-
-A metric expression with specified grain dimensions retained.
-
-### Learn more
-
-[Learn more](https://www.holistics.io/docs/as-code/reference/keep-grains)
-
-
-
 ## dimensionalize
 
 ### Syntax
 
+  ```tsx type="Original"
+dimensionalize(measure, [dimension...]) => dimension
+  ```
 
-dimensionalize(measure, dimension)
+  ```tsx type="Pipe"
+measure | dimensionalize([dimension, ...]) => dimension
+  ```
+
 
 ### Description
 
+Returns a dimension evaluated using a specific Level of Detail (LoD) context, regardless of outer query context. The `dimensionalize` function ensures that calculations remain at a fixed grain, commonly used for cohort analysis, customer lifetime value, or dimensionalized measures.
 
-Sets the level of detail of a metric by specifying dimensions to be uniquely associated, previously known as exact_grains.
+**Key Difference**: Unlike `keep` which retains specified grains in metric calculation, `dimensionalize` evaluates the calculation at specified grains, **and turn it into a dimension**. Therefore it only works when putting inside a dimension definition.
 
 ### Tags
 
@@ -752,28 +525,21 @@ AQL Function, Metric Function, Level of Detail
 ### Examples
 
  
-  ```tsx title="Sums profit margin specifically by product line."
-  profit | sum(profit.margin) | dimensionalize(profit, dim_products, product_line) 
+  ```tsx title="Total amount spent by each user"
+  sum(orders.amount) | dimensionalize(users.id)
   ```
   
-
  
-  ```tsx title="Counts website traffic unique by date."
-  traffic | count(traffic.user_id) | dimensionalize(traffic, dim_dates, date) 
-  ```
-  
-
+```tsx title="Average Customer Lifetime Value across all users"
+// Define customer_lifetime_value dimension
+sum(orders.amount) | dimensionalize(users.id)
+// average_customer_value metric
+average(users.customer_lifetime_value)
+```
  
-  ```tsx title="Totals return items uniquely by store location excluding policy dimension."
-  returns | total(returns.items) | dimensionalize(returns, dim_stores, store_location) | exclude(returns.policy) 
-  ```
-  
-
 ### Inputs
-
-
- - measure (measure: required): The measure to apply specific grain dimensions to.
- - dimension (dimension: required): The dimension for setting specific grains.
+ - measure (measure: required): The metric to evaluate at a fixed grain.
+ - dimension (dimension: required, repeatable): The dimension(s) to use as the Level of Detail.
 
 ### Output
 
