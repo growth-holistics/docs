@@ -15,7 +15,7 @@ This guide provides a high-level overview of migrating from Looker to Holistics,
 | Model (.model) | Collection of Dataset (.dataset.aml) | 
 | Dimension | Dimension | Field for grouping and filtering |
 | Measure | Measure or Metric | 
-| Explore | Dataset (.model.aml) | 
+| Explore | Dataset (.dataset.aml) | 
 
 ## Project Structure
 
