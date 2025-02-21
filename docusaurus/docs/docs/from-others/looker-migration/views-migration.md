@@ -137,6 +137,12 @@ For more details on persistence options in Holistics, see our [Persistence docum
 3. Test derived calculations
 4. Compare query results with Looker
 
+### Step 6: Continue migrating models and explores
+
+For more details on migrating models and explores, see the following guides:
+- [Model Migration Guide](/docs/from-others/looker-migration/model-migration)
+- [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration)
+
 ## Reference Manual
 
 ### Model Types

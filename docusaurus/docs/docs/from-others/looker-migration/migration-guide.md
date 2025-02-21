@@ -45,20 +45,12 @@ For more details on project organization, see our [Project Structure documentati
 
 :::info High-level Flow
 
-1. **Environment Setup**
-   - Set up Holistics project
-   - Configure data sources
-   - Plan migration strategy
+1. [**Prepare Your Environment**](#1-prepare-your-environment)
 
 2. **Migration Views, Models, and Explores**
-   - Views → Models
-     - [View Migration Guide](/docs/from-others/looker-migration/views-migration)
-     - [Dimension Migration Guide](/docs/from-others/looker-migration/dimension-migration)
-     - [Measure Migration Guide](/docs/from-others/looker-migration/measure-migration)
+   - [Views → Models](#2-migrate-views-to-models)
    
-   - Models & Explores → Datasets
-     - [Model Migration Guide](/docs/from-others/looker-migration/model-migration)
-     - [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration)
+   - [Models & Explores → Datasets](#3-migrate-models-and-explores-to-datasets)
 
 3. **Migrate Dashboards**
    - Migrate dashboards (will update later)
@@ -168,27 +160,7 @@ See our [Permission System documentation](/docs/permission-system) for details.
 After your models and datasets are set up:
 
 1. Recreate your Looker dashboards in Holistics
-2. Set up dashboard schedules (equivalent to Looker datagroups)
-3. Configure drill-downs and actions
-
-## Best Practices
-
-1. **Organize by Domain**
-   - Group related models in the same folder
-   - Create datasets around business domains
-
-2. **Consistent Naming**
-   - Keep similar naming conventions from Looker where possible
-   - Follow Holistics' recommended naming patterns
-
-3. **Documentation**
-   - Document your models and datasets
-   - Include business context and usage notes
-
-4. **Testing**
-   - Test each component after migration
-   - Compare results with Looker
-   - Validate business logic
+2. Configure drill-downs and actions
 
 ## Additional Resources
 
