@@ -35,7 +35,7 @@ Steps:
     
     ```bash
     $ holistics-cli dbt validate --manifest manifest.json \
-                                 --catalogs cataglogs.json
+                                 --catalogs catalogs.json \
                                  --branch=dev_1
     ```
     
@@ -115,5 +115,5 @@ The CLI tool matches the dbt model with the Holistics model, then it compares th
 
 ## FAQs
 
-1. Can I use the dbt validation without using the CLI?
-- Not for now, we’re trying to ship the CLI first, however, we definitely bring this to our web app when the feature is stable
+1. Can I use dbt validation without the CLI?
+- Not for now – we’re prioritizing the CLI release, and this feature will eventually be integrated into our web app.
