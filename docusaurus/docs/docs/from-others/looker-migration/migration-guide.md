@@ -43,6 +43,28 @@ For more details on project organization, see our [Project Structure documentati
 
 ## Migration Steps
 
+:::info High-level Flow
+
+1. **Environment Setup**
+   - Set up Holistics project
+   - Configure data sources
+   - Plan migration strategy
+
+2. **Migration Views, Models, and Explores**
+   - Views → Models
+     - [View Migration Guide](/docs/from-others/looker-migration/views-migration)
+     - [Dimension Migration Guide](/docs/from-others/looker-migration/dimension-migration)
+     - [Measure Migration Guide](/docs/from-others/looker-migration/measure-migration)
+   
+   - Models & Explores → Datasets
+     - [Model Migration Guide](/docs/from-others/looker-migration/model-migration)
+     - [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration)
+
+3. **Migrate Dashboards**
+   - Migrate dashboards (will update later)
+
+:::
+
 ### 1. Prepare Your Environment
 1. Set up your Holistics project
 2. Configure your data sources
