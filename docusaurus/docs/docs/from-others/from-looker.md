@@ -29,15 +29,6 @@ Consequently, both Holistics and Looker provides good support for:
 * Data governance through Git integration, CI/CD and approval/auditing process
 * Strong analytics reusability and maintainability
 
-## Concept comparison table
-The table below lists the analogous concepts between Looker and Holistics to make it easier to compare the two.
-
-| Looker concept                                                                           | Holistics concept                       | Explanation                                                                                                                   |
-| ---------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [Looker view](https://cloud.google.com/looker/docs/lookml-terms-and-concepts#view)       | [Holistics model](/docs/data-model)     | Both represent a database table or a derived table.                                                                           |
-| [Looker explore](https://cloud.google.com/looker/docs/lookml-terms-and-concepts#explore) | [Holistics dataset](/docs/datasets)     | Looker defines `explore` as a `view` user can query. Unlike Looker, in Holistics, user can query from any model in a dataset. |
-| [Looker model](https://cloud.google.com/looker/docs/lookml-terms-and-concepts#model)     | [Holistics dataset](/docs/datasets)     | Both represent an abstraction on top of a database to enable self-service exploration.                                        |
-| [Looker project](https://cloud.google.com/looker/docs/what-is-lookml#lookml_projects)    | [Holistics module](/as-code/aml/module) | Holistics only contain one "project" but can segregate code through use of `module`.                                          |
 
 ## High level differences
 

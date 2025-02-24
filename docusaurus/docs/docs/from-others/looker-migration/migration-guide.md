@@ -1,72 +1,63 @@
 ---
-title: "High-level Guide (Looker to Holistics)"
+title: "Migrating from Looker to Holistics: Quick Start"
 description: "A comprehensive guide on how to migrate from Looker to Holistics"
 ---
 
-## Overview
+If you're familiar with Looker, this guide will help you understand Holistics through concepts you already know. We'll cover the key differences, similarities, and provide a step-by-step migration path.
 
-This guide provides a high-level overview of migrating from Looker to Holistics, covering project organization and the step-by-step migration process.
+## Overview of the migration process
 
-## Concept Mapping
+1/ Preparation: Familarize yourself with:
+- [Conceptual differences](/docs/from-others/looker-migration/conceptual-differences) between Looker and Holistics
+- Holistics concepts: [Models](/docs/models), [Datasets](/docs/datasets), [Dashboards](/docs/dashboards)
 
-| Looker | Holistics |
-|--------|-----------|
-| View (.view) | Model (.model.aml) | 
-| Model (.model) | Collection of Dataset (.dataset.aml) | 
-| Dimension | Dimension | Field for grouping and filtering |
-| Measure | Measure or Metric | 
-| Explore | Dataset (.dataset.aml) | 
+2/ Migrating the project one concept at a time:
+- [Migrate **Looker views**](/docs/from-others/looker-migration/views-migration) to Holistics models
+- Inside the views, migrate [**dimensions**](/docs/from-others/looker-migration/dimension-migration) and [**measures**](/docs/from-others/looker-migration/measure-migration)
+- [Migrate **Looker explores**](/docs/from-others/looker-migration/explore-migration) to Holistics datasets
+
+
+## Automatic converter
+
+We're developing a automatic converter to help you quickly migrate your Looker projects to Holistics.
+Check it out at [Automatic Converter](/docs/from-others/looker-migration/looker2holistics_script)
+
 
 ## Project Structure
 
-In Holistics, we organize analytics code into a clear folder structure:
+If you're used to organizing your LookML files, here's how Holistics structures projects:
 
 ```
 📁 project/
-  📁 models/              # Similar to Looker views
-    📁 tables/           # Table-based models
+  📁 models/              # Like your Looker views
+    📁 tables/           # For regular table views
       📄 orders.model.aml
       📄 users.model.aml
-    📁 queries/          # Derived table models
+    📁 queries/          # For derived table views
       📄 active_users.model.aml
       
-  📁 datasets/           # Similar to Looker explores
+  📁 datasets/           # Like your Looker explores
     📄 ecommerce.dataset.aml
     📄 marketing.dataset.aml
     
-  📁 dashboards/         # Dashboard definitions
+  📁 dashboards/         # Your dashboard definitions
     📄 sales.page.aml
     📄 performance.page.aml
 ```
 
-For more details on project organization, see our [Project Structure documentation](/docs/development/project).
-
 ## Migration Steps
-
-:::info High-level Flow
-
-1. [**Prepare Your Environment**](#1-prepare-your-environment)
-
-2. **Migration Views, Models, and Explores**
-   - [Views → Models](#2-migrate-views-to-models)
-   
-   - [Models & Explores → Datasets](#3-migrate-models-and-explores-to-datasets)
-
-3. **Migrate Dashboards**
-   - Migrate dashboards (will update later)
-
-:::
 
 ### 1. Prepare Your Environment
 1. Set up your Holistics project
-2. Configure your data sources
-3. Plan your model and dataset organization
+2. Configure your data sources (similar to Looker connections)
+3. Plan how your views will map to models
 
-### 2. Migrate Views to Models
+### 2. Convert Views to Models
 
-In Looker, business logic starts with Views (.view files):
+Your Looker views will become Holistics models. Here's a simple example:
+
 ```tsx
-# orders.view.lkml
+// Your current Looker view
 view: orders {
   sql_table_name: public.orders ;;
   
@@ -80,19 +71,16 @@ view: orders {
     sql: ${amount} ;;
   }
 }
-```
 
-In Holistics, this becomes a Model (.model.aml file):
-```tsx
-// models/tables/orders.model.aml
+// Your new Holistics model
 Model orders {
   type: 'table'
-  data_source_name: 'warehouse'
+  data_source_name: 'warehouse'  // Like your connection name
   table_name: 'public.orders'
   
   dimension order_id {
     type: 'number'
-    definition: @sql {{ #SOURCE.id }};;
+    definition: @sql {{ #SOURCE.id }};;  // #SOURCE replaces ${TABLE}
   }
   
   measure total_amount {
@@ -102,65 +90,69 @@ Model orders {
 }
 ```
 
-Follow the [Views Migration Guide](/docs/from-others/looker-migration/views-migration) for detailed steps.
+Key differences:
+- Use `#SOURCE` instead of `${TABLE}`
+- Use `{{ field_name }}` instead of `${field_name}`
+- Dimensions and measures use `definition` with `@sql` tag
 
-### 3. Migrate Models and Explores to Datasets
+For detailed conversion steps, see our [Views Migration Guide](/docs/from-others/looker-migration/views-migration).
 
-In Looker, explores are defined in model files that join multiple views:
+### 3. Convert Explores to Datasets
+
+Your Looker explores will become Holistics datasets. The main difference is how joins are handled:
+
 ```tsx
-# ecommerce.model.lkml
-connection: "warehouse"
-
+// Your current Looker explore
 explore: orders {
   join: users {
     sql_on: ${orders.user_id} = ${users.id} ;;
     relationship: many_to_one
   }
-  join: products {
-    sql_on: ${orders.product_id} = ${products.id} ;;
-    relationship: many_to_one
-  }
 }
-```
 
-In Holistics, this becomes a Dataset that combines multiple models:
-```tsx
-// datasets/ecommerce.dataset.aml
+// Your new Holistics dataset
 Dataset ecommerce {
-  models: [orders, users, products]
+  models: [orders, users]  // List all models (views) used
   
   relationships: [
-    relationship(orders.user_id > users.id, true),
-    relationship(orders.product_id > products.id, true)
+    // '>' indicates many-to-one relationship
+    relationship(orders.user_id > users.id, true)
   ]
 }
 ```
 
-Follow the [Model Migration Guide](/docs/from-others/looker-migration/model-migration) and [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration) for details.
+Key differences:
+- No need to specify a root view
+- Define relationships instead of explicit joins
+- Holistics automatically determines optimal join paths
 
-### 4. Configure Access Control
+For detailed steps, see our [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration).
 
-In Looker, access control is defined in LookML:
-```tsx
-access_grant: sales_team {
-  user_attribute: department
-  allowed_values: ["sales"]
-}
-```
+### 4. Set Up Access Control
 
-In Holistics, permissions are managed through the UI:
-- Resource Access Control ([Dataset](/docs/datasets#share-dataset) and [Dashboard](/docs/permission-system#dashboard-level-permission))
-- [Role-level Perrmission](/docs/access-control/row-level-permission) 
-- [Column level permission](/docs/access-control/column-level-permission) 
+Unlike Looker's LookML-based access grants, Holistics manages permissions through its UI:
+
+- **Resource Access**: Control access to [Datasets](/docs/datasets#share-dataset) and [Dashboards](/docs/permission-system#dashboard-level-permission)
+- **Row-level Security**: Similar to Looker's access filters, but configured in the UI
+- **Column-level Security**: Control access to specific fields
 
 See our [Permission System documentation](/docs/permission-system) for details.
 
 ### 5. Migrate Dashboards
 
-After your models and datasets are set up:
-
+After setting up your models and datasets:
 1. Recreate your Looker dashboards in Holistics
-2. Configure drill-downs and actions
+2. Set up drill-downs and actions
+3. Test and validate
+
+## Detailed Migration Guides
+
+For step-by-step instructions on migrating specific components:
+
+- [Views Migration Guide](/docs/from-others/looker-migration/views-migration)
+- [Dimension Migration Guide](/docs/from-others/looker-migration/dimension-migration)
+- [Measure Migration Guide](/docs/from-others/looker-migration/measure-migration)
+- [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration)
 
 ## Additional Resources
 
