@@ -1,5 +1,5 @@
 ---
-title: "Convert Looker codes into Holistics codes"
+title: "Convert Looker code to Holistics code"
 description: "Paste your Looker codes to convert them into Holistics codes"
 ---
 

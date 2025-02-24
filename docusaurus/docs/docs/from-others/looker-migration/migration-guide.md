@@ -17,10 +17,10 @@ If you're familiar with Looker, this guide will help you understand Holistics th
 - [Migrate **Looker explores**](/docs/from-others/looker-migration/explore-migration) to Holistics datasets
 
 
-## Automatic converter
+## Automated converter
 
-We're developing a automatic converter to help you quickly migrate your Looker projects to Holistics.
-Check it out at [Automatic Converter](/docs/from-others/looker-migration/looker2holistics_script)
+We're developing an automated converter to help you quickly migrate your Looker projects to Holistics.
+Check it out at [Automatic Converter](/docs/from-others/looker-migration/automated-converter)
 
 
 ## Project Structure

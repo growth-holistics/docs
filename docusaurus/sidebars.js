@@ -67,13 +67,14 @@ module.exports = {
             "docs/from-others/from-looker",
             { type: "doc", id: "docs/from-others/looker-migration/conceptual-differences"},
             { type: "doc", id: "docs/from-others/looker-migration/migration-guide", label: "Migration Quickstart" },
-            { type: "category", label: "Migrating components",
+            { type: "category", label: "Migration details",
               items: [
                 { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "Migrating View" },
                 { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "Migrating Dimension" },
                 { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "Migrating Measure" },
                 { type: "doc", id: "docs/from-others/looker-migration/model-migration", label: "Migrating Model" },
                 { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Migrating Explore" },    
+                { type: "doc", id: "docs/from-others/looker-migration/automated-converter", label: "Automated Converter" },
               ]
              },
             // "docs/from-others/from-tableau",
