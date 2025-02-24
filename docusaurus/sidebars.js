@@ -65,21 +65,12 @@ module.exports = {
           label: "Looker",
           items: [
             "docs/from-others/from-looker",
-            // {
-            //   type: "doc", id: "docs/from-others/looker-migration/high-level", label: "Modeling and Semantic Layer"
-            // },
-            {
-              type: "category",
-              label: "Migrating Guide",
-              items: [
-                { type: "doc", id: "docs/from-others/looker-migration/migration-guide", label: "High-level" },
-                { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "View" },
-                { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "Dimension" },
-                { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "Measure" },
-                { type: "doc", id: "docs/from-others/looker-migration/model-migration", label: "Model" },
-                { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Explore" },
-              ]
-            }
+            { type: "doc", id: "docs/from-others/looker-migration/migration-guide", label: "Migration Quickstart" },
+            { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "Migrating View" },
+            { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "Migrating Dimension" },
+            { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "Migrating Measure" },
+            { type: "doc", id: "docs/from-others/looker-migration/model-migration", label: "Migrating Model" },
+            { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Migrating Explore" },
             // "docs/from-others/from-tableau",
           ],
         }

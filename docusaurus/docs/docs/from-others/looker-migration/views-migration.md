@@ -1,28 +1,29 @@
 ---
-title: "Views (Looker to Holistics)"
+title: "Migrating Looker Views to Holistics"
 description: "A practical guide on how to migrate your Looker views to Holistics models"
 ---
 
-## High-level Overview
+## Overview
 
-### Looker View vs Holistics Model
+A view in Looker corresponds to a model in Holistics.
 
-In principle, a view in Looker corresponds to a model in Holistics.
+A view in Looker represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/as-code/aml/model). Holistics Model has the equivalent common concepts like table name, dimension, and measure.
+
 
 ![Looker View to Holistics Model](https://cdn.holistics.io/product/modeling-looker-view-holistics-model-20250211-611.png)
 
-A view in Looker represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/as-code/aml/model). Holistics Model has the equivalent common concepts like table name, dimension, and measure.
 
 ## Step-by-Step Migration Tutorial
 
 ### Step 1: Identify View Type
-1. Determine if the view is based on a table or a derived query:
-   - Table-based view → Table Model
-   - Derived view → Query Model
+
+Determine if the view is based on a table or a derived query:
+- Table-based view → Table Model
+- Derived view → Query Model
 
 ### Step 2: Create Model Structure
 
-**For table-based views:**
+For table-based views:
 ```tsx
 // Looker
 view: orders {
@@ -33,7 +34,9 @@ view: orders {
 
 // Holistics
 Model orders {
+  //highlight-next-line
   type: 'table'
+  //highlight-next-line
   data_source_name: 'warehouse'
   table_name: 'public.orders'
   
@@ -41,7 +44,7 @@ Model orders {
 }
 ```
 
-**For derived views:**
+For derived views:
 ```tsx
 // Looker
 view: active_users {
@@ -57,6 +60,7 @@ view: active_users {
 
 // Holistics
 Model active_users {
+  //highlight-next-line
   type: 'query'
   data_source_name: 'warehouse'
   query: @sql 
@@ -72,16 +76,16 @@ Model active_users {
 ### Step 3: Migrate Fields
 
 After setting up the model structure, migrate the fields following these dedicated guides:
-- For dimensions, follow the [Dimension Migration Guide](/docs/from-others/looker-migration/dimension-migration)
-- For measures, follow the [Measure Migration Guide](/docs/from-others/looker-migration/measure-migration)
+- For dimensions, follow the [migrating dimension guide](/docs/from-others/looker-migration/dimension-migration)
+- For measures, follow the [migrating measure guide](/docs/from-others/looker-migration/measure-migration)
 
 These guides provide detailed instructions for converting different types of fields and their properties.
 
 ### Step 4: Handle Persistence (for derived views)
 
 **In Looker**, persistence is configured within the derived table:
-```tsx
-// Looker
+
+```tsx title="views/order_summary.view.lkml"
 view: order_summary {
   derived_table: {
     sql: SELECT 
@@ -95,11 +99,9 @@ view: order_summary {
 }
 ```
 
-**In Holistics**, we handle this with Query Model persistence and schedules:
+**In Holistics**, we handle this with Query Model persistence and schedules: Define the persistence in the model's definition, and set up the schedule in the `schedules.aml` file.
 
-1. Define persistence in the Query Model:
-```tsx
-// in models/order_summary.model.aml
+```tsx title="models/order_summary.model.aml"
 Model order_summary {
   type: 'query'
   query: @sql 
@@ -117,9 +119,7 @@ Model order_summary {
 }
 ```
 
-2. Set up refresh schedule:
-```tsx
-// in schedules.aml
+```tsx title="schedules.aml"
 const schedules = [
   // Refresh order_summary daily at midnight
   Schedule { 

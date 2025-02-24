@@ -1,9 +1,9 @@
 ---
-title: "Dimensions (Looker to Holistics)"
+title: "Migrating Looker Dimensions to Holistics"
 description: "A practical guide on how to migrate your Looker dimensions to Holistics dimensions"
 ---
 
-## High-level Overview
+## Overview
 
 Looker dimensions and Holistics dimensions serve similar purposes but have some key differences in syntax and capabilities:
 
@@ -20,7 +20,7 @@ Looker dimensions and Holistics dimensions serve similar purposes but have some 
    - Looker uses `dimension_group` to create multiple time-based dimensions at modeling time
    - Holistics provides flexible date handling at query time - users can change date grains and extract date parts directly in the UI without requiring predefined dimensions. Please visit [Date Drill](/docs/date-drills), [Date Part](/guides/extract-subfields-from-datetime-value), and [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) for more details.
 
-## Step-by-Step Migration Tutorial
+## Step-by-Step
 
 ### Step 1: Set Up Your Environment
 1. Open your Looker view file containing the dimensions
@@ -28,7 +28,8 @@ Looker dimensions and Holistics dimensions serve similar purposes but have some 
 3. Have the [type mapping reference](#type-mapping) ready
 
 ### Step 2: Migrate Basic Dimensions
-1. Start with simple column references:
+
+Start with simple column references:
 
 ```tsx
 // Looker
@@ -47,7 +48,8 @@ dimension first_name {
 ```
 
 ### Step 3: Handle Computed Dimensions
-1. Convert SQL references:
+
+Convert SQL references:
 
 ```tsx
 // Looker
@@ -64,7 +66,8 @@ dimension full_name {
 ```
 
 ### Step 4: Migrate Case Statements
-1. Convert Looker's case syntax to SQL CASE:
+
+Convert Looker's case syntax to SQL CASE:
 
 ```tsx
 // Looker
@@ -95,7 +98,8 @@ dimension size_tier {
 ```
 
 ### Step 5: Handle Date Dimensions
-1. For date/time fields, you only need to define the base datetime dimension:
+
+For date/time fields, you only need to define the base datetime dimension:
 
 ```tsx
 // Looker
