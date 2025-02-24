@@ -7,10 +7,12 @@ description: "A practical guide on how to migrate your Looker dimensions to Holi
 
 Looker dimensions and Holistics dimensions serve similar purposes but have some key differences in syntax and capabilities:
 
+![Looker Dimension Migration](https://cdn.holistics.io/product/modeling-looker-dim-migration-20250224-658.png)
+
 1. **Syntax Differences**
    - Looker uses `${TABLE}` for table references, Holistics uses `#SOURCE`
    - Looker uses `${field_name}` for field references, Holistics uses `{{ field_name }}`
-   - Looker uses `sql:` for definitions, Holistics uses `definition: @sql` or `definition: @aql`
+   - Looker uses `sql:` for definitions, Holistics uses `definition: @sql` or [`definition: @aql`](/as-code/aql/)
 
 2. **Data Types**
    - Looker: `string`, `number`, `time`, `yesno`
@@ -27,11 +29,10 @@ Looker dimensions and Holistics dimensions serve similar purposes but have some 
 2. Create a new Holistics [model file](/as-code/aml/model)
 3. Have the [type mapping reference](#type-mapping) ready
 
-### Step 2: Migrate Basic Dimensions
+### Step 2: Migrate Dimensions
 
-Start with simple column references:
-
-```tsx
+```tsx title="Handle simple column references"
+// highlight-next-line
 // Looker
 dimension: first_name {
   label: "First Name"
@@ -39,6 +40,7 @@ dimension: first_name {
   sql: ${TABLE}.first_name ;;
 }
 
+// highlight-next-line
 // Holistics
 dimension first_name {
   label: 'First Name'
@@ -47,17 +49,15 @@ dimension first_name {
 }
 ```
 
-### Step 3: Handle Computed Dimensions
-
-Convert SQL references:
-
-```tsx
+```tsx title="Handle Computed Dimensions"
+// highlight-next-line
 // Looker
 dimension: full_name {
   type: string
   sql: CONCAT(${first_name}, ' ', ${last_name}) ;;
 }
 
+// highlight-next-line
 // Holistics
 dimension full_name {
   type: 'text'
@@ -65,11 +65,8 @@ dimension full_name {
 }
 ```
 
-### Step 4: Migrate Case Statements
-
-Convert Looker's case syntax to SQL CASE:
-
-```tsx
+```tsx title="Handle Case Statements"
+// highlight-next-line
 // Looker
 dimension: size_tier {
   case: {
@@ -85,7 +82,8 @@ dimension: size_tier {
   }
 }
 
-// Holistics
+// highlight-next-line
+// Holistics (SQL definition)
 dimension size_tier {
   type: 'text'
   definition: @sql 
@@ -95,13 +93,24 @@ dimension size_tier {
       ELSE 'Large'
     END;;
 }
+
+// highlight-next-line
+// Holistics (AQL definition)
+dimension size_tier {
+  type: 'text'
+  definition: @aql
+    case(
+      when: model.size < 10, then: 'Small',
+      when: model.size >= 10 AND model.size < 50, then: 'Medium',
+      else: 'Large'
+    )
+    ;;
+}
 ```
 
-### Step 5: Handle Date Dimensions
 
-For date/time fields, you only need to define the base datetime dimension:
-
-```tsx
+```tsx title="Handle Date Dimensions"
+// highlight-next-line
 // Looker
 dimension_group: created {
   type: time
@@ -109,6 +118,7 @@ dimension_group: created {
   sql: ${TABLE}.created_at ;;
 }
 
+// highlight-next-line
 // Holistics
 dimension created_at {
   type: 'datetime'
@@ -122,7 +132,7 @@ and extract date parts directly in the UI without requiring predefined dimension
 * [Date Part](/guides/extract-subfields-from-datetime-value)
 * [Time Intelligence Functions](/as-code/reference/time-intelligence-functions)
 
-### Step 6: Test and Validate
+### Step 3: Test and Validate
 1. Check all dimension types are correctly mapped
 2. Verify SQL references are properly converted
 3. Test each dimension in a simple report
@@ -162,34 +172,6 @@ The following Looker features don't have direct equivalents in Holistics:
 - `tags`
 - `drill_fields` -> will be supported in the future ([learn more](/docs/drill-down))
 
-### Common Patterns
-
-1. **SQL References**
-   - `${TABLE}` → `{{ #SOURCE }}`
-   - `${dimension_name}` → `{{ dimension_name }}`
-   - `${created_date}` → `{{ created_date }}`
-
-2. **Boolean Logic**
-   ```tsx
-   // Looker
-   type: yesno
-   sql: ${value} > 100 ;;
-
-   // Holistics
-   type: 'truefalse'
-   definition: @sql {{ value }} > 100;;
-   ```
-
-3. **String Concatenation**
-   ```tsx
-   // Looker
-   sql: ${first_name} || ' ' || ${last_name} ;;
-
-   // Holistics
-   definition: @sql {{ first_name }} || ' ' || {{ last_name }};;
-   // or
-   definition: @aql concat(users.first_name, ' ', users.last_name);;
-   ```
 
 ### Best Practices
 
