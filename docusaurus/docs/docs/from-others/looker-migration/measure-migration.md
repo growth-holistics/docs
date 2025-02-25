@@ -1,14 +1,221 @@
 ---
-title: "Measures (Looker to Holistics)"
-description: "Learn how Looker Measure and Holistics Measure are different on each other, and how to convert from Looker measure to Holistics measure"
+title: "Migrating Looker Measures to Holistics"
+description: "A practical guide on how to migrate your Looker measures to Holistics measures"
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+## Overview
 
-## High-level Comparison
+Looker measures and Holistics measures serve similar purposes but have some key differences in syntax and capabilities:
 
 ![Measure Comparison](https://cdn.holistics.io/product/modeling-loooker-measure-migration-20250225-659.png)
+
+1. **Definition Approaches**
+   - Looker uses only SQL definitions
+   - Holistics supports both SQL and [AQL](/as-code/aql/) definitions
+
+2. **Measure Types**
+   - **Looker** has [three measure type categories](https://cloud.google.com/looker/docs/reference/param-measure-types#measure_type_categories):
+     - *Aggregate*: `average`, `count`, `count_distinct`, `list`, `percentile`, `percentile_distinct`, `sum`
+     - *Non-aggregate*: `string`, `number`, `date`, `yesno`
+     - *Post-SQL*: `percent_of_total`, `running_total`, `percent_of_previous`
+   - **Holistics** uses a unified measure type with flexible definitions (`text`, `number`, `date`, `datetime`, `truefalse`, `json`)
+
+## Step-by-Step Migration
+
+### Step 1: Set Up Your Environment
+1. Open your Looker view file containing the measures
+2. Create a new Holistics [model file](/as-code/aml/model)
+3. Have the [type mapping reference](#type-mapping) ready
+
+### Step 2: Migrate Measures
+
+```tsx title="Basic Aggregations"
+// highlight-next-line
+// Looker
+view: view_name {
+  dimension: sale_amount {}
+
+  measure: total_sales {
+    type: sum
+    sql: ${sale_amount} ;;
+  }
+
+}
+
+// highlight-next-line
+// Holistics - SQL Definition
+Model model_name {  
+  dimension sale_amount {}
+
+  measure total_sales {
+    type: 'number'
+    definition: @sql sum({{ sale_amount }});;
+  }
+
+}
+
+// highlight-next-line
+// Holistics - AQL Definition
+Model model_name {
+  dimension sale_amount {}
+
+  measure total_sales {
+    type: 'number'
+    definition: @aql sum(model_name.sale_amount);;
+  }
+}
+```
+
+```tsx title="Distinct Counts"
+// highlight-next-line
+// Looker
+view: view_name {
+  dimension: customer_id {}
+
+  measure: unique_customers {
+    type: count_distinct
+    sql: ${customer_id} ;;
+  }
+}
+
+// highlight-next-line
+// Holistics
+Model model_name {
+  dimension customer_id {}
+
+  measure unique_customers {
+    type: 'number'
+    definition: @aql count_distinct(model_name.customer_id);;
+  }
+}
+```
+
+```tsx title="Conditional Aggregations"
+// highlight-next-line
+// Looker
+view: view_name {
+  dimension: state {}
+
+  measure: customers_by_state {
+    type: count
+    filters: [state: "California, Nevada, Washington, Oregon"]
+  }
+}
+
+// highlight-next-line
+// Holistics
+Model model_name {
+  dimension state {}
+
+  measure customers_by_state {
+    type: 'number'
+    definition: @aql 
+      count(model_name.customer_id) 
+      | where(model_name.state in ["California", "Nevada", "Washington", "Oregon"]);;
+  }
+}
+```
+
+```tsx title="Running Totals"
+// highlight-next-line
+// Looker (post-query calculation)
+view: view_name {
+  measure: sale_amount {}
+
+  measure: running_total {
+    type: running_total
+    sql: ${sale_amount} ;;
+  }
+}
+
+// highlight-next-line
+// Holistics (in-query calculation)
+Model model_name {
+  measure sale_amount {}
+
+  measure running_total {
+    type: 'number'
+    definition: @aql running_total(model_name.sale_amount) ;;
+  }
+}
+```
+
+```tsx title="Percent of Previous"
+// highlight-next-line
+// Looker (post-query calculation)
+view: view_name {
+  measure: mrr {}
+
+  measure: count_growth {
+    type: percent_of_previous
+    sql: ${mrr} ;; 
+  }
+}
+
+// highlight-next-line
+// Holistics (in-query calculation)
+Model model_name {
+  dimension date {}
+  measure mrr {}
+
+  measure count_growth {
+    type: 'number'
+    definition: @aql 
+      ( model_name.mrr - previous(model_name.mrr, order: model_name.date) ) 
+      / 
+      previous(model_name.mrr, order: model_name.date)
+      ;;
+  }
+}
+```
+
+```tsx title="Percent of Total"
+// highlight-next-line
+// Looker (post-query calculation)
+view: view_name {
+  measure: total_gross_margin {}
+
+  measure: percent_of_total_gross_margin {
+    type: percent_of_total
+    sql: ${total_gross_margin} ;;
+  }
+}
+
+// highlight-next-line
+// Holistics (in-query calculation)
+Model model_name {
+  measure total_gross_margin {}
+
+  measure percent_of_total_gross_margin {
+    type: 'number'
+    definition: @aql 
+      (model_name.total_gross_margin) * 1.0 
+      / 
+      (model_name.total_gross_margin | of_all(model_name)) 
+      ;;
+  }
+}
+```
+
+### Step 3: Test and Validate
+1. Check all measure types are correctly mapped
+2. Verify aggregations produce expected results
+3. Test measures in simple reports
+4. Compare results with original Looker measures
+
+## Reference Manual
+
+### Type Mapping {#type-mapping}
+
+| Looker Type | Holistics Definition | Notes |
+|-------------|---------------------|-------|
+| `sum` | `sum()` | Direct mapping |
+| `average` | `average()` | Direct mapping |
+| `count` | `count()` | Direct mapping |
+| `count_distinct` | `count(distinct: true)` | Use AQL syntax |
+| `list` | `unique()` | Returns array of values |
+| `percent_of_total` | AQL expression | Use [percent_of_total](/as-code/guides/aql-percent-of-total) |
+| `running_total` | AQL expression | Use [running_total](/as-code/reference/running-total) |
 
 ## Detailed Comparison
 
@@ -34,7 +241,7 @@ import TabItem from '@theme/TabItem';
 | `view_label` | Changes how measure's view appears in field picker | ❌ | No direct equivalent |
 | **Filter Parameters** | | | |
 | `can_filter` | Lets you prohibit a measure from being used as a filter | ❌ | No direct equivalent |
-| `filters` (for measure) | Restricts a measure's calculation based on dimension limitations | ❌ | No direct equivalent |
+| `filters` (for measure) | Restricts a measure's calculation based on dimension limitations. <br/><br/> Only with the following measure types that perform aggregation: <br/>- `count` <br/>- `sum` <br/>- `average` <br/>- `count_distinct` | ✅ | Using AQL [**`where` function**](/as-code/reference/where). <br/><br/> Unlike Looker, this function can work with all type of [aggregate functions](/as-code/reference/aggregator-functions) |
 | **Filter Suggestion Parameters** | | | |
 | `suggest_dimension` | Bases suggestions on values of different dimension | ❌ | No direct equivalent |
 | `suggest_explore` | Bases suggestions on values of different explore | ❌ | No direct equivalent |
