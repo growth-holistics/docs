@@ -983,6 +983,7 @@ module.exports = {
         "as-code/reference/group",
         "as-code/reference/unique",
         "as-code/reference/top",
+        "as-code/reference/bottom",
       ],
     },
     "as-code/reference/metric-function",
