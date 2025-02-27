@@ -753,7 +753,7 @@ AQL Function, Aggregate Function
 - Number: The count of non-NULL values.
 
 ### Learn more
-[Learn more](/as-code/reference/count)
+[Learn more](/as-code/reference/aggregator-functions#count)
 
 ## count_if()
 
@@ -776,7 +776,7 @@ AQL Function, Aggregate Function
 - Number: The count of rows that satisfy the condition.
 
 ### Learn more
-[Learn more](/as-code/reference/count_if)
+[Learn more](/as-code/reference/aggregator-functions#count_if)
 
 ## count_distinct()
 
@@ -799,7 +799,7 @@ AQL Function, Aggregate Function
 - Number: The count of distinct non-NULL values.
 
 ### Learn more
-[Learn more](/as-code/reference/count_distinct)
+[Learn more](/as-code/reference/aggregator-functions#count_distinct)
 
 ## average()
 
@@ -822,7 +822,7 @@ AQL Function, Aggregate Function
 - Number: The average of the values.
 
 ### Learn more
-[Learn more](/as-code/reference/average)
+[Learn more](/as-code/reference/aggregator-functions#average)
 
 ## min()
 
@@ -845,7 +845,7 @@ AQL Function, Aggregate Function
 - Any: The minimum value.
 
 ### Learn more
-[Learn more](/as-code/reference/min)
+[Learn more](/as-code/reference/aggregator-functions#min)
 
 ## max()
 
@@ -868,7 +868,7 @@ AQL Function, Aggregate Function
 - Any: The maximum value.
 
 ### Learn more
-[Learn more](/as-code/reference/max)
+[Learn more](/as-code/reference/aggregator-functions#max)
 
 ## sum()
 
@@ -891,7 +891,7 @@ AQL Function, Aggregate Function
 - Number: The sum of the values.
 
 ### Learn more
-[Learn more](/as-code/reference/sum)
+[Learn more](/as-code/reference/aggregator-functions#sum)
 
 ## median()
 
@@ -914,7 +914,7 @@ AQL Function, Aggregate Function
 - Number: The median of the values.
 
 ### Learn more
-[Learn more](/as-code/reference/median)
+[Learn more](/as-code/reference/aggregator-functions#median)
 
 ## stdev()
 
@@ -937,7 +937,7 @@ AQL Function, Aggregate Function
 - Number: The sample standard deviation.
 
 ### Learn more
-[Learn more](/as-code/reference/stdev)
+[Learn more](/as-code/reference/aggregator-functions#stdev)
 
 ## stdevp()
 
@@ -960,7 +960,7 @@ AQL Function, Aggregate Function
 - Number: The population standard deviation.
 
 ### Learn more
-[Learn more](/as-code/reference/stdevp)
+[Learn more](/as-code/reference/aggregator-functions#stdevp)
 
 ## var()
 
@@ -983,7 +983,7 @@ AQL Function, Aggregate Function
 - Number: The sample variance.
 
 ### Learn more
-[Learn more](/as-code/reference/var)
+[Learn more](/as-code/reference/aggregator-functions#var)
 
 ## varp()
 
@@ -1006,7 +1006,7 @@ AQL Function, Aggregate Function
 - Number: The population variance.
 
 ### Learn more
-[Learn more](/as-code/reference/varp)
+[Learn more](/as-code/reference/aggregator-functions#varp)
 
 ## window_sum()
 
