@@ -4049,6 +4049,13 @@ paths:
             type: array
             items:
               $ref: '#/components/schemas/UserStatus'
+        - name: ids
+          in: query
+          description: Filter by multiple User `id`s.
+          schema:
+            type: array
+            items:
+              type: integer
         - name: role
           in: query
           description: Filter by User `role`.
