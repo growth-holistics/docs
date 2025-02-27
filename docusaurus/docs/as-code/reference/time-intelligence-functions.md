@@ -94,6 +94,82 @@ All date part has a corresponding short-hand truncate function. Examples below w
 
 `date` or `datetime` depending on the input type.
 
+### date_part
+
+**Syntax**
+```jsx
+date_part(datetime_part, datetime)
+```
+
+**Description**
+The `date_part` function extracts a specific numeric part from a date or datetime value. It returns the numeric representation of the specified part of the date.
+
+
+**Examples**
+Let's say `orders.created_at` is `2021-05-28 10:30:39`
+
+| Function                                | Result |
+|-----------------------------------------|--------|
+| `date_part('year', orders.created_at)` | 2021 |
+| `date_part('quarter', orders.created_at)` | 2 |
+| `date_part('month', orders.created_at)` | 5 |
+| `date_part('week', orders.created_at)` | 22 |
+| `date_part('dayofweek', orders.created_at)` | 5 |
+| `date_part('dow', orders.created_at)` | 5 |
+| `date_part('day', orders.created_at)` | 28 |
+| `date_part('hour', orders.created_at)` | 10 |
+| `date_part('minute', orders.created_at)` | 30 |
+| `date_part('second', orders.created_at)` | 39 |
+
+```jsx title="Code Examples"
+// orders.created_at -> 2021-05-28 10:30:39
+date_part('year', orders.created_at) // -> 2021
+date_part('quarter', orders.created_at) // -> 2
+date_part('month', orders.created_at) // -> 5
+date_part('week', orders.created_at) // -> 21
+date_part('dayofweek', orders.created_at) // -> 4
+date_part('dow', orders.created_at) // -> 4
+date_part('day', orders.created_at) // -> 28
+date_part('hour', orders.created_at) // -> 10
+date_part('minute', orders.created_at) // -> 30
+date_part('second', orders.created_at) // -> 39
+```
+
+**Supported Date Parts**
+- `'year'`: Returns the numeric year (e.g., 2021)
+- `'quarter'`: Returns the quarter number (1-4)
+- `'month'`: Returns the month number (1-12)
+- `'week'`: Returns the week number of the year (1-53)
+- `'dayofweek'` or `'dow'`: Returns the day of the week number (0-6)
+- `'day'`: Returns the day of the month (1-31)
+- `'hour'`: Returns the hour of the day (0-23)
+- `'minute'`: Returns the minute of the hour (0-59)
+- `'second'`: Returns the second of the minute (0-59)
+
+:::tip
+**Shorthand Functions**
+Shorthand functions with `_num` suffix are available for quick access:
+- `year_num(orders.created_at)` or `orders.created_at | year_num()`
+- `quarter_num(orders.created_at)` or `orders.created_at | quarter_num()`
+- `month_num(orders.created_at)` or `orders.created_at | month_num()`
+- `week_num(orders.created_at)` or `orders.created_at | week_num()`
+- `dayofweek_num(orders.created_at)` or `orders.created_at | dayofweek_num()`
+- `dow_num(orders.created_at)` or `orders.created_at | dow_num()`
+- `day_num(orders.created_at)` or `orders.created_at | day_num()`
+- `hour_num(orders.created_at)` or `orders.created_at | hour_num()`
+- `minute_num(orders.created_at)` or `orders.created_at | minute_num()`
+- `second_num(orders.created_at)` or `orders.created_at | second_num()`
+:::
+
+**Additional Notes**
+- The function returns an integer representing the specified part of the date
+- Day of week use 0-based indices
+- Week numbering follows the ISO 8601 standard
+- Day of week numbering depends on your organization settings
+
+**Return type**
+Number
+
 ### date_diff
 ```jsx
 date_diff(datetime_part, start, end)

@@ -27,7 +27,6 @@ LOD Functions modify the [Level of Detail](/as-code/amql/level-of-detail) of a m
 
 | Function                                                      | Syntax                              | Purpose                                                 |
 |---------------------------------------------------------------|-------------------------------------|---------------------------------------------------------|
-| [eval](/as-code/reference/eval)                               | `eval(measure, metric_function)`    | Apply metric function(s) to modify the original measure |
 | [exclude, exclude_grains, of_all](/as-code/reference/of_all) | `of_all(expression, model, dim)`    | Exclude dimension(s) from a measure calculation         |
 | [keep, keep_grains](/as-code/reference/keep)                 | `keep_grains(measure, model, dim)` | Keep only dimension(s) for this measure calculation      |
 | [dimensionalize](/as-code/reference/dimensionalize)               | `dimensionalize(measure, model, dim)` | Choose exact dimension(s) for this measure calculation  |

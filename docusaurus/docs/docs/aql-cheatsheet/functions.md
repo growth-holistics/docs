@@ -1,6 +1,7 @@
 ---
 title: 'AQL Cheatsheet'
 description: "This guide contains AQL cheatsheet for quick reference"
+toc_max_heading_level: 2
 ---
 
 
@@ -73,7 +74,9 @@ table | group(dimension1, [dimension1, ...])
 
 ### Description
 
-Returns a table grouped by one or more specified dimensions. The `group` function aggregates data by the specified dimensions and creates a grouped table as input for Nested Aggregation. It must be followed by either `select` or `filter`. Note: For most Nested Aggregation cases we actually recommend using `unique(dimension) | select(aggregation)` as it's shorter and easier to use.
+Returns a table grouped by one or more specified dimensions. The `group` function aggregates data by the specified dimensions and creates a grouped table as input for Nested Aggregation. It must be followed by either `select` or `filter`.
+
+Note: For most Nested Aggregation cases we actually recommend using `unique(dimension) | select(aggregation)` as it's shorter and easier to use.
 
 ### Tags
 
@@ -380,7 +383,7 @@ sum(orders.value) | with_relationships(orders.created_at > dim_dates.date, order
 [Learn more](/as-code/reference/with-relationships)
 
 
-## exclude_grains() / of_all()
+## exclude_grains()
 
 ### Syntax
 
@@ -514,3 +517,2727 @@ min(users.created_at | month()) | dimensionalize(users.id)
 ### Learn more
 
 [Learn more](/as-code/reference/dimensionalize)
+
+## running_total()
+
+### Syntax
+
+```tsx type="Original"
+running_total(metric, [running_dimension, ...], [keep_filters: false])
+```
+
+```tsx type="Pipe"
+metric | running_total([running_dimension, ...], [keep_filters: false])
+```
+
+### Description
+
+Calculates a running total of a metric along specified dimensions from the starting point to the current period. By default, the running total is calculated after filtering (`keep_filters: true`). To calculate a running total of all data, ignoring any filters on the running dimensions, you can set `keep_filters: false`.
+
+### Tags
+
+AQL Function, Metric Function
+
+### Examples
+
+```tsx title="Running total of orders along created_at dimension"
+running_total(orders.total_orders, orders.created_at)
+```
+
+```tsx title="Running total of orders along multiple dimensions"
+running_total(orders.total_orders, orders.created_at, orders.status)
+```
+
+```tsx title="Running total ignoring filters on running dimensions"
+running_total(orders.total_orders, orders.created_at, keep_filters: false)
+```
+
+### Inputs
+- metric (Any: required): The metric to calculate the running total for.
+- running_dimension (Dimension: optional, repeatable): The dimension(s) to run the calculation along. If not specified, the calculation will run along all dimensions in the exploration.
+- keep_filters (Truefalse: optional): Whether to keep the filters applied on the running dimensions. Default is true.
+
+### Output
+- Any: A new metric that runs along the specified dimension(s).
+
+### Learn more
+
+[Learn more](/as-code/reference/running-total)
+
+## period_to_date()
+
+### Syntax
+
+```tsx type="Original"
+period_to_date(metric, date_part, date_dimension)
+```
+
+```tsx type="Pipe"
+metric | period_to_date(date_part, date_dimension)
+```
+
+### Description
+
+Calculates a metric from the beginning of a specified time period (year, quarter, month, etc.) to the current date. This function is commonly used to calculate Year-to-Date (YTD), Quarter-to-Date (QTD), or Month-to-Date (MTD) metrics.
+
+Note: "Current date" refers to the last date in the context of the current row, not the current month/period on your calendar.
+
+### Tags
+
+AQL Function, Metric Function, Date
+
+### Examples
+
+```tsx title="Year-to-date total orders"
+count(orders.id) | period_to_date('year', orders.created_at)
+```
+
+```tsx title="Month-to-date total orders"
+count(orders.id) | period_to_date('month', orders.created_at)
+```
+
+### Inputs
+- metric (Any: required): The metric to apply the period_to_date function to.
+- date_part (Text: required): The time period for which the metric should reset. Can be one of: 'year', 'quarter', 'month', 'week', 'day'.
+- date_dimension (Dimension: required): The date dimension used to determine the reset period.
+
+### Output
+- Any: The input metric calculated from the beginning of the specified time period to the current date.
+
+### Learn more
+[Learn more](/as-code/reference/period-to-date)
+
+## exact_period()
+
+### Syntax
+
+```tsx type="Original"
+exact_period(metric, time_dimension, time_range)
+```
+
+```tsx type="Pipe"
+metric | exact_period(time_dimension, time_range)
+```
+
+### Description
+
+Calculates a metric within a custom time period. This function can be used to compare how a metric performs in a specific period compared to another period. It overrides any applied time filters.
+
+### Tags
+
+AQL Function, Metric Function, Date
+
+### Examples
+
+```tsx title="Total orders in a specific time range"
+exact_period(orders.total_orders, orders.created_at, @2022-07-01 - 2022-09-01)
+```
+
+```tsx title="Total orders in a specific time range (pipe syntax)"
+orders.total_orders | exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
+```
+
+### Inputs
+- metric (Any: required): The metric to calculate within the custom period.
+- time_dimension (Dimension: required): A pre-defined datetime/date dimension used for matching periods in the time range to the period in the dimension.
+- time_range (Datetimeliteral: required): A datetime literal that specifies the exact time range, e.g., `@2022-04-01`, `@2022`, `@(last 2 weeks)`.
+
+### Output
+- Any: The input metric calculated for the specified custom period.
+
+### Learn more
+[Learn more](/as-code/reference/exact-period)
+
+## relative_period()
+
+### Syntax
+
+```tsx type="Original"
+relative_period(metric, time_dimension, time_interval)
+```
+
+```tsx type="Pipe"
+metric | relative_period(time_dimension, time_interval)
+```
+
+### Description
+
+Calculates a metric in the active time range shifted by a specified interval. The active time range can be the range specified in a filter (if no time dimension is active) or the time period in each row of a time dimension.
+
+### Tags
+
+AQL Function, Metric Function, Date
+
+### Examples
+
+```tsx title="Total orders shifted by 1 month"
+relative_period(orders.total_orders, orders.created_at, interval(-1 month))
+```
+
+```tsx title="Total orders shifted by 1 month (pipe syntax)"
+orders.total_orders | relative_period(orders.created_at, interval(-1 month))
+```
+
+### Inputs
+- metric (Any: required): The metric to calculate within the shifted time range.
+- time_dimension (Dimension: required): A pre-defined datetime/date dimension used for shifting.
+- time_interval (Interval: required): A relative interval for shifting from the active time condition, e.g., `interval(-1 month)`.
+
+### Output
+- Any: The input metric calculated in the active time range shifted by the specified interval.
+
+### Learn more
+[Learn more](/as-code/reference/relative-period)
+
+## trailing_period()
+
+### Syntax
+
+```tsx type="Original"
+trailing_period(metric, date_dimension, period)
+```
+
+```tsx type="Pipe"
+metric | trailing_period(date_dimension, period)
+```
+
+### Description
+
+Calculates a metric over a specific number of date periods up to the current period. This function is commonly used to calculate metrics like Trailing 3 Months, which determines the total orders in the last 3 months up until the current month.
+
+Note: "Current period" refers to the month/period in the context of the current row, not the current month/period on your calendar.
+
+### Tags
+
+AQL Function, Metric Function, Date
+
+### Examples
+
+```tsx title="Total orders in the last 3 months"
+trailing_period(count(orders.id), orders.created_at, interval(3 months))
+```
+
+```tsx title="Total orders in the last 3 months (pipe syntax)"
+count(orders.id) | trailing_period(orders.created_at, interval(3 months))
+```
+
+### Inputs
+- metric (Any: required): The metric to apply the trailing_period function to.
+- date_dimension (Dimension: required): The date dimension used to determine the periods.
+- period (Interval: required): An interval literal that specifies the number of periods to calculate (includes the current period), e.g., `interval(3 months)`, `interval(1 year)`.
+
+### Output
+- Any: The input metric calculated over the specified number of date periods up to the current period.
+
+### Learn more
+[Learn more](/as-code/reference/trailing_period)
+
+## count()
+
+### Syntax
+```tsx
+count([table], expression)
+```
+
+### Description
+Counts the total number of items in a group, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The count of non-NULL values.
+
+### Learn more
+[Learn more](/as-code/reference/count)
+
+## count_if()
+
+### Syntax
+```tsx
+count_if([table], condition)
+```
+
+### Description
+Counts the total rows from one table that satisfy the given condition.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- condition (Boolean: required): A field or an AQL expression that evaluates to true or false.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The count of rows that satisfy the condition.
+
+### Learn more
+[Learn more](/as-code/reference/count_if)
+
+## count_distinct()
+
+### Syntax
+```tsx
+count_distinct([table], expression)
+```
+
+### Description
+Counts the total number of distinct items in a group, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The count of distinct non-NULL values.
+
+### Learn more
+[Learn more](/as-code/reference/count_distinct)
+
+## average()
+
+### Syntax
+```tsx
+average([table], expression)
+```
+
+### Description
+Calculates the average of values in a group, excluding NULL values. Alias: `avg`
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The average of the values.
+
+### Learn more
+[Learn more](/as-code/reference/average)
+
+## min()
+
+### Syntax
+```tsx
+min([table], expression)
+```
+
+### Description
+Returns the item in the group with the smallest value, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Any: The minimum value.
+
+### Learn more
+[Learn more](/as-code/reference/min)
+
+## max()
+
+### Syntax
+```tsx
+max([table], expression)
+```
+
+### Description
+Returns the item in the group with the largest value, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Any: The maximum value.
+
+### Learn more
+[Learn more](/as-code/reference/max)
+
+## sum()
+
+### Syntax
+```tsx
+sum([table], expression)
+```
+
+### Description
+Calculates the sum of values in the group, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The sum of the values.
+
+### Learn more
+[Learn more](/as-code/reference/sum)
+
+## median()
+
+### Syntax
+```tsx
+median([table], expression)
+```
+
+### Description
+Computes the median of the values in the group, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The median of the values.
+
+### Learn more
+[Learn more](/as-code/reference/median)
+
+## stdev()
+
+### Syntax
+```tsx
+stdev([table], expression)
+```
+
+### Description
+Computes the sample standard deviation of the values in the group, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The sample standard deviation.
+
+### Learn more
+[Learn more](/as-code/reference/stdev)
+
+## stdevp()
+
+### Syntax
+```tsx
+stdevp([table], expression)
+```
+
+### Description
+Computes the population standard deviation of the values in the group, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The population standard deviation.
+
+### Learn more
+[Learn more](/as-code/reference/stdevp)
+
+## var()
+
+### Syntax
+```tsx
+var([table], expression)
+```
+
+### Description
+Returns the sample variance of the values in the group, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The sample variance.
+
+### Learn more
+[Learn more](/as-code/reference/var)
+
+## varp()
+
+### Syntax
+```tsx
+varp([table], expression)
+```
+
+### Description
+Returns the population variance of the values in the group, excluding NULL values.
+
+### Tags
+AQL Function, Aggregate Function
+
+### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+### Output
+- Number: The population variance.
+
+### Learn more
+[Learn more](/as-code/reference/varp)
+
+## window_sum()
+
+### Syntax
+
+```tsx
+window_sum(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the sum of values in rows within a specified range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression to be summed.
+- range (Range: optional): A range of rows to include in the sum. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The sum of the rows within the specified range.
+
+
+### Learn more
+[Learn more](/as-code/reference/window_sum)
+
+## window_count()
+
+### Syntax
+
+```tsx
+window_count(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the count of values in rows within a specified range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression that we want to count.
+- range (Range: optional): A range of rows to include in the count. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The count of the rows within the specified range.
+
+### Learn more
+[Learn more](/as-code/reference/window_count)
+
+## window_min()
+
+### Syntax
+
+```tsx
+window_min(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the min of rows in a range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression that we want to find min of.
+- range (Range: optional): A range of rows to include in the min. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The minimum value within the specified range of rows.
+
+### Learn more
+[Learn more](/as-code/reference/window_min)
+
+## window_max()
+
+### Syntax
+
+```tsx
+window_max(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the maximum value in rows within a specified range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression that we want to find max of.
+- range (Range: optional): A range of rows to include in the max. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The maximum value within the specified range of rows.
+
+### Learn more
+[Learn more](/as-code/reference/window_max)
+
+## window_avg()
+
+### Syntax
+
+```tsx
+window_avg(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the average of values in rows within a specified range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression to be averaged.
+- range (Range: optional): A range of rows to include in the average. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The average of values within the specified range of rows.
+
+### Learn more
+[Learn more](/as-code/reference/window_avg)
+
+## window_stdev()
+
+### Syntax
+
+```tsx
+window_stdev(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the sample standard deviation of values in rows within a specified range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression that we want to find the (sample) standard deviation of.
+- range (Range: optional): A range of rows to include in the (sample) standard deviation. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The sample standard deviation of values within the specified range of rows.
+
+### Learn more
+[Learn more](/as-code/reference/window_stdev)
+
+## window_stdevp()
+
+### Syntax
+
+```tsx
+window_stdevp(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the population standard deviation of values in rows within a specified range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression that we want to find the (population) standard deviation of.
+- range (Range: optional): A range of rows to include in the (population) standard deviation. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The population standard deviation of values within the specified range of rows.
+
+### Learn more
+[Learn more](/as-code/reference/window_stdevp)
+
+## window_var()
+
+### Syntax
+
+```tsx
+window_var(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the sample variance of values in rows within a specified range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression that we want to find the (sample) variance of.
+- range (Range: optional): A range of rows to include in the (sample) variance. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The sample variance of values within the specified range of rows.
+
+### Learn more
+[Learn more](/as-code/reference/window_var)
+
+## window_varp()
+
+### Syntax
+
+```tsx
+window_varp(agg_expr, [range], [order: order_expr, ...], [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the population variance of values in rows within a specified range relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Aggregate Function
+
+### Inputs
+- agg_expr (Any: required): An aggregation expression that we want to find the (population) variance of.
+- range (Range: optional): A range of rows to include in the (population) variance. Default is `..0` if `order` is specified, else `..`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The population variance of values within the specified range of rows.
+
+### Learn more
+[Learn more](/as-code/reference/window_varp)
+
+## next()
+
+### Syntax
+
+```tsx
+next(expr, [offset], order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the value from a following row at a specified offset relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Navigation Function
+
+### Inputs
+- expr (Any: required): The value you want to retrieve from the next row.
+- offset (Number: optional): The number of rows ahead to look. Default is 1.
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Alias: `reset`.
+
+### Output
+- Any: The value of the next row at the specified offset relative to the current row.
+
+### Learn more
+[Learn more](/as-code/reference/next)
+
+## previous()
+
+### Syntax
+
+```tsx
+previous(expr, [offset], order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the value from a preceding row at a specified offset relative to the current row.
+
+### Tags
+
+AQL Function, Window Function, Navigation Function
+
+### Inputs
+- expr (Any: required): The value you want to retrieve from the previous row.
+- offset (Number: optional): The number of rows back to look. Default is 1.
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Alias: `reset`.
+
+### Output
+- Any: The value of the previous row at the specified offset relative to the current row.
+
+### Learn more
+[Learn more](/as-code/reference/previous)
+
+## rank()
+
+### Syntax
+
+```tsx
+rank(order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the rank of rows within a partition of a table. Tie values are assigned the same rank. The next rank in the sequence is not consecutive. For example: 1, 1, 3, 4, 4, 6, ...
+
+### Tags
+
+AQL Function, Window Function, Ranking Function
+
+### Inputs
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The rank of the current row within its partition.
+
+### Learn more
+[Learn more](/as-code/reference/rank)
+
+## dense_rank()
+
+### Syntax
+
+```tsx
+dense_rank(order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+### Description
+
+Returns the rank of rows within a partition of a table. Tie values are assigned the same rank. The next rank in the sequence is consecutive. For example: 1, 1, 2, 3, 3, 4, ...
+
+### Tags
+
+AQL Function, Window Function, Ranking Function
+
+### Inputs
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+### Output
+- Number: The dense rank of the current row within its partition.
+
+### Learn more
+[Learn more](/as-code/reference/dense_rank)
+
+## case()
+
+### Syntax
+
+```tsx
+case(when: condition, then: value, [when: condition_expr, then: value, ...], [else: value])
+```
+
+### Description
+
+Returns the value associated with the first condition that evaluates to true. Note that the return types of all `then` and `else` expressions must be consistent.
+
+### Tags
+
+AQL Function, Logical Function
+
+### Inputs
+- when (Truefalse: required): The condition to evaluate.
+- then (Any: required): The value to return if the condition is met.
+- else (Any: optional): The value to return if no conditions are met.
+
+### Output
+- Any: The value returned based on the first met condition, or the else value if provided and no conditions are met.
+
+### Examples
+
+```jsx
+case(
+  when: users.gender == 'm', then: 'male',
+  when: users.gender == 'f', then: 'female',
+  else: 'others'
+)
+```
+
+### Learn more
+[Learn more](/as-code/reference/logical-functions#case-when)
+
+## and()
+
+### Syntax
+
+```tsx
+and(condition, ...)
+```
+
+### Description
+
+Returns true only when all specified conditions are true.
+
+### Tags
+
+AQL Function, Logical Function
+
+### Inputs
+- condition (Truefalse: required, repeatable): The conditions to AND together.
+
+### Output
+- Truefalse: Returns true if all input conditions are true, else false.
+
+### Examples
+
+```jsx
+and(products.id >= 2, products.id <= 8)
+```
+
+### Learn more
+[Learn more](/as-code/reference/logical-functions#and)
+
+## or()
+
+### Syntax
+
+```tsx
+or(condition, ...)
+```
+
+### Description
+
+Returns true when at least one of the specified conditions is true.
+
+### Tags
+
+AQL Function, Logical Function
+
+### Inputs
+- condition (Truefalse: required, repeatable): The conditions to OR together.
+
+### Output
+- Truefalse: Returns true if any input condition is true, else false.
+
+### Examples
+
+```jsx
+or(products.id <= 2, products.id >= 8)
+```
+
+### Learn more
+[Learn more](/as-code/reference/logical-functions#or)
+
+## not()
+
+### Syntax
+
+```tsx
+not(condition)
+```
+
+### Description
+
+Logical NOT takes a single truefalse expression and returns true when the expression is false.
+
+### Tags
+
+AQL Function, Logical Function
+
+### Inputs
+- condition_expr (Truefalse: required): The condition to negate.
+
+### Output
+- Truefalse: Returns true if the input condition is false, else false.
+
+### Examples
+
+```jsx
+not(is(products.id, null))
+```
+
+### Learn more
+[Learn more](/as-code/reference/logical-functions#not)
+
+## cast()
+
+### Syntax
+
+```tsx
+cast(expr, type)
+```
+
+### Description
+
+Returns the input value casted to the specified data type.
+
+### Tags
+
+AQL Function, Miscellaneous Function
+
+### Inputs
+- expr (Any: required): The expression to cast.
+- type (Text: required): The target data type. Valid options include: 'text', 'number', 'int'/'integer', 'date', 'datetime', 'truefalse'.
+
+### Output
+- Any: the value cast to the specified type.
+
+### Examples
+
+```jsx
+cast('2000', 'int')
+```
+
+### Learn more
+[Learn more](/as-code/reference/miscellaneous-functions#cast)
+
+## concat()
+
+### Syntax
+
+```tsx
+concat(text, [text ...])
+```
+
+### Description
+
+Returns the concatenated string of multiple strings.
+
+### Tags
+
+AQL Function, Miscellaneous Function
+
+### Inputs
+- text (Text: required, repeatable): The strings to concatenate.
+
+### Output
+- Text: The concatenated string.
+
+### Examples
+
+```jsx
+concat('Hello', ' ', 'World')
+```
+
+### Learn more
+[Learn more](/as-code/reference/miscellaneous-functions#concat)
+
+## is_at_level()
+
+### Syntax
+
+```tsx
+is_at_level(dimension)
+```
+
+### Description
+
+Returns true if the specified dimension is active in the Level of Detail (LoD) context, else false.
+
+### Tags
+
+AQL Function, Miscellaneous Function
+
+### Inputs
+- dimension (Dimension: required): The dimension to test.
+
+### Output
+- Truefalse: Whether the dimension is active in the current LoD context or not
+
+### Examples
+
+```jsx
+case(
+  when: is_at_level(cities.name),
+  then: sum(sales.amount) / (sum(sales.amount) | of_all(cities.name)),
+
+  when: is_at_level(countries.name),
+  then: sum(sales.amount) / (sum(sales.amount) | of_all(countries.name)),
+
+  else: 1
+)
+```
+
+### Learn more
+[Learn more](/as-code/reference/miscellaneous-functions#is_at_level)
+
+## coalesce()
+
+### Syntax
+
+```tsx
+coalesce(val1, val2, ...)
+```
+
+### Description
+
+Returns the first non-null value in a list of expressions. This function is commonly used to handle missing data by providing fallback values.
+
+### Tags
+
+AQL Function, Null Handling Function
+
+### Examples
+
+```tsx title="Selecting first available payment value"
+coalesce(users.yearly_payment, users.quarterly_payment, 0)
+```
+
+### Inputs
+- val1 (Any: required): The first value to check.
+- val2 (Any: optional, repeatable): Subsequent values to check if previous values are null.
+
+### Output
+- Any: The first non-null value in the arguments.
+
+### Learn more
+[Learn more](/as-code/reference/null-and-zero-functions#coalesce)
+
+## nullif()
+
+### Syntax
+
+```tsx
+nullif(val1, val2)
+```
+
+### Description
+
+Returns NULL if two expressions are equal, otherwise returns the first expression. This function is primarily used to avoid divide-by-zero errors in calculations.
+### Tags
+
+AQL Function, Null Handling Function
+
+### Examples
+
+```tsx title=""
+sales_current / nullif(sales_target, 0)
+```
+
+### Inputs
+- val1 (Any: required): The first value to compare.
+- val2 (Any: required): The second value to compare.
+
+### Output
+- Any: NULL if values are equal, otherwise val1.
+
+### Learn more
+[Learn more](/as-code/reference/null-and-zero-functions#nullif)
+
+## safe_divide()
+
+### Syntax
+
+```tsx
+safe_divide(dividend, divisor)
+```
+
+### Description
+
+Returns the division with a safe mechanism to handle division by zero. Returns NULL if the divisor is zero, preventing potential errors in calculations.
+
+### Tags
+
+AQL Function, Mathematical Function, Null Handling Function
+
+### Examples
+
+```tsx title="Safely calculate average order value"
+safe_divide(total_sales, count_orders)
+```
+
+### Inputs
+- dividend (Number: required): The number to be divided.
+- divisor (Number: required): The number to divide by.
+
+### Output
+- Number: The result of the division, or NULL if the divisor is zero.
+
+### Learn more
+[Learn more](/as-code/reference/null-and-zero-functions#safe_divide)
+
+## abs()
+
+### Syntax
+
+```tsx
+abs(number)
+```
+
+### Description
+
+Returns the absolute value of a number, removing any negative sign and returning the non-negative magnitude.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+abs(-1)  // Returns 1
+abs(5)   // Returns 5
+```
+
+### Inputs
+- number (Number: required): The number to get the absolute value of.
+
+### Output
+- Number: The non-negative magnitude of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#abs)
+
+## sqrt()
+
+### Syntax
+
+```tsx
+sqrt(number)
+```
+
+### Description
+
+Calculates the square root of a given number.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+sqrt(9)   // Returns 3
+sqrt(10)  // Returns approximately 3.1623
+```
+
+### Inputs
+- number (Number: required): The number to calculate the square root of.
+
+### Output
+- Number: The square root of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#sqrt)
+
+## ceil()
+
+### Syntax
+
+```tsx
+ceil(number)
+```
+
+### Description
+
+Returns the smallest integer greater than or equal to the given number.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+ceil(1.1)  // Returns 2
+ceil(1.9)  // Returns 2
+```
+
+### Inputs
+- number (Number: required): The number to round up.
+
+### Output
+- Number: The smallest integer greater than or equal to the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#ceil)
+
+## floor()
+
+### Syntax
+
+```tsx
+floor(number)
+```
+
+### Description
+
+Returns the largest integer less than or equal to the given number.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+floor(1.1)  // Returns 1
+floor(1.9)  // Returns 1
+```
+
+### Inputs
+- number (Number: required): The number to round down.
+
+### Output
+- Number: The largest integer less than or equal to the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#floor)
+
+## round()
+
+### Syntax
+
+```tsx
+round(number, [scale])
+```
+
+### Description
+
+Rounds a number to a specified number of decimal places. By default, rounds to the nearest whole number.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+round(1.1)        // Returns 1
+round(1.9)        // Returns 2
+round(1.12345, 2) // Returns 1.12
+round(-1.5)       // Returns -2
+```
+
+### Inputs
+- number (Number: required): The number to round.
+- scale (Number: optional): The number of decimal places to round to. Default is 0.
+
+### Output
+- Number: The rounded number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#round)
+
+## trunc()
+
+### Syntax
+
+```tsx
+trunc(number, [scale])
+```
+
+### Description
+
+Truncates a number to a specified number of decimal places, removing digits beyond the specified scale.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+trunc(1.1)        // Returns 1
+trunc(1.9)        // Returns 1
+trunc(1.12345, 2) // Returns 1.12
+```
+
+### Inputs
+- number (Number: required): The number to truncate.
+- scale (Number: optional): The number of decimal places to keep. Default is 0.
+
+### Output
+- Number: The truncated number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#trunc)
+## exp()
+
+### Syntax
+
+```tsx
+exp(number)
+```
+
+### Description
+
+Returns the value of the mathematical constant e (Euler's number) raised to the power of the given number.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+exp(1)  // Returns approximately 2.718
+```
+
+### Inputs
+- number (Number: required): The exponent to raise e to.
+
+### Output
+- Number: The result of e raised to the given power.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#exp)
+
+## ln()
+
+### Syntax
+
+```tsx
+ln(number)
+```
+
+### Description
+
+Calculates the natural logarithm (base e) of a given number.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+ln(1)    // Returns 0
+ln(e())  // Returns 1
+```
+
+### Inputs
+- number (Number: required): The number to calculate the natural logarithm of.
+
+### Output
+- Number: The natural logarithm of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#ln)
+
+## log10()
+
+### Syntax
+
+```tsx
+log10(number)
+```
+
+### Description
+
+Calculates the base 10 logarithm of a given number.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+log10(100)  // Returns 2
+log10(10)   // Returns 1
+```
+
+### Inputs
+- number (Number: required): The number to calculate the base 10 logarithm of.
+
+### Output
+- Number: The base 10 logarithm of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#log10)
+
+## log2()
+
+### Syntax
+
+```tsx
+log2(number)
+```
+
+### Description
+
+Calculates the base 2 logarithm of a given number.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+log2(8)   // Returns 3
+log2(16)  // Returns 4
+```
+
+### Inputs
+- number (Number: required): The number to calculate the base 2 logarithm of.
+
+### Output
+- Number: The base 2 logarithm of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#log2)
+
+## pow()
+
+### Syntax
+
+```tsx
+pow(base, exponent)
+```
+
+### Description
+
+Raises a base number to the power of an exponent.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+pow(2, 3)   // Returns 8
+pow(10, 2)  // Returns 100
+```
+
+### Inputs
+- base (Number: required): The base number.
+- exponent (Number: required): The power to raise the base to.
+
+### Output
+- Number: The result of the base raised to the exponent.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#pow)
+
+## mod()
+
+### Syntax
+
+```tsx
+mod(dividend, divisor)
+```
+
+### Description
+
+Returns the remainder of a division operation.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+mod(5, 2)   // Returns 1
+mod(10, 3)  // Returns 1
+```
+
+### Inputs
+- dividend (Number: required): The number to be divided.
+- divisor (Number: required): The number to divide by.
+
+### Output
+- Number: The remainder of the division.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#mod)
+
+## div()
+
+### Syntax
+
+```tsx
+div(dividend, divisor)
+```
+
+### Description
+
+Returns the integer quotient of a division operation.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+div(5, 2)   // Returns 2
+div(10, 3)  // Returns 3
+```
+
+### Inputs
+- dividend (Number: required): The number to be divided.
+- divisor (Number: required): The number to divide by.
+
+### Output
+- Number: The integer result of the division.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#div)
+
+## sign()
+
+### Syntax
+
+```tsx
+sign(number)
+```
+
+### Description
+
+Returns the sign of a number: 1 for positive, -1 for negative, and 0 for zero.
+
+### Tags
+
+AQL Function, Mathematical Function
+
+### Examples
+
+```tsx
+sign(5)     // Returns 1
+sign(-5)    // Returns -1
+sign(0)     // Returns 0
+```
+
+### Inputs
+- number (Number: required): The number to determine the sign of.
+
+### Output
+- Number: The sign of the input number (-1, 0, or 1).
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#sign)
+
+## radians()
+
+### Syntax
+
+```tsx
+radians(degrees)
+```
+
+### Description
+
+Converts degrees to radians.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Examples
+
+```tsx
+radians(180)  // Returns approximately 3.14159 (π)
+```
+
+### Inputs
+- degrees (Number: required): The angle in degrees to convert.
+
+### Output
+- Number: The angle converted to radians.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#radians)
+
+### degrees()
+
+### Syntax
+
+```tsx
+degrees(radians)
+```
+
+### Description
+
+Converts radians to degrees.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Examples
+
+```tsx
+degrees(pi())  // Returns 180
+```
+
+### Inputs
+- radians (Number: required): The angle in radians to convert.
+
+### Output
+- Number: The angle converted to degrees.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#degrees)
+
+## pi()
+
+### Syntax
+
+```tsx
+pi()
+```
+
+### Description
+
+Returns the mathematical constant π (pi).
+
+### Tags
+
+AQL Function, Mathematical Function, Constant
+
+### Examples
+
+```tsx
+pi()  // Returns approximately 3.14159
+```
+
+### Inputs
+
+### Output
+- Number: The value of π.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#pi)
+
+## acos()
+
+### Syntax
+
+```tsx
+acos(number)
+```
+
+### Description
+
+Returns the arccosine (inverse cosine) of a number.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Examples
+
+```tsx
+acos(cos(pi()))  // Returns approximately 3.14159
+```
+
+### Inputs
+- number (Number: required): The number to calculate the arccosine of.
+
+### Output
+- Number: The arccosine of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#acos)
+
+## asin()
+
+### Syntax
+
+```tsx
+asin(number)
+```
+
+### Description
+
+Returns the arcsine (inverse sine) of a number.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Examples
+
+```tsx
+asin(sin(pi() / 2))  // Returns approximately 1.5708
+```
+
+### Inputs
+- number (Number: required): The number to calculate the arcsine of.
+
+### Output
+- Number: The arcsine of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#asin)
+
+## atan()
+
+### Syntax
+
+```tsx
+atan(number)
+```
+
+### Description
+
+Returns the arctangent (inverse tangent) of a number.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Examples
+
+```tsx
+atan(tan(pi() / 4))  // Returns approximately 0.7854
+```
+
+### Inputs
+- number (Number: required): The number to calculate the arctangent of.
+
+### Output
+- Number: The arctangent of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#atan)
+
+## atan2()
+
+### Syntax
+
+```tsx
+atan2(y, x)
+```
+
+### Description
+
+Returns the two-argument arctangent, which computes the angle between the positive x-axis and the point given by the coordinates (x, y).
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Examples
+
+```tsx
+atan2(2, pi())  // Returns a specific angle
+```
+
+### Inputs
+- y (Number: required): The y-coordinate.
+- x (Number: required): The x-coordinate.
+
+### Output
+- Number: The angle in radians.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#atan2)
+
+### Trigonometric Functions (Direct)
+
+## cos()
+
+### Syntax
+
+```tsx
+cos(number)
+```
+
+### Description
+
+Returns the cosine of a number.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Examples
+
+```tsx
+cos(pi())  // Returns -1
+```
+
+### Inputs
+- number (Number: required): The angle in radians.
+
+### Output
+- Number: The cosine of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#cos)
+
+## sin()
+
+### Syntax
+
+```tsx
+sin(number)
+```
+
+### Description
+
+Returns the sine of a number.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Examples
+
+```tsx
+sin(pi() / 2)  // Returns 1
+```
+
+### Inputs
+- number (Number: required): The angle in radians.
+
+### Output
+- Number: The sine of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#sin)
+
+## tan()
+
+### Syntax
+
+```tsx
+tan(number)
+```
+
+### Description
+
+Returns the tangent of a number.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Inputs
+- number (Number: required): The angle in radians.
+
+### Output
+- Number: The tangent of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#tan)
+
+## cot()
+
+### Syntax
+
+```tsx
+cot(number)
+```
+
+### Description
+
+Returns the cotangent of a number.
+
+### Tags
+
+AQL Function, Mathematical Function, Trigonometric Function
+
+### Inputs
+- number (Number: required): The angle in radians.
+
+### Output
+- Number: The cotangent of the input number.
+
+### Learn more
+[Learn more](/as-code/reference/math-functions#cot)
+
+## epoch()
+
+### Syntax
+
+```tsx type="Original"
+epoch([datetime])
+```
+
+### Description
+
+Returns a Unix timestamp which is the number of seconds that have elapsed since '1970-01-01 00:00:00' UTC.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Timestamp for a specific datetime"
+epoch(orders.created_at)
+```
+
+```tsx title="Timestamp for a date"
+epoch(@2022-01-03)
+```
+
+### Inputs
+
+- datetime (Datetime: optional): The date or datetime to convert to a Unix timestamp. If not provided, uses the current date time.
+
+### Output
+
+- Number: Unix timestamp representing seconds since '1970-01-01 00:00:00' UTC.
+
+## day()
+
+### Syntax
+
+```tsx type="Original"
+day(datetime_dimension)
+```
+
+```tsx type="Pipe"
+datetime_dimension | day()
+```
+
+### Description
+
+Truncates a `datetime_dimension` value to the first day of the day (midnight).
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Truncate a specific datetime dimension"
+day(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | day()
+```
+
+### Inputs
+
+- datetime_dimension (Datetime Dimension: required): The datetime to truncate to the day
+
+### Output
+
+- Datetime Dimension: Truncated to the first moment of the day
+
+## week()
+
+### Syntax
+
+```tsx type="Original"
+week(datetime_dimension)
+```
+
+```tsx type="Pipe"
+datetime_dimension | week()
+```
+
+### Description
+
+Truncates a `datetime_dimension` value to the first day of the week. Weeks begin on the day set in the Week Start Day Setting.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Truncate a specific datetime"
+week(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | week()
+```
+
+### Inputs
+
+- datetime_dimension (Datetime Dimension: required): The datetime to truncate to the week
+
+### Output
+
+- Datetime Dimension: Truncated to the first moment of the week
+
+## month()
+
+### Syntax
+
+```tsx type="Original"
+month(datetime_dimension)
+```
+
+```tsx type="Pipe"
+datetime_dimension | month()
+```
+
+### Description
+
+Truncates a `datetime_dimension` value to the first day of the month.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Truncate a specific datetime"
+month(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | month()
+```
+
+### Inputs
+
+- datetime_dimension (Datetime Dimension: required): The datetime to truncate to the month
+
+### Output
+
+- Datetime Dimension: Truncated to the first moment of the month
+
+## quarter()
+
+### Syntax
+
+```tsx type="Original"
+quarter(datetime_dimension)
+```
+
+```tsx type="Pipe"
+datetime_dimension | quarter()
+```
+
+### Description
+
+Truncates a `datetime_dimension` value to the first day of the quarter.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Truncate a specific datetime"
+quarter(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | quarter()
+```
+
+### Inputs
+
+- datetime_dimension (Datetime Dimension: required): The datetime to truncate to the quarter
+
+### Output
+
+- Datetime Dimension: Truncated to the first moment of the quarter
+
+## year()
+
+### Syntax
+
+```tsx type="Original"
+year(datetime_dimension)
+```
+
+```tsx type="Pipe"
+datetime_dimension | year()
+```
+
+### Description
+
+Truncates a `datetime_dimension` value to the first day of the year.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Truncate a specific datetime"
+year(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | year()
+```
+
+### Inputs
+
+- datetime_dimension (Datetime Dimension: required): The datetime to truncate to the year
+
+### Output
+
+- Datetime Dimension: Truncated to the first moment of the year
+
+## hour()
+
+### Syntax
+
+```tsx type="Original"
+hour(datetime_dimension)
+```
+
+```tsx type="Pipe"
+datetime_dimension | hour()
+```
+
+### Description
+
+Truncates a `datetime_dimension` value to the first minute of the hour.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Truncate a specific datetime dimension"
+hour(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | hour()
+```
+
+### Inputs
+
+- datetime_dimension (Datetime Dimension: required): The datetime to truncate to the hour
+
+### Output
+
+- Datetime Dimension: Truncated to the first moment of the hour
+
+## minute()
+
+### Syntax
+
+```tsx type="Original"
+minute(datetime_dimension)
+```
+
+```tsx type="Pipe"
+datetime_dimension | minute()
+```
+
+### Description
+
+Truncates a `datetime_dimension` value to the first second of the minute.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Truncate a specific datetime dimension"
+minute(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | minute()
+```
+
+### Inputs
+
+- datetime_dimension (Datetime Dimension: required): The datetime to truncate to the minute
+
+### Output
+
+- Datetime Dimension: Truncated to the first moment of the minute
+
+## date_trunc()
+
+### Syntax
+
+```tsx type="Original"
+date_trunc(datetime_dimension, datetime_part)
+```
+
+### Description
+
+Truncates a `datetime_dimension` value to the granularity of `datetime_part`. The `datetime` value is rounded to the beginning of `datetime_part`.
+
+Supported parts: `'day'`, `'week'`, `'month'`, `'quarter'`, `'year'`, `'hour'`, `'minute'`
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Truncate to day"
+date_trunc(orders.created_at, 'day')
+```
+
+```tsx title="Truncate to month"
+date_trunc(orders.created_at, 'month')
+```
+
+```tsx title="Truncate to year"
+date_trunc(orders.created_at, 'year')
+```
+
+### Inputs
+
+- datetime_dimension (Datetime Dimension: required): The datetime to truncate
+- datetime_part (String: required): The granularity to truncate to
+
+### Output
+
+- Datetime Dimension: Truncated to the beginning of the specified part
+
+## date_part()
+
+### Syntax
+
+```tsx type="Original"
+date_part(datetime_part, datetime)
+```
+
+### Description
+
+Extracts a specific numeric part from a date or datetime value. Returns the numeric representation of the specified part of the date.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract year"
+date_part('year', orders.created_at)
+```
+
+```tsx title="Extract quarter"
+date_part('quarter', orders.created_at)
+```
+
+```tsx title="Extract month"
+date_part('month', orders.created_at)
+```
+
+### Inputs
+
+- datetime_part (String: required): The specific part of the datetime to extract
+- datetime (Datetime: required): The datetime to extract the part from
+
+### Output
+
+- Number: Integer representing the specified part of the date
+
+## year_num()
+
+### Syntax
+
+```tsx type="Original"
+year_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | year_num()
+```
+
+### Description
+
+Extracts the numeric year from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract year number"
+year_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | year_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the year from
+
+### Output
+
+- Number: Numeric representation of the year
+
+## quarter_num()
+
+### Syntax
+
+```tsx type="Original"
+quarter_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | quarter_num()
+```
+
+### Description
+
+Extracts the quarter number from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract quarter number"
+quarter_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | quarter_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the quarter from
+
+### Output
+
+- Number: Quarter number (1-4)
+
+## month_num()
+
+### Syntax
+
+```tsx type="Original"
+month_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | month_num()
+```
+
+### Description
+
+Extracts the month number from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract month number"
+month_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | month_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the month from
+
+### Output
+
+- Number: Month number (1-12)
+
+## week_num()
+
+### Syntax
+
+```tsx type="Original"
+week_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | week_num()
+```
+
+### Description
+
+Extracts the week number from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract week number"
+week_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | week_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the week number from
+
+### Output
+
+- Number: Week number of the year (1-53)
+
+## dow_num()
+
+### Syntax
+
+```tsx type="Original"
+dow_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | dow_num()
+```
+
+### Description
+
+Alias for dayofweek_num, extracts the day of week number from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract day of week number"
+dow_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | dow_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the day of week from
+
+### Output
+
+- Number: Day of week number (0-6)
+
+## day_num()
+
+### Syntax
+
+```tsx type="Original"
+day_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | day_num()
+```
+
+### Description
+
+Extracts the day of month number from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract day number"
+day_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | day_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the day from
+
+### Output
+
+- Number: Day of month number (1-31)
+
+## hour_num()
+
+### Syntax
+
+```tsx type="Original"
+hour_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | hour_num()
+```
+
+### Description
+
+Extracts the hour number from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract hour number"
+hour_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | hour_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the hour from
+
+### Output
+
+- Number: Hour number (0-23)
+
+## minute_num()
+
+### Syntax
+
+```tsx type="Original"
+minute_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | minute_num()
+```
+
+### Description
+
+Extracts the minute number from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract minute number"
+minute_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | minute_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the minute from
+
+### Output
+
+- Number: Minute number (0-59)
+
+## second_num()
+
+### Syntax
+
+```tsx type="Original"
+second_num(datetime)
+```
+
+```tsx type="Pipe"
+datetime | second_num()
+```
+
+### Description
+
+Extracts the second number from a datetime value.
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Extract second number"
+second_num(orders.created_at)
+```
+
+```tsx title="Using pipe syntax"
+orders.created_at | second_num()
+```
+
+### Inputs
+
+- datetime (Datetime Dimension: required): The datetime to extract the second from
+
+### Output
+
+- Number: Second number (0-59)
+
+## date_diff()
+
+### Syntax
+
+```tsx type="Original"
+date_diff(datetime_part, start, end)
+```
+
+### Description
+
+Calculates the difference between two dates in the specified `datetime_part`.
+
+Supported parts: `'day'`, `'week'`, `'month'`, `'quarter'`, `'year'`
+
+### Tags
+
+Time Intelligence Functions
+
+### Examples
+
+```tsx title="Calculate days between created_at and now"
+date_diff('day', orders.created_at, @now)
+```
+
+```tsx title="Calculate months between created_at and now"
+date_diff('month', orders.created_at, @now)
+```
+
+### Inputs
+
+- datetime_part (String: required): The unit of measurement for the difference
+- start (Datetime: required): The starting date
+- end (Datetime: required): The ending date
+
+### Output
+
+- Number: The difference between the two dates in the specified part

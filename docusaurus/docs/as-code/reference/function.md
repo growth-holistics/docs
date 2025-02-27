@@ -35,7 +35,6 @@ Metric functions transform an input metric expression into another metric expres
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [where](/as-code/reference/where) | `where(measure, condition)` | Apply condition(s) to original measure|
-| [eval](/as-code/reference/eval) | `eval(measure, metric_function)` | Apply metric function(s) to modify the original measure|
 | [exclude, exclude_grains, of_all](/as-code/reference/of_all)  | `exclude_grains(measure, model, dim)`<br /> <br />`of_all(expression, model, dim)`  | Exclude dimension(s) from a measure calculation|
 | [dimensionalize](/as-code/reference/dimensionalize) | `dimensionalize(measure, model, dim)` | Choose exact dimension(s) for this measure calculation |
 | [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
