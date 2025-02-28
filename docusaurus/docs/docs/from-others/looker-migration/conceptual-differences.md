@@ -88,3 +88,64 @@ Dataset ecommerce {
 }
 ```
 
+## Data Source Connection
+
+In Looker and Holistics, data source connections work differently, affecting how you develop and preview your models.
+
+### Looker's Approach
+
+Looker requires you to define connections at the model file level only. This means all views and explores within a model must use the same database connection.
+
+
+```tsx title="Looker Model file"
+connection: "warehouse"
+include: "views/*.view"
+
+explore: orders {
+  join: users { ... }
+}
+
+explore: products {
+  join: categories { ... }
+}
+```
+
+When developing in Looker, you cannot preview data directly after creating a new dimension or measure in a view. The process requires:
+
+1. First defining the view
+2. Including that view in a model file
+3. Creating an explore for that view in the model file
+4. Navigating to the Explore page to preview your changes
+
+This creates a longer feedback loop during development.
+
+### Holistics' Approach
+
+Holistics offers more flexibility by allowing you to specify data source connections at either the dataset or model level:
+
+```tsx title="Holistics"
+Dataset ecommerce {
+  data_source_name: 'warehouse'
+  models: [orders, products]
+}
+
+Model orders {
+  data_source_name: 'warehouse'
+}
+
+Model products {
+  data_source_name: 'warehouse'
+}
+```
+
+This flexibility enables immediate data previewing in the context of your data model. When you add a new dimension or measure to a model, you can instantly preview its output, creating a faster development cycle.
+
+### Key Differences
+
+| Feature | Looker | Holistics |
+|---------|--------|----------|
+| **Connection definition** | ❌ In Model file only | ✅ Both dataset and model level |
+| **Preview capability** | ❌ Requires explore setup | ✅ Immediate in-context preview |
+| **Development workflow** | ❌ Multi-step process | ✅ Direct feedback loop |
+
+This approach in Holistics leads to a more streamlined modeling experience with faster iteration cycles.
