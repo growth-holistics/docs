@@ -74,6 +74,7 @@ module.exports = {
                 { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "Migrating Measure" },
                 { type: "doc", id: "docs/from-others/looker-migration/model-migration", label: "Migrating Model" },
                 { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Migrating Explore" },    
+                { type: "doc", id: "docs/from-others/looker-migration/dashboard-migration", label: "Migrating Dashboard" },
                 { type: "doc", id: "docs/from-others/looker-migration/automated-converter", label: "Automated Converter" },
               ]
              },

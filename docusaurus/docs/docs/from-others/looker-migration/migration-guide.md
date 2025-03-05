@@ -15,7 +15,7 @@ If you're familiar with Looker, this guide will help you understand Holistics th
 - [Migrate **Looker views**](/docs/from-others/looker-migration/views-migration) to Holistics models
 - Inside the views, migrate [**dimensions**](/docs/from-others/looker-migration/dimension-migration) and [**measures**](/docs/from-others/looker-migration/measure-migration)
 - Migrate [**Looker Model**](/docs/from-others/looker-migration/model-migration) and [**Looker explores**](/docs/from-others/looker-migration/explore-migration) to Holistics datasets
-
+- [Migrate **Looker dashboards**](/docs/from-others/looker-migration/dashboard-migration) to Holistics dashboards
 
 ## Automated converter
 
@@ -144,6 +144,8 @@ After setting up your models and datasets:
 1. Recreate your Looker dashboards in Holistics
 2. Set up drill-downs and actions
 3. Test and validate
+
+For detailed steps, see our [Dashboard Migration Guide](/docs/from-others/looker-migration/dashboard-migration).
 
 ## Detailed Migration Guides
 
