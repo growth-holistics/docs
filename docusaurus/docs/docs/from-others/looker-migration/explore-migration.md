@@ -1,5 +1,5 @@
 ---
-title: "Explores (Looker to Holistics)"
+title: "Migrating Looker Explores to Holistics"
 description: "A practical guide on how to migrate your Looker explores to Holistics datasets"
 ---
 

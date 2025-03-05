@@ -67,7 +67,7 @@ module.exports = {
             "docs/from-others/from-looker",
             { type: "doc", id: "docs/from-others/looker-migration/conceptual-differences"},
             { type: "doc", id: "docs/from-others/looker-migration/migration-guide", label: "Migration Quickstart" },
-            { type: "category", label: "Migration details",
+            { type: "category", label: "Migration Details",
               items: [
                 { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "Migrating View" },
                 { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "Migrating Dimension" },

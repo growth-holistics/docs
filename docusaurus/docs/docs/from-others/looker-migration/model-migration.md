@@ -1,5 +1,5 @@
 ---
-title: "Models (Looker to Holistics)"
+title: "Migrating Looker Models to Holistics"
 description: "A practical guide on how to migrate your Looker models to Holistics"
 ---
 
