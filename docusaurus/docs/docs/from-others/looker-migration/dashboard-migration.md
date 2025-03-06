@@ -149,6 +149,7 @@ This section demonstrates how to migrate common dashboard components from Looker
   layout: tile | static | grid | newspaper
   refresh: "1 hour"
   auto_run: true
+  width: 1500  # For layout: static dashboards
 ```
 
 ```tsx title="Holistics Dashboard Structure"
@@ -158,6 +159,11 @@ Dashboard sales_overview {
 
   settings {
     autorun: true
+  }
+
+  view: CanvasLayout {
+    width: 1560    // Dashboard width in pixels
+    height: 1080   // Dashboard height in pixels
   }
 }
 ```
@@ -170,6 +176,7 @@ Note:
 
 ```yml title="Looker Filter Configuration"
 - dashboard: sales_overview
+  crossfilter_enabled: true 
   filters:
     - name: order_status
       title: "Order Status"
@@ -204,16 +211,26 @@ Dashboard your_dashboard {
 }
 ```
 
-Note: Holistics filter configuration is more streamlined but currently doesn't support advanced UI configurations available in Looker.
+Note: 
+* Holistics filter configuration is more streamlined and has cross-filtering ability by default. 
+* But currently doesn't support advanced UI configurations available in Looker.
 
 ### 3. Visualization Elements
 
-```yml title="Looker Visualization Elements"
+```yaml title="Looker Visualization Elements"
 - dashboard: sales_overview
+  tile_size: 100
+  
   elements:
-    - name: monthly_sales
+	- name: monthly_sales
       title: "Monthly Sales"
-      type: looker_column
+      type: looker_column # Looker Column Chart 
+      height: 4  # sets an element to be 400 pixels in height (when tile_size is 100)
+      width: 5  # sets an element to be 500 pixels in width (when tile_size is 100)
+      top: 7  # position the element 700 pixels from the top of the dashboard
+      left: 8  # position the element 800 pixels from the left of the dashboard
+
+      ## QUERY PARAMETERS
       model: sales
       explore: orders
       dimensions: [orders.created_month]
@@ -224,32 +241,44 @@ Note: Holistics filter configuration is more streamlined but currently doesn't s
 
 ```tsx title="Holistics Visualization Elements"
 Dashboard your_dashboard {
-  block monthly_sales: VizBlock {
-    label: "Monthly Sales"
-    viz: ColumnChart {
-      dataset: orders
-      x_axis {
-        field: VizFieldFull {
-          ref: ref('orders', 'created_month')
-          transformation: 'datetrunc month'
-        }
-      }
-      y_axis {
-        series {
-          field: VizFieldFull {
-            ref: 'Revenue'
-          }
-        }
-      }
-      settings {
-        row_limit: 500
-        sort {
-          field_index: 0
-          direction: 'desc'
-        }
-      }
-    }
-  }
+
+	block block_name: ControlBlock { }
+
+	//highlight-start
+	block monthly_sales: VizBlock {
+		label: "Monthly Sales"
+		viz: ColumnChart {
+			dataset: orders
+			x_axis {
+				field: VizFieldFull {
+					ref: ref('orders', 'created_month')
+					transformation: 'datetrunc month'
+				}
+			}
+			y_axis {
+				series {
+					field: VizFieldFull {
+						ref: 'Revenue'
+					}
+				}
+			}
+			settings {
+				row_limit: 500
+				sort {
+					field_index: 0
+					direction: 'desc'
+				}
+			}
+		}
+	}
+	//highlight-end
+
+	view: CanvasLayout {
+		block monthly_sales {
+			position: pos(800, 700, 500, 400)  // position the element 800 pixels from the left of the dashboard, 700 pixels from the top, 500 pixels wide, and 400 pixels tall
+		}
+	}
+
 }
 ```
 
@@ -259,21 +288,35 @@ Note: While both platforms support similar visualization capabilities, Holistics
 
 ```yml title="Looker Text Elements"
 - dashboard: sales_overview
-  elements:
-    - name: dashboard_intro
+	layout: tile
+	tile_size: 100
+	
+	elements:
+	- name: dashboard_intro
       type: text
+      height: 4  # sets an element to be 400 pixels in height (when tile_size is 100)
+      width: 5  # sets an element to be 500 pixels in width (when tile_size is 100)
+      top: 7  # position the element 700 pixels from the top of the dashboard
+      left: 8  # position the element 800 pixels from the left of the dashboard
+
+      ## TEXT PARAMETERS
       title_text: "Welcome"
       subtitle_text: "Overview"
       body_text: "
         This dashboard shows:
-        • Daily revenue trends
-        • Order status breakdown
+         • Daily revenue trends
+         • Order status breakdown
       "
 ```
 
 ```tsx title="Holistics Text Elements"
 Dashboard your_dashboard {
-  block dashboard_intro: TextBlock {
+
+	block block_name: ControlBlock { }
+	block block_name: VizBlock { }
+
+  //highlight-start
+	block dashboard_intro: TextBlock {
     content: @md
       # Welcome
       ## Overview
@@ -284,6 +327,13 @@ Dashboard your_dashboard {
       * Order status breakdown
     ;;
   }
+  //highlight-end
+
+	view: CanvasLayout {
+		block dashboard_intro {
+			position: pos(800, 700, 500, 400)  // position the element 800 pixels from the left of the dashboard, 700 pixels from the top, 500 pixels wide, and 400 pixels tall
+		}
+	}
 }
 ```
 
