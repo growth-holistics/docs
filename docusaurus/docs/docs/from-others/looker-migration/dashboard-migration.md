@@ -1,5 +1,5 @@
 ---
-title: "Dashboards (Looker to Holistics)"
+title: "Migrating Looker Dashboards to Holistics"
 description: "A practical guide on how to migrate your Looker Dashboard to Holistics Dashboard"
 ---
 
@@ -35,6 +35,39 @@ Holistics takes a unified approach with a single dashboard type that supports bo
 | Auto-refresh | ✅ | Coming soon | Automatic data refresh intervals |
 | Default Filter View | ✅ | N/A | Holistics uses inline filters |
 | Filter Panel Location | Fixed positions | Flexible | Place filters anywhere in layout |
+
+
+### Visualization Type Mapping
+
+When migrating from Looker to Holistics, you'll need to map your existing visualizations to their Holistics equivalents. This table provides a comprehensive mapping between Looker visualization types and their Holistics counterparts:
+
+| Looker Visualization | Holistics Equivalent | Notes |
+|----------------------|----------------------|-------|
+| [Column Chart](https://cloud.google.com/looker/docs/column-options) | [Column Chart](/docs/charts/column-chart) | Standard vertical bar visualization for category comparison |
+| [Bar Chart](https://cloud.google.com/looker/docs/bar-options) | [Bar Chart](/docs/charts/bar-chart) | Horizontal bar visualization for category comparison |
+| [Line Chart](https://cloud.google.com/looker/docs/line-options) | [Line Chart](/docs/charts/line-chart) | Ideal for time series and trend analysis |
+| [Area Chart](https://cloud.google.com/looker/docs/area-options) | [Area Chart](/docs/charts/area-chart) | Shows volume and cumulative values over time |
+| [Pie Chart](https://cloud.google.com/looker/docs/pie-options) | [Pie/Donut Chart](/docs/charts/pie-chart-donut-chart) | Visualizes part-to-whole relationships |
+| [Scatter Plot](https://cloud.google.com/looker/docs/scatter-options) | [Scatter Chart](/docs/charts/scatter-chart) | Shows correlation between two numeric variables |
+| [Table](https://cloud.google.com/looker/docs/table-options) | [Table](/docs/charts/table) | Tabular data presentation with formatting options |
+| [Single Value](https://cloud.google.com/looker/docs/single-value-options) | [KPI Metric](/docs/charts/metric-kpi) | Displays a single metric with optional comparison |
+| [Box Plot](https://cloud.google.com/looker/docs/boxplot-options) | ❌ <br/> Not natively supported yet | Available through Holistics [Custom Chart](/docs/charts/custom-charts) |
+| [Waterfall Chart](https://cloud.google.com/looker/docs/waterfall-options) | [Custom Waterfall Chart](/docs/charts/custom-charts/library/waterfall-chart) | Shows sequential contribution to a final value |
+| [Funnel Chart](https://cloud.google.com/looker/docs/funnel-options) | [Funnel Chart](/docs/charts/pyramid-chart-funnel-chart) | Visualizes sequential process or conversion rates |
+| [Word Cloud](https://cloud.google.com/looker/docs/word-cloud-options) | [Word Cloud](/docs/charts/word-cloud) | Text visualization with size indicating frequency |
+
+**Additional Holistics Visualizations**
+
+Holistics offers several visualization types that aren't available in Looker:
+
+- [Metric Sheet](/docs/charts/metric-sheets) - Compact display of multiple KPIs in a grid layout
+- [Pivot Table](/docs/charts/pivot-table) - Advanced table with nested rows and columns for complex data analysis
+- [Gauge Chart](/docs/charts/gauge-chart) - Visual representation of a metric within a defined range
+- [Bubble Chart](/docs/charts/bubble-chart) - Enhanced scatter plot with third dimension shown by bubble size
+- [Radar Chart](/docs/charts/radar-chart) - Multi-variable data visualization on axes starting from the same point
+
+When migrating dashboards, you'll typically map most Looker visualizations directly to their Holistics equivalents, while potentially enhancing your dashboards with these additional visualization types.
+
 
 ## Step-by-Step Migration Tutorial
 
@@ -375,3 +408,115 @@ Note: Holistics uses Markdown syntax for text formatting, providing a more famil
 | explore (for filters) | Specify the Explore that contains the underlying field of a `type: field_filter` filter. | ✅ | Using `dataset: dataset_name` | 
 | field | Specify the underlying field of a `type: field_filter` filter. | ✅ | Using `field: ref('model_name', 'field_name')` | 
 | listens_to_filters | Narrow suggestions for dashboard filters of field_filter based on what the user enters for another dashboard filters of `type: field_filter`. | ✅ | Holistics [Parrent-child filter](/docs/filters/parent-child) | 
+| **Common Chart Parameters** | | | |
+| name (for elements) | Creates a new dashboard element and assigns it a name. | | |
+| title (for elements) | Changes how an element's name will appear to users. | | |
+| type (for elements) | Determines the type of visualization to be used in the element. | | |
+| height (for elements) | Defines the height of an element in units of tile_size. | | |
+| width (for elements) | Defines the width of an element in units of tile_size. | | |
+| top | Defines the top-to-bottom position of an element in units of tile_size. | | |
+| left | Defines the left-to-right position of an element in units of tile_size. | | |
+| row | Defines the top-to-bottom position of an element in units of rows. | | |
+| col | Defines the left-to-right position of an element in units of columns. | | |
+| refresh (for elements) | Sets the interval at which the element will automatically refresh. | | |
+| note | Starts a section of LookML to define a note for an element. | | |
+| **Query Parameters** | | | |
+| model | Defines the model to be used for the element's query. | | |
+| explore (for elements) | Defines the Explore to be used for the element's query. | | |
+| dimensions | Defines the dimensions to be used for the element's query. | | |
+| measures | Defines the measures to be used for the element's query. | | |
+| sorts | Defines the sorts to be used for the element's query. | | |
+| pivots | Defines the dimensions that should be pivoted for the element's query. | | |
+| limit | Defines the row limit to be used for the element's query. | | |
+| column_limit | Defines the column limit to be used for the element's query. | | |
+| filters (for elements) | Defines the filters that cannot be changed for the element's query. | | |
+| listen | Defines the filters that can be changed for the element's query. | | |
+| query_timezone | Defines the time zone that should be used when the query is run. | | |
+| merged_queries | Defines a merged results query. | | |
+| hidden_fields | Specifies any fields to use in the query but hide in the chart. | | |
+| **Plot Parameters for Cartesian Charts** | | | |
+| stacking | Specifies how series are stacked in the visualization. | | |
+| show_dropoff | Shows a dropoff marker for column charts. | | |
+| ordering | Specifies how bars or columns are ordered within groups. | | |
+| column_spacing_ratio | Sets the spacing between columns. | | |
+| column_group_spacing_ratio | Sets the spacing between column groups. | | |
+| hide_legend | Hides the chart legend. | | |
+| legend_position | Specifies the position of the legend. | | |
+| limit_displayed_rows | Shows or hides rows in a visualization based on position. | | |
+| swap_axes | Swaps the x and y axes. | | |
+| interpolation | Specifies how points are connected in line and area charts. | | |
+| show_null_points | Shows null values in the visualization. | | |
+| discontinuous_nulls | Breaks the line or area at null values. | | |
+| cluster_points | Groups points that are close together in scatter charts. | | |
+| **Plot Parameters for Pie and Donut Charts** | | | |
+| value_labels | Changes how individual sections of a pie chart are labeled. | | |
+| label_type | Customizes the format of labels that mark sections of a pie chart. | | |
+| inner_radius | Determines the inner radius of a pie chart (donut chart). | | |
+| charts_across | Specifies the number of donut charts per row. | | |
+| **Plot Parameters for Progression Charts** | | | |
+| smoothedBars | Connects the outer edge of each bar in funnel charts. | | |
+| isStepped | Displays the funnel chart in stepped funnel style. | | |
+| orientation | Specifies whether data is drawn from rows or columns. | | |
+| labelScale | Specifies the size of labels on chart bars and sides. | | |
+| **Value Parameters** | | | |
+| show_value_labels | Shows labels next to data points. | | |
+| show_null_labels | Shows labels for null values. | | |
+| label_color | Specifies the color for value labels. | | |
+| font_size | Sets the font size of value labels. | | |
+| label_rotation | Sets the rotation of value labels. | | |
+| label_value_format | Specifies the number format for value labels. | | |
+| show_totals_labels | Shows total values for stacked visualizations. | | |
+| hidden_series | Hides specific series from the visualization. | | |
+| show_silhouette | Shows a silhouette of the entire chart. | | |
+| totals_color | Specifies the color for total labels. | | |
+| **Series Parameters** | | | |
+| colors | Sets the colors of chart series based on order. | | |
+| series_colors | Sets the colors of chart series based on series name. | | |
+| series_labels | Changes the way a series name appears to users. | | |
+| series_types | Assigns different chart types to individual series. | | |
+| show_view_names | Shows view names in chart labels. | | |
+| point_style | Specifies the style of points in line and scatter charts. | | |
+| series_point_styles | Sets point styles for specific series. | | |
+| size_by_field | Specifies a field to determine point size in scatter charts. | | |
+| plot_size_by_field | Enables sizing points by a field value. | | |
+| **X-Axis Parameters** | | | |
+| x_axis_scale | Specifies the scale type for the x-axis. | | |
+| x_axis_reversed | Reverses the direction of the x-axis. | | |
+| show_x_axis_label | Shows a label on the x-axis. | | |
+| x_axis_label | Specifies a label for the x-axis. | | |
+| show_x_axis_ticks | Shows value labels on the x-axis. | | |
+| x_axis_gridlines | Shows gridlines from the x-axis. | | |
+| x_axis_label_rotation | Sets the rotation of x-axis labels. | | |
+| x_axis_datetime_label | Specifies a format for datetime x-axis labels. | | |
+| x_axis_zoom | Enables zooming on the x-axis. | | |
+| **Y-Axis Parameters** | | | |
+| y_axis_gridlines | Shows gridlines from the y-axis. | | |
+| y_axis_reversed | Reverses the direction of the y-axis. | | |
+| reference_lines | Adds reference lines or regions to the chart. | | |
+| y_axis_zoom | Enables zooming on the y-axis. | | |
+| leftAxisLabelVisible | Shows a label on the left axis. | | |
+| leftAxisLabel | Specifies a label for the left axis. | | |
+| rightAxisLabelVisible | Shows a label on the right axis. | | |
+| rightAxisLabel | Specifies a label for the right axis. | | |
+| **Text Tile Parameters** | | | |
+| title_text | Specifies a title for a text element. | | |
+| subtitle_text | Specifies a subtitle for a text element. | | |
+| body_text | Specifies body text for a text element. | | |
+| **Single Value Parameters** | | | |
+| custom_color_enabled | Enables custom color for single value visualization. | | |
+| custom_color | Specifies a custom color for text in single value visualization. | | |
+| show_single_value_title | Shows a title with the query's value. | | |
+| single_value_title | Specifies a title to display with the query's value. | | |
+| valueFormat | Specifies the number format for the value. | | |
+| show_comparison | Adds comparison information to a single value element. | | |
+| comparison_type | Specifies how the comparison field is used. | | |
+| show_comparison_label | Shows a label with the comparison field. | | |
+| comparison_label | Specifies the label for the comparison field. | | |
+| comparison_reverse_colors | Reverses colors for negative/positive comparisons. | | |
+| **Quadrant Parameters for Scatter Charts** | | | |
+| quadrants_enabled | Enables quadrant divisions in scatter charts. | | |
+| quadrant_properties | Configures properties for each quadrant. | | |
+| custom_quadrant_point_x | Sets the x-coordinate for quadrant division. | | |
+| custom_quadrant_point_y | Sets the y-coordinate for quadrant division. | | |
+| custom_quadrant_value_x | Sets the x-value for quadrant division. | | |
+| custom_quadrant_value_y | Sets the y-value for quadrant division. | | |
