@@ -22,7 +22,7 @@ Holistics takes a unified approach with a single dashboard type that supports bo
 | Look-linked Tile | N/A | Holistics doesn't have standalone reports |
 | Text Tile | Text Block | For adding text, markdown content |
 | Extension Tile | N/A | For custom extensions |
-| Dashboard Filters | Control Block | For filtering dashboard data |
+| Dashboard Filters | Filter Block | For filtering dashboard data |
 
 
 ### Dashboard Settings Comparison
@@ -226,7 +226,7 @@ Note:
 
 ```tsx title="Holistics Filter Configuration"
 Dashboard your_dashboard {
-  block status_filter: ControlBlock {
+  block status_filter: FilterBlock {
     label: "Order Status"
     type: "field"
     source: FieldFilterSource {
@@ -275,7 +275,7 @@ Note:
 ```tsx title="Holistics Visualization Elements"
 Dashboard your_dashboard {
 
-	block block_name: ControlBlock { }
+	block block_name: FilterBlock { }
 
 	//highlight-start
 	block monthly_sales: VizBlock {
@@ -345,7 +345,7 @@ Note: While both platforms support similar visualization capabilities, Holistics
 ```tsx title="Holistics Text Elements"
 Dashboard your_dashboard {
 
-	block block_name: ControlBlock { }
+	block block_name: FilterBlock { }
 	block block_name: VizBlock { }
 
   //highlight-start
@@ -396,8 +396,8 @@ Note: Holistics uses Markdown syntax for text formatting, providing a more famil
 | crossfilter_enabled | Enable or disable cross-filtering for a dashboard. | ✅ | Holistics support [cross-filtering](/docs/cross-filtering) by default | 
 | filters_bar_collapsed | Set the dashboard filter bar as default collapsed or expanded for a dashboard. | ❌ | Holistics doesn't have dedicated filter bar as filters can place anywhere in the dashboard | 
 | filters_location_top |  Set the dashboard filter bar location as top or right for a dashboard. | ✅ | Users can position filters anywhere in the dashboard | 
-| filters (for dashboard) | Start a section of LookML to define dashboard filters. | ✅ | Using `block block_name: ControlBlock { }` |
-| name (for filters) | Create a filter. | ✅ | Using `block block_name: ControlBlock { }` | 
+| filters (for dashboard) | Start a section of LookML to define dashboard filters. | ✅ | Using `block block_name: FilterBlock { }` |
+| name (for filters) | Create a filter. | ✅ | Using `block block_name: FilterBlock { }` | 
 | title (for filters) | Change the way a filter name appears to users. | ✅ | Using `label: 'Filter Label'` | 
 | type (for filters) | Determine the type of filter to be used. | ✅ | Using `type: 'field'` | 
 | default_value	| Set a default value for a filter, if desired. | ✅ | Using `default { operator: 'is', value: ['value1', 'value2'] }` |
