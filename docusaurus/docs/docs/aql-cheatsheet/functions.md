@@ -308,7 +308,7 @@ Calculates a metric with specified conditions applied. The `where` function allo
 
 ### Tags
 
-AQL Function, Metric Function, Condition
+AQL Function, Metric Function, Condition Function
 
 ### Examples
 
@@ -357,7 +357,7 @@ Calculates a metric using specific relationships that are not active by default.
 
 ### Tags
 
-AQL Function, Metric Function, Relationship
+AQL Function, Metric Function, Relationship Function
 
 ### Examples
 
@@ -401,7 +401,7 @@ Returns a metric evaluated without certain dimensions or grains. The `of_all` fu
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail
+AQL Function, Metric Function, Level of Detail Function
 
 ### Aliases
 exclude_grains(), exclude()
@@ -452,7 +452,7 @@ Returns a metric evaluated without certain dimensions or grains. The `exclude_gr
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail
+AQL Function, Metric Function, Level of Detail Function
 
 ### Aliases
 of_all(), exclude()
@@ -503,7 +503,7 @@ Returns a metric evaluated without certain dimensions or grains. The `exclude` f
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail
+AQL Function, Metric Function, Level of Detail Function
 
 ### Alias
 of_all(), exclude_grains()
@@ -554,7 +554,7 @@ Calculates a metric only against the specified dimensions or grains, ignoring al
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail
+AQL Function, Metric Function, Level of Detail Function
 
 ### Alias
 keep()
@@ -601,7 +601,7 @@ Calculates a metric only against the specified dimensions or grains, ignoring al
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail
+AQL Function, Metric Function, Level of Detail Function
 
 ### Alias
 keep_grains()
@@ -650,7 +650,7 @@ Calculates a metric at a specific Level of Detail (LoD), regardless of the outer
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail
+AQL Function, Metric Function, Level of Detail Function
 
 ### Examples
 
@@ -692,7 +692,7 @@ Calculates a running total of a metric along specified dimensions from the start
 
 ### Tags
 
-AQL Function, Metric Function
+AQL Function, Metric Function, Time-based Function
 
 ### Examples
 
@@ -869,7 +869,7 @@ Note: "Current period" refers to the month/period in the context of the current 
 
 ### Tags
 
-AQL Function, Metric Function, Date
+AQL Function, Metric Function, Time-based Function
 
 ### Examples
 
@@ -906,7 +906,7 @@ Returns the rank of rows within a partition of a table. Tie values are assigned 
 
 ### Tags
 
-AQL Function, Window Function, Ranking Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Rank by order count in descending order"
@@ -938,7 +938,7 @@ Returns the rank of rows within a partition of a table. Tie values are assigned 
 
 ### Tags
 
-AQL Function, Window Function, Ranking Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Dense rank by order count in descending order"
@@ -969,7 +969,7 @@ Returns the value from a following row at a specified offset relative to the cur
 
 ### Tags
 
-AQL Function, Window Function, Navigation Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Get the next row's user count in descending order"
@@ -1003,7 +1003,7 @@ Returns the value from a preceding row at a specified offset relative to the cur
 
 ### Tags
 
-AQL Function, Window Function, Navigation Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Get the previous row's user count in descending order"
@@ -1034,7 +1034,7 @@ window_sum(aggregation_expression, [range], [order: order_expression, ...], [par
 Returns the sum of values in rows within a specified range relative to the current row.
 
 ### Tags
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running total of user count"
@@ -1081,7 +1081,7 @@ Returns the count of values in rows within a specified range relative to the cur
 
 ### Tags
 
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running count of gold membership"
@@ -1127,7 +1127,7 @@ Returns the min of rows in a range relative to the current row.
 
 ### Tags
 
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running minimum user count"
@@ -1172,7 +1172,7 @@ Returns the maximum value in rows within a specified range relative to the curre
 
 ### Tags
 
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running maximum user count"
@@ -1218,7 +1218,7 @@ Returns the average of values in rows within a specified range relative to the c
 
 ### Tags
 
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running average of total order value"
@@ -1251,7 +1251,7 @@ Returns the sample standard deviation of values in rows within a specified range
 
 ### Tags
 
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the sample standard deviation of total order value relative to current row"
@@ -1284,7 +1284,7 @@ Returns the population standard deviation of values in rows within a specified r
 
 ### Tags
 
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the population standard deviation of total order value relative to current row"
@@ -1318,7 +1318,7 @@ Returns the sample variance of values in rows within a specified range relative 
 
 ### Tags
 
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the sample variance of total order value relative to current row"
@@ -1352,7 +1352,7 @@ Returns the population variance of values in rows within a specified range relat
 
 ### Tags
 
-AQL Function, Window Function, Aggregate Function
+AQL Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the population variance of total order value relative to current row"
@@ -1898,7 +1898,7 @@ AQL Function, Logical Function
 
 ### Examples
 
-```jsx title="Filter products with IDs >= 2 and <= 8"
+```tsx title="Filter products with IDs >= 2 and <= 8"
 and(products.id >= 2, products.id <= 8)
 ```
 
@@ -1935,7 +1935,7 @@ AQL Function, Logical Function
 
 ### Examples
 
-```jsx title="Filter products with IDs <= 2 or >= 8"
+```tsx title="Filter products with IDs <= 2 or >= 8"
 or(products.id <= 2, products.id >= 8)
 ```
 
@@ -1961,7 +1961,7 @@ AQL Function, Logical Function
 
 ### Examples
 
-```jsx title="Filter non-null product IDs"
+```tsx title="Filter non-null product IDs"
 not(is(products.id, null))
 ```
 
@@ -1988,7 +1988,7 @@ Returns a Unix timestamp which is the number of seconds that have elapsed since 
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2026,7 +2026,7 @@ Truncates a `datetime_dimension` value to the first day of the day (midnight).
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2065,7 +2065,7 @@ Truncates a `datetime_dimension` value to the first day of the week. Weeks begin
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2103,7 +2103,7 @@ Truncates a `datetime_dimension` value to the first day of the month.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2141,7 +2141,7 @@ Truncates a `datetime_dimension` value to the first day of the quarter.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2179,7 +2179,7 @@ Truncates a `datetime_dimension` value to the first day of the year.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2217,7 +2217,7 @@ Truncates a `datetime_dimension` value to the first minute of the hour.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2255,7 +2255,7 @@ Truncates a `datetime_dimension` value to the first second of the minute.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2291,7 +2291,7 @@ Supported parts: `'day'`, `'week'`, `'month'`, `'quarter'`, `'year'`, `'hour'`, 
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2330,7 +2330,7 @@ Extracts a specific numeric part from a date or datetime value. Returns the nume
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2373,7 +2373,7 @@ Extracts the numeric year from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2411,7 +2411,7 @@ Extracts the quarter number from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2449,7 +2449,7 @@ Extracts the month number from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2487,7 +2487,7 @@ Extracts the week number from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2525,7 +2525,7 @@ Alias for dayofweek_num, extracts the day of week number from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2563,7 +2563,7 @@ Extracts the day of month number from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2601,7 +2601,7 @@ Extracts the hour number from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2639,7 +2639,7 @@ Extracts the minute number from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2677,7 +2677,7 @@ Extracts the second number from a datetime value.
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2713,7 +2713,7 @@ Supported parts: `'day'`, `'week'`, `'month'`, `'quarter'`, `'year'`
 
 ### Tags
 
-Time Intelligence Functions
+AQL Function, Time Intelligence Function
 
 ### Examples
 
@@ -2749,7 +2749,7 @@ Returns the first non-null value in a list of expressions. This function is comm
 
 ### Tags
 
-AQL Function, Null Handling Function
+AQL Function, Null/Zero Handling Function
 
 ### Examples
 
@@ -2781,7 +2781,7 @@ nullif(val1, val2)
 Returns NULL if two expressions are equal, otherwise returns the first expression. This function is primarily used to avoid divide-by-zero errors in calculations.
 ### Tags
 
-AQL Function, Null Handling Function
+AQL Function, Null/Zero Handling Function
 
 ### Examples
 
@@ -2814,7 +2814,7 @@ Returns the division with a safe mechanism to handle division by zero. Returns N
 
 ### Tags
 
-AQL Function, Mathematical Function, Null Handling Function
+AQL Function, Null/Zero Handling Function
 
 ### Examples
 
@@ -3310,7 +3310,7 @@ Converts degrees to radians.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3341,7 +3341,7 @@ Converts radians to degrees.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3373,7 +3373,7 @@ Returns the mathematical constant π (pi).
 
 ### Tags
 
-AQL Function, Mathematical Function, Constant
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3404,7 +3404,7 @@ Returns the arccosine (inverse cosine) of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3435,7 +3435,7 @@ Returns the arcsine (inverse sine) of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3466,7 +3466,7 @@ Returns the arctangent (inverse tangent) of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3497,7 +3497,7 @@ Returns the two-argument arctangent, which computes the angle between the positi
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3515,7 +3515,6 @@ atan2(2, pi())  // Returns a specific angle
 ### Learn more
 [atan2 (AQL Doc)](/as-code/reference/math-functions#atan2)
 
-### Trigonometric Functions (Direct)
 
 ## cos()
 
@@ -3531,7 +3530,7 @@ Returns the cosine of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3562,7 +3561,7 @@ Returns the sine of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3593,7 +3592,7 @@ Returns the tangent of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3624,7 +3623,7 @@ Returns the cotangent of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function, Trigonometric Function
+AQL Function, Mathematical Function
 
 ### Examples
 
@@ -3660,7 +3659,7 @@ AQL Function, Miscellaneous Function
 
 ### Examples
 
-```jsx title="Convert 2000 in string to integer"
+```tsx title="Convert 2000 in string to integer"
 cast('2000', 'int')
 ```
 
@@ -3693,7 +3692,7 @@ AQL Function, Miscellaneous Function
 
 ### Examples
 
-```jsx title="Concatenate strings to Hello World"
+```tsx title="Concatenate strings to Hello World"
 concat('Hello', ' ', 'World')
 ```
 
@@ -3725,7 +3724,7 @@ AQL Function, Miscellaneous Function
 
 ### Examples
 
-```jsx title="Calculate sales ratio by city or country level of detail""
+```tsx title="Calculate sales ratio by city or country level of detail"
 case(
   when: is_at_level(cities.name),
   then: sum(sales.amount) / (sum(sales.amount) | of_all(cities.name)),
