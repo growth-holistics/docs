@@ -960,18 +960,13 @@ module.exports = {
           ],
         },
         "as-code/reference/type-table",
-        {
-          type: "category",
-          label: "Field Type",
-          link: { type: "doc", id: "as-code/reference/type-field" },
-          items: [
-            "as-code/reference/type-dimension",
-            "as-code/reference/type-measure",
-          ],
-        },
+        "as-code/reference/type-dimension",
       ],
     },
-    "as-code/reference/aql-error",
+
+    { type: "html", value: "<b>Troubleshooting<b>", className: "title" },
+    "as-code/reference/troubleshooting",
+    "as-code/reference/error-reference",
     { type: "html", value: "<b>AQL Functions<b>", className: "title" },
     { type: "doc", id: "as-code/reference/function" },
     {

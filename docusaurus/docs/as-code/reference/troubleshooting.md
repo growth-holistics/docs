@@ -1,0 +1,40 @@
+---
+title: AQL Troubleshooting
+---
+
+This is one of three documents aimed at helping answer common questions about AQL:
+1. [Troubleshooting](/as-code/reference/troubleshooting) (this guide)
+2. [AQL Error Reference](/as-code/reference/error-reference)
+
+This guide covers two main topics:
+- How to [identify the source of an error](#narrow-down-error-source) when you're stuck
+- How to [resolve common issues](#error-resources) and get unstuck
+
+## Identify the Source of an Error {#narrow-down-error-source}
+
+When faced with an AQL error, your first step should be to identify the exact source of the problem. Most errors can be traced to a specific field (metric or dimension) in your code.
+
+The problematic code will typically be highlighted in red, within the definition of the field causing the error, as shown in this example:
+
+<img src="https://cdn.holistics.io/product/aql-error-trace-20250304-666.png" width="685" height="180" alt="AQL error trace example showing highlighted error in code" />
+
+This visual indication should provide enough information to help you fix most errors. If you need additional context or the error message isn't clear, consult the resources listed below.
+
+## Helpful Resources {#error-resources}
+
+### Documentation Resources
+
+- [AQL Error Reference](/as-code/reference/error-reference)
+  A comprehensive reference guide for AQL error codes, including explanations and suggested fixes. Error messages in AQL will typically link directly to the relevant section of this document.
+
+### Testing and Reproduction
+
+#### AMQL Online Sandbox
+
+If the documentation doesn't resolve your issue, the [AMQL online sandbox](https://play.amql.org) can be invaluable for troubleshooting:
+
+- Create a minimal reproduction of your problem
+- Isolate specific AQL code segments to identify issues
+- Test potential fixes in a controlled environment
+
+Using the sandbox allows you to simplify complex queries and focus on the specific components causing errors, making it easier to find solutions.
