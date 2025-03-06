@@ -12,12 +12,12 @@ Now you can search for anything in your entire Development workspace, with our n
 
 ## 🎉 What Is Code Search?
 
-A functionality that enables you to look for any piece (or string) of code through your entire data project.
+A functionality that enables you to **look for any piece (or string) of code** through your entire data project.
 
 This means you can:
 * Find every file where a metric, model, data source,... is referred to
 * Plan your refactoring with confidence by seeing every affected file
-* Search by description, label, and other definition to find exactly what you need
+* Search by description, label, and other criteria to find exactly what you need
 * And even more to come: Replace search results with another piece of code; Filter results by object type; etc...
 
 
