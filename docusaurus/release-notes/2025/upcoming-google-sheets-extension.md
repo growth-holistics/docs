@@ -3,7 +3,7 @@ slug: upcoming-google-sheets-extension
 date: 2025-02-03
 ---
 
-# 📊 Pulling BI data directly into Google Sheets
+# 📊 Pulling BI Data Directly into Google Sheets
 
 Here's a cool experimental feature that our team hacked together: A Google spreadsheet extension that allows you to self-serve BI datasets directly in Google Sheets.
 
