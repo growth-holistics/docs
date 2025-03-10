@@ -57,7 +57,7 @@ Model users {
 ```
 
 
-**Explore 1**: 
+### **Explore 1**: 
 
 When exploring the dataset, if you include the following fields:
 - **Dimension**: `users.email`, `order_items.order_month`
@@ -104,7 +104,7 @@ Then the measure `users.total_spent` will be grouped by `users.email`, and the v
 </table>
 
 
-**Explore 2**:
+### **Explore 2**:
 
 If you do not include the `users.email` field when exploring data: 
 - **Dimension**: `order_items.order_month`
