@@ -237,26 +237,30 @@ In the video, you want your metric to be dynamically broken down by Countries, C
 First, create a Param field in the model. Then, use AQL to create a Dimension that dynamically switches based on the user's selection through a Dashboard filter.
 
 ```typescript
-Model dynamic_model {
-  
+// This is a model with a dynamic dimension set via a parameter
+Model users_model {
   dimension country_name { }
   dimension city_name { }
   dimension gender { }
   
-  param dim_choice {
-    label: 'Dim Choice'
+  // Parameter to allow users to choose which dimension to use dynamically
+  param dim_selector {
+    label: 'Dimension Selector'
     type: 'text'
     allowed_values: ['Countries', 'Cities', 'Gender']
   }
 
-  dimension dynamic_dim {
-    label: 'Dynamic Dim'
+  // Dynamic dimension that changes based on the selected parameter value
+  dimension breakdown_dim {
+    label: 'Dynamic Breakdown Dimension'
     type: 'text'
     definition: @aql case(
       when: 'Countries' in dynamic_model.dim_choice
       , then: dynamic_model.country_name
+
       , when: 'Cities' in dynamic_model.dim_choice
       , then: dynamic_model.city_name
+
       , when: 'Gender' in dynamic_model.dim_choice
       , then: dynamic_model.gender
     ) ;;
@@ -282,7 +286,10 @@ Similar to dynamic dimension selection, you can also use Param Field to switch t
 </video>
 
 ```typescript
+// A model used to store parameters (you don't need to define any dimensions or metrics)
 Model param_model {
+
+  // Parameter to allow users to select a specific metric dynamically
   param metric_selection {
     label: 'Metric Selection'
     type: 'text'
@@ -291,7 +298,7 @@ Model param_model {
 }
 
 Dataset ecommerce {
-
+  // Dynamic metric that adjusts based on user selection from param_model.metric_selection
   models: [ your_models, param_model ]
   relationships: [ ]
 
@@ -313,6 +320,7 @@ Dataset ecommerce {
     definition: @aql count(users.id) ;;
   }
 
+  // Dynamic metric that adjusts based on user selection from param_model.metric_selection
   metric dynamic_metric {
     label: 'Dynamic Metric'
     type: 'number'
@@ -320,8 +328,10 @@ Dataset ecommerce {
       case(
         when: 'Revenue' in param_model.metric_selection
         , then: revenue
+
         , when: 'Total Orders' in param_model.metric_selection
         , then: total_orders
+
         , when: 'Total Users' in param_model.metric_selection
         , then: total_users
       )
