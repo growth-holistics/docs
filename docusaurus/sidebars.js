@@ -295,6 +295,7 @@ module.exports = {
         "docs/drill-down",
         "docs/drill-through",
         'docs/ad-hoc-fields',
+        "docs/reused-blocks",
         {
           type: "category",
           label: "Guides",
