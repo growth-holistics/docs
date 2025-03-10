@@ -887,7 +887,6 @@ module.exports = {
     "as-code/aml/dataset-field",
     "as-code/aml/relationship",
     "as-code/aml/dashboard",
-    "as-code/aml/module",
     {
       type: "category",
       label: "AML Data Format",
@@ -902,6 +901,7 @@ module.exports = {
     "as-code/aml/func",
     "as-code/aml/extend",
     "as-code/aml/string-interpolation",
+    "as-code/aml/module",
 
     { type: "html", value: "<b>AQL (Querying Language)<b>", className: "title" },
     "as-code/aql/overview",
