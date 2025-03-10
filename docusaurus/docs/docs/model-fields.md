@@ -298,7 +298,7 @@ Model param_model {
 }
 
 Dataset ecommerce {
-  // Dynamic metric that adjusts based on user selection from param_model.metric_selection
+  // Include both your core models and param_model in the dataset to enable dynamic adjustments to dimensions, metrics, or conditions using parameters from param_model
   models: [ your_models, param_model ]
   relationships: [ ]
 
