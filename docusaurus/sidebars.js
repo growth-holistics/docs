@@ -900,6 +900,7 @@ module.exports = {
     "as-code/aml/constant",
     "as-code/aml/func",
     "as-code/aml/extend",
+    "as-code/aml/partial",
     "as-code/aml/string-interpolation",
     "as-code/aml/module",
 
