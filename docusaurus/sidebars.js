@@ -65,19 +65,20 @@ module.exports = {
           label: "Looker",
           items: [
             "docs/from-others/from-looker",
-            { type: "doc", id: "docs/from-others/looker-migration/conceptual-differences"},
+            { type: "doc", id: "docs/from-others/looker-migration/conceptual-differences" },
             { type: "doc", id: "docs/from-others/looker-migration/migration-guide", label: "Migration Quickstart" },
-            { type: "category", label: "Migration Details",
+            {
+              type: "category", label: "Migration Details",
               items: [
                 { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "Migrating View" },
                 { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "Migrating Dimension" },
                 { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "Migrating Measure" },
                 { type: "doc", id: "docs/from-others/looker-migration/model-migration", label: "Migrating Model" },
-                { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Migrating Explore" },    
+                { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Migrating Explore" },
                 { type: "doc", id: "docs/from-others/looker-migration/dashboard-migration", label: "Migrating Dashboard" },
                 { type: "doc", id: "docs/from-others/looker-migration/automated-converter", label: "Automated Converter" },
               ]
-             },
+            },
             // "docs/from-others/from-tableau",
           ],
         }
@@ -398,7 +399,7 @@ module.exports = {
       label: "Validation / Testing",
       items: [
         { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
-        { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review"},
+        { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review" },
       ]
     },
     {
@@ -894,18 +895,13 @@ module.exports = {
       items: ["as-code/date-format", "as-code/number-format"],
     },
     "as-code/aml/types",
-    {
-      type: "category",
-      label: "AML Reusability",
-      link: { type: "doc", id: "as-code/aml/reusability-overview" },
-      items: [
-        "as-code/aml/constant",
-        "as-code/aml/func",
-        "as-code/aml/extend",
-        "as-code/aml/string-interpolation",
-      ]
-    },
 
+    { type: "html", value: "<b>AML Reusability<b>", className: "title" },
+    "as-code/aml/reusability-overview",
+    "as-code/aml/constant",
+    "as-code/aml/func",
+    "as-code/aml/extend",
+    "as-code/aml/string-interpolation",
 
     { type: "html", value: "<b>AQL (Querying Language)<b>", className: "title" },
     "as-code/aql/overview",
