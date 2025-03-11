@@ -26,10 +26,7 @@ When you toggle on/off the options, the generated embedding script will be updat
 
 Similar to normal dashboards, you can also set the default timezone for an embedded dashboard, and allow viewers to flexibly change the timezone as follows:
 
-<figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" autoplay="autoplay" muted loop controls width="2030" height="1080">
-    </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" />
 
 For more detailed information, please refer to our dedicated doc for[**Timezone Settings**](/docs/datetimes/timezones)
 
@@ -51,9 +48,7 @@ You can find more details about the difference between the two settings in the [
 
 The **Controls Settings** section allows you to override the default settings of your dashboard filters, in case you want to present the Embedded Dashboard differently from how it looks when viewed directly in Holistics.
 
-<figure class='video-container'>
-  <iframe src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
 
 Similar to other settings, when you change the default values and operators in the graphical filter list, your choice will be reflected in the embedding code.
 

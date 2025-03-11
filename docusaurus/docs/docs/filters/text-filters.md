@@ -9,11 +9,7 @@ Text Filter is one of the manual-input filter types that allows you to limit you
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/0693df4-Selection_189.png" width="356" height="212" /> -->
 
-<video src="https://cdn.holistics.io/docs/filter/start-with.mp4" width="100%" autoplay="autoplay" muted loop controls>
-    Sorry, your browser doesn't support embedded videos, 
-    but don't worry, you can <a href="https://cdn.holistics.io/docs/filter/start-with.mp4">download it</a>
-    and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/filter/start-with.mp4" />
 
 ## Available Operators
 

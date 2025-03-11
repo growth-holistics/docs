@@ -26,10 +26,7 @@ You can hide a Row Field column from a pivot table in two ways:
 
 To unhide a Row Field column, click on that field in the Visualization Settings and select **Show field**.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/reporting-pivot-hide-field-doc-20241010-311.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-pivot-hide-field-doc-20241010-311.mp4" />
 
 :::info Note
 - Currently, we only support hiding Row Field columns.

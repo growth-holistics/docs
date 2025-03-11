@@ -18,20 +18,13 @@ There are two ways to sort:
 
 To use the sorting function in visualization settings, click on the drop-down field below the **Sort** section and select the fields you want to sort by.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-viz-1.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-viz-1.mp4" />
 
 You can use the sorting function to sort your bar/line/column chart or use the hamburger menu (<span class="material-icons">&#xe5d2;</span>) on the top right corner to sort.
 
 > Note: When you save the report, all the sort settings will be saved as well.
 
-
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-charts.mp4" autoplay="autoplay" muted loop controls width="1880" height="1056">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-charts.mp4" />
 
 ### 2. Using the sorting function when viewing the reports on the dashboard
 
@@ -40,10 +33,7 @@ Holistics allows viewers to quickly sort tables and pivot tables when viewing th
 - Click on the Down arrow (⌄) next to the column's name. You can sort as many columns as you like. The sorted column will have an arrow icon and a number (indicating the sort order) next to its name.
 - Click on the Sort icon on the upper right, then choose the column(s) you want to sort from the drop-down. You can change the sort order by dragging and dropping the field names up and down.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-dashboard.mp4" autoplay="autoplay" muted loop controls width="1880" height="1056">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/sort/multiple-sort-dashboard.mp4" />
 
 > Note: The sorting function on the dashboard only provides a temporary view for each viewer. It will be reset to the sort settings in visualization settings once the dashboard is refreshed.
 

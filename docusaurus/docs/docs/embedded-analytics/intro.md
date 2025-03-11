@@ -48,10 +48,7 @@ By default, the Embedded Analytics feature is not enabled in your account. To en
 
 Once enabled, you can also set the amount of [embed workers](/docs/embedded-analytics/embed-workers) that you want to employ.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/embedded-enable-embedded-20240916-281.mp4" width="100%" autoplay="autoplay" muted loop>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product/embedded-enable-embedded-20240916-281.mp4" />
 
 ### 1. Create Embedded Link
 
@@ -87,19 +84,14 @@ In the Embed Settings section, you can toggle and add various configurations to 
 
 Your configuration here will be reflected in the script in the **Embed code** section. 
 
-<figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/embedded/general-setings-20241003.mp4" autoplay="autoplay" muted loop width="100%">
-    </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/embedded/general-setings-20241003.mp4" />
 
 
 <!-- The following videos demonstrate the process:
 
 <details><summary><b>Permission Settings</b></summary>
 
-<video controls="true" allowfullscreen="true" width="700" height="400">
-  <source src="https://cdn.holistics.io/assets/videos/Guide-Embed3.0-rlp.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-Embed3.0-rlp.mp4" />
 
 For example, if you added a permission rule that only show data from Vietnam:
 
@@ -129,9 +121,7 @@ permissions = {
 
 <details><summary><b>Controls Settings</b></summary>
 
-<video controls="true" allowfullscreen="true" width="700" height="400">
-    <source src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
 
 For example, for the **Created At** filter, if you set the default value to **matches last 6 months**:
 

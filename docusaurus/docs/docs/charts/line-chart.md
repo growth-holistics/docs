@@ -99,6 +99,4 @@ This is useful when you want to display or hide all points on the line plot.
 
 Especially, when you want to show disconnected/discontinuous data points which cannot be shown in our chart until users mouse over them, just simply toggle on the option `Always display points` under `STYLE > Others` in our Visualization Settings. Please refer to the video below:
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/dataset/always-display-points.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/dataset/always-display-points.mp4" />
