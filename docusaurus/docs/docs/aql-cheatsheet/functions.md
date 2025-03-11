@@ -379,11 +379,11 @@ sum(orders.value) | with_relationships(orders.created_at > dim_dates.date, order
 ### Syntax
 
 ```tsx type="Original"
-of_all(metric, [model, dimension, ...], keep_filters: false)
+of_all(metric, [model, dimension, ...], [keep_filters: false])
 ```
 
 ```tsx type="Pipe"
-metric | of_all([model, dimension, ...], keep_filters: false)
+metric | of_all([model, dimension, ...], [keep_filters: false])
 ```
 
 ### Description
@@ -429,13 +429,13 @@ exclude_grains(), exclude()
 
 ### Syntax
 
-```tsx type="Original"
-keep_grains(metric, [model, dimension, ...])
-```
+  ```tsx type="Original"
+keep_grains(metric, [model, dimension, ...], [keep_filters: false])
+  ```
 
-```tsx type="Pipe"
-metric | keep_grains([model, dimension, ...])
-```
+  ```tsx type="Pipe"
+metric | keep_grains([model, dimension, ...], [keep_filters: false])
+  ```
 
 ### Description
 
@@ -463,6 +463,7 @@ average_order_value | keep_grains(users.id)
 - metric (Any: required): The input metric to modify.
 - model (Model: optional, repeatable): Model whose dimensions should be kept.
 - dimension (Dimension: optional, repeatable): Specific dimensions to keep.
+- keep_filters (Truefalse: optional): Whether to keep filters applied on excluded dimensions. Default is false.
 
 ### Output
 - Any: The original metric calculation using only the specified dimensions.

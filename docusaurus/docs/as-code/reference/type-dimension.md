@@ -1,60 +1,50 @@
 ---
-title: 'Dimension'
+title: 'Dimension (reference)'
 ---
-
 
 ## Definition
 
-Dimension syntax defines the dimension of a data model. Dimension represents a column in a table or a calculation.
+Some functions in AQL require the input to be a reference to a predefined [dimension](/as-code/aml/field#dimension) in AML. This means these functions cannot accept arbitrary expressions but only accept AQL in the form of `model.field_name`.
 
-## Parameters
+:::info
+`date_trunc` and its short-hand functions (`year`, `month`, `day` etc) are the "exceptions" to this. You can think that they accept a reference to a time dimension and return a reference to a derived time-dimension.
 
-Parameter name      | Description
---------------      | ------------
-label               | Specifies how the dimension will appear in the Ready-to-explore Dataset
-type                | Specifies the data type you want to apply to the dimension (currently Holistics only support text/number/date/datetime/truefalse)
-description         | Add dimension description
-hidden              | Hides dimension from the Exploration interface of Dataset and Report
-definition          | Determines how the dimension will be defined or calculated based on SQL queries. Learn more about the definition parameter below. 👇
+For example, it's perfectly valid to group by `users.created_at | year()` or `date_trunc(users.created_at, 'year')`, as these expressions technically return dimension references rather than arbitrary values.
+:::
 
-## SQL Definition of Dimension
+For example, suppose we have the following `users` model:
 
-The concept of `definition: @sql {{ }};;` refers to the way you specify how each dimension’s values should be retrieved or calculated based on SQL queries.
-
-**References:** There are two ways to reference columns or dimensions within the SQL definition:
-
-- `@sql {{ #SOURCE.column_name }};;` : This references a column in the table connected to the current model.
-- `@sql {{ dimension_name }};;` : This references another dimension defined within the same model.
-
-**Default Behavior**: If the SQL definition for a dimension is **not explicitly provided**, Holistics assumes that there is a column in the underlying table with the same name as the dimension. This is useful for cases where the dimension's name matches a column name, and you want to use that column as the dimension's source.
-
-
-## Examples
 ```jsx
-Model orders {
-  type: 'table'
-  label: "Orders"
-  table_name: 'ecommerce.orders'
-  data_source_name: 'mydemodb'
-  description: "This is the AML Orders Model"
-
-  dimension status {
-    label: 'Status'
-    type: 'text'
-    //to reference the "status" column in the source table
-    definition: @sql {{ #SOURCE.status }};;
-  }
-
-  dimension created_at {
-    label: 'Created At'
-    type: 'datetime'
-  }
-
-  dimension created_at_year {
-    label: 'Created At Year'
-    type: 'number'
-    //to calculate the year from the "created_at" dimension
-    definition: @sql extract(year from{{ created_at }});;
-  }
+Model users {
+  dimension id {}
+  dimension first_name {}
+  dimension last_name {}
+  dimension email {}
+  dimension delivered_orders {}
+  dimension cancelled_orders {}
 }
+```
+
+When we want to group by the full name, we can't do this:
+
+```jsx
+users | group(concat(users.first_name, " ", users.last_name)) | select(count(users.id))
+//            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+//            Error: `group` expects `Dimension` but got `Text`
+```
+
+This happens because [group](/as-code/reference/group) only accepts references to dimensions, not arbitrary expressions.
+
+To fix this issue, you must define a `users.full_name` field to pass into `group`:
+
+```jsx
+dimension full_name {
+  definition: @aql concat(users.first_name, " ", users.last_name) ;;
+}
+```
+
+Then you can use it like this:
+
+```jsx
+users | group(users.full_name) | select(count(users.id))
 ```

@@ -4,7 +4,7 @@ description: 'AQL syntax: Evaluate a metric against specific grain(s)/dimension(
 slug: '/as-code/reference/keep'
 ---
 
-### Definition
+## Definition
 
 The `keep_grains()` function is used when you want your metric to **only be evaluated against some specific grain(s)/dimension(s)**, excluding any other dimensions presented in the query. If the specified grain(s) are not included in the query, the metric will be **evaluated against the whole dataset**. Note that **all filters applied on the excluded dimensions are also ignored**.
 
@@ -15,7 +15,7 @@ This documentation assumes you are familiar with the following concepts:
 - [Context](/as-code/amql/aql-concepts-context)
 :::
 
-### Syntax
+## Syntax
 
 ```jsx
 keep_grains(metric, model, ..., dimension, ...)
@@ -38,9 +38,7 @@ users.total_spent | keep_grains(users)
 
 A metric that was only evaluated against **at most** the specified grain(s)/dimension(s).
 
-### Behaviors
-
-#### When the grains is a specific Dimension
+## 1. When the grains is a specific Dimension
 
 Let's say that you have defined a measure called `total_spent` in side model `users`:
 
@@ -58,8 +56,10 @@ Model users {
 }
 ```
 
+
+### **Explore 1**: 
+
 When exploring the dataset, if you include the following fields:
-you include the following fields:
 - **Dimension**: `users.email`, `order_items.order_month`
 - **Measure**: `users.total_spent`
 
@@ -72,38 +72,45 @@ Then the measure `users.total_spent` will be grouped by `users.email`, and the v
     <th>users.total_spent</th>
     </tr>
     <tr>
-    <td>abc</td>
+    <td>abc@mail.com</td>
     <td>1</td>
     <td>1000</td>
     </tr>
     <tr>
-    <td>abc</td>
+    <td>abc@mail.com</td>
     <td>2</td>
     <td>1000</td>
     </tr>
     <tr>
-    <td>abc</td>
+    <td>abc@mail.com</td>
     <td>3</td>
     <td>1000</td>
     </tr>
     <tr>
-    <td>def</td>
+    <td>def@mail.com</td>
     <td>1</td>
     <td>1500</td>
     </tr>
     <tr>
-    <td>def</td>
+    <td>def@mail.com</td>
     <td>2</td>
     <td>1500</td>
     </tr>
     <tr>
-    <td>def</td>
+    <td>def@mail.com</td>
     <td>3</td>
     <td>1500</td>
     </tr>
 </table>
 
-If you do not include the `users.email` field when exploring data, the `users.total_spent` measure will not be grouped by any dimension, and will return the total value across all users (In this case: 1000 + 1500 = 2500):
+
+### **Explore 2**:
+
+If you do not include the `users.email` field when exploring data: 
+- **Dimension**: `order_items.order_month`
+- **Measure**: `users.total_spent`
+
+Then the `users.total_spent` measure will not be grouped by any dimension, and will return the total value across all users (In this case: 1000 + 1500 = 2500):
 
 <table>
     <tr>
@@ -124,7 +131,7 @@ If you do not include the `users.email` field when exploring data, the `users.to
     </tr>
 </table>
 
-#### When the grain is a Model
+## 2. When the grain is a Model
 
 ```jsx
 Model users {
@@ -158,8 +165,6 @@ When using the whole `users` model as the grain to keep, if you do not include a
     </tr>
 </table>
 
-
----
 ### Examples
 
 Suppose that you have a dataset containing the `order_items` and `users` model: 

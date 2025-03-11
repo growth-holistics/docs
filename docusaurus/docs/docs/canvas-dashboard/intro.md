@@ -41,7 +41,7 @@ Text blocks allow you to incorporate context and information to your Canvas Dash
 Interactive Control blocks include Filters, Period Comparisons, and Date Drills that can be used to manipulate data and add interactivity to your Canvas Dashboard. For more information, you can refer to [Filter](/docs/filters/), [Period Comparison](/docs/period-comparison), [Date Drill](/docs/date-drills).
 
 ### Reused Block
-Reused Blocks are Analytics Blocks that are explicitly defined as code. Normally you would leverage our visual editor to develop your Canvas Dashboard, and Holistics generates the code under the hood. But there are use cases when you would want to define Analytics Blocks as code yourself. For more information, you can refer to [Reused blocks](/docs/canvas-dashboard/reusable-components#reused-blocks).
+Reused Blocks are Analytics Blocks that are explicitly defined as code. Normally you would leverage our visual editor to develop your Canvas Dashboard, and Holistics generates the code under the hood. But there are use cases when you would want to define Analytics Blocks as code yourself. For more information, you can refer to [Reused blocks](/docs/reused-blocks).
 
 ## FAQs
 ### How can I get access to the Canvas Dashboard?
