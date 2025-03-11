@@ -26,4 +26,4 @@ Your data models represent months of work and business logic. Now they can come 
 
 For more details, check out [our documentation here](https://docs.holistics.io/docs/from-others/looker-migration/migration-guide). 
 
-<video width="100%" src="https://cdn.holistics.io/product/docs-looker-migration-20250307-682.mp4" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/docs-looker-migration-20250307-682.mp4" />

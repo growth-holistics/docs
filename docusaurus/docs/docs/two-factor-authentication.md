@@ -22,11 +22,7 @@ This doc is about 2FA for [password-based authentication](/docs/user-authenticat
 
 To set up 2FA, you can go to **My Account > Security Settings > click Enable 2FA**. Once enabled, you will then be required to use 2FA on every password sign-in. Don't forget to save **backup codes** to regain access in case you lose your authentication device.
 
-<video src="https://cdn.holistics.io/product/settings-enable-2fa-20241209-458.mp4" width="1920" height="1080" controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/settings-enable-2fa-20241209-458.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/settings-enable-2fa-20241209-458.mp4" />
 
 ### Disable 2FA {#disable-2fa}
 
@@ -49,21 +45,13 @@ In case you lose access to your authentication device, use a backup code to temp
 
 **<u>Note:</u>** The backup code should be used for recovery purposes only. Don’t overuse it as a two-factor authentication.
 
-<video src="https://cdn.holistics.io/product/settings-recovery-2fa-backup-code-20241212-490.mp4" width="1920" height="1080" autoplay="autoplay" loop muted playsinline>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/settings-recovery-2fa-backup-code-20241212-490.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/settings-recovery-2fa-backup-code-20241212-490.mp4" />
 
 #### Contact admin {#contact-admin}
 
 If you also lose your backup codes, contact your admin to [disable 2FA](/docs/two-factor-authentication#disable-2fa) for you to temporarily log in to Holistics.
 
-<video src="https://cdn.holistics.io/product/settings-recovery-2fa-contact-admin-20241212-491.mp4" width="1920" height="1080" autoplay="autoplay" loop muted playsinline>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/settings-recovery-2fa-contact-admin-20241212-491.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/settings-recovery-2fa-contact-admin-20241212-491.mp4" />
 
 #### Contact Holistics support {#holistics-support}
 
@@ -77,11 +65,7 @@ Admins can enforce 2FA for password-based authentication across the entire organ
 
 To enable 2FA enforcement, simply go to **Admin Settings > Security > Enable Enforce Two-factor Authentication for password-based login**.
 
-<video src="https://cdn.holistics.io/product/settings-2fa-enforcement-20241212-492.mp4" width="1920" height="1080" autoplay="autoplay" loop muted playsinline>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/settings-2fa-enforcement-20241212-492.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/settings-2fa-enforcement-20241212-492.mp4" />
 
 Once enabled: 
 

@@ -31,7 +31,6 @@ But when it comes to complex analyses, ever wished you could get more specific w
 **Step 2:** Go to a **Report** exploration or editing mode, then go to **Conditions** section under the Visualization Settings. Click **Add Condition Group** and start exploring!
 
 <VideoPlayer src="https://cdn.holistics.io/docs/best-practices-dataset/condition_group.mp4" />
-</video>
 
 
 ## FAQs

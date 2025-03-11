@@ -20,17 +20,13 @@ Themes in Canvas Dashboard allow greater control over the styling and visual app
 
 With Themes, you can easily create visually appealing dashboards, align your dashboard's color scheme with your branding, and even design dark-themed dashboards.
 
-<!-- <video width="100%" controls autoplay loop>
-  <source src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" type="video/mp4"/>
-</video> -->
+<!-- <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" /> -->
 
 ## How it works
 
 Themes provide an additional layer of styling and customization to your Canvas Dashboard. In the Themes menu, you can choose from Built-in Themes or [create and apply your own Custom Themes](#create-your-custom-themes).
 
-<video width="100%" controls autoplay="autoplay" loop>
-  <source src="https://cdn.holistics.io/product/reporting-themes-overview-20240909-258.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-themes-overview-20240909-258.mp4" />
 
 ## Create your custom dashboard themes
 
@@ -39,9 +35,7 @@ In the dashboard code definition, themes are specified using the `theme` paramet
 - **Page Theme:** Properties that apply to the entire canvas dashboard page
 - **Block Theme:** Properties that apply to individual blocks, overriding the Page Theme settings
 
-<video width="100%" height="240" controls>
-  <source src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-how-to-20240729-165.mp4" type="video/mp4"/>
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-how-to-20240729-165.mp4" />
 
 
 **Step-by-step Guide**
@@ -147,9 +141,7 @@ PageTheme classic_blue {
 
 ## Add themes for a specific block using BlockTheme
 
-<video width="100%" controls autoplay autoplay="autoplay" loop>
-  <source src="https://cdn.holistics.io/product/reporting-edit-block-theme-20241015-318.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-edit-block-theme-20241015-318.mp4" />
 
 For cases where you want to style a specific block quickly or override the global dashboard theme for a block, you can then directly define the theme inside a block:
 

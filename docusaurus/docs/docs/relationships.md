@@ -53,9 +53,7 @@ In **Holistics 4.0**, a relationship can be defined **within a dataset** or **as
 
 This option is only available inside a **[Dataset](/docs/datasets)**
 
-<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
-  <source src="https://cdn.holistics.io/product/modeling-demo-relationship-creation-20250103-537.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-demo-relationship-creation-20250103-537.mp4" />
 
 The generated AML syntax will be like below:
 

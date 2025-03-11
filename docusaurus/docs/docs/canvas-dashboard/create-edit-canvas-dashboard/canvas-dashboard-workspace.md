@@ -15,9 +15,7 @@ import TabItem from '@theme/TabItem';
 <Tabs>
   <TabItem value="Development workspace" default>
     <p></p>
-    <video autoplay="autoplay" muted loop width="1852" height="944">
-        <source src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/create-canvas.mp4" />
-    </video>
+    <VideoPlayer src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/create-canvas.mp4" />
   </TabItem>
   <TabItem value="Top navigation panel">
     <p></p>
@@ -34,9 +32,7 @@ Open an existing Legacy Dashboard and click on `More` > `Generate Canvas Dashboa
 The existing dashboard will not be affected by this process. You will now have two dashboards: the original Legacy Dashboard and the new Canvas Dashboard.
 :::
 
-<video width="100%" height="240" controls autoplay autoplay="autoplay" loop>
-    <source src="https://cdn.holistics.io/product/reporting-generate-canvas-dashboard-20241015-320.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-generate-canvas-dashboard-20241015-320.mp4" />
 
 ## Canvas Dashboard Workspace
 The Canvas Dashboard workspace is where you develop your canvas dashboard. It supports seamless transition between code and visual editing. It combines the familiar drag-and-drop experience of the visual editor with the ability to programmatically create dashboards in the code editor.

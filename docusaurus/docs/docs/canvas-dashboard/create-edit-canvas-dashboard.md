@@ -27,9 +27,7 @@ To create a Canvas Dashboard, go the the Development workspace:
 - **Step 1:** Click the “Add (+)” button to add Canvas Dashboard. Alternatively, you can select the “Add” button located under the folder where you want to organize your Canvas Dashboard.
 - **Step 2:** Specify the dashboard name and description and click Create.
 
-<video autoplay="autoplay" muted loop width="1852" height="944">
-  <source src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/create-canvas.mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/create-canvas.mp4" />
 
 
 ### Deploy Canvas Dashboard to Reporting 
@@ -37,9 +35,7 @@ Once you’ve developed your Canvas Dashboard, deploy it to production to make i
 
 After successfully deployed, you can view a list of deployed canvas dashboards. Click on the title to view the dashboard in Reporting.
 
-<video autoplay="autoplay" muted loop width="1852" height="944">
-  <source src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-2.mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-2.mp4" />
 
 Alternatively, you can click on the canvas dashboard filename, and click on View in Reporting to navigate to the canvas dashboard location in the Reporting layer.
 

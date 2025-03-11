@@ -21,10 +21,7 @@ For example, you might want to use a **running sum** to calculate the accumulate
 - Click on it to display the [aggregation drop-down](/docs/expression#aggregator-functions). Here you can choose among four currently supported types of Running Total: Sum, Average, Min, Max.
 - Click Get Result.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/running-total/running-total-setup-viz.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/running-total/running-total-setup-viz.mp4" />
 
 ## Mechanism
 

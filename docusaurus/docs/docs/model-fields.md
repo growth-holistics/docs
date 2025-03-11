@@ -258,9 +258,6 @@ Model users_model {
 ### Dynamic Metrics Selection
 
 <VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4" />
-  but don't worry, you can <a href="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
 
 Similar to dynamic dimension selection, you can also use Param Field to switch the metrics displayed in the visualization.
 
