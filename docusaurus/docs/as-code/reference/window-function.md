@@ -14,7 +14,7 @@ AQL Window Functions provide ways to do secondary calculations like navigating (
 ### Definition
 Window functions are a class of functions that allow you to perform calculations across a set of table rows related to the [current row](/as-code/amql/aql-concepts-row) without changing the number of rows returned by the query, as opposed to [aggregate functions](/as-code/reference/aggregator-functions), which reduce the number of rows returned by the query.
 
-<video src="https://cdn.holistics.io/docs/as-code/window_function_overview/window_function_overview.mp4" width="1334 " height=" 800" autoplay="autoplay" muted controls loop></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/window_function_overview/window_function_overview.mp4" />
 
 ### Syntax
 Most Window Functions in AQL have the following parameters:
@@ -73,7 +73,7 @@ Aggregate functions calculate aggregate values across a subset of rows within a 
 ### Partitioning
 Partitioning is the process of dividing the rows of a table into groups, each called a **partition**. If no partition is specified, the entire table is treated as a single partition. Partitioning is achieved by grouping rows that share the same value in the partitioning column.
 
-<video src="https://cdn.holistics.io/docs/as-code/window_function_overview/partition_v2.mp4" width="1334 " height=" 800" autoplay="autoplay" muted loop></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/window_function_overview/partition_v2.mp4" />
 
 The purpose of partitioning is to limit the scope of the window calculation so that each **row within a partition only "sees" the rows within the same partition**. Consider the following example:
 
@@ -102,18 +102,18 @@ In this example, for the line of Cancelled Orders in April, even though there ar
 ### Ordering
 Ordering in window functions refers to the process of sorting rows within each partition. It's important to note that window ordering is distinct from the order of the final result set; window ordering does not influence the final arrangement of the results.
 
-<video src="https://cdn.holistics.io/docs/as-code/window_function_overview/ordering.mp4" width="1334 " height= "800" autoplay="autoplay" muted loop></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/window_function_overview/ordering.mp4" />
 
 We can conceptualize it using this simplified mental model: the original table is duplicated and then sorted within each partition. Each row in the original table uses this internally sorted version to perform its calculations.
 
 For instance, even if the rows in the table are not sorted by any specific criteria, the calculation of a previous row's total orders still accurately references the corresponding row in the sorted table.
 
-<video src="https://cdn.holistics.io/docs/as-code/window_function_overview/ordering_example.mp4" width="1334 " height= "800" autoplay="autoplay" muted loop controls></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/window_function_overview/ordering_example.mp4" />
 
 ### Frame
 **Frames** in window functions refer to the range of rows within a partition that are considered for the window calculation. Think about the frame as a "window frame" that moves along the sorted partition relative to the current row.
 
-<video src="https://cdn.holistics.io/docs/as-code/window_function_overview/frame.mp4" width="1334 " height= "600" autoplay="autoplay" muted loop controls></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/window_function_overview/frame.mp4" />
 
 In AQL, the frame is specified using a range literal, which consists of two integers separated by two dots (`..`). These integers represent the number of rows before and after the current row, respectively. For example, `-2..0` indicates the two rows before the current row and the current row itself.
 
@@ -122,7 +122,7 @@ Unbounded frames are also supported by omitting one of the integers. For instanc
 - `..0` means from the first row in the partition to the current row.
 - `..` means all rows in the partition.
 
-Frames are available only to Aggregate Window Functions, such as `window_avg`, `window_sum`, `window_min`, and `window_max`, since they aren’t useful for other types of window functions.
+Frames are available only to Aggregate Window Functions, such as `window_avg`, `window_sum`, `window_min`, and `window_max`, since they aren't useful for other types of window functions.
 
 ### Table
 Window functions operate on a table, so they can only be used within the context of a table. Specifically, they can be utilized in the following contexts (and similar contexts):

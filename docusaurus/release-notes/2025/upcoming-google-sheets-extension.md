@@ -14,7 +14,7 @@ It works in 4 simple steps
 3. Sync results directly as google sheets table
 4. Set custom frequency for refreshing data
 
-<video width="100%" src="https://cdn.holistics.io/marketing/newsletter-sheety-release-notes-20250203-582.mp4" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/marketing/newsletter-sheety-release-notes-20250203-582.mp4" />
 
 This will be very useful for users who prefer working with spreadsheets, yet need the reliability of a centralized BI system.
 

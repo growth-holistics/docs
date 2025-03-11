@@ -20,10 +20,7 @@ For each of the value, the first thing we need to decide is their "data type", f
 
 Holistics supports 2 text formats: **String** and **HTML**. **HTML** is a special format type can read HTML tags in your string field and render the content of that field. You can make use of it to include images in your table, or turn strings into hyper links.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/data-format/data-format-string-to-html.mp4" autoplay="autoplay" muted loop controls width="1548" height="974">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/data-format/data-format-string-to-html.mp4" />
 
 ### 2. Number
 
@@ -111,10 +108,7 @@ If you format a field within the visualization settings of one report, that form
 
 In visualization settings, go to FORMAT. Here you can specify the data type and the data format for any field you drag into visualization settings.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/data-format/data-format-viz-settings-demo.mp4" autoplay="autoplay" muted loop controls width="1674" height="974">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/data-format/data-format-viz-settings-demo.mp4" />
 
 ### Data format in Data modeling
 
@@ -133,10 +127,7 @@ To change the data format of a **Number** or **Date** type field:
 - Head to Data Modeling > Data Models, click on a **Number** or **Date** field.
 - Click on the drop-down box in Format, and choose a format value from the suggested options.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/data-format/data-format-official.mp4" autoplay="autoplay" muted loop controls width="1920" height="986">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/data-format/data-format-official.mp4" />
 
 ## Custom Formatting
 

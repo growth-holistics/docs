@@ -86,7 +86,7 @@ users | select(unrelated_model.id)
 orders | select(orders_items.quantity)
 ```
 
-<video autoplay="autoplay" muted loop src="https://cdn.holistics.io/docs/as-code/concepts/cross-model/one-to-many.mp4" width="100%"></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/cross-model/one-to-many.mp4" />
 
 This also applies when accessing other models in the definition of a dimension:
 

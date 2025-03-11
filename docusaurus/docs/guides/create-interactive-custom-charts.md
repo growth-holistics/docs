@@ -3,9 +3,9 @@ title: "Tutorial: Create Interactive Custom Charts"
 ---
 ## Introduction
 
-Interactive features like Cross-filter and Drill-through are now available to Custom Charts too. To enable this feature, you will need to declare your user interaction (or “Signal”, as Vega-lite calls it) in your chart definition so that your Custom Chart can listen for those interactions.
+Interactive features like Cross-filter and Drill-through are now available to Custom Charts too. To enable this feature, you will need to declare your user interaction (or "Signal", as Vega-lite calls it) in your chart definition so that your Custom Chart can listen for those interactions.
 
-For example, if you want select an interval/ range of data in the chart by dragging your mouse, simply an “Interval” interaction. Your chart will be able to listen for the dragging motion.
+For example, if you want select an interval/ range of data in the chart by dragging your mouse, simply an "Interval" interaction. Your chart will be able to listen for the dragging motion.
 
 ## Selection Types 
 
@@ -33,11 +33,7 @@ Interval selection happens when a user creates selection by holding Left Click t
 
 To deselect, a user would need to Double Click on anywhere in the chart.
 
-<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.mp4" />
 
 
 ## Interactive Custom Chart Guides
@@ -46,15 +42,11 @@ To deselect, a user would need to Double Click on anywhere in the chart.
 #### Outcome
 When a user selects a column, or a range of columns (using Shift-Left Click), the data should be highlighted. Additionally, on mouse hover, there should be a stroke outlining the column.
 
-<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome1.mp4" width="70%" height="70%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome1.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome1.mp4" />
 
 #### Step-by-step instruction
 
-1. In your **Template** definition, create a Point Selection declaration so that your chart can recognize this type of user’s interaction.
+1. In your **Template** definition, create a Point Selection declaration so that your chart can recognize this type of user's interaction.
     
 ```json
 template: @vgl {
@@ -71,7 +63,7 @@ template: @vgl {
     ...
 }
 ```
-2. Next, let’s define a `fillOpacity` rule so that on user’s selection, the selected column(s) would have full opacity while the others would be faded out. 
+2. Next, let's define a `fillOpacity` rule so that on user's selection, the selected column(s) would have full opacity while the others would be faded out. 
     
 ```json
 template: @vgl {
@@ -100,7 +92,7 @@ You should see that the selected columns are highlighted.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/first-milestone.png" width="2276" height="948" />
 
-4. Next, let’s create stroke when you hover over a column(s). Your selected columns should have bolder stroke than the hover ones. 
+4. Next, let's create stroke when you hover over a column(s). Your selected columns should have bolder stroke than the hover ones. 
     
 ```json
 template: @vgl {
@@ -156,19 +148,15 @@ Cross filtering creates shared filters that are applied to all report widgets in
 
 When a user selects a data range on your chart, a cross filter containing the selected range would be applied to all report widgets in your dashboard. 
 
-<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4" />
 
 #### Prerequisite
 
-For highlight/stroke effect on user’s point selection, please see [Create highlight/stroke effect on user’s point selection guide](#create-highlightstroke-effect-on-point-selection).
+For highlight/stroke effect on user's point selection, please see [Create highlight/stroke effect on user's point selection guide](#create-highlightstroke-effect-on-point-selection).
 
 #### Step-by-step instruction
 
-1. In your **Template** definition, create a **point selection** declaration so that your chart can recognize this type of user’s interaction.
+1. In your **Template** definition, create a **point selection** declaration so that your chart can recognize this type of user's interaction.
     
 ```json
 template: @vgl {
@@ -191,7 +179,7 @@ template: @vgl {
     ...
 }
 ```
-3. Let’s try: 
+3. Let's try: 
 - Click on a single column.
 - Select a range of columns by holding Shift and click on them.
 
@@ -208,19 +196,15 @@ for the full code example.
 
 When a user creates an interval selection (by holding Left Click then dragging it across your chosen values) on your chart, a cross filter would be applied to all report widgets in your dashboard. 
 
-<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4" />
 
 #### Prerequisite
 
-For highlight/stroke effect on user’s point selection, please see [Create highlight/stroke effect on user’s point selection guide](#create-highlightstroke-effect-on-point-selection).
+For highlight/stroke effect on user's point selection, please see [Create highlight/stroke effect on user's point selection guide](#create-highlightstroke-effect-on-point-selection).
 
 #### Step-by-step instruction
 
-1. In your **Template** definition, create an **interval** **selection** declaration so that your chart can recognize this type of user’s interaction.
+1. In your **Template** definition, create an **interval** **selection** declaration so that your chart can recognize this type of user's interaction.
     
 ```json
 template: @vgl {
@@ -244,7 +228,7 @@ template: @vgl {
 }
 ```
     
-3. Let’s try: 
+3. Let's try: 
 - Create an interval selection by holding Left Click and dragging it across your chosen values.
 
 A cross filter should be created and applied to other reports in your dashboard.
@@ -259,11 +243,7 @@ Visit [Enable Cross Filter on interval selection](https://github.com/holistics/c
 
 #### Outcome
 
-<video src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4" width="100%" height="100%" style={{ display: 'block', margin: "0 auto" }} autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4" />
 
 
 #### Prerequisite
@@ -285,7 +265,7 @@ template: @vgl {
 }
 ```
 
-2. Add **transform** field into the definition. In this field, add a **filter** that takes your user’s selection as its **params.** 
+2. Add **transform** field into the definition. In this field, add a **filter** that takes your user's selection as its **params.** 
 
 ```json
 template: @vgl {

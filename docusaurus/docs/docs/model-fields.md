@@ -40,10 +40,7 @@ Dimensions can also be added manually:
 2. Input field name and SQL formula.
 3. Click **Create**, and a new column named will be created
    
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v4/modeling/demo-custom-dimension.mp4" width="100%" controls autoplay loop>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v4/modeling/demo-custom-dimension.mp4" />
 
 Below is the general form of the dimension's syntax. You can define dimension in **either SQL or [AQL](/as-code/aql)**. For more details on how to define dimension with AQL, please refer to [single model dimension](/docs/dimensions-in-datasets#single-model-dimension).
 
@@ -116,10 +113,7 @@ To add a Measure in your Data Model:
 3. Click **Create**, and a new measure will be created
 
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v4/modeling/demo-measure.mp4" width="100%" controls autoplay loop>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v4/modeling/demo-measure.mp4" />
 
 
 You can define a measure using **either SQL or [AQL](/as-code/aql)**. For more details on how to use AQL to define measure, please refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
@@ -218,21 +212,13 @@ COUNT(
 
 ### Dynamic Dimension Selection
 
-<video src="https://cdn.holistics.io/product/aql-demo-dynamic-dim-20241219-510.mp4" width="100%" autoplay="autoplay" muted loop>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/aql-demo-dynamic-dim-20241219-510.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-dim-20241219-510.mp4" />
 
 Assuming that you have a model with two dimensions: `dim1` and `dim2`, and you want to use a dashboard filter to dynamically choose `dim1` or `dim2` to include in your calculation. This can be implemented using Query Parameter and AQL Expression
 
 In the video, you want your metric to be dynamically broken down by Countries, Cities, and Genders
 
-<video src="https://cdn.holistics.io/product/aql-dynamic-dim-selection-20241219-507.mp4" width="100%" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/aql-dynamic-dim-selection-20241219-507.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/aql-dynamic-dim-selection-20241219-507.mp4" />
 
 First, create a Param field in the model. Then, use AQL to create a Dimension that dynamically switches based on the user's selection through a Dashboard filter.
 
@@ -271,19 +257,14 @@ Model users_model {
 
 ### Dynamic Metrics Selection
 
-<video src="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4" width="100%" autoplay="autoplay" muted loop>
-  Sorry, your browser doesn't support embedded videos, 
+<VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4" />
   but don't worry, you can <a href="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4">download it</a>
   and watch it with your favorite video player!
 </video>
 
 Similar to dynamic dimension selection, you can also use Param Field to switch the metrics displayed in the visualization.
 
-<video src="https://cdn.holistics.io/product/aql-dynamic-metrics-selection-20241217-503.mp4" width="100%" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/aql-dynamic-metrics-selection-20241217-503.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/aql-dynamic-metrics-selection-20241217-503.mp4" />
 
 ```typescript
 // A model used to store parameters (you don't need to define any dimensions or metrics)

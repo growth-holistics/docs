@@ -30,10 +30,7 @@ But when it comes to complex analyses, ever wished you could get more specific w
 
 **Step 2:** Go to a **Report** exploration or editing mode, then go to **Conditions** section under the Visualization Settings. Click **Add Condition Group** and start exploring!
 
-<video src="https://cdn.holistics.io/docs/best-practices-dataset/condition_group.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/report-annotation.mov">download it</a>
-  and watch it with your favorite video player!
+<VideoPlayer src="https://cdn.holistics.io/docs/best-practices-dataset/condition_group.mp4" />
 </video>
 
 

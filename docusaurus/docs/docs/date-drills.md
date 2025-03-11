@@ -4,7 +4,6 @@ description: "Simplify your data analysis with Date Drill. Learn how to filter a
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import VideoPlayer from '@theme/VideoPlayer';
 
 
 <!-- :::info NOTE

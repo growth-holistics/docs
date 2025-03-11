@@ -20,7 +20,7 @@ Grouping in AQL is done with the [group](/as-code/reference/aggregator-functions
 order_items | group(order_items.product_id)
 ```
 
-<video autoplay="autoplay" muted loop src="https://cdn.holistics.io/docs/as-code/concepts/grouping/grouping.mp4" width="100%"></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/grouping/grouping.mp4" />
 
 Obviously, this is not very useful. But its true power comes when you combine it with other functions.
 
@@ -44,7 +44,7 @@ order_items
 
 And since it returns multiple rows, you can use [aggregator functions](/as-code/reference/aggregator-functions) to aggregate them into a single scalar value.
 
-<video autoplay="autoplay" muted loop controls src="https://cdn.holistics.io/docs/as-code/concepts/grouping/grouping_agg_overview.mp4" width="100%"></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/grouping/grouping_agg_overview.mp4" />
 
 This applies to all models, as long as they are related to the current model. For example, you can also get all `order_items` that belong to the current product in the same way, starting from the `products` model.
 

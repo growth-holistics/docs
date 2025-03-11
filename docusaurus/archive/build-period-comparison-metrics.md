@@ -1,7 +1,6 @@
 ---
 title: "Build period comparison metrics"
 ---
-import VideoPlayer from '@theme/VideoPlayer';
 
 In this guide, I will walk you through detailed steps on how to calculate period comparison metrics with Holistics modeling.
 
@@ -238,6 +237,5 @@ Year-over-Year comparison by market
 
 ## Final Dashboard
 Business users can change the date aggregation here to change the length of the period being compared e.g. `Year` will compare the whole of 2021 to 2020, `Quarter`will compare Q1 2021 to Q1 2020, Q2 2021 to Q2 2020, and so on.
-<figure class='video-container'>
-  <iframe src="https://cdn.holistics.io/v3/guides/y-o-y/y-o-y-demo-dashboard.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
+
+<VideoPlayer src="https://cdn.holistics.io/v3/guides/y-o-y/y-o-y-demo-dashboard.mp4" />

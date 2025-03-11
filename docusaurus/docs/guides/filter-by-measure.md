@@ -50,19 +50,14 @@ There are two ways to get the desired result: using the dashboard filter or usin
 - Step 3: Select the field **Total Item Value**, then choose **Sum** as its aggregation. Click **Submit**.
 - Step 4: Click on the filter, select operator **Greater than,** and fill in the value of **9,000**. Click **Submit**.
 
-<figure class='video-container'>
-	<video src="https://cdn.holistics.io/docs/v3/filter-by-measure/guide-filter-aggr-dashboard.mp4" width="100%" controls autoplay loop>
-	</video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/filter-by-measure/guide-filter-aggr-dashboard.mp4" />
 
 ### Using Conditions in visualization settings
 
 - Step 1: Explore/Edit the current report
 - Step 2: Drag/select the field Total Item Value into Conditions. Click on it once again to select aggregator **Sum**. Change from **Equal** to **Greater than** and input **9000** as the value. Click **Get Results**.
 
-<figure class='video-container'>
-  <iframe src="https://cdn.holistics.io/docs/v3/filter-by-measure/guide-filter-aggr-viz.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/filter-by-measure/guide-filter-aggr-viz.mp4" />
 
 ---
 What do you think about this feature? Let us know via support@holistics.io!

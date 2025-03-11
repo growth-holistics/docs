@@ -4,7 +4,6 @@ description: "Quickly see \"what makes up this value\" at the most detailed leve
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import VideoPlayer from '@theme/VideoPlayer';
 
 :::warning COMING SOON
 This feature is still under development. Estimated release date is within Q1, 2025.

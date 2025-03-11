@@ -4,12 +4,12 @@ title: Row Concepts
 
 AQL is a data query language so it operates on the same objects like SQL or Excel: tables, rows and columns. In AQL, a table is a collection of rows, and each row has multiple columns.
 
-<video src="https://cdn.holistics.io/docs/as-code/concepts/row/table.mp4" width="100%" autoplay="autoplay" muted ></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/row/table.mp4" />
 
 Unlike Excel, AQL does not allow reference to a cell directly. Instead, the smallest unit of data that you can operate on is a row. When you write an AQL query, you are actually writing a query that operates on each row of a table.
 
 
-<video src="https://cdn.holistics.io/docs/as-code/concepts/row/iteration2.mp4" width="100%" autoplay="autoplay" muted loop controls></video>
+<VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/row/iteration2.mp4" />
 
 ### Current Row {#current-row}
 This is where the concept of "Current Row" comes in:

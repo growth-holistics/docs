@@ -10,9 +10,7 @@ Now, you can define custom formula directly within a report/exploration with our
 
 Ad-hoc Fields are Ad-hoc Dimensions and Ad-hoc Metrics which are defined within a report (unlike [Dataset Dimensions](/docs/dimensions-in-datasets) and [Dataset Metrics](/docs/metrics-in-datasets) which are defined in datasets)
 
-<video autoplay="autoplay" muted loop width="1852" height="944">
-      <source src="https://cdn.holistics.io/product/aql-aql-adhoc-fields-demo-video-20240917-287.mp4" type="video/mp4" />
-    </video>
+<VideoPlayer src="https://cdn.holistics.io/product/aql-aql-adhoc-fields-demo-video-20240917-287.mp4" />
 
 ## Walkthrough video
 

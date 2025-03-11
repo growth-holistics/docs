@@ -11,7 +11,4 @@ Data Manager allows you to have an overview of all tables from your data sources
 ![](https://cdn.holistics.io/docs/readme/12e0f61-DataManager.gif)
 
 
-<video src="https://cdn.holistics.io/data_manager/data_manager_intro.mov" width="100%" loop controls>
-  Your browser doesn't support embedded video. 
-  <a href="https://cdn.holistics.io/data_manager/data_manager_intro.mov">Download Video File</a>.
-</video>
+<VideoPlayer src="https://cdn.holistics.io/data_manager/data_manager_intro.mov" />

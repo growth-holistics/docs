@@ -19,7 +19,4 @@ These enhancements are designed to offer a more versatile and user-friendly expe
 You can learn more about the new feature here: [Period-over-Period Comparison](/docs/period-comparison)
 
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/reporting-aqlpopdemo-20250203-577.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-aqlpopdemo-20250203-577.mp4" />
