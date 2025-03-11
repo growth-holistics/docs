@@ -4,7 +4,6 @@ description: "Seamlessly explore what makes up this value at a more granular lev
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import VideoPlayer from '@theme/VideoPlayer';
 
 :::warning COMING SOON
 This feature is still under development. Estimated release date is within Q1, 2025.
@@ -12,7 +11,7 @@ This feature is still under development. Estimated release date is within Q1, 20
 
 ## Introduction
 
-**Drill down** helps you seamlessly explore “what makes up this value” at a more granular level. 
+**Drill down** helps you seamlessly explore "what makes up this value" at a more granular level. 
 
 Whether you're analyzing regional sales figures and want to see the distribution among different states, or trying to understand the performance of different product categories within a specific country, drill down provides a clear, hierarchical view of your data.
 

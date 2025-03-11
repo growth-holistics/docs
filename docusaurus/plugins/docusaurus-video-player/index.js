@@ -6,8 +6,5 @@ module.exports = function(context, options) {
     getThemePath() {
       return path.resolve(__dirname, './theme');
     },
-    getClientModules() {
-      return [require.resolve('./VideoPlayer')];
-    },
   };
 }; 
