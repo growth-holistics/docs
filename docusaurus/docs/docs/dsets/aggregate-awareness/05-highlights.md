@@ -74,11 +74,11 @@ Holistics Aggregate Awareness is **aware of the relationships** in your datase
 
 **“Count of ratings by** **Movie Title**”:
 
-<video src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-count-rating-by-title-20240906-253.mp4" width="1920" height="1440" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-count-rating-by-title-20240906-253.mp4" />
 
 Querying **“Count of ratings by** **Movie Genre”** also utilizes the same pre-aggregate:
 
-<video src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-count-rating-by-genre-20240906-254.mp4" width="1920" height="1440" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-count-rating-by-genre-20240906-254.mp4" />
 
 More examples and explanations can be found [here](/docs/aggregate-awareness/capabilities#join-awareness).
 

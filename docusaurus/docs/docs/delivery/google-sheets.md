@@ -8,11 +8,7 @@ Google Sheets Schedules allow you to automatically export data from a report/cha
 
 This is useful when you want to push raw data from your database into Google Sheets so that you can perform further reporting calculations within Google Sheets itself.
 
-<video src="https://cdn.holistics.io/docs/data-delivery/google-export-demo.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/data-delivery/google-export-demo.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/google-export-demo.mp4" />
 
 ## Data Freshness
 Google Sheets Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.

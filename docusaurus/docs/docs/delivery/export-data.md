@@ -63,9 +63,7 @@ Besides downloading the dashboard as a local file, you can also have them delive
 
 After configuring the required fields, click **Send** to export data to your preferred channels.
 
-<video autoplay="autoplay" muted loop controls width="100%" height="1080">
-  <source src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" />
 
 For more information, check out sharing destinations:
 * [Send to Email](/docs/delivery/email-schedules)

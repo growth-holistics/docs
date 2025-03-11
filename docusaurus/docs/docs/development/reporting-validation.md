@@ -19,9 +19,9 @@ To address this challenge, we introduce **Reporting Validation**, a one-stop sho
 - **Find and replace names of fields, models, or datasets**: If you want to change the naming convention of your fields, models, or datasets, Reporting Validation can help you locate all instances where they are referenced and replace them with the new names.
 
 ## How to use Reporting Validation
-<figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4" width="100%" controls autoplay loop> Your browser doesn’t support embedded videos. <a href="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4">Download the video</a> sample here. </video>
-</figure>
+
+<VideoPlayer src="https://cdn.holistics.io/docs/v4/reporting-validation/demo_reporting_validation.mp4" />
+
 To ensure the integrity of your Reporting Layer and identify potential issues or compromises, follow these steps:
 
 - **Step 1**: Navigate to the Reporting Validation tab, located in the bottom panel.

@@ -18,9 +18,7 @@ In this document, we will walk you through the components of the Holistics Devel
 
 When you clicked on the **Development** button on the header, you will be navigated to the Development workspace. This is where you will work with the files in your analytics code base.
 
-<video width="100%" height="240" controls autoplay autoplay="autoplay" loop muted>
-  <source src="https://cdn.holistics.io/product/modeling-development-workspace-walkthrough-20250103-530.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-development-workspace-walkthrough-20250103-530.mp4" />
 
 
 ### Production & Development Modes
