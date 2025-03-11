@@ -1,9 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './styles.module.css';
 
 const VideoPlayer = ({ src, title }) => {
   const [isExpanded, setIsExpanded] = useState(false);
+
+  // Handle Esc key press when video is expanded
+  useEffect(() => {
+    const handleEscKey = (event) => {
+      if (event.key === 'Escape' && isExpanded) {
+        setIsExpanded(false);
+      }
+    };
+    if (isExpanded) {
+      document.addEventListener('keydown', handleEscKey);
+    }
+    return () => {
+      document.removeEventListener('keydown', handleEscKey);
+    };
+  }, [isExpanded]);
 
   return (
     <div className={styles.videoContainer}>
