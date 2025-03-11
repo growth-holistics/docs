@@ -34,7 +34,7 @@ These operators serve to compare values and yield a [truefalse](/as-code/referen
 | `is` | `orders.is_paid is true` | Equal to |
 | `is not` | `orders.is_paid is not true` | Not equal to|
 | `is null` | `orders.is_paid is null` | Include if null |
-| `is not null` | `orders.is_paid is not null` | Include if is not null |
+| `is not null` | `orders.is_paid is not null` | Include if not null |
 
 ### Number
 | Operator | Example | Description |
@@ -44,7 +44,7 @@ These operators serve to compare values and yield a [truefalse](/as-code/referen
 | `>` | `order_items.discount > 0.5` | Greater than | 
 | `<` | `order_items.discount < 0.5` | Less than | 
 | `is null` | `order_items.discount is null`| Include if null |
-| `is not null` | `order_items.discount is not null`| Include if is not null |
+| `is not null` | `order_items.discount is not null`| Include if not null |
 
 
 ### Datetime
@@ -108,13 +108,13 @@ For more information on datetime, please refer to:
     <tr>
       <td><code>is null</code></td>
       <td><code>orders.created_at is null</code></td>
-      <td>- <code>orders.created_at</code> is not in the period of <code>2022-01</code></td>
+      <td>- <code>orders.created_at</code> is null</td>
       <td>Include if the value is null</td>
     </tr>
     <tr>
       <td><code>is not null</code></td>
       <td><code>orders.created_at is not null</code></td>
-      <td>- <code>orders.created_at</code> is not in the period of <code>2022-01</code></td>
+      <td>- <code>orders.created_at</code> is not null</td>
       <td>Include if the value is not null</td>
     </tr>
   </tbody>

@@ -4,7 +4,7 @@ title: 'Number'
 
 
 ## Definition
-A numeric value, represented as an numeric, integer, float, or double. It can be used as dimension or measure type. The `number` type can include positive and negative values, as well as decimal points and scientific notation.
+A numeric value, represented as an numeric, integer, float, or double. It can be used as dimension or measure type. The `number` type can include positive and negative values, as well as decimal points.
 
 ```jsx 
 dimension order_value {

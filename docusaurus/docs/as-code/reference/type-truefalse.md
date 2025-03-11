@@ -19,4 +19,4 @@ dimension is_order_shipped {
 | `is` | `orders.is_paid is true` | Equal to |
 | `is_not` | `orders.is_paid is not true` | Not equal to|
 | `is null` | `orders.is_paid is null` | Include if null |
-| `not null` | `orders.is_paid not null` | Include inf not null |
+| `not null` | `orders.is_paid not null` | Include if is not null |
