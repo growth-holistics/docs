@@ -1,6 +1,6 @@
 ---
-title: 'AQL Cheatsheet'
-description: "This guide contains AQL cheatsheet for quick reference"
+title: 'AQL Cheatsheet - Functions'
+description: "This guide contains Function AQL cheatsheet for quick reference"
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,6 @@ toc_max_heading_level: 2
 ## select()
 
 ### Syntax
-
 ```tsx type="Original"
 select(table, field1, [field2, ...])
 ```
@@ -18,16 +17,12 @@ table | select(field1, [field2, ...])
 ```
 
 ### Description
-
 Returns a table containing only the specified fields. The `select` function serves two main purposes: extracting specific columns from a table and creating calculated fields for use with other table functions (such as `sum`, `filter`, etc.). When defining a new calculated field, you must assign a name using the syntax `field_name: expression`.
 
 ### Tags
-
-
 AQL Function, Table Function
 
 ### Examples
-
 ```tsx title="Select user ID and email from the users table"
 users | select(users.id, users.email)
 ```
@@ -42,18 +37,14 @@ order_items | select(value: order_items.quantity * products.price) | sum(value)
 ```
 
 ### Inputs
-
  - table (Table: required): The source table to select fields from.
  - field1 (Any: required): The first field to select from the table.
  - [field2, ...] (Any: optional, repeatable): Additional fields to select from the table.
 
 ### Output
-
-
 - Table: A new table containing only the specified fields.
 
 ### Learn more
-
 [select (AQL Doc)](/as-code/reference/select)
 
 
@@ -403,9 +394,6 @@ Returns a metric evaluated without certain dimensions or grains. The `of_all` fu
 
 AQL Function, Metric Function, Level of Detail Function
 
-### Aliases
-exclude_grains(), exclude()
-
 ### Examples
 
 ```tsx title="Calculate percent of total across all countries (i.e ignoring country dimension)"
@@ -429,107 +417,8 @@ order_value - (avg(unique(order_items.country) | select(order_value)) | of_all(o
 ### Output
 - Any: The original metric calculation without the specified dimensions.
 
-### Learn more
-
-[of_all (AQL Doc)](/as-code/reference/of_all)
-
-
-## exclude_grains()
-
-### Syntax
-
-```tsx type="Original"
-exclude_grains(metric, [model, dimension, ...], keep_filters: false)
-```
-
-```tsx type="Pipe"
-metric | exclude_grains([model, dimension, ...], keep_filters: false)
-```
-
-### Description
-
-Returns a metric evaluated without certain dimensions or grains. The `exclude_grains` function removes specified dimensions from the calculation context. It is commonly used for calculating percent of total and enables comparisons between metrics at different Levels of Detail (LoD). The function has aliases `of_all` and `exclude` that provides identical functionality.
-
-### Tags
-
-AQL Function, Metric Function, Level of Detail Function
-
 ### Aliases
-of_all(), exclude()
-
-### Examples
-
-```tsx title="Calculate percent of total across all countries (i.e ignoring country dimension)"
-order_value / (order_value | exclude_grains(order_items.country))
-```
-
-```tsx title="Count the orders excluding category dimension"
-count(orders.id) | exclude_grains(orders.category) 
-```
-
-```tsx title="Calculate the delta of order value vs the average across all country"
-order_value - (avg(unique(order_items.country) | select(order_value)) | exclude_grains(order_items.country))
-```
-
-### Inputs
-- metric (Any: required): The metric to exclude dimensions from.
-- model (Model: optional, repeatable): Model whose dimensions should be excluded.
-- dimension (Dimension: optional, repeatable): Specific dimensions to exclude.
-- keep_filters (Truefalse: optional): Whether to keep filters applied on excluded dimensions. Default is false.
-
-### Output
-- Any: The original metric calculation without the specified dimensions.
-
-### Learn more
-
-[of_all (AQL Doc)](/as-code/reference/of_all)
-
-
-## exclude()
-
-### Syntax
-
-```tsx type="Original"
-exclude(metric, [model, dimension, ...], keep_filters: false)
-```
-
-```tsx type="Pipe"
-metric | exclude([model, dimension, ...], keep_filters: false)
-```
-
-### Description
-
-Returns a metric evaluated without certain dimensions or grains. The `exclude` function removes specified dimensions from the calculation context. It is commonly used for calculating percent of total and enables comparisons between metrics at different Levels of Detail (LoD). The function has aliases `of_all` and `exclude_grains` that provides identical functionality.
-
-### Tags
-
-AQL Function, Metric Function, Level of Detail Function
-
-### Alias
-of_all(), exclude_grains()
-
-### Examples
-
-```tsx title="Calculate percent of total across all countries (i.e ignoring country dimension)"
-order_value / (order_value | exclude(order_items.country))
-```
-
-```tsx title="Count the orders excluding category dimension"
-count(orders.id) | exclude(orders.category) 
-```
-
-```tsx title="Calculate the delta of order value vs the average across all country"
-order_value - (avg(unique(order_items.country) | select(order_value)) | exclude(order_items.country))
-```
-
-### Inputs
-- metric (Any: required): The metric to exclude dimensions from.
-- model (Model: optional, repeatable): Model whose dimensions should be excluded.
-- dimension (Dimension: optional, repeatable): Specific dimensions to exclude.
-- keep_filters (Truefalse: optional): Whether to keep filters applied on excluded dimensions. Default is false.
-
-### Output
-- Any: The original metric calculation without the specified dimensions.
+exclude_grains(), exclude()
 
 ### Learn more
 
@@ -556,7 +445,7 @@ Calculates a metric only against the specified dimensions or grains, ignoring al
 
 AQL Function, Metric Function, Level of Detail Function
 
-### Alias
+### Aliases
 keep()
 
 ### Examples
@@ -580,54 +469,7 @@ average_order_value | keep_grains(users.id)
 
 ### Learn more
 
-[keep (AQL Doc)](/as-code/reference/keep)
-
-
-## keep()
-
-### Syntax
-
-```tsx type="Original"
-keep(metric, [model, dimension, ...])
-```
-
-```tsx type="Pipe"
-metric | keep([model, dimension, ...])
-```
-
-### Description
-
-Calculates a metric only against the specified dimensions or grains, ignoring all other dimensions. The `keep` function ensures that calculations maintain a consistent level of detail, prevents additional query fields from affecting the metric, and works only with dimensions already present in the context. Note that it will not add the grains to the Level of Detail context if they aren't present before calling `keep`.
-
-### Tags
-
-AQL Function, Metric Function, Level of Detail Function
-
-### Alias
-keep_grains()
-
-### Examples
-
-```tsx title="Calculate the total spent, keeping users grains"
-// This keeps the grain of the entire user model during the metric calculation
-sum(order_items.order_value) | keep(users)
-```
-
-```tsx title="Average order value calculation, keeping users.id grain"
-average_order_value | keep(users.id)
-```
-
-### Inputs
-- metric (Any: required): The input metric to modify.
-- model (Model: optional, repeatable): Model whose dimensions should be kept.
-- dimension (Dimension: optional, repeatable): Specific dimensions to keep.
-
-### Output
-- Any: The original metric calculation using only the specified dimensions.
-
-### Learn more
-
-[keep (AQL Doc)](/as-code/reference/keep)
+[keep_grains (AQL Doc)](/as-code/reference/keep)
 
 
 ## dimensionalize()
@@ -1516,9 +1358,6 @@ average([table], expression)
 ### Description
 Calculates the average of values in a group, excluding NULL values. 
 
-### Aliases
-avg()
-
 ### Tags
 AQL Function, Aggregate Function
 
@@ -1547,6 +1386,9 @@ orders | group(orders.delivery_country) | select(orders.delivery_country, avg_or
 
 ### Output
 - Number: The average of the values.
+
+### Aliases
+avg()
 
 ### Learn more
 [average (AQL Doc)](/as-code/reference/aggregator-functions#average)
