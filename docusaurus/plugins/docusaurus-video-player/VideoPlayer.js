@@ -1,0 +1,41 @@
+import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
+import styles from './styles.module.css';
+
+const VideoPlayer = ({ src, title }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  return (
+    <div className={styles.videoContainer}>
+      <video autoplay="autoplay" muted loop controls className={styles.videoPlayer}>
+        <source src={src} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      
+      <button 
+        className={styles.expandButton} 
+        onClick={() => setIsExpanded(true)}
+        aria-label="Expand video"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 3h7v2H5v5H3V3m11 0h7v7h-2V5h-5V3m5 11h2v7h-7v-2h5v-5m-14 0h2v5h5v2H3v-7z"/>
+        </svg>
+        Expand
+      </button>
+
+      {isExpanded &&
+        createPortal(
+          <div className={styles.overlay} onClick={() => setIsExpanded(false)}>
+            <div className={styles.overlayContent} onClick={(e) => e.stopPropagation()}>
+              <video controls autoPlay className={styles.expandedVideo}>
+                <source src={src} type="video/mp4" />
+              </video>
+            </div>
+          </div>,
+          document.body
+        )}
+    </div>
+  );
+};
+
+export default VideoPlayer;
