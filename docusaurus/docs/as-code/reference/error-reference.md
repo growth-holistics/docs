@@ -618,3 +618,49 @@ users.id in users | select(users.id)
 
 **Solution:**
 Check the documentation for [Natural Time Expression](/docs/datetimes/relative-dates#relative-time-expressions) for supported syntax.
+
+## WARN-300: Should follow group with select or filter {#ERR-300}
+
+**Description**: This warning occurs when an aggregate function directly follows a `group()` function without using `select()` or `filter()` in between.
+
+While you might expect `table | group(dimension) | aggregate_function()` to return grouped results, this pattern isn't valid in AQL.
+
+**Why This Happens**: Aggregate functions (like `count()`, `sum()`, etc.) return single scalar values, not grouped tables.
+
+To maintain the grouping structure while performing aggregations, you must use `select()` or `filter()` to properly apply the aggregation within the grouped context.
+
+**Solutions**:
+
+1. **Consider if grouping is necessary**: Metrics in AQL are automatically sliced by dimensions introduced from explore/visualize without explicit grouping. You typically only need manual grouping for nested aggregations.
+
+  If you really need nested aggregation, you can write:
+
+  ```jsx title="This works but may trigger the lint warning"
+  users | group(users.id) | avg(count(orders.id))
+  ```
+
+  ```jsx title="More readable alternative that avoids the warning"
+  users | group(users.id) | select(count(orders.id)) | avg()
+  ```
+
+2. Use `select()` or `filter()` with your aggregations
+
+  ```jsx title="❌ Incorrect usage"
+  // This will error
+  users | group(users.id) | count(orders.id)
+  ```
+
+  ```jsx title="✅ Correct with select()"
+  users | group(users.id) | select(count(orders.id))
+  ```
+
+  ```jsx title="✅ Correct with named columns"
+  users | group(users.id) | select(order_count: count(orders.id))
+  ```
+
+  ```jsx title="✅ Correct with filter()"
+  users | group(users.id) | filter(count(orders.id) > 5)
+  ```
+
+**Key Takeaway**
+Always follow `group()` operations with either `select()` or `filter()` when performing aggregations to maintain the proper grouped table structure.
