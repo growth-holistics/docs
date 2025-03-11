@@ -1,15 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './styles.module.css';
 
 const VideoPlayer = ({ src, title }) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const inlineVideoRef = useRef(null);
+  const expandedVideoRef = useRef(null);
+  const [currentTime, setCurrentTime] = useState(0);
 
   // Handle Esc key press when video is expanded
   useEffect(() => {
     const handleEscKey = (event) => {
       if (event.key === 'Escape' && isExpanded) {
-        setIsExpanded(false);
+        handleCloseExpanded();
       }
     };
     if (isExpanded) {
@@ -20,16 +23,53 @@ const VideoPlayer = ({ src, title }) => {
     };
   }, [isExpanded]);
 
+  // Handle expanding the video
+  const handleExpand = () => {
+    if (inlineVideoRef.current) {
+      setCurrentTime(inlineVideoRef.current.currentTime);
+    }
+    setIsExpanded(true);
+  };
+
+  // Handle closing the expanded video
+  const handleCloseExpanded = () => {
+    if (expandedVideoRef.current) {
+      setCurrentTime(expandedVideoRef.current.currentTime);
+    }
+    setIsExpanded(false);
+  };
+
+  // Apply current time to expanded video when it's created
+  useEffect(() => {
+    if (isExpanded && expandedVideoRef.current) {
+      expandedVideoRef.current.currentTime = currentTime;
+    }
+  }, [isExpanded, currentTime]);
+
+  // Apply current time to inline video when expanded video is closed
+  useEffect(() => {
+    if (!isExpanded && inlineVideoRef.current) {
+      inlineVideoRef.current.currentTime = currentTime;
+    }
+  }, [isExpanded, currentTime]);
+
   return (
     <div className={styles.videoContainer}>
-      <video autoplay="autoplay" muted loop controls className={styles.videoPlayer}>
+      <video 
+        ref={inlineVideoRef}
+        autoplay="autoplay" 
+        muted 
+        loop 
+        controls 
+        className={styles.videoPlayer}
+      >
         <source src={src} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
       
       <button 
         className={styles.expandButton} 
-        onClick={() => setIsExpanded(true)}
+        onClick={handleExpand}
         aria-label="Expand video"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -40,9 +80,14 @@ const VideoPlayer = ({ src, title }) => {
 
       {isExpanded &&
         createPortal(
-          <div className={styles.overlay} onClick={() => setIsExpanded(false)}>
+          <div className={styles.overlay} onClick={handleCloseExpanded}>
             <div className={styles.overlayContent} onClick={(e) => e.stopPropagation()}>
-              <video controls autoPlay className={styles.expandedVideo}>
+              <video 
+                ref={expandedVideoRef}
+                controls 
+                autoPlay 
+                className={styles.expandedVideo}
+              >
                 <source src={src} type="video/mp4" />
               </video>
             </div>

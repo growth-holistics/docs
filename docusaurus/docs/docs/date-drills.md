@@ -4,6 +4,8 @@ description: "Simplify your data analysis with Date Drill. Learn how to filter a
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import VideoPlayer from '@theme/VideoPlayer';
+
 
 <!-- :::info NOTE
 Since December 2023, we have released a new version of Dashboard Date Drill (see [**release note**](https://community.holistics.io/t/beta-release-a-new-version-of-dashboard-date-drill/1750))
@@ -22,8 +24,7 @@ In Holistics, Date Drill will be available at two levels:
 
 ## Dashboard Date Drill
 
-<video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls width="1920" height="1126">
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" />
 
   ### When is Dashboard Date Drill useful?
   As Dashboard Date Drill operates on the dashboard level, it offers certain flexibilities of a dashboard interactive feature, similar to Dashboard Filter. These include:

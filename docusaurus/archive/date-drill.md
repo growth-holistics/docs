@@ -2,6 +2,7 @@
 title: "Date Drills"
 description: "Simplify your data analysis with Date Drill. Learn how to filter and analyze data by date and time period with ease"
 ---
+import VideoPlayer from '@theme/VideoPlayer';
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
@@ -15,10 +16,7 @@ Date Drills allow viewers to quickly change the time granularity (year, quarter,
 
 This feature is helpful in helping you zoom out of the details to identify a trend, or look closely at day-to-day operations.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" autoplay="autoplay" muted loop controls>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" />
 
 ## How to use Date Drill
 

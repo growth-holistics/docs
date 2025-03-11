@@ -1,6 +1,7 @@
 ---
 title: "Build period comparison metrics"
 ---
+import VideoPlayer from '@theme/VideoPlayer';
 
 In this guide, I will walk you through detailed steps on how to calculate period comparison metrics with Holistics modeling.
 
@@ -8,10 +9,7 @@ In this guide, I will walk you through detailed steps on how to calculate period
 We released [Period Comparison feature](/docs/period-comparison) to perform this function without modeling required.
 :::
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/v3/guides/y-o-y/y-o-y-demo-dashboard.mp4" width="100%" controls autoplay loop>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/v3/guides/y-o-y/y-o-y-demo-dashboard.mp4" />
 
 ## Context
 
