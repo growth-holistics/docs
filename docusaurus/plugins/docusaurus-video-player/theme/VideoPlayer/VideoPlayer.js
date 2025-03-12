@@ -72,6 +72,7 @@ const VideoPlayer = ({ src, title }) => {
         muted 
         loop 
         controls 
+        playsInline
         className={styles.videoPlayer}
       >
         <source src={src} type="video/mp4" />
