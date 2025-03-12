@@ -172,11 +172,11 @@ You will need to **customize it to suit your business needs** before adding it t
 After configuring all settings, you need to generate a token to be included in the final embed link. You can do so by adding the following snippet to the embed script:
 
 ```ruby title=backend.rb
+secret_key = '382fXXXXXXXX'
+
 # Will expire after 1 day, change it to the value you want.
 # Note that expired_time is of type Unix Time. E.g 1498795702
-
-expired_time = Time.now.to_i + 24 - 60
-secret_key = '382fXXXXXXXX'
+expired_time = Time.now.to_i + 24 * 60 * 60
 
 payload = {
   settings: settings,
