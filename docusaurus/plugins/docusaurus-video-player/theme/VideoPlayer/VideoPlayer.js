@@ -7,6 +7,7 @@ const VideoPlayer = ({ src, title }) => {
   const inlineVideoRef = useRef(null);
   const expandedVideoRef = useRef(null);
   const [currentTime, setCurrentTime] = useState(0);
+  const [wasPlaying, setWasPlaying] = useState(false);
 
   // Handle Esc key press when video is expanded
   useEffect(() => {
@@ -27,6 +28,8 @@ const VideoPlayer = ({ src, title }) => {
   const handleExpand = () => {
     if (inlineVideoRef.current) {
       setCurrentTime(inlineVideoRef.current.currentTime);
+      setWasPlaying(!inlineVideoRef.current.paused);
+      inlineVideoRef.current.pause();
     }
     setIsExpanded(true);
   };
@@ -35,6 +38,8 @@ const VideoPlayer = ({ src, title }) => {
   const handleCloseExpanded = () => {
     if (expandedVideoRef.current) {
       setCurrentTime(expandedVideoRef.current.currentTime);
+      setWasPlaying(!expandedVideoRef.current.paused);
+      expandedVideoRef.current.pause();
     }
     setIsExpanded(false);
   };
@@ -43,21 +48,27 @@ const VideoPlayer = ({ src, title }) => {
   useEffect(() => {
     if (isExpanded && expandedVideoRef.current) {
       expandedVideoRef.current.currentTime = currentTime;
+      if (wasPlaying) {
+        expandedVideoRef.current.play();
+      }
     }
-  }, [isExpanded, currentTime]);
+  }, [isExpanded, currentTime, wasPlaying]);
 
   // Apply current time to inline video when expanded video is closed
   useEffect(() => {
     if (!isExpanded && inlineVideoRef.current) {
       inlineVideoRef.current.currentTime = currentTime;
+      if (wasPlaying) {
+        inlineVideoRef.current.play();
+      }
     }
-  }, [isExpanded, currentTime]);
+  }, [isExpanded, currentTime, wasPlaying]);
 
   return (
     <div className={styles.videoContainer}>
       <video 
         ref={inlineVideoRef}
-        autoplay="autoplay" 
+        autoPlay="autoplay" 
         muted 
         loop 
         controls 
@@ -86,7 +97,6 @@ const VideoPlayer = ({ src, title }) => {
                 ref={expandedVideoRef}
                 loop
                 controls 
-                autoplay="autoplay"
                 className={styles.expandedVideo}
               >
                 <source src={src} type="video/mp4" />
