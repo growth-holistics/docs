@@ -22,7 +22,11 @@ The **Show rows with no data** feature let you include data rows and columns t
 In order to include items with no data, you can toggle on the option `Show rows with no data`
  under `STYLE` > `Others` in our Visualization Settings. Please refer to the video below:
 
-<VideoPlayer src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" />
+<VideoPlayer
+   src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4"
+   width="1920"
+   height="1080"
+ />
 
 <!-- <VideoPlayer src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" /> -->
 

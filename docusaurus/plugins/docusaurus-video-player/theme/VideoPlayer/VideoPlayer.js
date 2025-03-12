@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './styles.module.css';
 
-const VideoPlayer = ({ src, title }) => {
+const VideoPlayer = ({ src, width, height }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const inlineVideoRef = useRef(null);
   const expandedVideoRef = useRef(null);
@@ -74,6 +74,8 @@ const VideoPlayer = ({ src, title }) => {
         controls 
         playsInline
         className={styles.videoPlayer}
+        width={width}
+        height={height}
       >
         <source src={src} type="video/mp4" />
         Your browser does not support the video tag.
