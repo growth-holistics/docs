@@ -13,7 +13,7 @@ A text value, represented as a string of characters. The "text" type can include
 ### Tags
 AQL Operator, Text Operator
 
-### Opertors
+### Operators
 
 #### == / is
 <!-- Description -->
@@ -93,7 +93,7 @@ Check if the field value is in the list.
 ### Tags
 AQL Operator, List Operator
 
-### Opertors
+### Operators
 
 #### in
 <!-- Description -->
@@ -123,7 +123,7 @@ A boolean value, represented as either "true" or "false". This is commonly used 
 ### Tags
 AQL Operator, Truefalse Operator
 
-### Opertors
+### Operators
 
 #### is
 <!-- Description -->
@@ -169,7 +169,7 @@ A numeric value, represented as an numeric, integer, float, or double. It can be
 ### Tags
 AQL Operator, Number Operator
 
-### Opertors
+### Operators
 
 #### == / is
 <!-- Description -->
@@ -281,11 +281,11 @@ Right hand side of datetime operator takes [a datetime scalar type](/as-code/dat
 ### Tags
 AQL Operator, Datetime Operator
 
-### Opertors
+### Operators
 
 #### ==
 <!-- Description -->
-Convert the condition input to an absolute timestamp, and include data that match this condition
+Include data that equal to an absolute timestamp
 <!-- Examples -->
 ```tsx title="Check if an order is created at 2022-01-01 00:00:00"
 orders.created_at == @2022
@@ -296,7 +296,7 @@ orders.created_at == @(last 7 days)
 
 #### is / match / matches
 <!-- Description -->
-Convert the condition input to a time period, and include data that match this condition
+Include data that are in a time period
 <!-- Examples -->
 ```tsx title="Check if an order is created in the period of the year 2022"
 orders.created_at is @2022
@@ -307,10 +307,18 @@ orders.created_at match @(last 7 days)
 
 #### !=
 <!-- Description -->
-Convert the condition input to an absolute timestamp, and exclude data that match this condition
+Include data that do not equal to an absolute timestamp
 <!-- Examples -->
 ```tsx title="Check if an order is not created at 2022-01-01 00:00:00"
 orders.created_at != @2022-01
+```
+
+#### is not
+<!-- Description -->
+Include data that are not in a time period
+<!-- Examples -->
+```tsx title="Check if an order is not created in the period of 2022-01"
+orders.created_at is not @2022-01
 ```
 
 #### <
@@ -343,14 +351,6 @@ Include data that are after or in a specific time period
 <!-- Examples -->
 ```tsx title="Check if an order is created after or on yesterday"
 orders.created_at >= @(yesterday)
-```
-
-#### is not
-<!-- Description -->
-Convert the condition input to a time period, and exclude data that match this condition
-<!-- Examples -->
-```tsx title="Check if an order is not created in the period of 2022-01"
-orders.created_at is not @2022-01
 ```
 
 #### is null
