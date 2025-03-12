@@ -78,7 +78,7 @@ const VideoPlayer = ({ src, width, height }) => {
         height={height}
       >
         <source src={src} type="video/mp4" />
-        Your browser does not support the video tag.
+        Your browser does not support embedding video, but you can <a href={src} target="_blank" rel="noopener noreferrer">download it</a>.
       </video>
       
       <button 
