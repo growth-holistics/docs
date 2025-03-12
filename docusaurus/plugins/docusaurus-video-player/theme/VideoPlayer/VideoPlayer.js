@@ -68,7 +68,7 @@ const VideoPlayer = ({ src, title }) => {
       </video>
       
       <button 
-        className={styles.expandButton} 
+        className={`${styles.expandButton} ${styles.desktopOnly}`} 
         onClick={handleExpand}
         aria-label="Expand video"
       >

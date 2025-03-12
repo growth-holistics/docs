@@ -87,3 +87,9 @@
 .expandButton:active {
   transform: scale(0.98);
 }
+
+.desktopOnly {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
