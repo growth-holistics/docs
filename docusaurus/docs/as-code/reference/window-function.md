@@ -11,10 +11,11 @@ description: >
 AQL Window Functions provide ways to do secondary calculations like navigating (previous, next), ranking, or aggregating (sum, avg, etc.) across a subset of rows of a table. These are analogous to SQL window functions.
 
 ## Overview
+
 ### Definition
 Window functions are a class of functions that allow you to perform calculations across a set of table rows related to the [current row](/as-code/amql/aql-concepts-row) without changing the number of rows returned by the query, as opposed to [aggregate functions](/as-code/reference/aggregator-functions), which reduce the number of rows returned by the query.
 
-<VideoPlayer src="https://cdn.holistics.io/docs/as-code/window_function_overview/window_function_overview.mp4" />
+<VideoPlayer width="1334" height= "800" src="https://cdn.holistics.io/docs/as-code/window_function_overview/window_function_overview.mp4" />
 
 ### Syntax
 Most Window Functions in AQL have the following parameters:
@@ -113,7 +114,7 @@ For instance, even if the rows in the table are not sorted by any specific crite
 ### Frame
 **Frames** in window functions refer to the range of rows within a partition that are considered for the window calculation. Think about the frame as a "window frame" that moves along the sorted partition relative to the current row.
 
-<VideoPlayer src="https://cdn.holistics.io/docs/as-code/window_function_overview/frame.mp4" />
+<VideoPlayer width="1334" height= "600" src="https://cdn.holistics.io/docs/as-code/window_function_overview/frame.mp4" />
 
 In AQL, the frame is specified using a range literal, which consists of two integers separated by two dots (`..`). These integers represent the number of rows before and after the current row, respectively. For example, `-2..0` indicates the two rows before the current row and the current row itself.
 
