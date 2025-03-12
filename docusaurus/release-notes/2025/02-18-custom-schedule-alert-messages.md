@@ -7,7 +7,7 @@ date: 2025-02-18
 
 You can now fully customize Schedule and Alert messages with system variables! This gives you complete control over notification content while saving time with dynamic variables.
 
-<video width="100%" src="https://cdn.holistics.io/product/reporting-dynamic-message-in-schedule-and-alert-20250218-639.mp4" controls muted></video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-dynamic-message-in-schedule-and-alert-20250218-639.mp4" />
 
 ## Key Features
 - Full message customization (no more fixed templates!)

@@ -6,24 +6,11 @@ sidebar_label: "Send to Slack"
 
 Enabling Slack integration to deliver scheduled reports/dashboards to your Slack team. This helps your team keep in touch with the latest data changes as well as start discussing data questions instantly from Slack.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/data-delivery/slack/slack-schedule.mp4" width="100%" autoplay="autoplay" muted loop controls>
-    Sorry, your browser doesn't support embedded videos, 
-    but don't worry, you can <a href="https://cdn.holistics.io/report-annotation.mov">download it</a>
-    and watch it with your favorite video player!
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/slack/slack-schedule.mp4" />
 
-<!--
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/integration/slack/slack_schedule_no_voice.mp4" width="100%" autoplay="autoplay" muted loop controls>
-    Sorry, your browser doesn't support embedded videos, 
-    but don't worry, you can <a href="https://cdn.holistics.io/report-annotation.mov">download it</a>
-    and watch it with your favorite video player!
-  </video>
-</figure>-->
 
 ## Data Freshness
+
 Slack Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
 
 ## Setting Up Slack Schedules

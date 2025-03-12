@@ -11,19 +11,14 @@ Webhook for Data Alert simplifies the process of delivering data alerts, allowin
 
 ## How to Setup
 
-To use Webhook, you have to setup Webhook’s destination:
+To use Webhook, you have to setup Webhook's destination:
 
 Webhook Endpoint (required field): Your webhook URL (must be https). Holistics will send a POST request to this URL when your data matches alert conditions.
 
-<video src="https://cdn.holistics.io/docs/webhook/webhook.mp4" width="100%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/webhook/webhook.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/webhook/webhook.mp4" />
 
 ## Payload
-In Holistics’ webhooks, the payload consists of these key details:
+In Holistics' webhooks, the payload consists of these key details:
 - metadata (object)
     - data_alert_id (string)
     - data_alert_title (string)
@@ -90,7 +85,7 @@ To ensure message integrity and security, both the webhook provider and client w
 
 - For Requests from Holistics:
     - Generate a hash string from the API payload and timestamp
-    - Encrypt the hash string using the ‘webhook secret’
+    - Encrypt the hash string using the 'webhook secret'
 - Upon Receipt on Your Server:
     - Create a 'signature' by combining the API's request and your secret.
     - Verify the 'Holistics-Signature' in the request's header against this computed 'signature.' If they match, the alert is confirmed to originate from Holistics, fortifying data security.
@@ -100,7 +95,7 @@ To ensure message integrity and security, both the webhook provider and client w
 Currently, we support Zapier and Make (Integromat). Here are some resources to help you get started:
 
 - [Webhooks by Zapier](https://zapier.com/apps/webhook/help)
-- [Make (Integromat)’s webhooks](https://www.make.com/en/help/tools/webhooks)
+- [Make (Integromat)'s webhooks](https://www.make.com/en/help/tools/webhooks)
 
 ### How to set up IPWhitelist in Zapier and Make (Integromat)?
 
@@ -148,7 +143,7 @@ output = { accepted_ip: is_whitelisted_ip }
 
 ### What happens if my 'zap' (in Zapier) or 'scenario' (in Integromat) fails? Does Holistics track these failures?
 
-Holistics handles ‘zap’ (Zapier) and ‘scenario’ (Integromat) failures differently:
+Holistics handles 'zap' (Zapier) and 'scenario' (Integromat) failures differently:
 
 - **Zapier**: Zapier returns a success status (200) even if the URL is incorrect. In such cases, Holistics may mark the job as failed and send notifications only in cases of internal or network errors.
 - **Integromat**: Integromat requires the exact URL; otherwise, it responds with a 404 error. If the URL is incorrect, Holistics will still mark the job as failed.

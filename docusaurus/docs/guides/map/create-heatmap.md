@@ -31,20 +31,15 @@ In Holistics, you can use Heatmap to:
 ### Step 2: Define the Location
 In the Viz settings, drag or type your latitude and longitude values into the **`Latitude`** and **`Longitude`** fields, respectively.
 
-If you click on **`Get Results`**, Holistics will display a heatmap that represents the **density of cities in the US,** which is informational but might not directly answer our question.
+If you click on **`Get Results`**, Holistics will display a heatmap that represents the **density of cities in the US,** which is informational but might not directly answer our question.
 
 DEMO GIF HERE
 
 ### Step 3: Visualize the Population Density 
-You can also **visualize the population density**, drag `Population` to the **`Value`** field, then click **`Get Results`**.
+You can also **visualize the population density**, drag `Population` to the **`Value`** field, then click **`Get Results`**.
 
 To customize the color of the population density:
-<video src="https://cdn.holistics.io/docs/geo-map/heat-map-customize.mp4" width="600" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/geo-map/heat-map-customize.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/geo-map/heat-map-customize.mp4" />
 
 ### Step 4: Customize the Heat Map
 To make the Heatmap more visually appealing, you can customize the Heatmap with three options:

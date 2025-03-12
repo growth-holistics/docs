@@ -15,9 +15,7 @@ In this guide, you'll learn:
 - How to import and use custom fonts
 - Best practices and troubleshooting tips
 
-<video width="100%" controls muted autoplay="autoplay" loop>
-    <source src="https://cdn.holistics.io/product/reporting-themes-custom-fonts-20240917-293.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-themes-custom-fonts-20240917-293.mp4" />
 
 ## Using Web-Safe Fonts
 
@@ -80,9 +78,7 @@ theme: PageTheme {
 4. Click on the `Get embed code` button and copy the `@import` statement
 5. Paste the `@import` statement into your theme's `custom_css` property
 
-<video width="100%" muted autoplay autoplay="autoplay" loop>
-  <source src="https://cdn.holistics.io/product/reporting-themes-custom-fonts-import-google-fonts-20240918-294.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-themes-custom-fonts-import-google-fonts-20240918-294.mp4" />
 
 </details>
 

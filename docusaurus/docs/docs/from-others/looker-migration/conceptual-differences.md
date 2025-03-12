@@ -41,20 +41,12 @@ Looker's explore feature is a SQL generation interface that creates a series of 
 
 This means that, even when you only select fields in `users` view (via Field Picker UI), Looker will always generate the SQL starting from the root model `events` to `users` via your specified joins.
 
-<video src="https://cdn.holistics.io/product/modeling-looker-root-model-20250211-614.mp4" width="100%" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/modeling-looker-root-model-20250211-614.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-looker-root-model-20250211-614.mp4" />
 
 <br/><br/><br/>
 In Holistics, the table in the from clause is dynamic based on which fields are selected in the our Explore UI
 
-<video src="https://cdn.holistics.io/product/modeling-holistics-dynamic-root-model-20250211-615.mp4" width="100%" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/modeling-holistics-dynamic-root-model-20250211-615.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-holistics-dynamic-root-model-20250211-615.mp4" />
 
 ## Relationships over Joins
 

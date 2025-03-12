@@ -10,14 +10,7 @@ description: "Query Parameters allow passing user inputs directly into modeling 
    <meta name="robots" content="noindex, nofollow"/>
 </head>
 
-
-
-<video src="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4" width="85%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4" />
 
 ## Introduction
 

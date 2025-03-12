@@ -7,8 +7,7 @@ date: 2025-03-04
 
 Now you can search for anything in your entire Development workspace, with our new **Code Search** feature!
 
-<video autoplay="autoplay" muted loop width="1852" height="944">
-<source src="https://cdn.holistics.io/product/modeling-string-search-20250304-667.mp4" /></video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-string-search-20250304-667.mp4" />
 
 ## 🎉 What Is Code Search?
 

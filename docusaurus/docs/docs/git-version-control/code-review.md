@@ -57,11 +57,7 @@ To make sure the changes must go through a review before publishing, you can use
 
 Here is a video demonstrating the whole process (using Manual Approach):
 
-<video src="https://cdn.holistics.io/docs/v4/git-integration/Demo%20-%20PR%20Workflow%20-%20Workaround.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/v4/git-integration/Demo%20-%20PR%20Workflow%20-%20Workaround.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/v4/git-integration/Demo%20-%20PR%20Workflow%20-%20Workaround.mp4" />
 
 You can learn more about this process via the official docs of the Git providers:
 - [GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)

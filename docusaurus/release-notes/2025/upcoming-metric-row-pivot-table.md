@@ -21,4 +21,4 @@ The switch is simple: just toggle from "Show as columns" to "Show as rows" in yo
 
 We believe small change like this can make a huge difference in how you experience your data, and we're excited to share it with you soon. 
 
-<video width="100%" src="https://cdn.holistics.io/product/docs-metric-row-20250307-683.mp4" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/docs-metric-row-20250307-683.mp4" />

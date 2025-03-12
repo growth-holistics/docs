@@ -13,11 +13,7 @@ In [Create and explore a Dataset](create-explore-dataset.md), we have used a sin
 
 The name of production companies are not in the `movies_metadata` model, but the `movies_production_companies` model. We will need to [add a relationship](/docs/relationships) to link these two together. The video below demonstrates the steps to add a new relationship to your dataset, assuming that the `movies_production_companies` model has is already in your dataset:
 
-<video src="https://cdn.holistics.io/docs/tutorials/add-relationship.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/tutorials/add-relationship.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/tutorials/add-relationship.mp4" />
 
 Congratulations 🥳! You are off to a good start. However,*this is just a glimpse of what Holistics can do*. In the next section we will explore more functionalities that enable you to answer complex analytics questions.
 

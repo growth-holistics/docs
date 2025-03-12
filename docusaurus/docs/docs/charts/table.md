@@ -16,10 +16,7 @@ A table works well when you want to have a feel of your raw data, for example, i
 3. Drag and drop the fields you want to visualize.
 4. Click **Get Result** button
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/reporting-create-table-20240902-231.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-create-table-20240902-231.mp4" />
 
 You can also:
 - Drag and drop columns/fields to reorder them.
@@ -35,10 +32,7 @@ You can hide a column from a table in two ways:
 
 To unhide a column, click on that field in the Visualization Settings and select **Show field**.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/reporting-table-hide-fields-doc-20241003-301.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-table-hide-fields-doc-20241003-301.mp4" />
 
 :::info Note
 This is an aesthetic feature, not a security feature.

@@ -15,10 +15,7 @@ Date Drills allow viewers to quickly change the time granularity (year, quarter,
 
 This feature is helpful in helping you zoom out of the details to identify a trend, or look closely at day-to-day operations.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" autoplay="autoplay" muted loop controls>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" />
 
 ## How to use Date Drill
 
@@ -30,10 +27,7 @@ There are two ways to use Report Date Drill
 2. Hover on the report you want to Date Drill > select the Date Drill options under the report name > select the time granularity.
 - With report Date Drill, you change the time granularity of *one single report* at a time.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4" autoplay="autoplay" muted loop controls>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4" />
 
 ### 2. Dashboard Date Drill
 > This feature is currently in beta. Contact us so we can enable this feature for you.
@@ -41,10 +35,7 @@ There are two ways to use Report Date Drill
 - Click on the Date Drill drop-down on the right of the sticky panel > select the time granularity.
 - With Dashboard Date Drill, you change the time granularity of *all reports* in the dashboard that meet the requirements specified in [Date Drill requirements](#date-drill-requirements).
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/Drill/dashboard-date-drill.mp4" autoplay="autoplay" muted loop controls>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/Drill/dashboard-date-drill.mp4" />
 
 ## Date Drill requirements
 

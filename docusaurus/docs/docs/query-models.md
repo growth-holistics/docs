@@ -34,10 +34,7 @@ To create a new query model, go to the Development, click on the `+` symbol next
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/modal-query-model.png" width="2398" height="1382"/> -->
 
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v4/modeling/demo-sql-model.mp4" width="100%" controls autoplay loop>
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v4/modeling/demo-sql-model.mp4" />
 
 After running the query and save the model, a new `.model.aml` file will be created.
 

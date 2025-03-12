@@ -21,9 +21,7 @@ Here are some use cases our **Performance Analytics** dashboard can help with:
 - Monitor and see whether your Holistics Job Workers are overloaded or not
 - Monitor your Dashboards’ performance after making optimizations to your SQLs or Data Warehouse
 
-<figure class='video-container'>
-    <video src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/jobs-performance-analytics-dashboard.mp4" width="100%" controls autoplay loop> Your browser doesn’t support embedded videos. <a href="https://holistics-cdn.s3.amazonaws.com/docs/jobs/jobs-performance-analytics-dashboard.mp4">Download the video</a> sample here. </video>
-</figure>
+<VideoPlayer src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/jobs-performance-analytics-dashboard.mp4" />
 
 
 ## How to access 

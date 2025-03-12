@@ -26,8 +26,4 @@ Field Filter works best when your dashboard has multiple widgets created from th
 In the following example, we will add a `Release Date filter` to our dashboard:
 
 
-<video src="https://cdn.holistics.io/product/tutorials-add-filter-20250119-552.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/tutorials-add-filter-20250119-552.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/tutorials-add-filter-20250119-552.mp4" />

@@ -147,8 +147,4 @@ Just like with your reports, dashboard or KPI metric sheets, you can share Datas
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png" width="786" height="474" /> -->
 
-<video src="https://cdn.holistics.io/docs/modeling/share-dataset.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/modeling/share-dataset">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/modeling/share-dataset.mp4" />

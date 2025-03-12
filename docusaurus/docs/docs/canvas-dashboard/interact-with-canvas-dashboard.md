@@ -34,9 +34,7 @@ You can find useful information about your dashboard by hovering on the 🛈 ico
 * Views - The number of dashboard views in the last 30 days
 * Dashboard description
 
-<video width="100%" height="240" autoplay autoplay="autoplay" loop style={{}}>
-  <source src="https://cdn.holistics.io/product/reporting-dashboard-metadata-20241016-326.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-dashboard-metadata-20241016-326.mp4" />
 
 Admins can hide the metadata in case of security risks. Find the `Enable Dashboard Metadata` option in `Organization Settings` > `General Settings`.
 
@@ -63,9 +61,7 @@ To disable this behavior:
 2. Change the **Dashboard Auto-run** mode to `Off` and **Save Changes**.
 3. Refresh the dashboard for the change to take effect.
 
-<video src="https://cdn.holistics.io/community/performance/disable-dashboard-autorun.mp4" width="100%" muted loop controls>
-  Your browser doesn't support embedded video.
-</video>
+<VideoPlayer src="https://cdn.holistics.io/community/performance/disable-dashboard-autorun.mp4" />
 
 *Video timestamps:*
 * **0:00 - 0:10**: How to disable Dashboard Auto-run in the Dashboard Preferences
@@ -96,8 +92,7 @@ Pinning dashboards to the homepage allows admins to prominently display crucial 
 2. Locate the ellipsis button (...) on the dashboard view.
 3. Select the option "Pin Dashboard to Org Homepage."   
 
-<video src="https://cdn.holistics.io/product/reporting-pin-dashboards-to-homepage-20240719-131.0.mov" width="100%" muted loop controls>
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-pin-dashboards-to-homepage-20240719-131.0.mov" />
 
 Once pinned, the dashboard will be displayed on the Homepage for all users within your Organization **who have the necessary permissions to view it.** 
 

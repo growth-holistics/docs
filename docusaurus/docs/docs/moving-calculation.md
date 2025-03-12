@@ -20,9 +20,7 @@ The **Moving Calculation** feature is flexible and covers many common analytic u
 - Drawing a moving average line to smooth out trends when there are wide fluctuations in your sales data;
 - Calculating the cumulative total sales over time to keep track of how close you are to your sales target.
 
-<video autoplay="autoplay" muted loop width="1852" height="944">
-  <source src="https://cdn.holistics.io/product/reporting-movcal-short-video-v2-final-20240917-292.mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-movcal-short-video-v2-final-20240917-292.mp4" />
 
 
 Moving Calculations are supported in various visualizations:

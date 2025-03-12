@@ -307,11 +307,7 @@ To answer the question: "How many blog posts there are for each tag?", simply dr
 
 Here's the full animated video of the steps:
 
-<figure class='video-container'>
-  <video muted autoplay="autoplay" loop controls width="1366" height="964">
-    <source src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-array-unnest.mp4" type="video/mp4" />
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/handle-nested-json/json-array-unnest.mp4" />
 
 </TabItem>
 

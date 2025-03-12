@@ -74,11 +74,11 @@ Holistics Aggregate Awareness is **aware of the relationships** in your datase
 
 **“Count of ratings by** **Movie Title**”:
 
-<video src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-count-rating-by-title-20240906-253.mp4" width="1920" height="1440" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-count-rating-by-title-20240906-253.mp4" />
 
 Querying **“Count of ratings by** **Movie Genre”** also utilizes the same pre-aggregate:
 
-<video src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-count-rating-by-genre-20240906-254.mp4" width="1920" height="1440" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-count-rating-by-genre-20240906-254.mp4" />
 
 More examples and explanations can be found [here](/docs/aggregate-awareness/capabilities#join-awareness).
 
@@ -103,13 +103,13 @@ public_ratings.count_all_ratings | running_total(public_ratings.timestamp)
 
 **Aggregate Awareness will automatically use the Count pre-aggregate that we already have, effectively lifting out the heaviest computation (aggregation)** in our report query:
 
-<video src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-metric-awareness-running-count-20240906-256.mp4" width="1440" height="1080" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-metric-awareness-running-count-20240906-256.mp4" />
 
 ## Built-in Persistence (aka Table Materialization) {#built-in-persistence}
 
 In some BI platforms, analysts have to manually persist their pre-aggregated tables, often relying on external tools like dbt to write the data back to the database. With Holistics, we've simplified this process by offering built-in persistence directly within the platform.
 
-<video src="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4" width="1920" height="1080" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4" />
 
 Persistence can be triggered in a few different ways:
 

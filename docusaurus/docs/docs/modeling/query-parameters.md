@@ -10,13 +10,7 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-<video src="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4" width="85%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
-
+<VideoPlayer src="https://cdn.holistics.io/docs/query-param/QueryParam-vid.mp4" />
 
 By default, when you filter data when exploring a data model via the Exploration UI or via a Dashboard, what happens behind the scene is as follows:
 
@@ -225,12 +219,7 @@ Model order_items_aggr {
 
 When you include your model in a dataset, you will see the parameter appears under the **Fields** list. You can drag it into the **Conditions** area, and use it similarly to how you use a filter with normal fields.
 
-<video src="https://cdn.holistics.io/docs/query-param/query-param-setup.mp4" width="85%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/query-param/query-param-setup.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/query-param/query-param-setup.mp4" />
 
 
 :::tip
@@ -241,12 +230,7 @@ The full list of Query Model's parameters is documented in the [AML Models - Que
 
 If you need to interact with a Query Parameter from a dashboard, the process is similar to how you create a filter from a dataset field:
 
-<video src="https://cdn.holistics.io/docs/query-param/query-param-dashboard-filter.mp4" width="100%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/query-param/query-param-dashboard-filter.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/query-param/query-param-dashboard-filter.mp4" />
 
 
 <!-- TODO: By default users need to manually input query param values. If you want users to be able to select from some pre-defined values, you can map a filter to a Query Parameter as follows: -->

@@ -12,14 +12,7 @@ description: "Streamline your data analysis workflow with Holistics's SQL Editor
 
 Beside the [Dataset](/docs/datasets), Holistics also has the **SQL Editor** as another way to explore your data. This tool is great for running SQL queries for adhoc analysis, to understand the shape of your data, or to prototype a data model setup. Similar to the Dataset UI, it also has the visualization panel in case you want to visualize your query results:
 
-<figure class='video-container'>
-
-<video src="https://cdn.holistics.io/docs/v3/sql-editor.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Your browser doesn't support embedded video. 
-  <a href="https://cdn.holistics.io/docs/v3/sql-editor.mp4">Download Video File</a>.
-</video>
-
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/sql-editor.mp4" />
 
 ## How to access SQL Editor tool
 
