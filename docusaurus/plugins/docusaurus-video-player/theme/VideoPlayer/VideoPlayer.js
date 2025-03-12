@@ -84,8 +84,9 @@ const VideoPlayer = ({ src, title }) => {
             <div className={styles.overlayContent} onClick={(e) => e.stopPropagation()}>
               <video 
                 ref={expandedVideoRef}
+                loop
                 controls 
-                autoPlay 
+                autoplay="autoplay"
                 className={styles.expandedVideo}
               >
                 <source src={src} type="video/mp4" />
