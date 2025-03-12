@@ -27,9 +27,9 @@ const VideoPlayer = ({ src, width, height, muted = true, loop = true }) => {
   // Handle expanding the video
   const handleExpand = () => {
     if (inlineVideoRef.current) {
-      setCurrentTime(inlineVideoRef.current.currentTime);
       setWasPlaying(!inlineVideoRef.current.paused);
       inlineVideoRef.current.pause();
+      setCurrentTime(inlineVideoRef.current.currentTime);
     }
     setIsExpanded(true);
   };
@@ -37,9 +37,9 @@ const VideoPlayer = ({ src, width, height, muted = true, loop = true }) => {
   // Handle closing the expanded video
   const handleCloseExpanded = () => {
     if (expandedVideoRef.current) {
-      setCurrentTime(expandedVideoRef.current.currentTime);
       setWasPlaying(!expandedVideoRef.current.paused);
       expandedVideoRef.current.pause();
+      setCurrentTime(expandedVideoRef.current.currentTime);
     }
     setIsExpanded(false);
   };
