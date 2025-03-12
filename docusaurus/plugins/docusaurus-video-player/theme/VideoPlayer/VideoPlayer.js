@@ -37,11 +37,14 @@ const VideoPlayer = ({ src, width, height, muted = true, loop = true }) => {
   // Handle closing the expanded video
   const handleCloseExpanded = () => {
     if (expandedVideoRef.current) {
-      setWasPlaying(!expandedVideoRef.current.paused);
+      const wasPlayingState = !expandedVideoRef.current.paused;
+      const currentTimeState = expandedVideoRef.current.currentTime;
       expandedVideoRef.current.pause();
-      setCurrentTime(expandedVideoRef.current.currentTime);
+      setIsExpanded(false);
+      // Update states after closing to ensure proper transition
+      setWasPlaying(wasPlayingState);
+      setCurrentTime(currentTimeState);
     }
-    setIsExpanded(false);
   };
 
   // Apply current time to expanded video when it's created
