@@ -50,6 +50,7 @@ module.exports = {
           line: 'This will error',
         },
       ],
+      additionalLanguages: ['ruby'],
       theme: PrismLight,
       darkTheme: PrismDark,
     },
