@@ -266,8 +266,8 @@ Note:
       ## QUERY PARAMETERS
       model: sales
       explore: orders
-			fields: [orders.created_month, orders.total_revenue]
-			fill_fields: [orders.created_month]
+      fields: [orders.created_month, orders.total_revenue]
+      fill_fields: [orders.created_month]
       sorts: [orders.created_month desc]
       limit: 500
 ```
