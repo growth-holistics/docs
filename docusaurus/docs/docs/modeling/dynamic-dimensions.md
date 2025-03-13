@@ -19,6 +19,15 @@ Dynamic dimensions allow you to create flexible fields that can change their beh
 
 Assuming that you have a model with 3 dimensions: `country_name`, `city_name`, and `gender`, and you want to use a dashboard filter to dynamically choose `country_name`, `city_name`, or `gender` to include in your calculation. This can be implemented using [Parameter Field](/docs/modeling/param-fields) and [AQL Expression](/as-code/reference/expression)
 
+```typescript
+// This is a model with a dynamic dimension set via a parameter
+Model users_model {
+  dimension country_name { }
+  dimension city_name { }
+  dimension gender { }
+}
+``` 
+
 In the video, you want your metric to be dynamically broken down by `Countries`, `Cities`, and `Genders`
 
 <VideoPlayer src="https://cdn.holistics.io/product/aql-dynamic-dim-selection-20241219-507.mp4" />
