@@ -11,7 +11,7 @@ toc_max_heading_level: 2
 A text value, represented as a string of characters. The "text" type can include any characters, including letters, numbers, symbols, and whitespace.
 
 ### Tags
-AQL Operator, Text Operator
+Operator, Condition
 
 ### Operators
 
@@ -91,7 +91,7 @@ products.name is not null
 Check if the field value is in the list.
 
 ### Tags
-AQL Operator, List Operator
+Operator, Condition
 
 ### Operators
 
@@ -121,7 +121,7 @@ products.name not in ['Dandelion', 'Rock']
 A boolean value, represented as either "true" or "false". This is commonly used to represent logical values. For example, it can be used to represent the result of a comparison, the status of a switch, or the answer to a yes/no question.
 
 ### Tags
-AQL Operator, Truefalse Operator
+Operator, Condition
 
 ### Operators
 
@@ -167,7 +167,7 @@ orders.is_paid is not null
 A numeric value, represented as an numeric, integer, float, or double. It can be used as dimension or measure type. The number type can include positive and negative values, as well as decimal points.
 
 ### Tags
-AQL Operator, Number Operator
+Operator, Condition
 
 ### Operators
 
@@ -279,7 +279,7 @@ products.profit / products.cost
 Right hand side of datetime operator takes [a datetime scalar type](/as-code/date-format) as input and always starts with @ token. Datetimes can be expressed in a fully supported format as @YYYY-MM-DD HH:MM:SS, in shorter variations like @YYYY-MM, or a relative datetime (relative to the current real world time) like @(last 7 days).
 
 ### Tags
-AQL Operator, Datetime Operator
+Operator, Condition
 
 ### Operators
 
