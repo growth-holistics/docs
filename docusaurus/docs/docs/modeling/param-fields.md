@@ -40,6 +40,8 @@ For detailed implementation, see [Dynamic Dimensions](/docs/modeling/dynamic-dim
 
 ### 3. Dynamic Measures Selection
 
+<VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4" />
+
 Similar to dimensions, parameter fields can control which metrics are displayed in a report:
 
 - **Comparative analysis**: Switch between different metrics for comparison
@@ -64,7 +66,7 @@ For detailed implementation, see [Dynamic Explore Conditions](/docs/modeling/dyn
 
 Parameter fields can be created in either:
 - **Table Models**: For most use cases
-- **Query Models**: Especially when implementing Dynamic Query Models
+- **Query Models**: Especially when implementing [Dynamic Query Models](/docs/query-parameters)
 
 :::tip
 If your use case is specifically for [Dynamic Query Models](/docs/query-parameters), create the parameter field directly in the Query Model where it will be used.
