@@ -1,5 +1,5 @@
 ---
-title: "Query Parameters"
+title: "Dynamic Query Model"
 description: "Query Parameters allow passing user inputs directly into modeling layer (model's SQL) at runtime. This enables analysts to build more flexible and powerful reports."
 slug: /docs/query-parameters
 ---

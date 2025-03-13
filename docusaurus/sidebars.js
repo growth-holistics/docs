@@ -210,23 +210,40 @@ module.exports = {
     {
       type: "category",
       label: "Build Data Models",
+      link: { type: "doc", id: "docs/data-model" },
       items: [
-        "docs/data-model",
-        "docs/table-models",
+        { type: "doc", id: "docs/data-model", label: "Data Models Basics" },
+        { type: "doc", id: "docs/table-models", label: "Table Models" },
+        { type: "doc", id: "docs/query-models", label: "Query Models" },
         {
           type: "category",
-          label: "Query Models",
-          link: { type: "doc", id: "docs/query-models" },
+          label: "Model Fields",
           items: [
-            "docs/modeling/persistence",
-            "docs/modeling/query-parameters",
+            { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
+            { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
           ]
         },
-        "docs/model-fields",
-        "docs/data-types",
+        { type: "doc", id: "docs/data-types", label: "Data Types" },
+        {
+          type: "category",
+          label: "Advanced Use Cases",
+          items: [
+            { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
+            { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
+            { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions" },
+            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Measures" },
+            { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
+          ]
+        },
       ],
     },
-    { type: "doc", id: "docs/relationships", label: "Build Relationships" },
+    {
+      type: "category",
+      label: "Build Relationships",
+      items: [
+        "docs/relationships",
+      ],
+    },
     {
       type: "category",
       label: "Build Datasets",
