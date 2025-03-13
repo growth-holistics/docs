@@ -36,10 +36,7 @@ Our API is currently work-in-progress, so some of the use cases/features might n
 First of all, you need to grant User permission to access API in User Management. Edit the User and tick on the checkbox Allow API access.
 
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/api/enable-user-api.mp4" autoplay="autoplay" muted loop controls width="1276" height="460">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/api/enable-user-api.mp4" />
 
 ## API Key
 

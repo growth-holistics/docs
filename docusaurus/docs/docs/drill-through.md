@@ -12,9 +12,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 In Holistics, Drill-through allows viewers to explore additional data related to one or more data in the original report.
 
-<video width="100%" height="240" controls autoplay="autoplay" loop>
-  <source src="https://cdn.holistics.io/product/reporting-drill-through-overview-20240904-244.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-drill-through-overview-20240904-244.mp4" />
 
 For example, when looking at the total revenue of the Body Category in the United States, we want to see which cities are contributing to the revenue. We also want to know the customer demographics responsible for this revenue. With drill-through, viewers can easily click through and explore this detailed data.
 
@@ -72,9 +70,7 @@ After setting up Drill-through at target dashboards, you can drill-through from 
 
 For example, when right-clicking on the Revenue of Body Category in the United States, the values `Category = Body` and `Country = United States` are passed as filter values on the target dashboard `Category Analysis`. Similarly, when right-clicking on the the Quantity Order in Chicago by users aging from 20 to 29, the values `City = Chicago` and `Age Group = From 20 to 29` are passed as filter values on the target dashboard `Customer Demographic`.
 
-<video width="100%" height="240" controls loop>
-  <source src="https://cdn.holistics.io/product/reporting-drill-through-overview-20240904-244.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-drill-through-overview-20240904-244.mp4" />
 
 When you set up drill-through filters at the target dashboard, you can drill from ***any*** source dashboards, as long as the source and the target dashboards containing reports that are created from the same dataset.
 

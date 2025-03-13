@@ -15,11 +15,8 @@ Basic aggregations are provided in Holistics's Data Exploration UI, but with **C
 
 The video below demonstrates the steps to add Custom Dimensions to your model:
 
-<video src="https://cdn.holistics.io/docs/tutorials/add-custom-dimensions.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/tutorials/add-custom-dimensions.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/tutorials/add-custom-dimensions.mp4" />
+
 
 The code we use for the custom dimension is as follows:
 

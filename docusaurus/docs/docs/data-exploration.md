@@ -73,13 +73,7 @@ For example, not all customers will have at least one order, so some `users` wil
 
 To include items with no data, you can toggle on the option `Show rows with no data` under `STYLE` > `Others` in our Visualization Settings. Please refer to the video below:
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" autoplay="autoplay" muted loop controls width="1920" height="1080"></video>
-</figure>
-
-<!--<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/datasets/demo-include-empty-row.mp4" autoplay="autoplay" muted loop controls width="1280" height="720"></video>
-</figure> -->
+<VideoPlayer src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" />
 
 
 :::tip 
@@ -97,14 +91,7 @@ Beside the [Dataset](/docs/datasets), Holistics also has the **SQL Editor** as a
 
 Similar to the Dataset UI, it also has the visualization panel in case you want to visualize your query results:
 
-<figure class='video-container'>
-
-<video src="https://cdn.holistics.io/docs/v3/sql-editor.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Your browser doesn't support embedded video. 
-  <a href="https://cdn.holistics.io/docs/v3/sql-editor.mp4">Download Video File</a>.
-</video>
-
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/sql-editor.mp4" />
 
 The editor can be accessed from the top Navigation Bar:
 

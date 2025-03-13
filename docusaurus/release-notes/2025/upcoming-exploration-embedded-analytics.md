@@ -9,4 +9,4 @@ If you’re using Holistics for embedded analytics, you’d love this: your embe
 
 Ad-hoc analysis just went from "ugh, do I need help with this?" to "wow, I’ve got this!" in no time.
 
-<video width="100%" src="https://cdn.holistics.io/product-newsletter/dec24/embedded-report.mp4" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product-newsletter/dec24/embedded-report.mp4" />

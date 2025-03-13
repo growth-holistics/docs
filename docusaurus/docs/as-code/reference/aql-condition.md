@@ -113,11 +113,7 @@ and
 sellers.seller_gender == 'male'
 ```
 
-<video src="https://cdn.holistics.io/product/modeling-generic-filter-expr-uc-20241211-480.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/modeling-generic-filter-expr-uc-20241211-480.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-generic-filter-expr-uc-20241211-480.mp4" />
 
 
 And if you want your users to apply filter for the Gender of both Buyers and Sellers via Dashboard Filter, you can set up [Query Parameter](/docs/query-parameters) and use it inside AQL Filter Expression (like below) 
@@ -164,8 +160,4 @@ And if you want your users to apply filter for the Gender of both Buyers and Sel
     - Map this filter to `gender_param`.
     - Configure the filter to be single-select.
 
-<video src="https://cdn.holistics.io/product/modeling-filter-exp-param-20241211-481.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/modeling-filter-exp-param-20241211-481.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-filter-exp-param-20241211-481.mp4" />

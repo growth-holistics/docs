@@ -28,7 +28,7 @@ This operation is not reversible. Once you **discarded your uncommitted changes*
 - **Version restore is reversible**. You can choose to restore to get back to where you started.
 :::
 
-<video src="https://cdn.holistics.io/version-control/restore_demo.mp4" width="85%" autoplay="autoplay" muted loop controls/>
+<VideoPlayer src="https://cdn.holistics.io/version-control/restore_demo.mp4" />
 
 
 ### Step 1: Go to Source Control

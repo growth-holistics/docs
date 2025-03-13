@@ -44,10 +44,7 @@ Please see below for detailed instructions for each option.
 3. Choose one option from our quick suggestions, or select Custom to create your own.
 4. Adjust the field label, styling, or formatting as desired.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/reporting-aqlpopdemo-20250203-577.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-aqlpopdemo-20250203-577.mp4" />
 
 :::info Feature Prerequisites
 
@@ -66,10 +63,7 @@ This is the built-in, UI-centric functionality to create period-over-period comp
 3. Select a date/time field to act as the **time dimension of the comparison**
 4. Select Comparison Type & Period to compare
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/pop/demo.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/pop/demo.mp4" />
 
 ### When building a dashboard
 
@@ -79,12 +73,8 @@ This is the built-in, UI-centric functionality to create period-over-period comp
     - Select the Comparison type & Period to compare
     - Select the widgets that you want to apply the comparison, and choose a date/time field to act as the **time dimension of the comparison.**
 
-<video src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-tutorial.mp4" width="100%" autoplay="autoplay" muted loop controls>
+<VideoPlayer src="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-tutorial.mp4" />
 
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/dashboard-pop/dashboard-pop-tutorial.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
 
 
 :::info Notes

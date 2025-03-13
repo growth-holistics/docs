@@ -5,6 +5,7 @@ description: "Simplify your data analysis with Date Drill. Learn how to filter a
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+
 <!-- :::info NOTE
 Since December 2023, we have released a new version of Dashboard Date Drill (see [**release note**](https://community.holistics.io/t/beta-release-a-new-version-of-dashboard-date-drill/1750))
 
@@ -22,8 +23,7 @@ In Holistics, Date Drill will be available at two levels:
 
 ## Dashboard Date Drill
 
-<video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls width="1920" height="1126">
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" />
 
   ### When is Dashboard Date Drill useful?
   As Dashboard Date Drill operates on the dashboard level, it offers certain flexibilities of a dashboard interactive feature, similar to Dashboard Filter. These include:
@@ -66,10 +66,7 @@ values={[
 
   ### Dashboard Date Drill (New)
 
-<figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" autoplay="autoplay" muted loop controls width="1920" height="1126">
-    </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/date-drill/Date_drill.mp4" />
 
   #### When is Dashboard Date Drill Useful?
   As Dashboard Date Drill operates on the dashboard level, it offers certain flexibilities of a dashboard interactive feature, similar to Dashboard Filter. These include:
@@ -108,20 +105,14 @@ values={[
 
 ### Dashboard Date Drill (Legacy)
 
-  <figure class='video-container'>
-    <video src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" autoplay="autoplay" muted loop controls width="1916" height="1028">
-    </video>
-  </figure>
+  <VideoPlayer src="https://cdn.holistics.io/docs/v3/Drill/date-drill-official.mp4" />
 
   #### How to set up Dashboard Date Drill (Legacy)
 
 - Click on the Date Drill drop-down on the right of the sticky panel > select the time granularity.
 - With Dashboard Date Drill, you change the time granularity of *all reports* in the dashboard that meet the requirements specified in [Date Drill requirements](#date-drill-requirements).
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/Drill/dashboard-date-drill.mp4" autoplay="autoplay" muted loop controls width="1916" height="1028">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/Drill/dashboard-date-drill.mp4" />
 
 #### Mechanism
 
@@ -135,12 +126,7 @@ Date Drill provides a temporary view of the data by different time levels. There
 
 ## Widget Date Drill
 
-<video src="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4" width="100%" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/Drill/report-date-drill.mp4" />
 
 
 ### When is Widget Date Drill useful

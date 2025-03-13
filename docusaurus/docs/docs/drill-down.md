@@ -11,7 +11,7 @@ This feature is still under development. Estimated release date is within Q1, 20
 
 ## Introduction
 
-**Drill down** helps you seamlessly explore “what makes up this value” at a more granular level. 
+**Drill down** helps you seamlessly explore "what makes up this value" at a more granular level. 
 
 Whether you're analyzing regional sales figures and want to see the distribution among different states, or trying to understand the performance of different product categories within a specific country, drill down provides a clear, hierarchical view of your data.
 
@@ -21,10 +21,7 @@ To use **drill down**, right-click on any data point within a visualization, sel
 
 You can explore data as deeply as needed and navigate back by clicking on a value in the drill path.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/reporting-drill-down-early-demo-20250207-600.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-drill-down-early-demo-20250207-600.mp4" />
 
 ## Customizing Drill Dimensions
 

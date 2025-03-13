@@ -58,11 +58,7 @@ Then, follow these steps:
  We do not support loading multiple flat files into one data model, each file will create a new import model
 :::
 
-<video src="https://cdn.holistics.io/docs/data_import/import-model/import.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/data_import/import-model/import.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/data_import/import-model/import.mp4" />
 
 ## Advanced Settings
 

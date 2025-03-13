@@ -16,10 +16,7 @@ Cross-filtering makes it easier for viewers to interact with the dashboard's dat
 
 For example, you can click on the slice **Philippines** in `Revenue Distribution by Country` to see only the GMV, user count, and conversion funnel of buyers from that country.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-demo-official.mp4" autoplay="autoplay" muted loop controls width="1912" height="976">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-demo-official.mp4" />
 
 ## How to use cross-filtering
 

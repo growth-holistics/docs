@@ -248,9 +248,9 @@ Note:
 * Holistics filter configuration is more streamlined and has cross-filtering ability by default. 
 * But currently doesn't support advanced UI configurations available in Looker.
 
-### 3. Visualization Elements
+### 3. Visualization Elements (Cartesian Chart)
 
-```yaml title="Looker Visualization Elements"
+```yaml title="Looker Visualization Elements (Cartesian Chart)"
 - dashboard: sales_overview
   tile_size: 100
   
@@ -266,13 +266,13 @@ Note:
       ## QUERY PARAMETERS
       model: sales
       explore: orders
-      dimensions: [orders.created_month]
-      measures: [orders.total_revenue]
+      fields: [orders.created_month, orders.total_revenue]
+      fill_fields: [orders.created_month]
       sorts: [orders.created_month desc]
       limit: 500
 ```
 
-```tsx title="Holistics Visualization Elements"
+```tsx title="Holistics Visualization Elements (Cartesian Chart)"
 Dashboard your_dashboard {
 
 	block block_name: FilterBlock { }
@@ -291,7 +291,7 @@ Dashboard your_dashboard {
 			y_axis {
 				series {
 					field: VizFieldFull {
-						ref: 'Revenue'
+						ref: ref('orders', 'total_revenue')
 					}
 				}
 			}
@@ -315,9 +315,140 @@ Dashboard your_dashboard {
 }
 ```
 
-Note: While both platforms support similar visualization capabilities, Holistics uses a more structured approach to defining chart components.
+Note: While both platforms support similar visualization capabilities, Holistics uses a more structured approach to defining chart components`.
 
-### 4. Text and Markdown Content
+### 4. Visualization Elements (Data Table)
+
+```yaml title="Looker Visualization Elements (Data Table)"
+- dashboard: sales_overview
+  tile_size: 100
+  
+  elements:
+	- name: monthly_sales
+      title: "Monthly Sales"
+      type: looker_grid # Looker Data Table 
+      height: 4  # sets an element to be 400 pixels in height (when tile_size is 100)
+      width: 5  # sets an element to be 500 pixels in width (when tile_size is 100)
+      top: 7  # position the element 700 pixels from the top of the dashboard
+      left: 8  # position the element 800 pixels from the left of the dashboard
+
+      ## QUERY PARAMETERS
+      model: ecommerce
+      explore: orders
+      fields: [products.name, orders.total_orders_count, orders.gmv, orders.aov]
+```
+```tsx title="Holistics Visualization Elements (Data Table)"
+Dashboard your_dashboard {
+
+	block block_name: FilterBlock { }
+	
+	//highlight-start
+	block product_performance: VizBlock {
+    label: 'Product Performance'
+    viz: DataTable {
+      dataset: demo_ecommerce
+      fields: [
+        VizFieldFull {
+          ref: ref('products', 'name')
+          format { } // Viz Field Format Configuration 
+        },
+        VizFieldFull {
+          label: 'Total Orders'
+          ref: ref('orders', 'total_orders_count')
+          format { } // Viz Field Format Configuration 
+        },
+        VizFieldFull {
+          label: 'GMV'
+          ref: ref('orders', 'gmv')
+          format { } // Viz Field Format Configuration 
+        },
+        VizFieldFull {
+          label: 'AOV'
+          ref: ref('orders', 'aov')
+          format { } // Viz Field Format Configuration 
+        }
+      ]
+      settings { } // Viz Settings Configuration 
+    }
+  }
+	//highlight-end
+
+	view: CanvasLayout {
+		block product_performance {
+			position: pos(800, 700, 500, 400)  // position the element 800 pixels from the left of the dashboard, 700 pixels from the top, 500 pixels wide, and 400 pixels tall
+		}
+	}	
+
+}
+```
+
+### 5. Visualization Elements (Pivot Table)
+
+```yaml title="Looker Visualization Elements (Pivot Table)"
+- dashboard: sales_overview
+  tile_size: 100
+  
+  elements:
+	- name: order_by_country_and_status
+      title: "Total Orders by Countries & Order Status"
+      type: looker_grid # Looker Data Table 
+      height: 4  # sets an element to be 400 pixels in height (when tile_size is 100)
+      width: 5  # sets an element to be 500 pixels in width (when tile_size is 100)
+      top: 7  # position the element 700 pixels from the top of the dashboard
+      left: 8  # position the element 800 pixels from the left of the dashboard
+	
+	## QUERY PARAMETERS
+	model: ecommerce
+	explore: orders
+	fields: [countries.name, orders.status, orders.total_orders_count]
+	pivots: [orders.status]
+```
+
+```tsx title="Holistics Visualization Elements (Pivot Table)"
+Dashboard your_dashboard {
+
+	block block_name: FilterBlock { }
+	
+	//highlight-start
+	block order_by_country_and_status: VizBlock {
+    label: 'Total Orders by Countries & Order Status'
+    viz: PivotTable {
+      dataset: demo_ecommerce
+      rows: [
+        VizFieldFull {
+          ref: ref('countries', 'name')
+          format { } // Viz Field Format Configuration 
+        }
+      ]
+      columns: [
+        VizFieldFull {
+          ref: ref('orders', 'status')
+          format { } // Viz Field Format Configuration 
+        }
+      ]
+      values: [
+        VizFieldFull {
+          ref: ref('orders', 'total_orders_count')
+          format { } // Viz Field Format Configuration 
+        }
+      ]
+      settings { } // Viz Settings Configuration 
+    }
+  }
+	//highlight-end
+
+	view: CanvasLayout {
+		block order_by_country_and_status {
+			position: pos(800, 700, 500, 400)  // position the element 800 pixels from the left of the dashboard, 700 pixels from the top, 500 pixels wide, and 400 pixels tall
+		}
+	}
+	
+}
+```	
+
+Note: Looker doesn't support pivot type explicitly, but it can be achieved by using `looker_grid` type with `pivots` parameters.
+
+### 6. Text and Markdown Content
 
 ```yml title="Looker Text Elements"
 - dashboard: sales_overview
@@ -409,37 +540,37 @@ Note: Holistics uses Markdown syntax for text formatting, providing a more famil
 | field | Specify the underlying field of a `type: field_filter` filter. | ✅ | Using `field: ref('model_name', 'field_name')` | 
 | listens_to_filters | Narrow suggestions for dashboard filters of field_filter based on what the user enters for another dashboard filters of `type: field_filter`. | ✅ | Holistics [Parrent-child filter](/docs/filters/parent-child) | 
 | **Common Chart Parameters** | | | |
-| name (for elements) | Creates a new dashboard element and assigns it a name. | | |
-| title (for elements) | Changes how an element's name will appear to users. | | |
-| type (for elements) | Determines the type of visualization to be used in the element. | | |
-| height (for elements) | Defines the height of an element in units of tile_size. | | |
-| width (for elements) | Defines the width of an element in units of tile_size. | | |
-| top | Defines the top-to-bottom position of an element in units of tile_size. | | |
-| left | Defines the left-to-right position of an element in units of tile_size. | | |
-| row | Defines the top-to-bottom position of an element in units of rows. | | |
-| col | Defines the left-to-right position of an element in units of columns. | | |
-| refresh (for elements) | Sets the interval at which the element will automatically refresh. | | |
-| note | Starts a section of LookML to define a note for an element. | | |
+| name (for elements) | Creates a new dashboard element and assigns it a name. | ✅ | Using `block block_name: VizBlock { }` |
+| title (for elements) | Changes how an element's name will appear to users. | ✅ | Using `label: 'Element Label'` |
+| type (for elements) | Determines the type of visualization to be used in the element. | ✅ | Using `viz: ChartType { }` |
+| height (for elements) | Defines the height of an element in units of tile_size. | ✅ | specify height in `position: pos(left, top, width, height)` inside `view: CanvasLayout { }` |
+| width (for elements) | Defines the width of an element in units of tile_size. | ✅ | specify width in `position: pos(left, top, width, height)` inside `view: CanvasLayout { }` |
+| top | Defines the top-to-bottom position of an element in units of tile_size. | ✅ | specify top in `position: pos(left, top, width, height)` inside `view: CanvasLayout { }` |
+| left | Defines the left-to-right position of an element in units of tile_size. | ✅ | specify left in `position: pos(left, top, width, height)` inside `view: CanvasLayout { }` |
+| row | Defines the top-to-bottom position of an element in units of rows for `layout: newspaper` dashboards | ❌ | Holistics doesn't support newspaper layout yet |
+| col | Defines the left-to-right position of an element in units of columns for `layout: newspaper` dashboards | ❌ | Holist	ics doesn't support newspaper layout yet |
+| refresh (for elements) | Sets the interval at which the element will automatically refresh. | ❌ | Not supported yet |
+| note | Starts a section of LookML to define a note for an element. | ✅ | Using `description: 'your block description or note'` |
 | **Query Parameters** | | | |
-| model | Defines the model to be used for the element's query. | | |
-| explore (for elements) | Defines the Explore to be used for the element's query. | | |
-| dimensions | Defines the dimensions to be used for the element's query. | | |
-| measures | Defines the measures to be used for the element's query. | | |
-| sorts | Defines the sorts to be used for the element's query. | | |
-| pivots | Defines the dimensions that should be pivoted for the element's query. | | |
-| limit | Defines the row limit to be used for the element's query. | | |
-| column_limit | Defines the column limit to be used for the element's query. | | |
-| filters (for elements) | Defines the filters that cannot be changed for the element's query. | | |
-| listen | Defines the filters that can be changed for the element's query. | | |
-| query_timezone | Defines the time zone that should be used when the query is run. | | |
-| merged_queries | Defines a merged results query. | | |
-| hidden_fields | Specifies any fields to use in the query but hide in the chart. | | |
+| model | Defines the model to be used for the element's query. | ✅ | Using `dataset: dataset_name` |
+| explore (for elements) | Defines the Explore to be used for the element's query. | ✅ | Using `dataset: dataset_name` |
+| dimensions | Defines the dimensions to be used for the element's query. | ✅ | Use <br/>- `x_axis` with LineChart, BarChart of ColumnChart <br/>- `fields: []` with DataTable <br/>- `rows: []` with Pivot Table |
+| measures | Defines the measures to be used for the element's query. | ✅ | Use <br/>- `y_axis` with LineChart, BarChart of ColumnChart <br/>- `fields: []` with DataTable <br/>- `values: []` with Pivot Table |
+| sorts | Defines the sorts to be used for the element's query. | ✅ | Using `sort { field_index: 0, direction: 'desc' }` |
+| pivots | Defines the dimensions that should be pivoted for the element's query. | ✅ | Using <br/>- `legend:` with Cartesian Charts <br/>- `columns: []` with Pivot Table |
+| limit | Defines the row limit to be used for the element's query. | ✅ | Using `settings { row_limit: 10000 }` |
+| column_limit | Defines the column limit to be used for the element's query. | ❌ | Not supported yet |
+| filters (for elements) | Defines the filters that cannot be changed for the element's query. | ✅ | Use filter { } |
+| listen | Defines the filters that can be changed for the element's query. | ✅ | Support via `interactions: [ FilterInteraction {} ]` |
+| query_timezone | Defines the time zone that should be used when the query is run. | ❌ | Follow Dashboard Timezone |
+| merged_queries | Defines a merged results query. | ❌ | Not supported yet |
+| hidden_fields | Specifies any fields to use in the query but hide in the chart. | ✅ | Use `hidden: true` inside `VizFieldFull {}` |
 | **Plot Parameters for Cartesian Charts** | | | |
-| stacking | Specifies how series are stacked in the visualization. | | |
-| show_dropoff | Shows a dropoff marker for column charts. | | |
-| ordering | Specifies how bars or columns are ordered within groups. | | |
-| column_spacing_ratio | Sets the spacing between columns. | | |
-| column_group_spacing_ratio | Sets the spacing between column groups. | | |
+| stacking | Specifies how series are stacked in the visualization. | ✅ | Using <br/>- `settings { stack_series_by: 'value' }` <br/>- `settings { stack_series_by: 'percentage' }` |
+| show_dropoff | Shows a dropoff marker for column charts. | ❌ | Not supported yet |
+| ordering | Specifies how bars or columns are ordered within groups. | ✅ | Use `sort {}` inside setting of a VizBlock |
+| column_spacing_ratio | Sets the spacing between columns. | ❌ | Not supported yet |
+| column_group_spacing_ratio | Sets the spacing between column groups. | ❌ | Not supported yet |
 | hide_legend | Hides the chart legend. | | |
 | legend_position | Specifies the position of the legend. | | |
 | limit_displayed_rows | Shows or hides rows in a visualization based on position. | | |

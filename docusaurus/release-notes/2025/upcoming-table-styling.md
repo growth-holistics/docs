@@ -15,4 +15,4 @@ With our new Table Styling feature, you can now:
 
 Whether you want subtle alignment with your brand or bold, eye-catching data displays, you now have complete control over how your tables present your valuable insights.
 
-<video width="100%" src="https://cdn.holistics.io/product/docs-table-styling-20250307-681.mp4" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/docs-table-styling-20250307-681.mp4" />

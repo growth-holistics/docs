@@ -51,12 +51,7 @@ You can find useful information about your dashboard by clicking on **More Info*
 - Views - The number of dashboard views in last 30 days
 - Favorites
 
-<!-- <video src="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4" width="600" autoplay="autoplay" muted loop controls>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4">download it</a>
-  and watch it with your favorite video player!
-</video> -->
+<!-- <VideoPlayer src="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4" /> -->
 
 Admins can hide the metadata in case of security risks. Find the option in `Organization Settings` > `General Settings`.
 
@@ -80,11 +75,7 @@ If you click on the **... (More)** symbol, you can see there are a few more thin
 ### How-to
 After creating a dashboard, you can start adding widgets directly from the dashboard page, or save your data exploration results into the dashboard.
 
-<video src="https://cdn.holistics.io/docs/v3/dashboards/add-widgets.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can <a href="https://cdn.holistics.io/docs/v3/dashboards/add-widgets.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/docs/v3/dashboards/add-widgets.mp4" />
 
 <Tabs defaultValue="1.0"
 values={[
@@ -132,13 +123,7 @@ For example, adding dashboard section header:
 
 To resize a report widget, hover your cursor at any corner of the widget until it becomes <span style= {{ verticalAlign: "middle" }} class="material-icons"> open_in_full </span>. Drag to expand or minimize the widget.
 
-<figure class='video-container'>
-
-<video src="https://cdn.holistics.io/docs/dashboard/resize.mp4?4" width="100%" autoplay="autoplay" muted loop controls>
-  Your browser doesn't support embedded video. 
-</video>
-
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/docs/dashboard/resize.mp4" />
 
 **Customize Display Preferences:**
 

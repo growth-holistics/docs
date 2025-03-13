@@ -50,10 +50,7 @@ Passing filter parameters via URL query strings is particularly useful in the fo
 
 You can add URL parameters to either the widget URL or the dashboard URL to pre-fill Interactive Controls such as [Filters](/docs/filters), [Period-over-Period Comparison](/docs/period-comparison), and [Date Drill](/docs/date-drills).
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product-newsletter/june24/url-param.mp4" autoplay="autoplay" muted loop controls width="1878" height="1056">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product-newsletter/june24/url-param.mp4" />
 
 URL parameters can be used for both internal dashboards and [shareable links](/docs/delivery/shareable-links).
 

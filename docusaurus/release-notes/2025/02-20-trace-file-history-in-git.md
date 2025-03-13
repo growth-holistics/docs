@@ -7,9 +7,7 @@ date: 2025-02-20
 
 Tracing and investigating file changes has never been easier!
 
-<video autoplay="autoplay" muted loop >
-  <source src="https://cdn.holistics.io/product/modeling-trace-code-in-git-provider-20250220-20250220-652.mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-trace-code-in-git-provider-20250220-20250220-652.mp4" />
 
 ## 🎉 What's New
 Now you can directly **access your files on GitHub / GitLab with a single click**, right from the Holistics interface:

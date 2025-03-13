@@ -13,4 +13,4 @@ With **Reusable Component Library,** every visualization you create can become a
 
 And we're just getting started. Soon, you'll be able to reuse entire metrics and datasets too.
 
-<video width="100%" src="https://cdn.holistics.io/product/newsletter-reusable-lib-20250219-643.mp4" controls></video>
+<VideoPlayer src="https://cdn.holistics.io/product/newsletter-reusable-lib-20250219-643.mp4" />

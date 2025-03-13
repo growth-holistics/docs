@@ -48,9 +48,7 @@ After navigating to the **Development workspace** page, click the toggle to swit
 
 For more information about the two modes, please refer to [Mode & Deployment](/docs/development/dev-prod-mode) docs.
 
-<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
-  <source src="https://cdn.holistics.io/product/modeling-enable-dev-mode-20250103-534.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-enable-dev-mode-20250103-534.mp4" />
 
 ## 3. Develop Data Models
 
@@ -143,12 +141,8 @@ Model users {
 ```
   </TabItem>
   <TabItem value = "1.0">
-<video src="https://cdn.holistics.io/product/modeling-table-model-creation-demo-20250106-540.mp4" width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
 
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/product/modeling-table-model-creation-demo-20250106-540.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-table-model-creation-demo-20250106-540.mp4" />
 
   **Step 1**: Click the “Add (+)” button to add Table Model. Alternatively, you can select the “Add” button located under the folder where you want to organize your Data Models
 
@@ -265,12 +259,7 @@ Model location {
 
 <TabItem value="1.0">
 
-<video src="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4" width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
-
- Sorry, your browser doesn't support embedded videos,
-  but don't worry, you can go to <a href="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4" />
 
 **Step 1**: Click the “Add (+)” button to add Query Model. Alternatively, you can select “Add” button located under the folder where you want to organize your Data Models
 
@@ -410,9 +399,7 @@ This step is necessary only if you're using the [Holistics Git Flow](/docs/git-v
 
 While developing your AML files, your changes will be automatically saved. If you have connected to an external Git repository, these changes need to be **committed** to your AML code base to be deployed. 
 
-<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
-  <source src="https://cdn.holistics.io/product/modeling-demo-commit-20250103-535.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-demo-commit-20250103-535.mp4" />
 
 After you have validated your models and dataset, click **Commit changes & Push**, change the commit message and description if necessary, and then **Commit and push**.
 
@@ -420,9 +407,7 @@ After you have validated your models and dataset, click **Commit changes & Push*
 
 Finally, to have your prepared data available for exploration and insights in Reporting tab, simply click **Publish**.
 
-<video width="100%" height="100%" controls autoplay autoplay="autoplay" loop muted>
-  <source src="https://cdn.holistics.io/product/modeling-demo-publish-20250103-536.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-demo-publish-20250103-536.mp4" />
 
 ## 7. Data Exploration & Reporting
 After your code has been successfully deployed, the new datasets will appear in the **Reporting** tab. You can now begin exploring and analyzing your data.

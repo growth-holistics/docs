@@ -184,9 +184,8 @@ Dataset e_commerce {
 
 ### 3. Bring it together
 We will look at how each `Acquision Cohort` performs over the years. `Revenue` and `Percent of Revenue` metrics will be used to measure their performance
-<video controls width="100%" height="50%" autoplay="autoplay" muted loops controls>
-  <source src="https://cdn.holistics.io/guides/aql-acquisition-cohort/cohort-analysis-pivot.mov"/>
-</video>
+
+<VideoPlayer src="https://cdn.holistics.io/guides/aql-acquisition-cohort/cohort-analysis-pivot.mov" />
 
 ---
 

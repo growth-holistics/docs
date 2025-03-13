@@ -21,10 +21,7 @@ A table is presented with default selected fields. However, you can tailor the t
 
 You can also click on a different data point in the visualization to view its underlying data.
 
-<figure class='video-container'>
-  <video src="https://cdn.holistics.io/product/reporting-view-underlying-data-early-demo-20250207-599.mp4" autoplay="autoplay" muted loop controls width="1918" height="978">
-  </video>
-</figure>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-view-underlying-data-early-demo-20250207-599.mp4" />
 
 ## Customizing Detail Views
 

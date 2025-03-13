@@ -210,6 +210,7 @@ module.exports = {
     ],
   ],
   plugins: [
+    path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
     [
       require.resolve('./plugins/changelog/index.js'),
       {
