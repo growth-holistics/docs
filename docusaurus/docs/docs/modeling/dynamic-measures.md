@@ -1,5 +1,5 @@
 ---
-title: "Dynamic Measures"
+title: "Dynamic Measures Selection"
 description: "Learn how to create measures that adapt based on context or user input"
 ---
 

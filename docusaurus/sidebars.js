@@ -224,17 +224,6 @@ module.exports = {
           ]
         },
         { type: "doc", id: "docs/data-types", label: "Data Types" },
-        {
-          type: "category",
-          label: "Advanced Use Cases",
-          items: [
-            { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
-            { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
-            { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions" },
-            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Measures" },
-            { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
-          ]
-        },
       ],
     },
     {
@@ -384,6 +373,17 @@ module.exports = {
       type: "category",
       label: "Advanced Topics",
       items: [
+        { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
+        {
+          type: "category",
+          label: "Parameters Use Cases",
+          items: [
+            { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
+            { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
+            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Measures Selection" },
+            { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
+          ]
+        },
         { type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
         "docs/faqs/how-holistics-handles-joins",
         "docs/faqs/fan-out-issue",
