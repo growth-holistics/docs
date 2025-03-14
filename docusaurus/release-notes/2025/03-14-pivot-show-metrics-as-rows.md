@@ -5,20 +5,22 @@ date: 2025-03-14
 
 # 🎡 Show Metrics as Rows in Pivot Table
 
-Have you ever analyzed multiple metrics in a pivot table and found yourself scrolling endlessly to the right? We've all been there. Important insights get hidden beyond the screen edge. Patterns become harder to spot.
+We're excited to announce a new feature that's now available: **the ability to display metrics as rows in Pivot Table**.
+<VideoPlayer src="https://cdn.holistics.io/product/docs-metric-row-20250307-683.mp4" />
 
-This horizontal marathon ends now.
+## The Problem We've Solved
 
-We're excited to introduce a simple but powerful update to our pivot tables: **the ability to display your metrics as rows instead of just columns**.
+Previously, metrics could only be shown as columns in pivot tables. This made it difficult to compare multiple metrics, especially when you had many of them, as you ended up scrolling horizontally to see all your data.
 
-With metrics as rows, you can:
+## The Solution
+You can now switch your pivot table layout with a simple toggle:
+- "Show as columns" (current default)
+- "Show as rows" (new option)
 
+## Benefits
 - Compare multiple metrics naturally within a single view
 - See more of your data without constant scrolling
 - Adapt your table layout to fit your specific analysis needs
 
-The switch is simple: **just toggle from "Show as columns" to "Show as rows" in your pivot table settings**.
-
-We believe small change like this can make a huge difference in how you experience your data, and we're excited to share it with you soon. 
-
-<VideoPlayer src="https://cdn.holistics.io/product/docs-metric-row-20250307-683.mp4" />
+## Documentation
+[Pivot Table | Holistics Docs (4.0)](https://docs.holistics.io/docs/charts/pivot-table)
