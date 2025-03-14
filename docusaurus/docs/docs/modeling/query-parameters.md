@@ -4,9 +4,6 @@ description: "Query Parameters allow passing user inputs directly into modeling 
 slug: /docs/query-parameters
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 
 ## Introduction
 

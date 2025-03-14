@@ -1,9 +1,6 @@
 ---
 title: "Multiple Levels Ranking"
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
 - [Measure](/as-code/reference/type-measure)

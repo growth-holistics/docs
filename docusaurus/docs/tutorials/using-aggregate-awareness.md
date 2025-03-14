@@ -3,9 +3,6 @@ title: "Using Aggregate Awareness"
 description: "Tutorial on how to optimize the query time by using Aggregate Awareness"
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::tip Important
 Please refer to [Aggregate Awareness](/docs/aggregate-awareness/overview) to see the full documentations.
 :::
