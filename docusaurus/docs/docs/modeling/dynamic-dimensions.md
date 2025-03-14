@@ -172,7 +172,7 @@ Model param_model {
 }
 ```
 
-Note that at this step, the param_model can be either a Table or Query model.
+Note that at this step, the `param_model` can be either a Table or Query model.
 
 ### Step 2: Add the Param Model to the Dataset 
 

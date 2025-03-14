@@ -380,7 +380,7 @@ module.exports = {
           items: [
             { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
             { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
-            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Measures Selection" },
+            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
             { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
           ]
         },
