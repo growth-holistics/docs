@@ -42,11 +42,18 @@
   position: relative;
   width: 90%;
   max-width: 1600px;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .expandedVideo {
   width: 100%;
+  height: auto;
+  max-height: 90vh;
   border-radius: 8px;
+  object-fit: contain;
 }
 
 
