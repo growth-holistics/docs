@@ -229,11 +229,17 @@ Dataset ecommerce {
 }
 ```
 
-Note that a [Dimension created in a Dataset](/docs/dimensions-in-datasets) need to specify the model that it belongs to. In this Dynamic Dimension Selection use case, it's recommended that you need to use the model has the most granular level of data to avoid fanout issue
+#### Understanding the `model` property in Dataset Dimensions
 
-For example, in the case above, as the definition of the `Dynamic Breakdown Dimension` has models in both countries, cities, and users, as users is the most granular model, it's recommended to set the `model` to `users` to avoid fanout issue.
+In this dynamic dimension example, we're referencing fields from multiple models (`countries.name`, `cities.name`, and `users.gender`). To avoid [fan-out issues](/docs/faqs/fan-out-issue), we should assign the dimension to the model at the most granular level in the relationship chain.
 
-A tip here is: use the model in the `many` side of the relationship (countries 1-n cities 1-n users, so users is on the many side).
+Since our relationships form a hierarchy (countries → cities → users), the `users` model is the appropriate choice because:
+
+- It's closer to the "many" side of the relationships
+- It maintains the correct granularity when dimensions from higher-level models (countries, cities) are used
+- It prevents duplicate rows when aggregating data
+
+**A good rule of thumb**: When creating a dimension that references fields from multiple models, assign it to the model that is furthest along the "one-to-many" relationship chain (closest to the "many" side).
 
 ### Step 4: Use `Dynamic Breakdown Dimension` in the report
 
