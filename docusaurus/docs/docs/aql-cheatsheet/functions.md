@@ -20,20 +20,24 @@ table | select(field1, [field2, ...])
 Returns a table containing only the specified fields. The `select` function serves two main purposes: extracting specific columns from a table and creating calculated fields for use with other table functions (such as `sum`, `filter`, etc.). When defining a new calculated field, you must assign a name using the syntax `field_name: expression`.
 
 ### Tags
-AQL Function, Table Function
+Function, Table Function
 
 ### Examples
 ```tsx title="Select user ID and email from the users table"
-users | select(users.id, users.email)
+users
+| select(users.id, users.email)
 ```
 
 ```tsx title="Define a new column full_name for the users table"
-users | select(full_name: concat(users.first_name, " ", users.last_name))
+users
+| select(full_name: concat(users.first_name, " ", users.last_name))
 ```
 
 
 ```tsx title="Calculate total orders value"
-order_items | select(value: order_items.quantity * products.price) | sum(value)
+order_items
+| select(value: order_items.quantity * products.price)
+| sum(value)
 ```
 
 ### Inputs
@@ -71,20 +75,27 @@ Returns a table grouped by one or more specified dimensions. The `group` functio
 
 ### Tags
 
-AQL Function, Table Function
+Function, Table Function
 
 ### Examples
 
 ```tsx title="Count the number of users per country"
-users | group(users.country) | select(users.country, user_count: count(users.id))
+users
+| group(users.country)
+| select(users.country, user_count: count(users.id))
 ```
 
 ```tsx title="Find all countries that have more than 1000 users"
-users | group(users.country) | filter(count(users.id) > 1000)
+users
+| group(users.country)
+| filter(count(users.id) > 1000)
 ```
 
 ```tsx title="Average of (total order value by user ID)"
-users | group(users.id) | select(users.id, total_order_value) | average(total_order_value)
+users
+| group(users.id)
+| select(users.id, total_order_value)
+| average(total_order_value)
 ```
 
 ### Inputs
@@ -121,20 +132,24 @@ Returns a table containing only the rows that satisfy one or more specified cond
 
 ### Tags
 
-AQL Function, Table Function
+Function, Table Function, Condition
 
 ### Examples
 
 ```tsx title="Filter users from Canada"
-users | filter(users.country == 'Canada')
+users
+| filter(users.country == 'Canada')
 ```
 
 ```tsx title="Filter users who buy within 3 days of activation"
-users | filter(date_diff('day', users.created_at, users.first_buy_at) <= 3)
+users
+| filter(date_diff('day', users.created_at, users.first_buy_at) <= 3)
 ```
 
 ```tsx title="Filter users with premium orders"
-users | group(users.id) | filter(sum(orders.value) > 1000)
+users
+| group(users.id)
+| filter(sum(orders.value) > 1000)
 ```
 
 ### Inputs
@@ -165,7 +180,7 @@ Returns a table with all unique combinations of the specified dimensions. The `u
 
 ### Tags
 
-AQL Function, Table Function
+Function, Table Function
 
 ### Examples
 
@@ -174,7 +189,9 @@ unique(users.country)
 ```
 
 ```tsx title="Average of (total order value by user ID)"
-unique(users.id) | select(total_order_value) | average()
+unique(users.id)
+| select(total_order_value)
+| average()
 ```
 
 ### Inputs
@@ -203,7 +220,7 @@ Returns the top N values of a specified dimension based on a metric. The `top` f
 
 ### Tags
 
-AQL Function, Table Function
+Function, Table Function
 
 ### Examples
 
@@ -216,7 +233,8 @@ top(5, users.name, by: count(orders.id), logic: 'dense')
 ```
 
 ```tsx title="Average age of top 5 users by order count"
-top(5, users.name, by: count(orders.id)) | select(average(users.age))
+top(5, users.name, by: count(orders.id))
+| select(average(users.age))
 ```
 
 ### Inputs
@@ -248,7 +266,7 @@ Returns the bottom N values of a specified dimension based on a metric. The `bot
 
 ### Tags
 
-AQL Function, Table Function
+Function, Table Function
 
 ### Examples
 
@@ -261,7 +279,8 @@ bottom(5, users.name, by: count(orders.id), logic: 'dense')
 ```
 
 ```tsx title="Average age of bottom 5 users by order count"
-bottom(5, users.name, by: count(orders.id)) | select(average(users.age))
+bottom(5, users.name, by: count(orders.id))
+| select(average(users.age))
 ```
 
 ### Inputs
@@ -299,20 +318,23 @@ Calculates a metric with specified conditions applied. The `where` function allo
 
 ### Tags
 
-AQL Function, Metric Function, Condition Function
+Function, Metric Function, Condition Function, Condition
 
 ### Examples
 
 ```tsx title="Calculate total order value for completed orders"
-total_order_value | where(orders.status == 'completed')
+total_order_value
+| where(orders.status == 'completed')
 ```
 
 ```tsx title="Total value of top 5 buyers by volumn"
-total_order_value | where(users.id in top(5, users.id, by: count(orders.id)))
+total_order_value
+| where(users.id in top(5, users.id, by: count(orders.id)))
 ```
 
 ```tsx title="Revenue generated in the last 30 days"
-sum(orders.value) | where(orders.created_at matches @(last 30 days))
+sum(orders.value)
+| where(orders.created_at matches @(last 30 days))
 ```
 
 ### Inputs
@@ -348,16 +370,21 @@ Calculates a metric using specific relationships that are not active by default.
 
 ### Tags
 
-AQL Function, Metric Function, Relationship Function
+Function, Metric Function, Relationship Function
 
 ### Examples
 
 ```tsx title="Count of orders delivered"
-count(orders.id) | with_relationships(orders.delivered_at > dim_dates.date)
+count(orders.id)
+| with_relationships(orders.delivered_at > dim_dates.date)
 ```
 
 ```tsx title="Calculate the total order value considering both order and delivery dates"
-sum(orders.value) | with_relationships(orders.created_at > dim_dates.date, orders.delivered_at > dim_dates.date)
+sum(orders.value)
+| with_relationships(
+  orders.created_at > dim_dates.date,
+  orders.delivered_at > dim_dates.date
+)
 ```
 
 ### Inputs
@@ -392,20 +419,26 @@ Returns a metric evaluated without certain dimensions or grains. The `of_all` fu
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail Function
+Function, Metric Function, Level of Detail Function
 
 ### Examples
 
 ```tsx title="Calculate percent of total across all countries (i.e ignoring country dimension)"
-order_value / (order_value | of_all(order_items.country))
+order_value / (
+  order_value
+  | of_all(order_items.country)
+)
 ```
 
 ```tsx title="Count the orders excluding category dimension"
-count(orders.id) | of_all(orders.category) 
+count(orders.id)
+| of_all(orders.category) 
 ```
 
 ```tsx title="Calculate the delta of order value vs the average across all country"
-order_value - (avg(unique(order_items.country) | select(order_value)) | of_all(order_items.country))
+order_value - (avg(unique(order_items.country)
+| select(order_value))
+| of_all(order_items.country))
 ```
 
 ### Inputs
@@ -443,7 +476,7 @@ Calculates a metric only against the specified dimensions or grains, ignoring al
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail Function
+Function, Metric Function, Level of Detail Function
 
 ### Aliases
 keep()
@@ -452,11 +485,13 @@ keep()
 
 ```tsx title="Calculate the total spent, keeping users grains"
 // This keeps the grain of the entire user model during the metric calculation
-sum(order_items.order_value) | keep_grains(users)
+sum(order_items.order_value)
+| keep_grains(users)
 ```
 
 ```tsx title="Average order value calculation, keeping users.id grain"
-average_order_value | keep_grains(users.id)
+average_order_value
+| keep_grains(users.id)
 ```
 
 ### Inputs
@@ -493,16 +528,18 @@ Calculates a metric at a specific Level of Detail (LoD), regardless of the outer
 
 ### Tags
 
-AQL Function, Metric Function, Level of Detail Function
+Function, Metric Function, Level of Detail Function
 
 ### Examples
 
 ```tsx title="Use the customer lifetime value as a dimension"
-sum(orders.amount) | dimensionalize(users.id)
+sum(orders.amount)
+| dimensionalize(users.id)
 ```
 
 ```tsx title="Use the customer cohort as a dimension"
-min(users.created_at | month()) | dimensionalize(users.id)
+min(users.created_at | month())
+| dimensionalize(users.id)
 ```
 
 ### Inputs
@@ -535,7 +572,7 @@ Calculates a running total of a metric along specified dimensions from the start
 
 ### Tags
 
-AQL Function, Metric Function, Time-based Function
+Function, Metric Function, Time-based Function
 
 ### Examples
 
@@ -584,16 +621,18 @@ Note: "Current date" refers to the last date in the context of the current row, 
 
 ### Tags
 
-AQL Function, Metric Function, Time-based Function
+Function, Metric Function, Time-based Function
 
 ### Examples
 
 ```tsx title="Calculate the year-to-date total orders"
-count(orders.id) | period_to_date('year', orders.created_at)
+count(orders.id)
+| period_to_date('year', orders.created_at)
 ```
 
 ```tsx title="Calculate the month-to-date total orders"
-count(orders.id) | period_to_date('month', orders.created_at)
+count(orders.id)
+| period_to_date('month', orders.created_at)
 ```
 
 ### Inputs
@@ -626,7 +665,7 @@ Calculates a metric within a custom time period. This function can be used to co
 
 ### Tags
 
-AQL Function, Metric Function, Time-based Function
+Function, Metric Function, Time-based Function
 
 ### Examples
 
@@ -635,7 +674,8 @@ exact_period(orders.total_orders, orders.created_at, @2022-07-01 - 2022-09-01)
 ```
 
 ```tsx title="Calculate the total orders in a specific time range (pipe syntax)"
-orders.total_orders | exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
+orders.total_orders
+| exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
 ```
 
 ### Inputs
@@ -668,7 +708,7 @@ Calculates a metric in the active time range shifted by a specified interval. Th
 
 ### Tags
 
-AQL Function, Metric Function, Time-based Function
+Function, Metric Function, Time-based Function
 
 ### Examples
 
@@ -677,7 +717,8 @@ relative_period(orders.total_orders, orders.created_at, interval(-1 month))
 ```
 
 ```tsx title="Calculate the total orders shifted by 1 month (pipe syntax)"
-orders.total_orders | relative_period(orders.created_at, interval(-1 month))
+orders.total_orders
+| relative_period(orders.created_at, interval(-1 month))
 ```
 
 ### Inputs
@@ -712,7 +753,7 @@ Note: "Current period" refers to the month/period in the context of the current 
 
 ### Tags
 
-AQL Function, Metric Function, Time-based Function
+Function, Metric Function, Time-based Function
 
 ### Examples
 
@@ -721,7 +762,8 @@ trailing_period(count(orders.id), orders.created_at, interval(3 months))
 ```
 
 ```tsx title="Calculate the total orders in the last 3 months (pipe syntax)"
-count(orders.id) | trailing_period(orders.created_at, interval(3 months))
+count(orders.id)
+| trailing_period(orders.created_at, interval(3 months))
 ```
 
 ### Inputs
@@ -749,7 +791,7 @@ Returns the rank of rows within a partition of a table. Tie values are assigned 
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Rank by order count in descending order"
@@ -781,7 +823,7 @@ Returns the rank of rows within a partition of a table. Tie values are assigned 
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Dense rank by order count in descending order"
@@ -812,7 +854,7 @@ Returns the value from a following row at a specified offset relative to the cur
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Get the next row's user count in descending order"
@@ -846,7 +888,7 @@ Returns the value from a preceding row at a specified offset relative to the cur
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Get the previous row's user count in descending order"
@@ -877,7 +919,7 @@ window_sum(aggregation_expression, [range], [order: order_expression, ...], [par
 Returns the sum of values in rows within a specified range relative to the current row.
 
 ### Tags
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running total of user count"
@@ -885,15 +927,26 @@ window_sum(count(users.id))
 ```
 
 ```tsx title="Calculate the running total of user count with descending order"
-window_sum(count(users.id), order: count(users.id) | desc())
+window_sum(
+  count(users.id),
+  order: count(users.id) | desc()
+)
 ```
 
 ```tsx title="Calculate running total of user count within a 5-row sliding window with monthly order"
-window_sum(count(users.id), -2..2, order: users.created_at | month())
+window_sum(
+  count(users.id),
+  -2..2,
+  order: users.created_at | month()
+)
 ```
 
 ```tsx title="Calculate running total of user count by gender within monthly order"
-window_sum(count(users.id), order: users.created_at | month(), partition: users.gender)
+window_sum(
+  count(users.id), 
+  order: users.created_at | month(),
+  partition: users.gender
+)
 ```
 
 
@@ -924,23 +977,28 @@ Returns the count of values in rows within a specified range relative to the cur
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running count of gold membership"
-window_count(case(
-  when: sum(orders.value) > 1000000
-  , then: 1
-  , else: null
-))
+window_count(
+  case(
+    when: sum(orders.value) > 1000000,
+    then: 1,
+    else: null
+  )
+)
 ```
 
 ```tsx title="Calculate the running count of gold membership after descending order total order value"
-window_count(case(
-  when: sum(orders.value) > 1000000
-  , then: 1
-  , else: null
-), order: sum(orders.value) | desc())
+window_count(
+  case(
+    when: sum(orders.value) > 1000000,
+    then: 1,
+    else: null
+  ),
+  order: sum(orders.value) | desc()
+)
 ```
 
 ### Inputs
@@ -970,7 +1028,7 @@ Returns the min of rows in a range relative to the current row.
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running minimum user count"
@@ -978,15 +1036,26 @@ window_min(count(users.id))
 ```
 
 ```tsx title="Calculate the running minimum user count within descending order window"
-window_min(count(users.id), order: count(users.id) | desc())
+window_min(
+  count(users.id),
+  order: count(users.id) | desc()
+)
 ```
 
 ```tsx title="Calculate the running minimum user count within a 5-row sliding window and monthly order"
-window_min(count(users.id), -2..2, order: users.created_at | month())
+window_min(
+  count(users.id),
+  -2..2,
+  order: users.created_at | month()
+)
 ```
 
 ```tsx title="calculate the running minimum user count by gender within monthly order"
-window_min(count(users.id), order: users.created_at | month(), partition: users.gender)
+window_min(
+  count(users.id),
+  order: users.created_at | month(),
+  partition: users.gender
+)
 ```
 
 ### Inputs
@@ -1015,7 +1084,7 @@ Returns the maximum value in rows within a specified range relative to the curre
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running maximum user count"
@@ -1023,15 +1092,26 @@ window_max(count(users.id))
 ```
 
 ```tsx title="Calculate the running maximum user count within descending order window"
-window_max(count(users.id), order: count(users.id) | desc())
+window_max(
+  count(users.id),
+  order: count(users.id) | desc()
+)
 ```
 
 ```tsx title="Calculate the running maximum user count within a 5-row sliding window and monthly order"
-window_max(count(users.id), -2..2, order: users.created_at | month())
+window_max(
+  count(users.id),
+  -2..2,
+  order: users.created_at | month()
+)
 ```
 
 ```tsx title="calculate the running maximum user count by gender within monthly order"
-window_max(count(users.id), order: users.created_at | month(), partition: users.gender)
+window_max(
+  count(users.id),
+  order: users.created_at | month(),
+  partition: users.gender
+)
 ```
 
 ### Inputs
@@ -1061,7 +1141,7 @@ Returns the average of values in rows within a specified range relative to the c
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the running average of total order value"
@@ -1094,7 +1174,7 @@ Returns the sample standard deviation of values in rows within a specified range
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the sample standard deviation of total order value relative to current row"
@@ -1127,7 +1207,7 @@ Returns the population standard deviation of values in rows within a specified r
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the population standard deviation of total order value relative to current row"
@@ -1161,7 +1241,7 @@ Returns the sample variance of values in rows within a specified range relative 
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the sample variance of total order value relative to current row"
@@ -1195,7 +1275,7 @@ Returns the population variance of values in rows within a specified range relat
 
 ### Tags
 
-AQL Function, Metric Function, Window Function
+Function, Metric Function, Window Function
 
 ### Examples
 ```tsx title="Calculate the population variance of total order value relative to current row"
@@ -1226,11 +1306,12 @@ count([table], expression)
 Counts the total number of items in a group, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Count total orders"
-orders | count(orders.id)
+orders
+| count(orders.id)
 ```
 
 <!-- description
@@ -1240,11 +1321,15 @@ orders | filter(orders.status == 'completed') | count(orders.id)
 ```
 -->
 ```tsx title="Count completed orders"
-orders | count(orders.id) | where(orders.status == 'completed')
+orders
+| count(orders.id)
+| where(orders.status == 'completed')
 ```
 
 ```tsx title="Count orders per country"
-orders | group(orders.delivery_country) | select(orders.delivery_country, total_orders: count(orders.id))
+orders
+| group(orders.delivery_country)
+| select(orders.delivery_country, total_orders: count(orders.id))
 ```
 
 ### Inputs
@@ -1269,30 +1354,38 @@ count_if([table], condition)
 Counts the total rows from one table that satisfy the given condition.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Count orders where delivery country is USA"
-orders | count_if(orders.delivery_country == 'USA')
+orders
+| count_if(orders.delivery_country == 'USA')
 ```
 
 <!-- description
 You can alternatively use `filter` before applying `count` or use `where` after `count` to achieve the same result:
 
 ```tsx title="Count with filter"
-orders | filter(orders.delivery_country == 'USA') | count(orders.id)
+orders
+| filter(orders.delivery_country == 'USA')
+| count(orders.id)
 ```
 
 ```tsx title="Count with where"
-orders | count(orders.id) | where(orders.delivery_country == 'USA')
+orders
+| count(orders.id)
+| where(orders.delivery_country == 'USA')
 ```
 -->
 ```tsx title="Filtered Count shipped orders"
-orders | count_if(orders.status == 'shipped')
+orders
+| count_if(orders.status == 'shipped')
 ```
 
 ```tsx title="Count shipped orders per country"
-orders | group(orders.delivery_country) | select(orders.delivery_country, shipped_orders: count_if(orders.status == 'shipped'))
+orders
+| group(orders.delivery_country)
+| select(orders.delivery_country, shipped_orders: count_if(orders.status == 'shipped'))
 ```
 
 ### Inputs
@@ -1317,11 +1410,12 @@ count_distinct([table], expression)
 Counts the total number of distinct items in a group, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Count unique customers"
-orders | count_distinct(orders.customer_id) 
+orders
+| count_distinct(orders.customer_id) 
 ```
 
 <!-- description
@@ -1331,11 +1425,15 @@ customers | filter(customers.country == 'USA') | count_distinct(customers.id)
 ```
 -->
 ```tsx title="Count unique customers in USA"
-customers | count_distinct(customers.id) | where(customers.country == 'USA')
+customers
+| count_distinct(customers.id)
+| where(customers.country == 'USA')
 ```
 
 ```tsx title="Count unique delivery countries per product"
-products | group(products.id) | select(products.id, total_countries: count_distinct(orders.delivery_country)) 
+products
+| group(products.id)
+| select(products.id, total_countries: count_distinct(orders.delivery_country))
 ```
 
 ### Inputs
@@ -1360,11 +1458,12 @@ average([table], expression)
 Calculates the average of values in a group, excluding NULL values. 
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Average order value"
-orders | average(orders.value)
+orders
+| average(orders.value)
 ```
 
 <!-- description
@@ -1374,11 +1473,15 @@ orders | filter(orders.status == 'completed') | average(orders.value)
 ```
 -->
 ```tsx title="Average order value for completed orders"
-orders | average(orders.value) | where(orders.status == 'completed')
+orders
+| average(orders.value)
+| where(orders.status == 'completed')
 ```
 
 ```tsx title="Average order value per country"
-orders | group(orders.delivery_country) | select(orders.delivery_country, avg_order_value: average(orders.value))
+orders
+| group(orders.delivery_country)
+| select(orders.delivery_country, avg_order_value: average(orders.value))
 ```
 
 ### Inputs
@@ -1406,25 +1509,32 @@ min([table], expression)
 Returns the item in the group with the smallest value, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Basic Usage: Minimum order value"
-orders | min(orders.value)
+orders
+| min(orders.value)
 ```
 
 <!-- description
 You can alternatively use `filter` before applying `min` to achieve the same result:
 ```tsx
-orders | filter(orders.status == 'completed') | min(orders.value)
+orders
+| filter(orders.status == 'completed')
+| min(orders.value)
 ```
 -->
 ```tsx title="Get the minimum completed order value"
-orders | min(orders.value) | where(orders.status == 'completed')
+orders
+| min(orders.value)
+| where(orders.status == 'completed')
 ```
 
 ```tsx title="Get the minimum order value per country"
-orders | group(orders.delivery_country) | select(orders.delivery_country, min_order_value: min(orders.value))
+orders
+| group(orders.delivery_country)
+| select(orders.delivery_country, min_order_value: min(orders.value))
 ```
 
 ### Inputs
@@ -1449,25 +1559,32 @@ max([table], expression)
 Returns the item in the group with the largest value, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Get the maximum order value"
-orders | max(orders.value)
+orders
+| max(orders.value)
 ```
 
 <!-- description
 You can alternatively use `filter` before applying `max` to achieve the same result:
 ```tsx
-orders | filter(orders.status == 'completed') | max(orders.value)
+orders
+| filter(orders.status == 'completed')
+| max(orders.value)
 ```
 -->
 ```tsx title="Get the maximum completed order value"
-orders | max(orders.value) | where(orders.status == 'completed')
+orders
+| max(orders.value)
+| where(orders.status == 'completed')
 ```
 
 ```tsx title="Get the maximum order value per country"
-orders | group(orders.delivery_country) | select(orders.delivery_country, max_order_value: max(orders.value))
+orders
+| group(orders.delivery_country)
+| select(orders.delivery_country, max_order_value: max(orders.value))
 ```
 
 ### Inputs
@@ -1492,11 +1609,12 @@ sum([table], expression)
 Calculates the sum of values in the group, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Calculate the sum of order value"
-orders | sum(orders.value)
+orders
+| sum(orders.value)
 ```
 
 <!-- description
@@ -1506,11 +1624,15 @@ orders | filter(orders.status == 'completed') | sum(orders.value)
 ```
 -->
 ```tsx title="Calculate the sum of completed order value"
-orders | sum(orders.value) | where(orders.status == 'completed')
+orders
+| sum(orders.value)
+| where(orders.status == 'completed')
 ```
 
 ```tsx title="Calculate the sum of order value per country"
-orders | group(orders.delivery_country) | select(orders.delivery_country, total_order_value: sum(orders.value))
+orders
+| group(orders.delivery_country)
+| select(orders.delivery_country, total_order_value: sum(orders.value))
 ```
 
 ### Inputs
@@ -1535,7 +1657,7 @@ median([table], expression)
 Computes the median of the values in the group, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Get the median order quantity"
@@ -1543,7 +1665,8 @@ median(orders.quantity)
 ```
 
 ```tsx title="Get the median order quantity (using pipe)"
-orders | median(orders.quantity)
+orders
+| median(orders.quantity)
 ```
 
 ### Inputs
@@ -1567,7 +1690,7 @@ stdev([table], expression)
 Computes the sample standard deviation of the values in the group, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Calculate the sample standard deviation of order value"
@@ -1575,7 +1698,8 @@ stdev(orders.value)
 ```
 
 ```tsx title="Calculate the sample standard deviation of order value (using pipe)"
-orders | stdev(orders.value)
+orders
+| stdev(orders.value)
 ```
 
 ### Inputs
@@ -1599,7 +1723,7 @@ stdevp([table], expression)
 Computes the population standard deviation of the values in the group, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Calculate the population standard deviation of order value"
@@ -1607,7 +1731,8 @@ stdevp(orders.value)
 ```
 
 ```tsx title="Calculate the population standard deviation of order value (using pipe)"
-orders | stdevp(orders.value)
+orders
+| stdevp(orders.value)
 ```
 
 ### Inputs
@@ -1632,7 +1757,7 @@ var([table], expression)
 Returns the sample variance of the values in the group, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Calculate the sample variance of order value"
@@ -1640,7 +1765,8 @@ var(orders.value)
 ```
 
 ```tsx title="Calculate the sample variance of order value (using pipe)"
-orders | var(orders.value)
+orders
+| var(orders.value)
 ```
 
 ### Inputs
@@ -1664,7 +1790,7 @@ varp([table], expression)
 Returns the population variance of the values in the group, excluding NULL values.
 
 ### Tags
-AQL Function, Aggregate Function
+Function, Aggregate Function
 
 ### Examples
 ```tsx title="Calculate the population variance of order value"
@@ -1672,7 +1798,8 @@ varp(orders.value)
 ```
 
 ```tsx title="Calculate the population variance of order value (using pipe)"
-orders | varp(orders.value)
+orders
+| varp(orders.value)
 ```
 
 ### Inputs
@@ -1700,7 +1827,7 @@ Returns the value associated with the first condition that evaluates to true. No
 
 ### Tags
 
-AQL Function, Logical Function
+Function, Logical Function
 
 ### Examples
 ```tsx title="Categorize based on user gender"
@@ -1737,7 +1864,7 @@ Returns true only when all specified conditions are true.
 
 ### Tags
 
-AQL Function, Logical Function
+Function, Logical Function
 
 ### Examples
 
@@ -1768,7 +1895,7 @@ Returns true when at least one of the specified conditions is true.
 
 ### Tags
 
-AQL Function, Logical Function
+Function, Logical Function
 
 ### Inputs
 - condition (Truefalse: required, repeatable): The conditions to OR together.
@@ -1800,7 +1927,7 @@ Logical NOT takes a single truefalse expression and returns true when the expres
 
 ### Tags
 
-AQL Function, Logical Function
+Function, Logical Function
 
 ### Examples
 
@@ -1831,7 +1958,7 @@ Returns a Unix timestamp which is the number of seconds that have elapsed since 
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -1869,7 +1996,7 @@ Truncates a `datetime_dimension` value to the first day of the day (midnight).
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -1908,7 +2035,7 @@ Truncates a `datetime_dimension` value to the first day of the week. Weeks begin
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -1946,7 +2073,7 @@ Truncates a `datetime_dimension` value to the first day of the month.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -1984,7 +2111,7 @@ Truncates a `datetime_dimension` value to the first day of the quarter.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2022,7 +2149,7 @@ Truncates a `datetime_dimension` value to the first day of the year.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2060,7 +2187,7 @@ Truncates a `datetime_dimension` value to the first minute of the hour.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2098,7 +2225,7 @@ Truncates a `datetime_dimension` value to the first second of the minute.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2134,7 +2261,7 @@ Supported parts: `'day'`, `'week'`, `'month'`, `'quarter'`, `'year'`, `'hour'`, 
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2173,7 +2300,7 @@ Extracts a specific numeric part from a date or datetime value. Returns the nume
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2216,7 +2343,7 @@ Extracts the numeric year from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2254,7 +2381,7 @@ Extracts the quarter number from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2292,7 +2419,7 @@ Extracts the month number from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2330,7 +2457,7 @@ Extracts the week number from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2368,7 +2495,7 @@ Alias for dayofweek_num, extracts the day of week number from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2406,7 +2533,7 @@ Extracts the day of month number from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2444,7 +2571,7 @@ Extracts the hour number from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2482,7 +2609,7 @@ Extracts the minute number from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2520,7 +2647,7 @@ Extracts the second number from a datetime value.
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2556,7 +2683,7 @@ Supported parts: `'day'`, `'week'`, `'month'`, `'quarter'`, `'year'`
 
 ### Tags
 
-AQL Function, Time Intelligence Function
+Function, Time Intelligence Function
 
 ### Examples
 
@@ -2592,7 +2719,7 @@ Returns the first non-null value in a list of expressions. This function is comm
 
 ### Tags
 
-AQL Function, Null/Zero Handling Function
+Function, Null/Zero Handling Function
 
 ### Examples
 
@@ -2624,7 +2751,7 @@ nullif(val1, val2)
 Returns NULL if two expressions are equal, otherwise returns the first expression. This function is primarily used to avoid divide-by-zero errors in calculations.
 ### Tags
 
-AQL Function, Null/Zero Handling Function
+Function, Null/Zero Handling Function
 
 ### Examples
 
@@ -2657,7 +2784,7 @@ Returns the division with a safe mechanism to handle division by zero. Returns N
 
 ### Tags
 
-AQL Function, Null/Zero Handling Function
+Function, Null/Zero Handling Function
 
 ### Examples
 
@@ -2690,7 +2817,7 @@ Returns the absolute value of a number, removing any negative sign and returning
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2723,7 +2850,7 @@ Calculates the square root of a given number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2756,7 +2883,7 @@ Returns the smallest integer greater than or equal to the given number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2789,7 +2916,7 @@ Returns the largest integer less than or equal to the given number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2821,7 +2948,7 @@ Rounds a number to a specified number of decimal places. By default, rounds to t
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2857,7 +2984,7 @@ Truncates a number to a specified number of decimal places, removing digits beyo
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2890,7 +3017,7 @@ Returns the value of the mathematical constant e (Euler's number) raised to the 
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2921,7 +3048,7 @@ Calculates the natural logarithm (base e) of a given number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2953,7 +3080,7 @@ Calculates the base 10 logarithm of a given number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -2986,7 +3113,7 @@ Calculates the base 2 logarithm of a given number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3019,7 +3146,7 @@ Raises a base number to the power of an exponent.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3052,7 +3179,7 @@ Returns the remainder of a division operation.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3086,7 +3213,7 @@ Returns the integer quotient of a division operation.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3120,7 +3247,7 @@ Returns the sign of a number: 1 for positive, -1 for negative, and 0 for zero.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3153,7 +3280,7 @@ Converts degrees to radians.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3184,7 +3311,7 @@ Converts radians to degrees.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3216,7 +3343,7 @@ Returns the mathematical constant π (pi).
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3247,7 +3374,7 @@ Returns the arccosine (inverse cosine) of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3278,7 +3405,7 @@ Returns the arcsine (inverse sine) of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3309,7 +3436,7 @@ Returns the arctangent (inverse tangent) of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3340,7 +3467,7 @@ Returns the two-argument arctangent, which computes the angle between the positi
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3373,7 +3500,7 @@ Returns the cosine of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3404,7 +3531,7 @@ Returns the sine of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3435,7 +3562,7 @@ Returns the tangent of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3466,7 +3593,7 @@ Returns the cotangent of a number.
 
 ### Tags
 
-AQL Function, Mathematical Function
+Function, Mathematical Function
 
 ### Examples
 
@@ -3498,7 +3625,7 @@ Returns the input value casted to the specified data type.
 
 ### Tags
 
-AQL Function, Miscellaneous Function
+Function, Miscellaneous Function
 
 ### Examples
 
@@ -3531,7 +3658,7 @@ Returns the concatenated string of multiple strings.
 
 ### Tags
 
-AQL Function, Miscellaneous Function
+Function, Miscellaneous Function
 
 ### Examples
 
@@ -3563,7 +3690,7 @@ Returns true if the specified dimension is active in the Level of Detail (LoD) c
 
 ### Tags
 
-AQL Function, Miscellaneous Function
+Function, Miscellaneous Function
 
 ### Examples
 
@@ -3571,10 +3698,8 @@ AQL Function, Miscellaneous Function
 case(
   when: is_at_level(cities.name),
   then: sum(sales.amount) / (sum(sales.amount) | of_all(cities.name)),
-
   when: is_at_level(countries.name),
   then: sum(sales.amount) / (sum(sales.amount) | of_all(countries.name)),
-
   else: 1
 )
 ```
