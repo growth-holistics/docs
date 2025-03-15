@@ -12,11 +12,12 @@ In general, pivoting data is a useful and essential technique in the business wo
 
 ## Basic Setup
 
-It is very easy to create a Pivot Table in Holistics. A Pivot Table has to contain at least 1 row (or column) field and 1 Value field: 
+It is very easy to create a Pivot Table in Holistics. A Pivot Table requires at least one Row, Column, or Value field:
 - In **Rows** and **Columns** fields, select the dimensions that you want to aggregate your data on.
 - In **Values** field, select the column that you want to aggregate. Note that the Values field always contains an aggregation.
+- **Show as Column/Row:** By default, values appear as columns. Switch to "Show as rows" to display them as rows.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/pivots/pivot_gif.gif" width="1920" height="1035" />
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-pivot-table-20250314-714.mp4" />
 
 ## Show / Hide Columns
 
@@ -30,7 +31,7 @@ To unhide a Row Field column, click on that field in the Visualization Settings 
 
 :::info Note
 - Currently, we only support hiding Row Field columns.
-- This is an aesthetic feature, not a security feature. Hiding a column will remove it from the user’s report view and export, but the data is still accessible and not restricted in any way.
+- This is an aesthetic feature, not a security feature. Hiding a column will remove it from the user's report view and export, but the data is still accessible and not restricted in any way.
 :::
 
 ## Filter / Condition

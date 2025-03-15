@@ -49,9 +49,6 @@ To create a reusable custom theme, simply follow these steps:
 While reusable themes can be declared anywhere in your project, we recommend organizing them in a separate file (e.g. `themes.aml`) for better management. 
 :::
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 ```mdx-code-block
 <Tabs defaultValue="themes.aml">
 <TabItem value="ecommerce_dashboard.page.aml">

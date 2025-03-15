@@ -3,7 +3,7 @@ module.exports = function (context, options) {
     name: 'docusaurus-image-zoom',
     injectHtmlTags() {
       return {
-        headTags: ['<script src="https://unpkg.com/zooming/build/zooming.min.js"></script>'],
+        headTags: ['<script src="https://cdn.jsdelivr.net/npm/zooming@2.1.1/build/zooming.min.js"></script>'],
       };
     },
     getClientModules () {

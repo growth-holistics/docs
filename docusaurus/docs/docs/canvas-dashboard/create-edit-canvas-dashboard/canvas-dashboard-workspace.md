@@ -9,9 +9,6 @@ sidebar_label: Create Dashboard
 
 You can create a new canvas dashboard from the Development workspace, or the top navigation panel.
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 <Tabs>
   <TabItem value="Development workspace" default>
     <p></p>

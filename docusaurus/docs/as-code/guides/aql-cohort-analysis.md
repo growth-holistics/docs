@@ -10,9 +10,6 @@ description: "This step-by-step tutorial helps you understand and apply AQL for 
 </head>
 
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 

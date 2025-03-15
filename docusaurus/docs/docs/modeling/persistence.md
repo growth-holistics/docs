@@ -4,9 +4,6 @@ sidebar_label: Query Model Persistence
 description: Improve Query Model performance by persisting query results to the database.
 slug: /docs/persistence
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 

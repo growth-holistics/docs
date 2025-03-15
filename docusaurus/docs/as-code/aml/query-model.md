@@ -8,9 +8,6 @@ Related docs:
 - [Query Model](/docs/query-models)
 :::
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 ## Introduction
 
 [Query Model](/docs/query-models) defines a data model that sits on top of a query.

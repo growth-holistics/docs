@@ -10,9 +10,6 @@ A grasp of these concepts will help you understand this documentation better:
 - [Create a 4.0 Relationship](/docs/relationships#create-40-relationship)
 :::
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 
 ## Relationship Syntax Definition
 
