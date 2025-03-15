@@ -3,10 +3,8 @@ title: "Dynamic Dimensions Selection"
 description: "Learn how to create dimensions that change based on context or user input"
 ---
 
-:::tip knowledge checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Expression](/as-code/reference/expression)
+:::tip Knowledge Checkpoint
+To better understand this documentation, familiarize yourself with these concepts: [Parameter Fields](/docs/modeling/param-fields) and [AQL Expression](/as-code/reference/expression).
 :::
 
 ## Overview
@@ -106,8 +104,8 @@ In the dashboard filter, you can use `Dimension Selector` Parameter Field to dyn
 
 ## Dynamic Dimension Selection (in a multiple models of a Dataset)
 
-:::tip knowledge checkpoint
-A grasp of these concepts will help you understand this documentation better:
+:::tip Knowledge Checkpoint
+To better understand this documentation, familiarize yourself with these concepts:
 - [Dataset](/docs/datasets)
 - [Relationships](/docs/relationships)
 - [Parameter Fields](/docs/modeling/param-fields)

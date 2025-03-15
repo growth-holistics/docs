@@ -215,12 +215,16 @@ module.exports = {
         { type: "doc", id: "docs/data-model", label: "Data Models Basics" },
         { type: "doc", id: "docs/table-models", label: "Table Models" },
         { type: "doc", id: "docs/query-models", label: "Query Models" },
+        { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
         {
           type: "category",
-          label: "Model Fields",
+          label: "Parameter Fields",
           items: [
-            { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
             { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
+            { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
+            { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimension Selection" },
+            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metric Selection" },
+            { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
           ]
         },
         { type: "doc", id: "docs/data-types", label: "Data Types" },
@@ -374,16 +378,6 @@ module.exports = {
       label: "Advanced Topics",
       items: [
         { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
-        {
-          type: "category",
-          label: "Parameters Use Cases",
-          items: [
-            { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
-            { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
-            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
-            { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
-          ]
-        },
         { type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
         "docs/faqs/how-holistics-handles-joins",
         "docs/faqs/fan-out-issue",
