@@ -3,15 +3,9 @@ title: "Dynamic Metrics Selection"
 description: "Learn how to create measures that adapt based on context or user input"
 ---
 
-:::tip knowledge checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Expression](/as-code/reference/expression)
-:::
+## Introduction
 
-## Overview
-
-Dynamic metrics allow you to create flexible metrics that can change their calculation method or aggregation based on context, user input, or other variables.
+Using [param fields](/docs/modeling/param-fields), we can build charts with dropdown that allow users to change the metric dynamically.
 
 <VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4" />
 

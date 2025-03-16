@@ -5,14 +5,123 @@ description: "Learn how to use parameter fields to make your models more flexibl
 
 # Parameter Fields
 
-Parameter fields are special fields that enable dynamic behavior in your data models and dataset explorations. 
+## Introduction
 
-Unlike [dimensions & measures](/docs/model-fields) which contain actual data and appear in result sets, parameter fields are designed specifically to receive user input and influence how your data is processed or displayed.
+**Parameter fields** (aka param fields) are special type of fields defined at the model. Param field act as variables to **carry user inputs from dashboard controls to the model's query definitions**, thus in turn change the chart results.
 
-## What Are Parameter Fields?
+Unlike [dimensions & measures](/docs/model-fields) which contain actual data, parameter fields act as variables that:
+- Accept user inputs through dashboard filters or visualization conditions
+- Pass these values into your model's query definitions (SQL or AQL)
+- Create dynamic content (charts) based on user's selection
 
-Parameter fields act as variables that can receive values from user inputs (either through dashboard filters or visualization conditions) and pass these values into SQL definitions or AQL expressions. This creates dynamic content that adapts based on user choices without requiring changes to the underlying model.
+<!-- 
+#TODO: Insert diagram
+-->
 
+
+## How it works
+
+To use param fields, we:
+1. Define param fields in model (can be table model or query model)
+2. Reference to param fields in model's query, dimension or measure's definitions
+3. Bind dashboard's filter to model's param fields
+
+### Define Param Field
+
+Add a parameter field to your model using this syntax:
+
+```jsx
+Model my_model {
+
+  dimension xxx { ... }
+  measure yyy { ... }
+
+// highlight-start
+  param my_param {
+    label: 'Parameter Label'     // How it appears in the UI
+    type: 'text'                             // Data type (text, number, datetime)
+    description: 'What this parameter does'   // Helps other users understand the purpose
+    allowed_values: ['value1', 'value2']    // Optional: restrict to specific values
+  }
+// highlight-end
+}
+```
+
+Available parameter types:
+- `text`: For string values
+- `number`: For numeric inputs
+- `datetime`: For date and time values
+- `boolean`: For true/false options
+
+### Reference Param Fields in Model
+
+You can reference param fields in your model's query or dimension formulas.
+
+```ts title="Inject param fields to query model"
+Model my_model {
+  type: 'query'
+
+  param my_param { ... }
+
+  query: @sql
+    SELECT *
+    FROM your_table
+// highlight-next-line
+    WHERE category = {% filter(my_param) %} category {% end %}
+  ;;
+}
+```
+
+```ts title="Inject param fields in field's definitions"
+Model users {
+  dimension age_group { ... }
+  dimension gender { ... }
+
+  param dim_selector {
+    type: 'text'
+    description: 'Select Dimension'
+    allowed_values: ['age_group', 'gender']
+  }
+
+  dimension dynamic_field {
+    type: 'text'
+// highlight-start
+    definition: @aql case(
+      when: 'age_group' in my_model.dim_selector, then: my_model.age_group,
+      when: 'gender' in my_model.dim_selector, then: my_model.gender
+    );
+// highlight-end
+
+  }
+}
+```
+
+### Apply Param Fields at Dashboard
+
+In a dashboard, create a filter and bind it to the model's param field.
+
+```aml
+Dashboard sales {
+ 
+  block f1: FilterBlock {
+    label: 'Select Dimension'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: my_dataset
+      // highlight-next-line
+      field: ref('users', 'dim_selector')
+    }
+    default {
+      operator: 'is'
+      value: ['value1']
+    }
+  }
+
+  block f2: VizBlock {
+
+  }
+}
+```
 
 ## Key Use Cases
 
@@ -59,81 +168,6 @@ Parameter fields can control the filtering conditions applied to your data:
 - **Contextual filtering**: Apply different business rules based on selected parameters
 
 For detailed implementation, see [Dynamic Explore Conditions](/docs/modeling/dynamic-conditions).
-
-## How to Create Parameter Fields
-
-### Step 1: Choose the Right Model
-
-Parameter fields can be created in either:
-- **Table Models**: For most use cases
-- **Query Models**: Especially when implementing [Dynamic Query Models](/docs/query-parameters)
-
-:::tip
-If your use case is specifically for [Dynamic Query Models](/docs/query-parameters), create the parameter field directly in the Query Model where it will be used.
-:::
-
-### Step 2: Define the Parameter Field
-
-In your model file, add a parameter field using the `param` syntax:
-
-```jsx
-Model your_model {
-  type: 'table' // or 'query'
-  // other model properties...
-  
-  param your_parameter_name {
-    label: 'User-friendly Parameter Name'
-    type: 'text' // or 'number', 'datetime', etc.
-    description: 'Description of what this parameter does'
-    
-    allowed_values: ['option1', 'option2', 'option3'] // optional
-  }
-  
-  // other fields...
-}
-```
-
-### Step 3: Use the Parameter in Your Model
-
-Depending on your use case, you can reference the parameter in:
-
-- **SQL definitions** (for Dynamic Query Models):
-  ```ts
-  Model your_model {
-    type: 'query'
-    query: @sql
-      SELECT *
-      FROM your_table
-      WHERE category = {% filter(your_parameter_name) %} category {% end %}
-    ;;
-    param your_parameter_name { }
-  }
-  ```
-
-- **Field definitions** (for Dynamic Dimensions/Measures):
-  ```ts
-  Model your_model {
-    type: 'table'
-
-    dimension field_a { }
-    dimension field_b { }
-
-    param your_parameter_name { 
-        type: 'text'
-        description: 'Description of what this parameter does'
-        allowed_values: ['option1', 'option2'] // optional
-    }
-
-    dimension dynamic_field {
-      type: 'text'
-      definition: @aql case(
-        when: 'option1' in your_model.your_parameter_name, then: your_model.field_a,
-        when: 'option2' in your_model.your_parameter_name, then: your_model.field_b
-      )
-      ;
-    }
-  }
-  ```
 
 ## Best Practices
 

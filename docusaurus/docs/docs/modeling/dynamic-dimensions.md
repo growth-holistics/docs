@@ -3,13 +3,9 @@ title: "Dynamic Dimensions Selection"
 description: "Learn how to create dimensions that change based on context or user input"
 ---
 
-:::tip Knowledge Checkpoint
-To better understand this documentation, familiarize yourself with these concepts: [Parameter Fields](/docs/modeling/param-fields) and [AQL Expression](/as-code/reference/expression).
-:::
+## Introduction
 
-## Overview
-
-Dynamic dimensions allow you to create flexible fields that can change their behavior or calculation based on context, user input, or other variables.
+Using [Parameter Fields](/docs/modeling/param-fields), we can create a chart with a dropdown input that allows users to change the chart's dimension dynamically.
 
 <VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-dim-20241219-510.mp4" />
 
