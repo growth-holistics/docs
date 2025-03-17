@@ -3,6 +3,13 @@ title: "Dynamic Dimensions Selection"
 description: "Learn how to create dimensions that change based on context or user input"
 ---
 
+:::tip knowledge checkpoint
+A grasp of these concepts will help you understand this documentation better:
+- [Parameter Fields](/docs/modeling/param-fields)
+- [AQL Expression](/as-code/reference/expression)
+- [Dimension](/docs/model-fields#dimensions)
+:::
+
 ## Introduction
 
 Using [Parameter Fields](/docs/modeling/param-fields), we can create a chart with a dropdown input that allows users to change the chart's dimension dynamically.
@@ -11,7 +18,7 @@ Using [Parameter Fields](/docs/modeling/param-fields), we can create a chart wit
 
 ## Dynamic Dimension Selection
 
-Assuming that you have a model `users_model` with country, city and user gender. You want to build a dashboard that let user pick which dimension to break down by.
+Assuming that you have a model `users_model` with `country_name`, `city_name`, and `gender` dimensions. You want to build a dashboard that let user pick which dimension to break down by.
 
 In the video, you want your metric to be dynamically broken down by `Countries`, `Cities`, and `Genders`
 
@@ -103,64 +110,64 @@ In the dashboard filter, you can use `Dimension Selector` Parameter Field to dyn
 ## Advanced: Dimension selection across multiple models
 
 If the list of dimensions spread across multiple models:
-- Create a separate model to contain the `param`
-- Define the breakdown_dimension at the dataset level
 
+1. **Create a separate model to contain the `param`**
+  ```tsx
+    Model param_model {
+    type: 'query'
 
-```ts
-Model param_model {
-  type: 'query'
+    query: @sql select 1 ;;
 
-  query: @sql select 1 ;;
-
-  //highlight-start
-  // Parameter to allow users to choose which dimension to use dynamically
-  param dim_choice {
-    label: 'Dimension Choice'
-    type: 'text'
-    allowed_values: ['Countries', 'Cities', 'Gender']
-  }
-  //highlight-end
-}
-
-Dataset ecommerce {
-  // highlight-next-line
-  models: [countries, cities, users, orders, param_model] // Include param_model to dataset
-
-  relations: [
-    relationship(orders.user_id > users.id, true),
-    relationship(users.city_id > cities.id, true),
-    relationship(users.country_code > countries.code, true),
-  ]
-
-  // Define dynamic dimension at dataset
-  //highlight-start
-  dimension breakdown_dim {
-    label: 'Dynamic Breakdown Dimension'
-    type: 'text'
-
-    model: users // Specify the model that the dynamic dimension belongs to
-    
     //highlight-start
-    // List of dimensions come from 3 different models: countries, cities, and users.
-    definition: @aql case(
-      when: 'Countries' in param_model.dim_choice
-      , then: countries.name
-
-      , when: 'Cities' in param_model.dim_choice
-      , then: cities.name
-
-      , when: 'Gender' in param_model.dim_choice
-      , then: users.gender
-    ) ;;
+    // Parameter to allow users to choose which dimension to use dynamically
+    param dim_choice {
+      label: 'Dimension Choice'
+      type: 'text'
+      allowed_values: ['Countries', 'Cities', 'Gender']
+    }
     //highlight-end
   }
-}
-```
+  ```
+2. **Add the `param_model` to the Dataset and define the `breakdown_dimension` at the dataset level**
+  
+  ```tsx
+  Dataset ecommerce {
+    // highlight-next-line
+    models: [countries, cities, users, orders, param_model] // Include param_model to dataset
 
-<VideoPlayer src="https://cdn.holistics.io/product/modeling-explore-dynamic-multi-dim-20250314-708.mp4" />
+    relations: [
+      relationship(orders.user_id > users.id, true),
+      relationship(users.city_id > cities.id, true),
+      relationship(users.country_code > countries.code, true),
+    ]
 
-<!-- <VideoPlayer src="https://cdn.holistics.io/product/modeling-create-filter-dynamic-multi-dim-20250314-709.mp4" /> -->
+    // Define dynamic dimension at dataset
+    //highlight-start
+    dimension breakdown_dim {
+      label: 'Dynamic Breakdown Dimension'
+      type: 'text'
+
+      model: users // Specify the model that the dynamic dimension belongs to
+      
+      //highlight-start
+      // List of dimensions come from 3 different models: countries, cities, and users.
+      definition: @aql case(
+        when: 'Countries' in param_model.dim_choice
+        , then: countries.name
+
+        , when: 'Cities' in param_model.dim_choice
+        , then: cities.name
+
+        , when: 'Gender' in param_model.dim_choice
+        , then: users.gender
+      ) ;;
+      //highlight-end
+    }
+  }
+  ```
+
+
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-create-filter-dynamic-multi-dim-20250314-709.mp4" />
 
 
 #### Understanding the `model` property in Dataset Dimensions

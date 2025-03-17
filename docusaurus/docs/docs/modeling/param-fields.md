@@ -30,7 +30,7 @@ To use param fields, we:
 
 Add a parameter field to your model using this syntax:
 
-```jsx
+```tsx
 Model my_model {
 
   dimension xxx { ... }
@@ -58,7 +58,7 @@ Available parameter types:
 
 You can reference param fields in your model's query or dimension formulas.
 
-```ts title="Inject param fields to query model"
+```tsx title="Inject param fields to query model"
 Model my_model {
   type: 'query'
 
@@ -73,7 +73,7 @@ Model my_model {
 }
 ```
 
-```ts title="Inject param fields in field's definitions"
+```tsx title="Inject param fields in field's definitions"
 Model users {
   dimension age_group { ... }
   dimension gender { ... }
@@ -101,7 +101,7 @@ Model users {
 
 In a dashboard, create a filter and bind it to the model's param field.
 
-```aml
+```tsx
 Dashboard sales {
  
   block f1: FilterBlock {
