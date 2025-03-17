@@ -1,9 +1,6 @@
 ---
 title: "Dimensions & Measures"
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import Admonition from '@theme/Admonition';
 
 
 ## Introduction
@@ -13,7 +10,8 @@ Each data model in Holistics has two types of field:
 - **Dimensions**: These are **non-aggregated fields** in a model which can refer directly to the underlying table's columns, or is created using non-aggregate functions to transform other dimensions.
 - **Measures**: These are created by using **aggregate functions** (SUM, COUNT, etc) and do not need to pre-define grouping dimension. Instead, the grouping will be added dynamically to the generated SQL when you combine Dimensions and Measures.
 
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="3006" height="1244" /> -->
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="3006" height="1244" />
+
 :::info
 In the Business Intelligence (BI) world, the words “metric” and “measure” are often used interchangeably. Some BI tools use the term “metric”, while others use “measure”. However, in general, these terms are intended to convey the same meaning. This makes sense, as the word “metric” is derived from the Greek word “metron”, which translates to “a means of measure”.
 
@@ -210,110 +208,8 @@ COUNT(
 
 ## Advanced Use Case
 
-### Dynamic Dimension Selection
+If you need to set up Dynamic Dimensions and Measures Selection in your dashboard, please refer to the following documentation:
 
-<VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-dim-20241219-510.mp4" />
-
-Assuming that you have a model with two dimensions: `dim1` and `dim2`, and you want to use a dashboard filter to dynamically choose `dim1` or `dim2` to include in your calculation. This can be implemented using Query Parameter and AQL Expression
-
-In the video, you want your metric to be dynamically broken down by Countries, Cities, and Genders
-
-<VideoPlayer src="https://cdn.holistics.io/product/aql-dynamic-dim-selection-20241219-507.mp4" />
-
-First, create a Param field in the model. Then, use AQL to create a Dimension that dynamically switches based on the user's selection through a Dashboard filter.
-
-```typescript
-// This is a model with a dynamic dimension set via a parameter
-Model users_model {
-  dimension country_name { }
-  dimension city_name { }
-  dimension gender { }
-  
-  // Parameter to allow users to choose which dimension to use dynamically
-  param dim_selector {
-    label: 'Dimension Selector'
-    type: 'text'
-    allowed_values: ['Countries', 'Cities', 'Gender']
-  }
-
-  // Dynamic dimension that changes based on the selected parameter value
-  dimension breakdown_dim {
-    label: 'Dynamic Breakdown Dimension'
-    type: 'text'
-    definition: @aql case(
-      when: 'Countries' in dynamic_model.dim_choice
-      , then: dynamic_model.country_name
-
-      , when: 'Cities' in dynamic_model.dim_choice
-      , then: dynamic_model.city_name
-
-      , when: 'Gender' in dynamic_model.dim_choice
-      , then: dynamic_model.gender
-    ) ;;
-  }
-}
-```
-
-
-### Dynamic Metrics Selection
-
-<VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4" />
-
-Similar to dynamic dimension selection, you can also use Param Field to switch the metrics displayed in the visualization.
-
-<VideoPlayer src="https://cdn.holistics.io/product/aql-dynamic-metrics-selection-20241217-503.mp4" />
-
-```typescript
-// A model used to store parameters (you don't need to define any dimensions or metrics)
-Model param_model {
-
-  // Parameter to allow users to select a specific metric dynamically
-  param metric_selection {
-    label: 'Metric Selection'
-    type: 'text'
-    allowed_values: ['Revenue', 'Total Orders', 'Total Users']
-  }
-}
-
-Dataset ecommerce {
-  // Include both your core models and param_model in the dataset to enable dynamic adjustments to dimensions, metrics, or conditions using parameters from param_model
-  models: [ your_models, param_model ]
-  relationships: [ ]
-
-  metric revenue {
-    label: 'Revenue'
-    type: 'number'
-    definition: @aql sum(order_items, order_items.quantity * products.price) ;;
-  }
-
-  metric total_orders {
-    label: 'Total Orders'
-    type: 'number'
-    definition: @aql count(orders.id) ;;
-  }
-
-  metric total_users {
-    label: 'Total Users'
-    type: 'number'
-    definition: @aql count(users.id) ;;
-  }
-
-  // Dynamic metric that adjusts based on user selection from param_model.metric_selection
-  metric dynamic_metric {
-    label: 'Dynamic Metric'
-    type: 'number'
-    definition: @aql
-      case(
-        when: 'Revenue' in param_model.metric_selection
-        , then: revenue
-
-        , when: 'Total Orders' in param_model.metric_selection
-        , then: total_orders
-
-        , when: 'Total Users' in param_model.metric_selection
-        , then: total_users
-      )
-     ;;
-  }
-} 
-```
+- [Parameter Fields](/docs/modeling/param-fields)
+- [Dynamic Dimensions Selection](/docs/modeling/dynamic-dimensions)
+- [Dynamic Metrics Selection](/docs/modeling/dynamic-measures)
