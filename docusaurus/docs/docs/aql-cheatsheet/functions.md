@@ -111,6 +111,9 @@ users
 
 [group (AQL Doc)](/as-code/reference/group)
 
+<!-- keywords
+where, filter, case when
+-->
 ## filter()
 
 ### Syntax
@@ -298,6 +301,9 @@ bottom(5, users.name, by: count(orders.id))
 
 [bottom (AQL Doc)](/as-code/reference/bottom)
 
+<!-- keywords
+where, filter, case when
+-->
 ## where()
 
 ### Syntax
@@ -572,7 +578,7 @@ Calculates a running total of a metric along specified dimensions from the start
 
 ### Tags
 
-Function, Metric Function, Time-based Function
+Function, Metric Function, Time-based Function, Cumulative Calculation
 
 ### Examples
 
@@ -601,6 +607,9 @@ running_total(orders.total_orders, orders.created_at, keep_filters: false)
 [running_total (AQL Doc)](/as-code/reference/running-total)
 
 
+<!-- keywords
+year-to-date, month-to-date, quarter-to-date, cumulative, running total, period calculation, time slice
+-->
 ## period_to_date()
 
 ### Syntax
@@ -621,7 +630,7 @@ Note: "Current date" refers to the last date in the context of the current row, 
 
 ### Tags
 
-Function, Metric Function, Time-based Function
+Function, Metric Function, Time-based Function, Cumulative Calculation
 
 ### Examples
 
@@ -681,7 +690,7 @@ orders.total_orders
 ### Inputs
 - metric (Any: required): The metric to calculate within the custom period.
 - time_dimension (Dimension: required): A pre-defined datetime/date dimension used for matching periods in the time range to the period in the dimension.
-- time_range (Datetimeliteral: required): A datetime literal that specifies the exact time range, e.g., `@2022-04-01`, `@2022`, `@(last 2 weeks)`.
+- time_range (Datetime: required): A datetime literal that specifies the exact time range, e.g., `@2022-04-01`, `@2022`, `@(last 2 weeks)`.
 
 ### Output
 - Any: The input metric calculation for the specified custom period.
@@ -690,6 +699,9 @@ orders.total_orders
 [exact_period (AQL Doc)](/as-code/reference/exact-period)
 
 
+<!-- keywords
+time shift, period comparison, offset, time travel, relative analysis, time translation, comparative period
+-->
 ## relative_period()
 
 ### Syntax
@@ -733,6 +745,9 @@ orders.total_orders
 [relative_period (AQL Doc)](/as-code/reference/relative-period)
 
 
+<!-- keywords
+rolling window, last n periods, recent history, time series, moving calculation, period analysis, sliding window
+-->
 ## trailing_period()
 
 ### Syntax
@@ -753,7 +768,7 @@ Note: "Current period" refers to the month/period in the context of the current 
 
 ### Tags
 
-Function, Metric Function, Time-based Function
+Function, Metric Function, Time-based Function, Cumulative Calculation
 
 ### Examples
 
@@ -919,7 +934,7 @@ window_sum(aggregation_expression, [range], [order: order_expression, ...], [par
 Returns the sum of values in rows within a specified range relative to the current row.
 
 ### Tags
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation
 
 ### Examples
 ```tsx title="Calculate the running total of user count"
@@ -977,7 +992,7 @@ Returns the count of values in rows within a specified range relative to the cur
 
 ### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation
 
 ### Examples
 ```tsx title="Calculate the running count of gold membership"
@@ -1028,7 +1043,7 @@ Returns the min of rows in a range relative to the current row.
 
 ### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation
 
 ### Examples
 ```tsx title="Calculate the running minimum user count"
@@ -1084,7 +1099,7 @@ Returns the maximum value in rows within a specified range relative to the curre
 
 ### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation
 
 ### Examples
 ```tsx title="Calculate the running maximum user count"
@@ -1141,7 +1156,7 @@ Returns the average of values in rows within a specified range relative to the c
 
 ### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation
 
 ### Examples
 ```tsx title="Calculate the running average of total order value"
@@ -1343,6 +1358,9 @@ orders
 [count (AQL Doc)](/as-code/reference/aggregator-functions#count)
 
 
+<!-- keywords
+where, filter, case when
+-->
 ## count_if()
 
 ### Syntax
@@ -1354,14 +1372,9 @@ count_if([table], condition)
 Counts the total rows from one table that satisfy the given condition.
 
 ### Tags
-Function, Aggregate Function
+Function, Aggregate Function, Condition
 
 ### Examples
-```tsx title="Count orders where delivery country is USA"
-orders
-| count_if(orders.delivery_country == 'USA')
-```
-
 <!-- description
 You can alternatively use `filter` before applying `count` or use `where` after `count` to achieve the same result:
 
@@ -1377,6 +1390,11 @@ orders
 | where(orders.delivery_country == 'USA')
 ```
 -->
+```tsx title="Count orders where delivery country is USA"
+orders
+| count_if(orders.delivery_country == 'USA')
+```
+
 ```tsx title="Filtered Count shipped orders"
 orders
 | count_if(orders.status == 'shipped')
@@ -1812,7 +1830,9 @@ orders
 ### Learn more
 [varp (AQL Doc)](/as-code/reference/aggregator-functions#varp)
 
-
+<!-- keywords
+where, filter, case when
+-->
 ## case()
 
 ### Syntax
@@ -1827,7 +1847,7 @@ Returns the value associated with the first condition that evaluates to true. No
 
 ### Tags
 
-Function, Logical Function
+Function, Logical Function, Condition
 
 ### Examples
 ```tsx title="Categorize based on user gender"
@@ -1850,6 +1870,9 @@ case(
 [case (AQL Doc)](/as-code/reference/logical-functions#case-when)
 
 
+<!-- keywords
+where, filter, case when
+-->
 ## and()
 
 ### Syntax
@@ -1864,7 +1887,7 @@ Returns true only when all specified conditions are true.
 
 ### Tags
 
-Function, Logical Function
+Function, Logical Function, Condition
 
 ### Examples
 
@@ -1881,6 +1904,10 @@ and(products.id >= 2, products.id <= 8)
 ### Learn more
 [and (AQL Doc)](/as-code/reference/logical-functions#and)
 
+
+<!-- keywords
+where, filter, case when
+-->
 ## or()
 
 ### Syntax
@@ -1895,7 +1922,7 @@ Returns true when at least one of the specified conditions is true.
 
 ### Tags
 
-Function, Logical Function
+Function, Logical Function, Condition
 
 ### Inputs
 - condition (Truefalse: required, repeatable): The conditions to OR together.
@@ -1913,6 +1940,10 @@ or(products.id <= 2, products.id >= 8)
 [or (AQL Doc)](/as-code/reference/logical-functions#or)
 
 
+
+<!-- keywords
+where, filter, case when
+-->
 ## not()
 
 ### Syntax
@@ -1927,7 +1958,7 @@ Logical NOT takes a single truefalse expression and returns true when the expres
 
 ### Tags
 
-Function, Logical Function
+Function, Logical Function, Condition
 
 ### Examples
 
@@ -1944,6 +1975,10 @@ not(is(products.id, null))
 ### Learn more
 [not (AQL Doc)](/as-code/reference/logical-functions#not)
 
+
+<!-- keywords
+timestamp, unix time, seconds since epoch, time conversion, posix time, absolute time
+-->
 ## epoch()
 
 ### Syntax
@@ -1978,6 +2013,9 @@ epoch(@2022-01-03)
 
 - Number: Unix timestamp representing seconds since '1970-01-01 00:00:00' UTC.
 
+<!-- keywords 
+daily, day start, day truncate, day alignment, first moment of day, daily analysis
+-->
 ## day()
 
 ### Syntax
@@ -2017,6 +2055,9 @@ orders.created_at | day()
 - Datetime Dimension: Truncated to the first moment of the day
 
 
+<!-- keywords
+weekly, week start, week alignment, beginning of week, weekly analysis, week truncate
+-->
 ## week()
 
 ### Syntax
@@ -2055,6 +2096,10 @@ orders.created_at | week()
 
 - Datetime Dimension: Truncated to the first moment of the week
 
+
+<!-- keywords
+monthly, month start, month alignment, first of month, monthly analysis, month truncate
+-->
 ## month()
 
 ### Syntax
@@ -2093,6 +2138,10 @@ orders.created_at | month()
 
 - Datetime Dimension: Truncated to the first moment of the month
 
+
+<!-- keywords
+quarterly, quarter start, quarter alignment, quarterly analysis, quarterly reporting, quarter truncate
+-->
 ## quarter()
 
 ### Syntax
@@ -2131,6 +2180,9 @@ orders.created_at | quarter()
 
 - Datetime Dimension: Truncated to the first moment of the quarter
 
+<!-- keywords
+yearly, annually, year start, year alignment, annual analysis, beginning of year, year truncate
+-->
 ## year()
 
 ### Syntax
@@ -2169,6 +2221,10 @@ orders.created_at | year()
 
 - Datetime Dimension: Truncated to the first moment of the year
 
+
+<!-- keywords
+hourly, hour start, hour alignment, time of day, hour truncate, hourly analysis
+-->
 ## hour()
 
 ### Syntax
@@ -2207,6 +2263,10 @@ orders.created_at | hour()
 
 - Datetime Dimension: Truncated to the first moment of the hour
 
+
+<!-- keywords
+minute start, minute alignment, precise time, minute truncate, time granularity
+-->
 ## minute()
 
 ### Syntax
@@ -2245,6 +2305,10 @@ orders.created_at | minute()
 
 - Datetime Dimension: Truncated to the first moment of the minute
 
+
+<!-- keywords
+time granularity, time rounding, period start, time alignment, granular truncate
+-->
 ## date_trunc()
 
 ### Syntax
@@ -2286,6 +2350,9 @@ date_trunc(orders.created_at, 'year')
 
 - Datetime Dimension: Truncated to the beginning of the specified part
 
+<!-- keywords
+time component, time breakdown, time analysis, date component, time parsing
+-->
 ## date_part()
 
 ### Syntax
@@ -2325,6 +2392,9 @@ date_part('month', orders.created_at)
 
 - Number: Integer representing the specified part of the date
 
+<!-- keywords
+year number, calendar year, year extract, yearly tracking, year identifier, date component
+-->
 ## year_num()
 
 ### Syntax
@@ -2363,6 +2433,10 @@ orders.created_at | year_num()
 
 - Number: Numeric representation of the year
 
+
+<!-- keywords
+quarter number, calendar quarter, quarter extract, quarterly tracking, quarter identifier, date component
+-->
 ## quarter_num()
 
 ### Syntax
@@ -2401,6 +2475,10 @@ orders.created_at | quarter_num()
 
 - Number: Quarter number (1-4)
 
+
+<!-- keywords
+month number, calendar month, month extract, monthly tracking, month identifier, date component
+-->
 ## month_num()
 
 ### Syntax
@@ -2439,6 +2517,10 @@ orders.created_at | month_num()
 
 - Number: Month number (1-12)
 
+
+<!-- keywords
+week number, calendar week, week of year, weekly tracking, week identifier, date component
+-->
 ## week_num()
 
 ### Syntax
@@ -2477,6 +2559,9 @@ orders.created_at | week_num()
 
 - Number: Week number of the year (1-53)
 
+<!-- keywords
+day of week number, weekday number, day extract, calendar day, week component, day identifier, weekday tracking
+-->
 ## dow_num()
 
 ### Syntax
@@ -2515,6 +2600,12 @@ orders.created_at | dow_num()
 
 - Number: Day of week number (0-6)
 
+### Aliases
+dayofweek_num()
+
+<!-- keywords
+day number, calendar day, day of month, daily tracking, day extract, date component
+-->
 ## day_num()
 
 ### Syntax
@@ -2553,6 +2644,10 @@ orders.created_at | day_num()
 
 - Number: Day of month number (1-31)
 
+
+<!-- keywords
+hour number, time tracking, hour extract, hourly breakdown, clock hour, time component
+-->
 ## hour_num()
 
 ### Syntax
@@ -2591,6 +2686,10 @@ orders.created_at | hour_num()
 
 - Number: Hour number (0-23)
 
+
+<!-- keywords
+minute number, minute extract, time precision, minute breakdown, clock minute, time component
+-->
 ## minute_num()
 
 ### Syntax
@@ -2629,6 +2728,10 @@ orders.created_at | minute_num()
 
 - Number: Minute number (0-59)
 
+
+<!-- keywords
+second number, second extract, time precision, second breakdown, clock second, time component
+-->
 ## second_num()
 
 ### Syntax
@@ -2667,6 +2770,10 @@ orders.created_at | second_num()
 
 - Number: Second number (0-59)
 
+
+<!-- keywords
+time difference, duration, interval, time span, period calculation, time distance, comparative time
+-->
 ## date_diff()
 
 ### Syntax
