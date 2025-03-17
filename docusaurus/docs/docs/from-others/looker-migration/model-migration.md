@@ -55,27 +55,27 @@ Dataset products {
 ### Step 2: Create Datasets
 
 1. Organize your datasets into separate files:
-```
-📁 datasets/
-  📄 orders.dataset.aml
-  📄 products.dataset.aml
-  📄 users.dataset.aml
-```
+  ```
+  📁 datasets/
+    📄 orders.dataset.aml
+    📄 products.dataset.aml
+    📄 users.dataset.aml
+  ```
 
 2. For each explore in your Looker model, create a corresponding dataset following the [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration).
 
 ### Step 3: Handle Common Configurations
 
 1. **Connection**: Set in each dataset
-```tsx
-// Looker
-connection: "warehouse"
+  ```tsx
+  // Looker
+  connection: "warehouse"
 
-// Holistics - set in each dataset
-Dataset orders {
-  data_source_name: 'warehouse'
-}
-```
+  // Holistics - set in each dataset
+  Dataset orders {
+    data_source_name: 'warehouse'
+  }
+  ```
 
 2. **Access Control**: Unlike Looker's access_grants in model files, Holistics provides several permission options that are configured through the UI:
 

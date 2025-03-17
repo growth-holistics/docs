@@ -38,11 +38,36 @@ A key distinction between Looker and Holistics lies in how they handle joins. Ho
 
 1. Open your Looker explore file
 2. Create a new Holistics [dataset](/as-code/aml/dataset)
-3. Identify all views and their relationships
+3. Create dataset object inside dataset file `Dataset name { }`
+4. Identify the connection name, all views, and their relationships
 
-### Step 2: Define Models
+### Step 2: Add Data Source Name to Your Dataset
 
-1. List all models used in the explore:
+Unlike Looker where connections are defined at the model level, Holistics requires explicitly specifying the data source for each dataset. Check the `connection` property in your Looker model file and add it to your Holistics dataset:
+
+```tsx title="Looker model file"
+connection: "warehouse"  // Defined once at model level
+include: "views/*.view"
+
+explore: ecommerce {
+  view_name: order_items
+  join: products { ... }
+  join: orders { ... }
+}
+```
+
+```tsx title="Holistics dataset file"
+Dataset ecommerce {
+  data_source_name: 'warehouse'  // Required in each dataset
+}
+```
+
+For more details on connection differences, see [Conceptual Differences: Data Source Connection](/docs/from-others/looker-migration/conceptual-differences#data-source-connection).
+
+### Step 3: Define Models
+
+List all models used in the explore:
+
 ```tsx
 // Looker
 explore: ecommerce {
@@ -61,7 +86,7 @@ Dataset ecommerce {
 }
 ```
 
-### Step 3: Convert Joins to Relationships
+### Step 4: Convert Joins to Relationships
 
 From the Looker explore below, we can identify:
 - 5 views that will become models in Holistics: `order_items`, `products`, `orders`, `merchants`, and `users`
@@ -126,7 +151,7 @@ Dataset ecommerce {
 }
 ```
 
-### Step 4: Handle Access Control
+### Step 5: Handle Access Control
 
 **In Looker**
 
@@ -143,7 +168,7 @@ access_filter: {
 Use Holistics [Row-level Permission](/docs/access-control/row-level-permission) instead
 
 
-### Step 5: Test and Validate
+### Step 6: Test and Validate
 
 1. Test common field combinations
 2. Verify join paths are correct

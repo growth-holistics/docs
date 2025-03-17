@@ -73,7 +73,30 @@ Model active_users {
 }
 ```
 
-### Step 3: Migrate Fields
+### Step 3: Add Data Source Name to Your Models
+
+Unlike Looker where connections are defined at the model level, Holistics requires explicitly specifying the data source for each model. Check the `connection` property in your Looker model file and add it to your Holistics model:
+
+```tsx title="Looker model file"
+connection: "warehouse"  // Defined once at model level
+include: "views/*.view"
+
+explore: order_items {
+  join: products { ... }
+  join: orders { ... }
+}
+```
+
+```tsx title="Holistics model file"
+Model order_items {
+  data_source_name: 'warehouse'  // Required in each model
+}
+```
+
+For more details on connection differences, see [Conceptual Differences: Data Source Connection](/docs/from-others/looker-migration/conceptual-differences#data-source-connection).
+
+
+### Step 4: Migrate Fields
 
 After setting up the model structure, migrate the fields following these dedicated guides:
 - For dimensions, follow the [migrating dimension guide](/docs/from-others/looker-migration/dimension-migration)
@@ -81,7 +104,7 @@ After setting up the model structure, migrate the fields following these dedicat
 
 These guides provide detailed instructions for converting different types of fields and their properties.
 
-### Step 4: Handle Persistence (for derived views)
+### Step 5: Handle Persistence (for derived views)
 
 **In Looker**, persistence is configured within the derived table:
 
