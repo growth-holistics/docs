@@ -4,9 +4,6 @@ description: "How to use AML Extend to conveniently build multiple PreAggregates
 sidebar_label: "Build multiple PreAggregates"
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 ## Introduction
 
 When setting up [Aggregate Awareness](/docs/aggregate-awareness/quick-start), it is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines. For example:

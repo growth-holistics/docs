@@ -2,9 +2,6 @@
 title: "Development Workflow"
 description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Development workspace](/docs/development/aml-studio)

@@ -2,9 +2,6 @@
 title: "Drill Down"
 description: "Seamlessly explore what makes up this value at a more granular level. "
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::warning COMING SOON
 This feature is still under development. Estimated release date is within Q1, 2025.
 :::

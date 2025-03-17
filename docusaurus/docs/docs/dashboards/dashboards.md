@@ -4,9 +4,6 @@ description: "(legacy) Basics to Holistics's dashboards concept"
 slug: /docs/dashboards
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::warning Important
 * Holistics recommends using **[Canvas Dashboard](/docs/canvas-dashboard/intro)**.
 

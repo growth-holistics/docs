@@ -3,9 +3,6 @@ title: "Create Cohort Retention"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Retention Analysis use case"
 image: "https://cdn.holistics.io/product/aql-final-aql-cohort-analysis-20240722-148.png"
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 

@@ -4,9 +4,6 @@ sidebar_label: Development Workspace
 description: Introducing Holistics's development environment
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 
 ## Introduction
 

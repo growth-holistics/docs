@@ -1,9 +1,6 @@
 ---
 title: "Perform Semi-additive Calculation"
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
