@@ -5,6 +5,9 @@ toc_max_heading_level: 2
 ---
 
 
+<!-- keywords
+where, filter, case when
+-->
 ## Text Operators
 
 ### Description
@@ -85,6 +88,9 @@ products.name is not null
 [Text Operators (AQL Doc)](/as-code/reference/operator#text)
 
 
+<!-- keywords
+where, filter, case when
+-->
 ## List Operators
 
 ### Description
@@ -115,6 +121,9 @@ products.name not in ['Dandelion', 'Rock']
 [List Operators (AQL Doc)](/as-code/reference/operator#list)
 
 
+<!-- keywords
+where, filter, case when
+-->
 ## Truefalse Operators
 
 ### Description
@@ -161,6 +170,9 @@ orders.is_paid is not null
 [Truefalse Operators (AQL Doc)](/as-code/reference/operator#truefalse)
 
 
+<!-- keywords
+where, filter, case when
+-->
 ## Number Operators
 
 ### Description
@@ -273,6 +285,9 @@ products.profit / products.cost
 [Number Operators (AQL Doc)](/as-code/reference/operator#number)
 
 
+<!-- keywords
+where, filter, case when
+-->
 ## Datetime Operators
 
 ### Description
