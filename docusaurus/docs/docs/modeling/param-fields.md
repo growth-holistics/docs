@@ -51,7 +51,8 @@ Available parameter types:
 - `text`: For string values
 - `number`: For numeric inputs
 - `datetime`: For date and time values
-- `boolean`: For true/false options
+- `date`: For date values
+- `truefalse`: For true/false options
 
 ### Reference Param Fields in Model
 
