@@ -1,6 +1,7 @@
 ---
 title: "Dynamic Dimensions Selection"
 description: "Learn how to create dimensions that change based on context or user input"
+image: "https://media.holistics.io/vgywya-dynamic-dim-switch.png"
 ---
 
 :::tip knowledge checkpoint
@@ -17,6 +18,8 @@ Using [Parameter Fields](/docs/modeling/param-fields), we can create a chart wit
 <VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-dim-20241219-510.mp4" />
 
 ## Dynamic Dimension Selection
+
+![Dynamic Dimension Selection](https://media.holistics.io/vgywya-dynamic-dim-switch.png)
 
 Assuming that you have a model `users_model` with `country_name`, `city_name`, and `gender` dimensions. You want to build a dashboard that let user pick which dimension to break down by.
 
