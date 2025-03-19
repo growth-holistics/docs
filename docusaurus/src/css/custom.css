@@ -603,10 +603,9 @@ div.table-condensed + table thead tr th {
   width: 100%;
   padding: 0 !important;
   margin-bottom: 0 !important;
-  border-bottom: 3px solid var(--ifm-tabs-color-active-border);
+  border-bottom: 3px solid;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  color: var(--ifm-tabs-color-active);
   font-size: 1.5em;
 }
 

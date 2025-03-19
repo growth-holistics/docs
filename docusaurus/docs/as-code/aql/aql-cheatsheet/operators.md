@@ -19,7 +19,7 @@ Operator, Condition
 
 ### Operators
 
-#### == / is
+#### == ; is
 <!-- Description -->
 Equal to
 <!-- Examples -->
@@ -28,7 +28,7 @@ products.name == 'Dandelion'
 products.name is 'Dandelion'
 ```
 
-#### != / is not
+#### != ; is not
 <!-- Description -->
 Not equal to
 <!-- Examples -->
@@ -184,7 +184,7 @@ Operator, Condition
 
 ### Operators
 
-#### == / is
+#### == ; is
 <!-- Description -->
 Equal to
 <!-- Examples -->
@@ -193,7 +193,7 @@ order_items.discount == 0.5
 order_items.discount is 0.5
 ```
 
-#### != / is not
+#### != ; is not
 <!-- Description -->
 Not equal to
 <!-- Examples -->
@@ -310,7 +310,7 @@ orders.created_at == @2022
 orders.created_at == @(last 7 days)
 ```
 
-#### is / match / matches
+#### is ; match ; matches
 <!-- Description -->
 Include data that are in a time period
 <!-- Examples -->
