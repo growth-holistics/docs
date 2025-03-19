@@ -1,6 +1,7 @@
 ---
 title: "Dynamic Metrics Selection"
 description: "Learn how to create measures that adapt based on context or user input"
+image: "https://media.holistics.io/pvlqaz-dynamic-metric-switch.png"
 ---
 
 :::tip knowledge checkpoint
@@ -17,6 +18,8 @@ Using [param fields](/docs/modeling/param-fields), we can build charts with drop
 <VideoPlayer src="https://cdn.holistics.io/product/aql-demo-dynamic-metrics-20241219-511.mp4" />
 
 ## Dynamic Metrics Selection
+
+![Dynamic Metrics Selection](https://media.holistics.io/pvlqaz-dynamic-metric-switch.png)
 
 Assuming that you have a model with 3 metrics: `total_orders`, `revenue`, and `total_users`. You want to build a dashboard that let user pick which measure to be used in your report.
 
