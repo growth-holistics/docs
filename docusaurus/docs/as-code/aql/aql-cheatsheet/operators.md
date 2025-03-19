@@ -2,6 +2,7 @@
 title: 'AQL Cheatsheet - Operators'
 description: "Quick Reference for AQL Operators"
 toc_max_heading_level: 2
+image: "https://media.holistics.io/if23iy-aql-quick-reference-background-2025031901.png"
 ---
 
 

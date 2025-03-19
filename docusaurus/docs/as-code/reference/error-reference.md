@@ -512,7 +512,7 @@ Consult the documentation for [datetime functions](/as-code/reference/time-intel
 **Description:** The function being called does not exist.
 
 **Solution:**
-Check for typos and refer to the [function cheatsheet](/docs/aql-cheatsheet/functions) for all available functions.
+Check for typos and refer to the [function cheatsheet](/as-code/aql/aql-cheatsheet/functions) for all available functions.
 
 ## ERR-238: Cannot match row with table {#ERR-238}
 **Description:** Similar to [ERR-227](#ERR-227), but with real tables instead of table literals.

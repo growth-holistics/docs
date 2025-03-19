@@ -2,6 +2,7 @@
 title: 'AQL Cheatsheet - Functions'
 description: "Quick Reference for AQL Functions"
 toc_max_heading_level: 3
+image: "https://media.holistics.io/if23iy-aql-quick-reference-background-2025031901.png"
 ---
 <div className="aql-cheatsheet">
 
