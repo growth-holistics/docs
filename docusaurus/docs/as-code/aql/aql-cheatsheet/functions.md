@@ -6,6 +6,9 @@ image: "https://media.holistics.io/if23iy-aql-quick-reference-background-2025031
 ---
 <div className="aql-cheatsheet">
 
+<!-- group-description
+Aggregate functions are functions that group values of multiple rows into a single summary value. They are equivalent to aggregate functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...).
+-->
 ## Aggregate Function
 
 ### count()
@@ -528,7 +531,9 @@ orders
 #### Learn more
 [varp (AQL Doc)](/as-code/reference/aggregator-functions#varp)
 
-
+<!-- group-description
+Condition functions apply condition(s) to modify a measure/metric.
+-->
 ## Condition Function
 
 <!-- keywords
@@ -588,7 +593,9 @@ sum(orders.value)
 [where (AQL Doc)](/as-code/reference/where)
 
 
-
+<!-- group-description
+The Level of Detail (LoD) Functions allow for the control of data calculation granularity by including or excluding specific dimensions or groups.
+-->
 ## Level Of Detail Function
 
 ### of_all()
@@ -744,7 +751,9 @@ min(users.created_at | month())
 
 [dimensionalize (AQL Doc)](/as-code/reference/dimensionalize)
 
-
+<!-- group-description
+Logical functions return value based on some logical conditions.
+-->
 ## Logical Function
 
 <!-- keywords
@@ -893,8 +902,14 @@ not(is(products.id, null))
 [not (AQL Doc)](/as-code/reference/logical-functions#not)
 
 
+<!-- group-description
+Time-based functions adjust the time context of metrics for analytics tasks like cumulative totals, period-to-date calculations, and comparisons with previous periods.
+-->
 ## Time-based Function
 
+<!-- keywords
+cumulative sum, cumulative average, cumulative avg, cumulative min, cumulative minimum, cumulative max, cumulative maximum, progressive total, running accumulation, incremental sum, cumulative aggregation, sequential total, accumulated value, continuous sum
+-->
 ### running_total()
 
 #### Syntax
@@ -943,7 +958,7 @@ running_total(orders.total_orders, orders.created_at, keep_filters: false)
 
 
 <!-- keywords
-year-to-date, month-to-date, quarter-to-date, cumulative, running total, period calculation, time slice
+year-to-date, month-to-date, quarter-to-date, period calculation, time slice, cumulative sum, cumulative average, cumulative avg, cumulative min, cumulative minimum, cumulative max, cumulative maximum, progressive total, running accumulation, incremental sum, cumulative aggregation, sequential total, accumulated value, continuous sum, running total
 -->
 ### period_to_date()
 
@@ -1081,7 +1096,7 @@ orders.total_orders
 
 
 <!-- keywords
-rolling window, last n periods, recent history, time series, moving calculation, period analysis, sliding window
+rolling window, last n periods, recent history, time series, moving calculation, period analysis, sliding window, cumulative sum, cumulative average, cumulative avg, cumulative min, cumulative minimum, cumulative max, cumulative maximum, progressive total, running accumulation, incremental sum, cumulative aggregation, sequential total, accumulated value, continuous sum, running total
 -->
 ### trailing_period()
 
@@ -1128,6 +1143,9 @@ count(orders.id)
 [trailing_period (AQL Doc)](/as-code/reference/trailing_period)
 
 
+<!-- group-description
+Time intelligence functions adjust the time context of data for tasks like cumulative totals, period-to-date metrics, and time-based comparisons.
+-->
 ## Time Intelligence Function
 
 <!-- keywords
@@ -1967,7 +1985,9 @@ date_diff('month', orders.created_at, @now)
 - Number: The difference between the two dates in the specified part
 
 
-
+<!-- group-description
+Table functions transform an input table expression into an output table result.
+-->
 ## Table Function
 
 ### select()
@@ -2268,7 +2288,9 @@ bottom(5, users.name, by: count(orders.id))
 [bottom (AQL Doc)](/as-code/reference/bottom)
 
 
-
+<!-- group-description
+Window Functions provide ways to do secondary calculations like navigating (previous, next), ranking, or aggregating (sum, avg, etc.) across a subset of rows of a table.
+-->
 ## Window Function
 
 ### rank()
@@ -2402,6 +2424,10 @@ previous(count(users.id), order: count(users.id) | desc())
 [previous (AQL Doc)](/as-code/reference/previous)
 
 
+ 
+<!-- keywords
+cumulative sum, progressive total, running accumulation, incremental sum, cumulative aggregation, sequential total, accumulated sum, continuous sum, running total
+-->
 ### window_sum()
 
 #### Syntax
@@ -2457,6 +2483,9 @@ window_sum(
 [window_sum (AQL Doc)](/as-code/reference/window_sum)
 
 
+<!-- keywords
+cumulative count, progressive count, running accumulation, incremental count, cumulative aggregation, sequential count, accumulated count, continuous count, running total
+-->
 ### window_count()
 
 #### Syntax
@@ -2507,7 +2536,9 @@ window_count(
 #### Learn more
 [window_count (AQL Doc)](/as-code/reference/window_count)
 
-
+<!-- keywords
+cumulative min, cumulative minimum, progressive total, running accumulation, incremental min, cumulative aggregation, sequential min, accumulated min, continuous min, running total
+-->
 ### window_min()
 
 #### Syntax
@@ -2564,6 +2595,10 @@ window_min(
 #### Learn more
 [window_min (AQL Doc)](/as-code/reference/window_min)
 
+
+<!-- keywords
+cumulative max, cumulative maximum, progressive total, running accumulation, incremental max, cumulative aggregation, sequential max, accumulated max, continuous max, running total
+-->
 ### window_max()
 
 #### Syntax
@@ -2620,7 +2655,9 @@ window_max(
 #### Learn more
 [window_max (AQL Doc)](/as-code/reference/window_max)
 
-
+<!-- keywords
+cumulative average, cumulative avg, progressive total, running accumulation, incremental average/avg, cumulative aggregation, sequential average/avg, accumulated average/avg, continuous average/avg, running total
+-->
 ### window_avg()
 
 #### Syntax
@@ -2789,7 +2826,9 @@ window_varp(sum(orders.value))
 [window_varp (AQL Doc)](/as-code/reference/window_varp)
 
 
-
+<!-- group-description
+Relationship function specifies existing relationships to activate during calculating the measure.
+-->
 ## Relationship Function
 
 ### with_relationships()
@@ -2842,7 +2881,9 @@ sum(orders.value)
 [with_relationships (AQL Doc)](/as-code/reference/with-relationships)
 
 
-
+<!-- group-description
+Null/Zero handling functions manage null or zero values in datasets, ensuring accurate calculations and analysis.
+-->
 ## Null/Zero Handling Function
 
 ### coalesce()
@@ -2943,7 +2984,9 @@ safe_divide(total_sales, count_orders)
 [safe_divide (AQl Doc)](/as-code/reference/null-and-zero-functions#safe_divide)
 
 
-
+<!-- group-description
+Mathematical functions perform operations like addition, subtraction, multiplication, division, and more complex calculations on numerical data.
+-->
 ## Mathematical Function
 
 ### abs()
@@ -3754,7 +3797,9 @@ cot(pi() / 4) // => 1
 [cot (AQL Doc)](/as-code/reference/math-functions#cot)
 
 
-
+<!-- group-description
+Miscellaneous functions are other utility operations for various data processing needs.
+-->
 ## Miscellaneous Function
 
 ### cast()

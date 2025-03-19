@@ -19,7 +19,7 @@ Operator, Condition
 
 ### Operators
 
-#### == ; is
+#### `==` ; `is`
 <!-- Description -->
 Equal to
 <!-- Examples -->
@@ -28,7 +28,7 @@ products.name == 'Dandelion'
 products.name is 'Dandelion'
 ```
 
-#### != ; is not
+#### `!=` ; `is not`
 <!-- Description -->
 Not equal to
 <!-- Examples -->
@@ -37,7 +37,7 @@ products.name != 'Rock'
 products.name is not 'Rock'
 ```
 
-#### like
+#### `like`
 <!-- Description -->
 Match the pattern specified
 <!-- Examples -->
@@ -45,7 +45,7 @@ Match the pattern specified
 products.name like '%Dan'
 ```
 
-#### not like
+#### `not like`
 <!-- Description -->
 Not match the pattern specified
 <!-- Examples -->
@@ -53,7 +53,7 @@ Not match the pattern specified
 products.name not like '%Dan'
 ```
 
-#### ilike
+#### `ilike`
 <!-- Description -->
 Match the pattern specified, case insensitive
 <!-- Examples -->
@@ -61,7 +61,7 @@ Match the pattern specified, case insensitive
 products.name ilike '%dan'
 ```
 
-#### not ilike
+#### `not ilike`
 <!-- Description -->
 Match the pattern specified, case insensitive
 <!-- Examples -->
@@ -69,7 +69,7 @@ Match the pattern specified, case insensitive
 products.name not ilike '%dan'
 ```
 
-#### is null
+#### `is null`
 <!-- Description -->
 Include if the value is null
 <!-- Examples -->
@@ -77,7 +77,7 @@ Include if the value is null
 products.name is null
 ```
 
-#### is not null
+#### `is not null`
 <!-- Description -->
 Include if the value is not null
 <!-- Examples -->
@@ -102,7 +102,7 @@ Operator, Condition
 
 ### Operators
 
-#### in
+#### `in`
 <!-- Description -->
 Include if the value is in the list
 <!-- Examples -->
@@ -110,7 +110,7 @@ Include if the value is in the list
 products.name in ['Dandelion', 'Rock']
 ```
 
-#### not in
+#### `not in`
 <!-- Description -->
 Include if the value is not in the list
 <!-- Examples -->
@@ -135,7 +135,7 @@ Operator, Condition
 
 ### Operators
 
-#### is
+#### `is`
 <!-- Description -->
 Equal to
 <!-- Examples -->
@@ -143,7 +143,7 @@ Equal to
 orders.is_paid is true
 ```
 
-#### is not
+#### `is not`
 <!-- Description -->
 Not equal to
 <!-- Examples -->
@@ -151,7 +151,7 @@ Not equal to
 orders.is_paid is not true
 ```
 
-#### is null
+#### `is null`
 <!-- Description -->
 Include if null
 <!-- Examples -->
@@ -159,7 +159,7 @@ Include if null
 orders.is_paid is null
 ```
 
-#### is not null
+#### `is not null`
 <!-- Description -->
 Include if not null
 <!-- Examples -->
@@ -184,7 +184,7 @@ Operator, Condition
 
 ### Operators
 
-#### == ; is
+#### `==` ; `is`
 <!-- Description -->
 Equal to
 <!-- Examples -->
@@ -193,7 +193,7 @@ order_items.discount == 0.5
 order_items.discount is 0.5
 ```
 
-#### != ; is not
+#### `!=` ; `is not`
 <!-- Description -->
 Not equal to
 <!-- Examples -->
@@ -202,7 +202,7 @@ order_items.discount != 1
 order_items.discount is not 1
 ```
 
-#### >
+#### `>`
 <!-- Description -->
 Greater than
 <!-- Examples -->
@@ -210,7 +210,7 @@ Greater than
 order_items.discount > 0.5
 ```
 
-#### >=
+#### `>=`
 <!-- Description -->
 Greater than or equal to
 <!-- Examples -->
@@ -218,7 +218,7 @@ Greater than or equal to
 order_items.discount >= 0.5
 ```
 
-#### <
+#### `<`
 <!-- Description -->
 Less than
 <!-- Examples -->
@@ -226,7 +226,7 @@ Less than
 order_items.discount < 0.5
 ```
 
-#### <=
+#### `<=`
 <!-- Description -->
 Less than or equal to
 <!-- Examples -->
@@ -234,7 +234,7 @@ Less than or equal to
 order_items.discount <= 0.5
 ```
 
-#### is null
+#### `is null`
 <!-- Description -->
 Include if null
 <!-- Examples -->
@@ -242,7 +242,7 @@ Include if null
 order_items.discount is null
 ```
 
-#### is not null
+#### `is not null`
 <!-- Description -->
 Include if not null
 <!-- Examples -->
@@ -250,7 +250,7 @@ Include if not null
 order_items.discount is not null
 ```
 
-#### +
+#### `+`
 <!-- Description -->
 Add two numeric values
 <!-- Examples -->
@@ -258,7 +258,7 @@ Add two numeric values
 products.cost + products.profit
 ```
 
-#### -
+#### `-`
 <!-- Description -->
 Subtract two numeric values
 <!-- Examples -->
@@ -266,7 +266,7 @@ Subtract two numeric values
 products.revenue - products.cost
 ```
 
-#### *
+#### `*`
 <!-- Description -->
 Multiply two numeric values
 <!-- Examples -->
@@ -274,7 +274,7 @@ Multiply two numeric values
 orders.quantity * products.price
 ```
 
-#### /
+#### `/`
 <!-- Description -->
 Divide two numeric values
 <!-- Examples -->
@@ -299,7 +299,7 @@ Operator, Condition
 
 ### Operators
 
-#### ==
+#### `==`
 <!-- Description -->
 Include data that equal to an absolute timestamp
 <!-- Examples -->
@@ -310,7 +310,7 @@ orders.created_at == @2022
 orders.created_at == @(last 7 days)
 ```
 
-#### is ; match ; matches
+#### `is` ; `match` ; `matches`
 <!-- Description -->
 Include data that are in a time period
 <!-- Examples -->
@@ -321,7 +321,7 @@ orders.created_at is @2022
 orders.created_at match @(last 7 days)
 ```
 
-#### !=
+#### `!=`
 <!-- Description -->
 Include data that do not equal to an absolute timestamp
 <!-- Examples -->
@@ -329,7 +329,7 @@ Include data that do not equal to an absolute timestamp
 orders.created_at != @2022-01
 ```
 
-#### is not
+#### `is not`
 <!-- Description -->
 Include data that are not in a time period
 <!-- Examples -->
@@ -337,7 +337,7 @@ Include data that are not in a time period
 orders.created_at is not @2022-01
 ```
 
-#### <
+#### `<`
 <!-- Description -->
 Include data that are before a specific time period
 <!-- Examples -->
@@ -345,7 +345,7 @@ Include data that are before a specific time period
 orders.created_at < @2022
 ```
 
-#### <=
+#### `<=`
 <!-- Description -->
 Include data that are before or in a specific time period
 <!-- Examples -->
@@ -353,7 +353,7 @@ Include data that are before or in a specific time period
 orders.created_at <= @2022
 ```
 
-#### >
+#### `>`
 <!-- Description -->
 Include data that are after a specific time period
 <!-- Examples -->
@@ -361,7 +361,7 @@ Include data that are after a specific time period
 orders.created_at > @(yesterday)
 ```
 
-#### >=
+#### `>=`
 <!-- Description -->
 Include data that are after or in a specific time period
 <!-- Examples -->
@@ -369,7 +369,7 @@ Include data that are after or in a specific time period
 orders.created_at >= @(yesterday)
 ```
 
-#### is null
+#### `is null`
 <!-- Description -->
 Include if the value is null
 <!-- Examples -->
@@ -377,7 +377,7 @@ Include if the value is null
 orders.created_at is null
 ```
 
-#### is not null
+#### `is not null`
 <!-- Description -->
 Include if the value is not null
 <!-- Examples -->
@@ -385,7 +385,7 @@ Include if the value is not null
 orders.created_at is not null
 ```
 
-#### +
+#### `+`
 <!-- Description -->
 Add an interval to a datetime
 <!-- Examples -->
@@ -396,7 +396,7 @@ orders.created_at + interval(3 months)
 orders.created_at + interval(-1 month)
 ```
 
-#### -
+#### `-`
 <!-- Description -->
 Subtract an interval to a datetime
 <!-- Examples -->
