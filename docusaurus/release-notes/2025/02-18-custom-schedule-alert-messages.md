@@ -15,10 +15,6 @@ You can now fully customize Schedule and Alert messages with system variables! T
 - Live preview functionality
 - One-click restore to default template
 
-## Timeline
-- ✅ Custom message for Email schedules & alerts: Available now
-- 🔜 Custom message for Slack schedules & alerts: Coming in Early March
-
 ## Documentation
 - [Data Schedule](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support)
 - [Data Alert](/docs/delivery/data-alert#data-alert-dynamic-variable-support)
