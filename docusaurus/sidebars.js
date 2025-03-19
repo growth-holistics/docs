@@ -934,6 +934,14 @@ module.exports = {
         "as-code/amql/aql-order-of-executions"
       ],
     },
+    {
+      type: "category",
+      label: "AQL Quick Reference",
+      items: [
+        "as-code/aql/aql-cheatsheet/functions",
+        "as-code/aql/aql-cheatsheet/operators",
+      ],
+    },
 
 
     { type: "html", value: "<b>AQL Components<b>", className: "title" },

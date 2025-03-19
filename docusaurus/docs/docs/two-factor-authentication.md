@@ -55,7 +55,7 @@ If you also lose your backup codes, contact your admin to [disable 2FA](/docs/tw
 
 #### Contact Holistics support {#holistics-support}
 
-If the admin loses their 2FA and backup codes, and is **the only admin**, they should email Holistics support. Please cc at least 3 admins or managers in your company. Holistics will verify the information before regaining access to the account.
+If the admin loses their 2FA and backup codes, and is **the only admin**, they should email Holistics support. Please CC (copy) at least 3 admins or managers in your company. Holistics will verify the information before regaining access to the account.
 
 ## 2FA Enforcement Company-wide (Admins) {#enforcement}
 

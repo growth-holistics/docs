@@ -1,6 +1,6 @@
 ---
 title: 'AQL Cheatsheet - Operators'
-description: "This guide contains Operator AQL cheatsheet for quick reference"
+description: "Quick Reference for AQL Operators"
 toc_max_heading_level: 2
 ---
 
