@@ -585,3 +585,34 @@ div.table-condensed + table td {
 div.table-condensed + table thead tr th {
   font-weight: 600;
 }
+
+/* Custom CSS for AQL Cheatsheet
+*/
+
+.aql-cheatsheet h3 {
+  --ifm-h3-font-size: 1.5em !important;
+  padding-bottom: .3em;
+  border-bottom: 1px solid #eaecef;
+}
+
+.aql-cheatsheet h4 {
+  --ifm-h4-font-size: 1.25em !important;
+}
+
+.aql-cheatsheet h2 {
+  width: 100%;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+  border-bottom: 3px solid var(--ifm-tabs-color-active-border);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  color: var(--ifm-tabs-color-active);
+  font-size: 1.5em;
+}
+
+.aql-cheatsheet-group {
+  width: 100%;
+  font-size: 24px;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+}
