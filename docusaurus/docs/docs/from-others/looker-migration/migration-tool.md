@@ -1,13 +1,15 @@
 ---
-title: "Convert Looker code to Holistics code"
-description: "Paste your Looker codes to convert them into Holistics codes"
+title: "Looker Migration Tool"
+description: "Tool to assist your migration process from Looker to Holistics"
 ---
 
 :::danger Coming Soon
 This feature is under development and will be coming soon!
 :::
 
-The converter is a tool that helps you quickly convert LookML codes into Holistics codes.
+The converter is a tool that helps you convert LookML code into Holistics code.
+
+<VideoPlayer src="https://cdn.holistics.io/product/docs-looker-migration-20250307-682.mp4" />
 
 It is not a full-featured converter, but it can convert the most common LookML codes into Holistics codes.
 For the features that it doesn't support, the tool will point you to the corresponding Holistics documentation for you to manually adjust.

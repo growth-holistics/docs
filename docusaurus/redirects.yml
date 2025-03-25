@@ -1264,3 +1264,7 @@ redirects:
   # Jan 15, 2025: Redirect to the correct dataset exploration row limit doc
   - src: /data-exploration#limiting-data
     dst: /docs/data-exploration#limiting-data
+
+  # Mar 25, 2025: Migration tool
+  - src: /docs/from-others/looker-migration/automated-converter
+    dst: /docs/from-others/looker-migration/migration-tool

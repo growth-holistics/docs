@@ -76,9 +76,9 @@ module.exports = {
                 { type: "doc", id: "docs/from-others/looker-migration/model-migration", label: "Migrating Model" },
                 { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Migrating Explore" },
                 { type: "doc", id: "docs/from-others/looker-migration/dashboard-migration", label: "Migrating Dashboard" },
-                { type: "doc", id: "docs/from-others/looker-migration/automated-converter", label: "Automated Converter" },
-              ]
+              ],
             },
+            { type: "doc", id: "docs/from-others/looker-migration/migration-tool", label: "Migration Tool" },
             // "docs/from-others/from-tableau",
           ],
         }
