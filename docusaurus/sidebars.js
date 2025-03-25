@@ -428,6 +428,7 @@ module.exports = {
         "docs/continuous-integration/index",
         "docs/continuous-integration/validation-api",
         "docs/continuous-integration/auto-publish",
+        "docs/continuous-integration/pr-workflow-auto-deploy"
       ]
     },
     {
