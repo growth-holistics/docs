@@ -928,7 +928,7 @@ Calculates a running total of a metric along specified dimensions from the start
 
 #### Tags
 
-Function, Metric Function, Time-based Function, Cumulative Calculation
+Function, Metric Function, Time-based Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 
@@ -980,7 +980,7 @@ Note: "Current date" refers to the last date in the context of the current row, 
 
 #### Tags
 
-Function, Metric Function, Time-based Function, Cumulative Calculation
+Function, Metric Function, Time-based Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 
@@ -1118,7 +1118,7 @@ Note: "Current period" refers to the month/period in the context of the current 
 
 #### Tags
 
-Function, Metric Function, Time-based Function, Cumulative Calculation
+Function, Metric Function, Time-based Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 
@@ -2370,7 +2370,7 @@ Returns the value from a following row at a specified offset relative to the cur
 
 #### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Moving Calculation
 
 #### Examples
 ```tsx title="Get the next row's user count in descending order"
@@ -2404,7 +2404,7 @@ Returns the value from a preceding row at a specified offset relative to the cur
 
 #### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Moving Calculation
 
 #### Examples
 ```tsx title="Get the previous row's user count in descending order"
@@ -2426,7 +2426,7 @@ previous(count(users.id), order: count(users.id) | desc())
 
  
 <!-- keywords
-cumulative sum, progressive total, running accumulation, incremental sum, cumulative aggregation, sequential total, accumulated sum, continuous sum, running total
+cumulative sum, progressive total, running accumulation, incremental sum, cumulative aggregation, sequential total, accumulated sum, continuous sum, running total, moving calculation, moving sum
 -->
 ### window_sum()
 
@@ -2439,7 +2439,7 @@ window_sum(aggregation_expression, [range], [order: order_expression, ...], [par
 Returns the sum of values in rows within a specified range relative to the current row.
 
 #### Tags
-Function, Metric Function, Window Function, Cumulative Calculation
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the running total of user count"
@@ -2484,7 +2484,7 @@ window_sum(
 
 
 <!-- keywords
-cumulative count, progressive count, running accumulation, incremental count, cumulative aggregation, sequential count, accumulated count, continuous count, running total
+cumulative count, progressive count, running accumulation, incremental count, cumulative aggregation, sequential count, accumulated count, continuous count, running total, moving calculation, moving count
 -->
 ### window_count()
 
@@ -2500,7 +2500,7 @@ Returns the count of values in rows within a specified range relative to the cur
 
 #### Tags
 
-Function, Metric Function, Window Function, Cumulative Calculation
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the running count of gold membership"
@@ -2537,7 +2537,7 @@ window_count(
 [window_count (AQL Doc)](/as-code/reference/window_count)
 
 <!-- keywords
-cumulative min, cumulative minimum, progressive total, running accumulation, incremental min, cumulative aggregation, sequential min, accumulated min, continuous min, running total
+cumulative min, cumulative minimum, progressive total, running accumulation, incremental min, cumulative aggregation, sequential min, accumulated min, continuous min, running total, moving calculation, moving min
 -->
 ### window_min()
 
@@ -2553,7 +2553,7 @@ Returns the min of rows in a range relative to the current row.
 
 #### Tags
 
-Function, Metric Function, Window Function, Cumulative Calculation
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the running minimum user count"
@@ -2597,7 +2597,7 @@ window_min(
 
 
 <!-- keywords
-cumulative max, cumulative maximum, progressive total, running accumulation, incremental max, cumulative aggregation, sequential max, accumulated max, continuous max, running total
+cumulative max, cumulative maximum, progressive total, running accumulation, incremental max, cumulative aggregation, sequential max, accumulated max, continuous max, running total, moving calculation, moving max
 -->
 ### window_max()
 
@@ -2613,7 +2613,7 @@ Returns the maximum value in rows within a specified range relative to the curre
 
 #### Tags
 
-Function, Metric Function, Window Function, Cumulative Calculation
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the running maximum user count"
@@ -2656,7 +2656,7 @@ window_max(
 [window_max (AQL Doc)](/as-code/reference/window_max)
 
 <!-- keywords
-cumulative average, cumulative avg, progressive total, running accumulation, incremental average/avg, cumulative aggregation, sequential average/avg, accumulated average/avg, continuous average/avg, running total
+cumulative average, cumulative avg, progressive total, running accumulation, incremental average/avg, cumulative aggregation, sequential average/avg, accumulated average/avg, continuous average/avg, running total, moving calculation, moving average/avg
 -->
 ### window_avg()
 
@@ -2672,7 +2672,7 @@ Returns the average of values in rows within a specified range relative to the c
 
 #### Tags
 
-Function, Metric Function, Window Function, Cumulative Calculation
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the running average of total order value"
@@ -2691,6 +2691,9 @@ window_avg(sum(orders.value))
 #### Learn more
 [window_avg (AQL Doc)](/as-code/reference/window_avg)
 
+<!-- keywords
+cumulative sample standard deviation (stdev), incremental sample standard deviation (stdev), cumulative aggregation, sequential sample standard deviation (stdev), accumulated sample standard deviation (stdev), continuous sample standard deviation (stdev), running sample standard deviation (stdev), moving calculation, moving sample standard deviation (stdev), rolling sample standard deviation (stdev), progressive sample standard deviation (stdev), time-varying sample standard deviation (stdev)
+-->
 ### window_stdev()
 
 #### Syntax
@@ -2705,7 +2708,7 @@ Returns the sample standard deviation of values in rows within a specified range
 
 #### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the sample standard deviation of total order value relative to current row"
@@ -2724,6 +2727,10 @@ window_stdev(sum(orders.value))
 #### Learn more
 [window_stdev (AQL Doc)](/as-code/reference/window_stdev)
 
+
+<!-- keywords
+cumulative population standard deviation (stdevp), incremental population standard deviation (stdevp), cumulative aggregation, sequential population standard deviation, accumulated population standard deviation (stdevp), continuous population standard deviation (stdevp), running population standard deviation (stdevp), moving calculation, moving population standard deviation (stdevp), rolling population standard deviation (stdevp), progressive population standard deviation (stdevp), time-varying population standard deviation (stdevp)
+-->
 ### window_stdevp()
 
 #### Syntax
@@ -2738,7 +2745,7 @@ Returns the population standard deviation of values in rows within a specified r
 
 #### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the population standard deviation of total order value relative to current row"
@@ -2758,6 +2765,10 @@ window_stdevp(sum(orders.value))
 [window_stdevp (AQL Doc)](/as-code/reference/window_stdevp)
 
 
+
+<!-- keywords
+cumulative sample variance (var), incremental sample variance (var), cumulative aggregation, sequential sample variance (var), accumulated sample variance (var), continuous sample variance (var), running sample variance (var), moving calculation, moving sample variance (var), rolling sample variance (var), progressive sample variance (var), time-varying sample variance (var)
+-->
 ### window_var()
 
 #### Syntax
@@ -2772,7 +2783,7 @@ Returns the sample variance of values in rows within a specified range relative 
 
 #### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the sample variance of total order value relative to current row"
@@ -2792,6 +2803,9 @@ window_var(sum(orders.value))
 [window_var (AQL Doc)](/as-code/reference/window_var)
 
 
+<!-- keywords
+cumulative population variance (varp), incremental population variance (varp), cumulative aggregation, sequential population variance (varp), accumulated population variance (varp), continuous population variance (varp), running population variance (varp), moving calculation, moving population variance (varp), rolling population variance (varp), progressive population variance (varp), time-varying population variance (varp)
+-->
 ### window_varp()
 
 #### Syntax
@@ -2806,7 +2820,7 @@ Returns the population variance of values in rows within a specified range relat
 
 #### Tags
 
-Function, Metric Function, Window Function
+Function, Metric Function, Window Function, Cumulative Calculation, Moving Calculation
 
 #### Examples
 ```tsx title="Calculate the population variance of total order value relative to current row"
