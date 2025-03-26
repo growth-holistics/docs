@@ -20,32 +20,47 @@ A view in Looker represents a database table or a derived table. In Holistics, t
 Determine if the view is based on a table or a derived query:
 - Table-based view → Table Model
 - Derived view → Query Model
+- Extended view → Extended Model
+
+:::note
+Looker has [2 types of derived views](https://cloud.google.com/looker/docs/derived-tables):
+- **SQL-based derived table version**: a derived view built from a SQL query
+- **Native derived table version**: a derived view built from an Explore
+
+Holistics only supports **SQL-based derived view** conversion.
+:::
 
 ### Step 2: Create Model Structure
 
-For table-based views:
-```tsx
+#### For table-based views
+
+```tsx title="views/orders.view.lkml"
 // Looker
 view: orders {
   sql_table_name: public.orders ;;
   
   # fields defined here...
 }
+```
 
+```tsx title="models/orders.model.aml"
 // Holistics
 Model orders {
   //highlight-next-line
   type: 'table'
+  
   //highlight-next-line
-  data_source_name: 'warehouse'
   table_name: 'public.orders'
   
   // fields defined here...
 }
 ```
 
-For derived views:
-```tsx
+For more details on table model, see [Table Model](/as-code/aml/table-model).
+
+#### For SQL-based derived views
+
+```tsx title="views/active_users.view.lkml"
 // Looker
 view: active_users {
   derived_table: {
@@ -57,7 +72,9 @@ view: active_users {
       GROUP BY 1 ;;
   }
 }
+```
 
+```tsx title="models/active_users.model.aml"
 // Holistics
 Model active_users {
   //highlight-next-line
@@ -72,6 +89,35 @@ Model active_users {
     GROUP BY 1;;
 }
 ```
+
+For more details on query model, see [Query Model](/as-code/aml/query-model).
+
+#### For extended views
+
+```tsx title="views/extended_orders.view.lkml"
+// Looker
+view: extended_orders {
+  extends: [orders]
+  
+  dimension: is_high_value {
+    type: yesno
+    sql: ${amount} > 1000 ;;
+  }
+}
+```
+
+```tsx title="models/extended_orders.model.aml"
+// Holistics
+Model extended_orders = orders.extend({
+  label: 'Extended Orders',
+  dimension is_high_value {
+    type: 'truefalse'
+    definition: @sql {{ amount }} > 1000;;
+  }
+})
+```
+
+For more details on extended model, see [AML Extend](/as-code/aml/extend).
 
 ### Step 3: Add Data Source Name to Your Models
 
@@ -165,42 +211,6 @@ For more details on persistence options in Holistics, see our [Persistence docum
 For more details on migrating models and explores, see the following guides:
 - [Model Migration Guide](/docs/from-others/looker-migration/model-migration)
 - [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration)
-
-## Reference Manual
-
-### Model Types
-
-| Looker View Type | Holistics Model Type | When to Use |
-|-----------------|---------------------|-------------|
-| Regular View | Table Model | For direct table access |
-| Derived View | Query Model | For custom SQL queries |
-| Extended View | Extended Model | For reusing existing models |
-
-### Common Patterns
-
-1. **Extension**
-   ```tsx
-   // Looker
-   view: extended_orders {
-     extends: [orders]
-     
-     dimension: is_high_value {
-       type: yesno
-       sql: ${amount} > 1000 ;;
-     }
-   }
-   
-   // Holistics
-   Model extended_orders = orders.extend({
-     label: 'Extended Orders',
-     dimension is_high_value {
-       type: 'truefalse'
-       definition: @sql {{ amount }} > 1000;;
-     }
-   })
-   ```
-
-   More details about extension can be found in [AML Extension](/as-code/aml/extend)
 
 ## Detailed Feature Comparison
 
