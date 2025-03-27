@@ -34,17 +34,17 @@ To integrate Slack with Holistics, please visit **Organization Settings > Integr
 
 ### Setting up data schedules
 
-To set a Slack schedule for a dashboard, in the dashboard view page, click on **Export > Send to Slack**:
+To set a Slack schedule for a dashboard, in the dashboard view page, click on **Export > Send to Slack**:
 ![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-2-20250218-636.png)
 
 You'll see the following form:
 ![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-3-20250218-637.png)
-- **Channels**: Choose the public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
+- **Channels**: Choose the public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
 - **Controls (optional)**: Customize dashboard controls before sending schedules. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/date-drills).
     - Changes made here **will not** affect the main dashboard.
     - You can only modify **existing** controls. New controls **cannot** be created.
 - **Frequency**: Set the schedule interval (e.g., every X hours, daily, weekly, monthly, etc.).
-- **Message Content**: You can customize Slack message using [Slack markup](https://api.slack.com/reference/surfaces/formatting#basic-formatting) and dynamic variables like `{{dashboard_title}}`, `{{today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
+- **Message Content**: You can customize Slack message using [Slack markup](https://api.slack.com/reference/surfaces/formatting#basic-formatting) and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
 
 ## Report Expiration
 :::info Note

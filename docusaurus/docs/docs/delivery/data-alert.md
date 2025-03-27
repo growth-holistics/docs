@@ -49,7 +49,7 @@ Then fill in the following sections:
 - **Alert conditions:** Select the condition that you want your data to meet.
 - **Check Frequency:** specify how often you want Holistics to check if your data meets the condition set in Alert Conditions.
 - **Alert destination and message**: Select the channel you want to send the alert to (Email/Slack) and the message you want to include in the alert.
-    - For the message content, you can customize it using HTML (for Email) or [Slack markup](https://api.slack.com/reference/surfaces/formatting) (for Slack) and dynamic variables like `{{dashboard_title}}`, `{{today}}`, and more. See [Dynamic Variable Support](/docs/delivery/data-alert#data-alert-dynamic-variable-support) for details.
+    - For the message content, you can customize it using HTML (for Email) or [Slack markup](https://api.slack.com/reference/surfaces/formatting) (for Slack) and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/data-alert#data-alert-dynamic-variable-support) for details.
 
 ## Managing Data Alerts
 There are two ways to manage the alerts you have created.
@@ -78,77 +78,77 @@ You can use the following variables to personalize your Email and Slack alert me
   </thead>
   <tbody>
     <tr>
-      <td>&#123;&#123;matched_conditions&#125;&#125;</td>
+      <td>&#123;&#123;$matched_conditions&#125;&#125;</td>
       <td>List of alert conditions</td>
       <td>❌ Not available</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;matched_data&#125;&#125;</td>
+      <td>&#123;&#123;$matched_data&#125;&#125;</td>
       <td>Table of met records</td>
       <td>❌</td>
       <td>✅</td>
       <td>❌</td>
     </tr>
     <tr>
-      <td>&#123;&#123;dashboard_title&#125;&#125;</td>
+      <td>&#123;&#123;$dashboard_title&#125;&#125;</td>
       <td>Insert the dashboard title</td>
       <td>✅ Available</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;dashboard_url&#125;&#125;</td>
+      <td>&#123;&#123;$dashboard_url&#125;&#125;</td>
       <td>Include a link to the dashboard (accessible only to users with the right permissions)</td>
       <td>❌</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;dashboard_controls&#125;&#125;</td>
+      <td>&#123;&#123;$dashboard_controls&#125;&#125;</td>
       <td>List the applied dashboard controls</td>
       <td>❌</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;report_label&#125;&#125;</td>
+      <td>&#123;&#123;$report_label&#125;&#125;</td>
       <td>Insert the report/widget title</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;report_url&#125;&#125;</td>
+      <td>&#123;&#123;$report_url&#125;&#125;</td>
       <td>Include a link to the widget (accessible only to users with the right permissions)</td>
       <td>❌</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;today&#125;&#125;</td>
-      <td>Display the date the schedule is sent.<br/>Example: Sales report for &#123;&#123;today&#125;&#125; → Sales report for 2024-02-18 Tue.</td>
+      <td>&#123;&#123;$today&#125;&#125;</td>
+      <td>Display the date the schedule is sent.<br/>Example: Sales report for &#123;&#123;$today&#125;&#125; → Sales report for 2024-02-18 Tue.</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;yesterday&#125;&#125;</td>
+      <td>&#123;&#123;$yesterday&#125;&#125;</td>
       <td>Display the previous day's date</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;this_month&#125;&#125;</td>
+      <td>&#123;&#123;$this_month&#125;&#125;</td>
       <td>Display the current month</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;last_month&#125;&#125;</td>
+      <td>&#123;&#123;$last_month&#125;&#125;</td>
       <td>Display the previous month</td>
       <td>✅</td>
       <td>✅</td>

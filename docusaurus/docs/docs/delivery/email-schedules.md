@@ -40,7 +40,7 @@ You'll see the following form:
 - **Exported Widget**: Choose to export either the entire dashboard (by selecting **All**) or specific widgets.
 - **Frequency**: Set the schedule interval (e.g., every X hours, daily, weekly, monthly, etc.).
 - **Attachments (optional)**: Attach dashboards as PNG, PDF, CSV, Excel (.xlsx), or Inline widgets.
-- **Email Content**: You can customize the **Email Subject** and **Email Body** using HTML and dynamic variables like `{{dashboard_title}}`, `{{today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
+- **Email Content**: You can customize the **Email Subject** and **Email Body** using HTML and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
 
 ## Managing Email Schedules
 
@@ -83,49 +83,49 @@ You can use the following variables to personalize your scheduled Email and Slac
   </thead>
   <tbody>
     <tr>
-      <td>&#123;&#123;dashboard_title&#125;&#125;</td>
+      <td>&#123;&#123;$dashboard_title&#125;&#125;</td>
       <td>Insert the dashboard title</td>
       <td>✅ Available</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;dashboard_url&#125;&#125;</td>
+      <td>&#123;&#123;$dashboard_url&#125;&#125;</td>
       <td>Include a link to the dashboard (accessible only to users with the right permissions)</td>
       <td>❌ Not available</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;dashboard_controls&#125;&#125;</td>
+      <td>&#123;&#123;$dashboard_controls&#125;&#125;</td>
       <td>List the applied dashboard controls</td>
       <td>❌</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;today&#125;&#125;</td>
-      <td>Display the date the schedule is sent.<br/>Example: Sales report for &#123;&#123;today&#125;&#125; → Sales report for 2024-02-18 Tue.</td>
+      <td>&#123;&#123;$today&#125;&#125;</td>
+      <td>Display the date the schedule is sent.<br/>Example: Sales report for &#123;&#123;$today&#125;&#125; → Sales report for 2024-02-18 Tue.</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;yesterday&#125;&#125;</td>
+      <td>&#123;&#123;$yesterday&#125;&#125;</td>
       <td>Display the previous day's date</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;this_month&#125;&#125;</td>
+      <td>&#123;&#123;$this_month&#125;&#125;</td>
       <td>Display the current month</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td>&#123;&#123;last_month&#125;&#125;</td>
+      <td>&#123;&#123;$last_month&#125;&#125;</td>
       <td>Display the previous month</td>
       <td>✅</td>
       <td>✅</td>
