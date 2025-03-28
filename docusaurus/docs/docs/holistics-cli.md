@@ -9,11 +9,8 @@ description: "This page will guide you through setting up Holistics CLI - an int
 </head>
 
 
-:::tip Note
-The current Holistics CLI version is: 0.4.0.
-
-Requirements:
-  -  Ruby 2.7
+:::caution Note
+[A new CLI tool](/docs/command-line-interface) is under development. This CLI tool will be deprecated in the future.
 :::
 
 

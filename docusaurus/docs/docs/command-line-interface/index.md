@@ -39,7 +39,7 @@ At the moment, we do not have an installation script for Windows. Please manuall
 
 ## Authentication
 
-Retrieve your API Key as described in [this document](/docs/account-setting#manage-your-api-key).
+Retrieve your API Key as described [here](/api/#section/Authentication).
 
 Then, run the following command to authenticate:
 
@@ -48,6 +48,29 @@ holistics auth <your-api-key>
 ```
 
 Your API Key will be saved in `~/.holistics.yml`. Subsequent commands that require authentication with Holistics will use this API Key to authenticate.
+
+:::info Important - Invalid Authentication Token error
+
+By default, the CLI connects to the Asia-Pacific servers. If your account is in another server (EU or US), you will have to specify the `HOLISTICS_HOST` environment variable in your authentication command.
+
+👉 If you are not sure what server you are on, please follow [this guide](/docs/data-centers#how-do-i-know-which-data-center-im-on) to find out.
+
+Assuming you are in EU server (https://eu.holistics.io), the command will now become:
+
+```bash
+HOLISTICS_HOST=https://eu.holistics.io holistics auth <your-api-key>
+```
+
+You will need to prepend every command with `HOLISTICS_HOST=https://eu.holistics.io`.
+
+Alternatively, specify it only once as a **global variable** by running:
+
+```bash
+export HOLISTICS_HOST=https://eu.holistics.io
+```
+
+And you can run the commands without prepending the host everytime.
+:::
 
 ## Quick Start
 
