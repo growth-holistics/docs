@@ -1,7 +1,7 @@
 ---
 title: 'auth'
 description: 'Authentication commands'
-slug: '/docs/continuous-integration/auth'
+slug: '/docs/command-line-interface/auth'
 ---
 
 ### Format

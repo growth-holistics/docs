@@ -1,7 +1,7 @@
 ---
 title: 'dbt'
 description: 'dbt-related commands'
-slug: '/docs/continuous-integration/dbt'
+slug: '/docs/command-line-interface/dbt'
 ---
 
 ## `upload`

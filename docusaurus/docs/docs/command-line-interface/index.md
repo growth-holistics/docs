@@ -9,7 +9,7 @@ The Holistics CLI is currently in beta. Some features may not be available or ma
 
 ## Introduction
 
-The Holistics CLI tool provides a powerful command-line interface for interacting with Holistics services. This tool allows developers and analysts to streamline workflows by integrating Holistics capabilities directly into their development environment and automation pipelines.
+The Holistics CLI tool provides a powerful command-line interface for interacting with Holistics services. This tool allows developers and analysts to streamline workflows by integrating Holistics capabilities directly into their development environment and automation pipelines. **The CLI tool does not require installing any additional dependencies.**
 
 With the Holistics CLI, you can:
 
@@ -34,8 +34,7 @@ The installation script supports `bash`, `zsh`, and `fish`. If you are using oth
 ### For Windows
 
 :::danger Note:
-At the moment, despite having a Windows version of the Holistics CLI, we do not have an installation script for Windows. Please install the CLI manually.
-at: https://github.com/holistics/holistics-cli/releases
+At the moment, we do not have an installation script for Windows. Please manually download the [latest release](https://github.com/holistics/holistics-cli/releases/latest), then add it to your **Path** in the **Environment Variables**.
 :::
 
 ## Authentication
@@ -48,7 +47,7 @@ Then, run the following command to authenticate:
 holistics auth <your-api-key>
 ```
 
-Your API Key will be saved in your local machine. Subsequent commands that require authentication with Holistics will use this API Key to authenticate.
+Your API Key will be saved in `~/.holistics.yml`. Subsequent commands that require authentication with Holistics will use this API Key to authenticate.
 
 ## Quick Start
 
@@ -80,6 +79,6 @@ The Holistics CLI is organized into several modules, each with its own set of co
 
 | Module | Description |
 |--------|-------------|
-| [`auth`](/docs/continuous-integration/auth) | Authentication commands |
-| [`aml`](/docs/continuous-integration/aml) | AML-related commands |
-| [`dbt`](/docs/continuous-integration/dbt) | dbt-related commands |
+| [`auth`](/docs/command-line-interface/auth) | Authentication commands |
+| [`aml`](/docs/command-line-interface/aml) | AML-related commands |
+| [`dbt`](/docs/command-line-interface/dbt) | dbt-related commands |

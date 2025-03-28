@@ -1,7 +1,7 @@
 ---
 title: 'aml'
 description: 'AML-related commands'
-slug: '/docs/continuous-integration/aml'
+slug: '/docs/command-line-interface/aml'
 ---
 
 :::caution Note:
