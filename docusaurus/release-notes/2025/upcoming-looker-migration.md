@@ -5,6 +5,10 @@ date: 2025-03-07
 
 # 🤖 Looker-to-Holistics Migration Tool
 
+:::warning Coming Soon
+This feature is under development and will be coming soon!
+:::
+
 Data leaders [switch from Looker to Holistics](https://www.holistics.io/customers/pinter-growth/) for better value-for-money, a more flexible self-service layer, and robust query and modeling capabilities.
 
 But we know migration is never simple.
