@@ -35,6 +35,7 @@ The installation script supports `bash`, `zsh`, and `fish`. If you are using oth
 
 :::danger Note:
 At the moment, despite having a Windows version of the Holistics CLI, we do not have an installation script for Windows. Please install the CLI manually.
+at: https://github.com/holistics/holistics-cli/releases
 :::
 
 ## Authentication
