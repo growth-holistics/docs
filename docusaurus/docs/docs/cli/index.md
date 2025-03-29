@@ -10,13 +10,15 @@ The Holistics CLI is currently in beta. Some features may not be available or ma
 
 ## Introduction
 
-The Holistics CLI tool provides a powerful command-line interface for interacting with Holistics services. This tool allows developers and analysts to streamline workflows by integrating Holistics capabilities directly into their development environment and automation pipelines. **The CLI tool does not require installing any additional dependencies.**
+The Holistics CLI tool provides a powerful tooling to interact with Holistics services. This tool allows developers and analysts to integrate Holistics capabilities directly into their analytics development pipeline.
 
 With the Holistics CLI, you can:
 
 - Compile AML files into JSON objects
 - Validate AML repositories for errors
 - Integrate and upload dbt models
+
+The CLI tool is a self-contained binary that does not require installing any additional dependencies.
 
 ## Installation
 

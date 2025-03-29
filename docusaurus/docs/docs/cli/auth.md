@@ -1,27 +1,20 @@
 ---
 title: 'auth'
-description: 'Authentication commands'
-slug: '/docs/command-line-interface/auth'
+description: 'Login to Holistics CLI via API key'
 ---
 
-### Format
+Authenticates with the API key provided in the `<api_key>` argument.
 
 ```bash
-holistics auth <api-key>
+$ holistics auth <api_key>
 ```
 
-### Arguments
+Find your API key in the **Users &gt; Settings** section within the Holistics app.
 
-- `<api-key>`: The API key to authenticate with.
+Once authenticated, the API key will be saved in `~/.holistics.yml`. Subsequent commands that require authentication will use the saved API key.
 
-### Description
-
-Authenticates with the API key provided in the `<api-key>` argument.
-
-The API key will be saved in `~/.holistics.yml`. Subsequent commands that require authentication will use the saved API key.
-
-### Examples
+**Example**
 
 ```bash
-holistics auth 7W/tAyVs8gjPCX2QQurZTQj3NFeYvdQb7YaDLcungH4=
+$ holistics auth 7W/tAyVs8gjPCX2QQurZTQj3NFeYvdQb7YaDLcungH4=
 ```

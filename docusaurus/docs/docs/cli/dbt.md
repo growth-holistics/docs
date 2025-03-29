@@ -1,28 +1,25 @@
 ---
 title: 'dbt'
-description: 'dbt-related commands'
-slug: '/docs/command-line-interface/dbt'
+sidebar_label: 'dbt'
+description: 'dbt-related CLI commands for Holistics'
 ---
+
+CLI commands for working with dbt projects.
+
 
 ## `upload`
 
-### Format
+Uploads the dbt manifest JSON file to Holistics project. Part of [dbt integration](/docs/dbt-integration/core).
 
 ```bash
-holistics dbt upload --file-path <file-path> --data-source <data-source-name>
+$ holistics dbt upload --file-path <file_path> --data-source <data_source_name>
 ```
 
-### Options
-
-- `--file-path`: The path to the dbt manifest file.
+- `--file-path`: The path to the dbt manifest file on your local machine.
 - `--data-source`: The data source to upload the dbt model to.
 
-### Description
-
-Uploads the dbt manifest JSON file at `file-path` to the data source `data-source-name`.
-
-### Examples
+**Example:** Upload dbt manifest to a data source named `demodb`
 
 ```bash
-holistics dbt upload --file-path manifest.json --data-source demodb
+$ holistics dbt upload --file-path manifest.json --data-source demodb
 ```
