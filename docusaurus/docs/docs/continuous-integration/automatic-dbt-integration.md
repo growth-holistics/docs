@@ -9,7 +9,7 @@ We think it would be best if you have a clear understanding of these concepts be
 * [GitHub Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions)
 * [YAML syntax](https://www.tutorialspoint.com/yaml/yaml_introduction.htm)
 * [Holistics dbt integration (Manual process)](/docs/dbt-integration)
-* [Holistics CLI](/docs/holistics-cli)
+* [Holistics CLI](/docs/cli)
 * [Holistics API](/api)
 :::
 

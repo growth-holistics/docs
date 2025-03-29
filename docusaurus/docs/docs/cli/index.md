@@ -105,6 +105,6 @@ The Holistics CLI is organized into several modules, each with its own set of co
 
 | Module | Description |
 |--------|-------------|
-| [`auth`](/docs/command-line-interface/auth) | Authentication commands |
-| [`aml`](/docs/command-line-interface/aml) | AML-related commands |
-| [`dbt`](/docs/command-line-interface/dbt) | dbt-related commands |
+| [`auth`](/docs/cli/auth) | Authentication commands |
+| [`aml`](/docs/cli/aml) | AML-related commands |
+| [`dbt`](/docs/cli/dbt) | dbt-related commands |
