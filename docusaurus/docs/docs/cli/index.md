@@ -1,9 +1,10 @@
 ---
-title: "Command Line Interface (CLI)"
+title: "Holistics CLI"
 description: "Learn how to use Holistics CLI"
+sidebar_label: "CLI Overview"
 ---
 
-:::caution Note:
+:::info Beta
 The Holistics CLI is currently in beta. Some features may not be available or may be unstable.
 :::
 

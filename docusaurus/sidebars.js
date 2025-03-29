@@ -435,10 +435,10 @@ module.exports = {
       type: "category",
       label: "CLI",
       items: [
-        "docs/command-line-interface/index",
-        "docs/command-line-interface/auth",
-        "docs/command-line-interface/aml",
-        "docs/command-line-interface/dbt",
+        "docs/cli/index",
+        "docs/cli/auth",
+        "docs/cli/aml",
+        "docs/cli/dbt",
       ],
     },
     {

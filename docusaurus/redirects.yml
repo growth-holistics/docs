@@ -1268,3 +1268,10 @@ redirects:
   # Mar 25, 2025: Migration tool
   - src: /docs/from-others/looker-migration/automated-converter
     dst: /docs/from-others/looker-migration/migration-tool
+
+  # Mar 28, 2025: CLI
+  - src: /docs/holistics-cli
+    dst: /docs/cli/v1
+
+  - src: /docs/continuous-integration/command-line-interface
+    dst: /docs/cli/
