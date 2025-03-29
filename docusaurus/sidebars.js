@@ -429,17 +429,17 @@ module.exports = {
         "docs/continuous-integration/validation-api",
         "docs/continuous-integration/auto-publish",
         "docs/continuous-integration/pr-workflow-auto-deploy",
-        {
-          type: "category",
-          label: "CLI",
-          items: [
-            "docs/continuous-integration/command-line-interface",
-            "docs/continuous-integration/auth",
-            "docs/continuous-integration/aml",
-            "docs/continuous-integration/dbt",
-          ],
-        },
       ]
+    },
+    {
+      type: "category",
+      label: "CLI",
+      items: [
+        "docs/cli/index",
+        "docs/cli/auth",
+        "docs/cli/aml",
+        "docs/cli/dbt",
+      ],
     },
     {
       type: "category",
