@@ -20,7 +20,7 @@ Looker dimensions and Holistics dimensions serve similar purposes but have some 
 
 3. **Date Handling**
    - Looker uses `dimension_group` to create multiple time-based dimensions at modeling time
-   - Holistics provides flexible date handling at query time - users can change date grains and extract date parts directly in the UI without requiring predefined dimensions. Please visit [Date Drill](/docs/date-drills), [Date Part](/guides/extract-subfields-from-datetime-value), and [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) for more details.
+   - Holistics provides flexible date handling at query time - users can change date grains and extract date parts directly in the UI without requiring predefined dimensions. Please visit [Date Drill](/docs/interactions/date-drills), [Date Part](/guides/extract-subfields-from-datetime-value), and [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) for more details.
 
 ## Step-by-Step
 
@@ -128,7 +128,7 @@ dimension created_at {
 
 In Holistics, users can change date grains (year, quarter, month, week, date) 
 and extract date parts directly in the UI without requiring predefined dimensions like in Looker. Please refer to: 
-* [Date Drill](/docs/date-drills)
+* [Date Drill](/docs/interactions/date-drills)
 * [Date Part](/guides/extract-subfields-from-datetime-value)
 * [Time Intelligence Functions](/as-code/reference/time-intelligence-functions)
 
@@ -170,7 +170,7 @@ The following Looker features don't have direct equivalents in Holistics:
 - `suggest_dimension`
 - `suggest_explore`
 - `tags`
-- `drill_fields` -> will be supported in the future ([learn more](/docs/drill-down))
+- `drill_fields` -> will be supported in the future ([learn more](/docs/interactions/drill-down))
 
 
 ### Best Practices
@@ -201,10 +201,10 @@ The following Looker features don't have direct equivalents in Holistics:
 |-----------------|---------|----------|-----------------------------------|
 | **Structural Parameters** | | | |
 | `dimension` | Creates a dimension field | ✅ | Holistics [dimension](/as-code/aml/field) |
-| `dimension_group` | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/date-drills) <br/>- [Date Part](/guides/extract-subfields-from-datetime-value) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) |
+| `dimension_group` | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/interactions/date-drills) <br/>- [Date Part](/guides/extract-subfields-from-datetime-value) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) |
 | **Action and Linking Parameters** | | | |
 | `action` | Creates clickable actions on dimension values | ✔️ (partial) | Holistics [Actions](/docs/actions) <hr/> Note: Holistics Actions can only be defined in Dashboard layer |
-| `drill_fields` | Specifies fields to show when drilling into dimension | 🛠️ (will support soon) | Holistics [Drill Down](/docs/drill-down) |
+| `drill_fields` | Specifies fields to show when drilling into dimension | 🛠️ (will support soon) | Holistics [Drill Down](/docs/interactions/drill-down) |
 | `tags` | Adds text that can be passed to other applications | ❌ | No direct equivalent |
 | `link` | Creates links to other Looker content or external URLs | ✅ | Can be solved with Holistics [Actions](/docs/actions) |
 | **Display Parameters** | | | |

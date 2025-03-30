@@ -3,14 +3,10 @@ title: "Date Drills"
 description: "Simplify your data analysis with Date Drill. Learn how to filter and analyze data by date and time period with ease"
 ---
 
-<!-- :::info NOTE
-Since December 2023, we have released a new version of Dashboard Date Drill (see [**release note**](https://community.holistics.io/t/beta-release-a-new-version-of-dashboard-date-drill/1750))
-
-If you are looking for information about the legacy Dashboard Date Drill, please refer to this [section](/docs/date-drills#dashboard-date-drill)
-::: -->
-
 ## Introduction
+
 Date Drills allow viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports.
+
 This is useful when you need to **zoom out** to identify a trend or **zoom in** to examine the details in day-to-day operations.
 
 In Holistics, Date Drill will be available at two levels:

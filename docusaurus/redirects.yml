@@ -20,8 +20,6 @@ redirects:
   - src: /guides/build-period-comparison-metrics
     dst: /docs/reporting/period-comparison
 
-  - src: /docs/date-drill
-    dst: /docs/date-drills
   - src: /docs/concurrent-workers
     dst: /docs/job-queues-and-workers
 
@@ -1275,3 +1273,16 @@ redirects:
 
   - src: /docs/continuous-integration/command-line-interface
     dst: /docs/cli/
+
+  # Mar 29, 2025: Interactions
+  - src: /docs/drill-down
+    dst: /docs/interactions/drill-down
+
+  - src: /docs/view-underlying-data
+    dst: /docs/interactions/view-underlying-data
+
+  - src: /docs/drill-through
+    dst: /docs/interactions/drill-through
+
+  - src: /docs/date-drills
+    dst: /docs/interactions/date-drills

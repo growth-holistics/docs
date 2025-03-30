@@ -483,9 +483,9 @@ template: @vgl {
 
 **Context Menu** contains several interactive features in Holistics, including Explore, Date-drill, Drill-through, etc. The menu will be shown when you right-click on the chart inside a widget/report.
 
-If you enable **Context Menu**, [Explore](/docs/data-exploration) and [Date drill](/docs/date-drills) will be ready to use without further configurations.
+If you enable **Context Menu**, [Explore](/docs/data-exploration) and [Date drill](/docs/interactions/date-drills) will be ready to use without further configurations.
 
-[Drill-through](/docs/drill-through) feature, however, requires users to select a data point(s) from the chart. Therefore, to enable **Drill-through** for your Custom Chart, it is necessary to declare user selections so that your chart can listen for them.
+[Drill-through](/docs/interactions/drill-through) feature, however, requires users to select a data point(s) from the chart. Therefore, to enable **Drill-through** for your Custom Chart, it is necessary to declare user selections so that your chart can listen for them.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/context-menu.png" width="940" height="532" />
 

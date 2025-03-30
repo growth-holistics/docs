@@ -221,7 +221,7 @@ For more details on migrating models and explores, see the following guides:
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
 | **Structural Parameters** | | | |
-| drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/drill-through), but we haven't supported field-level control yet |
+| drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/interactions/drill-through), but we haven't supported field-level control yet |
 | extend (for view) | Build a new View based on an existing View | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
 | extension | Force using `extends` on a view | 🧪 (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
 | include | Add files to a view |  |  |
@@ -249,7 +249,7 @@ For more details on migrating models and explores, see the following guides:
 | **Field Reference Parameters** | | | |
 | dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker-migration/dimension-migration) |
 | measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker-migration/measure-migration) |
-| dimension_group | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/date-drills) <br/>- [Date Part](/guides/extract-subfields-from-datetime-value) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) |
+| dimension_group | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/interactions/date-drills) <br/>- [Date Part](/guides/extract-subfields-from-datetime-value) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) |
 | sets | Define a set of dimensions and measures to be used in other parameters | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: <br/>- [Constant](/as-code/aml/constant)<br/>- [Function](/as-code/aml/func)<br/>- [Extend](/as-code/aml/extend)<br/>- [String Interpolation](/as-code/aml/string-interpolation) |
 | parameter, filter for Templated filters | Creates a filter-only field that can be used to filter Explores, Looks, and dashboards but that cannot be added to a result set. | ✅ | [Query Parameter](/docs/query-parameters) |
 

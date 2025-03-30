@@ -38,4 +38,4 @@ dimension Region {
 - Pie chart family: Pie/Funnel/Pyramid chart
 - KPI chart
 - Table
-- Pivot Table
+- Pivot Table 

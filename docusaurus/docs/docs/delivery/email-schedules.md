@@ -34,7 +34,7 @@ You'll see the following form:
 ![](https://cdn.holistics.io/product/reporting-email-schedule-setup-2-20250218-631.png)
 
 - **Recipients**: Enter a list of email addresses (separated by commas).
-- **Controls (optional)**: Customize dashboard controls before sending each email. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/date-drills.md).
+- **Controls (optional)**: Customize dashboard controls before sending each email. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills.md).
     - Changes made here **will not** affect the main dashboard.
     - You can only modify **existing** controls. New controls **cannot** be created.
 - **Exported Widget**: Choose to export either the entire dashboard (by selecting **All**) or specific widgets.

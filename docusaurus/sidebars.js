@@ -300,10 +300,6 @@ module.exports = {
           ],
         },
         "docs/actions",
-        "docs/date-drills",
-        "docs/view-underlying-data",
-        "docs/drill-down",
-        "docs/drill-through",
         'docs/ad-hoc-fields',
         "docs/reused-blocks",
         {
@@ -345,6 +341,16 @@ module.exports = {
       ],
     },
     {
+      type: "category",
+      label: "Interactions",
+      items: [
+        "docs/interactions/view-underlying-data",
+        "docs/interactions/drill-down",
+        "docs/interactions/drill-through",
+        "docs/interactions/date-drills",
+      ],
+    },
+{
       type: "category",
       label: "Analytic Functions",
       items: [
