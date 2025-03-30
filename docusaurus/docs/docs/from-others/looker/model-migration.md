@@ -62,7 +62,7 @@ Dataset products {
     📄 users.dataset.aml
   ```
 
-2. For each explore in your Looker model, create a corresponding dataset following the [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration).
+2. For each explore in your Looker model, create a corresponding dataset following the [Explore Migration Guide](/docs/from-others/looker/explore-migration).
 
 ### Step 3: Handle Common Configurations
 
@@ -99,7 +99,7 @@ Dataset products {
 |-----------------|---------|----------------------|-----------------------------------|
 | **Structural Parameters** | | | | 
 | access_grants | Creates an access grant that limits access of LookML structures to only those users who are assigned an approved user attribute value. <br/> <br/> This parameter has the `user_attribute` and `allowed_values` subparameters. <br/> <br/> Once defined, you can use the required_access_grants parameter at the Explore, join, view, or field level to require the access grant to access those structures. | ✔️ (partially) | Holistics supports several permission options <br/>- Resource Access Control ([Dataset](/docs/datasets#share-dataset) and [Dashboard](/docs/permission-system#dashboard-level-permission)) <br/>- [Role-level Perrmission](/docs/access-control/row-level-permission) <br/>- [Column level permission](/docs/access-control/column-level-permission) |
-| explore | Define the Explore | ✅ | Holistics **Dataset** is the equivalent of Looker Explore. <br/> <br/> To migrate Explore, you can use the [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration). |
+| explore | Define the Explore | ✅ | Holistics **Dataset** is the equivalent of Looker Explore. <br/> <br/> To migrate Explore, you can use the [Explore Migration Guide](/docs/from-others/looker/explore-migration). |
 | include | Adds files to a model | ❌ | Holistics does not require this parameter. |
 | test | Creates a data test to verify your model's logic. <br/> <br/> This parameter has the `explore_source` and `assert` subparameters. | ❌ | Holistics does not support data test yet. |
 | **Display Parameters** | | | |

@@ -60,7 +60,7 @@ According to our [**Data Rentention Policy**](/docs/data-retention-period), Holi
 
 ### Date-drill 
 
-You can utilize the [Date-drill](/docs/date-drills) feature to quickly change the time granularity of Usage data as well.
+You can utilize the [Date-drill](/docs/interactions/date-drills) feature to quickly change the time granularity of Usage data as well.
 
 *Date-drill is available in Standard Plan & above.*
 

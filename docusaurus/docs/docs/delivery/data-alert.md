@@ -42,7 +42,7 @@ To start creating an alert, select **Data Alert** from the menu icon of the repo
 
 Then fill in the following sections:
 - **Alert title:** Provide a name for your alert
-- **Dashboard controls (optional):** Customize dashboard controls before sending alerts. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/date-drills.md).
+- **Dashboard controls (optional):** Customize dashboard controls before sending alerts. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills.md).
     - Changes made here **will not** affect the main dashboard.
     - You can only modify **existing** controls. New controls **cannot** be created.
     - The selected controls will be applied to the widget result **before** Holistics checks whether it meets the Alert Conditions.

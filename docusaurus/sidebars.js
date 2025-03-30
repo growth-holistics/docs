@@ -63,22 +63,26 @@ module.exports = {
         {
           type: "category",
           label: "Looker",
+          link: {
+            type: "doc",
+            id: "docs/from-others/looker/index",
+          },
           items: [
-            "docs/from-others/from-looker",
-            { type: "doc", id: "docs/from-others/looker-migration/conceptual-differences" },
-            { type: "doc", id: "docs/from-others/looker-migration/migration-guide", label: "Migration Quickstart" },
+            "docs/from-others/looker/index",
+            { type: "doc", id: "docs/from-others/looker/conceptual-differences" },
+            { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration Quickstart" },
             {
               type: "category", label: "Migration Details",
               items: [
-                { type: "doc", id: "docs/from-others/looker-migration/views-migration", label: "Migrating View" },
-                { type: "doc", id: "docs/from-others/looker-migration/dimension-migration", label: "Migrating Dimension" },
-                { type: "doc", id: "docs/from-others/looker-migration/measure-migration", label: "Migrating Measure" },
-                { type: "doc", id: "docs/from-others/looker-migration/model-migration", label: "Migrating Model" },
-                { type: "doc", id: "docs/from-others/looker-migration/explore-migration", label: "Migrating Explore" },
-                { type: "doc", id: "docs/from-others/looker-migration/dashboard-migration", label: "Migrating Dashboard" },
+                { type: "doc", id: "docs/from-others/looker/views-migration", label: "Migrating View" },
+                { type: "doc", id: "docs/from-others/looker/dimension-migration", label: "Migrating Dimension" },
+                { type: "doc", id: "docs/from-others/looker/measure-migration", label: "Migrating Measure" },
+                { type: "doc", id: "docs/from-others/looker/model-migration", label: "Migrating Model" },
+                { type: "doc", id: "docs/from-others/looker/explore-migration", label: "Migrating Explore" },
+                { type: "doc", id: "docs/from-others/looker/dashboard-migration", label: "Migrating Dashboard" },
               ],
             },
-            { type: "doc", id: "docs/from-others/looker-migration/migration-tool", label: "Migration Tool" },
+            { type: "doc", id: "docs/from-others/looker/migration-tool", label: "Migration Tool" },
             // "docs/from-others/from-tableau",
           ],
         }
@@ -210,9 +214,8 @@ module.exports = {
     {
       type: "category",
       label: "Build Data Models",
-      link: { type: "doc", id: "docs/data-model" },
       items: [
-        { type: "doc", id: "docs/data-model", label: "Data Models Basics" },
+        { type: "doc", id: "docs/data-model" },
         { type: "doc", id: "docs/table-models", label: "Table Models" },
         { type: "doc", id: "docs/query-models", label: "Query Models" },
         { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
@@ -244,19 +247,6 @@ module.exports = {
         { type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics" },
         { type: "doc", id: "docs/dsets/relationships-in-dataset" },
         { type: "doc", id: "docs/dsets/dataset-view" },
-        {
-          type: "category",
-          label: "Aggregate Awareness",
-          items: [
-            "docs/dsets/aggregate-awareness/overview",
-            "docs/dsets/aggregate-awareness/quick-start",
-            "docs/dsets/aggregate-awareness/capabilities",
-            "docs/dsets/aggregate-awareness/persistence",
-            "docs/dsets/aggregate-awareness/highlights",
-            "as-code/aml/use-cases/build-multiple-pre-aggregates",
-            "docs/dsets/aggregate-awareness/faqs",
-          ],
-        },
       ],
     },
     {
@@ -300,10 +290,6 @@ module.exports = {
           ],
         },
         "docs/actions",
-        "docs/date-drills",
-        "docs/view-underlying-data",
-        "docs/drill-down",
-        "docs/drill-through",
         'docs/ad-hoc-fields',
         "docs/reused-blocks",
         {
@@ -345,6 +331,16 @@ module.exports = {
       ],
     },
     {
+      type: "category",
+      label: "Interactions",
+      items: [
+        "docs/interactions/view-underlying-data",
+        "docs/interactions/drill-down",
+        "docs/interactions/drill-through",
+        "docs/interactions/date-drills",
+      ],
+    },
+{
       type: "category",
       label: "Analytic Functions",
       items: [
@@ -573,6 +569,19 @@ module.exports = {
             "guides/performance/troubleshooting",
             "docs/investigate-and-troubleshoot-dw-issues",
           ]
+        },
+        {
+          type: "category",
+          label: "Aggregate Awareness",
+          items: [
+            "docs/dsets/aggregate-awareness/overview",
+            "docs/dsets/aggregate-awareness/quick-start",
+            "docs/dsets/aggregate-awareness/capabilities",
+            "docs/dsets/aggregate-awareness/persistence",
+            "docs/dsets/aggregate-awareness/highlights",
+            "as-code/aml/use-cases/build-multiple-pre-aggregates",
+            "docs/dsets/aggregate-awareness/faqs",
+          ],
         },
         "guides/optimize-holistics-reporting-performance",
         "guides/jobs/slow-jobs-support",

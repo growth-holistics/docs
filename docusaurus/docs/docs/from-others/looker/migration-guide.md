@@ -8,19 +8,19 @@ If you're familiar with Looker, this guide will help you understand Holistics th
 ## Overview of the migration process
 
 1/ Preparation: Familarize yourself with:
-- [Conceptual differences](/docs/from-others/looker-migration/conceptual-differences) between Looker and Holistics
+- [Conceptual differences](/docs/from-others/looker/conceptual-differences) between Looker and Holistics
 - Holistics concepts: [Models](/docs/data-model), [Datasets](/docs/datasets), [Dashboards](/docs/canvas-dashboard/intro)
 
 2/ Migrating the project one concept at a time:
-- [Migrate **Looker views**](/docs/from-others/looker-migration/views-migration) to Holistics models
-- Inside the views, migrate [**dimensions**](/docs/from-others/looker-migration/dimension-migration) and [**measures**](/docs/from-others/looker-migration/measure-migration)
-- Migrate [**Looker Model**](/docs/from-others/looker-migration/model-migration) and [**Looker explores**](/docs/from-others/looker-migration/explore-migration) to Holistics datasets
-- [Migrate **Looker dashboards**](/docs/from-others/looker-migration/dashboard-migration) to Holistics dashboards
+- [Migrate **Looker views**](/docs/from-others/looker/views-migration) to Holistics models
+- Inside the views, migrate [**dimensions**](/docs/from-others/looker/dimension-migration) and [**measures**](/docs/from-others/looker/measure-migration)
+- Migrate [**Looker Model**](/docs/from-others/looker/model-migration) and [**Looker explores**](/docs/from-others/looker/explore-migration) to Holistics datasets
+- [Migrate **Looker dashboards**](/docs/from-others/looker/dashboard-migration) to Holistics dashboards
 
 ## Migration Tool
 
 We're developing an automated converter to help you quickly migrate your Looker projects to Holistics.
-Check it out at [Migration Tool](/docs/from-others/looker-migration/migration-tool)
+Check it out at [Migration Tool](/docs/from-others/looker/migration-tool)
 
 
 ## Project Structure
@@ -95,7 +95,7 @@ Key differences:
 - Use `{{ field_name }}` instead of `${field_name}`
 - Dimensions and measures use `definition` with `@sql` tag
 
-For detailed conversion steps, see our [Views Migration Guide](/docs/from-others/looker-migration/views-migration).
+For detailed conversion steps, see our [Views Migration Guide](/docs/from-others/looker/views-migration).
 
 ### 3. Convert Explores to Datasets
 
@@ -126,7 +126,7 @@ Key differences:
 - Define relationships instead of explicit joins
 - Holistics automatically determines optimal join paths
 
-For detailed steps, see our [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration).
+For detailed steps, see our [Explore Migration Guide](/docs/from-others/looker/explore-migration).
 
 ### 4. Set Up Access Control
 
@@ -145,16 +145,16 @@ After setting up your models and datasets:
 2. Set up drill-downs and actions
 3. Test and validate
 
-For detailed steps, see our [Dashboard Migration Guide](/docs/from-others/looker-migration/dashboard-migration).
+For detailed steps, see our [Dashboard Migration Guide](/docs/from-others/looker/dashboard-migration).
 
 ## Detailed Migration Guides
 
 For step-by-step instructions on migrating specific components:
 
-- [Views Migration Guide](/docs/from-others/looker-migration/views-migration)
-- [Dimension Migration Guide](/docs/from-others/looker-migration/dimension-migration)
-- [Measure Migration Guide](/docs/from-others/looker-migration/measure-migration)
-- [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration)
+- [Views Migration Guide](/docs/from-others/looker/views-migration)
+- [Dimension Migration Guide](/docs/from-others/looker/dimension-migration)
+- [Measure Migration Guide](/docs/from-others/looker/measure-migration)
+- [Explore Migration Guide](/docs/from-others/looker/explore-migration)
 
 ## Additional Resources
 

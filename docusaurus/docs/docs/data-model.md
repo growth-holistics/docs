@@ -1,5 +1,5 @@
 ---
-title: "Data Models Basics"
+title: "Data Model"
 description: "A data model in Holistics is an abstract representation on top of a database table/SQL query that you may manipulate without directly affecting the underlying data"
 ---
 

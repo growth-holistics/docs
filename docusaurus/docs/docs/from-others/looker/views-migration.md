@@ -139,14 +139,14 @@ Model order_items {
 }
 ```
 
-For more details on connection differences, see [Conceptual Differences: Data Source Connection](/docs/from-others/looker-migration/conceptual-differences#data-source-connection).
+For more details on connection differences, see [Conceptual Differences: Data Source Connection](/docs/from-others/looker/conceptual-differences#data-source-connection).
 
 
 ### Step 4: Migrate Fields
 
 After setting up the model structure, migrate the fields following these dedicated guides:
-- For dimensions, follow the [migrating dimension guide](/docs/from-others/looker-migration/dimension-migration)
-- For measures, follow the [migrating measure guide](/docs/from-others/looker-migration/measure-migration)
+- For dimensions, follow the [migrating dimension guide](/docs/from-others/looker/dimension-migration)
+- For measures, follow the [migrating measure guide](/docs/from-others/looker/measure-migration)
 
 These guides provide detailed instructions for converting different types of fields and their properties.
 
@@ -209,8 +209,8 @@ For more details on persistence options in Holistics, see our [Persistence docum
 ### Step 6: Continue migrating models and explores
 
 For more details on migrating models and explores, see the following guides:
-- [Model Migration Guide](/docs/from-others/looker-migration/model-migration)
-- [Explore Migration Guide](/docs/from-others/looker-migration/explore-migration)
+- [Model Migration Guide](/docs/from-others/looker/model-migration)
+- [Explore Migration Guide](/docs/from-others/looker/explore-migration)
 
 ## Detailed Feature Comparison
 
@@ -221,7 +221,7 @@ For more details on migrating models and explores, see the following guides:
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
 | **Structural Parameters** | | | |
-| drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/drill-through), but we haven't supported field-level control yet |
+| drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/interactions/drill-through), but we haven't supported field-level control yet |
 | extend (for view) | Build a new View based on an existing View | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
 | extension | Force using `extends` on a view | 🧪 (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
 | include | Add files to a view |  |  |
@@ -247,9 +247,9 @@ For more details on migrating models and explores, see the following guides:
 | persist_for (for derived_table)	| Sets the maximum age of a PDT before it is regenerated | ✔️ <br/> (partial) | Users cannot control this in Holistics yet, and the default value is [24 hours](/docs/persistence#when-will-the-persisted-table-be-invalidated) | 
 | increment_key | The increment_key specifies the time increment for which fresh data should be queried and appended to the PDT. | ✅ | Using `increment_column: 'your_column'` parameter in [`persistence: IncrementalPersistence { }`](/docs/persistence#incremental-persistence) |
 | **Field Reference Parameters** | | | |
-| dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker-migration/dimension-migration) |
-| measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker-migration/measure-migration) |
-| dimension_group | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/date-drills) <br/>- [Date Part](/guides/extract-subfields-from-datetime-value) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) |
+| dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker/dimension-migration) |
+| measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker/measure-migration) |
+| dimension_group | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/interactions/date-drills) <br/>- [Date Part](/guides/extract-subfields-from-datetime-value) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) |
 | sets | Define a set of dimensions and measures to be used in other parameters | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: <br/>- [Constant](/as-code/aml/constant)<br/>- [Function](/as-code/aml/func)<br/>- [Extend](/as-code/aml/extend)<br/>- [String Interpolation](/as-code/aml/string-interpolation) |
 | parameter, filter for Templated filters | Creates a filter-only field that can be used to filter Explores, Looks, and dashboards but that cannot be added to a result set. | ✅ | [Query Parameter](/docs/query-parameters) |
 
