@@ -503,8 +503,8 @@ module.exports = {
       ],
     },
     "guides/setting-goal-metric-in-holistics",
+    "guides/adding-annotations-to-charts",
     "as-code/guides/aql-customer-order-frequency",
-
     { type: "html", value: "<b>Best Practices<b>", className: "title" },
     {
       type: "category",
