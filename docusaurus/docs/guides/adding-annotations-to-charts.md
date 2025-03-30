@@ -103,11 +103,12 @@ In addition to your normal chart setup:
 
 <img alt="docs-annotation-viz-setup-1" title="docs-annotation-viz-setup-1" src="https://cdn.holistics.io/product/docs-annotation-viz-setup-1-20250330-739.png" width="2421" height="1248" />
 
+
 **3.2 Adjust Chart Styles**
 
 For the secondary Y-axis, 
 - Set appropriate minimum and maximum values to position annotation points at the bottom of the chart
 - Enable "Show data points" option
 - Disable "Connect discontinuous points" option to prevent unwanted line connections
-- 
+
 <img alt="docs-annotation-viz-setup-2" title="docs-annotation-viz-setup-2" src="https://cdn.holistics.io/product/docs-annotation-viz-setup-2-20250330-740.png" width="2406" height="1237" />
