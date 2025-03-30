@@ -1,10 +1,11 @@
 ---
 title: "From Looker to Holistics"
+slug: /docs/from-others/looker/
 description: "If you come from Looker background, learn the difference and similarities between Looker and Holistics."
 ---
 
-:::caution
-Whenever Looker is mentioned in this document, we are talking about [Looker Core](https://cloud.google.com/looker/docs/looker-core-overview), which is a BI product [acquired by Google in 2020](https://techcrunch.com/2020/02/13/google-closes-2-6b-looker-acquisition/), and **not about** [Looker Studio](https://lookerstudio.google.com/u/0/) (previously known as Google Data Studio).
+:::caution Looker Core vs Looker Studio
+Whenever Looker is mentioned in this document, we are talking about **[Looker Core](https://cloud.google.com/looker/docs/looker-core-overview)**, which is a BI product [acquired by Google in 2020](https://techcrunch.com/2020/02/13/google-closes-2-6b-looker-acquisition/), and **not about** [Looker Studio](https://lookerstudio.google.com/u/0/) (previously known as Google Data Studio).
 :::
 
 :::info

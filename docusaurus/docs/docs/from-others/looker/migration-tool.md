@@ -1,10 +1,10 @@
 ---
-title: "Looker Migration Tool"
+title: "Looker Migration Assistant Tool"
 description: "Tool to assist your migration process from Looker to Holistics"
 ---
 
 :::danger Coming Soon
-This feature is under development and will be coming soon!
+This tool is under development and will be coming soon!
 :::
 
 The converter is a tool that helps you convert LookML code into Holistics code.

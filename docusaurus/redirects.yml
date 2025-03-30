@@ -1215,12 +1215,6 @@ redirects:
   - src: /docs/continuous-integration/auto-deployment
     dst: /docs/continuous-integration/auto-publish
 
-  # Oct 17, 2024: Migration
-  - src: /faqs/migrate-from-looker-faq
-    dst: /docs/from-others/from-looker
-  - src: /docs/migration/from-looker
-    dst: /docs/from-others/from-looker
-
   - src: /as-code/amql/aql-learn-in-30-minutes
     dst: /as-code/aql/learn-in-30-minutes
 
@@ -1264,8 +1258,8 @@ redirects:
     dst: /docs/data-exploration#limiting-data
 
   # Mar 25, 2025: Migration tool
-  - src: /docs/from-others/looker-migration/automated-converter
-    dst: /docs/from-others/looker-migration/migration-tool
+  - src: /docs/from-others/looker/automated-converter
+    dst: /docs/from-others/looker/migration-tool
 
   # Mar 28, 2025: CLI
   - src: /docs/holistics-cli
@@ -1286,3 +1280,35 @@ redirects:
 
   - src: /docs/date-drills
     dst: /docs/interactions/date-drills
+
+  # Mar 29, 2025: Looker
+  - src: /docs/from-others/from-looker
+    dst: /docs/from-others/looker
+
+  - src: /docs/from-others/looker-migration/conceptual-differences
+    dst: /docs/from-others/looker/conceptual-differences
+
+  - src: /docs/from-others/looker-migration/migration-guide
+    dst: /docs/from-others/looker/migration-guide
+
+  - src: /docs/from-others/looker-migration/views-migration
+    dst: /docs/from-others/looker/views-migration
+
+  - src: /docs/from-others/looker-migration/dimension-migration
+    dst: /docs/from-others/looker/dimension-migration
+
+  - src: /docs/from-others/looker-migration/measure-migration
+    dst: /docs/from-others/looker/measure-migration
+
+  - src: /docs/from-others/looker-migration/model-migration
+    dst: /docs/from-others/looker/model-migration
+
+  - src: /docs/from-others/looker-migration/explore-migration
+    dst: /docs/from-others/looker/explore-migration
+
+  - src: /docs/from-others/looker-migration/dashboard-migration
+    dst: /docs/from-others/looker/dashboard-migration
+
+  - src: /docs/from-others/looker-migration/migration-tool
+    dst: /docs/from-others/looker/migration-tool
+

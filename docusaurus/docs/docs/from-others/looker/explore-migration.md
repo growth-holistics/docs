@@ -62,7 +62,7 @@ Dataset ecommerce {
 }
 ```
 
-For more details on connection differences, see [Conceptual Differences: Data Source Connection](/docs/from-others/looker-migration/conceptual-differences#data-source-connection).
+For more details on connection differences, see [Conceptual Differences: Data Source Connection](/docs/from-others/looker/conceptual-differences#data-source-connection).
 
 ### Step 3: Define Models
 

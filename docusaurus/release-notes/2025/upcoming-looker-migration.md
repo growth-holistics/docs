@@ -28,6 +28,6 @@ No more starting from scratch. No more manual translations of every model and vi
 
 Your data models represent months of work and business logic. Now they can come along for the journey to a more flexible, powerful analytics experience.
 
-For more details, check out [our documentation here](https://docs.holistics.io/docs/from-others/looker-migration/migration-guide). 
+For more details, check out [our documentation here](/docs/from-others/looker/migration-guide). 
 
 <VideoPlayer src="https://cdn.holistics.io/product/docs-looker-migration-20250307-682.mp4" />
