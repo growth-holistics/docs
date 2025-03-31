@@ -1,13 +1,11 @@
 ---
 title: "Aggregate Awareness Capabilities"
 description: "Explore the capabilities of Holistics Aggregate Awareness in various scenarios"
+sidebar_label: "Capabilities"
 pagination_label: "Aggregate Awareness Capabilities"
 slug: /docs/aggregate-awareness/capabilities
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
-<head>
-  <title>Capabilities - Aggregate Awareness</title>
-</head>
 
 In this section, we will explore the capabilities of Holistics Aggregate Awareness in various scenarios.
 

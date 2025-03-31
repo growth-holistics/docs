@@ -2,7 +2,7 @@
 title: "Aggregate Awareness"
 description: "Optimize the query time by automatically using the right pre-aggregates"
 sidebar_label: "Overview"
-slug: /docs/aggregate-awareness/overview
+slug: "/docs/aggregate-awareness"
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
 

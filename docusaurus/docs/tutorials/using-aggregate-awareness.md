@@ -4,7 +4,7 @@ description: "Tutorial on how to optimize the query time by using Aggregate Awar
 ---
 
 :::tip Important
-Please refer to [Aggregate Awareness](/docs/aggregate-awareness/overview) to see the full documentations.
+Please refer to [Aggregate Awareness](/docs/aggregate-awareness) to see the full documentations.
 :::
 
 ## Introduction

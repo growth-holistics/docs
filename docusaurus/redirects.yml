@@ -1163,8 +1163,8 @@ redirects:
     dst: /docs/development/reporting-validation
 
   # 2024-09-09: Redirect the old Aggregate Awareness link to the new Introduction sub-doc (split)
-  - src: /docs/aggregate-awareness
-    dst: /docs/aggregate-awareness/overview
+  - src: /docs/aggregate-awareness/overview
+    dst: /docs/aggregate-awareness
 
   # Sep 18, 2024: Fix Resolve Merge Conflict broken doc link
   - src: /docs/aml-studio/resolve-conflicts

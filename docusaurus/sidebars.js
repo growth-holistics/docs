@@ -604,14 +604,17 @@ module.exports = {
     {
       type: "category",
       label: "Aggregate Awareness",
+      link: {
+        type: "doc",
+        id: "docs/aggregate-awareness/overview",
+      },
       items: [
-        "docs/dsets/aggregate-awareness/overview",
-        "docs/dsets/aggregate-awareness/quick-start",
-        "docs/dsets/aggregate-awareness/capabilities",
-        "docs/dsets/aggregate-awareness/persistence",
-        "docs/dsets/aggregate-awareness/highlights",
+        "docs/aggregate-awareness/quick-start",
+        "docs/aggregate-awareness/capabilities",
+        "docs/aggregate-awareness/persistence",
+        "docs/aggregate-awareness/highlights",
         "as-code/aml/use-cases/build-multiple-pre-aggregates",
-        "docs/dsets/aggregate-awareness/faqs",
+        "docs/aggregate-awareness/faqs",
       ],
     },
     { 

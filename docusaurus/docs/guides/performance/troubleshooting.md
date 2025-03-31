@@ -52,7 +52,7 @@ Try to narrow down to symptom B, C, E, F, or G.
 * The query is costly/complex and hence it is slow by itself
     * -> Check the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](/docs/investigate-and-troubleshoot-dw-issues#run-explain-analyze-on-slowsuspected-queries)
     * Possible optimizations:
-      * Pre-aggregate data, either manually or by using Holistics [Aggregate Awareness](/docs/aggregate-awareness/overview)
+      * Pre-aggregate data, either manually or by using Holistics [Aggregate Awareness](/docs/aggregate-awareness/)
       * Use [Query Parameters](/docs/query-parameters) to push down predicates and utilize database indexing more efficiently
       * Persist your query by using [Model Persistence](/docs/query-models#model-persistence) (or database materialized views, dbt persistence, etc.)
       * Add indexes/clustering/partitioning on the Data Warehouse.
