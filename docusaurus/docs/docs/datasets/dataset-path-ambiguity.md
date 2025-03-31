@@ -6,7 +6,7 @@ slug: /docs/dataset-path-ambiguity
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Relationships in Dataset](/docs/relationships-in-dataset)
+- [Relationships in Dataset](/docs/datasets/dataset-relationships)
 - [with_relationships](/as-code/reference/with-relationships)
 :::
 

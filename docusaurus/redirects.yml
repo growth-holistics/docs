@@ -1162,10 +1162,6 @@ redirects:
   - src: /as-code/reporting-validation
     dst: /docs/development/reporting-validation
 
-  # 2024-09-09: Redirect the old Aggregate Awareness link to the new Introduction sub-doc (split)
-  - src: /docs/aggregate-awareness/overview
-    dst: /docs/aggregate-awareness
-
   # Sep 18, 2024: Fix Resolve Merge Conflict broken doc link
   - src: /docs/aml-studio/resolve-conflicts
     dst: /docs/git-version-control/resolve-merge-conflicts
@@ -1312,3 +1308,13 @@ redirects:
   - src: /docs/from-others/looker-migration/migration-tool
     dst: /docs/from-others/looker/migration-tool
 
+  ## 2025-03-30: Aggregate Awareness
+  - src: /docs/aggregate-awareness/overview
+    dst: /docs/aggregate-awareness
+
+  ## 2025-03-30: Dataset
+  - src: /docs/relationships-in-dataset
+    dst: /docs/datasets/dataset-relationships
+
+  - src: /docs/dataset-view
+    dst: /docs/datasets/custom-views

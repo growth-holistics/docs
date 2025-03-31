@@ -19,7 +19,7 @@ If the Executed Query does not match your expectation, you should
 2. Review the Visualization settings in the Report, check whether you have the correct fields selected.
 3. Review the Data Models and Relationships definitions/configs in the Dataset of your Report. Common problems:
 	* The Link Type of the Relationships (many-to-one/one-to-many/one-to-one) was incorrectly set. Read more about Relationships [here](/docs/relationships).
-	* The Relationship setup in your Dataset has wrong join paths. Read more about Relationships in Dataset [here](/docs/datasets#relationships-in-dataset).
+	* The Relationship setup in your Dataset has wrong join paths. Read more about Relationships in Dataset [here](/docs/datasets/dataset-relationships).
 ### 3. Check the data in your Data Warehouse
 For example, you check try running the Executed Query directly on the database console.
 

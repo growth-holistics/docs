@@ -8,8 +8,8 @@ slug: /docs/datasets
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Data Model in Holistics](data-model)
-- [Create Relationships between Data Models](relationships)
+- [Data Model in Holistics](/docs/data-model)
+- [Create Relationships between Data Models](/docs/relationships)
 :::
 
 ## Introduction
@@ -51,7 +51,7 @@ In general, a dataset has the following components:
 - [**Relationships**](/as-code/aml/relationship) between the included models.
 - [**Metrics**](/docs/what-is-a-metric) for complex aggregations.
 - [**Dimension**](/docs/dimensions-in-datasets) for complex cross-model reporting use cases.
-- [**Dataset Views**](/docs/dataset-view) for customizing the look of the dataset.
+- [**Dataset Views**](/docs/datasets/custom-views) for customizing the look of the dataset.
 
 Putting together, a dataset definition has the following form: 
 

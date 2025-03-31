@@ -214,6 +214,7 @@ module.exports = {
     {
       type: "category",
       label: "Build Data Models",
+      link: { type: "doc", id: "docs/data-model" },
       items: [
         { type: "doc", id: "docs/data-model" },
         { type: "doc", id: "docs/table-models", label: "Table Models" },
@@ -222,6 +223,7 @@ module.exports = {
         {
           type: "category",
           label: "Parameter Fields",
+          link: { type: "doc", id: "docs/modeling/param-fields" },
           items: [
             { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
             { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
@@ -236,6 +238,7 @@ module.exports = {
     {
       type: "category",
       label: "Build Relationships",
+      link: { type: "doc", id: "docs/relationships" },
       items: [
         "docs/relationships",
       ],
@@ -243,10 +246,11 @@ module.exports = {
     {
       type: "category",
       label: "Build Datasets",
+      link: { type: "doc", id: "docs/datasets/dataset" },
       items: [
-        { type: "doc", id: "docs/dsets/datasets", label: "Datasets Basics" },
-        { type: "doc", id: "docs/dsets/relationships-in-dataset" },
-        { type: "doc", id: "docs/dsets/dataset-view" },
+        { type: "doc", id: "docs/datasets/dataset" },
+        { type: "doc", id: "docs/datasets/dataset-relationships" },
+        { type: "doc", id: "docs/datasets/custom-views" },
       ],
     },
     {
@@ -374,7 +378,7 @@ module.exports = {
       label: "Advanced Topics",
       items: [
         { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
-        { type: "doc", id: "docs/dsets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
+        { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
         "docs/faqs/how-holistics-handles-joins",
         "docs/faqs/fan-out-issue",
       ]
@@ -514,7 +518,7 @@ module.exports = {
         "best-practices/modeling/meaning-name",
       ],
     },
-    "docs/dsets/best-practices",
+    "docs/datasets/best-practices",
     "best-practices/dashboard",
 
 

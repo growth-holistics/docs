@@ -34,7 +34,7 @@ owner                                       | Define who should be in charge of 
 data_source_name                            | Specify the database that Holistics will execute the generated query against (in the dataset)
 [relationships](/as-code/aml/relationship)  | Specify relationship and their configuration among added models
 [models](/as-code/aml/model)                | Specify which models will be used in the dataset
-[view](/docs/dataset-view)                  | Define how models and fields are displayed in Preview / Dataset Exploration
+[view](/docs/datasets/custom-views)                  | Define how models and fields are displayed in Preview / Dataset Exploration
 [dimension](/as-code/aml/dataset-field#dimension)   | Define cross-model dimensions in the dataset |
 [metric](/as-code/aml/dataset-field#metric)        | Define metrics to be used in the dataset
 

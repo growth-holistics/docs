@@ -5,7 +5,7 @@ title: 'with_relationships'
 ### Definition
 Specifies existing relationships to activate during calculating the measure
 
-This function comes into handy when you have 2 tables that are connected through multiple paths, where only one path can be activated to avoid [ambiguous path](/docs/relationships-in-dataset#ambiguity-in-join-paths).
+This function comes into handy when you have 2 tables that are connected through multiple paths, where only one path can be activated to avoid [ambiguous path](/docs/datasets/dataset-relationships#ambiguity-in-join-paths).
 
 **Syntax**
 ```jsx

@@ -95,7 +95,7 @@ Single-model dimension should be defined **at the model level** instead of datas
 
 ## Cross-model dimension
 
-**Cross-model dimensions** reference dimensions of **multiple models** that have [relationships](/docs/relationships-in-dataset) with one another.
+**Cross-model dimensions** reference dimensions of **multiple models** that have [relationships](/docs/datasets/dataset-relationships) with one another.
 
 
 For example, in the [Cohort Retention](/as-code/guides/aql-cohort-retention) guide, we have the following dimension definition:

@@ -86,7 +86,7 @@ Dataset ecommerce {
 }
 ```
 
-For more details, please refer to [Relationship in Dataset](/docs/relationships-in-dataset)
+For more details, please refer to [Relationship in Dataset](/docs/datasets/dataset-relationships)
 
 ### Define Relationship in a separated file (using AML syntax)
 

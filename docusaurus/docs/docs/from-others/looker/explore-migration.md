@@ -184,7 +184,7 @@ Use Holistics [Row-level Permission](/docs/access-control/row-level-permission) 
 | `view_name` | N/A | Holistics uses dynamic root model |
 | `join` | `relationships` | Define relationships between models |
 | `sql_on` | `relationship()` | Use relationship syntax |
-| `fields` | Dataset View | Use [Dataset Custom View](/docs/dataset-view) |
+| `fields` | Dataset View | Use [Dataset Custom View](/docs/datasets/custom-views) |
 | `access_filter` | Row-level Permission | Use [Row-level Permission](/docs/access-control/row-level-permission) |
 
 ### Common Patterns
@@ -246,7 +246,7 @@ Use Holistics [Row-level Permission](/docs/access-control/row-level-permission) 
 | **Structural Parameters** | | | |
 | `extends` | The extends parameter lets you build upon the content and settings from another Explore | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
 | `extension: required` | flags an Explore as requiring extension | ✔️ <br/> (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
-| `fields: [field-ref]` | specify which fields from an Explore are exposed in the Explore UI | ✅ | Holistics [Dataset Custom View](/docs/dataset-view) |
+| `fields: [field-ref]` | specify which fields from an Explore are exposed in the Explore UI | ✅ | Holistics [Dataset Custom View](/docs/datasets/custom-views) |
 | `tags: ["string"]` | Specifies text that can be passed to other applications | 🕑 <br/> Coming Soon | |
 | **Display Parameters** | | | |
 | `description` | add information about the Explore to the UI | ✅ | Dataset description: `description: "your_description"` |
