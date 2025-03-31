@@ -38,10 +38,9 @@ After clicking **Create Dataset**, the new dataset will appear in your the folde
 
 Alternatively, you can also write the `.dataset.aml` file from scratch. In the next section, we will briefly go through the items in the dataset's code representation.
 
-## Dataset Components
+## Dataset components
 
-
-:::info
+:::info Reference
 Please refer to [AML Dataset Reference](/as-code/aml/dataset) to learn more about all available parameters and their example usage.
 :::
 
@@ -148,3 +147,7 @@ Just like with your reports, dashboard or KPI metric sheets, you can share Datas
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png" width="786" height="474" /> -->
 
 <VideoPlayer src="https://cdn.holistics.io/docs/modeling/share-dataset.mp4" />
+
+## Best practices
+
+For best practices on creating, organizing and optimizing performance of datasets, please refer to [Best Practices](/docs/datasets/best-practices).
