@@ -301,6 +301,7 @@ module.exports = {
           label: "Guides",
           items: [
             "docs/canvas-dashboard/guides/embed-external-content",
+            "docs/canvas-dashboard/guides/build-library-blocks",
             "docs/canvas-dashboard/reusable-components",
             "docs/canvas-dashboard/build-similar-dashboards",
             "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
