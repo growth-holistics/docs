@@ -53,7 +53,7 @@ Before we dive deeper into aggregate awareness, let’s build the foundation and
 
 :::info KNOWLEDGE CHECKPOINT
 
-You should know the concepts of [Data Model](/docs/data-model.md) and [Dataset](/docs/dsets/datasets.md).
+You should know the concepts of [Data Model](/docs/data-model.md) and [Dataset](/docs/datasets).
 :::
 
 Aggregate Awareness can be set up in just two simple steps:

@@ -1,11 +1,10 @@
 ---
-title: "Build A Library of Dashboard Blocks"
+title: "Building a Reusable Library of Dashboard Blocks"
 description: "Learn how to create reusable components that your dashboard builders can leverage and customize"
-sidebar_label: Build A Library of Dashboard Blocks
+sidebar_label: Building a Reusable Library of Dashboard Blocks
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-# Building a Reusable Library of Dashboard Blocks
 
 This guide demonstrates how to transform your existing dashboard charts into reusable components for your organization's Block Library. By creating a well-structured library of blocks, you empower dashboard builders to easily discover, implement, and customize sophisticated visualizations with minimal effort.
 
