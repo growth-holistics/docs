@@ -570,19 +570,6 @@ module.exports = {
             "docs/investigate-and-troubleshoot-dw-issues",
           ]
         },
-        {
-          type: "category",
-          label: "Aggregate Awareness",
-          items: [
-            "docs/dsets/aggregate-awareness/overview",
-            "docs/dsets/aggregate-awareness/quick-start",
-            "docs/dsets/aggregate-awareness/capabilities",
-            "docs/dsets/aggregate-awareness/persistence",
-            "docs/dsets/aggregate-awareness/highlights",
-            "as-code/aml/use-cases/build-multiple-pre-aggregates",
-            "docs/dsets/aggregate-awareness/faqs",
-          ],
-        },
         "guides/optimize-holistics-reporting-performance",
         "guides/jobs/slow-jobs-support",
       ]
@@ -614,7 +601,24 @@ module.exports = {
         },
       ],
     },
-    { type: "doc", id: "docs/data-caching", label: "Data Caching" },
+    {
+      type: "category",
+      label: "Aggregate Awareness",
+      items: [
+        "docs/dsets/aggregate-awareness/overview",
+        "docs/dsets/aggregate-awareness/quick-start",
+        "docs/dsets/aggregate-awareness/capabilities",
+        "docs/dsets/aggregate-awareness/persistence",
+        "docs/dsets/aggregate-awareness/highlights",
+        "as-code/aml/use-cases/build-multiple-pre-aggregates",
+        "docs/dsets/aggregate-awareness/faqs",
+      ],
+    },
+    { 
+      type: "doc", 
+      id: "docs/data-caching", 
+      label: "Data Caching"
+    },
     {
       type: "doc",
       id: "docs/performance/holistics-canal",
