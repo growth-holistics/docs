@@ -10,7 +10,10 @@ For example, you might want to annotate when you launched a new product feature,
 
 By following this guide, you will learn how to create annotations that can be included in your dataset and reused in any charts that you build from that dataset.
 
-<img alt="docs-annotation-outcome" title="docs-annotation-outcome" src="https://cdn.holistics.io/product/docs-annotation-outcome-20250329-737.png" />
+![docs-annotation-outcome](https://cdn.holistics.io/product/docs-annotation-outcome-20250329-737.png)
+
+![docs-annotation-outcome-2](https://media.holistics.io/vysk0y-annotations-outcome2.png)
+
 
 ## General Approach
 
@@ -74,7 +77,7 @@ Model annotations {
 
 The resulting data table will look like this:
 
-<img alt="docs-annotation-data-model" title="docs-annotation-data-model" src="https://cdn.holistics.io/product/docs-annotation-data-model-20250329-736.png"/>
+![docs-annotation-data-model](https://cdn.holistics.io/product/docs-annotation-data-model-20250329-736.png)
 
 ### 2. Add the Model to Your Dataset
 
@@ -82,18 +85,26 @@ After creating the annotations model, you need to integrate it with your existin
 
 For example, in this case, we create a "one-to-one" relationship between `date_dim.date` and `annotations.event_date` in the dataset `ecommerce`.
 
-<img alt="docs-annotation-relationship" title="docs-annotation-relationship" src="https://cdn.holistics.io/product/docs-annotation-relationship-20250330-738.png"/>
+
+![docs-annotation-relationship](https://cdn.holistics.io/product/docs-annotation-relationship-20250330-738.png)
 
 
 ### 3. Display Annotations in Your Chart
 
 Next, we will set up annotations to appear as markers on your chart, with each point representing a specific event. 
 
-The annotations will be displayed as a separate line on a secondary Y-axis. Each annotation point will have a tooltip that displays the content of the annotation when you hover over it. 
+The annotations will be displayed on a secondary Y-axis. Each annotation point will have a tooltip that displays the content of the annotation when you hover over it. 
 
-With this approach, you have to use either combination chart or line chart to enable secondary line Y-axis.
+With this approach, you have to use either **combination chart** or **line chart** or **column chart** to enable secondary Y-axis.
 
-**3.1 Configure Chart Data Settings**
+#### Setup A - Annotations as Data Points on Line Chart
+
+<img alt="docs-annotation-outcome" title="docs-annotation-outcome" src="https://cdn.holistics.io/product/docs-annotation-outcome-20250329-737.png" />
+
+<br/>
+
+**A.1 Configure Chart Data Settings**
+
 
 In addition to your normal chart setup:
 
@@ -101,14 +112,42 @@ In addition to your normal chart setup:
   
 - Create another measure `max(annotations.annotation)` and add it to the tooltip section.
 
-<img alt="docs-annotation-viz-setup-1" title="docs-annotation-viz-setup-1" src="https://cdn.holistics.io/product/docs-annotation-viz-setup-1-20250330-739.png" width="2421" height="1248" />
+![docs-annotation-viz-setup-1](https://cdn.holistics.io/product/docs-annotation-viz-setup-1-20250330-739.png)
 
+<br/>
 
-**3.2 Adjust Chart Styles**
+**A.2 Adjust Chart Styles**
 
 For the secondary Y-axis, 
 - Set appropriate minimum and maximum values to position annotation points at the bottom of the chart
 - Enable "Show data points" option
 - Disable "Connect discontinuous points" option to prevent unwanted line connections
 
-<img alt="docs-annotation-viz-setup-2" title="docs-annotation-viz-setup-2" src="https://cdn.holistics.io/product/docs-annotation-viz-setup-2-20250330-740.png" width="2406" height="1237" />
+![docs-annotation-viz-setup-2](https://media.holistics.io/f27m44-annotations-vizconfig-a2.png)
+
+#### Setup B - Annotations as Vertical Lines
+
+![docs-annotation-outcome-2](https://media.holistics.io/vysk0y-annotations-outcome2.png)
+
+<br/>
+
+**B.1 Configure Chart Data Settings**
+
+In addition to your normal chart setup:
+
+- Create a measure `count(annotations.annotation)`, then place it on the secondary Y-axis, and set its visualization type to column chart. This will display a data column on any date that has at least one annotation.
+
+- Make the color of the secondary Y-axis lighter than the main Y-axis.
+  
+- Create another measure `max(annotations.annotation)` and add it to the tooltip section.
+
+![docs-annotation-viz-setup-b1](https://media.holistics.io/xvgt00-annotations-vizconfig-b1.png)
+
+<br/>
+
+**B.2 Adjust Chart Styles**
+
+For the secondary Y-axis, set appropriate minimum and maximum values to position annotation points at the bottom of the chart
+
+
+![docs-annotation-viz-setup-b2](https://media.holistics.io/gqb35r-annotations-vizconfig-b2.png)
