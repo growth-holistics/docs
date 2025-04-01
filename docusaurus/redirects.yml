@@ -4,6 +4,7 @@ redirects:
 
   # NOTICE:
   # Please add new redirects at the end of the doc.
+  # To test locally, reload web server upon adding new redirects.
 
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
     dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace

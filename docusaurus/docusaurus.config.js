@@ -6,7 +6,6 @@ const katex = require('rehype-katex');
 const PrismLight = require('./src/utils/prismLight');
 const PrismDark = require('./src/utils/prismDark');
 
-
 module.exports = {
   title: 'Holistics Docs (4.0)',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
@@ -210,6 +209,7 @@ module.exports = {
     ],
   ],
   plugins: [
+    process.env.NODE_ENV === 'development' && require.resolve('./plugins/dev-redirects'),
     path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
     [
       require.resolve('./plugins/changelog/index.js'),
@@ -249,7 +249,7 @@ module.exports = {
         }
       };
     },
-  ],
+  ].filter(Boolean),
   stylesheets: [
     {
       href: 'https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css',
