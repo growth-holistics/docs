@@ -22,6 +22,8 @@ The CLI tool is a self-contained binary that does not require installing any add
 
 ## Installation
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/CuCvXK0ai4k?si=bOeg10R_UMjsqVYF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 ### For macOS and Linux
 
 Run the following command to install the Holistics CLI:
