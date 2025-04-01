@@ -129,7 +129,7 @@ dimension created_at {
 In Holistics, users can change date grains (year, quarter, month, week, date) 
 and extract date parts directly in the UI without requiring predefined dimensions like in Looker. Please refer to: 
 * [Date Drill](/docs/interactions/date-drills)
-* [Date Part](/docs/datetimes/date-parts)
+* [Date Parts](/docs/datetimes/date-parts)
 * [Time Intelligence Functions](/as-code/reference/time-intelligence-functions)
 
 ### Step 3: Test and Validate
