@@ -13,7 +13,15 @@ We’re excited to introduce the AQL Quick Reference to simplify writing AQL. Th
 
 Enhance your productivity with this handy AQL Quick Reference and make AQL coding a breeze 💪
 
-<VideoPlayer src="https://media.holistics.io/yxan6m-aql-quick-reference-intro-02.mp4" />
+<figure class='video-container'>
+    <iframe
+        src="https://www.youtube.com/embed/6eikIZ2wUZw?si=kf3aRMWDrOkCPEOa"
+        frameborder="0"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;"
+        allowfullscreen
+    >
+    </iframe>
+</figure>
 
 **Bonus**: When reading the docs, there are two cheatsheets that can help you find the functions and operators info quickly:
 
