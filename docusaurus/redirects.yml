@@ -1318,3 +1318,7 @@ redirects:
 
   - src: /docs/dataset-view
     dst: /docs/datasets/custom-views
+
+  ## 2025-03-31: Date Parts
+  - src: /docs/guides/extract-subfields-from-datetime-value
+    dst: /docs/datetimes/date-parts

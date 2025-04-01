@@ -368,7 +368,7 @@ module.exports = {
             "docs/datetimes/timezones",
             "docs/datetimes/database-setup-for-timezones",
             "docs/datetimes/week-start-day",
-            "guides/extract-subfields-from-datetime-value",
+            "docs/datetimes/date-parts",
           ],
         },
         { type: "doc", id: "docs/data-format" },
