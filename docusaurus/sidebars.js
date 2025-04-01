@@ -359,21 +359,15 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Configurations",
+      label: "Date & Time",
       items: [
-        {
-          type: "category",
-          label: "Date & Time",
-          items: [
-            "docs/datetimes/timezones",
-            "docs/datetimes/database-setup-for-timezones",
-            "docs/datetimes/week-start-day",
-            "docs/datetimes/date-parts",
-          ],
-        },
-        { type: "doc", id: "docs/data-format" },
-      ]
+        "docs/datetimes/timezones",
+        "docs/datetimes/database-setup-for-timezones",
+        "docs/datetimes/week-start-day",
+        "docs/datetimes/date-parts",
+      ],
     },
+    { type: "doc", id: "docs/data-format" },
     {
       type: "category",
       label: "Advanced Topics",
