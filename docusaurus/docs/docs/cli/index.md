@@ -1,6 +1,6 @@
 ---
 title: "Holistics CLI"
-description: "Learn how to use Holistics CLI"
+description: "Use Holistics CLI to interact with Holistics services."
 sidebar_label: "CLI Overview"
 ---
 
@@ -38,18 +38,16 @@ The installation script supports `bash`, `zsh`, and `fish`. If you are using oth
 
 ### For Windows
 
-:::danger Note:
 At the moment, we do not have an installation script for Windows. Please manually download the [latest release](https://github.com/holistics/holistics-cli/releases/latest), then add it to your **Path** in the **Environment Variables**.
-:::
 
 ## Authentication
 
-Retrieve your API Key as described [here](/api/#section/Authentication).
+Find your API key in the **Users &gt; Settings** section within the Holistics app.
 
 Then, run the following command to authenticate:
 
 ```bash
-holistics auth <your-api-key>
+$ holistics auth <api_key>
 ```
 
 Your API Key will be saved in `~/.holistics.yml`. Subsequent commands that require authentication with Holistics will use this API Key to authenticate.

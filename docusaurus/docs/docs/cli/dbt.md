@@ -1,5 +1,5 @@
 ---
-title: 'dbt'
+title: 'CLI: dbt commands'
 sidebar_label: 'dbt'
 description: 'dbt-related CLI commands for Holistics'
 ---

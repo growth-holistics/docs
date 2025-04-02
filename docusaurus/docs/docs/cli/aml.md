@@ -1,5 +1,6 @@
 ---
-title: 'aml'
+title: 'CLI: AML commands'
+sidebar_label: 'aml'
 description: 'AML-related commands'
 ---
 

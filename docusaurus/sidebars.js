@@ -429,9 +429,9 @@ module.exports = {
     {
       type: "category",
       label: "CLI",
+      link: { type: "doc", id: "docs/cli/index" },
       items: [
         "docs/cli/index",
-        "docs/cli/auth",
         "docs/cli/aml",
         "docs/cli/dbt",
       ],
