@@ -726,7 +726,7 @@ module.exports = {
         },
         "docs/impersonation-mode",
         "docs/enterprise-features",
-        "docs/default-configurations",
+        "docs/admin/default-configurations",
         "docs/account-setting",
       ],
     },

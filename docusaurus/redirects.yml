@@ -1323,3 +1323,7 @@ redirects:
   ## 2025-03-31: Date Parts
   - src: /docs/guides/extract-subfields-from-datetime-value
     dst: /docs/datetimes/date-parts
+
+  # Apr 02, 2025: Redirect to the correct default configurations doc
+  - src: /docs/default-configurations
+    dst: /docs/admin/default-configurations

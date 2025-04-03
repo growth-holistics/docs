@@ -47,11 +47,12 @@ You'll see the following form:
 - **Message Content**: You can customize Slack message using [Slack markup](https://api.slack.com/reference/surfaces/formatting#basic-formatting) and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
 
 ## Report Expiration
-:::info Note
-The reports sent to Slack Channel expired after **a week**.
+
+:::info Report Expiration
+The reports sent to Slack Channel expired after **one week**.
 :::
 
-Right now, by default, the images posted to Slack are stored in our storage. But the image may contain your sensitive data, so for security reasons,  we don't store it infinitely but will automatically expire the link after 1 week.
+Right now, by default, the images posted to Slack are stored in our storage. But the image may contain your sensitive data, so for security reasons,  we will automatically expire the images after **one week**.
 
 ***Upcoming resolution***: 
 We'll also support uploading the image directly to your Slack workspace, and the images will always be available (please note that there is a [File Storage Limit](https://slack.com/help/articles/115002422943-Message-file-and-app-limits-on-the-free-version-of-Slack#file-storage-limit) in Slack).

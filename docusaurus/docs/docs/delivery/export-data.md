@@ -99,4 +99,4 @@ Since the Disable Data Download feature is available in our **Security Complianc
 
 ## Row limits on export operations
 
-Please refer to the [Data Exploration & Export doc](/docs/default-configurations#data-exploration--export) to know the maximum number of rows you can export.
+Please refer to the [Row Limits](/docs/admin/default-configurations#row-limits) to know the maximum number of rows you can export.
