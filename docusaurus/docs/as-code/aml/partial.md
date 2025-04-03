@@ -1,15 +1,38 @@
 ---
 title: "AML Partial"
-description: "This document describes how to use AML Partial to reuse parts of a Holistics object"
+description: "Use AML Partial to extract the shared logic into a new object, making it ready for reuse across multiple objects"
 sidebar_label: "AML Partial"
 ---
 
 ## Introduction
-In many situations, you may need to create multiple objects that share certain similarities. For instance, you might want to create two dashboards that have a common set of widgets, as well as some unique widgets for each dashboard. Similarly, you may have two separate datasets that share a few common metrics. The AML Partial feature allows you to **extract the shared logic into a new object**, making it ready for reuse across multiple objects.
 
-Many Holistics' built-in types support AML Partial: `PartialModel`, `PartialTableModel`, `PartialQueryModel`, `PartialDataset`, `PartialDashboard`, `PartialVizBlock`, `PartialPageTheme` and `PartialBlockTheme`.
+Partial allows you to **extract the shared logic into a new object**, making it ready for reuse across multiple objects.
+
+```tsx {title='Example: Model partial to reuse timestamp dimensions'}
+// Declaring a partial object
+// highlight-start
+PartialModel partial_timestamps {
+  dimension created_at {
+    type: 'datetime'
+    definition: @sql {{ #SOURCE.created_at }};;
+  }
+  dimension updated_at {
+    type: 'datetime'
+    definition: @sql {{ #SOURCE.updated_at }};;
+  }
+}
+// highlight-end
+Model users = Model {
+  dimension id { ... }
+  dimension username { ... }
+  dimension email { ... }
+// highlight-next-line
+}.extend(partial_timestamps)
+```
 
 AML Partial is commonly used in conjunction with [AML Extend](/as-code/aml/extend). See syntax and example usages below for more details.
+
+Many Holistics' built-in types support AML Partial: `PartialModel`, `PartialTableModel`, `PartialQueryModel`, `PartialDataset`, `PartialDashboard`, `PartialVizBlock`, `PartialPageTheme` and `PartialBlockTheme`.
 
 ## Syntax
 
