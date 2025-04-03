@@ -22,7 +22,9 @@ The CLI tool is a self-contained binary that does not require installing any add
 
 ## Installation
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/CuCvXK0ai4k?si=bOeg10R_UMjsqVYF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe src="https://www.youtube.com/embed/CuCvXK0ai4k?si=bOeg10R_UMjsqVYF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
 ### For macOS and Linux
 
@@ -32,7 +34,7 @@ Run the following command to install the Holistics CLI:
 curl -fsSL https://raw.githubusercontent.com/holistics/holistics-cli/refs/heads/master/install.sh | bash
 ```
 
-:::caution Note:
+:::caution Shell Support
 The installation script supports `bash`, `zsh`, and `fish`. If you are using other shells, please update `PATH` to include `~/.holistics/bin`.
 :::
 
