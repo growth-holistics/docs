@@ -78,6 +78,7 @@ Model order_items_aggr {
         , count(*) as items_count
       from ecommerce.order_items  oi
       left join ecommerce.orders o on oi.order_id = o.id
+      // highlight-next-line
       where {% filter(order_date_param) %} o.created_at {% end %}
       group by 1
     )
@@ -153,6 +154,7 @@ with order_items_aggr as (
       left join ecommerce.orders o on oi.order_id = o.id
       
       # date filter from dashboard is applied INSIDE of the CTE
+      // highlight-next-line
       where date(o.created_at) = '2024-10-01'
       group by 1
     )
@@ -206,6 +208,7 @@ Model order_items_aggr {
       left join ecommerce.orders o on oi.order_id = o.id
 
       // Placeholder for end-user filter
+      // highlight-next-line
       where {% filter(order_date_param) %} o.created_at {% end %}
       group by 1
     )
@@ -244,5 +247,74 @@ If you need to interact with a Query Parameter from a dashboard, the process is 
 
 ### Multiple filter values is automatically handled
 -->
+
+## Advanced use cases
+
+### I. Access the direct value of a query parameter
+
+Query Parameters in Holistics support two different syntaxes for accessing parameter values, each serving different use cases:
+
+<div class="table-condensed" />
+
+|        | Filter Syntax | Direct Value Syntax |
+|--------|---------------|------------------|
+| Syntax | `{% filter(param) %} column_name {% end %}`| `{{ param }}` |
+| Use Cases | - Best for standard filtering operations<br/>- Handle multiple filter values automatically<br/>- Skip filtering when no value is provided | - Perform custom calculations with the parameter value<br/>- Create complex SQL conditions<br/>- Have full control over how the value is used |
+
+
+#### Example: Date Range Filtering
+
+Let's modify our previous example to use direct parameter values for a custom date range filter:
+
+```jsx title=order_items_aggr.model.aml
+Model order_items_aggr {
+  ...
+  param order_start_date {
+    label: 'Order Start Date'
+    type: 'date'
+  }
+
+  param order_end_date {
+    label: 'Order End Date'
+    type: 'date'
+  }
+
+  query: @sql
+    with aggr as (
+      select
+        oi.order_id
+        , count(*) as items_count
+      from ecommerce.order_items  oi
+      left join ecommerce.orders o on oi.order_id = o.id
+
+      // Using direct parameter values for custom date range logic
+      // highlight-next-line
+      where o.created_at > {{ order_start_date }}
+      // highlight-next-line
+        and o.created_at < {{ order_end_date }}
+      group by 1
+    )
+
+    select
+      items_count
+      , count(*) as orders_count
+    from aggr
+    group by 1
+  ;;
+}
+```
+
+This generates the following SQL (omitted for brevity):
+
+```sql
+where o.created_at > '2024-01-01'
+  and o.created_at < '2025-01-02'
+```
+
+:::caution Considerations
+When using the Direct Value Syntax:
+- You must provide default values in the dashboard filter to handle cases where no value is selected, otherwise the SQL will break.
+- Only the first value will be used if multiple values are provided in the filter
+:::
 
 
