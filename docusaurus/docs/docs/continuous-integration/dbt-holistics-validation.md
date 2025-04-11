@@ -24,7 +24,7 @@ Manually compare the Holistics models with the dbt models is not efficient at al
 
 ## High-level solution
 
-Holistics provides a CLI tool so that you can trigger the validation on your CI/CD server.
+Holistics provides a [CLI tool](/docs/cli/) so that you can trigger the validation on your CI/CD server.
 
 Steps:
 
@@ -34,9 +34,9 @@ Steps:
 3. Trigger the CLI validation feature
     
     ```bash
-    $ holistics-cli dbt validate --manifest manifest.json \
-                                 --catalogs catalogs.json \
-                                 --branch=dev_1
+    $ holistics dbt validate --manifest manifest.json \
+                             --catalogs catalogs.json \
+                             --branch=dev_1
     ```
     
 4. Analyze the result from the script
