@@ -1,26 +1,29 @@
 ---
-title: "View Underlying Data"
+title: "View Underlying Data (Beta)"
 description: "Quickly see \"what makes up this value\" at the most detailed level."
 ---
-:::warning COMING SOON
-This feature is still under development. Estimated release date is within Q1, 2025.
+:::info BETA FEATURE
+This document outlines a Beta feature currently in progress. Until the Beta label is removed from both this notice and the feature in the Holistics' platform, it should not be regarded as part of our official documentation. Please note that this feature is subject to rapid, iterative changes, and the most current version may vary from what is described here.
 :::
 
 ## Introduction
 
-View underlying data helps you quickly see “what makes up this value” at the most detailed level. By understanding the details behind every data point, you can make more informed, data-driven decisions.
+View Underlying Data helps you quickly see “what makes up this number” at the most detailed level. By examining the details behind every data point, you can make more informed, data-driven decisions.
 
-## How It Works
+Holistics' View Underlying Data requires zero setup and lets you flexibly tailor the underlying data table to your needs.
 
-Simply right-click on any data point within a visualization and select **View underlying data.**
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-view-underlying-data-20250411-746.mp4" />
 
-A table is presented with default selected fields. However, you can tailor the table to your needs by selecting or deselecting fields from the list.
+## Supported Visualizations
+- Line, column, bar, area and combination charts
+- Pie, donut, pyramid and funnel charts
+- KPI
+- Table
+- Pivot table
+- Metric sheet (coming soon)
+- Gauge chart (coming soon)
 
-You can also click on a different data point in the visualization to view its underlying data.
-
-<VideoPlayer src="https://cdn.holistics.io/product/reporting-view-underlying-data-early-demo-20250207-599.mp4" />
-
-## Customizing Detail Views
+## Customizing Detail Views (coming soon)
 
 To ensure the best experience for end users, dashboard builders can configure the underlying data table for each metric.
 
