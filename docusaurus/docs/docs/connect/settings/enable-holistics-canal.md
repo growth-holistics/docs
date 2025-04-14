@@ -39,8 +39,8 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>✅ Stable</td>
         <td>✅ Stable</td>
         <td>️🆕 Beta</td>
-        <td>🆕 Beta</td>
-        <td>🆕 Beta</td>
+        <td>✅ Stable</td>
+        <td>✅ Stable</td>
         <td>🆕 Beta</td>
       </tr>
       <tr>
