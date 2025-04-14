@@ -24,8 +24,22 @@ This visual indication should provide enough information to help you fix most er
 
 ### Documentation Resources
 
-- [AQL Error Reference](/as-code/reference/error-reference)
-  A comprehensive reference guide for AQL error codes, including explanations and suggested fixes. Error messages in AQL will typically link directly to the relevant section of this document.
+## Troubleshooting Errors
+
+If your visualization returns an error, consult:
+
+- [AQL Error Reference](/as-code/reference/error-reference):
+  A comprehensive guide to AQL error codes with explanations and solutions. Error messages in AQL include direct links to relevant sections of this guide.
+
+## Unexpected Results
+If your visualization runs without errors but produces unexpected results, consider these common causes:
+
+- [Ambiguous relationships](/as-code/reference/common-relationships-problems#ambiguous-relationships):
+  Your dataset may have multiple possible relationship interpretations. The system's chosen interpretation might differ from your intended logic.
+- [Unconnected models](/as-code/reference/common-relationships-problems#unconnected-models):
+  If metrics remain unchanged when adding dimensions or filters, or if values repeat across rows, your dimension/filter models may not be properly connected to the metric's model. This prevents them from affecting the results.
+- [Level of Details](/as-code/amql/level-of-detail):
+  Using LOD functions can alter how metrics respond to dimensions and filters. Review your LOD expressions to ensure they align with your analysis goals.
 
 ### Testing and Reproduction
 

@@ -33,10 +33,63 @@ sum(order_items.revenue) | with_relationships(order_items.product_id > products.
 
 Measure with specified relationships.
 :::caution
-Relationships activated by `with_relationships` will have with priority over normal relationships, **but the shortest relationships path will still always be used**. For example, if you have 2 paths between `order_items` and `products`: `order_items.product_id > products.id` and `order_items.order_id > orders.id > products.id`, then the first path will be used even if you activate the second path in `with_relationships`.
+Relationships activated by `with_relationships` will have priority over normal relationships, **but the relationship path in the highest tier will still always be used**. See path [prioritization algorithm](#prioritization-algorithm).
 :::
 
 ---
+
+### Path Prioritization Algorithm {#prioritization-algorithm}
+When multiple paths exist from the **filter/dimension model** to the **target metric model**, AQL choose the most optimal path using this algorithm.
+
+#### Rank the path using the following criteria:
+
+a. **Tier Precedence** *(Lower tier is better)*
+
+- **Tier 1** paths always rank higher than **Tier 2+** paths.
+- If multiple paths are in the same tier, proceed to **Weight Comparison**.
+
+b. **Weight Comparison** *(Higher weight is better)*
+
+- Compare the weights of the paths.
+- If one path has a relationship with a **higher weight**, it ranks higher.
+- If weights are **equal**, proceed to **Path Length**.
+
+c. **Path Length** *(Shorter is better)*
+
+- Among paths with equal tier and weight, choose the one with the **shortest length**.
+- If lengths are **equal**, paths are considered **equivalent**.
+
+#### Final Decision
+
+- If there is **one clear winner**, **use it**.
+- If paths are **equivalent** with no clear winner:
+  - **Throw an error**
+  - Ask users to **add `with_relationships()`** to clarify intent
+
+#### Tier Explanation
+
+| **Tier** | **Description**                                                                                                           |
+|----------|---------------------------------------------------------------------------------------------------------------------------|
+| Tier 1   | Path contains **only one-to-many** relationships (filters flow from dim to fact model)                                    |
+| Tier 2   | Path contains **only many-to-one** relationships (filters flow from fact to dim model)                                    |
+| Tier 3   | Path follows the [many-to-many](/docs/relationships#handling-many-to-many-n-n-relationship) with a junction table pattern |
+| Tier 4   | Path contains a **mixed pattern** not conforming to the above                                                             |
+
+## Relationship Weight
+
+- Each relationship in a path has a **default weight of 0**.
+- `with_relationships()` given weight to relationships, nested one will be given more weight.
+```jsx
+with_relationships(
+  metric_1,
+  with_relationships(
+    metric_2,
+    order_items.product_id > products.id // this will have higher weight than the one below
+  )
+  merchants.admin_id > users.id
+)
+```
+
 ### Sample Usages
 Consider the scenario where we have two facts models `order_items` and `shippings`, both connected to the dimension models `products`, `orders`, and `countries`. 
 

@@ -46,7 +46,7 @@ Each JOIN path will produce a different result with different meanings (total va
 
 When you add new relationships in the dataset, Holistics will automatically detect path ambiguity and alert you:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/rel-ambiguous-path.png" width="2272" height="1282"/>
+<img src="https://cdn.holistics.io/product/aql-ambiguous-relationships-list-20250414-754.png" width="916" height="728" />
 
 ### Simple solution
 

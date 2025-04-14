@@ -1009,6 +1009,7 @@ module.exports = {
 
     { type: "html", value: "<b>Troubleshooting<b>", className: "title" },
     "as-code/reference/troubleshooting",
+    "as-code/reference/common-relationships-problems",
     "as-code/reference/error-reference",
     { type: "html", value: "<b>AQL Functions<b>", className: "title" },
     { type: "doc", id: "as-code/reference/function" },
