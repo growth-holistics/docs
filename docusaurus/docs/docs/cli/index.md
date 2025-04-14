@@ -56,25 +56,43 @@ Your API Key will be saved in `~/.holistics.yml`. Subsequent commands that requi
 
 :::info Important - Invalid Authentication Token error
 
-By default, the CLI connects to the Asia-Pacific servers. If your account is in another server (EU or US), you will have to specify the `HOLISTICS_HOST` environment variable in your authentication command.
-
-👉 If you are not sure what server you are on, please follow [this guide](/docs/data-centers#how-do-i-know-which-data-center-im-on) to find out.
-
-Assuming you are in EU server (https://eu.holistics.io), the command will now become:
+By default, the CLI connects to the Asia-Pacific servers. If your account is in another server (EU or US), you can specify the server by running:
 
 ```bash
-HOLISTICS_HOST=https://eu.holistics.io holistics auth <your-api-key>
+holistics auth [address] <your-api-key>
 ```
 
-You will need to prepend every command with `HOLISTICS_HOST=https://eu.holistics.io`.
+Where `address` can be:
+- `eu` for the EU server
+- `us` for the US server
+- `sg` for the Asia-Pacific server
+- The custom URL of the server you want to connect to
 
-Alternatively, specify it only once as a **global variable** by running:
+**Examples**
 
 ```bash
-export HOLISTICS_HOST=https://eu.holistics.io
+holistics auth <your-api-key>                      # Default: Use the Asia-Pacific server
+holistics auth eu <your-api-key>                   # Use the EU server
+holistics auth secure.holistics.io <your-api-key>  # Use the custom server
+```
+:::
+
+:::caution
+For backwards compatibility, the CLI still allows the use of the environment variable `HOLISTICS_HOST` to specify the server location.
+`HOLISTICS_HOST` will take precedence over the saved address.
+
+**However, this is deprecated and will be removed in the future.**
+
+Either of the following ways will still work:
+
+```bash
+HOLISTICS_HOST=eu.holistics.io holistics auth <api-key>
 ```
 
-And you can run the commands without prepending the host everytime.
+```bash
+export HOLISTICS_HOST=eu.holistics.io
+holistics auth <api-key>
+```
 :::
 
 ## Quick Start
