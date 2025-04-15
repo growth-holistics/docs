@@ -295,6 +295,7 @@ module.exports = {
         },
         "docs/actions",
         'docs/ad-hoc-fields',
+        'docs/modeling/field-promotion',
         "docs/reused-blocks",
         {
           type: "category",
