@@ -112,7 +112,11 @@ In the dashboard filter, you can use `Dimension Selector` Parameter Field to dyn
 
 ## Advanced: Dimension selection across multiple models
 
-If the list of dimensions spread across multiple models:
+:::warning Coming Soon
+This feature is under development and will be coming soon!
+:::
+
+<!-- If the list of dimensions spread across multiple models:
 
 1. **Create a separate model to contain the `param`**
   ```tsx
@@ -183,7 +187,7 @@ Since our relationships form a hierarchy (countries → cities → users), the `
 - It maintains the correct granularity when dimensions from higher-level models (countries, cities) are used
 - It prevents duplicate rows when aggregating data
 
-**A good rule of thumb**: When creating a dimension that references fields from multiple models, assign it to the model that is furthest along the "one-to-many" relationship chain (closest to the "many" side).
+**A good rule of thumb**: When creating a dimension that references fields from multiple models, assign it to the model that is furthest along the "one-to-many" relationship chain (closest to the "many" side). -->
 
 
 
