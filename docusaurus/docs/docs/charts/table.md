@@ -41,11 +41,29 @@ Hiding a column will remove it from the user’s report view and export, but the
 
 ## Styling Options
 
-### Display
-![](https://cdn.holistics.io/product/reporting-table-styling-options-20240902-232.png)
+### Table styles
+![](https://media.holistics.io/lrtkrf-GUI-styling---Table.png)
+
+You can customize the appearance of your tables using these styling options:
+
+- **Table color**: Select a color theme that automatically applies different shades to table components (headers, banding, body, font color, etc.)
+- **Text and spacing**: Choose from three presets to control text size and cell padding:
+    - Compact: Smaller font size and reduced padding for dense data displays
+    - Normal: Balanced spacing and font size (default setting)
+    - Wide: Larger font size and increased padding for enhanced readability
+- **Border styles**: Customize which borders to include or remove in your table.
+
+:::info Note
+Custom table styles applied here will override any table theme styles defined in your [Dashboard Theme](/docs/canvas-dashboard/themes/dashboard-themes).
+:::
+
+### Configuration
+![](https://media.holistics.io/elk1rr-Table---Configuration.png)
+
+
 - **Pagination Size:** Define the number of rows displayed per page in the table.
 - **Row Number:** Display the row number at the beginning of each table row.
-- **Row Height:** Clip (single-line) or wrap (multiple-line) long-content cell. We recommend a Single-line option for better performance
+- **Text Wrap:** Wrap text in long-content cell. We recommend disabling this option for better performance.
 - **Column Freeze:** Specify the number of columns to freeze from the left, including [hidden columns](/docs/charts/table#show--hide-columns), while excluding the Row Number column. 
 
 ### Conditional Formatting
@@ -58,7 +76,7 @@ Single Color Mode highlights only cells that satisfy a certain condition with th
 
 ![](https://cdn.holistics.io/product/reporting-conditional-formatting-single-color-20240902-233.png)
 
-#### Color Scale Mode
+####    Color Scale Mode
 
 With Color Scale Mode, you can color cells in a color gradient. The color will depend on the cell's value in your specified data range.
 Min and max points are required, and the midpoint is optional.

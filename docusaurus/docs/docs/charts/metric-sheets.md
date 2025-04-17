@@ -54,6 +54,20 @@ For example, if you use `user.signup_date` as the Date Field, and in Rows you ha
 Check out [When and how to use a Date Dimension Model?](/guides/using-date-dim-model) for best practice when dealing with reporting date/time periods
 :::
 
+### Table styles
+![](https://media.holistics.io/lzpyio-GUI-styling---Metric-Sheets.png)
+You can customize the appearance of your tables using these styling options:
+
+- **Table color**: Select a color theme that automatically applies different shades to table components (headers, banding, body, font color, etc.)
+- **Text and spacing**: Choose from three presets to control text size and cell padding:
+    - Compact: Smaller font size and reduced padding for dense data displays
+    - Normal: Balanced spacing and font size (default setting)
+    - Wide: Larger font size and increased padding for enhanced readability
+- **Border styles**: Customize which borders to include or remove in your table.
+
+:::info Note
+Custom table styles applied here will override any table theme styles defined in your [Dashboard Theme](/docs/canvas-dashboard/themes/dashboard-themes).
+:::
 
 
 ### Customization options
