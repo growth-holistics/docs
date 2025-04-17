@@ -5,9 +5,8 @@ description: "Learn how to setup dynamic dev/prod environment in Holistics"
 image: "https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.png"
 ---
 
-:::warning Coming Soon
-This feature is under development and will be coming soon!
-If you want to request for beta testing, please **[sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)**
+:::info Requesting for beta
+We are kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.
 :::
 
 :::info
@@ -97,7 +96,3 @@ For example:
 While not exhaustive, here are some common system variables you can use:
 * `H.git.current_branch`  → this will return the name of the current branch
 * `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development workspace with production mode enabled.
-
-:::info Requesting for beta
-We are kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.
-:::
