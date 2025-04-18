@@ -40,7 +40,9 @@ After migrating Looker Views to Holistics Models, you can then create Dataset fr
 
 Follow the video guide below
 
-<iframe width="840" height="473" src="https://www.youtube-nocookie.com/embed/WeE4Sfww2E8?si=5ITvoqnBSHQgcTL2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WeE4Sfww2E8?si=5ITvoqnBSHQgcTL2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
 ### Using Code to create Dataset
 

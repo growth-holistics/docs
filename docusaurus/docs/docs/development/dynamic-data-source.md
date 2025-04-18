@@ -19,8 +19,9 @@ Thanks to its programmable nature, Holistics can support this capability nativel
 - **[Dev/Prod environment](/docs/continuous-integration/dynamic-dev-prod-environment.md)**: Dynamically switch the underlying data sources (from dev → prod and vice versa) based on the environment that analysts are working on
 - **[Dynamic data sources for embedded analytics](/docs/embedded-analytics/dynamic-data-sources.md)**: Embedded analytics but different customers use different databases.
 
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/_rS7fXbuS2g?si=x-HoEzUjKbMDbJ4p" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<figure class='video-container'>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/_rS7fXbuS2g?si=x-HoEzUjKbMDbJ4p" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
 
 ## Approach
