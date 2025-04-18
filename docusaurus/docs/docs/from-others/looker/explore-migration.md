@@ -34,14 +34,24 @@ A key distinction between Looker and Holistics lies in how they handle joins. Ho
 
 ## Step-by-Step Migration Tutorial
 
-### Step 1: Set Up Your Environment
+### Using UI to create Dataset
+
+After migrating Looker Views to Holistics Models, you can then create Dataset from these Models.
+
+Follow the video guide below
+
+<iframe width="840" height="473" src="https://www.youtube-nocookie.com/embed/WeE4Sfww2E8?si=5ITvoqnBSHQgcTL2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+### Using Code to create Dataset
+
+#### Step 1: Set Up Your Environment
 
 1. Open your Looker explore file
 2. Create a new Holistics [dataset](/as-code/aml/dataset)
 3. Create dataset object inside dataset file `Dataset name { }`
 4. Identify the connection name, all views, and their relationships
 
-### Step 2: Add Data Source Name to Your Dataset
+#### Step 2: Add Data Source Name to Your Dataset
 
 Unlike Looker where connections are defined at the model level, Holistics requires explicitly specifying the data source for each dataset. Check the `connection` property in your Looker model file and add it to your Holistics dataset:
 
@@ -64,7 +74,7 @@ Dataset ecommerce {
 
 For more details on connection differences, see [Conceptual Differences: Data Source Connection](/docs/from-others/looker/conceptual-differences#data-source-connection).
 
-### Step 3: Define Models
+#### Step 3: Define Models
 
 List all models used in the explore:
 
@@ -86,7 +96,7 @@ Dataset ecommerce {
 }
 ```
 
-### Step 4: Convert Joins to Relationships
+#### Step 4: Convert Joins to Relationships
 
 From the Looker explore below, we can identify:
 - 5 views that will become models in Holistics: `order_items`, `products`, `orders`, `merchants`, and `users`
@@ -151,7 +161,7 @@ Dataset ecommerce {
 }
 ```
 
-### Step 5: Handle Access Control
+#### Step 5: Handle Access Control
 
 **In Looker**
 
@@ -168,7 +178,7 @@ access_filter: {
 Use Holistics [Row-level Permission](/docs/access-control/row-level-permission) instead
 
 
-### Step 6: Test and Validate
+#### Step 6: Test and Validate
 
 1. Test common field combinations
 2. Verify join paths are correct
