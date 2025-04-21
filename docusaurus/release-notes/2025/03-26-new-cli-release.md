@@ -3,7 +3,7 @@ slug: 2025-03-new-cli-release
 date: 2024-03-26
 ---
 
-# 🚀 [Open Beta] Introducing the New Holistics CLI: Supercharge Your Analytics Workflow
+# 🤖  All-New Holistics CLI: Developer-Friendly & More Powerful!
 
 We're thrilled to announce our completely redesigned Command Line Interface (CLI) tool, built from the ground up to streamline your analytics development experience.
 

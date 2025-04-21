@@ -3,7 +3,7 @@ slug: upcoming-pr-workflow
 date: 2025-03-07
 ---
 
-# 🚀 [Upcoming] Pull Request (PR) Workflow in Holistics
+# 🚀 Pull Request (PR) Workflow in Holistics
 
 :::warning Coming Soon
 This feature is under development and will be released soon!
