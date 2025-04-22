@@ -28,11 +28,11 @@ To enable drill-through in your embedded dashboard, add the `drillthroughs` valu
 
 ```ruby
 payload = {
-  settings: settings,
-  permissions: permissions,
-  filters: filters, 
-  drillthroughs: drillthroughs,
-  exp: expired_time
+	settings: settings,
+	permissions: permissions,
+	filters: filters, 
+	drillthroughs: drillthroughs,
+	exp: expired_time
 }
 ```
 
@@ -74,35 +74,32 @@ In case you want to hide or overwrite the default filter value for your destinat
 
 ```ruby
 drillthroughs = {
-  "123": {
-    filters: {
-	    city_name: {
-	      hidden: true,
-	      default_condition: {
-	        operator: "is",
-	        values: [],
-	        modifier: null
-        }
-      },
-	    country: {
-	      hidden: true,
-	      default_condition: {
-          operator: "is",
-          values: ['Vietnam'],
-          modifier: null
-        }
-     }
-    }
-  },
-  
-  "456": { 
+	"123": {
+		filters: {
+			city_name: {
+				hidden: true,
+				default_condition: {
+					operator: "is",
+					values: [],
+					modifier: null
+				}
+			},
+			country: {
+				hidden: true,
+				default_condition: {
+					operator: "is",
+					values: ['Vietnam'],
+					modifier: null
+				}
+			}
+		}
+	},
+	"456": { 
 		# other settings of dashboard 456 go here
-  },
-  
-  "789": {
+	},
+	"789": {
 		# other settings of dashboard 789 go here
-  }
-
+	}
 }
 ```
 
