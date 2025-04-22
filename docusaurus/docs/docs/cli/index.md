@@ -34,8 +34,15 @@ Run the following command to install the Holistics CLI:
 curl -fsSL https://raw.githubusercontent.com/holistics/holistics-cli/refs/heads/master/install.sh | bash
 ```
 
-:::caution Shell Support
+:::info Shell Support
 The installation script supports `bash`, `zsh`, and `fish`. If you are using other shells, please update `PATH` to include `~/.holistics/bin`.
+:::
+
+:::caution MacOS 12x (Monterey)
+The CLI is not compatible with MacOS 12.x (Monterey), which reached end of life on September 16, 2024. There are 2 solutions:
+
+- Upgrade to MacOS 13 (Ventura) or later
+- If you have Node.js installed, you can run the CLI from source code, please refer to: https://github.com/holistics/holistics-cli#how-to-run-the-code-via-node
 :::
 
 ### For Windows
@@ -109,7 +116,7 @@ holistics dbt upload --file-path manifest.json --data-source demodb
 
 ### Compile AML files
 
-:::caution Note:
+:::info Note:
 In order to compile AML files, the current working directory must be the root directory of a valid AML repository.
 :::
 
