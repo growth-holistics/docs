@@ -1327,3 +1327,7 @@ redirects:
   # Apr 02, 2025: Redirect to the correct default configurations doc
   - src: /docs/default-configurations
     dst: /docs/admin/default-configurations
+
+  # Apr 25, 2025: Redirect to the correct period-over-period doc
+  - src: /docs/reporting/period-over-period
+    dst: /docs/period-comparison
