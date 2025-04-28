@@ -946,7 +946,7 @@ running_total(orders.total_orders, orders.created_at, keep_filters: false)
 
 #### Inputs
 - metric (Any: required): The metric to calculate the running total for.
-- running_dimension (Dimension: optional, repeatable): The dimension(s) to run the calculation along. If not specified, the calculation will run along all dimensions in the exploration.
+- running_dimension (Dimension: optional, repeatable): The dimension(s) to run the calculation along. If not specified, the calculation will run along all date dimensions in the exploration.
 - keep_filters (Truefalse: optional): Whether to keep the filters applied on the running dimensions. Default is true.
 
 #### Output
