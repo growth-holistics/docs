@@ -32,7 +32,7 @@ running_total(orders.total_orders, orders.created_at, keep_filters: false)
 **Input**
 
 - `measure`: The measure that you want to turn into a running measure.
-- `running_dimension` (**optional**, **repeatable**): The dimension you want your aggregation to run along. If not specified, the returned measure will run along all dimensions that in your exploration
+- `running_dimension` (**optional**, **repeatable**): The dimension you want your aggregation to run along. If not specified, the returned measure will run along all date dimensions that in your exploration
 - `keep_filters:` (**optional**): A boolean value that specifies whether to keep the filters applied on the running dimensions. Default is `true`.
 
 **Output**
