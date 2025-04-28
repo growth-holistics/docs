@@ -217,7 +217,7 @@ Model model_name {
 | `percent_of_total` | AQL expression | Use [percent_of_total](/as-code/guides/aql-percent-of-total) |
 | `running_total` | AQL expression | Use [running_total](/as-code/reference/running-total) |
 
-## Detailed Comparison
+## Detailed Feature Comparison
 
 <div class="table-condensed" />
 
