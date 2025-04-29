@@ -219,14 +219,14 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td data-tip data-for="CRUD">CRUD filters</td>
             <td >❌</td>
-            <td >✅ If the user is the dashboard owner or is granted Edit permission</td>
+            <td >✅ If the user is the dashboard owner or is <a href="https://community.holistics.io/t/launched-ability-for-explorers-to-edit-create-canvas-dashboard-in-reporting/2082">granted Edit permission</a></td>
             <td >✅ if its datasource / dataset is shared</td>
             <td >✅</td>
          </tr>
          <tr>
             <td data-tip data-for="CRUD" >CRUD widgets</td>
             <td >❌</td>
-            <td >✅ If the user is the dashboard owner or is granted Edit permission</td>
+            <td >✅ If the user is the dashboard owner or is <a href="https://community.holistics.io/t/launched-ability-for-explorers-to-edit-create-canvas-dashboard-in-reporting/2082">granted Edit permission</a></td>
             <td >✅ if its datasource / dataset is shared</td>
             <td >✅</td>
          </tr>
