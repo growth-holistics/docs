@@ -6,20 +6,16 @@ title: "Parent-Child Filter"
 
 Parent-child filters limit the suggested values viewers can choose from in a filter (child) based on the selected values in other filters (parent)
 
-For example, a dashboard has filters **Country** and **City**. If viewers choose Country = United States, they will only see the options of Chicago and New York in filter City
-
-<VideoPlayer src="https://cdn.holistics.io/docs/v3/parent-child-filter/parent-child-filter-demo.mp4" />
+<VideoPlayer src="https://media.holistics.io/3cl6x0-parents-child-filter.mp4" />
 
 ## How to Set Up Parent-Child Filter
 
 To set up the Parent-Child filter, you need at least 2 filters: one as the Parent and one as the Child. The Parent filter limits the suggested values of the Child filter.
 
-In Holistics, we will start at the Parent filter and link it to the Child filter. In this example, the Parent filter is **Country** and the Child filter is **City**.
+In Holistics, we will start at the Parent filter and link it to the Child filter. In this example, the Parent filter is **Parent Category** and the Child filter is **Category**.
 
 1. Edit the Country filter, then go to the **Child Filters** section. Toggle on to start linking.
-2. Find the filter you want to limit the suggested values (in this case: **City**), and toggle it on.
-
-<VideoPlayer src="https://cdn.holistics.io/docs/v3/parent-child-filter/parent-child-filter-setup.mp4" />
+2. Find the filter you want to limit the suggested values (in this case: **Category**), and toggle it on.
 
 **Notes:**
 
