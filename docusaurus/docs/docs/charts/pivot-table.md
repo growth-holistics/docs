@@ -89,7 +89,6 @@ Custom table styles applied here will override any table theme styles defined in
 
 - **Pagination Size:** Define the number of rows displayed per page in the table.
 - **Display empty cell as 0:** Enable it if you want to convert your empty cell to zero.
-- **Row Number:** Display the row number at the beginning of each table row.
 - **Text Wrap:** Wrap text in long-content cell. We recommend disabling this option for better performance.
 - **Column Freeze:** Specify how many **Row Field columns** to be frozen from the left. 
 

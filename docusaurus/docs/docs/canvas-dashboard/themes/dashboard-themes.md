@@ -17,23 +17,122 @@ Themes in Canvas Dashboard allow greater control over the styling and visual app
 - **Typography:** Modify the font family, font size of text and data labels
 - **Colors:** Customize the color of dashboard backgrounds, borders, and other elements
 - **Canvas & block styling:** Add paddings, shadows, or even use custom images as backgrounds
+- **Visualization styling:**
+    - **Table visualization:** Customize font size, color, and borders of your table visualizations.
 
 With Themes, you can easily create visually appealing dashboards, align your dashboard's color scheme with your branding, and even design dark-themed dashboards.
 
 <!-- <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" /> -->
 
 ## How it works
+<img alt="themes-components" title="Themes components" src="https://media.holistics.io/pqf8w5-Themes_Syntax_Ref.png" />
 
-Themes provide an additional layer of styling and customization to your Canvas Dashboard. In the Themes menu, you can choose from Built-in Themes or [create and apply your own Custom Themes](#create-your-custom-themes).
+Canvas Dashboard Themes comprises 4 main levels: Page Theme, Canvas Theme, Block Theme and Viz Theme. Each level allows for the definition of its associated properties. (See [Syntax References](/docs/canvas-dashboard/themes/dashboard-themes#syntax-reference) for details.)
+
+### Page Theme
+Control the styling of the outermost container of the Canvas (the viewport surrounding the entire canvas area).
+Customizable Properties: Background color
+
+### Canvas Theme
+Control the styling of the primary reporting area that contains all dashboard blocks.
+Customizable Properties: Background, border, shadow, opacity
+
+### Block Theme
+Control the styling of [analytics blocks](https://docs.holistics.io/docs/canvas-dashboard/intro#analytics-blocks-in-canvas-dashboard). 
+
+Customizable Properties:
+- Label (block title)
+- Text font styles
+- Border
+- Background
+- Shadow
+- Padding
+- Opacity
+
+### Viz Theme
+Defines the styling for data visualizations.
+- **Table Theme:** Styling for table-based visualizations, including: Data Table, Pivot Table, Metric Sheet.
+    - Customizable Properties:
+        - General styling: background, font styles, hover color, banding color, border, grid lines color.
+        - Headers
+        - Sub-headers
+        - Subtitles 
+- `(Coming soon)` Other visualization type themes: Column charts, Line charts, Pie charts, etc.
+
+:::info Note
+**Table Theme** has an override mechanism for better controlling table styling: General styling is overridden by headers, sub-headers, and subtitles, in that order.
+:::  
+
+
+
+
+<!-- Themes provide an additional layer of styling and customization to your Canvas Dashboard. In the Themes menu, you can choose from Built-in Themes or [create and apply your own Custom Themes](#create-your-custom-themes). -->
+
+# Applying themes
+
+:::info Note
+ This feature is only available when [building dashboards in Development](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development). It won't be visible in [Reporting edit mode](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
+:::
+
+You can apply themes to your canvas dashboard by either writing codes or using GUI. 
+
+For GUI option, simply open Themes Setting at the top right corner of your dashboard. From there, you can choose between using the pre-built themes, or creating your new custom theme.
+
+<img alt="themes-panel" title="Themes panel" src="https://media.holistics.io/j63m1k-theme-panel.png" width="75%"/>
+
+## Use pre-built themes
+There are two types of pre-built themes: 
+- **Built-in themes**: Themes provided by Holistics
+- **Custom themes**: Themes created and saved by you and your colleagues.
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-themes-overview-20240909-258.mp4" />
 
-## Create your custom dashboard themes
+## Modify the selected Theme
 
+<img alt="modify-theme" title="Modify selected theme" src="https://media.holistics.io/4b3bnz-modify-selected-theme.png" width="85%"/>
+
+For cases where you want to style a specific block quickly or override the global dashboard theme for a block, you can then directly define the theme inside a block:
+
+```tsx
+Dashboard ecommerce_dashboard {
+  block text_block: TextBlock {
+    ...
+    // highlight-start
+    theme: BlockTheme {
+      background {
+        bg_color: 'transparent'
+      }
+    }
+    // highlight-end
+  }
+}
+```
+Another example is overriding at the VizTheme level:
+```tsx
+Dashboard ecommerce_dashboard {
+block viz_block: VizBlock {
+    ...
+    viz: PivotTable {
+    ...
+    // highlight-start
+      theme: VizTheme {
+        table {
+          general {
+            bg_color: 'white'
+          }
+        }
+      }
+      // highlight-end
+    }
+}
+```
+## Create your new custom themes
 In the dashboard code definition, themes are specified using the `theme` parameter at different levels to provide more granular customization.
 
 - **Page Theme:** Properties that apply to the entire canvas dashboard page
 - **Block Theme:** Properties that apply to individual blocks, overriding the Page Theme settings
+- **Visualization Theme (Viz Theme):** Properties that apply to the data visualization in visualization blocks.
+    - **Table Theme:** Properties that apply to Table family visualizations (Data Table, Pivot Table and Metric Sheet).
 
 <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-how-to-20240729-165.mp4" />
 
@@ -94,6 +193,7 @@ PageTheme classic_blue {
     shadow: "none"
     opacity: 1
   }
+  // Block Theme
   block {
     label {
       font_family: "Inter"
@@ -125,6 +225,44 @@ PageTheme classic_blue {
     shadow: "none"
     opacity: 1
   }
+  //Viz Theme
+  viz {
+    // Table Theme
+    table {
+      general {
+        bg_color: 'white'
+        hover_color: '#C8DCF2'
+        banding_color: '#EAF5FC'
+        font_size: 12
+        font_color: '#505D6A'
+        font_family: 'Arial'
+        border_color: '#90A2B7'
+        border_width: 1
+        grid_color: '#90A2B7'
+      }
+      header {
+        bg_color: '#608EC3'
+        font_size: 12
+        font_color: 'white'
+        font_weight: 'bold'
+      }
+      
+      // Pivot table properties
+      sub_header {
+        bg_color: '#AECEF2'
+        font_size: 12
+        font_color: '#505D6A'
+        font_weight: 'bold'
+      }
+
+      // Metric Sheet properties
+      sub_title {
+        font_size: 12
+        font_color: '#505D6A'
+        font_weight: 'bold'
+      }
+    }
+  }
 }
 ```
 
@@ -134,28 +272,12 @@ PageTheme classic_blue {
 ```
 
 **The Result**
-<img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://cdn.holistics.io/product/reporting-themes-classic-blue-20240909-259.png" width="2082" height="1522" />
+<img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://media.holistics.io/iorwpi-custom-theme-result.png"/>
 
-## Add themes for a specific block using BlockTheme
+# Advanced Features
+## Custom CSS
+`(Coming soon)` 
 
-<VideoPlayer src="https://cdn.holistics.io/product/reporting-edit-block-theme-20241015-318.mp4" />
-
-For cases where you want to style a specific block quickly or override the global dashboard theme for a block, you can then directly define the theme inside a block:
-
-```tsx
-Dashboard ecommerce_dashboard {
-  block text_block: TextBlock {
-    ...
-    // highlight-start
-    theme: BlockTheme {
-      background {
-        bg_color: 'transparent'
-      }
-    }
-    // highlight-end
-  }
-}
-```
 
 ## Reusing themes with AML Reusability
 You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
@@ -219,10 +341,8 @@ PageTheme classic_blue {
 
 ## Syntax Reference
 
-<img alt="reporting-themes-syntax-explainer" title="reporting-themes-syntax-explainer" src="https://cdn.holistics.io/product/reporting-themes-syntax-explainer-20241230-526.png" width="1875" height="916" />
-
 :::tip
-Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for available parameters.
+Hover over `PageTheme`, `BlockTheme` or `VizTheme` in the code editor to see suggestions for available parameters.
 :::
 
 <table style={{width: '100%', tableLayout: 'auto'}}>
@@ -433,6 +553,109 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
       <td>Number between 0 and 1</td>
     </tr>
     <tr>
+      <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Table Visualization</b></td>
+    </tr>
+    <tr>
+      <td><code>general.bg_color</code></td>
+      <td>Sets the background color for the table body</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>general.hover_color</code></td>
+      <td>Set the hover background color for table rows</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>general.banding_color</code></td>
+      <td>Set the color for the odd rows</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>general.font_size</code></td>
+      <td>Set the font size for all text in the table</td>
+      <td>Number or String (e.g., "14px")</td>
+    </tr>
+    <tr>
+      <td><code>general.font_color</code></td>
+      <td>Set the font color for all text in the table</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>general.font_family</code></td>
+      <td>Set the font family for all text in the table</td>
+      <td>Any valid font family name</td>
+    </tr>
+    <tr>
+      <td><code>general.border_color</code></td>
+      <td>Set the color for the table's outer bounding border</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>general.grid_color</code></td>
+      <td>Set the color for table’s grid lines</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>general.border_width</code></td>
+      <td>Set the thickness for all the table borders and grid lines</td>
+      <td>Number or String (e.g., "14px")</td>
+    </tr>
+    <tr>
+      <td><code>header.bg_color</code></td>
+      <td>Sets the background color for the table header</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+     <tr>
+      <td><code>header.font_size</code></td>
+      <td>Set the font size for table header</td>
+      <td>Number or String (e.g., "14px")</td>
+    </tr>
+    <tr>
+      <td><code>header.font_weight</code></td>
+      <td>Set the font weight for table header</td>
+      <td>'light', 'normal', 'medium', 'semibold', 'bold', 'extrabold'</td>
+    </tr>
+    <tr>
+      <td><code>header.font_color</code></td>
+      <td>Set the font color for table header</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>sub_header.bg_color</code></td>
+      <td>Sets the background color for the subheader of the Pivot Table</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>sub_header.font_size</code></td>
+      <td>Sets the font size for the subheader of the Pivot Table</td>
+      <td>Number or String (e.g., "14px")</td>
+    </tr>
+    <tr>
+      <td><code>sub_header.font_weight</code></td>
+      <td>Sets the font weight for the subheader of the Pivot Table</td>
+      <td>'light', 'normal', 'medium', 'semibold', 'bold', 'extrabold'</td>
+    </tr>
+    <tr>
+      <td><code>sub_header.font_color</code></td>
+      <td>Sets the font color for the subheader of the Pivot Table</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
+      <td><code>sub_title.font_size</code></td>
+      <td>Sets the font size for the Metric Sheet column header’s subtitle</td>
+      <td>Number or String (e.g., "14px")</td>
+    </tr>
+    <tr>
+      <td><code>sub_title.font_weight</code></td>
+      <td>Sets the font weight for the Metric Sheet column header’s subtitle</td>
+      <td>'light', 'normal', 'medium', 'semibold', 'bold', 'extrabold'</td>
+    </tr>
+    <tr>
+      <td><code>sub_title.font_color</code></td>
+      <td>Sets the font color for the Metric Sheet column header’s subtitle</td>
+      <td>Any valid color value (e.g., "#FFFFFF", "rgb(255, 255, 255)")</td>
+    </tr>
+    <tr>
       <td colspan="3" style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}><b>Custom CSS</b></td>
     </tr>
     <tr>
@@ -440,6 +663,7 @@ Hover over `PageTheme` or `BlockTheme` in the code editor to see suggestions for
       <td>Set the custom CSS for entire dashboard</td>
       <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">CSS</a> code</td>
     </tr>
+    
   </tbody>
 </table>
 

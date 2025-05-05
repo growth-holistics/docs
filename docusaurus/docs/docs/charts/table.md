@@ -58,7 +58,7 @@ Custom table styles applied here will override any table theme styles defined in
 :::
 
 ### Configuration
-![](https://media.holistics.io/elk1rr-Table---Configuration.png)
+![](https://media.holistics.io/qdgsjc-Table---Configuration.png)
 
 
 - **Pagination Size:** Define the number of rows displayed per page in the table.
