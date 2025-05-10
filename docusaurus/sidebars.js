@@ -685,6 +685,7 @@ module.exports = {
         "docs/user-attributes",
         "docs/workspaces",
         "docs/access-control/row-level-permission",
+        "docs/access-control/row-level-permission-as-code",
         "docs/access-control/column-level-permission",
         "docs/access-control/date-based-access-control",
         "docs/restrict-access-by-ip",
