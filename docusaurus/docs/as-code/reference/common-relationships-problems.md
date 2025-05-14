@@ -82,7 +82,7 @@ If `with_relationships` doesn't use your desired relationship, it might be becau
 ```jsx
 // Disable the default relationship between products and merchants
 sum(order_items.revenue)
-| with_relationships(relationship(products.merchant_id > merchants.id, 'two_way', false))
+| with_relationships(relationship(products.merchant_id > merchants.id, false, 'two_way'))
 ```
 
 #### 4. Modeling
