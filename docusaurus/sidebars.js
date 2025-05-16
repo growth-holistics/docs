@@ -642,6 +642,7 @@ module.exports = {
         { type: "doc", id: "docs/embedded-analytics/permission-settings", },
       ]
     },
+    { type: "doc", id: "docs/embedded-analytics/embed-portal" },
     { type: "doc", id: "docs/embedded-analytics/drill-through-embed", },
     { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
     { type: "doc", id: "docs/embedded-analytics/embed-workers", },
