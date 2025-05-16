@@ -44,7 +44,7 @@ You can enable Google Sign-In to allow your users to authenticate using their Go
 This feature is only available in [**Enterprise** plan](https://www.holistics.io/pricing/).
 :::
 
-You can implement SSO to provide a secure, streamlined authentication process for your organization. For detailed configuration steps, visit [SAML/SSO Authentication](sso-configuration).
+You can implement SSO to provide a secure, streamlined authentication process for your organization. For detailed configuration steps, visit [SSO Authentication](/docs/authentication/sso).
 
 ## Configure Login Methods
 

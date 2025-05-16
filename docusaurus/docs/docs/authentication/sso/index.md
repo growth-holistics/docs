@@ -1,7 +1,7 @@
 ---
 title: "SAML/SSO Authentication"
 description: "Holistics's SSO Configuration feature, including SAML support, offers simple and secure way to manage user authentication"
-slug: /docs/sso-configuration/
+slug: /docs/authentication/sso/
 ---
 
 ## What is SSO?
@@ -29,5 +29,5 @@ In case you want anyone with an email on the domains configured can only use SAM
 
 ## Configure SSO Integrations with Third-party Identity Provider
 
-- [Setup SSO Integration with Okta](/docs/okta-setup)
-- [Setup SSO Integration with Azure Active Directory](/docs/sso-integration-with-azure)
+- [Setup SSO Integration with Okta](/docs/authentication/sso/okta)
+- [Setup SSO Integration with Azure Active Directory](/docs/authentication/sso/azure-active-directory)

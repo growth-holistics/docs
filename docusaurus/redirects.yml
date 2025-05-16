@@ -830,9 +830,6 @@ redirects:
   - src: /docs/model-dependency
     dst: /docs/query-models#model-dependencies
 
-  - src: /docs/azure-active-directory
-    dst: /docs/sso-integration-with-azure
-
   - src: /guides/use-datasets-to-explore-data
     dst: /docs/datasets#explore-a-dataset
 
@@ -1331,3 +1328,12 @@ redirects:
   # Apr 25, 2025: Redirect to the correct period-over-period doc
   - src: /docs/reporting/period-over-period
     dst: /docs/period-comparison
+
+  - src: /docs/sso-integration-with-azure
+    dst: /docs/authentication/sso/azure-active-directory
+
+  - src: /docs/sso-integration-with-okta
+    dst: /docs/authentication/sso/okta
+
+  - src: /docs/sso-config
+    dst: /docs/authentication/sso

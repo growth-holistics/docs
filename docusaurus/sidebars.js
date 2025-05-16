@@ -683,9 +683,9 @@ module.exports = {
           type: "category",
           label: "SAML/SSO Authentication",
           items: [
-            "docs/sso-config",
-            "docs/okta-setup",
-            "docs/azure-active-directory",
+            "docs/authentication/sso/index",
+            "docs/authentication/sso/okta",
+            "docs/authentication/sso/azure-active-directory",
           ],
         },
       ],
