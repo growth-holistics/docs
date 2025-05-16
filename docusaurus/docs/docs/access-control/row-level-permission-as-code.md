@@ -55,7 +55,7 @@ Suppose you run an international e-commerce company with regional managers for e
 
 **Step 2:** In your dataset code, define a permission rule that filters data by the user's region:
 
-```aml
+```tsx
 Dataset ecommerce {
   permission regional_access {
     field: ref('order', 'region')
