@@ -17,38 +17,15 @@ With Row-level Permission, you can easily control and secure data access at a gr
 
 ## General Setup
 
-With Row-level Permission as-code, you can define permission rules in your dataset definition. There are two main ways to set up permissions:
+With ​Row-level Permissions as code, you define permission rules directly in your dataset configuration. These rules can reference user attributes, such as region, role, or vendor assignment. By doing so, you can automatically filter the data each user sees based on their user attributes.
 
-### 1. Hard-coded Permission
-
-You can restrict access to specific rows by hard-coding values in your permission rules. For example, to allow access only to orders with status "delivered" or from a specific country:
-
-```tsx
-Dataset ecommerce {
-  permission status_access {
-    field: ref('order', 'status')
-    operator: 'is'
-    value: 'delivered' // fixed value
-  }
-  permission vietnam_access {
-    field: ref('order', 'status')
-    operator: 'is'
-    value: 'Vietnam' // fixed value
-  }
-}
-```
-
-### 2. Permission Referencing User Attributes
-
-For more dynamic access control, you can reference user attributes in your permission rules. This allows you to filter data based on properties assigned to each user (such as region, role, or vendor).
-
-#### a. Create User Attribute
+### a. Create User Attribute
 
 First, define user attributes in the Holistics UI under [**User Attributes management**](/docs/user-attributes). For example, you might create a `region` or `vendor_id` attribute:
 
 ![User Attributes management](https://media.holistics.io/a4j77n-ua-khai.png)
 
-#### b. Define Row-level Permission in Dataset as-code
+### b. Define Row-level Permission in the Dataset as-code
 
 Reference these user attributes in your dataset permission rules:
 
@@ -72,7 +49,7 @@ Dataset ecommerce {
 
 ## Typical Use Case
 
-Suppose you run an international eCommerce company with regional managers for each country. You want each manager to only see data for their assigned region.
+Suppose you run an international e-commerce company with regional managers for each country. You want each manager to only see data for their assigned region.
 
 **Step 1:** Create a user attribute called `region` and assign the appropriate value to each manager in the User Attributes management screen.
 
