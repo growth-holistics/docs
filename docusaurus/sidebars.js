@@ -672,7 +672,24 @@ module.exports = {
 
 
     // ===== Management =====
-    { type: "html", value: "<b>Management<b>", className: "title" },
+    { type: "html", value: "<b>Administration<b>", className: "title" },
+    {
+      type: "category",
+      label: "Authentication",
+      items: [
+        "docs/user-authentication",
+        "docs/two-factor-authentication",
+        {
+          type: "category",
+          label: "SAML/SSO Authentication",
+          items: [
+            "docs/sso-config",
+            "docs/okta-setup",
+            "docs/azure-active-directory",
+          ],
+        },
+      ],
+    },
     {
       type: "category",
       label: "Data Access Control",
@@ -699,23 +716,6 @@ module.exports = {
       items: [
         "docs/settings",
         "docs/user-management",
-        {
-          type: "category",
-          label: "User Authentication",
-          items: [
-            "docs/user-authentication",
-            "docs/two-factor-authentication",
-            {
-              type: "category",
-              label: "SAML/SSO Authentication",
-              items: [
-                "docs/sso-config",
-                "docs/okta-setup",
-                "docs/azure-active-directory",
-              ],
-            },
-          ],
-        },
         {
           type: "category",
           label: "Monitoring",

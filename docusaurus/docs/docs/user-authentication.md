@@ -1,44 +1,38 @@
 ---
-title: "User Authentication"
-description: "Describe different ways to log in to Holistics"
+title: "Authentication Methods"
+description: "Configure and manage authentication methods for your Holistics account"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Single Sign On (SSO) Integration](sso-configuration)
-:::
 
-Holistics offers a number of sign-in methods that you can choose from. They are:
+## Introduction
 
-  - [Password-based Authentication](#password-based-authentication)
-  - [Google Sign-In](#google-sign-in)
-  - [Single Sign On (SSO)](#single-sign-on-sso)
+As an administrator, you can configure multiple sign-in methods for your users. Holistics supports:
+- [Password-based Authentication](#password-based-authentication)
+- [Google Sign-In](#google-sign-in)
+- [Single Sign On (SSO)](#single-sign-on-sso)
 
-As an Administrator, you can configure which methods that your users can use to login to the Tenant.
+You can enable or disable these methods based on your organization's security requirements.
 
 ## Login Methods
 
 ### Password-based Authentication
 
-This method authenticates a user using an email-password pair. To login using this method, select **Sign in with Email** in the Sign In page.
+This method allows your users to authenticate using an email-password pair. When enabled, users will see the **Sign in with Email** option on the Sign In page.
 
 <img src="https://cdn.holistics.io/docs/data-security/01.png" width="400" height="420"   style={{ display: 'block', margin: "0 auto" }} />
 
 <br/>
 <br/>
 
-**Password Requirements**
-
-In order to keep your account secure, your password must:
-
-- NOT be too weak
-- NOT contain your company name or email address
-- Have at least 8 characters
-- Have lowercase and uppercase letters
-- Have at least 1 number
+**Password Requirements**: To maintain account security, you can enforce these password requirements:
+- Minimum 8 characters
+- Combination of lowercase and uppercase letters
+- At least 1 number
+- Cannot contain company name or email address
+- Must not be too weak
 
 ### Google Sign-In
 
-It is possible to use your Google account to sign into Holistics too. To use this method, select **Sign In with Google** in the Sign In page, which would open a pop-up prompt you to enter Google credentials.
+You can enable Google Sign-In to allow your users to authenticate using their Google accounts. When enabled, users will see the **Sign In with Google** option, which opens a pop-up for Google credentials.
 
 <img src="https://cdn.holistics.io/docs/data-security/02.png" width="400" height="500"   style={{ display: 'block', margin: "0 auto" }} />
 
@@ -50,33 +44,28 @@ It is possible to use your Google account to sign into Holistics too. To use thi
 This feature is only available in [**Enterprise** plan](https://www.holistics.io/pricing/).
 :::
 
-Holistics offers a quick, secure way to login with Single Sign On feature. To learn more, please head over to [the dedicated page for SAML/ SSO Authentication](sso-configuration).
+You can implement SSO to provide a secure, streamlined authentication process for your organization. For detailed configuration steps, visit [SAML/SSO Authentication](sso-configuration).
 
-## Enable / Disable Login Methods for your Tenant
+## Configure Login Methods
 
-As an Administrator, it is possible to control which methods would be used to access your Tenant.
+You can control which authentication methods are available to your users:
 
-1. Go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
+1. Navigate to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 settings </span> **Settings** > **General Settings** > **Security** > **Login Mechanism**
-2. Select allowed login methods from the dropdown box.
+2. Select the allowed login methods from the dropdown box.
 
 <img alt="Single Sign On" title="" src="https://cdn.holistics.io/docs/data-security/03.png" width="5488" height="2364" />
 
+## Two-Factor Authentication (2FA)
 
-## Enforce Two-Factor Authentication (2FA) for your Tenant
+You can enable 2FA for password-based authentication. For SSO and Google authentication, 2FA settings are managed through their respective identity providers.
 
-:::info
-**Two-Factor Authentication** provides an added layer of security by forcing login attempts to include an extra authentication information, usually a code or token from an authenticator app like Google or Microsoft Authenticator, alongside with the usual account credentials.
-:::
-
-Holistics supports 2FA for [Password-based Authentication](/docs/user-authentication#password-based-authentication). For SSO and Google 2FA login methods, please visit the respective identity provider to set up. To learn more, please go to [Two-factor Authentication](/docs/two-factor-authentication).
-
-If you want to enforce 2FA for all users in your Tenant, go to [Two-factor Authentication Enforcement](/docs/two-factor-authentication#enforcement) for more settings.
+For more details, see [Two-factor Authentication](/docs/two-factor-authentication).
 
 ## FAQs
 
-### Are there limitations on simultaneous signed-in sessions?
-A: No, there are no limitations. You can have multiple active sessions concurrently without restrictions.
+### Can users have multiple active sessions?
+A: Yes, users can maintain multiple active sessions simultaneously without restrictions.
 
-### Is there an automatic session timeout, and if so, what's the duration?
-A: Yes, for security, there's a 30-minute inactivity timeout. Users are logged out automatically after this period. Remember to save your work or refresh your session during extended inactivity to avoid interruptions.
+### What is the session timeout policy?
+A: For security purposes, sessions automatically timeout after 30 minutes of inactivity. Users will be logged out after this period. Consider informing your users to save their work or refresh their session during extended periods of inactivity to prevent data loss.
