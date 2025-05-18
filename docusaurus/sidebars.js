@@ -439,7 +439,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Integrate with dbt",
+      label: "dbt Integration",
       items: [
         "docs/dbt-integration/index",
         "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
@@ -692,11 +692,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Data Access Control",
-      link: {
-        type: "generated-index",
-        slug: "/docs/data-access-control",
-      },
+      label: "Access Control",
       items: [
         "docs/permission-system",
         "docs/user-types",

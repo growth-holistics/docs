@@ -1,5 +1,6 @@
 ---
-title: "Holistics Canal"
+title: "Canal: High-performance Connector and Caching Engine"
+sidebar_label: "Canal Engine"
 id: holistics-canal
 description: "Holistics Canal - Fast Connector and Caching Engine"
 ---

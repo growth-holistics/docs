@@ -5,14 +5,11 @@ image: "https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png"
 slug: '/docs/dbt-integration/'
 description: "Integrate Holistics and dbt so that metadata in dbt can exposed into Holistics BI layer"
 ---
-:::info
-This feature is only available on Holistics 4.0 (Analytics As-Code). Please [reach out](https://form.jotform.com/210530864627455) if you want access to Holistics 4.0.
-:::
 
-
-<img alt="dbt-to-holistics" title="" src="https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png" width="1196" height="352" />
 
 ## Introduction
+
+<img alt="dbt-to-holistics" title="" src="https://cdn.holistics.io/docs/v4/dbt-integration/dbt-to-holistics.png" width="1196" height="352" />
 
 dbt is a popular data transformation tool that data teams use to pre-transform data inside data warehouses before pushing it to the BI layer. However, a common problem data teams face is: **dbt and BI tools don't talk to each other**. This leads to problems like:
 
