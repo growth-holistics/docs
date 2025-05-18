@@ -386,7 +386,7 @@ module.exports = {
       type: "category",
       label: "Version Control",
       items: [
-        { type: "doc", id: "docs/git-version-control/intro", label: "Version Control with Git" },
+        { type: "doc", id: "docs/git-version-control/index", label: "Version Control with Git" },
         { type: "doc", id: "docs/git-version-control/external-git" },
         { type: "doc", id: "docs/git-version-control/branch-management" },
         { type: "doc", id: "docs/git-version-control/version-restore" },

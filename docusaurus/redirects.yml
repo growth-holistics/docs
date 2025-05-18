@@ -1068,10 +1068,10 @@ redirects:
   # Jul 2024: Reorganize docs
   # Git version control
   - src: /docs/as-code/git-version-control
-    dst: /docs/git-version-control/intro
+    dst: /docs/git-version-control
 
-  - src: /docs/git-version-control
-    dst: /docs/git-version-control/intro
+  - src: /docs/git-version-control/intro
+    dst: /docs/git-version-control
 
   - src: /docs/as-code/external-git
     dst: /docs/git-version-control/external-git
@@ -1080,7 +1080,7 @@ redirects:
     dst: /docs/git-version-control/external-git
 
   - src: /as-code/git-version-control/
-    dst: /docs/git-version-control/intro
+    dst: /docs/git-version-control
 
   - src: /as-code/git-version-control/branch-management
     dst: /docs/git-version-control/branch-management

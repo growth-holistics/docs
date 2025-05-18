@@ -391,7 +391,7 @@ For more information about this feature, please refer to the [Reporting Validati
 ### Commit changes
 
 :::info
-This step is necessary only if you're using the [Holistics Git Flow](/docs/git-version-control/intro). Otherwise, you may skip it and proceed directly to the [Public step](/docs/development/dev-workflow#publish).
+This step is necessary only if you're using the [Holistics Git Flow](/docs/git-version-control). Otherwise, you may skip it and proceed directly to the [Public step](/docs/development/dev-workflow#publish).
 :::
 
 While developing your AML files, your changes will be automatically saved. If you have connected to an external Git repository, these changes need to be **committed** to your AML code base to be deployed. 

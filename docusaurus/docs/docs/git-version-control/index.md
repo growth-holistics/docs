@@ -1,5 +1,6 @@
 ---
 title: "Version Control with Git"
+slug: "/docs/git-version-control/"
 description: "Empower your Holistics codebase with Git. Perform code branching and conduct change reviews for a more effective analytics development workflow."
 ---
 
