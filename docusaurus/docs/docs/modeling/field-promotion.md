@@ -15,4 +15,6 @@ Field Promotion allows you to transform your proven ad-hoc calculations into reu
 
 ## How to Promote Ad-hoc Fields
 
-(will update later)
+Analysts can define within a report an ad-hoc metric that leverages existing metrics and dimensions. They can promote this ad-hoc metric to a dataset metric easily.
+
+![](https://media.holistics.io/6quf2u-field-promotion-development.png)
