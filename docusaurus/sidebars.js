@@ -840,19 +840,14 @@ module.exports = {
         "docs/charts/word-cloud",
       ]
     },
-    {
-      type: "category",
-      label: "Maps",
-      items: [
-        "docs/charts/map",
-        "guides/map/create-filled-map",
-        "guides/map/create-point-map",
-        "guides/map/create-custom-map",
-        "guides/map/create-heatmap",
-        "guides/map/improve-map-precision",
-        "docs/charts/supported-location-formats",
-      ],
-    },
+    { type: "html", value: "<b>Maps<b>", className: "title" },
+    { type: "doc", id: "docs/charts/map", },
+    { type: "doc", id: "guides/map/create-filled-map", },
+    { type: "doc", id: "guides/map/create-point-map", },
+    { type: "doc", id: "guides/map/create-custom-map", },
+    { type: "doc", id: "guides/map/create-heatmap", },
+    { type: "doc", id: "guides/map/improve-map-precision", },
+    { type: "doc", id: "docs/charts/supported-location-formats", },
 
     // ===== Custom Charts =====
     { type: "html", value: "<b>Custom Charts<b>", className: "title" },
