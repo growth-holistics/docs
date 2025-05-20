@@ -29,6 +29,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <th style={{ 'min-width': 150 }}>Amazon Athena</th>
         <th style={{ 'min-width': 150 }}>Microsoft SQL Server</th>
         <th style={{ 'min-width': 150 }}>ClickHouse</th>
+        <th style={{ 'min-width': 150 }}>Motherduck</th>
       </tr>
     </thead>
     <tbody>
@@ -42,6 +43,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>✅ Stable</td>
         <td>✅ Stable</td>
         <td>🆕 Beta</td>
+        <td>🆕 Beta</td>
       </tr>
       <tr>
         <td><b>Officially Supported Version</b></td>
@@ -53,9 +55,11 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td></td>
         <td>SQL Server 2016 or later<br/>(not end-of-life)</td>
         <td>See ClickHouse's<br/><a href="https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md" target="_blank">Supported Versions</a></td>
+        <td></td>
       </tr>
       <tr>
         <td><b>Connection Pooling</b></td>
+        <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
@@ -71,6 +75,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>❌ No</td>
         <td>❌ No</td>
         <td>✅ Yes</td>
+        <td>❌ No</td>
         <td>❌ No</td>
         <td>❌ No</td>
         <td>❌ No</td>
@@ -111,6 +116,14 @@ Please make sure to read through these notes before enabling Holistics Canal.
 #### ClickHouse
 * Holistics Canal connects to ClickHouse using its **native protocol**, which is accessible at **port 9000** (without SSL/TLS) or **port 9440** (with SSL/TLS) [by default](https://clickhouse.com/docs/en/guides/sre/network-ports).
 * Holistics Canal does **not** support using [`FORMAT` clause](https://clickhouse.com/docs/en/sql-reference/statements/select/format). Using `FORMAT` clause in your queries would result in errors.
+#### Motherduck
+* Motherduck Data Sources **always** use Canal
+* Unsupported data types:
+  * UNION
+  * BIT
+  * VARINT
+  * UHUGEINT
+* See [Number precision](#number-precision) below.
 
 #### Unsupported Databases:
 * If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
@@ -134,11 +147,13 @@ With the above goals in mind, below are some special data type handlings in Cana
   * For **BigQuery**:
     * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ and _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
   * For **Mysql**:
-    * **Decimal/Numeric** data with precision **> 38** are _cached_ and _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
+    * **Decimal/Numeric** data with precision **> 38** is _cached_ and _post-processed_ as `text`, meaning it can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to it.
   * Workarounds for decimals that are larger than `decimal(38, 9)`:
     * Truncate/round to make them smaller: For example, instead of processing in meters, convert your data into kilometers. Canal only operates on the _result_ of your data, so you can still perform big computations first, then convert the result to smaller numbers later before returning the query result.
     * Convert into `text` -> cannot apply numeric calculations but can still display them.
     * Convert into `double` (i.e. 64-bit float) -> lose some precision but can still display and apply numeric calculations.
+* For **Motherduck**:
+  * **HUGEINT** data is _cached_ and _post-processed_ as `text`, meaning it can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to it.
 
 #### Time precision
 Holistics only process Time and Timestamp/Datetime values in upto **microsecond** precision. Values that have higher precisions will be rounded to microsecond precision.  
