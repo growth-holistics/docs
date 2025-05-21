@@ -7,7 +7,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 :::info
 * Holistics recommends using **Canvas Dashboards**.
 
-* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-legacy-dashboard-to-canvas-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
+* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-quick-dashboard-to-canvas-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
 :::
 
 ## Introduction

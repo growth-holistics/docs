@@ -20,13 +20,13 @@ You can create a new canvas dashboard from the Development workspace, or the top
   </TabItem>
 </Tabs>
 
-## Converting Legacy Dashboard to Canvas Dashboard
+## Converting Quick Dashboard to Canvas Dashboard
 
-You can also convert the existing Dashboard (Legacy) into a Canvas Dashboard.
-Open an existing Legacy Dashboard and click on `More` > `Generate Canvas Dashboard` and click on `Generate`. A new dashboard is created in Development.
+You can also convert the existing Quick Dashboard into a Canvas Dashboard.
+Open an existing Quick Dashboard and click on `More` > `Generate Canvas Dashboard` and click on `Generate`. A new dashboard is created in Development.
 
 :::info
-The existing dashboard will not be affected by this process. You will now have two dashboards: the original Legacy Dashboard and the new Canvas Dashboard.
+The existing dashboard will not be affected by this process. You will now have two dashboards: the original Quick Dashboard and the new Canvas Dashboard.
 :::
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-generate-canvas-dashboard-20241015-320.mp4" />

@@ -73,7 +73,7 @@ You can download the data (Excel, CSV) of Usage Monitoring dashboard & its widge
 ## Acknowledgements
 
 - Usage Monitoring contains the usage data of **dashboards**, particularly:
-    - Legacy Dashboard (Dashboard 3.0)
+    - Quick Dashboard (Dashboard 3.0)
     - Canvas Dashboard
 - Usage Monitoring counts both the **in-app views** and the **public views** (embedded and shareable links) of dashboards
     - However, since public viewers of Shareable Links are anonymous, Holistics will accumulate all Shareable Link views count of that dashboard under one single user ID *(example: `public_abcde12345@holistics.io`)*
