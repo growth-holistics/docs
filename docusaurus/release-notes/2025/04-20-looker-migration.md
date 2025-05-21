@@ -1,5 +1,5 @@
 ---
-slug: looker-holistics-migration
+slug: 2025-04-20-looker-holistics-migration
 date: 2025-04-20
 ---
 
