@@ -30,6 +30,7 @@ Holistics currently support the following SQL databases:
 - Databricks
 - Google BigQuery
 - Microsoft SQL Server
+- MotherDuck
 - MySQL
 - PostgreSQL
 - Presto

@@ -17,6 +17,7 @@ Holistics currently support the following SQL databases/ data sources:
 - Databricks
 - Google BigQuery
 - Microsoft SQL Server
+- MotherDuck
 - Azure DB via Microsoft SQL Server
 - MySQL
 - PostgreSQL (version 9.3 or above recommended)
@@ -45,10 +46,12 @@ Since&nbsp;each database has their own unique features, not all functionalities 
         <th>AWS&nbsp;Athena</th>
         <th>Clickhouse</th>
         <th>Databricks</th>
+        <th>MotherDuck</th>
       </tr>	</thead>
       <tbody>
         <tr>
           <td colspan="2"><b>Table Model: Create</b></td>
+          <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
@@ -72,6 +75,7 @@ Since&nbsp;each database has their own unique features, not all functionalities 
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
+          <td>✅Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Persistence: Full mode</b></td>
@@ -85,9 +89,11 @@ Since&nbsp;each database has their own unique features, not all functionalities 
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>❌No</td>
+          <td>❌No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Persistence: Append mode</b></td>
+          <td>❌No</td>
           <td>❌No</td>
           <td>❌No</td>
           <td>❌No</td>
@@ -111,6 +117,7 @@ Since&nbsp;each database has their own unique features, not all functionalities 
           <td>📅On the Roadmap</td>
           <td>✅Yes</td>
           <td>❌No</td>
+          <td>❌No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Persistence: Upsert mode</b></td>
@@ -123,6 +130,7 @@ Since&nbsp;each database has their own unique features, not all functionalities 
           <td>📅On the Roadmap</td>
           <td>📅On the Roadmap</td>
           <td>✅Yes</td>
+          <td>❌No</td>
           <td>❌No</td>
         </tr>
         <tr>
@@ -137,9 +145,11 @@ Since&nbsp;each database has their own unique features, not all functionalities 
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>❌No</td>
+          <td>❌No</td>
         </tr>
         <tr>
           <td colspan="2"><b>Modeling: Define Relationship</b></td>
+          <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
@@ -163,9 +173,11 @@ Since&nbsp;each database has their own unique features, not all functionalities 
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
+          <td>✅Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Modeling: Create Measure</b></td>
+          <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
@@ -189,9 +201,11 @@ Since&nbsp;each database has their own unique features, not all functionalities 
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
+          <td>✅Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Dataset: Dynamic models Dataset</b></td>
+          <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
@@ -215,9 +229,11 @@ Since&nbsp;each database has their own unique features, not all functionalities 
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
+          <td>✅Yes</td>
         </tr>
         <tr>
           <td colspan="2"><b>Use 3.0 filters (all data types)</b></td>
+          <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
           <td>✅Yes</td>
