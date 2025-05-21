@@ -143,6 +143,7 @@ module.exports = {
             "docs/connect/databases/azure-mssql",
             "docs/connect/databases/bigquery",
             "docs/connect/databases/databricks",
+            "docs/connect/databases/motherduck",
             "docs/connect/databases/snowflake",
             "docs/connect/databases/sql-server",
           ],
