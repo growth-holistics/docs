@@ -7,7 +7,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 :::info
 * Holistics recommends using **Canvas Dashboards**.
 
-* Holistics Dashboard 3.0 are now called **[legacy dashboards](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-legacy-dashboard-to-canvas-dashboard) on how to convert legacy dashboards into Canvas Dashboards. 
+* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-legacy-dashboard-to-canvas-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
 :::
 
 ## Introduction
@@ -48,14 +48,14 @@ Reused Blocks are Analytics Blocks that are explicitly defined as code. Normally
 
 Canvas Dashboard is available to customers using Holistics 4.0. [Check your current version here](/docs/product-versions/check-version).
 
-### What’s the difference between Canvas Dashboard and Dashboard (Legacy)?
+### What’s the difference between Canvas Dashboard and Quick Dashboard?
 
 <table style={{width: '100%', tableLayout: 'auto'}}>
   <thead>
     <tr>
       <th></th>
       <th>Canvas Dashboard</th>
-      <th><a href="/docs/dashboards">Dashboard (Legacy)</a></th>
+      <th><a href="/docs/dashboards">Quick Dashboard</a></th>
     </tr>
   </thead>
   <tbody>

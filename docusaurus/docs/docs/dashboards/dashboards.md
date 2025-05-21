@@ -1,13 +1,12 @@
 ---
-title: Dashboards (Legacy)
-description: "(legacy) Basics to Holistics's dashboards concept"
+title: Quick Dashboard
 slug: /docs/dashboards
 ---
 
-:::warning Important
-* Holistics recommends using **[Canvas Dashboard](/docs/canvas-dashboard/intro)**.
+:::info
+* Holistics recommends using **Canvas Dashboards**.
 
-* Holistics Dashboard 3.0 are now called **legacy dashboards**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-legacy-dashboard-to-canvas-dashboard) on how to convert legacy dashboards into Canvas Dashboards. 
+* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-legacy-dashboard-to-canvas-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
 :::
 
 ## Introduction
