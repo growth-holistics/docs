@@ -6,9 +6,6 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
 
-:::info
-Themes are available in the Canvas Dashboard. Canvas Dashboard is now generally available to customers using [Holistics 4.0](/docs/product-versions/3.0-vs-4.0#what-is-holistics-40-as-code).
-:::
 
 ## Introduction
 
@@ -68,7 +65,7 @@ Defines the styling for data visualizations.
 
 <!-- Themes provide an additional layer of styling and customization to your Canvas Dashboard. In the Themes menu, you can choose from Built-in Themes or [create and apply your own Custom Themes](#create-your-custom-themes). -->
 
-# Applying themes
+## Applying themes
 
 :::info Note
  This feature is only available when [building dashboards in Development](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development). It won't be visible in [Reporting edit mode](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
@@ -276,8 +273,21 @@ PageTheme classic_blue {
 
 # Advanced Features
 ## Custom CSS
-`(Coming soon)` 
 
+You can add snippets of CSS directly within your theme definitions using the new custom_css parameter:
+
+```tsx
+PageTheme classic {
+  // existing theme properties
+  // highlight-start
+  custom_css: @css
+    /* your custom CSS rules here */
+  ;;
+  // highlight-end
+}
+```
+
+Define your CSS once in your theme and reuse it across multiple dashboards that apply the same theme. The CSS rules are scoped to only apply to elements inside the canvas dashboard area, preventing any interference with the rest of the application.
 
 ## Reusing themes with AML Reusability
 You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
