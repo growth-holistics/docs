@@ -12,18 +12,12 @@ This documentation provides a comprehensive guide on connecting MotherDuck to Ho
 
 ![](https://media.holistics.io/li2tnt-MotherDuck-intergration.png)
 
-## Requirements
-
-To follow the steps in this guide, you'll need:
-* Organization Admin permissions in Holistics
-* A MotherDuck database using MotherDuck v0.10.2 or higher
-
 ## Step 1: Create a MotherDuck access token
 
 1. Go to the [MotherDuck UI](https://app.motherduck.com/)
 2. In top left click on organization name and then `Settings`
 3. Click `+ Create token`
-4. Specify a name for the token that you'll recognize (like "DuckDB CLI on my laptop")
+4. Specify a name for the token that you'll recognize (like "Token for Holistics")
 5. Specify the type of token you want. Tokens can be Read/Write (default) or [Read Scaling](https://motherduck.com/docs/key-tasks/authenticating-and-connecting-to-motherduck/read-scaling/).
 6. Choose whether you want the token to expire and then click on `Create token`
 7. Copy the access token token to your clipboard by clicking on the copy icon
