@@ -283,7 +283,6 @@ module.exports = {
           ],
         },
         "docs/canvas-dashboard/text-block",
-        // "docs/canvas-dashboard/dashboard-themes",
         {
           type: "category",
           label: "Themes",
@@ -297,6 +296,7 @@ module.exports = {
         'docs/ad-hoc-fields',
         'docs/modeling/field-promotion',
         "docs/reused-blocks",
+        "docs/dashboards/dashboards",
         {
           type: "category",
           label: "Guides",
@@ -764,7 +764,6 @@ module.exports = {
       label: "Legacy Features",
       items:
         [
-          "docs/dashboards/dashboards",
           {
             type: "category",
             label: "Holistics Expression (Legacy)",

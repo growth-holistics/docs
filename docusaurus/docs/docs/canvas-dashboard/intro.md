@@ -44,11 +44,10 @@ Interactive Control blocks include Filters, Period Comparisons, and Date Drills 
 Reused Blocks are Analytics Blocks that are explicitly defined as code. Normally you would leverage our visual editor to develop your Canvas Dashboard, and Holistics generates the code under the hood. But there are use cases when you would want to define Analytics Blocks as code yourself. For more information, you can refer to [Reused blocks](/docs/reused-blocks).
 
 ## FAQs
-### How can I get access to the Canvas Dashboard?
-
+<h3>How can I get access to the Canvas Dashboard?</h3>
 Canvas Dashboard is available to customers using Holistics 4.0. [Check your current version here](/docs/product-versions/check-version).
 
-### What’s the difference between Canvas Dashboard and Quick Dashboard?
+<h3>What’s the difference between Canvas Dashboard and Quick Dashboard?</h3>
 
 <table style={{width: '100%', tableLayout: 'auto'}}>
   <thead>
@@ -108,7 +107,7 @@ Canvas Dashboard is available to customers using Holistics 4.0. [Check your curr
     <tr>
       <td style={{fontWeight: 'bold' }}>Drill-through</td>
       <td>Support Drill-through between multiple Canvas Dashboards</td>
-      <td>Support Drill-through between multiple Dashboards (Legacy)</td>
+      <td>Support Drill-through between multiple Quick Dashboard</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Export</td>
@@ -139,6 +138,6 @@ Canvas Dashboard is available to customers using Holistics 4.0. [Check your curr
   </tbody>
 </table>
 
-### We're currently using Dashboard Legacy. What will happen to our existing dashboards when we gain access to Canvas Dashboard?
+<h3>We're currently using Quick Dashboard. What will happen to our existing dashboards when we gain access to Canvas Dashboard?</h3>
 
-There will be no changes. All existing Dashboards Legacy remains unaffected. You can continue to create new Dashboard Legacy in the Reporting layer as usual.
+There will be no changes. All existing Quick Dashboard remains unaffected. You can continue to create new Quick Dashboard in the Reporting layer as usual.

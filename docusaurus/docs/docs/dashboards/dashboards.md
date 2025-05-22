@@ -11,9 +11,9 @@ slug: /docs/dashboards
 
 ## Introduction
 
-In Holistics, Dashboard is a **collection of widgets** that help you tell a story, or paint a big picture of your organization. This is where you save your ad-hoc data exploration into something permanent and deliver continuous values to your end users.
+In Holistics, Quick Dashboard is a **collection of widgets** that help you tell a story, or paint a big picture of your organization. This is where you save your ad-hoc data exploration into something permanent and deliver continuous values to your end users.
 
-<img src="https://cdn.holistics.io/docs/dashboard/dashboard.png" width="680" height="600" />
+<!-- <img src="https://cdn.holistics.io/docs/dashboard/dashboard.png" width="680" height="600" /> -->
 
 ## Create a dashboard
 
