@@ -281,7 +281,6 @@ module.exports = {
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
           ],
         },
-        "docs/canvas-dashboard/interact-with-canvas-dashboard",
         "docs/canvas-dashboard/text-block",
         // "docs/canvas-dashboard/dashboard-themes",
         {
@@ -338,8 +337,10 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Interactions",
+      label: "Interact with Dashboard",
+      link: { type: "doc", id: "docs/interactions/interact-with-canvas-dashboard" },
       items: [
+        "docs/interactions/interact-with-canvas-dashboard",
         "docs/interactions/view-underlying-data",
         "docs/interactions/drill-down",
         "docs/interactions/drill-through",
