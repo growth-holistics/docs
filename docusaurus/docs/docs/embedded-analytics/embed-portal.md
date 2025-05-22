@@ -24,3 +24,12 @@ Embed Portal allows developers to embed a mini BI application within their appli
 3. **Access Control:** Row-level permissions defined in datasets apply automatically to all embedded content, with user attributes in the payload determining what data is visible.
 4. **User Organization:** Embedded users and organizations are identified via `embed_user_id` and `embed_org_id` parameters, enabling personal workspaces and shared organizational environments.
 5. **Self-service Analytics:** Embedded users can explore data, create dashboards, and collaborate based on their permissions—all within your application.
+
+
+## Video Demo
+Want to know what your users will experience? Watch this short demo to see the final Embed Portal in action: from exploring data to create personal dashboards, all embedded directly within your application.
+
+
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/4QRIBJ43zuk?si=baDT0KnOGXen2jhB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
