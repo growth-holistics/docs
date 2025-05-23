@@ -44,7 +44,7 @@ Admins can hide the metadata in case of security risks. Find the `Enable Dashboa
 
 Click on the **...** symbol to view more options:
 - **Embedded Analytics**: Embed the Holistics dashboard in your application and make it available to your customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
-- **Pin to Org Homepage**: Pin the dashboard to the organization homepage. For more information, please refer to the [Pin Dashboards to Homepage](/docs/canvas-dashboard/interact-with-canvas-dashboard#pin-dashboards-to-homepage).
+- **Pin to Org Homepage**: Pin the dashboard to the organization homepage. For more information, please refer to the [Pin Dashboards to Homepage](#pin-dashboards-to-homepage).
 - **Move to**: Move your dashboard to another folder. Note that Canvas Dashboard can only be moved within the public workspace.
 
 ## Disable Dashboard Auto-run
