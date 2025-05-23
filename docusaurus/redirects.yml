@@ -1337,3 +1337,7 @@ redirects:
 
   - src: /docs/sso-config
     dst: /docs/authentication/sso
+
+  # May 23, 2025: Redirect to the new mobile responsive Canvas dashboard
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#responsive-design
+    dst: /docs/canvas-dashboard/mobile-responsive

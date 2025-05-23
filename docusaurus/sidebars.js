@@ -292,6 +292,7 @@ module.exports = {
             "docs/canvas-dashboard/themes/use-custom-fonts",
           ],
         },
+        "docs/canvas-dashboard/mobile-responsive",
         "docs/actions",
         'docs/ad-hoc-fields',
         'docs/modeling/field-promotion',

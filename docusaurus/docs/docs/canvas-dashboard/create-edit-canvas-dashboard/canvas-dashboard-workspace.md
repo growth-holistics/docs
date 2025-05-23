@@ -88,7 +88,7 @@ To delete blocks from your canvas, click on a block’s context menu > `More` > 
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/delete-block.png" width="300" /> -->
 
-## Responsive Design in Canvas Dashboard {#responsive-design}
+<!-- ## Responsive Design in Canvas Dashboard {#responsive-design}
 
 Canvas dashboard can automatically adjust for different screen sizes across desktop and mobile devices. You can preview and control the mobile layout by enabling **Show mobile display** in Development mode.
 
@@ -131,5 +131,5 @@ Dashboard my_dashboard {
     // highlight-end
   }
 }
-```
+``` -->
 
