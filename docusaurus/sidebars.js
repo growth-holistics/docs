@@ -901,7 +901,7 @@ module.exports = {
     { type: "html", value: "<b>Introduction<b>", className: "title" },
     "as-code/amql/index",
     "as-code/amql/design-principles",
-
+    "as-code/better-than-yaml",
     // ===== AML =====
     { type: "html", value: "<b>AML (Modeling Language)<b>", className: "title" },
     "as-code/aml/overview",
