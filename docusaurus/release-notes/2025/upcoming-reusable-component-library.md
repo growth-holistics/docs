@@ -13,4 +13,8 @@ With **Reusable Component Library,** every visualization you create can become a
 
 And we're just getting started. Soon, you'll be able to reuse entire metrics and datasets too.
 
-<VideoPlayer src="https://cdn.holistics.io/product/newsletter-reusable-lib-20250219-643.mp4" />
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/E7KJPz_WGM0?si=LGvN_PioHiaGHHEl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
+For more information, please visit our [documentation](/docs/canvas-dashboard/guides/build-library-blocks)
