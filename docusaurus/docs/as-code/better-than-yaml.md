@@ -101,6 +101,7 @@ dashboard:
       chart_type: bar
     - name: Conversion Rate
       metric: conversion_rate
+# highlight-next-line
       **# Oops! chart_type is missing, but YAML doesn't care**
 ```
 
@@ -216,13 +217,13 @@ While this approach might seem clever at first glance, it creates a fundamentall
 - **Multi-layer parsing nightmares**: The code must pass through multiple parsing layers (Jinja then YAML), creating cryptic errors that reference generated code rather than your source
 - **Runtime-only error detection**: Unlike proper programming languages, errors with undefined variables, type mismatches, and logic bugs only surface when templates execute, leaving you blind during development.
 
-This approach isn't programming—it's string manipulation masquerading as logic. Instead of coherent language constructs, you get a fragile chain of text processing that breaks in mysterious ways.
+This approach isn't programming-it's **string manipulation masquerading as logic**. Instead of coherent language constructs, you get a fragile chain of text processing that breaks in mysterious ways.
 
 The fact that teams resort to this approach highlights how desperately they need actual programming constructs that YAML simply cannot provide.
 
 ## AMQL is fully programmable and reusable
 
-AMQL takes a fundamentally different approach by being a true programming language designed specifically for analytics. This means you can express both structure and computation in a single, coherent language with proper abstractions, control flow, and composition—eliminating the need for these dangerous workarounds.
+AMQL takes a fundamentally different approach by being a **true programming language designed specifically for analytics**. This means you can express both structure and computation in a single, coherent language with proper abstractions, control flow, and composition—eliminating the need for these dangerous workarounds.
 
 AMQL supports features like:
 
