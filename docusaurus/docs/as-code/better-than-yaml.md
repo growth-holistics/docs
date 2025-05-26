@@ -107,7 +107,7 @@ dashboard:
 
 Without schema validation, YAML **silently accepts missing required properties**. These issues only surface at runtime—typically after production deployment—and often manifest as silent corruptions where charts display convincing but entirely wrong data.
 
-### **No autocomplete and inline documentations**
+### No autocomplete and inline documentations
 
 Furthermore, YAML's schemaless nature creates a development experience that lacks two critical productivity features: **autocomplete and inline documentation**.
 
