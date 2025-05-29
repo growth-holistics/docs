@@ -1,5 +1,5 @@
 ---
-title: Embedded Analytics - Basic Settings
+title: Single Dashboard embedding - Basic Settings
 sidebar_label: Basic Settings
 description: Introducing general settings for your Embedded Dashboards
 image: https://cdn.holistics.io/product/embedded-og-image-20240916-284.png

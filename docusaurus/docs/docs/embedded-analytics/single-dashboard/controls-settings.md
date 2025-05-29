@@ -1,5 +1,6 @@
 ---
-title: "Embedded Analytics - Controls Settings"
+title: "Single Dashboard embedding - Controls Settings"
+sidebar_label: Controls Settings
 description: "Show, hide filters, and set default values for your embedded dashboard filters with Controls Settings"
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 

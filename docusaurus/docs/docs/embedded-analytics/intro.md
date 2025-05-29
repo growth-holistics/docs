@@ -9,295 +9,78 @@ description: "This page will guide you through embedding your Holistics dashboar
 
 <img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/product/embedded-og-image-20240916-284.png" />
 
-**Embedded Analytics** helps you integrate a Holistics dashboard into your own web application as if the dashboard is a part of your application itself. This is a popular use case for B2B companies where you need to deliver analytics to your customers.
+**Embedded Analytics** helps you **integrate sophisticated data analytics directly into your applications**, making analytics feel like a native part of your product rather than a separate tool.
 
-- Your engineers do not need to build a custom analytics dashboard from scratch.
-- Your viewers/users can have access to their app statistics from your app without logging into Holistics.
-- Prevent data leakage: your viewers can only see data that you allow them to see.
-- White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
+Whether you're a B2B SaaS platform serving thousands of customers or an internal team needing targeted dashboards, Holistics embedded analytics provides the flexibility and power to deliver exactly the analytics experience your users need.
 
+**Key Benefits:**
+- **No custom development required** - Your engineers do not need to build a custom analytics dashboard from scratch
+- **Seamless user experience** - Your viewers/users can access their app statistics from your app without logging into Holistics
+- **Secure data access** - Prevent data leakage by ensuring viewers can only see data that you allow them to see
+- **Complete white-labeling** - Remove Holistics' logo so you can keep your brand consistent in your applications
+- **Scalable architecture** - Supports everything from single dashboard embeds to complete multi-tenant analytics platforms
 
-## How it works
+## What Makes Holistics Different
 
-<img alt="" title="" src="https://cdn.holistics.io/product/embedded-doc-how-it-works-20241007-305.png" width="3510" height="1740" />
+**Multi-Tenancy**
+- Built-in user organization with strict data boundaries between different organizations
+- Workspace isolation prevents cross-tenant data access
+- No separate Holistics accounts needed - identify users through your app's existing user system
 
-On the front-end side, the Holistics dashboard is embedded into your application using **iframe**. The iframe's URL contains an identification code (`embed_code`), and a time-sensitive `token` which defines how viewers see the dashboard.
+**Self-Service**
+- Users can explore data, interact with visualizations, and create custom dashboards
+- Dashboard builder embedded directly in your application
+- Personal and shared workspaces for collaboration
 
-On the backend side, you need to generate the `token` based on the settings of your dashboards, the permissions that you want to grant to your logged-in user, the filters that you want them to use... With our Embedded Sandbox, you can interactively produce the backend code to generate the token.
+**Look & Feel Customization**
+- Remove Holistics' logo to keep your brand consistent
+- White-label embedding with your domain and branding
+- Customize appearance to match your application's design
 
+**Developer Friendly**
+- Define portals as code with Git integration and version control
+- Intuitive sandbox UI for configuration and testing
+- Preview environments to streamline development workflow
 
-## High-level Mechanism
+## Two Approaches to Embedded Analytics
 
-The high-level workflow to embed a Holistics dashboard is as follows:
+Holistics provides **two distinct approaches** to embedded analytics, each designed for different business objectives and user requirements:
 
-1. **Create Embed Link for the dashboard:** This step will generate an `embed_code` to identify your dashboard and a `secret_key` which will be used to generate a `token`
-2. **Generate token in backend**:  Using Embedded Analytics Sandbox, you can interactively generate backend code to produce a `token`. The token contains information about your dashboard, like dashboard settings, the filter's default values, and user permissions... This information is encoded with JSON Web Token (JWT).
-3. **Embed dashboard in frontend**: With `embed_code` and `token`, you can construct the dashboard's embed URL, and embed it to your frontend via an iframe. Code for the iframe is also provided in the Embedded Analytics Sandbox.
+### 🚀 Embed Portal
+**Complete analytics platform for SaaS and customer-facing applications**
 
+Embed a mini BI application within your application where users can explore data, create dashboards, and collaborate with their teams. Think of it as **embedding an entire BI application** with full self-service capabilities.
 
-## Step-by-step Guide
+**[→ Portal Features & Demo](link-to-portal-features)** | **[→ Business Case & ROI](link-to-business-case)** | **[→ Customer Examples](link-to-examples)**
 
-:::info Notes:
-We will use **Ruby** in this guide, but the basic concepts will be the same no matter what language you use for your websites/applications.
-:::
+### 📊 Single Dashboard
+**Quick integration for targeted dashboard embedding**
 
+Targeted embedding of specific dashboards using secure iframes. Think of it as **embedding individual views** exactly where you need them in your existing workflows. Perfect for quick implementation and specific use cases.
 
-### 0. Enable Embedded Analytics
+**[→ Dashboard Features & Demo](link-to-dashboard-features)** | **[→ Use Cases](link-to-use-cases)** | **[→ Implementation Examples](link-to-examples)**
 
-By default, the Embedded Analytics feature is not enabled in your account. To enable it, click on **Tools** -> **Embedded Analytics** -> Turn on the Embedded Analytics feature.
+### Key Differences
 
-Once enabled, you can also set the amount of [embed workers](/docs/embedded-analytics/embed-workers) that you want to employ.
+| **Aspect** | **Single Dashboard** | **Embed Portal** |
+|------------|---------------------|------------------|
+| **User Experience** | Single dashboard view only | Multi-dashboard navigation with built-in UI |
+| **User Capabilities** | View and filter only | View, filter, create, explore, and collaborate |
+| **Development Approach** | Fast setup with minimal configuration | As-code approach following software development best practices |
+| **Best For** | Static reporting without self-service requirements | Self-service analytics where users create their own dashboards |
 
-<VideoPlayer src="https://cdn.holistics.io/product/embedded-enable-embedded-20240916-281.mp4" />
+## Getting Started
 
-### 1. Create Embedded Link
+### Single Dashboard Implementation
+**Ready to embed your first dashboard?**
 
-To embed the dashboard, you will need an Embed Link which looks something like this:
+1. **[→ Quick Start Guide](link)** - Complete setup in under 10 minutes  
+2. **[→ Security & Permissions](link)** - Configure data access control  
+3. **[→ Customization Options](link)** - White-labeling and styling
 
-```
-https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>
-```
+### Embed Portal Implementation  
+**Ready to build a complete analytics platform?**
 
-This link will be included in the final HTML iframe snippet to be added to your websites/applications. Explanation for the variables in the link:
-- `embed_code`: the unique identification code for the dashboard you want to embed.
-- `token`: the embed token controls what users can see, and what permissions they have. 
-
-To obtain the `embed_code` value, from your Dashboard select **Settings** -> **Dashboard Preferences** -> **Embedded Analytics**, and click on **Generate Embed Link**. You will be presented with the **Embed Code** and **Secret Key**:
-
-<img alt="" title="Preview Embed" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-get-link.png" width="1806" height="1158" />
-
-The **Secret Key** will be used to generate the embed token later.
-
-Next, we can start generating the embed script with the **Embedded Analytics Sandbox**
-
-
-### 2a. Build Payload Code (Backend)
-
-The **Embedded Analytics Sandbox** is where you can interactively generate the basic embed script.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/embedded/ea-sandbox.png" width="1197" height="957"/>
-
-In the Embed Settings section, you can toggle and add various configurations to the embedded dashboard. Please refer to the dedicated documentation for details on these settings:
-
-- [Permission Settings](/docs/embedded-analytics/permission-settings): to set row-based permission for your data
-- [Control Setting](/docs/embedded-analytics/basic-settings#controls-settings): to override default behaviors of filters
-
-Your configuration here will be reflected in the script in the **Embed code** section. 
-
-<VideoPlayer src="https://cdn.holistics.io/docs/embedded/general-setings-20241003.mp4" />
-
-
-<!-- The following videos demonstrate the process:
-
-<details><summary><b>Permission Settings</b></summary>
-
-<VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-Embed3.0-rlp.mp4" />
-
-For example, if you added a permission rule that only show data from Vietnam:
-
-<img alt="" title="Country Permission" src="https://cdn.holistics.io/docs/embedded/embedded-permission-settings.png" width="547" height="121" />
-
-The following code snippet will be generated:
-
-```ruby
-permissions = {
-  row_based: [
-    {
-      path: {
-        dataset: "ecommerce",
-        model: "countries",
-        field: "name"
-      },
-      operator: "is",
-      modifier: nil,
-      values: [
-        "Vietnam"
-      ]
-    }
-  ]
-}
-```
-</details>
-
-<details><summary><b>Controls Settings</b></summary>
-
-<VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
-
-For example, for the **Created At** filter, if you set the default value to **matches last 6 months**:
-
-<img alt="" title="Controls Settings" src="https://cdn.holistics.io/docs/embedded/embedded-controls-settings.png" width="557" height="390"/>
-
-The following code snippet will be generated:
-
-```ruby
-filters = {
-  created_at: {
-    hidden: false,
-    default_condition: {
-      operator: "matches",
-      values: [
-        "last 6 months"
-      ],
-      modifier: nil
-    }
-  },
-  ...
-  # Other controls settings
-}
-
-```
-
-Your settings in this section will take precedence over the filter's default values in the original dashboard.
-
-</details> -->
-
-
-:::caution The generated script is not production-ready 
-You will need to **customize it to suit your business needs** before adding it to your websites/applications.
-:::
-
-
-### 2b. Generate Token (Backend)
-
-After configuring all settings, you need to generate a token to be included in the final embed link. You can do so by adding the following snippet to the embed script:
-
-```ruby title=backend.rb
-secret_key = '382fXXXXXXXX'
-
-# Will expire after 1 day, change it to the value you want.
-# Note that expired_time is of type Unix Time. E.g 1498795702
-expired_time = Time.now.to_i + 24 * 60 * 60
-
-payload = {
-  settings: settings,
-  permissions: permissions,
-  filters: filters,
-  exp: expired_time
-}
-
-token = JWT.encode(payload, secret_key, 'HS256')
-```
-
-Variables used in this snippet: 
-- `expired_time`: The time you set the token to be expired
-- `secret_key`: Obtained from earlier of the dashboard
-- `settings`, `permissions`, `filters`: Defined in the previous section
-
-<!-- <img alt="Secret Key" title="" src="https://cdn.holistics.io/docs/embedded/embedded-secret-key.png" width="495" height="370" /> -->
-
-### 3. Integrate iFrame to App (Frontend)
-
-Finally, we have a full script that can be added to your websites / applications.
-
-<details><summary><b>Full Ruby script (Example)</b></summary>
-
-```ruby
-# Example code below uses JWT for encoding
-# Execute 'gem install jwt' (or add gem 'jwt' to your GemFile) to install it first
-
-# These two values are obtained from dashboard's embed settings
-embed_code = '275XXXXXXXXX'
-secret_key = '382fXXXXXXXX' 
-
-# Will expire after 1 day, change it to the value you want.
-expired_time = Time.now.to_i + 24 * 60 * 60
-settings = {
-  "enable_export_data": false,
-  "default_timezone": nil,
-  "allow_to_change_timezone": false,
-  "hide_header_panel": false,
-  "hide_control_panel": false
-}
-
-permissions = {
-  "row_based": []
-}
-
-filters = {
-  city_name: {
-    hidden: false,
-    default_condition: {
-      operator: "is",
-      values: [],
-      modifier: null
-    }
-  },
-  country: {
-    hidden: false,
-    default_condition: {
-      operator: "is",
-      values: [],
-      modifier: null
-    }
-  },
-}
-
-payload = {
-  settings: settings,
-  permissions: permissions,
-  filters: filters,
-  exp: expired_time,
-}
-token = JWT.encode(payload, secret_key, 'HS256')
-
-```
-</details>
-
-The HTML iframe to be included in your HTML file will look something like this:
-
-```html title="embedded_frontend.html.erb - Your frontend code"
-<iframe src="https://secure.holistics.io/embed/<%= embed_code %>?_token=<%= token %>"
-  style="width: 100%; height: 600px;"
-  frameborder="0"
-  allowfullscreen>
-</iframe>
-```
-
-
-## Configure User-level Permission (Advanced)
-
-If you want to show the user only the data they should have access to, you can make use of the `current_user` variable to write your permission rules. For example, in an E-commerce company, we want:
-
-- **General Manager** can see data of all stores
-- **Vietnam Manager** can see data of stores in Vietnam only
-
-We will need to make sure that each user (logged in with a unique email) is associated with a different set of values for `country` and `store`:
-
-<details><summary><b>Ruby script</b></summary>
-
-```ruby
-country = []
-store = []
-
-# current_user is to get the current user logged in
-
-if current_user.email == "general_manager@ecommerce.com"
-  country = []
-  store = []
-elsif current_user.email == "vn_manager@ecommerce.com"
-  country = ['Vietnam']
-  store = ['6', '7', '8']
-end
-
-permissions = {
-  row_based: [
-    {
-      path: "ecommerce.ecommerce_countries.name",
-      operator: 'is',
-      values: country
-    },
-    {
-      path: "ecommerce.ecommerce_cities.name",
-      operator: 'is',
-      values: city
-    },
-    {
-      path: "ecommerce.ecommerce_merchants.id",
-      operator: 'is',
-      values: store
-    }
-  ]
-}
-
-```
-</details>
+1. **[→ Setup & Configuration](link)** - Technical implementation guide  
+2. **[→ User & Organization Management](link)** - Multi-tenant setup  
+3. **[→ Advanced Features](link)** - Self-service and collaboration setup
