@@ -301,3 +301,15 @@ permissions = {
 
 ```
 </details>
+
+## Next Steps
+
+Now that you have your dashboard embedded, you can enhance it with additional features:
+
+- **[→ Basic Settings](/docs/embedded-analytics/settings/basic-settings)** - Configure dashboard behavior, appearance, and user controls
+- **[→ Controls Settings](/docs/embedded-analytics/settings/permission-settings)** - Set up advanced row-level data access and security
+- **[→ Drill-Through](/docs/embedded-analytics/embedded-drill-through)** - Enable interactive data exploration and drill-down capabilities
+
+---
+
+**Need help?** Check our [FAQs](/docs/embedded-analytics/faqs) or contact support for assistance with your implementation.
