@@ -19,8 +19,6 @@ Transform data exploration from "one-time exploration" to "saved personal dashbo
 | ❌ Repeat same exploration work daily | ✅ Build once, use forever |
 | ❌ "I found something great yesterday but can't recreate it" | ✅ "Here's my custom dashboard for this analysis" |
 
----
-
 ## Problem & Solution
 
 ### Problem
@@ -53,8 +51,6 @@ Personal Workspace lets users save their exploration results as personal dashboa
 - Edit and update personal dashboards over time
 - Delete dashboards that are no longer needed
 
----
-
 ## How-to/Technical Setup
 
 Enable personal workspace by adding user identification to your embed payload. See [Getting Started](link-to-getting-started) for portal creation and integration details.
@@ -79,8 +75,6 @@ const embed_payload = {
 - Personal content is completely isolated per user
 
 **User Isolation**: Each user must have a unique `embed_user_id` (like email, user ID, or username). Personal content is completely isolated - users can only access their own dashboards. Same user ID across sessions = same personal workspace.
-
----
 
 ## Feature Ecosystem Position
 
