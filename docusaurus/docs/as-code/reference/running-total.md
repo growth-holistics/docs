@@ -14,6 +14,7 @@ By default, the running total will be calculated after filtering (`keep_filters:
 running_total(measure)
 running_total(measure, running_dimension, ...)
 running_total(measure, running_dimension, ..., keep_filters: false)
+running_total(measure, running_dimension, ..., fill_missing: true)
 ```
 
 ```jsx title="Examples"
@@ -27,6 +28,9 @@ running_total(orders.total_orders, orders.created_at, orders.status)
 
 // with keep_filters: false
 running_total(orders.total_orders, orders.created_at, keep_filters: false)
+
+// fill missing values due to pivot
+running_total(orders.total_orders, orders.created_at, fill_missing: true)
 ```
 
 **Input**
@@ -34,6 +38,7 @@ running_total(orders.total_orders, orders.created_at, keep_filters: false)
 - `measure`: The measure that you want to turn into a running measure.
 - `running_dimension` (**optional**, **repeatable**): The dimension you want your aggregation to run along. If not specified, the returned measure will run along all date dimensions that in your exploration
 - `keep_filters:` (**optional**): A boolean value that specifies whether to keep the filters applied on the running dimensions. Default is `true`.
+- `fill_missing` (**optional**): A boolean value that specifies whether to fill the missing values due to pivot mechanism. Default is `false`
 
 **Output**
 
@@ -85,3 +90,13 @@ If the dimension included in the exploration has a finer granularity than the sp
 In this case, the running total will still be calculated for the whole year, and the yearly value will be repeated for every month existing in the data:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/running-total-03.png" width="856" height="550" />
+
+#### Fill missing values due to Pivot mechanism
+
+For example, you have a table with `order statuses` and `order dates`, running totals are only calculated for the statuses present on a given day in table form (it can’t fill missing statuses because there are no rows for them)
+
+![](https://media.holistics.io/71afe25f-missing-values.png)
+
+To fill missing values in this case, you can use `fill_missing: true`
+
+![](https://media.holistics.io/f872c9cd-fill-missing.png)
