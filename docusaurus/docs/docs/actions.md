@@ -9,6 +9,11 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Admonition from '@theme/Admonition';
 
+:::info Important Notice
+* ✅ Actions are currently **available only** in [**Data Table**](/docs/charts/table) visualizations. 
+* ⌛ Support for other chart types (Pivot Table, Line Chart, Bar Chart, etc.) will be considered in future updates.
+:::
+
 ## Introduction
 
 When viewing Data Table reports, Holistics allows Report Builders to define specific actions that users can perform at the individual row level.

@@ -13,6 +13,10 @@ Have you created [ad-hoc fields](/docs/ad-hoc-fields) in your dashboards or Data
 
 Field Promotion allows you to transform your proven ad-hoc calculations into reusable dataset fields, making them easily accessible across all dashboards and reports.
 
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/cpuAysid-9Q?si=DcPpz5mExLn0kTUX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
 ## How to Promote Ad-hoc Fields
 
 Analysts can define within a report an ad-hoc metric that leverages existing metrics and dimensions. They can promote this ad-hoc metric to a dataset metric easily.

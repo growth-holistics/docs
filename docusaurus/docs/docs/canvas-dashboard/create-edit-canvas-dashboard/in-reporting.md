@@ -5,7 +5,15 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 sidebar_label: Developing in Reporting
 ---
 
-If your changes are minor and only affect a single dashboard, editing directly in production can be the quickest way to get them live.
+If your changes are minor and only affect a single dashboard, editing directly in production can be the quickest way
+to get them live.
+
+You can enable this option by navigating to **"Development"** tab, go to **"Settings"** and enable **"Allow direct Dashboard Editing in Reporting"**
+
+:::info  Note about Git
+Holistics will push the new changes directly to the `master` branch, please ensure the Git account that are connected in Holistics has such permissions
+:::
+
 
 ## Create Canvas Dashboard
 
