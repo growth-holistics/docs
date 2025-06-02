@@ -6,6 +6,11 @@ description: Learn how to consolidate multiple dashboard embeds into a single Em
 
 # Embedding Multiple Dashboards
 
+:::warning BETA FEATURE
+This document outlines a Beta feature currently in progress. Until the Beta label is removed from both this notice and the feature in the Holistics' platform, it should not be regarded as part of our official documentation. Please note that this feature is subject to rapid, iterative changes, and the most current version may vary from what is described here.
+Contact [support@holistics.io](mailto:support@holistics.io) to try it out!
+:::
+
 ## Summary
 
 Embed Portal enables you to embed multiple dashboards with built-in navigation, all managed seamlessly through Holistics without requiring application code changes or redeployment.
@@ -91,7 +96,7 @@ function loadDashboard(dashboardName) {
 <iframe id="analytics-frame" src="" width="100%" height="600"></iframe>
 ```
 
-**After: Single Embed Portal**
+**After: Single Embed Portal (Beta)**
 
 ```javascript
 // Single credential for all dashboards

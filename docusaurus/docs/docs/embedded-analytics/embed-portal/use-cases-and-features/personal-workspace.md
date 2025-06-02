@@ -6,6 +6,11 @@ description: Enable users to save their data exploration results as personal das
 
 # Personal Workspace
 
+:::warning BETA FEATURE
+This document outlines a Beta feature currently in progress. Until the Beta label is removed from both this notice and the feature in the Holistics' platform, it should not be regarded as part of our official documentation. Please note that this feature is subject to rapid, iterative changes, and the most current version may vary from what is described here.
+Contact [support@holistics.io](mailto:support@holistics.io) to try it out!
+:::
+
 ## Summary
 
 Transform data exploration from "one-time exploration" to "saved personal dashboards" - users can save their exploration results, build custom dashboards, and create their own analytical workspace within your embedded portal.

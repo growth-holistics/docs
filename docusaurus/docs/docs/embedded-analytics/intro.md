@@ -46,7 +46,7 @@ Whether you're a B2B SaaS platform serving thousands of customers or an internal
 
 Holistics provides **two distinct approaches** to embedded analytics, each designed for different business objectives and user requirements:
 
-### 🚀 Embed Portal
+### 🚀 Embed Portal (Beta)
 **Complete analytics platform for SaaS and customer-facing applications**
 
 Embed a mini BI application within your application where users can explore data, create dashboards, and collaborate with their teams. Think of it as **embedding an entire BI application** with full self-service capabilities.
@@ -62,7 +62,7 @@ Targeted embedding of specific dashboards using secure iframes. Think of it as *
 
 ### Key Differences
 
-| **Aspect** | **Single Dashboard** | **Embed Portal** |
+| **Aspect** | **Single Dashboard** | **Embed Portal (Beta)** |
 |------------|---------------------|------------------|
 | **User Experience** | Single dashboard view only | Multi-dashboard navigation with built-in UI |
 | **User Capabilities** | View and filter only | View, filter, create, explore, and collaborate |

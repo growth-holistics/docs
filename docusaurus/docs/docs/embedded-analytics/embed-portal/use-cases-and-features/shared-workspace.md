@@ -5,6 +5,11 @@ description: Enable users to share their personal dashboards with teammates and 
 ---
 # Shared Workspace
 
+:::warning BETA FEATURE
+This document outlines a Beta feature currently in progress. Until the Beta label is removed from both this notice and the feature in the Holistics' platform, it should not be regarded as part of our official documentation. Please note that this feature is subject to rapid, iterative changes, and the most current version may vary from what is described here.
+Contact [support@holistics.io](mailto:support@holistics.io) to try it out!
+:::
+
 ## Summary
 
 Transform personal discoveries into team collaboration - users can share their personal exploration results with colleagues and collaborate on dashboards within the same embedded portal.

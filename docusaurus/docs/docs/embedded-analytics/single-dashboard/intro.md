@@ -13,7 +13,7 @@ description: "This page will guide you through embedding your Holistics dashboar
 - Your engineers do not need to build a custom analytics dashboard from scratch.
 - Your viewers/users can have access to their app statistics from your app without logging into Holistics.
 - Prevent data leakage: your viewers can only see data that you allow them to see.
-- White-labeling: Remove Holistics’ logo so you can keep your brand consistent in your applications.
+- White-labeling: Remove Holistics' logo so you can keep your brand consistent in your applications.
 
 
 ## How it works
@@ -23,6 +23,8 @@ description: "This page will guide you through embedding your Holistics dashboar
 On the front-end side, the Holistics dashboard is embedded into your application using **iframe**. The iframe's URL contains an identification code (`embed_code`), and a time-sensitive `token` which defines how viewers see the dashboard.
 
 On the backend side, you need to generate the `token` based on the settings of your dashboards, the permissions that you want to grant to your logged-in user, the filters that you want them to use... With our Embedded Sandbox, you can interactively produce the backend code to generate the token.
+
+For more advanced use cases, such as embedding multiple dashboards or enabling self-service analytics for your users, please refer to our [Embed Portal (Beta) documentation](/docs/embedded-analytics/embed-portal/intro).
 
 
 ## High-level Mechanism

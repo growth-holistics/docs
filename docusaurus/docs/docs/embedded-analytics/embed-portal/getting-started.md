@@ -4,8 +4,13 @@ sidebar_label: Getting Started
 description: This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities.
 ---
 
-# Getting Started with Embed Portal
+:::warning BETA FEATURE
+This document outlines a Beta feature currently in progress. Until the Beta label is removed from both this notice and the feature in the Holistics' platform, it should not be regarded as part of our official documentation. Please note that this feature is subject to rapid, iterative changes, and the most current version may vary from what is described here.
+Contact [support@holistics.io](mailto:support@holistics.io) to try it out!
+:::
 
+
+# Getting Started with Embed Portal
 This guide walks you through creating your first Embed Portal, from definition to integration in your application.
 
 ## Overview
@@ -80,7 +85,7 @@ Dataset sales_data {
 
 ### Portal Permission Settings
 
-You can configure default permission settings directly in your Embed Portal file. These default user attributes can be overridden in the embed token.
+You can configure default permission settings directly in your Embed Portal (Beta) file. These default user attributes can be overridden in the embed token.
 
 ```js
 EmbedPortal customer_analytics {

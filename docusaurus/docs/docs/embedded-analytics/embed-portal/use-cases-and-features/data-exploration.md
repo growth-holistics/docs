@@ -1,14 +1,19 @@
 ---
-title: Embed Portal - Data Exploration
+title: Embed Portal  - Data Exploration
 sidebar_label: Data Exploration
-description: Transform your embedded analytics from "view-only dashboards" to "interactive data discovery" - users can explore data in dashboards or datasets to uncover insights beyond what's pre-built.
+description: Transform your embedded analytics from "view-only dashboards" to "interactive data discovery" - users can explore data in dashboards or datasets to uncover insights beyond what's pre-built within the Embed Portal.
 ---
 
 # Enabling Data Exploration
 
+:::warning BETA FEATURE
+This document outlines a Beta feature currently in progress. Until the Beta label is removed from both this notice and the feature in the Holistics' platform, it should not be regarded as part of our official documentation. Please note that this feature is subject to rapid, iterative changes, and the most current version may vary from what is described here.
+Contact [support@holistics.io](mailto:support@holistics.io) to try it out!
+:::
+
 ## Summary
 
-Transform your embedded analytics from "view-only dashboards" to "interactive data discovery" - users can explore data in dashboards or datasets to uncover insights beyond what's pre-built.
+Transform your embedded analytics from "view-only dashboards" to "interactive data discovery" - users can explore data in dashboards or datasets to uncover insights beyond what's pre-built within the Embed Portal.
 
 ## Before vs. After
 
