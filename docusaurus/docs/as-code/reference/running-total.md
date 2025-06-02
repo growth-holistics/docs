@@ -99,4 +99,11 @@ For example, you have a table with `order statuses` and `order dates`, running t
 
 To fill missing values in this case, you can use `fill_missing: true`
 
+```ts
+running_total(
+  total_orders,
+  fill_missing: true
+)
+```
+
 ![](https://media.holistics.io/f872c9cd-fill-missing.png)
