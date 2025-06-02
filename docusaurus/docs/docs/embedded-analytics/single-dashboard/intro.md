@@ -1,6 +1,5 @@
 ---
 title: "Single Dashboard embedding"
-slug: /docs/single-dashboard-embedding/intro
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
 ---

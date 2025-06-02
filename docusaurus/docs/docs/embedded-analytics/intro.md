@@ -51,14 +51,14 @@ Holistics provides **two distinct approaches** to embedded analytics, each desig
 
 Embed a mini BI application within your application where users can explore data, create dashboards, and collaborate with their teams. Think of it as **embedding an entire BI application** with full self-service capabilities.
 
-**[→ Portal Features & Demo](link-to-portal-features)** | **[→ Business Case & ROI](link-to-business-case)** | **[→ Customer Examples](link-to-examples)**
+**[→ Overview](/docs/embedded-analytics/embed-portal/intro)** | **[→ Getting Started](/docs/embedded-analytics/embed-portal/getting-started)** | **[→ Use Cases & Features ](/docs/embedded-analytics/embed-portal/use-cases-and-features/multiple-dashboards)**
 
 ### 📊 Single Dashboard
 **Quick integration for targeted dashboard embedding**
 
 Targeted embedding of specific dashboards using secure iframes. Think of it as **embedding individual views** exactly where you need them in your existing workflows. Perfect for quick implementation and specific use cases.
 
-**[→ Dashboard Features & Demo](link-to-dashboard-features)** | **[→ Use Cases](link-to-use-cases)** | **[→ Implementation Examples](link-to-examples)**
+**[→ Overview](/docs/embedded-analytics/single-dashboard/intro)** | **[→ Getting Started](/docs/embedded-analytics/single-dashboard/intro#high-level-mechanism)** | **[→ Settings & Configuration](/docs/embedded-analytics/single-dashboard/basic-settings)**
 
 ### Key Differences
 
@@ -69,18 +69,3 @@ Targeted embedding of specific dashboards using secure iframes. Think of it as *
 | **Development Approach** | Fast setup with minimal configuration | As-code approach following software development best practices |
 | **Best For** | Static reporting without self-service requirements | Self-service analytics where users create their own dashboards |
 
-## Getting Started
-
-### Single Dashboard Implementation
-**Ready to embed your first dashboard?**
-
-1. **[→ Quick Start Guide](link)** - Complete setup in under 10 minutes  
-2. **[→ Security & Permissions](link)** - Configure data access control  
-3. **[→ Customization Options](link)** - White-labeling and styling
-
-### Embed Portal Implementation  
-**Ready to build a complete analytics platform?**
-
-1. **[→ Setup & Configuration](link)** - Technical implementation guide  
-2. **[→ User & Organization Management](link)** - Multi-tenant setup  
-3. **[→ Advanced Features](link)** - Self-service and collaboration setup
