@@ -333,7 +333,6 @@ module.exports = {
         "docs/cross-filtering",
         "docs/filters/show-row-no-data-applying-filter",
         "docs/filter-with-condition-group",
-        "guides/filter-by-measure",
         "docs/url-parameters",
       ],
     },

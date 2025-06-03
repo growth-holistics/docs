@@ -1351,3 +1351,8 @@ redirects:
     dst: /docs/embedded-analytics/single-dashboard/drill-through-embed
   - src: /docs/embedded-analytics/embed-portal
     dst: /docs/embedded-analytics/embed-portal/intro
+
+  # Jun 03, 2025: Remove filter-by-measure
+  - src: /guides/filter-by-measure
+    dst: /docs/filters
+
