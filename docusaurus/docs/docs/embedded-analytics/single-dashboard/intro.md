@@ -120,13 +120,13 @@ permissions = {
 ```
 </details>
 
-<details><summary><b>Controls Settings</b></summary>
+<details><summary><b>Control Settings</b></summary>
 
 <VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
 
 For example, for the **Created At** filter, if you set the default value to **matches last 6 months**:
 
-<img alt="" title="Controls Settings" src="https://cdn.holistics.io/docs/embedded/embedded-controls-settings.png" width="557" height="390"/>
+<img alt="" title="Control Settings" src="https://cdn.holistics.io/docs/embedded/embedded-controls-settings.png" width="557" height="390"/>
 
 The following code snippet will be generated:
 
@@ -143,7 +143,7 @@ filters = {
     }
   },
   ...
-  # Other controls settings
+  # Other control settings
 }
 
 ```

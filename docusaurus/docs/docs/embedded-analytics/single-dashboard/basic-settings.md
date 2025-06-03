@@ -40,13 +40,13 @@ Please refer to our dedicated doc for this topic: [**Permission Settings for Emb
 
 Hiding filters and overriding default values are only convenience features to customize the look and feel of your dashboard. **No data restriction is implemented.**
 
-If you want to enforce data access restriction, please use [**Permission Settings**](/docs/embedded-analytics/permission-settings) instead of Controls Settings. 
+If you want to enforce data access restriction, please use [**Permission Settings**](/docs/embedded-analytics/permission-settings) instead of Control Settings. 
 
 You can find more details about the difference between the two settings in the [**Security**](/docs/embedded-analytics/security#enforcing-data-access-control-the-right-way) documentation. 
 :::
 
 
-The **Controls Settings** section allows you to override the default settings of your dashboard filters, in case you want to present the Embedded Dashboard differently from how it looks when viewed directly in Holistics.
+The **Control Settings** section allows you to override the default settings of your dashboard filters, in case you want to present the Embedded Dashboard differently from how it looks when viewed directly in Holistics.
 
 <VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
 
