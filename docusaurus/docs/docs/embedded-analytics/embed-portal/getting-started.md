@@ -229,7 +229,7 @@ async function loadPortal(userId, orgId) {
 
 ---
 
-## Step 5: Enable Self-Service Features (Optional)
+## Step 6: Enable Self-Service Features (Optional)
 
 To allow embedded users to create and edit their own dashboards, add self-service parameters to your embed payload.
 
