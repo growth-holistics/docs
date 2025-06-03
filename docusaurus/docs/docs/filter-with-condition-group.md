@@ -1,36 +1,16 @@
 ---
 title: "Filter with Condition Group"
+description: "Create complex filter conditions (nested and/or expressions) using Condition Group."
 ---
-
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [Dashboard Filter](/docs/filters)
-- [How to filter by a measure](/guides/filter-by-measure)
-:::
-
-:::info Feature Prerequisites
-
-- **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
-- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](/as-code/aql/getting-started#enabling-aql).
-:::
 
 ## Introduction
 
-[Conditions](/docs/charts/pivot-table#filter--condition) allows you to quickly filter data with simple questions. By default, the relationship between multiple conditions is always set to “AND.”
-
-But when it comes to complex analyses, ever wished you could get more specific with your data filtering? Condition Group lets you:
-
-- Create “OR” conditions between different fields;
-- Nest multiple “AND”, “OR” conditions into groups.
-
-## How to Use
-
-**Step 1:** Check for the [prerequisites for Condition Group functionality](/docs/filter-with-condition-group).
-
-**Step 2:** Go to a **Report** exploration or editing mode, then go to **Conditions** section under the Visualization Settings. Click **Add Condition Group** and start exploring!
+Holistics allows you to create complex conditions (nested and/or expressions) using Condition Group. Create OR conditions between different fields, nest multiple AND/OR conditions together into groups.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/best-practices-dataset/condition_group.mp4" />
+
+
+To use, simply go to a **Report** exploration or editing mode, then go to **Conditions** section under the Visualization Settings. Click **Add Condition Group** and start exploring!
 
 
 ## FAQs
