@@ -157,7 +157,7 @@ const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 | `user_attributes` | object | Values for row-level permissions | If using RLP |
 | `settings` | object | Portal configuration settings | Optional |
 | `permissions.enable_personal_workspace` | boolean | Enable personal workspace for user | Optional |
-| `permissions.org_workspace_role` | string | User's role in organization workspace: `'no_access'`, `'viewer'`, `'manager'` | Optional |
+| `permissions.org_workspace_role` | string | User's role in organization workspace: `'no_access'`, `'viewer'`, `'editor'` | Optional |
 
 ### 🔒 Understanding Workspace Security Isolation
 
@@ -312,7 +312,7 @@ const embed_payload = {
   embed_org_id: 'company_456',  // Required for org workspace
   permissions: {
     enable_personal_workspace: true,
-    org_workspace_role: 'manager',  // or 'viewer' or 'no_access'
+    org_workspace_role: 'editor',  // or 'viewer' or 'no_access'
   },
   user_attributes: {
     company_id: 456,
