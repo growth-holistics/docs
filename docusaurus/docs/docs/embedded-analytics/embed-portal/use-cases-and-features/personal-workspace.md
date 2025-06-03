@@ -85,7 +85,7 @@ const embed_payload = {
 
 **Security Model**: Personal workspaces are isolated by `embed_user_id` + `embed_org_id` combination. This prevents data breaches and ensures users cannot share personal content across organizations. 
 
-For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#-understanding-workspace-security-isolation).
+For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#understanding-workspace-security-isolation).
 
 ### Personal Workspace Implementation Best Practices
 
