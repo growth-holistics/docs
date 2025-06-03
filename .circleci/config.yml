@@ -105,6 +105,9 @@ workflows:
       - lint
       - build_and_publish_docker:
           requires: [build, lint]
+          filters:
+            branches:
+              only: [master]
       - deploy:
           requires: [build_and_publish_docker]
           filters:
