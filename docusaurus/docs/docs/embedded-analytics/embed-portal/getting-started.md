@@ -164,7 +164,7 @@ const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 **Security Design**: Personal workspaces are intentionally isolated by the combination of `embed_user_id` + `embed_org_id` to maintain strict data security boundaries and prevent data breaches.
 
 **Why This Security Model?**
-- **One user, one organization**: Each user is assigned to exactly one organization at a time, eliminating dual-organization access
+- **One user, one organization:** Each user is assigned to exactly one organization at a time, eliminating dual-organization access
 - **Technical isolation mechanism**: `embed_user_id` + `embed_org_id` combination creates separate data containers per organization
 - **Prevents data leakage**: Without this isolation, users could move data between organizations via personal workspace
 
