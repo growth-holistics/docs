@@ -1341,3 +1341,13 @@ redirects:
   # May 23, 2025: Redirect to the new mobile responsive Canvas dashboard
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#responsive-design
     dst: /docs/canvas-dashboard/mobile-responsive
+
+  # New Embedded Analytics Redirects
+  - src: /docs/embedded-analytics/basic-settings
+    dst: /docs/embedded-analytics/single-dashboard/basic-settings
+  - src: /docs/embedded-analytics/permission-settings
+    dst: /docs/embedded-analytics/single-dashboard/controls-settings
+  - src: /docs/embedded-analytics/drill-through-embed
+    dst: /docs/embedded-analytics/single-dashboard/drill-through-embed
+  - src: /docs/embedded-analytics/embed-portal
+    dst: /docs/embedded-analytics/embed-portal/intro

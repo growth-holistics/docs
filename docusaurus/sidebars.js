@@ -638,15 +638,38 @@ module.exports = {
     { type: "doc", id: "docs/embedded-analytics/intro", },
     {
       type: "category",
-      label: "Settings",
+      label: "Single Dashboard embedding ",
       items: [
-
-        { type: "doc", id: "docs/embedded-analytics/basic-settings", },
-        { type: "doc", id: "docs/embedded-analytics/permission-settings", },
+        { type: "doc", id: "docs/embedded-analytics/single-dashboard/intro", },
+        {
+          type: "category",
+          label: "Settings ",
+          items: [
+            { type: "doc", id: "docs/embedded-analytics/single-dashboard/basic-settings", },
+            { type: "doc", id: "docs/embedded-analytics/single-dashboard/permission-settings", },
+          ]
+        },
+        { type: "doc", id: "docs/embedded-analytics/single-dashboard/drill-through-embed", },
       ]
     },
-    { type: "doc", id: "docs/embedded-analytics/embed-portal" },
-    { type: "doc", id: "docs/embedded-analytics/drill-through-embed", },
+    {
+      type: "category",
+      label: "Embed Portal",
+      items: [
+        { type: "doc", id: "docs/embedded-analytics/embed-portal/intro", },
+        { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
+        {
+          type: "category",
+          label: "Use Cases & Features",
+          items: [
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/multiple-dashboards" },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/data-exploration" },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/personal-workspace" },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/shared-workspace" },
+          ]
+        },
+      ]
+    },
     { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
     { type: "doc", id: "docs/embedded-analytics/embed-workers", },
     { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },

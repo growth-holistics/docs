@@ -1,5 +1,6 @@
 ---
-title: "Embedded Analytics - Controls Settings"
+title: "Single Dashboard embedding - Controls Settings"
+sidebar_label: Controls Settings
 description: "Show, hide filters, and set default values for your embedded dashboard filters with Controls Settings"
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 
@@ -45,9 +46,9 @@ Explanations:
 **Controls Setting** is a useful functionality to override the default filter values and hide existing filters for your embedded dashboards. 
 
 :::danger Do not use for data access restriction purposes
-If you want to enforce data access restriction so that your embedded viewers cannot view unauthorized data, use [**Permission Settings**](permission-settings) instead of **Controls Settings**. 
+If you want to enforce data access restriction so that your embedded viewers cannot view unauthorized data, use [**Permission Settings**](/docs/embedded-analytics/single-dashboard/permission-settings) instead of **Controls Settings**. 
 
-Please read more about the distinction between the two settings in the [Security](/docs/embedded-analytics/security#enforcing-data-access-control-the-right-way) documentation page. 
+Please read more about the distinction between the two settings in the [Security](/docs/embedded-analytics/security#enforcing-data-access-control-the-right-way) documentation page.
 :::
 
 <!-- <img alt="Filter in Dashboard" title="" src="https://i.imgur.com/9XTZZgl.png" width="1464" height="828" /> -->
