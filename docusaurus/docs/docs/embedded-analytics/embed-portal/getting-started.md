@@ -324,7 +324,7 @@ const embed_payload = {
 **Organization Roles:**
 - `'no_access'` - Cannot access organization workspace
 - `'viewer'` - Can view shared dashboards, cannot create or edit
-- `'manager'` - Can create, edit, and delete dashboards in organization workspace
+- `'editor'` - Can create, edit, and delete dashboards in organization workspace
 
 **What this enables:**
 - Users can create dashboards shared with their entire organization

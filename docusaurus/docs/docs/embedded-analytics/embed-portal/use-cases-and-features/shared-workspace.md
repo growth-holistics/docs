@@ -101,7 +101,6 @@ function updateSharedWorkspaceRole(userId, companyId, newRole) {
     embed_org_id: companyId,  // ✅ Same org boundary maintained
     user_attributes: {
       department: 'analytics',  // ✅ Additional context via attributes
-      team_lead: newRole === 'manager'
     },
     permissions: { 
       enable_personal_workspace: true,
