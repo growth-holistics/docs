@@ -81,6 +81,59 @@ const embed_payload = {
 
 **User Isolation**: Each user must have a unique `embed_user_id` (like email, user ID, or username). Personal content is completely isolated - users can only access their own dashboards. Same user ID across sessions = same personal workspace.
 
+## 🔒 Personal Workspace Security & Best Practices
+
+**Security Model**: Personal workspaces are isolated by `embed_user_id` + `embed_org_id` combination. This prevents data breaches and ensures users cannot share personal content across organizations. 
+
+For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#-understanding-workspace-security-isolation).
+
+### Personal Workspace Implementation Best Practices
+
+#### ✅ Recommended Patterns for Personal Workspaces
+
+```javascript
+// DO: Stable organization boundaries for personal content
+function enablePersonalWorkspace(userId, companyId) {
+  return {
+    embed_user_id: userId,
+    embed_org_id: companyId,  // ✅ Reflects actual organizational boundary
+    permissions: {
+      enable_personal_workspace: true
+    }
+  }
+}
+
+// DO: Use attributes for personal workspace features
+function personalWorkspaceWithAccess(userId, companyId, datasource, region) {
+  return {
+    embed_user_id: userId,
+    embed_org_id: companyId,  // ✅ Maintains secure organizational boundary
+    user_attributes: {
+      datasource: datasource,  // ✅ Controls data access for personal dashboards
+      user_region: region  // ✅ Controls regional data access
+    },
+    permissions: {
+      enable_personal_workspace: true
+    }
+  }
+}
+```
+
+#### ❌ Anti-Patterns for Personal Workspaces
+
+```javascript
+// DON'T: Region-based personal workspaces
+function personalWorkspaceByRegion(userId, region) {
+  return {
+    embed_user_id: userId,
+    embed_org_id: region + '_' + userId,  // ❌ Personal content fragmented across regions
+    permissions: {
+      enable_personal_workspace: true
+    }
+  }
+}
+```
+
 ## Feature Ecosystem Position
 
 **This Feature Enables:**
