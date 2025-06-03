@@ -31,7 +31,7 @@ Similar to normal dashboards, you can also set the default timezone for an embed
 For more detailed information, please refer to our dedicated doc for[**Timezone Settings**](/docs/datetimes/timezones)
 
 ## Permission Settings
-Please refer to our dedicated doc for this topic: [**Permission Settings for Embedded Analytics**](/docs/embedded-analytics/permission-settings)
+Please refer to our dedicated doc for this topic: [**Permission Settings for Embedded Analytics**](/docs/embedded-analytics/single-dashboard/permission-settings)
 
 
 ## Control Settings

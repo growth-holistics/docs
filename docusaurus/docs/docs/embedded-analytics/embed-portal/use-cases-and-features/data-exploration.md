@@ -58,7 +58,7 @@ Instead of waiting for custom dashboards, users can immediately investigate thei
 
 ## How-to/Technical Setup
 
-Add datasets to your portal to enable exploration. See [Getting Started](link-to-getting-started) for portal creation and integration details.
+Add datasets to your portal to enable exploration. See [Getting Started](/docs/embedded-analytics/embed-portal/getting-started) for portal creation and integration details.
 
 ```js
 EmbedPortal interactive_portal {

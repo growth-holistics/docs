@@ -80,8 +80,8 @@ The **Embedded Analytics Sandbox** is where you can interactively generate the b
 
 In the Embed Settings section, you can toggle and add various configurations to the embedded dashboard. Please refer to the dedicated documentation for details on these settings:
 
-- [Permission Settings](/docs/embedded-analytics/permission-settings): to set row-based permission for your data
-- [Control Setting](/docs/embedded-analytics/basic-settings#controls-settings): to override default behaviors of filters
+- [Permission Settings](/docs/embedded-analytics/single-dashboard/permission-settings): to set row-based permission for your data
+- [Control Setting](/docs/embedded-analytics/single-dashboard/basic-settings#control-settings): to override default behaviors of filters
 
 Your configuration here will be reflected in the script in the **Embed code** section. 
 
