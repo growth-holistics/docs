@@ -77,7 +77,7 @@ const embed_payload = {
 
 **Security Model**: Shared workspaces maintain strict organizational boundaries - users can only collaborate within their organization and cannot share data across organizations.
 
-For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#-understanding-workspace-security-isolation).
+For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#understanding-workspace-security-isolation).
 
 ### Shared Workspace Implementation Best Practices
 
