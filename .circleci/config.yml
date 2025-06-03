@@ -44,6 +44,39 @@ jobs:
       - checkout
       - run:
           command: bash ./docusaurus/script/check_http_string.sh
+  build_and_publish_docker:
+    docker:
+      - image: cimg/docker:20.10.24
+    working_directory: ~/docs
+    resource_class: medium+
+    environment:
+      CI_REGISTRY_IMAGE: registry.gitlab.com/holistics/holistics-docs
+      CI_CIRCLECI_IMAGE_NAME: holistics-docs
+    steps:
+      - checkout
+      - setup_remote_docker:
+          version: 20.10.24
+      - run:
+          name: Install 1Password CLI
+          command: |
+            curl -sS https://downloads.1password.com/linux/keys/1password.asc | sudo gpg --dearmor --output /usr/share/keyrings/1password-archive-keyring.gpg
+            echo "deb [arch=amd64 signed-by=/usr/share/keyrings/1password-archive-keyring.gpg] https://downloads.1password.com/linux/debian/amd64 stable main" | sudo tee /etc/apt/sources.list.d/1password.list
+            sudo apt-get update && sudo apt-get install -y op
+      - run:
+          name: Sign in to 1Password
+          command: |
+            eval $(op signin --account $OP_ACCOUNT --shorthand circleci)
+      - run:
+          name: Build Docker image
+          command: |
+            docker build -t $CI_REGISTRY_IMAGE/$CI_CIRCLECI_IMAGE_NAME:$CIRCLE_SHA1 .
+            docker build -t $CI_REGISTRY_IMAGE/$CI_CIRCLECI_IMAGE_NAME:latest .
+      - run:
+          name: Push Docker image
+          command: |
+            docker login -u $(op read op://prod/docker/username) -p $(op read op://prod/docker/password) registry.gitlab.com
+            docker push $CI_REGISTRY_IMAGE/$CI_CIRCLECI_IMAGE_NAME:$CIRCLE_SHA1
+            docker push $CI_REGISTRY_IMAGE/$CI_CIRCLECI_IMAGE_NAME:latest
   deploy:
     docker:
       - image: python:3.10.8
@@ -59,6 +92,7 @@ jobs:
             export GH_USERNAME="${CIRCLE_USERNAME}"
             echo "git_repo_branch: '${GH_COMMIT_ID}'" >> extra_vars.yml
             echo "slack_custom_message: 'CircleCI: Site updated to ${GH_COMMIT_ID} by ${GH_USERNAME}'" >> extra_vars.yml
+            echo "docker_image_name: '${CI_REGISTRY_IMAGE}/${CI_CIRCLECI_IMAGE_NAME}'" >> extra_vars.yml
       - run:
           name: Launch deploy docs template
           command: awx job_templates launch "${TOWER_DEPLOY_DOCS_TEMPLATE}" --extra_vars '@extra_vars.yml'
@@ -69,8 +103,10 @@ workflows:
       - check_http_string
       - build
       - lint
-      - deploy:
+      - build_and_publish_docker:
           requires: [build, lint]
+      - deploy:
+          requires: [build_and_publish_docker]
           filters:
             branches:
               only: [master]

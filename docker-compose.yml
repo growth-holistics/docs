@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  docs:
+    image: registry.gitlab.com/holistics/holistics-docs/holistics-docs:latest
+    container_name: holistics-docs
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./logs/nginx/access.log:/var/log/nginx/access.log
+      - ./logs/nginx/error.log:/var/log/nginx/error.log
+    networks:
+      - docs-network
+
+networks:
+  docs-network:
+    driver: bridge
+
