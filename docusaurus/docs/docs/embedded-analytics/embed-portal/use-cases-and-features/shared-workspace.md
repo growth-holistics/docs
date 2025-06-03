@@ -53,7 +53,7 @@ Shared Workspace lets users share their personal dashboards with teammates and w
 
 ## How-to/Technical Setup
 
-Enable shared workspace by adding organization identification to your embed payload. See [Getting Started](link-to-getting-started) for portal creation and integration details.
+Enable shared workspace by adding organization identification to your embed payload. See [Getting Started](/docs/embedded-analytics/embed-portal/getting-started) for portal creation and integration details.
 
 ```javascript
 const embed_payload = {

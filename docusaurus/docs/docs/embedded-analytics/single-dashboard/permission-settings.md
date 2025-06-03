@@ -122,7 +122,7 @@ This happens because the dataset was renamed.
 ### What are the differences between Permission Settings and Control Settings?
 Although it seems that both Permission Settings and [Controls Settings](controls-settings) have the ability to restrict user's access to data, in reality, they serve two different purposes.
 
-Please read more about the distinction between the two settings in the [Security](/docs/embedded-analytics/security#enforcing-data-access-control-the-right-way) documentation page. 
+Please read more about the distinction between the two settings in the [Security](/docs/embedded-analytics/security#enforcing-data-access-control-the-right-way) documentation page.
 
 
 <!-- **Other Note**: when **Permission Setting** is set, the data restriction rules are also applied to the related filters.  -->

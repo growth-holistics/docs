@@ -307,9 +307,9 @@ permissions = {
 
 Now that you have your dashboard embedded, you can enhance it with additional features:
 
-- **[→ Basic Settings](/docs/embedded-analytics/settings/basic-settings)** - Configure dashboard behavior, appearance, and user controls
-- **[→ Controls Settings](/docs/embedded-analytics/settings/permission-settings)** - Set up advanced row-level data access and security
-- **[→ Drill-Through](/docs/embedded-analytics/embedded-drill-through)** - Enable interactive data exploration and drill-down capabilities
+- **[→ Basic Settings](/docs/embedded-analytics/single-dashboard/basic-settings)** - Configure dashboard behavior, appearance, and user controls
+- **[→ Permission Settings](/docs/embedded-analytics/single-dashboard/permission-settings)** - Set up advanced row-level data access and security
+- **[→ Drill-Through](/docs/embedded-analytics/single-dashboard/drill-through-embed)** - Enable interactive data exploration and drill-down capabilities
 
 ---
 

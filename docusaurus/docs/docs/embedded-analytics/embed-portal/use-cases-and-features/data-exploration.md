@@ -99,9 +99,8 @@ embed_payload = {
 };
 ```
 
-For detailed setup of row-level permissions and user attributes, see [Getting Started](link-to-getting-started).
+For detailed setup of row-level permissions and user attributes, see [Getting Started](/docs/embedded-analytics/embed-portal/getting-started).
 
----
 
 ## Feature Ecosystem Position
 

@@ -58,7 +58,7 @@ Personal Workspace lets users save their exploration results as personal dashboa
 
 ## How-to/Technical Setup
 
-Enable personal workspace by adding user identification to your embed payload. See [Getting Started](link-to-getting-started) for portal creation and integration details.
+Enable personal workspace by adding user identification to your embed payload. See [Getting Started](/docs/embedded-analytics/embed-portal/getting-started) for portal creation and integration details.
 
 ```javascript
 const embed_payload = {

@@ -49,7 +49,7 @@ Embed Portal consolidates multiple dashboards into a single, navigable interface
 
 ## How-to/Technical Setup
 
-Create your portal containing multiple dashboards, publish, and integrate into your application. See [Getting Started](link-to-getting-started) for detailed instructions covering portal creation, publishing, and integration.
+Create your portal containing multiple dashboards, publish, and integrate into your application. See [Getting Started](/docs/embedded-analytics/embed-portal/getting-started) for detailed instructions covering portal creation, publishing, and integration.
 
 ```js
 EmbedPortal analytics_hub {

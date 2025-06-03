@@ -301,15 +301,12 @@ const embed_payload = {
 
 The sandbox allows you to test your portal configuration before integrating it into your application.
 
----
-
 ## Next Steps
 
 Once your basic portal is working:
 
 1. **Enable Self-Service Features** - Add personal and organization workspaces
-2. **Configure Advanced Permissions** - Set up complex multi-tenant scenarios  
-3. **Customize User Experience** - Adjust settings and portal behavior
-4. **Scale for Multiple Customers** - Implement organization-specific configurations
+2. **Configure Advanced Permissions** - Set up complex multi-tenant scenarios (coming soon)
+3. **Customize User Experience** - Adjust settings and portal behavior (coming soon)
 
-**Ready to add self-service capabilities?** See the [Self-Service Features](link-to-next-doc) guide.
+**Ready to add self-service capabilities?** See the [Data Exploration](/docs/embedded-analytics/embed-portal/use-cases-and-features/data-exploration) guide.

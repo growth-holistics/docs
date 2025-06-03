@@ -649,6 +649,7 @@ module.exports = {
             { type: "doc", id: "docs/embedded-analytics/single-dashboard/controls-settings", },
           ]
         },
+        { type: "doc", id: "docs/embedded-analytics/single-dashboard/permission-settings", },
         { type: "doc", id: "docs/embedded-analytics/single-dashboard/drill-through-embed", },
       ]
     },
