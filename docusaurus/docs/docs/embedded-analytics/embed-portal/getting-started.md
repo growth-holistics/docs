@@ -208,11 +208,11 @@ Match the user attributes in your payload to the permission values in your datas
 
 ```javascript
 // If your dataset has this permission:
-// permission regional_access {
-//   field: ref('orders', 'region')
-//   operator: 'matches_user_attribute'
-//   value: 'region'
-// }
+permission regional_access {
+  field: ref('orders', 'region')
+  operator: 'matches_user_attribute'
+  value: 'region'
+}
 
 // Your payload should include:
 user_attributes: {
