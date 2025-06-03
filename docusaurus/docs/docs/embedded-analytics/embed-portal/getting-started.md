@@ -157,7 +157,50 @@ const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 | `user_attributes` | object | Values for row-level permissions | If using RLP |
 | `settings` | object | Portal configuration settings | Optional |
 | `permissions.enable_personal_workspace` | boolean | Enable personal workspace for user | Optional |
-| `permissions.org_workspace_role` | string | User's role in organization workspace: `'no_access'`, `'viewer'`, `'manager'` | Optional |
+| `permissions.org_workspace_role` | string | User's role in organization workspace: `'no_access'`, `'viewer'`, `'editor'` | Optional |
+
+### 🔒 Understanding Workspace Security Isolation
+
+**Security Design**: Personal workspaces are intentionally isolated by the combination of `embed_user_id` + `embed_org_id` to maintain strict data security boundaries and prevent data breaches.
+
+**Why This Security Model?**
+- **One user, one organization:** Each user is assigned to exactly one organization at a time, eliminating dual-organization access
+- **Technical isolation mechanism**: `embed_user_id` + `embed_org_id` combination creates separate data containers per organization
+- **Prevents data leakage:** Without this isolation, users could move data between organizations via personal workspace
+
+```javascript
+// ✅ Secure isolation - each organization gets separate workspaces:
+
+// John working for Company A
+const john_at_company_a = {
+  embed_user_id: 'john@company.com',
+  embed_org_id: 'company_a',
+  permissions: { enable_personal_workspace: true }
+  // Result: 
+  // - Access to Company A's shared workspace
+  // - Personal workspace scoped to Company A only
+  // - Cannot see any Company B data
+};
+
+// Same John working for Company B  
+const john_at_company_b = {
+  embed_user_id: 'john@company.com',
+  embed_org_id: 'company_b', 
+  permissions: { enable_personal_workspace: true }
+  // Result:
+  // - Access to Company B's shared workspace  
+  // - NEW personal workspace scoped to Company B only
+  // - Cannot see any Company A data
+  // - Cannot share Company A data to Company B via personal workspace
+};
+
+// ❌ Without this security model:
+// If John had 1 shared personal workspace across both companies,
+// he could save Company A data to personal workspace, 
+// then share it with Company B colleagues - creating data breach!
+```
+
+**Implementation Best Practice**: Design your `embed_org_id` structure to reflect your actual organizational boundaries. Each user should have one stable organization ID throughout their lifecycle. Use `user_attributes` for RLP permissions and feature tiers instead of changing the organization boundary. Use `org_workspace_role: 'no_access'` to hide shared workspace before you decide to enable shared workspace.
 
 ### User Attributes for Permissions
 
@@ -269,7 +312,7 @@ const embed_payload = {
   embed_org_id: 'company_456',  // Required for org workspace
   permissions: {
     enable_personal_workspace: true,
-    org_workspace_role: 'manager',  // or 'viewer' or 'no_access'
+    org_workspace_role: 'editor',  // or 'viewer' or 'no_access'
   },
   user_attributes: {
     company_id: 456,

@@ -73,6 +73,44 @@ const embed_payload = {
 
 **Organization Isolation**: Each `embed_org_id` creates a separate workspace. Users in Organization A cannot see any content from Organization B. Users with the same `embed_org_id` can share dashboards with each other.
 
+### 🔒 Shared Workspace Security & Best Practices
+
+**Security Model**: Shared workspaces maintain strict organizational boundaries - users can only collaborate within their organization and cannot share data across organizations.
+
+For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#understanding-workspace-security-isolation).
+
+### Shared Workspace Implementation Best Practices
+
+```javascript
+// ✅ Secure shared workspace implementation
+function enableSharedWorkspace(userId, companyId, role) {
+  return {
+    embed_user_id: userId,
+    embed_org_id: companyId,  // ✅ Reflects actual organizational boundary
+    permissions: { 
+      enable_personal_workspace: true,
+      org_workspace_role: role  // 'viewer', 'editor', or 'no_access'
+    }
+  }
+}
+
+// ✅ Role-based access within organization
+function updateSharedWorkspaceRole(userId, companyId, newRole) {
+  return {
+    embed_user_id: userId,
+    embed_org_id: companyId,  // ✅ Same org boundary maintained
+    user_attributes: {
+      department: 'analytics',  // ✅ Additional context via attributes
+      team_lead: newRole === 'manager'
+    },
+    permissions: { 
+      enable_personal_workspace: true,
+      org_workspace_role: newRole  // ✅ Role change without breaking security
+    }
+  }
+}
+```
+
 **User Roles within Organization:**
 - **`'no_access'`** - Cannot access the organization's shared workspace
 - **`'viewer'`** - Can view organization dashboards but cannot create or edit them
