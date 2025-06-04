@@ -404,6 +404,7 @@ module.exports = {
         { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environment" },
       ]
     },
+    { type: "doc", id: "docs/development/code-search", label: "Code Search" },
     {
       type: "category",
       label: "Validation / Testing",
