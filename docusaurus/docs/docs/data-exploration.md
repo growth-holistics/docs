@@ -44,7 +44,7 @@ For more on basic filtering operations in Holistics, visit the [Filters](/docs/f
 
 You can also check out the following for more advanced filter features:
 - [Top/Bottom N filter](/docs/top-bottom-n-filter)
-- [How to filter on an aggregation](/guides/filter-by-measure)
+<!-- - [How to filter on an aggregation](/guides/filter-by-measure) //This page is deleted-->
 - [Filter with Condition Group](/docs/filter-with-condition-group)
 
 
