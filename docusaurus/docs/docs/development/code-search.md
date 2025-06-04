@@ -18,7 +18,7 @@ Code Search is a feature in the Development workspace that helps data builders s
 ## Full Code Search Tutorial
 
 <figure class='video-container'>
-  <iframe src="https://www.youtube.com/watch?v=JCciDgPe6Hs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe width="100%" src="https://www.youtube.com/embed/JCciDgPe6Hs?si=C64veCpeklrf4l1Q" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </figure>
 
 <!-- 
