@@ -47,7 +47,6 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: '3.12'
-          cache: 'pip'
 
       - name: Install yamllint
         run: pip3 install yamllint~=1.25.0
@@ -66,7 +65,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
 
       - name: Load secret
         id: op-load-secret
@@ -99,7 +97,6 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: '3.12'
-          cache: 'pip'
 
       - name: Install awxkit
         run: pip3 install awxkit
