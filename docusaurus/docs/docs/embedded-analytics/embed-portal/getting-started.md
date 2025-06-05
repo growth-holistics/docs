@@ -8,7 +8,9 @@ description: This guide walks you through creating your first Embed Portal by de
 This document outlines a Beta feature currently in progress. Until the Beta label is removed from both this notice and the feature in the Holistics' platform, it should not be regarded as part of our official documentation. Please note that this feature is subject to rapid, iterative changes, and the most current version may vary from what is described here.
 Contact [support@holistics.io](mailto:support@holistics.io) to try it out!
 :::
-
+:::important Git Integration Required
+Embed Portal features require [explicit Git integration to be enabled](/docs/git-version-control). If you're using external Git, ensure your repository has write access and disable protected branch restrictions.
+:::
 
 # Getting Started with Embed Portal
 This guide walks you through creating your first Embed Portal, from definition to integration in your application.
@@ -21,7 +23,6 @@ Creating an Embed Portal involves four main steps:
 3. **Generate** embed credentials
 4. **Integrate** the portal into your application
 
----
 
 ## Step 1: Define Your Portal
 

@@ -17,7 +17,7 @@ When your embed users create personal and shared dashboards through Embedded Ana
 **UGO creation requires explicit Git integration to be enabled** because all user-generated dashboards must be persisted in your Git repository.
 
 **Required Git Configuration:**
-- Enable explicit Git integration in Holistics
+- [Enable explicit Git integration](/docs/git-version-control) in Holistics
 - If you're using external Git, please ensure:
  - Git repository with write access
  - Disable protected branch restrictions for the branch where UGOs are stored
