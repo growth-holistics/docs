@@ -6,13 +6,13 @@ sidebar_label: "Implement Reusable Metric Store"
 
 ## Overview
 
-With, [AML Extend](/as-code/aml/extend), you can define metrics in one AML file and reuse them in different datasets. This is useful because:
-- You want to avoid duplicating logics for every new business question.
-- You want to manage important business logics in one central place.
+With [AML Extend](/as-code/aml/extend), you can define metrics in one AML file and reuse them in different datasets. This is useful because:
+- You want to avoid duplicating logic for every new business question.
+- You want to manage important business logic in one central place.
 - You want to have a lean analytics code base to ease the learning curve for new data members.
 
 
-## How to reuse metics
+## How to reuse metrics
 You can define metrics in a single AML file:
 
 ```tsx
@@ -36,7 +36,7 @@ Then you can declare a dataset and reuse these metrics:
 
 ```tsx
 // In company.dataset.aml, 
-Dataset comnpany {
+Dataset company {
 	// Omitted for brevity
 }
 
@@ -87,7 +87,7 @@ PartialDataset revenue_metrics {
 }
 ```
 
-In essence, the formula to calculate the Order Value metric is the same. The only difference is that the data model in use. We can further modularize this metric logic using [AML Function](/as-code/aml/func):
+In essence, the formula to calculate the Order Value metric is the same, except the data model used. We can further modularize this metric logic using [AML Function](/as-code/aml/func):
 
 ```tsx
 // Declare a function to parameterize your reusable metrics
