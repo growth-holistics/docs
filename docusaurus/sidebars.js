@@ -668,6 +668,7 @@ module.exports = {
             { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/shared-workspace" },
           ]
         },
+        { type: "doc", id: "docs/embedded-analytics/embed-portal/managing_embedded_ugo_in_development", },
       ]
     },
     { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
