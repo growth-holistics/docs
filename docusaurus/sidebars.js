@@ -636,10 +636,10 @@ module.exports = {
 
     // ===== Embedded Analytics =====
     { type: "html", value: "<b>Embedded analytics<b>", className: "title" },
-    { type: "doc", id: "docs/embedded-analytics/intro", },
+    { type: "doc", id: "docs/embedded-analytics/index", },
     {
       type: "category",
-      label: "Single dashboard embedding",
+      label: "Single-dashboard embedding",
       items: [
         { type: "doc", id: "docs/embedded-analytics/single-dashboard/intro", },
         {
@@ -655,7 +655,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Embed portal",
+      label: "Portal embedding",
       items: [
         { type: "doc", id: "docs/embedded-analytics/embed-portal/intro", },
         { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
