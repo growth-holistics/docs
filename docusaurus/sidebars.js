@@ -236,14 +236,7 @@ module.exports = {
         { type: "doc", id: "docs/data-types", label: "Data types" },
       ],
     },
-    {
-      type: "category",
-      label: "Build relationships",
-      link: { type: "doc", id: "docs/relationships" },
-      items: [
-        "docs/relationships",
-      ],
-    },
+    "docs/relationships",
     {
       type: "category",
       label: "Build datasets",
@@ -330,7 +323,6 @@ module.exports = {
         },
         "docs/top-bottom-n-filter",
         "docs/filters/parent-child",
-        "docs/cross-filtering",
         "docs/filters/show-row-no-data-applying-filter",
         "docs/filter-with-condition-group",
         "docs/url-parameters",
@@ -339,12 +331,12 @@ module.exports = {
     {
       type: "category",
       label: "Interact with dashboard",
-      link: { type: "doc", id: "docs/interactions/interact-with-canvas-dashboard" },
       items: [
         "docs/interactions/interact-with-canvas-dashboard",
         "docs/interactions/view-underlying-data",
         "docs/interactions/drill-down",
         "docs/interactions/drill-through",
+        "docs/cross-filtering",
         "docs/interactions/date-drills",
       ],
     },

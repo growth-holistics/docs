@@ -1,5 +1,6 @@
 ---
-title: "Field Filter"
+title: "Field filters"
+description: "Field filters get data from a model field available in a dataset"
 ---
 
 ## Introduction

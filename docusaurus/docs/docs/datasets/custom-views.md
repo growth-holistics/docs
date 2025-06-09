@@ -1,5 +1,6 @@
 ---
-title: "Dataset's Custom Views"
+title: "Dataset's custom views"
+sidebar_label: "Custom views"
 description: 'Curate personalized dataset views by arranging fields and models intuitively'
 image: "https://cdn.holistics.io/docs/dataset-view/datasetview-exploration.gif"
 ---

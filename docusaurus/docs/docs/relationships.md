@@ -1,6 +1,6 @@
 ---
-title: "Build Relationship"
-description: "Holistics's Relationships feature visualizes connections between your data. Learn how to use this feature to gain valuable insights"
+title: "Build relationships"
+description: "Holistics's relationships feature visualizes connections between your data"
 ---
 
 :::tip Knowledge Checkpoint
@@ -19,28 +19,6 @@ This step is needed for Holistics to build the right SQL query when you combine 
 
 
 ## Creating Relationship
-
-
-<!-- ### Create 3.0 Relationship
-
-In **Holistics 3.0**, a relationship is defined on the Data Model level. To create a relationship:
-1. Go to the model view
-2. At a Dimension field, click on Context Menu -> Add Relationship
-3. Choose the destination model and field you want to link it to.
-4. Currently Holistics support **one-to-one (1-1)** and **one-to-many (1-n)** relationships
-
-
-For example, I will connect **contestants** model and **users** model by adding a relationship on **email** field:
-
-<img alt="relationship" title="relationship" src="https://res.cloudinary.com/holistics/image/upload/v1586769429/rls_pdaqrl.gif" width="1440" height="793" />
-
-Once you define the relationships, Holistics shows you how the models are linked together.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/601d194-relationships.png" width="1154" height="710" /> -->
-
-<!-- When viewing relationship diagram, you can use the mouse wheel to zoom in (roll forward) or zoom out (roll backward) the diagram wherever the mouse pointer is.
-
-<img alt="rls" title="rls" src="https://res.cloudinary.com/holistics/image/upload/v1586770063/Screen_Shot_2020-04-13_at_4.27.16_PM_kbu8vk.png" width="1950" height="1116" /> -->
 
 
 :::info

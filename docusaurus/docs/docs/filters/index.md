@@ -1,5 +1,6 @@
 ---
-title: Dashboard Filter
+title: "Filters"
+description: "Filters allow users to control the displayed data according to their preferences"
 ---
 
 As a report creator, adding filters to your dashboard enables users to control the displayed data according to their preferences. Filters can be set at two different levels: dashboard-level, and widget-level.

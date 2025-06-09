@@ -1,13 +1,11 @@
 ---
-title: "Date Drills"
-description: "Simplify your data analysis with Date Drill. Learn how to filter and analyze data by date and time period with ease"
+title: "Date drills"
+description: "Date drills allow viewers to quickly change the time granularity of reports"
 ---
 
 ## Introduction
 
-Date Drills allow viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports.
-
-This is useful when you need to **zoom out** to identify a trend or **zoom in** to examine the details in day-to-day operations.
+Date Drills allow viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports. This is useful when you need to **zoom out** to identify a trend or **zoom in** to examine the details in day-to-day operations.
 
 In Holistics, Date Drill will be available at two levels:
 
