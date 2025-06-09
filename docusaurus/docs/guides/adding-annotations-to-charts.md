@@ -1,5 +1,6 @@
 ---
-title: "Adding Annotations to Charts"
+title: "Adding annotations to charts"
+description: "Annotations are useful when you want to add contextual information to your charts, such as marking important events, changes, or milestones that may have impacted your metrics"
 ---
 
 ## Introduction
