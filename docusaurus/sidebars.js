@@ -22,7 +22,7 @@ module.exports = {
         "tutorials/access-demo-account",
         {
           type: "category",
-          label: "Develop a Dataset",
+          label: "Develop a dataset",
           items: [
             "tutorials/create-table-models",
             "tutorials/add-custom-fields",
@@ -33,7 +33,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Develop a Dashboard",
+          label: "Develop a dashboard",
           items: [
             "tutorials/create-a-dashboard",
             // "tutorials/add-widgets",
@@ -48,9 +48,9 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Product Versions",
+      label: "Product versions",
       items: [
-        { type: "doc", id: "docs/product-versions/overview", label: "All Product Versions" },
+        { type: "doc", id: "docs/product-versions/overview", label: "All product versions" },
         "docs/product-versions/check-version",
         "docs/product-versions/3.0-vs-4.0",
         "as-code/3.0-to-4.0-migration",
@@ -70,19 +70,19 @@ module.exports = {
           items: [
             "docs/from-others/looker/index",
             { type: "doc", id: "docs/from-others/looker/conceptual-differences" },
-            { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration Quickstart" },
+            { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration quickstart" },
             {
-              type: "category", label: "Migration Details",
+              type: "category", label: "Migration details",
               items: [
-                { type: "doc", id: "docs/from-others/looker/views-migration", label: "Migrating View" },
-                { type: "doc", id: "docs/from-others/looker/dimension-migration", label: "Migrating Dimension" },
-                { type: "doc", id: "docs/from-others/looker/measure-migration", label: "Migrating Measure" },
-                { type: "doc", id: "docs/from-others/looker/model-migration", label: "Migrating Model" },
-                { type: "doc", id: "docs/from-others/looker/explore-migration", label: "Migrating Explore" },
-                { type: "doc", id: "docs/from-others/looker/dashboard-migration", label: "Migrating Dashboard" },
+                { type: "doc", id: "docs/from-others/looker/views-migration", label: "Migrating view" },
+                { type: "doc", id: "docs/from-others/looker/dimension-migration", label: "Migrating dimension" },
+                { type: "doc", id: "docs/from-others/looker/measure-migration", label: "Migrating measure" },
+                { type: "doc", id: "docs/from-others/looker/model-migration", label: "Migrating model" },
+                { type: "doc", id: "docs/from-others/looker/explore-migration", label: "Migrating explore" },
+                { type: "doc", id: "docs/from-others/looker/dashboard-migration", label: "Migrating dashboard" },
               ],
             },
-            { type: "doc", id: "docs/from-others/looker/migration-tool", label: "Migration Tool" },
+            { type: "doc", id: "docs/from-others/looker/migration-tool", label: "Migration tool" },
             // "docs/from-others/from-tableau",
           ],
         }
@@ -95,10 +95,10 @@ module.exports = {
     },
 
     // ===== Analytics Development =====
-    { type: "html", value: "<b>Analytics Development<b>", className: "title", },
+    { type: "html", value: "<b>Analytics development<b>", className: "title", },
     {
       type: "category",
-      label: "Getting Started",
+      label: "Getting started",
       items: [
         { type: "doc", id: "docs/modeling/intro" },
         { type: "doc", id: "docs/development/aml-studio", },
@@ -109,11 +109,11 @@ module.exports = {
 
     {
       type: "category",
-      label: "Connect Database",
+      label: "Connect database",
       items: [
         {
           type: "category",
-          label: "Connect Database",
+          label: "Connect database",
           link: {
             type: "doc",
             id: "docs/connect/connect",
@@ -122,7 +122,7 @@ module.exports = {
             { type: "doc", id: "docs/connect/connect", label: "Quickstart" },
             {
               type: "category",
-              label: "Direct Connection",
+              label: "Direct connection",
               link: { type: "doc", id: "docs/connect/connect-direct" },
               items: [
                 "docs/connect/ip-whitelisting",
@@ -199,46 +199,46 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Connection Settings",
+          label: "Connection settings",
           link: {
             type: "generated-index",
             slug: "/docs/connect/settings",
           },
           items: [
-            { type: "doc", id: "docs/connect/query-timeout", label: "Query Timeout" },
+            { type: "doc", id: "docs/connect/query-timeout", label: "Query timeout" },
             { type: "doc", id: "docs/connect/settings/enable-holistics-canal" },
           ],
         },
-        { type: "doc", id: "docs/data-source-management", label: "Connection Management" },
+        { type: "doc", id: "docs/data-source-management", label: "Connection management" },
       ],
     },
     {
       type: "category",
-      label: "Build Data Models",
+      label: "Build data models",
       link: { type: "doc", id: "docs/data-model" },
       items: [
         { type: "doc", id: "docs/data-model" },
-        { type: "doc", id: "docs/table-models", label: "Table Models" },
-        { type: "doc", id: "docs/query-models", label: "Query Models" },
-        { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
+        { type: "doc", id: "docs/table-models", label: "Table models" },
+        { type: "doc", id: "docs/query-models", label: "Query models" },
+        { type: "doc", id: "docs/model-fields", label: "Dimensions & measures" },
         {
           type: "category",
-          label: "Parameter Fields",
+          label: "Parameter fields",
           link: { type: "doc", id: "docs/modeling/param-fields" },
           items: [
-            { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
-            { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
-            { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimension Selection" },
-            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metric Selection" },
-            { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
+            { type: "doc", id: "docs/modeling/param-fields", label: "Parameter fields" },
+            { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic query model" },
+            { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic dimension selection" },
+            { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic metric selection" },
+            { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic explore conditions" },
           ]
         },
-        { type: "doc", id: "docs/data-types", label: "Data Types" },
+        { type: "doc", id: "docs/data-types", label: "Data types" },
       ],
     },
     {
       type: "category",
-      label: "Build Relationships",
+      label: "Build relationships",
       link: { type: "doc", id: "docs/relationships" },
       items: [
         "docs/relationships",
@@ -246,7 +246,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Build Datasets",
+      label: "Build datasets",
       link: { type: "doc", id: "docs/datasets/dataset" },
       items: [
         { type: "doc", id: "docs/datasets/dataset" },
@@ -256,7 +256,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Build Metrics",
+      label: "Build metrics",
       items: [
         "docs/modeling/what-is-a-metric",
         "docs/modeling/metrics-in-datasets",
@@ -265,16 +265,16 @@ module.exports = {
         "as-code/amql/metrics-by-example"
       ]
     },
-    { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dataset Dimensions" },
+    { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build dataset dimensions" },
     'docs/data-exploration',
     {
       type: "category",
-      label: "Build Dashboards",
+      label: "Build dashboards",
       items: [
         "docs/canvas-dashboard/intro",
         {
           type: "category",
-          label: "Create & Edit",
+          label: "Create & edit",
           items: [
             "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
@@ -313,13 +313,13 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Work with Filters",
+      label: "Work with filters",
       items: [
         "docs/filters/index",
         "docs/filters/field-filters",
         {
           type: "category",
-          label: "Manual Filters",
+          label: "Manual filters",
           items: [
             "docs/filters/text-filters",
             "docs/filters/number-filters",
@@ -338,7 +338,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Interact with Dashboard",
+      label: "Interact with dashboard",
       link: { type: "doc", id: "docs/interactions/interact-with-canvas-dashboard" },
       items: [
         "docs/interactions/interact-with-canvas-dashboard",
@@ -348,9 +348,9 @@ module.exports = {
         "docs/interactions/date-drills",
       ],
     },
-{
+    {
       type: "category",
-      label: "Analytic Functions",
+      label: "Analytic functions",
       items: [
         "docs/reporting/period-comparison",
         "docs/running-total",
@@ -362,7 +362,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Date & Time",
+      label: "Date & time",
       items: [
         "docs/datetimes/timezones",
         "docs/datetimes/database-setup-for-timezones",
@@ -373,22 +373,22 @@ module.exports = {
     { type: "doc", id: "docs/data-format" },
     {
       type: "category",
-      label: "Advanced Topics",
+      label: "Advanced topics",
       items: [
-        { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
-        { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
+        { type: "doc", id: "docs/modeling/persistence", label: "Model persistence" },
+        { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle path ambiguity" },
         "docs/faqs/how-holistics-handles-joins",
         "docs/faqs/fan-out-issue",
       ]
     },
 
-    { type: "html", value: "<b>Development Workflow<b>", className: "title", },
+    { type: "html", value: "<b>Development workflow<b>", className: "title", },
 
     {
       type: "category",
-      label: "Version Control",
+      label: "Version control",
       items: [
-        { type: "doc", id: "docs/git-version-control/index", label: "Version Control with Git" },
+        { type: "doc", id: "docs/git-version-control/index", label: "Version control with Git" },
         { type: "doc", id: "docs/git-version-control/external-git" },
         { type: "doc", id: "docs/git-version-control/branch-management" },
         { type: "doc", id: "docs/git-version-control/version-restore" },
@@ -399,25 +399,25 @@ module.exports = {
       type: "category",
       label: "Development",
       items: [
-        { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
-        { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
-        { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environment" },
+        { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic data sources" },
+        { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic schemas" },
+        { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic environment" },
       ]
     },
-    { type: "doc", id: "docs/development/code-search", label: "Code Search" },
+    { type: "doc", id: "docs/development/code-search", label: "Code search" },
     {
       type: "category",
-      label: "Validation / Testing",
+      label: "Validation / testing",
       items: [
-        { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
-        { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review" },
+        { type: "doc", id: "docs/development/reporting-validation", label: "Reporting validation" },
+        { type: "doc", id: "docs/git-version-control/code-review", label: "Code review" },
       ]
     },
     {
       type: "category",
-      label: "Publish to Production",
+      label: "Publish to production",
       items: [
-        { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" }
+        { type: "doc", id: "docs/development/dev-prod-mode", label: "Code deployment" }
       ]
     },
     {
@@ -442,12 +442,13 @@ module.exports = {
     },
     {
       type: "category",
-      label: "dbt Integration",
+      label: "dbt integration",
+      link: { type: "doc", id: "docs/dbt-integration/index" },
       items: [
         "docs/dbt-integration/index",
-        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
         "docs/dbt-integration/core",
         "docs/dbt-integration/cloud",
+        "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
         "docs/continuous-integration/dbt-holistics-validation",
         "docs/continuous-integration/automatic-dbt-integration"
       ],
@@ -455,11 +456,11 @@ module.exports = {
 
 
     // ===== Use Cases =====
-    { type: "html", value: "<b>Use Cases<b>", className: "title" },
+    { type: "html", value: "<b>Use cases<b>", className: "title" },
 
     {
       type: "category",
-      label: "Time-based Calculations",
+      label: "Time-based calculations",
       items: [
         "as-code/guides/aql-moving-average",
         "as-code/guides/aql-period-comparison",
@@ -470,7 +471,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Non and Semi-Additive Metrics",
+      label: "Non and semi-additive metrics",
       items: [
         "docs/modeling/non-additive-metrics",
         "as-code/guides/aql-semi-additive-calculation",
@@ -479,7 +480,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Multiple-aggregation Metrics",
+      label: "Multiple-aggregation metrics",
       items: [
         "as-code/guides/aql-percent-of-total",
         "as-code/guides/aql-nested-aggregation",
@@ -488,7 +489,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Analytics Reusability Use Cases",
+      label: "Analytics reusability use cases",
       items: [
         "as-code/aml/reusability-guide",
         "as-code/guides/const-reuse-sql-definitions",
@@ -504,7 +505,7 @@ module.exports = {
     "guides/setting-goal-metric-in-holistics",
     "guides/adding-annotations-to-charts",
     "as-code/guides/aql-customer-order-frequency",
-    { type: "html", value: "<b>Best Practices<b>", className: "title" },
+    { type: "html", value: "<b>Best practices<b>", className: "title" },
     {
       type: "category",
       label: "Modeling best practices",
@@ -523,13 +524,13 @@ module.exports = {
 
 
     // ===== Sharing Data =====
-    { type: "html", value: "<b>Sharing Data<b>", className: "title" },
+    { type: "html", value: "<b>Sharing data<b>", className: "title" },
     { type: "doc", id: "docs/delivery/export-data", },
     { type: "doc", id: "docs/delivery/shareable-links", },
     { type: "doc", id: "docs/delivery/public-embedding", },
     {
       type: "category",
-      label: "External Destinations",
+      label: "External destinations",
       link: {
         type: "generated-index",
         slug: "/docs/delivery/external",
@@ -543,7 +544,7 @@ module.exports = {
       ],
     },
     {
-      type: "category", label: "Data Alerts",
+      type: "category", label: "Data alerts",
       items: [
         { type: "doc", id: "docs/delivery/data-alert", },
         { type: "doc", id: "docs/delivery/webhook" },
@@ -551,10 +552,10 @@ module.exports = {
     },
 
 
-    { type: "html", value: "<b>Performance & Job Queues<b>", className: "title" },
+    { type: "html", value: "<b>Performance & job queues<b>", className: "title" },
     {
       type: "category",
-      label: "Performance Optimization",
+      label: "Performance optimization",
       link: {
         type: "doc",
         id: "guides/performance/optimizations",
@@ -580,7 +581,7 @@ module.exports = {
     "docs/performance/report-running-mechanism",
     {
       type: "category",
-      label: "Job Queues and Workers",
+      label: "Job queues and workers",
       items: [
         {
           type: "doc",
@@ -594,19 +595,19 @@ module.exports = {
         },
         {
           type: "doc",
-          label: "Job Controls",
+          label: "Job controls",
           id: "docs/jobs/job-controls",
         },
         {
           type: "doc",
-          label: "Job De-duplication",
+          label: "Job de-duplication",
           id: "docs/jobs/job-deduplication",
         },
       ],
     },
     {
       type: "category",
-      label: "Aggregate Awareness",
+      label: "Aggregate awareness",
       link: {
         type: "doc",
         id: "docs/aggregate-awareness/overview",
@@ -623,7 +624,7 @@ module.exports = {
     { 
       type: "doc", 
       id: "docs/data-caching", 
-      label: "Data Caching"
+      label: "Data caching"
     },
     {
       type: "doc",
@@ -634,16 +635,16 @@ module.exports = {
 
 
     // ===== Embedded Analytics =====
-    { type: "html", value: "<b>Embedded Analytics<b>", className: "title" },
+    { type: "html", value: "<b>Embedded analytics<b>", className: "title" },
     { type: "doc", id: "docs/embedded-analytics/intro", },
     {
       type: "category",
-      label: "Single Dashboard embedding ",
+      label: "Single dashboard embedding",
       items: [
         { type: "doc", id: "docs/embedded-analytics/single-dashboard/intro", },
         {
           type: "category",
-          label: "Settings ",
+          label: "Settings",
           items: [
             { type: "doc", id: "docs/embedded-analytics/single-dashboard/basic-settings", },
             { type: "doc", id: "docs/embedded-analytics/single-dashboard/permission-settings", },
@@ -654,13 +655,13 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Embed Portal",
+      label: "Embed portal",
       items: [
         { type: "doc", id: "docs/embedded-analytics/embed-portal/intro", },
         { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
         {
           type: "category",
-          label: "Use Cases & Features",
+          label: "Use cases & features",
           items: [
             { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/multiple-dashboards" },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/data-exploration" },
@@ -668,7 +669,7 @@ module.exports = {
             { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/shared-workspace" },
           ]
         },
-        { type: "doc", id: "docs/embedded-analytics/embed-portal/managing_embedded_ugo_in_development", },
+        { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
       ]
     },
     { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
@@ -677,18 +678,18 @@ module.exports = {
     { type: "doc", id: "docs/embedded-analytics/faqs", },
 
     // ===== Security & Compliance =====
-    { type: "html", value: "<b>Security & Compliance<b>", className: "title" },
+    { type: "html", value: "<b>Security & compliance<b>", className: "title" },
     { type: "doc", id: "docs/security-compliance/data-security" },
     { type: "doc", id: "docs/security-compliance/gdpr" },
     { type: "doc", id: "docs/security-compliance/soc2" },
 
     {
       type: "category",
-      label: "Data Processing Agreement",
+      label: "Data processing agreement",
       items: [
         "docs/security-compliance/data-processing-agreement",
-        { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
-        { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
+        { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject matter" },
+        { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security measures" },
         { type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors" },
       ],
     },
@@ -708,7 +709,7 @@ module.exports = {
         "docs/two-factor-authentication",
         {
           type: "category",
-          label: "SAML/SSO Authentication",
+          label: "SAML/SSO authentication",
           items: [
             "docs/authentication/sso/index",
             "docs/authentication/sso/okta",
@@ -719,7 +720,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Access Control",
+      label: "Access control",
       items: [
         "docs/permission-system",
         "docs/user-types",
@@ -735,7 +736,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Administration Settings",
+      label: "Administration settings",
       items: [
         "docs/settings",
         "docs/user-management",
@@ -758,7 +759,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Billing & Subscriptions",
+      label: "Billing & subscriptions",
       items: [
         "docs/billing-and-subscriptions/subscribe-to-a-plan",
         "docs/billing-and-subscriptions/manage-subscription",
@@ -768,7 +769,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Customer Support",
+      label: "Customer support",
       items: [
         "docs/customer-support/support-sla",
         "docs/customer-support/support-tips",
@@ -786,12 +787,12 @@ module.exports = {
     { type: "html", value: "<b>Others<b>", className: "title" },
     {
       type: "category",
-      label: "Legacy Features",
+      label: "Legacy features",
       items:
         [
           {
             type: "category",
-            label: "Holistics Expression (Legacy)",
+            label: "Holistics expression (Legacy)",
             items: [
               "docs/expression/intro",
               "docs/expression/aggregator-functions",
@@ -813,7 +814,7 @@ module.exports = {
         "faqs/troubleshoot-reporting",
         "faqs/view-options",
         {
-          label: "Google Spreadsheets",
+          label: "Google spreadsheets",
           type: "category",
           items: ["faqs/error-when-working-with-google-spreadsheet"],
         },
@@ -826,7 +827,7 @@ module.exports = {
     // ===== Visualization & Formatting =====
     { type: "doc", id: "docs/charts/index", label: "Introduction" },
 
-    { type: "html", value: "<b>Basic Charts<b>", className: "title" },
+    { type: "html", value: "<b>Basic charts<b>", className: "title" },
     {
       type: "category",
       label: "Tables",
@@ -841,7 +842,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Single Value, KPI and Metrics",
+      label: "Single value, KPI and metrics",
       collapsed: false,
       items: [
         "docs/charts/metric-kpi",
@@ -850,7 +851,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Line, Bar and other charts",
+      label: "Line, bar and other charts",
       collapsed: false,
       items: [
         "docs/charts/line-chart",
@@ -876,29 +877,17 @@ module.exports = {
     { type: "doc", id: "docs/charts/supported-location-formats", },
 
     // ===== Custom Charts =====
-    { type: "html", value: "<b>Custom Charts<b>", className: "title" },
+    { type: "html", value: "<b>Custom charts<b>", className: "title" },
     { type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Introduction" },
     "docs/charts/custom-charts/understand-custom-chart",
     "docs/charts/custom-charts/custom-chart-properties",
     {
       type: "category",
-      label: "Custom Chart Library",
+      label: "Custom chart library",
       collapsed: false,
       link: { type: "doc", id: "docs/charts/custom-charts/library/intro", },
       items: [
         { type: "autogenerated", dirName: "docs/charts/custom-charts/library" }
-        // { type: "doc", id: "docs/charts/custom-charts/library/intro", label: "Introduction" },
-        // "docs/charts/custom-charts/library/box-plot",
-        // "docs/charts/custom-charts/library/bubble-chart",
-        // "docs/charts/custom-charts/library/candlestick-chart",
-        // "docs/charts/custom-charts/library/error-bar",
-        // "docs/charts/custom-charts/library/histogram",
-        // "docs/charts/custom-charts/library/multi-value-gauge",
-        // "docs/charts/custom-charts/library/sankey-chart",
-        // "docs/charts/custom-charts/library/table-heatmap",
-        // "docs/charts/custom-charts/library/treemap",
-        // "docs/charts/custom-charts/library/trellis-chart",
-        // "docs/charts/custom-charts/library/waterfall-chart",
       ]
     },
     {
@@ -910,7 +899,7 @@ module.exports = {
         "guides/create-interactive-custom-charts",
       ],
     },
-    { type: "doc", id: "docs/charts/custom-charts/custom-chart-tips-and-tricks", label: "Tips and Tricks" },
+    { type: "doc", id: "docs/charts/custom-charts/custom-chart-tips-and-tricks", label: "Tips and tricks" },
 
 
     // ===== Other settings =====
@@ -927,12 +916,12 @@ module.exports = {
     "as-code/amql/design-principles",
     "as-code/better-than-yaml",
     // ===== AML =====
-    { type: "html", value: "<b>AML (Modeling Language)<b>", className: "title" },
+    { type: "html", value: "<b>AML (Modeling language)<b>", className: "title" },
     "as-code/aml/overview",
     "as-code/aml/examples",
     {
       type: "category",
-      label: "AML Models",
+      label: "AML models",
       link: { type: "doc", id: "as-code/aml/model" },
       items: [
         "as-code/aml/table-model",
@@ -947,13 +936,13 @@ module.exports = {
     "as-code/aml/dashboard",
     {
       type: "category",
-      label: "AML Data Format",
+      label: "AML data format",
       link: { type: "doc", id: "as-code/data-format" },
       items: ["as-code/date-format", "as-code/number-format"],
     },
     "as-code/aml/types",
 
-    { type: "html", value: "<b>AML Reusability<b>", className: "title" },
+    { type: "html", value: "<b>AML reusability<b>", className: "title" },
     "as-code/aml/reusability-overview",
     "as-code/aml/constant",
     "as-code/aml/func",
@@ -962,7 +951,7 @@ module.exports = {
     "as-code/aml/string-interpolation",
     "as-code/aml/module",
 
-    { type: "html", value: "<b>AQL (Querying Language)<b>", className: "title" },
+    { type: "html", value: "<b>AQL (Querying language)<b>", className: "title" },
     "as-code/aql/overview",
     "as-code/aql/getting-started",
     "as-code/aql/learn-in-30-minutes",
@@ -982,7 +971,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "AQL Quick Reference",
+      label: "AQL quick reference",
       items: [
         "as-code/aql/aql-cheatsheet/functions",
         "as-code/aql/aql-cheatsheet/operators",
@@ -990,11 +979,11 @@ module.exports = {
     },
 
 
-    { type: "html", value: "<b>AQL Components<b>", className: "title" },
+    { type: "html", value: "<b>AQL components<b>", className: "title" },
 
     {
       type: "category",
-      label: "AQL Expressions",
+      label: "AQL expressions",
       link: { type: "doc", id: "as-code/reference/expression" },
       items: [
         "as-code/reference/table-expression",
@@ -1008,12 +997,12 @@ module.exports = {
     "as-code/reference/pipe",
     {
       type: "category",
-      label: "AQL Types",
+      label: "AQL types",
       link: { type: "doc", id: "as-code/reference/type-index" },
       items: [
         {
           type: "category",
-          label: "Scalar Type",
+          label: "Scalar type",
           items: [
             "as-code/reference/type-text",
             "as-code/reference/type-number",
@@ -1031,11 +1020,11 @@ module.exports = {
     "as-code/reference/troubleshooting",
     "as-code/reference/common-relationships-problems",
     "as-code/reference/error-reference",
-    { type: "html", value: "<b>AQL Functions<b>", className: "title" },
+    { type: "html", value: "<b>AQL functions<b>", className: "title" },
     { type: "doc", id: "as-code/reference/function" },
     {
       type: "category",
-      label: "Table Functions",
+      label: "Table functions",
       link: { type: "doc", id: "as-code/reference/table-function" },
       items: [
         "as-code/reference/select",
@@ -1049,7 +1038,7 @@ module.exports = {
     "as-code/reference/metric-function",
     {
       type: "category",
-      label: "Condition Functions",
+      label: "Condition functions",
       items: [
         "as-code/reference/where",
         "as-code/reference/where-vs-filter",
@@ -1057,12 +1046,12 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Relationship Functions",
+      label: "Relationship functions",
       items: ["as-code/reference/with-relationships"],
     },
     {
       type: "category",
-      label: "LOD Functions",
+      label: "LOD functions",
       items: [
         "as-code/reference/of_all",
         "as-code/reference/keep",
@@ -1071,7 +1060,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Time-based Functions",
+      label: "Time-based functions",
       items: [
         "as-code/reference/running-total",
         "as-code/reference/period-to-date",
@@ -1083,7 +1072,7 @@ module.exports = {
     "as-code/reference/window-function",
     {
       type: "category",
-      label: "Window Functions",
+      label: "Window functions",
       items: [
         "as-code/reference/rank",
         "as-code/reference/dense_rank",
@@ -1112,12 +1101,12 @@ module.exports = {
   api: [
     {
       type: "link",
-      label: "API V2 Docs",
+      label: "API V2 docs",
       href: "/api",
     },
     {
       type: "category",
-      label: "API V1 Docs (Deprecated)",
+      label: "API V1 docs (Deprecated)",
       items: [
         "api/index",
         "api/v2/migrating-v1-to-v2",

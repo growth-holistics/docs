@@ -1,6 +1,6 @@
 ---
-title: 'Create Metrics in Datasets'
-description: Introducing basic steps to create Metrics in datasets.
+title: 'Create metrics in datasets'
+description: 'Introducing basic steps to create metrics in datasets.'
 slug: /docs/metrics-in-datasets
 ---
 

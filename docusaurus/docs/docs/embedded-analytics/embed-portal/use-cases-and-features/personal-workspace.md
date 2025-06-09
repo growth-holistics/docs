@@ -1,10 +1,10 @@
 ---
-title: Embed Portal - Personal Workspace
-sidebar_label: Personal Workspace
+title: "Embed portal - Personal workspace"
+sidebar_label: "Personal workspace"
 description: Enable users to save their data exploration results as personal dashboards within your embedded environment
 ---
 
-# Personal Workspace
+# Personal workspace
 
 :::warning BETA FEATURE
 This document outlines a Beta feature currently in progress. Until the Beta label is removed from both this notice and the feature in the Holistics' platform, it should not be regarded as part of our official documentation. Please note that this feature is subject to rapid, iterative changes, and the most current version may vary from what is described here.

@@ -1,5 +1,5 @@
 ---
-title: "Holistics Mechanism"
+title: "Holistics mechanism"
 id: holistics-mechanism
 ---
 
@@ -40,7 +40,7 @@ With caching enabled, when users open a report, instead of running a fresh query
 
 You also have visibility of when the underlying data of your report/dashboard was last cached. If you want to have the latest data, you can click on the refresh button to send a fresh query to your database for processing.
 
-# How Embedded Analytics interacts with your data
+# How embedded analytics interacts with your data
 
 All the mechanisms mentioned above also apply to Holistics' Embedded Analytics.
 

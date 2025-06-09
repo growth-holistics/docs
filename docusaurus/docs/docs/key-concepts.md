@@ -1,5 +1,5 @@
 ---
-title: "Key Concepts"
+title: "Key concepts"
 ---
 
 This page defines frequently used terms and concepts in Holistics. The diagram below illustrates the main concepts in Holistics.

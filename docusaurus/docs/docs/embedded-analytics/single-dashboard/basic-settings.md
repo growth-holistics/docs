@@ -1,7 +1,7 @@
 ---
-title: Single Dashboard embedding - Basic Settings
-sidebar_label: Basic Settings
-description: Introducing general settings for your Embedded Dashboards
+title: "Single-dashboard embedding - Basic settings"
+sidebar_label: Basic settings
+description: "Introducing general settings for your single-dashboard embedding"
 image: https://cdn.holistics.io/product/embedded-og-image-20240916-284.png
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: Embed Portal - Getting Started
-sidebar_label: Getting Started
+title: "Embed portal - Getting started"
+sidebar_label: "Getting started"
 description: This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities.
 ---
 
@@ -12,7 +12,7 @@ Contact [support@holistics.io](mailto:support@holistics.io) to try it out!
 Embed Portal features require [explicit Git integration to be enabled](/docs/git-version-control). If you're using external Git, ensure your repository has write access and disable protected branch restrictions.
 :::
 
-# Getting Started with Embed Portal
+# Getting started with embed portal
 This guide walks you through creating your first Embed Portal, from definition to integration in your application.
 
 ## Overview
