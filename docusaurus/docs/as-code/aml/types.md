@@ -1,5 +1,6 @@
 ---
-title: "AML Types" description: "This document describes the built-in types supported by AML"
+title: "AML Types"
+description: "This document describes the built-in types supported by AML"
 sidebar_label: "AML Types"
 ---
 
