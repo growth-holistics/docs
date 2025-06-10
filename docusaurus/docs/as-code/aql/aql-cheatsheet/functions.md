@@ -134,7 +134,7 @@ Function, Aggregate Function
 #### Examples
 ```tsx title="Count unique customers"
 orders
-| count_distinct(orders.customer_id) 
+| count_distinct(orders.customer_id)
 ```
 
 <!-- description
@@ -174,7 +174,7 @@ average([table], expression)
 ```
 
 #### Description
-Calculates the average of values in a group, excluding NULL values. 
+Calculates the average of values in a group, excluding NULL values.
 
 #### Tags
 Function, Aggregate Function
@@ -204,7 +204,7 @@ orders
 ```
 
 #### Inputs
-- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- expression (Number: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
 - table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
 
 #### Output
@@ -355,7 +355,7 @@ orders
 ```
 
 #### Inputs
-- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- expression (Number: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
 - table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
 
 #### Output
@@ -389,7 +389,7 @@ orders
 ```
 
 #### Inputs
-- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- expression (Number: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
 - table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
 
 #### Output
@@ -422,7 +422,7 @@ orders
 ```
 
 #### Inputs
-- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- expression (Number: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
 - table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
 
 #### Output
@@ -455,7 +455,7 @@ orders
 ```
 
 #### Inputs
-- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- expression (Number: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
 - table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
 
 #### Output
@@ -489,7 +489,7 @@ orders
 ```
 
 #### Inputs
-- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- expression (Number: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
 - table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
 
 #### Output
@@ -522,7 +522,7 @@ orders
 ```
 
 #### Inputs
-- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- expression (Number: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
 - table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
 
 #### Output
@@ -530,6 +530,224 @@ orders
 
 #### Learn more
 [varp (AQL Doc)](/as-code/reference/aggregator-functions#varp)
+
+### string_agg()
+
+#### Syntax
+```tsx
+string_agg([table], expression, [sep: _sep], [distinct: _distinct], [order: _order])
+```
+
+#### Description
+Returns a text that is the concatenation of all values of the expression.
+
+#### Tags
+Function, Aggregate Function
+
+#### Examples
+```tsx title="Basic usage: Concatenate all product names"
+string_agg(products.name)
+```
+
+```tsx title="Concatenate product names with a separator"
+string_agg(products.name, sep: ', ')
+```
+
+```tsx title="Concatenate distinct product names with a separator"
+string_agg(products.name, sep: ', ', distinct: true)
+```
+
+```tsx title="Concatenate product names, ordered by name"
+string_agg(products.name, order: 'asc')
+```
+
+```tsx title="Concatenate product names, ordered by name (descending)"
+string_agg(products.name, order: 'desc')
+```
+
+#### Inputs
+- expression (Text: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+- _sep (Text: optional): Separator between values, default is `','`.
+- _distinct (Truefalse: optional): If true, only distinct values are concatenated, default is `false`.
+- _order (Text: optional): Specifies the ordering of values ('asc' or 'desc'), default is not specified.
+
+#### Output
+- Text: The concatenated text of values.
+
+#### Learn more
+[string_agg (AQL Doc)](/as-code/reference/aggregator-functions#string_agg)
+
+### corr()
+
+#### Syntax
+```tsx
+corr(table, field1, field2)
+```
+
+#### Description
+Returns the Pearson correlation coefficient of two number fields in the table.
+
+#### Tags
+Function, Aggregate Function
+
+#### Examples
+```tsx title="Calculate the correlation between age and order value"
+corr(users, users.age, orders.value)
+```
+
+#### Inputs
+- table (Table: required): The table containing the fields to correlate.
+- field1 (Number: required): The first number field to correlate.
+- field2 (Number: required): The second number field to correlate.
+
+#### Output
+- Number: The Pearson correlation coefficient between the two fields.
+
+#### Learn more
+[corr (AQL Doc)](/as-code/reference/aggregator-functions#corr)
+
+### max_by()
+
+#### Syntax
+
+```tsx
+max_by(table, value, by)
+```
+
+#### Description
+
+Returns the value of `value` from the row where `by` is maximum.
+
+#### Tags
+
+Function, Aggregate Function
+
+#### Examples
+```tsx title="Get the name of the customer with the highest order value"
+max_by(orders, orders.customer_name, orders.value)
+```
+
+#### Inputs
+- table (Table: required): The table to find the maximum value in.
+- value (Any: required): The field to return from the row with the maximum value.
+- by (Scalar: required): The scalar expression to use for determining the maximum value.
+
+#### Output
+- Any: The value of `value` from the row where `by` is maximum.
+
+#### Learn more
+[max_by (AQL Doc)](/as-code/reference/aggregator-functions#max_by)
+
+### min_by()
+
+#### Syntax
+
+```tsx
+min_by(table, value, by)
+```
+
+#### Description
+
+Returns the value of `value` from the row where `by` is minimum.
+
+#### Tags
+
+Function, Aggregate Function
+
+#### Examples
+```tsx title="Get the name of the customer with the lowest order value"
+min_by(orders, orders.customer_name, orders.value)
+```
+
+#### Inputs
+- table (Table: required): The table to find the minimum value in.
+- value (Any: required): The field to return from the row with the minimum value.
+- by (Scalar: required): The scalar expression to use for determining the minimum value.
+
+#### Output
+- Any: The value of `value` from the row where `by` is minimum.
+
+#### Learn more
+[min_by (AQL Doc)](/as-code/reference/aggregator-functions#min_by)
+
+### percentile_cont()
+
+#### Syntax
+
+```tsx
+percentile_cont([table], expression, percentile)
+```
+
+#### Description
+
+Returns the value at the given percentile of the sorted expression values, interpolating between adjacent values if needed.
+
+#### Tags
+Function, Aggregate Function
+
+#### Examples
+```tsx title="Basic usage: Calculate 70th percentile of user ages"
+percentile_cont(ecommerce_users.age, 0.7)
+```
+
+```tsx title="Full form usage: Calculate 70th percentile of user ages"
+ecommerce_users | percentile_cont(ecommerce_users.age, 0.7)
+```
+
+```tsx title="Nested aggregation: Calculate 70th percentile of total value by users"
+unique(ecommerce_users.id) | percentile_cont(total_value, 0.7)
+```
+
+#### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+- percentile (Number: required): The percentile to compute. Must be a value between 0 and 1.
+
+#### Output
+- Any: The percentile value.
+
+#### Learn more
+[percentile_cont (AQL Doc)](/as-code/reference/aggregator-functions#percentile_cont)
+
+### percentile_disc()
+
+#### Syntax
+
+```tsx
+percentile_disc([table], expression, percentile)
+```
+
+#### Description
+
+Returns the value at the given percentile of the sorted expression values. If the percentile falls between two values, a discrete value will be returned (the logic to select the value is database dependent).
+
+#### Tags
+Function, Aggregate Function
+
+#### Examples
+```tsx title="Basic usage: Calculate 70th percentile of user ages"
+percentile_disc(ecommerce_users.age, 0.7)
+```
+
+```tsx title="Full form usage: Calculate 70th percentile of user ages"
+ecommerce_users | percentile_disc(ecommerce_users.age, 0.7)
+```
+
+```tsx title="Nested aggregation: Calculate 70th percentile of total orders by users"
+unique(ecommerce_users.id) | percentile_disc(count(ecommerce_orders.id), 0.7)
+```
+
+#### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+- percentile (Number: required): The percentile to compute. Must be a value between 0 and 1.
+
+#### Output
+- Any: The percentile value.
+
+#### Learn more
+[percentile_disc (AQL Doc)](/as-code/reference/aggregator-functions#percentile_disc)
 
 <!-- group-description
 Condition functions apply condition(s) to modify a measure/metric.
@@ -629,7 +847,7 @@ order_value / (
 
 ```tsx title="Count the orders excluding category dimension"
 count(orders.id)
-| of_all(orders.category) 
+| of_all(orders.category)
 ```
 
 ```tsx title="Calculate the delta of order value vs the average across all country"
@@ -1185,7 +1403,7 @@ epoch(@2022-01-03)
 
 - Number: Unix timestamp representing seconds since '1970-01-01 00:00:00' UTC.
 
-<!-- keywords 
+<!-- keywords
 daily, day start, day truncate, day alignment, first moment of day, daily analysis
 -->
 ### day()
@@ -1985,6 +2203,188 @@ date_diff('month', orders.created_at, @now)
 - Number: The difference between the two dates in the specified part
 
 
+### date_format()
+
+#### Syntax
+
+```tsx type="Original"
+date_format(datetime, format)
+```
+
+#### Description
+
+Formats a date according to the specified format string.
+
+#### Tags
+
+Function, Time Intelligence Function
+
+#### Examples
+
+```tsx title="Format a date"
+date_format(orders.created_at, '%Y-%m-%d')
+```
+
+```tsx title="Format a date with time"
+date_format(orders.created_at, '%Y-%m-%d %H:%M:%S')
+```
+
+```tsx title="Format a date with month name"
+date_format(orders.created_at, '%B %d, %Y')
+```
+
+```tsx title="Format a date with day of the week"
+date_format(orders.created_at, '%A, %B %d, %Y')
+```
+
+#### Inputs
+
+- datetime (Datetime: required): The date to format
+- format (Text: required): The format string
+
+#### Output
+
+- Text: The formatted date string
+
+#### Format
+
+| Pattern | Description                                   | Example                |
+| :------ | :-------------------------------------------- | :--------------------- |
+| `%Y`    | Four-digit year                               | `2018`                 |
+| `%y`    | Two-digit year                                | `18`                   |
+| `%q`    | Quarter of the year (1–4)                     | `3`                    |
+| `%m`    | Two-digit month                               | `07`                   |
+| `%B`    | Full month name                               | `July`                 |
+| `%b`    | Abbreviated month name                        | `Jul`                  |
+| `%A`    | Full day of week                              | `Sunday`               |
+| `%a`    | Abbreviated day of week                       | `Sun`                  |
+| `%d`    | Two-digit day of month (01-31)                | `08`                   |
+| `%H`    | Two-digit hour based on 24-hour clock (00–23) | `00`                   |
+| `%I`    | Two-digit hour based on 12-hour clock (01–12) | `12`                   |
+| `%M`    | Two-digit minutes (00–59)                     | `34`                   |
+| `%S`    | Two-digit seconds (00–59)                     | `59`                   |
+| `%p`    | AM or PM                                      | `AM`                   |
+| `%L`    | Three-digit milliseconds (000–999)            | `000`                  |
+| `%f`    | Six-digit microseconds (000000–999999)        | `000000`               |
+| `%%`    | The percent sign                              | `%`                    |
+
+**Note**: Not all format patterns are supported by all databases.
+
+#### Learn more
+[date_format (AQL Doc)](/as-code/reference/time-intelligence-functions#date_format)
+
+### from_unixtime()
+
+#### Syntax
+
+```tsx type="Original"
+from_unixtime(number)
+```
+
+#### Description
+
+Converts a Unix timestamp (seconds since epoch) to a datetime value.
+
+#### Tags
+
+Function, Time Intelligence Function
+
+#### Examples
+
+```tsx title="Convert a Unix timestamp"
+from_unixtime(1672531200)
+```
+
+#### Inputs
+
+- number (Number: required): The Unix timestamp to convert
+
+#### Output
+
+- Datetime: The corresponding datetime value
+
+#### Learn more
+[from_unixtime (AQL Doc)](/as-code/reference/time-intelligence-functions#from_unixtime)
+
+### last_day()
+
+#### Syntax
+
+```tsx type="Original"
+last_day(datetime, date_part)
+```
+
+#### Description
+
+Returns the last day of the period for a given date.
+
+#### Tags
+
+Function, Time Intelligence Function
+
+#### Examples
+
+```tsx title="Get the last day of the month"
+last_day(orders.created_at, 'month')
+```
+
+```tsx title="Get the last day of the quarter"
+last_day(orders.created_at, 'quarter')
+```
+
+#### Inputs
+
+- datetime (Datetime: required): The date to extract the last day of the period from
+- date_part (Text: required): The string to specify the period of the date to return the last day of. Can be one of `'month'`, `'year'`, `'quarter'`, `'week'`.
+
+#### Output
+
+- Date: The last day of the period for the given date
+
+#### Learn more
+[last_day (AQL Doc)](/as-code/reference/time-intelligence-functions#last_day)
+
+### age()
+
+#### Syntax
+
+```tsx type="Original"
+age(datetime)
+```
+
+```tsx type="Pipe"
+datetime | age()
+```
+
+#### Description
+
+Returns the age in years.
+
+#### Tags
+
+Function, Time Intelligence Function
+
+#### Examples
+
+```tsx title="Calculate age from registration date"
+age(users.registration_date)
+```
+
+```tsx title="Calculate age from birthdate using pipe syntax"
+users.birthdate | age()
+```
+
+#### Inputs
+
+- datetime (Datetime: required): The datetime to calculate the age from
+
+#### Output
+
+- Number: The age in years
+
+#### Learn more
+[age (AQL Doc)](/as-code/reference/time-intelligence-functions#age)
+
 <!-- group-description
 Table functions transform an input table expression into an output table result.
 -->
@@ -2356,6 +2756,70 @@ dense_rank(order: count(orders.id) | desc())
 #### Learn more
 [dense_rank (AQL Doc)](/as-code/reference/dense_rank)
 
+### percent_rank()
+
+#### Syntax
+
+```tsx
+percent_rank(order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+#### Description
+
+Returns the relative percentile of a row within a partition of a table. The value is between 0 and 1, inclusive.
+
+#### Tags
+
+Function, Metric Function, Window Function
+
+#### Examples
+```tsx title="Calculate percent rank by order count in descending order"
+percent_rank(order: count(orders.id) | desc())
+```
+
+#### Inputs
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+#### Output
+- Number: The percentile rank of the current row within its partition.
+
+#### Learn more
+[percent_rank (AQL Doc)](/as-code/reference/percent_rank)
+
+
+### ntile()
+
+#### Syntax
+
+```tsx
+ntile(ranks, order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+#### Description
+
+Divides the rows within a partition into a specified number of ranked groups.
+
+#### Tags
+
+Function, Metric Function, Window Function
+
+#### Examples
+```tsx title="Divide rows into 4 groups based on order count in descending order"
+ntile(4, order: count(orders.id) | desc())
+```
+
+#### Inputs
+- ranks (Number: required): The number of ranked groups to divide the rows into.
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+#### Output
+- Number: The rank group (or bucket number) the current row belongs to, between 1 and `ranks`.
+
+#### Learn more
+[ntile (AQL Doc)](/as-code/reference/ntile)
+
 ### next()
 
 #### Syntax
@@ -2423,8 +2887,104 @@ previous(count(users.id), order: count(users.id) | desc())
 #### Learn more
 [previous (AQL Doc)](/as-code/reference/previous)
 
+### first_value()
 
- 
+#### Syntax
+
+```tsx
+first_value(expr, order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+#### Description
+
+Returns the value of an expression from the first row of the window frame.
+
+#### Tags
+
+Function, Metric Function, Window Function
+
+#### Examples
+```tsx title="Get the order count of the first user"
+first_value(count(orders.id), order: users.created_at | asc())
+```
+
+#### Inputs
+- expr (Any: required): The expression to retrieve the first value from.
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+#### Output
+- Any: The value of the expression from the first row of the window frame.
+
+#### Learn more
+[first_value (AQL Doc)](/as-code/reference/first_value)
+
+
+### last_value()
+
+#### Syntax
+
+```tsx
+last_value(expr, order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+#### Description
+
+Returns the value of an expression from the last row of the window frame.
+
+#### Tags
+
+Function, Metric Function, Window Function
+
+#### Examples
+```tsx title="Get the order count of the last user"
+last_value(count(orders.id), order: users.created_at | asc())
+```
+
+#### Inputs
+- expr (Any: required): The expression to retrieve the last value from.
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+#### Output
+- Any: The value of the expression from the last row of the window frame.
+
+#### Learn more
+[last_value (AQL Doc)](/as-code/reference/last_value)
+
+### nth_value()
+
+#### Syntax
+
+```tsx
+nth_value(expr, index, order: order_expr, ..., [partition: partition_expr, ...])
+```
+
+#### Description
+
+Returns the value of an expression from the Nth row of the window frame, where N is a positive integer.
+
+#### Tags
+
+Function, Metric Function, Window Function
+
+#### Examples
+```tsx title="Get the order count of the second user"
+nth_value(count(orders.id), 2, order: users.created_at | asc())
+```
+
+#### Inputs
+- expr (Any: required): The expression to retrieve the Nth value from.
+- index (Number: required): The index of the row from which to retrieve the value.
+- order (Any: required, repeatable): A field used for ordering rows within partitions.
+- partition (Any: optional, repeatable): A field used for partitioning the table.
+
+#### Output
+- Any: The value of the expression from the Nth row of the window frame.
+
+#### Learn more
+[nth_value (AQL Doc)](/as-code/reference/nth_value)
+
 <!-- keywords
 cumulative sum, progressive total, running accumulation, incremental sum, cumulative aggregation, sequential total, accumulated sum, continuous sum, running total, moving calculation, moving sum
 -->
@@ -2463,7 +3023,7 @@ window_sum(
 
 ```tsx title="Calculate running total of user count by gender within monthly order"
 window_sum(
-  count(users.id), 
+  count(users.id),
   order: users.created_at | month(),
   partition: users.gender
 )
@@ -3880,6 +4440,649 @@ concat('Hello', ' ', 'World')
 #### Learn more
 [concat (AQL Doc)](/as-code/reference/miscellaneous-functions#concat)
 
+### find()
+
+#### Syntax
+
+```tsx
+find(text, substring)
+```
+
+#### Description
+
+Returns the 1-based index of the first occurrence of a substring within a text string. Returns 0 if the substring is not found.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Find the position of 'World' in 'Hello World'"
+find('Hello World', 'World')  // Returns 7
+```
+
+```tsx title="Find the position of 'o' in 'Hello World'"
+find('Hello World', 'o')  // Returns 5
+```
+
+```tsx title="Find the position of 'Universe' in 'Hello World'"
+find('Hello World', 'Universe')  // Returns 0
+```
+
+#### Inputs
+- text (Text: required): The text string to search within.
+- substring (Text: required): The substring to search for.
+
+#### Output
+- Number: The 1-based index of the first occurrence of the substring, or 0 if not found.
+
+#### Aliases
+find_index()
+
+#### Learn more
+[find (AQL Doc)](/as-code/reference/miscellaneous-functions#find)
+
+### left()
+
+#### Syntax
+
+```tsx
+left(text, length)
+```
+
+#### Description
+
+Returns the leftmost characters of a text string, up to the specified length.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Get the first 5 characters of 'Hello World'"
+left('Hello World', 5)  // Returns 'Hello'
+```
+
+```tsx title="Get the first 10 characters of 'Hello'"
+left('Hello', 10)  // Returns 'Hello'
+```
+
+#### Inputs
+- text (Text: required): The text string to extract from.
+- length (Number: required): The number of characters to extract from the left.
+
+#### Output
+- Text: The leftmost characters of the text string.
+
+#### Learn more
+[left (AQL Doc)](/as-code/reference/miscellaneous-functions#left)
+
+### right()
+
+#### Syntax
+
+```tsx
+right(text, length)
+```
+
+#### Description
+
+Returns the rightmost characters of a text string, up to the specified length.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Get the last 5 characters of 'Hello World'"
+right('Hello World', 5)  // Returns 'World'
+```
+
+```tsx title="Get the last 10 characters of 'Hello'"
+right('Hello', 10)  // Returns 'Hello'
+```
+
+#### Inputs
+- text (Text: required): The text string to extract from.
+- length (Number: required): The number of characters to extract from the right.
+
+#### Output
+- Text: The rightmost characters of the text string.
+
+#### Learn more
+[right (AQL Doc)](/as-code/reference/miscellaneous-functions#right)
+
+### mid()
+
+#### Syntax
+
+```tsx
+mid(text, start, length)
+```
+
+#### Description
+
+Extracts a substring of a specified length from a text string, starting at a given position (1-based).
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Extract 'World' from 'Hello World'"
+mid('Hello World', 7, 5)  // Returns 'World'
+```
+
+```tsx title="Extract 'llo' from 'Hello World' starting from position 3"
+mid('Hello World', 3, 3)  // Returns 'llo'
+```
+
+#### Inputs
+- text (Text: required): The text string to extract from.
+- start (Number: required): The starting position of the substring (1-based).
+- length (Number: required): The length of the substring to extract.
+
+#### Output
+- Text: The extracted substring.
+
+#### Learn more
+[mid (AQL Doc)](/as-code/reference/miscellaneous-functions#mid)
+
+### len()
+
+#### Syntax
+
+```tsx
+len(text)
+```
+
+#### Description
+
+Returns the length of a text string (number of characters).
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Get the length of 'Hello World'"
+len('Hello World')  // Returns 11
+```
+
+```tsx title="Get the length of an empty string"
+len('')  // Returns 0
+```
+
+#### Inputs
+- text (Text: required): The text string to calculate the length of.
+
+#### Output
+- Number: The length of the text string.
+
+#### Learn more
+[len (AQL Doc)](/as-code/reference/miscellaneous-functions#len)
+
+### lower()
+
+#### Syntax
+
+```tsx
+lower(text)
+```
+
+#### Description
+
+Converts a text string to lowercase.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Convert 'Hello World' to lowercase"
+lower('Hello World')  // Returns 'hello world'
+```
+
+```tsx title="Convert 'HELLO' to lowercase"
+lower('HELLO')  // Returns 'hello'
+```
+
+#### Inputs
+- text (Text: required): The text string to convert.
+
+#### Output
+- Text: The lowercase version of the text string.
+
+#### Learn more
+[lower (AQL Doc)](/as-code/reference/miscellaneous-functions#lower)
+
+### upper()
+
+#### Syntax
+
+```tsx
+upper(text)
+```
+
+#### Description
+
+Converts a text string to uppercase.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Convert 'Hello World' to uppercase"
+upper('Hello World')  // Returns 'HELLO WORLD'
+```
+
+```tsx title="Convert 'hello' to uppercase"
+upper('hello')  // Returns 'HELLO'
+```
+
+#### Inputs
+- text (Text: required): The text string to convert.
+
+#### Output
+- Text: The uppercase version of the text string.
+
+#### Learn more
+[upper (AQL Doc)](/as-code/reference/miscellaneous-functions#upper)
+
+### trim()
+
+#### Syntax
+
+```tsx
+trim(text)
+```
+
+#### Description
+
+Removes leading and trailing whitespace from a text string.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Trim whitespace from '  Hello World  '"
+trim('  Hello World  ')  // Returns 'Hello World'
+```
+
+```tsx title="Trim whitespace from ' Hello '"
+trim(' Hello ')  // Returns 'Hello'
+```
+
+#### Inputs
+- text (Text: required): The text string to trim.
+
+#### Output
+- Text: The text string with leading and trailing whitespace removed.
+
+#### Learn more
+[trim (AQL Doc)](/as-code/reference/miscellaneous-functions#trim)
+
+### ltrim()
+
+#### Syntax
+
+```tsx
+ltrim(text)
+```
+
+#### Description
+
+Removes leading whitespace from a text string.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="lTrim whitespace from '  Hello World'"
+ltrim('  Hello World')  // Returns 'Hello World'
+```
+
+```tsx title="lTrim whitespace from ' Hello '"
+ltrim(' Hello ')  // Returns 'Hello '
+```
+
+#### Inputs
+- text (Text: required): The text string to trim.
+
+#### Output
+- Text: The text string with leading whitespace removed.
+
+#### Learn more
+[ltrim (AQL Doc)](/as-code/reference/miscellaneous-functions#ltrim)
+
+### rtrim()
+
+#### Syntax
+
+```tsx
+rtrim(text)
+```
+
+#### Description
+
+Removes trailing whitespace from a text string.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="rTrim whitespace from 'Hello World  '"
+rtrim('Hello World  ')  // Returns 'Hello World'
+```
+
+```tsx title="rTrim whitespace from ' Hello '"
+rtrim(' Hello ')  // Returns ' Hello'
+```
+
+#### Inputs
+- text (Text: required): The text string to trim.
+
+#### Output
+- Text: The text string with trailing whitespace removed.
+
+#### Learn more
+[rtrim (AQL Doc)](/as-code/reference/miscellaneous-functions#rtrim)
+
+### lpad()
+
+#### Syntax
+
+```tsx
+lpad(text, length, pad_string)
+```
+
+#### Description
+
+Pads the left side of a text string with a specified pad string until it reaches the specified length. If the text is already longer than the length it will be truncated.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Pad 'Hello' to length 10 with ' '"
+lpad('Hello', 10, ' ')  // Returns '     Hello'
+```
+
+```tsx title="Pad 'Hello' to length 10 with 'abc'"
+lpad('Hello', 10, 'abc')  // Returns 'abcabHello'
+```
+
+```tsx title="Pad 'Hello World' to length 10 with '0'"
+lpad('Hello World', 10, '0')  // Returns 'Hello Worl'
+```
+
+#### Inputs
+- text (Text: required): The text string to pad.
+- length (Number: required): The desired length of the padded string.
+- pad_string (Text: required): The string to use for padding.
+
+#### Output
+- Text: The padded text string.
+
+#### Learn more
+[lpad (AQL Doc)](/as-code/reference/miscellaneous-functions#lpad)
+
+### rpad()
+
+#### Syntax
+
+```tsx
+rpad(text, length, pad_string)
+```
+
+#### Description
+
+Pads the right side of a text string with a specified pad string until it reaches the specified length. If the text is already longer than the length it will be truncated.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Pad 'Hello' to length 10 with ' '"
+rpad('Hello', 10, ' ')  // Returns 'Hello     '
+```
+
+```tsx title="Pad 'Hello' to length 10 with 'abc'"
+rpad('Hello', 10, 'abc')  // Returns 'Helloabcab'
+```
+
+```tsx title="Pad 'Hello World' to length 10 with '0'"
+rpad('Hello World', 10, '0')  // Returns 'Hello Worl'
+```
+
+#### Inputs
+- text (Text: required): The text string to pad.
+- length (Number: required): The desired length of the padded string.
+- pad_string (Text: required): The string to use for padding.
+
+#### Output
+- Text: The padded text string.
+
+#### Learn more
+[rpad (AQL Doc)](/as-code/reference/miscellaneous-functions#rpad)
+
+### replace()
+
+#### Syntax
+
+```tsx
+replace(text, old_substring, new_substring)
+```
+
+#### Description
+
+Replaces all occurrences of a substring within a text string with a new substring.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Replace 'World' with 'Universe' in 'Hello World'"
+replace('Hello World', 'World', 'Universe')  // Returns 'Hello Universe'
+```
+
+```tsx title="Replace all 'o' with '0' in 'Hello World'"
+replace('Hello World', 'o', '0')  // Returns 'Hell0 W0rld'
+```
+
+#### Inputs
+- text (Text: required): The text string to perform the replacement in.
+- old_substring (Text: required): The substring to replace.
+- new_substring (Text: required): The substring to replace with.
+
+#### Output
+- Text: The text string with the replacements made.
+
+#### Learn more
+[replace (AQL Doc)](/as-code/reference/miscellaneous-functions#replace)
+
+### split_part()
+
+#### Syntax
+
+```tsx
+split_part(text, delimiter, part_number)
+```
+
+#### Description
+
+Splits a text string into parts based on a delimiter and returns the specified part (1-based).
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Get the second part of 'apple,banana,cherry' split by ','"
+split_part('apple,banana,cherry', ',', 2)  // Returns 'banana'
+```
+
+```tsx title="Get the first part of 'Hello World' split by ' '"
+split_part('Hello World', ' ', 1)  // Returns 'Hello'
+```
+
+#### Inputs
+- text (Text: required): The text string to split.
+- delimiter (Text: required): The delimiter to split the string by.
+- part_number (Number: required): The 1-based index of the part to return.
+
+#### Output
+- Text: The specified part of the split string.
+
+#### Learn more
+[split_part (AQL Doc)](/as-code/reference/miscellaneous-functions#split_part)
+
+### regexp_extract()
+
+#### Syntax
+
+```tsx
+regexp_extract(text, regex, [occurrence], [group: _group], [flags: _flags])
+```
+
+#### Description
+
+Extracts a substring from a text string that matches a regular expression pattern.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Extract a number from a string"
+regexp_extract('Product123', '[0-9]+')  // Returns '123'
+```
+
+```tsx title="Extract the second word from a string"
+regexp_extract('Hello World Example', '\\w+', 2) // Returns 'World'
+```
+
+```tsx title="Extract text with case-insensitive match"
+regexp_extract('Hello World', 'hello', flags: 'i') // Returns 'Hello'
+```
+
+```tsx title="Extract a substring with a capture group"
+regexp_extract('Product123.3', '(\\d+)\\.\\d+', group: 1) // Returns '123'
+```
+
+#### Inputs
+- text (Text: required): The text string to search within.
+- regex (Text: required): The regular expression pattern to match. (exact regex syntax depends on the database)
+- occurrence (Number: optional):  The occurrence of the matching pattern to extract. (1-based index)
+- group (Number: optional): The capture group to extract from the matched occurrence. (Bigquery does not support this)
+- flags (Text: optional): Flags to modify the behavior of the regular expression matching. (supported flags depends on the database)
+
+#### Output
+- Text: The extracted substring, or NULL if no match is found.
+
+#### Learn more
+[regexp_extract (AQL Doc)](/as-code/reference/miscellaneous-functions#regexp_extract)
+
+### regexp_like()
+
+#### Syntax
+
+```tsx
+regexp_like(text, regex, [flags: _flags])
+```
+
+#### Description
+
+Checks if a text string matches a regular expression pattern.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Check if a string contains a number"
+regexp_like('Product123', '[0-9]+')  // Returns true
+```
+
+```tsx title="Check if a string starts with 'hello' (case insensitive)"
+regexp_like('Hello World', '^hello', flags: 'i')  // Returns true
+```
+
+#### Inputs
+- text (Text: required): The text string to search within.
+- regex (Text: required): The regular expression pattern to match. (exact regex syntax depends on the database)
+- flags (Text: optional): Flags to modify the behavior of the regular expression matching. (supported flags depends on the database)
+
+#### Output
+- Truefalse: True if the text string matches the regular expression pattern, otherwise false.
+
+#### Learn more
+[regexp_like (AQL Doc)](/as-code/reference/miscellaneous-functions#regexp_like)
+
+### regexp_replace()
+
+#### Syntax
+
+```tsx
+regexp_replace(text, regex, substitute, [flags: _flags])
+```
+
+#### Description
+
+Replaces substrings in a text that match a regular expression pattern with a specified replacement text.
+
+#### Tags
+
+Function, Miscellaneous Function
+
+#### Examples
+
+```tsx title="Replace all numbers in a text with 'X'"
+regexp_replace('Product123', '[0-9]+', 'X')  // Returns 'ProductX'
+```
+
+```tsx title="Remove redundant whitespace from a text"
+regexp_replace('Hello   World', '\\s+', ' ')  // Returns 'Hello World'
+```
+
+```tsx title="Swap the first and last name"
+regexp_replace('John Doe', '(\\w+) (\\w+)', '\\2, \\1')  // Returns 'Doe, John'
+```
+
+#### Inputs
+- text (Text: required): The text string to perform the replacement in.
+- regex (Text: required): The regular expression pattern to match. (exact regex syntax depends on the database)
+- substitute (Text: required): The replacement string. You can use backreferences like `\\1` or `$1` (depending on the specific database) to refer to captured groups in the regex.
+- flags (Text: optional): Flags to modify the behavior of the regular expression matching. (supported flags depends on the database)
+
+#### Output
+- Text: The text with the replacements made.
+
+#### Learn more
+[regexp_replace (AQL Doc)](/as-code/reference/miscellaneous-functions#regexp_replace)
 
 ### is_at_level()
 
