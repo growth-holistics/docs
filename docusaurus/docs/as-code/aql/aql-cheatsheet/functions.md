@@ -631,7 +631,7 @@ max_by(orders, orders.customer_name, orders.value)
 #### Inputs
 - table (Table: required): The table to find the maximum value in.
 - value (Any: required): The field to return from the row with the maximum value.
-- by (Scalar: required): The scalar expression to use for determining the maximum value.
+- by (Any: required): The expression to use for determining the maximum value.
 
 #### Output
 - Any: The value of `value` from the row where `by` is maximum.
@@ -663,7 +663,7 @@ min_by(orders, orders.customer_name, orders.value)
 #### Inputs
 - table (Table: required): The table to find the minimum value in.
 - value (Any: required): The field to return from the row with the minimum value.
-- by (Scalar: required): The scalar expression to use for determining the minimum value.
+- by (Any: required): The expression to use for determining the minimum value.
 
 #### Output
 - Any: The value of `value` from the row where `by` is minimum.
