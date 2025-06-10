@@ -8,16 +8,16 @@ on:
 
 jobs:
   check_http_string:
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
       - name: Check HTTP string
         run: bash ./docusaurus/script/check_http_string.sh
 
   build:
-    runs-on: blacksmith-4vcpu-ubuntu-2204
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
         working-directory: ./docusaurus
 
   lint:
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -55,8 +55,8 @@ jobs:
         run: yamllint ./docusaurus/redirects.yml
 
   build_and_publish_docker:
-    runs-on: blacksmith-4vcpu-ubuntu-2204
-    needs: [build, lint]
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    needs: [build, lint, check_http_string]
     if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
     environment: production
     env:
@@ -90,8 +90,9 @@ jobs:
           push: true
           tags: $CI_REGISTRY_IMAGE/$CI_CIRCLECI_IMAGE_NAME:${{ github.sha }}
 
-  deploy:
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+  # TODO:
+  deploy_k8s:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     needs: [build_and_publish_docker]
     if: github.ref == 'refs/heads/master'
     environment: production
