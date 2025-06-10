@@ -301,3 +301,220 @@ Returns the variance (population) of the values in the group, not including NULL
 **Return type**
 
 Number
+
+---
+
+### corr
+
+```jsx
+corr(table, field1, field2)
+```
+
+**Description**
+
+Returns the Pearson correlation coefficient of two number fields in the table.
+
+**Return type**
+
+Number
+
+**Examples**
+
+```jsx title="Calculate the correlation between age and order value"
+corr(users, users.age, orders.value)
+```
+
+---
+
+### string_agg
+
+```jsx
+string_agg(expression, sep: _sep, distinct: _distinct, order: _order)
+string_agg(table, expression, sep: _sep, distinct: _distinct, order: _order)
+```
+
+**Description**
+
+Returns a text that is the concatenation of all values of the expression.
+
+**Return type**
+
+Text
+
+**Examples**
+
+```jsx title="Basic usage: Concatenate all product names"
+string_agg(products.name)
+```
+
+```jsx title="Concatenate product names with a separator"
+string_agg(products.name, sep: ', ')
+```
+
+```jsx title="Concatenate distinct product names with a separator"
+string_agg(products.name, sep: ', ', distinct: true)
+```
+
+```jsx title="Concatenate product names, ordered by name"
+string_agg(products.name, order: 'asc')
+```
+
+```jsx title="Concatenate product names, ordered by name (descending)"
+string_agg(products.name, order: 'desc')
+```
+
+**Parameters**
+
+- `expression`: A field or an AQL expression to be evaluated in each row of the table to be aggregated
+- `table` (optional): The table to aggregate. Only optional when the table can be inferred from the expression
+- `sep` (optional): Separator between values, default is `','`
+- `distinct` (optional): If true, only distinct values are concatenated, default is `false`
+- `order` (optional): Specifies the ordering of values ('asc' or 'desc'), default is not specified
+
+**Notes**
+
+For SQL Server, the distinct parameter is not supported.
+
+---
+
+### percentile_cont
+
+```jsx
+percentile_cont(expression, percentile)
+percentile_cont(table, expression, percentile)
+```
+
+**Description**
+
+Returns the value at the given percentile of the sorted expression values, interpolating between adjacent values if needed.
+
+**Return type**
+
+Number
+
+**Examples**
+
+```jsx title="Calculate 70th percentile of user ages"
+percentile_cont(ecommerce_users.age, 0.7)
+```
+
+```jsx title="Full form usage: Calculate 70th percentile of user ages"
+ecommerce_users | percentile_cont(ecommerce_users.age, 0.7)
+```
+
+```jsx title="Nested aggregation: Calculate 70th percentile of total value by users"
+unique(ecommerce_users.id) | percentile_cont(total_value, 0.7)
+```
+
+**Parameters**
+
+- `expression`: A field or an AQL expression to be evaluated
+- `table` (optional): The table to aggregate. Only optional when the table can be inferred from the expression
+- `percentile`: The percentile to compute. Must be a value between 0 and 1
+
+**Notes**
+
+This is not supported in the following databases:
+
+- MySQL
+- Presto/Athena
+- Bigquery (it only support `percentile_disc` and window function version of `percentile_cont`)
+
+---
+
+### percentile_disc
+
+```jsx
+percentile_disc(expression, percentile)
+percentile_disc(table, expression, percentile)
+```
+
+**Description**
+
+Returns the value at the given percentile of the sorted expression values. If the percentile falls between two values, a discrete value will be returned (the logic to select the value is database dependent).
+
+**Return type**
+
+Number
+
+**Examples**
+
+```jsx title="Calculate 70th percentile of user ages"
+percentile_disc(ecommerce_users.age, 0.7)
+```
+
+```jsx title="Full form usage: Calculate 70th percentile of user ages"
+ecommerce_users | percentile_disc(ecommerce_users.age, 0.7)
+```
+
+```jsx title="Nested aggregation: Calculate 70th percentile of total orders by users"
+unique(ecommerce_users.id) | percentile_disc(count(ecommerce_orders.id), 0.7)
+```
+
+**Parameters**
+
+- `expression`: A field or an AQL expression to be evaluated
+- `table` (optional): The table to aggregate. Only optional when the table can be inferred from the expression
+- `percentile`: The percentile to compute. Must be a value between 0 and 1
+
+---
+
+### min_by
+
+```jsx
+min_by(table, value, by)
+```
+
+**Description**
+
+Returns the value of `value` from the row where `by` is minimum.
+
+**Return type**
+
+Varies
+
+**Examples**
+
+```jsx title="Get the name of the customer with the lowest order value"
+min_by(orders, orders.customer_name, orders.value)
+```
+
+**Notes**
+
+This function is not supported in the following databases:
+
+- MySQL
+- PostgreSQL
+- Redshift
+- SQL Server
+
+---
+
+### max_by
+
+```jsx
+max_by(table, value, by)
+```
+
+**Description**
+
+Returns the value of `value` from the row where `by` is maximum.
+
+**Return type**
+
+Varies
+
+**Examples**
+
+```jsx title="Get the name of the customer with the highest order value"
+max_by(orders, orders.customer_name, orders.value)
+```
+
+**Notes**
+
+This function is not supported in the following databases:
+
+- MySQL
+- PostgreSQL
+- Redshift
+- SQL Server

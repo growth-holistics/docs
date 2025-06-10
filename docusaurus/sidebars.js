@@ -1068,6 +1068,11 @@ module.exports = {
       items: [
         "as-code/reference/rank",
         "as-code/reference/dense_rank",
+        "as-code/reference/ntile",
+        "as-code/reference/percent_rank",
+        "as-code/reference/first_value",
+        "as-code/reference/last_value",
+        "as-code/reference/nth_value",
         "as-code/reference/previous",
         "as-code/reference/next",
         "as-code/reference/window_sum",

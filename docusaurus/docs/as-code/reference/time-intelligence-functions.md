@@ -28,14 +28,14 @@ Given an AQL expression as below:
 epoch(orders.created_at)
 ```
 
-The result would be:  
+The result would be:
 
 | created_at          | epoch(created_at) |
 | ------------------- | ----------------- |
 | 2018-06-12 09:26:49 | 1528795609        |
 | 2018-06-12          | 1528761600        |
 
---- 
+---
 
 ### date_trunc
 
@@ -192,3 +192,118 @@ Calculates the difference between two dates in the specified `datetime_part`. Th
 **Return type**
 
 Number
+
+---
+
+### date_format
+
+```jsx
+date_format(datetime, format)
+```
+
+**Description**
+
+Formats a date according to the specified format string.
+
+**Return type**
+
+Text
+
+**Examples**
+
+```jsx title="Format a date"
+date_format(orders.created_at, '%Y-%m-%d')
+```
+
+```jsx title="Format a date with time"
+date_format(orders.created_at, '%Y-%m-%d %H:%M:%S')
+```
+
+```jsx title="Format a date with month name"
+date_format(orders.created_at, '%B %d, %Y')
+```
+
+```jsx title="Format a date with day of the week"
+date_format(orders.created_at, '%A, %B %d, %Y')
+```
+
+**Format Patterns**
+
+| Pattern | Description                                   | Example                |
+| :------ | :-------------------------------------------- | :--------------------- |
+| `%Y`    | Four-digit year                               | `2018`                 |
+| `%y`    | Two-digit year                                | `18`                   |
+| `%q`    | Quarter of the year (1–4)                     | `3`                    |
+| `%m`    | Two-digit month                               | `07`                   |
+| `%B`    | Full month name                               | `July`                 |
+| `%b`    | Abbreviated month name                        | `Jul`                  |
+| `%A`    | Full day of week                              | `Sunday`               |
+| `%a`    | Abbreviated day of week                       | `Sun`                  |
+| `%d`    | Two-digit day of month (01-31)                | `08`                   |
+| `%H`    | Two-digit hour based on 24-hour clock (00–23) | `00`                   |
+| `%I`    | Two-digit hour based on 12-hour clock (01–12) | `12`                   |
+| `%M`    | Two-digit minutes (00–59)                     | `34`                   |
+| `%S`    | Two-digit seconds (00–59)                     | `59`                   |
+| `%p`    | AM or PM                                      | `AM`                   |
+| `%L`    | Three-digit milliseconds (000–999)            | `000`                  |
+| `%f`    | Six-digit microseconds (000000–999999)        | `000000`               |
+| `%%`    | The percent sign                              | `%`                    |
+
+:::note
+Not all format patterns are supported by all databases.
+:::
+
+---
+
+### from_unixtime
+
+```jsx
+from_unixtime(number)
+```
+
+**Description**
+
+Converts a Unix timestamp (seconds since epoch) to a datetime value.
+
+**Return type**
+
+Datetime
+
+**Example**
+
+```jsx
+from_unixtime(1528795609)
+```
+
+---
+
+### last_day
+
+```jsx
+last_day(datetime, date_part)
+```
+
+**Description**
+
+Returns the last day of the period for a given date.
+
+**Return type**
+
+Date
+
+**Examples**
+
+```jsx title="Get the last day of the month"
+last_day(orders.created_at, 'month')
+```
+
+```jsx title="Get the last day of the quarter"
+last_day(orders.created_at, 'quarter')
+```
+
+**Supported Date Parts**
+
+- `'month'`: The last day of the month
+- `'year'`: The last day of the year
+- `'quarter'`: The last day of the quarter
+- `'week'`: The last day of the week
