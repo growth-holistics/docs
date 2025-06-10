@@ -1,18 +1,5 @@
-# Use Node.js as the base image
-FROM node:16-alpine
-
-# Install nginx, yq (for YAML parsing), and other dependencies
-RUN apk add --no-cache nginx yq
-
-# Create nginx directories and set permissions
-RUN mkdir -p /etc/nginx/conf.d && \
-    mkdir -p /var/log/nginx && \
-    mkdir -p /var/run && \
-    mkdir -p /etc/nginx/snippets && \
-    chown -R nginx:nginx /var/lib/nginx && \
-    chown -R nginx:nginx /var/log/nginx && \
-    chown -R nginx:nginx /var/run && \
-    chown -R nginx:nginx /etc/nginx/snippets
+# Builder stage
+FROM node:24-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -30,17 +17,25 @@ COPY . .
 # Build the application
 RUN cd docusaurus && yarn build
 
-# Configure nginx
+# Run stage
+FROM nginx:alpine
+
+# Install yq (for YAML parsing)
+RUN apk add --no-cache yq
+
+# Create snippets directory if it doesn't exist
+RUN mkdir -p /etc/nginx/snippets
+
+# Copy built assets from builder stage
+COPY --from=builder /app/docusaurus/build /usr/share/nginx/html
+
+# Copy nginx configuration files
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/docs.conf /etc/nginx/sites-enabled/docs.conf
 
+# Copy redirects.yml for generating rewrite rules
+COPY --from=builder /app/docusaurus/redirects.yml /tmp/redirects.yml
+
 # Generate nginx rewrite rules from redirects.yml using shell commands
-RUN yq e '.redirects[] | "rewrite ^" + .src + "/?$ " + .dst + "/ permanent;"' docusaurus/redirects.yml > /etc/nginx/snippets/docs-rewrite.conf && \
-    chown nginx:nginx /etc/nginx/snippets/docs-rewrite.conf
-
-
-# Expose port 80
-EXPOSE 80
-
-# Start nginx
-CMD ["nginx", "-g", "daemon off;"]
+RUN yq e '.redirects[] | "rewrite ^" + .src + "/?$ " + .dst + "/ permanent;"' /tmp/redirects.yml > /etc/nginx/snippets/docs-rewrite.conf && \
+    rm /tmp/redirects.yml
