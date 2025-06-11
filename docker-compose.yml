@@ -1,4 +1,4 @@
-# this file will be replaced at deploy time, only here for reference
+# This file is only here for testing purposes, deployment is handled by k8s
 version: '3.8'
 
 services:
@@ -10,13 +10,6 @@ services:
     restart: unless-stopped
     environment:
       - NODE_ENV=production
-    volumes:
-      - type: bind
-        source: ./logs/nginx/access.log
-        target: /var/log/nginx/access.log
-      - type: bind
-        source: ./logs/nginx/error.log
-        target: /var/log/nginx/error.log
     networks:
       - docs-network
 
