@@ -41,7 +41,7 @@ You can use either:
 2. Toggle on **Enable PR Workflow** button.
 3. You will then be prompted to add the **GitHub Access Token**.
 
-### Step 2: Create gitHub access token
+### Step 2: Create GitHub access token
 
 <Tabs defaultValue="pat"
 values={[
@@ -52,8 +52,9 @@ values={[
 <TabItem value="pat">
 
 :::danger Important information
-* Your **github account is the admin/owner of the repository**. Learn more about [roles in a repository](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
-* Your [github organization owner](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization#about-organization-roles) has enabled [personal access token for github organization](https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise#restricting-access-by-personal-access-tokens)
+Before creating a Personal Access Token (Classic), ensure that:
+* You have **admin or owner access** to the repository. [Learn more about repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
+* Your organization has **enabled Personal Access Tokens**. [Learn more about organization settings](https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise#restricting-access-by-personal-access-tokens)
 :::
 
 1. **Go to `GitHub Settings > Developer settings > Personal access tokens > Token (Classic)` and create new token (or you can visit [this link from GitHub](https://github.com/settings/tokens/new))**
@@ -80,8 +81,9 @@ values={[
 <TabItem value="fine-grained">
 
 :::danger Important information
-* Your **github account is the admin/owner of the repository**. Learn more about [roles in a repository](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
-* Your [github organization owner](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization#about-organization-roles) has enabled [fine-grained access token](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization#managing-fine-grained-personal-access-token-requests). You might need to ask your organization owner to approve this token **before submitting the token**
+Before creating a Fine-grained Access Token, ensure that:
+* You have **admin or owner access** to the repository. [Learn more about repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
+* Your organization has **enabled Fine-grained Access Tokens**. You may need approval from your organization owner before submitting the token. [Learn more about organization settings](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization#managing-fine-grained-personal-access-token-requests)
 :::
 
 1. **Go to `GitHub Settings > Developer settings > Personal access tokens > Fine-grained tokens` and create new token (or you can visit [this link from GitHub](https://github.com/settings/personal-access-tokens/new))**
