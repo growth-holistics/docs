@@ -1,5 +1,5 @@
 ---
-title: Embed Portal
+title: "Embed portal"
 description: "Allow embedded users to self-serve and customize their own dashboards with Embed Portal"
 ---
 
