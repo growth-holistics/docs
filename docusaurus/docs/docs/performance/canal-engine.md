@@ -1,18 +1,17 @@
 ---
-title: "Canal: High-performance Connector and Caching Engine"
-sidebar_label: "Canal Engine"
-id: holistics-canal
-description: "Holistics Canal - Fast Connector and Caching Engine"
+title: "Canal engine - High-performance connector and caching engine"
+sidebar_label: "Canal engine"
+description: "Canal is our high-performance connector and caching engine that provide faster query execution speed"
 ---
 
 ## Introduction
-Holistics **Canal** is our latest _Connector and Caching Engine_ that provides advanced performance features to your Holistics queries.  
+**Canal** is our latest _Connector and Caching Engine_ that provides advanced performance features to your Holistics queries.  
 
 Its responsibility is to **connect to your Data Warehouses**, **trigger queries**, and then **efficiently retrieve the query results** from the Data Warehouses **into Holistics Cache** (aka. "Holistics Data Lake"), making the data readily available for further processing (e.g. rendering on browsers, exporting, etc.).
 
 <img alt="performance-canal-overview" title="performance-canal-overview" src="https://cdn.holistics.io/product/performance-canal-overview-20241021-333.jpg" width="1920" height="665" />
 
-## How to enable Holistics Canal
+## How to enable Canal
 
 :::tip Open Beta
 Holistics Canal is now in Open Beta!
@@ -21,7 +20,7 @@ If you are interested, please fill in this [form](https://form.jotform.com/23051
 P.S. Make sure to mention the Database type that you would like Canal to support next. :wink:
 :::
 
-See [Enable Holistics Canal](/docs/connect/settings/enable-holistics-canal).
+See [Enable Canal](/docs/connect/settings/enable-holistics-canal).
 
 ## Technologies
 

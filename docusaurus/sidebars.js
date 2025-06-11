@@ -622,7 +622,7 @@ module.exports = {
     },
     {
       type: "doc",
-      id: "docs/performance/holistics-canal",
+      id: "docs/performance/canal-engine",
     },
 
 

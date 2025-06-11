@@ -1356,3 +1356,6 @@ redirects:
   - src: /guides/filter-by-measure
     dst: /docs/filters
 
+  # Jun 11, 2025: Redirect to the new Canal Engine doc
+  - src: /docs/performance/holistics-canal
+    dst: /docs/performance/canal-engine
