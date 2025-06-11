@@ -12,6 +12,7 @@ Here are the main function types of AQL:
 | [Metric Functions](/as-code/reference/metric-function) | Transform an input metric expression into another metric expression |
 | [Aggregation Functions](/as-code/reference/aggregator-functions) | Group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...). |
 | [Logical Functions](/as-code/reference/logical-functions) | Return value based on some logical conditions such as and, or, not, in, etc. |
+| [Text Functions](/as-code/reference/text-functions) | Manipulate and transform text strings |
 | [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
 | [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions) | Make working with null and zero values easier |
 | [Miscellaneous Functions](/as-code/reference/miscellaneous-functions) | Other functions that don't fit into the above categories |
@@ -112,28 +113,34 @@ Null/Zero handling functions make working with null and zero values easier.
 | [nullif](/as-code/reference/null-and-zero-functions#nullif)           | `nullif(expr1, expr2)`             | returns NULL if two expressions are equal, otherwise, it returns the first expression.                                        |
 | [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)`      | Equivalent to the division granulity operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 
+### [Text Functions](/as-code/reference/text-functions)
+Manipulate and transform text strings.
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [concat](/as-code/reference/text-functions#concat) | `concat(value1, value2, [,...])` | Concatenates two or more strings. |
+| [find](/as-code/reference/text-functions#find) | `find(text, substring)` | Returns the 1-based index of the first occurrence of a substring. |
+| [left](/as-code/reference/text-functions#left) | `left(text, length)` | Returns the leftmost characters of a text string. |
+| [right](/as-code/reference/text-functions#right) | `right(text, length)` | Returns the rightmost characters of a text string. |
+| [mid](/as-code/reference/text-functions#mid) | `mid(text, start, length)` | Extracts a substring from a specified position. |
+| [len](/as-code/reference/text-functions#len) | `len(text)` | Returns the length of a text string. |
+| [lpad](/as-code/reference/text-functions#lpad) | `lpad(text, length, pad_string)` | Pads the left side of a string with a specified character. |
+| [rpad](/as-code/reference/text-functions#rpad) | `rpad(text, length, pad_string)` | Pads the right side of a string with a specified character. |
+| [lower](/as-code/reference/text-functions#lower) | `lower(text)` | Converts text to lowercase. |
+| [upper](/as-code/reference/text-functions#upper) | `upper(text)` | Converts text to uppercase. |
+| [trim](/as-code/reference/text-functions#trim) | `trim(text)` | Removes leading and trailing whitespace. |
+| [ltrim](/as-code/reference/text-functions#ltrim) | `ltrim(text)` | Removes leading whitespace. |
+| [rtrim](/as-code/reference/text-functions#rtrim) | `rtrim(text)` | Removes trailing whitespace. |
+| [regexp_extract](/as-code/reference/text-functions#regexp_extract) | `regexp_extract(text, regex, [occurrence], [group], [flags])` | Extracts substrings using regular expressions. |
+| [regexp_match](/as-code/reference/text-functions#regexp_match) | `regexp_match(text, regex, [flags])` | Checks if text matches a regular expression. |
+| [regexp_replace](/as-code/reference/text-functions#regexp_replace) | `regexp_replace(text, regex, substitute, [flags])` | Replaces text using regular expressions. |
+| [replace](/as-code/reference/text-functions#replace) | `replace(text, old_substring, new_substring)` | Replaces all occurrences of a substring. |
+| [split_part](/as-code/reference/text-functions#split_part) | `split_part(text, delimiter, part_number)` | Splits text and returns a specific part. |
+
 ### [Miscellaneous Functions](/as-code/reference/miscellaneous-functions)
 Other functions that don't fit into the above categories.
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [cast](/as-code/reference/miscellaneous-functions#cast) | `cast(value, type)` | Converts a value to a specified data type. |
-| [concat](/as-code/reference/miscellaneous-functions#concat) | `concat(value1, value2, [,...])` | Concatenates two or more strings. |
-| [find](/as-code/reference/miscellaneous-functions#find) | `find(text, substring)` | Returns the 1-based index of the first occurrence of a substring. |
-| [left](/as-code/reference/miscellaneous-functions#left) | `left(text, length)` | Returns the leftmost characters of a text string. |
-| [right](/as-code/reference/miscellaneous-functions#right) | `right(text, length)` | Returns the rightmost characters of a text string. |
-| [mid](/as-code/reference/miscellaneous-functions#mid) | `mid(text, start, length)` | Extracts a substring from a specified position. |
-| [len](/as-code/reference/miscellaneous-functions#len) | `len(text)` | Returns the length of a text string. |
-| [lpad](/as-code/reference/miscellaneous-functions#lpad) | `lpad(text, length, pad_string)` | Pads the left side of a string with a specified character. |
-| [rpad](/as-code/reference/miscellaneous-functions#rpad) | `rpad(text, length, pad_string)` | Pads the right side of a string with a specified character. |
-| [lower](/as-code/reference/miscellaneous-functions#lower) | `lower(text)` | Converts text to lowercase. |
-| [upper](/as-code/reference/miscellaneous-functions#upper) | `upper(text)` | Converts text to uppercase. |
-| [trim](/as-code/reference/miscellaneous-functions#trim) | `trim(text)` | Removes leading and trailing whitespace. |
-| [ltrim](/as-code/reference/miscellaneous-functions#ltrim) | `ltrim(text)` | Removes leading whitespace. |
-| [rtrim](/as-code/reference/miscellaneous-functions#rtrim) | `rtrim(text)` | Removes trailing whitespace. |
-| [regexp_extract](/as-code/reference/miscellaneous-functions#regexp_extract) | `regexp_extract(text, regex, [occurrence], [group], [flags])` | Extracts substrings using regular expressions. |
-| [regexp_match](/as-code/reference/miscellaneous-functions#regexp_match) | `regexp_match(text, regex, [flags])` | Checks if text matches a regular expression. |
-| [regexp_replace](/as-code/reference/miscellaneous-functions#regexp_replace) | `regexp_replace(text, regex, substitute, [flags])` | Replaces text using regular expressions. |
-| [replace](/as-code/reference/miscellaneous-functions#replace) | `replace(text, old_substring, new_substring)` | Replaces all occurrences of a substring. |
-| [split_part](/as-code/reference/miscellaneous-functions#split_part) | `split_part(text, delimiter, part_number)` | Splits text and returns a specific part. |
 | [is_at_level](/as-code/reference/miscellaneous-functions#is_at_level) | `is_at_level(dimension)` | Returns true if the LoD context contains the specified dimension. |

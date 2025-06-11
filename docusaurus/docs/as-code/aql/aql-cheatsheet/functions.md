@@ -4438,7 +4438,7 @@ concat('Hello', ' ', 'World')
 - Text: The concatenated string.
 
 #### Learn more
-[concat (AQL Doc)](/as-code/reference/miscellaneous-functions#concat)
+[concat (AQL Doc)](/as-code/reference/text-functions#concat)
 
 ### find()
 
@@ -4481,7 +4481,7 @@ find('Hello World', 'Universe')  // Returns 0
 find_index()
 
 #### Learn more
-[find (AQL Doc)](/as-code/reference/miscellaneous-functions#find)
+[find (AQL Doc)](/as-code/reference/text-functions#find)
 
 ### left()
 
@@ -4517,7 +4517,7 @@ left('Hello', 10)  // Returns 'Hello'
 - Text: The leftmost characters of the text string.
 
 #### Learn more
-[left (AQL Doc)](/as-code/reference/miscellaneous-functions#left)
+[left (AQL Doc)](/as-code/reference/text-functions#left)
 
 ### right()
 
@@ -4553,7 +4553,7 @@ right('Hello', 10)  // Returns 'Hello'
 - Text: The rightmost characters of the text string.
 
 #### Learn more
-[right (AQL Doc)](/as-code/reference/miscellaneous-functions#right)
+[right (AQL Doc)](/as-code/reference/text-functions#right)
 
 ### mid()
 
@@ -4590,7 +4590,7 @@ mid('Hello World', 3, 3)  // Returns 'llo'
 - Text: The extracted substring.
 
 #### Learn more
-[mid (AQL Doc)](/as-code/reference/miscellaneous-functions#mid)
+[mid (AQL Doc)](/as-code/reference/text-functions#mid)
 
 ### len()
 
@@ -4625,7 +4625,7 @@ len('')  // Returns 0
 - Number: The length of the text string.
 
 #### Learn more
-[len (AQL Doc)](/as-code/reference/miscellaneous-functions#len)
+[len (AQL Doc)](/as-code/reference/text-functions#len)
 
 ### lower()
 
@@ -4660,7 +4660,7 @@ lower('HELLO')  // Returns 'hello'
 - Text: The lowercase version of the text string.
 
 #### Learn more
-[lower (AQL Doc)](/as-code/reference/miscellaneous-functions#lower)
+[lower (AQL Doc)](/as-code/reference/text-functions#lower)
 
 ### upper()
 
@@ -4695,7 +4695,7 @@ upper('hello')  // Returns 'HELLO'
 - Text: The uppercase version of the text string.
 
 #### Learn more
-[upper (AQL Doc)](/as-code/reference/miscellaneous-functions#upper)
+[upper (AQL Doc)](/as-code/reference/text-functions#upper)
 
 ### trim()
 
@@ -4730,7 +4730,7 @@ trim(' Hello ')  // Returns 'Hello'
 - Text: The text string with leading and trailing whitespace removed.
 
 #### Learn more
-[trim (AQL Doc)](/as-code/reference/miscellaneous-functions#trim)
+[trim (AQL Doc)](/as-code/reference/text-functions#trim)
 
 ### ltrim()
 
@@ -4765,7 +4765,7 @@ ltrim(' Hello ')  // Returns 'Hello '
 - Text: The text string with leading whitespace removed.
 
 #### Learn more
-[ltrim (AQL Doc)](/as-code/reference/miscellaneous-functions#ltrim)
+[ltrim (AQL Doc)](/as-code/reference/text-functions#ltrim)
 
 ### rtrim()
 
@@ -4800,7 +4800,7 @@ rtrim(' Hello ')  // Returns ' Hello'
 - Text: The text string with trailing whitespace removed.
 
 #### Learn more
-[rtrim (AQL Doc)](/as-code/reference/miscellaneous-functions#rtrim)
+[rtrim (AQL Doc)](/as-code/reference/text-functions#rtrim)
 
 ### lpad()
 
@@ -4841,7 +4841,7 @@ lpad('Hello World', 10, '0')  // Returns 'Hello Worl'
 - Text: The padded text string.
 
 #### Learn more
-[lpad (AQL Doc)](/as-code/reference/miscellaneous-functions#lpad)
+[lpad (AQL Doc)](/as-code/reference/text-functions#lpad)
 
 ### rpad()
 
@@ -4882,7 +4882,7 @@ rpad('Hello World', 10, '0')  // Returns 'Hello Worl'
 - Text: The padded text string.
 
 #### Learn more
-[rpad (AQL Doc)](/as-code/reference/miscellaneous-functions#rpad)
+[rpad (AQL Doc)](/as-code/reference/text-functions#rpad)
 
 ### replace()
 
@@ -4919,7 +4919,7 @@ replace('Hello World', 'o', '0')  // Returns 'Hell0 W0rld'
 - Text: The text string with the replacements made.
 
 #### Learn more
-[replace (AQL Doc)](/as-code/reference/miscellaneous-functions#replace)
+[replace (AQL Doc)](/as-code/reference/text-functions#replace)
 
 ### split_part()
 
@@ -4956,7 +4956,7 @@ split_part('Hello World', ' ', 1)  // Returns 'Hello'
 - Text: The specified part of the split string.
 
 #### Learn more
-[split_part (AQL Doc)](/as-code/reference/miscellaneous-functions#split_part)
+[split_part (AQL Doc)](/as-code/reference/text-functions#split_part)
 
 ### regexp_extract()
 
@@ -5003,7 +5003,7 @@ regexp_extract('Product123.3', '(\\d+)\\.\\d+', group: 1) // Returns '123'
 - Text: The extracted substring, or NULL if no match is found.
 
 #### Learn more
-[regexp_extract (AQL Doc)](/as-code/reference/miscellaneous-functions#regexp_extract)
+[regexp_extract (AQL Doc)](/as-code/reference/text-functions#regexp_extract)
 
 ### regexp_like()
 
@@ -5040,7 +5040,7 @@ regexp_like('Hello World', '^hello', flags: 'i')  // Returns true
 - Truefalse: True if the text string matches the regular expression pattern, otherwise false.
 
 #### Learn more
-[regexp_like (AQL Doc)](/as-code/reference/miscellaneous-functions#regexp_like)
+[regexp_like (AQL Doc)](/as-code/reference/text-functions#regexp_match)
 
 ### regexp_replace()
 
@@ -5082,7 +5082,7 @@ regexp_replace('John Doe', '(\\w+) (\\w+)', '\\2, \\1')  // Returns 'Doe, John'
 - Text: The text with the replacements made.
 
 #### Learn more
-[regexp_replace (AQL Doc)](/as-code/reference/miscellaneous-functions#regexp_replace)
+[regexp_replace (AQL Doc)](/as-code/reference/text-functions#regexp_replace)
 
 ### is_at_level()
 
