@@ -12,7 +12,7 @@ When your embed users create personal and shared dashboards through Embedded Ana
 
 ### Git Version Control Setup
 
-**UGDs creation requires explicit Git integration to be enabled** because all user-generated dashboards must be persisted in your Git repository.
+**UGD creation requires explicit Git integration to be enabled** because all user-generated dashboards must be persisted in your Git repository.
 
 **Required Git Configuration:**
 - [Enable explicit Git integration](/docs/git-version-control) in Holistics
@@ -20,7 +20,7 @@ When your embed users create personal and shared dashboards through Embedded Ana
  - Git repository with write access
  - Disable protected branch restrictions for the branch where UGDs are stored
 
-## Understanding UGDs Storage
+## Understanding UGD Storage
 
 ### Folder Structure Overview
 
