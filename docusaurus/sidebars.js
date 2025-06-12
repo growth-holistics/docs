@@ -335,6 +335,7 @@ module.exports = {
         "docs/interactions/interact-with-canvas-dashboard",
         "docs/interactions/view-underlying-data",
         "docs/interactions/drill-down",
+        "docs/interactions/dynamic-dimension",
         "docs/interactions/drill-through",
         "docs/cross-filtering",
         "docs/interactions/date-drills",
