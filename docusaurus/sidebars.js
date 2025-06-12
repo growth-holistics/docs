@@ -264,6 +264,7 @@ module.exports = {
       type: "category",
       label: "Build dashboards",
       items: [
+        "docs/canvas-dashboard/dashboard-overview",
         "docs/canvas-dashboard/intro",
         {
           type: "category",
