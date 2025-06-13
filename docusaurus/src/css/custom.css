@@ -615,3 +615,8 @@ div.table-condensed + table thead tr th {
   padding: 0 !important;
   margin-bottom: 0 !important;
 }
+
+/* Add padding-bottom to the Docusaurus tab list */
+.tabs-wrapper-padding ul.tabs {
+  padding-bottom: 16px;
+}

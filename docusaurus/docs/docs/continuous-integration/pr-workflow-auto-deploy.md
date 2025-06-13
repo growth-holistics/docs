@@ -43,6 +43,8 @@ You can use either:
 
 ### Step 2: Create GitHub access token
 
+<div class="tabs-wrapper-padding">
+
 <Tabs defaultValue="pat"
 values={[
   {label: "Using Personal Access Token (Classic)", value: 'pat'},
@@ -51,7 +53,7 @@ values={[
 
 <TabItem value="pat">
 
-:::danger Important information
+:::info Important information
 Before creating a Personal Access Token (Classic), ensure that:
 * You have **admin or owner access** to the repository. [Learn more about repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
 * Your organization has **enabled Personal Access Tokens**. [Learn more about organization settings](https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise#restricting-access-by-personal-access-tokens)
@@ -80,7 +82,7 @@ Before creating a Personal Access Token (Classic), ensure that:
 
 <TabItem value="fine-grained">
 
-:::danger Important information
+:::info Important information
 Before creating a Fine-grained Access Token, ensure that:
 * You have **admin or owner access** to the repository. [Learn more about repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
 * Your organization has **enabled Fine-grained Access Tokens**. You may need approval from your organization owner before submitting the token. [Learn more about organization settings](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization#managing-fine-grained-personal-access-token-requests)
@@ -107,6 +109,8 @@ Before creating a Fine-grained Access Token, ensure that:
 </TabItem>
 
 </Tabs>
+
+</div>
 
 ### Step 3: Go back to Holistics, make changes, and create a PR
 
