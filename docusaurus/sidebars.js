@@ -374,6 +374,7 @@ module.exports = {
         "docs/faqs/fan-out-issue",
       ]
     },
+    { type: "doc", id: "docs/holistics-ai/index" },
 
     { type: "html", value: "<b>Development workflow<b>", className: "title", },
 
