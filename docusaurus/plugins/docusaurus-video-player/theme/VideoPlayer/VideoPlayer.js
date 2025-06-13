@@ -71,7 +71,7 @@ const VideoPlayer = ({ src, width, height, muted = true, loop = true, autoPlay =
     <div className={styles.videoContainer}>
       <video 
         ref={inlineVideoRef}
-        {...(autoPlay && { autoPlay: "autoplay" })}
+        autoPlay={autoPlay}
         muted={muted}
         loop={loop}
         controls 

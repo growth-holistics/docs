@@ -41,7 +41,7 @@ Ideal when you need period comparisons, calculations, or deeper analysis:
 
 This mode thinks step-by-step, dynamically building the logic needed to answer complex queries. Responses may take a few extra seconds, but that's the tradeoff for smarter, more capable answers.
 
-<VideoPlayer src="https://media.holistics.io/1748423003526-e5612e18-2119-4774-861a-bf3607653919.mp4 autoPlay={false}" />
+<VideoPlayer src="https://media.holistics.io/1748423003526-e5612e18-2119-4774-861a-bf3607653919.mp4" autoPlay={false} />
 
 Users can see how it breaks down a question step by step, revealing the logic behind the insights. This transparency builds trust and ensures users always understand how their data-driven decisions are formed.
 
@@ -83,7 +83,7 @@ Holistics AI is currently in alpha. If you're interested in trying it out:
 ### Basic workflow
 
 #### Start with your question
-You can start with **Explore data (with thinking)** and can go try straightforward questions: 
+You can start with **Explore data (with thinking)** and can try straightforward questions: 
 
 - Show me revenue by product category
 
