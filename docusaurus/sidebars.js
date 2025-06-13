@@ -270,6 +270,8 @@ module.exports = {
           type: "category",
           label: "Create & edit",
           items: [
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard",
+            "docs/canvas-dashboard/create-edit-canvas-dashboard/create-data-exploration-dashboard",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
