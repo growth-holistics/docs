@@ -56,6 +56,9 @@ jobs:
 
   build_and_publish_docker:
     runs-on: blacksmith-4vcpu-ubuntu-2404
+    concurrency:
+      group: docs-build-and-publish-docker
+      cancel-in-progress: true
     needs: [build, lint, check_http_string]
     if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
     environment: production
@@ -72,10 +75,9 @@ jobs:
         with:
           export-env: false
         env:
-          OP_ACCOUNT: ${{ secrets.OP_ACCOUNT }}
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          DOCKER_USERNAME: "op://github-action-holistics-team/docker-gitlab-registry/username"
-          DOCKER_PASSWORD: "op://github-action-holistics-team/docker-gitlab-registry/password"
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_DOCS_SERVICE_ACCOUNT_TOKEN }}
+          DOCKER_USERNAME: "op://github-action-docs/docker-gitlab-registry/username"
+          DOCKER_PASSWORD: "op://github-action-docs/docker-gitlab-registry/password"
 
       - name: Login to Docker Hub
         uses: docker/login-action@v3
