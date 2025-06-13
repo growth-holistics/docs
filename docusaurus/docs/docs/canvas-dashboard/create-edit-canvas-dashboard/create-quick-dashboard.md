@@ -1,11 +1,12 @@
 ---
-title: Create Quick Dashboard
+title: "Create quick dashboard"
+description: "Dashboard 3.0 is now called Quick Dashboard."
 # slug: /docs/dashboards
 ---
 
 :::info
 * Holistics recommends using **Canvas Dashboards**.
-* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-quick-dashboard-to-canvas-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
+* Holistics Dashboard 3.0 is now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-quick-dashboard-to-canvas-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
 :::
 
 ## Introduction

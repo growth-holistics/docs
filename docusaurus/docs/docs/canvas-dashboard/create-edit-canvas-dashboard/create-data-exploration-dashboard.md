@@ -33,7 +33,7 @@ For more information, please refer to [Development Workflow](/docs/canvas-dashbo
 
 - **Step 1:** Go to **Development**, open a dataset.
 - **Step 2:** Explore the dataset by visualizing the data.
-- **Step 3:** Click the **Save as Visualization** button ****to save the exploration result.
+- **Step 3:** Click the **Save as Visualization** button to save the exploration result.
 - **Step 4:** Choose a dashboard to save your exploration
     - ***Save to existing dashboard:*** Choose the existing dashboard from the search box.
     - ***Create a new dashboard:*** Click **(+) Create new dashboard.**
@@ -48,7 +48,7 @@ For more information, please refer to [Development Workflow](/docs/canvas-dashbo
 
 - **Step 1:** Go to **Reporting**, open a dataset.
 - **Step 2:** Explore the dataset by visualizing the data.
-- **Step 3:** Click the **Save as** button ****to save the exploration result.
+- **Step 3:** Click the **Save as** button to save the exploration result.
 - **Step 4:** Choose a dashboard to save your exploration. You have the options to:
     - Choose an existing dashboard
     - Create a new canvas dashboard
