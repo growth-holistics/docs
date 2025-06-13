@@ -41,6 +41,10 @@ Unlike Quick Dashboard, **Canvas Dashboard** is created and stored as code. To e
 For more details, refer to this document [Create Canvas Dashboard](/docs/canvas-dashboard/intro).
 
 ### Create Quick Dashboard
+:::info
+* Holistics recommends using **Canvas Dashboards**.
+* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-quick-dashboard-to-canvas-dashboard) on how to convert quick dashboards into Canvas Dashboards.
+:::
 
 **Quick Dashboard** only exists in a single environment - Reporting. This is where users can create, modify, and changes are immediately applied to production without any reviews.
 

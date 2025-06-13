@@ -7,8 +7,9 @@ redirects:
   # To test locally, reload web server upon adding new redirects.
   
   # 2025-06 Restructure "Build Dashboard" section
+
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-quick-dashboard-to-canvas-dashboard
-    dst: /docs/dashboard-overview#how-to-generate-a-canvas-dashboard-from-a-quick-dashboard)
+    dst: /docs/dashboard-overview#how-to-generate-a-canvas-dashboard-from-a-quick-dashboard
 
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
     dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace

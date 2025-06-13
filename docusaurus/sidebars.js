@@ -265,20 +265,22 @@ module.exports = {
       label: "Build dashboards",
       items: [
         "docs/canvas-dashboard/dashboard-overview",
-        "docs/canvas-dashboard/intro",
         {
           type: "category",
           label: "Create & edit",
           items: [
             "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard",
+            "docs/canvas-dashboard/intro",
+            "docs/dashboards/dashboards",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/create-data-exploration-dashboard",
-            "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
+            // "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
             "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
           ],
         },
         "docs/canvas-dashboard/text-block",
+        "docs/reused-blocks",
         {
           type: "category",
           label: "Themes",
@@ -292,8 +294,6 @@ module.exports = {
         "docs/actions",
         'docs/ad-hoc-fields',
         'docs/modeling/field-promotion',
-        "docs/reused-blocks",
-        "docs/dashboards/dashboards",
         {
           type: "category",
           label: "Guides",
