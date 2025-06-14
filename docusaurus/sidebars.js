@@ -374,7 +374,7 @@ module.exports = {
         "docs/faqs/fan-out-issue",
       ]
     },
-    { type: "doc", id: "docs/holistics-ai/index" },
+    { type: "doc", id: "docs/ai/index" },
 
     { type: "html", value: "<b>Development workflow<b>", className: "title", },
 
@@ -672,7 +672,7 @@ module.exports = {
     { type: "doc", id: "docs/embedded-analytics/faqs", },
 
     // ===== Security & Compliance =====
-    { type: "html", value: "<b>Security & compliance<b>", className: "title" },
+    { type: "html", value: "<b>Security & Compliance<b>", className: "title" },
     { type: "doc", id: "docs/security-compliance/data-security" },
     { type: "doc", id: "docs/security-compliance/gdpr" },
     { type: "doc", id: "docs/security-compliance/soc2" },
