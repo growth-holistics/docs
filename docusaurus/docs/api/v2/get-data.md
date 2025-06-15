@@ -59,7 +59,7 @@ If you want to include **Filters** in your export, you will need to get their Fi
 
 The Dashboard ID can be retrieved by looking at its URL in the browser. In this sample URL below, the Dashboard ID would be 16076.
 
-![Dashboard ID](https://cdn.holistics.io/docs/dynamic-filter/dashboard.png)
+![Dashboard ID in the URL](https://cdn.holistics.io/docs/dynamic-filter/dashboard.png)
 
 **2. Get Filter ID**
 
