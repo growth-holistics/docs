@@ -8,8 +8,8 @@ import rehypeKatex from 'rehype-katex';
 // const {default: remarkMath} = require('remark-math');
 // const {default: rehypeKatex} = require('rehype-katex');
 
-// import PrismLight from './src/utils/prismLight';
-// import PrismDark from './src/utils/prismDark';
+import PrismLight from './src/utils/prismLight';
+import PrismDark from './src/utils/prismDark';
 
 const config: Config = {
   title: 'Holistics Docs (4.0)',
@@ -90,8 +90,8 @@ const config: Config = {
       maxHeadingLevel: 6,
     },
     prism: {
-      // theme: PrismLight,
-      // darkTheme: PrismDark,
+      theme: PrismLight,
+      darkTheme: PrismDark,
       // additionalLanguages: ['ruby'],
       magicComments: [
         {
