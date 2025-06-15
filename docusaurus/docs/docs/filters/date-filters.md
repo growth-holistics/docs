@@ -98,7 +98,7 @@ The following section describes in detail the behavior of each operator on your 
 
 With the `is on` operator, you will get the data of the exact date that you selected
 
-<details closed>
+<details>
   <summary><b>Example</b></summary>
   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-ison.png" width="881" height="857" />
 </details>
@@ -107,7 +107,7 @@ With the `is on` operator, you will get the data of the exact date that you sele
 
 With `between` operator, data points that lie on the boundaries will be included:
 
-<details closed>
+<details>
   <summary><b>Example</b></summary>
   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-between.png" width="859" height="847" />
 </details>
@@ -119,7 +119,7 @@ In case you would like to exclude data points that lie on the boundaries, you ca
 
 With `before` and `after` operators, any data points that lie on the date selected will be excluded:
 
-<details closed>
+<details>
   <summary><b>Example</b></summary>
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-before.png" width="869" height="845" />
 </details>
@@ -148,7 +148,7 @@ For example, **last 2 months** will be resolved into "2 complete past months",
 
 For example, here we filter `last 3 months`: Today is June 15th, you will get data for March, April, and May, and **no data for June**.
 
-<details closed>
+<details>
   <summary><b>Example</b></summary>
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-month-v2.png" width="973" height="729" />
 </details>
@@ -170,14 +170,14 @@ For example, use `last 3 months - today` syntax to include both **data of the
 
 For example, assuming that it’s 20:01:04 on June 30 right now, if we filter `last 6 hours` with the “Up to now” option, we will get data from 14:00:00 to 20:01:04 on June 30.
 
-<details closed>
+<details>
   <summary><b>Example</b></summary>
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-hour-utn.png" width="1013" height="733" />
 </details>
 
 Similarly, assuming that today is June 30, 2022, if we filter the `last 3 years` with the “Up to today” option, we will get data from 2019 to the end of today - June 30, 2022.
 
-<details closed>
+<details>
   <summary><b>Example</b></summary>
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operator-last-year-utt.png" width="1013" height="733" />
 </details>
