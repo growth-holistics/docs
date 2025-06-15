@@ -76,7 +76,7 @@ curl --location --request GET 'https://secure.holistics.io/api/v2/dashboards/{yo
 ```
 The response would be quite lengthy, but you just need to find the **dynamic_filters** field to get the **Filter ID**.
 
-![API Response](https://cdn.holistics.io/docs/dynamic-filter/api-response.png)
+![API response with dynamic_filters field](https://cdn.holistics.io/docs/dynamic-filter/api-response.png)
 
 You can then use this Filter ID in the next step.
 
