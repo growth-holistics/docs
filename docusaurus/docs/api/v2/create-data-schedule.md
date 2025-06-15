@@ -129,7 +129,7 @@ The request should now be ready. After sending it to Holistics, the server will 
 
 Lastly, be sure to head over to Holistics page to see if your email schedule is created.
 
-![Double-check](https://cdn.holistics.io/docs/guides/data-schedule-API/double-check.png)
+![Screenshot of the email schedule creation confirmation](https://cdn.holistics.io/docs/guides/data-schedule-API/double-check.png)
 
 ## Example script 
 
