@@ -44,7 +44,7 @@ You will need to create a master dashboard that contains the reports you want to
 
 If you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](/docs/dashboards).
 
-![Customer Usage Data Dashboard](https://cdn.holistics.io/docs/guides/data-schedule-API/pic1.png)
+![Dashboard to visualize customer usage data](https://cdn.holistics.io/docs/guides/data-schedule-API/pic1.png)
 
 
 ## Step 2: Making the API Call
