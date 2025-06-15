@@ -3,7 +3,15 @@
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
- */
+ * 
+ * Notes from Holistics (2025-06)
+ * - This plugin is used to generate the changelog page.
+ * - The changelog page is generated from the release-notes folder.
+ * - This plugin is taken from this custom one: https://github.com/facebook/docusaurus/tree/main/website/src/plugins/changelog
+ * - Modifications:
+ *   - The configureWebpack function is modified to make it work, particularly the metadataPath.
+ *   - Change from loading from CHANGELOG.md to loading from release-notes folder.
+ **/
 
 import path from 'path';
 import fs from 'fs-extra';
@@ -44,6 +52,10 @@ const ChangelogPlugin: typeof pluginContentBlog =
         return content;
       },
 
+      /**
+       * Used to overwrite the metadata path of blog plugin to our folder.
+       * (.docusaurus/changelog-plugin/default/)
+       */
       configureWebpack(...args) {
         const config = blogPlugin.configureWebpack?.(...args)!;
         const pluginDataDirRoot = path.join(
