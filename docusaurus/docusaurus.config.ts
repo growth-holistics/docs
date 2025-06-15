@@ -23,9 +23,7 @@ const config: Config = {
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
 
-  scripts: [
-    { src: '/js/tracking.js', async: false, },
-  ],
+  scripts: [ { src: '/js/tracking.js', async: false, }, ],
   stylesheets: [
     "https://fonts.googleapis.com/icon?family=Material+Icons",
     {
@@ -35,11 +33,7 @@ const config: Config = {
       crossorigin: 'anonymous',
     },
   ],
-
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
-  },
+  i18n: { defaultLocale: 'en', locales: ['en'], },
 
   presets: [
     // Classic (Docs)
@@ -51,9 +45,8 @@ const config: Config = {
           routeBasePath: '/',
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
-          // editUrl:
-          //   'https://github.com/holistics/docs/edit/master/website/',
         },
+
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -62,6 +55,7 @@ const config: Config = {
         // },
       } satisfies Preset.Options,
     ],
+
     // Redoc (API)
     [
       'redocusaurus',
@@ -150,13 +144,6 @@ const config: Config = {
           label: 'Visualizations',
           position: 'left',
         },
-        // {
-        //   to: '/guides/',
-        //   label: 'Guides',
-        //   // activeBasePath: 'guides',
-        //   activeBaseRegex: '^/(guides|best-practices|tutorials|faqs)',
-        //   position: 'left',
-        // },
         {
           to: '/api/',
           label: 'API',
@@ -192,71 +179,38 @@ const config: Config = {
     // },
     footer: {
       style: 'dark',
-      links: [
-        // {
-        //   title: 'Holistics Docs',
-        //   items: [
-        //     {
-        //       label: 'Holistics.io',
-        //       to: 'https://www.holistics.io',
-        //     },
-        //   ],
-        // },
-        // {
-        //   title: 'Community',
-        //   items: [
-        //     {
-        //       label: 'Stack Overflow',
-        //       href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-        //     },
-        //     {
-        //       label: 'Discord',
-        //       href: 'https://discordapp.com/invite/docusaurus',
-        //     },
-        //     {
-        //       label: 'Twitter',
-        //       href: 'https://twitter.com/docusaurus',
-        //     },
-        //   ],
-        // },
-        // {
-        //   title: 'More',
-        //   items: [
-        //     {
-        //       label: 'GitHub',
-        //       href: 'https://github.com/facebook/docusaurus',
-        //     },
-        //   ],
-        // },
-      ],
-      copyright: `Copyright © ${new Date().getFullYear()} Holistics Software.`,
+      links: [],
+      copyright: `Copyright © ${new Date().getFullYear()} Holistics Data.`,
     },
   },
   plugins: [
     process.env.NODE_ENV === 'development' && require.resolve('./plugins/dev-redirects'),
     path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
-    // 2025-06-15: Huy disable this temporarily
-    // [
-    //   require.resolve('./plugins/changelog/index.js'),
-    //   {
-    //     blogTitle: 'Release Notes',
-    //     blogDescription: 'Release Notes of Holistics.io',
-    //     blogSidebarCount: 'ALL',
-    //     blogSidebarTitle: 'Release Notes',
-    //     routeBasePath: 'release-notes',
-    //     showReadingTime: false,
-    //     postsPerPage: 'ALL',
-    //     archiveBasePath: null,
-    //     feedOptions: {
-    //       type: 'all',
-    //       title: 'Release Notes',
-    //       description: 'Release Notes of Holistics.io',
-    //       copyright: `Copyright © ${new Date().getFullYear()} Holistics Software. All rights reserved.`,
-    //       language: 'en',
-    //     },
-    //   },
-    // ],
+    [
+      './plugins/changelog/index.ts',
+      {
+        blogTitle: 'Release Notes',
+        blogDescription: 'Release Notes of Holistics.io',
+        blogSidebarCount: 'ALL',
+        blogSidebarTitle: 'Release Notes',
+        routeBasePath: '/release-notes',
+        showReadingTime: false,
+        postsPerPage: 10,
+        archiveBasePath: null,
+        onUntruncatedBlogPosts: 'ignore',
+        feedOptions: {
+          type: 'all',
+          title: 'Release Notes',
+          description: 'Release Notes of Holistics.io',
+          copyright: `Copyright © ${new Date().getFullYear()} Holistics Software. All rights reserved.`,
+          language: 'en',
+        },
+      },
+    ],
+
+
     'docusaurus-plugin-hubspot',
+
     [ path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'), { id: 'GTM-P8VLLZP', } ],
     path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
     async function scrollSidebarIntoView(context, options) {
