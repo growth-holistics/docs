@@ -4,6 +4,8 @@ id: enable-holistics-canal
 description: "Enable Holistics Canal - Fast Connector and Caching Engine - for your Data Connection"
 ---
 
+import StickyTable from "react-sticky-table-thead"
+
 :::tip Open Beta
 Holistics Canal is now in Open Beta!
 
@@ -12,7 +14,7 @@ P.S. Make sure to mention the Database type that you would like Canal to support
 :::
 
 :::tip Knowledge Checkpoint
-To learn about **Holistics Canal**, please head to this [doc](/docs/performance/holistics-canal).
+To learn about **Holistics Canal**, please head to this [doc](/docs/performance/canal-engine.md).
 :::
 
 ## Supported Databases
