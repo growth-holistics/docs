@@ -75,7 +75,7 @@ export default function ChangelogListHeader({
             rssLink: <RssLink />,
           }}>
           {
-            'Subscribe through {rssLink} or follow us on {xLink} to stay up-to-date with new releases!'
+            'Follow us on {xLink} to stay up-to-date with new releases!'
           }
         </Translate>
       </p>

@@ -56,4 +56,4 @@ In Holistics, we have **both “metric” and “measure”**, where a [“measu
 
 ### [Dashboard](/docs/canvas-dashboard/intro)
 
-A Dashboard is a collection of charts to visually present data to business users. User's immediate interactions with dashboards are streamlined with [Dashboard Filters](/docs/filters/index), while power users can still dive deeper using the **Explore** action at the individual charts.
+A Dashboard is a collection of charts to visually present data to business users. User's immediate interactions with dashboards are streamlined with [Dashboard Filters](/docs/filters/index.md), while power users can still dive deeper using the **Explore** action at the individual charts.

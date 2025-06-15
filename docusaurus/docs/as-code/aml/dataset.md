@@ -26,7 +26,7 @@ The following section will list all current dataset parameters.
 
 Parameter name                              | Description
 --------------                              | ------------
-[import](/as-code/aml/import)               | Add other files to the current dataset file (Deprecated in AML 2.0)
+ import                                      | Add other files to the current dataset file (Deprecated in AML 2.0)
 dataset                                     | Specify the dataset's unique name in the workspace
 label                                       | Specifies how the dataset will appear in the Ready-to-explore Dataset
 description                                 | Add dataset description

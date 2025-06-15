@@ -40,7 +40,7 @@ Different field types will have different sets of operators, for example, condit
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/date-operators.png" width="275" height="440" />
 
-For more on basic filtering operations in Holistics, visit the [Filters](/docs/filters/index) documentation page
+For more on basic filtering operations in Holistics, visit the [Filters](/docs/filters/index.md) documentation page
 
 You can also check out the following for more advanced filter features:
 - [Top/Bottom N filter](/docs/top-bottom-n-filter)

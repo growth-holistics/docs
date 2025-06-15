@@ -4,11 +4,11 @@ title: "Add Filters to Dashboard"
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Dashboard](docs/dashboards)
-- [Dashboard component: Filters](/docs/filters/index)
+- [Dashboard](/docs/dashboards)
+- [Dashboard component: Filters](/docs/filters/index.md)
 :::
 
-A static dashboard may be good for a quick overview of the matter, but **it is not useful enough if your viewers cannot interact with it to explore the data themselves**. Let's add some [filters](docs/filters/index) to help them do that!
+A static dashboard may be good for a quick overview of the matter, but **it is not useful enough if your viewers cannot interact with it to explore the data themselves**. Let's add some [filters](docs/filters/index.md) to help them do that!
 
 <!-- comment this out as I'm not sure what this pic do -->
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/add-filters-00.png" width="1268" height="800" /> -->

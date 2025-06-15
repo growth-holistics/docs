@@ -1,7 +1,7 @@
 ---
 title: "Enable Holistics Canal"
 id: enable-holistics-canal
-description: "Enable Holistics Canal - Fast Connector and Caching Engine - for your Data Connection"
+description: "Enable Canal - Fast Connector and Caching Engine - for your Data Connection"
 ---
 
 import StickyTable from "react-sticky-table-thead"
@@ -91,7 +91,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
 
 #### Connection Pooling
 When a "canal" (or connection) has been constructed between Holistics and your Data Warehouse, Holistics will try to re-use that same connection for multiple queries.
-[Learn more](/docs/performance/holistics-canal#connection-pooling)
+[Learn more](/docs/performance/canal-engine#connection-pooling)
 
 #### Parallel Download
 Some databases provide a mechanism to download the result of a single query in multiple parts in parallel.  
