@@ -29,12 +29,12 @@ Normally, you would use the shorthand version, which is represented as a string 
 <details>
   <summary><b>Shorthand format example</b></summary>
   <p>
-    ```jsx
+    ```json
     dimension price {
       label: "price"
       type: "number"
       description: "This dimension is using the shorthand format syntax"
-      format: "[$]#,###"
+      format: "[$$]#,###"
     }
     ```
   </p>
