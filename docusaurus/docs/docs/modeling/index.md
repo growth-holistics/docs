@@ -10,13 +10,13 @@ At the core of Holistics is a **Data Modeling** layer. This modeling layer is wh
 Based on these mappings of business and data logic, when a non-technical user accesses certain metrics, Holistics uses them to construct SQL queries against your data warehouse.
 
 
-<img alt="" title="" src="https://cdn.holistics.io/guidebook/data-modeling-layer.png" width="2048" height="1204" />
+![Data Modeling Layer](https://cdn.holistics.io/guidebook/data-modeling-layer.png)
 
 ## Overall architecture
 
 Holistics's Data Modeling Layer is the interface between your SQL database and the data exploration/reporting surface.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png" width="1032" height="535" />
+![Data Workflow](https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png)
 
 
 ## Start modeling

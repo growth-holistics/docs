@@ -100,7 +100,7 @@ module.exports = {
       type: "category",
       label: "Getting started",
       items: [
-        { type: "doc", id: "docs/modeling/intro" },
+        { type: "doc", id: "docs/modeling/index" },
         { type: "doc", id: "docs/development/aml-studio", },
         { type: "doc", id: "docs/development/dev-workflow" },
         { type: "doc", id: "docs/development/project", },
@@ -376,7 +376,7 @@ module.exports = {
     },
     { type: "doc", id: "docs/ai/index" },
 
-    { type: "html", value: "<b>Development workflow<b>", className: "title", },
+    { type: "html", value: "<b>Development Workflow<b>", className: "title", },
 
     {
       type: "category",

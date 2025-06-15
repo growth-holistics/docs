@@ -63,19 +63,18 @@ The Holistics Repository is in use by default. However, once you have [connected
 
 ![](https://cdn.holistics.io/product/modeling-repo-concept-1-20240904-238.png)
 
-<details open><summary><b>Without External Git repository</b></summary>
-<p>
-
-<img alt="" title="" src="https://cdn.holistics.io/product/modeling-without-external-git-1-20240904-239.png" width="2014" height="684" />
-</p>
+<details open>
+  <summary><b>Without External Git repository</b></summary>
+  <p>
+    <img alt="" title="" src="https://cdn.holistics.io/product/modeling-without-external-git-1-20240904-239.png" width="2014" height="684" />
+  </p>
 </details>
 
-<details open><summary><b>With External Git repository</b></summary>
-<p>
-
-<img alt="" title="" src="https://cdn.holistics.io/product/modeling-with-external-git-1-20240904-240.png" width="2094" height="1286" />
-
-</p>
+<details open>
+  <summary><b>With External Git repository</b></summary>
+  <p>
+    <img alt="" title="" src="https://cdn.holistics.io/product/modeling-with-external-git-1-20240904-240.png" width="2094" height="1286" />
+  </p>
 </details>
 
 <!-- <details open><summary><b>With External Git repository - Work on your local machine</b></summary>

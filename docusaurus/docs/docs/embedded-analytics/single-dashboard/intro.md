@@ -90,7 +90,8 @@ Your configuration here will be reflected in the script in the **Embed code** se
 
 <!-- The following videos demonstrate the process:
 
-<details><summary><b>Permission Settings</b></summary>
+<details>
+  <summary><b>Permission Settings</b></summary>
 
 <VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-Embed3.0-rlp.mp4" />
 
@@ -120,7 +121,8 @@ permissions = {
 ```
 </details>
 
-<details><summary><b>Control Settings</b></summary>
+<details>
+  <summary><b>Control Settings</b></summary>
 
 <VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
 
@@ -190,7 +192,8 @@ Variables used in this snippet:
 
 Finally, we have a full script that can be added to your websites / applications.
 
-<details><summary><b>Full Ruby script (Example)</b></summary>
+<details>
+  <summary><b>Full Ruby script (Example)</b></summary>
 
 ```ruby
 # Example code below uses JWT for encoding
@@ -264,7 +267,8 @@ If you want to show the user only the data they should have access to, you can m
 
 We will need to make sure that each user (logged in with a unique email) is associated with a different set of values for `country` and `store`:
 
-<details><summary><b>Ruby script</b></summary>
+<details>
+  <summary><b>Ruby script</b></summary>
 
 ```ruby
 country = []

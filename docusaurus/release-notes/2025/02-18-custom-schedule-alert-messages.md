@@ -11,7 +11,7 @@ You can now fully customize Schedule and Alert messages with system variables! T
 
 ## Key Features
 - Full message customization (no more fixed templates!)
-- System variables support (e.g., {{dashboard title}}, {{this month}})
+- System variables support (e.g., `{{dashboard title}}`, `{{this month}}`)
 - Live preview functionality
 - One-click restore to default template
 

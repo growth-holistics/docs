@@ -7,13 +7,14 @@ hide_table_of_contents: true
 pagination_next: "docs/charts/custom-charts/library/sankey-chart"
 ---
 
+import CustomChartGallery from '@site/src/components/CustomChartGallery';
+import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
+
 
 This is a collection of example Custom Chart templates to demonstrate a variety of use cases that Custom Chart can support.
 
 You can use the templates to familiarize yourself with Custom Chart feature, or copy-paste them to use in Holistics.
 
-import CustomChartGallery from '@site/src/components/CustomChartGallery';
-import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
 
 <CustomChartGallery 
   items={useCurrentSidebarCategory().items.filter(item => 

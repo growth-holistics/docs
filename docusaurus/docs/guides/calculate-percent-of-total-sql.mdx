@@ -24,14 +24,14 @@ Let's say we have a table/model called `percentage_of_total_raw` that contains 6
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/guides/percent-of-total/context1.png" width="1136" height="397" />
 
-```sql
+```dbml
 Table orders {
-  field order_id integer
-  field order_created_date datetime
-  field category varchar
-  field parent_category varchar
-  field country_name varchar
-  field quantity integer
+  order_id integer
+  order_created_date datetime
+  category varchar
+  parent_category varchar
+  country_name varchar
+  quantity integer
 }
 ```
 
@@ -47,8 +47,9 @@ This is how the 1st report would finally appear:
 
 ## General Solution
 
-
-$\large percentage  = {Partial\space Amount \over Total\space Amount}$
+$$
+\large percentage = \frac{Partial\space Amount}{Total\space Amount}
+$$
 
 We perform some SQL transformations to enable granular calculations of the percentage of total with the following steps:
 

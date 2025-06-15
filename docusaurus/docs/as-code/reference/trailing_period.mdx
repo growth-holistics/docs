@@ -3,10 +3,15 @@ title: 'trailing_period'
 description: 'A function to calculate a metric over a specific number of date periods up to the current period.'
 ---
 
+import SampleCode from '@site/src/components/SampleCode';
+import { example1 } from './trailing_period.js'
+
+
 ## Definition
 Calculates a metric over a specific number of date periods up to the current period [[1]](#ref_1). For example, you can apply this computation to determine the total orders you have in the last 3 months up until the current month [[1]](#ref_1), also known as Trailing 3 Months Metric.
 
 **Syntax**
+
 ```jsx
 trailing_period(metric, date_dimension, period)
 ```
@@ -34,30 +39,29 @@ Trailing periods offer a valuable tool for analyzing how metrics perform over a 
 
 For example, here's how you can use `trailing_period` to calculate how the **Past 3 Months Percentage of Cancelled Orders** changes over time:
 
-import SampleCode from '@site/src/components/SampleCode';
-
-import { example1 } from './trailing_period.js'
-
 <SampleCode title="Past 3 Months Percentage of Cancelled Orders" rawResult={example1} />
 
 Note that, this is **not the same as the average of the percentage** of cancelled orders over the last 3 months, but rather the **same percentage metric** calculated on a **different time frame**. In this case, when Percentage of Cancelled Orders is defined as:
 
-$$
-\text{Cancelled \%} = \frac{\text{Count Cancelled Orders}} {\text{Count Orders}}
-$$
+```
+Cancelled % = Count Cancelled Orders / Count Orders
+```
 
 Then the Past 3 Months Percentage of Cancelled Orders is calculated as:
 
-$$
-\text{Past 3 Months Cancelled \%} = \frac{\text{Count Cancelled Orders in the last 3 months}} {\text{Count Orders in the last 3 months}}
-$$
+```
+Past 3 Months Cancelled % = Count Cancelled Orders in the last 3 months / Count Orders in the last 3 months
+```
 
 ## Frequently Asked Questions
 ### What happens if the visualization date grain is finer than the period specified in trailing_period?
 In that case, `trailing period` will calculate the metric over this time frame:
+
 $$
-\text{Current Period \textit{minus} N Period} \lt Date \le \text{Current Period}
+\text{Current Period} - \text{N Period} < \text{Date} \leq \text{Current Period}
 $$
+
+
 Examples:
 - Trailing 3 Months Metric displayed daily.
 <img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/trailing_period/daily_3_month_trailing.png" width="514"  height=" 322"/>

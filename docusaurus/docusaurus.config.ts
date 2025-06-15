@@ -1,31 +1,93 @@
-const path = require('path');
-const webpack = require('webpack');
-const math = require('remark-math');
-const katex = require('rehype-katex');
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+import path from 'path';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
-const PrismLight = require('./src/utils/prismLight');
-const PrismDark = require('./src/utils/prismDark');
+// const {default: remarkMath} = require('remark-math');
+// const {default: rehypeKatex} = require('rehype-katex');
 
-module.exports = {
+// import PrismLight from './src/utils/prismLight';
+// import PrismDark from './src/utils/prismDark';
+
+const config: Config = {
   title: 'Holistics Docs (4.0)',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
   url: 'https://docs.holistics.io',
   baseUrl: '/',
-  onBrokenLinks: 'throw',
   favicon: 'img/favicon.ico', //Tab Logo
   organizationName: 'holistics', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
+
+  onBrokenLinks: 'throw',
+  onBrokenMarkdownLinks: 'warn',
+
   scripts: [
-    {
-      src: '/js/tracking.js',
-      async: false,
-    },
+    { src: '/js/tracking.js', async: false, },
   ],
   stylesheets: [
     "https://fonts.googleapis.com/icon?family=Material+Icons",
+    {
+      href: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css',
+      type: 'text/css',
+      integrity: 'sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV',
+      crossorigin: 'anonymous',
+    },
   ],
+
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en'],
+  },
+
+  presets: [
+    // Classic (Docs)
+    [
+      'classic',
+      {
+        docs: {
+          sidebarPath: './sidebars.ts',
+          routeBasePath: '/',
+          remarkPlugins: [remarkMath],
+          rehypePlugins: [rehypeKatex],
+          // editUrl:
+          //   'https://github.com/holistics/docs/edit/master/website/',
+        },
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+        // googleAnalytics: {
+        //   trackingID: 'UA-47899822-3',
+        // },
+      } satisfies Preset.Options,
+    ],
+    // Redoc (API)
+    [
+      'redocusaurus',
+      {
+        specs: [
+          {
+            route: "/api",
+            spec: require.resolve('./static/api/v2.yml'),
+          },
+        ],
+        theme: {
+          redocOptions: {
+            hideDownloadButton: false,
+          },
+        },
+      },
+    ],
+  ],
+
   themeConfig: {
     // image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
+    colorMode: {
+      defaultMode: 'light',
+      disableSwitch: false,
+      respectPrefersColorScheme: false,
+    },
     hubspot: {
       accountId: 7231626,
     },
@@ -34,6 +96,9 @@ module.exports = {
       maxHeadingLevel: 6,
     },
     prism: {
+      // theme: PrismLight,
+      // darkTheme: PrismDark,
+      // additionalLanguages: ['ruby'],
       magicComments: [
         {
           className: 'theme-code-block-highlighted-line',
@@ -49,12 +114,8 @@ module.exports = {
           line: 'This will error',
         },
       ],
-      additionalLanguages: ['ruby'],
-      theme: PrismLight,
-      darkTheme: PrismDark,
     },
     algolia: {
-      // appId:  'BH4D9OD16A',
       appId:  'PP5H9OTYSP',
       apiKey: '4eb1529cca2ee74cfd5533fa0a7026f0',
       indexName: 'holistics',
@@ -171,73 +232,32 @@ module.exports = {
       copyright: `Copyright © ${new Date().getFullYear()} Holistics Software.`,
     },
   },
-  presets: [
-    [
-      '@docusaurus/preset-classic',
-      {
-        docs: {
-          sidebarPath: require.resolve('./sidebars.js'),
-          routeBasePath: '/',
-          remarkPlugins: [math],
-          rehypePlugins: [katex],
-          // editUrl:
-          //   'https://github.com/holistics/docs/edit/master/website/',
-        },
-        theme: {
-          customCss: require.resolve('./src/css/custom.css'),
-        },
-        // googleAnalytics: {
-        //   trackingID: 'UA-47899822-3',
-        // },
-      },
-    ],
-    [
-      "redocusaurus",
-      {
-        specs: [
-          {
-            route: "/api",
-            spec: require.resolve('./static/api/v2.yml'),
-          },
-        ],
-        theme: {
-          redocOptions: {
-            hideDownloadButton: false,
-          },
-        },
-      },
-    ],
-  ],
   plugins: [
     process.env.NODE_ENV === 'development' && require.resolve('./plugins/dev-redirects'),
     path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
-    [
-      require.resolve('./plugins/changelog/index.js'),
-      {
-        blogTitle: 'Release Notes',
-        blogDescription: 'Release Notes of Holistics.io',
-        blogSidebarCount: 'ALL',
-        blogSidebarTitle: 'Release Notes',
-        routeBasePath: 'release-notes',
-        showReadingTime: false,
-        postsPerPage: 'ALL',
-        archiveBasePath: null,
-        feedOptions: {
-          type: 'all',
-          title: 'Release Notes',
-          description: 'Release Notes of Holistics.io',
-          copyright: `Copyright © ${new Date().getFullYear()} Holistics Software. All rights reserved.`,
-          language: 'en',
-        },
-      },
-    ],
+    // 2025-06-15: Huy disable this temporarily
+    // [
+    //   require.resolve('./plugins/changelog/index.js'),
+    //   {
+    //     blogTitle: 'Release Notes',
+    //     blogDescription: 'Release Notes of Holistics.io',
+    //     blogSidebarCount: 'ALL',
+    //     blogSidebarTitle: 'Release Notes',
+    //     routeBasePath: 'release-notes',
+    //     showReadingTime: false,
+    //     postsPerPage: 'ALL',
+    //     archiveBasePath: null,
+    //     feedOptions: {
+    //       type: 'all',
+    //       title: 'Release Notes',
+    //       description: 'Release Notes of Holistics.io',
+    //       copyright: `Copyright © ${new Date().getFullYear()} Holistics Software. All rights reserved.`,
+    //       language: 'en',
+    //     },
+    //   },
+    // ],
     'docusaurus-plugin-hubspot',
-    [
-      path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'),
-      {
-        id: 'GTM-P8VLLZP',
-      }
-    ],
+    [ path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'), { id: 'GTM-P8VLLZP', } ],
     path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
     async function scrollSidebarIntoView(context, options) {
       return {
@@ -250,13 +270,6 @@ module.exports = {
       };
     },
   ].filter(Boolean),
-  stylesheets: [
-    {
-      href: 'https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css',
-      type: 'text/css',
-      integrity:
-        'sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM',
-      crossorigin: 'anonymous',
-    },
-  ],
 };
+
+export default config;

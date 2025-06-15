@@ -123,7 +123,7 @@ Yes we will be happy to provide you early access.
 
 Yes you can contact Janice or any of our team members to setup an intro call. We are also gathering interest on either a webinar (or recorded video) soon to share the key differences between Holistics 2.0 and 3.0.
 
-### How is Holistics 3.0 different from <name of BI vendor\> ?
+### How is Holistics 3.0 different from [name of BI vendor] ?
 
 Happy to share more details with you over a call, but in general - Holistics focus a lot
 on analytics workflows to make self-service analytics successful. Getting

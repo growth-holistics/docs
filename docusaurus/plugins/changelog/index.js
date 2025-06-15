@@ -22,13 +22,21 @@ async function ChangelogPlugin(context, options) {
   const blogPlugin = await pluginContentBlog.default(context, {
     ...options,
     path: generateDir,
-    id: 'release-notes',
+    id: 'changelog-plugin', // This needs to match the plugin name for imports
     blogListComponent: '@theme/ChangelogList',
     blogPostComponent: '@theme/ChangelogPage',
   });
   return {
     ...blogPlugin,
     name: 'changelog-plugin',
+    async createData(content) {
+      // Call the original createData method
+      if (blogPlugin.createData) {
+        return await blogPlugin.createData(content);
+      }
+      // If createData doesn't exist, return the content as-is
+      return content;
+    },
     async loadContent() {
       const content = await blogPlugin.loadContent();
       if (options.postsPerPage === 'ALL') {
@@ -58,6 +66,13 @@ async function ChangelogPlugin(context, options) {
 
         return path.join(pluginDataDirRoot, `${docuHash(aliasedPath)}.json`);
       };
+      
+      // Add webpack alias to fix import paths
+      config.resolve = config.resolve || {};
+      config.resolve.alias = config.resolve.alias || {};
+      config.resolve.alias['@site/.docusaurus/docusaurus-plugin-content-blog/changelog-plugin'] = 
+        path.join(context.generatedFilesDir, 'changelog-plugin', 'default');
+      
       return config;
     },
     getThemePath() {

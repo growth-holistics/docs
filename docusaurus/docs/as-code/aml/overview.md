@@ -48,29 +48,6 @@ Some common reporting use cases that can be solved easily with AML and AQL inclu
 Please visit our [Guides](/guides/) for more examples of how to leverage AML and AQL to answer your business questions.
 
 
-<!-- For an example of AML, switch to "Code Mode" tab below to see the equivalent AML code of a dataset: -->
-
-<!-- <Tabs defaultValue="visual"
-values={[
-  {label: "Visual Mode", value: 'visual'},
-  {label: "Code Mode", value: 'code'},
-]}>
-
-<TabItem value="visual">
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/modeling-list-view.png" width="913" height="947"/>
-
-</TabItem>
-
-<TabItem value="code">
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/modeling/modeling-code-view.png" width="913" height="606"/>
-
-</TabItem>
-
-</Tabs> -->
-
-
 
 ## Quick start
 

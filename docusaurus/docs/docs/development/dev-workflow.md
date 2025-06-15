@@ -19,7 +19,7 @@ In Holistics 4.0, the major update is the capability to implement software engin
 
 This documentation aims to guide you through the process of getting started with As-code, using tutorials for both the code-based interface and the GUI.
 
-<img alt="" title="" src="https://cdn.holistics.io/assets/workflow-diagram.png" width="2000" height="607" />
+![Workflow Diagram](https://cdn.holistics.io/assets/workflow-diagram.png)
 
 These are the basic steps of the development workflow in Holistics:
 
@@ -52,18 +52,7 @@ For more information about the two modes, please refer to [Mode & Deployment](/
 :::info
 For more information, please refer to [Data Model](/docs/data-model) doc
 :::
-<!-- Both of them consist of this metadata:
-``` jsx
-Model name { //name of the model
-  model_type: //"table" or "query"
-  label: //"label of the model"
-  description: //"description of the model"
-  model_owner: //"the owner's email"
-  data_source_name: //"name of the data source"
-}
-```
-<img alt="" title="" src="https://cdn.holistics.io/docs/get-started/metadata.png" width="982" height="464" />
--->
+
 There are two types of data model in Holistics 4.0: Table Model and Query Model.
 
 ### Table Model
@@ -102,7 +91,7 @@ values={[
   }
   ```
 
-<img src="https://cdn.holistics.io/docs/get-started/table-model-code.png" width="700" height="400"></img>
+![Table Model Code](https://cdn.holistics.io/docs/get-started/table-model-code.png)
 
   **Full example**:
 ```jsx
@@ -320,7 +309,7 @@ data_source_name: 'your_data_source'
 ```jsx
 models: [model_a, model_b, model_c]
 ```
-**Step 4**: Define the [relationship](/as-code/aml/relationship.md) among those models added in **step 3**.
+**Step 4**: Define the [relationship](/as-code/aml/relationship.mdx) among those models added in **step 3**.
 ```jsx
 relationships: [
   // define many-to-one relationship

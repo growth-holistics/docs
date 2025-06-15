@@ -35,9 +35,9 @@ You are free to modify the dataset and the models as you see fit, or using diffe
 ### Defining your first cross-model dimension
 Let's say you want to create a dimension that contains the actual value of each order item in the `order_items` model with the following definition:
 
-$$
-\text{item value} = \text{item quantity} \times \text{product price}
-$$
+```
+item value = item quantity × product price
+```
 
 Examining the `order_items` model, you will see that it only has a `quantity` column and a `product_id` column, and does not contain the price of the product. Thus, you need to somehow access the price of the corresponding product in the `products` model.
 
@@ -84,9 +84,9 @@ import { example1 } from './aql_cross_model_calculation.js';
 
 Similar to the previous example, let's say you want to create a metric to calculate the total value of all order items in the `order_items` model with the following definition:
 
-$$
-\text{total value} = \sum_{\text{item} \in \text{order items}} \text{item value}
-$$
+```
+total value = sum of all item values in order items
+```
 
 This time, since you already defined the relationship between the `order_items` model and the `products` model, you can simply use the [sum](/as-code/reference/aggregator-functions#sum) function to aggregate the `value` dimension you defined in the previous example.
 

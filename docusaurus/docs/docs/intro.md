@@ -1,6 +1,6 @@
 ---
 title: "Holistics Docs"
-slug: /docs/
+slug: '/docs/'
 sidebar_label: 'Introduction'
 description: "Define your BI logic as code. Go through proper review process. Check into Git version control."
 ---
@@ -10,9 +10,6 @@ Learn how to use Holistics to allow everyone in your organization to **get the b
 ## What is Holistics?
 
 Holistics is a **modern BI platform** that aims to **enable self-service data access for entire organization**.
-
-<!-- - Holistics enables non-technical users to build reports without bothering data teams
-- Holistics gives data teams full control over metric definitions, data security and data quality. -->
 
 In a nutshell: Holistics let data teams pre-define business metrics and data logic. Based on these predefined logic, business users perform self-service data exploration and build their own visualizations and reports.
 

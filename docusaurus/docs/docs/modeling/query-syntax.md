@@ -35,25 +35,34 @@ In SQL queries (mostly [Query Models](/docs/query-models.md)), instead of queryi
     </tr>
     <tr>
       <td><p>Refer to a model (with alias)</p></td>
-      <td><p><code>&#123;&#123; #model_name alias }}</code>
-        <br/>
-        (place alias inside the curly brackets)</p>
+      <td>
+        <p>
+          <code>\{\{ #model_name alias \}\}</code>
+          <br/>
+          (place alias inside the curly brackets)
+        </p>
       </td>
     </tr>
     <tr>
-      <td><p>Refer to a field (dimension or measure)</p>
+      <td>
+        <p>Refer to a field (dimension or measure)</p>
       </td>
       <td>
-      <p>
-        <code>&#123;&#123; #model_name.field_name &#125;&#125;</code><br/>
-                <code>&#123;&#123; #alias.field_name &#125;&#125;</code>
-      </p>
+        <p>
+          <code>\{\{ #model_name.field_name \}\}</code><br/>
+          <code>\{\{ #alias.field_name \}\}</code>
+        </p>
       </td>
     </tr>
     <tr>
-      <td><p>Get all fields</p>
+      <td>
+        Get all fields
       </td>
-      <td><p><code>&#123;&#123; #model_name.* }}</code></p>
+      <td>
+        <p>
+          <code>\{\{ #model_name.* \}\}</code><br/>
+          <code>\{\{ #alias.* \}\}</code>
+        </p>
       </td>
     </tr>
   </tbody>
@@ -80,7 +89,7 @@ Behind the scenes, our query engine will parse the syntaxes into a full, valid S
 It is **recommended** that you use models all the time for consistency and ensure dependency between SQL models.
 
 
-### {{#THIS.field}} syntax usage
+### `{{#THIS.field}}` syntax usage
 
 :::info
 This syntax is only available in Holistics 3.0.
@@ -92,7 +101,7 @@ When defining custom dimensions or measures, to refer to a dimension or measure 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/modeling/syntax/model-field.png" width="912" height="591" />
 
-### {{#SOURCE.column_name}} syntax usage
+### `{{#SOURCE.column_name}}` syntax usage
 
 :::info
 This syntax is mostly used to create [4.0 Field definitions](/as-code/aml/field).

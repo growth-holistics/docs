@@ -358,7 +358,7 @@ img {
 }
 
 
-.navbar__logo img{
+.navbar__logo img {
   border: none
 }
 
@@ -394,6 +394,11 @@ button.menu__caret:before {
 
 article {
   padding: 0 16px;
+}
+
+article img {
+  height: auto !important;
+  max-width: 100%;
 }
 
 /*

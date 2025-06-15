@@ -65,22 +65,22 @@ Below is the default list of job queues and their default worker count. This is 
   <tr>
     <td>Default</td>
     <td>20</td>
-    <td>1. Create/Update Custom Field
-    <br/>2. Refresh Models and Dependant Models
-    </td>
+    <td>1. Create/Update Custom Field<br/>2. Refresh Models and Dependant Models</td>
   </tr>
   <tr>
     <td>Adhoc Query</td>
     <td>5</td>
-    <td>1. Adhoc SQL executions
-      <br/>2. Dataset explorations
+    <td>
+      1. Adhoc SQL executions<br/>
+      2. Dataset explorations
     </td>
   </tr>
   <tr>
     <td>Filter</td>
     <td>3</td>
-    <td>1. Filter suggestion
-      <br/> 2. Process filter in Dashboard
+    <td>
+      1. Filter suggestion<br/>
+      2. Process filter in Dashboard
     </td>
   </tr>
   <tr>
@@ -111,8 +111,9 @@ Below is the default list of job queues and their default worker count. This is 
   <tr>
     <td>Data Source</td>
     <td>15</td>
-    <td>1. Test Data Source connection
-      <br/>2. Synchronize database schema
+    <td>
+      1. Test Data Source connection<br/>
+      2. Synchronize database schema
     </td>
   </tr>
   <tr>
@@ -128,9 +129,10 @@ Below is the default list of job queues and their default worker count. This is 
   <tr>
     <td>Validate</td>
     <td>5</td>
-    <td>1. Validate Table Structure in Data Transform 
-    <br/>2. Validate Query in Data Transform
-    <br/>3. Preview Data Transform
+    <td>
+      1. Validate Table Structure in Data Transform <br/>
+      2. Validate Query in Data Transform <br/>
+      3. Preview Data Transform
     </td>
   </tr>
 </tbody>
@@ -148,9 +150,10 @@ Below is the default list of job queues and their default worker count. This is 
   <tr>
     <td>Embed</td>
     <td>0</td>
-    <td>1. Execute Embedded Dashboard Widget/Report  
-      <br/>2. Export Embedded Dashboard
-      <br/>3. Export Embedded Dashboard Widget/Report
+    <td>
+      1. Execute Embedded Dashboard Widget/Report <br/>
+      2. Export Embedded Dashboard <br/>
+      3. Export Embedded Dashboard Widget/Report
     </td>
   </tr>
 </tbody>
@@ -206,28 +209,32 @@ Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>creat
 
    <tr>
     <td><b>Success</b></td>
-    <td>  If the job runs successfully, it will have <b>success</b> status.
+    <td>  
+      If the job runs successfully, it will have <b>success</b> status.
     </td>
     <td><code>success</code></td>
   </tr>
 
   <tr>
     <td><b>Failure</b></td>
-    <td>   If the job runs unsuccessfully, it will have <b>failure</b> status.
+    <td>   
+      If the job runs unsuccessfully, it will have <b>failure</b> status.
     </td>
     <td><code>failure</code></td>
   </tr>
 
    <tr>
     <td><b>Cancelling</b></td>
-    <td>   While a job is running, if you manually cancel the job, it will have <b>cancelling</b> status.
+    <td>   
+      While a job is running, if you manually cancel the job, it will have <b>cancelling</b> status.
     </td>
     <td><code>canceling</code></td>
   </tr>
 
   <tr>
     <td><b>Cancelled</b></td>
-    <td>If the job is cancelled successfully, it will have <b>cancelled</b> status.
+    <td>
+      If the job is cancelled successfully, it will have <b>cancelled</b> status.
     </td>
     <td><code>cancelled</code></td>
   </tr>

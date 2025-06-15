@@ -5,7 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-const vs = require('prism-react-renderer/themes/vsLight');
+const {themes} = require('prism-react-renderer');
+const vs = themes.vsLight;
 
 const baseTheme = vs;
 

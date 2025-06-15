@@ -24,7 +24,7 @@ On the top of the screen you will see the toggle between Production and Developm
 
 For more information, please refer to the dedicated [Development & Production modes](/docs/development/dev-prod-mode) document.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-toggle-modes.png" width="2046" height="794"/>
+![Studio Toggle Modes](https://cdn.holistics.io/docs/studio/studio-toggle-modes.png)
 
 
 ### Current working branch
@@ -33,7 +33,7 @@ Right next to the Production - Development toggle is the working branch selector
 
 For more information, please refer to the dedicated [Branch Management](/docs/git-version-control/branch-management#create-branch) document.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-branches.png" width="70%"/>
+![Studio Branches](https://cdn.holistics.io/docs/studio/studio-branches.png)
 
 
 ### Code action button
@@ -58,7 +58,7 @@ When you first click on the **Development** page on the header, you are greeted 
 
 Two main panels of this screen are the **navigation tree** on the left, and the **file content viewer** on the right. Depending on which file type you clicked on, the content viewer will have a different view. For example, this is the screen when you are viewing a Dataset file:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-explore-dataset.png" width="3024" height="1556"/>
+![Studio Explore Dataset](https://cdn.holistics.io/docs/studio/studio-explore-dataset.png)
 
 
 ### Project Settings
@@ -67,7 +67,7 @@ Project Settings is the next item on the leftmost bar of your workspace.
 
 Project Settings screen is where you manage high level settings for your AML Project. For now, the only setting is to link/unlink your current AML Project with an external Git provider, like GitHub or GitLab. For more details, please refer to the dedicated [External Git](/docs/git-version-control/external-git) document.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-settings.png" width="2114" height="730"/>
+![Studio Settings](https://cdn.holistics.io/docs/studio/studio-settings.png)
 
 
 ### Source Control
@@ -82,7 +82,7 @@ The Source Control screen is where you perform high-level operations with your c
 
 For more details about each operation, please refer to the dedicated docs.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-source-control.png" width="3024" height="946"/>
+![Studio Source Control](https://cdn.holistics.io/docs/studio/studio-source-control.png)
 
 
 ## Working with files in Development workspace
@@ -100,7 +100,7 @@ Orders@Master.model.aml
 However, it is good practice to follow a simple file name convention. Normally we recommend using `snake_case` for all file names.
 
 :::caution Allowed characters in file name
-- Any Unicode characters except: NUL, \, /, :, *, ?, ", <, >, |
+- Any Unicode characters except: `NUL`, `\`, `/`, `:`, `*`, `?`, `"`, `<`, `>`, `|`
 - No space character at the start or the end of the name
 - No period (.) at the end of the name
 :::
@@ -186,12 +186,12 @@ values={[
     {label: "Visual mode", value: '2.0'},
 ]}>
 <TabItem value = "1.0">
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-view-code.png" width="3024" height="1554"/>
+![Studio View Code](https://cdn.holistics.io/docs/studio/studio-view-code.png)
 
 </TabItem>
 
 <TabItem value = "2.0">
-<img alt="" title="" src="https://cdn.holistics.io/docs/studio/studio-view-visual.png" width="3024" height="1556"/>
+![Studio View Visual](https://cdn.holistics.io/docs/studio/studio-view-visual.png)
 
 </TabItem>
 

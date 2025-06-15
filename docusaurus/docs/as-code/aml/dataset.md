@@ -26,7 +26,7 @@ The following section will list all current dataset parameters.
 
 Parameter name                              | Description
 --------------                              | ------------
-import                                      | Add other files to the current dataset file (Deprecated in AML 2.0)
+[import](/as-code/aml/import)               | Add other files to the current dataset file (Deprecated in AML 2.0)
 dataset                                     | Specify the dataset's unique name in the workspace
 label                                       | Specifies how the dataset will appear in the Ready-to-explore Dataset
 description                                 | Add dataset description
@@ -120,9 +120,6 @@ Dataset simple_dataset {
 ```
 **Example dataset UI**
 
-<img alt="dataset-aml" title="" src="https://cdn.holistics.io/docs/dataset/dataset-aml.png" width="1273" height="978" />
-
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/dataset-view/dataset-view.png" width="1920" height="1080" /> -->
+![Dataset AML](https://cdn.holistics.io/docs/dataset/dataset-aml.png)
 
 

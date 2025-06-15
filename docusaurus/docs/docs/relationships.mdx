@@ -3,15 +3,13 @@ title: "Build relationships"
 description: "Holistics's relationships feature visualizes connections between your data"
 ---
 
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Data Model in Holistics](/docs/data-model)
 - [Dimensions and Measures of a Data Model](model-fields)
 :::
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import Admonition from '@theme/Admonition';
 
 Once you've created your data models, you can specify **how they should be linked together** by setting up Relationships.
 
@@ -19,7 +17,6 @@ This step is needed for Holistics to build the right SQL query when you combine 
 
 
 ## Creating Relationship
-
 
 :::info
 Please refer to [AML Relationship](/as-code/aml/relationship) to learn more about all available parameters and their example usage.
@@ -35,11 +32,10 @@ This option is only available inside a **[Dataset](/docs/datasets)**
 
 The generated AML syntax will be like below:
 
+
 ```typescript
 Dataset ecommerce {
-
   ...
-
   models: [
     orders,
     users,
@@ -50,7 +46,6 @@ Dataset ecommerce {
     cities,
     param_model
   ]
-
   relationships: [
     relationship(order_items.order_id > orders.id, true),
     relationship(order_items.product_id > products.id, true),
@@ -60,7 +55,6 @@ Dataset ecommerce {
     relationship(users.city_id > cities.id, true),
     relationship(cities.country_code > countries.code, true)
   ]
-
 }
 ```
 
@@ -70,7 +64,7 @@ For more details, please refer to [Relationship in Dataset](/docs/datasets/datas
 
 You can define the relationship in a model file or [define the relationship as a separate file](/as-code/aml/relationship#defining-reusable-relationship).
 
-```typescript
+```tsx
 //Relationship defined in relationship file: relationships.aml
 
 Relationship order_items_products {
@@ -160,27 +154,6 @@ To join these two models, you will need a `products_merchants` junction model:
 
 After that, you are good to explore datasets with those 3 data models.
 
-<!--
-The query for this junction model would look like this:
-```sql
-select
-    p.id as product_id
-    , p.name as product_name
-    , p.price
-    , m.name as merchant_name
-    , m.address as merchant_address
-from products_merchants pm
-left join products p on pm.product_id = p.id
-left join merchants m on pm.merchant_id = m.id
-```
-
-For example, you have already added foreign keys for your tables (Users, Orders, Order Items, Products).
-
-<img alt="" title="" src="https://cdn.holistics.io/v3/relationships/fk.png" width="1820" height="342" />
-
-If you create table models from those tables, we will rely on the foreign keys (FK) to apply relationships accordingly.
-
-<img alt="" title="" src="https://cdn.holistics.io/v3/relationships/rls-list.png" width="1266" height="222" /> -->
 
 ## Common got-chas
 

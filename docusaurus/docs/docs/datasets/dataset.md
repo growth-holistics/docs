@@ -55,7 +55,8 @@ In general, a dataset has the following components:
 
 Putting together, a dataset definition has the following form: 
 
-<details ><summary><b>Dataset definition</b></summary>
+<details>
+  <summary><b>Dataset definition</b></summary>
 
 ```jsx
 // demo_ecommerce.dataset.aml
