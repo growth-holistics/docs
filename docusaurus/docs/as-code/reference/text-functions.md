@@ -32,7 +32,8 @@ find(text, substring)
 
 **Description**
 
-Returns the 1-based index of the first occurrence of a substring within a text string. Returns 0 if the substring is not found.
+Returns the position of the first occurrence of a substring within a text string.
+The returned position is a positive number starting from 1. Returns 0 if the substring is not found.
 
 **Aliases**
 
@@ -118,7 +119,11 @@ mid(text, start, length)
 
 **Description**
 
-Extracts a substring of a specified length from a text string, starting at a given position (1-based).
+Extracts a substring of a specified length from a text string, starting at a given position.
+
+* `text`: the text string
+* `start`: the position where the extraction starts. It must be a positive number. The first position in the text is 1.
+* `length`: the (maximum) length of the substring
 
 **Return type**
 
@@ -388,7 +393,7 @@ regexp_extract('Product123.3', '(\\d+)\\.\\d+', group: 1) // Returns '123'
 
 - `text`: The text string to search within
 - `regex`: The regular expression pattern to match (exact regex syntax depends on the database)
-- `occurrence` (optional): The occurrence of the matching pattern to extract (1-based index)
+- `occurrence` (optional): The position of the occurrence to return. E.g. `1` means return the **first** occurrence that matches the regex.
 - `group` (optional): The capture group to extract from the matched occurrence (BigQuery does not support this)
 - `flags` (optional): Flags to modify the behavior of the regular expression matching (supported flags depend on the database)
 
@@ -517,7 +522,8 @@ split_part(text, delimiter, part_number)
 
 **Description**
 
-Splits a text string into parts based on a delimiter and returns the specified part (1-based).
+Splits a text string into parts based on a delimiter and returns the specified part.
+`part_number` is the number of the part to return, starting from 1. It must be a positive number.
 
 **Return type**
 
@@ -536,5 +542,4 @@ split_part('Hello World', ' ', 1)  // Returns 'Hello'
 **Notes**
 
 This function is not supported in the following databases:
-
-- SQL Server
+- Microsoft SQL Server
