@@ -5,9 +5,16 @@ redirects:
   # NOTICE:
   # Please add new redirects at the end of the doc.
   # To test locally, reload web server upon adding new redirects.
+  
+  # 2025-06 Restructure "Build Dashboard" section
+  - src: /docs/canvas-dashboard/intro
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard
+
+  - src: /docs/dashboards
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard
 
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
-    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard
 
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
@@ -1359,3 +1366,7 @@ redirects:
   # Jun 11, 2025: Redirect to the new Canal Engine doc
   - src: /docs/performance/holistics-canal
     dst: /docs/performance/canal-engine
+
+  # Jun 16, 2025: Redirect to the correct dashboard overview doc
+  - src: /docs/canvas-dashboard/intro
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard
