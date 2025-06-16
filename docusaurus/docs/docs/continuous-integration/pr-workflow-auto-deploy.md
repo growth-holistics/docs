@@ -19,45 +19,108 @@ This step is essential to ensure no downtime and maintain code quality in the pr
 
 ## How to setup PR Workflow in Holistics
 
-![](https://media.holistics.io/0gt6s0-pr-highlevel-flow.png)
+:::info Notes
+Holistics uses a [**GitHub Personal Access Token**](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) to:
+- Create Pull Requests in your repository
+- Monitor PR status (open, closed, or merged)
+- Enable necessary actions based on PR status
+
+You can use either:
+- Personal Access Token (Classic)
+- Fine-grained Access Token
+:::
 
 ### Prerequisites
 
-- You have connected to your GitHub or GitLab repository to Holistics.
-- You have admin permission to the repository that you have connected to Holistics.
+- You have [connected to your GitHub repository](/docs/git-version-control/external-git) to Holistics.
+- You have **admin permission** to the repository that you have connected to Holistics.
 
-### Step 1: Enable PR Workflow for your organization
+### Step 1: Enable PR workflow for your organization 
 
-* Navigate to **Settings** > **Project Settings** > **Enable PR Workflow**.
-* Toggle on **Enable PR Workflow** button.
-* You will then be prompted to add the **GitHub Access Token**.
-    * Go to GitHub Settings > Developer settings > Personal access tokens > Fine-grained tokens (or you can visit [this link from GitHub](https://github.com/settings/personal-access-tokens))
-    * Add Create new token 
-    * Set the expiration date for your token:
-        * <img alt="" title="" src="https://media.holistics.io/r447tn-github-token-expire-date.png" width="220" height="80" />
-        * Holistics PR Workflow cannot function properly if the token is expired. So make sure to set the expiration date for your token to be far enough in the future.
-        * 5 days before the token expires, you will see the inapp warning banner in Holistics.
-            ![](https://media.holistics.io/xb0oh6-token-expire-warning.png)
-    * Select the Repository that you have connected to Holistics
-    * Set up Repository permissions:
-        * `Pull requests: Read only` -> this is necessary for Holistics to create Pull Request in your repository from Holistics
-        * `Webhooks: Read and Write` -> this is necessary for Holistics to check PR Status and set up Auto-Publish workflow
-    * Click on **Generate token**
-    * Copy the token and paste it in the Holistics dialog
+1. Navigate to **Settings** > **Project Settings** > **Enable PR Workflow**.
+2. Toggle on **Enable PR Workflow** button.
+3. You will then be prompted to add the **GitHub Access Token**.
 
-### Step 2: Go back to Holistics, make changes, and create a PR
+### Step 2: Create GitHub access token
+
+<Tabs defaultValue="pat"
+values={[
+  {label: "Using Personal Access Token (Classic)", value: 'pat'},
+  {label: "Using Fine-grained Access Token", value: 'fine-grained'}
+]}>
+
+<TabItem value="pat">
+
+:::danger Important information
+Before creating a Personal Access Token (Classic), ensure that:
+* You have **admin or owner access** to the repository. [Learn more about repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
+* Your organization has **enabled Personal Access Tokens**. [Learn more about organization settings](https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise#restricting-access-by-personal-access-tokens)
+:::
+
+1. **Go to `GitHub Settings > Developer settings > Personal access tokens > Token (Classic)` and create new token (or you can visit [this link from GitHub](https://github.com/settings/tokens/new))**
+    ![](https://media.holistics.io/cd5917d2-pat-classic.png)
+2. **Set the expiration date for your token (we recommend 90 days)**:
+    * <img alt="" title="" src="https://media.holistics.io/ff73c65e-expired-date.png" width="220" height="80" />
+    * Holistics PR Workflow cannot function properly if the token is expired. So make sure to set the expiration date for your token to be far enough in the future.
+    * 5 days before the token expires, you will see the inapp warning banner in Holistics.
+        ![](https://media.holistics.io/xb0oh6-token-expire-warning.png)
+3. **Select scopes for your token** 
+    * repo 
+        * repo:status
+        * public_repo
+    * admin:repo_hook
+        * write:repo_hook
+        * read:repo_hook
+
+    ![](https://media.holistics.io/a53bd98b-scopes.png)
+4. **Click on Generate token**
+5. **Copy the token** and **paste it in the Holistics dialog**
+
+</TabItem>
+
+<TabItem value="fine-grained">
+
+:::danger Important information
+Before creating a Fine-grained Access Token, ensure that:
+* You have **admin or owner access** to the repository. [Learn more about repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
+* Your organization has **enabled Fine-grained Access Tokens**. You may need approval from your organization owner before submitting the token. [Learn more about organization settings](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization#managing-fine-grained-personal-access-token-requests)
+:::
+
+1. **Go to `GitHub Settings > Developer settings > Personal access tokens > Fine-grained tokens` and create new token (or you can visit [this link from GitHub](https://github.com/settings/personal-access-tokens/new))**
+    ![](https://media.holistics.io/1b539912-fine-grain.png)
+2. **Select the correct `resource owner` of your repository**
+    * <img alt="" title="" src="https://media.holistics.io/14d5f42c-resource-owner.png" width="220" height="80" />
+3. **Set the expiration date for your token (we recommend 90 days)**:
+    * <img alt="" title="" src="https://media.holistics.io/ff73c65e-expired-date.png" width="220" height="80" />
+    * Holistics PR Workflow cannot function properly if the token is expired. So make sure to set the expiration date for your token to be far enough in the future.
+    * 5 days before the token expires, you will see the inapp warning banner in Holistics.
+        ![](https://media.holistics.io/xb0oh6-token-expire-warning.png)
+4. **Select the Repository that you have connected to Holistics**
+    ![](https://media.holistics.io/b28f1371-select-repo.png)
+5. **Set up Repository permissions**:
+    * `Pull requests: Read only` -> this is necessary for Holistics to create Pull Request in your repository from Holistics
+    * `Webhooks: Read and Write` -> this is necessary for Holistics to check PR Status and set up Auto-Publish workflow
+    * <VideoPlayer src="https://media.holistics.io/c84a9039-fine-grain-token-permission.mp4" />
+6. **Click on `Generate token`**
+7. **Copy the token and paste it in the Holistics dialog**
+
+</TabItem>
+
+</Tabs>
+
+### Step 3: Go back to Holistics, make changes, and create a PR
 
 * Make changes to your files in Development Workspace. And then Commit 
 * Click on **Create PR** button in the top right corner
 * After that, you will be redirected to GitHub to create a PR.
 * Once the PR is created, back in Holistics, you will see the PR status has been updated in Holistics with `Open status`.
 
-### Step 3: Review, update, and approve the PR
+### Step 4: Review, update, and approve the PR
 
 * Once the PR is created, other people can review your PR and make comments.
 * In the meantime, you can make changes to your PR in Holistics.
 
-### Step 4: Publish the PR
+### Step 5: Publish the PR
 
 * Once the PR is approved and merged to `master` branch, the changes will be published to production automatically.
 * If somehow the Publish process failed, you can try to publish it manually by clicking on **Publish** button in Holistics.

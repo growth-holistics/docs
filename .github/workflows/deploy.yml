@@ -1,0 +1,129 @@
+name: Lint, Build, and Deploy Pipeline
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  check_http_string:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check HTTP string
+        run: bash ./docusaurus/script/check_http_string.sh
+
+  build:
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '16.14.2'
+          cache: 'yarn'
+          cache-dependency-path: 'docusaurus/yarn.lock'
+
+      - name: Install dependencies
+        run: yarn install
+        working-directory: ./docusaurus
+
+      - name: Build docs
+        run: yarn build
+        working-directory: ./docusaurus
+
+  lint:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install yamllint
+        run: pip3 install yamllint~=1.25.0
+
+      - name: Check rewrite rules
+        run: yamllint ./docusaurus/redirects.yml
+
+  build_and_publish_docker:
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    needs: [build, lint, check_http_string]
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    environment: production
+    env:
+      CI_REGISTRY_IMAGE: registry.gitlab.com/holistics/holistics-docs
+      CI_CIRCLECI_IMAGE_NAME: holistics-docs
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Load secret
+        id: op-load-secret
+        uses: 1password/load-secrets-action@971116bbffed9bfe57bd55447317d56fbc7a6a81 # ratchet:1password/load-secrets-action@v1
+        with:
+          export-env: false
+        env:
+          OP_ACCOUNT: ${{ secrets.OP_ACCOUNT }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          DOCKER_USERNAME: "op://github-action-holistics-team/docker-gitlab-registry/username"
+          DOCKER_PASSWORD: "op://github-action-holistics-team/docker-gitlab-registry/password"
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ steps.op-load-secret.outputs.DOCKER_USERNAME }}
+          password: ${{ steps.op-load-secret.outputs.DOCKER_PASSWORD }}
+
+      - name: Set up blacksmith build-push-action
+        uses: useblacksmith/build-push-action@v1
+        with:
+          context: .
+          push: true
+          tags: $CI_REGISTRY_IMAGE/$CI_CIRCLECI_IMAGE_NAME:${{ github.sha }}
+
+  # TODO: add a step to deploy to k8s
+  # deploy_k8s:
+  #   runs-on: blacksmith-2vcpu-ubuntu-2404
+  #   needs: [build_and_publish_docker]
+  #   if: github.ref == 'refs/heads/master'
+  #   environment: production
+  #   env:
+  #     CI_REGISTRY_IMAGE: registry.gitlab.com/holistics/holistics-docs
+  #     CI_CIRCLECI_IMAGE_NAME: holistics-docs
+  #   steps:
+  #     - name: Setup Python
+  #       uses: actions/setup-python@v4
+  #       with:
+  #         python-version: '3.12'
+
+  #     - name: Install awxkit
+  #       run: pip3 install awxkit
+
+  #     - name: Prepare extra variables
+  #       run: |
+  #         export GH_COMMIT_ID="${{ github.sha }}"
+  #         export GH_COMMIT_ID_SHORT="${GH_COMMIT_ID:0:7}"
+  #         export GH_USERNAME="${{ github.actor }}"
+  #         echo "git_repo_branch: '${GH_COMMIT_ID_SHORT}'" >> extra_vars.yml
+  #         echo "slack_custom_message: 'GitHub Actions: Site updated to ${GH_COMMIT_ID_SHORT} by ${GH_USERNAME}'" >> extra_vars.yml
+  #         echo "docker_image_name: '${CI_REGISTRY_IMAGE}/${CI_CIRCLECI_IMAGE_NAME}'" >> extra_vars.yml
+
+  #     - name: Load secret
+  #       id: op-load-secret
+  #       uses: 1password/load-secrets-action@971116bbffed9bfe57bd55447317d56fbc7a6a81 # ratchet:1password/load-secrets-action@v1
+  #       with:
+  #         export-env: false
+  #       env:
+  #         OP_ACCOUNT: ${{ secrets.OP_ACCOUNT }}
+  #         OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+  #         TOWER_HOST: "op://github-action-holistics-team/holistics-awx/TOWER_HOST"
+  #         TOWER_OAUTH_TOKEN: "op://github-action-holistics-team/holistics-awx/TOWER_OAUTH_TOKEN"

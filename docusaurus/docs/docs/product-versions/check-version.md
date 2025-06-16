@@ -1,9 +1,10 @@
 ---
-title: "What's My Current Version?"
+title: "What's my current version?"
+sidebar_label: "What's my current version?"
 description: "Learn how to check your current Holistics version"
 ---
 :::info Note
-If you signed up from March 2024 onwards, you are on our latest version 4.0.
+If you signed up from March 2024 onwards, you are by default on our latest version 4.0.
 [Product versions](/docs/product-versions/overview.md).
 :::
 Click the <span style= {{ verticalAlign: "middle" }} class="material-icons">

@@ -11,6 +11,8 @@ This feature is under development and will be coming soon!
 
 Have you created [ad-hoc fields](/docs/ad-hoc-fields) in your dashboards or Dataset Explore that turned out to be valuable for your team? Instead of recreating these fields multiple times, you can promote them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
 
+![](https://media.holistics.io/6quf2u-field-promotion-development.png)
+
 Field Promotion allows you to transform your proven ad-hoc calculations into reusable dataset fields, making them easily accessible across all dashboards and reports.
 
 <figure class='video-container'>
@@ -19,6 +21,14 @@ Field Promotion allows you to transform your proven ad-hoc calculations into reu
 
 ## How to Promote Ad-hoc Fields
 
-Analysts can define within a report an ad-hoc metric that leverages existing metrics and dimensions. They can promote this ad-hoc metric to a dataset metric easily.
+When you create an ad-hoc field in a report that you want to reuse, you can easily promote it to become a permanent dataset field. Here's how:
 
-![](https://media.holistics.io/6quf2u-field-promotion-development.png)
+1. Create an ad-hoc field in your report using existing dataset metrics and dimensions
+2. Click the `...` menu next to the ad-hoc field
+3. Select "Promote" to convert it into a permanent dataset field
+
+Once promoted, you can use this field across all your dashboards and reports.
+
+For more information about the **Difference between Ad-hoc Fields and Dataset Fields**, you can refer to [our doc here](/docs/ad-hoc-fields#how-to-distinguish-between-ad-hoc-fields-and-dataset-fields)
+
+![](https://media.holistics.io/9434a221-promote-ad-hoc.png)
