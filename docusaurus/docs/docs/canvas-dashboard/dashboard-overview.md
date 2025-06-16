@@ -13,6 +13,8 @@ Dashboards help you create interactive data presentations that let you tell comp
 
 The dashboard is made up of modular units called [**Building blocks**](#building-blocks) arranged inside the [**Dashboard editor**](#dashboard-editor). Think of them like Lego blocks, and your editor is the base board, with these blocks sitting on top.
 
+<img alt="canvas-dashboard-thumbnail" title="canvas-dashboard-thumbnail" src="https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png" />
+
 ### Type of Dashboards
 
 There are two types of dashboards in Holistics:
