@@ -184,7 +184,10 @@ module.exports = {
           //   'https://github.com/holistics/docs/edit/master/website/',
         },
         theme: {
-          customCss: require.resolve('./src/css/custom.css'),
+          customCss: [
+            require.resolve('./src/css/custom.css'),
+            require.resolve('./src/css/sidebar.css'),
+          ],
         },
         // googleAnalytics: {
         //   trackingID: 'UA-47899822-3',
