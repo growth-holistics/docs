@@ -1363,3 +1363,6 @@ redirects:
   - src: /guides/filter-by-measure
     dst: /docs/filters
 
+  # Jun 16, 2025: Redirect to the correct dashboard overview doc
+  - src: /docs/canvas-dashboard/intro
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard

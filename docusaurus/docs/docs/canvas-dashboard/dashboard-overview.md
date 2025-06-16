@@ -3,29 +3,27 @@ title: "Dashboard overview"
 description: "Currently, we have Canvas Dashboard and Quick Dashboard co-exists. This document introduce the key difference that makes them "
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: /docs/dashboard-overview
+toc_max_heading_level: 2
+sidebar_label: Dashboard
 ---
 
 ## Introduction
 
 Dashboards help you create interactive data presentations that let you tell compelling stories with your data or paint a bigger picture of your organization.
 
-<!-- ### Understand the concept -->
-
-The dashboard is made up of modular units called **building blocks** arranged inside the **editor**. Think of them like Lego blocks, and your editor is the base board, with these blocks sitting on top.
+The dashboard is made up of modular units called [**Building blocks**](#building-blocks) arranged inside the [**Dashboard editor**](#dashboard-editor). Think of them like Lego blocks, and your editor is the base board, with these blocks sitting on top.
 
 ### Type of Dashboards
 
 There are two types of dashboards in Holistics:
 
-- **Canvas Dashboard** (Recommended): A flexible canvas that generates code underneath the hood for analysts to easily maintain and scale your dashboard.
-- **Quick Dashboard** (Legacy): A simple, built for solo analysis, suitable when you need an ad-hoc report.
-
-### Which dashboard to use
+- **Canvas Dashboard**: A flexible canvas that generates code underneath the hood for analysts to easily maintain and scale your dashboard.
+- **Quick Dashboard**: A simple, built for solo analysis, suitable when you need an ad-hoc report.
 
 <table style={{width: '100%', tableLayout: 'auto'}}>
   <thead>
     <tr>
-      <th>Criteria</th>
+      <th></th>
       <th style={{width: '40%'}}>Canvas Dashboard (Recommended) </th>
       <th style={{width: '40%'}}>Quick Dashboard (Legacy)</th>
     </tr>
@@ -34,17 +32,17 @@ There are two types of dashboards in Holistics:
     <tr>
       <td style={{fontWeight: 'bold' }} >Purpose</td>
       <td>Build dashboards that scale and apply to teams, organizations</td>
-      <td>Solo exploring data or creating ad hoc reports</td>
+      <td>Create ad hoc data explorations and reports</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Layout & Customization</td>
-      <td>Support multiple tabs, customized themes, and mobile-friendly</td>
-      <td>Single tab, and auto-layout</td>
+      <td>Support multiple tabs, pixel-perfect layout, customizable themes, and mobile-friendly</td>
+      <td>Support single tab, and auto-layout</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Collaboration</td>
-      <td>Has Code editor and Visual editor, with dedicated development workflow to ensure changes are reviewed</td>
-      <td>Edit and directly push to production</td>
+      <td>Has dedicated development workflow to ensure changes are reviewed</td>
+      <td>Changes applies automatically</td>
     </tr>
     <tr>
       <td style={{fontWeight: 'bold' }}>Version control</td>
@@ -54,14 +52,21 @@ There are two types of dashboards in Holistics:
   </tbody>
 </table>
 
-For detailed comparison, refer to this part [Compare Canvas Dashboard and Quick Dashboard](#compare-canvas-dashboard-and-quick-dashboard)
-## Editor Tour
+For detailed comparison, please refer to [Compare Canvas Dashboard and Quick Dashboard](#whats-the-difference-between-canvas-dashboard-and-quick-dashboard)
 
-Editor is where you would be editing and viewing your dashboard. Depending on the types of dashboards you are choosing, the editor will be different.
+## Dashboard editor
 
-### Canvas Dashboard Editor
+Dashboard editor is where you would be editing and viewing your dashboard. Depending on the types of dashboards you are choosing, the editor will be different.
 
-The Canvas Dashboard workspace is where you build your dashboards. It offers a seamless transition between a familiar drag-and-drop visual editor and a powerful code editor for programmatic creation.
+<Tabs defaultValue="canvas"
+values={[
+  {label: "Canvas Dashboard", value: 'canvas'},
+  {label: "Quick Dashboard", value: 'quick'},
+]}>
+
+<TabItem value="canvas">
+<p></p>
+The Canvas Dashboard editor is where you build your dashboards. It offers a seamless transition between a familiar drag-and-drop visual editor and a powerful code editor for programmatic creation.
 <img alt="canvas-dashboard-editor" title="canvas-dashboard-editor" src="https://media.holistics.io/1e046c55-canvas-dashboard-editor.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
 1. **Edit modes toggle:** Change to your preferred editor mode, including Code, Dual, or Visual.
@@ -73,17 +78,24 @@ The Canvas Dashboard workspace is where you build your dashboards. It offers a s
 7. **Zoom control:** Configure the zoom level.
 8. **Block’s context menu:** When clicking on a block, a context menu appears on the top left corner of that block. It contains settings and operations relating to the selected block.
 
-### Quick Dashboard Editor
+</TabItem>
 
+<TabItem value="quick">
+<p></p>
 <img alt="quick-dashboard-editor" title="quick-dashboard-editor" src="https://media.holistics.io/0d033b62-quick-dashboard-editor.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-1. **Main Workspace:** The main area to build the dashboard and apply interactive controls.
+1. **Main editor:** The main area to build the dashboard and apply interactive controls.
 2. **Settings & Deliver data:** Edit dashboard time zones, cache, other preferences, and deliver dashboard with export and shareable link.
 3. **Convert to Canvas:** Create another version in Canvas Dashboard. You will now have two dashboards: the original Quick Dashboard and the new Canvas Dashboard.
 
-## Building Blocks
+</TabItem>
 
-Building blocks are the Legos that sit on top of your workspace. There are three analytics block types: [Text](#text-block), [Visualization](#visualization-block), and [Interactive Controls](#interactive-control-block) (such as Filters, Period Comparisons, and Date Drills). Together, these blocks allow you to present, engage with, and enhance the context of your data robustly.
+</Tabs>
+
+
+## Building blocks
+
+Building blocks are the Legos that sit on top of your workspace. Analytics blocks include: [Text](#text-block), [Visualization](#visualization-block), and [Interactive Controls](#interactive-control-block) (such as Filters, Period Comparisons, and Date Drills). Together, these blocks allow you to present, engage with, and enhance the context of your data robustly.
 
 ### Text Block
 
@@ -118,19 +130,19 @@ Reused Blocks let you define a single “main block” and reference it in many 
 
 For more information, you can refer to [Reused blocks](/docs/reused-blocks).
 
-## FAQ
+## FAQs
 
-<h3> How can we get access to the Canvas Dashboard?</h3>
+### How can we get access to the Canvas Dashboard?
 
 The canvas dashboard is only available on Version 4.0. To get access to this kind of dashboard, you can [migrate to our 4.0 version](/as-code/3.0-to-4.0-migration).
 
-<h3> What would happen to my existing dashboards if I migrate from version 3.0 to 4.0 to get Canvas Dashboard?</h3>
+### What would happen to my existing dashboards if I migrate from version 3.0 to 4.0 to get Canvas Dashboard?
 
 There will be no changes. Version 4.0 supports both Canvas Dashboard and Quick Dashboards, so your existing dashboards will continue to work as expected.
 
 However, we strongly recommend that you convert to Canvas Dashboard to unlock all of the as-code editing, greater flexibility, and advanced customization.
 
-<h3> When will Quick Dashboard be deprecated, and what happens next?</h3>
+### When will Quick Dashboard be deprecated, and what happens next?
 
 While there is currently no finalized plan, we are considering the end of 2025 as the earliest potential timeframe for deprecating Quick Dashboard.
 
@@ -138,22 +150,20 @@ We will provide customers with at least 6 months’ advance notice before any de
 
 _Last updated: Jun 2025_
 
-<h3 id = "how-to-generate-a-canvas-dashboard-from-a-quick-dashboard"> How to generate a Canvas Dashboard from a Quick Dashboard? </h3>
+### How to generate a Canvas Dashboard from a Quick Dashboard?
 
-**Prerequisites**
-
-- Available on Version 4.0.
-- To make changes on both the Development and Reporting environments, you must be an Admin, Analyst.
-- If you are an Explorer, you can only make changes to Reporting if you meet both conditions:
-  - An Admin has enabled the “Allow direct Dashboard Editing in Reporting” option.
-  - You have been granted the “Edit” permission for the current quick dashboard.
-
-**How-to**
-
-Open an existing Quick Dashboard and click on `Generate Canvas Dashboard`, and click on `Generate`. A new dashboard is created in Development.
-:::info
-The existing Quick Dashboard will not be affected by this process. You will now have two dashboards: the original Quick Dashboard and the new Canvas Dashboard.
+:::info Prerequisites
+- Available in Holistics Version 4.0.
+- Requires Admin or Analyst permissions
 :::
+
+Follow these steps:
+* Open your existing Quick Dashboard
+* Click **Generate Canvas Dashboard**
+* Click **Generate**
+
+A new Canvas Dashboard will be created in Development mode.
+Your original Quick Dashboard remains unchanged. You'll now have both the original Quick Dashboard and the new Canvas Dashboard as separate entities.
 
 <video src="https://media.holistics.io/038494e7-generate-canvas-dashboard-from-quick-dashboard.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
@@ -161,7 +171,7 @@ The existing Quick Dashboard will not be affected by this process. You will now 
   and watch it with your favorite video player!
 </video>
 
-<h3 id="compare-canvas-dashboard-and-quick-dashboard">What’s the difference between Canvas Dashboard and Quick Dashboard?</h3>
+### What’s the difference between Canvas Dashboard and Quick Dashboard?
 
 <table style={{width: '100%', tableLayout: 'auto'}}>
   <thead>
