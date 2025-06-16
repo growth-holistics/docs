@@ -55,7 +55,7 @@ values={[
 
 </Tabs>
 
-You can also create a dashboard when exploring dataset. For more details, refer to [Explore & create dashboard](/docs/canvas-dashboard/create-edit-canvas-dashboard/create-data-exploration-dashboard)
+You can also create a dashboard when exploring dataset. For more details, refer to [Create dashboard from dataset exploration](/docs/create-data-exploration-dashboard)
 
 ### Editor tour
 

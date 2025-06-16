@@ -1,15 +1,15 @@
 ---
-title: "Create dashboard when exploring dataset"
+title: "Create dashboard from dataset exploration"
 description: "Users sometimes begin by exploring the dataset. Only after gaining some insights, they start having the need to save these explorations. Our document currently doesn’t expose this route to users, so this document aims to guide users on how to 'Create a dashboard from dataset exploration'."
 # image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: /docs/create-data-exploration-dashboard
-sidebar_label: Create a dashboard from dataset exploration
+sidebar_label: Create dashboard from dataset exploration
 ---
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 * [Dashboard Overview](/docs/dashboard-overview)
-* [Create a dashboard](/docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard)
+* [Create a dashboard](/docs/create-a-dashboard)
 :::
 
 ## Introduction

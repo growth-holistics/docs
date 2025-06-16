@@ -39,7 +39,7 @@ In Holistics, users can create a Canvas Dashboard from:
 Analytics blocks are components that make up the dashboard, including:
 
 * **Text Blocks:** Markdown-supported blocks where you can create headings, buttons, and embedding images, videos, or diagrams. See [Text Block](/docs/canvas-dashboard/text-block).
-* **Visualization Blocks:** Add basic visualization from the Holistics library or customize your charts. See [Visualizations](/docs/visualization).
+* **Visualization Blocks:** Add basic visualization from the Holistics library or customize your charts. See [Visualizations](/docs/visualizations/).
 * **Interactive Controls:** Includes [Filter](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills) to explore data from multiple angles and uncover deeper insights.
 
 To add Analytics Blocks, you can access the toolbar to drag and drop blocks into the dashboard. 
