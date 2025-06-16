@@ -256,6 +256,7 @@ module.exports = {
             { type: "doc", id: "docs/datasets/dataset" },
             { type: "doc", id: "docs/datasets/dataset-relationships" },
             { type: "doc", id: "docs/datasets/custom-views" },
+            { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dataset Dimensions" },
           ],
         },
         {
@@ -269,7 +270,6 @@ module.exports = {
             "as-code/amql/metrics-by-example"
           ]
         },
-        { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dataset Dimensions" },
         'docs/data-exploration',
         {
           type: "category",
@@ -354,7 +354,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Analytic functions",
+          label: "Analytic Functions",
           items: [
             "docs/reporting/period-comparison",
             "docs/running-total",
@@ -364,6 +364,7 @@ module.exports = {
             "docs/reference-line",
           ],
         },
+        { type: "doc", id: "docs/ai/index" },
         {
           type: "category",
           label: "Date & Time",
@@ -385,10 +386,69 @@ module.exports = {
             "docs/faqs/fan-out-issue",
           ]
         },
-        { type: "doc", id: "docs/ai/index" }
+        { 
+          type: "category", 
+          label: "Best Practices", 
+          items: [
+            {
+              type: "category",
+              label: "Modeling best practices",
+              link: { type: "doc", id: "best-practices/modeling/intro" },
+              items: [
+                "guides/using-date-dim-model",
+                "best-practices/modeling/organize-project",
+                "best-practices/modeling/design-models",
+                "best-practices/modeling/write-transform",
+                "best-practices/modeling/meaning-name",
+              ],
+            },
+            "docs/datasets/best-practices",
+            "best-practices/dashboard",
+        
+          ]
+        },    
       ]
     },
     
+    { type: "category",
+      label: "Authentication & Access Control",
+      collapsible: false,
+      items: [
+        {
+          type: "category",
+          label: "Authentication",
+          items: [
+            "docs/user-authentication",
+            "docs/two-factor-authentication",
+            {
+              type: "category",
+              label: "SAML/SSO Authentication",
+              items: [
+                "docs/authentication/sso/index",
+                "docs/authentication/sso/okta",
+                "docs/authentication/sso/azure-active-directory",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Access Control",
+          items: [
+            "docs/permission-system",
+            "docs/user-types",
+            "docs/user-attributes",
+            "docs/workspaces",
+            "docs/access-control/row-level-permission",
+            "docs/access-control/row-level-permission-as-code",
+            "docs/access-control/column-level-permission",
+            "docs/access-control/date-based-access-control",
+            "docs/restrict-access-by-ip",
+            "guides/using-user-attributes-in-aml",
+          ],
+        },
+      ]
+    },
     {
       type: "category",
       label: "Development Workflow", 
@@ -526,28 +586,6 @@ module.exports = {
       ]
     },
 
-    { 
-      type: "category", 
-      label: "Best Practices", 
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Modeling best practices",
-          link: { type: "doc", id: "best-practices/modeling/intro" },
-          items: [
-            "guides/using-date-dim-model",
-            "best-practices/modeling/organize-project",
-            "best-practices/modeling/design-models",
-            "best-practices/modeling/write-transform",
-            "best-practices/modeling/meaning-name",
-          ],
-        },
-        "docs/datasets/best-practices",
-        "best-practices/dashboard",
-    
-      ]
-    },
 
 
     // ===== Sharing Data =====
@@ -681,7 +719,7 @@ module.exports = {
         { type: "doc", id: "docs/embedded-analytics/index", },
         {
           type: "category",
-          label: "Single-dashboard embedding",
+          label: "Single-dashboard Embedding",
           items: [
             { type: "doc", id: "docs/embedded-analytics/single-dashboard/intro", },
             {
@@ -697,7 +735,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Portal embedding",
+          label: "Portal Embedding",
           items: [
             { type: "doc", id: "docs/embedded-analytics/embed-portal/intro", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
@@ -734,11 +772,11 @@ module.exports = {
 
         {
           type: "category",
-          label: "Data processing agreement",
+          label: "Data Processing Agreement",
           items: [
             "docs/security-compliance/data-processing-agreement",
-            { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject matter" },
-            { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security measures" },
+            { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
+            { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
             { type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors" },
           ],
         },
@@ -755,40 +793,7 @@ module.exports = {
       items: [
         {
           type: "category",
-          label: "Authentication",
-          items: [
-            "docs/user-authentication",
-            "docs/two-factor-authentication",
-            {
-              type: "category",
-              label: "SAML/SSO authentication",
-              items: [
-                "docs/authentication/sso/index",
-                "docs/authentication/sso/okta",
-                "docs/authentication/sso/azure-active-directory",
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Access control",
-          items: [
-            "docs/permission-system",
-            "docs/user-types",
-            "docs/user-attributes",
-            "docs/workspaces",
-            "docs/access-control/row-level-permission",
-            "docs/access-control/row-level-permission-as-code",
-            "docs/access-control/column-level-permission",
-            "docs/access-control/date-based-access-control",
-            "docs/restrict-access-by-ip",
-            "guides/using-user-attributes-in-aml",
-          ],
-        },
-        {
-          type: "category",
-          label: "Administration settings",
+          label: "Administration Settings",
           items: [
             "docs/settings",
             "docs/user-management",
@@ -811,7 +816,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Billing & subscriptions",
+          label: "Billing & Subscriptions",
           items: [
             "docs/billing-and-subscriptions/subscribe-to-a-plan",
             "docs/billing-and-subscriptions/manage-subscription",
@@ -821,7 +826,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Customer support",
+          label: "Customer Support",
           items: [
             "docs/customer-support/support-sla",
             "docs/customer-support/support-tips",
@@ -849,7 +854,7 @@ module.exports = {
             [
               {
                 type: "category",
-                label: "Holistics expression (Legacy)",
+                label: "Holistics Expression (Legacy)",
                 items: [
                   "docs/expression/intro",
                   "docs/expression/aggregator-functions",

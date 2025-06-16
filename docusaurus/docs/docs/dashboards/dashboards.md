@@ -1,5 +1,5 @@
 ---
-title: Create Quick Dashboard
+title: "Quick Dashboards"
 slug: /docs/dashboards
 ---
 
