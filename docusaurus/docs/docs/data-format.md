@@ -1,5 +1,5 @@
 ---
-title: "Data formats"
+title: "Data Formats"
 description: "Holistics offers formatting options for custom display needs. Users set data format in visualization or data modeling layer for flexible data presentation"
 ---
 :::tip Knowledge Checkpoint

@@ -74,19 +74,19 @@ module.exports = {
               items: [
                 "docs/from-others/looker/index",
                 { type: "doc", id: "docs/from-others/looker/conceptual-differences" },
-                { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration quickstart" },
+                { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration Quickstart" },
                 {
-                  type: "category", label: "Migration details",
+                  type: "category", label: "Migrating Objects",
                   items: [
-                    { type: "doc", id: "docs/from-others/looker/views-migration", label: "Migrating view" },
-                    { type: "doc", id: "docs/from-others/looker/dimension-migration", label: "Migrating dimension" },
-                    { type: "doc", id: "docs/from-others/looker/measure-migration", label: "Migrating measure" },
-                    { type: "doc", id: "docs/from-others/looker/model-migration", label: "Migrating model" },
-                    { type: "doc", id: "docs/from-others/looker/explore-migration", label: "Migrating explore" },
-                    { type: "doc", id: "docs/from-others/looker/dashboard-migration", label: "Migrating dashboard" },
+                    { type: "doc", id: "docs/from-others/looker/views-migration", label: "Migrating View" },
+                    { type: "doc", id: "docs/from-others/looker/dimension-migration", label: "Migrating Dimension" },
+                    { type: "doc", id: "docs/from-others/looker/measure-migration", label: "Migrating Measure" },
+                    { type: "doc", id: "docs/from-others/looker/model-migration", label: "Migrating Model" },
+                    { type: "doc", id: "docs/from-others/looker/explore-migration", label: "Migrating Explore" },
+                    { type: "doc", id: "docs/from-others/looker/dashboard-migration", label: "Migrating Dashboard" },
                   ],
                 },
-                { type: "doc", id: "docs/from-others/looker/migration-tool", label: "Migration tool" },
+                { type: "doc", id: "docs/from-others/looker/migration-tool", label: "Migration Assistant Tool" },
                 // "docs/from-others/from-tableau",
               ],
             }
@@ -133,7 +133,7 @@ module.exports = {
                 { type: "doc", id: "docs/connect/connect", label: "Quickstart" },
                 {
                   type: "category",
-                  label: "Direct connection",
+                  label: "Direct Connection",
                   link: { type: "doc", id: "docs/connect/connect-direct" },
                   items: [
                     "docs/connect/ip-whitelisting",
@@ -148,7 +148,7 @@ module.exports = {
             { type: "doc", id: "docs/connect/databases-supported" },
             {
               type: "category",
-              label: "DB-specific guides",
+              label: "DB-specific Guides",
               items: [
                 "docs/connect/databases/amazon-athena",
                 "docs/connect/databases/azure-mssql",
@@ -210,38 +210,38 @@ module.exports = {
             },
             {
               type: "category",
-              label: "Connection settings",
+              label: "Connection Settings",
               link: {
                 type: "generated-index",
                 slug: "/docs/connect/settings",
               },
               items: [
-                { type: "doc", id: "docs/connect/query-timeout", label: "Query timeout" },
+                { type: "doc", id: "docs/connect/query-timeout", label: "Query Timeout" },
                 { type: "doc", id: "docs/connect/settings/enable-holistics-canal" },
               ],
             },
-            { type: "doc", id: "docs/data-source-management", label: "Connection management" },
+            { type: "doc", id: "docs/data-source-management", label: "Connection Management" },
           ],
         },
         {
           type: "category",
-          label: "Build data models",
+          label: "Build Data Models",
           link: { type: "doc", id: "docs/data-model" },
           items: [
             { type: "doc", id: "docs/data-model" },
-            { type: "doc", id: "docs/table-models", label: "Table models" },
-            { type: "doc", id: "docs/query-models", label: "Query models" },
-            { type: "doc", id: "docs/model-fields", label: "Dimensions & measures" },
+            { type: "doc", id: "docs/table-models", label: "Table Models" },
+            { type: "doc", id: "docs/query-models", label: "Query Models" },
+            { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
             {
               type: "category",
-              label: "Parameter fields",
+              label: "Parameter Fields",
               link: { type: "doc", id: "docs/modeling/param-fields" },
               items: [
-                { type: "doc", id: "docs/modeling/param-fields", label: "Parameter fields" },
-                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic query model" },
-                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic dimension selection" },
-                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic metric selection" },
-                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic explore conditions" },
+                { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
+                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Models" },
+                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
+                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
+                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
               ]
             },
             { type: "doc", id: "docs/data-types", label: "Data types" },
@@ -250,7 +250,7 @@ module.exports = {
         "docs/relationships",
         {
           type: "category",
-          label: "Build datasets",
+          label: "Build Datasets",
           link: { type: "doc", id: "docs/datasets/dataset" },
           items: [
             { type: "doc", id: "docs/datasets/dataset" },
@@ -260,7 +260,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Build metrics",
+          label: "Build Metrics",
           items: [
             "docs/modeling/what-is-a-metric",
             "docs/modeling/metrics-in-datasets",
@@ -269,16 +269,16 @@ module.exports = {
             "as-code/amql/metrics-by-example"
           ]
         },
-        { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build dataset dimensions" },
+        { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dataset Dimensions" },
         'docs/data-exploration',
         {
           type: "category",
-          label: "Build dashboards",
+          label: "Build Dashboards",
           items: [
             "docs/canvas-dashboard/intro",
             {
               type: "category",
-              label: "Create & edit",
+              label: "Create & Edit",
               items: [
                 "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
                 "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
@@ -317,13 +317,13 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Work with filters",
+          label: "Work with Filters",
           items: [
             "docs/filters/index",
             "docs/filters/field-filters",
             {
               type: "category",
-              label: "Manual filters",
+              label: "Manual Filters",
               items: [
                 "docs/filters/text-filters",
                 "docs/filters/number-filters",
@@ -341,7 +341,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Interact with dashboard",
+          label: "Interact with Dashboard",
           items: [
             "docs/interactions/interact-with-canvas-dashboard",
             "docs/interactions/view-underlying-data",
@@ -366,7 +366,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Date & time",
+          label: "Date & Time",
           items: [
             "docs/datetimes/timezones",
             "docs/datetimes/database-setup-for-timezones",
@@ -377,7 +377,7 @@ module.exports = {
         { type: "doc", id: "docs/data-format" },
         {
           type: "category",
-          label: "Advanced topics",
+          label: "Advanced Topics",
           items: [
             { type: "doc", id: "docs/modeling/persistence", label: "Model persistence" },
             { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle path ambiguity" },
@@ -396,7 +396,7 @@ module.exports = {
       items: [
         {
           type: "category",
-          label: "Version control",
+          label: "Version Control",
           items: [
             { type: "doc", id: "docs/git-version-control/index", label: "Version control with Git" },
             { type: "doc", id: "docs/git-version-control/external-git" },
@@ -409,25 +409,25 @@ module.exports = {
           type: "category",
           label: "Development",
           items: [
-            { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic data sources" },
-            { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic schemas" },
-            { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic environment" },
+            { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
+            { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
+            { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environments" },
           ]
         },
-        { type: "doc", id: "docs/development/code-search", label: "Code search" },
+        { type: "doc", id: "docs/development/code-search", label: "Code Search" },
         {
           type: "category",
-          label: "Validation / testing",
+          label: "Validation / Testing",
           items: [
-            { type: "doc", id: "docs/development/reporting-validation", label: "Reporting validation" },
-            { type: "doc", id: "docs/git-version-control/code-review", label: "Code review" },
+            { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
+            { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review" },
           ]
         },
         {
           type: "category",
-          label: "Publish to production",
+          label: "Publish to Production",
           items: [
-            { type: "doc", id: "docs/development/dev-prod-mode", label: "Code deployment" }
+            { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" }
           ]
         },
         {
@@ -452,7 +452,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "dbt integration",
+          label: "dbt Integration",
           link: { type: "doc", id: "docs/dbt-integration/index" },
           items: [
             "docs/dbt-integration/index",

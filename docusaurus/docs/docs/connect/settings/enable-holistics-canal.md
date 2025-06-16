@@ -1,5 +1,5 @@
 ---
-title: "Enable Holistics Canal"
+title: "Enable Canal Engine"
 id: enable-holistics-canal
 description: "Enable Holistics Canal - Fast Connector and Caching Engine - for your Data Connection"
 ---
