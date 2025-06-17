@@ -170,7 +170,7 @@ The following Looker features don't have direct equivalents in Holistics:
 - `suggest_dimension`
 - `suggest_explore`
 - `tags`
-- `drill_fields` -> will be supported in the future ([learn more](/docs/interactions/drill-down))
+- `drill_fields` -> will be supported in the future ([learn more](/docs/interactions/break-down))
 
 
 ### Best Practices
