@@ -1,5 +1,5 @@
 ---
-title: "Create quick dashboard"
+title: "Create Quick Dashboard"
 description: "Dashboard 3.0 is now called Quick Dashboard."
 # slug: /docs/dashboards
 ---

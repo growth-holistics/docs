@@ -274,19 +274,25 @@ module.exports = {
         {
           type: "category",
           label: "Build Dashboards",
+          link: { type: "doc", id: "docs/canvas-dashboard/dashboard-overview" },
           items: [
-            "docs/canvas-dashboard/intro",
+            "docs/canvas-dashboard/dashboard-overview",
             {
               type: "category",
-              label: "Create & Edit",
+              label: "Create & edit dashboards",
               items: [
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
+                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard",
+                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard",
+                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard",
+                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-data-exploration-dashboard",
+                // "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
+                // "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
+                // "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
+                // "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
               ],
             },
             "docs/canvas-dashboard/text-block",
+            "docs/reused-blocks",
             {
               type: "category",
               label: "Themes",
@@ -300,8 +306,7 @@ module.exports = {
             "docs/actions",
             'docs/ad-hoc-fields',
             'docs/modeling/field-promotion',
-            "docs/reused-blocks",
-            "docs/dashboards/dashboards",
+            // "docs/dashboards/dashboards",
             {
               type: "category",
               label: "Guides",
