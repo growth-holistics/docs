@@ -3,7 +3,7 @@ title: "Create a dashboard"
 description: "Currently, the dashboard creation flow s separated into multiple documentations without an overview to expose what are the available options. Therefore, this document aims to guide users on which route to take."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: /docs/create-a-dashboard
-sidebar_label: Create a dashboard
+sidebar_label: Overview
 ---
 
 :::tip Knowledge Checkpoint

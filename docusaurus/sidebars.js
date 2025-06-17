@@ -279,7 +279,8 @@ module.exports = {
             "docs/canvas-dashboard/dashboard-overview",
             {
               type: "category",
-              label: "Create & edit dashboards",
+              label: "Create Dashboards",
+              link: { type: "doc", id: "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard" },
               items: [
                 "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard",
                 "docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard",
