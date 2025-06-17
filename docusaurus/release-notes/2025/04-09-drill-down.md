@@ -11,7 +11,7 @@ Drill Down allows users to easily explore a data value across specific dimension
 
 
 <video width="100%" height="240" controls autoplay autoplay="autoplay" loop>
-      <source src="http://media.holistics.io/6h4ga0-drill-down.mp4" type="video/mp4" />
+      <source src="https://media.holistics.io/6h4ga0-drill-down.mp4" type="video/mp4" />
     </video>
 
 Supported visualizations include: 

@@ -89,7 +89,7 @@ const VideoPlayer = ({ src, width, height, muted = true, loop = true, autoPlay =
         onClick={handleExpand}
         aria-label="Expand video"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
           <path d="M3 3h7v2H5v5H3V3m11 0h7v7h-2V5h-5V3m5 11h2v7h-7v-2h5v-5m-14 0h2v5h5v2H3v-7z"/>
         </svg>
         Expand
@@ -105,7 +105,7 @@ const VideoPlayer = ({ src, width, height, muted = true, loop = true, autoPlay =
                 aria-label="Close video (Esc)"
                 title="Close video (Esc)"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
                 </svg>
                 Close
