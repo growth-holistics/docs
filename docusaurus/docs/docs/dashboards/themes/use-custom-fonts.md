@@ -8,7 +8,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 
 ## Overview
 
-[Themes in Canvas Dashboard](/docs/canvas-dashboard/themes/dashboard-themes) allow you to customize the look and feel of your dashboards, including the fonts used for various text elements. This guide will show you how to use both web-safe fonts and custom fonts to give your dashboards a unique appearance.
+[Themes in Canvas Dashboard](/docs/dashboards/themes/index.md) allow you to customize the look and feel of your dashboards, including the fonts used for various text elements. This guide will show you how to use both web-safe fonts and custom fonts to give your dashboards a unique appearance.
 
 In this guide, you'll learn:
 - How to use web-safe fonts

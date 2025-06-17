@@ -1,10 +1,9 @@
 ---
-title: "Dashboard overview"
+title: "Dashboards"
 description: "Currently, we have Canvas Dashboard and Quick Dashboard co-exists. This document introduce the key difference that makes them "
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
-slug: /docs/dashboard-overview
+slug: /docs/dashboards/
 toc_max_heading_level: 3
-sidebar_label: Dashboard
 ---
 
 ## Introduction

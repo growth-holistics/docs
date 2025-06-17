@@ -1,24 +1,15 @@
 ---
 title: "Create dashboard from dataset exploration"
 description: "Users sometimes begin by exploring the dataset. Only after gaining some insights, they start having the need to save these explorations. Our document currently doesn’t expose this route to users, so this document aims to guide users on how to 'Create a dashboard from dataset exploration'."
-# image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
-slug: /docs/create-data-exploration-dashboard
-sidebar_label: Create dashboard from dataset exploration
+slug: /docs/dashboards/create-from-exploration
+sidebar_label: Create dashboard from exploration
 ---
-
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-* [Dashboard Overview](/docs/dashboard-overview)
-* [Create a dashboard](/docs/create-a-dashboard)
-:::
 
 ## Introduction
 
-To understand the data characteristics, you can visualize different dimensions, measures, and metrics from the dataset. As you [explore data](/docs/data-exploration), you will have the options to save these visualizations — either by adding them to an existing dashboard or by creating a new one.
+As you [self-serve explore data](/docs/data-exploration), you can save these visualizations into dashboards. This guide walks you through how to **create a new dashboard during the exploration process.**
 
-This guide walks you through how to **create a new dashboard during the exploration process.**
-
-### Quick recap
+## Quick recap
 
 As a quick recap, Holistics has two environments:
 

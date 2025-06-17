@@ -274,18 +274,17 @@ module.exports = {
         {
           type: "category",
           label: "Build Dashboards",
-          link: { type: "doc", id: "docs/canvas-dashboard/dashboard-overview" },
+          link: { type: "doc", id: "docs/canvas-dashboard/index" },
           items: [
-            "docs/canvas-dashboard/dashboard-overview",
+            "docs/canvas-dashboard/index",
             {
               type: "category",
-              label: "Create Dashboards",
-              link: { type: "doc", id: "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard" },
+              label: "Create & Edit",
               items: [
                 "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard",
                 "docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard",
                 "docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard",
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-data-exploration-dashboard",
+                "docs/dashboards/create-from-exploration",
                 // "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
                 // "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
                 // "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
@@ -297,10 +296,10 @@ module.exports = {
             {
               type: "category",
               label: "Themes",
-              link: { type: "doc", id: "docs/canvas-dashboard/themes/dashboard-themes" },
+              link: { type: "doc", id: "docs/dashboards/themes/index" },
               items: [
-                "docs/canvas-dashboard/themes/dashboard-themes",
-                "docs/canvas-dashboard/themes/use-custom-fonts",
+                "docs/dashboards/themes/index",
+                "docs/dashboards/themes/use-custom-fonts",
               ],
             },
             "docs/canvas-dashboard/mobile-responsive",
