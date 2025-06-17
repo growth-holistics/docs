@@ -441,9 +441,63 @@ module.exports = {
             },
             "docs/datasets/best-practices",
             "best-practices/dashboard",
-        
           ]
-        },    
+        },   
+        { 
+          type: "category", 
+          label: "Popular Use Cases", 
+          items: [
+            {
+              type: "category",
+              label: "Time-based calculations",
+              items: [
+                "as-code/guides/aql-moving-average",
+                "as-code/guides/aql-period-comparison",
+                "as-code/guides/aql-cohort-retention",
+                "as-code/guides/aql-cumulative-metrics",
+                // "guides/point-in-time-report",
+              ]
+            },
+            {
+              type: "category",
+              label: "Non and semi-additive metrics",
+              items: [
+                "docs/modeling/non-additive-metrics",
+                "as-code/guides/aql-semi-additive-calculation",
+              ]
+        
+            },
+            {
+              type: "category",
+              label: "Multiple-aggregation metrics",
+              items: [
+                "as-code/guides/aql-percent-of-total",
+                "as-code/guides/aql-nested-aggregation",
+                "as-code/guides/aql-rank",
+              ]
+            },
+    
+            {
+              type: "category",
+              label: "Analytics reusability use cases",
+              items: [
+                "as-code/aml/reusability-guide",
+                "as-code/guides/const-reuse-sql-definitions",
+                "as-code/guides/extend-role-playing-dimension",
+                "as-code/guides/extend-metric-store",
+                "as-code/guides/extend-reuse-modify-expose-data",
+                "as-code/guides/extend-reuse-modify-values",
+                "as-code/guides/extend-create-new-models-on-the-fly",
+                "docs/canvas-dashboard/build-similar-dashboards",
+                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+              ],
+            },
+            "guides/setting-goal-metric-in-holistics",
+            "guides/adding-annotations-to-charts",
+            "as-code/guides/aql-customer-order-frequency",
+            
+          ]
+        }, 
       ]
     },
     
@@ -566,62 +620,7 @@ module.exports = {
     
 
     // ===== Use Cases =====
-    { 
-      type: "category", 
-      label: "Use Cases", 
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Time-based calculations",
-          items: [
-            "as-code/guides/aql-moving-average",
-            "as-code/guides/aql-period-comparison",
-            "as-code/guides/aql-cohort-retention",
-            "as-code/guides/aql-cumulative-metrics",
-            // "guides/point-in-time-report",
-          ]
-        },
-        {
-          type: "category",
-          label: "Non and semi-additive metrics",
-          items: [
-            "docs/modeling/non-additive-metrics",
-            "as-code/guides/aql-semi-additive-calculation",
-          ]
-    
-        },
-        {
-          type: "category",
-          label: "Multiple-aggregation metrics",
-          items: [
-            "as-code/guides/aql-percent-of-total",
-            "as-code/guides/aql-nested-aggregation",
-            "as-code/guides/aql-rank",
-          ]
-        },
 
-        {
-          type: "category",
-          label: "Analytics reusability use cases",
-          items: [
-            "as-code/aml/reusability-guide",
-            "as-code/guides/const-reuse-sql-definitions",
-            "as-code/guides/extend-role-playing-dimension",
-            "as-code/guides/extend-metric-store",
-            "as-code/guides/extend-reuse-modify-expose-data",
-            "as-code/guides/extend-reuse-modify-values",
-            "as-code/guides/extend-create-new-models-on-the-fly",
-            "docs/canvas-dashboard/build-similar-dashboards",
-            "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-          ],
-        },
-        "guides/setting-goal-metric-in-holistics",
-        "guides/adding-annotations-to-charts",
-        "as-code/guides/aql-customer-order-frequency",
-        
-      ]
-    },
     { 
       type: "category",
       collapsible: false,
