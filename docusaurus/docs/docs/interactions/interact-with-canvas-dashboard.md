@@ -12,11 +12,6 @@ You can view all applied controls on the dashboard footer.
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/interact-canvas-dashboard.gif" width="2000" height="607" />
 
-## Export Dashboard
-
-You can download your dashboard as a static PNG/PDF snapshot or set a schedule to deliver the snapshot regularly to you. Please refer to the [Data Export](/docs/delivery/export-data) for more details.
-
-<img alt="reporting-export-dashboard" title="reporting-export-dashboard" src="https://cdn.holistics.io/product/reporting-export-dashboard-20241016-327.png" width="413" height="324" />
 
 ## Share Dashboard
 

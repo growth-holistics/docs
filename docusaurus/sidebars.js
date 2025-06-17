@@ -356,6 +356,39 @@ module.exports = {
             "docs/interactions/date-drills",
           ],
         },
+        { 
+          type: "category",
+          label: "Sharing Data",
+          items: [
+            { type: "doc", id: "docs/delivery/export-data", },
+            { type: "doc", id: "docs/delivery/shareable-links", },
+            { type: "doc", id: "docs/delivery/public-embedding", },
+            {
+              type: "category",
+              label: "External Destinations",
+              link: {
+                type: "generated-index",
+                slug: "/docs/delivery/external",
+              },
+              items: [
+                "docs/delivery/email-schedules",
+                "docs/delivery/slack-schedules",
+                "docs/delivery/google-sheets",
+                "docs/delivery/sftp-schedules",
+                "docs/delivery/notify-failed-deliveries",
+              ],
+            },
+            {
+              type: "category",
+              label: "Data Alerts",
+              link: { type: "doc", id: "docs/delivery/data-alert"},
+              items: [
+                { type: "doc", id: "docs/delivery/data-alert", },
+                { type: "doc", id: "docs/delivery/webhook" },
+              ]
+            },
+          ]
+        },    
         {
           type: "category",
           label: "Analytic Functions",
@@ -589,45 +622,6 @@ module.exports = {
         
       ]
     },
-
-
-
-    // ===== Sharing Data =====
-    { 
-      type: "category",
-      label: "Sharing Data",
-      collapsible: false,
-      items: [
-        { type: "doc", id: "docs/delivery/export-data", },
-        { type: "doc", id: "docs/delivery/shareable-links", },
-        { type: "doc", id: "docs/delivery/public-embedding", },
-        {
-          type: "category",
-          label: "External destinations",
-          link: {
-            type: "generated-index",
-            slug: "/docs/delivery/external",
-          },
-          items: [
-            "docs/delivery/email-schedules",
-            "docs/delivery/slack-schedules",
-            "docs/delivery/google-sheets",
-            "docs/delivery/sftp-schedules",
-            "docs/delivery/notify-failed-deliveries",
-          ],
-        },
-        {
-          type: "category", label: "Data alerts",
-          items: [
-            { type: "doc", id: "docs/delivery/data-alert", },
-            { type: "doc", id: "docs/delivery/webhook" },
-          ]
-        },
-      ]
-    },
-    
-
-
     { 
       type: "category",
       collapsible: false,
