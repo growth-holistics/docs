@@ -495,7 +495,7 @@ module.exports = {
           type: "category",
           label: "Version Control",
           items: [
-            { type: "doc", id: "docs/git-version-control/index", label: "Version control with Git" },
+            { type: "doc", id: "docs/git-version-control/index", label: "Version Control with Git" },
             { type: "doc", id: "docs/git-version-control/external-git" },
             { type: "doc", id: "docs/git-version-control/branch-management" },
             { type: "doc", id: "docs/git-version-control/version-restore" },
@@ -681,7 +681,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Aggregate awareness",
+          label: "Aggregate Awareness",
           link: {
             type: "doc",
             id: "docs/aggregate-awareness/overview",
