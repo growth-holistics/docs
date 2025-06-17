@@ -204,7 +204,7 @@ The following Looker features don't have direct equivalents in Holistics:
 | `dimension_group` | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/interactions/date-drills) <br/>- [Date Part](/docs/datetimes/date-parts) <br/>- [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) |
 | **Action and Linking Parameters** | | | |
 | `action` | Creates clickable actions on dimension values | ✔️ (partial) | Holistics [Actions](/docs/actions) <hr/> Note: Holistics Actions can only be defined in Dashboard layer |
-| `drill_fields` | Specifies fields to show when drilling into dimension | 🛠️ (will support soon) | Holistics [Drill Down](/docs/interactions/drill-down) |
+| `drill_fields` | Specifies fields to show when drilling into dimension | 🛠️ (will support soon) | Holistics [Drill Down](/docs/interactions/break-down) |
 | `tags` | Adds text that can be passed to other applications | ❌ | No direct equivalent |
 | `link` | Creates links to other Looker content or external URLs | ✅ | Can be solved with Holistics [Actions](/docs/actions) |
 | **Display Parameters** | | | |
