@@ -187,6 +187,7 @@ module.exports = {
           customCss: [
             require.resolve('./src/css/custom.css'),
             require.resolve('./src/css/sidebar.css'),
+            require.resolve('./src/css/docimage.css'),
           ],
         },
         // googleAnalytics: {
