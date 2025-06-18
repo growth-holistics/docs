@@ -716,7 +716,7 @@ module.exports = {
         { type: "doc", id: "docs/embedded-analytics/index", },
         {
           type: "category",
-          label: "Single-dashboard Embedding",
+          label: "Single-dashboard embedding",
           items: [
             { type: "doc", id: "docs/embedded-analytics/single-dashboard/intro", },
             {
