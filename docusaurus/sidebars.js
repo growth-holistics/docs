@@ -628,7 +628,7 @@ module.exports = {
       items: [
         {
           type: "category",
-          label: "Performance optimization",
+          label: "Performance Optimization",
           link: {
             type: "doc",
             id: "guides/performance/optimizations",
