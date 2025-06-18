@@ -1,6 +1,6 @@
 ---
-title: "Canal engine - High-performance connector and caching engine"
-sidebar_label: "Canal engine"
+title: "Canal Engine - High-performance connector and caching engine"
+sidebar_label: "Canal Engine"
 description: "Canal is our high-performance connector and caching engine that provide faster query execution speed"
 ---
 

@@ -23,7 +23,7 @@ Behind the scenes, Holistics translate these operations into SQL queries and run
 
 Read [How Holistics works](/docs/how-holistics-works), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
 
-<img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" width="1820" height="533" />
+<img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" />
 
 You can also watch a short [1-minute Quickstart Video](https://youtu.be/SpqazdqRThw) about Holistics.
 

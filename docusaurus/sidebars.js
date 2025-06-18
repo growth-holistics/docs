@@ -697,7 +697,7 @@ module.exports = {
         { 
           type: "doc", 
           id: "docs/data-caching", 
-          label: "Data caching"
+          label: "Data Caching"
         },
         {
           type: "doc",
