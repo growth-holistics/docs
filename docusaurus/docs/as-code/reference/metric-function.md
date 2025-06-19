@@ -49,6 +49,11 @@ AQL Window Functions provide ways to do secondary calculations like navigating (
 |---------------------------------------------------|-----------------------------------------------|----------------------------------------------------------------|
 | [rank](/as-code/reference/rank)                    | `rank(order, partition)`                      | Calculates the (skip) rank of a value                          |
 | [dense_rank](/as-code/reference/dense_rank)        | `dense_rank(order, partition)`                | Calculates the dense rank of a value                           |
+| [ntile](/as-code/reference/ntile)                  | `ntile(ranks, order, partition)`              | Divides rows into ranked groups                                 |
+| [percent_rank](/as-code/reference/percent_rank)    | `percent_rank(order, partition)`              | Calculates the relative percentile rank of a value             |
+| [first_value](/as-code/reference/first_value)      | `first_value(expr, order, partition)`         | Returns the value from the first row of the window frame       |
+| [last_value](/as-code/reference/last_value)        | `last_value(expr, order, partition)`          | Returns the value from the last row of the window frame        |
+| [nth_value](/as-code/reference/nth_value)          | `nth_value(expr, index, order, partition)`    | Returns the value from the Nth row of the window frame         |
 | [previous](/as-code/reference/previous)           | `previous(value, order_by)`                   | Calculates the value in the previous row                       |
 | [next](/as-code/reference/next)                   | `next(value, order_by)`                       | Calculates the value in the next row                           |
 | [window_sum](/as-code/reference/window_sum)       | `window_sum(measure, order_by, partition)`    | Calculates the sum of measure values                           |

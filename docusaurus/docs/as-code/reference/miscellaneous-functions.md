@@ -30,25 +30,6 @@ cast('2000', 'int') // -> 2000
 
 The value casted to the specified type.
 
-### concat
-
-```jsx
-concat(value1, value2, ...)
-```
-
-```jsx title="Examples"
-concat('Hello', ' ', 'World') // -> Hello World
-concat('Hello', ' ', 'World', '!') // -> Hello World!
-```
-
-**Description**
-
-This function concatenates multiple strings into a single string.
-
-**Return type**
-
-Text
-
 ### is_at_level
 
 ```jsx
@@ -127,3 +108,4 @@ case(
 This approach allows you to dynamically adjust the measure based on the active dimension, ensuring accurate percentage calculations across different hierarchical levels.
 
 <img src="https://cdn.holistics.io/docs/as-code/miscellaneous/is_at_level-v4.png" width="931" height="785" />
+

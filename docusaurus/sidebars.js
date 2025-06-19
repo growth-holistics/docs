@@ -97,7 +97,7 @@ module.exports = {
           label: 'Playground',
           href: 'https://playground.holistics.io/play',
         },
-    
+
       ]
     },
 
@@ -117,7 +117,7 @@ module.exports = {
             { type: "doc", id: "docs/development/project" },
           ]
         },
-    
+
         {
           type: "category",
           label: "Connect Database",
@@ -356,7 +356,7 @@ module.exports = {
             "docs/interactions/date-drills",
           ],
         },
-        { 
+        {
           type: "category",
           label: "Sharing Data",
           items: [
@@ -388,7 +388,7 @@ module.exports = {
               ]
             },
           ]
-        },    
+        },
         {
           type: "category",
           label: "Analytic Functions",
@@ -423,9 +423,9 @@ module.exports = {
             "docs/faqs/fan-out-issue",
           ]
         },
-        { 
-          type: "category", 
-          label: "Best Practices", 
+        {
+          type: "category",
+          label: "Best Practices",
           items: [
             {
               type: "category",
@@ -442,10 +442,10 @@ module.exports = {
             "docs/datasets/best-practices",
             "best-practices/dashboard",
           ]
-        },   
-        { 
-          type: "category", 
-          label: "Popular Use Cases", 
+        },
+        {
+          type: "category",
+          label: "Popular Use Cases",
           items: [
             {
               type: "category",
@@ -465,7 +465,7 @@ module.exports = {
                 "docs/modeling/non-additive-metrics",
                 "as-code/guides/aql-semi-additive-calculation",
               ]
-        
+
             },
             {
               type: "category",
@@ -476,7 +476,7 @@ module.exports = {
                 "as-code/guides/aql-rank",
               ]
             },
-    
+
             {
               type: "category",
               label: "Analytics reusability use cases",
@@ -495,12 +495,12 @@ module.exports = {
             "guides/setting-goal-metric-in-holistics",
             "guides/adding-annotations-to-charts",
             "as-code/guides/aql-customer-order-frequency",
-            
+
           ]
-        }, 
+        },
       ]
     },
-    
+
     { type: "category",
       label: "Authentication & Access Control",
       collapsible: false,
@@ -542,7 +542,7 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Development Workflow", 
+      label: "Development Workflow",
       collapsible: false,
       items: [
         {
@@ -617,14 +617,14 @@ module.exports = {
       ]
     },
 
-    
+
 
     // ===== Use Cases =====
 
-    { 
+    {
       type: "category",
       collapsible: false,
-      label: "Performance & Job Queues", 
+      label: "Performance & Job Queues",
       items: [
         {
           type: "category",
@@ -694,9 +694,9 @@ module.exports = {
             "docs/aggregate-awareness/faqs",
           ],
         },
-        { 
-          type: "doc", 
-          id: "docs/data-caching", 
+        {
+          type: "doc",
+          id: "docs/data-caching",
           label: "Data Caching"
         },
         {
@@ -705,7 +705,7 @@ module.exports = {
         },
       ]
     },
-   
+
 
 
     // ===== Embedded Analytics =====
@@ -755,12 +755,12 @@ module.exports = {
         { type: "doc", id: "docs/embedded-analytics/faqs", },
       ]
     },
-    
+
 
     // ===== Security & Compliance =====
-    { 
+    {
       type: "category",
-      label: "Security & Compliance", 
+      label: "Security & Compliance",
       collapsible: false,
       items: [
         { type: "doc", id: "docs/security-compliance/data-security" },
@@ -834,14 +834,14 @@ module.exports = {
           ],
         },
         { type: "doc", id: "docs/data-centers" },
-    
+
       ]
     },
-    
+
     // ===== Others =====
-    { 
+    {
       type: "category",
-      label: "Others", 
+      label: "Others",
       collapsible: false,
       items: [
         {
@@ -945,7 +945,7 @@ module.exports = {
         { type: "doc", id: "guides/map/create-heatmap", },
         { type: "doc", id: "guides/map/improve-map-precision", },
         { type: "doc", id: "docs/charts/supported-location-formats", },
-    
+
       ]
     },
 
@@ -976,7 +976,7 @@ module.exports = {
           ],
         },
         { type: "doc", id: "docs/charts/custom-charts/custom-chart-tips-and-tricks", label: "Tips and tricks" },
-    
+
       ]
     },
 
@@ -1037,7 +1037,7 @@ module.exports = {
       ]
     },
 
-    { 
+    {
       type: "category",
       label: "AML Reusability",
       collapsible: false,
@@ -1051,7 +1051,7 @@ module.exports = {
     "as-code/aml/module",
       ]
     },
-    
+
     { type: "category",
       label: "AQL (Querying language)",
       collapsible: false,
@@ -1081,7 +1081,7 @@ module.exports = {
             "as-code/aql/aql-cheatsheet/operators",
           ],
         },
-    
+
       ]
     },
 
@@ -1123,7 +1123,7 @@ module.exports = {
             "as-code/reference/type-dimension",
           ],
         },
-    
+
       ]
     },
 
@@ -1196,6 +1196,11 @@ module.exports = {
           items: [
             "as-code/reference/rank",
             "as-code/reference/dense_rank",
+            "as-code/reference/ntile",
+            "as-code/reference/percent_rank",
+            "as-code/reference/first_value",
+            "as-code/reference/last_value",
+            "as-code/reference/nth_value",
             "as-code/reference/previous",
             "as-code/reference/next",
             "as-code/reference/window_sum",
@@ -1209,16 +1214,17 @@ module.exports = {
             "as-code/reference/window_varp",
           ],
         },
-    
+
         "as-code/reference/aggregator-functions",
         "as-code/reference/logical-functions",
         "as-code/reference/math-functions",
+        "as-code/reference/text-functions",
         "as-code/reference/time-intelligence-functions",
         "as-code/reference/null-and-zero-functions",
         "as-code/reference/miscellaneous-functions",
       ]
     },
-    
+
   ],
 
   api: [
