@@ -32,7 +32,7 @@ Here's a quick look at how it works in action.
 
 ### Explore data (with thinking)
 
-Whether you’re exploring simple metrics or tackling complex questions, this mode breaks down each request in logical steps to support structured analysis.
+Whether you’re exploring simple metrics or tackling complex questions, each request is broken down into logical steps to support structured analysis.
 
 - How do this month's numbers compare to last month? (Period Comparison)
 - What's the percent of total by category? (Percent of Total)
