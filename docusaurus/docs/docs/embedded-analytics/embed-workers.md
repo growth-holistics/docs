@@ -27,7 +27,7 @@ For more details about how Holistics handles concurrent reporting jobs, please r
 Embed Workers can be toggled and increased from the [Embedded Analytics Manager](https://secure.holistics.io/tools/embed) in the Holistics application.
 
 
-<img alt="" title="Enable Embed " src="https://media.holistics.io/3734e709-embed-preview-mode-option.png" width="972" height="auto" />
+<img alt="" title="Enable Embed" src="https://media.holistics.io/5cbb7eec-embed-preview-mode-option.png" width="972" height="" />
 
 
 ### Embed Preview Mode
@@ -36,7 +36,7 @@ This option allows you to trial and test our Embedded Analytics without asking y
 
 However, under this mode, your embedded dashboards and portals are watermarked, and the embedded performance could be much slower than reality.
 
-<img alt="" title="Enable Embed " src="https://media.holistics.io/81bc8b40-embed-preview-mode.png" width="972" height="" />
+<img alt="" title="Embed Preview Banner" src="https://media.holistics.io/cf026079-embed-preview-banner.png" width="972" height="" />
 
 ## How does caching work in different scenarios with our workers?
 
