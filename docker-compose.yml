@@ -1,0 +1,18 @@
+# This file is only here for testing purposes, deployment is handled by k8s
+version: '3.8'
+
+services:
+  docs:
+    image: registry.gitlab.com/holistics/holistics-docs/holistics-docs:latest
+    container_name: holistics-docs
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    networks:
+      - docs-network
+
+networks:
+  docs-network:
+    driver: bridge

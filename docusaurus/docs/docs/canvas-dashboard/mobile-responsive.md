@@ -1,6 +1,6 @@
 ---
 title: "Mobile Responsive Canvas Dashboard"
-sidebar_label: Mobile Responsive Dashboard
+sidebar_label: "Mobile Responsiveness"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 

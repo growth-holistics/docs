@@ -24,9 +24,9 @@ _Last Updated: 14 May 2025 (from 24 December 2024)_
 
 **“Individual Product”** refers to one of the below software developed by Holistics.
 
-* **“Holistics BI”** refers to the business intelligence software from Holistics ([www.holistics.io](http://www.holistics.io)).  
-* **“Holistics dbdiagram”** refers to the database diagramming software from Holistics ([www.dbdiagram.io](http://www.dbdiagram.io)).   
-* **“Holistics dbdocs”** refers to the database documentation software from Holistics ([www.dbdocs.io](http://www.dbdocs.io))  
+* **“Holistics BI”** refers to the business intelligence software from Holistics ([www.holistics.io](https://www.holistics.io)).  
+* **“Holistics dbdiagram”** refers to the database diagramming software from Holistics ([www.dbdiagram.io](https://www.dbdiagram.io)).   
+* **“Holistics dbdocs”** refers to the database documentation software from Holistics ([www.dbdocs.io](https://www.dbdocs.io))  
 * **“Individual Product Terms”** refers to the terms for any one of the specific mentioned software in Holistics described in this TOS.
 
 **"Party"** represents either Holistics or the Customer as a business entity.

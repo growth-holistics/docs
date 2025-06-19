@@ -1,12 +1,10 @@
 ---
-title: Quick Dashboard
-slug: /docs/dashboards
+title: "Quick Dashboards"
 ---
 
 :::info
 * Holistics recommends using **Canvas Dashboards**.
-
-* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#converting-quick-dashboard-to-canvas-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
+* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/dashboards#how-to-generate-a-canvas-dashboard-from-a-quick-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
 :::
 
 ## Introduction
@@ -19,25 +17,54 @@ In Holistics, Quick Dashboard is a **collection of widgets** that help you tell 
 
 ### How-to
 
-On Reporting page, you can create a new dashboard by clicking on the **(+)** next to a folder, or use the **Create** menu when you are browsing a folder.
+On the Reporting page, you can create a new quick dashboard from several places:
 
 <Tabs defaultValue="1.0"
 values={[
-  {label: "Method 1", value: '1.0'},
-  {label: "Method 2", value: '2.0'},
+  {label: "Top navigation bar", value: '1.0'},
+  {label: "Sidebar", value: '2.0'},
+  {label: "Inside a folder", value: '3.0'},
 ]}>
 
 <TabItem value="1.0">
-<img alt="" title="" src="https://cdn.holistics.io/docs/dashboards/dashboard-create-01.png" width="75%" />
+<img alt="" title="" src="https://media.holistics.io/c8395af7-create-dashboard-from-top-navigation-bar.png" width="75%" />
+
+- **Step 1:** Click on the (+) icon at the top navigation bar.
+- **Step 2:** Select the **New Quick Dashboard** option, and the dashboard will be in the outermost folder of the "Reports & Dashboards” section in the sidebar.
+
 </TabItem>
 
 <TabItem value="2.0">
-<img alt="" title="" src="https://cdn.holistics.io/docs/dashboards/dashboard-create-02.png" width="3018" height="866" />
+<img alt="" title="" src="https://media.holistics.io/9436afd1-create-dashboard-from-sidebar.png" width="50%" />
+
+- **Step 1:** Hover over your folder.
+- **Step 2:** Click on the (+) icon.
+- **Step 3:** Select the **Add Quick Dashboard** option, and the dashboard will be created inside that folder.
+
+</TabItem>
+
+<TabItem value="3.0">
+<img alt="" title="" src="https://media.holistics.io/3aedca25-create-dashboard-from-folder.png"/>
+
+- **Step 1:** Double-click on your folders to explore at a deeper level.
+- **Step 2:** Click on the **(+) Create** button at the top right corner.
+- **Step 3:** Select the **Add Quick Dashboard** option, and the dashboard will be created inside that folder.
+
 </TabItem>
 
 </Tabs>
 
-### Dashboard metadata
+You can also create a dashboard when exploring dataset. For more details, refer to [Create dashboard from dataset exploration](/docs/dashboards/create-from-exploration)
+
+### Editor tour
+
+<img alt="quick-dashboard-editor" title="quick-dashboard-editor" src="https://media.holistics.io/0d033b62-quick-dashboard-editor.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
+
+1. **Main Editor:** The main area to build the dashboard and apply interactive controls.
+2. **Settings & Deliver data:** Edit dashboard time zones, cache, other preferences, and deliver dashboard with export and shareable link.
+3. **Generate Canvas Dashboard:** Create another version in Canvas Dashboard. You will now have two dashboards: the original Quick Dashboard and the new Canvas Dashboard.
+
+<!-- ### Dashboard metadata
 You can find useful information about your dashboard by clicking on **More Info**, which includes:
 
 - Dashboard description
@@ -45,9 +72,9 @@ You can find useful information about your dashboard by clicking on **More Info*
 - Last edited time & person
 - Frequent viewers - Top 5 users who view the dashboard most frequently in last 30 days (excluding public users)
 - Views - The number of dashboard views in last 30 days
-- Favorites
+- Favorites -->
 
-<!-- <VideoPlayer src="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4" /> -->
+<!-- <VideoPlayer src="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4" />
 
 Admins can hide the metadata in case of security risks. Find the option in `Organization Settings` > `General Settings`.
 
@@ -57,14 +84,14 @@ If you click on the **... (More)** symbol, you can see there are a few more thin
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/more-options.png" width="403" height="248" /> -->
 
-- **Dashboard Preferences:** This section contains all important configurations of your dashboard, including the ones we have mentioned above.
+<!--- **Dashboard Preferences:** This section contains all important configurations of your dashboard, including the ones we have mentioned above.
 - **Embedded Analytics**: Embed Holistics dashboard in your own application and make it available to your own customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
 - **Lock:** If you are an Admin, you can lock important dashboards to prevent other Analysts from making accidental changes.
 - **Duplicate:** Quickly replicate your whole dashboard to a new one.
 - **Move to**: Move your dashboard to another folder. Note that:
     - If the dashboard is in the public workspace, it can only be moved within the public workspace.
     - If the dashboard is in your private workspace, it can be moved out to the public workspace.
-- **Delete:** **Permanently** remove your dashboard from the workspace. This action is irreversible.
+- **Delete:** **Permanently** remove your dashboard from the workspace. This action is irreversible. -->
 
 ## Add dashboard widgets
 

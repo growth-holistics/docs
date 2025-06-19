@@ -1,10 +1,12 @@
 ---
-title: Embed Portal
+title: "Embed Portal"
 description: "Allow embedded users to self-serve and customize their own dashboards with Embed Portal"
 ---
 
 :::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly. Contact [support@holistics.io](mailto:support@holistics.io) to try it out.
+This is a Beta feature. The documentation and feature may change rapidly.
+
+You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
 :::
 
 ## Introduction

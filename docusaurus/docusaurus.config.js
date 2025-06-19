@@ -184,7 +184,11 @@ module.exports = {
           //   'https://github.com/holistics/docs/edit/master/website/',
         },
         theme: {
-          customCss: require.resolve('./src/css/custom.css'),
+          customCss: [
+            require.resolve('./src/css/custom.css'),
+            require.resolve('./src/css/sidebar.css'),
+            require.resolve('./src/css/docimage.css'),
+          ],
         },
         // googleAnalytics: {
         //   trackingID: 'UA-47899822-3',
@@ -220,7 +224,7 @@ module.exports = {
         blogSidebarTitle: 'Release Notes',
         routeBasePath: 'release-notes',
         showReadingTime: false,
-        postsPerPage: 'ALL',
+        postsPerPage: 10,
         archiveBasePath: null,
         feedOptions: {
           type: 'all',

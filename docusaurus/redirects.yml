@@ -5,10 +5,6 @@ redirects:
   # NOTICE:
   # Please add new redirects at the end of the doc.
   # To test locally, reload web server upon adding new redirects.
-
-  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
-    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
-
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
     dst: /release-notes/2023-10-dashboards-as-code-demo
@@ -1356,3 +1352,35 @@ redirects:
   - src: /guides/filter-by-measure
     dst: /docs/filters
 
+  # Jun 11, 2025: Redirect to the new Canal Engine doc
+  - src: /docs/performance/holistics-canal
+    dst: /docs/performance/canal-engine
+
+  # Jun 16, 2025: Redirect to the correct dashboard overview doc
+  - src: /docs/canvas-dashboard/intro
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard
+
+  # - src: /docs/dashboards
+  #   dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard
+
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
+    dst: /docs/create-a-dashboard
+
+  # Jun 17, 2025: Redirect to the new break down doc
+  - src: /docs/interactions/drill-down
+    dst: /docs/interactions/break-down
+  - src: /docs/interactions/dynamic-dimension
+    dst: /docs/interactions/break-down
+
+  # Jun 17, 2025: Redirect to the correct create data exploration dashboard doc
+  - src: /docs/create-data-exploration-dashboard
+    dst: /docs/dashboards/create-from-exploration
+  - src: /docs/dashboard-overview
+    dst: /docs/dashboards/
+
+
+  # Jun 17, 2025: Redirect to the correct dashboard themes doc
+  - src: /docs/canvas-dashboard/themes/dashboard-themes
+    dst: /docs/dashboards/themes/index
+  - src: /docs/canvas-dashboard/themes/use-custom-fonts
+    dst: /docs/dashboards/themes/use-custom-fonts

@@ -84,20 +84,6 @@
   background-size: 1rem;
 }
 
-li.theme-doc-sidebar-item-category-level-1.menu__list-item {
-  margin-bottom: 0px;
-  margin-top: 0px;
-}
-
-li.theme-doc-sidebar-item-category-level-1.menu__list-item.intro {
-  margin-top: 20px;
-}
-
-li.theme-doc-sidebar-item-link.theme-doc-sidebar-item-link-level-1.title {
-  margin-top: 25px;
-  margin-left: 15px;
-}
-
 @media (max-width: 1170px) {
   .navbar__item {
     display: none;
@@ -352,13 +338,7 @@ span[class^="material-icons"] {
   vertical-align: middle;
 }
 
-img {
-  /* border: 1px solid #eaecef; */
-  border-radius: 4px;
-}
-
-
-.navbar__logo img{
+.navbar__logo img {
   border: none
 }
 
@@ -615,3 +595,9 @@ div.table-condensed + table thead tr th {
   padding: 0 !important;
   margin-bottom: 0 !important;
 }
+
+/* Add padding-bottom to the Docusaurus tab list */
+.tabs-wrapper-padding ul.tabs {
+  padding-bottom: 16px;
+}
+

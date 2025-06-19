@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './styles.module.css';
 
-const VideoPlayer = ({ src, width, height, muted = true, loop = true }) => {
+const VideoPlayer = ({ src, width, height, muted = true, loop = true, autoPlay = true }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const inlineVideoRef = useRef(null);
   const expandedVideoRef = useRef(null);
@@ -71,7 +71,7 @@ const VideoPlayer = ({ src, width, height, muted = true, loop = true }) => {
     <div className={styles.videoContainer}>
       <video 
         ref={inlineVideoRef}
-        autoPlay="autoplay" 
+        autoPlay={autoPlay}
         muted={muted}
         loop={loop}
         controls 

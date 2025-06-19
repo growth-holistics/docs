@@ -1,5 +1,6 @@
 ---
 title: "Our Philosophy"
+description: "Product philosophy that guides our vision, roadmap, and product design"
 ---
 
 This is the foundation that guides our vision, roadmap, and product design. As you evaluate Holistics, it may be useful to understand the philosophy and principles we subscribe to.
