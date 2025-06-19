@@ -3,7 +3,7 @@ slug: 2025-06-exploration-embedded-analytics
 date: 2025-06-18
 ---
 
-# 🧱 Embed Portal: Bring Self-Service Analytics To Your Customers
+# 🧱 [Closed Beta] Embed Portal: Bring Self-Service Analytics To Your Customers
 
 Your users want more than static charts: they expect to explore, filter, and build. But embedding full BI into your app means weeks of work: auth flows, permissions, versioning, dashboard builders, and visualization plumbing. 
 
@@ -23,3 +23,7 @@ Learn more about this feature here: [Embed Portal | Bring Self-Service Analytics
 <figure class='video-container'>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/5C0FH87xcRU?si=ZFqua9FPzp127den" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
+
+:::info Closed Beta
+Embed Portal is currently in closed beta. You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
+:::
