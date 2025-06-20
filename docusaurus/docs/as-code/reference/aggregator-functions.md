@@ -8,12 +8,12 @@ Aggregate Functions are functions that group values of multiple rows into a sing
 ---
 ### count
 
-```jsx
+```aml
 count(field)
 count(table, field)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 count(orders.id)
 count(orders, orders.id)
 
@@ -32,12 +32,12 @@ Whole number
 ---
 ### count_if
 
-```jsx
+```aml
 count_if(truefalse_field)
 count_if(table, condition)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 count_if(orders.country == 'Vietnam')
 
 // with pipe
@@ -56,12 +56,12 @@ Whole number
 
 ### count_distinct
 
-```jsx
+```aml
 count_distinct(field)
 count_distinct(table, field)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 count_distinct(orders.id)
 count_distinct(orders, orders.id)
 
@@ -81,12 +81,12 @@ Whole number
 
 ### average (alias: avg)
 
-```jsx
+```aml
 average(field)
 average(table, field)
 ```
 
-```jsx
+```aml
 average(orders.value)
 average(orders, orders.value)
 
@@ -106,12 +106,12 @@ Number
 
 ### min
 
-```jsx
+```aml
 min(field)
 min(table, field)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 min(orders.quantity)
 min(orders, orders.quantity)
 
@@ -131,12 +131,12 @@ Vary
 
 ### max
 
-```jsx
+```aml
 max(field)
 max(table, field)
 ```
 
-```jsx
+```aml
 max(order_item.quantity)
 max(orders, order_item.quantity)
 
@@ -156,12 +156,12 @@ Varies
 
 ### sum
 
-```jsx
+```aml
 sum(field)
 sum(table, field)
 ```
 
-```jsx
+```aml
 sum(order_item.quantity)
 sum(order_items, order_item.quantity)
 
@@ -181,12 +181,12 @@ Number
 
 ### median
 
-```jsx
+```aml
 median(field)
 median(table, field)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 median(orders.quantity)
 median(orders, orders.quantity)
 
@@ -206,12 +206,12 @@ Number
 
 ### stdev
 
-```jsx
+```aml
 stdev(field)
 stdev(table, field)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 stdev(orders.id)
 stdev(orders, orders.id)
 
@@ -231,12 +231,12 @@ Number
 
 ### stdevp
 
-```jsx
+```aml
 stdevp(field)
 stdevp(table, field)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 stdevp(orders.id)
 stdevp(orders, orders.id)
 
@@ -256,12 +256,12 @@ Number
 
 ### var
 
-```jsx
+```aml
 var(field)
 var(table, field)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 var(orders.id)
 var(orders, orders.id)
 
@@ -281,12 +281,12 @@ Number
 
 ### varp
 
-```jsx
+```aml
 varp(field)
 varp(table, field)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 varp(orders.id)
 varp(orders, orders.id)
 
@@ -306,7 +306,7 @@ Number
 
 ### corr
 
-```jsx
+```aml
 corr(table, field1, field2)
 ```
 
@@ -320,7 +320,7 @@ Number
 
 **Examples**
 
-```jsx title="Calculate the correlation between age and order value"
+```aml title="Calculate the correlation between age and order value"
 corr(users, users.age, orders.value)
 ```
 
@@ -328,7 +328,7 @@ corr(users, users.age, orders.value)
 
 ### string_agg
 
-```jsx
+```aml
 string_agg(expression, sep: _sep, distinct: _distinct, order: _order)
 string_agg(table, expression, sep: _sep, distinct: _distinct, order: _order)
 ```
@@ -343,23 +343,23 @@ Text
 
 **Examples**
 
-```jsx title="Basic usage: Concatenate all product names"
+```aml title="Basic usage: Concatenate all product names"
 string_agg(products.name)
 ```
 
-```jsx title="Concatenate product names with a separator"
+```aml title="Concatenate product names with a separator"
 string_agg(products.name, sep: ', ')
 ```
 
-```jsx title="Concatenate distinct product names with a separator"
+```aml title="Concatenate distinct product names with a separator"
 string_agg(products.name, sep: ', ', distinct: true)
 ```
 
-```jsx title="Concatenate product names, ordered by name"
+```aml title="Concatenate product names, ordered by name"
 string_agg(products.name, order: 'asc')
 ```
 
-```jsx title="Concatenate product names, ordered by name (descending)"
+```aml title="Concatenate product names, ordered by name (descending)"
 string_agg(products.name, order: 'desc')
 ```
 
@@ -379,7 +379,7 @@ For SQL Server, the distinct parameter is not supported.
 
 ### percentile_cont
 
-```jsx
+```aml
 percentile_cont(expression, percentile)
 percentile_cont(table, expression, percentile)
 ```
@@ -394,15 +394,15 @@ Number
 
 **Examples**
 
-```jsx title="Calculate 70th percentile of user ages"
+```aml title="Calculate 70th percentile of user ages"
 percentile_cont(ecommerce_users.age, 0.7)
 ```
 
-```jsx title="Full form usage: Calculate 70th percentile of user ages"
+```aml title="Full form usage: Calculate 70th percentile of user ages"
 ecommerce_users | percentile_cont(ecommerce_users.age, 0.7)
 ```
 
-```jsx title="Nested aggregation: Calculate 70th percentile of total value by users"
+```aml title="Nested aggregation: Calculate 70th percentile of total value by users"
 unique(ecommerce_users.id) | percentile_cont(total_value, 0.7)
 ```
 
@@ -424,7 +424,7 @@ This is not supported in the following databases:
 
 ### percentile_disc
 
-```jsx
+```aml
 percentile_disc(expression, percentile)
 percentile_disc(table, expression, percentile)
 ```
@@ -439,15 +439,15 @@ Number
 
 **Examples**
 
-```jsx title="Calculate 70th percentile of user ages"
+```aml title="Calculate 70th percentile of user ages"
 percentile_disc(ecommerce_users.age, 0.7)
 ```
 
-```jsx title="Full form usage: Calculate 70th percentile of user ages"
+```aml title="Full form usage: Calculate 70th percentile of user ages"
 ecommerce_users | percentile_disc(ecommerce_users.age, 0.7)
 ```
 
-```jsx title="Nested aggregation: Calculate 70th percentile of total orders by users"
+```aml title="Nested aggregation: Calculate 70th percentile of total orders by users"
 unique(ecommerce_users.id) | percentile_disc(count(ecommerce_orders.id), 0.7)
 ```
 
@@ -461,7 +461,7 @@ unique(ecommerce_users.id) | percentile_disc(count(ecommerce_orders.id), 0.7)
 
 ### min_by
 
-```jsx
+```aml
 min_by(table, value, by)
 ```
 
@@ -475,7 +475,7 @@ Varies
 
 **Examples**
 
-```jsx title="Get the name of the customer with the lowest order value"
+```aml title="Get the name of the customer with the lowest order value"
 min_by(orders, orders.customer_name, orders.value)
 ```
 
@@ -492,7 +492,7 @@ This function is not supported in the following databases:
 
 ### max_by
 
-```jsx
+```aml
 max_by(table, value, by)
 ```
 
@@ -506,7 +506,7 @@ Varies
 
 **Examples**
 
-```jsx title="Get the name of the customer with the highest order value"
+```aml title="Get the name of the customer with the highest order value"
 max_by(orders, orders.customer_name, orders.value)
 ```
 

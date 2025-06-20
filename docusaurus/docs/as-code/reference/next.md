@@ -14,14 +14,14 @@ Readings that will help you understand this documentation better:
 A window function that returns the value of the next row at an offset relative to the current row.
 
 **Syntax**
-```jsx
+```aml
 next(expr, offset, order: order_expr, ...)
 next(expr, offset, order: order_expr, ...)
 next(expr, offset, order: order_expr, ..., reset: partition_expr, ...)
 next(expr, offset, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 next(count(users.id), order: count(users.id) | desc())
 next(count(users.id), 2, order: users.created_at | month())
 next(count(users.id), 4, order: users.created_at | month(), reset: users.gender)

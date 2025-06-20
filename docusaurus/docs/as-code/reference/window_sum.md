@@ -6,7 +6,7 @@ title: window_sum
 A window aggregation function that returns the sum of rows in a range relative to the current row.
 
 **Syntax**
-```jsx
+```aml
 window_sum(agg_expr)
 window_sum(agg_expr, order: order_expr, ...)
 window_sum(agg_expr, range, order: order_expr, ...)
@@ -14,7 +14,7 @@ window_sum(agg_expr, range, order: order_expr, ..., reset: partition_expr, ...)
 window_sum(agg_expr, range, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 window_sum(count(users.id))
 window_sum(count(users.id), order: count(users.id) | desc())
 window_sum(count(users.id), -2..2, order: users.created_at | month())

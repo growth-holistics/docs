@@ -54,7 +54,7 @@ Similar to other settings, when you change the default values and operators in t
 
 The code representation of each Control Setting has the following form:
 
-```jsx
+```js
 filters = {
   "filter_uname": {
     "default_condition": {

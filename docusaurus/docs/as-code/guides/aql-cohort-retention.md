@@ -38,7 +38,7 @@ values={[
 ]}>
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -67,7 +67,7 @@ Dataset e_commerce {
 </TabItem>
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -148,7 +148,7 @@ Let’s define the acquisition cohort as the month that users made their first p
 
 Since 1 user can make multiple purchases on different days, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`dimensionalize()`](/as-code/reference/dimensionalize).
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 
@@ -170,7 +170,7 @@ You will then be able to find out how many users in the Acquisition Cohort.
 
 First, calculate the `Total Number of Users` by simply using `count()` function.
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 
@@ -206,7 +206,7 @@ First, calculate the **Month since Acquisition** by using the [`date_diff()`](/a
 
 This dimension is necessary to determine how many users from a specific acquisition cohort return in subsequent months.
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 
@@ -239,7 +239,7 @@ This can be best illustrated by using Pivot Table where
 Finally, create a `retention` metric to measure the [percentage of total](/as-code/guides/aql-percent-of-total) users retained in each _acquisition cohort_ for each month.
 
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 

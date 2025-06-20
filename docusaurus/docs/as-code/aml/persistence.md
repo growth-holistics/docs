@@ -12,7 +12,7 @@ description: Reference for Query Model persistence Syntax
 
 ### Syntax format
 
-```jsx
+```aml
 persistence: FullPersistence | IncrementalPersistence {
   schema: 'schema_name'
   view_name: 'view_name'
@@ -42,7 +42,7 @@ persistence: FullPersistence | IncrementalPersistence {
 
 Example:
 
-```jsx
+```aml
 persistence: FullPersistence {
   schema: 'scratch'       // persisted table will be written into this schema
   view_name: 'pqm_orders' //  Optional
@@ -53,7 +53,7 @@ persistence: FullPersistence {
 
 Example:
 
-```jsx
+```aml
 persistence: IncrementalPersistence {
   // Incremental only settings
   incremental_column: 'updated_at'
@@ -84,7 +84,7 @@ To set schedules to run persistences
 
 Sample content of a `schedules.aml` file for scheduling [Query Model Persistences](/docs/persistence):
 
-```jsx
+```aml
 const schedules = [
   // Schedule to persist the Model `model_a` every 10 minutes
   Schedule { cron: '0,10,20,30,40,50 * * * *', models: [model_a] }
@@ -108,7 +108,7 @@ const schedules = [
 | pre_aggregates | optional    | List of PreAggregate names (in the `object`) to persist.<br/>Omit or leave this empty to persist all PreAggregates in the `object`. |
 
 Sample content of a `schedules.aml` file for scheduling [Pre-Aggregate Persistences](/docs/aggregate-awareness/quick-start#persisting-the-aggregated-tables):
-```jsx
+```aml
 const schedules = [
   // Schedule for specific PreAggregates in a Dataset
   PreAggregateSchedule {
@@ -129,7 +129,7 @@ const schedules = [
 You can schedule multiple types of persistences within the `schedules` list.
 
 Sample content of a `schedules.aml` file with multiple types of schedules:
-```jsx
+```aml
 const schedules = [
   Schedule {
     cron: '0 * * * *'

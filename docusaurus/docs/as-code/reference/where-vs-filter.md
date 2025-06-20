@@ -26,7 +26,7 @@ A quick rule-of-thumb to follow when deciding between `where()` and `filter()`:
 
 Suppose that you have an Ecommerce dataset with the following models:
 
-```jsx
+```aml
 Model orders {
 	dimension id {}
 	dimension status {}
@@ -42,7 +42,7 @@ In the examples below, we will demonstrate the difference on how `where()` and `
 
 Suppose you have defined the `total_orders` measure inside `orders` model:
 
-```jsx
+```aml
 Model orders {
 	...
 
@@ -54,7 +54,7 @@ Model orders {
 
 Now you want to calculate **“the total orders which are delivered.”** You can use `where()` to apply filter to the measure:
 
-```jsx
+```aml
 orders.total_orders | where(orders.status == 'delivered') // valid expression
 
 // This will error
@@ -67,7 +67,7 @@ By definition, `filter()` cannot be used here.
 
 `filter()` can be used when you want to filter by arbitrary expression that haven't been defined as a dimension yet. For example, you want to know which country has at least 100,000 users who have placed at least 1 order:
 
-```jsx
+```aml
 orders
 | group(orders.country)
 | select(orders.country, users_count: count_distinct(orders.user_id))

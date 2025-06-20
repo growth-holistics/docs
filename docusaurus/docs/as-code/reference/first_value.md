@@ -14,12 +14,12 @@ Readings that will help you understand this documentation better:
 Returns the value of an expression from the first row of the window frame.
 
 **Syntax**
-```jsx
+```aml
 first_value(expr, order: order_expr, ...)
 first_value(expr, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 first_value(count(orders.id), order: users.created_at | asc())
 first_value(count(orders.id), order: users.created_at | asc(), order: users.id)
 

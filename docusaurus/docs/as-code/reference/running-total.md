@@ -10,14 +10,14 @@ By default, the running total will be calculated after filtering (`keep_filters:
 <img src="https://cdn.holistics.io/docs/as-code/running_total/compare_running_total.png" width="1736"  height= "704" />
 
 **Syntax**
-```jsx
+```aml
 running_total(measure)
 running_total(measure, running_dimension, ...)
 running_total(measure, running_dimension, ..., keep_filters: false)
 running_total(measure, running_dimension, ..., fill_missing: true)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 running_total(orders.total_orders, orders.created_at)
 
 // with pipe
@@ -48,7 +48,7 @@ New measure that runs along the specified dimension(s)
 
 In the following examples, let’s assume that we have an `orders` model with the following fields
 
-```jsx
+```aml
 Model orders {
   dimension id {}
   dimension created_at {}
@@ -61,7 +61,7 @@ Model orders {
 
 #### Simple running sum
 Below is an example of how to define a running total measure to calculate cumulative orders on a monthly basis
-```jsx
+```aml
 orders.total_orders | running_total(orders.created_at)
 ```
 
@@ -70,7 +70,7 @@ orders.total_orders | running_total(orders.created_at)
 
 #### Running dimension is not included in exploration
 If the specified running dimension is not included in the exploration, the returned value will be the same as the original measure before applying the `running_total()` function
-```jsx
+```aml
 orders.total_orders | running_total(orders.created_at)
 ```
 
@@ -81,7 +81,7 @@ orders.total_orders | running_total(orders.created_at)
 
 You have a running total metric that runs along a time dimension in `year` grain as below
 
-```jsx
+```aml
 orders.total_orders | running_total(orders.created_at | year())
 ```
 

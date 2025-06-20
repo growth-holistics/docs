@@ -10,7 +10,7 @@ This documentation assumes you are familiar with the following concepts:
 
 ### Definition
 
-```jsx title="Syntax"
+```aml title="Syntax"
 expression | function_call()
 ```
 
@@ -23,7 +23,7 @@ Unlike SQL, where the whole query requires to be a fixed pattern (select...from.
 
 Suppose we have a dataset with the following model:
 
-```jsx
+```aml
 Dataset ecommerce {
   models: [orders]
 }
@@ -36,7 +36,7 @@ Model orders {
 
 And we want to calculate the **total sales of Singapore.** We will use the two functions, `filter()` and `sum()`
 
-```jsx
+```aml
 filter(table_expr, filter condition) // -> Table
 sum(table_expr, field_ref) // -> Number
 ```
@@ -45,7 +45,7 @@ These two functions accept a `Table` as their first argument.
 
 and write a pipeline to calculate the number above:
 
-```jsx
+```aml
 orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
 ```
 

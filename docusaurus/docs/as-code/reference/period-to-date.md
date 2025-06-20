@@ -11,11 +11,11 @@ description: >
 Calculates a metric from the beginning of year, quarter, month, etc to the current date. For example, you can apply this computation to determine the total orders you have accumulated in sales from the beginning of the year up until the present date, also known as Year-to-Date(YTD) metric
 
 **Syntax**
-```jsx
+```aml
 period_to_date(measure, date_part, date_dimension)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 count(orders.id) | period_to_date('year', orders.created_at) // Return year-to-date total orders
 count(orders.id) | period_to_date('month', orders.created_at) // Return month-to-date total orders
 ```

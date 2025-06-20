@@ -10,7 +10,7 @@ First we need to define models/datasets with [AML](/as-code/aml/overview.md). Gi
 
 An AQL expression only works within the context of a dataset as it requires knowledge of the models and relationships between them defined in the dataset
 
-```jsx 
+```aml 
 // Define users model 
 Model users {
   ...
@@ -37,7 +37,7 @@ Dataset e_commerce {
 ## The basics
 Here are a few basic queries:
 
-```jsx
+```aml
 // Querying a table/model
 users // equivalent to `select * from {{#users}}`
 
@@ -51,7 +51,7 @@ avg(users, users.age)
 ## The pipe operator
 Unlike SQL where the whole query requires to be a fixed pattern (select...from...where...group by...), AQL allows a query to be broken down into smaller components joined by the "[pipe operator](/as-code/reference/pipe)". We believe this syntax allows for a more natural way to map user's mental model to the resulting query. Generally pipe works like this: `users | avg(users.age)` is equivalent to `avg(users, users.age)`. In general, this means **the part before the pipe is fed into the function behind the pipe as the first argument**.
 
-```jsx
+```aml
 // Same select expression but with pipe 
 users | select(users.id, users.gender)
 
@@ -70,7 +70,7 @@ users
 ## Cross-model calculation
 The key difference between AQL and SQL is that since we already defined relationships in the dataset with AML, user doesn't need to explicit join the required table to get desired result. Examples:
 
-```jsx
+```aml
 // Select users with country name from joined "country" model
 users
 | select(users.name, country.name)
@@ -86,7 +86,7 @@ Notice that there is no need for explicitly join between `user` and `country` ta
 ## Grouping and aggregation
 Without grouping, aggregation is evaluated on the whole table e.g. `users | avg(users.age)` will returns a single number representing the average age of all users in users table. With grouping, aggregation is evaluated in groups:
 
-```jsx
+```aml
 users
 | group(users.gender)
 | select(users.gender, count(users.id))
@@ -99,7 +99,7 @@ users
 
 The way group works is pretty similar to SQL's "group by". Your subsequent `select` must match the grouping previously used in `group`. For example the following will throw an error:
 
-```jsx
+```aml
 users
 | group(users.gender)
 | select(users.gender, countries.name, count(users.id))
@@ -107,7 +107,7 @@ users
 
 However, there is a difference. The following query will, for example, returns a table with 2 rows "Male" and "Female":
 
-```jsx
+```aml
 // Grouping without aggregation
 users
 | group(users.gender)
@@ -118,7 +118,7 @@ For more details, you can read the [reference page](/as-code/reference/group) fo
 ## Reusing aggregation with measure
 We want to reuse count(users.id) for later use
 
-```jsx
+```aml
 Model users {
   ...
   measure user_count {
@@ -129,7 +129,7 @@ Model users {
 
 Then we can replace previous query with the following
 
-```jsx
+```aml
 users
 | group(users.gender)
 | select(users.gender, users.user_count)
@@ -144,7 +144,7 @@ We also saw how an aggregation i.e. `count(users.id)` can be reused by putting i
 
 Let's say we want to count number of female users, grouped by country. You can use **table expression** like so:
 
-```jsx
+```aml
 // Filtering aggregation with `where`
 users
 | filter(users.gender == 'Female')
@@ -154,7 +154,7 @@ users
 
 This works fine, but what if we want to reuse a metric similar to the example above? With metric functions, we can do it like this:
 
-```jsx
+```aml
 users
 | group(countries.name)
 | select(countries.name, count(user.id) | where(users.gender == 'Female'))
@@ -163,7 +163,7 @@ Notice the `where` part behind the `count(user.id)`. This effectively creates a 
 
 And we can make it reusable:
 
-```jsx
+```aml
 Model users {
   ...
   measure female_user_count {
@@ -196,7 +196,7 @@ For example, we want to calculate "Percentage of users by country over total use
 
 In AQL, we can write a query like this:
 
-```jsx
+```aml
 users
 | group(countries.name)
 | select(

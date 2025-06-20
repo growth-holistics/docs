@@ -68,7 +68,7 @@ Add all manager-level users to this group.
 
 Go to your `orders` model (`orders` is the model that contains list of transactions)), and create a custom field `customer_email_pii`, use AML syntax and enter the following:
 
-```jsx
+```aml
 case(
   when:
     in(1, H.current_user.pii_access),

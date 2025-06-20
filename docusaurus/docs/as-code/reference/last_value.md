@@ -14,12 +14,12 @@ Readings that will help you understand this documentation better:
 Returns the value of an expression from the last row of the window frame.
 
 **Syntax**
-```jsx
+```aml
 last_value(expr, order: order_expr, ...)
 last_value(expr, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 last_value(count(orders.id), order: users.created_at | asc())
 last_value(count(orders.id), order: users.created_at | asc(), order: users.id)
 

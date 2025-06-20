@@ -5,11 +5,11 @@ description: "All mathematical functions available in AQL."
 
 
 ### abs
-```jsx
+```aml
 abs(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 abs(-1) // => 1
 ```
 
@@ -24,11 +24,11 @@ Number
 ---
 
 ### sqrt
-```jsx
+```aml
 sqrt(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 sqrt(9) // => 3
 sqrt(10) // => 3.1622776601683795
 ```
@@ -46,11 +46,11 @@ Number
 
 ### ceil
 
-```jsx
+```aml
 ceil(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 ceil(1.1) // => 2
 ceil(1.9) // => 2
 ```
@@ -65,11 +65,11 @@ Number
 
 ### floor
 
-```jsx
+```aml
 floor(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 floor(1.1) // => 1
 floor(1.9) // => 1
 ```
@@ -84,12 +84,12 @@ Number
 
 ### round
 
-```jsx
+```aml
 round(number)
 round(number, scale)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 round(1.1) // => 1
 round(1.1, 0) // => 1
 round(1.9, 0) // => 2
@@ -107,12 +107,12 @@ Number
 
 ### trunc
 
-```jsx
+```aml
 trunc(number)
 trunc(number, scale)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 trunc(1.1) // => 1
 trunc(1.1, 0) // => 1
 trunc(1.9, 0) // => 1
@@ -129,11 +129,11 @@ Number
 
 ### exp
 
-```jsx
+```aml
 exp(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 exp(1) // => 2.718281828459045
 ```
 
@@ -147,11 +147,11 @@ Number
 
 ### ln
 
-```jsx
+```aml
 ln(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 ln(1) // => 0
 ```
 
@@ -165,11 +165,11 @@ Number
 
 ### log10
 
-```jsx
+```aml
 log10(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 log10(100) // => 2
 ```
 
@@ -183,11 +183,11 @@ Number
 
 ### log2
 
-```jsx
+```aml
 log2(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 log2(8) // => 3
 ```
 
@@ -201,11 +201,11 @@ Number
 
 ### pow
 
-```jsx
+```aml
 pow(base, exponent)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 pow(2, 3) // => 8
 ```
 
@@ -219,11 +219,11 @@ Number
 
 ### mod
 
-```jsx
+```aml
 mod(dividend, divisor)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 mod(5, 2) // => 1
 ```
 
@@ -237,11 +237,11 @@ Number
 
 ### div
 
-```jsx
+```aml
 div(dividend, divisor)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 div(5, 2) // => 2
 ```
 
@@ -255,11 +255,11 @@ Number
 
 ### sign
 
-```jsx
+```aml
 sign(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 sign(5) // => 1
 sign(-5) // => -1
 sign(0) // => 0
@@ -275,11 +275,11 @@ Number
 
 ### radians
 
-```jsx
+```aml
 radians(degrees)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 radians(180) // => 3.141592653589793
 ```
 
@@ -293,11 +293,11 @@ Number
 
 ### degrees
 
-```jsx
+```aml
 degrees(radians)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 degrees(pi()) // => 180
 ```
 
@@ -311,11 +311,11 @@ Number
 
 ### pi
 
-```jsx
+```aml
 pi()
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 pi() // => 3.141592653589793
 ```
 
@@ -329,11 +329,11 @@ Number
 
 ### acos
 
-```jsx
+```aml
 acos(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 acos(cos(pi())) // => 3.141592653589793
 ```
 
@@ -347,11 +347,11 @@ Number
 
 ### asin
 
-```jsx
+```aml
 asin(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 asin(sin(pi() / 2)) // => 1.5707963267948966
 ```
 
@@ -365,11 +365,11 @@ Number
 
 ### atan
 
-```jsx
+```aml
 atan(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 atan(tan(pi() / 4)) // => 0.7853981633974483
 ```
 
@@ -383,11 +383,11 @@ Number
 
 ### atan2
 
-```jsx
+```aml
 atan2(y, x)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 atan2(2, pi()) // => 0.6366197723675814
 ```
 ```
@@ -402,11 +402,11 @@ Number
 
 ### cos
 
-```jsx
+```aml
 cos(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 cos(pi()) // => -1
 ```
 
@@ -420,11 +420,11 @@ Number
 
 ### sin
 
-```jsx
+```aml
 sin(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 sin(pi() / 2) // => 1
 ```
 
@@ -438,11 +438,11 @@ Number
 
 ### tan
 
-```jsx
+```aml
 tan(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 tan(pi() / 4) // => 1
 ```
 
@@ -456,11 +456,11 @@ Number
 
 ### cot
 
-```jsx
+```aml
 cot(number)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 cot(pi() / 4) // => 1
 ```
 

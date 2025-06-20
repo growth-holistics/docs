@@ -78,7 +78,7 @@ If your use case is specifically for [Dynamic Query Models](/docs/query-paramete
 
 In your model file, add a parameter field using the `param` syntax:
 
-```jsx
+```aml
 Model your_model {
   type: 'table' // or 'query'
   // other model properties...
@@ -100,7 +100,7 @@ Model your_model {
 Depending on your use case, you can reference the parameter in:
 
 - **SQL definitions** (for Dynamic Query Models):
-  ```ts
+  ```aml
   Model your_model {
     type: 'query'
     query: @sql
@@ -113,7 +113,7 @@ Depending on your use case, you can reference the parameter in:
   ```
 
 - **Field definitions** (for Dynamic Dimensions/Measures):
-  ```ts
+  ```aml
   Model your_model {
     type: 'table'
 

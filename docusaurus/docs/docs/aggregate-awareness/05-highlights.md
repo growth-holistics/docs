@@ -20,7 +20,7 @@ Setting up Aggregate Awareness in BI tools often involves building multiple pre-
 
 In the example below, monthly and weekly aggregates are built by extending the existing daily aggregate and modifying only the time granularity.
 
-```jsx
+```aml
 PreAggregate aggr_movie_ratings_daily {
   dimension timestamp {
     for: ref('ratings', 'timestamp')
@@ -60,7 +60,7 @@ Let’s say we have these two tables: `ratings` and `movies`. If we want to *
 
 <img src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-join-awareness-20240906-252.png" width="2000" height="1573" alt="Highlights - Join Awareness" />
 
-```jsx
+```aml
 PreAggregate aggr_movie_ratings_count {
   dimension movie_id {
     for: ref('movies', 'id')
@@ -96,7 +96,7 @@ In many BI platforms, it requires you to write a complicated SQL and set up a ne
 
 In Holistics, it is as simple as adding a single [AQL](https://docs.holistics.io/as-code/aql) formula:
 
-```jsx
+```aml
 public_ratings.count_all_ratings | running_total(public_ratings.timestamp)
 
 ```

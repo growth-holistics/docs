@@ -68,7 +68,7 @@ module.exports = {
     {
       types: ['class-name', 'maybe-class-name'],
       style: {
-        color: '#008080',
+        color: '#24905b',
       },
     },
     {

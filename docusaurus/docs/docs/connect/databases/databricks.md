@@ -76,7 +76,7 @@ Databricks supports querying across multiple catalogs using a [three-level names
 
 Assuming your current catalog (in DataSource connection form) is catalog1, and you want to join with data in catalog2, create a Query Model that refers to tables in Catalog2. Create a [Query Model](/docs/query-models) instead of a 'table model' to link to your database table:
 
-```jsx
+```aml
 Model catalog2 {
   type: 'query'
   data_source_name: 'databricks'

@@ -16,7 +16,7 @@ It works well when you only need to a single row from other models for your calc
 ## Grouping
 Grouping in AQL is done with the [group](/as-code/reference/aggregator-functions#group) function. By itself, it doesn't do much, other than return a table with all the unique values of the dimension of your choice.
 
-```jsx
+```aml
 order_items | group(order_items.product_id)
 ```
 
@@ -30,7 +30,7 @@ The special thing about the `group` function is that when you [iterate](/as-code
 
 Take for example, this query will return a table with multiple `order_items` in a single row. Each row will contain all `order_items` that belongs to the same `product_id`.
 
-```jsx
+```aml
 order_items
 | group(order_items.product_id)
 // highlight-next-line

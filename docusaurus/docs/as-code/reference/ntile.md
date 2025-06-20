@@ -14,12 +14,12 @@ Readings that will help you understand this documentation better:
 A window function that divides the rows within a partition into a specified number of ranked groups. It assigns a rank (bucket number) to each row, based on the ordering specified.
 
 **Syntax**
-```jsx
+```aml
 ntile(ranks, order: order_expr)
 ntile(ranks, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 ntile(4, order: count(orders.id) | desc())
 ntile(4, order: count(orders.id) | desc(), order: average(users.age))
 

@@ -35,7 +35,7 @@ The concept of `definition: @sql {{ }};;` refers to the way you specify how each
 
 
 ### Example of Dimension Syntax
-```jsx
+```aml
 Model orders {
   type: 'table'
   label: "Orders"
@@ -85,7 +85,7 @@ definition          | Determines how the measure will be calculated using SQL or
 
 1. **Native Holistics Aggregation Type**: Use aggregation type that Holistics natively supports such as sum, count, count distinct, avg, etc.. For example:
 
-    ```jsx
+    ```aml
     measure total_users {
       label: 'Total Users'
       type: 'number'
@@ -99,7 +99,7 @@ definition          | Determines how the measure will be calculated using SQL or
 
 2. **Custom Aggregation Form** (`aggregation_type: 'custom'` - this is the default when aggregation_type is not specified): The entire definition is used as the aggregation expression. This allows you to use aggregation functions from the source database that are not supported by Holistics (e.g. PERCENTILE_CONT from Redshift).
 
-    ```jsx
+    ```aml
     measure percentile {
       label: 'percentile'
       type: 'number'
@@ -110,7 +110,7 @@ definition          | Determines how the measure will be calculated using SQL or
     }
     ```
 
-    ```jsx
+    ```aml
     SELECT
   col,
   -- ...other group by columns
@@ -124,7 +124,7 @@ definition          | Determines how the measure will be calculated using SQL or
 
   Additionally, you can write a custom measure with calculations between measures:
 
-    ```jsx
+    ```aml
     measure profit {
       label: 'Profit'
       type: 'number'
@@ -137,7 +137,7 @@ definition          | Determines how the measure will be calculated using SQL or
 
     However, it's important to note that you **cannot** directly use dimensions without aggregation in a custom measure. For example:
 
-    ```jsx
+    ```aml
     measure profit {
       label: 'Profit'
       type: 'number'
@@ -149,7 +149,7 @@ definition          | Determines how the measure will be calculated using SQL or
 
 
 ### Example of Measure Syntax
-```jsx
+```aml
 Model users {
   type: 'table'
   label: "Users"
@@ -172,7 +172,7 @@ Model users {
 - Choose between using `aggregation_type` parameter or using aggregation functions from the database within `definition: @sql ;;` parameter. It’s important to note that you **should not** define an aggregate function in both parameters.
     - If you define an aggregate function using the `aggregation_type`, the `definition: @sql ;;` parameter **must not contain** any aggregate functions.
 
-        ```jsx
+        ```aml
         //What you should write:
         measure measure_1 {
           ...
@@ -190,7 +190,7 @@ Model users {
 
     - If you define the aggregate function within the `definition: @sql ;;` parameter, make sure to set the `aggregation_type` to `custom`.
 
-        ```jsx
+        ```aml
         //What you should write:
         measure measure_2 {
           ...

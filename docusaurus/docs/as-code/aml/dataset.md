@@ -43,7 +43,7 @@ data_source_name                            | Specify the database that Holistic
 
 Below is a sample dataset with all parameters filled out:
 
-```jsx
+```aml
 Dataset simple_dataset {
   label: '[Demo] Ecommerce'
   description: 'Demo dataset for E-commerce use cases test'

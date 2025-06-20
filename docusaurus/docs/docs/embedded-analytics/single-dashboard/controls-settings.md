@@ -19,7 +19,7 @@ The **Controls Settings** is used to override the default filters' value when yo
 
 Holistics Controls Setting syntax includes: filter name, hidden, default value, and modifier. It has the following form:
 
-```jsx
+```js
 filters = {
   "filter_uname": {
     "hidden": false,
@@ -62,7 +62,7 @@ To make your dashboard nicer, you can change the `hidden` property to `true`.
 
 The sample code is shown below:
 
-```jsx
+```js
 filters = {
   "order_date": {
     "hidden": true,

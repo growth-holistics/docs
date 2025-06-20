@@ -52,7 +52,7 @@ values={[
   
   <TabItem value = "1.0">
 
-```jsx
+```aml
 Model order_items {
   ...
   dimension id {...}
@@ -66,7 +66,7 @@ Model order_items {
 
   <TabItem value = "2.0">
 
-```jsx
+```aml
 Model order_items {
   ...
   dimension id {...}
@@ -97,7 +97,7 @@ Model order_items {
 
   <TabItem value = "3.0">
 
-```jsx
+```aml
 Model order_items {
   ...
   
@@ -123,7 +123,7 @@ Model order_items {
 
 Calculate the total sales value for each product by defining the metric `total_sales`
 
-```jsx
+```aml
 Model order_items {
   ...
 
@@ -471,7 +471,7 @@ CROSS JOIN aql__2
 
 Total sales of all order items is also needed to be used as denominator for the percent of total. This metric can be definied by using [`of_all()`](/as-code/reference/of_all) metric function.
 
-  ```jsx
+  ```aml
   Model order_items {
     ...
     measure total_sales {...}
@@ -511,7 +511,7 @@ CROSS JOIN aql__1
 
 Finally, the Percent of Total is determined by dividing the `total_sales` by `_total_sales_of_all`. Since `_total_sales_of_all` remains constant, the percent of total will adjust according to `total_sales` metric and its corresponding dimension 
   
-  ```jsx
+  ```aml
   Model order_items {
     ...
     measure total_sales {...}
@@ -904,7 +904,7 @@ export const step_3 = {
 
 The entire steps described above can also be straightforwardly condensed into one single-line expression.
 
-```jsx
+```aml
 Model order_items {
   ...
   measure percent_of_total {

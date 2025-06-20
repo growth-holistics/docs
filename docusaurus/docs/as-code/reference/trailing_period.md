@@ -7,11 +7,11 @@ description: 'A function to calculate a metric over a specific number of date pe
 Calculates a metric over a specific number of date periods up to the current period [[1]](#ref_1). For example, you can apply this computation to determine the total orders you have in the last 3 months up until the current month [[1]](#ref_1), also known as Trailing 3 Months Metric.
 
 **Syntax**
-```jsx
+```aml
 trailing_period(metric, date_dimension, period)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 // Return total orders in the last 3 months
 trailing_period(count(orders.id), orders.created_at, interval(3 months))
 

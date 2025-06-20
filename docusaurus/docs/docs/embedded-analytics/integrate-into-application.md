@@ -19,7 +19,7 @@ Note that: permissions, filters, and settings must be in JSON type.
 
 Example:
 
-```jsx
+```ruby
 # Will expire after 1 day, change it to the value you want.
 # Note that expired_time is of type Unix Time. E.g 1498795702
 expired_time = Time.now.to_i + 24 * 60
@@ -34,7 +34,7 @@ payload = {
 
 We use JWT (JSON Web Token) as a mechanism to authenticate the code.
 
-```jsx
+```js
 token = JWT.encode(payload, secret_key, 'HS256')
 ```
 
@@ -48,7 +48,7 @@ Next, render an iframe pointing to the embed link, with the token baked into it.
 
 Generate embed URL with `embed_code` and `token` (we had already generated `token` above):
 
-```jsx
+```js
 embed_url = 'https://secure.holistics.io/embed/' + embed_code + '?_token=' + token
 ```
 
@@ -58,7 +58,7 @@ You can get `embed_code` in the Embed code section in Embedded Analytics Sandbox
 
 Finally, simply include an iframe with that URL in your application:
 
-```jsx
+```html
 <!-- Below code uses Embedded Ruby(erb) template -->
 <iframe src="<%= embed_url %>"
   frameborder="0"

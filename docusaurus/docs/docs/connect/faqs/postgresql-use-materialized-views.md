@@ -12,7 +12,7 @@ Currently, for PostgreSQL, Holistics does list tables and views, but not materia
 
 Behind the scenes, we query the table list from PostgreSQL schema tables which only includes Table & View.
 
-```jsx
+```sql
 select * from information_schema.tables
 ```
 
@@ -24,7 +24,7 @@ Meanwhile, as a workaround, you can create a [query model](/docs/query-models.md
 
 2. Then in **Create Query Model** modal, write the query to select data from your materialized view and **Run**
 
-```jsx
+```sql
 SELECT * FROM your_materialized_view_name
 ```
 

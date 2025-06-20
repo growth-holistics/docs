@@ -4,11 +4,11 @@ title: "Null/Zero Functions"
 
 ### coalesce
 
-```jsx
+```aml
 coalesce(val1, val2, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 coalesce(users.yearly_payment, users.quarterly_payment, 0)
 ```
 
@@ -23,7 +23,7 @@ Vary
 **Sample Usages**
 
 Given an AQL expression as below:
-```jsx
+```aml
 coalesce(yearly_payment, quarterly_payment, monthly_payment)
 ```
 
@@ -40,11 +40,11 @@ The result would be:
 
 ### nullif
 
-```jsx
+```aml
 nullif(val1, val2)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 nullif(sales_target, sales_current)
 ```
 
@@ -59,7 +59,7 @@ Vary
 **Sample Usages**
 
 Given an AQL expression as below:
-```jsx
+```aml
 nullif(sales_target, sales_current)
 ```
 
@@ -76,11 +76,11 @@ The result would be:
 
 ### safe_divide
 
-```jsx
+```aml
 safe_divide(dividend, divisor)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 safe_divide(total_sales, count_orders)
 ```
 

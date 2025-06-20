@@ -28,7 +28,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -67,7 +67,7 @@ Dataset e_commerce {
 
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -164,7 +164,7 @@ Another difference is that `trailing_period` can handle the case where the time 
 
 In the definition file of the `e_commerce` dataset, we create a `revenue` metric that combines fields from the two models `order_items` and `products` :
 
-```jsx
+```aml
 Dataset e_commerce {
   ...
 
@@ -189,7 +189,7 @@ We will use the `trailing_period()` function to make the `revenue` metric to agg
 - **The field that serves as the time dimension:** Since revenue is an information about orders, we choose the field `orders.created_at`. Note that there is no need to convert the field to the `month` grain - the time grain will be decided in the interval argument.
 - **The trailing interval:** we use `interval(3 months)` to specify that `revenue` will be aggregated for every 3-month period.
 
-```jsx
+```aml
 Dataset e_commerce {
   ...
 
@@ -219,7 +219,7 @@ With `window_avg()`, we will need to specify the following:
 - **Aggregation window:** `-2..0` means "from 2 previous rows to the current row"
 - **Row order**: To make sure the aggregation is calculated in the right time order, we specify `ecommerce_orders.created_at` field at the `order` argument.
 
-```jsx
+```aml
 Dataset e_commerce {
   ...
 
@@ -244,7 +244,7 @@ The result:
 
 The value of the first and the second row is the **average of one and two rows** respectively. If this does not make sense to your report, you can assign NULL to them:
 
-```jsx
+```aml
 Dataset e_commerce {
   ...
 

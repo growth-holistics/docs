@@ -28,7 +28,7 @@ Because of this, you don't know how to pull data from database B for Holistics m
 
 This is a workaround that we can implement at the moment. Instead of creating a 'table model' to link to a database table, you can create a [Query Model](/docs/query-models.md)
 
-```jsx
+```aml
 Model users_db2 {
   type: 'query'
   data_source_name: 'mysnowflake'

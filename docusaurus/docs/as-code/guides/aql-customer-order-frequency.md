@@ -31,7 +31,7 @@ values={[
 
   <TabItem value = "1.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items {
   ...
@@ -58,7 +58,7 @@ Dataset e_commerce {
 
   <TabItem value = "2.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items {
   ...
@@ -132,7 +132,7 @@ Traditionally, in order to re-use an aggregation as a regular field within a mod
 
 In AQL, you can leverage `dimensionalize` along with cross-model calculation capability directly at the BI layer to bypass that constraint. In the definition of `cohort_quantity_per_order` below, `dimensionalize` helps perform `sum(orders_item.quantity)` expression to the specific grain of `orders` , without being coerced to a scalar value like other metrics. Due to this reason, we’re allowed to materialize this expression as dimension
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
   
@@ -155,7 +155,7 @@ Dataset e_commerce {
 ### 2. Create `Count Orders` metric
 This metric will be used for the Y-Axis bar to view the `Count Orders` of `Quantity per Order`
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
   dimension cohort_quantity_per_order {...}
@@ -176,7 +176,7 @@ Dataset e_commerce {
 ### 3. Create percent of total metric
 Even though we don’t use [Percent of Total](/as-code/guides/aql-percent-of-total) directly for this use case, we still need this metric to define the `Cumulative % Orders` metric later on
 
-```jsx
+```aml
 Dataset e_commerce {
   ...
   dimension cohort_quantity_per_order {...}
@@ -197,7 +197,7 @@ Dataset e_commerce {
 ### 4. Create cumulatively nested aggregation metric
 This metric will be used to draw a percentage line on our combination chart. We’ll utilize running_total to calculate sum of `% Orders`
 
-```jsx
+```aml
 Dataset e_commerce {
   ...
   dimension cohort_quantity_per_order {...}

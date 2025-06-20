@@ -14,7 +14,7 @@ Readings that will help you understand this documentation better:
 A window aggregation function that returns the max of rows in a range relative to the current row.
 
 **Syntax**
-```jsx
+```aml
 window_max(agg_expr)
 window_max(agg_expr, order: order_expr, ...)
 window_max(agg_expr, range, order: order_expr, ...)
@@ -22,7 +22,7 @@ window_max(agg_expr, range, order: order_expr, ..., reset: partition_expr, ...)
 window_max(agg_expr, range, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 window_max(count(users.id))
 window_max(count(users.id), order: count(users.id) | desc())
 window_max(count(users.id), -2..2, order: users.created_at | month())
