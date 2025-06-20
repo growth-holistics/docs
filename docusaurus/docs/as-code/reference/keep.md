@@ -33,6 +33,7 @@ users.total_spent | keep_grains(users)
 - `metric`: An AQL Metric
 - `model` **(optional, repeatable)**: The model that contains the dimensions that you want to keep. If a model is specified, the function will keep all the dimensions in that model.
 - `dimension` **(optional, repeatable)**: The dimension that you want to keep. If a dimension was not specified here, it will be ignored.
+- `keep_filters`: **(optional)**: A boolean value that specifies whether to keep the filters applied on the excluded dimensions. Default is false.
 
 **Output:**
 
