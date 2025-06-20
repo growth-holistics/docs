@@ -6,11 +6,11 @@ Logical functions return value based on some logical conditions.
 
 
 ### case when
-```jsx
+```aml
 case(when: condition_expression, then: value_expression, else: value_expression)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 case(when: users.gender == 'm', then: 'male') // else: null
 
 case(
@@ -32,7 +32,7 @@ Vary
 
 Given an AQL expression as below:
 
-```jsx
+```aml
 case(
   when: users.gender == 'm', then: 'male',
   when: users.gender == 'f', then: 'female',
@@ -50,7 +50,7 @@ And the result would be:
 
 You can also use unicode within a CASE statement to make your metric returns emoji:
 
-```jsx
+```aml
 case(
   when: count(orders.id) > 10
   , then: '✅'
@@ -70,11 +70,11 @@ When used with the gender dimension, the above expression result in:
 ---
 
 ### and
-```jsx
+```aml
   and(condition_expression, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 and(products.id >= 2, products.id <= 8)
 and(products.id >= 2, products.id <= 8, products.id != 5)
 ```
@@ -92,7 +92,7 @@ Truefalse
 
 Given an AQL expression as below:
 
-```jsx
+```aml
 and(products.id >= 2, products.id <= 8)
 ```
 
@@ -110,11 +110,11 @@ And the result would be:
 
 ### or
 
-```jsx
+```aml
 or(condition_expression, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 or(products.id <= 2, products.id >= 8)
 or(products.id <= 2, products.id >= 8, products.id != 5)
 ```
@@ -148,11 +148,11 @@ And the result would be:
 
 ### not
 
-```jsx
+```aml
 not(condition_expression)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 not(products.id <= 2)
 ```
 
@@ -188,11 +188,11 @@ And the result would be:
 This function was deprecated in favor of the [is](/as-code/reference/operator) operator and only kept for backward compatibility with [Business Calculation](/docs/business-calculation). Please use the operator instead.
 :::
 
-```jsx
+```aml
 is(field_expression, value_expression)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 is(products.id, null)
 ```
 
@@ -230,11 +230,11 @@ And the result would be:
 This function was deprecated in favor of the [in](/as-code/reference/operator) operator and only kept for backward compatibility with [Business Calculation](/docs/business-calculation). Please use the operator instead.
 :::
 
-```jsx
+```aml
 in(field_expression, value_expression, value...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 in(users.name, 'bob', 'alice', 'jack')
 ```
 

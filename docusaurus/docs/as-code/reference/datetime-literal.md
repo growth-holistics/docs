@@ -13,20 +13,20 @@ For a full list of datetime expressions, please refer to the [Natural Time Expre
 
 ## Examples
 
-```jsx title="Fixed date"
+```aml title="Fixed date"
 @2023
 @2023-04
 @2023-04-01
 ```
 
-```jsx title="Fixed range"
+```aml title="Fixed range"
 @2023 - 2023
 @2023-04 - 2023-05
 @2023-04-01 - 2023-04-30
 ```
 
 
-```jsx title="Relative datetime"
+```aml title="Relative datetime"
 @(now)
 @(today)
 @(yesterday)

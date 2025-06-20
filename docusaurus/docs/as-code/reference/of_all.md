@@ -14,10 +14,10 @@ This is useful when you mix an aggregation of a lower grain with a higher grain,
 :::
 
 **Syntax**
-```jsx
+```aml
 of_all(metric, model, ..., dimension, ...)
 ```
-```jsx title="Examples"
+```aml title="Examples"
 orders.total_orders | of_all(orders) // -> Total orders of all orders
 orders.total_orders | exclude(orders) // -> Total orders of all orders
 
@@ -45,7 +45,7 @@ A metric with the specified dimensions excluded from their Level of Detail (LoD)
 
 Suppose you have an Ecommerce dataset that contains information about order items, and you want to calculate the percentage of sales contribution by each country:
 
-```jsx
+```aml
 Model order_items {
   dimension quantity {}
   dimension price {}
@@ -63,7 +63,7 @@ Model order_items {
 
 Your **Percent of Total** metric would be calculated by dividing `total_orders` of each country by the `total_orders` of all countries. The definition of that metric will be as follows:
 
-```jsx
+```aml
 Dataset ecommerce {
   models: [order_items]
 
@@ -97,7 +97,7 @@ Note that, since we're using `of_all()` without `keep_filters: true`, the percen
 
 In the case we want to compare the top five countries against each other, we can use `of_all()` with `keep_filters: true` to calculate the percentage based on the filtered data.
 
-```jsx
+```aml
   metric percent_of_total {
     definition: @aql
       order_items.total_amount / (order_items.total_amount | of_all(order_items, keep_filters: true))

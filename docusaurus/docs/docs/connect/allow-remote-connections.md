@@ -12,13 +12,13 @@ We strongly recommend whitelisting the IP addresses that correspond to your spec
 ## PostgreSQL
 Open `postgresql.conf` (usually in `/etc/postgresql/<version>/main/`) and enable the following:
 
-```jsx
+```conf
 listen_addresses = '*'
 ```
 
 Also, add the following lines to `pg_hba.conf` (please replace the IP addresses based on your actual server locations)
 
-```
+```conf
 # TYPE  DATABASE   USER   ADDRESS              METHOD
 host    all        all    188.166.198.14/32    md5
 host    all        all    188.166.196.151/32   md5
@@ -34,7 +34,7 @@ sudo service postgresql restart
 
 Open `my.conf` and comment out `bind-address` line:
 
-```
+```conf
 # bind-address = 127.0.0.1
 ```
 

@@ -151,7 +151,7 @@ While reusable themes can be declared anywhere in your project, we recommend org
 <TabItem value="ecommerce_dashboard.page.aml">
 ```
 
-```jsx
+```aml
 Dashboard ecommerce_dashboard {
   title: "eCommerce dashboard"
   
@@ -166,7 +166,7 @@ Dashboard ecommerce_dashboard {
 <TabItem value="themes.aml">
 ```
 
-```jsx
+```aml
 // highlight-next-line
 PageTheme classic_blue {
   background {

@@ -35,7 +35,7 @@ To understand the relationship that is being defined, consider this example:
 
 You can chose to use full-form to create a relationship:
 
-```jsx
+```aml
 Dataset ecommerce_test {
   label: 'Ecommerce Test'
   data_source_name: 'demodb'
@@ -64,7 +64,7 @@ Dataset ecommerce_test {
 
 <img alt="relationship config" title="" src="https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png" width="1124" height="140" />
 
-```jsx
+```aml
 RelationshipConfig {
   rel: rel
   active: true|false
@@ -81,7 +81,7 @@ RelationshipConfig {
 
 Or you can use a short-form version:
 
-```jsx
+```aml
 Dataset ecommerce_test {
   label: 'Ecommerce Test'
   data_source_name: 'demodb'
@@ -96,7 +96,7 @@ Dataset ecommerce_test {
 ```
 <!--
 ### Syntax
-```jsx
+```aml
 // Relationship full form defined in dataset file
 RelationshipConfig {
   rel: Relationship {
@@ -120,7 +120,7 @@ relationship(model_a.field_name - model_b.field_name, true)
 <p>
 
 
-```jsx
+```aml
   relationships: [
     RelationshipConfig {
       rel: Relationship {
@@ -148,7 +148,7 @@ relationship(model_a.field_name - model_b.field_name, true)
 <p>
 
 
-```jsx
+```aml
 //Relationship short form defined in dataset file in your dataset file
 
 Dataset ecommerce_test {
@@ -181,7 +181,7 @@ Defining relationships directly in the dataset has a drawback: reusability. The 
 Another way is to define the relationship in the relationship file with the format `relationships.aml` and reuse it in the dataset. By this way, the relationship could be shared or reused in many datasets.
 
 <!--
-```jsx
+```aml
 // Relationship defined in model file
 Relationship relationship_name {
   type: 'many_to_one | one_to_one'
@@ -199,7 +199,7 @@ RelationshipConfig {
 :::-->
 
 ### Relationship defined in relationship file
-```jsx
+```aml
 //Relationship defined in relationship file: relationships.aml
 
 Relationship order_items_products {
@@ -217,7 +217,7 @@ Relationship order_items_products {
 
 ### Import relationship from model file to dataset file
 
-```jsx
+```aml
 Dataset ecommerce_orders {
   data_source_name: 'demodb'
   models: [

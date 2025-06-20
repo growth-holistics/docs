@@ -44,7 +44,7 @@ Expected one of the following:
 **Description:** Your query is trying to use fields from unrelated models (models that have no relationships defined between them).
 
 **Example:**
-```jsx
+```aml
 users | select(unrelated_model.id)
 ```
 
@@ -82,7 +82,7 @@ users | select(unrelated_model.id)
 **Description:** This error occurs when you're trying to access a "many" model from a model on the "one" side of a relationship.
 
 **Example:**
-```jsx
+```aml
 orders | select(orders_items.quantity)
 ```
 
@@ -90,7 +90,7 @@ orders | select(orders_items.quantity)
 
 This also applies when accessing other models in the definition of a dimension:
 
-```jsx
+```aml
 Model orders {
   dimension item_quantity {
     // This will error
@@ -104,7 +104,7 @@ Model orders {
 2. Apply an aggregation on the column:
    - For metrics: `orders | group(orders.id) | select(sum(orders_items.quantity))`
    - For dimensions:
-   ```jsx
+   ```aml
    Model orders {
      dimension item_quantity {
        definition: @aql dimensionalize(sum(order_items.quantity), orders.id) ;;
@@ -112,7 +112,7 @@ Model orders {
    }
    ```
 3. In some cases, both tables are on the "many" side with a "one" table in the middle. You can use [unique](/as-code/reference/unique) to obtain a table with the cartesian product of the relevant fields:
-   ```jsx
+   ```aml
    // users have many wishlist_products, and many (bought) products
    unique(wishlist_products.price, products.price)
    | select(wishlist_products.price - products.price)
@@ -142,7 +142,7 @@ Model orders {
 **Description:** The model, field, or metric referenced in the query does not exist in the current scope. This can also be due to the same error as [ERR-102](/as-code/reference/error-reference#ERR-102).
 
 **Example:**
-```jsx
+```aml
 users | select(one: 1) | select(two) // <-- this does not exist
 ```
 
@@ -155,7 +155,7 @@ users | select(one: 1) | select(two) // <-- this does not exist
 **Description:** The operator being used is not supported for the data type it's being applied to.
 
 **Example:**
-```jsx
+```aml
 // error
 // This will error
 users.last_name + " " + users.first_name
@@ -184,7 +184,7 @@ Use the correct type of value for the operation.
 **Description:** You tried to name an expression that cannot be used as a field.
 
 **Example:**
-```jsx
+```aml
 // This will error
 users | select(abc: relationship(users.id - users.age, true, 'two_way')) | count()
 //             ^
@@ -204,7 +204,7 @@ Similar to [ERR-205](#ERR-205), make sure you're using scalar values where requi
 **Description:** You tried to use `dimensionalize()` inside a metric definition instead of a dimension definition, or nested inside another `dimensionalize()` call.
 
 **Example 1:**
-```jsx
+```aml
 metric item_quantity {
   // This will error
   definition: @aql dimensionalize(sum(order_items.quantity), orders.id) ;;
@@ -212,7 +212,7 @@ metric item_quantity {
 ```
 
 **Example 2:**
-```jsx
+```aml
 dimension item_quantity {
   definition: @aql dimensionalize(
     // This will error
@@ -230,7 +230,7 @@ dimension item_quantity {
 **Description:** You tried to use an AQL field from an SQL field.
 
 **Example:**
-```jsx
+```aml
 dimension value {
   definition: @aql products.price * order_items.quantity ;;
 }
@@ -246,20 +246,20 @@ Change the SQL field to an AQL field.
 **Description:** Usually due to pipe precedence issues.
 
 **Example:**
-```jsx
+```aml
 // This will error
 users | count(users.id) / 2
 ```
 
 AQL interprets this as piping users to a division of 2 numbers:
-```jsx
+```aml
 // This will error
 users | (count(users.id) / 2)
 ```
 
 **Solution:**
 Use parentheses to clarify precedence or use the non-pipe form:
-```jsx
+```aml
 // Correct with parentheses
 (users | count(users.id)) / 2
 
@@ -277,7 +277,7 @@ Double-check if the referenced member actually exists in the module. See [AML Mo
 **Description:** The user attribute referenced in the query does not exist.
 
 **Example:**
-```jsx
+```aml
 // This will error
 H.current_user.not_exists + 300
 ```
@@ -289,7 +289,7 @@ Remove the reference or create the missing user attribute. See [User attribute](
 **Description:** A user attribute with multiple values is being used in a context that requires a single value.
 
 **Example:**
-```jsx
+```aml
 // H.current_user.groups is set to ['Admin', 'BU', 'DA']
 // This will error
 users.group == H.current_user.groups
@@ -297,7 +297,7 @@ users.group == H.current_user.groups
 
 **Solution:**
 Use operators that work with multiple values:
-```jsx
+```aml
 // H.current_user.groups is set to ['Admin', 'BU', 'DA']
 users.group in H.current_user.groups
 ```
@@ -318,7 +318,7 @@ When encountering these errors, you may need to fall back to `@sql` to use datab
 **Description:** You included a measure in a row expression for comparison.
 
 **Example:**
-```jsx
+```aml
 // This will error
 users | where({users.id, count_orders} in /* some table */)
 ```
@@ -330,7 +330,7 @@ Remove the measure from the row expression and filter it in a separate step with
 **Description:** The target table does not contain the field you want to filter.
 
 **Example:**
-```jsx
+```aml
 users
 // This will error
 | where({users.id} in users | select(users.first_name, users.last_name))
@@ -338,7 +338,7 @@ users
 
 **Solution:**
 Add the missing field to the target of `in` or make sure the row and the target table have matching fields:
-```jsx
+```aml
 users
 | where({users.id} in orders | select(orders.user_id)) // this is fine
 ```
@@ -347,7 +347,7 @@ users
 **Description:** You tried to match a multi-column row with a simple array.
 
 **Example:**
-```jsx
+```aml
 users
 // This will error
 | where({users.id, users.name} in [1, 2, 3])
@@ -366,7 +366,7 @@ Use a different name for the column.
 **Description:** When passing a range to a window function, the frame must be valid and cannot go backward.
 
 **Example:**
-```jsx
+```aml
 window_avg(count(users.id), 5..-1, order: users.created_at | month())
 //                          ^
 //               Invalid window frame.
@@ -379,7 +379,7 @@ Use a valid window frame range.
 **Description:** A cyclic dependency was detected in field definitions, which would lead to infinite recursion.
 
 **Example:**
-```jsx
+```aml
 dimension field_a {
   definition: @aql field_b ;;
 }
@@ -398,12 +398,12 @@ Break the cycle in the field definitions.
 
 ## ERR-234: Invalid shorthand aggregation {#ERR-234}
 Aggregation functions in AQL normally need a table as their first argument and an expression as the second:
-```jsx
+```aml
 count(users, users.id)
 ```
 
 To make your code less verbose, AQL offers a shorthand form that automatically infers the table from the expression:
-```jsx
+```aml
 count(users.id)
 // -> AQL infers this to be count(users, users.id)
 
@@ -415,13 +415,13 @@ sum(products.price * products.discount)
 ```
 
 Here's the catch: this shorthand only works when all fields in the expression come from the same model. You'll get this error when trying to mix fields from different models:
-```jsx
+```aml
 // This will error
 sum(products.price * order_items.amount)
 ```
 
 The fix is straightforward – explicitly provide the table as the first argument:
-```jsx
+```aml
 // highlight-next-line
 sum(order_items, products.price * order_items.amount)
 ```
@@ -430,12 +430,12 @@ sum(order_items, products.price * order_items.amount)
 **Description:** You tried to use an incorrect unit for a date function.
 
 **Examples:**
-```jsx title="Extracting minute from a date"
+```aml title="Extracting minute from a date"
 // This will error
 date_part('minute', users.created_date)
 ```
 
-```jsx title="Using a wrong unit"
+```aml title="Using a wrong unit"
 // This will error
 date_part('unix_time', users.created_date)
 ```
@@ -448,32 +448,32 @@ Consult the documentation for [datetime functions](/as-code/reference/time-intel
 
 **Valid Simple Conditions:**
 - `dimension operator value`:
-  ```jsx
+  ```aml
   orders.status == 'delivered'
   orders.created_at matches @(last 7 days)
   ```
 - `dimension in [value1, value2, ...]`:
-  ```jsx
+  ```aml
   orders.status in ['delivered', 'cancelled']
   ```
 - and/or between simple conditions:
-  ```jsx
+  ```aml
   orders.status in ['delivered', 'cancelled'] and
   orders.created_at matches @(last 7 days)
   ```
 
 **Valid Complex Conditions:**
 - `dimension in table`:
-  ```jsx
+  ```aml
   orders.status in unique(orders.status)
   | where(orders.status != 'delivered')
   ```
 - `table`:
-  ```jsx
+  ```aml
   top(5, users.id, by: value)
   ```
 - `dimension operator measure`:
-  ```jsx
+  ```aml
   users.age > avg(users.age)
   ```
 
@@ -483,18 +483,18 @@ Consult the documentation for [datetime functions](/as-code/reference/time-intel
 
 **Solutions:**
 1. Create a dimension for complex expressions:
-   ```jsx
+   ```aml
    dimension is_same_day_activation {
      definition: @aql users.created_day == users.activated_day ;;
    }
    ```
    Then use the new dimension:
-   ```jsx
+   ```aml
    count_users | where(users.is_same_day_activation is true)
    ```
 
 2. Use `dimension in table`:
-   ```jsx
+   ```aml
    count_users | where(
      users.id in
        users | filter(users.created_day == users.activated_day) | select(users.id)
@@ -502,7 +502,7 @@ Consult the documentation for [datetime functions](/as-code/reference/time-intel
    ```
 
 3. Copy definition of the original metric with `filter`:
-   ```jsx
+   ```aml
    users
    | filter(users.created_day == users.activated_day)
    | count(users.id)
@@ -518,7 +518,7 @@ Check for typos and refer to the [function cheatsheet](/as-code/aql/aql-cheatshe
 **Description:** Similar to [ERR-227](#ERR-227), but with real tables instead of table literals.
 
 **Example:**
-```jsx
+```aml
 users
 // This will error
 | where({users.name} in users | select(users.id))
@@ -531,7 +531,7 @@ Use matching column types or cast the right side.
 **Description:** There are two fields with the same name in the table.
 
 **Example:**
-```jsx
+```aml
 users
 // This will error
 | select(one_field: 1, one_field: 1)
@@ -550,7 +550,7 @@ Update the input to match the expected type or use a different function.
 **Description:** Window functions cannot be nested inside other window functions.
 
 **Example:**
-```jsx
+```aml
 window_sum(rank(order: order_items.quantity), ..)
 ```
 
@@ -563,7 +563,7 @@ To understand this error, you first need to understand how dimensions and metric
 - Metrics are aggregation expressions that get sliced by those groupings
 
 But, it's a perfectly valid use case to put reference to dimension **inside a metric definition**.
-```jsx
+```aml
 explore {
   dimensions {
     products.name,
@@ -588,7 +588,7 @@ To fix this issue, consider what you're really trying to do:
    <img src="https://cdn.holistics.io/product/aql-add-adhoc-dimension-20250306-675.png" width="759" height="255" />
 
 2. If you're mixing metrics and dimensions, wrap any dimension references in an aggregation function that makes sense for your data:
-   ```jsx
+   ```aml
    total_value * max(products.discount)
    ```
 
@@ -600,7 +600,7 @@ Alternatively, if you expect the dimension to always be active anyway, you can a
 This error occurs with table conditions (which take the form `dimension in table`). These conditions only work when AQL can clearly determine which fields the table contains at runtime.
 
 For example, at first glance this looks correct:
-```jsx
+```aml
 // This will error
 users.id in users
 ```
@@ -608,7 +608,7 @@ users.id in users
 But here's the issue: models in AQL can contain fields from related models as well, so it's not clear which fields should be used for the comparison. AQL can't determine exactly what you're trying to match against.
 
 To fix this, always use `select` to explicitly specify which fields should be used for comparison:
-```jsx
+```aml
 // highlight-next-line
 users.id in users | select(users.id)
 ```
@@ -635,30 +635,30 @@ To maintain the grouping structure while performing aggregations, you must use `
 
   If you really need nested aggregation, you can write:
 
-  ```jsx title="This works but may trigger the lint warning"
+  ```aml title="This works but may trigger the lint warning"
   users | group(users.id) | avg(count(orders.id))
   ```
 
-  ```jsx title="More readable alternative that avoids the warning"
+  ```aml title="More readable alternative that avoids the warning"
   users | group(users.id) | select(count(orders.id)) | avg()
   ```
 
 2. Use `select()` or `filter()` with your aggregations
 
-  ```jsx title="❌ Incorrect usage"
+  ```aml title="❌ Incorrect usage"
   // This will error
   users | group(users.id) | count(orders.id)
   ```
 
-  ```jsx title="✅ Correct with select()"
+  ```aml title="✅ Correct with select()"
   users | group(users.id) | select(count(orders.id))
   ```
 
-  ```jsx title="✅ Correct with named columns"
+  ```aml title="✅ Correct with named columns"
   users | group(users.id) | select(order_count: count(orders.id))
   ```
 
-  ```jsx title="✅ Correct with filter()"
+  ```aml title="✅ Correct with filter()"
   users | group(users.id) | filter(count(orders.id) > 5)
   ```
 

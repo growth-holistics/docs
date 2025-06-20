@@ -9,7 +9,7 @@ AML Extend is a function that is applied to an analytics object to produce a new
 
 Consider the following example where a User model is extended for two use cases with different requirements:
 
-```tsx
+```aml
 Model users {
     // Details of these dimensions are omitted for brevity
 	dimension id {}	
@@ -49,7 +49,7 @@ AML extend will follow these steps when being used:
 
 Example:
 
-```tsx
+```aml
 Model users {
 	label: 'Users'
 	dimension id { ... }

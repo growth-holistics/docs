@@ -51,7 +51,7 @@ Please refer to [AML Query Model Reference](/as-code/aml/query-model) to learn m
 Below is a sample of how the Query Model syntax will look like. All of these codes will be generated when you create the model using the graphical UI, but you can also create the query model manually by writing from scratch:
 
 
-```jsx
+```aml
 Model model_name {
   type: 'query'
   label: "Model Label"
@@ -95,7 +95,7 @@ With this feature, you can execute the model's query at scheduled intervals, and
 
 To turn on Persistence for your Model, add `persistence` param to your query model:
 
-```jsx
+```aml
   Model orders {
   type: 'query'
   label: "Orders"
@@ -121,7 +121,7 @@ To turn on Persistence for your Model, add `persistence` param to your query mod
 
 You will also need a `schedules.aml` file in the **root folder** of your AML project with the following content:
 
-```jsx
+```aml
 const schedules = [
   // Schedule orders model to run every 10 minutes
   Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }

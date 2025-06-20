@@ -14,14 +14,14 @@ Readings that will help you understand this documentation better:
 A window function that returns the value of the previous row at an offset relative to the current row.
 
 **Syntax**
-```jsx
+```aml
 previous(expr, offset, order: order_expr, ...)
 previous(expr, offset, order: order_expr, ...)
 previous(expr, offset, order: order_expr, ..., reset: partition_expr, ...)
 previous(expr, offset, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 previous(count(users.id), order: count(users.id) | desc())
 previous(count(users.id), 2, order: users.created_at | month())
 previous(count(users.id), 4, order: users.created_at | month(), reset: users.gender)

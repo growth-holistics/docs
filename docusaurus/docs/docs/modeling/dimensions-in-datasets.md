@@ -40,7 +40,7 @@ Unlike [model fields](/docs/model-fields), you can only use [AQL](/as-code/aql/)
 
 A dimension can be declared inside a dataset using this syntax:
 
-```jsx
+```aml
 Dataset dataset_name {
   (...)
 
@@ -66,7 +66,7 @@ In the following sections, we will go through different cases of dataset dimensi
 
 **Single-model dimensions** only reference fields of **one model** in their definitions. For example, the following dimensions only transform dimensions of the `users` model:
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 
@@ -100,7 +100,7 @@ Single-model dimension should be defined **at the model level** instead of datas
 
 For example, in the [Cohort Retention](/as-code/guides/aql-cohort-retention) guide, we have the following dimension definition:
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
   relationships: [relationship(orders.user_id > users.id, true)]
@@ -127,7 +127,7 @@ If the dimension's source model is on the **one-side** of the relationship, and 
 
 For example, with models `orders` and `users` having a **n-1 relationship**, the following dimension will be invalid:
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 
@@ -155,7 +155,7 @@ For more in-depth explanation of this behavior, please refer to the following do
 
 If the dimension's source model is on the many-side of the relationship, you can freely reference fields of the one-side model. For example, this would work:
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 

@@ -31,7 +31,7 @@ The final setup of a dataset with metrics will look something like this:
 <summary><b>Final setup</b></summary>
 
 **Dataset Definition**
-```jsx
+```aml
 Dataset ecommerce {
   label: 'Ecommerce'
   owner: "demo@holistics.io"
@@ -104,7 +104,7 @@ And optionally:
 - The **[meric context](/as-code/amql/aql-concepts-context)** that provides more advanced functionality for metrics e.g. filtering, level of details, window functions etc.
 
 These four components are combined into a **[metric expression](/as-code/reference/metric-expression)**. All of the following syntax are equivalent:
-```jsx
+```aml
 // Full form
 aggregate_function(table, table.field)
 
@@ -127,7 +127,7 @@ table | aggregate_function(table.field)
 
 The most basic metric in Holistics involves aggregating a single field in a single model. In this case, we simply `count` the values of `id` field in the `orders` model:
 
-```jsx
+```aml
 // 1. Simple aggregation
 metric count_orders {
   label: 'Count Orders'
@@ -140,7 +140,7 @@ metric count_orders {
 
 Here we want to calculate the **value of orders**, which equals to **quantity of items in the order** x **the item's price**. The definition is now a bit more complicated:
 
-```jsx
+```aml
 metric sum_order_value {
   label: 'Sum Order Values'
   type: 'number'
@@ -165,13 +165,13 @@ LEFT JOIN products on order_items.product_id = products.id
 There are two specific requirements to make cross-model aggregation works correctly:
 
 1. **Aggregation table must be specified:** If it is not specified in the metric definition like so:
-  ```jsx
+  ```aml
   definition: @aql sum(order_items.quantity * products.price) ;;
   ```
   you will encounter an **Invalid expression** error (that basically says the Holistics engine cannot know which table to aggregate on)
 
 2. **Aggregation table must be the N-table in an N - 1 relationship:** For example, the relationship between `order_items` and `products` is N - 1. If you specify `products` as the aggregation table like so:
-  ```jsx
+  ```aml
   definition: @aql sum(products, order_items.quantity * products.price) ;;
   ```
   you will encounter a [**fan-out error**](/docs/faqs/fan-out-issue).
@@ -185,7 +185,7 @@ To calculate **Average Order Value (AOV)**, we need to divide **total order valu
 
 Division is a simple arithmetic operation. We can combine the two aggregations like so:
 
-```jsx
+```aml
 metric average_order_value {
   label: 'Average Order Value'
   type: 'number'
@@ -196,7 +196,7 @@ metric average_order_value {
 
 However, we can **reuse** the definition of those two metrics by simply referring their names:
 
-```jsx
+```aml
 metric average_order_value {
   label: 'Average Order Value'
   type: 'number'
@@ -208,7 +208,7 @@ metric average_order_value {
 
 To calculate a metric only on a subset of records, like AOV of orders in the last 3 months, we append a condition to the metric:
 
-```jsx
+```aml
 metric aov_last3m {
   label: 'AOV Last 3 Months'
   type: 'number'

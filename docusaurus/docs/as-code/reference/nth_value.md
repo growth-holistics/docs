@@ -14,12 +14,12 @@ Readings that will help you understand this documentation better:
 Returns the value of an expression from the Nth row of the window frame, where N is a positive integer.
 
 **Syntax**
-```jsx
+```aml
 nth_value(expr, index, order: order_expr, ...)
 nth_value(expr, index, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 nth_value(count(orders.id), 2, order: users.created_at | asc())
 nth_value(count(orders.id), 3, order: users.created_at | asc(), order: users.id)
 

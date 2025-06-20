@@ -5,11 +5,11 @@ description: "This page provides a list of miscellaneous functions that are not 
 
 ### cast
 
-```jsx
+```aml
 cast(value, type)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 cast('2021-01-01', 'date') // -> 2021-01-01
 cast('2000.4', 'number') // -> 2000.4
 cast('2000', 'int') // -> 2000
@@ -32,11 +32,11 @@ The value casted to the specified type.
 
 ### is_at_level
 
-```jsx
+```aml
 is_at_level(dimension)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 explore {
   dimensions {
     users.email
@@ -80,7 +80,7 @@ To achieve this, the `is_at_level` function can identify the active dimension in
 
 Here's how you can implement this logic:
 
-```jsx
+```aml
 case(
   when: is_at_level(cities.name)
   , then: sum(sales.amount) / (sum(sales.amount) | of_all(cities.name))

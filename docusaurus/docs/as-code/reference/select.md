@@ -8,12 +8,12 @@ import SampleCode from '@site/src/components/SampleCode';
 Run one expression or multiple expression over each row of a table and use the output to return a new table with the same number of row. In AQL, the [select](#) function serves as an intermediate step for subsequent transformations.
 
 **Syntax**
-```jsx
+```aml
 select(table, expr1, expr2, ...)
 select(table, col_name: expr1, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 select(orders, orders.id, orders.status) // -> Table(orders.id, orders.status)
 
 // with pipe

@@ -75,7 +75,7 @@ Another way to handle this situation is to use Holistics's [**`with_relationship
 
 For example, to calculate **"Total orders by merchant countries"** without activating the B path, we can have a new metric that use a relationship mapping Countries to Merchants:
 
-```jsx
+```aml
 // ecommerce.dataset.aml
 Dataset ecommerce {
   ...

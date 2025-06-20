@@ -17,11 +17,11 @@ This documentation assumes you are familiar with the following concepts:
 
 ## Syntax
 
-```jsx
+```aml
 keep_grains(metric, model, ..., dimension, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 keep_grains(users.total_spent, users.email)
 users.total_spent | keep_grains(users.email)
 
@@ -42,7 +42,7 @@ A metric that was only evaluated against **at most** the specified grain(s)/dime
 
 Let's say that you have defined a measure called `total_spent` in side model `users`:
 
-```jsx
+```aml
 Model users {
   dimension id {}
   dimension name {}
@@ -133,7 +133,7 @@ Then the `users.total_spent` measure will not be grouped by any dimension, and w
 
 ## 2. When the grain is a Model
 
-```jsx
+```aml
 Model users {
     dimension id {}
     dimension name {}
@@ -169,7 +169,7 @@ When using the whole `users` model as the grain to keep, if you do not include a
 
 Suppose that you have a dataset containing the `order_items` and `users` model: 
 
-```jsx
+```aml
 Model order_items {
   dimension user_id {}
   dimension quantity {}
@@ -204,7 +204,7 @@ You would want the two aggregations (1) and (2) to always be calculated against 
 
 The metric will be defined in the ecommerce dataset like this:
 
-```jsx
+```aml
 Dataset ecommerce {
   ...
 

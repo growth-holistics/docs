@@ -60,7 +60,7 @@ These parameters are also applied to hidden controls (filters that are not visib
 
 The basic syntax is straightforward: start with the report URL, add a question mark, and then append your filter syntax:
 
-```jsx
+```aml
 dashboard_url?<block_uname><operator><value>&<block_uname><operator><value>
 ```
 - **Filtering multiple fields**: Use the “&” character to separate between different condition.

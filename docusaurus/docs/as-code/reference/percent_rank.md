@@ -14,12 +14,12 @@ Readings that will help you understand this documentation better:
 Returns the relative percentile of a row within a partition of a table. The value is between 0 and 1, inclusive.
 
 **Syntax**
-```jsx
+```aml
 percent_rank(order: order_expr, ...)
 percent_rank(order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 percent_rank(order: count(orders.id) | desc())
 percent_rank(order: count(orders.id) | desc(), order: average(users.age))
 

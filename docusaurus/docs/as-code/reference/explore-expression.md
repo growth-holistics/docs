@@ -8,7 +8,7 @@ Explore Expressions are designed to be used as an **intermediate representation 
 
 
 ### Structure
-```jsx
+```aml
 explore {
   dimensions {
     dimension1,
@@ -37,7 +37,7 @@ explore {
 You can think of an Explore expression as a semi-automated version of a Table expression. The key difference is the fact that the Explore expression will automatically choose the right tables to query from based on the dimensions and measures you have defined.
 
 For example, given the following Explore expression:
-```jsx
+```aml
 explore {
   dimensions {
     users.name
@@ -48,7 +48,7 @@ explore {
 }
 ```
 It is equivalent to the following Table expression:
-```jsx
+```aml
 orders
 | group(users.name)
 | select(users.name, count_orders: count(orders.id))
@@ -58,7 +58,7 @@ Notice that in the Table expression, we have to manually specify the `orders` ta
 
 ### Examples
 
-```jsx
+```aml
 explore {
   dimensions {
     merchants.name

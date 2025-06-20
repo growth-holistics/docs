@@ -38,7 +38,7 @@ We will go into details in the sections below.
 
 The `persistence` config is added to the model definition as follows:
 
-```jsx
+```aml
 Model orders {
   type: 'query'
   label: "Orders"
@@ -80,7 +80,7 @@ To set schedules to run persistences, you will need to create a `schedules.aml` 
 
 Schedule definition syntax is as follows:
 
-```jsx
+```aml
 const schedules = [
   // Schedule orders model to run every 10 minutes
   Schedule { models: [orders], cron: '0,10,20,30,40,50 * * * *' }
@@ -118,7 +118,7 @@ After creating or modifying persistence config and schedules, you will need to *
 
 In general, a basic persistence config has the following form:
 
-```jsx
+```aml
 persistence: PersistenceType {
   schema: 'schema_name'
   view_name: 'view_name'
@@ -153,7 +153,7 @@ Full Persistence rebuilds the whole table each time it is triggered.
 
 The Full Persistence config is specified as follows:
 
-```jsx
+```aml
 Model cancelled_orders {
   type: 'query'
   label: 'Cancelled Orders'
@@ -189,7 +189,7 @@ With Incremental Persistence, Holistics will execute the query, compare the curr
 
 The Full Persistence config is specified as follows:
 
-```jsx
+```aml
 Model cancelled_orders {
   type: 'query'
   label: 'Cancelled Orders'
@@ -255,7 +255,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 Model model_a {
   type: 'query'
   query: @sql SELECT ... ;;
@@ -298,7 +298,7 @@ Model model_d {
 
 To trigger the persistence of all models in the dependency chain, you only need to set the schedule for the final model:
 
-```jsx
+```aml
 // schedules.aml
 const schedules = [
   Schedule { models: [model_d], cron: '0,10,20,30,40,50 * * * *' }
@@ -317,7 +317,7 @@ We will go into more details on the build options in the following section.
 
 To specify the behavior of a model persistence when being **triggered by a downstream model**, we add the `on_cascade` parameter in the persistence config:
 
-```jsx
+```aml
 persistence: FullPersistence {
   schema: 'persisted'
   view_name: 'cancelled_orders'
@@ -361,7 +361,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 Model model_a {
   type: 'query'
 
@@ -417,7 +417,7 @@ Model model_d {
 
 We also have the following schedules:
 
-```jsx
+```aml
 // schedules.aml
 
 const schedules = [
@@ -464,7 +464,7 @@ If you are interested, please fill in this [form](https://form.jotform.com/23051
 By declaring the `custom_ddl` (Custom Data Definition Language) in a persistence config, you can customize the way the persistence table is created in your Data Warehouse.  
 
 For example, given this query model:
-```jsx
+```aml
 Model orders_fact {
   type: 'query'
   query: @sql
@@ -488,7 +488,7 @@ Model orders_fact {
 ```
 
 We can declare a `custom_ddl` like this to add **indexes** to the persisted table:
-```jsx
+```aml
 Model orders_fact {
   type: 'query'
   query: @sql

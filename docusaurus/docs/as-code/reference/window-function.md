@@ -29,19 +29,19 @@ For now, here are some examples of window functions in AQL:
 
 1. The previous row's total orders, ordered by the month of the order creation date:
 
-```jsx
+```aml
 previous(orders.total_orders, order: orders.created_at | month())
 ```
 
 2. The rank of the current row ordered by the total orders and partitioned by the order status:
 
-```jsx
+```aml
 rank(order: orders.total_orders, partition: orders.status)
 ```
 
 3. The average of the count of orders, partitioned by `orders.status`, ordered by `orders.created_at`, and calculated in the frame containing the current row and the two rows before it:
 
-```jsx
+```aml
 window_avg(count(orders.id), -2..0, order: orders.created_at, partition: orders.status)
 ```
 
@@ -89,7 +89,7 @@ Partitioning is the process of dividing the rows of a table into groups, each ca
 
 The purpose of partitioning is to limit the scope of the window calculation so that each **row within a partition only "sees" the rows within the same partition**. Consider the following example:
 
-```jsx title="Total Orders by Month and Status Compared to Previous Month"
+```aml title="Total Orders by Month and Status Compared to Previous Month"
 explore {
   dimensions {
     orders.created_at | month(),

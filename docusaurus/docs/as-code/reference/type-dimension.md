@@ -14,7 +14,7 @@ For example, it's perfectly valid to group by `users.created_at | year()` or `da
 
 For example, suppose we have the following `users` model:
 
-```jsx
+```aml
 Model users {
   dimension id {}
   dimension first_name {}
@@ -27,7 +27,7 @@ Model users {
 
 When we want to group by the full name, we can't do this:
 
-```jsx
+```aml
 users | group(concat(users.first_name, " ", users.last_name)) | select(count(users.id))
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //            Error: `group` expects `Dimension` but got `Text`
@@ -37,7 +37,7 @@ This happens because [group](/as-code/reference/group) only accepts references t
 
 To fix this issue, you must define a `users.full_name` field to pass into `group`:
 
-```jsx
+```aml
 dimension full_name {
   definition: @aql concat(users.first_name, " ", users.last_name) ;;
 }
@@ -45,6 +45,6 @@ dimension full_name {
 
 Then you can use it like this:
 
-```jsx
+```aml
 users | group(users.full_name) | select(count(users.id))
 ```

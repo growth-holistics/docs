@@ -33,7 +33,7 @@ This page serves as a quick lookup for commonly used AML patterns.
 
 ## Dataset File
 
-```jsx
+```aml
 Dataset raw_ecommerce {
   label: 'Raw Ecommerce'
   description: "This Dataset is about Ecommerce data"
@@ -56,7 +56,7 @@ Dataset raw_ecommerce {
 
 ### Table Model
 
-```jsx
+```aml
 Model users {
   type: 'table'
   label: "Users"
@@ -85,7 +85,7 @@ Model users {
 ```
 
 ### Query Model
-```jsx
+```aml
 
 Model location {
   type: 'query'
@@ -133,7 +133,7 @@ Model location {
 
 ### Measure
 
-```jsx
+```aml
 measure total_orders {
   label: 'Total Orders'
   type: 'number'
@@ -151,7 +151,7 @@ measure total_users {
 
 ### Dimension
 
-```jsx
+```aml
 // This is a simple dimension. Holistics automatically assume there is a `created_at` column in your
 // underlying table
 dimension created_at {
@@ -217,7 +217,7 @@ dimension month_name {
 
 
 
-```jsx
+```aml
 
 // Relationship full form defined in dataset file
 RelationshipConfig {
@@ -241,24 +241,13 @@ Relationship relationship_name {
 ### Short-form Relationship
 
 #### Many-to-One relationship
-```jsx
-
+```aml
 // Relationship short form defined in dataset file, relationship type > is many_to_one
 rel(rel_expr: orders.user_id > users.id, active: true)
-
 ```
 #### One-to-One relationship
 
-```jsx
+```aml
 // Relationship short form defined in dataset file, relationship type - is one_to_one
 rel(rel_expr: users.id - accounts.user_id, active: true)
-
 ```
-
-
-
-
-
-
-
-

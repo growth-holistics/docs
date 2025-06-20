@@ -44,7 +44,7 @@ settings                                    | Define dashboard settings
 
 ## Dashboard syntax example
 
-```jsx title="my_dashboard.page.aml"
+```aml title="my_dashboard.page.aml"
 Dashboard myDashboard {
 
   // metadata

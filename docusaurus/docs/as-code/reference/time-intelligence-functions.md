@@ -6,7 +6,7 @@ description: "All time intelligence functions available in AQL."
 ---
 ### epoch
 
-```jsx
+```aml
 epoch(date)
 epoch(datetime)
 ```
@@ -24,7 +24,7 @@ Number
 **Example**
 
 Given an AQL expression as below:
-```jsx
+```aml
 epoch(orders.created_at)
 ```
 
@@ -39,7 +39,7 @@ The result would be:
 
 ### date_trunc
 
-```jsx
+```aml
 date_trunc(datetime, datetime_part)
 ```
 
@@ -56,7 +56,7 @@ Let's say that `orders.created_at` is `2021-05-28 10:30:39`
 | `date_trunc(orders.created_at, 'hour')`  | 2021-05-28 10:00:00 |
 | `date_trunc(orders.created_at, 'minute')` | 2021-05-28 10:30:00 |
 
-```jsx title="Examples"
+```aml title="Examples"
 // orders.created_at -> 2021-05-28 10:30:39
 date_trunc(orders.created_at, 'day') // -> 2021-05-28 00:00:00
 date_trunc(orders.created_at, 'month') // -> 2021-05-01 00:00:00
@@ -97,7 +97,7 @@ All date part has a corresponding short-hand truncate function. Examples below w
 ### date_part
 
 **Syntax**
-```jsx
+```aml
 date_part(datetime_part, datetime)
 ```
 
@@ -121,7 +121,7 @@ Let's say `orders.created_at` is `2021-05-28 10:30:39`
 | `date_part('minute', orders.created_at)` | 30 |
 | `date_part('second', orders.created_at)` | 39 |
 
-```jsx title="Code Examples"
+```aml title="Code Examples"
 // orders.created_at -> 2021-05-28 10:30:39
 date_part('year', orders.created_at) // -> 2021
 date_part('quarter', orders.created_at) // -> 2
@@ -171,11 +171,11 @@ Shorthand functions with `_num` suffix are available for quick access:
 Number
 
 ### date_diff
-```jsx
+```aml
 date_diff(datetime_part, start, end)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 date_diff('day', orders.created_at, @now)
 date_diff('month', orders.created_at, @now)
 ```
@@ -197,7 +197,7 @@ Number
 
 ### date_format
 
-```jsx
+```aml
 date_format(datetime, format)
 ```
 
@@ -211,19 +211,19 @@ Text
 
 **Examples**
 
-```jsx title="Format a date"
+```aml title="Format a date"
 date_format(orders.created_at, '%Y-%m-%d')
 ```
 
-```jsx title="Format a date with time"
+```aml title="Format a date with time"
 date_format(orders.created_at, '%Y-%m-%d %H:%M:%S')
 ```
 
-```jsx title="Format a date with month name"
+```aml title="Format a date with month name"
 date_format(orders.created_at, '%B %d, %Y')
 ```
 
-```jsx title="Format a date with day of the week"
+```aml title="Format a date with day of the week"
 date_format(orders.created_at, '%A, %B %d, %Y')
 ```
 
@@ -257,7 +257,7 @@ Not all format patterns are supported by all databases.
 
 ### from_unixtime
 
-```jsx
+```aml
 from_unixtime(number)
 ```
 
@@ -271,7 +271,7 @@ Datetime
 
 **Example**
 
-```jsx
+```aml
 from_unixtime(1528795609)
 ```
 
@@ -279,7 +279,7 @@ from_unixtime(1528795609)
 
 ### last_day
 
-```jsx
+```aml
 last_day(datetime, date_part)
 ```
 
@@ -293,11 +293,11 @@ Date
 
 **Examples**
 
-```jsx title="Get the last day of the month"
+```aml title="Get the last day of the month"
 last_day(orders.created_at, 'month')
 ```
 
-```jsx title="Get the last day of the quarter"
+```aml title="Get the last day of the quarter"
 last_day(orders.created_at, 'quarter')
 ```
 

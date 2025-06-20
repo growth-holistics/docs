@@ -7,7 +7,7 @@ title: 'Types'
 
 For example, considering the following model:
 
-```jsx
+```aml
 Model orders {
   dimension id {type: 'number'}
   dimension total_value {type: 'number'}

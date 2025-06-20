@@ -116,7 +116,7 @@ Since the Metric Sheet is a part of the dashboard, you can schedule it to be sen
 With Metric Sheets, non-additive metrics like unique count of users, average revenue of each time period etc... are calculated correctly when you change the time aggregation period (Daily to Weekly, Monthly, Yearly... and vice versa)
 
 For example, we have the following `user_activities` dataset. In model `activities`, each row is an event created by a user:
-```jsx
+```aml
 Dataset user_activities
 
 Model dim_dates {

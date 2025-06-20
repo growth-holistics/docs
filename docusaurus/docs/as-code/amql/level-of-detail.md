@@ -81,7 +81,7 @@ In this example, you have the same calculation (count of orders) aggregated at d
 
 To achieve this, in the modeling layer, your `orders` model may look like this:
 
-```jsx
+```aml
 Model orders {
   dimension id {}
     ...
@@ -110,7 +110,7 @@ And when visualizing via the Dataset Exploration UI, you just need to include th
 
 If you write your exploration using AQL:
 
-```jsx
+```aml
 orders 
 | group(countries.name)
 | select(
@@ -146,7 +146,7 @@ Here we have to work with the metric AOV at different LoD: **lower LoD in 1, and
 
 In the `users` model, you can create an `aov` measure:
 
-```jsx
+```aml
 Model users {
   label: 'Users'
   ...
@@ -163,7 +163,7 @@ Model users {
 
 And in the Ecommerce dataset, you create a `max_user_aov` metric that has the measure `users.aov` nested inside:
 
-```jsx
+```aml
 Dataset ecommerce {
   label: 'Ecommerce'
   ...
@@ -185,7 +185,7 @@ In the Dataset Exploration UI, when you include the **Country Name** and the **M
 
 You can express this nested aggregation logic in AQL like below:
 
-```jsx
+```aml
 order_items
 | group(countries.name)
 | select(
@@ -216,7 +216,7 @@ To achieve these effects, you can use the `dimensionalize()` function to turn a 
 
 In **Use case 2**, we have defined `aov` as a measure in the `users` model. We can also turn it into a dimension:
 
-```jsx
+```aml
 Model users {
   label: 'Users'
   ...
@@ -234,7 +234,7 @@ Model users {
 
 And then, in the dataset the `max_user_aov` metric can be greatly simplified:
 
-```jsx
+```aml
 Dataset ecommerce {
   label: 'Ecommerce'
   ...
@@ -273,7 +273,7 @@ To achieve this, the [`is_at_level`](/as-code/reference/miscellaneous-functions#
 
 Here's how you can implement this logic:
 
-```jsx
+```aml
 case(
   when: is_at_level(cities.name)
   , then: sum(sales.amount) / (sum(sales.amount) | of_all(cities.name))
