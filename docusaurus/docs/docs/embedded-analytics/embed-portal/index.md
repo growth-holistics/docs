@@ -1,5 +1,6 @@
 ---
 title: "Embed Portal"
+slug: "/docs/embedded-analytics/embed-portal/"
 description: "Allow embedded users to self-serve and customize their own dashboards with Embed Portal"
 ---
 

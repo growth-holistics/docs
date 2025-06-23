@@ -654,7 +654,7 @@ module.exports = {
         "docs/performance/report-running-mechanism",
         {
           type: "category",
-          label: "Job queues and workers",
+          label: "Job Queues and Workers",
           items: [
             {
               type: "doc",
@@ -716,25 +716,21 @@ module.exports = {
         { type: "doc", id: "docs/embedded-analytics/index", },
         {
           type: "category",
-          label: "Single-dashboard Embedding",
+          label: "Embed Dashboard",
+          link: { type: "doc", id: "docs/embedded-analytics/single-dashboard/index" },
           items: [
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/intro", },
-            {
-              type: "category",
-              label: "Settings",
-              items: [
-                { type: "doc", id: "docs/embedded-analytics/single-dashboard/basic-settings", },
-                { type: "doc", id: "docs/embedded-analytics/single-dashboard/permission-settings", },
-              ]
-            },
+            { type: "doc", id: "docs/embedded-analytics/single-dashboard/index", },
+            { type: "doc", id: "docs/embedded-analytics/single-dashboard/basic-settings", },
+            { type: "doc", id: "docs/embedded-analytics/single-dashboard/permission-settings", },
             { type: "doc", id: "docs/embedded-analytics/single-dashboard/drill-through-embed", },
           ]
         },
         {
           type: "category",
-          label: "Portal Embedding",
+          label: "Embed Portal",
+          link: { type: "doc", id: "docs/embedded-analytics/embed-portal/index" },
           items: [
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/intro", },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/index", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
             {
               type: "category",
@@ -886,8 +882,13 @@ module.exports = {
 
   visualizations: [
     // ===== Visualization & Formatting =====
-    { type: "doc", id: "docs/charts/index", label: "Introduction" },
-
+    { type: "category",
+      label: "Visualization & Formatting",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/charts/index", label: "Introduction" },
+      ]
+    },
     { type: "category",
       label: "Basic Charts",
       collapsible: false,

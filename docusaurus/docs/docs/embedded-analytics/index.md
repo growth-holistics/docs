@@ -51,14 +51,14 @@ Holistics provides **two distinct approaches** to embedded analytics, each desig
 
 Embed a mini BI application within your application where users can explore data, create dashboards, and collaborate with their teams. Think of it as **embedding an entire BI application** with full self-service capabilities.
 
-**[→ Overview](/docs/embedded-analytics/embed-portal/intro)** | **[→ Getting Started](/docs/embedded-analytics/embed-portal/getting-started)** | **[→ Use Cases & Features ](/docs/embedded-analytics/embed-portal/use-cases-and-features/multiple-dashboards)**
+**[→ Overview](/docs/embedded-analytics/embed-portal/)** | **[→ Getting Started](/docs/embedded-analytics/embed-portal/getting-started)** | **[→ Use Cases & Features ](/docs/embedded-analytics/embed-portal/use-cases-and-features/multiple-dashboards)**
 
 ### 📊 Single Dashboard
 **Quick integration for targeted dashboard embedding**
 
 Targeted embedding of specific dashboards using secure iframes. Think of it as **embedding individual views** exactly where you need them in your existing workflows. Perfect for quick implementation and specific use cases.
 
-**[→ Overview](/docs/embedded-analytics/single-dashboard/intro)** | **[→ Getting Started](/docs/embedded-analytics/single-dashboard/intro#high-level-mechanism)** | **[→ Settings & Configuration](/docs/embedded-analytics/single-dashboard/basic-settings)**
+**[→ Overview](/docs/embedded-analytics/single-dashboard/)** | **[→ Getting Started](/docs/embedded-analytics/single-dashboard/#high-level-mechanism)** | **[→ Settings & Configuration](/docs/embedded-analytics/single-dashboard/basic-settings)**
 
 ### Key Differences
 
