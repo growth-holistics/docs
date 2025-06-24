@@ -402,7 +402,14 @@ module.exports = {
             "docs/reference-line",
           ],
         },
-        { type: "doc", id: "docs/ai/index" },
+        {
+          type: "category",
+          label: "Holistics AI",
+          items: [
+            { type: "doc", id: "docs/ai/index" },
+            { type: "doc", id: "docs/ai/architecture" },
+          ],
+        },
         {
           type: "category",
           label: "Date & Time",
