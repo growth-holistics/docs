@@ -4,13 +4,33 @@ echo '------Scanning for unsafe HTTP usage in Doc ------'
 
 set -e
 
+# Determine current branch and CI environment
+if [[ -n "$CIRCLE_BRANCH" ]]; then
+  # CircleCI environment
+  CURRENT_BRANCH="$CIRCLE_BRANCH"
+elif [[ -n "$GITHUB_REF_NAME" ]]; then
+  # GitHub Actions environment
+  CURRENT_BRANCH="$GITHUB_REF_NAME"
+else
+  # Local development - get current branch
+  CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+fi
+
 # Determine what files to check
-if [[ "$CIRCLE_BRANCH" == "master" || -z "$CIRCLE_BRANCH" ]]; then
-  # If on master or no branch info, check files changed in last 5 commits
-  FILES=$(git diff --name-only --diff-filter=d HEAD~5 HEAD)
+if [[ "$CURRENT_BRANCH" == "master" || -z "$CURRENT_BRANCH" ]]; then
+  # If on master or no branch info, check files changed in recent commits
+  # Try different commit ranges, falling back to fewer commits if needed
+  if git rev-parse --verify HEAD~5 >/dev/null 2>&1; then
+    FILES=$(git diff --name-only --diff-filter=d HEAD~5 HEAD)
+  elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+    FILES=$(git diff --name-only --diff-filter=d HEAD~1 HEAD)
+  else
+    # If no previous commits, check all files
+    FILES=$(git ls-files)
+  fi
 else
   # If on feature branch, compare with master
-  FILES=$(git diff --name-only --diff-filter=d master $CIRCLE_BRANCH)
+  FILES=$(git diff --name-only --diff-filter=d master $CURRENT_BRANCH)
 fi
 
 # Process the files
@@ -22,8 +42,7 @@ echo "$FILES" | while read FILE; do
     continue
   fi
 
-  content=$(<"$FILE")
-  if [[ $(echo "$content" | grep -e "http://" -e "HTTP://") ]]; then
+  if grep -q -e "http://" -e "HTTP://" "$FILE"; then
     echo -e "You have used unsafe HTTP connection in the file: $FILE. Change it to HTTPS!" >&2
     exit 1
   fi
