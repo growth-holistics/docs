@@ -4,8 +4,9 @@ sidebar_label: "Getting started"
 description: This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities.
 ---
 
-:::important Git Integration Required
-Embed Portal features require [explicit Git integration to be enabled](/docs/git-version-control). If you're using external Git, ensure your repository has write access and disable protected branch restrictions.
+:::important Pre-requisite to use Embed Portal
+* You need to [**enable git flow**](/docs/git-version-control)
+* If you [connect Holistics to your own repository](/docs/git-version-control/external-git), you need to make sure there is [**no protected branch restrictions**](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
 :::
 
 # Getting started with embed portal
