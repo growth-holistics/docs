@@ -1,6 +1,6 @@
 ---
 title: "Break down"
-description: "Quickly break down a metric to see what makes up its value"
+description: "Quickly break down a metric to see its distributional trend"
 ---
 
 :::warning BETA FEATURE
@@ -16,7 +16,7 @@ With Holistics’ Break Down feature, you can *instantly dissect a metric or swi
 
 This allows for cleaner dashboards and offers a more intuitive and flexible way to analyze your data. 
 
-The Break Down feature also works seamlessly with other interactions, including [Cross-Filtering](/docs/cross-filtering), so you can perform different analyses on the fly.
+The Break Down feature also works seamlessly with other interactions, including [Drill Down](/docs/interactions/drill-down) and [Cross-Filtering](/docs/cross-filtering), so you can perform different analyses on the fly.
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-dd-bd-cf-20250612-783.mp4" />
 
