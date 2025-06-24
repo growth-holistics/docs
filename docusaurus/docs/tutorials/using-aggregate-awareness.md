@@ -29,7 +29,7 @@ values={[
 
 <TabItem value = "codes">
 
-```jsx
+```aml
 Dataset ecommerce {
   __engine__: 'aql'
   label: 'Ecommerce'
@@ -131,7 +131,7 @@ values={[
 ]}>
 <TabItem value="codes">
 
-```jsx
+```aml
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
@@ -268,7 +268,7 @@ In this case, we can update our existing Pre-Aggregate to support more dimension
 If we look again at the Relationships, we would notice that `Categories` is on the one-side of the relationship with `Products`.  
 Therefore, we only need to add `demo_products.id` into our Pre-Aggregate and Holistics will take care of the rest!
 
-```jsx
+```aml
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
@@ -360,7 +360,7 @@ This example uses Postgresql SQL Dialect in `persistence.table_name` and in the 
 :::
 #### 1. Define Holistics Pre-Aggregate
 To let Holistics know that you will be handling the persistence yourself, use `ExternalPersistence`:
-```jsx
+```aml
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
@@ -416,7 +416,7 @@ values={[
 ]}>
 <TabItem value="modify">
 
-```jsx
+```aml
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
@@ -440,7 +440,7 @@ pre_aggregates: {
 
 <TabItem value="create">
 
-```jsx
+```aml
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {

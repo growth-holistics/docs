@@ -42,7 +42,7 @@ Dimensions can also be added manually:
 
 Below is the general form of the dimension's syntax. You can define dimension in **either SQL or [AQL](/as-code/aql)**. For more details on how to define dimension with AQL, please refer to [single model dimension](/docs/dimensions-in-datasets#single-model-dimension).
 
-```jsx
+```aml
 // SQL-based dimension
 dimension dimension_name {
   label: 'Dimension Label'
@@ -116,7 +116,7 @@ To add a Measure in your Data Model:
 
 You can define a measure using **either SQL or [AQL](/as-code/aql)**. For more details on how to use AQL to define measure, please refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
 
-```jsx
+```aml
 // you can define measure using SQL aggregation functions
 measure measure_name {
 	label: 'Measure Name'

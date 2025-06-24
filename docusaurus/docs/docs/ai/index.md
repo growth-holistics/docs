@@ -30,30 +30,18 @@ Holistics AI is currently in alpha. If you're interested in trying it out:
 
 Here's a quick look at how it works in action.
 
-### Explore data (basic)
+### Explore data (with thinking)
 
-Basic mode gives you a fast, code-free way to build visualizations.
-
-Just type your question and let Holistics AI pick the existing fields without needing to drag and drop components or write a single line of SQL.
-
-
-<VideoPlayer src="https://media.holistics.io/1748423003528-675d64be-b166-40fd-b220-b3533bbd7faf.mp4" autoPlay={false} />
-
-### Explore data (thinking)
-
-Advanced analysis for complex questions that require multi-step logic
-Ideal when you need period comparisons, calculations, or deeper analysis:
+Whether you’re exploring simple metrics or tackling complex questions, each request is broken down into logical steps to support structured analysis.
 
 - How do this month's numbers compare to last month? (Period Comparison)
 - What's the percent of total by category? (Percent of Total)
 - Can I track cumulative sign-ups over time? (Cumulative Totals)
 - What are our top 5 performing stores by revenue? (Top/Bottom N)
 
-This mode thinks step-by-step, dynamically building the logic needed to answer complex queries. Responses may take a few extra seconds, but that's the tradeoff for smarter, more capable answers.
-
 <VideoPlayer src="https://media.holistics.io/1748423003526-e5612e18-2119-4774-861a-bf3607653919.mp4" autoPlay={false} />
 
-Users can see how it breaks down a question step by step, revealing the logic behind the insights. This transparency builds trust and ensures users always understand how their data-driven decisions are formed.
+Users can see how it breaks down a question, revealing the logic behind the insights. This transparency builds trust and ensures users always understand how their data-driven decisions are formed.
 
 <img alt="holistics-ai-thinking-process" title="" src="https://media.holistics.io/ccd69b06-ai-thinking-process.png" width="1600" height="1393" />
 <br/><br/>

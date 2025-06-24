@@ -8,11 +8,11 @@ Specifies existing relationships to activate during calculating the measure
 This function comes into handy when you have 2 tables that are connected through multiple paths, where only one path can be activated to avoid [ambiguous path](/docs/datasets/dataset-relationships#ambiguity-in-join-paths).
 
 **Syntax**
-```jsx
+```aml
 with_relationships(measure, relationship, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 // Activate the relationship between order_items and products
 sum(order_items.revenue) | with_relationships(order_items.product_id > products.id)
 ```
@@ -79,7 +79,7 @@ c. **Path Length** *(Shorter is better)*
 
 - Each relationship in a path has a **default weight of 0**.
 - `with_relationships()` given weight to relationships, nested one will be given more weight.
-```jsx
+```aml
 with_relationships(
   metric_1,
   with_relationships(
@@ -100,7 +100,7 @@ Consider the scenario where we have two facts models `order_items` and `shipping
 
 In order to avoid ambiguous paths, for `order_items` relationships, we can only activate one link between `order_items` and `products`, and deactivate the other links.  While deactivating these relationships, we still need to keep those definitions in order to reuse it in `with_relationships`. 
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
   
@@ -120,7 +120,7 @@ Dataset e_commerce {
 
 Then override the deactivated relationships in the measure/metric definition using `with_relationships`. We can also omit the link from `order-items`-`products` since we already activate it in the dataset. 
 
-  ```jsx
+  ```aml
   Model order_items {
     (...)
     

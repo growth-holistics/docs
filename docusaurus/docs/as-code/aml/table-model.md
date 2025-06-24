@@ -14,7 +14,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## Syntax Construct
 
-```jsx
+```aml
 Model model_name {
   type: 'table'
   label: "Model Label"
@@ -69,7 +69,7 @@ measure             | Define a measure.
 
 ## Code Example
 
-```jsx
+```aml
 Model users {
   type: 'table'
   label: "Users"

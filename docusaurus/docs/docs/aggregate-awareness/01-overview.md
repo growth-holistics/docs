@@ -79,7 +79,7 @@ Assume we’re working with the following `raw_transactions` table and a model o
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-raw-table.png" width="1600" height="977" alt="Quick example - Raw table" />
 
-```jsx
+```aml
 // ---------- Modeling Layer ----------
 
 Dataset ecommerce {
@@ -127,7 +127,7 @@ A good approach is to build a pre-aggregated table on the frequently used dimens
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-pre-aggregated-table.png" width="1600" height="1008" alt="Quick example - Create pre-aggregated table" />
 
-```jsx
+```aml
 // Create pre-aggregated table agg_transactions
 
 SELECT
@@ -156,7 +156,7 @@ After that, we use pre-aggregate to define which model dimensions & measures are
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-pre-aggregate-config.png" width="1600" height="1158" alt="Quick example - Pre-aggregate config" />
 
-```jsx
+```aml
 Dataset ecommerce {
   //... other dataset settings
   models: [transactions]

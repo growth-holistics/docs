@@ -19,11 +19,11 @@ This is only allowed in the definition of a Dimension, and not elsewhere.
 
 **Syntax**
 
-```jsx
+```aml
 dimensionalize(measure, dimension, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 dimension order_value {
   description: "Total order value of this user"
   definition: @aql dimensionalize(sum(order_items.order_value), users.id) ;;
@@ -49,7 +49,7 @@ A new dimension
 ---
 ## Sample Usages
 The following example creates a dimension `customer_lifetime_value`, by dimensonalizing the measure total sales 
-```jsx
+```aml
 dimension customer_lifetime_value {
   ...
   definition: @aql sum(orders.amount) | dimensionalize(users.id) ;;
@@ -64,7 +64,7 @@ Total orders *amount* of this *user* equal to *customer lifetime value* field
 
 We can also reuse this dimension just like other dimension to derive further analytics insight. Let's define `average_customer_lifetime_value` metric 
 
-```jsx
+```aml
 metric average_customer_value {
   ...
   definition: @aql  average(users.customer_lifetime_value) ;;

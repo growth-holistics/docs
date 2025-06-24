@@ -1345,8 +1345,6 @@ redirects:
     dst: /docs/embedded-analytics/single-dashboard/controls-settings
   - src: /docs/embedded-analytics/drill-through-embed
     dst: /docs/embedded-analytics/single-dashboard/drill-through-embed
-  - src: /docs/embedded-analytics/embed-portal
-    dst: /docs/embedded-analytics/embed-portal/intro
 
   # Jun 03, 2025: Remove filter-by-measure
   - src: /guides/filter-by-measure
@@ -1360,8 +1358,32 @@ redirects:
   - src: /docs/canvas-dashboard/intro
     dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard
 
-  - src: /docs/dashboards
-    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard
+  # - src: /docs/dashboards
+  #   dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard
 
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
     dst: /docs/create-a-dashboard
+
+  # Jun 17, 2025: Redirect to the new break down doc
+  - src: /docs/interactions/drill-down
+    dst: /docs/interactions/break-down
+  - src: /docs/interactions/dynamic-dimension
+    dst: /docs/interactions/break-down
+
+  # Jun 17, 2025: Redirect to the correct create data exploration dashboard doc
+  - src: /docs/create-data-exploration-dashboard
+    dst: /docs/dashboards/create-from-exploration
+  - src: /docs/dashboard-overview
+    dst: /docs/dashboards/
+
+
+  # Jun 17, 2025: Redirect to the correct dashboard themes doc
+  - src: /docs/canvas-dashboard/themes/dashboard-themes
+    dst: /docs/dashboards/themes/index
+  - src: /docs/canvas-dashboard/themes/use-custom-fonts
+    dst: /docs/dashboards/themes/use-custom-fonts
+
+  - src: /docs/embedded-analytics/single-dashboard/intro
+    dst: /docs/embedded-analytics/single-dashboard/
+  - src: /docs/embedded-analytics/embed-portal/intro
+    dst: /docs/embedded-analytics/embed-portal/

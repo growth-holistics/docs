@@ -20,7 +20,7 @@ To set up Aggregate Awareness in Holistics, you can follow these two steps
 
 In the dataset file, add the `pre_aggregates` config to map model dimensions and measures to the respective pre-aggregated table fields.
 
-```jsx
+```aml
 Dataset ecommerce {
   //... other dataset settings
 
@@ -66,7 +66,7 @@ Holistics supports the creation of pre-aggregate tables through Holistics built-
 - Holistics handles persisting and refreshing of tables behind the scenes.
 
 For example, you can use a `FullPersistence` config for your PreAggregate's `persistence`:
-```jsx
+```aml
   pre_aggregates: {
     transactions_agg: PreAggregate {
       //... other pre-aggregate configs
@@ -103,7 +103,7 @@ When the original tables change, the pre-aggregate could become outdated. Instea
 
 In Holistics, you can create a `schedules.aml` file at the root of your AML project:
 
-```jsx
+```aml
 const schedules = [
   // Schedule for specific PreAggregates in a Dataset
   PreAggregateSchedule {
@@ -140,7 +140,7 @@ For example, given that we have an externally-built pre-aggregated table named `
 * `count_transactions`
 
 We can define the PreAggregate like this:
-```jsx
+```aml
 Dataset ecommerce {
   // ... other settings
   pre_aggregates: {

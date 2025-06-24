@@ -39,7 +39,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // users.model.aml
 Model users {
   ...
@@ -56,7 +56,7 @@ DataSet e_commerce {
 
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // users.model.aml
 Model users {
   ...
@@ -102,7 +102,7 @@ DataSet e_commerce {
 
 In the `users` model, create a simple `count_users` metric:
 
-```jsx
+```aml
 Model users {
   ...
   // Note that metrics defined in models are called measures
@@ -129,7 +129,7 @@ The logic of the `avg_of_monthly_count` metric is as follows:
 
 In this new metric, the `count_users` metric will always be a count by month, and then the monthly count will be averaged across the new dimension that we include when exploring data.
 
-```jsx
+```aml
 Model users {
   ...
   dimension id {...}
@@ -172,7 +172,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items {
   ...
@@ -225,7 +225,7 @@ DataSet e_commerce {
 
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items {
   ...
@@ -306,7 +306,7 @@ DataSet e_commerce {
 
 In the `e_commerce` dataset, create an `aov` metric that combine fields from the `order_items` and `products` model:
 
-```jsx
+```aml
 DataSet e_commerce {
 	...
 	metric aov {
@@ -330,7 +330,7 @@ After having the base `aov` metric, we create the `max_user_aov` metric that:
 - Select the `aov` metric we created earlier, and group it to the `users` grain
 - Finally, get the max value of the result
 
-```jsx
+```aml
 metric max_user_aov {
     label: 'Max User AOV'
     type: 'number'

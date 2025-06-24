@@ -29,29 +29,40 @@ For now, here are some examples of window functions in AQL:
 
 1. The previous row's total orders, ordered by the month of the order creation date:
 
-```jsx
+```aml
 previous(orders.total_orders, order: orders.created_at | month())
 ```
 
 2. The rank of the current row ordered by the total orders and partitioned by the order status:
 
-```jsx
+```aml
 rank(order: orders.total_orders, partition: orders.status)
 ```
 
 3. The average of the count of orders, partitioned by `orders.status`, ordered by `orders.created_at`, and calculated in the frame containing the current row and the two rows before it:
 
-```jsx
+```aml
 window_avg(count(orders.id), -2..0, order: orders.created_at, partition: orders.status)
 ```
 
 ## Types of Window Functions
 
 ### Navigation Functions
-Navigation functions allow you to access values from other rows within the same partition. Currently, they consist of the [next](/as-code/reference/next) and [previous](/as-code/reference/previous) functions. In the future, we plan to add more functions like `first`, `last`, etc.
+Navigation functions allow you to access values from other rows within the same partition. The available navigation functions in AQL are:
+
+- [previous](/as-code/reference/previous) - Accesses the value from the previous row
+- [next](/as-code/reference/next) - Accesses the value from the next row
+- [first_value](/as-code/reference/first_value) - Returns the value from the first row of the window frame
+- [last_value](/as-code/reference/last_value) - Returns the value from the last row of the window frame
+- [nth_value](/as-code/reference/nth_value) - Returns the value from the Nth row of the window frame
 
 ### Ranking Functions
-Ranking functions assign a rank to each row based on the value of a specified column. The rank can be calculated in ascending or descending order. The available ranking functions in AQL are [rank](/as-code/reference/rank) and [dense_rank](/as-code/reference/dense_rank). We may introduce more ranking functions in the future, such as `percent_rank` and `cume_dist`.
+Ranking functions assign a rank to each row based on the value of a specified column. The rank can be calculated in ascending or descending order. The available ranking functions in AQL are:
+
+- [rank](/as-code/reference/rank) - Calculates the (skip) rank of a value
+- [dense_rank](/as-code/reference/dense_rank) - Calculates the dense rank of a value 
+- [ntile](/as-code/reference/ntile) - Divides rows into ranked groups
+- [percent_rank](/as-code/reference/percent_rank) - Calculates the relative percentile rank of a value
 
 ### Aggregate Functions
 :::caution
@@ -78,7 +89,7 @@ Partitioning is the process of dividing the rows of a table into groups, each ca
 
 The purpose of partitioning is to limit the scope of the window calculation so that each **row within a partition only "sees" the rows within the same partition**. Consider the following example:
 
-```jsx title="Total Orders by Month and Status Compared to Previous Month"
+```aml title="Total Orders by Month and Status Compared to Previous Month"
 explore {
   dimensions {
     orders.created_at | month(),

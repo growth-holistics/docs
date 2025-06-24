@@ -37,7 +37,7 @@ definition          | Determines how the dimension will be calculated using SQL-
 
 ### Example of Dataset Dimension Definition
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 
@@ -75,7 +75,7 @@ definition          | Determines how the metric will be calculated using AQL exp
 
 ### Example of Dataset Metric Definition
 
-```jsx
+```aml
 Dataset ecommerce {
   (...)
 

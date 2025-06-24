@@ -40,7 +40,7 @@ There are 3 cases when extracting reused logic is necessary:
 
 
 **Primitive values** can be extracted to const objects. For example:
-```jsx title="Extracting primitive values to const"
+```aml title="Extracting primitive values to const"
 const my_const = 123
 const my_string = "Hello, World!"
 ```
@@ -48,7 +48,7 @@ const my_string = "Hello, World!"
 
 Non-top level objects are sub-objects that are part of another object, such as a `VizBlock` or `PageTheme` in a `Dashboard`. **Non-top level objects with explicit types** can be extracted to a const object.
 
-```jsx title="Extracting a dashboard block to const"
+```aml title="Extracting a dashboard block to const"
 // Equivalent: const my_block = VizBlock {...}
 VizBlock my_block {
   // details omitted...
@@ -57,7 +57,7 @@ VizBlock my_block {
 
 **Multiple properties of objects** (such as dataset's metrics, data model's fields) can be extracted together, at once, to a [Partial](/as-code/aml/extend#reuse-extended-logic-with-aml-partials) object. Note that **any subset of an object**'s properties can be put in a partial.
 
-```jsx title="Extracting a group of dataset metrics to a PartialDataset"
+```aml title="Extracting a group of dataset metrics to a PartialDataset"
 PartialDataset my_dataset {
   description: "This is a dataset that contains metrics a and b"
   metric a {
@@ -69,7 +69,7 @@ PartialDataset my_dataset {
 }
 ```
 
-```jsx title="Extracting a group of model dimensions to a PartialModel"
+```aml title="Extracting a group of model dimensions to a PartialModel"
 PartialModel my_model {
   dimension a {
     // details omitted...
@@ -89,7 +89,7 @@ Extracted objects can quickly clutter your project files, making it difficult to
 
 ## Step 3: Refer to the reused object or its properties
 For **primitive values**, you can refer to them directly by their name, or use [string interpolation](/as-code/aml/string-interpolation) feature.
-```jsx title="Refer to a const value"
+```aml title="Refer to a const value"
 const my_const = 123
 const color_blue = "#0000FF"
 
@@ -98,7 +98,7 @@ PageTheme my_theme {
 }
 ```
 
-```jsx title="Refer to a const value with string interpolation" 
+```aml title="Refer to a const value with string interpolation" 
 const today = @sql current_date() ;;
 
 Model today_sales {
@@ -112,7 +112,7 @@ For full object with explicit names, you can refer to them directly just with th
 
 For **individual properties of objects**, you can refer to them by using the **object's name followed by a dot and the property name**. For examples:
 
-```jsx title="Refer to another model's dimension"
+```aml title="Refer to another model's dimension"
 Model original_model {
   dimension my_dimension { 
     // details omitted...
@@ -124,7 +124,7 @@ Model another_model {
 }
 ```
 
-```jsx title="Refer to another dataset's metric"
+```aml title="Refer to another dataset's metric"
 Dataset original_dataset {
   metric a {
     // details omitted...
@@ -136,7 +136,7 @@ Dataset another_dataset {
 }
 ```
 
-```jsx title="Refer to another dashboard's block"
+```aml title="Refer to another dashboard's block"
 Dashboard original_dashboard {
   block my_block {
     // details omitted...
@@ -151,7 +151,7 @@ Dashboard another_dashboard {
 ## Step 4 (optional): Extend an existing object
 Refering to the reused object directly is useful when you want to reuse the whole object. In order to reuse an existing object with **some additional modifications**, you can use the `extend` function. This function can be applied on an analytics object to produce a new object that takes on the original properties, while merging in the additional properties.
 
-```jsx title="Extend an existing object"
+```aml title="Extend an existing object"
 Model base_model {
   dimension a {
     // details omitted...
@@ -166,7 +166,7 @@ Model another_model = base_model.extend({
 ```
 
 Another use case is to reuse a `Partial` object. You can use `extend` function to combine the `Partial` object with another object.
-```jsx title="Extend an existing object with Partial"
+```aml title="Extend an existing object with Partial"
 PartialModel my_partial_model {
   dimension a {
     // details omitted...
@@ -185,7 +185,7 @@ More details about `extend` function can be found in the [AML Extend](/as-code/a
 ## Step 5 (optional): Parameterize logic with Func
 When you need to customize the reused logic with different parameters, you can use `Func` to parameterize the logic. `Func` is a reusable block of code designed to perform a specific task. It can take parameters and return a value.
 
-```jsx title="Parameterize logic with Func"
+```aml title="Parameterize logic with Func"
 Func sum(x: Number, y: Number) {
     x + y
 }
@@ -212,7 +212,7 @@ Func myvizBlockWithDataset(dataset: String) { // auto infer return type = VizBlo
 }
 ```
 
-```jsx title="Using Func in an object"
+```aml title="Using Func in an object"
 Dashboard my_dashboard {
   // details omitted...
   block my_block: myvizBlockWithDataset('ecommerce')

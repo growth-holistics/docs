@@ -15,14 +15,16 @@ An AML constant allows you to specify a value that can be reused throughout a pr
 
 There are two equivalent ways to declare a new constant. You can declare the constant using the `const` keyword without explicit [type](/as-code/aml/types):
 
-```tsx
-const <constant-name> = <expression>
+```aml
+const <constant_name> = <expression>
+const a = 'hello'
 ```
 
 or you can explicitly declare the constant’s type
 
-```tsx
-<constant-type> <constant-name> = <expression>
+```aml
+<constant_type> <constant_name> = <expression>
+Int e = 3
 ```
 
 In the first case, the type of const variable is **automatically inferred** from its value.
@@ -31,7 +33,7 @@ In the first case, the type of const variable is **automatically inferred** from
 
 ### Basic types
 
-```tsx
+```aml
 const a = 'hello' // a's type is String
 const b = 2 // b's type is Number
 
@@ -61,7 +63,7 @@ Dataset my_dataset {
 
 - Declare with `const` keyword
 
-```jsx
+```aml
 // AML list
 const models = ['users', 'countries', 'orders']
 // access to list's elements
@@ -83,7 +85,7 @@ modelDict('orders') // 'countries'
 
 - Explicit type
 
-```jsx
+```aml
 // AML list
 List<String> models = ['users', 'countries', 'orders']
 // access to list's elements
@@ -102,7 +104,7 @@ StringDict modelDict = {
 
 ### Object types
 
-```jsx
+```aml
 const my_filter = FilterBlock { // my_filter's type is FilterBlock
   type: 'field'
   label: 'User role'

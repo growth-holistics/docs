@@ -6,7 +6,7 @@ title: 'Datetime'
 ## Definition
 A datetime value, represented as a string in the format "YYYY-MM-DD HH:MM:SS". The "datetime" type includes both date and time information, and is typically used to represent timestamps in the local time zone of the system or application where it is being used. It also has built-in time zone handling, which allows it to handle time zone conversions and daylight saving time adjustments automatically.
 
-```jsx 
+```aml 
 dimension order_shipped_at {
   label: "Order Shipped At"
   type: "datetime"

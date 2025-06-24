@@ -12,6 +12,7 @@ Here are the main function types of AQL:
 | [Metric Functions](/as-code/reference/metric-function) | Transform an input metric expression into another metric expression |
 | [Aggregation Functions](/as-code/reference/aggregator-functions) | Group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...). |
 | [Logical Functions](/as-code/reference/logical-functions) | Return value based on some logical conditions such as and, or, not, in, etc. |
+| [Text Functions](/as-code/reference/text-functions) | Manipulate and transform text strings |
 | [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
 | [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions) | Make working with null and zero values easier |
 | [Miscellaneous Functions](/as-code/reference/miscellaneous-functions) | Other functions that don't fit into the above categories |
@@ -63,6 +64,12 @@ Aggregation functions group values of multiple rows into a single summary value.
 | [stdevp](/as-code/reference/aggregator-functions#stdevp) | `stdevp(field)` | Returns the standard deviation (population) of the column created by expression unless expression defines a column of lists, in which case returns the standard deviation (population) of each list. |
 | [var](/as-code/reference/aggregator-functions#var) | `var(field)` | Returns the variance (sample) of the column created by expression unless expression defines a column of lists, in which case returns the variance (sample) of each list. |
 | [varp](/as-code/reference/aggregator-functions#varp) | `varp(field)` | Returns the variance (population) of the column created by expression unless expression defines a column of lists, in which case returns the variance (population) of each list. |
+| [corr](/as-code/reference/aggregator-functions#corr) | `corr(table, field1, field2)` | Returns the Pearson correlation coefficient of two number fields. |
+| [string_agg](/as-code/reference/aggregator-functions#string_agg) | `string_agg(expression, sep: separator)` | Returns a text that is the concatenation of all values of the expression. |
+| [percentile_cont](/as-code/reference/aggregator-functions#percentile_cont) | `percentile_cont(expression, percentile)` | Returns the value at the given percentile with interpolation between adjacent values. |
+| [percentile_disc](/as-code/reference/aggregator-functions#percentile_disc) | `percentile_disc(expression, percentile)` | Returns the value at the given percentile using discrete values. |
+| [min_by](/as-code/reference/aggregator-functions#min_by) | `min_by(table, value, by)` | Returns the value from the row where another field is minimum. |
+| [max_by](/as-code/reference/aggregator-functions#max_by) | `max_by(table, value, by)` | Returns the value from the row where another field is maximum. |
 
 ### [Logical Functions](/as-code/reference/logical-functions)
 Logical Functions return value based on some logical conditions such as and, or, not, in, etc.
@@ -86,6 +93,9 @@ Time intelligence functions process date/time value such as truncating a timesta
 |-------------------------------------------------------------------------|---------------------------------------|-----------------------------------------------------------------------------------------------------------|
 | [epoch](/as-code/reference/time-intelligence-functions#epoch)           | `epoch(date); epoch(datetime)`        | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
 | [date_trunc](/as-code/reference/time-intelligence-functions#date_trunc) | `date_trunc(datetime, datetime_part)` | Truncate a datetime to the granularity of `datetime_part`                                                 |
+| [date_format](/as-code/reference/time-intelligence-functions#date_format) | `date_format(datetime, format)`       | Formats a date according to the specified format string                                                   |
+| [from_unixtime](/as-code/reference/time-intelligence-functions#from_unixtime) | `from_unixtime(number)`               | Converts a Unix timestamp to a datetime value                                                             |
+| [last_day](/as-code/reference/time-intelligence-functions#last_day)     | `last_day(datetime, date_part)`       | Returns the last day of the period for a given date                                                       |
 | [day](/as-code/reference/time-intelligence-functions#day)               | `day()`                               | Truncate a datetime to the day granularity                                                                |
 | [month](/as-code/reference/time-intelligence-functions#month)           | `month()`                             | Truncate a datetime to the month granularity                                                              |
 | [year](/as-code/reference/time-intelligence-functions#year)             | `year()`                              | Truncate a datetime to the year granularity                                                               |
@@ -103,11 +113,34 @@ Null/Zero handling functions make working with null and zero values easier.
 | [nullif](/as-code/reference/null-and-zero-functions#nullif)           | `nullif(expr1, expr2)`             | returns NULL if two expressions are equal, otherwise, it returns the first expression.                                        |
 | [safe_divide](/as-code/reference/null-and-zero-functions#safe_divide) | `safe_divide(value1, value2)`      | Equivalent to the division granulity operator (X / Y), but returns NULL if an error occurs, such as a division by zero error. |
 
+### [Text Functions](/as-code/reference/text-functions)
+Manipulate and transform text strings.
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [concat](/as-code/reference/text-functions#concat) | `concat(value1, value2, [,...])` | Concatenates two or more strings. |
+| [find](/as-code/reference/text-functions#find) | `find(text, substring)` | Returns the 1-based index of the first occurrence of a substring. |
+| [left](/as-code/reference/text-functions#left) | `left(text, length)` | Returns the leftmost characters of a text string. |
+| [right](/as-code/reference/text-functions#right) | `right(text, length)` | Returns the rightmost characters of a text string. |
+| [mid](/as-code/reference/text-functions#mid) | `mid(text, start, length)` | Extracts a substring from a specified position. |
+| [len](/as-code/reference/text-functions#len) | `len(text)` | Returns the length of a text string. |
+| [lpad](/as-code/reference/text-functions#lpad) | `lpad(text, length, pad_string)` | Pads the left side of a string with a specified character. |
+| [rpad](/as-code/reference/text-functions#rpad) | `rpad(text, length, pad_string)` | Pads the right side of a string with a specified character. |
+| [lower](/as-code/reference/text-functions#lower) | `lower(text)` | Converts text to lowercase. |
+| [upper](/as-code/reference/text-functions#upper) | `upper(text)` | Converts text to uppercase. |
+| [trim](/as-code/reference/text-functions#trim) | `trim(text)` | Removes leading and trailing whitespace. |
+| [ltrim](/as-code/reference/text-functions#ltrim) | `ltrim(text)` | Removes leading whitespace. |
+| [rtrim](/as-code/reference/text-functions#rtrim) | `rtrim(text)` | Removes trailing whitespace. |
+| [regexp_extract](/as-code/reference/text-functions#regexp_extract) | `regexp_extract(text, regex, [occurrence], [group], [flags])` | Extracts substrings using regular expressions. |
+| [regexp_match](/as-code/reference/text-functions#regexp_match) | `regexp_match(text, regex, [flags])` | Checks if text matches a regular expression. |
+| [regexp_replace](/as-code/reference/text-functions#regexp_replace) | `regexp_replace(text, regex, substitute, [flags])` | Replaces text using regular expressions. |
+| [replace](/as-code/reference/text-functions#replace) | `replace(text, old_substring, new_substring)` | Replaces all occurrences of a substring. |
+| [split_part](/as-code/reference/text-functions#split_part) | `split_part(text, delimiter, part_number)` | Splits text and returns a specific part. |
+
 ### [Miscellaneous Functions](/as-code/reference/miscellaneous-functions)
 Other functions that don't fit into the above categories.
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
 | [cast](/as-code/reference/miscellaneous-functions#cast) | `cast(value, type)` | Converts a value to a specified data type. |
-| [concat](/as-code/reference/miscellaneous-functions#concat) | `concat(value1, value2, [,...])` | Concatenates two or more strings. |
 | [is_at_level](/as-code/reference/miscellaneous-functions#is_at_level) | `is_at_level(dimension)` | Returns true if the LoD context contains the specified dimension. |

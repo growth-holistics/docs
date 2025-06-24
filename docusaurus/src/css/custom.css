@@ -338,13 +338,7 @@ span[class^="material-icons"] {
   vertical-align: middle;
 }
 
-img {
-  /* border: 1px solid #eaecef; */
-  border-radius: 4px;
-}
-
-
-.navbar__logo img{
+.navbar__logo img {
   border: none
 }
 
@@ -606,3 +600,4 @@ div.table-condensed + table thead tr th {
 .tabs-wrapper-padding ul.tabs {
   padding-bottom: 16px;
 }
+

@@ -1,7 +1,8 @@
 ---
-title: "Themes in Canvas Dashboard"
+title: "Dashboard Themes"
 description: "Customize dashboard styles, define dashboard themes"
-sidebar_label: Overview
+sidebar_label: "Dashboard Themes"
+slug: /docs/dashboards/themes
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
@@ -9,7 +10,7 @@ toc_max_heading_level: 3
 
 ## Introduction
 
-Themes in Canvas Dashboard allow greater control over the styling and visual appearance of your dashboards. This feature lets you customize a wide range of elements, including:
+Themes (in Canvas Dashboard) allow greater control over the styling and visual appearance of your dashboards. This feature lets you customize a wide range of elements, including:
 
 - **Typography:** Modify the font family, font size of text and data labels
 - **Colors:** Customize the color of dashboard backgrounds, borders, and other elements
@@ -24,7 +25,7 @@ With Themes, you can easily create visually appealing dashboards, align your das
 ## How it works
 <img alt="themes-components" title="Themes components" src="https://media.holistics.io/pqf8w5-Themes_Syntax_Ref.png" />
 
-Canvas Dashboard Themes comprises 4 main levels: Page Theme, Canvas Theme, Block Theme and Viz Theme. Each level allows for the definition of its associated properties. (See [Syntax References](/docs/canvas-dashboard/themes/dashboard-themes#syntax-reference) for details.)
+Canvas Dashboard Themes comprises 4 main levels: Page Theme, Canvas Theme, Block Theme and Viz Theme. Each level allows for the definition of its associated properties. (See [Syntax References](/docs/dashboards/themes/index.md#syntax-reference) for details.)
 
 ### Page Theme
 Control the styling of the outermost container of the Canvas (the viewport surrounding the entire canvas area).
@@ -150,7 +151,7 @@ While reusable themes can be declared anywhere in your project, we recommend org
 <TabItem value="ecommerce_dashboard.page.aml">
 ```
 
-```jsx
+```aml
 Dashboard ecommerce_dashboard {
   title: "eCommerce dashboard"
   
@@ -165,7 +166,7 @@ Dashboard ecommerce_dashboard {
 <TabItem value="themes.aml">
 ```
 
-```jsx
+```aml
 // highlight-next-line
 PageTheme classic_blue {
   background {
@@ -451,7 +452,7 @@ Hover over `PageTheme`, `BlockTheme` or `VizTheme` in the code editor to see sug
     <tr>
       <td><code>block.label.font_family</code></td>
       <td>Set the font family for block labels/titles</td>
-      <td>Web-safe fonts or Custom fonts. <a href="/docs/canvas-dashboard/themes/use-custom-fonts">Learn more</a> 
+      <td>Web-safe fonts or Custom fonts. <a href="/docs/dashboards/themes/use-custom-fonts">Learn more</a> 
           <br /> e.g. <code>"Inter"</code>, <code>"Arial, sans-serif"</code>, <code>"serif"</code> </td>
     </tr>
     <tr>
@@ -479,7 +480,7 @@ Hover over `PageTheme`, `BlockTheme` or `VizTheme` in the code editor to see sug
     <tr>
       <td><code>block.text.font_family</code></td>
       <td>Set the font family for block text content</td>
-      <td>Web-safe fonts or Custom fonts. <a href="/docs/canvas-dashboard/themes/use-custom-fonts">Learn more</a> 
+      <td>Web-safe fonts or Custom fonts. <a href="/docs/dashboards/themes/use-custom-fonts">Learn more</a> 
           <br /> e.g. <code>"Inter"</code>, <code>"Arial, sans-serif"</code>, <code>"serif"</code> </td>
     </tr>
     <tr>

@@ -1,10 +1,9 @@
 ---
-title: "Dashboard overview"
+title: "Dashboards"
 description: "Currently, we have Canvas Dashboard and Quick Dashboard co-exists. This document introduce the key difference that makes them "
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
-slug: /docs/dashboard-overview
-toc_max_heading_level: 2
-sidebar_label: Dashboard
+slug: /docs/dashboards/
+toc_max_heading_level: 3
 ---
 
 ## Introduction
@@ -134,17 +133,17 @@ For more information, you can refer to [Reused blocks](/docs/reused-blocks).
 
 ## FAQs
 
-### How can we get access to the Canvas Dashboard?
+#### How can we get access to the Canvas Dashboard?
 
 The canvas dashboard is only available on Version 4.0. To get access to this kind of dashboard, you can [migrate to our 4.0 version](/as-code/3.0-to-4.0-migration).
 
-### What would happen to my existing dashboards if I migrate from version 3.0 to 4.0 to get Canvas Dashboard?
+#### What would happen to my existing dashboards if I migrate from version 3.0 to 4.0 to get Canvas Dashboard?
 
 There will be no changes. Version 4.0 supports both Canvas Dashboard and Quick Dashboards, so your existing dashboards will continue to work as expected.
 
 However, we strongly recommend that you convert to Canvas Dashboard to unlock all of the as-code editing, greater flexibility, and advanced customization.
 
-### When will Quick Dashboard be deprecated, and what happens next?
+#### When will Quick Dashboard be deprecated, and what happens next?
 
 While there is currently no finalized plan, we are considering the end of 2025 as the earliest potential timeframe for deprecating Quick Dashboard.
 
@@ -152,7 +151,7 @@ We will provide customers with at least 6 months’ advance notice before any de
 
 _Last updated: Jun 2025_
 
-### How to generate a Canvas Dashboard from a Quick Dashboard?
+#### How to generate a Canvas Dashboard from a Quick Dashboard?
 
 :::info Prerequisites
 - Available in Holistics Version 4.0.
@@ -173,7 +172,7 @@ Your original Quick Dashboard remains unchanged. You'll now have both the origin
   and watch it with your favorite video player!
 </video>
 
-### What’s the difference between Canvas Dashboard and Quick Dashboard?
+#### What’s the difference between Canvas Dashboard and Quick Dashboard?
 
 <table style={{width: '100%', tableLayout: 'auto'}}>
   <thead>

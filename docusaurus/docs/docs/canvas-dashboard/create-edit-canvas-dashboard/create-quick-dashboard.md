@@ -1,5 +1,5 @@
 ---
-title: "Create quick dashboard"
+title: "Create Quick Dashboard"
 description: "Dashboard 3.0 is now called Quick Dashboard."
 # slug: /docs/dashboards
 ---
@@ -56,7 +56,7 @@ values={[
 
 </Tabs>
 
-You can also create a dashboard when exploring dataset. For more details, refer to [Create dashboard from dataset exploration](/docs/create-data-exploration-dashboard)
+You can also create a dashboard when exploring dataset. For more details, refer to [Create dashboard from dataset exploration](/docs/dashboards/create-from-exploration)
 
 ### Editor tour
 

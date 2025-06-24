@@ -43,7 +43,7 @@ For example, let's say in our Pre-Aggregate, we add the dimension `transactions.
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-join-awareness-add-users-table.png" width="1600" height="1195" alt="Awareness Capabilities - Join awareness - Add a foreign key to the pre-aggregated table" />
 
-```jsx
+```aml
 Dataset ecommerce {
   //... other settings
   models: [
@@ -123,7 +123,7 @@ Map it with the transactions model so that the engine will be aware of it when p
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-time-awareness-model-mapping.png" width="1600" height="1158" alt="Awareness Capabilities - Time awareness - Update the pre-aggregate" />
 
 
-```jsx
+```aml
 Dataset ecommerce {
   //... other settings
   models: [
@@ -168,7 +168,7 @@ Holistics is also aware of and leverages pre-aggregates to calculate more comp
 
 We already have `count_transactions: count(transactions.id)` pre-aggregated by week. Then, we want to explore the running count of transactions over the weeks to see the accumulative growth. In Holistics, you can simply define a metric by a single [AQL](/as-code/aql) formula:
 
-```jsx
+```aml
 count(transactions.id) | running_total(transactions.created_at)
 ```
 
@@ -207,7 +207,7 @@ Depending on the measure type being used in pre-aggregate and whether or not you
   - avg
 - For example, a pre-aggregate of "Count Distinct User by *Month*" **cannot** be used for the query "Count Distinct User by *Year*".
 - In the case of `avg`, you can actually split (decompose) it into two additive measures: `sum` and `count`. If your PreAggregate has `sum` and `count` measures, Aggregate Awareness can automatically pick up those measures to calculate the `avg`.
-```jsx
+```aml
 // For `avg`
 
 // ❗ Instead of pre-aggregating `avg` directly

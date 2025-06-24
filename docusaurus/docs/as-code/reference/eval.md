@@ -15,7 +15,7 @@ slug: '/as-code/reference/eval'
 Apply metric function(s) to modify the original measure 
 
 **Syntax**
-```jsx
+```aml
 eval(measure, metric_function)
 ```
 
@@ -40,7 +40,7 @@ You will need to:
 
 Below is the formula for the `percent_of_total` measure that follow the logic above:
 
-```jsx
+```aml
 measure percent_of_total {
 	definition: @aql
 		sum(orders.order_value) / eval(sum(orders.order_value), exclude(orders.country))

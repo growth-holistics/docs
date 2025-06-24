@@ -6,7 +6,7 @@ title: 'Date'
 ## Definition
 This type is commonly used to represent dates in various applications and systems. For example, it can be used to represent the date when an event occurred, the date when a document was created, or the date when a payment was made. The "Date" type does not include any time information, and is typically used to represent dates in the local time zone of the system or application where it is being used.
 
-```jsx 
+```aml 
 dimension user_birth_date {
   label: "User Birth Date"
   type: "date"

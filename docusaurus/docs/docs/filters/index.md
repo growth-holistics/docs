@@ -11,17 +11,6 @@ This article explains how to work with a dashboard filter.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/filter/filter.mp4" />
 
-<!--
-## Widget Filters and Dashboard Filters
-
-**Widget filters (or Local filters)** are conditions that are applied on any specific report/widget. Here I'm going to apply conditions to my report when exploring it:
-
-<img alt="filters" title="filters" src="https://res.cloudinary.com/holistics/image/upload/v1586853782/Untitled_5_taa2mm.gif" width="1920" height="1038" />
-
-**Dashboard filters** are the main filters created at the Dashboard level. When you edit a filter, a filtering condition will be generated and applied to the widgets that the filter is mapped to.
-
-<img alt="filters" title="filters" src="https://res.cloudinary.com/holistics/image/upload/v1586854338/Untitled_e2lxks.gif" width="1920" height="1038" />
- -->
 
 ## What is a Dashboard Filter?
 
@@ -61,7 +50,7 @@ In Holistics, filters are divided into two categories:
 
 Please follow the links to the docs page for detailed information about each filter type.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/filter-types.png" width="595" height="312" />
+<img src="https://cdn.holistics.io/docs/v3/filters/filter-types.png" />
 
 ## Structure of a Filter
 

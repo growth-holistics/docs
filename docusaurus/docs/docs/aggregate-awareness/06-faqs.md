@@ -36,7 +36,7 @@ Currently, Holistics does not allow putting an AQL measure directly inside a `Pr
 
 For example, the `transactions` model has an AQL measure named `count_transactions`:
 
-```jsx
+```aml
 Model transactions {
   measure count_transactions {
     type: 'number'
@@ -47,7 +47,7 @@ Model transactions {
 
 If we try to use `transactions.count_transactions` in a PreAggregate, we will see an error:
 
-```jsx
+```aml
 Dataset ecommerce {
   //... other settings
   models: [transactions]
@@ -74,7 +74,7 @@ but `transactions.count_transactions` is not a dimension.
 
 Instead, we can decompose the measure into `count` + `ref('transactions', 'id')`:
 
-```jsx
+```aml
 Dataset ecommerce {
   //... other settings
   models: [transactions]
@@ -104,7 +104,7 @@ For example, a `sum` PreAggregate can be used to answer queries for:
 **Answer**: As long as you can decompose your AQL measure into the supported [aggregation types](#measures-types-in-pre-aggregate), you can pre-aggregate it.
 
 For example, if you have an AQL measure that has the formular `@aql sum(model.a) * sum(model.b)`, you can decompose it and make 2 measures in your Pre-Aggregate:
-```jsx
+```aml
 measure sum_a {
   for: ref('model', 'a')
   aggregation_type: 'sum'
@@ -117,7 +117,7 @@ measure sum_b {
 
 #### What if my measure is a SQL measure?
 We would strongly recommend you to convert your SQL measure into an [AQL](/as-code/aql/getting-started) measure (i.e. using `@aql` syntax instead of `@sql` syntax):
-```jsx
+```aml
 // in Model definition
 measure sum_x {
   label: 'Sum of X'
@@ -135,7 +135,7 @@ measure sum_x {
 (This is the recommended setup that we described [earlier](#how-can-i-use-my-existing-aql-measure-in-preaggregate-measure).)
 
 Otherwise, you can still use `aggregation_type: 'custom'`, **but Metric awareness features won't apply and Holistics will always treat your measure as a [non-additive measure](#non-additive-measures)**.
-```jsx
+```aml
 // in Model definition
 measure sum_x {
   label: 'Sum of X'

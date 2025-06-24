@@ -42,7 +42,7 @@ values={[
 
 <TabItem value="default">
 
-```jsx title=order_items_aggr.model.aml
+```aml title=order_items_aggr.model.aml
 Model order_items_aggr {
   ...
   query: @sql
@@ -68,7 +68,7 @@ Model order_items_aggr {
 
 <TabItem value="queryparam">
 
-```jsx title=order_items_aggr.model.aml
+```aml title=order_items_aggr.model.aml
 Model order_items_aggr {
   ...
   query: @sql
@@ -190,7 +190,7 @@ To use Query Parameters in a Query Model, you will need to:
 
 In the example above, we have the following model definition:
 
-```jsx title=order_items_aggr.model.aml
+```aml title=order_items_aggr.model.aml
 Model order_items_aggr {
   ...
   // Query param declaration
@@ -266,7 +266,7 @@ Query Parameters in Holistics support two different syntaxes for accessing param
 
 Let's modify our previous example to use direct parameter values for a custom date range filter:
 
-```jsx title=order_items_aggr.model.aml
+```aml title=order_items_aggr.model.aml
 Model order_items_aggr {
   ...
   param order_start_date {

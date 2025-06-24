@@ -15,7 +15,7 @@ To format an AML dimension/measure,  you will need to add a `format` property to
 
 If your pattern is invalid, Holistics will **fall back to the default format** to render your data. 
 
-```jsx
+```aml
 Model public_accounts {
     type: 'table'
     label: 'Accounts'

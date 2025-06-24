@@ -10,11 +10,11 @@ description: "AQL Function: A function to calculate a metric in the active time-
 Calculates a metric in the **active time-range** shifted by a specified interval. The active time-range can be the time range specified in a filter (if no time dimension is active) or the time period in each row of a time dimension.
 
 **Syntax**
-```jsx
+```aml
 relative_period(metric, time_dimension, time_interval)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 relative_period(orders.total_orders, orders.created_at, interval(-1 month))
 
 // with pipe
@@ -63,7 +63,7 @@ Similar to [Dashboard previous period comparison](/docs/period-comparison#previo
 
 We’ll implement a quick Period Comparison analysis on the `total_orders` metric which is defined as below
 
-```jsx
+```aml
 Dataset ecommerce {
   (...)
 
@@ -76,7 +76,7 @@ Dataset ecommerce {
 ```
 
 And then define `total_orders_last_month` as this expression:
-```jsx
+```aml
 count(orders.id) | relative_period(orders.created_at, interval(-1 month))
 ```
 

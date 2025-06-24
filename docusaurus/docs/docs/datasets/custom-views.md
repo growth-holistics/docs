@@ -93,7 +93,7 @@ Suppose we have the following models and datasets setup as follows:
 <details>
 <summary><b>Setup</b></summary>
 
-```jsx
+```aml
 // Model definitions in .model.aml files
 Model model_1 {
   ...
@@ -138,7 +138,7 @@ Dataset dataset_name {
 Dataset view is declared with the `view` keyword. Properties to be included are declared with the form `property_type property_name`:
 
 
-```jsx
+```aml
 Dataset dataset_name {
   ...
 
@@ -186,7 +186,7 @@ Dataset dataset_name {
 
 ## Example 
 
-```jsx
+```aml
 Dataset ecommerce {
   ...
 

@@ -31,7 +31,7 @@ You can generate Permission Settings code interactively within the Embedded Anal
 
 In general, the generated code with have this structure:
 
-```jsx
+```js
 permissions = {
 	"row_based": [
 		{
@@ -71,7 +71,7 @@ Below is a sample code of permission settings to ensure:
 - **Vietnam Manager** can only see data from `Vietnam`.
 - Consultant can only see stores in `Ha Noi`.
 
-```jsx
+```js
 country = []
 cities = []
 
@@ -83,24 +83,24 @@ if (current_user().email == "vn_manager@ecommerce.com") {
 }
 
 permissions = {
-    row_based: [
+  row_based: [
     {
-        path: {
-			"dataset": "ecommerce",
-			"model": "ecommerce_countries",
-			"field": "country_name"
-        },
-        operator: 'is',
-        values: country
+      path: {
+        dataset: "ecommerce",
+        model: "ecommerce_countries",
+        field: "country_name"
+      },
+      operator: 'is',
+      values: country
     },
     {
-        path: {
-			"dataset": "ecommerce",
-			"model": "ecommerce_cities",
-			"field": "city_name"
-        },
-        operator: 'is',
-        values: cities
+      path: {
+        dataset: "ecommerce",
+        model: "ecommerce_cities",
+        field: "city_name"
+      },
+      operator: 'is',
+      values: cities
     },
   ]
 }

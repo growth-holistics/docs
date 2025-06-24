@@ -7,11 +7,11 @@ description: 'AQL Syntax: Extract the records that match the conditions'
 Get a subset of rows from `table` that match one or more `condition`.
 
 **Syntax**
-```jsx
+```aml
 filter(table, condition, condition, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 filter(orders, orders.status == 'refunded') //-> Table(orders.id, orders.status, ...)
 filter(orders, orders.is_cancelled) // -> Table(orders.id, orders.status, ...)
 

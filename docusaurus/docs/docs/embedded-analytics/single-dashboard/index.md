@@ -1,7 +1,9 @@
 ---
-title: "Single Dashboard embedding"
+title: "Embed a Single Dashboard"
+sidebar_label: "Embed Single Dashboard"
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
-description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
+slug: "/docs/embedded-analytics/single-dashboard/"
+description: "Embed a single Holistics dashboard into your own web application."
 ---
 
 ## Introduction
@@ -24,10 +26,10 @@ On the front-end side, the Holistics dashboard is embedded into your application
 
 On the backend side, you need to generate the `token` based on the settings of your dashboards, the permissions that you want to grant to your logged-in user, the filters that you want them to use... With our Embedded Sandbox, you can interactively produce the backend code to generate the token.
 
-For more advanced use cases, such as embedding multiple dashboards or enabling self-service analytics for your users, please refer to our [Embed Portal (Beta) documentation](/docs/embedded-analytics/embed-portal/intro).
+For more advanced use cases, such as embedding multiple dashboards or enabling self-service analytics for your users, please refer to our [Embed Portal (Beta) documentation](/docs/embedded-analytics/embed-portal/).
 
 
-## High-level Mechanism
+## High-level mechanism
 
 The high-level workflow to embed a Holistics dashboard is as follows:
 

@@ -46,7 +46,7 @@ Examining the `order_items` model, you will see that it only has a `quantity` co
 In AQL, this is a simple matter of:
 1. Define a relationship between the `order_items` model and the `products` model.
 
-  ```jsx
+  ```aml
   Dataset ecommerce {
     /* ... */
 
@@ -61,7 +61,7 @@ In AQL, this is a simple matter of:
 
 2. Define the `value` dimension directly referencing `products.price` in the `order_items` model. (You can also define it at the [dataset level](/as-code/aql/getting-started#aql-dimensions))
 
-  ```jsx
+  ```aml
   Model order_items {
     /* ... */
 
@@ -90,7 +90,7 @@ $$
 
 This time, since you already defined the relationship between the `order_items` model and the `products` model, you can simply use the [sum](/as-code/reference/aggregator-functions#sum) function to aggregate the `value` dimension you defined in the previous example.
 
-```jsx
+```aml
 Model order_items {
   /* ... */
 
@@ -110,7 +110,7 @@ import { example2 } from './aql_cross_model_calculation.js';
 
 If you want, you can skip the `value` dimension and define the `total_value` metric directly.
 
-```jsx
+```aml
 Model order_items {
   /* ... */
 

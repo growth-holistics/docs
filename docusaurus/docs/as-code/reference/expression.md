@@ -13,12 +13,12 @@ There are two main types of AQL expressions:
 A typical AQL expression often is a combination of AQL functions combined together using the [AQL pipe operator](/as-code/reference/pipe), like the followings:
 
 A query that returns the sum of values of all orders from a `order_items` table:
-```jsx
+```aml
 order_items | select(value: quantity * price) | sum(value)
 ```
 
 A metric that returns the running total of number of orders in 2023:
-```jsx
+```aml
 count(orders.id)
 | where(orders.created_at is @2023)
 | running_total(run: orders.created_at | month())
