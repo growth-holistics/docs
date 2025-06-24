@@ -30,7 +30,7 @@ However, you can only create **at most 100 Table Models in one selection.**
 
 Below is a sample of how the Table Model syntax will look like. All of these codes will be generated when you create the model using the graphical UI, but you can also create the table model manually by writing from scratch:
 
-```jsx
+```aml
 Model model_name {
   type: 'table'
   label: "Model Label"

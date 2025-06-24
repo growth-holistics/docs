@@ -53,7 +53,7 @@ These ambiguities turn simple mistakes into major debugging headaches, especiall
 
 AMQL eliminates these ambiguities by design with a clean, explicit syntax:
 
-```tsx
+```aml
 // users.model.aml
 Model users {
   type: 'table'

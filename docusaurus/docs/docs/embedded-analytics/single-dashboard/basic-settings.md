@@ -1,6 +1,6 @@
 ---
 title: "Single-dashboard embedding - Basic settings"
-sidebar_label: Basic settings
+sidebar_label: "Basic Settings"
 description: "Introducing general settings for your single-dashboard embedding"
 image: https://cdn.holistics.io/product/embedded-og-image-20240916-284.png
 ---
@@ -54,7 +54,7 @@ Similar to other settings, when you change the default values and operators in t
 
 The code representation of each Control Setting has the following form:
 
-```jsx
+```js
 filters = {
   "filter_uname": {
     "default_condition": {

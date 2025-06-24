@@ -7,7 +7,7 @@ Let's say that you define a dimension called `price_category` using SQL in one d
 
 With [AML Constant](/as-code/aml/constant), you can declare the SQL definition as a const within a separate AML file, and then reuse it in any relevant data models in your AML project. This will help reduce code duplication, and eliminate the need to update multiple piece of code.
 
-```jsx
+```aml
 
 // Define a SQL definition as const in a separate AML file
 // highlight-next-line

@@ -3,13 +3,13 @@ title: "Create a dashboard"
 description: "Currently, the dashboard creation flow s separated into multiple documentations without an overview to expose what are the available options. Therefore, this document aims to guide users on which route to take."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: /docs/create-a-dashboard
-sidebar_label: Create a dashboard
+sidebar_label: Overview
 ---
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Dashboard Overview](/docs/dashboard-overview)
+- [Dashboards](/docs/dashboards)
 - [User roles](/docs/user-types)
 :::
 
@@ -20,7 +20,7 @@ This doc would help you get started with creating a dashboard to visualize and u
 - **Canvas Dashboard (Recommended)**: Suitable when building something scalable, collaborative, and with a better ability to maintain.
 - **Quick Dashboard (Legacy):** Use this when making an ad-hoc/temporary dashboard, where you allow editing and have changes apply immediately.
 
-For more information on which type of dashboard is suitable for your needs, we recommend reading the [Dashboard Overview](/docs/dashboard-overview).
+For more information on which type of dashboard is suitable for your needs, we recommend reading the [Dashboards](/docs/dashboards) doc.
 
 ## Create a dashboard from scratch
 
@@ -57,4 +57,4 @@ To understand the dataset, users can start by exploring the data directly. Holis
 - In **Development**, users can create and save to the **Canvas Dashboard**.
 - In **Reporting**, users can create and save to  the **Canvas Dashboard** or the **Quick Dashboard**.
 
-For more details, refer to this document [Create dashboard from data exploration](/docs/create-data-exploration-dashboard).
+For more details, refer to this document [Create dashboard from data exploration](/docs/dashboards/create-from-exploration).

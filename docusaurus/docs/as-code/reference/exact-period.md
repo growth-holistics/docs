@@ -11,11 +11,11 @@ description: "AQL Function: Calculate a metric within a custom period, it can be
 Calculates a metric within a custom period, it can be used to compare how a metric performs in a specific period compared to another period.
 
 **Syntax**
-```jsx
+```aml
 exact_period(metric, time_dimension, time_range)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 exact_period(orders.total_orders, orders.created_at, @2022-07-01 - 2022-09-01)
 
 // with pipe
@@ -62,7 +62,7 @@ Let’s say we want to compare total orders from an arbitrary period to the back
 
 First, creating measure `count(orders.id)` with custom period from `2022-07-01` to `2022-09-01`
 
-```jsx
+```aml
 count(orders.id) | exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
 ```
 

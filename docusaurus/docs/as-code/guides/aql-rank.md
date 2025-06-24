@@ -40,7 +40,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items.model.aml {
   ...
@@ -70,7 +70,7 @@ Dataset e_commerce {
 
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items.model.aml {
   ...
@@ -127,7 +127,7 @@ Dataset e_commerce {
 
 In the definition file of the `e_commerce` dataset, we can easily create a **Revenue** metric that combines fields from two different models (`order_items` and `products`). This will be the basis for our ranking:
 
-```jsx
+```aml
 Dataset e_commerce {
 
   ...
@@ -149,7 +149,7 @@ In cases where a dimension (like products, or users) have no order records, the 
 
 We continue to create the **Ranking** metric that use the **Revenue** metric as the ordering field. The syntax `revenue | desc()` is necessary if we want the revenue values are ranked in descending order.
 
-```jsx
+```aml
 Dataset e_commerce {
 
   ...
@@ -196,7 +196,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items.model.aml {
   ...
@@ -244,7 +244,7 @@ Dataset e_commerce {
 
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items.model.aml {
   ...
@@ -316,7 +316,7 @@ Dataset e_commerce {
 
 When defining the ranking metric, we reuse the Revenue metric that we have defined. We will pass the `categories.name` field into the `partition` argument of the `rank()` function to specify that the ranking should be calculated within a category:
 
-```jsx
+```aml
 Dataset e_commerce {
 
   ...
@@ -385,7 +385,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // order_items.model.aml
 Model order_items.model.aml {
   ...
@@ -431,7 +431,7 @@ Dataset e_commerce {
 
 <TabItem value = "2.0">
 
-```jsx
+```aml
   // order_items.model.aml
   Model order_items.model.aml {
     ...
@@ -505,7 +505,7 @@ Dataset e_commerce {
 
 We will reuse the `revenue` metric in the dataset as the basis for the ranking. Then, we define the `product_ranking_dim` dimension in the dataset file, but specify that this dimension belongs to the `products` model.
 
-```jsx
+```aml
 Dataset e_commerce {
   ...
   metric revenue {

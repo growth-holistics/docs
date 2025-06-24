@@ -9,11 +9,11 @@ Apply condition(s) to modify a measure/metric.
 
 **Syntax**
 
-```jsx
+```aml
 where(measure, condition, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 where(count(orders.id), orders.status == 'delivered')
 
 // with pipe
@@ -72,7 +72,7 @@ import { example3 } from './where.js';
 
 Sometimes you want to filter an arbitrary expression that haven't been explicitly defined as a dimension yet. For example, you want to know which country has at least 100,000 users who have placed at least 1 order:
 
-```jsx
+```aml
 orders
 | group(orders.country)
 | select(orders.country, users_count: count_distinct(orders.user_id))
@@ -82,7 +82,7 @@ orders
 
 In this case, `where()` cannot be used, because by definition, `where()` have to filter on an existing dimension of `orders`, while the field `users_count` is an aggregation that has not been defined and calculated before. You can use `filter()` function instead.
 
-```jsx
+```aml
 orders
 | group(orders.country)
 | select(orders.country, users_count: count_distinct(orders.user_id))

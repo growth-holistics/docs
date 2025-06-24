@@ -21,12 +21,12 @@ To calculate a running total of only the data that is visible in the exploration
 <img src="https://cdn.holistics.io/docs/as-code/compare_running_total.png" width="1736"  height= "704" />
 
 **Syntax**
-```jsx
+```aml
 running_total!(measure)
 running_total!(measure, running_dimension, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 running_total!(orders.total_orders, orders.created_at)
 
 // with pipe

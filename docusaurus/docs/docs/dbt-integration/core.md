@@ -67,7 +67,7 @@ If you don't have any models from dbt tables yet, you can create the table model
 
 Consider the following `users_summary` Holistics model that sits on top of `users_summary` table (created by dbt)
 
-```jsx
+```aml
 Model users_summary {
   data_source: ''
   table: 'bi.users_summary'

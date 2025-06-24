@@ -6,7 +6,7 @@ description: "All time intelligence functions available in AQL."
 ---
 ### epoch
 
-```jsx
+```aml
 epoch(date)
 epoch(datetime)
 ```
@@ -24,22 +24,22 @@ Number
 **Example**
 
 Given an AQL expression as below:
-```jsx
+```aml
 epoch(orders.created_at)
 ```
 
-The result would be:  
+The result would be:
 
 | created_at          | epoch(created_at) |
 | ------------------- | ----------------- |
 | 2018-06-12 09:26:49 | 1528795609        |
 | 2018-06-12          | 1528761600        |
 
---- 
+---
 
 ### date_trunc
 
-```jsx
+```aml
 date_trunc(datetime, datetime_part)
 ```
 
@@ -56,7 +56,7 @@ Let's say that `orders.created_at` is `2021-05-28 10:30:39`
 | `date_trunc(orders.created_at, 'hour')`  | 2021-05-28 10:00:00 |
 | `date_trunc(orders.created_at, 'minute')` | 2021-05-28 10:30:00 |
 
-```jsx title="Examples"
+```aml title="Examples"
 // orders.created_at -> 2021-05-28 10:30:39
 date_trunc(orders.created_at, 'day') // -> 2021-05-28 00:00:00
 date_trunc(orders.created_at, 'month') // -> 2021-05-01 00:00:00
@@ -97,7 +97,7 @@ All date part has a corresponding short-hand truncate function. Examples below w
 ### date_part
 
 **Syntax**
-```jsx
+```aml
 date_part(datetime_part, datetime)
 ```
 
@@ -121,7 +121,7 @@ Let's say `orders.created_at` is `2021-05-28 10:30:39`
 | `date_part('minute', orders.created_at)` | 30 |
 | `date_part('second', orders.created_at)` | 39 |
 
-```jsx title="Code Examples"
+```aml title="Code Examples"
 // orders.created_at -> 2021-05-28 10:30:39
 date_part('year', orders.created_at) // -> 2021
 date_part('quarter', orders.created_at) // -> 2
@@ -171,11 +171,11 @@ Shorthand functions with `_num` suffix are available for quick access:
 Number
 
 ### date_diff
-```jsx
+```aml
 date_diff(datetime_part, start, end)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 date_diff('day', orders.created_at, @now)
 date_diff('month', orders.created_at, @now)
 ```
@@ -192,3 +192,118 @@ Calculates the difference between two dates in the specified `datetime_part`. Th
 **Return type**
 
 Number
+
+---
+
+### date_format
+
+```aml
+date_format(datetime, format)
+```
+
+**Description**
+
+Formats a date according to the specified format string.
+
+**Return type**
+
+Text
+
+**Examples**
+
+```aml title="Format a date"
+date_format(orders.created_at, '%Y-%m-%d')
+```
+
+```aml title="Format a date with time"
+date_format(orders.created_at, '%Y-%m-%d %H:%M:%S')
+```
+
+```aml title="Format a date with month name"
+date_format(orders.created_at, '%B %d, %Y')
+```
+
+```aml title="Format a date with day of the week"
+date_format(orders.created_at, '%A, %B %d, %Y')
+```
+
+**Format Patterns**
+
+| Pattern | Description                                   | Example                |
+| :------ | :-------------------------------------------- | :--------------------- |
+| `%Y`    | Four-digit year                               | `2018`                 |
+| `%y`    | Two-digit year                                | `18`                   |
+| `%q`    | Quarter of the year (1–4)                     | `3`                    |
+| `%m`    | Two-digit month                               | `07`                   |
+| `%B`    | Full month name                               | `July`                 |
+| `%b`    | Abbreviated month name                        | `Jul`                  |
+| `%A`    | Full day of week                              | `Sunday`               |
+| `%a`    | Abbreviated day of week                       | `Sun`                  |
+| `%d`    | Two-digit day of month (01-31)                | `08`                   |
+| `%H`    | Two-digit hour based on 24-hour clock (00–23) | `00`                   |
+| `%I`    | Two-digit hour based on 12-hour clock (01–12) | `12`                   |
+| `%M`    | Two-digit minutes (00–59)                     | `34`                   |
+| `%S`    | Two-digit seconds (00–59)                     | `59`                   |
+| `%p`    | AM or PM                                      | `AM`                   |
+| `%L`    | Three-digit milliseconds (000–999)            | `000`                  |
+| `%f`    | Six-digit microseconds (000000–999999)        | `000000`               |
+| `%%`    | The percent sign                              | `%`                    |
+
+:::note
+Not all format patterns are supported by all databases.
+:::
+
+---
+
+### from_unixtime
+
+```aml
+from_unixtime(number)
+```
+
+**Description**
+
+Converts a Unix timestamp (seconds since epoch) to a datetime value.
+
+**Return type**
+
+Datetime
+
+**Example**
+
+```aml
+from_unixtime(1528795609)
+```
+
+---
+
+### last_day
+
+```aml
+last_day(datetime, date_part)
+```
+
+**Description**
+
+Returns the last day of the period for a given date.
+
+**Return type**
+
+Date
+
+**Examples**
+
+```aml title="Get the last day of the month"
+last_day(orders.created_at, 'month')
+```
+
+```aml title="Get the last day of the quarter"
+last_day(orders.created_at, 'quarter')
+```
+
+**Supported Date Parts**
+
+- `'month'`: The last day of the month
+- `'year'`: The last day of the year
+- `'quarter'`: The last day of the quarter
+- `'week'`: The last day of the week

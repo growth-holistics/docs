@@ -40,7 +40,7 @@ values={[
 ]}>
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -70,7 +70,7 @@ Dataset e_commerce {
 </TabItem>
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -137,7 +137,7 @@ Since  `created_at` in  model `orders` is involved in the expression, `orders` i
 
 [`dimensionalize()`](/as-code/reference/dimensionalize) is also applied to group users within the same acquisition period together
 
-```jsx
+```aml
 Dataset e_commerce {
   (...)
 
@@ -163,7 +163,7 @@ Dataset e_commerce {
 
 Create a metric `percent_revenue` which is the [percent of total](/as-code/guides/aql-percent-of-total) revenue per each _acquisition cohort_. This metric can also be defined directly on the reporting layer
 
-```jsx
+```aml
 Dataset e_commerce {
   ...
   dimension acquisition_year_cohort {...}

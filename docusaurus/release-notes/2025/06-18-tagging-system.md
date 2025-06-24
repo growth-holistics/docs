@@ -1,11 +1,11 @@
 ---
-slug: upcoming-tagging-system
-date: 2025-06-05
+slug: 2025-06-tagging-system
+date: 2025-06-18
 ---
 
 # 🏷️ Tagging System
 
-We're excited to announce **Tagging System**, a new feature rolling out in the upcoming weeks.
+We're excited to announce that our **Tagging System** is now available on Production. 
 
 <VideoPlayer src="https://media.holistics.io/44d54168-tagging-system.mp4" muted />
 

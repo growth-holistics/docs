@@ -227,7 +227,7 @@ Model model_name {
 | `measure` | Creates a measure field | ✅ | Holistics [measure](/as-code/reference/type-measure) and [metric](/as-code/aml/dataset-field#metric) |
 | **Action and Linking Parameters** | | | |
 | `action` | Creates clickable actions on measure values | ✔️ (partial) | Holistics [Actions](/docs/actions) <hr/> Note: Holistics Actions can only be defined in Dashboard layer |
-| `drill_fields` | Specifies fields to show when drilling into measure | 🛠️ (will support soon) | Holistics [Drill Down](/docs/interactions/drill-down) |
+| `drill_fields` | Specifies fields to show when drilling into measure | 🛠️ (will support soon) | Holistics [Drill Down](/docs/interactions/break-down) |
 | `tags` | Adds text that can be passed to other applications | ❌ | No direct equivalent |
 | `link` | Creates links to other Looker content or external URLs | ✅ | Can be solved with Holistics [Actions](/docs/actions) |
 | **Display Parameters** | | | |

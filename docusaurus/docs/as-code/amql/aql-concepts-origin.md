@@ -13,7 +13,7 @@ In AQL, when you apply transformations on a Table or a Field (like `select` or `
 
 For example, in the AML layer you have defined a model called `order_items`, and then you apply some transformations to it:
 
-```jsx
+```aml
 Model order_items {
   dimension item_id {}
   dimension order_id
@@ -38,7 +38,7 @@ left join products p on oi.product_id = p.id
 
 After this SQL transformation, you will have a new table with only one column (`item_value`) and there is no information about `order_items` or `products` models.
 
-```jsx
+```sql
 with order_items_transformed as (
         select
             order_items.quantity * products.price as item_value
@@ -54,14 +54,14 @@ from order_items_transformed
 
 With AQL, the same transformation will also produce a new table with only a `value` column:
 
-```jsx
+```aml
 // Output a new virtual 'order_items_transformed' table
 order_items | select(item_value: order_items.quantity * products.price)
 ```
 
 However, the new table still retains the information about `order_items`. In this case, `order_items` is the origin model of the new `order_items_transformed` table. After the transformation, you can still access information of `order_items`:
 
-```jsx
+```aml
 order_items
 | select(item_value: order_items.quantity * products.price)
 | select(order_items.order_id, order_items.item_id, item_value)

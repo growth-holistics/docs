@@ -3,9 +3,6 @@ const webpack = require('webpack');
 const math = require('remark-math');
 const katex = require('rehype-katex');
 
-const PrismLight = require('./src/utils/prismLight');
-const PrismDark = require('./src/utils/prismDark');
-
 module.exports = {
   title: 'Holistics Docs (4.0)',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
@@ -50,8 +47,8 @@ module.exports = {
         },
       ],
       additionalLanguages: ['ruby'],
-      theme: PrismLight,
-      darkTheme: PrismDark,
+      theme: require('./src/prism/prismLight'),
+      darkTheme: require('./src/prism/prismDark'),
     },
     algolia: {
       // appId:  'BH4D9OD16A',
@@ -187,6 +184,7 @@ module.exports = {
           customCss: [
             require.resolve('./src/css/custom.css'),
             require.resolve('./src/css/sidebar.css'),
+            require.resolve('./src/css/docimage.css'),
           ],
         },
         // googleAnalytics: {

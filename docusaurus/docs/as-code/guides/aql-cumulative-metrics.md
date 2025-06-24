@@ -34,7 +34,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -74,7 +74,7 @@ Dataset e_commerce {
 
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -144,7 +144,7 @@ Dataset e_commerce {
 
 In the definition file of the `ecommerce` dataset, we can easily create a `revenue` metric that combines fields from two different models (`order_items` and `products`) without the need to pre-join them:
 
-```jsx
+```aml
 Dataset ecommerce {
   ...
 
@@ -167,7 +167,7 @@ When we first created the `orders` table model, Holistics automatically scanned 
 
 We already have `created_at` as the time dimension at the lowest grain (seconds), but we want a time dimension with a coarser grain (month). We can use the AQL function `date_trunc()` to truncate the timestamp values to month grain:
 
-```jsx
+```aml
 Model orders {
   type: 'table'
   label: 'Orders'
@@ -197,7 +197,7 @@ Model orders {
 
 Finally, we can use the `running_total()` function to create a Cumulative Revenue metric that will gradually add up revenue after each month:
 
-```jsx
+```aml
 Dataset ecommerce {
   ...
 
@@ -235,7 +235,7 @@ values={[
 
 <TabItem value = "1.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -289,7 +289,7 @@ Dataset e_commerce {
 
 <TabItem value = "2.0">
 
-```jsx
+```aml
 // orders.model.aml
 Model orders {
   ...
@@ -373,7 +373,7 @@ Dataset e_commerce {
 
 In the `orders` model, we create a `total_orders` metric that count all the orders:
 
-```jsx
+```aml
 Model orders {
   ...
 
@@ -388,7 +388,7 @@ Model orders {
 
 To create the `average_order_values` metric, we can actually reuse the `revenue` metrics we created earlier instead of writing the full calculations again:
 
-```jsx
+```aml
 Dataset ecommerce {
   ...
   metric revenue {
@@ -413,7 +413,7 @@ Dataset ecommerce {
 
 Similar to how we created the `cumulative_revenue` metric, we use the `running_total()` function to run the `average_order_value` metric along `orders.created_at_month` dimension.
 
-```jsx
+```aml
 Dataset ecommerce {
   ...
 

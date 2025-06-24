@@ -7,12 +7,12 @@ description: 'AQL Syntax: To return top rows'
 Find the top N values of a [dimension](/as-code/reference/type-dimension), based on specified measures. The top rows are determined by the specified measures, in descending order. Default to use 'skip' logic, which is the same as the [rank](/as-code/reference/rank) function. To use 'dense' logic, use the `logic: 'dense'` parameter.
 
 **Syntax**
-```jsx
+```aml
 top(n, dimension, by: measure_expr, ...)
 top(n, dimension, by: measure_expr, ..., logic: logic)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 top(10, users.name, by: count(orders.id)) // -> Table(users.name)
 top(10, users.name, by: count(orders.id), by: average(users.age)) // -> Table(users.name)
 top(10, users.name, by: count(orders.id), logic: 'dense') // -> Table(users.name)

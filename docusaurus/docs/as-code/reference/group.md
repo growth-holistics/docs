@@ -7,11 +7,11 @@ description: 'AQL Syntax: Group data into one or multiple dimensions'
 Group data by one or multiple dimensions. In AQL, the [group](#) function serves as an intermediate step for subsequent transformations. If used by itself, [group](#) will return a new table with all unique combination of values in the specified dimensions. To understand more about how [group](#) works, please refer to the [Concepts](/as-code/amql/aql-concepts-grouping) page.
 
 **Syntax**
-```jsx
+```aml
 group(table, dimension, dimension, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 group(products, products.category_id, products.name) // -> Table(products.category_id, products.name)
 
 // with pipe

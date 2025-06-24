@@ -23,7 +23,7 @@ Func <function-name>((<param>(: <param_type>)?)*) (=> <return_type>) {
 * The last expression will be returned as the output, there is no explicit `return` keyword
 ## Function declarations
 
-```tsx
+```aml
 Func sum(x: Number, y: Number) {
     x + y
 }
@@ -61,7 +61,7 @@ Func myvizBlockWithDataset(dataset: String) => VizBlock { // explicitly declare 
 
 A function will be executed when it is called:
 
-```tsx
+```aml
 myvizBlockWithDataset('ecommerce')
 
 // return value

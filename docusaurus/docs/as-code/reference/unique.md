@@ -7,11 +7,11 @@ description: 'AQL Syntax: To return unique values'
 Return a new table with all unique combination of values in the specified dimensions. It is similar to [group](/as-code/reference/group) but without the need to specify a source table. The difference is that [group](/as-code/reference/group) will only return combination of values that exist with respect to the source table, while [unique](/as-code/reference/unique) will choose the source table with the most number of rows.
 
 **Syntax**
-```jsx
+```aml
 unique(dimension, dimension, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 unique(orders.id, products.id) // -> Table(orders.id, products.id)
 
 unique(orders.id, products.id, customers.id) // -> Table(orders.id, products.id, customers.id)

@@ -14,7 +14,7 @@ Readings that will help you understand this documentation better:
 A window aggregation function that returns the min of rows in a range relative to the current row.
 
 **Syntax**
-```jsx
+```aml
 window_min(agg_expr)
 window_min(agg_expr, order: order_expr, ...)
 window_min(agg_expr, range, order: order_expr, ...)
@@ -22,7 +22,7 @@ window_min(agg_expr, range, order: order_expr, ..., reset: partition_expr, ...)
 window_min(agg_expr, range, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 window_min(count(users.id))
 window_min(count(users.id), order: count(users.id) | desc())
 window_min(count(users.id), -2..2, order: users.created_at | month())

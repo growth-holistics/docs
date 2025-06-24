@@ -6,7 +6,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 
 :::info
 * Holistics recommends using **Canvas Dashboards**.
-* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/dashboard-overview#how-to-generate-a-canvas-dashboard-from-a-quick-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
+* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/dashboards#how-to-generate-a-canvas-dashboard-from-a-quick-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
 :::
 
 ## Introduction
@@ -64,7 +64,7 @@ To customize the title, description, and display of a block, click on `More` > `
 The Canvas Dashboard provides a wide range of customization capabilities, allowing you to create a professional and user-friendly experience for end-users.
 
 * **Tabs**: Organize your dashboard into multiple pages.
-* **Theme**: Customize the dashboard styling to align with your branding. See [Themes](/docs/canvas-dashboard/themes/dashboard-themes)
+* **Theme**: Customize the dashboard styling to align with your branding. See [Themes](/docs/dashboards/themes/index.md)
 * **Mobile responsive:** Adjust the dashboard layouts to different screen sizes across desktop and mobile. See [Mobile Responsive](/docs/canvas-dashboard/mobile-responsive).
 * **Actions**: Perform specific actions, such as opening external links, sending email, or navigating inside the dashboard. See [Actions](/docs/actions).
 

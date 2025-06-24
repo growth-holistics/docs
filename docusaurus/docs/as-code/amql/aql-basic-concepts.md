@@ -27,7 +27,7 @@ In AQL, “iterate” on a table means going through all rows of that table, and
     
 For example, in this transformation:
 
-```jsx
+```aml
 orders | select(quantity_times_10: orders.quantity * 10)
 ```
 
