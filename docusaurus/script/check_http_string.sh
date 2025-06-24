@@ -24,7 +24,7 @@ else
     # Check if HEAD~5 exists, if not fetch more history
     if ! git rev-parse --verify HEAD~5 >/dev/null 2>&1; then
         echo "Fetching more git history..."
-        git fetch --depth=6
+        git fetch origin master:master --depth=6
     fi
 
     FILES=$(git diff --name-only --diff-filter=d HEAD~5 HEAD)
