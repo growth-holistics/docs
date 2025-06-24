@@ -23,8 +23,8 @@ else
 
     # Check if HEAD~5 exists, if not fetch more history
     if ! git rev-parse --verify HEAD~5 >/dev/null 2>&1; then
-        echo "Fetching more git history..."
-        git fetch origin master:master --depth=6
+        echo "Fetching more git history for current branch..."
+        git fetch --deepen=6
     fi
 
     FILES=$(git diff --name-only --diff-filter=d HEAD~5 HEAD)
@@ -35,7 +35,7 @@ HTTP_FILES=""
 
 for FILE in $FILES; do
     [[ -z "$FILE" || "$FILE" == *"check_http_string.sh" ]] && continue
-
+    
     if [[ -f "$FILE" ]] && grep -q "http://" "$FILE"; then
         echo "❌ Found unsafe HTTP in: $FILE"
         HTTP_FILES="$HTTP_FILES $FILE"
