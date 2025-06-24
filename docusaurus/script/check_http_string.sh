@@ -30,6 +30,11 @@ if [[ "$CURRENT_BRANCH" == "master" || -z "$CURRENT_BRANCH" ]]; then
   fi
 else
   # If on feature branch, compare with master
+  # First ensure master branch is available (especially for GitHub Actions)
+  if ! git rev-parse --verify master >/dev/null 2>&1; then
+    echo "Fetching master branch..."
+    git fetch origin master:master --depth=1
+  fi
   FILES=$(git diff --name-only --diff-filter=d master $CURRENT_BRANCH)
 fi
 
