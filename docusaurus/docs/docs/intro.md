@@ -18,7 +18,7 @@ In a nutshell: Holistics let data teams pre-define business metrics and data log
 
 Behind the scenes, Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
 
-<img alt="" title="" src="https://cdn.holistics.io/marketing/landing-page/landing-page-differentiation-diagram-20250624-784.png" />
+<img alt="" title="" src="https://cdn.holistics.io/marketing/landing-page/landing-page-holistics-differentiation-20250624-785.png" />
 
 ## Getting started
 
