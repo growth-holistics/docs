@@ -740,6 +740,7 @@ module.exports = {
           items: [
             { type: "doc", id: "docs/embedded-analytics/embed-portal/index", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/permission-settings", },
             {
               type: "category",
               label: "Use Cases & Features",
