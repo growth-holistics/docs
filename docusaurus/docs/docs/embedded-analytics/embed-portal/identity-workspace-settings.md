@@ -17,22 +17,23 @@ When users interact with embedded dashboards in your app, you need to decide two
 
 ```js 
 const embed_payload = {
+
   "object_name": "embed_portal",
   "object_type": "EmbedPortal",
   
   // identify embed user
-  "embed_user_id": "user_id",
+  "embed_user_id": "user_id_1",
   
-  // user "khai to" in "holitics" organization
-  "embed_org_id": "organization_id",
+  // user "user_id_1" in "organization_id_1" organization
+  "embed_org_id": "organization_id_1",
   
   // grant them permission -> what they can do
   "permissions": {
   
-	  // specify role of user khai.to in holistics orgnanization shared workspace
+	// specify role of user "user_id_1" in "organization_id_1" shared workspace
     "org_workspace_role": "no_access" | "viewer" | "editor"
     
-    // allow embed user to save dashboard to their personal workspace
+    // allow "user_id_1" to save dashboard to their personal workspace
     "enable_personal_workspace": true | false
   }
   
