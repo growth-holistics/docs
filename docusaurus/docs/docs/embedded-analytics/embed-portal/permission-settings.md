@@ -1,7 +1,7 @@
 ---
-title: "Embed portal - Permission Settings"
-sidebar_label: "Permission Settings"
-description: This guide show you how to set up and enforce the row-level permission for your embed users
+title: "Embed portal - Data Permission Settings"
+sidebar_label: "Data Permission Settings"
+description: This guide shows you how to set up and enforce row-level permissions for your embed users
 ---
 
 ## Introduction
@@ -31,7 +31,7 @@ Before using user attributes in dataset permissions, you must define them in Hol
 
 ### 2. Define permission in the dataset
 
-In this step, you need to specify which specific field in the dataset you want to apply the row-level permission on
+In this step, you need to specify which specific field in the dataset you want to apply the row-level permission on:
 
 ```jsx
 Dataset sales_data {
@@ -57,7 +57,7 @@ For more details, please refer to our doc about [**row-level permission as-code*
 
 ### 3. Portal Permission Settings (optional)
 
-You can configure default permission settings directly in your Embed Portal. These default user attributes can be overridden in the embed token.
+You can configure default permission settings directly in your Embed Portal. These default user attributes can be overridden in the embed token:
 
 ```jsx
 EmbedPortal customer_analytics {
@@ -99,4 +99,4 @@ const embed_payload = {
 }
 ```
 
-This will be useful for cases where you want a specfoc user or a group of users to see all data (like CEO, regional manager, etc.)
+This will be useful for cases where you want a specific user or a group of users to see all data (like CEO, regional manager, etc.)
