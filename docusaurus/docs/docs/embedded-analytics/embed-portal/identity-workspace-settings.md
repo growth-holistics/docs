@@ -13,21 +13,41 @@ This guide explains how to set up user permissions and workspaces when you embed
 When users interact with embedded dashboards in your app, you need to decide two things:
 
 1. **Who are they?** (Authentication) - Identify the user and their organization
-2. **What can they do?** (Authorization) - Set their permissions for creating and managing dashboards
+2. **What can they do?** (Authorization) - Set their permissions for creating and managing dashboards (in their personal workspace or organization shared workspace)
+
+```js 
+const embed_payload = {
+  "object_name": "embed_portal",
+  "object_type": "EmbedPortal",
+  
+  // identify embed user
+  "embed_user_id": "user_id",
+  
+  // user "khai to" in "holitics" organization
+  "embed_org_id": "organization_id",
+  
+  // grant them permission -> what they can do
+  "permissions": {
+  
+	  // specify role of user khai.to in holistics orgnanization shared workspace
+    "org_workspace_role": "no_access" | "viewer" | "editor"
+    
+    // allow embed user to save dashboard to their personal workspace
+    "enable_personal_workspace": true | false
+  }
+  
+}
+```
 
 ## Understanding Workspaces
 
 Think of workspaces as different rooms where users can work on dashboards:
 
-### Personal Workspace
-- **What it is**: A private space where each user creates their own dashboards
-- **Who sees it**: Only that specific user
-- **Best for**: When users need private analytics (like a personal expense tracker)
-
-### Organization Shared Workspace
-- **What it is**: A shared space where team members collaborate on dashboards
-- **Who sees it**: All team members in that organization (with different permission levels)
-- **Best for**: When teams need to work together on analytics (like a sales team dashboard)
+|             | Personal Workspace | Organization Shared Workspace | 
+| ----------- | -------------------------------------------------------------- | -- | 
+| **What it is**  | A private space where each user creates their own dashboards        | A shared space where team members collaborate on dashboards |
+| **Who sees it** | Only that specific user                                             | All team members in that organization (with different permission levels) |
+| **Best for**    | When users need private analytics (like a personal expense tracker) | When teams need to work together on analytics (like a sales team dashboard) |
 
 ## Setting Up Your Embed Configuration
 
@@ -96,7 +116,7 @@ const embed_payload = {
   "object_type": "EmbedPortal",
   
   // Tell us who this user is
-  "embed_user_id": "user_1_id",
+  "embed_user_id": "team_lead_1",
   
   // Tell us which organization they belong to
   "embed_org_id": "department_1",
@@ -104,13 +124,15 @@ const embed_payload = {
   // Set their permissions
   "permissions": {
     // Choose their role in the shared workspace
-    "org_workspace_role": "viewer", // or "editor" or "no_access"
+    "org_workspace_role": "editor", // or "viewer" or "no_access"
     
     // Optionally allow personal workspace too
     "enable_personal_workspace": true // or false
   }
 }
 ```
+
+**Example use case**: A project management app where team leads create departmental dashboards that team members can view and collaborate on, while also having personal project tracking spaces.
 
 ### Understanding Organization Roles
 
@@ -159,12 +181,3 @@ Let's say John works for a company with multiple departments:
 ```
 
 This isolation ensures that sensitive data from different departments never mix.
-
-## Quick Reference: Which Setup to Choose
-
-| Your Situation | Personal Workspace | Shared Workspace | What You Need |
-|----------------|-------------------|-------------------|---------------|
-| **Individual app users** (like a personal finance app) | ✅ Enable | ❌ Skip | Just `embed_user_id` |
-| **Business users who work alone** | ✅ Enable | ❌ Set to "no_access" | `embed_user_id` + `embed_org_id` |
-| **Teams that collaborate** | ✅/❌ Your choice | ✅ Set to "editor" | `embed_user_id` + `embed_org_id` |
-| **Users who only view team dashboards** | ❌ Skip | ✅ Set to "viewer" | `embed_user_id` + `embed_org_id` |
