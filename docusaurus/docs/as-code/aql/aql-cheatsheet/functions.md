@@ -1172,7 +1172,7 @@ running_total(orders.total_orders, orders.created_at, keep_filters: false)
 
 #### Learn more
 
-[running_total (AQL Doc)](/as-code/reference/running-total)
+[running_total (AQL Doc)](/as-code/reference/running_total)
 
 
 <!-- keywords
@@ -1221,7 +1221,7 @@ count(orders.id)
 - Any: The input metric calculation from the beginning of the specified time period to the current date.
 
 #### Learn more
-[period_to_date (AQL Doc)](/as-code/reference/period-to-date)
+[period_to_date (AQL Doc)](/as-code/reference/period_to_date)
 
 
 ### exact_period()
@@ -1264,7 +1264,7 @@ orders.total_orders
 - Any: The input metric calculation for the specified custom period.
 
 #### Learn more
-[exact_period (AQL Doc)](/as-code/reference/exact-period)
+[exact_period (AQL Doc)](/as-code/reference/exact_period)
 
 
 <!-- keywords
@@ -1310,7 +1310,7 @@ orders.total_orders
 - Any: The input metric calculated in the active time range shifted by the specified interval.
 
 #### Learn more
-[relative_period (AQL Doc)](/as-code/reference/relative-period)
+[relative_period (AQL Doc)](/as-code/reference/relative_period)
 
 
 <!-- keywords
@@ -3452,7 +3452,7 @@ sum(orders.value)
 
 #### Learn more
 
-[with_relationships (AQL Doc)](/as-code/reference/with-relationships)
+[with_relationships (AQL Doc)](/as-code/reference/with_relationships)
 
 
 <!-- group-description

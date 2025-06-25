@@ -1176,7 +1176,7 @@ module.exports = {
         {
           type: "category",
           label: "Relationship Functions",
-          items: ["as-code/reference/with-relationships"],
+          items: ["as-code/reference/with_relationships"],
         },
         {
           type: "category",
@@ -1191,10 +1191,10 @@ module.exports = {
           type: "category",
           label: "Time-Based Functions",
           items: [
-            "as-code/reference/running-total",
-            "as-code/reference/period-to-date",
-            "as-code/reference/exact-period",
-            "as-code/reference/relative-period",
+            "as-code/reference/running_total",
+            "as-code/reference/period_to_date",
+            "as-code/reference/exact_period",
+            "as-code/reference/relative_period",
             "as-code/reference/trailing_period",
           ],
         },

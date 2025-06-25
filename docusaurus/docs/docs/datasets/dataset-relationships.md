@@ -66,10 +66,10 @@ The two solutions above have their own problems:
 - Disabling some relationships will, in effect, disable any calculations that use those relationships. For example, it is now impossible to calculate "Total order values by **merchant** countries".
 - Duplicating models will make the dataset bloated.
 
-Another way to handle this situation is to use Holistics's [**`with_relationships()`**](/as-code/reference/with-relationships) in your metrics. This function will force metrics to use certain relationships, even if they are inactive.
+Another way to handle this situation is to use Holistics's [**`with_relationships()`**](/as-code/reference/with_relationships) in your metrics. This function will force metrics to use certain relationships, even if they are inactive.
 
 :::tip 
-- Use [`with_relationships()`](/as-code/reference/with-relationships) to force metrics to use certain relationships
+- Use [`with_relationships()`](/as-code/reference/with_relationships) to force metrics to use certain relationships
 - Note that the relationships used in `with_relationships()` must be **pre-defined in the dataset.**
 :::
 
