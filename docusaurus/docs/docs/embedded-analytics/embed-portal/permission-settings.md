@@ -4,6 +4,12 @@ sidebar_label: "Data Permission Settings"
 description: "This guide shows you how to set up and enforce row-level permissions for your embed users"
 ---
 
+:::warning BETA FEATURE
+This is a Beta feature. The documentation and feature may change rapidly.
+
+You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
+:::
+
 ## Introduction
 
 Holistics supports setting data permissions via row-level permissions to control which data users can access in your embed portals.

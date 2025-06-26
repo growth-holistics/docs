@@ -4,6 +4,12 @@ sidebar_label: "Managing user-created dashboards"
 description: "Learn how to view, monitor, and manage user-created dashboards stored as code files in your Development environment"
 ---
 
+:::warning BETA FEATURE
+This is a Beta feature. The documentation and feature may change rapidly.
+
+You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
+:::
+
 ## Introduction
 
 When your embed users create personal and shared dashboards through Embedded Analytics, these User-Generated Dashboards (UGDs) are automatically stored in your Development environment as code files. This guide helps administrators understand, monitor, and manage these dashboards effectively.

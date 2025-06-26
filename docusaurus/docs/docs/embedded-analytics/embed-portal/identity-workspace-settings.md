@@ -4,6 +4,12 @@ sidebar_label: "Identity & Workspace Settings"
 description: "This guide shows you how to set up identity and workspace permissions for your embed users"
 ---
 
+:::warning BETA FEATURE
+This is a Beta feature. The documentation and feature may change rapidly.
+
+You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
+:::
+
 ## Introduction
 
 This guide explains how to set up user permissions and workspaces when you embed Holistics dashboards into your application. You'll learn how to control who can access what, and whether users work alone or collaborate with others.
