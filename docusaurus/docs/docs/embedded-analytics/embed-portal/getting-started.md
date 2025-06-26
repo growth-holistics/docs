@@ -1,7 +1,7 @@
 ---
 title: "Embed portal - Getting started"
 sidebar_label: "Getting started"
-description: This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities.
+description: "This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities"
 ---
 
 :::important Pre-requisite to use Embed Portal

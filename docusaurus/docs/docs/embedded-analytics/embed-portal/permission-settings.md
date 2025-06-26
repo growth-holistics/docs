@@ -1,7 +1,7 @@
 ---
 title: "Embed portal - Data Permission Settings"
 sidebar_label: "Data Permission Settings"
-description: This guide shows you how to set up and enforce row-level permissions for your embed users
+description: "This guide shows you how to set up and enforce row-level permissions for your embed users"
 ---
 
 ## Introduction
