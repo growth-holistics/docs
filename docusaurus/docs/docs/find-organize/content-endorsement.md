@@ -1,28 +1,32 @@
 ---
 title: "Content Endorsement"
-description: "Content endorsement provides your organization a powerful way to marktrusted and reliable content and data."
+description: "Content endorsement provides your organization a powerful way to mark trusted and reliable content and data."
 toc_max_heading_level: 3
 --- 
+:::tip knowledge checkpoint
+A grasp of these concepts will help you understand this documentation better:
+- [**Tags**](/docs/find-organize/tags)
+:::
 ## Introduction
 
-**Content endorsement** provides your organization a powerful way to marktrusted and reliable content and data. This helps users quickly identify the best information available for wider organizational use. 
+**Content endorsement** provides your organization a powerful way to mark trusted and reliable content and data. This helps users quickly identify the best information available for wider organizational use. 
 
 ## High-level mechanism
 
-Content endorsement is powered by Holistics's existing tagging system. This means you'll use your existing tag (or create a new one) and designate it as an **endorsed tag.** 
+Content endorsement is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you'll use your existing tag (or create a new one) and designate it as an **endorsed tag.** 
 
 Once a tag is marked as endorsed, all objects associated with that tag will auto display a ✅ icon next to it.
 
 <img src="https://media.holistics.io/9dd8c586-docs-content-endorsement-indicator.png" alt = "Endorsement indicator" />
 
 ## How-to
-:::info
+:::warning important
 Changes only apply after the code is pushed to production.
 :::
 
 ### Configure endorsed tag
 
-As an admin, you can can designate a tag as an **endorsed** **tag** in **Admin Settings > Content Endorsement & Archive**.
+As an admin, you can can designate a tag as an **endorsed** **tag** in **Admin Settings > Endorsement & Archive**.
 
 <img src="https://media.holistics.io/e446d04e-docs-content-endorsement-configure-endorsement.png" alt = "Endorsement indicator" />
 

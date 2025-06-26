@@ -12,7 +12,7 @@ toc_max_heading_level: 3
 
 ## High-level mechanism
 
-**Archive** is powered by Holistics's existing tagging system. This means you'll use your existing tag (or create a new one) and simply designate it as **archive tag.** 
+Content endorsement is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you'll use your existing tag (or create a new one) and simply designate it as **archive tag**. 
 
 :::note
 - Archived objects can still be edited as usual.
@@ -30,17 +30,17 @@ Once a tag is marked as archived, the following happens to all objects associate
 
 
 ## How-to
-:::info
+:::warning important
 Changes only apply after the code is pushed to production.
 :::
 
 ### Configure archived tag
 
-As an admin, you can designate a tag as an **archive tag** in **Admin Settings > Content Endorsement & Archive.**
+As an admin, you can designate a tag as an **archive tag** in **Admin Settings > Endorsement & Archive.**
 
 <img src="https://media.holistics.io/46258da9-docs-content-endorsement-configure-archived.png" alt = "Configure archived tag"/>
 
-### Archive an item
+### Archive an object
 
 To archive an object, simply add the archived tag to this object.
 
@@ -54,7 +54,7 @@ To archive an object, simply add the archived tag to this object.
 
 Admins and analysts can manage all archived datasets and dashboards through the dedicated **Archive** page in **Reporting.**
 
-Since Archive feature is powered by tagging system, you can also view all associated objects with archived tag in tags.aml file. 
+Since Archive feature is powered by [**tagging system**](/docs/find-organize/tags), you can also view all associated objects with archived tag in `tags.aml` file. 
 
 <img src="https://media.holistics.io/ea003a43-docs-content-endorsement-archived-item-list.png" alt = "Managing archived objects" />
 

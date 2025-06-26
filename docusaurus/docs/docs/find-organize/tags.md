@@ -9,7 +9,7 @@ toc_max_heading_level: 3
 
 Tags help you efficiently categorize the analytics content, allowing users to quickly discover related items through meaningful categories and labels.
 
-For highlighting important items or hiding outdated ones, check out [Content Endorsement](/docs/find-organize/content-endorsement) and [Archive](/docs/find-organize/archive).
+For highlighting important items or hiding outdated ones, check out [**Content Endorsement**](/docs/find-organize/content-endorsement) and [**Archive**](/docs/find-organize/archive).
 
 <img src="https://media.holistics.io/9f728f6d-docs-tags-thumbnail.png" alt = "Tagging System" />
 
@@ -24,7 +24,7 @@ Key characteristics:
 - **Enrich details**: You can make your tags more meaningful and visually distinctive by adding descriptions and colors.
 
 ## How-to
-:::info
+:::warning important
 Changes are only fully applied after they are published to production.
 :::
 
@@ -46,7 +46,7 @@ You can create tags in two ways:
   and watch it with your favorite video player!
 </video>
 
-:::info
+:::warning important
 - `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.
 - To ensure changes propagate across all linked files, **always use the Visual Editor when updating tags**. Updates made through the Code Editor will not automatically apply to related files.
 :::
@@ -58,7 +58,7 @@ Tags can be assigned to (or removed from) items in both environments:
 - **In Development**: You can either assign existing tags to an item, or create a new one.
 - **In Reporting**: You can only assign existing tags to an item.
 
-Any user with edit permissions on a specific item can assign and remove tags from that item.
+<!-- Any user with edit permissions on a specific item can assign and remove tags from that item. -->
 <video src="https://media.holistics.io/7e03e274-docs-tags-add-tags.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 
   but don't worry, you can <a href="https://media.holistics.io/7e03e274-docs-tags-add-tags.mp4">download it</a>
@@ -70,8 +70,8 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 - Data model
 - Dataset
 - Dashboard
-- Widget (to be supported)
-- Field (to be supported)
+- Widget _(to be supported)_
+- Field _(to be supported)_
 
 ### Syntax
 
@@ -143,13 +143,17 @@ For example, if you rename “Marketing Dept” to “Marketing,” all dashboar
 
 When you extend an item from a master item using [AML Extend](/as-code/aml/extend), the extended item automatically inherits all tags from its master. However, if you add new tags directly to the extended item using code, these new tags will override the inherited tags. 
 
-For example, imagine you have a master dashboard called “**Original Ecommerce**” with two tags `status/WIP` and `high-level metrics` . When you create an extended dashboard named “**Extend Ecommerce**” from “**Original Ecommerce**”, it will initially inherit these two tags:
+For example, imagine you have a master dashboard called “**Original Ecommerce**” with two tags `status/WIP` and `high-level metrics` .
 
+<img src="https://media.holistics.io/8f097d19-docs-tags-extend-original.png" alt = "Tags of extended items - Original" />
 
+When you create an extended dashboard named “**Extend Ecommerce**” from “**Original Ecommerce**”, it will initially inherit these two tags:
+
+<img src="https://media.holistics.io/a204c003-docs-tags-extend-inherit.png" alt = "Tags of extended items - Inherit" />
 
 But, if you then add a new tag, `dept/Sales`, directly to the “**Extend Ecommerce**” dashboard, it will only have the `dept/Sales` tag. The inherited tags (`status/WIP` and `high-level metrics`) will be replaced.
 
-
+<img src="https://media.holistics.io/a1315ea4-docs-tags-extend-overwrite.png" alt = "Tags of extended items - Overwrite" />
 
 ## FAQs
 
@@ -157,4 +161,4 @@ But, if you then add a new tag, `dept/Sales`, directly to the “**Extend Ecomme
 
 Tagging System is available exclusively on **Holistics version 4.0**. Please ensure you are using this version. 
 
-If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration) -->
+If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration).

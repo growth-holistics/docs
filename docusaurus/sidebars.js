@@ -392,6 +392,17 @@ module.exports = {
         },
         {
           type: "category",
+          label: "Find & Organize",
+          link: { type: "doc", id: "docs/find-organize/search-and-bookmark" },
+          items: [
+            "docs/find-organize/search-and-bookmark",
+            "docs/find-organize/tags",
+            "docs/find-organize/content-endorsement",
+            "docs/find-organize/archive",
+          ],
+        },
+        {
+          type: "category",
           label: "Analytic Functions",
           items: [
             "docs/reporting/period-comparison",
