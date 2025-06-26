@@ -20,28 +20,21 @@ Creating an Embed Portal involves four main steps:
 
 ## Step 1: Define your portal
 
-### Create the portal file
-
 * Create a new file in your Development tab with the naming convention: `*.embed.aml`
 * Add dashboards and datasets that you want to embed into the Embed Portal
 
-```tsx title="sales_analytics.embed.aml"
-EmbedPortal sales_portal {
-  objects: [
+```tsx title="sales_portal.embed.aml"
+EmbedPortal sales_portal { // object with a unique name
+  objects: [ // array containing the dashboard and dataset names.
     sales_overview,    // dashboard
     revenue_trends,    // dashboard
     sales_data,        // dataset
+    // Since objects are unique across your Holistics instance, you can simply list the object names
+    // Holistics automatically detects whether each object is a dashboard or dataset.
+
   ],
 }
 ```
-
-### Basic portal syntax
-
-**Required elements:**
-- `EmbedPortal` block with a unique name
-- `objects` array containing the dashboard and dataset names
-
-Since objects are unique across your Holistics instance, you can simply list the object names. Holistics automatically detects whether each object is a dashboard or dataset.
 
 ## Step 2: Publish your portal
 
@@ -51,12 +44,14 @@ For more information, please refer to [**publishing to production**](/docs/devel
 
 ## Step 3: Generate embed credentials
 
-After publishing, you'll need to set up embed credentials:
-
 1. Navigate to **Tools → Embedded Analytics**
 2. Find your published portal in the list
 3. Click **Enable** to activate embed credentials
 4. Note your **Key ID** and **Secret** - you'll need these for integration
+
+:::note
+You only need to generate embed credentials once; the same credentials can be used for all your embedded portals.
+:::
 
 ## Step 4: Integrate into your application
 
@@ -108,7 +103,7 @@ async function loadPortal(userId, orgId) {
 }
 ```
 
-## Parameters
+## Embed portal payload's parameters
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
