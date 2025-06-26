@@ -8,6 +8,10 @@ description: "This guide shows you how to set up and enforce row-level permissio
 
 Holistics supports setting data permissions via row-level permissions to control which data users can access in your embed portals.
 
+<figure class='video-container'>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/YAVjnzsRDxU?si=EoxEUdO9IlzxRmT2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
 **Row-level permissions have two key parts:**
 
 1. **Define permissions based on user attributes** - You specify which dataset fields should be restricted and which user attributes to match against
