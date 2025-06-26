@@ -38,12 +38,12 @@ Metric functions transform an input metric expression into another metric expres
 | [where](/as-code/reference/where) | `where(measure, condition)` | Apply condition(s) to original measure|
 | [exclude, exclude_grains, of_all](/as-code/reference/of_all)  | `exclude_grains(measure, model, dim)`<br /> <br />`of_all(expression, model, dim)`  | Exclude dimension(s) from a measure calculation|
 | [dimensionalize](/as-code/reference/dimensionalize) | `dimensionalize(measure, model, dim)` | Choose exact dimension(s) for this measure calculation |
-| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
-| [exact_period](/as-code/reference/exact-period) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
-| [relative_period](/as-code/reference/relative-period) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
-| [running_total](/as-code/reference/running-total) | `running_total(measure, running_dimension)`| Returns a running total measure|
+| [with_relationships](/as-code/reference/with_relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
+| [exact_period](/as-code/reference/exact_period) | `exact_period(measure, time_dimension, time_range) ` | Returns the same measure calculated in a custom period.|
+| [relative_period](/as-code/reference/relative_period) | `relative_period(measure, time_dimension, interval)` | Returns the same measure calculated with shifting time|
+| [running_total](/as-code/reference/running_total) | `running_total(measure, running_dimension)`| Returns a running total measure|
 | [rank](/as-code/reference/rank) | `rank(order, partition)`| Returns a rank measure|
-| [period_to_date](/as-code/reference/period-to-date) | `period_to_date(measure, date_part, date_dimension)`| Returns a cumulative period to date measure |
+| [period_to_date](/as-code/reference/period_to_date) | `period_to_date(measure, date_part, date_dimension)`| Returns a cumulative period to date measure |
 | [trailing_period](/as-code/reference/trailing_period) | `trailing_period(measure, date_dimension, periods)`| Returns a trailing period measure |
 
 

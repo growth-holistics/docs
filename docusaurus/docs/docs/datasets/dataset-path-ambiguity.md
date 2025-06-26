@@ -7,7 +7,7 @@ slug: /docs/dataset-path-ambiguity
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Relationships in Dataset](/docs/datasets/dataset-relationships)
-- [with_relationships](/as-code/reference/with-relationships)
+- [with_relationships](/as-code/reference/with_relationships)
 :::
 
 ## Introduction
@@ -29,7 +29,7 @@ Having a single active relationship means there is a default filter propagation 
 
 ### Solution
 
-To solve the problem of this design, we can use the [**`with_relationship()`**](/as-code/reference/with-relationships) function. The function literally telling Holistics that for this expression, use this relationship, **even if it is inactive**.
+To solve the problem of this design, we can use the [**`with_relationship()`**](/as-code/reference/with_relationships) function. The function literally telling Holistics that for this expression, use this relationship, **even if it is inactive**.
 
 :::caution
 Note that the relationships used in `with_relationships()` must be **pre-defined in the dataset.**
