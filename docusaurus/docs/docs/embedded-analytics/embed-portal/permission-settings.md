@@ -22,8 +22,8 @@ This approach allows you to create a single embed portal that serves multiple us
 **The Permission Flow:**
 1. **Define user attributes** in Holistics (e.g., `region`, `company_id`)
 2. **Set up permissions** in your dataset to match these attributes with specific fields
-3. **Pass user attribute values** from your backend in the embed payload
-4. **Holistics filters data** based on the matches between user attributes and dataset fields
+3. **Portal Permission Settings (optional)** - Set default user attributes for all users
+4. **Pass user attribute values** from your backend in the embed payload
 
 ### 1. Define User Attributes First
 
