@@ -12,8 +12,8 @@ We also support [native GUI-based time period comparison](/docs/reporting/period
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [relative_period](/as-code/reference/relative-period)
-- [exact_period](/as-code/reference/exact-period)
+- [relative_period](/as-code/reference/relative_period)
+- [exact_period](/as-code/reference/exact_period)
 - [where](/as-code/reference/where)
 :::
 
@@ -61,7 +61,7 @@ Ref: orders.country_id > countries.id
 <iframe className='aspect-ratio-16/9' src='https://dbdiagram.io/e/65a4e765ac844320aeeb5137/66f662993430cb846cce663b'> </iframe>
 
 ## Method 1: Relative period
-You may consider writing measure that relatively changes based on the present period or the conditioned period. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period()](/as-code/reference/relative-period) to perform that result 
+You may consider writing measure that relatively changes based on the present period or the conditioned period. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period()](/as-code/reference/relative_period) to perform that result 
 
 ```aml
 # orders.model.aml
@@ -211,7 +211,7 @@ import { example_4a } from './aql_period_over_period.js';
 
 ## Method 4: Fixed period and dynamic granularity {#method-4}
 
-Similar to Method 2, this approach enables explicit filtering on the desired period. However, it also provides the flexibility to separate its context from the filter conditions which is applied at the exploration layer. We’ll employ [exact_period()](/as-code/reference/exact-period) to perform this use case. In this example, we’ll compare a metric at an arbitrary period to Holiday Season period
+Similar to Method 2, this approach enables explicit filtering on the desired period. However, it also provides the flexibility to separate its context from the filter conditions which is applied at the exploration layer. We’ll employ [exact_period()](/as-code/reference/exact_period) to perform this use case. In this example, we’ll compare a metric at an arbitrary period to Holiday Season period
 
 ```aml
 	

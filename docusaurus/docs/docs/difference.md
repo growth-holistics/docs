@@ -15,4 +15,4 @@ We think **the second option** is the more scaleable solution of the two. Holist
 
 As a result of this obsession, our product focus, education materials, and customer support are  aligned to help you achieve this business outcome, so that your business users are empowered to get the data they need, and your data teams can do more with less.
 
-<img alt="" title="" src="https://cdn.holistics.io/marketing/landing-page/landing-page-differentiation-diagram-20250624-784.png" />
+<img alt="" title="" src="https://cdn.holistics.io/marketing/landing-page/landing-page-holistics-differentiation-20250624-785.png" />

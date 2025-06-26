@@ -70,7 +70,7 @@ window_sum(count(orders.id), order: orders.status)
 ```js title="Average GMV per Customer"
 orders | group(users.id) | select(sum(orders.value)) | avg()
 ```
-### Metrics with [custom relationships](/as-code/reference/with-relationships)
+### Metrics with [custom relationships](/as-code/reference/with_relationships)
 ```js title="Sum of revenue using custom relationships"
 sum(order_items.revenue)
 | with_relationships(
