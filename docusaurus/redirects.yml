@@ -1399,3 +1399,5 @@ redirects:
     dst: /as-code/reference/relative_period
   - src: /as-code/reference/with-relationships
     dst: /as-code/reference/with_relationships
+  - src: /as-code/reference/trailing-period
+    dst: /as-code/reference/trailing_period
