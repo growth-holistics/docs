@@ -77,6 +77,10 @@ EmbedPortal ecommerce_portal {
 
 Data exploration lets users modify and interact with individual charts and visualizations. For more details, see our [data exploration guide](/docs/data-exploration)
 
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/P4cWNLTzSUE?si=8d-uMRE9EYVTza3w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
 #### Step 1: Understand What's Needed
 
 For users to explore a chart, they need access to the underlying dataset that powers it.
