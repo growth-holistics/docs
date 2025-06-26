@@ -8,8 +8,6 @@ description: "This guide shows you how to enable interactive capabilities like d
 
 Interactive embedding goes beyond just displaying static dashboards in your app. It lets your users actively explore data, drill down into details, and discover insights on their own - just like they would in a full analytics platform.
 
-Think of it as the difference between showing someone a photo versus letting them walk around and explore the actual place.
-
 ## Why Enable Interactive Features?
 
 **For your users**:
