@@ -38,7 +38,7 @@ Admins can hide the metadata in case of security risks. Find the `Enable Dashboa
 
 Click on the **...** symbol to view more options:
 - **Embedded Analytics**: Embed the Holistics dashboard in your application and make it available to your customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
-- **Pin to Org Homepage**: Pin the dashboard to the organization homepage. For more information, please refer to the [Pin Dashboards to Homepage](#pin-dashboards-to-homepage).
+- **Pin to Org Homepage**: Pin the dashboard to the organization homepage. For more information, please refer to the [Pin Dashboards to Homepage](/docs/find-organize/search-and-bookmark#pin-dashboards-to-homepage).
 - **Move to**: Move your dashboard to another folder. Note that Canvas Dashboard can only be moved within the public workspace.
 
 ## Disable Dashboard Auto-run
@@ -76,32 +76,6 @@ Note that this setting will **NOT** be applied in
 - or when the Dashboard URL has pre-applied filters.
 :::
 
-## Pin Dashboards to Homepage
-
-Pinning dashboards to the homepage allows admins to prominently display crucial dashboards for all users. This ensures broader visibility and easier access to key insights throughout your organization.
-
-**How to Pin a Dashboard to Homepage**
-
-1. Navigate to the desired dashboard you want to pin.
-2. Locate the ellipsis button (...) on the dashboard view.
-3. Select the option "Pin Dashboard to Org Homepage."   
-
-<VideoPlayer src="https://cdn.holistics.io/product/reporting-pin-dashboards-to-homepage-20240719-131.0.mov" />
-
-Once pinned, the dashboard will be displayed on the Homepage for all users within your Organization **who have the necessary permissions to view it.** 
-
-For example, a pinned dashboard might only be shared with a user group in the Singapore region. Users from other regions who don't have access to that specific dashboard **won't see it** displayed on their Homepage.
-
-**Permissions and Visibility**
-
-1. **Pinning Permissions:** Currently, only users with the "Admin" role can pin and unpin dashboards to the Homepage.
-2. **Workspace Restrictions:** Only dashboards located in [Public Workspace](/docs/workspaces#public-workspace) can be pinned. If you want to pin [Shared](/docs/workspaces#shared-with-me) or [Private](/docs/workspaces#private-workspace) dashboards, please move them to the Public Workspace.
-3. **User Access:** As we shared above, not all users are allowed to see the pinned dashboards — it depends on their access permission.
-If a pinned dashboard isn't shared with all users, the system will prompt you with the "Edit User Access" modal. This allows you to adjust user permissions if necessary.
-  
-![](https://cdn.holistics.io/product/reporting-permission-of-pinned-dashboard-20240719-133.png)
-
-4. **Pinned Dashboard Display Order:** Recently pinned dashboards will show up first on the left side of the Homepage.
 
 <!-- ## Using HTML
 You can use the `HTML` in the Text widget to have Holistics render HTML instead of just showing a text value. Common use cases can be:
