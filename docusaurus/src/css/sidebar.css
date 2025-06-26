@@ -1,5 +1,8 @@
 .menu li.theme-doc-sidebar-item-category-level-1 {
-  margin-top: 25px; 
+  margin-top: 24px; 
+}
+.menu li.theme-doc-sidebar-item-category-level-1:first-child {
+  margin-top: 12px;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1 > div > a.menu__link {
@@ -10,4 +13,13 @@
 
 .menu li.theme-doc-sidebar-item-category-level-1 > div.menu__list-item-collapsible {
   background: none;
+}
+
+nav.menu {
+  padding: 0.5rem;
+}
+
+.menu__list .menu__list {
+  margin-left: 12px;
+  border-left: 1px solid #E3E7ED;
 }
