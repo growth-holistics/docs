@@ -146,7 +146,7 @@ const embed_payload = {
 - **Viewers**: Team members who use those dashboards for their daily work
 - **No access**: Users who only need personal analytics
 
-## Important: How User Isolation Works
+## 🔐 Important: How User Isolation Works
 
 **Your data stays secure through workspace isolation**
 
