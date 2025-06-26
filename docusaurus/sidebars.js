@@ -278,20 +278,6 @@ module.exports = {
           items: [
             "docs/canvas-dashboard/index",
             "docs/dashboards/quick-dashboards",
-            // {
-            //   type: "category",
-            //   label: "Create & Edit",
-            //   items: [
-            //     "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard",
-            //     "docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard",
-            //     "docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard",
-            //     "docs/dashboards/create-from-exploration",
-            //     "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
-            //     "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
-            //     "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
-            //     "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
-            //   ],
-            // },
             "docs/canvas-dashboard/text-block",
             "docs/reused-blocks",
             {

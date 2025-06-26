@@ -1,16 +1,15 @@
 ---
 title: "Quick Dashboard"
-description: "Quick dashboard is the Dashboard 3.0 that we still maintain."
+description: "Quick dashboard is the Dashboard 3.0 that Holistics maintains."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
 
 :::info
-- Holistics offers two dashboard types: [**Canvas dashboard**](/docs/dashboards/) and **Quick dashboard**.
+Holistics offers two dashboard types: [**Canvas Dashboards**](/docs/dashboards/) and **Quick Dashboards**.
+**We highly recommend using Canvas Dashboards**. It's our latest and most innovative version, offering the best experience while Quick Dashboards is an older, legacy version.
 
-- **We highly recommend using Canvas dashboard**. It's our latest and most innovative version, offering the best experience while Quick dashboard is an older, legacy version.
-
-- For more details on the differences between these two dashboard types, please refer to [this section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
+For more details on the differences between these two dashboard types, please refer to [this section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
 
 ## Introduction
@@ -45,11 +44,7 @@ There are two types of widgets: **Report widget** and **Text widget.**
 
 [Filters](https://docs.holistics.io/docs/filters/) allow viewers to limit results to specific data of interest. When interacting with the dashboard filter (selecting operators, filter values...), a relevant WHERE condition applies to widgets using it.
 
-<video src="https://media.holistics.io/6ba01151-docs-quick-dashboard-text-widget.png" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/6ba01151-docs-quick-dashboard-text-widget.png">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/6ba01151-docs-quick-dashboard-text-widget.png" autoplay loop />
 
 ## How to create a Quick dashboard
 
@@ -75,11 +70,7 @@ There are two types of widgets: **Report widget** and **Text widget.**
 
 After creating a dashboard, you can start adding widgets and filters directly from the dashboard page. 
 
-<video src="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4" autoplay loop />
 
 ## Compare Canvas Dashboard and Quick Dashboard
 <table>
