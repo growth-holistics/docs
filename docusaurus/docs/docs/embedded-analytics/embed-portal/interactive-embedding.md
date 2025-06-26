@@ -35,6 +35,10 @@ What interactive features are available?
 
 Drill through lets users navigate between related dashboards to explore data in more detail.
 
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/Qp0JxafRc5M?si=B4M2X4XQWbxG_wpn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
 #### Step 1: Configure Drill Through in Holistics
 
 Before your embedded users can drill through data, you need to set up the drill paths in your Holistics workspace.
