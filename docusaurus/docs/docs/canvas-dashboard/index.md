@@ -103,7 +103,7 @@ You can create a new dashboard in both **Development** and **Reporting** environ
   and watch it with your favorite video player!
 </video>
 
-- **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities. Learn more in [Developing in Reporting](docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
+- **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities. Learn more in [Developing in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 
 <video src="https://media.holistics.io/9dd4df69-docs-canvas-dashboard-create-dashbooard-from-scratch-on-reporting.mp4" width="100%" autoplay="autoplay" muted loop controls>
   Sorry, your browser doesn't support embedded videos, 

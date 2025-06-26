@@ -47,7 +47,7 @@ The Canvas Dashboard workspace is where you develop your canvas dashboard. It su
 9. **Block’s context menu:** When hovering over a block, a context menu appears on the top left corner of that block. It contains settings and operations relating to the selected block.
 
 ## Working with Analytics Blocks
-<!-- ### Add Blocks from Toolbar
+### Add Blocks from Toolbar
 
 In the Visual Editor, you can add analytics blocks to the Canvas Dashboard using the Toolbar.
 
@@ -57,7 +57,7 @@ Alternatively, you can also add new blocks by duplicating existing ones. Simply 
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/duplicate-block.png" width="300"/> -->
 
-<!-- ### Move and Arrange Blocks
+### Move and Arrange Blocks
 
 Blocks can be arranged freely on your canvas. By default, blocks are snapped to the grid but you can change this in the View options found at the bottom right of your workspace.
 
@@ -65,7 +65,7 @@ Blocks can be arranged freely on your canvas. By default, blocks are snapped to 
 
 In addition, blocks can be stacked on each other. You can control the order of blocks by clicking on a block’s context menu > `More` > `Arrange`
 
-<img alt="" title="" src="https://cdn.holistics.io/canvas/arrange-block.png" width="300"/> -->
+<img alt="" title="" src="https://cdn.holistics.io/canvas/arrange-block.png" width="300"/>
 
 ### View Block Code Definition
 

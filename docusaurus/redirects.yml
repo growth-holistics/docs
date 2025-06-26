@@ -1387,3 +1387,17 @@ redirects:
     dst: /docs/embedded-analytics/single-dashboard/
   - src: /docs/embedded-analytics/embed-portal/intro
     dst: /docs/embedded-analytics/embed-portal/
+
+  # Jun 26, 2025: Redirect archived items Canvas Dashboard & Quick Dashboard
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
+    dst: /docs/dashboards/
+  - src: /docs/create-a-dashboard
+    dst: /docs/dashboards/
+  - src: /docs/canvas-dashboard/intro
+    dst: /docs/dashboards/
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard
+    dst: /docs/dashboards/
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard
+    dst: /docs/dashboards/
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard
+    dst: /docs/dashboards/quick-dashboards

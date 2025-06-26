@@ -33,7 +33,7 @@ A Quick dashboard is composed of [**Widgets**](/docs/dashboards/quick-dashboards
 
 There are two types of widgets: **Report widget** and **Text widget.**
 
-- **Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data. For more information on the types of reports, you can refer to [Visualization](docs/visualizations/).
+- **Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data. For more information on the types of reports, you can refer to [Visualization](/docs/visualizations/).
 
 <img src="https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif" alt = "Report widgets" title = "Report widgets" auto />
 
