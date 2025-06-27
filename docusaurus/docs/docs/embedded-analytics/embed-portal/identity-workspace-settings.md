@@ -12,20 +12,24 @@ You can **[request Beta access](https://form.jotform.com/230511857392457/prefill
 
 ## Introduction
 
-This guide explains how to set up user permissions and workspaces when you embed Holistics dashboards into your application. You'll learn how to control who can access what, and whether users work alone or collaborate with others.
+Identity & workspace settings enable two critical capabilities for embedded analytics:
 
-## The Big Picture
+* **Create Boundaries for User-Generated Content**: When you enable self-service analytics (users creating their own dashboards), you need clear boundaries:
+  - **Personal boundaries**: Each user gets their own private space for individual dashboards
+  - **Organization boundaries**: Team members can collaborate on shared dashboards, but different organizations remain completely isolated
+  - **Permission boundaries**: Control who can view vs. edit vs. create dashboards in organization's shared workspace
 
-When users interact with embedded dashboards in your app, you need to decide two things:
 
-1. **Who are they?** (Authentication) - Identify the user and their organization
-2. **What can they do?** (Authorization) - Set their permissions for creating and managing dashboards (in their personal workspace or organization shared workspace)
+* **Audit & Track User Activity**: When you add `embed_user_id` and `embed_org_id`, Holistics can identify who the user is and log their activities, allowing you to:
+  - **User identification**: Know which specific user performed each action
+  - **Organization tracking**: See which organization each user belongs to in the logs
+  - **Activity logging**: Track user interactions and dashboard creation with proper attribution
+
+
+To **enable these capabilities**, you specify user and organization identity in your embed payload:
 
 ```js 
 const embed_payload = {
-
-  "object_name": "embed_portal",
-  "object_type": "EmbedPortal",
   
   // identify embed user
   "embed_user_id": "user_id_1",
