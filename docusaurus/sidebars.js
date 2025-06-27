@@ -280,7 +280,6 @@ module.exports = {
             {
               type: "category",
               label: "Themes",
-              link: { type: "doc", id: "docs/dashboards/themes/index" },
               items: [
                 "docs/dashboards/themes/index",
                 "docs/dashboards/themes/use-custom-fonts",
@@ -290,7 +289,6 @@ module.exports = {
             "docs/actions",
             'docs/ad-hoc-fields',
             'docs/modeling/field-promotion',
-            // "docs/dashboards/dashboards",
             {
               type: "category",
               label: "Guides",
