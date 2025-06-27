@@ -1,6 +1,7 @@
 ---
 title: "Content Endorsement"
 description: "Content endorsement provides your organization a powerful way to mark trusted and reliable content and data."
+image: "https://media.holistics.io/2418b383-docs-content-endorsement-thumbnail.png"
 toc_max_heading_level: 3
 --- 
 :::tip knowledge checkpoint
@@ -10,6 +11,8 @@ A grasp of these concepts will help you understand this documentation better:
 ## Introduction
 
 **Content endorsement** provides your organization a powerful way to mark trusted and reliable content and data. This helps users quickly identify the best information available for wider organizational use. 
+
+<img src="https://media.holistics.io/2418b383-docs-content-endorsement-thumbnail.png" alt = "Content Endorsement" />
 
 ## High-level mechanism
 
