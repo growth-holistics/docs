@@ -89,7 +89,11 @@ You can create a new dashboard in both **Development** and **Reporting** environ
 
 - **Development (for Admins / Analysts):** This environment is designed for creating, modifying, and reviewing dashboard changes with full version control. In addition, you’ll get access to both a **Code editor** and a **Visual editor**, allowing you to work directly with our [Analytics Modeling Language (AML)](/as-code/amql/) or use a drag-and-drop interface. Learn more in [Developing in Development](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development).
 
-<VideoPlayer src="https://cdn.holistics.io/6858f687-docs-canvas-dashboard-create-dashbooard-from-scratch-on-development.mp4" autoplay loop />
+<video src="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 - **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities. Learn more in [Developing in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 
