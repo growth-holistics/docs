@@ -1387,7 +1387,6 @@ redirects:
     dst: /docs/embedded-analytics/single-dashboard/
   - src: /docs/embedded-analytics/embed-portal/intro
     dst: /docs/embedded-analytics/embed-portal/
-    
   # Jun 25, 2025: Redirect AQL function files with hyphens to underscores
   - src: /as-code/reference/running-total
     dst: /as-code/reference/running_total
