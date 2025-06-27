@@ -102,7 +102,11 @@ When you find something meaningful when [exploring a dataset](/docs/data-explora
 - **Development** (for Analyst / Admin): Build, edit, and manage your data workflow with software engineering best practices. Only **Canvas Dashboard** is available.
 - **Reporting** (for Anyone, with permission): Explore and consume data with a self-service and no-code interface. Both **Quick Dashboard** and **Canvas Dashboard** are available.
 
-<VideoPlayer src="https://cdn.holistics.io/fa588e39-docs-canvas-dashboard-create-dashbooard-from-dataset-exploration.mp4" autoplay loop />
+<video src="https://media.holistics.io/55abe1a3-docs-canvas-dashboard-create-dashboard-from-dataset-exploration.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://media.holistics.io/55abe1a3-docs-canvas-dashboard-create-dashboard-from-dataset-exploration.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ## FAQs
 
