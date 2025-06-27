@@ -74,7 +74,11 @@ There are two types of widgets: **Report widget** and **Text widget.**
 
 After creating a dashboard, you can start adding widgets and filters directly from the dashboard page. 
 
-<VideoPlayer src="https://cdn.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4" autoplay loop />
+<video src="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ## Compare Canvas Dashboard and Quick Dashboard
 <table>
