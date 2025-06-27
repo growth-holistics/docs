@@ -16,31 +16,29 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## High-level mechanism
 
-Content endorsement is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you'll use your existing tag (or create a new one) and designate it as an **endorsed tag.** 
+Content endorsement is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you will use your existing tag (or create a new one) and designate it as an **endorsed tag**. 
 
-Once a tag is marked as endorsed, all objects associated with that tag will auto display a ✅ icon next to it.
+Once a tag is marked as endorsed, all objects associated with that tag will have a ✅ icon next to it.
 
-<img src="https://media.holistics.io/9dd8c586-docs-content-endorsement-indicator.png" alt = "Endorsement indicator" />
-
-## How-to
 :::warning important
 Changes only apply after the code is pushed to production.
 :::
 
+<img src="https://media.holistics.io/9dd8c586-docs-content-endorsement-indicator.png" alt = "Endorsement indicator" />
+
+## How-to
+
 ### Configure endorsed tag
 
-As an admin, you can can designate a tag as an **endorsed** **tag** in **Admin Settings > Endorsement & Archive**.
+As an admin, you can can designate a tag as an **endorsed tag** in **Admin Settings > Endorsement & Archive**.
 
 <img src="https://media.holistics.io/e446d04e-docs-content-endorsement-configure-endorsement.png" alt = "Endorsement indicator" />
 
 ### Endorse an object
 
 To endorse an object, simply add the endorsed tag to this object.
-<video src="https://media.holistics.io/89b19b57-docs-content-endorsement-endorsing-an-item.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/89b19b57-docs-content-endorsement-endorsing-an-item.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+
+<VideoPlayer src="https://media.holistics.io/89b19b57-docs-content-endorsement-endorsing-an-item.mp4" autoplay loop muted />
 
 ## FAQ
 

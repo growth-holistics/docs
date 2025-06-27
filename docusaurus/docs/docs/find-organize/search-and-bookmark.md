@@ -11,27 +11,19 @@ toc_max_heading_level: 3
 
 You can find items across your workspace using keywords, and also narrow down your search results with **Search filters**. These filters let you refine your search by **object types** and by [**tags**](/docs/find-organize/tags).
 
-<video src="https://media.holistics.io/5d755e0f-docs-search-bookmark-search.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/5d755e0f-docs-search-bookmark-search.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://media.holistics.io/5d755e0f-docs-search-bookmark-search.mp4" autoplay loop muted />
 
 ## Bookmark
 
 **Bookmark** lets you save important items for easy access later. 
 
-We offer two bookmarking types: [**Favorites**](/docs/find-organize/search-and-bookmark#favorites) (for personal use), and [**Pin to org homepage**](/docs/find-organize/search-and-bookmark#pin-dashboards-to-homepage) (for organization-wide visibility).
+We offer two bookmarking types: [**Favorites**](/docs/find-organize/search-and-bookmark#favorites) (for personal use), and [**Pin dashboards to Homepage**](/docs/find-organize/search-and-bookmark#pin-dashboards-to-homepage) (for organization-wide visibility).
 
 ### Favorites
 
 Any items marked with a ⭐ icon will be saved in your **Favorites** section for quick access.
 
-<video src="https://media.holistics.io/38686043-docs-search-bookmark-bookmark.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/38686043-docs-search-bookmark-bookmark.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://media.holistics.io/38686043-docs-search-bookmark-bookmark.mp4" autoplay loop muted />
 
 ### Pin dashboards to Homepage
 
@@ -39,16 +31,11 @@ Pinning dashboards to the homepage allows admins to prominently display crucial 
 
 **How-to:** Locate the ellipsis (…) button in any dashboard, and select the option **Pin to Org Homepage.**
 
-<video src="https://cdn.holistics.io/product/reporting-pin-dashboards-to-homepage-20240719-131.0.mov" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://cdn.holistics.io/product/reporting-pin-dashboards-to-homepage-20240719-131.0.mov">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-pin-dashboards-to-homepage-20240719-131.0.mov" autoplay loop muted />
 
+### Permissions and visibility
 
-### **Permissions and visibility**
-
-1. **Pinning permissions:** Currently, only users with the "Admin" role can pin and unpin dashboards to the Homepage.
+1. **Pinning permissions:** Currently, only users with the **Admin** role can pin and unpin dashboards to the Homepage.
 2. **Workspace restrictions:** Only dashboards located in [Public Workspace](/docs/workspaces#public-workspace) can be pinned. If you want to pin [Shared](/docs/workspaces#shared-with-me) or [Private](/docs/workspaces#private-workspace) dashboards, please move them to the Public Workspace.
 3. **User access:** Not all users are allowed to see the pinned dashboards — it depends on their access permission. For example, if a pinned dashboard is only shared with Singapore user group, users from other region groups **won’t see it** displayed on their Homepage.
     

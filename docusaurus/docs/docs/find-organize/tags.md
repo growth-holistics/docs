@@ -9,7 +9,7 @@ toc_max_heading_level: 3
 
 Tags help you efficiently categorize the analytics content, allowing users to quickly discover related items through meaningful categories and labels.
 
-For highlighting important items or hiding outdated ones, check out [**Content Endorsement**](/docs/find-organize/content-endorsement) and [**Archive**](/docs/find-organize/archive).
+Holistics extends this concept to support advanced use cases like highlighting key items with [**Content Endorsement**](/docs/find-organize/content-endorsement) or hiding outdated ones with [**Archive**](/docs/find-organize/archive).
 
 <img src="https://media.holistics.io/9f728f6d-docs-tags-thumbnail.png" alt = "Tagging System" />
 
@@ -40,11 +40,7 @@ You can create tags in two ways:
     
 - **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
 
-<video src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
 
 :::warning important
 - `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.
@@ -54,16 +50,12 @@ You can create tags in two ways:
 ### Add tags to an item
 
 Tags can be assigned to (or removed from) items in both environments:
-
 - **In Development**: You can either assign existing tags to an item, or create a new one.
 - **In Reporting**: You can only assign existing tags to an item.
 
-<!-- Any user with edit permissions on a specific item can assign and remove tags from that item. -->
-<video src="https://media.holistics.io/7e03e274-docs-tags-add-tags.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/7e03e274-docs-tags-add-tags.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+Any user with edit permissions on a specific item can assign and remove tags from that item.
+
+<VideoPlayer src="https://media.holistics.io/7e03e274-docs-tags-add-tags.mp4" autoplay loop muted />
 
  #### Supported objects
 
@@ -117,13 +109,9 @@ Dashboard ecommerce {
 
 Ad hoc tags are tags **created directly on an item, using Code Editor.** These tags are visible in the Visual Editor but not available in the code file of the `tags.aml` file. They display with a dashed border to visually distinguish them from normal tags.
 
-Once you add metadata to these tags, they will be auto-added to `tags.aml` and become a normal tag.
+Once you add metadata (color, description) to these tags, they will be auto-added to `tags.aml` and become a normal tag.
 
-<video src="https://media.holistics.io/aaaeb319-docs-tags-adhoc-tag.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/aaaeb319-docs-tags-adhoc-tag.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://media.holistics.io/aaaeb319-docs-tags-adhoc-tag.mp4" autoplay loop muted />
 
 ### Merging tags
 
