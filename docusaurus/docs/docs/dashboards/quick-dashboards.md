@@ -1,6 +1,6 @@
 ---
 title: "Quick Dashboard"
-description: "Quick dashboard is the Dashboard 3.0 that Holistics maintains."
+description: "Quick Dashboard is the Dashboard 3.0 (Legacy) that we still maintain for tenants using the 3.0 version. This dashboard has limited functionalities compared to Canvas Dashboard, and we are in the process of deprecating Quick Dashboard, expected by the end of 2025."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
@@ -14,9 +14,11 @@ For more details on the differences between these two dashboard types, please re
 
 ## Introduction
 
-Quick dashboard is a **collection of widgets** that help you tell a story or paint a big picture of your organization. This is where you save your ad-hoc data exploration into something permanent and deliver continuous value to your end users.
+Quick Dashboard is a **collection of widgets** that help you tell a story or paint a big picture of your organization. This is where you save your ad-hoc data exploration into something permanent and deliver continuous value to your end users.
 
-## Quick dashboard editor
+We are still maintaining Quick Dashboard for tenants using Holistics 3.0, but plan to deprecate it. Learn more [**here**](/docs/dashboards/#3-im-using-both-canvas-dashboards-and-quick-dashboards-is-the-older-version-going-to-be-deprecated-and-when).
+
+## Quick Dashboard editor
 
 <img alt="quick-dashboard-editor" title="quick-dashboard-editor" src="https://media.holistics.io/0d033b62-quick-dashboard-editor.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
@@ -24,9 +26,9 @@ Quick dashboard is a **collection of widgets** that help you tell a story or pai
 2. **Settings & Deliver data:** Edit dashboard time zones, cache, other preferences, and deliver dashboard with export and shareable link.
 3. **Generate Canvas Dashboard:** Create another version in Canvas Dashboard. You will now have two dashboards: the original Quick Dashboard and the new Canvas Dashboard.
 
-## Quick dashboard components
+## Quick Dashboard components
 
-A Quick dashboard is composed of [**Widgets**](/docs/dashboards/quick-dashboards#widgets) and [**Filters**](/docs/dashboards/quick-dashboards#filters).
+A Quick Dashboard is composed of [**Widgets**](/docs/dashboards/quick-dashboards#widgets) and [**Filters**](/docs/dashboards/quick-dashboards#filters).
 
 ### Widgets
 
@@ -34,51 +36,37 @@ There are two types of widgets: **Report widget** and **Text widget.**
 
 - **Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data. For more information on the types of reports, you can refer to [Visualization](/docs/visualizations/).
 
-<img src="https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif" alt = "Report widgets" title = "Report widgets" auto />
+  <img src="https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif" alt = "Report widgets" title = "Report widgets" auto />
 
 - **Text widgets** are used to provide additional instructions, context, and warnings directly in your dashboard. The widget supports **Markdown**, which should serve your most common formatting requirements. Learn more with [Text, Markdown, HTML](/docs/canvas-dashboard/text-block).
 
-<img src="https://media.holistics.io/6ba01151-docs-quick-dashboard-text-widget.png" alt="Text widgets" title="Text widgets" auto/>
+  <img src="https://media.holistics.io/6ba01151-docs-quick-dashboard-text-widget.png" alt="Text widgets" title="Text widgets" auto/>
 
 ### Filters
 
-[Filters](https://docs.holistics.io/docs/filters/) allow viewers to limit results to specific data of interest. When interacting with the dashboard filter (selecting operators, filter values...), a relevant WHERE condition applies to widgets using it.
+[Filters](https://docs.holistics.io/docs/filters/) allow viewers to limit results to specific data of interest. When interacting with the dashboard filter (selecting operators, filter values...), a relevant `WHERE` condition applies to widgets using it.
 
-<video src="https://media.holistics.io/d056867d-docs-quick-dashboard-filters.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/d056867d-docs-quick-dashboard-filters.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://media.holistics.io/d056867d-docs-quick-dashboard-filters.mp4" autoplay loop muted />
 
-## How to create a Quick dashboard
+## How to create a Quick Dashboard
 
 ### Create a dashboard
 
-- **Create from scratch**: You can create a new quick dashboard from several places in Reporting: From top navigation bar, from left sidebar, or inside a folder.
+- **Create from scratch**: You can create a new Quick Dashboard from several places in Reporting: From top navigation bar, from left sidebar, or inside a folder.
 
-<video src="https://media.holistics.io/eaaccbbc-docs-quick-dashboard-create-dashboard-from-scratch.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/eaaccbbc-docs-quick-dashboard-create-dashboard-from-scratch.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+  <VideoPlayer src="https://media.holistics.io/eaaccbbc-docs-quick-dashboard-create-dashboard-from-scratch.mp4" autoplay loop muted />
+
 
 - **Save explore result to a dashboard:** When you find something meaningful when [exploring a dataset](https://docs.holistics.io/docs/data-exploration), you can save your results. Holistics allows you to save exploration results directly to an existing dashboard or to a new one.
 
-<video src="https://media.holistics.io/a84450da-docs-quick-dashboard-create-dashboard-from-dataset-exploration.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/a84450da-docs-quick-dashboard-create-dashboard-from-dataset-exploration.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+  <VideoPlayer src="https://media.holistics.io/a84450da-docs-quick-dashboard-create-dashboard-from-dataset-exploration.mp4" autoplay loop muted />
 
 ### Add widgets and filters
 
 After creating a dashboard, you can start adding widgets and filters directly from the dashboard page. 
 
-<video src="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4" autoplay loop muted />
+
 
 ## Compare Canvas Dashboard and Quick Dashboard
 <table>
@@ -86,7 +74,7 @@ After creating a dashboard, you can start adding widgets and filters directly fr
     <tr>
       <th></th>
       <th><b>Canvas dashboard (Recommended)</b></th>
-      <th><b>Quick dashboard</b></th>
+      <th><b>Quick Dashboard</b></th>
     </tr>
   </thead>
   <tbody>
@@ -132,7 +120,7 @@ After creating a dashboard, you can start adding widgets and filters directly fr
       <td>Auto-resize the dashboard to fit the users' screen. Dashboards look differently on different screens</td>
     </tr>
     <tr>
-      <td><b>Dashboard controls: Filters, Period Comparison, Date Drills</b></td>
+      <td><b>Filters, Date Drills, Period Comparison</b></td>
       <td>Place anywhere within dashboard. Support easy reset to default values</td>
       <td>Always stay on top of dashboard. Manually reset to default values</td>
     </tr>
@@ -165,7 +153,7 @@ After creating a dashboard, you can start adding widgets and filters directly fr
     </tr>
     <tr>
       <td><b>Explore data from dashboards</b></td>
-      <td><b>Admin, Analyst, and Explorer</b> can explore a visualization in a dashboard, but CAN NOT save the exploration results</td>
+      <td><b>Admin, Analyst, and Explorer</b> can explore a visualization in a dashboard, but cannot save the exploration results</td>
       <td><b>Admin, Analyst, and Explorer</b> can explore a visualization in a dashboard, and save the exploration results to another dashboard</td>
     </tr>
     <tr>

@@ -14,9 +14,9 @@ For more details on the differences between these two dashboard types, please re
 
 ## Introduction
 
-**Canvas dashboard** helps you create versatile and interactive data presentations. You can combine and customize visualizations, interactive control, and text elements to for various purposes, including executive dashboards, narrative reports, and operational monitoring. 
+**Canvas Dashboard** helps you create versatile and interactive data presentations. You can combine and customize visualizations, interactive control, and text elements to for various purposes, including executive dashboards, narrative reports, and operational monitoring. 
 
-Here are the key features of Holistics canvas dashboards:
+Here are the key features of Holistics Canvas Dashboards:
 
 - **Canvas layout**: Build dashboards that match your narrative with visualizations, filters, and texts as your building blocks. Add, remove, and rearrange blocks on a blank canvas with pixel-perfect precision.
 - **Definition as code**: Define your dashboard as code in AMQL for version control with Git integration, reusable components, and bulk editing at scale.
@@ -27,11 +27,11 @@ Here are the key features of Holistics canvas dashboards:
 
 ## Dashboard components
 
-Canvas dashboards are built from modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks. This approach provides the flexibility to create powerful dashboards tailored to your specific needs.
+Canvas Dashboards are built from modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks. This approach provides the flexibility to create powerful dashboards tailored to your specific needs.
 
 Holistics provides a wide range of analytics blocks: [**Text**](/docs/dashboards#text-block), [**Visualization**](/docs/dashboards#visualization-block), [**Control**](/docs/dashboards#interactive-control-block), and [**Reused**](/docs/dashboards#reused-block) blocks.
 
-<VideoPlayer src="https://cdn.holistics.io/marketing/landing-page/canvas-dashboard-edit-20240731-174.mp4" autoplay />
+<VideoPlayer src="https://cdn.holistics.io/marketing/landing-page/canvas-dashboard-edit-20240731-174.mp4" autoplay loop muted />
 
 ### Text Block
 
@@ -66,7 +66,7 @@ Reused blocks let you define a single “main block” and reference it in many 
 For more information, you can refer to [Reused blocks](/docs/reused-blocks).
 
 ## Dashboard as code
-When you build a Canvas dashboard, Holistics automatically generates its underlying code. This approach allows you to apply engineering best practices to your dashboard development. 
+When you build a Canvas Dashboard, Holistics automatically generates its underlying code. This approach allows you to apply engineering best practices to your dashboard development. 
 
 This means you can:
 
@@ -77,7 +77,7 @@ This means you can:
 
 And much more.
 
-<VideoPlayer src="https://cdn.holistics.io/marketing/landing-page/canvas-dashboard-as-code-20240731-178.mp4" autoplay loop />
+<VideoPlayer src="https://cdn.holistics.io/marketing/landing-page/canvas-dashboard-as-code-20240731-178.mp4" autoplay loop muted/>
 
 
 ## How to create a Canvas Dashboard
@@ -88,19 +88,11 @@ You can create a new dashboard in both **Development** and **Reporting** environ
 
 - **Development (for Admins / Analysts):** This environment is designed for creating, modifying, and reviewing dashboard changes with full version control. In addition, you’ll get access to both a **Code editor** and a **Visual editor**, allowing you to work directly with our [Analytics Modeling Language (AML)](/as-code/amql/) or use a drag-and-drop interface. Learn more in [Developing in Development](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development).
 
-<video src="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+  <VideoPlayer src="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4" autoplay loop muted />
 
 - **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities. Learn more in [Developing in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 
-<video src="https://media.holistics.io/e8f23254-docs-canvas-dashboard-create-dashboard-from-scratch-on-reporting.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/e8f23254-docs-canvas-dashboard-create-dashboard-from-scratch-on-reporting.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+  <VideoPlayer src="https://media.holistics.io/e8f23254-docs-canvas-dashboard-create-dashboard-from-scratch-on-reporting.mp4" autoplay loop muted />
 
 ### Save explore result to a dashboard
 
@@ -109,45 +101,41 @@ When you find something meaningful when [exploring a dataset](/docs/data-explora
 - **Development** (for Analyst / Admin): Build, edit, and manage your data workflow with software engineering best practices. Only **Canvas Dashboard** is available.
 - **Reporting** (for Anyone, with permission): Explore and consume data with a self-service and no-code interface. Both **Quick Dashboard** and **Canvas Dashboard** are available.
 
-<video src="https://media.holistics.io/55abe1a3-docs-canvas-dashboard-create-dashboard-from-dataset-exploration.mp4" width="100%" autoplay="autoplay" muted loop controls>
-  Sorry, your browser doesn't support embedded videos, 
-  but don't worry, you can <a href="https://media.holistics.io/55abe1a3-docs-canvas-dashboard-create-dashboard-from-dataset-exploration.mp4">download it</a>
-  and watch it with your favorite video player!
-</video>
+<VideoPlayer src="https://media.holistics.io/55abe1a3-docs-canvas-dashboard-create-dashboard-from-dataset-exploration.mp4" autoplay loop muted />
 
 ## FAQs
 
 #### 1. How can we get access to the Canvas Dashboard?
 
-Canvas Dashboard is available exclusively on **Holistics version 4.0**. Please ensure you are using this version. If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration)
+Canvas Dashboard is available exclusively on **Holistics version 4.0**. Please ensure you are using this version. If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration).
 
 #### 2. What happens to my existing dashboards if I migrate from Holistics version 3.0 to 4.0?
 
-There will be no changes to your existing dashboards. Version 4.0 supports both **Canvas dashboard** and **Quick dashboard** (the version of your dashboards). Your existing dashboards will continue to work as expected.
+There will be no changes to your existing dashboards. Version 4.0 supports both **Canvas Dashboard** and **Quick Dashboard** (the version of your dashboards). Your existing dashboards will continue to work as expected.
 
-However, we strongly recommend converting them to Canvas dashboards, because this would unlock full “as-code” editing capabilities, greater flexibility, and advanced customization options.
+However, we strongly recommend converting them to Canvas Dashboards, because this would unlock full “as-code” editing capabilities, greater flexibility, and advanced customization options.
 
-#### 3. I'm using both Canvas dashboards and Quick dashboards. Is the older version going to be deprecated, and when?
+#### 3. I'm using both Canvas Dashboards and Quick Dashboards. Is the older version going to be deprecated, and when?
 
-While there is currently no finalized plan, we are considering the **end of 2025** as the earliest potential timeframe for deprecating the Quick dashboard.
+While there is currently no finalized plan, we are considering the **end of 2025** as the earliest potential timeframe for deprecating the Quick Dashboard.
 
 However, we will provide customers with at least **six-month advance notice** before any deprecation occurs, once the timeline is confirmed.
 
-#### 4. How to generate a Canvas dashboard from a Quick Dashboard?
+#### 4. How to generate a Canvas Dashboard from a Quick Dashboard?
 
 **Prerequisites:**
 
 To convert a Quick Dashboard to a Canvas Dashboard, ensure the following:
 
 - You are on Holistics version 4.0.
-- You have an **Admin**, or **Analyst role**.
+- You have an **Admin** or **Analyst role**.
 
 
-**How to generate**: Click “Generate Canvas dashboard” button on your Quick dashboard, and confirm. 
+**How to generate**: Click “Generate Canvas Dashboard” button on your Quick Dashboard, and confirm. 
 
-<VideoPlayer src="https://cdn.holistics.io/038494e7-generate-canvas-dashboard-from-quick-dashboard.mp4" autoplay loop />
+<VideoPlayer src="https://media.holistics.io/038494e7-generate-canvas-dashboard-from-quick-dashboard.mp4" autoplay loop muted />
 
 :::note
-- This process **doesn't affect your original Quick Dashboard**. You'll have two separate dashboards: the original Quick dashboard and the newly created Canvas dashboard.
-- The new Canvas dashboard might **not perfectly match the visual style** of your old dashboard due to design differences. We recommend reviewing the preview version first.
+- This process **doesn't affect your original Quick Dashboard**. You'll have two separate dashboards: the original Quick Dashboard and the newly created Canvas Dashboard.
+- The new Canvas Dashboard might **not perfectly match the visual style** of your old dashboard due to design differences. We recommend reviewing the preview version first.
 :::
