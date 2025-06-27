@@ -226,7 +226,6 @@ module.exports = {
         {
           type: "category",
           label: "Build Data Models",
-          link: { type: "doc", id: "docs/data-model" },
           items: [
             { type: "doc", id: "docs/data-model" },
             { type: "doc", id: "docs/table-models", label: "Table Models" },
@@ -251,7 +250,6 @@ module.exports = {
         {
           type: "category",
           label: "Build Datasets",
-          link: { type: "doc", id: "docs/datasets/dataset" },
           items: [
             { type: "doc", id: "docs/datasets/dataset" },
             { type: "doc", id: "docs/datasets/dataset-relationships" },
@@ -274,7 +272,6 @@ module.exports = {
         {
           type: "category",
           label: "Build Dashboards",
-          link: { type: "doc", id: "docs/canvas-dashboard/index" },
           items: [
             "docs/canvas-dashboard/index",
             "docs/dashboards/quick-dashboards",
