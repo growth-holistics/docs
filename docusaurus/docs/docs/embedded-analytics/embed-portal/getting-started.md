@@ -1,15 +1,20 @@
 ---
 title: "Embed portal - Getting started"
 sidebar_label: "Getting started"
-description: This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities.
+description: "This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities"
 ---
 
-:::important Git Integration Required
-Embed Portal features require [explicit Git integration to be enabled](/docs/git-version-control). If you're using external Git, ensure your repository has write access and disable protected branch restrictions.
+:::warning BETA FEATURE
+This is a Beta feature. The documentation and feature may change rapidly.
+
+You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
 :::
 
-# Getting started with embed portal
-This guide walks you through creating your first Embed Portal, from definition to integration in your application.
+
+:::important Pre-requisite to use Embed Portal
+* You need to [**enable git flow**](/docs/git-version-control)
+* If you [connect Holistics to your own repository](/docs/git-version-control/external-git), you need to make sure there is [**no protected branch restrictions**](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
+:::
 
 ## Overview
 
@@ -20,119 +25,53 @@ Creating an Embed Portal involves four main steps:
 4. **Integrate** the portal into your application
 
 
-## Step 1: Define Your Portal
+## Step 1: Define your portal
 
-### Create the Portal File
+* Create a new file in your Development tab with the naming convention: `*.embed.aml`
+* Add dashboards and datasets that you want to embed into the Embed Portal
 
-Create a new file in your Development tab with the naming convention: `*.embed.aml`
-
-**Example: `sales_analytics.embed.aml`**
-
-```js
-EmbedPortal sales_portal {
-  objects: [
+```tsx title="sales_portal.embed.aml"
+EmbedPortal sales_portal { // object with a unique name
+  objects: [ // array containing the dashboard and dataset names.
     sales_overview,    // dashboard
     revenue_trends,    // dashboard
     sales_data,        // dataset
+    // Since objects are unique across your Holistics instance, you can simply list the object names
+    // Holistics automatically detects whether each object is a dashboard or dataset.
+
   ],
 }
 ```
 
-### Basic Portal Syntax
+## Step 2: Publish your portal
 
-**Required Elements:**
-- `EmbedPortal` block with a unique name
-- `objects` array containing the dashboard and dataset names
+Once you've defined your Embed Portal in the `.embed.aml` file, you need to publish it to make it available for embedding.
 
-Since objects are unique across your Holistics instance, you can simply list the object names. Holistics automatically detects whether each object is a dashboard or dataset.
+For more information, please refer to [**publishing to production**](/docs/development/dev-prod-mode#publishing-to-production-go-live)
 
----
+## Step 3: Generate embed credentials
 
-## Step 2: Configure Row-Level Permissions (Optional)
+1. Navigate to **Tools → Embedded Analytics**
+2. Find your published portal in the list
+3. Click **Enable** to activate embed credentials
+4. Note your **Key ID** and **Secret** - you'll need these for integration
 
-If you need to restrict data access, you'll need to set up user attributes and define permissions in your datasets. User attributes will be used to configure permissions to fit each embed viewer's access requirements. These user attributes will be passed to the embed portal via embed token in Step 4.
+:::note
+You only need to generate embed credentials once; the same credentials can be used for all your embedded portals.
+:::
 
-### Define User Attributes First
+## Step 4: Integrate into your application
 
-Before using user attributes in dataset permissions, you must define them in Holistics. See: [User Attributes Documentation](https://docs.holistics.io/docs/user-attributes#add-new-user-attributes)
+### Backend Token Generation
 
-### Dataset Permission Example
-
-```js
-Dataset sales_data {
-  // ... your models and dimensions ...
-  
-  permission regional_access {
-    field: ref('orders', 'region')
-    operator: 'matches_user_attribute'
-    value: 'region'
-  }
-  
-  permission company_access {
-    field: ref('orders', 'company_id')
-    operator: 'matches_user_attribute'
-    value: 'company_id'
-  }
-}
-```
-
-**Key Points:**
-- The `value` must match a user attribute name you defined in Settings
-- The `field` should reference the field in your dataset that you want to restrict
-
-### Portal Permission Settings
-
-You can configure default permission settings directly in your Embed Portal (Beta) file. These default user attributes can be overridden in the embed token.
-
-```js
-EmbedPortal customer_analytics {
-  objects: [
-    sales_data,        // dataset
-  ],
-  
-  // Optional: Set default user attributes (can be overridden in embed token)
-  default_user_attributes {
-    region: 'US',
-  },
-}
-```
-
----
-
-## Step 3: Publish Your Portal
-
-### Publishing Workflow
-
-Follow the standard publishing process to deploy your portal to production. See: [Publishing to Production](https://docs.holistics.io/docs/development/dev-prod-mode#publishing-to-production-go-live)
-
-After publishing, you'll need to enable embed credentials for your portal.
-
-
----
-
-## Step 4: Generate Embed Token
-
-### Enable Embed Credentials
-
-Navigate to: **Tools → Embedded Analytics**
-
-Enable the single embed credential to get your Key ID and Secret for integration.
-
-### Backend Integration
+To embed your portal into your application, you need to generate secure tokens on your backend.
 
 In your application backend, generate embed tokens using this structure:
-
 ```javascript
 // Basic embed payload
 const embed_payload = {
   object_name: 'customer_analytics',
   object_type: 'EmbedPortal',
-  embed_user_id: 'user_123',
-  embed_org_id: 'company_456',
-  user_attributes: {
-    region: 'US',
-    company_id: 456,
-  },
   settings: {
     default_timezone: "UTC",
     enable_export_data: false,
@@ -143,7 +82,35 @@ const embed_payload = {
 const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 ```
 
-### Parameters
+### Frontend Integration
+
+#### Basic iframe Implementation
+
+```html
+<!-- Generate this URL in your backend -->
+<iframe  src="https://holistics.io/embed/{embed_key_id}?token={generated_token}"  width="100%"  height="600"  frameborder="0"></iframe>
+```
+
+#### Optional: Call API to generate Embedded URL (or embedded token)
+
+```js
+// Frontend JavaScript example
+async function loadPortal(userId, orgId) {
+	// Call your backend to generate token
+	const response = await fetch('/api/embed-token', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({
+      portal: 'customer_analytics',
+    })
+  });
+  const { embedUrl } = await response.json();
+  // Update iframe source
+  document.getElementById('portal-iframe').src = embedUrl;
+}
+```
+
+## Embed portal payload's parameters
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
@@ -151,202 +118,7 @@ const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 | `object_type` | string | Must be `'EmbedPortal'` | ✅ |
 | `embed_user_id` | string | Unique identifier for the user | For SSBI features |
 | `embed_org_id` | string | Unique identifier for user's organization | For org workspaces |
-| `user_attributes` | object | Values for row-level permissions | If using RLP |
+| `user_attributes` | object | Values for row-level permissions | If using row-level permission |
 | `settings` | object | Portal configuration settings | Optional |
 | `permissions.enable_personal_workspace` | boolean | Enable personal workspace for user | Optional |
 | `permissions.org_workspace_role` | string | User's role in organization workspace: `'no_access'`, `'viewer'`, `'editor'` | Optional |
-
-### 🔒 Understanding Workspace Security Isolation
-
-**Security Design**: Personal workspaces are intentionally isolated by the combination of `embed_user_id` + `embed_org_id` to maintain strict data security boundaries and prevent data breaches.
-
-**Why This Security Model?**
-- **One user, one organization:** Each user is assigned to exactly one organization at a time, eliminating dual-organization access
-- **Technical isolation mechanism**: `embed_user_id` + `embed_org_id` combination creates separate data containers per organization
-- **Prevents data leakage:** Without this isolation, users could move data between organizations via personal workspace
-
-```javascript
-// ✅ Secure isolation - each organization gets separate workspaces:
-
-// John working for Company A
-const john_at_company_a = {
-  embed_user_id: 'john@company.com',
-  embed_org_id: 'company_a',
-  permissions: { enable_personal_workspace: true }
-  // Result: 
-  // - Access to Company A's shared workspace
-  // - Personal workspace scoped to Company A only
-  // - Cannot see any Company B data
-};
-
-// Same John working for Company B  
-const john_at_company_b = {
-  embed_user_id: 'john@company.com',
-  embed_org_id: 'company_b', 
-  permissions: { enable_personal_workspace: true }
-  // Result:
-  // - Access to Company B's shared workspace  
-  // - NEW personal workspace scoped to Company B only
-  // - Cannot see any Company A data
-  // - Cannot share Company A data to Company B via personal workspace
-};
-
-// ❌ Without this security model:
-// If John had 1 shared personal workspace across both companies,
-// he could save Company A data to personal workspace, 
-// then share it with Company B colleagues - creating data breach!
-```
-
-**Implementation Best Practice**: Design your `embed_org_id` structure to reflect your actual organizational boundaries. Each user should have one stable organization ID throughout their lifecycle. Use `user_attributes` for RLP permissions and feature tiers instead of changing the organization boundary. Use `org_workspace_role: 'no_access'` to hide shared workspace before you decide to enable shared workspace.
-
-### User Attributes for Permissions
-
-Match the user attributes in your payload to the permission values in your datasets:
-
-```javascript
-// If your dataset has this permission:
-permission regional_access {
-  field: ref('orders', 'region')
-  operator: 'matches_user_attribute'
-  value: 'region'
-}
-
-// Your payload should include:
-user_attributes: {
-  region: 'US',  // Matches the 'region' value in the permission
-}
-```
-
-#### Bypassing Permissions with `__ALL__`
-
-You can bypass specific row-level permissions by setting the user attribute to `__ALL__`:
-
-```javascript
-user_attributes: {
-  region: '__ALL__',  // This will let this user view all data regardless of region
-  company_id: 456,    // Still applies company_id restrictions
-}
-```
-
----
-
-## Step 5: Frontend Integration
-
-### Basic iframe Implementation
-
-```html
-<!-- Generate this URL in your backend -->
-<iframe 
-  src="https://holistics.io/embed/{key_id}?token={generated_token}"
-  width="100%" 
-  height="600"
-  frameborder="0">
-</iframe>
-```
-
-### Dynamic Token Generation
-
-```javascript
-// Frontend JavaScript example
-async function loadPortal(userId, orgId) {
-  // Call your backend to generate token
-  const response = await fetch('/api/embed-token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      portal: 'customer_analytics',
-      user_id: userId,
-      org_id: orgId
-    })
-  });
-  
-  const { embedUrl } = await response.json();
-  
-  // Update iframe source
-  document.getElementById('portal-iframe').src = embedUrl;
-}
-```
-
----
-
-## Step 6: Enable Self-Service Features (Optional)
-
-To allow embedded users to create and edit their own dashboards, add self-service parameters to your embed payload.
-
-### Personal Workspace
-
-Enable users to create private dashboards:
-
-```javascript
-const embed_payload = {
-  object_name: 'customer_analytics',
-  object_type: 'EmbedPortal',
-  embed_user_id: 'user_123',  // Required for personal workspace
-  permissions: {
-    enable_personal_workspace: true,
-  },
-  user_attributes: {
-    company_id: 456,
-    region: 'US',
-  }
-};
-```
-
-**What this enables:**
-- Users can create dashboards visible only to themselves
-- Users can explore data and save results to personal dashboards
-- Personal dashboards are isolated per user
-
-### Organization Workspace
-
-Enable users to collaborate and share dashboards within their organization:
-
-```javascript
-const embed_payload = {
-  object_name: 'customer_analytics',
-  object_type: 'EmbedPortal',
-  embed_user_id: 'user_123',
-  embed_org_id: 'company_456',  // Required for org workspace
-  permissions: {
-    enable_personal_workspace: true,
-    org_workspace_role: 'editor',  // or 'viewer' or 'no_access'
-  },
-  user_attributes: {
-    company_id: 456,
-    region: 'US',
-  }
-};
-```
-
-**Organization Roles:**
-- `'no_access'` - Cannot access organization workspace
-- `'viewer'` - Can view shared dashboards, cannot create or edit
-- `'editor'` - Can create, edit, and delete dashboards in organization workspace
-
-**What this enables:**
-- Users can create dashboards shared with their entire organization
-- Organization members can collaborate on shared analytics
-- Strict data isolation between different organizations
-
----
-
-## Preview Your Portal
-
-### Sandbox Preview in Holistics
-
-1. Go to **Tools → Embedded Analytics**
-2. Find your published portal
-3. Click **Preview** to test in Holistics interface
-4. Adjust settings and user attributes to test different scenarios
-
-The sandbox allows you to test your portal configuration before integrating it into your application.
-
-## Next Steps
-
-Once your basic portal is working:
-
-1. **Enable Self-Service Features** - Add personal and organization workspaces
-2. **Configure Advanced Permissions** - Set up complex multi-tenant scenarios (coming soon)
-3. **Customize User Experience** - Adjust settings and portal behavior (coming soon)
-
-**Ready to add self-service capabilities?** See the [Data Exploration](/docs/embedded-analytics/embed-portal/use-cases-and-features/data-exploration) guide.

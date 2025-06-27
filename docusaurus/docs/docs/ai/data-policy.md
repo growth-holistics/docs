@@ -32,7 +32,7 @@ Each AI capability uses only the data it needs. You stay in control of what’s 
   </thead>
   <tbody>
     <tr class="align-top">
-      <td>Explore (with thinking)</td>
+      <td>Explore Data (with thinking)</td>
       <td>✅ Yes</td>
       <td>❌ No</td>
       <td>🟡 Optional <br/><br/> Allow the AI to provide summary, insights, and analysis on the result.</td>
