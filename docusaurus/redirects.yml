@@ -1414,3 +1414,5 @@ redirects:
     dst: /docs/dashboards/
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard
     dst: /docs/dashboards/quick-dashboards
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
+    dst: /docs/dashboards/
