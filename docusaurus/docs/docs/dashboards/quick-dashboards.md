@@ -32,7 +32,7 @@ A Quick Dashboard is composed of [**Widgets**](/docs/dashboards/quick-dashboards
 
 ### Widgets
 
-There are two types of widgets: **Report widget** and **Text widget.**
+There are two types of widgets: **Report widget** and **Text widget**.
 
 - **Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data. For more information on the types of reports, you can refer to [Visualization](/docs/visualizations/).
 
@@ -44,7 +44,7 @@ There are two types of widgets: **Report widget** and **Text widget.**
 
 ### Filters
 
-[Filters](https://docs.holistics.io/docs/filters/) allow viewers to limit results to specific data of interest. When interacting with the dashboard filter (selecting operators, filter values...), a relevant `WHERE` condition applies to widgets using it.
+[Filters](/docs/filters/) allow viewers to limit results to specific data of interest. When interacting with the dashboard filter (selecting operators, filter values...), a relevant `WHERE` condition applies to widgets using it.
 
 <VideoPlayer src="https://media.holistics.io/d056867d-docs-quick-dashboard-filters.mp4" autoplay loop muted />
 
@@ -132,12 +132,12 @@ After creating a dashboard, you can start adding widgets and filters directly fr
     <tr>
       <td><b>Drill-through</b></td>
       <td>Support Drill-through between multiple Canvas Dashboards</td>
-      <td>Support Drill-through between multiple Quick Dashboard</td>
+      <td>Support Drill-through between multiple Quick Dashboards</td>
     </tr>
     <tr>
       <td><b>Export</b></td>
       <td><b>Export dashboard:</b> Support export as PNG/PDF</td>
-      <td><b>Export visualizations:</b> Support export as PDF/Excel/csv</td>
+      <td><b>Export visualizations:</b> Support export as PDF/Excel/CSV</td>
     </tr>
     <tr>
       <td><b>Data Schedules</b></td>

@@ -1,6 +1,6 @@
 ---
 title: "Canvas Dashboard"
-description: "Canvas Dashboard is our latest dashboard version that helps you create your data story from interactive visualizations, and leveraging the software best practice by as-code your dashboard and standard version control."
+description: "Canvas Dashboard is our latest dashboard version that helps you create your data story from interactive visualizations, leveraging software development best practices like defining your dashboard as code and using standard version control."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: "/docs/dashboards/"
 toc_max_heading_level: 3
@@ -14,7 +14,7 @@ For more details on the differences between these two dashboard types, please re
 
 ## Introduction
 
-**Canvas Dashboard** helps you create versatile and interactive data presentations. You can combine and customize visualizations, interactive control, and text elements to for various purposes, including executive dashboards, narrative reports, and operational monitoring. 
+**Canvas Dashboard** helps you create versatile and interactive data presentations. You can combine and customize visualizations, interactive control, and text elements for various purposes, including executive dashboards, narrative reports, and operational monitoring. 
 
 Here are the key features of Holistics Canvas Dashboards:
 
