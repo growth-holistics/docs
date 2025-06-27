@@ -1,6 +1,6 @@
 ---
 title: "Canvas Dashboard"
-description: "Currently, we have Canvas Dashboard and Quick Dashboard co-exists. This document introduce the key difference that makes them "
+description: "Canvas Dashboard is our latest dashboard version that helps you create your data story from interactive visualizations, and leveraging the software best practice by as-code your dashboard and standard version control."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: "/docs/dashboards/"
 toc_max_heading_level: 3
