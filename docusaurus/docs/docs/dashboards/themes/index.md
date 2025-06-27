@@ -36,7 +36,7 @@ Control the styling of the primary reporting area that contains all dashboard bl
 Customizable Properties: Background, border, shadow, opacity
 
 ### Block Theme
-Control the styling of [analytics blocks](https://docs.holistics.io/docs/canvas-dashboard/intro#analytics-blocks-in-canvas-dashboard). 
+Control the styling of [analytics blocks](/docs/dashboards/#analytics-blocks-in-canvas-dashboard). 
 
 Customizable Properties:
 - Label (block title)

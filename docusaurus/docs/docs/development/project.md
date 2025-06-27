@@ -31,7 +31,7 @@ Typically a project consists of these files:
 
 - **Model** files (extension `.model.aml`) correlates with a native table in your database or a SQL query. Within a model file, Analysts will define all the dimensions, measures that will appear in the UI for users to explore and get insights.
 - **Dataset** files (extension `.dataset.aml`) is the collection of related models and how they're linked with each other. Within a dataset file, analysts will decide which models should be included in the dataset for users to explore and build reports.
-- **Dashboard** files (extension `.page.aml`) represent a [canvas dashboard](/docs/canvas-dashboard/intro).
+- **Dashboard** files (extension `.page.aml`) represent a [canvas dashboard](/docs/dashboards/).
 
 
 ## Guide to organize project files

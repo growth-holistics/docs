@@ -38,7 +38,7 @@ Unlike Quick Dashboard, **Canvas Dashboard** is created and stored as code. To e
 - Explore data and allow making small changes directly if granted permission.
 - Offers only the Visual editor.
 
-For more details, refer to this document [Create Canvas Dashboard](/docs/canvas-dashboard/intro).
+For more details, refer to this document [Create Canvas Dashboard](/docs/dashboards/).
 
 ### Create Quick Dashboard
 :::info

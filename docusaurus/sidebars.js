@@ -273,7 +273,7 @@ module.exports = {
           type: "category",
           label: "Build Dashboards",
           items: [
-            "docs/canvas-dashboard/index",
+            "docs/dashboards/index",
             "docs/dashboards/quick-dashboards",
             "docs/canvas-dashboard/text-block",
             "docs/reused-blocks",
