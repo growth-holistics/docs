@@ -93,7 +93,11 @@ You can create a new dashboard in both **Development** and **Reporting** environ
 
 - **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities. Learn more in [Developing in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 
-<VideoPlayer src="https://cdn.holistics.io/9dd4df69-docs-canvas-dashboard-create-dashbooard-from-scratch-on-reporting.mp4" autoplay loop />
+<video src="https://media.holistics.io/e8f23254-docs-canvas-dashboard-create-dashboard-from-scratch-on-reporting.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://media.holistics.io/e8f23254-docs-canvas-dashboard-create-dashboard-from-scratch-on-reporting.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ### Save explore result to a dashboard
 
