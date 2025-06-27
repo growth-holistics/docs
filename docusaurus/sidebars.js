@@ -407,7 +407,16 @@ module.exports = {
           label: "Holistics AI",
           items: [
             { type: "doc", id: "docs/ai/index" },
+            { type: "category",
+              label: "Modes",
+              items: [
+                "docs/ai/modes/explore-data",
+                "docs/ai/modes/search-docs",
+              ]
+            },
             { type: "doc", id: "docs/ai/architecture" },
+            { type: "doc", id: "docs/ai/data-policy" },
+            // { type: "doc", id: "docs/ai/faq" },
           ],
         },
         {
