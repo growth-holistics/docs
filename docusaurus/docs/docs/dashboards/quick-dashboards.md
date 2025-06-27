@@ -44,7 +44,11 @@ There are two types of widgets: **Report widget** and **Text widget.**
 
 [Filters](https://docs.holistics.io/docs/filters/) allow viewers to limit results to specific data of interest. When interacting with the dashboard filter (selecting operators, filter values...), a relevant WHERE condition applies to widgets using it.
 
-<VideoPlayer src="https://cdn.holistics.io/6ba01151-docs-quick-dashboard-text-widget.png" autoplay loop />
+<video src="https://media.holistics.io/d056867d-docs-quick-dashboard-filters.mp4" width="100%" autoplay="autoplay" muted loop controls>
+  Sorry, your browser doesn't support embedded videos, 
+  but don't worry, you can <a href="https://media.holistics.io/d056867d-docs-quick-dashboard-filters.mp4">download it</a>
+  and watch it with your favorite video player!
+</video>
 
 ## How to create a Quick dashboard
 
