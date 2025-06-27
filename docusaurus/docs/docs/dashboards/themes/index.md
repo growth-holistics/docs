@@ -72,7 +72,7 @@ Defines the styling for data visualizations.
  This feature is only available when [building dashboards in Development](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development). It won't be visible in [Reporting edit mode](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 :::
 
-You can apply themes to your canvas dashboard by either writing codes or using GUI. 
+You can apply themes to your Canvas Dashboard by either writing codes or using GUI. 
 
 For GUI option, simply open Themes Setting at the top right corner of your dashboard. From there, you can choose between using the pre-built themes, or creating your new custom theme.
 
@@ -127,7 +127,7 @@ block viz_block: VizBlock {
 ## Create your new custom themes
 In the dashboard code definition, themes are specified using the `theme` parameter at different levels to provide more granular customization.
 
-- **Page Theme:** Properties that apply to the entire canvas dashboard page
+- **Page Theme:** Properties that apply to the entire Canvas Dashboard page
 - **Block Theme:** Properties that apply to individual blocks, overriding the Page Theme settings
 - **Visualization Theme (Viz Theme):** Properties that apply to the data visualization in visualization blocks.
     - **Table Theme:** Properties that apply to Table family visualizations (Data Table, Pivot Table and Metric Sheet).
@@ -288,7 +288,7 @@ PageTheme classic {
 }
 ```
 
-Define your CSS once in your theme and reuse it across multiple dashboards that apply the same theme. The CSS rules are scoped to only apply to elements inside the canvas dashboard area, preventing any interference with the rest of the application.
+Define your CSS once in your theme and reuse it across multiple dashboards that apply the same theme. The CSS rules are scoped to only apply to elements inside the Canvas Dashboard area, preventing any interference with the rest of the application.
 
 ## Reusing themes with AML Reusability
 You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:

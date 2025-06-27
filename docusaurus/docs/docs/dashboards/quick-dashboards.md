@@ -73,7 +73,7 @@ After creating a dashboard, you can start adding widgets and filters directly fr
   <thead style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
     <tr>
       <th></th>
-      <th><b>Canvas dashboard (Recommended)</b></th>
+      <th><b>Canvas Dashboard (Recommended)</b></th>
       <th><b>Quick Dashboard</b></th>
     </tr>
   </thead>

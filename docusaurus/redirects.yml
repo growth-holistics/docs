@@ -1100,7 +1100,7 @@ redirects:
   - src: /docs/data-exploration-actions
     dst: /docs/data-exploration
 
-  # Canvas dashboard
+  # Canvas Dashboard
   - src: /as-code/canvas-dashboard/intro-canvas-dashboard
     dst: /docs/canvas-dashboard/intro
 
@@ -1334,7 +1334,7 @@ redirects:
   - src: /docs/sso-config
     dst: /docs/authentication/sso
 
-  # May 23, 2025: Redirect to the new mobile responsive Canvas dashboard
+  # May 23, 2025: Redirect to the new mobile responsive Canvas Dashboard
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#responsive-design
     dst: /docs/canvas-dashboard/mobile-responsive
 

@@ -16,7 +16,7 @@ Let's say you have a dashboard with the following syntax:
 Dashboard my_dashboard {
   // metadata
   title: 'My Canvas Dashboard'
-  description: 'My new canvas dashboard'
+  description: 'My new Canvas Dashboard'
 
   // collection of blocks
   block t1: TextBlock {
@@ -70,7 +70,7 @@ You can refer to your existing viz and filter blocks using the syntax `my_origin
 Dashboard another_dashboard {
   // metadata
   title: 'Another Canvas Dashboard'
-  description: 'Another canvas dashboard'
+  description: 'Another Canvas Dashboard'
 
   // collection of reused blocks from my_dashboard
   block t1: my_dashboard.block.t1

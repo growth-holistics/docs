@@ -42,6 +42,6 @@ For more information, please refer to [Development Workflow](/docs/canvas-dashbo
 - **Step 3:** Click the **Save as** button to save the exploration result.
 - **Step 4:** Choose a dashboard to save your exploration. You have the options to:
     - Choose an existing dashboard
-    - Create a new canvas dashboard
-    - Create a new quick dashboard
+    - Create a new Canvas Dashboard
+    - Create a new Quick Dashboard
 - **Step 5:** Save the exploration into your dashboard.

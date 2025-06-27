@@ -33,11 +33,11 @@ To create a Canvas Dashboard, go the the Development workspace:
 ### Deploy Canvas Dashboard to Reporting 
 Once you’ve developed your Canvas Dashboard, deploy it to production to make it available for viewing. 
 
-After successfully deployed, you can view a list of deployed canvas dashboards. Click on the title to view the dashboard in Reporting.
+After successfully deployed, you can view a list of deployed Canvas Dashboards. Click on the title to view the dashboard in Reporting.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-2.mp4" />
 
-Alternatively, you can click on the canvas dashboard filename, and click on View in Reporting to navigate to the canvas dashboard location in the Reporting layer.
+Alternatively, you can click on the Canvas Dashboard filename, and click on View in Reporting to navigate to the Canvas Dashboard location in the Reporting layer.
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/view-in-reporting.png"/>
 
@@ -46,7 +46,7 @@ Canvas Dashboards created in the Development workspace cannot be edited in Repor
 :::
 
 ## Canvas Dashboard Workspace
-The Canvas Dashboard workspace is where you develop your canvas dashboard. It supports seamless transition between code and visual editing. It combines the familiar drag-and-drop experience of the visual editor with the ability to programmatically create dashboards in the code editor.
+The Canvas Dashboard workspace is where you develop your Canvas Dashboard. It supports seamless transition between code and visual editing. It combines the familiar drag-and-drop experience of the visual editor with the ability to programmatically create dashboards in the code editor.
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/canvas-dashboard-workspace.png"/>
 
