@@ -404,23 +404,6 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Holistics AI",
-          items: [
-            { type: "doc", id: "docs/ai/index" },
-            { type: "category",
-              label: "Modes",
-              items: [
-                "docs/ai/modes/explore-data",
-                "docs/ai/modes/search-docs",
-              ]
-            },
-            { type: "doc", id: "docs/ai/architecture" },
-            { type: "doc", id: "docs/ai/data-policy" },
-            // { type: "doc", id: "docs/ai/faq" },
-          ],
-        },
-        {
-          type: "category",
           label: "Date & Time",
           items: [
             "docs/datetimes/timezones",
@@ -517,7 +500,23 @@ module.exports = {
         },
       ]
     },
-
+    {
+      type: "category",
+      collapsible: false,
+      label: "Holistics AI",
+      items: [
+        "docs/ai/index",
+        "docs/ai/architecture",
+        {
+          type: "category",
+          label: "Modes",
+          items: [
+            "docs/ai/modes/explore-data",
+            "docs/ai/modes/search-docs",
+          ]
+        },
+      ],
+    },
     { type: "category",
       label: "Authentication & Access Control",
       collapsible: false,

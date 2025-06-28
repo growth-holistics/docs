@@ -1,7 +1,7 @@
 ---
 title: "Holistics AI"
-sidebar_label: "Overview"
-description: "Your Thought Partner for Self-Service Analytics"
+sidebar_label: "Holistics AI"
+description: "Your thought partner for self-service analytics"
 slug: "/docs/ai"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
@@ -25,3 +25,49 @@ Holistics AI is currently in alpha. If you're interested in trying it out:
 - [Join the waitlist](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI)
 - We'll contact you when access becomes available
 - Your organization admin can enable/disable Holistics AI in workspace settings
+
+
+## AI data policy
+
+### Data provided to Holistics AI
+
+Holistics AI ensures a secure and transparent approach to data processing. To provide helpful, context-aware responses, Holistics AI may access different kinds of data. These data types include:
+
+- **Metadata**: Information of Holistics objects that the user is currently working with. This includes titles, labels, descriptions, text blocks, data types, model relationships, formulas, chart settings, AMQL codes, and git commit messages.
+
+- **Sample Data**: A few sampled values of the source database columns that the user is currently working with.
+
+- **Result Data**: Result data (in the form of csv and images) of the charts that the user is currently working with.
+
+We currently use the **OpenAI API**. All processing follows OpenAI's [usage policies](https://openai.com/policies/privacy-policy/).
+
+### Data shared by features
+
+Each AI capability uses only the data it needs. You stay in control of what’s shared.
+
+<table>
+  <thead>
+    <tr>
+      <th>Mode</th>
+      <th>Metadata</th>
+      <th>Sample Data</th>
+      <th>Result Data</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="align-top">
+      <td>Explore Data (with thinking)</td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+      <td>🟡 Optional <br/><br/> Allow the AI to provide summary, insights, and analysis on the result.</td>
+    </tr>
+    <tr>
+      <td>Search Docs</td>
+      <td>❌ No</td>
+      <td>❌ No</td>
+      <td>❌ No</td>
+    </tr>
+  </tbody>
+</table>
+
+You can manage data sharing under **Settings -> AI Settings -> Data Provided To AI**.

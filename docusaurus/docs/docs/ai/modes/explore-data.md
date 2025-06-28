@@ -1,13 +1,13 @@
 ---
-title: "Explore data"
-sidebar_label: "Explore data (with thinking)"
+title: "Explore Data using AI"
+sidebar_label: "Explore Data"
 description: "What Holistics AI can do"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
 ## Introduction
 
-With **Explore Data (with thinking)**, whether you’re exploring simple metrics or tackling complex questions, each request is broken down into logical steps to support structured analysis.
+With **Explore Data mode**, whether you’re exploring simple metrics or tackling complex questions, each request is broken down into logical steps to support structured analysis.
 
 - How do this month's numbers compare to last month? (Period Comparison)
 - What's the percent of total by category? (Percent of Total)
