@@ -1,62 +1,24 @@
 ---
-title: "Quick Dashboards"
+title: "Quick Dashboard"
+description: "Quick Dashboard is the Dashboard 3.0 (Legacy) that we still maintain for tenants using the 3.0 version. This dashboard has limited functionalities compared to Canvas Dashboard, and we are in the process of deprecating Quick Dashboard, expected by the end of 2025."
+image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
+toc_max_heading_level: 3
 ---
 
 :::info
-* Holistics recommends using **Canvas Dashboards**.
-* Holistics Dashboard 3.0 are now called **[Quick dashboard](/docs/dashboards)**. See [this guide](/docs/dashboards#how-to-generate-a-canvas-dashboard-from-a-quick-dashboard) on how to convert quick dashboards into Canvas Dashboards. 
+Holistics offers two dashboard types: [**Canvas Dashboards**](/docs/dashboards/) and **Quick Dashboards**.
+**We highly recommend using Canvas Dashboards**. It's our latest and most innovative version, offering the best experience while Quick Dashboards is an older, legacy version.
+
+For more details on the differences between these two dashboard types, please refer to [this section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
 
 ## Introduction
 
-In Holistics, Quick Dashboard is a **collection of widgets** that help you tell a story, or paint a big picture of your organization. This is where you save your ad-hoc data exploration into something permanent and deliver continuous values to your end users.
+Quick Dashboard is a **collection of widgets** that help you tell a story or paint a big picture of your organization. This is where you save your ad-hoc data exploration into something permanent and deliver continuous value to your end users.
 
-<!-- <img src="https://cdn.holistics.io/docs/dashboard/dashboard.png" width="680" height="600" /> -->
+We are still maintaining Quick Dashboard for tenants using Holistics 3.0, but plan to deprecate it. Learn more [**here**](/docs/dashboards/#3-im-using-both-canvas-dashboards-and-quick-dashboards-is-the-older-version-going-to-be-deprecated-and-when).
 
-## Create a dashboard
-
-### How-to
-
-On the Reporting page, you can create a new quick dashboard from several places:
-
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Top navigation bar", value: '1.0'},
-  {label: "Sidebar", value: '2.0'},
-  {label: "Inside a folder", value: '3.0'},
-]}>
-
-<TabItem value="1.0">
-<img alt="" title="" src="https://media.holistics.io/c8395af7-create-dashboard-from-top-navigation-bar.png" width="75%" />
-
-- **Step 1:** Click on the (+) icon at the top navigation bar.
-- **Step 2:** Select the **New Quick Dashboard** option, and the dashboard will be in the outermost folder of the "Reports & Dashboards” section in the sidebar.
-
-</TabItem>
-
-<TabItem value="2.0">
-<img alt="" title="" src="https://media.holistics.io/9436afd1-create-dashboard-from-sidebar.png" width="50%" />
-
-- **Step 1:** Hover over your folder.
-- **Step 2:** Click on the (+) icon.
-- **Step 3:** Select the **Add Quick Dashboard** option, and the dashboard will be created inside that folder.
-
-</TabItem>
-
-<TabItem value="3.0">
-<img alt="" title="" src="https://media.holistics.io/3aedca25-create-dashboard-from-folder.png"/>
-
-- **Step 1:** Double-click on your folders to explore at a deeper level.
-- **Step 2:** Click on the **(+) Create** button at the top right corner.
-- **Step 3:** Select the **Add Quick Dashboard** option, and the dashboard will be created inside that folder.
-
-</TabItem>
-
-</Tabs>
-
-You can also create a dashboard when exploring dataset. For more details, refer to [Create dashboard from dataset exploration](/docs/dashboards/create-from-exploration)
-
-### Editor tour
+## Quick Dashboard editor
 
 <img alt="quick-dashboard-editor" title="quick-dashboard-editor" src="https://media.holistics.io/0d033b62-quick-dashboard-editor.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
@@ -64,110 +26,140 @@ You can also create a dashboard when exploring dataset. For more details, refer 
 2. **Settings & Deliver data:** Edit dashboard time zones, cache, other preferences, and deliver dashboard with export and shareable link.
 3. **Generate Canvas Dashboard:** Create another version in Canvas Dashboard. You will now have two dashboards: the original Quick Dashboard and the new Canvas Dashboard.
 
-<!-- ### Dashboard metadata
-You can find useful information about your dashboard by clicking on **More Info**, which includes:
+## Quick Dashboard components
 
-- Dashboard description
-- Created time & person
-- Last edited time & person
-- Frequent viewers - Top 5 users who view the dashboard most frequently in last 30 days (excluding public users)
-- Views - The number of dashboard views in last 30 days
-- Favorites -->
+A Quick Dashboard is composed of [**Widgets**](/docs/dashboards/quick-dashboards#widgets) and [**Filters**](/docs/dashboards/quick-dashboards#filters).
 
-<!-- <VideoPlayer src="https://cdn.holistics.io/docs/community-post/DashboardMetadata-Final.mp4" />
+### Widgets
 
-Admins can hide the metadata in case of security risks. Find the option in `Organization Settings` > `General Settings`.
+There are two types of widgets: **Report widget** and **Text widget**.
 
-### Dashboard options
+- **Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data. For more information on the types of reports, you can refer to [Visualization](/docs/visualizations/).
 
-If you click on the **... (More)** symbol, you can see there are a few more things you can do with your dashboard:
+  <img src="https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif" alt = "Report widgets" title = "Report widgets" auto />
 
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/more-options.png" width="403" height="248" /> -->
+- **Text widgets** are used to provide additional instructions, context, and warnings directly in your dashboard. The widget supports **Markdown**, which should serve your most common formatting requirements. Learn more with [Text, Markdown, HTML](/docs/canvas-dashboard/text-block).
 
-<!--- **Dashboard Preferences:** This section contains all important configurations of your dashboard, including the ones we have mentioned above.
-- **Embedded Analytics**: Embed Holistics dashboard in your own application and make it available to your own customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
-- **Lock:** If you are an Admin, you can lock important dashboards to prevent other Analysts from making accidental changes.
-- **Duplicate:** Quickly replicate your whole dashboard to a new one.
-- **Move to**: Move your dashboard to another folder. Note that:
-    - If the dashboard is in the public workspace, it can only be moved within the public workspace.
-    - If the dashboard is in your private workspace, it can be moved out to the public workspace.
-- **Delete:** **Permanently** remove your dashboard from the workspace. This action is irreversible. -->
+  <img src="https://media.holistics.io/6ba01151-docs-quick-dashboard-text-widget.png" alt="Text widgets" title="Text widgets" auto/>
 
-## Add dashboard widgets
+### Filters
 
-### How-to
-After creating a dashboard, you can start adding widgets directly from the dashboard page, or save your data exploration results into the dashboard.
+[Filters](/docs/filters/) allow viewers to limit results to specific data of interest. When interacting with the dashboard filter (selecting operators, filter values...), a relevant `WHERE` condition applies to widgets using it.
 
-<VideoPlayer src="https://cdn.holistics.io/docs/v3/dashboards/add-widgets.mp4" />
+<VideoPlayer src="https://media.holistics.io/d056867d-docs-quick-dashboard-filters.mp4" autoplay loop muted />
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "From Dashboard View", value: '1.0'},
-  {label: "From Dataset Exploration", value: '2.0'},
-]}>
+## How to create a Quick Dashboard
 
-<TabItem value="1.0">
+### Create a dashboard
 
-Go to **Add -> Add New Report** for a report widget or **Add Text** for a text widget in the dashboard view. Choose a dataset, and use the drag-and-drop UI to explore and create visualizations.
+- **Create from scratch**: You can create a new Quick Dashboard from several places in Reporting: From top navigation bar, from left sidebar, or inside a folder.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/widgets/toolbar-add-widget.png" width="75%" />
-
-</TabItem>
-
-<TabItem value="2.0">
-
-While exploring data, click **Save** and select an existing dashboard to save your exploration result to it.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/save-exploration-report.png" width="3840" height="1179"/>
-
-</TabItem>
-
-</Tabs>
+  <VideoPlayer src="https://media.holistics.io/eaaccbbc-docs-quick-dashboard-create-dashboard-from-scratch.mp4" autoplay loop muted />
 
 
-### Widget types
-In Holistics's dashboard, there are two types of widgets: **Report widget** and **Text widget**.
+- **Save explore result to a dashboard:** When you find something meaningful when [exploring a dataset](https://docs.holistics.io/docs/data-exploration), you can save your results. Holistics allows you to save exploration results directly to an existing dashboard or to a new one.
 
-**Report widgets** are used to visualize your data. Since Report widgets are backed by datasets, you can freely explore the underlying data:
+  <VideoPlayer src="https://media.holistics.io/a84450da-docs-quick-dashboard-create-dashboard-from-dataset-exploration.mp4" autoplay loop muted />
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/319316e-ExploreEverywhere_Explorer.gif" width="1364" height="768" />
+### Add widgets and filters
 
+After creating a dashboard, you can start adding widgets and filters directly from the dashboard page. 
 
-On the other hand, **Text widgets** are used to provide additional instructions, context, warnings... directly in your dashboard. The widget supports **Markdown**, which should serve your most common formatting requirements.
-
-For example, adding dashboard section header:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/feae514-text-widget.png" width="1216" height="912" />
+<VideoPlayer src="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4" autoplay loop muted />
 
 
-### Customize widgets
-
-**Resize Widget:**
-
-To resize a report widget, hover your cursor at any corner of the widget until it becomes <span style= {{ verticalAlign: "middle" }} class="material-icons"> open_in_full </span>. Drag to expand or minimize the widget.
-
-<VideoPlayer src="https://cdn.holistics.io/docs/dashboard/resize.mp4" />
-
-**Customize Display Preferences:**
-
-You can tweak the display of the widgets for a cleaner look by clicking on the **"..."** on the top right corner of the widget and select **Widget Preferences**:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/widgets/widget-preferences-3.png" width="3840" height="2133" />
-
-This is how the widgets look like when toggling between options:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/widgets/widget-preferences-1.png" width="3711" height="1116" />
-
-
-## Add Dashboard Filters
-
-To add filters to your dashboard:
-
-1. Click on **Add filter** icon on the top right corner. The Add Filter screen will appear.
-2. Enter the name of your filter, and choose from the five types of filters **(Field, Date, Text, Number, True/False)**.
-3. Enter a default value for your filter if necessary.
-4. Toggle on the widgets that you want to control, and map the filter to a widget's fields.Notes:
-    - You can only map the filter to fields of the same data type.  
-    - You can map the filter to **any field available** in the widget's dataset, not just the ones you used to create the visualization.
-
-<img alt="filters" title="filters" src="https://res.cloudinary.com/holistics/image/upload/v1586837581/filters_j1vnku.gif" width="1440" height="793" />
+## Compare Canvas Dashboard and Quick Dashboard
+<table>
+  <thead style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
+    <tr>
+      <th></th>
+      <th><b>Canvas Dashboard (Recommended)</b></th>
+      <th><b>Quick Dashboard</b></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Definition</b></td>
+      <td>A flexible canvas that generates code underneath the hood for analysts to easily maintain and scale your dashboard.</td>
+      <td>A simple, built for solo analysis, suitable when you need an ad-hoc report.</td>
+    </tr>
+    <tr style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
+      <td colspan="3"><b>Development</b></td>
+    </tr>
+    <tr>
+      <td><b>Layout</b></td>
+      <td>Freely arrange visualizations, texts, filters, etc. anywhere on Canvas</td>
+      <td>Visualizations, and texts are arranged onto fixed-size grids. Filters and dashboard controls are always on top</td>
+    </tr>
+    <tr>
+      <td><b>As-code definition</b></td>
+      <td>Declarative AML as-code definition</td>
+      <td>Not supported</td>
+    </tr>
+    <tr>
+      <td><b>Reusability</b></td>
+      <td>Inherit AML's reusability</td>
+      <td>Not supported</td>
+    </tr>
+    <tr>
+      <td><b>Version control</b></td>
+      <td>Version control with Git integration</td>
+      <td>Not supported</td>
+    </tr>
+    <tr>
+      <td><b>Development experience</b></td>
+      <td>Develop dashboard in Modeling layer. Changes are applied after publishing to production</td>
+      <td>Develop dashboard in Reporting layer. Changes are automatically applied</td>
+    </tr>
+    <tr style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
+      <td colspan="3"><b>View & Interaction</b></td>
+    </tr>
+    <tr>
+      <td><b>Responsiveness & Scaling</b></td>
+      <td>Keep the dashboard ratio. Allow users to zoom in/out the dashboard to fit their screen. Control the size of canvas in pixels</td>
+      <td>Auto-resize the dashboard to fit the users' screen. Dashboards look differently on different screens</td>
+    </tr>
+    <tr>
+      <td><b>Filters, Date Drills, Period Comparison</b></td>
+      <td>Place anywhere within dashboard. Support easy reset to default values</td>
+      <td>Always stay on top of dashboard. Manually reset to default values</td>
+    </tr>
+    <tr>
+      <td><b>Cross-filtering</b></td>
+      <td>Support ability to selectively apply/exclude cross-filtering to a subset of visualizations. Cross-filtering triggers when clicking on <code>Apply controls</code></td>
+      <td>When enabled, cross-filtering is applied to the whole dashboard (among visualizations using the same datasets). Cross-filtering automatically triggers on click</td>
+    </tr>
+    <tr>
+      <td><b>Drill-through</b></td>
+      <td>Support Drill-through between multiple Canvas Dashboards</td>
+      <td>Support Drill-through between multiple Quick Dashboards</td>
+    </tr>
+    <tr>
+      <td><b>Export</b></td>
+      <td><b>Export dashboard:</b> Support export as PNG/PDF</td>
+      <td><b>Export visualizations:</b> Support export as PDF/Excel/CSV</td>
+    </tr>
+    <tr>
+      <td><b>Data Schedules</b></td>
+      <td colspan="2">Support send to Email / Slack / Google Sheets / SFTP</td>
+    </tr>
+    <tr>
+      <td><b>Data Alerts</b></td>
+      <td colspan="2">Support send alerts to Email / Slack / Webhook </td>
+    </tr>
+    <tr>
+      <td><b>Embedded Analytics</b></td>
+      <td colspan="2">Support create Embed Link in Dashboard Preferences</td>
+    </tr>
+    <tr>
+      <td><b>Explore data from dashboards</b></td>
+      <td><b>Admin, Analyst, and Explorer</b> can explore a visualization in a dashboard, but cannot save the exploration results</td>
+      <td><b>Admin, Analyst, and Explorer</b> can explore a visualization in a dashboard, and save the exploration results to another dashboard</td>
+    </tr>
+    <tr>
+      <td><b>Private dashboards</b></td>
+      <td>Not supported</td>
+      <td><b>Admin, Analyst, and Explorer</b> can create new dashboards in private workspace.</td>
+    </tr>
+  </tbody>
+</table>

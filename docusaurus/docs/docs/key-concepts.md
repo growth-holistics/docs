@@ -54,6 +54,6 @@ In the Business Intelligence (BI) world, the words “metric” and “measure�
 In Holistics, we have **both “metric” and “measure”**, where a [“measure” is defined in a model](/docs/model-fields#measures), while a [“metric” is defined at the dataset level](/docs/metrics-in-datasets).
 :::
 
-### [Dashboard](/docs/canvas-dashboard/intro)
+### [Dashboard](/docs/dashboards/)
 
 A Dashboard is a collection of charts to visually present data to business users. User's immediate interactions with dashboards are streamlined with [Dashboard Filters](/docs/filters/index), while power users can still dive deeper using the **Explore** action at the individual charts.

@@ -26,6 +26,6 @@ On the Reporting page, you can find the newly created dashboard in the root fold
 
 <VideoPlayer src="https://cdn.holistics.io/docs/working-with-canvas-dashboard/deploy-canvas-2.mp4" />
 
-Alternatively, you can click on the canvas dashboard filename, and click on View in Reporting to navigate to the canvas dashboard location in the Reporting layer.
+Alternatively, you can click on the Canvas Dashboard filename, and click on View in Reporting to navigate to the Canvas Dashboard location in the Reporting layer.
 
 <img alt="" title="" src="https://cdn.holistics.io/canvas/view-in-reporting.png"/>

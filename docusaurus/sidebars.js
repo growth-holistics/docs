@@ -226,7 +226,6 @@ module.exports = {
         {
           type: "category",
           label: "Build Data Models",
-          link: { type: "doc", id: "docs/data-model" },
           items: [
             { type: "doc", id: "docs/data-model" },
             { type: "doc", id: "docs/table-models", label: "Table Models" },
@@ -251,7 +250,6 @@ module.exports = {
         {
           type: "category",
           label: "Build Datasets",
-          link: { type: "doc", id: "docs/datasets/dataset" },
           items: [
             { type: "doc", id: "docs/datasets/dataset" },
             { type: "doc", id: "docs/datasets/dataset-relationships" },
@@ -274,29 +272,14 @@ module.exports = {
         {
           type: "category",
           label: "Build Dashboards",
-          link: { type: "doc", id: "docs/canvas-dashboard/index" },
           items: [
-            "docs/canvas-dashboard/index",
-            {
-              type: "category",
-              label: "Create & Edit",
-              items: [
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard",
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard",
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard",
-                "docs/dashboards/create-from-exploration",
-                // "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
-                // "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
-                // "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
-                // "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
-              ],
-            },
+            "docs/dashboards/index",
+            "docs/dashboards/quick-dashboards",
             "docs/canvas-dashboard/text-block",
             "docs/reused-blocks",
             {
               type: "category",
               label: "Themes",
-              link: { type: "doc", id: "docs/dashboards/themes/index" },
               items: [
                 "docs/dashboards/themes/index",
                 "docs/dashboards/themes/use-custom-fonts",
@@ -306,7 +289,6 @@ module.exports = {
             "docs/actions",
             'docs/ad-hoc-fields',
             'docs/modeling/field-promotion',
-            // "docs/dashboards/dashboards",
             {
               type: "category",
               label: "Guides",

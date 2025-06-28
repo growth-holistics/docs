@@ -42,9 +42,9 @@ On the **metric building** aspect, Looker only supports SQL to define metrics wh
 
 Looker has two types of dashboards: [user-defined dashboards](https://cloud.google.com/looker/docs/creating-user-defined-dashboards) and [LookML dashboards](https://cloud.google.com/looker/docs/reference/lookml-dashboard-overview). The key difference is that user-defined dashboards are not "as-code" while LookML dashboards are.
 
-Holistics also has two types of dashboards: the legacy 3.0 dashboards and the new canvas dashboards. Compared to Looker's dashboards, Holistics' canvas dashboards provide both a **code and visual** interface for analysts to build dashboards. 
+Holistics also has two types of dashboards: the legacy 3.0 dashboards and the new Canvas Dashboards. Compared to Looker's dashboards, Holistics' Canvas Dashboards provide both a **code and visual** interface for analysts to build dashboards. 
 
-Due to the nature of its canvas-based structure, Holistics' canvas dashboards are **more flexible** than Looker, and can provide features such as:
+Due to the nature of its canvas-based structure, Holistics' Canvas Dashboards are **more flexible** than Looker, and can provide features such as:
 * Freely put a tile/widget anywhere on a dashboard, even on top of each other for a specific effect
 * Put interactive controls near your charts for better user experience
 * [Custom tooltip](/docs/charts/customizing-chart-tooltip) that displays additional information when user hovers on chart data points

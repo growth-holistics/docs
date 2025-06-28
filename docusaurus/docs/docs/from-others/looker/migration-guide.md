@@ -9,7 +9,7 @@ If you're familiar with Looker, this guide will help you understand Holistics th
 
 1/ Preparation: Familarize yourself with:
 - [Conceptual differences](/docs/from-others/looker/conceptual-differences) between Looker and Holistics
-- Holistics concepts: [Models](/docs/data-model), [Datasets](/docs/datasets), [Dashboards](/docs/canvas-dashboard/intro)
+- Holistics concepts: [Models](/docs/data-model), [Datasets](/docs/datasets), [Dashboards](/docs/dashboards/)
 
 2/ Migrating the project one concept at a time:
 - [Migrate **Looker views**](/docs/from-others/looker/views-migration) to Holistics models
