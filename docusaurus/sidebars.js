@@ -507,15 +507,9 @@ module.exports = {
       items: [
         "docs/ai/index",
         "docs/ai/architecture",
-        {
-          type: "category",
-          label: "Modes",
-          items: [
-            "docs/ai/modes/explore-data",
-            "docs/ai/modes/search-docs",
-          ]
-        },
-      ],
+        "docs/ai/modes/explore-data",
+        "docs/ai/modes/search-docs",
+            ],
     },
     { type: "category",
       label: "Authentication & Access Control",
