@@ -215,7 +215,7 @@ Model model_name {
 | `count_distinct` | `count(distinct: true)` | Use AQL syntax |
 | `list` | `unique()` | Returns array of values |
 | `percent_of_total` | AQL expression | Use [percent_of_total](/as-code/guides/aql-percent-of-total) |
-| `running_total` | AQL expression | Use [running_total](/as-code/reference/running-total) |
+| `running_total` | AQL expression | Use [running_total](/as-code/reference/running_total) |
 
 ## Detailed Feature Comparison
 

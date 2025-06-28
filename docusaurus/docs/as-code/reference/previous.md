@@ -55,5 +55,5 @@ import { example1 } from './previous.js'
 :::caution
 `previous` works at the row level so it will return the previous row regardless if it actually is the previous year or not. You can see in the example above that _diff is equal 997 for 2022 because the previous row is 2020, not 2021.
 
-If you work with time series data, please consider using [relative_period](/as-code/reference/relative-period) instead.
+If you work with time series data, please consider using [relative_period](/as-code/reference/relative_period) instead.
 :::

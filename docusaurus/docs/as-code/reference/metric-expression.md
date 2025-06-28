@@ -78,7 +78,7 @@ users | group(users.id) | select(user_aov: users.aov) | max()
 ### Metric context
 Every metric expression has a corresponding context, which includes the followings:
 * The condition applied to the expression, can be modified with [where](/as-code/reference/where) function
-* The relationship structure defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with-relationships) function
+* The relationship structure defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with_relationships) function
 * The [level of detail](/as-code/amql/level-of-detail) associated with the expression, can be modified with [LOD functions](/as-code/reference/metric-function#lod-functions)
 * The window function logic applied to the expression, can be modified with [window functions](/as-code/reference/metric-function#window-functions)
 

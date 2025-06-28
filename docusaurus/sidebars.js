@@ -404,14 +404,6 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Holistics AI",
-          items: [
-            { type: "doc", id: "docs/ai/index" },
-            { type: "doc", id: "docs/ai/architecture" },
-          ],
-        },
-        {
-          type: "category",
           label: "Date & Time",
           items: [
             "docs/datetimes/timezones",
@@ -508,7 +500,23 @@ module.exports = {
         },
       ]
     },
-
+    {
+      type: "category",
+      collapsible: false,
+      label: "Holistics AI",
+      items: [
+        "docs/ai/index",
+        "docs/ai/architecture",
+        {
+          type: "category",
+          label: "Modes",
+          items: [
+            "docs/ai/modes/explore-data",
+            "docs/ai/modes/search-docs",
+          ]
+        },
+      ],
+    },
     { type: "category",
       label: "Authentication & Access Control",
       collapsible: false,
@@ -740,16 +748,9 @@ module.exports = {
           items: [
             { type: "doc", id: "docs/embedded-analytics/embed-portal/index", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
-            {
-              type: "category",
-              label: "Use Cases & Features",
-              items: [
-                { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/multiple-dashboards" },
-                { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/data-exploration" },
-                { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/personal-workspace" },
-                { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/shared-workspace" },
-              ]
-            },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/permission-settings", },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
           ]
         },
@@ -1176,7 +1177,7 @@ module.exports = {
         {
           type: "category",
           label: "Relationship Functions",
-          items: ["as-code/reference/with-relationships"],
+          items: ["as-code/reference/with_relationships"],
         },
         {
           type: "category",
@@ -1191,10 +1192,10 @@ module.exports = {
           type: "category",
           label: "Time-Based Functions",
           items: [
-            "as-code/reference/running-total",
-            "as-code/reference/period-to-date",
-            "as-code/reference/exact-period",
-            "as-code/reference/relative-period",
+            "as-code/reference/running_total",
+            "as-code/reference/period_to_date",
+            "as-code/reference/exact_period",
+            "as-code/reference/relative_period",
             "as-code/reference/trailing_period",
           ],
         },

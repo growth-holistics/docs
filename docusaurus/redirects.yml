@@ -1387,3 +1387,17 @@ redirects:
     dst: /docs/embedded-analytics/single-dashboard/
   - src: /docs/embedded-analytics/embed-portal/intro
     dst: /docs/embedded-analytics/embed-portal/
+
+  # Jun 25, 2025: Redirect AQL function files with hyphens to underscores
+  - src: /as-code/reference/running-total
+    dst: /as-code/reference/running_total
+  - src: /as-code/reference/period-to-date
+    dst: /as-code/reference/period_to_date
+  - src: /as-code/reference/exact-period
+    dst: /as-code/reference/exact_period
+  - src: /as-code/reference/relative-period
+    dst: /as-code/reference/relative_period
+  - src: /as-code/reference/with-relationships
+    dst: /as-code/reference/with_relationships
+  - src: /as-code/reference/trailing-period
+    dst: /as-code/reference/trailing_period
