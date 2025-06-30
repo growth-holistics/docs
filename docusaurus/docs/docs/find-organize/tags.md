@@ -85,7 +85,7 @@ Tag {
 
 #### Object’s file (e.g., `dashboard.page.aml`)
 
-```tsx
+```aml
 // Add a tag to a data model
 @tag('marketing', 'high-level metrics')
 Model facebook_ads {
