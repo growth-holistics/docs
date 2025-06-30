@@ -226,7 +226,6 @@ module.exports = {
         {
           type: "category",
           label: "Build Data Models",
-          link: { type: "doc", id: "docs/data-model" },
           items: [
             { type: "doc", id: "docs/data-model" },
             { type: "doc", id: "docs/table-models", label: "Table Models" },
@@ -251,7 +250,6 @@ module.exports = {
         {
           type: "category",
           label: "Build Datasets",
-          link: { type: "doc", id: "docs/datasets/dataset" },
           items: [
             { type: "doc", id: "docs/datasets/dataset" },
             { type: "doc", id: "docs/datasets/dataset-relationships" },
@@ -274,29 +272,14 @@ module.exports = {
         {
           type: "category",
           label: "Build Dashboards",
-          link: { type: "doc", id: "docs/canvas-dashboard/index" },
           items: [
-            "docs/canvas-dashboard/index",
-            {
-              type: "category",
-              label: "Create & Edit",
-              items: [
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard",
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard",
-                "docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard",
-                "docs/dashboards/create-from-exploration",
-                // "docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace",
-                // "docs/canvas-dashboard/create-edit-canvas-dashboard/development-workflows",
-                // "docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting",
-                // "docs/canvas-dashboard/create-edit-canvas-dashboard/in-development",
-              ],
-            },
+            "docs/dashboards/index",
+            "docs/dashboards/quick-dashboards",
             "docs/canvas-dashboard/text-block",
             "docs/reused-blocks",
             {
               type: "category",
               label: "Themes",
-              link: { type: "doc", id: "docs/dashboards/themes/index" },
               items: [
                 "docs/dashboards/themes/index",
                 "docs/dashboards/themes/use-custom-fonts",
@@ -306,7 +289,6 @@ module.exports = {
             "docs/actions",
             'docs/ad-hoc-fields',
             'docs/modeling/field-promotion',
-            // "docs/dashboards/dashboards",
             {
               type: "category",
               label: "Guides",
@@ -415,14 +397,6 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Holistics AI",
-          items: [
-            { type: "doc", id: "docs/ai/index" },
-            { type: "doc", id: "docs/ai/architecture" },
-          ],
-        },
-        {
-          type: "category",
           label: "Date & Time",
           items: [
             "docs/datetimes/timezones",
@@ -519,7 +493,17 @@ module.exports = {
         },
       ]
     },
-
+    {
+      type: "category",
+      collapsible: false,
+      label: "Holistics AI",
+      items: [
+        "docs/ai/index",
+        "docs/ai/architecture",
+        "docs/ai/modes/explore-data",
+        "docs/ai/modes/search-docs",
+            ],
+    },
     { type: "category",
       label: "Authentication & Access Control",
       collapsible: false,
@@ -751,16 +735,9 @@ module.exports = {
           items: [
             { type: "doc", id: "docs/embedded-analytics/embed-portal/index", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
-            {
-              type: "category",
-              label: "Use Cases & Features",
-              items: [
-                { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/multiple-dashboards" },
-                { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/data-exploration" },
-                { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/personal-workspace" },
-                { type: "doc", id: "docs/embedded-analytics/embed-portal/use-cases-and-features/shared-workspace" },
-              ]
-            },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/permission-settings", },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
           ]
         },

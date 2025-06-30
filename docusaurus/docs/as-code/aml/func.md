@@ -118,7 +118,7 @@ VizBlock {
     ```
 
 ## Use cases
-- [Reusable components in canvas dashboard](/docs/canvas-dashboard/reusable-components)
+- [Reusable components in Canvas Dashboard](/docs/canvas-dashboard/reusable-components)
 - [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)
 - Combine function with other constructs (i.e. [string interpolation](/as-code/aml/string-interpolation), if-else) to create powerful reusable templates:
     ```tsx

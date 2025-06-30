@@ -6,7 +6,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 
 ## Responsive Design in Canvas Dashboard {#responsive-design}
 
-Canvas dashboard can automatically adjust for different screen sizes across desktop and mobile devices. You can preview and control the mobile layout by enabling **Show mobile display** in Development mode.
+Canvas Dashboard can automatically adjust for different screen sizes across desktop and mobile devices. You can preview and control the mobile layout by enabling **Show mobile display** in Development mode.
 
 <img alt="reporting-show-mobile-display" title="reporting-show-mobile-display" src="https://cdn.holistics.io/product/reporting-show-mobile-display-20250210-607.gif" width="800" height="450" />
 

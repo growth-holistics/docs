@@ -6,6 +6,10 @@
 
 [Read this](docusaurus/README.md).
 
+## Running `yarn build` to test the changes
+
+Make sure you run `yarn build` to test the changes. This makes sure internal links are working.
+
 # How to develop openAPI docs
 
 openAPI doc is currently hosted inside **holistics** repository. Therefore, in order to modify its content, it is necessary to setup and run holistics locally.

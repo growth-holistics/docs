@@ -60,7 +60,7 @@ This separation creates a clean boundary between the chart's implementation and 
 
 ### 2. Register Your Component with `@template`
 
-To make your function appear in the library, add the `@template` decorator above it. This decorator transforms an ordinary function into a discoverable, reusable block. Note that a function must return an [Anlytics Block](/docs/canvas-dashboard/intro#analytics-blocks-in-canvas-dashboard) in order for it to appear in the library.
+To make your function appear in the library, add the `@template` decorator above it. This decorator transforms an ordinary function into a discoverable, reusable block. Note that a function must return an [Anlytics Block](/docs/dashboards/index#dashboard-components) in order for it to appear in the library.
 
 ```tsx
 @template(

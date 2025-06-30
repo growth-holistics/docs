@@ -4,10 +4,6 @@ description: "Point your dashboards/reports to different schema dynamically."
 image: "https://cdn.holistics.io/product/modeling-dynamic-schema-20250124-562.png"
 ---
 
-:::info Requesting for beta
-We are kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.
-:::
-
 ## Introduction
 
 The Dynamic Schema feature also supports all the use cases mentioned in [Dynamic Data Sources](/docs/development/dynamic-data-source#use-case). 

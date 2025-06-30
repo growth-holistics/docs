@@ -18,9 +18,11 @@
   --ifm-color-primary-lighter: rgb(102, 212, 189);
   --ifm-color-primary-lightest: rgb(146, 224, 208);
   --ifm-code-font-size: 85%;
+  --ifm-spacing-horizontal: calc(1.5 * var(--ifm-global-spacing, 1rem));
+  --ifm-hover-overlay: #F5F8FA;
 
   --ifm-menu-link-padding-vertical: 6px;
-  --ifm-menu-link-padding-horizontal: 15px;
+  --ifm-menu-link-padding-horizontal: 8px;
   --ifm-breadcrumb-border-radius: 4px;
   --ifm-list-item-margin: .5rem;
 
@@ -52,37 +54,6 @@
   padding: 0 var(--ifm-pre-padding);
 }
 
-.menu__link {
-  font-size: 90%;
-  line-height: 16px;
-  padding: 7px 16px;
-}
-
-.menu__link:active, .menu__link--active:not(.menu__link--sublist) {
-  font-weight: 600;
-  color: var(--ifm-color-primary);
-  background: transparent;
-}
-
-.menu__link:hover {
-  color: var(--ifm-color-primary);
-  background: transparent;
-}
-
-.menu__link--sublist {
-  font-weight: normal;
-}
-
-.menu__link--sublist[tabindex='0'] {
-  font-weight: 400;
-}
-.menu__link--sublist[tabindex='0'].menu__link--active {
-  font-weight: 600;
-}
-
-.menu__link--sublist:after {
-  background-size: 1rem;
-}
 
 @media (max-width: 1170px) {
   .navbar__item {
@@ -156,13 +127,13 @@
   margin-bottom: 4rem !important;
 }
 
-.markdown h1,
-.markdown h2,
-.markdown h3,
-.markdown h4,
-.markdown h5,
-.markdown h6 {
-  margin-top: 32px;
+.markdown h1:not(:first-child),
+.markdown h2:not(:first-child),
+.markdown h3:not(:first-child),
+.markdown h4:not(:first-child),
+.markdown h5:not(:first-child),
+.markdown h6:not(:first-child) {
+  margin-top: 48px;
   margin-bottom: 16px;
   font-weight: 600;
   line-height: 1.25;
@@ -245,7 +216,7 @@ ol ol, ol ul, ul ol, ul ul {
 
 aside.docSidebarContainer_0YBq,
 aside.docSidebarContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocPage-styles-module {
-  background: #F5F7F9;
+  /* background: #F5F7F9; */
   width: calc((100% - 1480px) / 2 + 300px);
   padding-left: calc((100% - 1480px) / 2);
 }
@@ -380,7 +351,7 @@ article {
   Responsive for sidebar: 1480px = navbar width; 300px = sidebar width => use to calculate padding for content
 */
 aside.theme-doc-sidebar-container {
-  background: #f5f7f9;
+  /* background: #f5f7f9; */
   width: calc((100% - 1480px) / 2 + 300px);
   padding-left: calc((100% - 1480px) / 2);
 }
@@ -404,7 +375,14 @@ details {
   width: 100%;
 }
 main {
+  /* padding-left: 12px; */
   padding-right: calc((100% - 1480px) / 2);
+}
+
+@media (max-width: 992px) {
+  main {
+    padding-left: 0;
+  }
 }
 
 h5 {
@@ -507,10 +485,6 @@ pre {
   max-width: 800px;
 }
 
-.menu {
-  scroll-padding-bottom: 20%;
-}
-
 .comparison-table {
   border-collapse: collapse;
   border-spacing: 0;
@@ -599,5 +573,10 @@ div.table-condensed + table thead tr th {
 /* Add padding-bottom to the Docusaurus tab list */
 .tabs-wrapper-padding ul.tabs {
   padding-bottom: 16px;
+}
+
+/* Align the text to the top of the cell */
+.align-top {
+  vertical-align: top;
 }
 
