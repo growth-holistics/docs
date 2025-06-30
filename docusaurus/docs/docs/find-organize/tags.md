@@ -57,7 +57,7 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 
 <VideoPlayer src="https://media.holistics.io/7e03e274-docs-tags-add-tags.mp4" autoplay loop muted />
 
- #### Supported objects
+#### Supported objects
 
 - Data model
 - Dataset
@@ -69,7 +69,7 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 
 #### `tags.aml` file
 
-```tsx
+```aml
 // Create a new tag in tags.aml
 Tag {
 	name: 'Sales'	

@@ -14,13 +14,12 @@ A grasp of these concepts will help you understand this documentation better:
 
 **Archive** feature provides a way to hide outdated items without permanently deleting them. This helps maintain a clean analytics environment while preserving access to historical content when needed.
 
-<img src="https://media.holistics.io/6342c935-docs-archive-thumbnail.png" alt = "Tagging System" />
+<img src="https://media.holistics.io/6342c935-docs-archive-thumbnail.png" alt = "Archive feature thumbnail" />
 
 ## High-level mechanism
 
 Archive is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you will use your existing tag (or create a new one) and designate it as **archive tag**. 
-
-
+Once a tag is marked as archived, the following happens to all objects associated with that tag:
 Once a tag is marked as archived, the following happens to all objects associated with that tag:
 
 - They will no longer show up on **Reporting**, and will instead appear on the [**Archives**](/docs/find-organize/archive#managing-archived-objects) page. However:
@@ -58,7 +57,7 @@ Since Archive feature is powered by [**tagging system**](/docs/find-organize/tag
 
 <img src="https://media.holistics.io/ea003a43-docs-content-endorsement-archived-item-list.png" alt = "Managing archived objects" />
 
-#### **Unarchiving items**
+#### Unarchiving items
 
 You can unarchive an object by removing the archive tag from it, or click “**Unarchive**” button.
 

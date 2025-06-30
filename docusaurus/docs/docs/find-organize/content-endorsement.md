@@ -32,7 +32,7 @@ Changes only apply after the code is pushed to production.
 
 As an admin, you can can designate a tag as an **endorsed tag** in **Admin Settings > Endorsement & Archive**.
 
-<img src="https://media.holistics.io/e446d04e-docs-content-endorsement-configure-endorsement.png" alt = "Endorsement indicator" />
+<img src="https://media.holistics.io/e446d04e-docs-content-endorsement-configure-endorsement.png" alt = "Configure endorsed tag" />
 
 ### Endorse an object
 
