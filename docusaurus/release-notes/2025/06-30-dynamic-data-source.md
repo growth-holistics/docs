@@ -1,8 +1,8 @@
 ---
-slug: 2024-10-closed-beta-dynamic-data-source
+slug: 2025-06-dynamic-data-source
 ---
 
-# 🧨 [Closed Beta] Dynamic Data Sources
+# 🧨 Dynamic Data Sources
 
 ## Introduction
 
@@ -16,19 +16,14 @@ Thanks to its programmable nature, Holistics can support this capability nativel
 - **Dynamic data sources for embedded analytics**: Embedded analytics but different customers use different databases.
 
 :::info
-For those of you who separate dev and prod environments based on schema instead of the data source, please refer to our [release note about **dynamic schemas**](/release-notes/2024-12-closed-beta-dynamic-schema).
+For those of you who separate dev and prod environments based on schema instead of the data source, please refer to our [release note about **dynamic schemas**](/release-notes/2025-06-dynamic-schema).
 :::
 
 ## Demo
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/_rS7fXbuS2g?si=x-HoEzUjKbMDbJ4p" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-
-## 📩 Interested in Trying It Out?
-
-:::info
-We're kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.
-:::
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/_rS7fXbuS2g?si=x-HoEzUjKbMDbJ4p" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
 
 For more information, please refer to our doc about [Dynamic Data Sources](/docs/development/dynamic-data-source)

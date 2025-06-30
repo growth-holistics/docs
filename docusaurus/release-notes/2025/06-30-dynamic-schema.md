@@ -1,10 +1,10 @@
 ---
-slug: 2024-12-closed-beta-dynamic-schema
+slug: 2025-06-dynamic-schema
 ---
 
-# 🧨 [Closed Beta] Dynamic Schemas
+# 🧨 Dynamic Schemas
 
-To follow up on the [Dynamic Data Sources](/release-notes/2024-10-closed-beta-dynamic-data-source) feature, this is another cool feature that might be useful, dynamic schemas
+To follow up on the [Dynamic Data Sources](/release-notes/2025-06-dynamic-data-source) feature, this is another cool feature that might be useful, dynamic schemas
 
 ## 📊 ​Dynamic Schema for Dev/Prod Environments​
 
@@ -44,11 +44,3 @@ model derived_users {
 }
 
 ```
-
-## 🛠️ What does this mean?
-
-You can automatically point to the correct schema based on the branch you’re working on—making your workflow even smoother!
-
-:::info
-And don’t forget, if you find this useful, be sure to submit your **[beta request](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)**! We’ll let you know as soon as it’s ready to be used
-:::
