@@ -5,9 +5,13 @@ image: "https://media.holistics.io/6342c935-docs-archive-thumbnail.png"
 toc_max_heading_level: 3
 --- 
 
-:::tip knowledge checkpoint
+<!-- :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [**Tags**](/docs/find-organize/tags)
+::: -->
+
+:::tip Coming soon
+This feature is currently in development and will be available soon.
 :::
 
 ## Introduction
@@ -67,11 +71,11 @@ Unarchiving an item automatically shows it back to its original location, and re
 
 Deleting an archived item removes it completely from all locations in the application. This action is irreversible, so use with caution. 
 
-#### Archive recommendations
+<!-- #### Archive recommendations
 
 This section helps you identify content that may be ready for archiving. It provides a list of items that have not been viewed in **Reporting** in the last 30, 60, or 90 days.
 
-<img src="https://media.holistics.io/9106ec6d-docs-content-endorsement-archive-recommendation.png" alt = "Archive recommendations" />
+<img src="https://media.holistics.io/9106ec6d-docs-content-endorsement-archive-recommendation.png" alt = "Archive recommendations" /> -->
 
 ## FAQs
 

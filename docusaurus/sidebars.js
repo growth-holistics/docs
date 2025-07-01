@@ -375,7 +375,6 @@ module.exports = {
         {
           type: "category",
           label: "Find & Organize",
-          link: { type: "doc", id: "docs/find-organize/search-and-bookmark" },
           items: [
             "docs/find-organize/search-and-bookmark",
             "docs/find-organize/tags",

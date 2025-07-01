@@ -4,6 +4,9 @@ description: "Tagging system is the categorical method that allows user to organ
 image: "https://media.holistics.io/9f728f6d-docs-tags-thumbnail.png"
 toc_max_heading_level: 3
 --- 
+:::tip Coming soon
+This feature is currently in development and will be available soon.
+:::
 
 ## Introduction
 
