@@ -38,6 +38,11 @@ As an admin, you can can designate a tag as an **endorsed tag** in **Admin Setti
 
 To endorse an object, simply add the endorsed tag to this object.
 
+**Permissions:**
+
+- **Development:** Anyone with access permission to Development can endorse an item.
+- **Reporting:** Only admins and analysts have permission to endorse an item.
+
 <VideoPlayer src="https://media.holistics.io/89b19b57-docs-content-endorsement-endorsing-an-item.mp4" autoplay loop muted />
 
 ## FAQ
