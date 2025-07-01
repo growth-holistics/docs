@@ -374,7 +374,7 @@ module.exports = {
         },
         {
           type: "category",
-          label: "Find & Organize",
+          label: "Find & Organize Content",
           items: [
             "docs/find-organize/search-and-bookmark",
             "docs/find-organize/tags",

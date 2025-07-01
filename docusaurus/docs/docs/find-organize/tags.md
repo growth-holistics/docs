@@ -1,7 +1,7 @@
 ---
 title: "Tags"
 description: "Tagging system is the categorical method that allows user to organize their content."
-image: "https://media.holistics.io/9f728f6d-docs-tags-thumbnail.png"
+image: "https://media.holistics.io/ad3e0d43-docs-tags-thumbnail.png"
 toc_max_heading_level: 3
 --- 
 :::tip Coming soon
@@ -12,9 +12,7 @@ This feature is currently in development and will be available soon.
 
 Tags help you efficiently categorize the analytics content, allowing users to quickly discover related items through meaningful categories and labels.
 
-Holistics extends this concept to support advanced use cases like highlighting key items with [**Content Endorsement**](/docs/find-organize/content-endorsement) or hiding outdated ones with [**Archive**](/docs/find-organize/archive).
-
-<img src="https://media.holistics.io/9f728f6d-docs-tags-thumbnail.png" alt = "Tagging System" />
+<img src="https://media.holistics.io/ad3e0d43-docs-tags-thumbnail.png" alt = "Tagging System" />
 
 ## High-level concept
 
