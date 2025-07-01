@@ -13,6 +13,7 @@ Here are the main function types of AQL:
 | [Aggregation Functions](/as-code/reference/aggregator-functions) | Group values of multiple rows into a single summary value. They are equivalent to aggregation functions that SQL supports (SUM, COUNT, AVG, MAX, MIN,...). |
 | [Logical Functions](/as-code/reference/logical-functions) | Return value based on some logical conditions such as and, or, not, in, etc. |
 | [Text Functions](/as-code/reference/text-functions) | Manipulate and transform text strings |
+| [AI Functions](/as-code/reference/ai-functions) | Provide natural language processing and machine learning capabilities |
 | [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
 | [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions) | Make working with null and zero values easier |
 | [Miscellaneous Functions](/as-code/reference/miscellaneous-functions) | Other functions that don't fit into the above categories |
@@ -136,6 +137,20 @@ Manipulate and transform text strings.
 | [regexp_replace](/as-code/reference/text-functions#regexp_replace) | `regexp_replace(text, regex, substitute, [flags])` | Replaces text using regular expressions. |
 | [replace](/as-code/reference/text-functions#replace) | `replace(text, old_substring, new_substring)` | Replaces all occurrences of a substring. |
 | [split_part](/as-code/reference/text-functions#split_part) | `split_part(text, delimiter, part_number)` | Splits text and returns a specific part. |
+
+### [AI Functions](/as-code/reference/ai-functions)
+Provide natural language processing and machine learning capabilities within AQL queries.
+
+:::warning Platform Availability
+AI functions are **only available on Databricks and Snowflake** data platforms.
+:::
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [ai_query](/as-code/reference/ai-functions#ai_query) | `ai_query(model, prompt)` | Queries an AI model with a text prompt and returns the generated response. |
+| [ai_similarity](/as-code/reference/ai-functions#ai_similarity) | `ai_similarity(text1, text2)` | Calculates the semantic similarity between two text strings. |
+| [ai_classify](/as-code/reference/ai-functions#ai_classify) | `ai_classify(text, ...categories)` | Classifies text into one of the provided categories using AI. |
+| [ai_summarize](/as-code/reference/ai-functions#ai_summarize) | `ai_summarize(content)` | Generates a concise summary of the provided text content using AI. |
 
 ### [Miscellaneous Functions](/as-code/reference/miscellaneous-functions)
 Other functions that don't fit into the above categories.
