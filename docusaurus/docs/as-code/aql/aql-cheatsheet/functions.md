@@ -4372,6 +4372,191 @@ cot(pi() / 4) // => 1
 
 
 <!-- group-description
+AI functions provide natural language processing and machine learning capabilities within AQL queries.
+-->
+## AI Function
+
+:::warning Platform Availability
+AI functions are **only available on Databricks and Snowflake** data platforms. These functions leverage the native AI capabilities provided by these platforms and are not supported on other database systems.
+:::
+
+### ai_query()
+
+#### Syntax
+
+```tsx
+ai_query(model, prompt)
+```
+
+#### Description
+
+Queries an AI model with a text prompt and returns the generated response.
+
+#### Tags
+
+Function, AI Function
+
+#### Examples
+
+```tsx title="Query an AI model"
+ai_query('databricks-meta-llama-3-3-70b-instruct', 'What is Apache Spark?')
+```
+
+```tsx title="Generate insights from data"
+orders
+| group(orders.product_category)
+| select(
+    category: orders.product_category,
+    total_sales: sum(orders.revenue),
+    ai_insight: ai_query('gpt-4', concat('Analyze sales trend for ', orders.product_category))
+  )
+```
+
+#### Inputs
+
+- model (Text: required): The AI model to use
+- prompt (Text: required): The text prompt for the AI model
+
+#### Output
+
+- Text: The AI-generated response
+
+#### Learn more
+[ai_query (AQL Doc)](/as-code/reference/ai-functions#ai_query)
+
+
+### ai_similarity()
+
+#### Syntax
+
+```tsx
+ai_similarity(text1, text2)
+```
+
+#### Description
+
+Calculates the semantic similarity between two text strings.
+
+#### Tags
+
+Function, AI Function
+
+#### Examples
+
+```tsx title="Compare text similarity"
+ai_similarity('Apache Spark', 'Apache Spark') // => 1.0
+```
+
+```tsx title="Find similar products"
+products
+| select(
+    product_name: products.name,
+    similarity_score: ai_similarity(products.description, 'data analytics platform')
+  )
+| filter(similarity_score > 0.7)
+```
+
+#### Inputs
+
+- text1 (Text: required): The first text to compare
+- text2 (Text: required): The second text to compare
+
+#### Output
+
+- Number: Similarity score between 0 and 1
+
+#### Learn more
+[ai_similarity (AQL Doc)](/as-code/reference/ai-functions#ai_similarity)
+
+
+### ai_classify()
+
+#### Syntax
+
+```tsx
+ai_classify(text, ...categories)
+```
+
+#### Description
+
+Classifies text into one of the provided categories using AI.
+
+#### Tags
+
+Function, AI Function
+
+#### Examples
+
+```tsx title="Classify customer feedback"
+ai_classify('My password is leaked.', 'urgent', 'not urgent') // => 'urgent'
+```
+
+```tsx title="Categorize support tickets"
+support_tickets
+| select(
+    ticket_id: support_tickets.id,
+    message: support_tickets.message,
+    category: ai_classify(support_tickets.message, 'technical', 'billing', 'general')
+  )
+```
+
+#### Inputs
+
+- text (Text: required): The text to classify
+- categories (Text: required): Variable number of category options
+
+#### Output
+
+- Text: The selected category
+
+#### Learn more
+[ai_classify (AQL Doc)](/as-code/reference/ai-functions#ai_classify)
+
+
+### ai_summarize()
+
+#### Syntax
+
+```tsx
+ai_summarize(content)
+```
+
+#### Description
+
+Generates a concise summary of the provided text content using AI.
+
+#### Tags
+
+Function, AI Function
+
+#### Examples
+
+```tsx title="Summarize long text"
+ai_summarize('Long article about climate change...')
+```
+
+```tsx title="Summarize customer reviews"
+product_reviews
+| group(product_reviews.product_id)
+| select(
+    product_id: product_reviews.product_id,
+    review_summary: ai_summarize(string_agg(product_reviews.review_text, sep: ';'))
+  )
+```
+
+#### Inputs
+
+- content (Text: required): The text content to summarize
+
+#### Output
+
+- Text: The generated summary
+
+#### Learn more
+[ai_summarize (AQL Doc)](/as-code/reference/ai-functions#ai_summarize)
+
+
+<!-- group-description
 Miscellaneous functions are other utility operations for various data processing needs.
 -->
 ## Miscellaneous Function
