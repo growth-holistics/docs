@@ -1417,3 +1417,9 @@ redirects:
     dst: /docs/dashboards/quick-dashboards
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
     dst: /docs/dashboards/
+
+  # Jun 30, 2025: Redirect to the correct dynamic data source doc
+  - src: /release-notes/2024-10-closed-beta-dynamic-data-source
+    dst: /release-notes/2025-06-dynamic-data-source
+  - src: /release-notes/2024-12-closed-beta-dynamic-schema
+    dst: /release-notes/2025-06-dynamic-schema
