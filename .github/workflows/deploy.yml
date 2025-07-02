@@ -106,7 +106,7 @@ jobs:
       - name: Update k8s versions file
         run: |
           # Update the image tag in k8s/versions.yml
-          sed -i '' "s|tag: .*|tag: ${{ github.sha }}|" k8s/versions.yml
+          sed -i "s|tag: .*|tag: ${{ github.sha }}|" k8s/versions.yml
 
       - name: Commit and push updated versions to release branch
         run: |
