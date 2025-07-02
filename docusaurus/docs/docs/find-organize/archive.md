@@ -1,7 +1,7 @@
 ---
 title: "Content Archiving"
 description: "Content Archiving feature provides a way to hide outdated items without permanently deleting them."
-image: "https://media.holistics.io/6342c935-docs-archive-thumbnail.png"
+image: "https://media.holistics.io/a5b39f15-docs-archive-thumbnail.png"
 toc_max_heading_level: 3
 --- 
 
@@ -18,7 +18,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 **Content Archiving** feature provides a way to hide outdated items without permanently deleting them. This helps maintain a clean analytics environment while preserving access to historical content when needed.
 
-<img src="https://media.holistics.io/6342c935-docs-archive-thumbnail.png" alt = "Archive feature thumbnail" />
+<img src="https://media.holistics.io/a5b39f15-docs-archive-thumbnail.png" alt = "Archive feature thumbnail" />
 
 ## High-level mechanism
 
