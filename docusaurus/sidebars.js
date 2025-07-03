@@ -230,6 +230,7 @@ module.exports = {
             { type: "doc", id: "docs/data-model" },
             { type: "doc", id: "docs/table-models", label: "Table Models" },
             { type: "doc", id: "docs/query-models", label: "Query Models" },
+            { type: "doc", id: "docs/csv-googlesheets-models", label: "CSV & Google Sheets Import Models" },
             { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
             {
               type: "category",
