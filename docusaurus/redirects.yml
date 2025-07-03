@@ -5,10 +5,6 @@ redirects:
   # NOTICE:
   # Please add new redirects at the end of the doc.
   # To test locally, reload web server upon adding new redirects.
-
-  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
-    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
-
   # 2024-03 dashboard -> dashboards (plural)
   - src: /release-notes/2023-10-dashboard-as-code-demo
     dst: /release-notes/2023-10-dashboards-as-code-demo
@@ -885,9 +881,6 @@ redirects:
   - src: /docs/charts/test
     dst: /docs/visualizations
 
-  # 2024-05
-  - src: /as-code/canvas-dashboard/page-themes
-    dst: /as-code/canvas-dashboard/dashboard-themes
 
   # Jun 2024: Embedded Analytics section update
   - src: /docs/embedded-analytics/filter-display-settings
@@ -1104,7 +1097,7 @@ redirects:
   - src: /docs/data-exploration-actions
     dst: /docs/data-exploration
 
-  # Canvas dashboard
+  # Canvas Dashboard
   - src: /as-code/canvas-dashboard/intro-canvas-dashboard
     dst: /docs/canvas-dashboard/intro
 
@@ -1119,9 +1112,6 @@ redirects:
 
   - src: /as-code/canvas-dashboard/interact-with-canvas-dashboard
     dst: /docs/canvas-dashboard/interact-with-canvas-dashboard
-
-  - src: /as-code/canvas-dashboard/dashboard-themes
-    dst: /docs/canvas-dashboard/dashboard-themes
 
   - src: /as-code/canvas-dashboard/reusable-components
     dst: /docs/canvas-dashboard/reusable-components
@@ -1236,12 +1226,6 @@ redirects:
   - src: /docs/two-factor-authentication-enforcement
     dst: /docs/two-factor-authentication#enforcement
 
-  # Dec 25, 2024: Redirect to the correct dashboard themes doc
-  - src: /docs/canvas-dashboard/dashboard-themes
-    dst: /docs/canvas-dashboard/themes/dashboard-themes
-
-  - src: /docs/canvas-dashboard/guides/use-custom-fonts
-    dst: /docs/canvas-dashboard/themes/use-custom-fonts
 
   # Jan 09, 2025: Canvas docs. Redirect old 'in-modeling' doc to 'in-development' doc
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling
@@ -1338,7 +1322,7 @@ redirects:
   - src: /docs/sso-config
     dst: /docs/authentication/sso
 
-  # May 23, 2025: Redirect to the new mobile responsive Canvas dashboard
+  # May 23, 2025: Redirect to the new mobile responsive Canvas Dashboard
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace#responsive-design
     dst: /docs/canvas-dashboard/mobile-responsive
 
@@ -1349,8 +1333,6 @@ redirects:
     dst: /docs/embedded-analytics/single-dashboard/controls-settings
   - src: /docs/embedded-analytics/drill-through-embed
     dst: /docs/embedded-analytics/single-dashboard/drill-through-embed
-  - src: /docs/embedded-analytics/embed-portal
-    dst: /docs/embedded-analytics/embed-portal/intro
 
   # Jun 03, 2025: Remove filter-by-measure
   - src: /guides/filter-by-measure
@@ -1359,3 +1341,87 @@ redirects:
   # Jun 11, 2025: Redirect to the new Canal Engine doc
   - src: /docs/performance/holistics-canal
     dst: /docs/performance/canal-engine
+
+  # Jun 16, 2025: Redirect to the correct dashboard overview doc
+  - src: /docs/canvas-dashboard/intro
+    dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard
+
+  # - src: /docs/dashboards
+  #   dst: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard
+
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
+    dst: /docs/create-a-dashboard
+
+  # Jun 17, 2025: Redirect to the new break down doc
+  - src: /docs/interactions/drill-down
+    dst: /docs/interactions/break-down
+  - src: /docs/interactions/dynamic-dimension
+    dst: /docs/interactions/break-down
+
+  # Jun 17, 2025: Redirect to the correct create data exploration dashboard doc
+  - src: /docs/create-data-exploration-dashboard
+    dst: /docs/dashboards/create-from-exploration
+  - src: /docs/dashboard-overview
+    dst: /docs/dashboards/
+
+
+  # 2024-05
+  # Dec 25, 2024: Redirect to the correct dashboard themes doc
+  # Jun 17, 2025: Redirect to the correct dashboard themes doc
+  - src: /as-code/canvas-dashboard/dashboard-themes
+    dst: /docs/dashboards/themes/
+  - src: /as-code/canvas-dashboard/page-themes
+    dst: /docs/dashboards/themes/
+  - src: /docs/canvas-dashboard/dashboard-themes
+    dst: /docs/dashboards/themes/
+  - src: /docs/canvas-dashboard/themes/dashboard-themes
+    dst: /docs/dashboards/themes/
+  - src: /docs/dashboards/themes/index
+    dst: /docs/dashboards/themes/
+
+  - src: /docs/canvas-dashboard/guides/use-custom-fonts
+    dst: /docs/dashboards/themes/use-custom-fonts
+  - src: /docs/canvas-dashboard/themes/use-custom-fonts
+    dst: /docs/dashboards/themes/use-custom-fonts
+
+
+  - src: /docs/embedded-analytics/single-dashboard/intro
+    dst: /docs/embedded-analytics/single-dashboard/
+  - src: /docs/embedded-analytics/embed-portal/intro
+    dst: /docs/embedded-analytics/embed-portal/
+
+  # Jun 25, 2025: Redirect AQL function files with hyphens to underscores
+  - src: /as-code/reference/running-total
+    dst: /as-code/reference/running_total
+  - src: /as-code/reference/period-to-date
+    dst: /as-code/reference/period_to_date
+  - src: /as-code/reference/exact-period
+    dst: /as-code/reference/exact_period
+  - src: /as-code/reference/relative-period
+    dst: /as-code/reference/relative_period
+  - src: /as-code/reference/with-relationships
+    dst: /as-code/reference/with_relationships
+  - src: /as-code/reference/trailing-period
+    dst: /as-code/reference/trailing_period
+
+ # Jun 26, 2025: Redirect archived items Canvas Dashboard & Quick Dashboard
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
+    dst: /docs/dashboards/
+  - src: /docs/create-a-dashboard
+    dst: /docs/dashboards/
+  - src: /docs/canvas-dashboard/intro
+    dst: /docs/dashboards/
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-a-dashboard
+    dst: /docs/dashboards/
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-canvas-dashboard
+    dst: /docs/dashboards/
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/create-quick-dashboard
+    dst: /docs/dashboards/quick-dashboards
+  - src: /docs/canvas-dashboard/create-edit-canvas-dashboard
+    dst: /docs/dashboards/
+
+  # Jun 30, 2025: Redirect to the correct dynamic data source doc
+  - src: /release-notes/2024-10-closed-beta-dynamic-data-source
+    dst: /release-notes/2025-06-dynamic-data-source
+  - src: /release-notes/2024-12-closed-beta-dynamic-schema
+    dst: /release-notes/2025-06-dynamic-schema

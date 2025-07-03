@@ -21,7 +21,7 @@ Non-additive metrics are calculations that can only be aggregated once, and cann
 
 Let's take an example of an `orders` table where we're interested in reporting 2 key metrics: **Revenue** and **Active Users**.
 
-```jsx
+```dbml
 Table orders {
   id integer [PK]
   user_id integer
@@ -72,7 +72,7 @@ Holistics modeling can work well with non-additive metrics when you have the raw
 
 The above example can be modeled into Holistics modeling as:
 
-```jsx
+```aml
 Model orders {
   type: 'table'
   dimension id {

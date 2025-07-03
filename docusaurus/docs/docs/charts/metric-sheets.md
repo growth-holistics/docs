@@ -66,7 +66,7 @@ You can customize the appearance of your tables using these styling options:
 - **Border styles**: Customize which borders to include or remove in your table.
 
 :::info Note
-Custom table styles applied here will override any table theme styles defined in your [Dashboard Theme](/docs/canvas-dashboard/themes/dashboard-themes).
+Custom table styles applied here will override any table theme styles defined in your [Dashboard Theme](/docs/dashboards/themes/index.md).
 :::
 
 
@@ -116,7 +116,7 @@ Since the Metric Sheet is a part of the dashboard, you can schedule it to be sen
 With Metric Sheets, non-additive metrics like unique count of users, average revenue of each time period etc... are calculated correctly when you change the time aggregation period (Daily to Weekly, Monthly, Yearly... and vice versa)
 
 For example, we have the following `user_activities` dataset. In model `activities`, each row is an event created by a user:
-```jsx
+```aml
 Dataset user_activities
 
 Model dim_dates {

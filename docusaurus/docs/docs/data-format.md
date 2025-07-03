@@ -1,12 +1,9 @@
 ---
-title: "Data formats"
+title: "Data Formats"
 description: "Holistics offers formatting options for custom display needs. Users set data format in visualization or data modeling layer for flexible data presentation"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Data Exploration](/docs/data-exploration)
-:::
-## What is a data format?
+
+## Introduction
 
 When working with tables and charts, you have options to format your data field to suit your display needs, for example: format numbers as currencies, percentage, format dates as weeks, month...
 

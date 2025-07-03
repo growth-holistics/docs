@@ -1,5 +1,5 @@
 ---
-title: "Data modeling layer"
+title: "Data Modeling Layer"
 slug: /docs/modeling/
 ---
 

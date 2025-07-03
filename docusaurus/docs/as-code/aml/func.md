@@ -23,7 +23,7 @@ Func <function-name>((<param>(: <param_type>)?)*) (=> <return_type>) {
 * The last expression will be returned as the output, there is no explicit `return` keyword
 ## Function declarations
 
-```tsx
+```aml
 Func sum(x: Number, y: Number) {
     x + y
 }
@@ -61,7 +61,7 @@ Func myvizBlockWithDataset(dataset: String) => VizBlock { // explicitly declare 
 
 A function will be executed when it is called:
 
-```tsx
+```aml
 myvizBlockWithDataset('ecommerce')
 
 // return value
@@ -118,7 +118,7 @@ VizBlock {
     ```
 
 ## Use cases
-- [Reusable components in canvas dashboard](/docs/canvas-dashboard/reusable-components)
+- [Reusable components in Canvas Dashboard](/docs/canvas-dashboard/reusable-components)
 - [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)
 - Combine function with other constructs (i.e. [string interpolation](/as-code/aml/string-interpolation), if-else) to create powerful reusable templates:
     ```tsx

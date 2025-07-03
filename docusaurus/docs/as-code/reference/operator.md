@@ -128,7 +128,7 @@ For more information on datetime, please refer to:
 In AQL, we use the pipe `|` operator to combine multiple expressions into a pipeline in which the output of the previous expression will become the input for the next expression.
 
 _Example_:  
-```jsx
+```aml
 orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
 ```
 

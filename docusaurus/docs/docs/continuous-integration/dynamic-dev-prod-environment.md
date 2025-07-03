@@ -5,10 +5,6 @@ description: "Learn how to setup dynamic dev/prod environment in Holistics"
 image: "https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.png"
 ---
 
-:::info Requesting for beta
-We are kicking off a beta and would love for you to be involved! **[Sign up here](https://form.jotform.com/230511857392457/prefill/67039d093162304208b4f2c22b48)** if you want to join in.
-:::
-
 :::info
 Holistics support this thanks to our ability to define [dynamic data sources](/docs/development/dynamic-data-source).
 :::

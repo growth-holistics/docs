@@ -164,7 +164,7 @@ Since Holistics follows the "Infrastructure as Code" paradigm, objects like mode
 | ------------------------ | ----------------------------------------------------------------------------------- |
 | model_name.model.aml     | [Data Model](/docs/data-model)                                                      |
 | dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                           |
-| dashboard_name.page.aml  | [Canvas Dashboard](/docs/canvas-dashboard/intro)                                      |
+| dashboard_name.page.aml  | [Canvas Dashboard](/docs/dashboards/)                                      |
 | relationships.aml        | [Model Relationships](/docs/relationships)                                          |
 | schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#create-persistence-schedule) |
 | file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.           |

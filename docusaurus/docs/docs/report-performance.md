@@ -96,7 +96,7 @@ Nevertheless, Holistics team does not take this for granted. We acknowledge the 
 #### Redundant CASE-WHEN in dimension
 When using **`CASE-WHEN`** clause to convert a field for display purposes, such as converting **`public`** to **`external viewer`** :
 
-```jsx
+```aml
 dimension role {
 	label: 'Role'
 	type: 'text'

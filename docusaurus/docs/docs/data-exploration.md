@@ -1,5 +1,5 @@
 ---
-title: "Explore data"
+title: "Explore Data"
 description: "Explore data with ease in Holistics."
 ---
 

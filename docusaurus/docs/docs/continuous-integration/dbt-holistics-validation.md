@@ -75,7 +75,7 @@ For example:
 
 - This is how the column `id` is described inside the `catalogs.json` of dbt
 
-```jsx
+```json
 "metadata":
 {
     "type": "table",
@@ -95,7 +95,7 @@ For example:
 
 - This is how the column `id` is described in Holistics as a dimension
 
-```jsx
+```json
 "data_source": {
   "id": 24914,
   "dbtype": "bigquery"

@@ -20,7 +20,7 @@ Relationship Functions change the default relationships defined at dataset level
 
 | Function                                                    | Syntax                                      | Purpose                                                                      |
 |-------------------------------------------------------------|---------------------------------------------|------------------------------------------------------------------------------|
-| [with_relationships](/as-code/reference/with-relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
+| [with_relationships](/as-code/reference/with_relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
 
 ### LOD Functions
 LOD Functions modify the [Level of Detail](/as-code/amql/level-of-detail) of a metric to serve specific analytics needs.
@@ -36,10 +36,10 @@ Time-based Functions are functions that change the time context of a metric to s
 
 | Function                                              | Syntax                                               | Purpose                                             |
 |-------------------------------------------------------|------------------------------------------------------|-----------------------------------------------------|
-| [running_total](/as-code/reference/running-total)     | `running_total(measure, running_dimension)`          | Calculates a running total measure                  |
-| [period_to_date](/as-code/reference/period-to-date)   | `period_to_date(measure, date_part, date_dimension)` | Calculates a cumulative period to date measure      |
-| [exact_period](/as-code/reference/exact-period)       | `exact_period(measure, time_dimension, time_range) ` | Calculates a measure in a custom period             |
-| [relative_period](/as-code/reference/relative-period) | `relative_period(measure, time_dimension, interval)` | Calculates a measure with in a relative time period |
+| [running_total](/as-code/reference/running_total)     | `running_total(measure, running_dimension)`          | Calculates a running total measure                  |
+| [period_to_date](/as-code/reference/period_to_date)   | `period_to_date(measure, date_part, date_dimension)` | Calculates a cumulative period to date measure      |
+| [exact_period](/as-code/reference/exact_period)       | `exact_period(measure, time_dimension, time_range) ` | Calculates a measure in a custom period             |
+| [relative_period](/as-code/reference/relative_period) | `relative_period(measure, time_dimension, interval)` | Calculates a measure with in a relative time period |
 | [trailing_period](/as-code/reference/trailing_period) | `trailing_period(measure, date_dimension, periods)`  | Calculates a measure in trailing periods            |
 
 ### Window Functions
@@ -49,6 +49,11 @@ AQL Window Functions provide ways to do secondary calculations like navigating (
 |---------------------------------------------------|-----------------------------------------------|----------------------------------------------------------------|
 | [rank](/as-code/reference/rank)                    | `rank(order, partition)`                      | Calculates the (skip) rank of a value                          |
 | [dense_rank](/as-code/reference/dense_rank)        | `dense_rank(order, partition)`                | Calculates the dense rank of a value                           |
+| [ntile](/as-code/reference/ntile)                  | `ntile(ranks, order, partition)`              | Divides rows into ranked groups                                 |
+| [percent_rank](/as-code/reference/percent_rank)    | `percent_rank(order, partition)`              | Calculates the relative percentile rank of a value             |
+| [first_value](/as-code/reference/first_value)      | `first_value(expr, order, partition)`         | Returns the value from the first row of the window frame       |
+| [last_value](/as-code/reference/last_value)        | `last_value(expr, order, partition)`          | Returns the value from the last row of the window frame        |
+| [nth_value](/as-code/reference/nth_value)          | `nth_value(expr, index, order, partition)`    | Returns the value from the Nth row of the window frame         |
 | [previous](/as-code/reference/previous)           | `previous(value, order_by)`                   | Calculates the value in the previous row                       |
 | [next](/as-code/reference/next)                   | `next(value, order_by)`                       | Calculates the value in the next row                           |
 | [window_sum](/as-code/reference/window_sum)       | `window_sum(measure, order_by, partition)`    | Calculates the sum of measure values                           |

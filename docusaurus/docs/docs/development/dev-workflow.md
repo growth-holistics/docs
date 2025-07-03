@@ -67,11 +67,11 @@ values={[
   <TabItem value = "2.0">
 
   **Step 1**: Add a model object in the model file and name it:
-  ```jsx
+  ```aml
   Model users { }
   ```
   **Step 2**: Inside the curly brackets `{ }`, add model's metadata:
-  ```jsx
+  ```aml
   type: 'table'
   label: 'Users'
   description: ''
@@ -80,7 +80,7 @@ values={[
   table_name: '"ecommerce"."users"'
   ```
   **Step 3**:  Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model.
-  ```jsx
+  ```aml
   dimension id {
     label: 'Id'
     type: 'number'
@@ -94,7 +94,7 @@ values={[
 ![Table Model Code](https://cdn.holistics.io/docs/get-started/table-model-code.png)
 
   **Full example**:
-```jsx
+```aml
 Model users {
   type: 'table'
   label: 'Users'
@@ -159,13 +159,13 @@ values={[
 
 
 **Step 1**: Add a model object in the model file and name it:
-```jsx
+```aml
 Model location{ }
 ```
 
 **Step 2**: Define model's metadata inside the curly brackets `{ }` of model object:
 
-```jsx
+```aml
 type: 'query'
 label: 'Location'
 description: ''
@@ -174,7 +174,7 @@ owner: 'email@holistics.io'
 ```
 
 **Step 3**: Add the names of the models that will be used in the query:
-```jsx
+```aml
 models: [
   ecommerce_cities,
   ecommerce_countries
@@ -182,7 +182,7 @@ models: [
 ```
 
 **Step 4**: Define the query of the model
-```jsx
+```aml
 //These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries",
 //and combine them to show the name of each city and its corresponding country.
 query: @sql
@@ -196,7 +196,7 @@ query: @sql
 
 **Step 5**: Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model:
 
-```jsx
+```aml
 dimension city_name {
   label: 'City Name'
   type: 'text'
@@ -211,7 +211,7 @@ dimension country_name {
 
 
 **Full example**:
-```jsx
+```aml
 
 Model location {
   type: 'query'
@@ -256,7 +256,7 @@ Model location {
 **Step 3**: Fill out the `Model name` and define the query of the model
 
 **Full example**:
-```jsx
+```aml
 //These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries",
 //and combine them to show the name of each city and its corresponding country.
 SELECT {{ #ci.name }} as city_name,
@@ -293,24 +293,29 @@ A dataset object is defined in a dataset file. You can create a dataset file by 
 A dataset component includes its metadata, models used in the dataset, and the relationship among these models.
 
 **Step 1**: Add dataset object in the dataset file and name it
-```jsx
+```aml
 Dataset dataset_name { }
 ```
 
 Then inside the curly brackets `{ }` of dataset object
 
 **Step 2**: Define Dataset metadata
-```jsx
+```aml
 label: "General Dataset"
 description: "Short Descritpion"
 data_source_name: 'your_data_source'
 ```
 **Step 3**: Include all the models in the dataset
-```jsx
+```aml
 models: [model_a, model_b, model_c]
 ```
+<<<<<<< HEAD
 **Step 4**: Define the [relationship](/as-code/aml/relationship.mdx) among those models added in **step 3**.
 ```jsx
+=======
+**Step 4**: Define the [relationship](/as-code/aml/relationship.md) among those models added in **step 3**.
+```aml
+>>>>>>> master
 relationships: [
   // define many-to-one relationship
   relationship(model_a.field_name > model_c.field_name, true),
@@ -323,7 +328,7 @@ relationships: [
 <!-- <img src="https://cdn.holistics.io/docs/get-started/dataset_code.png" width="80%"></img> -->
 
 **Example**:
-```jsx
+```aml
 Dataset demo_dataset {
   label: 'Demo Dataset'
   description: ''

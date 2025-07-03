@@ -46,7 +46,7 @@ Staff User Attributes
 In Data Model `users`, create a new field `email_censored` which only allows the logged-in users to see the email if 'Executive' or 'Regional Manager' matches one of the values in their User Attribute `level`. Then hide or delete the original `admin_email` field, so Explorers or Viewers won't be able to access it.
 
 
-```jsx
+```aml
 case(
     when:
     or(
@@ -86,7 +86,7 @@ Firstly, set up User Attribute `currency` for each user in User Management
 
 Then, in your Data Model or Dataset, create a new field `Localized GMV` which returns appropriate GMV value according to the currently logged in user's User Attribute `currency` 
 
-```jsx
+```aml
 case(
     when: in('ALL', H.current_user.currency),
     then: ecommerce_orders_master.gmv,

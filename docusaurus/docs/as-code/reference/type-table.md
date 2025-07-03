@@ -16,7 +16,7 @@ In AQL, a `Table` is an object that organizes data in the database in rows and c
 
 Suppose that you have defined an `orders` model in the AML layer:
 
-```jsx
+```aml
 Model orders {
   dimension id {}
   dimension status {}
@@ -26,7 +26,7 @@ Model orders {
 
 When writing AQL code, if you refer to the model `orders`:
 
-```jsx
+```aml
 orders
 ```
 
@@ -34,7 +34,7 @@ This expression will return a **`Table` object** that contains the fields as def
 
 When you perform transformations like selection or filtering operations, you will also receive a **`Table` object**:
 
-```jsx
+```aml
 orders // <- a table
 | select(orders.status, orders.user_id) // <- a table
 | filter(orders.status in ['cancelled', 'finished']) // <- table
@@ -42,7 +42,7 @@ orders // <- a table
 
 However, after aggregations, you may receive a Table or a Scalar value:
 
-```jsx
+```aml
 orders
 | group(status)
 | select(count: count(orders.id)) // <- a table with the column `count`
@@ -54,7 +54,7 @@ orders | count(orders.id) // <- a scalar value
 
 <!-- In the example above, when you apply table transformations, the information about the table’s **origin model is preserved as long as the output is still a Table:** -->
 
-<!-- ```jsx -->
+<!-- ```aml -->
 <!-- orders // <- a table contains all fields inside the orders model -->
 <!-- | select(orders.status, orders.user_id) // <- a table contains status and user_id -->
 <!-- | filter(orders.status in ['cancelled', 'finished']) // <- same table type -->
@@ -66,7 +66,7 @@ orders | count(orders.id) // <- a scalar value
 
 <!-- However, the origin model of the Table will be lost if you aggregate it to a Scalar value: -->
 
-<!-- ```jsx -->
+<!-- ```aml -->
 <!-- orders // <- a table contains all fields inside the model of the order -->
 <!-- | count(orders.id) -->
 

@@ -51,7 +51,7 @@ If you are not sure on how to create dashboards and filters, refer to [Dashboard
 
 We'll be using the following [endpoint](/api#operation/DataSchedules_Create):
 
-```jsx
+```
 POST https://secure.holistics.io/api/v2/data_schedules
 ```
 
@@ -100,7 +100,7 @@ Finally, we also want to set up another dynamic filter preset to filter data to 
 
 Our final `dynamic_filter_presets` object will look like this.
 
-```json
+```js
 dynamic_filter_presets = [
   {
     "dynamic_filter_id": MY_CUSTOMER_FILTER_ID,

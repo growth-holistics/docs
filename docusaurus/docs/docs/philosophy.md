@@ -1,5 +1,5 @@
 ---
-title: "Our philosophy"
+title: "Our Philosophy"
 description: "Product philosophy that guides our vision, roadmap, and product design"
 ---
 

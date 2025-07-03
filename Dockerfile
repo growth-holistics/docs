@@ -5,8 +5,7 @@ FROM node:24-alpine AS builder
 WORKDIR /app
 
 # Copy package files
-COPY docusaurus/yarn.lock ./docusaurus/
-COPY docusaurus/package.json ./docusaurus/
+COPY docusaurus/yarn.lock docusaurus/package.json ./docusaurus/
 
 # Install dependencies
 RUN cd docusaurus && yarn install
@@ -23,19 +22,17 @@ FROM nginx:alpine
 # Install yq (for YAML parsing)
 RUN apk add --no-cache yq
 
-# Create snippets directory if it doesn't exist
-RUN mkdir -p /etc/nginx/snippets
-
-# Copy built assets from builder stage
-COPY --from=builder /app/docusaurus/build /usr/share/nginx/html
-
 # Copy nginx configuration files
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/docs.conf /etc/nginx/sites-enabled/docs.conf
+# Temporarily remove nginx/default_server.conf because it disabled health check
 
 # Copy redirects.yml for generating rewrite rules
 COPY --from=builder /app/docusaurus/redirects.yml /tmp/redirects.yml
 
 # Generate nginx rewrite rules from redirects.yml using shell commands
-RUN yq e '.redirects[] | "rewrite ^" + .src + "/?$ " + .dst + "/ permanent;"' /tmp/redirects.yml > /etc/nginx/snippets/docs-rewrite.conf && \
+RUN mkdir -p /etc/nginx/snippets && yq e '.redirects[] | "rewrite ^" + .src + "/?$ " + .dst + "/ permanent;"' /tmp/redirects.yml > /etc/nginx/snippets/docs-rewrite.conf && \
     rm /tmp/redirects.yml
+
+# Copy built assets from builder stage
+COPY --from=builder /app/docusaurus/build /usr/share/nginx/html

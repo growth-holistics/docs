@@ -42,7 +42,7 @@ values={[
 
 <TabItem value="codes">
 
-```jsx
+```aml
 pre_aggregates: {
   aggr_movie_ratings_monthly: PreAggregate {
     persistence: IncrementalPersistence {
@@ -146,7 +146,7 @@ values={[
 
 <TabItem value="codes">
 
-```jsx
+```aml
 PreAggregate aggr_movie_ratings_daily {
   persistence: IncrementalPersistence {
     schema: 'persisted'
@@ -187,7 +187,7 @@ values={[
 
 <TabItem value="codes">
 
-```jsx
+```aml
 pre_aggregates: {
   aggr_movie_ratings_monthly: aggr_movie_ratings_daily.extend({
     dimension timestamp {

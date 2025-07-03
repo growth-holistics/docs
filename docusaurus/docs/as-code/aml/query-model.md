@@ -31,7 +31,7 @@ persistence         | Define [Persistence](/docs/persistence) settings for the m
 
 <!-- ## Syntax Construct
 
-```jsx
+```aml
 Model model_name {
   type: 'query'
   label: "Model Label"
@@ -73,7 +73,7 @@ Model model_name {
 
 The general form of a query is as follows:
 
-```jsx
+```sql
 select 
   {{ #model_1.field_name }}         as field_alias_1,
   {{ #model_2_alias.field_name }}   as field_alias_2
@@ -109,7 +109,7 @@ values={[
 
 <TabItem value="with">
 
-```jsx
+```sql
 select
   {{ #l.id }}
   , {{ #l.name }}
@@ -127,7 +127,7 @@ The resulted query includes only necessary fields:
 
 <TabItem value="without">
 
-```jsx
+```sql
 select
   id
   , name
@@ -148,7 +148,7 @@ This is particularly important when you query from "fat tables" with large numbe
 
 
 ## Code Example
-```jsx
+```aml
 Model location {
   type: 'query'
   label: 'Location'

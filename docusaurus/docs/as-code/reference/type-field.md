@@ -39,7 +39,7 @@ Most transformation functions do not preserve the field’s origin
 
 For example, suppose we have the following `users` model:
 
-```jsx
+```aml
 Model users {
   dimension id {}
   dimension first_name {}
@@ -52,7 +52,7 @@ Model users {
 
 When writing an exploration from the `users` model, we create a new field called `total_orders`:
 
-```jsx
+```aml
 users 
 | select(
     email,
@@ -106,7 +106,7 @@ Fields without origin cannot be used as Dimensions.
 
 In other words, the following expression will be valid:
 
-```jsx
+```aml
 users 
 | select(
     email,
@@ -147,7 +147,7 @@ And it will produce a new table:
 
 However, you cannot use this `total_orders` field as a dimension to group and then aggregate:
 
-```jsx
+```aml
 // Count number of users grouped by number of total orders
 // However, this is an invalid expression
 users 

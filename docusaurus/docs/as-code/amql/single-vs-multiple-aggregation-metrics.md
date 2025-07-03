@@ -14,8 +14,8 @@ Try to determine the key logic of the aggregation and follow the table below:
 | --- | --- | --- |
 | Involve multiple tables/models | Sum of sales:<br/><code>order_items \| sum(order_items.quantity * products.price)</code> | Use [cross-model AQL aggregation](/as-code/amql/metrics-by-example#metrics-that-involve-multiple-models) |
 | Involve conditions | Average Ordered Quantity of Order Items over the Last 3 Months:<br/><code> avg(order_items.quantity) \| where(order_items.created_at matches @(last 3 months))</code> | Use [where](/as-code/reference/where) function together with [logical operators](/as-code/reference/operator#logical-operator) |
-| Involve accumulation | Running total of orders by year:<br/><code>orders.total_orders \| running_total(orders.created_at \| year())</code> | Use [running_total](/as-code/reference/running-total) or [window aggregation functions](/as-code/reference/window_sum) |
-| Involve different time period | Number of Orders Previous year:<br/><code>orders.count_orders \| relative_period(orders.created_at, interval(-1 year))</code> | Use time-based functions such as [exact_period](/as-code/reference/exact-period) or [relative_period](/as-code/reference/relative-period) |
+| Involve accumulation | Running total of orders by year:<br/><code>orders.total_orders \| running_total(orders.created_at \| year())</code> | Use [running_total](/as-code/reference/running_total) or [window aggregation functions](/as-code/reference/window_sum) |
+| Involve different time period | Number of Orders Previous year:<br/><code>orders.count_orders \| relative_period(orders.created_at, interval(-1 year))</code> | Use time-based functions such as [exact_period](/as-code/reference/exact_period) or [relative_period](/as-code/reference/relative_period) |
 
 ## Multiple-aggregation metrics
 Try to determine the relationships between aggregations and follow table below:

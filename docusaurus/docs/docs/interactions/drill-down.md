@@ -1,6 +1,6 @@
 ---
 title: "Drill down"
-description: "Quickly drill down to see what makes up a data value"
+description: "Quickly drill down into a data point to see what makes up its value"
 ---
 
 :::warning BETA FEATURE
@@ -10,11 +10,11 @@ This is a Beta feature. The documentation and feature may change rapidly.
 
 ## Introduction
 
-Drill Down allows you to quickly break down a data value by a specific dimension with just one click. For example, click on "USA" to drill down by "States" and view its sales distribution among different states.
+When viewing the sales data for a specific country, you may want to drill down further by city, gender, age group, and more.
 
-Holistics' Drill Down requires zero setup, and our Smart Suggestions let you perform your analyses intuitively.
+Holistics' Drill Down feature lets you do this easily, with no setup required.
 
-This feature works seamlessly with other interactions — like [Dynamic Dimension](/docs/interactions/dynamic-dimension) and [Cross-Filtering](/docs/cross-filtering) — enabling you to run different analyses on the fly.
+The Drill Down feature also works seamlessly with other interactions, including [Break Down](/docs/interactions/break-down) and [Cross-Filtering](/docs/cross-filtering), so you can perform different analyses on the fly.
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-dd-bd-cf-20250612-783.mp4" />
 

@@ -1,0 +1,38 @@
+/**
+  This file is used to style the image wrapper for the doc images.
+ */
+
+ /* Image wrapper styling */
+div.docimage-wrapper {
+  align-items: center;
+  background: #f8fafb;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  overflow: visible; /* Allow zoom overlay to show */
+  width: 100%;
+  position: relative; /* For proper z-index stacking */
+  padding: 20px;
+}
+
+html[data-theme="dark"] .docimage-wrapper {
+  background: #2a2a2a;
+}
+
+/* Ensure zoom overlay appears above wrapper */
+.docimage-wrapper img {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  max-width: 100%;
+
+  border-radius: 4px;
+  /* border: 1px solid #eaecef; */
+
+}
+
+/* Make sure zoom overlay has higher z-index */
+.medium-zoom-overlay,
+.medium-zoom-image {
+  z-index: 999;
+}

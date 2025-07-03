@@ -6,7 +6,7 @@ title: 'Text'
 ## Definition
 A text value, represented as a string of characters. The "text" type can include any characters, including letters, numbers, symbols, and whitespace.
 
-```jsx 
+```aml 
 dimension product_name {
   label: "Product Name"
   type: "text"

@@ -5,7 +5,7 @@ title: 'Table Expressions'
 Table expressions are expressions that represent a query that returns a table output, similar to SQL. They are typically [Table Functions](/as-code/reference/function#table-functions) combined using the [AQL pipe operator](/as-code/reference/pipe).
 
 ### Structure
-```jsx
+```aml
 model_name 
 | table_function1 (optional)
 | table_function2 (optional)
@@ -15,23 +15,23 @@ model_name
 ### Examples
 
 This table expresion is equivalent to `select * from users` in SQL:
-```jsx
+```aml
 users
 ```
 
 Selecting a subset of fields:
-```jsx
+```aml
 users | select(users.id, users.gender)
 ```
 
 Filtering data with [filter function](/as-code/reference/filter):
-```jsx
+```aml
 users
 | filter(gender == 'Female')
 | select(id, name)
 ```
 There is no need for explicitly joins like in SQL for **cross-model select**:
-```jsx
+```aml
 users
 | select(users.name, country.name)
 ```

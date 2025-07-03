@@ -3,8 +3,10 @@ title: "Promote Ad-hoc Fields"
 description: "Learn how to promote ad-hoc fields into dataset fields for reusability"
 ---
 
-:::warning Coming Soon
-This feature is under development and will be coming soon!
+:::info Note
+Currently, you can only promote ad-hoc fields within the development workspace (from a dashboard's visualization block to dataset fields).
+
+Promoting ad-hoc fields from the **reporting** workspace to the **development** workspace is not supported yet.
 :::
 
 ## Introduction

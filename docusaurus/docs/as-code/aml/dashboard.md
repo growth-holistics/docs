@@ -4,7 +4,7 @@ description: "Reference syntax for AML Dashboard"
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Canvas Dashboard](/docs/canvas-dashboard/intro)
+- [Canvas Dashboard](/docs/dashboards/)
 :::
 :::info
 Please note that dashboard files have the extension `.page.aml`. 
@@ -44,7 +44,7 @@ settings                                    | Define dashboard settings
 
 ## Dashboard syntax example
 
-```jsx title="my_dashboard.page.aml"
+```aml title="my_dashboard.page.aml"
 Dashboard myDashboard {
 
   // metadata

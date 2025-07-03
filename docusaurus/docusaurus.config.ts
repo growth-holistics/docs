@@ -5,12 +5,6 @@ import path from 'path';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
-// const {default: remarkMath} = require('remark-math');
-// const {default: rehypeKatex} = require('rehype-katex');
-
-import PrismLight from './src/utils/prismLight';
-import PrismDark from './src/utils/prismDark';
-
 const config: Config = {
   title: 'Holistics Docs (4.0)',
   tagline: 'Documentation for Holistics - Self-service BI Platform',
@@ -48,7 +42,11 @@ const config: Config = {
         },
 
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: [
+            './src/css/custom.css',
+            './src/css/sidebar.css',
+            './src/css/docimage.css',
+          ],
         },
         // googleAnalytics: {
         //   trackingID: 'UA-47899822-3',
@@ -90,9 +88,9 @@ const config: Config = {
       maxHeadingLevel: 6,
     },
     prism: {
-      theme: PrismLight,
-      darkTheme: PrismDark,
-      // additionalLanguages: ['ruby'],
+      additionalLanguages: ['ruby'],
+      theme: require('./src/prism/prismLight'),
+      darkTheme: require('./src/prism/prismDark'),
       magicComments: [
         {
           className: 'theme-code-block-highlighted-line',

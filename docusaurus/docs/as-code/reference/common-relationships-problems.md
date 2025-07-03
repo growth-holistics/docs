@@ -69,9 +69,9 @@ In such cases, there are at least two possible paths between any two models in t
 The simplest solution is to disable one of the relationships that creates a cycle, leaving only one relationship active by default.
 
 #### 2. Explicitly Enable Relationships
-When you need a specific relationship for a metric, enable it using [with_relationships](/as-code/reference/with-relationships):
+When you need a specific relationship for a metric, enable it using [with_relationships](/as-code/reference/with_relationships):
 
-```jsx
+```aml
 // Activate a specific relationship between order_items and products
 sum(order_items.revenue) | with_relationships(order_items.product_id > products.id)
 ```
@@ -79,7 +79,7 @@ sum(order_items.revenue) | with_relationships(order_items.product_id > products.
 #### 3. Override Path Priority
 If `with_relationships` doesn't use your desired relationship, it might be because the path that use it is in a lower tier than another active path. AQL ranks paths into tier based on performance and common use cases to avoid making crazy and expensive joins. To force the use of a specific path, you can disable the higher-priority path:
 
-```jsx
+```aml
 // Disable the default relationship between products and merchants
 sum(order_items.revenue)
 | with_relationships(relationship(products.merchant_id > merchants.id, false, 'two_way'))

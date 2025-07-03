@@ -58,7 +58,7 @@ Putting together, a dataset definition has the following form:
 <details>
   <summary><b>Dataset definition</b></summary>
 
-```jsx
+```aml
 // demo_ecommerce.dataset.aml
 Dataset simple_dataset {
 

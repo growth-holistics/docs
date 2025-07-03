@@ -1,5 +1,5 @@
 ---
-title: "Build relationships"
+title: "Build Relationships"
 description: "Holistics's relationships feature visualizes connections between your data"
 ---
 

@@ -47,8 +47,19 @@ In AQL, this is a simple matter of:
 
 1. Define a relationship between the `order_items` model and the `products` model.
 
+<<<<<<< HEAD
     ```jsx
     Dataset ecommerce {
+=======
+  ```aml
+  Dataset ecommerce {
+    /* ... */
+
+    relationships: [
+      relationship(order_items.order_id > orders.id, true),
+      // highlight-next-line
+      relationship(order_items.product_id > products.id, true),
+>>>>>>> master
       /* ... */
 
       relationships: [
@@ -62,9 +73,15 @@ In AQL, this is a simple matter of:
 
 2. Define the `value` dimension directly referencing `products.price` in the `order_items` model. (You can also define it at the [dataset level](/as-code/aql/getting-started#aql-dimensions))
 
+<<<<<<< HEAD
     ```jsx
     Model order_items {
       /* ... */
+=======
+  ```aml
+  Model order_items {
+    /* ... */
+>>>>>>> master
 
       dimension value {
         label: 'value'
@@ -91,7 +108,7 @@ $$
 
 This time, since you already defined the relationship between the `order_items` model and the `products` model, you can simply use the [sum](/as-code/reference/aggregator-functions#sum) function to aggregate the `value` dimension you defined in the previous example.
 
-```jsx
+```aml
 Model order_items {
   /* ... */
 
@@ -111,7 +128,7 @@ import { example2 } from './aql_cross_model_calculation.js';
 
 If you want, you can skip the `value` dimension and define the `total_value` metric directly.
 
-```jsx
+```aml
 Model order_items {
   /* ... */
 

@@ -6,7 +6,7 @@ title: 'Truefalse'
 ## Definition
 A boolean value, represented as either "true" or "false". This is commonly used to represent logical values. For example, it can be used to represent the result of a comparison, the status of a switch, or the answer to a yes/no question. The "truefalse" type can only take on two values: "true" or "false".
 
-```jsx 
+```aml 
 dimension is_order_shipped {
   label: "Is Shipped"
   type: "truefalse"

@@ -192,7 +192,7 @@ Suppose the user drags `Created_at` field into `Dimension Field` and `Revenue` f
 
 After that, a complete Vega-lite chart definition will be compiled:
 
-```jsx
+```json
 // Compiled Vega-lite chart definition
 {
   "data": {

@@ -119,13 +119,13 @@ CustomChart {
 
 Suppose the user drags `Created_at` field into `field a` and `Revenue` field into `field b`. During runtime, the data is returned as below:
 
-```jsx
+```js
 {
-  "data": {
-    "values": [
-      {"a": "01/01/2022", "b": 28},
-      {"a": "01/02/2022", "b": 55},
-      {"a": "01/03/2022", "b": 43},
+  data: {
+    values: [
+      {a: "01/01/2022", b: 28},
+      {a: "01/02/2022", b: 55},
+      {a: "01/03/2022", b: 43},
     ]
   },
 

@@ -23,11 +23,7 @@ This step is essential to ensure no downtime and maintain code quality in the pr
 Holistics uses a [**GitHub Personal Access Token**](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) to:
 - Create Pull Requests in your repository
 - Monitor PR status (open, closed, or merged)
-- Enable necessary actions based on PR status
-
-You can use either:
-- Personal Access Token (Classic)
-- Fine-grained Access Token
+- Enable necessary actions based on PR status (for e.g., auto trigger publish when the PR is merged to `master` branch)
 :::
 
 ### Prerequisites
@@ -43,23 +39,23 @@ You can use either:
 
 ### Step 2: Create GitHub access token
 
+If your repository belongs to an organization, the organization owner must [**allow access via Personal Access Token**](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization).
+
+You can use either **Personal Access Token (Classic)** or **Fine-grained Access Token**
+* **Personal Access Token (Classic) - recommended**: Use this option for most cases. Classic tokens work with personal repositories and most organization repositories. 
+* **Fine-grained Personal Access Token**: Only required if your repository belongs to an organization that has disabled classic tokens and only accepts fine-grained tokens.
+
 <div class="tabs-wrapper-padding">
 
 <Tabs defaultValue="pat"
 values={[
-  {label: "Using Personal Access Token (Classic)", value: 'pat'},
-  {label: "Using Fine-grained Access Token", value: 'fine-grained'}
+  {label: "Tokens (classic) - Recommended", value: 'pat'},
+  {label: "Fine-grained Access Token", value: 'fine-grained'}
 ]}>
 
 <TabItem value="pat">
 
-:::info Important information
-Before creating a Personal Access Token (Classic), ensure that:
-* You have **admin or owner access** to the repository. [Learn more about repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
-* Your organization has **enabled Personal Access Tokens**. [Learn more about organization settings](https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise#restricting-access-by-personal-access-tokens)
-:::
-
-1. **Go to `GitHub Settings > Developer settings > Personal access tokens > Token (Classic)` and create new token (or you can visit [this link from GitHub](https://github.com/settings/tokens/new))**
+1. **Go to `GitHub Settings > Developer settings > Personal access tokens > Token (Classic)` and create new token (or you can visit [this link from GitHub](https://github.com/settings/tokens/new?scopes=repo,admin:repo_hook&description=Holistics:%20PR%20read%20and%20webhook%20write))**
     ![](https://media.holistics.io/cd5917d2-pat-classic.png)
 2. **Set the expiration date for your token (we recommend 90 days)**:
     * <img alt="" title="" src="https://media.holistics.io/ff73c65e-expired-date.png" width="220" height="80" />
@@ -68,25 +64,16 @@ Before creating a Personal Access Token (Classic), ensure that:
         ![](https://media.holistics.io/xb0oh6-token-expire-warning.png)
 3. **Select scopes for your token** 
     * repo 
-        * repo:status
-        * public_repo
     * admin:repo_hook
-        * write:repo_hook
-        * read:repo_hook
 
-    ![](https://media.holistics.io/a53bd98b-scopes.png)
+    ![](https://media.holistics.io/ece8538b-pat-scope.png)
+
 4. **Click on Generate token**
 5. **Copy the token** and **paste it in the Holistics dialog**
 
 </TabItem>
 
 <TabItem value="fine-grained">
-
-:::info Important information
-Before creating a Fine-grained Access Token, ensure that:
-* You have **admin or owner access** to the repository. [Learn more about repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#repository-roles-for-organizations)
-* Your organization has **enabled Fine-grained Access Tokens**. You may need approval from your organization owner before submitting the token. [Learn more about organization settings](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization#managing-fine-grained-personal-access-token-requests)
-:::
 
 1. **Go to `GitHub Settings > Developer settings > Personal access tokens > Fine-grained tokens` and create new token (or you can visit [this link from GitHub](https://github.com/settings/personal-access-tokens/new))**
     ![](https://media.holistics.io/1b539912-fine-grain.png)
@@ -105,6 +92,12 @@ Before creating a Fine-grained Access Token, ensure that:
     * <VideoPlayer src="https://media.holistics.io/c84a9039-fine-grain-token-permission.mp4" />
 6. **Click on `Generate token`**
 7. **Copy the token and paste it in the Holistics dialog**
+
+:::caution Important Information
+If your organization requires approval, [an organization owner must approve this token](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization#managing-fine-grained-personal-access-token-requests) before it can access private resources. 
+
+After pasting the token in Holistics, you may need to wait for approval before the integration becomes active
+:::
 
 </TabItem>
 

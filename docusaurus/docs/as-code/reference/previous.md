@@ -14,14 +14,14 @@ Readings that will help you understand this documentation better:
 A window function that returns the value of the previous row at an offset relative to the current row.
 
 **Syntax**
-```jsx
+```aml
 previous(expr, offset, order: order_expr, ...)
 previous(expr, offset, order: order_expr, ...)
 previous(expr, offset, order: order_expr, ..., reset: partition_expr, ...)
 previous(expr, offset, order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 previous(count(users.id), order: count(users.id) | desc())
 previous(count(users.id), 2, order: users.created_at | month())
 previous(count(users.id), 4, order: users.created_at | month(), reset: users.gender)
@@ -55,5 +55,5 @@ import { example1 } from './previous.js'
 :::caution
 `previous` works at the row level so it will return the previous row regardless if it actually is the previous year or not. You can see in the example above that _diff is equal 997 for 2022 because the previous row is 2020, not 2021.
 
-If you work with time series data, please consider using [relative_period](/as-code/reference/relative-period) instead.
+If you work with time series data, please consider using [relative_period](/as-code/reference/relative_period) instead.
 :::

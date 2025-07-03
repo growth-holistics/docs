@@ -7,12 +7,12 @@ description: 'AQL Syntax: To return bottom rows'
 Find the bottom N values of a [dimension](/as-code/reference/type-dimension), based on specified measures. The bottom rows are determined by the specified measures, in ascending order. Default to use 'skip' logic, which is the same as the [rank](/as-code/reference/rank) function. To use 'dense' logic, use the `logic: 'dense'` parameter.
 
 **Syntax**
-```jsx
+```aml
 bottom(n, dimension, by: measure_expr, ...)
 bottom(n, dimension, by: measure_expr, ..., logic: logic)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 bottom(10, users.name, by: count(orders.id)) // -> Table(users.name)
 bottom(10, users.name, by: count(orders.id), by: average(users.age)) // -> Table(users.name)
 bottom(10, users.name, by: count(orders.id), logic: 'dense') // -> Table(users.name)

@@ -15,7 +15,7 @@ This expression uses two different contexts to create a ratio metric.
 
 Here are the list of metric context types:
 * The **condition** applied to the expression, can be modified with [where](/as-code/reference/where) function
-* The **relationship structure** defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with-relationships) function
+* The **relationship structure** defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with_relationships) function
 * The **[level of detail](/as-code/amql/level-of-detail)** associated with the expression, can be modified with [LOD functions](/as-code/reference/metric-function#lod-functions)
 * The **window function** logic applied to the expression, can be modified with [window functions](/as-code/reference/metric-function#window-functions)
 
@@ -23,12 +23,12 @@ The context can be manipulated using a combination of [metric functions](/as-cod
 
 ## Examples
 Count number of male users with [where](/as-code/reference/where):
-```jsx
+```aml
 count(users.id) | where(users.gender == 'Male')
 ```
 
 Sum of revenue with custom relationships:
-```jsx
+```aml
 sum(order_items.revenue) |
 with_relationships(
     order_items.order_id > orders.id,
@@ -37,12 +37,12 @@ with_relationships(
 ```
 
 Total order values, regardless of dimensions, leveraging [LOD functions](/as-code/reference/metric-function#lod-functions):
-```jsx
+```aml
 sum(products.price * order_items.quantity) | exclude(order_items)
 ```
 
 Running Total Orders by Month:
-```jsx
+```aml
 count(orders.id) | running_total(run: orders.created_at | month())
 ```
 

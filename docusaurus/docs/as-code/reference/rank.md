@@ -17,12 +17,12 @@ A window function that returns the rank of rows within a partition of a table. T
 To get consecutive rank, use [dense_rank](/as-code/reference/dense_rank).
 
 **Syntax**
-```jsx
+```aml
 rank(order: order_expr)
 rank(order: order_expr, ..., partition: partition_expr, ...)
 ```
 
-```jsx title="Examples"
+```aml title="Examples"
 rank(order: count(orders.id) | desc())
 rank(order: count(orders.id), order: average(users.age))
 
@@ -53,7 +53,7 @@ import { example2 } from './rank.js'
 
 Using rank in a dimension definition is straight-forward. Remember that the rank is calculated against all rows in the model.
 
-```jsx
+```aml
 dimension ranking_by_age {
   label: 'Rank By Age'
   type: 'number'

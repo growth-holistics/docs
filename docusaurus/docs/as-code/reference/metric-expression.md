@@ -5,7 +5,7 @@ title: 'Metric Expressions'
 Metric expressions are expressions that represent a reusable metric.
 
 ### Structure
-```jsx
+```aml
 source_table_expression (optional)
 | aggregation_expression
 | metric_function1 (optional)
@@ -18,12 +18,12 @@ A metric expression needs to contain at least one [aggregation expression](/as-c
 An aggregation expression represents the core logic of the metric expression.
 
 It can be a single aggregation function:
-```jsx
+```aml
 avg(users.age)
 ```
 
 or an arithmetic combination of aggregation expressions:
-```jsx
+```aml
 // difference between average order value and average discount
 avg(orders.total_value) - avg(orders.discount)
 
@@ -40,7 +40,7 @@ A source [table expression](/as-code/reference/table-expression) is only require
 
 For examples:
 
-```jsx
+```aml
 // counts number of users from users table
 count(users.id)
 
@@ -55,7 +55,7 @@ orders | count(users.id)
 Another use case is [nested aggregation](/as-code/amql/level-of-detail#use-case-2-involving-a-higher-lod---nested-aggregation) where you want to aggregate on an already agregated measure. For example:
 
 Given an existing measure:
-```jsx
+```aml
 Model users {
     // Average order value of a user
     measure aov {
@@ -68,7 +68,7 @@ Model users {
 ```
 
 You can create a new nested aggregation like this
-```jsx
+```aml
 // Max of average order value of a user
 // The part before 'max()' is the table expression
 users | group(users.id) | select(user_aov: users.aov) | max()
@@ -78,7 +78,7 @@ users | group(users.id) | select(user_aov: users.aov) | max()
 ### Metric context
 Every metric expression has a corresponding context, which includes the followings:
 * The condition applied to the expression, can be modified with [where](/as-code/reference/where) function
-* The relationship structure defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with-relationships) function
+* The relationship structure defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with_relationships) function
 * The [level of detail](/as-code/amql/level-of-detail) associated with the expression, can be modified with [LOD functions](/as-code/reference/metric-function#lod-functions)
 * The window function logic applied to the expression, can be modified with [window functions](/as-code/reference/metric-function#window-functions)
 
@@ -87,26 +87,26 @@ The context can be manipulated using a combination of [metric functions](/as-cod
 
 ### Examples
 Count number of users:
-```jsx
+```aml
 count(users.id)
 ```
 
 Count number of male users with [where](/as-code/reference/where):
-```jsx
+```aml
 count(users.id) | where(users.gender == 'Male')
 ```
 
 Cross-model metric:
-```jsx
+```aml
 sum(products.price * order_items.quantity)
 ```
 
 Total order values, regardless of dimensions, leveraging [LOD functions](/as-code/reference/metric-function#lod-functions):
-```jsx
+```aml
 sum(products.price * order_items.quantity) | exclude(order_items)
 ```
 
 Running Total Orders by Month
-```jsx
+```aml
 count(orders.id) | running_total(run: orders.created_at | month())
 ```
