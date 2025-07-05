@@ -111,7 +111,7 @@ const sidebars = {
           type: "category",
           label: "Getting Started",
           items: [
-            { type: "doc", id: "docs/modeling/intro" },
+            { type: "doc", id: "docs/modeling/index" },
             { type: "doc", id: "docs/development/aml-studio" },
             { type: "doc", id: "docs/development/dev-workflow" },
             { type: "doc", id: "docs/development/project" },
