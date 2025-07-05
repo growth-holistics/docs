@@ -14,11 +14,7 @@ P.S. Make sure to mention the Database type that you would like Canal to support
 :::
 
 :::tip Knowledge Checkpoint
-<<<<<<< HEAD
-To learn about **Holistics Canal**, please head to this [doc](/docs/performance/canal-engine.md).
-=======
 To learn about **Holistics Canal**, please head to this [doc](/docs/performance/canal-engine).
->>>>>>> master
 :::
 
 ## Supported Databases

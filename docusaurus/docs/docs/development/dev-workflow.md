@@ -309,13 +309,8 @@ data_source_name: 'your_data_source'
 ```aml
 models: [model_a, model_b, model_c]
 ```
-<<<<<<< HEAD
 **Step 4**: Define the [relationship](/as-code/aml/relationship.mdx) among those models added in **step 3**.
-```jsx
-=======
-**Step 4**: Define the [relationship](/as-code/aml/relationship.md) among those models added in **step 3**.
 ```aml
->>>>>>> master
 relationships: [
   // define many-to-one relationship
   relationship(model_a.field_name > model_c.field_name, true),

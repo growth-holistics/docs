@@ -47,10 +47,6 @@ In AQL, this is a simple matter of:
 
 1. Define a relationship between the `order_items` model and the `products` model.
 
-<<<<<<< HEAD
-    ```jsx
-    Dataset ecommerce {
-=======
   ```aml
   Dataset ecommerce {
     /* ... */
@@ -59,29 +55,16 @@ In AQL, this is a simple matter of:
       relationship(order_items.order_id > orders.id, true),
       // highlight-next-line
       relationship(order_items.product_id > products.id, true),
->>>>>>> master
       /* ... */
-
-      relationships: [
-        relationship(order_items.order_id > orders.id, true),
-        // highlight-next-line
-        relationship(order_items.product_id > products.id, true),
-        /* ... */
-      ]
-    }
-    ```
+    ]
+  }
+  ```
 
 2. Define the `value` dimension directly referencing `products.price` in the `order_items` model. (You can also define it at the [dataset level](/as-code/aql/getting-started#aql-dimensions))
 
-<<<<<<< HEAD
-    ```jsx
-    Model order_items {
-      /* ... */
-=======
   ```aml
   Model order_items {
     /* ... */
->>>>>>> master
 
       dimension value {
         label: 'value'
