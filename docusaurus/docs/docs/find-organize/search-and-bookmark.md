@@ -5,7 +5,7 @@ toc_max_heading_level: 3
 --- 
 
 ## Introduction
-[**Search**](/docs/find-organize/search-and-bookmark#search) and [**bookmark**](/docs/find-organize/search-and-bookmark#bookmark) help you quickly find and save your essential dashboards, and datasets. This ensures your team can always find what they need fast, especially when the number of objects created has grown significantly.
+[**Search**](/docs/find-organize/search-and-bookmark#search) and [**Bookmark**](/docs/find-organize/search-and-bookmark#bookmark) help you quickly find and save your essential dashboards, and datasets. This ensures your team can always find what they need fast, especially when the number of objects created has grown significantly.
 
 ## Search
 

@@ -16,13 +16,13 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## Introduction
 
-**Content Archiving** feature provides a way to hide outdated items without permanently deleting them. This helps maintain a clean analytics environment while preserving access to historical content when needed.
+**Content Archiving** provides a way to hide outdated items without permanently deleting them. This helps maintain a clean analytics environment while preserving access to historical content when needed.
 
 <img src="https://media.holistics.io/a5b39f15-docs-archive-thumbnail.png" alt = "Archive feature thumbnail" />
 
 ## High-level mechanism
 
-Archive is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you will use your existing tag (or create a new one) and designate it as **archive tag**.
+Content Archiving is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you will use your existing tag (or create a new one) and designate it as **archive tag**.
 
 Once a tag is marked as archived, the following happens to all objects associated with that tag:
 
@@ -62,7 +62,6 @@ Since Archive feature is powered by [**tagging system**](/docs/find-organize/tag
 <img src="https://media.holistics.io/ea003a43-docs-content-endorsement-archived-item-list.png" alt = "Managing archived objects" />
 
 #### Unarchiving items
-
 You can unarchive an object by removing the archive tag from it, or click “**Unarchive**” button.
 
 Unarchiving an item automatically shows it back to its original location, and removes it from the Archive section. Then, all automated features (auto-run, schedules, alerts) become available again. 

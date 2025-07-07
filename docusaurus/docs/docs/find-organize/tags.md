@@ -4,9 +4,6 @@ description: "Tagging system is the categorical method that allows user to organ
 image: "https://media.holistics.io/ad3e0d43-docs-tags-thumbnail.png"
 toc_max_heading_level: 3
 --- 
-:::tip Coming soon
-This feature is currently in development and will be available soon.
-:::
 
 ## Introduction
 
@@ -37,7 +34,6 @@ You can create tags in two ways:
     
     - Create, view, edit, and delete tags
     - Manage all data models, datasets, and dashboards associated with a specific tag
-    
     
 - **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
 
