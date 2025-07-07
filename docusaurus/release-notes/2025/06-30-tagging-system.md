@@ -1,6 +1,6 @@
 ---
 slug: 2025-06-tagging-system
-date: 2025-06-18
+date: 2025-06-30
 ---
 
 # 🏷️ Tagging System
@@ -13,11 +13,11 @@ We're excited to announce that our **Tagging System** is now available on Produc
 As organizations create more reports and dashboards in Holistics, their analytics environment becomes cluttered and disorganized. Without proper labeling and categorization tools, users struggle to find trustworthy content among hundreds of similar-looking items.  
 
 ## The Solution​
-By offering **Tagging System** with **[Content Endorsement & Archive](/release-notes/upcoming-content-endorsement-and-archive)** features, we help data teams and business users to efficiently organize and discover trusted analytics content through a simple, standardized metadata system.
+**Tags** help you efficiently categorize the analytics content, allowing users to quickly discover related items through meaningful categories and labels.
 
 ## Benefits
 - **Better organization**: Create consistent categorization across your entire analytics environment​
 - **Improved content discovery**: Quickly find relevant reports and dashboards using tags and filters
 
 ## Documentation
-Updating...
+[Tags](/docs/find-organize/tags)

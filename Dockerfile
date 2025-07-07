@@ -22,13 +22,10 @@ FROM nginx:alpine
 # Install yq (for YAML parsing)
 RUN apk add --no-cache yq
 
-# Remove default nginx configuration to avoid conflicts
-# This includes only config for `localhost` but we should prevent anyway
-RUN rm -f /etc/nginx/conf.d/default.conf
-
 # Copy nginx configuration files
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
-COPY nginx/docs.conf nginx/default_server.conf /etc/nginx/sites-enabled/
+COPY nginx/docs.conf /etc/nginx/sites-enabled/docs.conf
+# Temporarily remove nginx/default_server.conf because it disabled health check
 
 # Copy redirects.yml for generating rewrite rules
 COPY --from=builder /app/docusaurus/redirects.yml /tmp/redirects.yml
