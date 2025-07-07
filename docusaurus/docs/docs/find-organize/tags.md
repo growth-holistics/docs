@@ -41,6 +41,7 @@ You can create tags in two ways:
 
 :::warning important
 - `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.
+- If you delete the `tags.aml`, all tags will become [ad hoc tags](/docs/find-organize/tags#ad-hoc-tags).
 - To ensure changes propagate across all linked files, **always use the Visual Editor when updating tags**. Updates made through the Code Editor will not automatically apply to related files.
 :::
 
