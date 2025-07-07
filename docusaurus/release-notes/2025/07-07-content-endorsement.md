@@ -16,4 +16,4 @@ As analytics content grows across your organization, users often struggle to ide
 By offering **Content Endorsement** features, we help data teams mark trusted content. Users can easily identify reliable, recommended content.
 
 ## Documentation
-For more details, please refer to our public docs: [Content Endorsement](https://docs.holistics.io/docs/find-organize/content-endorsement)
+For more details, please refer to our public docs: [Content Endorsement](/docs/find-organize/content-endorsement)
