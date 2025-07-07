@@ -20,4 +20,4 @@ As organizations create more reports and dashboards in Holistics, their analytic
 - **Improved content discovery**: Quickly find relevant reports and dashboards using tags and filters
 
 ## Documentation
-[Tags](/docs/find-organize/tags)
+For more information, please kindly refer to our public docs: [Tags](/docs/find-organize/tags)
