@@ -63,7 +63,6 @@ jobs:
       group: docs-build-and-publish-docker
       cancel-in-progress: true
     needs: [build, lint, check_http_string]
-    environment: production
     env:
       CI_REGISTRY_IMAGE: registry.gitlab.com/holistics/holistics-docs
       CI_CIRCLECI_IMAGE_NAME: holistics-docs
