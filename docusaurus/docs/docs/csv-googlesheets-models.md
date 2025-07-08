@@ -15,9 +15,9 @@ We will work to support such a capability for **Viewers** and **Explorers** late
 
 ## Introduction
 
-You might often need to quickly analyze data from CSV files or Google Sheets for temporary reporting needs. It can be a customer survey analysis, or an ad-hoc exploration on certain CRM export.
+You might often need to quickly analyze data from CSV files or Google Sheets for temporary reporting needs. It can be a customer survey analysis, or an ad-hoc exploration on some CRM export.
 
-This typically requires delayed turnarounds involving data engineers, complex ETL pipelines, and access management — resulting in hours or even days of waiting for what should be simple, temporary data analysis.
+This typically include waiting for data engineers, navigating complex ETL setups, and dealing with access issues — resulting in hours or even days of waiting for what should be simple, temporary data analysis.
 
 Holistics will soon support a seamless way to load CSV files or Google Sheets directly into your existing data warehouse. From there, Holistics will create data models against these warehouse tables.
 
