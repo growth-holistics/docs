@@ -1,6 +1,6 @@
 ---
-title: "Data Model From CSV & Google Sheets Import"
-description: "Data model created when you import data from a CSV file or Google Sheets"
+title: "Import CSV & Google Sheets"
+description: "Create data models from importing a CSV file or Google Sheets"
 ---
 
 :::warning Coming Soon
@@ -15,13 +15,13 @@ We will work to support such a capability for **Viewers** and **Explorers** late
 
 ## Introduction
 
-Imagine needing quick insights from say a customer survey. 
+You might often need to quickly analyze data from CSV files or Google Sheets for temporary reporting needs. It can be a customer survey analysis, or an ad-hoc exploration on certain CRM export.
 
-The usual delays with traditional BI often include waiting for data engineers, navigating complex ETL setups, and dealing with access issues — resulting in hours or even days of downtime just for some temporary data.
+This typically requires delayed turnarounds involving data engineers, complex ETL pipelines, and access management — resulting in hours or even days of waiting for what should be simple, temporary data analysis.
 
 Holistics will soon support a seamless way to load CSV files or Google Sheets directly into your existing data warehouse. From there, Holistics will create data models against these warehouse tables.
 
-<VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250703-788.mp4" />
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250708-789.mp4" />
 
 
 > **Note:** CSV and Google Sheets import is designed for you to quickly get started with your reporting needs, and do not intend to replace full-fledged data integration solutions.
@@ -42,7 +42,7 @@ Holistics currently supports the following data warehouses as CSV and Google She
 - Google BigQuery
 - Microsoft SQL Server
 - PrestoDB
-- Amazone AWS Athena
+- Amazon AWS Athena
 - Snowflake
 - Clickhouse
 

@@ -9,27 +9,27 @@ date: 2025-03-07
 This feature is under development and will be released soon!
 :::
 
-## The Ad-Hoc Analysis Challenge Every Team Faces
+## Why Spreadsheet Analysis Is Still A Pain
 
 Picture this: It's Monday morning, and your stakeholder needs insights from that customer survey data sitting in a spreadsheet. Or maybe you want to combine your CRM export with existing metrics for a one-time analysis. In traditional BI setups, you're looking at:
 
-- ❌ Waiting for data engineering resources
-- ❌ Complex ETL pipeline setup for temporary data
-- ❌ Database permissions and access hurdles
-- ❌ Hours or days before you can start analyzing
+- Waiting for data engineering resources
+- Complex ETL pipeline setup for temporary data
+- Database permissions and access hurdles
+- Hours or days before you can start analyzing
 
 **What if you could skip all that and go straight to insights?**
 
-## The Solution: True Plug-and-Play Analytics
+## The Solution: Import Data Through Holistics
 
-<VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250703-788.mp4" />
+<VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250708-789.mp4" />
 
-Imagine this instead: You drag your CSV file into Holistics, and within seconds it's loaded into your connected database and you're building charts and dashboards. 
+Imagine this instead: You drag your CSV file into Holistics, and it loads straight into your database. Within seconds you're building charts and dashboards.
 
-No manual database setup, no IT tickets, no waiting. 
+No IT tickets, no manual setup, no waiting around. 
 
-We're building exactly that — a seamless way to load CSV files or Google Sheets directly into your existing data warehouse through Holistics, where they automatically become the fully-featured data models you're used to.
+We're working on seamless CSV and Google Sheets import that drops your data directly into your existing warehouse, automatically creates data models with proper field types, and lets you start analyzing immediately. 
 
-Your spreadsheet data gets proper validation and configuration, too, before landing in your database. You can also re-upload your source file to keep things fresh. From raw file to actionable insights in a minute.
+Your data stays in your own infrastructure, gets proper validation and configuration. You can also re-upload your source file to keep things fresh. From raw file to actionable insights in a minute.
 
 **Want early access?** Reach out to us via a support ticket!
