@@ -7,7 +7,7 @@ date: 2025-07-07
 
 We're excited to announce **Content Endorsement** has been officially launched, a feature that provides your organization a powerful way to mark trusted and reliable content.
 
-<VideoPlayer src="https://media.holistics.io/d3a0a1d9-release-content-endorsement.mp4" muted/>
+<VideoPlayer src="https://media.holistics.io/30128bf3-release-content-endorsement.mp4" muted/>
 
 ## The Problem We've Solved​
 As analytics content grows across your organization, users often struggle to identify which reports and dashboards are reliable and current. Without clear indicators of content quality and status, teams waste time on outdated materials and lack confidence in their data-driven decisions.
