@@ -12,7 +12,7 @@ We're excited to announce that our **Tagging System** is now available on Produc
 ## The Problem We've Solved​
 As organizations create more reports and dashboards in Holistics, their analytics environment becomes cluttered and disorganized. Without proper labeling and categorization tools, users struggle to find trustworthy content among hundreds of similar-looking items.  
 
-## The Solution​
+## The Solution
 **Tags** help you efficiently categorize the analytics content, allowing users to quickly discover related items through meaningful categories and labels.
 
 ## Benefits
@@ -20,4 +20,4 @@ As organizations create more reports and dashboards in Holistics, their analytic
 - **Improved content discovery**: Quickly find relevant reports and dashboards using tags and filters
 
 ## Documentation
-[Tags](/docs/find-organize/tags)
+For more information, please refer to our public docs: [Tags](/docs/find-organize/tags)
