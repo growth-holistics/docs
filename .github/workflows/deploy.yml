@@ -63,7 +63,6 @@ jobs:
       group: docs-build-and-publish-docker
       cancel-in-progress: true
     needs: [build, lint, check_http_string]
-    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
     environment: production
     env:
       CI_REGISTRY_IMAGE: registry.gitlab.com/holistics/holistics-docs
@@ -98,17 +97,20 @@ jobs:
 
       - name: Checkout release branch
         uses: actions/checkout@v4
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
         with:
           ref: release
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
       - name: Update k8s versions file
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
         run: |
           # Update the image tag in k8s/versions.yml
           sed -i "s|tag: .*|tag: ${{ github.sha }}|" k8s/versions.yml
 
       - name: Commit and push updated versions to release branch
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
         run: |
           git config --local user.email "devops@holistics.io"
           git config --local user.name "Holistics DevOps"
