@@ -537,6 +537,7 @@ module.exports = {
             "docs/access-control/date-based-access-control",
             "docs/restrict-access-by-ip",
             "guides/using-user-attributes-in-aml",
+            "docs/access-control/custom-access-request-page",
           ],
         },
       ]
@@ -799,7 +800,6 @@ module.exports = {
             "docs/enterprise-features",
             "docs/admin/default-configurations",
             "docs/account-setting",
-            "docs/admin/custom-403-page",
           ],
         },
         {
