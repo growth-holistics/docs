@@ -31,9 +31,6 @@ This helps streamline the access request process and reduce the number of adhoc 
 ### The "Request Access" Button
 This is what most teams use. User can't see a dashboard? They click a button, fill out a form, done. You get notified and can approve it.
 
-### "Contact the Right Team" 
-Different dashboards, different owners. Finance owns the revenue dashboard? Show the finance team's contact. Sales owns pipeline metrics? Show sales-ops. No more playing telephone.
-
 ### "Here's How to Get Access"
 Some companies have specific processes - maybe you need to complete data training first, or submit a ticket through ServiceNow. Link directly to those resources so users can help themselves.
 
@@ -432,10 +429,9 @@ Some form services get confused by special characters in URLs. If your form isn'
 - All the variables listed above
 
 ### You can't use:
-- JavaScript (security reasons)
-- Form inputs or buttons (use links instead)
-- External CSS files
-- iframes
+- External JavaScript sources or inline scripts (security limitations)
+- External CSS links or files
+- Form inputs or buttons (links only)
 
 **Important:** All links must include `target="_top"` to navigate properly:
 
