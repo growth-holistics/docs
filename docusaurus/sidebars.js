@@ -267,7 +267,8 @@ module.exports = {
             "as-code/amql/metrics-by-example"
           ]
         },
-        'docs/data-exploration',
+        { type: "doc", id: "docs/csv-googlesheets-models" },
+        { type: "doc", id:'docs/data-exploration' },
         {
           type: "category",
           label: "Build Dashboards",
