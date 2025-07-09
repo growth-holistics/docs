@@ -48,77 +48,314 @@ That's it. Next time someone hits a restricted dashboard, they'll see your custo
 
 ## Ready-to-Use Templates
 
-### Template 1: Simple "Request Access" Button
+### Template 1: "Request Access" Button
 
-Just want to send users to a form? Here's the simplest version:
+<div class="tabs-wrapper-padding">
 
-```html
-<div style="font-family: -apple-system, system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px;">
-  <div style="background: white; border-radius: 8px; padding: 40px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-    <h1 style="color: #d32f2f; margin: 0 0 20px; font-size: 48px;">Access Required</h1>
-    
-    <p style="color: #666; font-size: 18px; line-height: 1.6; margin-bottom: 30px;">
-      Hi {{ USER_NAME }}, you need permission to view this dashboard.
-    </p>
-    
-    <div style="background: #f5f5f5; border-left: 4px solid #2196F3; padding: 15px; margin-bottom: 30px;">
-      <strong>Dashboard:</strong> {{ CURRENT_PATH }}<br>
-      <strong>Your email:</strong> {{ USER_EMAIL }}
-    </div>
-    
-    <a href="https://forms.gle/YOUR_FORM_ID?entry.123456={{ USER_EMAIL }}&entry.789012={{ USER_NAME }}&entry.345678={{ CURRENT_URL }}" 
-       target="_top"
-       style="display: inline-block; background: #2196F3; color: white; padding: 12px 30px; text-decoration: none; border-radius: 4px; font-weight: 500;">
-      Request Access
-    </a>
-    
-    <p style="color: #999; font-size: 14px; margin-top: 30px;">
-      Questions? Reach out to your admin or check our <a href="/help" target="_top">help docs</a>.
-    </p>
-  </div>
-</div>
-```
+<Tabs defaultValue="preview"
+values={[
+  {label: "Preview", value: 'preview'},
+  {label: "HTML Code", value: 'code'}
+]}>
 
-### Template 2: "Who Do I Contact?"
-
-Got different teams owning different dashboards? Show users exactly who to reach out to:
+<TabItem value="code">
 
 ```html
-<div style="font-family: -apple-system, system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 20px;">
-  <div style="text-align: center; margin-bottom: 40px;">
-    <h1 style="color: #333; font-size: 72px; margin: 0;">403</h1>
-    <p style="color: #666; font-size: 20px;">This {{ TENANT_NAME }} dashboard requires special permissions</p>
-  </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>403 - Access Forbidden</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+  background: #f5f5f5;
+  color: #374151;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+}
+
+.main-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 73px);
+  padding: 24px;
+}
+
+.container {
+  max-width: 520px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+/* Modal Header */
+.modal-header {
+  padding: 24px 24px 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+}
+
+.error-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.error-message {
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Modal Body */
+.modal-body {
+  padding: 24px;
+}
+
+.info-section {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.info-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.info-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.info-item {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  font-size: 14px;
+  align-items: start;
+}
+
+.info-label {
+  color: #6b7280;
+  font-weight: 400;
+  text-align: left;
+}
+
+.info-value {
+  color: #111827;
+  word-break: break-all;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+
+/* Modal Footer */
+.modal-footer {
+  padding: 16px 24px 24px 24px;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dashboard-button {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  color: #374151;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.dashboard-button:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.request-button {
+  display: inline-flex;
+  align-items: center;
+  background: #3b82f6;
+  color: #ffffff;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  min-height: 28px;
+}
+
+.request-button:hover {
+  background: #2563eb;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    height: 28px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .modal-header {
+    padding: 20px 20px 16px 20px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-footer {
+    padding: 16px 20px 20px 20px;
+    flex-direction: column;
+  }
+
+  .error-title {
+    font-size: 16px;
+  }
+
+  .info-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .info-label {
+    font-size: 13px;
+  }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <img src="https://media.holistics.io/ef25c515-holistics-logo-colored.svg" alt="Holistics" class="logo">
+  </nav>
   
-  <div style="background: white; border-radius: 8px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-    <h2 style="color: #333; margin-bottom: 20px;">Who to Contact</h2>
-    
-    <div style="border: 1px solid #e0e0e0; border-radius: 4px; padding: 20px; margin-bottom: 15px;">
-      <h3 style="color: #2196F3; margin: 0 0 10px;">📊 Finance Dashboards</h3>
-      <p style="margin: 5px 0;">Contact: finance-data@company.com</p>
-      <p style="margin: 5px 0; color: #666;">For: Revenue, costs, budgeting dashboards</p>
-    </div>
-    
-    <div style="border: 1px solid #e0e0e0; border-radius: 4px; padding: 20px; margin-bottom: 15px;">
-      <h3 style="color: #4CAF50; margin: 0 0 10px;">💼 Sales Dashboards</h3>
-      <p style="margin: 5px 0;">Contact: sales-ops@company.com</p>
-      <p style="margin: 5px 0; color: #666;">For: Pipeline, quotas, territory dashboards</p>
-    </div>
-    
-    <div style="border: 1px solid #e0e0e0; border-radius: 4px; padding: 20px;">
-      <h3 style="color: #FF9800; margin: 0 0 10px;">👥 HR Dashboards</h3>
-      <p style="margin: 5px 0;">Contact: people-analytics@company.com</p>
-      <p style="margin: 5px 0; color: #666;">For: Headcount, compensation, engagement dashboards</p>
-    </div>
-    
-    <div style="background: #f0f7ff; padding: 15px; margin-top: 20px; border-radius: 4px;">
-      <strong>Include in your request:</strong> Dashboard URL ({{ CURRENT_URL }})
+  <div class="main-content">
+    <div class="container">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h1 class="error-title">403 - Access Forbidden</h1>
+        <p class="error-message">
+          You don't have permission to access this resource. Please request access to continue.
+        </p>
+      </div>
+      
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="info-section">
+          <h2 class="info-title">Request Details</h2>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">User:</span>
+              <span class="info-value">{{USER_NAME}}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Email:</span>
+              <span class="info-value">{{USER_EMAIL}}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Company:</span>
+              <span class="info-value">{{TENANT_NAME}}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Path:</span>
+              <span class="info-value">{{CURRENT_PATH}}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Host:</span>
+              <span class="info-value">{{CURRENT_HOST}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <a href="/dashboards" target="_top" class="dashboard-button">
+          Back to Dashboard
+        </a>
+        <a href="" target="_top" class="request-button">
+          Request Access
+        </a>
+      </div>
     </div>
   </div>
-</div>
+</body>
+</html>
 ```
 
-### Template 3: Connecting to Form Services
+</TabItem>
+
+<TabItem value="preview">
+
+![403 template preview](https://media.holistics.io/18710772-403-template-demo.png)
+
+</TabItem>
+
+</Tabs>
+
+</div>
+
+Remember to replace the link in the Request Access button with the link to your form
+```html
+<a href="link-to-your-form" target="_top" class="request-button">
+  Request Access
+</a>
+```
+
+
+### Template 2: Connecting to Form Services
 
 Want to pre-fill the user's info in your form? Here's how to set that up with different services:
 
