@@ -42,7 +42,7 @@ info:
     Below is the API subdomain corresponding with data center's region.
 
 
-    |Region                | URL                                | 
+    |Region                | URL                                |
 
     |----------------------|------------------------------------|
 
@@ -92,7 +92,7 @@ info:
 
     ```bash
 
-    curl -X POST \
+    curl -X GET \
       -H "Accept:application/json" \
       -H "Content-Type:application/json" \
       -H "X-Holistics-Key:$your_api_key" \
@@ -658,6 +658,7 @@ components:
           properties:
             title:
               type: string
+              nullable: true
               description: >-
                 Email subject. In default, source title will be used if title is
                 not available. Dynamic title:
@@ -805,6 +806,9 @@ components:
         id:
           type: integer
           description: Unique Data Schedule identifier.
+        title:
+          type: string
+          nullable: true
         source_type:
           type: string
           enum:
@@ -1605,6 +1609,13 @@ components:
       required:
         - dynamic_filter_id
         - condition
+    DashboardCategory:
+      type: string
+      description: The category type to place the dashboard in
+      enum:
+        - ReportCategory
+        - EmbedOrgWorkspace
+        - EmbedPersonalWorkspace
     Job:
       type: object
       allOf:
@@ -1629,7 +1640,7 @@ components:
             data_source_stats:
               description: >
                 Data Source statistics collected when running queries in this
-                Job.  
+                Job.
 
 
                 Note: Only available in Jobs which run queries on Data Sources
@@ -1710,14 +1721,16 @@ components:
           enum:
             - success
         error:
-          type: 'null'
+          type: string
+          description: The error value will always be null
+          nullable: true
         result:
           type: object
           discriminator:
             propertyName: type
             mapping:
-              SubmitPublishJobResult: '#/components/schemas/SubmitDeployResult'
-              SubmitValidateJobResult: '#/components/schemas/SubmitValidateResult'
+              AmlStudio::Publish.call: '#/components/schemas/SubmitDeployResult'
+              AmlStudio::RemoteObjectValidation.call: '#/components/schemas/SubmitValidateResult'
           oneOf:
             - $ref: '#/components/schemas/SubmitDeployResult'
             - $ref: '#/components/schemas/SubmitValidateResult'
@@ -1738,7 +1751,9 @@ components:
           type: string
           nullable: true
         result:
-          type: 'null'
+          description: The result value will always be null
+          type: object
+          nullable: true
     SuccessDeploy:
       type: object
       properties:
@@ -1885,7 +1900,7 @@ components:
         type:
           type: string
           enum:
-            - SubmitPublishJobResult
+            - AmlStudio::Publish.call
         data:
           type: object
           discriminator:
@@ -1921,7 +1936,7 @@ components:
         type:
           type: string
           enum:
-            - SubmitPublishJobResult
+            - AmlStudio::RemoteObjectValidation.call
         data:
           type: object
           discriminator:
@@ -2235,17 +2250,23 @@ components:
         data_source_id:
           type: integer
         source_model_id:
-          type: integer
+          oneOf:
+            - type: string
+            - type: integer
           nullable: true
         dest_model_id:
-          type: integer
+          oneOf:
+            - type: string
+            - type: integer
           nullable: true
         source_model:
           type: object
           nullable: true
           properties:
             id:
-              type: integer
+              oneOf:
+                - type: string
+                - type: integer
               nullable: true
             name:
               type: string
@@ -2254,7 +2275,9 @@ components:
           nullable: true
           properties:
             id:
-              type: integer
+              oneOf:
+                - type: string
+                - type: integer
               nullable: true
             name:
               type: string
@@ -2700,6 +2723,27 @@ components:
               - subject_id
       required:
         - user_attribute_entries
+    ProjectEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the event
+        event_type:
+          type: string
+          description: Type of the event
+        data:
+          type: object
+          description: Event-specific data payload
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the event was created
+      required:
+        - id
+        - event_type
+        - data
+        - created_at
     RowBasedPermissionRule:
       type: object
       properties:
@@ -2780,6 +2824,163 @@ components:
             - canvas
         data:
           type: object
+    Agent:
+      type: object
+      properties:
+        _name:
+          type: string
+          enum:
+            - phoebe
+            - docsearch
+            - meg
+            - aqua
+            - scout
+            - suga_commit_message
+            - suga_dataset_description
+      required:
+        - _name
+    AgentPhoebe:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            viz_setting:
+              type: object
+              nullable: true
+            dataset_id:
+              anyOf:
+                - type: string
+                - type: integer
+            dataset_aml_binding:
+              type: object
+              nullable: true
+            project_id:
+              type: integer
+              nullable: true
+        - $ref: '#/components/schemas/Agent'
+    AgentDocsearch:
+      type: object
+      allOf:
+        - type: object
+          properties: {}
+        - $ref: '#/components/schemas/Agent'
+    AgentMeg:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            aml_binding:
+              type: object
+              nullable: true
+            project_id:
+              type: integer
+              nullable: true
+            field_descriptions:
+              type: object
+              additionalProperties:
+                type: string
+              nullable: true
+        - $ref: '#/components/schemas/Agent'
+    AgentScout:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            text_before_cursor:
+              type: string
+            text_after_cursor:
+              type: string
+            models:
+              type: array
+              items:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  data_source_name:
+                    type: string
+                  dimensions:
+                    type: array
+                    items:
+                      type: string
+        - $ref: '#/components/schemas/Agent'
+    AgentSugaCommitMessage:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            git_diffs:
+              type: string
+            project_id:
+              type: number
+            current_commit_message:
+              type: string
+          required:
+            - git_diffs
+            - project_id
+        - $ref: '#/components/schemas/Agent'
+    AgentSugaDatasetDescription:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            aml_binding:
+              type: object
+              nullable: true
+            project_id:
+              type: integer
+            dataset_description:
+              type: string
+        - $ref: '#/components/schemas/Agent'
+    Answer:
+      type: object
+      properties:
+        answer:
+          type: string
+      required:
+        - answer
+    SecretProvider:
+      type: string
+      enum:
+        - openai
+    BaseSecret:
+      type: object
+      properties:
+        id:
+          type: number
+          readOnly: true
+        provider:
+          $ref: '#/components/schemas/SecretProvider'
+        status:
+          type: string
+          enum:
+            - active
+            - inactive
+      required:
+        - provider
+    OpenAISecret:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            content:
+              type: object
+              properties:
+                api_key:
+                  type: string
+                  nullable: true
+        - $ref: '#/components/schemas/BaseSecret'
+    Secret:
+      type: object
+      properties:
+        secret:
+          type: object
+          oneOf:
+            - $ref: '#/components/schemas/OpenAISecret'
+          discriminator:
+            propertyName: provider
+            mapping:
+              openai: '#/components/schemas/OpenAISecret'
   parameters:
     Before:
       name: before
@@ -2802,6 +3003,12 @@ components:
         default: 20
         minimum: 1
         maximum: 100
+    SearchTerm:
+      name: search_term
+      in: query
+      description: Search records by its name, title...
+      schema:
+        type: string
     IntResourceId:
       name: id
       in: path
@@ -2818,12 +3025,6 @@ components:
         anyOf:
           - type: string
           - type: integer
-    SearchTerm:
-      name: search_term
-      in: query
-      description: Search records by its name, title...
-      schema:
-        type: string
     EmailAttribute:
       name: email
       in: query
@@ -2857,10 +3058,10 @@ components:
             $ref: '#/components/schemas/BaseError'
     AsyncResult:
       description: >-
-        Async result.  
+        Async result.
 
         The operation will be executed asynchronously in a Job. You can check
-        Job status using [Jobs APIs](#tag/Jobs). 
+        Job status using [Jobs APIs](#tag/Jobs).
       content:
         application/json:
           schema:
@@ -2918,6 +3119,17 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/RecordError'
+    AiAnswerOrAsyncResult:
+      description: >-
+        Will return AI answer immediately, else create job to do the action and
+        return job's status. This is based on params skip_job
+      content:
+        application/json:
+          schema:
+            type: object
+            oneOf:
+              - $ref: '#/components/schemas/AsyncResult'
+              - $ref: '#/components/schemas/Answer'
   examples:
     DataScheduleEmailDest:
       value:
@@ -3026,6 +3238,20 @@ paths:
         - $ref: '#/components/parameters/Before'
         - $ref: '#/components/parameters/After'
         - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/SearchTerm'
+        - name: sort
+          in: query
+          description: Sort order for the records.
+          schema:
+            type: string
+            enum:
+              - id_asc
+              - id_desc
+              - title_asc
+              - title_desc
+              - destination_asc
+              - destination_desc
+            default: id_asc
         - name: dest_type
           in: query
           description: Filter by destination type.
@@ -3133,10 +3359,27 @@ paths:
                 $ref: '#/components/schemas/Message'
   /data_schedules/submit_execute:
     post:
-      operationId: DataSchedules_SubmitExecute
-      summary: Execute a Data Schedule
+      operationId: DataSchedules_SubmitExecuteTest
+      summary: Execute a Test Data Schedule
       tags:
         - Data Schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                test_data_schedule:
+                  allOf:
+                    - $ref: '#/components/schemas/DataSchedule'
+                    - type: object
+                      properties:
+                        id:
+                          nullable: true
+                          type: integer
+                          description: Unique Data Schedule identifier.
+              required:
+                - test_data_schedule
       responses:
         '200':
           $ref: '#/components/responses/AsyncResult'
@@ -3343,6 +3586,105 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /dashboards/list_metadata:
+    get:
+      operationId: Dashboards_ListMetadata
+      summary: List all dashboards metadata
+      tags:
+        - Dashboards
+      parameters:
+        - name: version
+          in: query
+          description: filtered by dashboard version
+          schema:
+            oneOf:
+              - type: integer
+                nullable: true
+              - type: array
+                items:
+                  type: integer
+        - name: permission_action
+          in: query
+          description: filtered by dashboard permission, default is read
+          schema:
+            type: string
+            enum:
+              - create
+              - read
+              - update
+              - destroy
+            default: read
+      responses:
+        '200':
+          description: List of Dashboards metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dashboards_metadata:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: dashboard id
+                        title:
+                          type: string
+                          description: dashboard title
+                        uname:
+                          type: string
+                          description: dashboard unique name
+                          nullable: true
+                        project_id:
+                          type: integer
+                          description: project id of AML dashboard
+                          nullable: true
+                        version:
+                          type: integer
+                          description: dashboard version
+  /dashboards/{id}/clone_canvas_dashboard:
+    post:
+      operationId: Dashboards_CloneCanvasDashboard
+      summary: Clone a canvas dashboard
+      tags:
+        - Dashboards
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID of the dashboard to clone
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category_type:
+                  $ref: '#/components/schemas/DashboardCategory'
+                category_id:
+                  type: integer
+                  description: The category ID to place the cloned dashboard in
+                  nullable: true
+                new_uname:
+                  type: string
+                  description: New unique name for the cloned dashboard
+                new_title:
+                  type: string
+                  description: New title for the cloned dashboard
+              required:
+                - category_type
+                - new_uname
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /dashboard_widgets/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -3445,9 +3787,9 @@ paths:
           in: query
           description: >
             IDs of the Jobs that you want to list. Non-existent IDs will be
-            ignored.  
+            ignored.
 
-            Limit: 100  
+            Limit: 100
 
             Example: `ids[]=1&ids[]=2&ids[]=3`
           schema:
@@ -3542,6 +3884,21 @@ paths:
     get:
       operationId: Jobs_GetResult
       summary: Get Job result
+      description: >
+        Fetch the result data of a Job.
+
+        <br/>
+
+        <br/>
+
+        Notes:
+
+        * To check job info and status, use <a
+        href='#tag/Jobs/operation/Jobs_Get'>GET /jobs/{id} </a>.
+
+        * To download the result of an export job, use <a
+        href='#tag/Exports/operation/Exports_Download'>GET
+        /exports/download</a>.
       x-holistics-internal: false
       tags:
         - Jobs
@@ -3568,7 +3925,7 @@ paths:
           description: >2-
              Successful Response. You will be redirected to the exported file's secured URL on Amazon S3.
             Note that the response content type depends on your exported file.
-            `text/csv` below is just an example. 
+            `text/csv` below is just an example.
           content:
             text/csv:
               schema:
@@ -5268,6 +5625,55 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /git_webhooks/github_event:
+    post:
+      operationId: GitWebhooks_GithubEvent
+      summary: Process GitHub webhook events
+      description: >-
+        Endpoint for receiving GitHub webhook events related to pull requests
+        and push events. Used for AmlStudio PR workflow integration.
+      tags:
+        - Webhook
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: GitHub webhook payload containing event data
+      parameters:
+        - in: header
+          name: X-GitHub-Event
+          required: true
+          schema:
+            type: string
+            enum:
+              - pull_request
+              - push
+              - ping
+          description: The type of event that triggered the webhook
+        - in: header
+          name: X-GitHub-Hook-ID
+          required: true
+          schema:
+            type: string
+          description: The ID of the webhook that triggered the request
+        - in: header
+          name: X-Hub-Signature-256
+          required: true
+          schema:
+            type: string
+          description: The HMAC hex digest of the payload, used for verification
+      responses:
+        '200':
+          description: Event processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
 tags:
   - name: Errors
     description: >
@@ -5346,7 +5752,7 @@ tags:
       the table below:
 
 
-      |    Level      |  Quota   |                
+      |    Level      |  Quota   |
       Note                                    |
 
       |---------------|----------|---------------------------------------------------------|
@@ -5418,12 +5824,12 @@ tags:
   - name: Jobs
     description: >-
       Async (asynchronous) operations are operations that are executed within a
-      background Job.  
+      background Job.
 
       If an API endpoint triggers an async operation, it will return an
-      AsyncResult response containing the background Job info.  
+      AsyncResult response containing the background Job info.
 
-      You can use the bellow APIs to poll for the updated Job status.  
+      You can use the bellow APIs to poll for the updated Job status.
   - name: Development
     description: Development APIs
   - name: Dashboards
@@ -5461,3 +5867,6 @@ tags:
     description: Data Model Persistences
   - name: Embed
     description: Embedded Analytics
+  - name: Taggings
+    x-holistics-internal: true
+    description: Tags

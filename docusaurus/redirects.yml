@@ -881,9 +881,6 @@ redirects:
   - src: /docs/charts/test
     dst: /docs/visualizations
 
-  # 2024-05
-  - src: /as-code/canvas-dashboard/page-themes
-    dst: /as-code/canvas-dashboard/dashboard-themes
 
   # Jun 2024: Embedded Analytics section update
   - src: /docs/embedded-analytics/filter-display-settings
@@ -1116,9 +1113,6 @@ redirects:
   - src: /as-code/canvas-dashboard/interact-with-canvas-dashboard
     dst: /docs/canvas-dashboard/interact-with-canvas-dashboard
 
-  - src: /as-code/canvas-dashboard/dashboard-themes
-    dst: /docs/canvas-dashboard/dashboard-themes
-
   - src: /as-code/canvas-dashboard/reusable-components
     dst: /docs/canvas-dashboard/reusable-components
 
@@ -1232,12 +1226,6 @@ redirects:
   - src: /docs/two-factor-authentication-enforcement
     dst: /docs/two-factor-authentication#enforcement
 
-  # Dec 25, 2024: Redirect to the correct dashboard themes doc
-  - src: /docs/canvas-dashboard/dashboard-themes
-    dst: /docs/canvas-dashboard/themes/dashboard-themes
-
-  - src: /docs/canvas-dashboard/guides/use-custom-fonts
-    dst: /docs/canvas-dashboard/themes/use-custom-fonts
 
   # Jan 09, 2025: Canvas docs. Redirect old 'in-modeling' doc to 'in-development' doc
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/in-modeling
@@ -1377,11 +1365,25 @@ redirects:
     dst: /docs/dashboards/
 
 
+  # 2024-05
+  # Dec 25, 2024: Redirect to the correct dashboard themes doc
   # Jun 17, 2025: Redirect to the correct dashboard themes doc
+  - src: /as-code/canvas-dashboard/dashboard-themes
+    dst: /docs/dashboards/themes/
+  - src: /as-code/canvas-dashboard/page-themes
+    dst: /docs/dashboards/themes/
+  - src: /docs/canvas-dashboard/dashboard-themes
+    dst: /docs/dashboards/themes/
   - src: /docs/canvas-dashboard/themes/dashboard-themes
-    dst: /docs/dashboards/themes/index
+    dst: /docs/dashboards/themes/
+  - src: /docs/dashboards/themes/index
+    dst: /docs/dashboards/themes/
+
+  - src: /docs/canvas-dashboard/guides/use-custom-fonts
+    dst: /docs/dashboards/themes/use-custom-fonts
   - src: /docs/canvas-dashboard/themes/use-custom-fonts
     dst: /docs/dashboards/themes/use-custom-fonts
+
 
   - src: /docs/embedded-analytics/single-dashboard/intro
     dst: /docs/embedded-analytics/single-dashboard/

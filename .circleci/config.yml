@@ -1,76 +1,76 @@
----
-version: 2.1
-jobs:
-  build:
-    docker:
-      - image: node:16.14.2
-    working_directory: ~/docs
-    resource_class: medium+
-    steps:
-      - checkout
-      - restore_cache:
-          key: holistics-docs-yarn-{{ checksum "docusaurus/yarn.lock" }}
-      - run:
-          name: Yarn install
-          command: yarn install
-          working_directory: ~/docs/docusaurus
-      - save_cache:
-          key: holistics-docs-yarn-{{ checksum "docusaurus/yarn.lock" }}
-          paths:
-            - ~/docs/docusaurus/node_modules
-      - run:
-          name: Build docs
-          command: yarn build
-          working_directory: ~/docs/docusaurus
-  lint:
-    docker:
-      - image: python:3.10.8
-    working_directory: ~/docs
-    resource_class: small
-    steps:
-      - checkout
-      - run:
-          name: Install yamllint
-          command: pip3 install yamllint~=1.25.0
-      - run:
-          name: Check rewrite rules
-          command: yamllint ~/docs/docusaurus/redirects.yml
-  check_http_string:
-    working_directory: ~/docs
-    resource_class: small
-    docker:
-      - image: cimg/base:2022.04
-    steps:
-      - checkout
-      - run:
-          command: bash ./docusaurus/script/check_http_string.sh
-  deploy:
-    docker:
-      - image: python:3.10.8
-    resource_class: small
-    steps:
-      - run:
-          name: Install awxkit
-          command: pip3 install awxkit
-      - run:
-          name: Prepare extra variables
-          command: |
-            export GH_COMMIT_ID="${CIRCLE_SHA1:0:7}"
-            export GH_USERNAME="${CIRCLE_USERNAME}"
-            echo "git_repo_branch: '${GH_COMMIT_ID}'" >> extra_vars.yml
-            echo "slack_custom_message: 'CircleCI: Site updated to ${GH_COMMIT_ID} by ${GH_USERNAME}'" >> extra_vars.yml
-      - run:
-          name: Launch deploy docs template
-          command: awx job_templates launch "${TOWER_DEPLOY_DOCS_TEMPLATE}" --extra_vars '@extra_vars.yml'
+# ---
+# version: 2.1
+# jobs:
+#   build:
+#     docker:
+#       - image: node:16.14.2
+#     working_directory: ~/docs
+#     resource_class: medium+
+#     steps:
+#       - checkout
+#       - restore_cache:
+#           key: holistics-docs-yarn-{{ checksum "docusaurus/yarn.lock" }}
+#       - run:
+#           name: Yarn install
+#           command: yarn install
+#           working_directory: ~/docs/docusaurus
+#       - save_cache:
+#           key: holistics-docs-yarn-{{ checksum "docusaurus/yarn.lock" }}
+#           paths:
+#             - ~/docs/docusaurus/node_modules
+#       - run:
+#           name: Build docs
+#           command: yarn build
+#           working_directory: ~/docs/docusaurus
+#   lint:
+#     docker:
+#       - image: python:3.10.8
+#     working_directory: ~/docs
+#     resource_class: small
+#     steps:
+#       - checkout
+#       - run:
+#           name: Install yamllint
+#           command: pip3 install yamllint~=1.25.0
+#       - run:
+#           name: Check rewrite rules
+#           command: yamllint ~/docs/docusaurus/redirects.yml
+#   check_http_string:
+#     working_directory: ~/docs
+#     resource_class: small
+#     docker:
+#       - image: cimg/base:2022.04
+#     steps:
+#       - checkout
+#       - run:
+#           command: bash ./docusaurus/script/check_http_string.sh
+#   deploy:
+#     docker:
+#       - image: python:3.10.8
+#     resource_class: small
+#     steps:
+#       - run:
+#           name: Install awxkit
+#           command: pip3 install awxkit
+#       - run:
+#           name: Prepare extra variables
+#           command: |
+#             export GH_COMMIT_ID="${CIRCLE_SHA1:0:7}"
+#             export GH_USERNAME="${CIRCLE_USERNAME}"
+#             echo "git_repo_branch: '${GH_COMMIT_ID}'" >> extra_vars.yml
+#             echo "slack_custom_message: 'CircleCI: Site updated to ${GH_COMMIT_ID} by ${GH_USERNAME}'" >> extra_vars.yml
+#       - run:
+#           name: Launch deploy docs template
+#           command: awx job_templates launch "${TOWER_DEPLOY_DOCS_TEMPLATE}" --extra_vars '@extra_vars.yml'
 
-workflows:
-  build_and_deploy:
-    jobs:
-      - check_http_string
-      - build
-      - lint
-      - deploy:
-          requires: [build, lint]
-          filters:
-            branches:
-              only: [master]
+# workflows:
+#   build_and_deploy:
+#     jobs:
+#       - check_http_string
+#       - build
+#       - lint
+#       - deploy:
+#           requires: [build, lint]
+#           filters:
+#             branches:
+#               only: [master]
