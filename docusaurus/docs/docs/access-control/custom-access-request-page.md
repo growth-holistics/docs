@@ -19,12 +19,6 @@ Instead of users hitting a wall, you can:
 - **Give them next steps** - Link to your wiki, ticket system, or training docs  
 - **Pre-fill their info** - Their name, email, and the dashboard they need are already filled in
 
-This helps streamline the access request process and reduce the number of adhoc Slack messages.
-
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/6p6NgzAdwJQ?si=Y0__M2OPb_fO5NPF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
-
 
 ## Common Use Cases
 
