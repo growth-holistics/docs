@@ -60,7 +60,7 @@ jobs:
   build_and_publish_docker:
     runs-on: blacksmith-4vcpu-ubuntu-2404
     concurrency:
-      group: docs-build-and-publish-docker
+      group: docs-build-and-publish-docker-${{ github.ref }}
       cancel-in-progress: true
     needs: [build, lint, check_http_string]
     env:
