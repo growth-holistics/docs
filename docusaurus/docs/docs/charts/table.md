@@ -58,12 +58,14 @@ Custom table styles applied here will override any table theme styles defined in
 :::
 
 ### Configuration
-![](https://media.holistics.io/qdgsjc-Table---Configuration.png)
+<img src="https://media.holistics.io/657065e5-Text-wrap---Table.png" width="30%" alt="Table configuration" />
 
 
 - **Pagination Size:** Define the number of rows displayed per page in the table.
 - **Row Number:** Display the row number at the beginning of each table row.
-- **Text Wrap:** Wrap text in long-content cell. We recommend disabling this option for better performance.
+- **Text Wrap:** Wrap text in long-content cell. For optimal performance, we recommend keeping these options disabled.
+    - **Wrap header text:** Wraps text in column headers.
+    - **Wrap cell text:** Wraps text in data cells.
 - **Column Freeze:** Specify the number of columns to freeze from the left, including [hidden columns](/docs/charts/table#show--hide-columns), while excluding the Row Number column. 
 
 ### Conditional Formatting
