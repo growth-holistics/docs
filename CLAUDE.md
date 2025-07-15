@@ -142,7 +142,7 @@ Supports multiple languages including custom `aml` syntax:
 ## CI/CD Pipeline
 
 CircleCI runs 4 jobs on every commit:
-1. **check_http_string** - Ensures HTTPS usage (no http:// URLs)
+1. **check_http_string** - Ensures HTTPS usage (no http URLs)
 2. **build** - Verifies documentation builds successfully
 3. **lint** - Validates redirects.yml syntax
 4. **deploy** - Deploys to production (master branch only)
