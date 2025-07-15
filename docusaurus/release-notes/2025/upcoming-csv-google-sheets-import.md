@@ -33,3 +33,7 @@ We're working on seamless CSV and Google Sheets import that drops your data dire
 Your data stays in your own infrastructure, gets proper validation and configuration. You can also re-upload your source file to keep things fresh. From raw file to actionable insights in a minute.
 
 **Want early access?** Reach out to us via a support ticket!
+
+:::info Want early access?
+Let us know via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
+:::
