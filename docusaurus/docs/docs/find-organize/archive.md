@@ -20,7 +20,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 <img src="https://media.holistics.io/a5b39f15-docs-archive-thumbnail.png" alt = "Archive feature thumbnail" />
 
-## High-level mechanism
+## High-level concept
 
 Content Archiving is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you will use your existing tag (or create a new one) and designate it as **archive tag**.
 
@@ -41,7 +41,7 @@ Once a tag is marked as archived, the following happens to all objects associate
 
 ## How-to
 
-### Configure archive tag
+### Configure an archive tag
 
 As an admin, you can designate a tag as an **archive tag** in **Admin Settings > Endorsement & Archive**.
 
@@ -55,16 +55,20 @@ To archive an object, simply add the archive tag to this object.
 
 ### Manage archived objects
 
-Admins and analysts can manage all archived objects through the dedicated **Archives** page in **Reporting**.
+Admins and analysts can manage all archived objects through a dedicated **Archives** page in **Reporting**.
 
-Since Archive feature is powered by [**tagging system**](/docs/find-organize/tags), you can also view all associated objects with archive tag in `tags.aml` file. 
+Since the Archive feature is powered by the tagging system, you can also view all associated objects with the archive tag in the `tags.aml` file. 
 
 <img src="https://media.holistics.io/ea003a43-docs-content-endorsement-archived-item-list.png" alt = "Managing archived objects" />
 
+:::info
+- On Reporting, dashboards can only be archived, unarchived, or deleted if **Edit on Reporting** settings is enabled.
+- Otherwise, all changes — including for datasets and models — must be made in **Development**.
+:::
 #### Unarchiving items
-You can unarchive an object by removing the archive tag from it, or click “**Unarchive**” button.
+You can unarchive an object by removing the archive tag from it, or clicking the **Unarchive** button.
 
-Unarchiving an item automatically shows it back to its original location, and removes it from the Archive section. Then, all automated features (auto-run, schedules, alerts) become available again. 
+Unarchiving an item automatically shows it back to its original location and removes it from the Archive section. Then, all automated features (auto-run, schedules, alerts) become available again. 
 
 #### Deleting archived items
 
@@ -90,3 +94,23 @@ When you delete the archive tag from the `tags.aml` file, it is permanently remo
 
 - All items that had this tag will lose both the tag itself and its archive status. All related functions such as data schedule and alert will resume to work normally.
 - Your system will no longer have an active archive tag. To re-establish this function, you will need to designate another existing tag as archive.
+
+#### 3. What happened when I renamed an archive tag?
+Renaming affects both the items tagged and the behavior tied to the archive tag:
+
+- **Case 1: Renaming a tag → an archive tag:**
+    
+    Similar to [merging tags](/docs/find-organize/tags#merging-tags):
+    
+    - All items from the renamed tag will be reassigned to the archive tag.
+    - These items will now **inherit the [archive behavior](/docs/find-organize/archive#high-level-concept)**
+
+- **Case 2: Renaming an archive tag → any other name**
+    
+    This tag will **no longer** be the archive tag: All tagged items will be reassigned to the new name and will now **lose the [archive behavior](/docs/find-organize/archive#high-level-concept).** 
+     
+    To re-assign a new Archive tag, see [Configure an archive tag](/docs/find-organize/archive#configure-an-archive-tag).
+
+:::note
+A tag cannot be both [endorsed](/docs/find-organize/content-endorsement) and archive. If the tag is already in one category, it cannot be reassigned to the other without removing the first role.
+:::
