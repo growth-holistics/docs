@@ -112,7 +112,7 @@ Three complete examples with full AQL code:
 ## Step 4: Code Examples Format
 
 All code examples should use:
-```aql
+```aml
 // Comment explaining the example
 dimension example_name {
   model: model_name

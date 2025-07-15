@@ -14,6 +14,11 @@ This is the Holistics documentation repository built with Docusaurus 2. It conta
 - Docker + Nginx for production deployment
 - Github Actions for CI/CD
 
+## Writing Styles
+
+- Be conversational, make it sounds like humans instead of AI.
+- Supplement with examples when suitable/necessary.
+
 ## Essential Commands
 
 ### Development

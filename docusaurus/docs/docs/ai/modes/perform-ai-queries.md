@@ -12,7 +12,7 @@ This feature is **only available on Databricks and Snowflake** data platforms. T
 
 ## Introduction
 
-If your data warehouse includes SQL functions for generative AI models, you can use those functions directly in Holistics via our predefined AI functions.
+If your data warehouse includes **SQL functions for generative AI models**, you can call those AI functions directly in Holistics.
 
 When you perform an AI query, you call an AI model from your cloud data warehouse and run it on your database's columns, returning the output to Holistics. The AI processing happens entirely within your secure data warehouse environment, ensuring data privacy and compliance.
 
@@ -22,9 +22,9 @@ To use AI functions in Holistics, you'll need a connection to a supported data w
 
 Your database user will need the appropriate permissions to execute AI functions in your warehouse. This typically means having access to run the AI-specific SQL functions like `ai_complete()` in Snowflake or `ai_query()` in Databricks. If you're unsure about your permissions, try running a simple AI query directly in your warehouse first.
 
-Additionally, make sure your Holistics connection is configured with "Can use AI functions" enabled. You can check this in your connection settings, or ask your workspace admin to verify. The specific AI models available and their pricing will depend on your warehouse configuration and region - consult your data platform's documentation for the most current list of supported models.
-
 ## Available AI functions
+
+These are the AI functions available in Holistics's AQL. Behind the scene, Holistics translate these into relevant SQL functions provided by the data warehouses.
 
 | Function | Description | Example Usage | Return Type |
 |----------|-------------|---------------|-------------|
@@ -64,7 +64,7 @@ This will classify each review as positive, negative, or neutral using AI.
 
 ### Customer Feedback Analysis
 
-Analyze customer reviews to understand sentiment and extract actionable insights.
+Let's look at an example that analyzes customer reviews to understand sentiment.
 
 ```aml
 // 1. Define the review model with AI enhancements
@@ -80,6 +80,7 @@ Model enhanced_reviews {
   dimension sentiment {
     type: 'text'
     definition: @aql
+// highlight-next-line
       ai_classify(review_text, 'positive', 'negative', 'neutral')
     ;;
   }
@@ -98,6 +99,7 @@ Model enhanced_reviews {
   dimension review_summary {
     type: 'text'
     definition: @aql
+// highlight-next-line
       ai_summarize(review_text)
     ;;
   }
@@ -105,10 +107,12 @@ Model enhanced_reviews {
   dimension mentioned_features {
     type: 'text'
     definition: @aql
+// highlight-start
       ai_query(
         'gpt-4',
         'List product features mentioned in this review (comma-separated): ' || review_text
       )
+// highlight-end
     ;;
   }
   
@@ -185,6 +189,7 @@ Model smart_products {
   dimension ai_category {
     type: 'text'
     definition: @aql
+// highlight-start
       ai_classify(
         description,
         'Electronics & Tech',
@@ -196,6 +201,7 @@ Model smart_products {
         'Toys & Games',
         'Food & Beverages'
       )
+// highlight-end
     ;;
   }
   
@@ -203,10 +209,12 @@ Model smart_products {
   dimension seo_description {
     type: 'text'
     definition: @aql
+// highlight-start
       ai_query(
         'gpt-4',
         'Write a 50-word SEO-optimized description for: ' || name || '. ' || description
       )
+// highlight-end
     ;;
   }
   
@@ -214,10 +222,12 @@ Model smart_products {
   dimension product_attributes {
     type: 'text'
     definition: @aql
+// highlight-start
       ai_query(
         'gpt-4',
         'Extract key attributes (size, color, material, etc.) as JSON from: ' || description
       )
+// highlight-end
     ;;
   }
   
@@ -225,6 +235,7 @@ Model smart_products {
   dimension similarity_to_featured {
     type: 'number'
     definition: @aql
+// highlight-next-line
       ai_similarity(description, '${featured_product_description}')
     ;;
   }
@@ -249,6 +260,7 @@ Model intelligent_tickets {
   dimension ticket_type {
     type: 'text'
     definition: @aql
+// highlight-start
       ai_classify(
         ticket_content,
         'bug',
@@ -257,6 +269,7 @@ Model intelligent_tickets {
         'account_issue',
         'performance_problem'
       )
+// highlight-end
     ;;
   }
   
@@ -264,6 +277,7 @@ Model intelligent_tickets {
   dimension urgency_level {
     type: 'text'
     definition: @aql
+// highlight-start
       ai_classify(
         ticket_content,
         'critical - system down',
@@ -271,6 +285,7 @@ Model intelligent_tickets {
         'medium - workflow blocked',
         'low - minor inconvenience'
       )
+// highlight-end
     ;;
   }
   
@@ -278,6 +293,7 @@ Model intelligent_tickets {
   dimension ticket_summary {
     type: 'text'
     definition: @aql
+// highlight-next-line
       ai_summarize(ticket_content)
     ;;
   }
@@ -286,10 +302,12 @@ Model intelligent_tickets {
   dimension affected_features {
     type: 'text'
     definition: @aql
+// highlight-start
       ai_query(
         'gpt-4',
         'List the product features or components mentioned in this ticket: ' || ticket_content
       )
+// highlight-end
     ;;
   }
   
@@ -297,10 +315,12 @@ Model intelligent_tickets {
   dimension suggested_resolution {
     type: 'text'
     definition: @aql
+// highlight-start
       ai_query(
         'gpt-4',
         'Based on this issue, suggest a brief resolution approach: ' || ticket_summary
       )
+// highlight-end
     ;;
   }
 }
