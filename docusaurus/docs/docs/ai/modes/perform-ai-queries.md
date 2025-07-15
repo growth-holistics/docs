@@ -329,6 +329,6 @@ Model intelligent_tickets {
 
 ## Next steps
 
-- Explore the [AI Functions Reference](/docs/as-code/reference/ai-functions) for detailed syntax
+- Explore the [AI Functions Reference](/as-code/reference/ai-functions) for detailed syntax
 - Join the [Holistics Community](https://community.holistics.io) to share use cases
 - Contact support for help with specific implementations
