@@ -15,6 +15,8 @@ Three foundational pillars enable Holistics to deliver reliable AI-assisted self
 2. **Analytics Query Language (AQL):** A composable, analytics-centric query language that’s built for AI reasoning. It allows AI to focus on generating high-level analytics logic instead of low-level execution details.
 3. **Analytics Definitions as Code:** Every analytics artifact is text-based code that enables AI to easily read existing definitions and generate new ones. Comes with built-in version control and governance.
 
+![AI Foundations](https://media.holistics.io/a2ba7b30-ai-foundations.png)
+
 ## Mechanism & key differentiation
 
 Unlike other natural-language BIs, which usually translate natural language directly to SQL, Holistics makes use of our own intermediary semantic query language called AQL (Analytical Query Language).
