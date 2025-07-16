@@ -28,10 +28,10 @@ These are the AI functions available in Holistics's AQL. Behind the scene, Holis
 
 | Function | Description | Example Usage | Return Type |
 |----------|-------------|---------------|-------------|
-| **ai_query()** | Query an AI model with custom prompts | `ai_query('gpt-4', 'Summarize this review: ' \|\| comment)` | Text |
-| **ai_classify()** | Classify text into predefined categories | `ai_classify(ticket_text, 'bug', 'feature', 'question')` | Text (category) |
-| **ai_summarize()** | Generate concise summaries of long text | `ai_summarize(article_content)` | Text |
-| **ai_similarity()** | Calculate semantic similarity between texts | `ai_similarity(product_desc1, product_desc2)` | Number (0-1) |
+| **[ai_query()](/as-code/reference/ai-functions#ai_query)** | Query an AI model with custom prompts | `ai_query('gpt-4', concat('Summarize this review: ', comment))` | Text |
+| **[ai_classify()](/as-code/reference/ai-functions#ai_classify)** | Classify text into predefined categories | `ai_classify(ticket_text, 'bug', 'feature', 'question')` | Text (category) |
+| **[ai_similarity()](/as-code/reference/ai-functions#ai_similarity)** | Calculate semantic similarity between texts | `ai_similarity(product_desc1, product_desc2)` | Number (0-1) |
+| **[ai_summarize()](/as-code/reference/ai-functions#ai_summarize)** | Generate concise summaries of long text | `ai_summarize(article_content)` | Text |
 
 For detailed syntax and more examples, see the [AI Functions Reference](/as-code/reference/ai-functions).
 
@@ -110,7 +110,7 @@ Model enhanced_reviews {
 // highlight-start
       ai_query(
         'gpt-4',
-        'List product features mentioned in this review (comma-separated): ' || review_text
+        concat('List product features mentioned in this review (comma-separated): ', review_text)
       )
 // highlight-end
     ;;
@@ -212,7 +212,7 @@ Model smart_products {
 // highlight-start
       ai_query(
         'gpt-4',
-        'Write a 50-word SEO-optimized description for: ' || name || '. ' || description
+        concat('Write a 50-word SEO-optimized description for: ', name, '. ', description)
       )
 // highlight-end
     ;;
@@ -225,18 +225,18 @@ Model smart_products {
 // highlight-start
       ai_query(
         'gpt-4',
-        'Extract key attributes (size, color, material, etc.) as JSON from: ' || description
+        concat('Extract key attributes (size, color, material, etc.) as JSON from: ', description)
       )
 // highlight-end
     ;;
   }
   
-  // Find similar products (self-join example)
+  // Find similar products
   dimension similarity_to_featured {
     type: 'number'
     definition: @aql
 // highlight-next-line
-      ai_similarity(description, '${featured_product_description}')
+      ai_similarity(description, 'some featured product description')
     ;;
   }
 }

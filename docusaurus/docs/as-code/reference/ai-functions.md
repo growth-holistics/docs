@@ -7,6 +7,8 @@ description: "All AI functions available in AQL for natural language processing 
 AI functions are **only available on Databricks and Snowflake** data platforms. These functions leverage the native AI capabilities provided by these platforms and are not supported on other database systems.
 :::
 
+Learn more about using AI functions in [Perform AI Queries](/docs/ai/modes/perform-ai-queries) docs.
+
 
 ### ai_query
 ```jsx
