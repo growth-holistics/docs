@@ -3,8 +3,8 @@ title: "Pull Request Workflow in Holistics"
 description: "Learn how to setup PR Workflow in Holistics"
 ---
 
-:::warning Coming Soon
-This feature is under development and will be coming soon!
+:::info Open Beta
+PR Workflow is in open beta and currently supports GitHub only
 :::
 
 ## Introduction
@@ -105,20 +105,93 @@ After pasting the token in Holistics, you may need to wait for approval before t
 
 </div>
 
-### Step 3: Go back to Holistics, make changes, and create a PR
+## Using the PR Workflow
+
+Once you have set up the PR workflow, here's how to use it:
+
+### Step 1: Make changes and create a PR
 
 * Make changes to your files in Development Workspace. And then Commit 
 * Click on **Create PR** button in the top right corner
 * After that, you will be redirected to GitHub to create a PR.
 * Once the PR is created, back in Holistics, you will see the PR status has been updated in Holistics with `Open status`.
 
-### Step 4: Review, update, and approve the PR
+### Step 2: Review, update, and approve the PR
 
 * Once the PR is created, other people can review your PR and make comments.
 * In the meantime, you can make changes to your PR in Holistics.
 
-### Step 5: Publish the PR
+### Step 3: Publish the PR
 
 * Once the PR is approved and merged to `master` branch, the changes will be published to production automatically.
 * If somehow the Publish process failed, you can try to publish it manually by clicking on **Publish** button in Holistics.
 * In case you want to customize the Publish logic (for e.g., don't publish to production in weekend), you can use our [Publish API](/docs/continuous-integration/auto-publish) instead of our normal Auto-Publish workflow.
+
+## Best Practices and Additional Tips
+
+To enhance your PR workflow experience, consider implementing these recommended practices:
+
+### Customize PR templates
+
+You can standardize pull request information by creating a PR template. Add a `PULL_REQUEST_TEMPLATE.md` file inside the `.github/` directory in your repository. This template automatically populates when team members create new PRs, ensuring consistent documentation and review processes.
+
+``` 
+project-name (root)
+    |- .github
+        |   |- PULL_REQUEST_TEMPLATE.md
+    |- models
+    |- datasets
+    |- dashboards
+```
+
+Here's an example structure for your PR template:
+
+```markdown title="PULL_REQUEST_TEMPLATE.md"
+## Summary
+Brief description of what this PR does
+
+## Changes Made
+- List the main changes
+- Include any new models, datasets, or dashboards
+- Mention any schema changes
+
+## Testing
+- [ ] Tested locally in development environment
+- [ ] Verified data accuracy
+- [ ] Checked performance impact
+- [ ] Reviewed security implications
+
+## Screenshots (if applicable)
+Add screenshots of dashboard changes or new visualizations
+
+## Related Issues
+Closes #(issue number)
+
+## Checklist
+- [ ] Code follows team conventions
+- [ ] Documentation updated
+- [ ] No sensitive data exposed
+- [ ] Breaking changes documented
+```
+
+### Enable branch protection rules
+
+Branch protection rules are essential for maintaining code quality and preventing accidental changes to your production branch. They ensure all changes go through proper review before merging.
+
+Here's how to set up branch protection for your repository:
+
+1. Go to **your GitHub repository** and navigate to **Settings → Branches → Add branch protection rule**
+   ![add-branch-protection-rule](https://cdn.holistics.io/product/modeling-branch-protection-rule-20241120-413.png)
+
+2. In the **Branch name pattern** field, enter `master` (or your main branch name)
+   ![add-branch-name-pattern](https://cdn.holistics.io/product/modeling-add-branch-name-pattern-20241120-414.png)
+
+3. Enable **Require a pull request before merging** - this ensures all changes must go through a PR and cannot be pushed directly to master
+   ![](https://cdn.holistics.io/product/modeling-branch-production-rule-20241030-353.png)
+
+4. Select **Do not allow bypassing the above settings** - this applies the rules to everyone, including repository administrators
+   ![](https://cdn.holistics.io/product/modeling-code-review-not-bypassing-20241120-412.png)
+
+5. Click **Create** to save your branch protection rules
+
+With these settings in place, your team must create pull requests for all changes, ensuring proper review and maintaining code quality standards.
