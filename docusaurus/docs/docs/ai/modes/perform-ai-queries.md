@@ -305,7 +305,7 @@ Model intelligent_tickets {
 // highlight-start
       ai_query(
         'gpt-4',
-        'List the product features or components mentioned in this ticket: ' || ticket_content
+        concat('List the product features or components mentioned in this ticket: ', ticket_content)
       )
 // highlight-end
     ;;
@@ -318,7 +318,7 @@ Model intelligent_tickets {
 // highlight-start
       ai_query(
         'gpt-4',
-        'Based on this issue, suggest a brief resolution approach: ' || ticket_summary
+        concat('Based on this issue, suggest a brief resolution approach: ', ticket_summary)
       )
 // highlight-end
     ;;
