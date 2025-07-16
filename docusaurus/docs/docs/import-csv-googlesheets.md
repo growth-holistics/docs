@@ -5,6 +5,8 @@ description: "Create data models from importing a CSV file or Google Sheets"
 
 :::warning Coming Soon
 This feature is under development and will be released soon!
+
+If you're interested in an early access, let us know via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
 :::
 
 :::info
