@@ -17,6 +17,20 @@ This step is essential to ensure no downtime and maintain code quality in the pr
     <iframe width="560" height="315" src="https://www.youtube.com/embed/Dp_crJM8rTk?si=ErFaG3UP1dAn2rP8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
+## How PR Workflow works in Holistics
+
+The PR Workflow in Holistics seamlessly integrates with your GitHub repository to enforce code review practices. Here's how it works:
+
+1. **Create PR from Holistics**: When you've made changes and committed them in your Development workspace, Holistics provides a "Create PR" button that takes you directly to GitHub with a pre-filled pull request for your branch.
+
+2. **Track PR status**: Once created, Holistics displays the PR status right in your workspace. You can continue making commits, and they'll automatically update the existing PR.
+
+3. **Auto-publish on merge**: When your PR is approved and merged to `master` branch in GitHub, Holistics automatically detects this and publishes your changes to production. Your dashboards and reports become immediately available to end users - no manual publish step required.
+
+4. **Error handling**: If there are any errors during the auto-publish process, Holistics will notify you and provide options to resolve them before the changes go live.
+
+This workflow ensures that all production changes go through proper review while maintaining a smooth, automated deployment process.
+
 ## How to setup PR Workflow in Holistics
 
 :::info Notes
