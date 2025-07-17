@@ -20,7 +20,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 <img src="https://media.holistics.io/a5b39f15-docs-archive-thumbnail.png" alt = "Archive feature thumbnail" />
 
-## High-level concept
+## High-level mechanism
 
 Content Archiving is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you will use your existing tag (or create a new one) and designate it as **archive tag**.
 
@@ -103,11 +103,11 @@ Renaming affects both the items tagged and the behavior tied to the archive tag:
     Similar to [merging tags](/docs/find-organize/tags#merging-tags):
     
     - All items from the renamed tag will be reassigned to the archive tag.
-    - These items will now **inherit the [archive behavior](/docs/find-organize/archive#high-level-concept)**
+    - These items will now **inherit the [archive behavior](/docs/find-organize/archive#high-level-mechanism)**
 
 - **Case 2: Renaming an archive tag → any other name**
     
-    This tag will **no longer** be the archive tag: All tagged items will be reassigned to the new name and will now **lose the [archive behavior](/docs/find-organize/archive#high-level-concept).** 
+    This tag will **no longer** be the archive tag: All tagged items will be reassigned to the new name and will now **lose the [archive behavior](/docs/find-organize/archive#high-level-mechanism).** 
      
     To re-assign a new Archive tag, see [Configure an archive tag](/docs/find-organize/archive#configure-an-archive-tag).
 
