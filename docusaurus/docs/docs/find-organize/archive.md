@@ -95,7 +95,7 @@ When you delete the archive tag from the `tags.aml` file, it is permanently remo
 - All items that had this tag will lose both the tag itself and its archive status. All related functions such as data schedule and alert will resume to work normally.
 - Your system will no longer have an active archive tag. To re-establish this function, you will need to designate another existing tag as archive.
 
-#### 3. What happened when I renamed an archive tag?
+#### 3. What happens when I rename an archive tag?
 Renaming affects both the items tagged and the behavior tied to the archive tag:
 
 - **Case 1: Renaming a tag → an archive tag:**
@@ -107,10 +107,10 @@ Renaming affects both the items tagged and the behavior tied to the archive tag:
 
 - **Case 2: Renaming an archive tag → any other name**
     
-    This tag will **no longer** be the archive tag: All tagged items will be reassigned to the new name and will now **lose the [archive behavior](/docs/find-organize/archive#high-level-mechanism).** 
+    This tag will **no longer** be the archive tag: All tagged items will be reassigned to the new name and will now **lose the [archive behavior](/docs/find-organize/archive#high-level-mechanism)**. 
      
-    To re-assign a new Archive tag, see [Configure an archive tag](/docs/find-organize/archive#configure-an-archive-tag).
+    To reassign a new Archive tag, see [Configure an archive tag](/docs/find-organize/archive#configure-an-archive-tag).
 
 :::note
-A tag cannot be both [endorsed](/docs/find-organize/content-endorsement) and archive. If the tag is already in one category, it cannot be reassigned to the other without removing the first role.
+A tag cannot be both [endorsed](/docs/find-organize/content-endorsement) and archived. If the tag is already in one category, it cannot be reassigned to the other without removing the first role.
 :::

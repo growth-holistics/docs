@@ -56,7 +56,7 @@ When you delete an endorsed tag from the `tags.aml` file, it is permanently remo
 - All items that had this tag will lose both the tag itself and its **✅** endorsement icon.
 - Your system will no longer have an active endorsed tag. To re-establish endorsement, you will need to designate another existing tag as endorsed.
 
-#### 3. What happened when I renamed an endorsed tag?
+#### 3. What happens when I rename an endorsed tag?
 Renaming affects both the items tagged and the behavior tied to the endorsed tag:
 
 - **Case 1: Renaming a tag → an endorsed tag:**
@@ -70,7 +70,7 @@ Renaming affects both the items tagged and the behavior tied to the endorsed tag
     
     This tag will **no longer** be the endorsed tag: All tagged items will be reassigned to the new name and will now **lose the [endorsed behavior](/docs/find-organize/content-endorsement#high-level-concept).** 
      
-    To re-assign a new Endorsed tag, see [Configure an endorsed tag](/docs/find-organize/content-endorsement#configure-an-endorsed-tag).
+    To reassign a new Endorsed tag, see [Configure an endorsed tag](/docs/find-organize/content-endorsement#configure-an-endorsed-tag).
 
 :::note
 A tag cannot be both endorsed and [archived](/docs/find-organize/archive). If the tag is already in one category, it cannot be reassigned to the other without removing the first role.

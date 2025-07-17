@@ -105,7 +105,7 @@ Dashboard ecommerce {
 
 ### Ad hoc tags
 
-Ad hoc tags are tags **created directly on an item, the using Code Editor.** These tags are visible in the Visual Editor but not available in the code file of the `tags.aml` file. They display with a dashed border to visually distinguish them from normal tags.
+Ad hoc tags are tags **created directly on an item, using the Code Editor.** These tags are visible in the Visual Editor but not available in the code file of the `tags.aml` file. They display with a dashed border to visually distinguish them from normal tags.
 
 Once you add metadata (color, description) to these tags, they will be auto-added to `tags.aml` and become a normal tag.
 
@@ -128,8 +128,8 @@ For example, if you rename “Marketing Dept” to “Marketing,” all dashboar
 :::info
 Renaming special tags like [Endorsed](/docs/find-organize/content-endorsement) or [Archived](/docs/find-organize/archive) can have an extra effect. For details, refer to:
 
-- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-happened-when-i-renamed-an-endorsed-tag)
-- [Rename an archive tag](/docs/find-organize/archive#3-what-happened-when-i-renamed-an-archive-tag)
+- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-happens-when-i-rename-an-endorsed-tag)
+- [Rename an archive tag](/docs/find-organize/archive#3-what-happens-when-i-rename-an-archive-tag)
 :::
 ### Tags of extended items
 
