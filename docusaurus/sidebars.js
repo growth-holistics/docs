@@ -501,6 +501,7 @@ module.exports = {
         "docs/ai/architecture",
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
+        "docs/ai/modes/perform-ai-queries",
             ],
     },
     { type: "category",
