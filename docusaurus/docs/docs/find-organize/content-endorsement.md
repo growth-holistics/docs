@@ -56,7 +56,7 @@ When you delete an endorsed tag from the `tags.aml` file, it is permanently remo
 - All items that had this tag will lose both the tag itself and its **✅** endorsement icon.
 - Your system will no longer have an active endorsed tag. To re-establish endorsement, you will need to designate another existing tag as endorsed.
 
-#### 3. What happens when I rename an endorsed tag?
+#### 3. What would happen when I rename an endorsed tag?
 Renaming affects both the items tagged and the behavior tied to the endorsed tag:
 
 - **Case 1: Renaming a tag → an endorsed tag:**

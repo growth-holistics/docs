@@ -128,8 +128,8 @@ For example, if you rename “Marketing Dept” to “Marketing,” all dashboar
 :::info
 Renaming special tags like [Endorsed](/docs/find-organize/content-endorsement) or [Archived](/docs/find-organize/archive) can have an extra effect. For details, refer to:
 
-- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-happens-when-i-rename-an-endorsed-tag)
-- [Rename an archive tag](/docs/find-organize/archive#3-what-happens-when-i-rename-an-archive-tag)
+- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-would-happen-when-i-rename-an-endorsed-tag)
+- [Rename an archive tag](/docs/find-organize/archive#3-what-would-happen-when-i-rename-an-archive-tag)
 :::
 ### Tags of extended items
 

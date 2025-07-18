@@ -95,7 +95,7 @@ When you delete the archive tag from the `tags.aml` file, it is permanently remo
 - All items that had this tag will lose both the tag itself and its archive status. All related functions such as data schedule and alert will resume to work normally.
 - Your system will no longer have an active archive tag. To re-establish this function, you will need to designate another existing tag as archive.
 
-#### 3. What happens when I rename an archive tag?
+#### 3. What would happen when I rename an archive tag?
 Renaming affects both the items tagged and the behavior tied to the archive tag:
 
 - **Case 1: Renaming a tag → an archive tag:**
