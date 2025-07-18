@@ -16,7 +16,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 <img src="https://media.holistics.io/58e96d78-docs-content-endorsement-thumbnail.png" alt = "Content Endorsement" />
 
-## High-level concept
+## High-level mechanism
 
 Content Endorsement is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you will use your existing tag (or create a new one) and designate it as an **endorsed tag**. 
 
@@ -64,11 +64,11 @@ Renaming affects both the items tagged and the behavior tied to the endorsed tag
     Similar to [merging tags](/docs/find-organize/tags#merging-tags):
     
     - All items from the renamed tag will be reassigned to the endorsed tag.
-    - These items will now **inherit the [endorsed behavior](/docs/find-organize/content-endorsement#high-level-concept)**
+    - These items will now **inherit the [endorsed behavior](/docs/find-organize/content-endorsement#high-level-mechanism)**
 
 - **Case 2: Renaming an endorsed tag → any other name**
     
-    This tag will **no longer** be the endorsed tag: All tagged items will be reassigned to the new name and will now **lose the [endorsed behavior](/docs/find-organize/content-endorsement#high-level-concept).** 
+    This tag will **no longer** be the endorsed tag: All tagged items will be reassigned to the new name and will now **lose the [endorsed behavior](/docs/find-organize/content-endorsement#high-level-mechanism).** 
      
     To reassign a new Endorsed tag, see [Configure an endorsed tag](/docs/find-organize/content-endorsement#configure-an-endorsed-tag).
 
