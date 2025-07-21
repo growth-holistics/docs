@@ -275,6 +275,7 @@ module.exports = {
           items: [
             "docs/dashboards/index",
             "docs/dashboards/quick-dashboards",
+            "docs/dashboards/tabs",
             "docs/canvas-dashboard/text-block",
             "docs/reused-blocks",
             {
