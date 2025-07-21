@@ -74,7 +74,7 @@ const embed_payload = {
   object_type: 'EmbedPortal',
   settings: {
     default_timezone: "UTC",
-    enable_export_data: false,
+    allow_raw_data_export: false,
   }
 };
 
