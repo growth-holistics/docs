@@ -1333,6 +1333,8 @@ redirects:
     dst: /docs/embedded-analytics/single-dashboard/permission-settings
   - src: /docs/embedded-analytics/drill-through-embed
     dst: /docs/embedded-analytics/single-dashboard/drill-through-embed
+  - src: /docs/embedded-analytics/single-dashboard/controls-settings
+    dst: /docs/embedded-analytics/single-dashboard/basic-settings#control-settings
   - src: /docs/embedded-analytics/single-dashboard/controls-settings#general-structure-of-permission-settings-code
     dst: /docs/embedded-analytics/single-dashboard/basic-settings#control-settings
 
