@@ -6,6 +6,8 @@ image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 
 ---
 
+<!-- Deprecated -->
+
 ## Introduction
 
 The **Controls Settings** is used to override the default filters' value when your users view the dashboard via embed link.
