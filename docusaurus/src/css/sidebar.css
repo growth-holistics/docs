@@ -48,15 +48,10 @@ a.menu__link {
 .menu__link:active, .menu__link--active:not(.menu__link--sublist) {
   font-weight: 600;
   color: var(--ifm-color-primary);
-  background: #ccede0;
 }
 
 .menu__link:hover {
   background: var(--ifm-menu-color-background-hover);
-}
-
-.menu__link--active:not(.menu__link--sublist):hover {
-  background: #ccede0;
 }
 
 .menu__link--sublist {

@@ -28,7 +28,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '16.14.2'
+          node-version: '24.3.0'
           cache: 'yarn'
           cache-dependency-path: 'docusaurus/yarn.lock'
 
@@ -60,17 +60,18 @@ jobs:
   build_and_publish_docker:
     runs-on: blacksmith-4vcpu-ubuntu-2404
     concurrency:
-      group: docs-build-and-publish-docker
+      group: docs-build-and-publish-docker-${{ github.ref }}
       cancel-in-progress: true
     needs: [build, lint, check_http_string]
-    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
-    environment: production
     env:
       CI_REGISTRY_IMAGE: registry.gitlab.com/holistics/holistics-docs
       CI_CIRCLECI_IMAGE_NAME: holistics-docs
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # use PR's head instead of merge commit since ArgoCD can't catch merge commit sha natively
 
       - name: Load secret
         id: op-load-secret
@@ -94,21 +95,24 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ env.CI_REGISTRY_IMAGE }}/${{ env.CI_CIRCLECI_IMAGE_NAME }}:${{ github.sha }}
+          tags: ${{ env.CI_REGISTRY_IMAGE }}/${{ env.CI_CIRCLECI_IMAGE_NAME }}:${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Checkout release branch
         uses: actions/checkout@v4
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
         with:
           ref: release
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
       - name: Update k8s versions file
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
         run: |
           # Update the image tag in k8s/versions.yml
           sed -i "s|tag: .*|tag: ${{ github.sha }}|" k8s/versions.yml
 
       - name: Commit and push updated versions to release branch
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
         run: |
           git config --local user.email "devops@holistics.io"
           git config --local user.name "Holistics DevOps"

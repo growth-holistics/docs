@@ -101,7 +101,6 @@ const sidebars = {
       ]
     },
 
-    // ===== Analytics Development =====
     {
       type: "category",
       collapsible: false,
@@ -268,13 +267,15 @@ const sidebars = {
             "as-code/amql/metrics-by-example"
           ]
         },
-        'docs/data-exploration',
+        { type: "doc", id: "docs/import-csv-googlesheets" },
+        { type: "doc", id:'docs/data-exploration' },
         {
           type: "category",
           label: "Build Dashboards",
           items: [
             "docs/dashboards/index",
             "docs/dashboards/quick-dashboards",
+            "docs/dashboards/tabs",
             "docs/canvas-dashboard/text-block",
             "docs/reused-blocks",
             {
@@ -499,6 +500,7 @@ const sidebars = {
         "docs/ai/architecture",
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
+        "docs/ai/modes/perform-ai-queries",
             ],
     },
     { type: "category",
@@ -536,6 +538,7 @@ const sidebars = {
             "docs/access-control/date-based-access-control",
             "docs/restrict-access-by-ip",
             "guides/using-user-attributes-in-aml",
+            "docs/access-control/custom-access-request-page",
           ],
         },
       ]
@@ -556,15 +559,6 @@ const sidebars = {
             { type: "doc", id: "docs/git-version-control/resolve-merge-conflicts" },
           ]
         },
-        {
-          type: "category",
-          label: "Development",
-          items: [
-            { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
-            { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
-            { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environments" },
-          ]
-        },
         { type: "doc", id: "docs/development/code-search", label: "Code Search" },
         {
           type: "category",
@@ -572,6 +566,15 @@ const sidebars = {
           items: [
             { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
             { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review" },
+          ]
+        },
+        {
+          type: "category",
+          label: "Dynamic Environments",
+          items: [
+            { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
+            { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
+            { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environments" },
           ]
         },
         {

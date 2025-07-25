@@ -1,6 +1,6 @@
 ---
-slug: upcoming-reusable-component-library
-date: 2025-03-03
+slug: 2025-07-reusable-component-library
+date: 2025-07-22
 ---
 
 # 💾 Reusable Component Library
@@ -11,10 +11,8 @@ Your best dashboard components deserve to live multiple lives, not buried in som
 
 With **Reusable Component Library,** every visualization you create can become a building block for future dashboards. Think of it as your team's collective intelligence, transformed into drag-and-drop components. When you need it again, simply grab it from your library, tweak it, and you're done. 
 
-And we're just getting started. Soon, you'll be able to reuse entire metrics and datasets too.
-
 <figure class='video-container'>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/E7KJPz_WGM0?si=LGvN_PioHiaGHHEl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
-For more information, please visit our [documentation](/docs/canvas-dashboard/guides/build-library-blocks)
+For more information, please visit our [documentation](/docs/canvas-dashboard/guides/build-library-blocks).

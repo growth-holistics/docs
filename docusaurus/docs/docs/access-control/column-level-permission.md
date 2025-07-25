@@ -51,7 +51,7 @@ Let's walk through the detailed steps below.
 
 ### 1. Create user_attribute `pii_access` 
 
-Create a user attribute called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
+Create a [user attribute](/docs/user-attributes) called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-attr.png" width="772" height="464" />
 
@@ -66,19 +66,36 @@ Add all manager-level users to this group.
 
 ### 3. Create custom field with PII-aware logic
 
-Go to your `orders` model (`orders` is the model that contains list of transactions)), and create a custom field `customer_email_pii`, use AML syntax and enter the following:
+Go to your `users` model (`users` is the model that contains list of users in your system), and create a custom field `email_pii` using [AQL expression](/as-code/reference/expression):
 
 ```aml
-case(
-  when:
-    in(1, H.current_user.pii_access),
-  then: orders.customer_email,
-  else: '(redacted)'
-)
+Model users {
+  
+  dimension email { // this is your original email dimnesion
+    label: 'Email'
+    type: 'text'
+    hidden: hide  // hide this original email field in the field list of your dataset
+    definition: @sql {{ #SOURCE.email }};;
+  }
+
+  // define your Email PII field below
+  dimension email_pii { 
+    label: 'Email PII'
+    description: 'The email for the user. [sensitive data may be restricted]'
+    type: 'text'
+    hidden: false
+    definition: @aql 
+      case(
+        when:
+          in(1, H.current_user.pii_access),
+        then: users.email,
+        else: '(redacted)'
+      )
+    ;;
+  }
+
+}
 ```
-
-<img alt="Create dimension using AML" title="" src="https://cdn.holistics.io/docs/aml/custom_dim_aml.png" width="793" height="606" />
-
 
 
 ### 4. Profit

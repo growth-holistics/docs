@@ -1,16 +1,13 @@
 ---
 title: "Tags"
-description: "Tagging system is the categorical method that allows user to organize their content."
+description: "Tagging system is a categorical method that allows user to organize their content."
 image: "https://media.holistics.io/ad3e0d43-docs-tags-thumbnail.png"
 toc_max_heading_level: 3
 --- 
-:::tip Coming soon
-This feature is currently in development and will be available soon.
-:::
 
 ## Introduction
 
-Tags help you efficiently categorize the analytics content, allowing users to quickly discover related items through meaningful categories and labels.
+Tags help you efficiently categorize analytics content, allowing users to quickly discover related items through meaningful categories and labels.
 
 <img src="https://media.holistics.io/ad3e0d43-docs-tags-thumbnail.png" alt = "Tagging System" />
 
@@ -20,7 +17,7 @@ Tags are a type of object metadata that helps organize and categorize your analy
 
 Key characteristics:
 
-- **Unique name:** Each tag name must be unique and are case insensitive. Renaming a tag to an existing name will [merge these two tags](/docs/find-organize/tags#merging-tags).
+- **Unique name:** Each tag name must be unique and is case insensitive. Renaming a tag to an existing name will [merge these two tags](/docs/find-organize/tags#merging-tags).
 - **Nested structure**: You can create nested tags up to one level deep (e.g., `status/done`).
 - **Enrich details**: You can make your tags more meaningful and visually distinctive by adding descriptions and colors.
 
@@ -38,13 +35,13 @@ You can create tags in two ways:
     - Create, view, edit, and delete tags
     - Manage all data models, datasets, and dashboards associated with a specific tag
     
-    
 - **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
 
 <VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
 
 :::warning important
 - `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.
+- If you delete the `tags.aml`, all tags will become [ad hoc tags](/docs/find-organize/tags#ad-hoc-tags).
 - To ensure changes propagate across all linked files, **always use the Visual Editor when updating tags**. Updates made through the Code Editor will not automatically apply to related files.
 :::
 
@@ -108,7 +105,7 @@ Dashboard ecommerce {
 
 ### Ad hoc tags
 
-Ad hoc tags are tags **created directly on an item, using Code Editor.** These tags are visible in the Visual Editor but not available in the code file of the `tags.aml` file. They display with a dashed border to visually distinguish them from normal tags.
+Ad hoc tags are tags **created directly on an item, using the Code Editor.** These tags are visible in the Visual Editor but not available in the code file of the `tags.aml` file. They display with a dashed border to visually distinguish them from normal tags.
 
 Once you add metadata (color, description) to these tags, they will be auto-added to `tags.aml` and become a normal tag.
 
@@ -128,6 +125,12 @@ For example, if you rename “Marketing Dept” to “Marketing,” all dashboar
 
 <img src="https://media.holistics.io/6cb14a53-docs-tags-merge-tags.png" alt = "Merging tags" />
 
+:::info
+Renaming special tags like [Endorsed](/docs/find-organize/content-endorsement) or [Archived](/docs/find-organize/archive) can have an extra effect. For details, refer to:
+
+- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-would-happen-when-i-rename-an-endorsed-tag)
+- [Rename an archive tag](/docs/find-organize/archive#3-what-would-happen-when-i-rename-an-archive-tag)
+:::
 ### Tags of extended items
 
 When you extend an item from a master item using [AML Extend](/as-code/aml/extend), the extended item automatically inherits all tags from its master. However, if you add new tags directly to the extended item using code, these new tags will override the inherited tags. 

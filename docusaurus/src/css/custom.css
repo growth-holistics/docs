@@ -19,7 +19,7 @@
   --ifm-color-primary-lightest: rgb(146, 224, 208);
   --ifm-code-font-size: 85%;
   --ifm-spacing-horizontal: calc(1.5 * var(--ifm-global-spacing, 1rem));
-  --ifm-hover-overlay: #F5F8FA;
+  --ifm-hover-overlay: #EAF8F2;
 
   --ifm-menu-link-padding-vertical: 6px;
   --ifm-menu-link-padding-horizontal: 8px;

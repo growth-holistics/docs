@@ -1330,9 +1330,13 @@ redirects:
   - src: /docs/embedded-analytics/basic-settings
     dst: /docs/embedded-analytics/single-dashboard/basic-settings
   - src: /docs/embedded-analytics/permission-settings
-    dst: /docs/embedded-analytics/single-dashboard/controls-settings
+    dst: /docs/embedded-analytics/single-dashboard/permission-settings
   - src: /docs/embedded-analytics/drill-through-embed
     dst: /docs/embedded-analytics/single-dashboard/drill-through-embed
+  - src: /docs/embedded-analytics/single-dashboard/controls-settings
+    dst: /docs/embedded-analytics/single-dashboard/basic-settings#control-settings
+  - src: /docs/embedded-analytics/single-dashboard/controls-settings#general-structure-of-permission-settings-code
+    dst: /docs/embedded-analytics/single-dashboard/basic-settings#control-settings
 
   # Jun 03, 2025: Remove filter-by-measure
   - src: /guides/filter-by-measure

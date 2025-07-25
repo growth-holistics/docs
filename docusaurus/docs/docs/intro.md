@@ -15,6 +15,8 @@ In a nutshell: Holistics let data teams pre-define business metrics and data log
 
 Behind the scenes, Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
 
+<img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" />
+
 ## Getting started
 
 Read [How Holistics works](/docs/how-holistics-works), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
@@ -22,8 +24,6 @@ Read [How Holistics works](/docs/how-holistics-works), this should give you a hi
 You can also watch a short [1-minute Quickstart Video](https://youtu.be/SpqazdqRThw) about Holistics.
 
 Once you're ready, sign up for a trial, then head over to [Connect Database](/docs/connect) to learn how to connect to your SQL database.
-
-<img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" />
 
 <!-- ## Walk-through Tutorial on Sample Database
 

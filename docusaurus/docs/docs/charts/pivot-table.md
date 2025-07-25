@@ -84,12 +84,14 @@ Custom table styles applied here will override any table theme styles defined in
 
 ### Configuration
 
-<img src="https://media.holistics.io/a0ntju-Pivot-Table---Configuration.png" width="30%" alt="Table configuration" />
+<img src="https://media.holistics.io/5e59dfd5-Text-wrap---Pivot.png" width="30%" alt="Table configuration" />
 
 
 - **Pagination Size:** Define the number of rows displayed per page in the table.
 - **Display empty cell as 0:** Enable it if you want to convert your empty cell to zero.
-- **Text Wrap:** Wrap text in long-content cell. We recommend disabling this option for better performance.
+- **Text Wrap:** Wrap text in long-content cell. For optimal performance, we recommend keeping these options disabled.
+    - **Wrap header text:** Wraps text in column headers.
+    - **Wrap cell text:** Wraps text in data cells.
 - **Column Freeze:** Specify how many **Row Field columns** to be frozen from the left. 
 
 ### Conditional Formatting
