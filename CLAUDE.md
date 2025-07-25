@@ -9,7 +9,7 @@ This is the Holistics documentation repository built with Docusaurus 2. It conta
 **Tech Stack:**
 - Docusaurus 2.4.1 (React-based static site generator)
 - MDX for documentation content
-- Node.js 16.14.2+
+- Node.js 22+
 - Yarn package manager
 - Flox for development environment management
 - Docker + Nginx for production deployment
