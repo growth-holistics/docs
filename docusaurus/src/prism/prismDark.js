@@ -5,11 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-const vs = require('prism-react-renderer/themes/vsDark');
+import {themes} from 'prism-react-renderer';
+const vs = themes.vsDark;
 
 const baseTheme = vs;
 
-module.exports = {
+export default {
   plain: {
     color: '#D4D4D4',
     backgroundColor: '#212121',

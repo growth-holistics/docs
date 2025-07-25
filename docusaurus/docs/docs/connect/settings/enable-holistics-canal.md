@@ -1,8 +1,10 @@
 ---
 title: "Enable Canal Engine"
 id: enable-holistics-canal
-description: "Enable Holistics Canal - Fast Connector and Caching Engine - for your Data Connection"
+description: "Enable Canal - Fast Connector and Caching Engine - for your Data Connection"
 ---
+
+import StickyTable from "react-sticky-table-thead"
 
 :::tip Open Beta
 Holistics Canal is now in Open Beta!

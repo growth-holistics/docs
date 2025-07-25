@@ -21,14 +21,14 @@ Ensure that your external Git repository is **a bare repository**. It must not h
 
 
 1. Create an **empty Git repository** (without a README) on **GitHub**, **GitLab** or any Git-based version control platform of choice.
-   <details><summary><b>If you use Github to initialize a new repository</b></summary>
-    <p>
 
-   When initializing a new repository in <b>Github</b>, be careful **not to select the options to generate default files**.
+  <details>
+    <summary><b>If you use Github to initialize a new repository</b></summary>
 
-    <img src="https://cdn.holistics.io/docs/as-code/github-option.png" width="500" height="500"    />
-    </p>
-    </details>
+    When initializing a new repository in **Github**, be careful **not to select the options to generate default files**.
+
+    <img src="https://cdn.holistics.io/docs/as-code/github-option.png" width="500" height="500" />
+  </details>
 
 2. Navigate to the **Version Control Settings** page.
 

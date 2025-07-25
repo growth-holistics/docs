@@ -1,17 +1,10 @@
-@import "../../../../src/css/custom.css";
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
 
-hr {
-  background-color: #ddd;
-  margin: 32px 0;
-}
-
-time {
-  color: var(--docsearch-muted-color);
-}
-
-h1 {
-  margin-top: 8px;
-  font-weight: 600;
-  line-height: 1.25;
-  font-size: 2rem !important;
+.changelogItemContainer {
+  margin-bottom: 1rem;
 }

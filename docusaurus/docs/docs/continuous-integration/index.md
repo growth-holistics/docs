@@ -17,7 +17,7 @@ This document assumes you have a setup as the diagram below:
 
 - An ETL setup for your Data Warehouse transformation (dbt)
 - A BI layer (Holistics) to build reports and dashboards on top of the data in your Data Warehouse
-- The codes are hosted by a Git Service Provider (Github/Gitlab) that integrated with a CI/CD system (Github Action, CircleCI)
+- The codes are hosted by a Git Service Provider (Github/Gitlab) that integrated with a CI/CD system (Github Actions, CircleCI)
 
 ## Overview of CI/CD Use Cases
 

@@ -4,10 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the Holistics documentation repository built with Docusaurus 2. It contains documentation for Holistics, a self-service BI platform.
+This is the Holistics documentation repository built with Docusaurus 3.x. It contains documentation for Holistics, a self-service BI platform.
 
 **Tech Stack:**
-- Docusaurus 2.4.1 (React-based static site generator)
+- Docusaurus 3.8.1 - React-based static site generator
+- TypeScript for configuration files
 - MDX for documentation content
 - Node.js 22+
 - Yarn package manager
@@ -73,18 +74,25 @@ yarn build && yarn serve
 
 ### Directory Structure
 ```
-/docusaurus/              # Main source directory
-  ├── docs/              # Main documentation content
-  ├── release-notes/     # Release notes by year
-  ├── src/               # React components and custom CSS
-  ├── plugins/           # Custom Docusaurus plugins
-  ├── static/            # Static assets (images, etc.)
-  └── sidebars.js        # Documentation structure
+./
+├── docusaurus/              # Main documentation site
+│   ├── docs/               # Documentation content
+│   ├── release-notes/      # Release notes by year
+│   ├── src/                # React components and custom CSS
+│   │   ├── css/           # Custom styles
+│   │   ├── prism/         # Syntax highlighting themes
+│   │   └── theme/         # Theme customizations
+│   ├── static/            # Static assets (images, etc.)
+│   ├── plugins/           # Custom Docusaurus plugins
+│   ├── docusaurus.config.ts  # Main configuration (TypeScript)
+│   └── sidebars.ts        # Sidebar configuration (TypeScript)
+├── nginx/                  # Nginx configuration
+└── Dockerfile             # Docker configuration
 ```
 
 ### Key Configuration Files
-- `docusaurus.config.js` - Site configuration, plugins, navbar, footer
-- `sidebars.js` - Documentation sidebar structure
+- `docusaurus.config.ts` - Site configuration, plugins, navbar, footer (TypeScript)
+- `sidebars.ts` - Documentation sidebar structure (TypeScript)
 - `redirects.yml` - URL redirects (auto-generates nginx rules)
 
 ### Custom Plugins
@@ -111,7 +119,7 @@ sidebar_label: "Sidebar Label"
 slug: /custom-url-path  # optional
 ---
 ```
-3. Add to `sidebars.js` if needed
+3. Add to `sidebars.ts` if needed
 
 ### Using Custom Components
 ```jsx
@@ -152,9 +160,30 @@ Supports multiple languages including custom `aml` syntax:
 - `aml` - Custom Analytics Modeling Language
 - Line highlighting with `// highlight-line` comments
 
+## Docusaurus v3 Migration (Completed)
+
+### Migration Summary
+- Successfully upgraded from Docusaurus v2.4.1 to v3.8.1
+- Migrated configuration files from JavaScript to TypeScript
+- Updated all documentation to comply with MDX v3 stricter syntax
+- Reorganized project structure (prism themes moved to src/prism/)
+- Enhanced TypeScript support throughout the codebase
+- Archived 38+ outdated documentation files
+
+### Key Technical Changes
+- **MDX**: Upgraded from v2 to v3 (stricter syntax requirements)
+- **React**: Updated to v18 ecosystem
+- **Node.js**: Requires v22+ (see .nvmrc)
+- **Prism React Renderer**: Upgraded to v2.3.0
+
+### Important Files
+- **docusaurus.config.ts**: Main Docusaurus configuration with site metadata, plugins, themes
+- **sidebars.ts**: Defines the documentation sidebar structure
+- **src/prism/**: Contains prismLight.js and prismDark.js for syntax highlighting themes
+
 ## CI/CD Pipeline
 
-CircleCI runs 4 jobs on every commit:
+Github Actions runs 4 jobs on every commit:
 1. **check_http_string** - Ensures HTTPS usage (no http URLs)
 2. **build** - Verifies documentation builds successfully
 3. **lint** - Validates redirects.yml syntax
@@ -162,12 +191,16 @@ CircleCI runs 4 jobs on every commit:
 
 ## Important Notes
 
+- **Docusaurus v3.8.1** - Latest stable version with MDX v3 support
+- **TypeScript configs** - All configuration files use TypeScript
 - **No test framework** - Rely on build verification
 - **No ESLint/Prettier** - Follow existing code style
 - **Swizzled components** may break on Docusaurus upgrades
 - **Search uses Algolia** - Manual reindex sometimes needed
 - **Images from CDN** should use HTTPS
 - **Math equations** supported via KaTeX
+- Documentation includes guides for AMQL (Analytics Markup Query Language)
+- Supports both light and dark themes
 
 ## Common Issues
 

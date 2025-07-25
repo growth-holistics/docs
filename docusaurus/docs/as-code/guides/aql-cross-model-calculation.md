@@ -44,6 +44,7 @@ Examining the `order_items` model, you will see that it only has a `quantity` co
 <img alt="users model and order items model with price and quantity highlighted" title="" src="https://cdn.holistics.io/docs/as-code/guides/cross-model/quantity_times_price.png" width="497" height="230" />
 
 In AQL, this is a simple matter of:
+
 1. Define a relationship between the `order_items` model and the `products` model.
 
   ```aml
@@ -65,20 +66,20 @@ In AQL, this is a simple matter of:
   Model order_items {
     /* ... */
 
-    dimension value {
-      label: 'value'
-      type: 'number'
-      // highlight-next-line
-      definition: @aql order_items.quantity * products.price ;;
+      dimension value {
+        label: 'value'
+        type: 'number'
+        // highlight-next-line
+        definition: @aql order_items.quantity * products.price ;;
+      }
     }
-  }
-  ```
+    ```
 
 import { example1 } from './aql_cross_model_calculation.js';
 
 3. Test the new dimension.
 
-  <SampleCode rawResult={example1} />
+    <SampleCode rawResult={example1} />
 
 ### Defining your first cross-model metric
 

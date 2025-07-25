@@ -26,15 +26,19 @@ dimension order_shipped_at {
   <tbody>
     <tr>
       <td><code>==</code></td>
-      <td> - <code>orders.created_at == @2022 </code> <br />
-        - <code>orders.created_at == @(last 7 days)</code></td>
+      <td>
+        - <code>orders.created_at == @2022 </code> <br />
+        - <code>orders.created_at == @(last 7 days)</code>
+      </td>
       <td>- <code>orders.created_at</code> equal to <code>2022-01-01 00:00:00</code><br />- <code>orders_created_at</code> equal to the first timestamp of the last 7 days</td>
       <td>Include data that equal to an absolute timestamp</td>
     </tr>
     <tr>
       <td><code>is</code><br /><code>matches</code><br /><code>match</code></td>
-      <td> - <code>orders.created_at is @2022 </code> <br />
-        - <code> orders.created_at match @(last 7 days)</code></td>
+      <td>
+        - <code>orders.created_at is @2022 </code> <br />
+        - <code> orders.created_at match @(last 7 days)</code>
+      </td>
       <td>- <code>orders.created_at</code> is in the period of the year <code>2022</code><br />- <code>order.created_at</code> is in the period of the last 7 days</td>
       <td>Include data that are in a time period</td>
     </tr>

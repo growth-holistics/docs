@@ -309,6 +309,11 @@ span[class^="material-icons"] {
   vertical-align: middle;
 }
 
+img {
+  /* border: 1px solid #eaecef; */
+  border-radius: 4px;
+}
+
 .navbar__logo img {
   border: none
 }
@@ -345,6 +350,11 @@ button.menu__caret:before {
 
 article {
   padding: 0 16px;
+}
+
+article img {
+  height: auto !important;
+  max-width: 100%;
 }
 
 /*
@@ -431,6 +441,15 @@ h4 {
 
 body[data-rh] .redocusaurus {
   display: block;
+}
+
+div.theme-code-block {
+  border: 1px solid #dcdce0; /* A light grey border for light mode */
+}
+
+/* Dark Mode Border */
+html[data-theme='dark'] div.theme-code-block {
+  border: 1px solid #444; /* A darker grey border for dark mode */
 }
 
 .code-block-error-line {

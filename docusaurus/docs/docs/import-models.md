@@ -135,186 +135,138 @@ Currently, this option is not available for no-SQL Data Sources (Spreadsheet, CS
 ### Source Data Types and corresponding Generic Data Types
 <table>
   <thead>
-    <th>Source</th>
-<th>Whole Number</th>
-<th>Decimal</th>
-<th>TrueFalse</th>
-<th>Date</th>
-<th>DateTime</th>
-<th>Text</th>
+    <tr>
+      <th>Source</th>
+      <th>Whole Number</th>
+      <th>Decimal</th>
+      <th>TrueFalse</th>
+      <th>Date</th>
+      <th>DateTime</th>
+      <th>Text</th>
+    </tr>
   </thead>
   <tbody>
-    <tr><td><p><strong>Postgres</strong></p>
-</td>
-<td><p>smallint.<em>, int.</em>, serial.<em>, smallserial.</em></p>
-</td>
-<td><p>double.<em>, real.</em>, decimal.<em>, numeric.</em></p>
-</td>
-<td><p>boolean</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>timestamp.*</p>
-</td>
-<td><p>varchar.<em>, char.</em>, enum.<em>, text.</em>, binary.<em>, bigint.</em>, bigserial.*</p>
-</td></tr>
-<tr><td><p><strong>BigQuery</strong></p>
-</td>
-<td><p>integer</p>
-</td>
-<td><p>numeric.<em>, float.</em></p>
-</td>
-<td><p>bool</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>datetime, timestamp</p>
-</td>
-<td><p>string, bytes, int64</p>
-</td></tr>
-<tr><td><p><strong>MySQL</strong></p>
-</td>
-<td><p>tinyint.<em>, smallint.</em>, mediumint.<em>, int.</em></p>
-</td>
-<td><p>decimal.<em>, float.</em>, double.*</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>timestamp, datetime</p>
-</td>
-<td><p>varchar.<em>, char.</em>, text.<em>, longtext.</em>, enum.<em>, binary.</em>, blob.<em>, varbinary.</em>, bigint.*</p>
-</td></tr>
-<tr><td><p><strong>SQLServer</strong></p>
-</td>
-<td><p>tinyint, int, integer, smallint</p>
-</td>
-<td><p>decimal.<em>, dec.</em>, double precision, float.<em>, real, numeric.</em></p>
-</td>
-<td><p>bit</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>datetime, datetime2, datetimeoffset, smalldatetime</p>
-</td>
-<td><p>text, nchar.<em>, varchar.</em>, nvarchar.<em>, ntext, xml, uniqueidentifier, char.</em>, character.*, bigint</p>
-</td></tr>
-<tr><td><p><strong>Google, CSV</strong></p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>always text</p>
-</td></tr>
-<tr><td><p><strong>Oracledb</strong></p>
-</td>
-<td><p>number.*</p>
-</td>
-<td><p>float.*</p>
-</td>
-<td><p>n/a</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>timestamp.*</p>
-</td>
-<td><p>varchar.<em>, nvarchar.</em>, varchar2.<em>, char.</em>, nchar.<em>, nvarchar2.</em>, long.<em>, blob.</em>, raw.<em>, long raw.</em></p>
-</td></tr>
+    <tr>
+      <td><strong>Postgres</strong></td>
+      <td>smallint<em>, int</em>, serial<em>, smallserial</em></td>
+      <td>double<em>, real</em>, decimal<em>, numeric</em></td>
+      <td>boolean</td>
+      <td>date</td>
+      <td>timestamp*</td>
+      <td>varchar<em>, char</em>, enum<em>, text</em>, binary<em>, bigint</em>, bigserial*</td>
+    </tr>
+    <tr>
+      <td><strong>BigQuery</strong></td>
+      <td>integer</td>
+      <td>numeric<em>, float</em></td>
+      <td>bool</td>
+      <td>date</td>
+      <td>datetime, timestamp</td>
+      <td>string, bytes, int64</td>
+    </tr>
+    <tr>
+      <td><strong>MySQL</strong></td>
+      <td>tinyint<em>, smallint</em>, mediumint<em>, int</em></td>
+      <td>decimal<em>, float</em>, double*</td>
+      <td>n/a</td>
+      <td>date</td>
+      <td>timestamp, datetime</td>
+      <td>varchar<em>, char</em>, text<em>, longtext</em>, enum<em>, binary</em>, blob<em>, varbinary</em>, bigint*</td>
+    </tr>
+    <tr>
+      <td><strong>SQLServer</strong></td>
+      <td>tinyint, int, integer, smallint</td>
+      <td>decimal<em>, dec</em>, double precision, float<em>, real, numeric</em></td>
+      <td>bit</td>
+      <td>date</td>
+      <td>datetime, datetime2, datetimeoffset, smalldatetime</td>
+      <td>text, nchar<em>, varchar</em>, nvarchar<em>, ntext, xml, uniqueidentifier, char</em>, character*, bigint</td>
+    </tr>
+    <tr>
+      <td><strong>Google, CSV</strong></td>
+      <td>n/a</td>
+      <td>n/a</td>
+      <td>n/a</td>
+      <td>n/a</td>
+      <td>n/a</td>
+      <td>always text</td>
+    </tr>
+    <tr>
+      <td><strong>Oracledb</strong></td>
+      <td>number*</td>
+      <td>float*</td>
+      <td>n/a</td>
+      <td>date</td>
+      <td>timestamp*</td>
+      <td>varchar<em>, nvarchar</em>, varchar2<em>, char</em>, nchar<em>, nvarchar2</em>, long<em>, blob</em>, raw<em>, long raw</em></td>
+    </tr>
   </tbody>
 </table>
 
+
 ### Generic Data Types and corresponding data types in Destination
+
 <table>
   <thead>
-    <th>Destination</th>
-<th>Whole Number</th>
-<th>Decimal</th>
-<th>TrueFalse</th>
-<th>Date</th>
-<th>DateTime</th>
-<th>Text</th>
+    <tr>
+      <th>Destination</th>
+      <th>Whole Number</th>
+      <th>Decimal</th>
+      <th>TrueFalse</th>
+      <th>Date</th>
+      <th>DateTime</th>
+      <th>Text</th>
+    </tr>
   </thead>
   <tbody>
-    <tr><td><p><strong>Postgres</strong></p>
-</td>
-<td><p>integer</p>
-</td>
-<td><p>double precision</p>
-</td>
-<td><p>boolean</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>timestamp without timezone</p>
-</td>
-<td><p>text</p>
-</td></tr>
-<tr><td><p><strong>BigQuery</strong></p>
-</td>
-<td><p>int64</p>
-</td>
-<td><p>float64</p>
-</td>
-<td><p>bool</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>timestamp</p>
-</td>
-<td><p>string</p>
-</td></tr>
-<tr><td><p><strong>MySQL</strong></p>
-</td>
-<td><p>integer</p>
-</td>
-<td><p>double precision</p>
-</td>
-<td><p>tinyint(1)</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>datetime</p>
-</td>
-<td><p>text</p>
-</td></tr>
-<tr><td><p><strong>Oracledb</strong></p>
-</td>
-<td><p>number</p>
-</td>
-<td><p>number</p>
-</td>
-<td><p>number(1, 0)</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>nvarchar2(1000)</p>
-</td></tr>
-<tr><td><p><strong>SQLServer</strong></p>
-</td>
-<td><p>int</p>
-</td>
-<td><p>real</p>
-</td>
-<td><p>bit</p>
-</td>
-<td><p>date</p>
-</td>
-<td><p>datetime2</p>
-</td>
-<td><p>ntext</p>
-</td></tr>
+    <tr>
+      <td><strong>Postgres</strong></td>
+      <td>integer</td>
+      <td>double precision</td>
+      <td>boolean</td>
+      <td>date</td>
+      <td>timestamp without timezone</td>
+      <td>text</td>
+    </tr>
+    <tr>
+      <td><strong>BigQuery</strong></td>
+      <td>int64</td>
+      <td>float64</td>
+      <td>bool</td>
+      <td>date</td>
+      <td>timestamp</td>
+      <td>string</td>
+    </tr>
+    <tr>
+      <td><strong>MySQL</strong></td>
+      <td>integer</td>
+      <td>double precision</td>
+      <td>tinyint(1)</td>
+      <td>date</td>
+      <td>datetime</td>
+      <td>text</td>
+    </tr>
+    <tr>
+      <td><strong>Oracledb</strong></td>
+      <td>number</td>
+      <td>number</td>
+      <td>number(1, 0)</td>
+      <td>date</td>
+      <td>date</td>
+      <td>nvarchar2(1000)</td>
+    </tr>
+    <tr>
+      <td><strong>SQLServer</strong></td>
+      <td>int</td>
+      <td>real</td>
+      <td>bit</td>
+      <td>date</td>
+      <td>datetime2</td>
+      <td>ntext</td>
+    </tr>
   </tbody>
 </table>
+
 
 
 :::warning Notes:

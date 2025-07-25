@@ -1,9 +1,18 @@
-import React from 'react';
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+// Changed the text labels.
+
+import React, {type ReactNode} from 'react';
 import Translate, {translate} from '@docusaurus/Translate';
 import PaginatorNavLink from '@theme/PaginatorNavLink';
 import type {Props} from '@theme/BlogPostPaginator';
 
-export default function ChangelogPaginator(props: Props): JSX.Element {
+export default function ChangelogPaginator(props: Props): ReactNode {
   const {nextItem, prevItem} = props;
 
   return (

@@ -112,15 +112,15 @@ definition          | Determines how the measure will be calculated using SQL or
 
     ```aml
     SELECT
-  col,
-  -- ...other group by columns
-  COUNT(*) -- The definition of custom aggregation must be an expression
-             -- that can be placed here
-  FROM orders
-  GROUP BY
-  1
-  -- , ...other group by columns
-  ```
+      col,
+      -- ...other group by columns
+      COUNT(*) -- The definition of custom aggregation must be an expression
+                -- that can be placed here
+    FROM orders
+    GROUP BY
+      1
+      -- , ...other group by columns
+    ```
 
   Additionally, you can write a custom measure with calculations between measures:
 

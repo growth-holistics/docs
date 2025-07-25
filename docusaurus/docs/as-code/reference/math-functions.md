@@ -139,7 +139,7 @@ exp(1) // => 2.718281828459045
 
 **Description**
 
-Returns the value of the constant $$e$$ raised to the power of a number.
+Returns the value of the constant $e$ raised to the power of a number.
 
 **Return type**
 
@@ -157,7 +157,7 @@ ln(1) // => 0
 
 **Description**
 
-Returns the natural logarithm ($$\log_e$$) of a number.
+Returns the natural logarithm ($\log_{e}$) of a number.
 
 **Return type**
 
@@ -175,7 +175,7 @@ log10(100) // => 2
 
 **Description**
 
-Returns the base 10 logarithm ($$\log_{10}$$) of a number.
+Returns the base 10 logarithm ($\log_{10}$) of a number.
 
 **Return type**
 
@@ -193,7 +193,7 @@ log2(8) // => 3
 
 **Description**
 
-Returns the base 2 logarithm ($$\log_{2}$$) of a number.
+Returns the base 2 logarithm ($\log_{2}$) of a number.
 
 **Return type**
 
@@ -321,7 +321,7 @@ pi() // => 3.141592653589793
 
 **Description**
 
-Returns the value of the constant $$\pi$$.
+Returns the value of the constant π.
 
 **Return type**
 

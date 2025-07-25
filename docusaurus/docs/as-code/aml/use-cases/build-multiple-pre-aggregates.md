@@ -36,7 +36,7 @@ values={[
 
 <TabItem value="screenshot">
 
-<img src="https://cdn.holistics.io/docs/aggregate-awareness/multiple-pre-aggregates-before3.png" width="444" height="935" alt="Multiple PreAggregates - Before" />
+  ![Multiple PreAggregates - Before](https://cdn.holistics.io/docs/aggregate-awareness/multiple-pre-aggregates-before3.png)
 
 </TabItem>
 

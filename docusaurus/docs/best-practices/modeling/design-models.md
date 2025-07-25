@@ -3,6 +3,8 @@ title: "Tips on Designing Models"
 description: "General best practice on designing models in Holistics"
 ---
 
+import StickyTable from "react-sticky-table-thead"
+
 ## Introduction
 
 In this document, you can find some tips and best practices in designing models in Holistics

@@ -38,9 +38,9 @@ For example, I'm writing a model to combine **order_items**, **orders** and **pr
 
 The syntax depends on your database's SQL flavor (in the example above, we used a PostgreSQL database). Therefore, you do not need to learn a totally new query language, aside from some additional Holistics syntax:
 
-* **Model reference:** <code>{`{ #model_name as alias }`}</code> instead of select directly from tables. This is required so that Holistics's engine can recognize the other models that your transformation depends on.
+* **Model reference:** `{{ #model_name as alias }}` instead of select directly from tables. This is required so that Holistics's engine can recognize the other models that your transformation depends on.
 
-* **Field reference:** <code>{`{ #alias.field_name }`</code> or <code>{`{ #model_name.field_name }`}</code> . This is to ensure Holistics's engine to pickup only necessary fields, and to make use of any Calculated Fields/Measures you pre-created on any of the referenced models.
+* **Field reference:** `{{ #alias.field_name }}` or `{{ #model_name.field_name }}` . This is to ensure Holistics's engine to pickup only necessary fields, and to make use of any Calculated Fields/Measures you pre-created on any of the referenced models.
 
 <img alt="query model" title="query model" src="https://res.cloudinary.com/holistics/image/upload/v1586773812/Untitled_1_rnzzwz.png" width="1485" height="945" />
 
