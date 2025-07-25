@@ -2,9 +2,9 @@
 
 [![CircleCI](https://circleci.com/gh/holistics/docs/tree/master.svg?style=svg&circle-token=fd3e22499cb69b516b959424dd94d2ef14c95d0a)](https://circleci.com/gh/holistics/docs/tree/master)
 
-# Setup
+## Setup
 
-## Option 1: Using Flox (Recommended)
+### Option 1: Using Flox (Recommended)
 
 First make sure you have [Flox](https://flox.dev/docs/install-flox/install/) installed.
 
@@ -19,7 +19,7 @@ yarn start
 
 This will automatically set up the correct Node.js version and dependencies in an isolated environment.
 
-## Option 2: Manual Setup
+### Option 2: Manual Setup
 
 Install Node v22 and above.
 
