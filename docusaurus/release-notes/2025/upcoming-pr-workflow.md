@@ -1,6 +1,6 @@
 ---
 slug: upcoming-pr-workflow
-date: 2025-03-07
+date: 2025-06-07
 ---
 
 # 🚀 Pull Request (PR) Workflow in Holistics
