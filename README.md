@@ -1,7 +1,5 @@
 # Holistics Docs
 
-[![CircleCI](https://circleci.com/gh/holistics/docs/tree/master.svg?style=svg&circle-token=fd3e22499cb69b516b959424dd94d2ef14c95d0a)](https://circleci.com/gh/holistics/docs/tree/master)
-
 ## Setup
 
 ### Option 1: Using Flox (Recommended)
@@ -87,12 +85,6 @@ Some Docusaurus upgrades do not play well with the current code. If you have rea
 ### Always read the error message
 
 A helpful tip is to copy-paste the error message and search for it in stackoverflow. Most issues can be circumvented using existing tips.
-
-### Bump the Node version in circleCI
-
-For major Docusaurus upgrade, you'd need to upgrade the Node image version in the CI. To do that, you would need to change the version in the CI config: https://github.com/holistics/docs/blob/master/.circleci/config.yml#L6. Additionally, you will need to contact a Triet to add the new Node image to the production environment.
-
-This repo has Node 16.14, which is relatively new so this should not be a concern in the near future.
 
 ## Supported Docs features
 

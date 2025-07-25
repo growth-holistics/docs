@@ -4,17 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the Holistics documentation repository built with Docusaurus, currently migrating from v2 to v3. It contains documentation for Holistics, a self-service BI platform.
+This is the Holistics documentation repository built with Docusaurus 3.x. It contains documentation for Holistics, a self-service BI platform.
 
 **Tech Stack:**
-- Docusaurus 3.x (upgrading from 2.4.1) - React-based static site generator
-- TypeScript for configuration files (migration in progress)
+- Docusaurus 3.8.1 - React-based static site generator
+- TypeScript for configuration files
 - MDX for documentation content
 - Node.js 22+
 - Yarn package manager
 - Flox for development environment management
 - Docker + Nginx for production deployment
-- CircleCI for CI/CD
+- Github Actions for CI/CD
 
 ## Writing Styles
 
@@ -74,7 +74,7 @@ yarn build && yarn serve
 
 ### Directory Structure
 ```
-/Users/huy/coding/docs/
+./
 ├── docusaurus/              # Main documentation site
 │   ├── docs/               # Documentation content
 │   ├── release-notes/      # Release notes by year
@@ -84,8 +84,8 @@ yarn build && yarn serve
 │   │   └── theme/         # Theme customizations
 │   ├── static/            # Static assets (images, etc.)
 │   ├── plugins/           # Custom Docusaurus plugins
-│   ├── docusaurus.config.ts  # Main configuration (migrating to TypeScript)
-│   └── sidebars.ts        # Sidebar configuration (migrating to TypeScript)
+│   ├── docusaurus.config.ts  # Main configuration (TypeScript)
+│   └── sidebars.ts        # Sidebar configuration (TypeScript)
 ├── nginx/                  # Nginx configuration
 └── Dockerfile             # Docker configuration
 ```
@@ -160,15 +160,21 @@ Supports multiple languages including custom `aml` syntax:
 - `aml` - Custom Analytics Modeling Language
 - Line highlighting with `// highlight-line` comments
 
-## Migration Notes (v2 to v3)
+## Docusaurus v3 Migration (Completed)
 
-### Recent Changes
-- Merged master branch into upgrade_to_v3 branch
-- Resolved conflicts in configuration files (docusaurus.config.ts, sidebars.ts)
-- Updated file naming convention from hyphens to underscores (e.g., period-to-date.md → period_to_date.md)
-- Moved prism theme files from src/utils to src/prism directory
-- Added new CSS files: sidebar.css and docimage.css
-- Configuration uses TypeScript with ES module syntax
+### Migration Summary
+- Successfully upgraded from Docusaurus v2.4.1 to v3.8.1
+- Migrated configuration files from JavaScript to TypeScript
+- Updated all documentation to comply with MDX v3 stricter syntax
+- Reorganized project structure (prism themes moved to src/prism/)
+- Enhanced TypeScript support throughout the codebase
+- Archived 38+ outdated documentation files
+
+### Key Technical Changes
+- **MDX**: Upgraded from v2 to v3 (stricter syntax requirements)
+- **React**: Updated to v18 ecosystem
+- **Node.js**: Requires v22+ (see .nvmrc)
+- **Prism React Renderer**: Upgraded to v2.3.0
 
 ### Important Files
 - **docusaurus.config.ts**: Main Docusaurus configuration with site metadata, plugins, themes
@@ -177,7 +183,7 @@ Supports multiple languages including custom `aml` syntax:
 
 ## CI/CD Pipeline
 
-CircleCI runs 4 jobs on every commit:
+Github Actions runs 4 jobs on every commit:
 1. **check_http_string** - Ensures HTTPS usage (no http URLs)
 2. **build** - Verifies documentation builds successfully
 3. **lint** - Validates redirects.yml syntax
@@ -185,8 +191,8 @@ CircleCI runs 4 jobs on every commit:
 
 ## Important Notes
 
-- **Migration in progress** - Currently upgrading from Docusaurus v2 to v3
-- **TypeScript configs** - Configuration files now use TypeScript
+- **Docusaurus v3.8.1** - Latest stable version with MDX v3 support
+- **TypeScript configs** - All configuration files use TypeScript
 - **No test framework** - Rely on build verification
 - **No ESLint/Prettier** - Follow existing code style
 - **Swizzled components** may break on Docusaurus upgrades
