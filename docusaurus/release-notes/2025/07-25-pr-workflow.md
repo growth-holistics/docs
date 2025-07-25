@@ -1,12 +1,12 @@
 ---
-slug: upcoming-pr-workflow
-date: 2025-06-07
+slug: 2025-07-pr-workflow
+date: 2025-07-25
 ---
 
 # 🚀 Pull Request (PR) Workflow in Holistics
 
-:::warning Coming Soon
-This feature is under development and will be released soon!
+:::info Open Beta
+PR Workflow is in open beta and currently supports GitHub only
 :::
 
 We're introducing a new Pull Request (PR) workflow to help organizations maintain quality and control over their dashboard changes. This feature empowers administrators to implement a robust review process before changes go live.
