@@ -3,7 +3,7 @@ slug: upcoming-csv-google-sheets-import
 date: 2025-03-07
 ---
 
-# ⬆️ CSV & Google Sheets Import
+# ⬆️ Import CSV & Google Sheets
 
 :::warning Coming Soon
 This feature is under development and will be released soon!
@@ -20,7 +20,7 @@ Picture this: It's Monday morning, and your stakeholder needs insights from that
 
 **What if you could skip all that and go straight to insights?**
 
-## The Solution: Import Data Through Holistics
+## The Solution: [Import CSV/Google Sheets Through Holistics](/docs/import-csv-googlesheets/)
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250708-789.mp4" />
 
