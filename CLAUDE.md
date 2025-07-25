@@ -9,8 +9,9 @@ This is the Holistics documentation repository built with Docusaurus 2. It conta
 **Tech Stack:**
 - Docusaurus 2.4.1 (React-based static site generator)
 - MDX for documentation content
-- Node.js 16.14.2+
+- Node.js 22+
 - Yarn package manager
+- Flox for development environment management
 - Docker + Nginx for production deployment
 - Github Actions for CI/CD
 
@@ -22,9 +23,21 @@ This is the Holistics documentation repository built with Docusaurus 2. It conta
 ## Essential Commands
 
 ### Development
+
+**Using Flox (Recommended):**
 ```bash
+flox activate       # Activate flox environment with correct Node.js version
 cd docusaurus
 yarn install        # Install dependencies
+yarn start         # Start dev server on port 3000 with hot reload
+yarn build         # Build production-ready static files
+yarn serve         # Serve built files locally for testing
+```
+
+**Manual Setup:**
+```bash
+cd docusaurus
+yarn install        # Install dependencies (requires Node.js 16.14.2+)
 yarn start         # Start dev server on port 3000 with hot reload
 yarn build         # Build production-ready static files
 yarn serve         # Serve built files locally for testing
