@@ -83,3 +83,11 @@ To migrate your repository:
 1. Import your project from the old repository to the new one (for example, from [GitHub to GitLab](https://docs.gitlab.com/ee/user/project/import/github.html))
 2. Unlink the current connection to the old repository.
 3. Connect to your new repository (in step 1).
+
+### 4. Does Holistics support custom git domains or other git providers?
+
+Yes, Holistics supports custom git domains and any git provider that supports SSH connections. 
+
+For custom git domains, we need to verify your domain for security purposes.
+Please submit a [domain verification request](https://form.jotform.com/201562151159045?ticketType[2]=true&priority14[1]=true&subject=Git%20Domain%20Verification%20Request) to our support team.
+Our team will then review your request and approve the domain.
