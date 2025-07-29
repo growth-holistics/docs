@@ -99,6 +99,7 @@ const config: Config = {
         },
         {
           className: 'theme-code-block-highlighted-line-gray',
+          line: 'highlight-gray-next-line',
           block: {start: 'highlight-gray-start', end: 'highlight-gray-end'},
         },
         {
