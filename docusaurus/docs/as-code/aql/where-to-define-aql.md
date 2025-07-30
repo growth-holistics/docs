@@ -1,5 +1,6 @@
 ---
 title: 'Where to Define AQL Expressions'
+description: 'Learn the best places to define AQL metrics and dimensions, whether at the dataset level, model level, or for ad-hoc analysis.'
 ---
 
 :::tip
@@ -25,13 +26,13 @@ Don't see where to define AQL expressions? If you signed up before April 19, 202
 | **Quick Groupings** | Test Categories | [Dataset Exploration](#ad-hoc-via-dataset-exploration) | Experimental analysis |
 
 ## Where to define AQL Expression
-AQL Expressions can be defined at two main levels: inside Dataset Definition or adhoc in a Dataset Explore
+AQL Expressions can be defined at two main levels: inside Dataset Definition or ad hoc in a Dataset Explore
 
 ### Inside Dataset definition
 
 AQL Expressions, when defined within a Dataset, are visible to all end-users who have permissions to access that dataset.
 
-```tsx
+```aml
 Dataset ecommerce_aql {
   __engine__: 'aql'
   models: [ ]
@@ -65,7 +66,7 @@ Dataset ecommerce_aql {
 
 AQL Expressions can be defined inside a Model as a Dimension or Measure
 
-```tsx
+```aml
 Model model_name {
   data_source_name: 'your datasource name'
     dimension dim_name {
@@ -96,7 +97,7 @@ This ad-hoc approach is beneficial for quick calculations or when users, who don
 
 ## Types of AQL Fields
 
-An AQL Expression could be used as the definition of Dimension or Metrics.
+An AQL Expression could be used as the definition of Dimensions or Metrics.
 
 ### AQL Metrics
 
@@ -110,7 +111,7 @@ Metrics Example
 
 AQL Metrics syntax:
 
-```tsx
+```aml
 metric aql_metrics {
   label: 'AQL Metrics Label'
   type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
@@ -145,7 +146,7 @@ Dimensions example
 
 AQL Dimension Syntax:
 
-```tsx
+```aml
 dimension aql_dimension {
   model: model_of_dimension // only require if it's defined in Dataset instead of model
   label: 'AQL Dimesion Label'

@@ -1,5 +1,6 @@
 ---
 title: 'Enabling AQL for Legacy Users'
+description: 'A guide for legacy users on how to enable AQL for their datasets using version flagging.'
 ---
 
 :::info
@@ -12,7 +13,7 @@ For legacy users, enabling AQL for your dataset involves a simple process of add
 
 This will activate AQL within your specified dataset while other datasets continue to operate using the prior engine.
 
-```tsx
+```aml
 Dataset aql_dataset {
   __engine__: 'aql' //turn this Dataset to using AQL Engine
   data_source_name: 'your_datasource_name'

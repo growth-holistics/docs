@@ -1,5 +1,6 @@
 ---
 title: "AQL in Action: Practical E-commerce Examples"
+description: "A guide to AQL's capabilities using practical e-commerce queries, covering concepts from basic filtering to advanced nested aggregations."
 sidebar_label: "AQL in Action"
 ---
 
@@ -56,7 +57,7 @@ Table products {
   category_id int        -- References categories.id
   price int              -- Product price
   created_at datetime    -- Product creation date
-}categories
+}
 
 Table categories {
   id int [pk]            -- Category identifier

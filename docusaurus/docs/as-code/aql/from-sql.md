@@ -540,7 +540,7 @@ The `of_all()` function tells AQL to calculate the metric without grouping by th
 
 #### Nested (Multi-Level) Aggregation
 
-  * [ ] AQL supports nested aggregations through the `group()` and `select()` pattern. This is equivalent to SQL's subqueries or CTEs but more composable:
+AQL supports nested aggregations through the `group()` and `select()` pattern. This is equivalent to SQL's subqueries or CTEs but more composable:
 
 ```aml
 // Average monthly customer acquisition

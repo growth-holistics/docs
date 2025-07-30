@@ -1064,6 +1064,7 @@ const sidebars = {
             { type: "doc", id: "as-code/aql/from-sql", label: "From SQL Background" },
           ],
         },
+        { type: "doc", id: "as-code/aql/validation-rules-best-practices", label: "Rules & Best Practices" },
         // "as-code/aql/learn-in-30-minutes",
         // Cheatsheet,
         // "as-code/amql/aql-basic-modeling",
