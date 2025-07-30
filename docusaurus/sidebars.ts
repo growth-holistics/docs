@@ -1054,8 +1054,17 @@ const sidebars = {
       collapsible: false,
       items: [
         "as-code/aql/overview",
-        "as-code/aql/getting-started",
-        "as-code/aql/learn-in-30-minutes",
+        {
+          type: "category",
+          label: "Getting Started",
+          link: { type: "doc", id: "as-code/aql/getting-started" },
+          items: [
+            { type: "doc", id: "as-code/aql/where-to-define-aql", label: "Where to Define AQL" },
+            { type: "doc", id: "as-code/aql/aql-in-action", label: "AQL in Action" },
+            { type: "doc", id: "as-code/aql/from-sql", label: "From SQL Background" },
+          ],
+        },
+        // "as-code/aql/learn-in-30-minutes",
         // Cheatsheet,
         // "as-code/amql/aql-basic-modeling",
         {
