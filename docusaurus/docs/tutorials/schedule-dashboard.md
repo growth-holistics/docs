@@ -7,7 +7,7 @@ A grasp of these concepts will help you understand this documentation better:
 - [Dashboard](/docs/dashboards)
 :::
 
-In the previous tutorials, we built a `Movie Statistics Dashboard`. Let's say you and your friends are movie enthusiasts and would like to keep track of the development of the movie industry regularly. This can be easily done by [scheduling an export](docs/delivery/email-schedules) to your emails.
+In the previous tutorials, we built a `Movie Statistics Dashboard`. Let's say you and your friends are movie enthusiasts and would like to keep track of the development of the movie industry regularly. This can be easily done by [scheduling an export](/docs/delivery/email-schedules) to your emails.
 
 :::info Did you know
 

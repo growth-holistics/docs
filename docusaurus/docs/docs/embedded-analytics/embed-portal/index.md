@@ -2,6 +2,7 @@
 title: "Embed Portal"
 slug: "/docs/embedded-analytics/embed-portal/"
 description: "Allow embedded users to self-serve and customize their own dashboards with Embed Portal"
+image: "https://media.holistics.io/e9790219-Embed-Portal.png"
 ---
 
 :::warning BETA FEATURE

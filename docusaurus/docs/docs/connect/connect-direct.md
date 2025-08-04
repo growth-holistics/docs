@@ -26,9 +26,9 @@ Direct Connection is the simplest method to connect to Holistics. The steps are 
 
 If you set up Holistics the first time, simply follow the in-app guide. If you're adding additional SQL connection, go to Settings ⇒ Data Sources ⇒ New Data Source and fill in your connection details.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/bbad603-connect_new_datasource.gif" width="1364" height="768" />
+![Connect New Data Source](https://cdn.holistics.io/docs/readme/bbad603-connect_new_datasource.gif)
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/6a8648c-Group_2285.png" width="604" height="723" />
+![Data Source Connection Form](https://cdn.holistics.io/docs/readme/6a8648c-Group_2285.png)
 
 In the Data Source Connection form:
 * **Display Name**: Input any name you want to represent the 
@@ -38,6 +38,6 @@ In the Data Source Connection form:
 
 If you don't have access to your database, you can invite members who have database credentials to Holistics, and ask them to help you:
 
-<img alt="Invite members" title="Invite members" src="https://res.cloudinary.com/holistics/image/upload/v1586755993/1_1_trqtov.gif" width="1920" height="1036" />
+![Invite members](https://res.cloudinary.com/holistics/image/upload/v1586755993/1_1_trqtov.gif)
 
 Make sure to select **Admin** or **Analyst** role for the user before sending the invitation, since only these roles are allowed to establish connections to SQL Database.

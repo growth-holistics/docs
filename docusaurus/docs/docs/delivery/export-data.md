@@ -7,43 +7,47 @@ At times, you may come across important information that you would like to share
 * Export to Email / Slack / Google Sheet / SFTP
 * Scheduled delivery
 
-<table>
-<tr>
-<th></th>
-<th>Delivery options</th>
-<th>Destination options</th>
-<th>Supported file formats</th>
-</tr>
-<tr>
-<td>Exploration</td>
-<td>Export</td>
-<td>Local</td>
-<td>Excel, CSV</td>
-</tr>
-<tr>
-<td>Report widget</td>
-<td>Export</td>
-<td>Local, Email, Slack, Google Sheet, SFTP</td>
-<td>PDF, PNG, Excel, CSV</td>
-</tr>
-<tr>
-<td></td>
-<td>Scheduled delivery</td>
-<td>Email, Slack, Google Sheet, SFTP</td>
-<td>PDF, PNG, Excel, CSV</td>
-</tr>
-<tr>
-<td>Dashboard</td>
-<td>Export</td>
-<td>Local, Email, Slack</td>
-<td>PDF, PNG, Excel, CSV</td>
-</tr>
-<tr>
-<td></td>
-<td>Scheduled delivery</td>
-<td>Email, Slack, Google Sheet, SFTP</td>
-<td>PDF, PNG, Excel, CSV</td>
-</tr>
+<table style={{ fontSize: '90%' }}>
+  <thead>
+    <tr>
+      <th></th>
+      <th>Delivery options</th>
+      <th>Destination options</th>
+      <th>Supported file formats</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Exploration</th>
+      <td>Export</td>
+      <td>Local</td>
+      <td>Excel, CSV</td>
+    </tr>
+    <tr>
+      <th scope="row">Report widget</th>
+      <td>Export</td>
+      <td>Local, Email, Slack, Google Sheet, SFTP</td>
+      <td>PDF, PNG, Excel, CSV</td>
+    </tr>
+    <tr>
+      <th scope="row">Report widget (scheduled)</th>
+      <td>Scheduled delivery</td>
+      <td>Email, Slack, Google Sheet, SFTP</td>
+      <td>PDF, PNG, Excel, CSV</td>
+    </tr>
+    <tr>
+      <th scope="row">Dashboard</th>
+      <td>Export</td>
+      <td>Local, Email, Slack</td>
+      <td>PDF, PNG, Excel, CSV</td>
+    </tr>
+    <tr>
+      <th scope="row">Dashboard (scheduled)</th>
+      <td>Scheduled delivery</td>
+      <td>Email, Slack, Google Sheet, SFTP</td>
+      <td>PDF, PNG, Excel, CSV</td>
+    </tr>
+  </tbody>
 </table>
 
 ## Data Freshness
@@ -55,7 +59,7 @@ While Scheduled delivery always uses **updated data** from the user's database. 
 
 You can save your dashboard as a **PDF** or **PNG** file
 
-<img alt="adhoc export data" title="" src="https://cdn.holistics.io/docs/data-delivery/export-screen.png" width="1865" height="801" />
+![Adhoc Export Data](https://cdn.holistics.io/docs/data-delivery/export-screen.png)
 
 ## Export to Email / Slack / Google Sheets / SFTP
 
@@ -73,7 +77,7 @@ For more information, check out sharing destinations:
 
 ## Scheduled Delivery
 Scheduled deliveries can also be set up to automatically send reports or dashboards to specified recipients via **Email, Slack, Google Sheets, or SFTP**.
-<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/schedule-export.png" width="1620" height="682" />
+![Schedule Export](https://cdn.holistics.io/docs/data-delivery/schedule-export.png)
 
 ### Edit/Delete/Pause/Run your Schedule
 

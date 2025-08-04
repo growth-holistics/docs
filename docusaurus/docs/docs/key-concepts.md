@@ -4,7 +4,7 @@ title: "Key concepts"
 
 This page defines frequently used terms and concepts in Holistics. The diagram below illustrates the main concepts in Holistics.
 
-<img alt="Holistics Workflow" title="" src="https://cdn.holistics.io/docs/Intro/4.0-key-concepts.png" width="11528" height="5904" />
+<img alt="Holistics Workflow" title="" src="https://cdn.holistics.io/docs/Intro/4.0-key-concepts.png" />
 
 
 ## [Data Source](/docs/connect)
@@ -56,4 +56,4 @@ In Holistics, we have **both “metric” and “measure”**, where a [“measu
 
 ### [Dashboard](/docs/dashboards/)
 
-A Dashboard is a collection of charts to visually present data to business users. User's immediate interactions with dashboards are streamlined with [Dashboard Filters](/docs/filters/index), while power users can still dive deeper using the **Explore** action at the individual charts.
+A Dashboard is a collection of charts to visually present data to business users. User's immediate interactions with dashboards are streamlined with [Dashboard Filters](/docs/filters/index.md), while power users can still dive deeper using the **Explore** action at the individual charts.

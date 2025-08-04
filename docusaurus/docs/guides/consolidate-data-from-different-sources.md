@@ -72,5 +72,5 @@ For example, you have an ecommerce dataset that contains 5 models: users, orders
 
 Another use case is that you can aggregate orders count to the daily level, and combine it with an Import Model that pulls in GA's daily traffic numbers to see if your marketing attempts have any significant effects.
 
-Now, after loading them all to your Data Warehouse, you can start modeling them, creating [relationships](/docs/relationships.md) properly for the data needs of your organization.
+Now, after loading them all to your Data Warehouse, you can start modeling them, creating [relationships](/docs/relationships) properly for the data needs of your organization.
 

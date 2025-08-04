@@ -5,11 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-const vs = require('prism-react-renderer/themes/vsLight');
+import {themes} from 'prism-react-renderer';
+const vs = themes.vsLight;
 
 const baseTheme = vs;
 
-module.exports = {
+export default {
   ...baseTheme,
   plain: {
     ...baseTheme.plain,

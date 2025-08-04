@@ -79,8 +79,7 @@ Next steps, you will need to manually update your applications that are utilizin
         </tr>
         <tr>
             <td><a href="/api/v1/user-api#revoke-authentication-token-from-a-user">[User] Revoke Authentication Token from a user</a></td>
-            <td><p>PUT - Update user (Upcoming)</p>
-            </td>
+            <td><p>PUT - Update user (Upcoming)</p></td>
             <td></td>
         </tr>
         <tr>

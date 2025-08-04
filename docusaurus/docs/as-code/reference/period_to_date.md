@@ -7,6 +7,10 @@ description: >
   Year-to-Date(YTD) metric
 ---
 
+import SampleCode from '@site/src/components/SampleCode';
+import { example1 } from './period_to_date.js';
+
+
 ## Definition
 Calculates a metric from the beginning of year, quarter, month, etc to the current date. For example, you can apply this computation to determine the total orders you have accumulated in sales from the beginning of the year up until the present date, also known as Year-to-Date(YTD) metric
 
@@ -32,9 +36,6 @@ A metric that calculates input `measure` from the beginning of year, quarter, mo
 
 ## Sample Usages
 
-import SampleCode from '@site/src/components/SampleCode';
-
-import { example1 } from './period_to_date.js';
 
 <SampleCode title="Year-to-date Total Orders per Quarter" rawResult={example1} />
 

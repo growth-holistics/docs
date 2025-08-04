@@ -1,6 +1,6 @@
 ---
 slug: upcoming-google-sheets-extension
-date: 2025-02-03
+date: 2025-06-03
 ---
 
 # 📊 Self-serve BI directly in Google Sheets

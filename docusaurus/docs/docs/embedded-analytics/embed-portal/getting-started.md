@@ -1,6 +1,6 @@
 ---
 title: "Embed portal - Getting started"
-sidebar_label: "Getting started"
+sidebar_label: "Getting Started"
 description: "This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities"
 ---
 
@@ -74,7 +74,7 @@ const embed_payload = {
   object_type: 'EmbedPortal',
   settings: {
     default_timezone: "UTC",
-    enable_export_data: false,
+    allow_raw_data_export: false,
   }
 };
 

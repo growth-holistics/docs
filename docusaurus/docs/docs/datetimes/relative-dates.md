@@ -5,7 +5,7 @@ description: "Natural Time Expression is used to express time-related filtering 
 
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
-- [Complete time period](docs/filters/date-filters#complete-and-incomplete-time-periods)
+- [Complete time period](/docs/filters/date-filters#complete-and-incomplete-time-periods)
 :::
 
 # Introduction

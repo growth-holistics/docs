@@ -17,7 +17,7 @@ In case your location data does not match, you can correct them before importing
 
 ## All continents
 Holistics supports all continents' full names and codes. 
-<iframe src="https://docs.google.com/spreadsheets/d/1Ji5S4lESlPEjKyRauvfaP6w8SK7R3eIGh1J72-WIpyE/gviz/tq?tqx=out:html&tq&guid=0"></iframe>
+<iframe src="https://docs.google.com/spreadsheets/d/1Ji5S4lESlPEjKyRauvfaP6w8SK7R3eIGh1J72-WIpyE/gviz/tq?tqx=out:html&tq&guid=0" width="100%"></iframe>
 
 <br/>
 
@@ -31,28 +31,28 @@ Therefore, if your continent name is Australia, Holistics will not recognize it 
 
 ## All countries
 Holistics supports all countries' full names, full names (short), Alpha-2 code, and Alpha-3 code.
-<iframe src="https://docs.google.com/spreadsheets/d/1zmKwwVmqrb1_RigXgyxD_R-RrNrsAzzrF934UOZDkTg/gviz/tq?tqx=out:html&tq&gid=0"></iframe>
+<iframe src="https://docs.google.com/spreadsheets/d/1zmKwwVmqrb1_RigXgyxD_R-RrNrsAzzrF934UOZDkTg/gviz/tq?tqx=out:html&tq&gid=0" width="100%"></iframe>
 
 
 
 ## States/ Provinces of The United States, Canada, Australia, and Vietnam
 ### States of The United States 
 Holistics supports all states' full names and state codes.
-<iframe src="https://docs.google.com/spreadsheets/d/1SPetNzC5Os6IwEfCj5qgKQcCcbBZLSWYifs5BQDf32o/gviz/tq?tqx=out:html&tq&gid=0"></iframe>
+<iframe src="https://docs.google.com/spreadsheets/d/1SPetNzC5Os6IwEfCj5qgKQcCcbBZLSWYifs5BQDf32o/gviz/tq?tqx=out:html&tq&gid=0" width="100%"></iframe>
 
 ### States of Canada
 Holistics supports all states' full names.
-<iframe src="https://docs.google.com/spreadsheets/d/1GX2TyRk1S87tfAyMICmYMXl1Wk1gXAYaCPqcmMI3AKI/gviz/tq?tqx=out:html&tq&gid=0"></iframe>
+<iframe src="https://docs.google.com/spreadsheets/d/1GX2TyRk1S87tfAyMICmYMXl1Wk1gXAYaCPqcmMI3AKI/gviz/tq?tqx=out:html&tq&gid=0" width="100%"></iframe>
 
 ### States of Australia
 Holistics supports all states' full names.
-<iframe src="https://docs.google.com/spreadsheets/d/1ZwWHcwZSYbGJlbYx929eFBy0RAxdp5gP6mPv6GyTIUM/gviz/tq?tqx=out:html&tq&gid=0"></iframe>
+<iframe src="https://docs.google.com/spreadsheets/d/1ZwWHcwZSYbGJlbYx929eFBy0RAxdp5gP6mPv6GyTIUM/gviz/tq?tqx=out:html&tq&gid=0" width="100%"></iframe>
 
 ### Provinces of Vietnam
 Holistics supports all provinces' full names (with symbols) and full names (without symbols).
-<iframe src="https://docs.google.com/spreadsheets/d/1A49SK7Ydw1_IWpkqd8iO-Ba23Uk0lNpBMAsRWArVpjQ/gviz/tq?tqx=out:html&tq&gid=0"></iframe>
+<iframe src="https://docs.google.com/spreadsheets/d/1A49SK7Ydw1_IWpkqd8iO-Ba23Uk0lNpBMAsRWArVpjQ/gviz/tq?tqx=out:html&tq&gid=0" width="100%"></iframe>
 
 ## Not supported location formats 
 The countries below will not be displayed on the map separately, because they are often the external/internal/overseas regions of larger countries. For example, Holistics will not display Guadeloupe (GLP) on the map because it's a French overseas region. It will have the same color as France.
-<iframe src="https://docs.google.com/spreadsheets/d/1ZQEufWsIaSL0zYXBjLpdq3AlChVGsT6y9HDbMMjaVEE/gviz/tq?tqx=out:html&tq&gid=0"></iframe>
+<iframe src="https://docs.google.com/spreadsheets/d/1ZQEufWsIaSL0zYXBjLpdq3AlChVGsT6y9HDbMMjaVEE/gviz/tq?tqx=out:html&tq&gid=0" width="100%"></iframe>
 

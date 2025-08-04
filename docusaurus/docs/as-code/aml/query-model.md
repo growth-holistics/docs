@@ -120,7 +120,7 @@ from {{ #homestay_listings as l }}
 
 The resulted query includes only necessary fields:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/205ede4-Selection_249.png" width="875" height="358" />
+![Query with Field Selection](https://cdn.holistics.io/docs/readme/205ede4-Selection_249.png)
 
 </TabItem>
 
@@ -138,7 +138,7 @@ from {{ #homestay_listings }}
 
 The resulted query includes all the fields:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/944fc06-Selection_248.png" width="928" height="676" />
+![Query without Field Selection](https://cdn.holistics.io/docs/readme/944fc06-Selection_248.png)
 
 </TabItem>
 

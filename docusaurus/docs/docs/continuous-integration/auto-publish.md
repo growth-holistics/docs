@@ -34,7 +34,7 @@ The setup is quite simple, use the `@holistics/publish-aml` action in your GitHu
 
 Here is an example:
 
-```yml
+```yaml
 name: Publish AML
 
 on:
@@ -126,10 +126,10 @@ GET `jobs/<job_id>/result`
 
 The publishing process is successful, you can go to the Reporting page to see your latest changes.
 
-<details close><summary><b>example</b></summary>
-
-```json
-{
+<details>
+  <summary><b>example</b></summary>
+  ```json
+  {
     "status": "success", // job status
     "error": null,
     "result": { // result of the publishing process
@@ -154,8 +154,8 @@ The publishing process is successful, you can go to the Reporting page to see yo
             "target_commit": "78ad9632735f8be605d71f6da4ccc762dc501efa"
         }
     }
-}
-```
+  }
+  ```
 </details>
 
 
@@ -167,7 +167,9 @@ The publishing process is successful, you can go to the Reporting page to see yo
 
 There is a syntax error in your project. Please correct it and try publishing again.
 
-<details close><summary><b>example</b></summary>
+<details>
+
+<summary><b>example</b></summary>
 
 ```json
 {
@@ -203,7 +205,8 @@ There is a syntax error in your project. Please correct it and try publishing ag
 
 This error occurs when attempting to delete a Dashboard with dependencies (such as Shareable Links or Embedded Analytics). Please review the code or remove the Dashboard’s dependencies before proceeding.
 
-<details close><summary><b>example</b></summary>
+<details>
+  <summary><b>example</b></summary>
 
 ```json
 {
@@ -235,7 +238,6 @@ This error occurs when attempting to delete a Dashboard with dependencies (such 
         }
     }
 }
-
 ```
 
 </details>
@@ -246,7 +248,8 @@ This error occurs when attempting to delete a Dashboard with dependencies (such 
 This error occurs when attempting to delete a dataset that is currently in use by a Report or Dashboard. Please review the code or perform Dataset Mapping to proceed.
 
 
-<details close><summary><b>example</b></summary>
+<details>
+  <summary><b>example</b></summary>
 
 ```json
 {
@@ -296,7 +299,8 @@ To perform Dataset Mapping, it’s easier to use the:
 
 #### Other Errors
 
-<details close><summary><b>Error in Dashboard</b></summary>
+<details>
+  <summary><b>Error in Dashboard</b></summary>
 
 ```json
 {

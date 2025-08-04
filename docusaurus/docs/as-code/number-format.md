@@ -19,44 +19,44 @@ dimension formatted_price {
 }
 ```
 
-<img alt="Demostration for raw and formatted values" title="" src="https://cdn.holistics.io/docs/aml-data-format/03.png" width="1606" height="622" />
+![Demostration for raw and formatted values](https://cdn.holistics.io/docs/aml-data-format/03.png)
 
 
 ## Shorthand Syntax vs. Full Syntax
 
 Normally, you would use the shorthand version, which is represented as a string pattern under the `format` field. However, if you want **more control over your formats**, consider using the full syntax instead as it offers additional options to choose from.
 
-<details open><summary><b>Shorthand format example</b></summary>
-<p>
-
- ```json
-dimension price {
-   label: "price"
-   type: "number"
-   description: "This dimension is using the shorthand format syntax"
-   format: "[$$]#,###"
-}
-```
-</p>
+<details>
+  <summary><b>Shorthand format example</b></summary>
+  <p>
+    ```json
+    dimension price {
+      label: "price"
+      type: "number"
+      description: "This dimension is using the shorthand format syntax"
+      format: "[$$]#,###"
+    }
+    ```
+  </p>
 </details>
 
-<details open><summary><b> Full format example</b></summary>
-<p>
-
-```json
-dimension price {
-  label: "price"
-  type: "number"
-  description: "This dimension is using the full number format syntax"
-  format: FullNumberFormat {
-    pattern: '[$$]#,###0.00,,"\M"'
-    // There are more options to choose from!
-    groupSeparator: " "
-    decimalSeparator: "."
-  }
-}
-```
-</p>
+<details>
+  <summary><b> Full format example</b></summary>
+  <p>
+    ```jsx
+    dimension price {
+      label: "price"
+      type: "number"
+      description: "This dimension is using the full number format syntax"
+      format: FullNumberFormat {
+        pattern: '[$$]#,###0.00,,"\M"'
+        // There are more options to choose from!
+        groupSeparator: " "
+        decimalSeparator: "."
+      }
+    }
+    ```
+  </p>
 </details>
 
 
@@ -65,7 +65,7 @@ dimension price {
 
 The number format follows the order below.
 
-<img alt="Order for Number Format" title="" src="https://cdn.holistics.io/docs/aml-data-format/order-of-data-format.png" width="2734" height="414" />
+![Order for Number Format](https://cdn.holistics.io/docs/aml-data-format/order-of-data-format.png)
 
 
 ## Available Number Format options
@@ -82,7 +82,7 @@ abbreviation/currency **cannot be used with** percentage.
 ```
 
 **Description:**
-- The currency notation must be wrapped in **[$<insert_your_currency_here>].**
+- The currency notation must be wrapped in **$&lt;insert_your_currency_here&gt;.**
 - The currency notation can only be placed in one of these places:
     - **At the beginning** of the string pattern.
     - **At the end** of the string pattern.

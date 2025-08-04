@@ -62,7 +62,7 @@ Currently, Holistics supports canceling these types of running job:
 - **EmailSchedule**: execute
 - **QueryReport**: execute, preview
 - **DashboardWidget**: execute
-For `QueryReport` jobs (`execute`, `preview`), there are also `Cancel` buttons in `Report view` and `Report editor`, which share the same effect of cancelling the job from [Jobs monitoring screen](data-security#how-do-i-track-what-datareports-my-team-has-accessed).
+For `QueryReport` jobs (`execute`, `preview`), there are also `Cancel` buttons in `Report view` and `Report editor`, which share the same effect of cancelling the job from [Jobs monitoring screen](/docs/security-compliance/data-security#how-do-i-track-what-datareports-my-team-has-accessed).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs-images/jobs/cancel_query.png" width="1243" height="213" />
 

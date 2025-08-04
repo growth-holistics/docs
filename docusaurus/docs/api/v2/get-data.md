@@ -34,7 +34,7 @@ Let's go through the steps here.
 
 ### 1. Setting Up API Key
 
-Please see [guide](/api/index) to set up and retrieve your API key.
+Please see [guide](/api/) to set up and retrieve your API key.
 
 ### 2. Initial code structure
 
@@ -59,13 +59,13 @@ If you want to include **Filters** in your export, you will need to get their Fi
 
 The Dashboard ID can be retrieved by looking at its URL in the browser. In this sample URL below, the Dashboard ID would be 16076.
 
-<img src="https://cdn.holistics.io/docs/dynamic-filter/dashboard.png" width="500" height="500"/>
+![Dashboard ID in the URL](https://cdn.holistics.io/docs/dynamic-filter/dashboard.png)
 
 **2. Get Filter ID**
 
 Supposed that your dashboard has a sets of filters like the one below. Let's get the ID of the **Date filter** to include it in our export.
 
-<img src="https://cdn.holistics.io/docs/dynamic-filter/filters.png" width="4384" height="604" />
+![Dashboard filters](https://cdn.holistics.io/docs/dynamic-filter/filters.png)
 
 We will use [Get Dashboard API](/api#tag/Dashboards/operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.
 
@@ -76,7 +76,7 @@ curl --location --request GET 'https://secure.holistics.io/api/v2/dashboards/{yo
 ```
 The response would be quite lengthy, but you just need to find the **dynamic_filters** field to get the **Filter ID**.
 
-<img src="https://cdn.holistics.io/docs/dynamic-filter/api-response.png" width="500" height="500"/>
+![API response with dynamic_filters field](https://cdn.holistics.io/docs/dynamic-filter/api-response.png)
 
 You can then use this Filter ID in the next step.
 

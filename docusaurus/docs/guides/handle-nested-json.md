@@ -115,7 +115,8 @@ dimension quantity {
 
 
 
-<details><summary><b>Click to see full code example</b></summary>
+<details>
+  <summary><b>Click to see full code example</b></summary>
   <p>
 
   ```json
@@ -217,7 +218,8 @@ Given that your **orders** table contains a column **info** that is of JSON type
 4. You should be able to successfully create the `order_info` **Query Model** that contains the flattened **JSON** object.
   <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/06.png" width="2774" height="642" />
 
-<details><summary><b>Click to see full code example</b></summary>
+<details>
+  <summary><b>Click to see full code example</b></summary>
   <p>
 
 ```json
@@ -377,7 +379,8 @@ Here's the full animated video of the steps:
     <img alt="Data Exploration" title="" src="https://cdn.holistics.io/docs/handle-nested-json/data_exploration.png" width="5616" height="2144" />
 
 
-<details><summary><b>Click to see full code example for the Table Model used in the tutorial</b></summary>
+<details>
+  <summary><b>Click to see full code example for the Table Model used in the tutorial</b></summary>
   <p>
 
 ```json
@@ -420,7 +423,8 @@ Model public_posts {
 </details>
 
 
-<details><summary><b>Click to see full code example for the Query Model used in the tutorial</b></summary>
+<details>
+  <summary><b>Click to see full code example for the Query Model used in the tutorial</b></summary>
   <p>
 
   ```json
@@ -465,7 +469,8 @@ Model public_posts {
   </p>
 </details>
 
-<details><summary><b>Click to see full code example for the Dataset used in the tutorial</b></summary>
+<details>
+  <summary><b>Click to see full code example for the Dataset used in the tutorial</b></summary>
   <p>
 
   ```json

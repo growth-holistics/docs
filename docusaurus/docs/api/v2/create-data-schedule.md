@@ -44,7 +44,7 @@ You will need to create a master dashboard that contains the reports you want to
 
 If you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](/docs/dashboards).
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/guides/data-schedule-API/pic1.png" width="2164" height="1116" />
+![Dashboard to visualize customer usage data](https://cdn.holistics.io/docs/guides/data-schedule-API/pic1.png)
 
 
 ## Step 2: Making the API Call
@@ -64,7 +64,7 @@ There are some notable configuration options in this request:
 
 Below is a sample request body. Refer to [Holistics API docs](/api#operation/DataSchedules_Create) for more information on these fields.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/guides/data-schedule-API/samplereq.png" width="1000" height="856" />
+![Sample Request Body](https://cdn.holistics.io/docs/guides/data-schedule-API/samplereq.png)
 
 :::info 
 💡 Most of the fields are straightforward which means that you can fill them out by reading our API docs. Refer to this section below for notes on trickier fields.
@@ -129,7 +129,7 @@ The request should now be ready. After sending it to Holistics, the server will 
 
 Lastly, be sure to head over to Holistics page to see if your email schedule is created.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/guides/data-schedule-API/double-check.png" width="2376" height="744" />
+![Screenshot of the email schedule creation confirmation](https://cdn.holistics.io/docs/guides/data-schedule-API/double-check.png)
 
 ## Example script 
 

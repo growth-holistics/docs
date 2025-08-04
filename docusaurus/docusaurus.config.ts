@@ -1,0 +1,228 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+import path from 'path';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+
+const config: Config = {
+  title: 'Holistics Docs (4.0)',
+  tagline: 'Documentation for Holistics - Self-service BI Platform',
+  url: 'https://docs.holistics.io',
+  baseUrl: '/',
+  favicon: 'img/favicon.ico', //Tab Logo
+  organizationName: 'holistics', // Usually your GitHub org/user name.
+  projectName: 'docs', // Usually your repo name.
+
+  onBrokenLinks: 'throw',
+  onBrokenMarkdownLinks: 'warn',
+
+  scripts: [ { src: '/js/tracking.js', async: false, }, ],
+  stylesheets: [
+    "https://fonts.googleapis.com/icon?family=Material+Icons",
+    {
+      href: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css',
+      type: 'text/css',
+      integrity: 'sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV',
+      crossorigin: 'anonymous',
+    },
+  ],
+  i18n: { defaultLocale: 'en', locales: ['en'], },
+
+  presets: [
+    // Classic (Docs)
+    [
+      'classic',
+      {
+        docs: {
+          sidebarPath: './sidebars.ts',
+          routeBasePath: '/',
+          remarkPlugins: [remarkMath],
+          rehypePlugins: [rehypeKatex],
+        },
+
+        theme: {
+          customCss: [
+            './src/css/custom.css',
+            './src/css/sidebar.css',
+            './src/css/docimage.css',
+          ],
+        },
+        // googleAnalytics: {
+        //   trackingID: 'UA-47899822-3',
+        // },
+      } satisfies Preset.Options,
+    ],
+
+    // Redoc (API)
+    [
+      'redocusaurus',
+      {
+        specs: [
+          {
+            route: "/api",
+            spec: require.resolve('./static/api/v2.yml'),
+          },
+        ],
+        theme: {
+          redocOptions: {
+            hideDownloadButton: false,
+          },
+        },
+      },
+    ],
+  ],
+
+  themeConfig: {
+    // image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
+    colorMode: {
+      defaultMode: 'light',
+      disableSwitch: false,
+      respectPrefersColorScheme: false,
+    },
+    hubspot: {
+      accountId: 7231626,
+    },
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 6,
+    },
+    prism: {
+      additionalLanguages: ['ruby'],
+      theme: require('./src/prism/prismLight'),
+      darkTheme: require('./src/prism/prismDark'),
+      magicComments: [
+        {
+          className: 'theme-code-block-highlighted-line',
+          line: 'highlight-next-line',
+          block: {start: 'highlight-start', end: 'highlight-end'},
+        },
+        {
+          className: 'theme-code-block-highlighted-line-gray',
+          line: 'highlight-gray-next-line',
+          block: {start: 'highlight-gray-start', end: 'highlight-gray-end'},
+        },
+        {
+          className: 'code-block-error-line',
+          line: 'This will error',
+        },
+      ],
+    },
+    algolia: {
+      appId:  'PP5H9OTYSP',
+      apiKey: '4eb1529cca2ee74cfd5533fa0a7026f0',
+      indexName: 'holistics',
+      // contextualSearch: true
+      startUrls: ['https://docs.holistics.io/docs'],
+      searchParameters: {},
+    },
+    navbar: {
+      title: 'Holistics',
+      logo: {
+        alt: 'Holistics',
+        href: 'https://holistics.io',
+        src: 'img/logo.png',
+      },
+      items: [
+        {
+          to: '/docs/',
+          activeBaseRegex: 'docs(?!/charts|/visualizations)',
+          label: 'Docs',
+          position: 'left',
+        },
+        {
+          to: '/as-code/amql/',
+          label: 'AMQL',
+          // activeBasePath: 'as-code',
+          activeBaseRegex: 'as-code/[^guides]',
+          position: 'left',
+        },
+        {
+          to: '/docs/visualizations/',
+          activeBaseRegex: 'docs/(charts|visualizations)',
+          label: 'Visualizations',
+          position: 'left',
+        },
+        {
+          to: '/api/',
+          label: 'API',
+          activeBasePath: 'api',
+          position: 'left',
+        },
+        { 
+          to: '/release-notes',
+          label: 'Release Notes',
+          position: 'left' 
+        },
+        {
+          href: 'https://roadmap.holistics.io/',
+          label: 'Roadmap',
+          position: 'left',
+          className: 'navbar-item-no-icon',
+        },
+        {
+          href: 'https://docs-v3.holistics.io',
+          label: 'v3.0 Docs',
+          position: 'right',
+        },
+        {
+          href: 'https://community.holistics.io',
+          label: 'Forum',
+          position: 'right',
+        },
+      ],
+    },
+
+    // googleAnalytics: {
+    //   trackingID: 'UA-47899822-3',
+    // },
+    footer: {
+      style: 'dark',
+      links: [],
+      copyright: `Copyright © ${new Date().getFullYear()} Holistics Data.`,
+    },
+  },
+  plugins: [
+    process.env.NODE_ENV === 'development' && require.resolve('./plugins/dev-redirects'),
+    path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
+    [
+      './plugins/changelog/index.ts',
+      {
+        blogTitle: 'Release Notes',
+        blogDescription: 'Release Notes of Holistics.io',
+        blogSidebarCount: 'ALL',
+        blogSidebarTitle: 'Release Notes',
+        routeBasePath: '/release-notes',
+        showReadingTime: false,
+        postsPerPage: 10,
+        archiveBasePath: null,
+        onUntruncatedBlogPosts: 'ignore',
+        feedOptions: {
+          type: 'all',
+          title: 'Release Notes',
+          description: 'Release Notes of Holistics.io',
+          copyright: `Copyright © ${new Date().getFullYear()} Holistics Software. All rights reserved.`,
+          language: 'en',
+        },
+      },
+    ],
+
+
+    'docusaurus-plugin-hubspot',
+
+    [ path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'), { id: 'GTM-P8VLLZP', } ],
+    path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
+    async function scrollSidebarIntoView(context, options) {
+      return {
+        name: 'scroll-sidebar-into-view',
+        getClientModules () {
+          return [
+            require.resolve('./plugins/scrollToActiveItem.ts'),
+          ];
+        }
+      };
+    },
+  ].filter(Boolean),
+};
+
+export default config;

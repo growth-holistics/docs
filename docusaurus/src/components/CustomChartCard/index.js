@@ -1,15 +1,26 @@
 import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import {
-  findFirstCategoryLink,
-  useDocById,
-  useDoc,
-} from '@docusaurus/theme-common/internal';
-// import { getDocById } from '@docusaurus/plugin-content-docs';
 import isInternalUrl from '@docusaurus/isInternalUrl';
 import {translate} from '@docusaurus/Translate';
 import styles from './styles.module.css';
+
+// Helper function to find the first link in a category
+function findFirstCategoryLink(item) {
+  if (item.href) {
+    return item.href;
+  }
+  if (item.items) {
+    for (const child of item.items) {
+      const href = findFirstCategoryLink(child);
+      if (href) {
+        return href;
+      }
+    }
+  }
+  return null;
+}
+
 function CardContainer({href, children}) {
   return (
     <Link
@@ -19,6 +30,7 @@ function CardContainer({href, children}) {
     </Link>
   );
 }
+
 function CardLayout({href, icon, title, description, image}) {
   return (
     <CardContainer href={href}>
@@ -34,10 +46,11 @@ function CardLayout({href, icon, title, description, image}) {
           />
         </div>
       )}
-    <a className={styles.cardTitle}>{title}</a>
+      <a className={styles.cardTitle}>{title}</a>
     </CardContainer>
   );
 }
+
 function CardCategory({item}) {
   const href = findFirstCategoryLink(item);
   // Unexpected: categories that don't have a link have been filtered upfront
@@ -64,10 +77,9 @@ function CardCategory({item}) {
     />
   );
 }
+
 function CardLink({ item }) {
   const icon = isInternalUrl(item.href) ? '📄️' : '🔗';
-  const docMetadata = useDocById(item.docId ?? undefined);
-
   const customProps = item.customProps || {};
   const image = customProps.image;
   // Use fallback image if no image is defined
@@ -79,11 +91,12 @@ function CardLink({ item }) {
       href={item.href}
       icon={icon}
       title={item.label}
-      description={item.description ?? docMetadata?.description}
+      description={item.description}
       image={imageUrl}
     />
   );
 }
+
 export default function DocCard({item}) {
   switch (item.type) {
     case 'link':

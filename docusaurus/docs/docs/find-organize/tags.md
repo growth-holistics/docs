@@ -67,23 +67,23 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 
 #### `tags.aml` file
 
-```aml
+```aml {title="settings/tags.aml"}
 // Create a new tag in tags.aml
 Tag {
-	name: 'Sales'	
-	description: 'Relates to Sales team.' // Optional
-	color: '#C53BFF7'  // Optional
+  name: 'Sales'	
+  description: 'Relates to Sales team.' // Optional
+  color: '#C53BFF7'  // Optional
 }
 
 Tag {
-	name: 'status/WIP' // Nested tag is supported	
-	description: "Don't use these items." // Use double quote if the content includes quote marks.
+  name: 'status/WIP' // Nested tag is supported	
+  description: "Don't use these items." // Use double quote if the content includes quote marks.
 }
 ```
 
 #### Object’s file (e.g., `dashboard.page.aml`)
 
-```aml
+```aml {title="dashboard.page.aml"}
 // Add a tag to a data model
 @tag('marketing', 'high-level metrics')
 Model facebook_ads {
@@ -128,8 +128,8 @@ For example, if you rename “Marketing Dept” to “Marketing,” all dashboar
 :::info
 Renaming special tags like [Endorsed](/docs/find-organize/content-endorsement) or [Archived](/docs/find-organize/archive) can have an extra effect. For details, refer to:
 
-- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-happens-when-i-rename-an-endorsed-tag)
-- [Rename an archive tag](/docs/find-organize/archive#3-what-happens-when-i-rename-an-archive-tag)
+- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-would-happen-when-i-rename-an-endorsed-tag)
+- [Rename an archive tag](/docs/find-organize/archive#3-what-would-happen-when-i-rename-an-archive-tag)
 :::
 ### Tags of extended items
 
