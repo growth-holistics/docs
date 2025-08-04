@@ -13,7 +13,7 @@ We're building **Content Archiving**, a powerful new feature that allows you to 
 
 <VideoPlayer src="https://media.holistics.io/83f8e9a7-launch-content-archiving.mp4" muted/>
 
-## The Problem
+## The Problem We're Solving
 A growing analytics workspace often becomes cluttered with outdated reports and dashboards, making it difficult to find current, relevant information.
 
 ## The Solution
