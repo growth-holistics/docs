@@ -9,7 +9,7 @@ date: 2025-08-04
 This feature is under development and will be released soon!
 :::
 
-We're introducing **Content Archiving**, a powerful new feature that allows you to hide outdated analytics content. This keeps your workspace clean while preserving full access to your historical data.
+We're building **Content Archiving**, a powerful new feature that allows you to hide outdated analytics content. This keeps your workspace clean while preserving full access to your historical data.
 
 <VideoPlayer src="https://media.holistics.io/83f8e9a7-launch-content-archiving.mp4" muted/>
 
