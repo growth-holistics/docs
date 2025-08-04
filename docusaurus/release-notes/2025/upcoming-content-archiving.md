@@ -19,13 +19,10 @@ A growing analytics workspace often becomes cluttered with outdated reports and 
 ## The Solution
 Content Archiving provides a clear way to streamline your workspace and ensure data accuracy:
 
-- **Organized workspace and Fresh content**: We hide outdated content from views, searches, and reports, ensuring a clean workspace and that users only see current, relevant data.
+**Organized and fresh workspace**: We hide outdated content from views, searches, and reports, ensuring a clean workspace and that users only see current, relevant data.
 - **Preserve history**: You'll maintain full access to all archived data for reference.
 
 For details, visit our public documentation: [Content Archiving](/docs/find-organize/archive)
 
 ## Timeline
 This feature is planned for release in **Early September**. 🚀
-
-<!-- ## Documentation
-For details, visit our public documentation: [Content Archiving](/docs/find-organize/archive) -->
