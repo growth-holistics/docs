@@ -6,13 +6,6 @@ description: "Enable Canal - Fast Connector and Caching Engine - for your Data C
 
 import StickyTable from "react-sticky-table-thead"
 
-:::tip Open Beta
-Holistics Canal is now in Open Beta!
-
-If you are interested, please fill in this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will try to notify you with our new updates!
-P.S. Make sure to mention the Database type that you would like Canal to support next. :wink:
-:::
-
 :::tip Knowledge Checkpoint
 To learn about **Holistics Canal**, please head to this [doc](/docs/performance/canal-engine).
 :::
@@ -32,6 +25,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <th style={{ 'min-width': 150 }}>Microsoft SQL Server</th>
         <th style={{ 'min-width': 150 }}>ClickHouse</th>
         <th style={{ 'min-width': 150 }}>Motherduck</th>
+        <th style={{ 'min-width': 150 }}>Databricks</th>
       </tr>
     </thead>
     <tbody>
@@ -46,6 +40,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>✅ Stable</td>
         <td>🆕 Beta</td>
         <td>🆕 Beta</td>
+        <td>🚧 Coming soon</td>
       </tr>
       <tr>
         <td><b>Officially Supported Version</b></td>
@@ -57,6 +52,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td></td>
         <td>SQL Server 2016 or later<br/>(not end-of-life)</td>
         <td>See ClickHouse's<br/><a href="https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md" target="_blank">Supported Versions</a></td>
+        <td></td>
         <td></td>
       </tr>
       <tr>
@@ -70,6 +66,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
+        <td></td>
       </tr>
       <tr>
         <td><b>Parallel Download</b></td>
@@ -82,6 +79,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>❌ No</td>
         <td>❌ No</td>
         <td>❌ No</td>
+        <td></td>
       </tr>
     </tbody>
   </table>
@@ -97,10 +95,35 @@ When a "canal" (or connection) has been constructed between Holistics and your D
 Some databases provide a mechanism to download the result of a single query in multiple parts in parallel.  
 Note that this feature typically only makes a difference when your resultset has more than 5,000 rows.
 
-## Notes
-:::caution Important Notes
-Please make sure to read through these notes before enabling Holistics Canal.
+## How to enable Holistics Canal
+
+:::tip Enabled by default
+Holistics Canal is enabled by default on **stable** databases.  
+Check out [Supported Databases](#supported-databases) to learn more about database support status.
 :::
+
+In your Data Source settings, open **Advanced Holistics Settings**, check **Enable Holistics Canal** (and then **Save** it):
+<img alt="performance-enable-holistics-canal" title="performance-enable-holistics-canal" src="https://cdn.holistics.io/product/performance-enable-holistics-canal-20241021-339.png" width="1194" height="1765" style={{ width: '600px' }} />
+
+If you find any issues (typically with "Canal" in the error message), please reach out to Holistics Support.  
+In case it's urgent, please
+1. Make sure to screenshot the error first
+2. Disable Canal on your Data Source
+3. Report the error (with screenshot) to Holistics Support
+
+
+## Notes
+
+### What performance improvement can I expect when enabling Canal?
+Canal typically speeds up **Steps 4 and 5** of Holistics [Report/Query Execution](/docs/performance/report-running-mechanism).
+* It reduces the time between when **the query is finished** and the time **the result is delivered to the end-users**. In other words, it reduces Holistics **latency** in query executions.
+* It does **not** make the Data Warehouse execute a query faster.
+  * To optimize queries, please refer to this [doc](/guides/performance/troubleshooting#d-my-query-takes-too-long-to-run-on-the-data-warehouse).
+
+Below is an example comparison taken from our [Community Post](https://community.holistics.io/t/upcoming-holistics-canal-fast-connector-and-caching-system/2132#benchmarks-15).
+Note that the query itself takes < 300ms to run in the database.
+
+<img alt="performance-canal-demo" title="performance-canal-demo" src="https://cdn.holistics.io/product/performance-canal-demo-20241030-352.gif" width="2166" height="1254" />
 
 ### Database-specific Notes
 #### PostgreSQL and Redshift
@@ -161,31 +184,3 @@ With the above goals in mind, below are some special data type handlings in Cana
 Holistics only process Time and Timestamp/Datetime values in upto **microsecond** precision. Values that have higher precisions will be rounded to microsecond precision.  
 
 We believe that microsecond precision is adequately _precise_ and _efficient_ for most analytical use cases. But please let us know if it does not suit your needs.
-
-
-### What performance improvement can I expect when enabling Canal?
-Canal typically speeds up **Steps 4 and 5** of Holistics [Report/Query Execution](/docs/performance/report-running-mechanism).
-* It reduces the time between when **the query is finished** and the time **the result is delivered to the end-users**. In other words, it reduces Holistics **latency** in query executions.
-* It does **not** make the Data Warehouse execute a query faster.
-  * To optimize queries, please refer to this [doc](/guides/performance/troubleshooting#d-my-query-takes-too-long-to-run-on-the-data-warehouse).
-
-Below is an example comparison taken from our [Community Post](https://community.holistics.io/t/upcoming-holistics-canal-fast-connector-and-caching-system/2132#benchmarks-15).
-Note that the query itself takes < 300ms to run in the database.
-
-<img alt="performance-canal-demo" title="performance-canal-demo" src="https://cdn.holistics.io/product/performance-canal-demo-20241030-352.gif" width="2166" height="1254" />
-
-## How to enable Holistics Canal
-First, please register via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267) and we will enable Holistics Canal in your workspace if applicable.
-
-Then, in your Data Source settings, open **Advanced Holistics Settings**, check **Enable Holistics Canal** (and then **Save** it):
-<img alt="performance-enable-holistics-canal" title="performance-enable-holistics-canal" src="https://cdn.holistics.io/product/performance-enable-holistics-canal-20241021-339.png" width="1194" height="1765" style={{ width: '600px' }} />
-
-If you find any issues (typically with "Canal" in the error message), please reach out to Holistics Support.  
-In case it's urgent, please
-1. Make sure to screenshot the error first
-2. Disable Canal on your Data Source
-3. Report the error (with screenshot) to Holistics Support
-
-:::info Note
-Holistics Canal will be enabled by default in the future when it is stable.
-:::
