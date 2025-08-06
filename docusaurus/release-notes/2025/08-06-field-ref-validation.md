@@ -19,7 +19,9 @@ Some of our customers were struggling with cryptic field reference errors that o
 * **Click-to-navigate**: Click on errors to jump directly to the problematic code
 * **New `r()` syntax**: Use `r(users.id)` instead of `ref('users', 'id')` for better IDE support
 
-*Note*: This applies everywhere we use field references - not just dashboards but also Pre-aggregates, etc.
+:::info Note
+This applies everywhere we use field references - not just dashboards but also Pre-aggregates, etc.
+:::
 
 ## 👀 Migration to new syntax: 
 
