@@ -20,4 +20,4 @@ Here's what's included:
 To be updated.
 
 ## Timeline
-This feature is planned for release **by the end of August**. 
+This feature is planned for release **by the end of August**.
