@@ -26,6 +26,6 @@ This applies everywhere we use field references - not just dashboards but also P
 ## 👀 Migration to new syntax
 
 We don't support mass conversion yet, but the transition is seamless:
-* New dashboards automatically use the new r(model_name.field_name) syntax
+* New dashboards automatically use the new `r(model_name.field_name)` syntax
 * Existing dashboards convert to new syntax whenever you edit and save a widget
 * Old syntax still works - no breaking changes!
