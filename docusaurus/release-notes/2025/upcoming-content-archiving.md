@@ -3,7 +3,7 @@ slug: upcoming-content-archiving
 date: 2025-08-04
 ---
 
-# 📦Content Archiving
+# 📦 Content Archiving
 
 :::warning Coming Soon
 This feature is under development and will be released soon!
