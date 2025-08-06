@@ -23,7 +23,7 @@ Some of our customers were struggling with cryptic field reference errors that o
 This applies everywhere we use field references - not just dashboards but also Pre-aggregates, etc.
 :::
 
-## 👀 Migration to new syntax: 
+## 👀 Migration to new syntax
 
 We don't support mass conversion yet, but the transition is seamless:
 * New dashboards automatically use the new r(model_name.field_name) syntax
