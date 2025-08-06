@@ -17,7 +17,7 @@ Some of our customers were struggling with cryptic field reference errors that o
 
 * **Real-time validation**: Field reference errors now show up immediately with red underlines as you type
 * **Click-to-navigate**: Click on errors to jump directly to the problematic code
-* **Enhanced `ref()` syntax**: Use `r(users.id)` instead of `ref('users', 'id')` for better IDE support
+* **New `r()` syntax**: Use `r(users.id)` instead of `ref('users', 'id')` for better IDE support
 
 *Note*: This applies everywhere we use field references - not just dashboards but also Pre-aggregates, etc.
 
