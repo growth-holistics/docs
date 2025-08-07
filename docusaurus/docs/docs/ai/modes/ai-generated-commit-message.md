@@ -11,12 +11,12 @@ AI-generated commit message might seem like a small addition, but we believe the
 
 ## Key Benefits
 
-**Save Time**: No more staring at the commit message box wondering what to write. Get back to building analytics that matter.
+**Save time**: No more staring at the commit message box wondering what to write. Get back to building analytics that matter.
 
-**Consistent Documentation**: Every commit gets a clear, professional message that follows best practices, making your project history easier to navigate.
+**Consistent documentation**: Every commit gets a clear, professional message that follows best practices, making your project history easier to navigate.
 
-**Better Collaboration**: Your teammates can quickly understand what changed in each commit, making code reviews and handovers smoother.
+**Better collaboration**: Your teammates can quickly understand what changed in each commit, making code reviews and handovers smoother.
 
-**Focus on What Matters**: Spend less time on administrative tasks and more time creating valuable insights for your business.
+**Focus on what matters**: Spend less time on administrative tasks and more time creating valuable insights for your business.
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-ai-commit-messages-20250807-795.mp4" autoPlay={false} />
