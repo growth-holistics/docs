@@ -55,7 +55,7 @@ Dataset ecommerce {
     agg_transactions: PreAggregate {
       // ...other settings
       measure count_transactions {
-        for: ref('transactions', 'count_transactions') // ❌ DO NOT use this
+        for: r(transactions.count_transactions) // ❌ DO NOT use this
         aggregation_type: 'count'
       }
       persistence: FullPersistence {
@@ -72,7 +72,7 @@ Invalid PreAggregate: `count_transactions` uses "count" aggregation
 but `transactions.count_transactions` is not a dimension.
 ```
 
-Instead, we can decompose the measure into `count` + `ref('transactions', 'id')`:
+Instead, we can decompose the measure into `count` + `r(transactions.id)`:
 
 ```aml
 Dataset ecommerce {
@@ -82,7 +82,7 @@ Dataset ecommerce {
     agg_transactions: PreAggregate {
       // ...other settings
       measure count_transactions {
-        for: ref('transactions', 'id') // ✅ DO use this
+        for: r(transactions.id) // ✅ DO use this
         aggregation_type: 'count'
       }
       persistence: FullPersistence {
@@ -106,11 +106,11 @@ For example, a `sum` PreAggregate can be used to answer queries for:
 For example, if you have an AQL measure that has the formular `@aql sum(model.a) * sum(model.b)`, you can decompose it and make 2 measures in your Pre-Aggregate:
 ```aml
 measure sum_a {
-  for: ref('model', 'a')
+  for: r(model.a)
   aggregation_type: 'sum'
 }
 measure sum_b {
-  for: ref('model', 'b')
+  for: r(model.b)
   aggregation_type: 'sum'
 }
 ```
@@ -127,7 +127,7 @@ measure sum_x {
 
 // in PreAggregate definition
 measure sum_x {
-  for: ref('model', 'x')
+  for: r(model.x)
   aggregation_type: 'sum'
 }
 ```
@@ -145,7 +145,7 @@ measure sum_x {
 
 // in PreAggregate definition
 measure sum_x {
-  for: ref('model', 'sum_x')
+  for: r(model.sum_x)
   aggregation_type: 'custom'
 }
 ```

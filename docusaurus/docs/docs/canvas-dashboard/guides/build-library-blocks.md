@@ -120,9 +120,9 @@ When users add it to their dashboards, the block will just work with the default
 // With default values
 Func mrr_breakdown(
   dataset: Dataset = saas_dataset,
-  mrr_amount: VizFieldRef = ref('mrr_transactions', 'mrr_amount'), // a metric in a model
-  break_down_dimension: VizFieldRef = ref('mrr_transactions', 'subscription_type'),  // a dimension in a model
-  date: VizFieldRef ref('mrr_transactions', 'subscription_type') // a dimension a model
+  mrr_amount: VizFieldRef = r(mrr_transactions.mrr_amount), // a metric in a model
+  break_down_dimension: VizFieldRef = r(mrr_transactions.subscription_type),  // a dimension in a model
+  date: VizFieldRef r(mrr_transactions.subscription_type) // a dimension a model
   comparison_period: Number = 12
 ) {
   VizBlock {
@@ -145,9 +145,9 @@ Update your function to use the parameters so that your block can be dynamic. Us
 ```tsx
 Func mrr_breakdown(
   dataset: Dataset = saas_dataset,
-  mrr_amount: VizFieldRef = ref('mrr_transactions', 'mrr_amount'), 
-  break_down_dimension: VizFieldRef = ref('mrr_transactions', 'subscription_type'), 
-  date: VizFieldRef ref('mrr_transactions', 'subscription_type'),
+  mrr_amount: VizFieldRef = r(mrr_transactions.mrr_amount), 
+  break_down_dimension: VizFieldRef = r(mrr_transactions.subscription_type), 
+  date: VizFieldRef r(mrr_transactions.subscription_type),
   comparison_period: Number = 12
 ) {
     VizBlock {

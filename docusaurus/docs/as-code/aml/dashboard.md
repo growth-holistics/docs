@@ -83,7 +83,7 @@ Dashboard myDashboard {
     type: 'field'
     source: FieldFilterSource {
       dataset: demo_ecommerce
-      field: ref('order_master', 'order_created_at')
+      field: r(order_master.order_created_at)
     }
     default {
       operator: 'matches'
@@ -102,7 +102,7 @@ Dashboard myDashboard {
       to: [
         CustomMapping {
           block: 'v1'
-          field: ref('order_master', 'order_created_at')
+          field: r(order_master.order_created_at)
         }
       ]
     }

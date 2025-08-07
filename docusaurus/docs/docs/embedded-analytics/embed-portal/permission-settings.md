@@ -47,12 +47,12 @@ In this step, you need to specify which specific field in the dataset you want t
 Dataset sales_data {
   // ... your models and dimensions ...  
   permission regional_access {
-    field: ref('orders', 'region') // field in dataset that you want to apply permission
+    field: r(orders.region) // field in dataset that you want to apply permission
     operator: 'matches_user_attribute'
     value: 'region' // user attribute 
   }
   permission company_access {
-    field: ref('orders', 'company_id') // field in dataset that you want to apply permission
+    field: r(orders.company_id) // field in dataset that you want to apply permission
     operator: 'matches_user_attribute'
     value: 'company_id' // user attribute 
   }

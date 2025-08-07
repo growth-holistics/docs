@@ -32,20 +32,20 @@ Dataset ecommerce {
       // This dimension is in the pre-aggregated table `agg_transactions`
       dimension created_at_day {
         // It references the field `created_at` in model `transactions`
-        for: ref('transactions', 'created_at'),
+        for: r(transactions.created_at),
         time_granularity: "day"
       }
       dimension status {
-        for: ref('transactions', 'status')
+        for: r(transactions.status)
       }
       dimension country {
-        for: ref('transactions', 'country')
+        for: r(transactions.country)
       }
       dimension city {
-        for: ref('transactions', 'city')
+        for: r(transactions.city)
       }
       measure count_transactions {
-        for: ref('transactions', 'id')
+        for: r(transactions.id)
         aggregation_type: 'count'
       }
     },
@@ -146,11 +146,11 @@ Dataset ecommerce {
   pre_aggregates: {
     agg_transactions: PreAggregate {
       dimension created_at_day { // This dimension name (`created_at_day`) must match the column name in the pre-aggregated table (`persisted.agg_transactions`)
-        for: ref('transactions', 'created_at'),
+        for: r(transactions.created_at),
         time_granularity: "day"
       }
       measure count_transactions { // This measure name (`count_transactions`) must match the column name in the pre-aggregated table (`persisted.agg_transactions`)
-        for: ref('transactions', 'id')
+        for: r(transactions.id)
         aggregation_type: 'count'
       }
 

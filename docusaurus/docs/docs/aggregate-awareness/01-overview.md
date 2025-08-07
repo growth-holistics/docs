@@ -167,20 +167,20 @@ Dataset ecommerce {
       // This dimension is in the pre-aggregated table `agg_transactions`
       dimension created_at_day {
         // This reference is in the `transactions` model
-        for: ref('transactions', 'created_at'),
+        for: r(transactions.created_at),
         time_granularity: "day"
       }
       dimension status {
-        for: ref('transactions', 'status')
+        for: r(transactions.status)
       }
       dimension country {
-        for: ref('transactions', 'country')
+        for: r(transactions.country)
       }
       dimension city {
-        for: ref('transactions', 'city')
+        for: r(transactions.city)
       }
       measure count_transactions {
-        for: ref('transactions', 'id')
+        for: r(transactions.id)
         aggregation_type: 'count'
       }
       persistence: FullPersistence {
