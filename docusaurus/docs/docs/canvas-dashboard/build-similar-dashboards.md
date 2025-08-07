@@ -27,7 +27,7 @@ Func get_order_pie_chart(country: String) {
     label: '# of Orders in ${country}'
     viz: PieChart {
       filter {
-        field: ref('ecommerce_countries', 'name')
+        field: r(ecommerce_countries.name)
         operator: 'is'
         // Use `country` variable in the viz filter
         value: '${country}'
@@ -119,8 +119,8 @@ You can change the variables to change the arrangement of charts automatically.
 You can refactor the `AML Function` that produces a pie chart to accept another parameter that represents the data that the chart will use.
 
 ```tsx
-const total_orders_count = ref('ecommerce_orders', 'total_orders_count')
-const total_orders_delivered_count = ref('ecommerce_orders', 'delivered_orders_count')
+const total_orders_count = r(ecommerce_orders.total_orders_count)
+const total_orders_delivered_count = r(ecommerce_orders.delivered_orders_count)
 
 // This function is refactored to take in more parameters
 Func get_order_pie(metric: FieldRef, country: String) {
@@ -173,9 +173,9 @@ Func kpiWidget(fieldRef: FieldRef, offset: Number) {
 }
 
 Dashboard demo_func_ecommerce {
-  block v9: kpiWidget(ref('ecommerce_orders', 'total_orders_count'), 2)
-  block v10: kpiWidget(ref('ecommerce_users', 'total_users_count'), 2)
-  block v11: kpiWidget(ref('ecommerce_revenue', 'total_revenue'), 2)
+  block v9: kpiWidget(r(ecommerce_orders.total_orders_count), 2)
+  block v10: kpiWidget(r(ecommerce_users.total_users_count), 2)
+  block v11: kpiWidget(r(ecommerce_revenue.total_revenue), 2)
   
   // Other code ...
 }

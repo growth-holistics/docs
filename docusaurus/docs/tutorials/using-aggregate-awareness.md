@@ -135,11 +135,11 @@ values={[
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
-      for: ref('demo_orders', 'created_at')
+      for: r(demo_orders.created_at)
       time_granularity: 'year'
     }
     measure pa_sum_quantity {
-      for: ref('demo_order_items', 'quantity')
+      for: r(demo_order_items.quantity)
       aggregation_type: 'sum'
     }
     persistence: FullPersistence {
@@ -272,16 +272,16 @@ Therefore, we only need to add `demo_products.id` into our Pre-Aggregate and Hol
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
-      for: ref('demo_orders', 'created_at')
+      for: r(demo_orders.created_at)
       time_granularity: 'year'
     }
     // BEGIN new codes
     dimension pa_product_id {
-      for: ref('demo_products', 'id')
+      for: r(demo_products.id)
     }
     // END new codes
     measure pa_sum_quantity {
-      for: ref('demo_order_items', 'quantity')
+      for: r(demo_order_items.quantity)
       aggregation_type: 'sum'
     }
     persistence: FullPersistence {
@@ -364,14 +364,14 @@ To let Holistics know that you will be handling the persistence yourself, use `E
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
-      for: ref('demo_orders', 'created_at')
+      for: r(demo_orders.created_at)
       time_granularity: 'year'
     }
     dimension pa_product_id {
-      for: ref('demo_products', 'id')
+      for: r(demo_products.id)
     }
     measure pa_sum_quantity {
-      for: ref('demo_order_items', 'quantity')
+      for: r(demo_order_items.quantity)
       aggregation_type: 'sum'
     }
     // BEGIN new codes
@@ -420,13 +420,13 @@ values={[
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
-      for: ref('demo_orders', 'created_at')
+      for: r(demo_orders.created_at)
       // BEGIN new codes
       time_granularity: 'month'
       // END new codes
     }
     measure pa_sum_quantity {
-      for: ref('demo_order_items', 'quantity')
+      for: r(demo_order_items.quantity)
       aggregation_type: 'sum'
     }
     persistence: FullPersistence {
@@ -444,11 +444,11 @@ pre_aggregates: {
 pre_aggregates: {
   aggregated_quantity: PreAggregate {
     dimension pa_created_at {
-      for: ref('demo_orders', 'created_at')
+      for: r(demo_orders.created_at)
       time_granularity: 'year'
     }
     measure pa_sum_quantity {
-      for: ref('demo_order_items', 'quantity')
+      for: r(demo_order_items.quantity)
       aggregation_type: 'sum'
     }
     persistence: FullPersistence {
@@ -458,11 +458,11 @@ pre_aggregates: {
   // BEGIN new codes
   aggregated_quantity_by_month: PreAggregate {
     dimension pa_created_at {
-      for: ref('demo_orders', 'created_at')
+      for: r(demo_orders.created_at)
       time_granularity: 'month'
     }
     measure pa_sum_quantity {
-      for: ref('demo_order_items', 'quantity')
+      for: r(demo_order_items.quantity)
       aggregation_type: 'sum'
     }
     persistence: FullPersistence {

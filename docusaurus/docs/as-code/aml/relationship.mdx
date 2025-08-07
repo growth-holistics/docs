@@ -47,8 +47,8 @@ Dataset ecommerce_test {
     RelationshipConfig {
       rel: Relationship {
         type: 'many_to_one'
-        from: ref('ecommerce_cities','country_code')
-        to: ref('ecommerce_countries','code')
+        from: r(ecommerce_cities.country_code)
+        to: r(ecommerce_countries.code)
       }
       active: true
     }
@@ -101,8 +101,8 @@ Dataset ecommerce_test {
 RelationshipConfig {
   rel: Relationship {
     type: 'many_to_one | one_to_one'
-    from: ref('model_name','dimension_name')
-    to: ref('model_name','dimension_name')
+    from: r(model_name.dimension_name)
+    to: r(model_name.dimension_name)
   }
   active: true | false
 }
@@ -126,16 +126,16 @@ relationship(model_a.field_name - model_b.field_name, true)
     RelationshipConfig {
       rel: Relationship {
       type: 'many_to_one'
-      from: ref('ecommerce_cities','country_code')
-      to: ref('ecommerce_countries','code')
+      from: r(ecommerce_cities.country_code)
+      to: r(ecommerce_countries.code)
       }
       active: true
     },
     RelationshipConfig {
       rel: Relationship {
       type: 'many_to_one'
-      from: ref('ecommerce_users','city_id')
-      to: ref('ecommerce_cities','id')
+      from: r(ecommerce_users.city_id)
+      to: r(ecommerce_cities.id)
       }
       active: true
     }
@@ -187,8 +187,8 @@ Another way is to define the relationship in the relationship file with the form
 // Relationship defined in model file
 Relationship relationship_name {
   type: 'many_to_one | one_to_one'
-  from: ref('model_name','dimension_name')
-  to: ref('model_name','dimension_name')
+  from: r(model_name.dimension_name)
+  to: r(model_name.dimension_name)
 }
 
 // Relationship imported from model file to dataset file
