@@ -17,15 +17,14 @@ Some of our customers were struggling with cryptic field reference errors that o
 
 * **Real-time validation**: Field reference errors now show up immediately with red underlines as you type
 * **Click-to-navigate**: Click on errors to jump directly to the problematic code
-* **New `r()` syntax**: Use `r(users.id)` instead of `ref('users', 'id')` for better IDE support
+* **New `r()` syntax**: Use `r(users.id)` instead of `ref('users', 'id')`
 
 ### Before vs After
 
-<Tabs>
-<TabItem value="before" label="Before (Old Syntax)">
+**❌ Before (Old Syntax)**
 
 ```aml
-// ❌ Old syntax - prone to typos, no IDE support
+// Old syntax - prone to typos, no IDE support
 VizBlock {
   label: 'Revenue by Category'
   viz: PieChart {
@@ -48,17 +47,16 @@ VizBlock {
 // - No autocomplete or navigation support
 ```
 
-</TabItem>
-<TabItem value="after" label="After (New Syntax)" default>
+**✅ After (New Syntax)**
 
 ```aml
-// ✅ New syntax - validated, IDE-friendly
+// New syntax - validated, IDE-friendly
 VizBlock {
   label: 'Revenue by Category'
   viz: PieChart {
     dataset: 'ecommerce'
     // highlight-next-line
-    legend: r(products.category)         // Real-time validation ✓
+    legend: r(products.category)         // Real-time validation 
     series {
       field {
         // highlight-next-line
@@ -75,11 +73,8 @@ VizBlock {
 // - Full IDE support: autocomplete, go-to-definition, find usages
 ```
 
-</TabItem>
-</Tabs>
-
 :::info Note
-This applies everywhere we use field references - not just dashboards but also Pre-aggregates, etc.
+This applies everywhere we use field references - not just dashboards but also [Pre-aggregates](/docs/aggregate-awareness/quick-start).
 :::
 
 ## 👀 Migration to new syntax
