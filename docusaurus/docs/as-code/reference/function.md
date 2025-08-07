@@ -147,7 +147,7 @@ AI functions are **only available on Databricks and Snowflake** data platforms.
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [ai_query](/as-code/reference/ai-functions#ai_query) | `ai_query(model, prompt)` | Queries an AI model with a text prompt and returns the generated response. |
+| [ai_complete](/as-code/reference/ai-functions#ai_query) | `ai_complete(model, prompt)` | Queries an AI model with a text prompt and returns the generated response. |
 | [ai_similarity](/as-code/reference/ai-functions#ai_similarity) | `ai_similarity(text1, text2)` | Calculates the semantic similarity between two text strings. |
 | [ai_classify](/as-code/reference/ai-functions#ai_classify) | `ai_classify(text, ...categories)` | Classifies text into one of the provided categories using AI. |
 | [ai_summarize](/as-code/reference/ai-functions#ai_summarize) | `ai_summarize(content)` | Generates a concise summary of the provided text content using AI. |
