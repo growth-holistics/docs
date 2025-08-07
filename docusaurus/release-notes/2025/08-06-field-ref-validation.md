@@ -30,9 +30,11 @@ VizBlock {
   label: 'Revenue by Category'
   viz: PieChart {
     dataset: 'ecommerce'
+    // highlight-next-line
     legend: ref('products', 'category')  // No validation
     series {
       field {
+        // highlight-next-line
         ref: ref('orders', 'revenue')    // String-based, error-prone
         aggregation: 'sum'
       }
@@ -55,9 +57,11 @@ VizBlock {
   label: 'Revenue by Category'
   viz: PieChart {
     dataset: 'ecommerce'
+    // highlight-next-line
     legend: r(products.category)         // Real-time validation ✓
     series {
       field {
+        // highlight-next-line
         ref: r(orders.revenue)           // Click to navigate to definition
         aggregation: 'sum'
       }
