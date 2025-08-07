@@ -153,19 +153,19 @@ PreAggregate aggr_movie_ratings_daily {
     incremental_column: 'timestamp'
   }
   dimension timestamp {
-    for: ref('public_ratings', 'timestamp')
+    for: r(public_ratings.timestamp)
     time_granularity: 'day'
   }
   measure highest_rating {
-    for: ref('public_ratings', 'rating')
+    for: r(public_ratings.rating)
     aggregation_type: 'max'
   }
   measure lowest_rating {
-    for: ref('public_ratings', 'rating')
+    for: r(public_ratings.rating)
     aggregation_type: 'min'
   }
   measure sum_rating {
-    for: ref('public_ratings', 'rating')
+    for: r(public_ratings.rating)
     aggregation_type: 'sum'
   }
 }
