@@ -28,7 +28,7 @@ These are the AI functions available in Holistics's AQL. Behind the scene, Holis
 
 | Function | Description | Example Usage | Return Type |
 |----------|-------------|---------------|-------------|
-| **[ai_query()](/as-code/reference/ai-functions#ai_query)** | Query an AI model with custom prompts | `ai_query('gpt-4', concat('Summarize this review: ', comment))` | Text |
+| **[ai_complete()](/as-code/reference/ai-functions#ai_complete)** | Query an AI model with custom prompts | `ai_complete('gpt-4', concat('Summarize this review: ', comment))` | Text |
 | **[ai_classify()](/as-code/reference/ai-functions#ai_classify)** | Classify text into predefined categories | `ai_classify(ticket_text, 'bug', 'feature', 'question')` | Text (category) |
 | **[ai_similarity()](/as-code/reference/ai-functions#ai_similarity)** | Calculate semantic similarity between texts | `ai_similarity(product_desc1, product_desc2)` | Number (0-1) |
 | **[ai_summarize()](/as-code/reference/ai-functions#ai_summarize)** | Generate concise summaries of long text | `ai_summarize(article_content)` | Text |
@@ -108,7 +108,7 @@ Model enhanced_reviews {
     type: 'text'
     definition: @aql
 // highlight-start
-      ai_query(
+      ai_complete(
         'gpt-4',
         concat('List product features mentioned in this review (comma-separated): ', review_text)
       )
@@ -210,7 +210,7 @@ Model smart_products {
     type: 'text'
     definition: @aql
 // highlight-start
-      ai_query(
+      ai_complete(
         'gpt-4',
         concat('Write a 50-word SEO-optimized description for: ', name, '. ', description)
       )
@@ -223,7 +223,7 @@ Model smart_products {
     type: 'text'
     definition: @aql
 // highlight-start
-      ai_query(
+      ai_complete(
         'gpt-4',
         concat('Extract key attributes (size, color, material, etc.) as JSON from: ', description)
       )
@@ -303,7 +303,7 @@ Model intelligent_tickets {
     type: 'text'
     definition: @aql
 // highlight-start
-      ai_query(
+      ai_complete(
         'gpt-4',
         concat('List the product features or components mentioned in this ticket: ', ticket_content)
       )
@@ -316,7 +316,7 @@ Model intelligent_tickets {
     type: 'text'
     definition: @aql
 // highlight-start
-      ai_query(
+      ai_complete(
         'gpt-4',
         concat('Based on this issue, suggest a brief resolution approach: ', ticket_summary)
       )

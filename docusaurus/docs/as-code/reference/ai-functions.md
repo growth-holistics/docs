@@ -10,14 +10,14 @@ AI functions are **only available on Databricks and Snowflake** data platforms. 
 Learn more about using AI functions in [Perform AI Queries](/docs/ai/modes/perform-ai-queries) docs.
 
 
-### ai_query
+### ai_complete
 ```jsx
-ai_query(model, prompt)
+ai_complete(model, prompt)
 ```
 
 ```jsx title="Examples"
-ai_query('databricks-meta-llama-3-3-70b-instruct', 'What is Apache Spark?') // => "Apache Spark is an open-source unified analytics engine..."
-ai_query('gpt-4', 'Explain data warehousing concepts') // => "Data warehousing is the process of collecting and managing data..."
+ai_complete('databricks-meta-llama-3-3-70b-instruct', 'What is Apache Spark?') // => "Apache Spark is an open-source unified analytics engine..."
+ai_complete('gpt-4', 'Explain data warehousing concepts') // => "Data warehousing is the process of collecting and managing data..."
 ```
 
 **Description**
@@ -64,7 +64,7 @@ Number
 ### ai_classify
 
 ```jsx
-ai_classify(text, ...categories)
+ai_classify(text, category1, category2, ...categories)
 ```
 
 ```jsx title="Examples"
