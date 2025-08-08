@@ -52,9 +52,9 @@ EmbedPortal sales_portal { // object with a unique name
 
 #### Choosing What to Embed
 
-**Dashboards**: Pre-built reports serving users who need instant, actionable insights without any configuration.
+**Dashboards**: Deliver instant, actionable insights through pre-built reports—no configuration required.
 
-**Datasets**: Enable powerful data exploration, allowing users to dive deep and create custom visualizations flexibly on their own.
+**Datasets**: Enable powerful data exploration—let users slice and dice data to create custom visualizations on demand.
 
 #### Publish to production
 
