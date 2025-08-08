@@ -20,13 +20,13 @@ You can **[request Beta access](https://form.jotform.com/230511857392457/prefill
 
 Creating an Embed Portal involves four main steps:
 
-**Setup in Holistics**
-1.**Define** your portal in a `.embed.aml` file
-2.**Generate** embed credentials
+**Setup in Holistics** <br/>
+**1. Define** your portal in a `.embed.aml` file <br/>
+**2. Generate** embed credentials <br/>
 
-**Integrate into your application**
-3. **Backend** Token Generation
-4. **Frontend** Iframe Presentation <br/>
+**Integrate into your application** <br/>
+**3. Backend** Token Generation <br/>
+**4. Frontend** Iframe Presentation <br/>
 
 ## Setup in Holistics
 
@@ -74,7 +74,7 @@ For more information, please refer to [**publishing to production**](/docs/devel
 You only need to generate embed credentials once; the same credentials can be used for all your embedded portals.
 :::
 
-##  Integrate into your application
+## Integrate into your application
 
 ### Step 3: Backend Token Generation
 
