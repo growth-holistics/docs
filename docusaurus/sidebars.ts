@@ -500,6 +500,7 @@ const sidebars = {
         "docs/ai/architecture",
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
+        "docs/ai/ai-generated-commit-message",
         "docs/ai/modes/perform-ai-queries",
             ],
     },
