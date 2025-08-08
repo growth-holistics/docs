@@ -19,13 +19,20 @@ You can **[request Beta access](https://form.jotform.com/230511857392457/prefill
 ## Overview
 
 Creating an Embed Portal involves four main steps:
-1. **Define** your portal in a `.embed.aml` file
-2. **Publish** your portal to production
-3. **Generate** embed credentials
-4. **Integrate** the portal into your application
 
+**Setup in Holistics**
+1.**Define** your portal in a `.embed.aml` file
+2.**Generate** embed credentials
 
-## Step 1: Define your portal
+**Integrate into your application**
+3. **Backend** Token Generation
+4. **Frontend** Iframe Presentation <br/>
+
+## Setup in Holistics
+
+### Step 1: Define your portal
+
+#### Create your portal file
 
 * Create a new file in your Development tab with the naming convention: `*.embed.aml`
 * Add dashboards and datasets that you want to embed into the Embed Portal
@@ -43,13 +50,20 @@ EmbedPortal sales_portal { // object with a unique name
 }
 ```
 
-## Step 2: Publish your portal
+#### Choosing What to Embed
+
+**Dashboards**: Pre-built reports serving users who need instant, actionable insights without any configuration.
+
+**Datasets**: Enable powerful data exploration, allowing users to dive deep and create custom visualizations flexibly on their own.
+
+#### Publish to production
 
 Once you've defined your Embed Portal in the `.embed.aml` file, you need to publish it to make it available for embedding.
 
 For more information, please refer to [**publishing to production**](/docs/development/dev-prod-mode#publishing-to-production-go-live)
 
-## Step 3: Generate embed credentials
+
+### Step 2: Generate embed credentials
 
 1. Navigate to **Tools → Embedded Analytics**
 2. Find your published portal in the list
@@ -60,9 +74,9 @@ For more information, please refer to [**publishing to production**](/docs/devel
 You only need to generate embed credentials once; the same credentials can be used for all your embedded portals.
 :::
 
-## Step 4: Integrate into your application
+##  Integrate into your application
 
-### Backend Token Generation
+### Step 3: Backend Token Generation
 
 To embed your portal into your application, you need to generate secure tokens on your backend.
 
@@ -82,7 +96,7 @@ const embed_payload = {
 const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 ```
 
-### Frontend Integration
+### Step 4: Frontend Integration
 
 #### Basic iframe Implementation
 
