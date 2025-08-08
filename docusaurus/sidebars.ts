@@ -1183,6 +1183,7 @@ const sidebars = {
             "as-code/reference/of_all",
             "as-code/reference/keep",
             "as-code/reference/dimensionalize",
+            "as-code/reference/percent_of_total",
           ],
         },
         {

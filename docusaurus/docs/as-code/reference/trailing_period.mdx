@@ -16,21 +16,48 @@ trailing_period(metric, date_dimension, period)
 ```
 
 ```aml title="Examples"
-// Return total orders in the last 3 months
+// Return total orders in the last 3 months using interval
 trailing_period(count(orders.id), orders.created_at, interval(3 months))
+
+// Return total orders in the last 3 periods using number (requires time grain)
+trailing_period(count(orders.id), orders.created_at, 3)
 
 // with pipe
 count(orders.id) | trailing_period(orders.created_at, interval(3 months))
+count(orders.id) | trailing_period(orders.created_at, 3)
 ```
 
 **Input**
 - `metric` (**required**): The metric on which you want to apply the `trailing_period()` function
 - `date_dimension` (**required**): The date dimension that is used to determine the periods
-- `period` (**required**): An interval literal that specifies the number of periods to calculate (includes the current period). E.g. `interval(3 months)`, `interval(1 year)`.
+- `period` (**required**): Either:
+  - An interval literal that specifies the number of periods to calculate (includes the current period). E.g. `interval(3 months)`, `interval(1 year)`.
+  - A number that specifies how many periods to include based on the current time grain. E.g. `3` for 3 months when grouped by month, or 3 days when grouped by day. **Note: When using a number, the date dimension must have a time grain applied (e.g., `| month()`, `| day()`).**
 
 **Output**
 
 A metric that calculates input `metric` over a specific number of date periods up to the current period [[1]](#ref_1).
+
+## Number-based Period Example
+
+When using a number instead of an interval, the period is determined by the time grain applied to the date dimension:
+
+```aml
+explore {
+  dimensions {
+    order_items.created_at | month()  // Time grain is month
+  }
+  measures {
+    this_month_count: count(order_items.order_id),
+    last_3_months_count: count(order_items.order_id) | trailing_period(order_items.created_at, 3)  // Last 3 months
+  }
+}
+```
+
+In this example:
+- Since the dimension is grouped by month (`| month()`), the number `3` means "last 3 months"
+- If the dimension was grouped by day (`| day()`), the number `3` would mean "last 3 days"
+- If no time grain is specified, an error will be raised
 
 ## Sample Usages
 

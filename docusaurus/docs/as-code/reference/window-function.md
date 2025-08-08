@@ -19,8 +19,8 @@ Window functions are a class of functions that allow you to perform calculations
 
 ### Syntax
 Most Window Functions in AQL have the following parameters:
-- **`partition` (alias `reset`)** -> The column used to divide the table rows into multiple groups (partitions).
-- **`order`** -> The column used to order the rows within each partition.
+- **`partition` (alias `reset`)** -> The column used to divide the table rows into multiple groups (partitions). You can use `'rows'`, `'columns'`, `'x_axis'`, or `'legend'` to partition by visualization axes.
+- **`order`** -> The column used to order the rows within each partition. You can use `'rows'`, `'columns'`, `'x_axis'`, or `'legend'` to order by visualization axes.
 - **`frame`** -> The window frame range, specifying the subset of rows related to the current row within the partition for calculations.
 
 Each parameter corresponds to one of the three basic concepts of window functions: [partitioning](#partitioning), [ordering](#ordering), and [frame](#frame). These concepts will be explained in detail in the following sections.
@@ -45,6 +45,26 @@ rank(order: orders.total_orders, partition: orders.status)
 window_avg(count(orders.id), -2..0, order: orders.created_at, partition: orders.status)
 ```
 
+4. Calculating running totals across visualization axes:
+
+```aml
+// Running sum across rows
+window_sum(orders.total_revenue, order: 'rows')
+
+// Running sum across columns
+window_sum(orders.total_revenue, order: 'columns')
+
+// Using axis aliases for clarity
+window_sum(orders.total_revenue, order: 'x_axis')    // same as 'rows'
+window_sum(orders.total_revenue, order: 'legend')    // same as 'columns'
+
+// Partition by one axis, order by another
+window_sum(orders.total_revenue, order: 'rows', partition: 'columns')
+
+// Override visualization sort order
+window_sum(orders.total_revenue, order: 'rows' | desc())
+```
+
 ## Types of Window Functions
 
 ### Navigation Functions
@@ -60,7 +80,7 @@ Navigation functions allow you to access values from other rows within the same 
 Ranking functions assign a rank to each row based on the value of a specified column. The rank can be calculated in ascending or descending order. The available ranking functions in AQL are:
 
 - [rank](/as-code/reference/rank) - Calculates the (skip) rank of a value
-- [dense_rank](/as-code/reference/dense_rank) - Calculates the dense rank of a value 
+- [dense_rank](/as-code/reference/dense_rank) - Calculates the dense rank of a value
 - [ntile](/as-code/reference/ntile) - Divides rows into ranked groups
 - [percent_rank](/as-code/reference/percent_rank) - Calculates the relative percentile rank of a value
 
@@ -122,6 +142,28 @@ For instance, even if the rows in the table are not sorted by any specific crite
 
 <VideoPlayer src="https://cdn.holistics.io/docs/as-code/window_function_overview/ordering_example.mp4" />
 
+#### Axis-Aware Ordering
+
+When working with visualizations, you can use axes as ordering criteria:
+
+- `'rows'` or `'x_axis'`: Orders by the dimensions mapped to rows/x-axis
+- `'columns'` or `'legend'`: Orders by the dimensions mapped to columns/legend
+
+These axis references automatically adapt to your visualization structure and respect the sort order defined in your explore. You can also override the sort direction:
+
+```aml
+// Use the row sort order from the visualization
+window_sum(revenue, order: 'rows')
+
+// Override to sort rows in descending order
+window_sum(revenue, order: 'rows' | desc())
+
+// Override to sort rows in ascending order (useful when explore sorts desc)
+window_sum(revenue, order: 'rows' | asc())
+```
+
+Note: If an axis is not available in certain chart types, it will be ignored. For example, in a simple bar chart, the `'columns'` axis may not be present.
+
 ### Frame
 **Frames** in window functions refer to the range of rows within a partition that are considered for the window calculation. Think about the frame as a "window frame" that moves along the sorted partition relative to the current row.
 
@@ -135,6 +177,62 @@ Unbounded frames are also supported by omitting one of the integers. For instanc
 - `..` means all rows in the partition.
 
 Frames are available only to Aggregate Window Functions, such as `window_avg`, `window_sum`, `window_min`, and `window_max`, since they aren't useful for other types of window functions.
+
+### Axis-Aware Window Functions
+
+Window functions support using visualization axes directly in the `order` and `partition` parameters. This makes it easier to write calculations that adapt to your visualization structure across different chart types.
+
+#### Available Axes
+- `'rows'` or `'x_axis'`: Refers to dimensions mapped to rows or x-axis
+- `'columns'` or `'legend'`: Refers to dimensions mapped to columns or legend/series
+
+#### Examples
+
+```aml title="Running Totals Across Axes"
+explore {
+  dimensions {
+    rows {
+      _year: orders.created_at | year()
+    }
+    columns {
+      _category: products.category
+    }
+  }
+
+  measures {
+    revenue: sum(order_items.quantity * products.price),
+
+    // Running total across years (rows)
+    running_by_year: window_sum(revenue, order: 'rows'),
+
+    // Running total across categories (columns)
+    running_by_category: window_sum(revenue, order: 'columns'),
+
+    // Partition by category, order by year
+    yearly_growth_by_cat: window_sum(revenue, order: 'x_axis', partition: 'legend')
+  }
+}
+```
+
+#### Overriding Sort Direction
+
+You can override the visualization's sort order using `asc()` or `desc()`:
+
+```aml
+// Force ascending order even if visualization sorts descending
+window_sum(revenue, order: 'rows' | asc())
+
+// Force descending order
+rank(order: 'columns' | desc())
+```
+
+#### Behavior Across Chart Types
+
+Axis references work across all visualization types:
+- **Pivot tables**: Both row and column axes are available
+- **Bar/Line charts**: Typically only x-axis is available; column/legend axes may be ignored
+- **Bar/Line charts with legend**: Both axes are available.
+- If an axis is not applicable to the current chart type, it will be gracefully ignored
 
 ### Table
 Window functions operate on a table, so they can only be used within the context of a table. Specifically, they can be utilized in the following contexts (and similar contexts):
