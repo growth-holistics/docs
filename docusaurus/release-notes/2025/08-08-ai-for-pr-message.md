@@ -22,17 +22,15 @@ Writing clear, descriptive PR titles and messages takes time and mental energy. 
 ### Before vs After
 
 **Before (Manual Process)**
-- 😩 Stare at blank PR form
-- 😩 Think of a good title
-- 😩 Write a description explaining what you changed
-- 😩 Submit and hope you didn't miss anything important
+- Manually craft a descriptive title and message.
+- Spend time recalling and documenting all changes.
+- Risk inconsistent or incomplete descriptions.
 
 
 **After (AI-Powered)**
-- ✨ AI generates a clear, descriptive title
-- ✨ Creates a detailed message explaining what changed
-- ✨ One-click to use it, or edit as needed
-- ✨ Never miss important context again
+- AI instantly generates a clear title and detailed message.
+- One-click to accept the suggestions or customize them.
+- Ensure every PR has consistent, high-quality documentation.
 
 
 ## Key Benefits
