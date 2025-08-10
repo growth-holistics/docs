@@ -3,7 +3,7 @@ slug: 2025-08-ai-for-pr-message
 date: 2025-08-08
 ---
 
-# Auto-Generated Titles and Messages in Pull Request Workflow
+# 🤖 Auto-Generated Titles and Messages in Pull Request Workflow
 
 <figure class='video-container'>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/DnKweMPFcoQ?si=vwmnccuN21bUUQF1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
