@@ -110,7 +110,7 @@ const my_filter = FilterBlock { // my_filter's type is FilterBlock
   label: 'User role'
   source: FieldFilterSource {
     dataset: 'tenant_user'
-    field: ref('public_users', 'role')
+    field: r(public_users.role)
   }
 }
 

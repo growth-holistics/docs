@@ -110,7 +110,7 @@ Dashboard sales {
     source: FieldFilterSource {
       dataset: my_dataset
       // highlight-next-line
-      field: ref('users', 'dim_selector')
+      field: r(users.dim_selector)
     }
     default {
       operator: 'is'

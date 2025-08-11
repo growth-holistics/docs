@@ -500,6 +500,7 @@ const sidebars = {
         "docs/ai/architecture",
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
+        "docs/ai/ai-generated-commit-message",
         "docs/ai/modes/perform-ai-queries",
             ],
     },
@@ -1040,12 +1041,13 @@ const sidebars = {
       collapsible: false,
       items: [
         "as-code/aml/reusability-overview",
-    "as-code/aml/constant",
-    "as-code/aml/func",
-    "as-code/aml/extend",
-    "as-code/aml/partial",
-    "as-code/aml/string-interpolation",
-    "as-code/aml/module",
+        "as-code/aml/constant",
+        "as-code/aml/func",
+        "as-code/aml/extend",
+        "as-code/aml/partial",
+        "as-code/aml/string-interpolation",
+        "as-code/aml/if-else",
+        "as-code/aml/module",
       ]
     },
 

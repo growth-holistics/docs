@@ -15,12 +15,17 @@ An AML function is a reusable block of code designed to perform a specific task.
 ## Syntax
 
 ```tsx
-Func <function-name>((<param>(: <param_type>)?)*) (=> <return_type>) {
-	<function_body_block>
+Func <function-name>(
+  (<param_name>(: <param_type>)?( = <default_value>)?)*
+) (=> <return_type>) {
+  <function_body_block>
 }
 ```
 * The return [type](/as-code/aml/types) is optional as most of the time it can be inferred
 * The last expression will be returned as the output, there is no explicit `return` keyword
+
+* Parameters can declare default values using `= <default_value>`
+* Arguments can be passed positionally or by name (see Parameters and arguments below)
 ## Function declarations
 
 ```aml
@@ -38,10 +43,10 @@ Func myvizBlockWithDataset(dataset: String) { // auto infer return type = VizBlo
     label: 'A pie chart'
     viz: PieChart {
       dataset: dataset // use the dataset parameter here instead of hard-coding
-      legend: ref('public_users', 'role')
+      legend: r(public_users.role)
       series {
         field {
-          ref: ref('public_users', 'id')
+          ref: r(public_users.id)
           aggregation: 'sum'
         }
       }
@@ -55,6 +60,104 @@ Func myvizBlockWithDataset(dataset: String) => VizBlock { // explicitly declare 
 		...
 	}
 }
+```
+
+## Parameters and arguments
+
+### Parameter types
+
+#### Required parameters
+
+Required parameters must be specified when calling the function and do not have default values.
+
+```tsx
+Func chart(
+  title: String,   // Required
+  data: Dataset    // Required
+) { /* Implementation */ }
+```
+
+#### Optional parameters
+
+Optional parameters have default values and can be omitted when calling the function.
+
+```tsx
+Func sticky_note(
+  content: RichText,
+  color: Color = '#fff',    // Optional with default
+  size: Size = 'medium'     // Optional with default
+) { /* Implementation */ }
+```
+
+### Parameter order rules
+
+- Required parameters must be placed before optional parameters
+- Optional parameters cannot appear before required parameters (invalid)
+
+### Argument passing
+
+#### Positional arguments
+
+Arguments can be passed in the order parameters are defined:
+
+```tsx
+sticky_note('Dashboard 1', '#eee', 'small')  // All arguments specified
+sticky_note('Dashboard 2')                   // Using defaults for optional params
+```
+
+#### Named arguments
+
+Arguments can be specified by parameter name:
+
+```tsx
+sticky_note(
+  content='Dashboard',
+  color='#eee',
+  size='large'
+)
+```
+
+### Argument passing rules
+
+- Positional arguments must come before any named arguments
+- Once you start using named arguments, all subsequent arguments must also be named
+- Optional parameters can be omitted to use their default values
+- When skipping optional parameters in the middle, named arguments must be used for remaining parameters
+
+### Examples
+
+#### Valid
+
+```tsx
+// Assume this function signature for examples below:
+Func chart(title: String, data: Dataset, width: Number = 800, height: Number = 600) { /* ... */ }
+
+// All positional
+chart("Sales Report", salesData, 1000, 800)
+
+// Mix of positional and named
+chart("Sales Report", salesData, width=1000)
+
+// Skip optional param, use named for later param
+chart("Sales Report", salesData, height=800)
+
+// All named arguments
+chart(
+  title="Sales Report",
+  data=salesData,
+  width=1000,
+  height=800
+)
+```
+
+#### Invalid
+
+```tsx
+// Named argument before positional
+chart("Sales Report", width=1000, salesData)
+
+// Wrong position for positional args
+chart(salesData, "Sales Report")
 ```
 
 ## Calling functions
@@ -71,10 +174,10 @@ VizBlock {
   label: 'A pie chart'
   viz: PieChart {
     dataset: 'ecommerce'
-    legend: ref('public_users', 'role')
+    legend: r(public_users.role)
     series {
       field {
-        ref: ref('public_users', 'id')
+        ref: r(public_users.id)
         aggregation: 'sum'
       }
     }

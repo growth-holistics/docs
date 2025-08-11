@@ -50,19 +50,19 @@ pre_aggregates: {
       incremental_column: 'timestamp'
     }
     dimension timestamp {
-      for: ref('public_ratings', 'timestamp')
+      for: r(public_ratings.timestamp)
       time_granularity: 'month'
     }
     measure highest_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'max'
     }
     measure lowest_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'min'
     }
     measure sum_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'sum'
     }
   }
@@ -72,19 +72,19 @@ pre_aggregates: {
       incremental_column: 'timestamp'
     }
     dimension timestamp {
-      for: ref('public_ratings', 'timestamp')
+      for: r(public_ratings.timestamp)
       time_granularity: 'week'
     }
     measure highest_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'max'
     }
     measure lowest_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'min'
     }
     measure sum_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'sum'
     }
   }
@@ -94,19 +94,19 @@ pre_aggregates: {
       incremental_column: 'timestamp'
     }
     dimension timestamp {
-      for: ref('public_ratings', 'timestamp')
+      for: r(public_ratings.timestamp)
       time_granularity: 'day'
     }
     measure highest_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'max'
     }
     measure lowest_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'min'
     }
     measure sum_rating {
-      for: ref('public_ratings', 'rating')
+      for: r(public_ratings.rating)
       aggregation_type: 'sum'
     }
   }
@@ -153,19 +153,19 @@ PreAggregate aggr_movie_ratings_daily {
     incremental_column: 'timestamp'
   }
   dimension timestamp {
-    for: ref('public_ratings', 'timestamp')
+    for: r(public_ratings.timestamp)
     time_granularity: 'day'
   }
   measure highest_rating {
-    for: ref('public_ratings', 'rating')
+    for: r(public_ratings.rating)
     aggregation_type: 'max'
   }
   measure lowest_rating {
-    for: ref('public_ratings', 'rating')
+    for: r(public_ratings.rating)
     aggregation_type: 'min'
   }
   measure sum_rating {
-    for: ref('public_ratings', 'rating')
+    for: r(public_ratings.rating)
     aggregation_type: 'sum'
   }
 }
@@ -191,13 +191,13 @@ values={[
 pre_aggregates: {
   aggr_movie_ratings_monthly: aggr_movie_ratings_daily.extend({
     dimension timestamp {
-      for: ref('public_ratings', 'timestamp')
+      for: r(public_ratings.timestamp)
       time_granularity: 'month'
     }
   })
   aggr_movie_ratings_weekly: aggr_movie_ratings_daily.extend({
     dimension timestamp {
-      for: ref('public_ratings', 'timestamp')
+      for: r(public_ratings.timestamp)
       time_granularity: 'week'
     }
   })

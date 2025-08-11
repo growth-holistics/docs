@@ -55,17 +55,17 @@ Dataset ecommerce {
     agg_transactions: PreAggregate {
       //... other settings
       dimension created_at_day {
-        for: ref('transactions', 'created_at'),
+        for: r(transactions.created_at),
         time_granularity: "day"
       }
       measure count_transactions {
-        for: ref('transactions', 'id')
+        for: r(transactions.id)
         aggregation_type: 'count'
       }
 
       // ADD THIS
       dimension user_id {
-        for: ref('transactions', 'user_id')
+        for: r(transactions.user_id)
       }
 
       persistence: FullPersistence {
@@ -134,7 +134,7 @@ Dataset ecommerce {
     // BEGIN NEW CODE
     agg_transactions_week: PreAggregate {
       dimension created_at_week {
-        for: ref('transactions', 'created_at'),
+        for: r(transactions.created_at),
         time_granularity: "week"
       }
       //... other pre-aggregate settings
@@ -212,17 +212,17 @@ Depending on the measure type being used in pre-aggregate and whether or not you
 
 // ❗ Instead of pre-aggregating `avg` directly
 measure avg_a {
-  for: ref('model', 'a')
+  for: r(model.a)
   aggregation_type: 'avg'
 }
 
 // ✅ Pre-aggregate on `sum` and `count
 measure sum_a {
-  for: ref('model', 'a')
+  for: r(model.a)
   aggregation_type: 'sum'
 }
 measure count_a {
-  for: ref('model', 'a')
+  for: r(model.a)
   aggregation_type: 'count'
 }
 ```
