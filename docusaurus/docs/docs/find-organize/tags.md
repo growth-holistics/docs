@@ -63,7 +63,7 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 - Widget _(to be supported)_
 - Field _(to be supported)_
 
-### Syntax
+## Syntax
 
 #### `tags.aml` file
 
