@@ -9,7 +9,7 @@ This guide outlines essential rules and best practices for writing AQL expressio
 
 **Models should have a primary key**
 
-While not strictly required, defining primary keys is strongly recommended. Primary keys enable AQL to optimize queries by eliminating unnecessary GROUP BY clauses and support complex WHERE conditions. Without a primary key, Holistics cannot determine the grain of your data, which may lead to less efficient queries and potential fan-out issues.
+While not strictly required, defining primary keys is strongly recommended. Primary keys enable AQL to optimize queries by eliminating unnecessary GROUP BY clauses and support complex WHERE conditions, including [Single Model Conditions](/as-code/reference/where#single-model-condition). Without a primary key, Holistics cannot determine the grain of your data, which may lead to less efficient queries and potential fan-out issues.
 
 ```aml
 // ✅ Good

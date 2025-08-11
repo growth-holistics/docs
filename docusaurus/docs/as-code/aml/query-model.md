@@ -173,6 +173,7 @@ Model location {
   dimension city_id {
     label: 'City Id'
     type: 'number'
+    primary_key: true // recommended for query optimization and AQL features
   }
 
   dimension city_name {
