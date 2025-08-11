@@ -1,5 +1,5 @@
 ---
-slug: 08-04-holistics-ai-new-explain-charts-deprecated-basic-mode
+slug: 2025-08-04-holistics-ai-new-explain-charts-deprecated-basic-mode
 date: 2025-08-04
 ---
 
