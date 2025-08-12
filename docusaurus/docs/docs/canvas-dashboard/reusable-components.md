@@ -30,7 +30,7 @@ Dashboard my_dashboard {
     label: 'User role'
     source: FieldFilterSource {
       dataset: 'tenant_user'
-      field: ref('public_users', 'role')
+      field: r(public_users.role)
     }
   }
 
@@ -38,10 +38,10 @@ Dashboard my_dashboard {
     label: 'A pie chart'
     viz: PieChart {
       dataset: 'tenant_user'
-      legend: ref('public_users', 'role')
+      legend: r(public_users.role)
       series {
         field {
-          ref: ref('public_users', 'id')
+          ref: r(public_users.id)
           aggregation: 'sum'
         }
       }
@@ -110,10 +110,10 @@ VizBlock myviz {
   label: 'A pie chart'
   viz: PieChart {
     dataset: 'tenant_user'
-    legend: ref('public_users', 'role')
+    legend: r(public_users.role)
     series {
       field {
-        ref: ref('public_users', 'id')
+        ref: r(public_users.id)
         aggregation: 'sum'
       }
     }
@@ -125,7 +125,7 @@ FilterBlock myfilter {
   label: 'User role'
   source: FieldFilterSource {
     dataset: 'tenant_user'
-    field: ref('public_users', 'role')
+    field: r(public_users.role)
   }
 }
 ```
@@ -151,10 +151,10 @@ Func myvizBlockWithDataset(dataset: String) {
     label: 'A pie chart'
     viz: PieChart {
       dataset: dataset
-      legend: ref('public_users', 'role')
+      legend: r(public_users.role)
       series {
         field {
-          ref: ref('public_users', 'id')
+          ref: r(public_users.id)
           aggregation: 'sum'
         }
       }

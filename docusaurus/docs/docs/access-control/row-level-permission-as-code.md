@@ -32,12 +32,12 @@ Reference these user attributes in your dataset permission rules:
 ```tsx
 Dataset ecommerce {
   permission regional_access {
-    field: ref('order', 'user_d')
+    field: r(order.user_d)
     operator: 'is'
     value: H.current_user.region // user attribute
   }
   permission vendor_access {
-    field: ref('product', 'vendor_id')
+    field: r(product.vendor_id)
     operator: 'matches_user_attribute'
     value: 'vendor_id' // user attribute
   }
@@ -58,7 +58,7 @@ Suppose you run an international e-commerce company with regional managers for e
 ```tsx
 Dataset ecommerce {
   permission regional_access {
-    field: ref('order', 'region')
+    field: r(order.region)
     operator: 'is'
     value: H.current_user.region
   }

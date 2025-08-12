@@ -367,8 +367,8 @@ Here's the full animated video of the steps:
     RelationshipConfig {
       rel: Relationship {
         type: 'many_to_one'
-        from: ref('public_posts','id')
-        to: ref('post_info_unnested','post_id')
+        from: r(public_posts.id)
+        to: r(post_info_unnested.post_id)
       }
       active: true
     }
@@ -493,8 +493,8 @@ Model public_posts {
     RelationshipConfig {
       rel: Relationship {
         type: 'many_to_one'
-        from: ref('public_posts','id')
-        to: ref('post_info_unnested','post_id')
+        from: r(public_posts.id)
+        to: r(post_info_unnested.post_id)
       }
       active: true
     }

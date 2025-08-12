@@ -200,10 +200,10 @@ Func myvizBlockWithDataset(dataset: String) { // auto infer return type = VizBlo
     label: 'A pie chart'
     viz: PieChart {
       dataset: dataset // use the dataset parameter here instead of hard-coding
-      legend: ref('public_users', 'role')
+      legend: r(public_users.role)
       series {
         field {
-          ref: ref('public_users', 'id')
+          ref: r(public_users.id)
           aggregation: 'sum'
         }
       }

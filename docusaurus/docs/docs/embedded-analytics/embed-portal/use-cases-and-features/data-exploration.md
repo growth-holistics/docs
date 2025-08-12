@@ -75,7 +75,7 @@ EmbedPortal interactive_portal {
 ```js
 Dataset sales_data {
   permission company_access {
-    field: ref('orders', 'company_id')
+    field: r(orders.company_id)
     operator: 'matches_user_attribute'
     value: 'company_id'
   }

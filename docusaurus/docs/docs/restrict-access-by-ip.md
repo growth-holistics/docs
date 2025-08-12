@@ -15,5 +15,5 @@ Now, only the IP addresses you list here can access Holistics or using API. IP a
 
 :::note
 To avoid blocking yourself, the list must include your current IP.
-In case you need technical support from Holistics support team, please add Holistics' Office IP address: **14.241.230.174**.
+In case you need technical support from Holistics support team, please add Holistics' Office IP address: **14.161.45.120**.
 :::

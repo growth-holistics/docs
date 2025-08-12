@@ -129,7 +129,7 @@ Dashboard your_dashboard {
 		type: 'field'
 		source: FieldFilterSource {
 			dataset: dataset_name
-			field: ref('model_name', 'field_name')
+			field: r(model_name.field_name)
 		}
 		default {
 			operator: 'is'
@@ -231,7 +231,7 @@ Dashboard your_dashboard {
     type: "field"
     source: FieldFilterSource {
       dataset: orders
-      field: ref('orders', 'status')
+      field: r(orders.status)
     }
     settings {
       input_type: 'multiple'
@@ -284,14 +284,14 @@ Dashboard your_dashboard {
 			dataset: orders
 			x_axis {
 				field: VizFieldFull {
-					ref: ref('orders', 'created_month')
+					ref: r(orders.created_month)
 					transformation: 'datetrunc month'
 				}
 			}
 			y_axis {
 				series {
 					field: VizFieldFull {
-						ref: ref('orders', 'total_revenue')
+						ref: r(orders.total_revenue)
 					}
 				}
 			}
@@ -349,22 +349,22 @@ Dashboard your_dashboard {
       dataset: demo_ecommerce
       fields: [
         VizFieldFull {
-          ref: ref('products', 'name')
+          ref: r(products.name)
           format { } // Viz Field Format Configuration 
         },
         VizFieldFull {
           label: 'Total Orders'
-          ref: ref('orders', 'total_orders_count')
+          ref: r(orders.total_orders_count)
           format { } // Viz Field Format Configuration 
         },
         VizFieldFull {
           label: 'GMV'
-          ref: ref('orders', 'gmv')
+          ref: r(orders.gmv)
           format { } // Viz Field Format Configuration 
         },
         VizFieldFull {
           label: 'AOV'
-          ref: ref('orders', 'aov')
+          ref: r(orders.aov)
           format { } // Viz Field Format Configuration 
         }
       ]
@@ -416,19 +416,19 @@ Dashboard your_dashboard {
       dataset: demo_ecommerce
       rows: [
         VizFieldFull {
-          ref: ref('countries', 'name')
+          ref: r(countries.name)
           format { } // Viz Field Format Configuration 
         }
       ]
       columns: [
         VizFieldFull {
-          ref: ref('orders', 'status')
+          ref: r(orders.status)
           format { } // Viz Field Format Configuration 
         }
       ]
       values: [
         VizFieldFull {
-          ref: ref('orders', 'total_orders_count')
+          ref: r(orders.total_orders_count)
           format { } // Viz Field Format Configuration 
         }
       ]
@@ -537,7 +537,7 @@ Note: Holistics uses Markdown syntax for text formatting, providing a more famil
 | ui_config | Configure the filter controls that are available when users view a LookML dashboard. Has subparameters type, display, and options. | ❌ | Not supported yet. | 
 | model (for filters) | Specify the model that contains the underlying field of a `type: field_filter` filter. | ✅ | No equivalent in Holistics | 
 | explore (for filters) | Specify the Explore that contains the underlying field of a `type: field_filter` filter. | ✅ | Using `dataset: dataset_name` | 
-| field | Specify the underlying field of a `type: field_filter` filter. | ✅ | Using `field: ref('model_name', 'field_name')` | 
+| field | Specify the underlying field of a `type: field_filter` filter. | ✅ | Using `field: r(model_name.field_name)` | 
 | listens_to_filters | Narrow suggestions for dashboard filters of field_filter based on what the user enters for another dashboard filters of `type: field_filter`. | ✅ | Holistics [Parrent-child filter](/docs/filters/parent-child) | 
 | **Common Chart Parameters** | | | |
 | name (for elements) | Creates a new dashboard element and assigns it a name. | ✅ | Using `block block_name: VizBlock { }` |

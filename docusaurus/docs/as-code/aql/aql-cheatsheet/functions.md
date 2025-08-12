@@ -4380,12 +4380,12 @@ AI functions provide natural language processing and machine learning capabiliti
 AI functions are **only available on Databricks and Snowflake** data platforms. These functions leverage the native AI capabilities provided by these platforms and are not supported on other database systems.
 :::
 
-### ai_query()
+### ai_complete()
 
 #### Syntax
 
 ```tsx
-ai_query(model, prompt)
+ai_complete(model, prompt)
 ```
 
 #### Description
@@ -4399,7 +4399,7 @@ Function, AI Function
 #### Examples
 
 ```tsx title="Query an AI model"
-ai_query('databricks-meta-llama-3-3-70b-instruct', 'What is Apache Spark?')
+ai_complete('databricks-meta-llama-3-3-70b-instruct', 'What is Apache Spark?')
 ```
 
 ```tsx title="Generate insights from data"
@@ -4408,7 +4408,7 @@ orders
 | select(
     category: orders.product_category,
     total_sales: sum(orders.revenue),
-    ai_insight: ai_query('gpt-4', concat('Analyze sales trend for ', orders.product_category))
+    ai_insight: ai_complete('gpt-4', concat('Analyze sales trend for ', orders.product_category))
   )
 ```
 
@@ -4422,7 +4422,7 @@ orders
 - Text: The AI-generated response
 
 #### Learn more
-[ai_query (AQL Doc)](/as-code/reference/ai-functions#ai_query)
+[ai_complete (AQL Doc)](/as-code/reference/ai-functions#ai_complete)
 
 
 ### ai_similarity()
@@ -4474,7 +4474,7 @@ products
 #### Syntax
 
 ```tsx
-ai_classify(text, ...categories)
+ai_classify(text, category1, category2, ...categories)
 ```
 
 #### Description
@@ -5190,12 +5190,12 @@ regexp_extract('Product123.3', '(\\d+)\\.\\d+', group: 1) // Returns '123'
 #### Learn more
 [regexp_extract (AQL Doc)](/as-code/reference/text-functions#regexp_extract)
 
-### regexp_like()
+### regexp_match()
 
 #### Syntax
 
 ```tsx
-regexp_like(text, regex, [flags: _flags])
+regexp_match(text, regex, [flags: _flags])
 ```
 
 #### Description
@@ -5209,11 +5209,11 @@ Function, Miscellaneous Function
 #### Examples
 
 ```tsx title="Check if a string contains a number"
-regexp_like('Product123', '[0-9]+')  // Returns true
+regexp_match('Product123', '[0-9]+')  // Returns true
 ```
 
 ```tsx title="Check if a string starts with 'hello' (case insensitive)"
-regexp_like('Hello World', '^hello', flags: 'i')  // Returns true
+regexp_match('Hello World', '^hello', flags: 'i')  // Returns true
 ```
 
 #### Inputs
@@ -5225,7 +5225,7 @@ regexp_like('Hello World', '^hello', flags: 'i')  // Returns true
 - Truefalse: True if the text string matches the regular expression pattern, otherwise false.
 
 #### Learn more
-[regexp_like (AQL Doc)](/as-code/reference/text-functions#regexp_match)
+[regexp_match (AQL Doc)](/as-code/reference/text-functions#regexp_match)
 
 ### regexp_replace()
 

@@ -23,7 +23,7 @@ In the example below, monthly and weekly aggregates are built by extending the e
 ```aml
 PreAggregate aggr_movie_ratings_daily {
   dimension timestamp {
-    for: ref('ratings', 'timestamp')
+    for: r(ratings.timestamp)
     time_granularity: 'day'
   }
   dimension timestamp { ... }
@@ -36,13 +36,13 @@ PreAggregate aggr_movie_ratings_daily {
 pre_aggregates: {
   aggr_movie_ratings_monthly: aggr_movie_ratings_daily.extend({
     dimension timestamp {
-      for: ref('ratings', 'timestamp')
+      for: r(ratings.timestamp)
       time_granularity: 'month'
     }
   })
   aggr_movie_ratings_weekly: aggr_movie_ratings_daily.extend({
     dimension timestamp {
-      for: ref('ratings', 'timestamp')
+      for: r(ratings.timestamp)
       time_granularity: 'week'
     }
   })
@@ -63,7 +63,7 @@ Let’s say we have these two tables: `ratings` and `movies`. If we want to *
 ```aml
 PreAggregate aggr_movie_ratings_count {
   dimension movie_id {
-    for: ref('movies', 'id')
+    for: r(movies.id)
   }
   measure count_rating { ... }
   persistence: { ... }

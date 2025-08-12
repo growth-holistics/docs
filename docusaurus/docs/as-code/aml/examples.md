@@ -223,8 +223,8 @@ dimension month_name {
 RelationshipConfig {
   rel: Relationship {
     type: 'many_to_one'
-    from: ref('products','merchant_id')
-    to: ref('merchants','id')
+    from: r(products.merchant_id)
+    to: r(merchants.id)
   }
   active: true
 },
@@ -232,8 +232,8 @@ RelationshipConfig {
 // Relationship defined in model file
 Relationship relationship_name {
   type: 'many_to_one'
-  from: ref('orders', 'user_id')
-  to:  ref('users', 'id')
+  from: r(orders.user_id)
+  to:  r(users.id)
 }
 
 ```
