@@ -7,7 +7,7 @@ image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 
 ## Introduction
 
-Holistics' AI Field Descriptions automatically create meaningful descriptions for data fields, enhancing discoverability and context for analysts, business users, and AI features.
+AI Field Description feature automatically creates meaningful descriptions for data fields, enhancing discoverability and context for analysts, business users, and AI features.
 
 ## Key Benefits
 
