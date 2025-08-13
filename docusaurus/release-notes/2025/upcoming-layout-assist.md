@@ -19,5 +19,5 @@ Here's what's included:
 ## Documentation
 To be updated.
 
-## Timeline 
-This feature is planned for release **by the end of August**. 
+## Timeline
+This feature is planned for release **by the end of August**.
