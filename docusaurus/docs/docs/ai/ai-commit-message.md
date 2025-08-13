@@ -7,7 +7,7 @@ image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 
 ## Introduction
 
-AI Commit Message might seem like a small addition, but we believe the best productivity improvements come from eliminating friction in your workflow. By handling the mundane task of writing commit messages, you can focus on what you do best—turning data into actionable insights.
+AI Commit Message can automatically collect your current code changes and generate a useful commit message, allowing you to maintain a good version history with less effort!
 
 ## Key Benefits
 
