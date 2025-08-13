@@ -25,11 +25,19 @@ percent_rank(order: count(orders.id) | desc(), order: average(users.age))
 
 // with partition
 percent_rank(order: count(orders.id) | desc(), partition: orders.status)
+
+// Axis-aware examples
+percent_rank(order: 'rows')                              // Percentile rank by row order
+percent_rank(order: 'columns' | desc())                  // Percentile rank by column order (descending)
+percent_rank(order: revenue | desc(), partition: 'rows') // Percentile rank within each row
 ```
 
 **Input**
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order is default to ascending. The order can be set explicitly with `asc()` or `desc()`. E.g. `percent_rank(order: count(orders.id) | desc())`
-- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. E.g. `percent_rank(order: count(orders.id), partition: orders.status)`
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions):
+  - `'rows'` or `'x_axis'`: Order by dimensions mapped to rows/x-axis
+  - `'columns'` or `'legend'`: Order by dimensions mapped to columns/legend
+  - E.g. `percent_rank(order: count(orders.id) | desc())` or `percent_rank(order: 'rows')`
+- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `percent_rank(order: count(orders.id), partition: orders.status)` or `percent_rank(order: revenue, partition: 'rows')`
 
 **Output**
 
