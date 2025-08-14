@@ -91,3 +91,25 @@ metric pct_of_row_total {
 :::info Note
 Your existing static AQL definitions continue to work as before - no breaking changes! If you want to make your metrics visualization-aware, you can modify them to use the new context-aware functions.
 :::
+
+## Functions that support viz-aware features
+
+**Percentage Calculations**
+- [percent_of_total](/as-code/reference/percent_of_total) - Calculate percentages with `'row_total'`, `'column_total'`, or `'grand_total'`
+
+**Time-based Functions**
+- [relative_period](/as-code/reference/relative_period) - Compare metrics across time periods that adapt to visualization granularity
+
+**Window Functions**
+- [Window Functions Overview](/as-code/reference/window-function) - Use `'rows'`, `'columns'`, `'x_axis'`, or `'legend'` in order/partition
+- [window_sum](/as-code/reference/window_sum) - Running totals that follow visualization axes
+- [window_count](/as-code/reference/window_count) - Running counts across visualization structure
+- [window_avg](/as-code/reference/window_avg) - Moving averages that adapt to chart configuration
+- [window_min](/as-code/reference/window_min) / [window_max](/as-code/reference/window_max) - Running min/max values
+- [window_stdev](/as-code/reference/window_stdev) / [window_var](/as-code/reference/window_var) - Statistical calculations
+- [rank](/as-code/reference/rank) / [dense_rank](/as-code/reference/dense_rank) - Rank by visualization axes
+- [percent_rank](/as-code/reference/percent_rank) - Percentage ranking within visualization groups
+- [ntile](/as-code/reference/ntile) - Divide data into groups based on visualization structure
+- [previous](/as-code/reference/previous) / [next](/as-code/reference/next) - Navigate between rows based on visualization order
+- [first_value](/as-code/reference/first_value) / [last_value](/as-code/reference/last_value) - Get boundary values within visualization groups
+- [nth_value](/as-code/reference/nth_value) - Access specific positions in visualization order
