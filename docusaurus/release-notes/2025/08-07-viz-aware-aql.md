@@ -49,7 +49,7 @@ metric running_total_by_month {
 
 // Percent of total hardcoded to specific dimension
 metric pct_of_product_total {
-  definition: @aql (sum(revenue) | of_all(products.category)) / sum(revenue) ;;
+  definition: @aql (sum(orders.revenue) | of_all(products.category)) / sum(orders.revenue) ;;
 }
 
 // 😰 Common issues:
