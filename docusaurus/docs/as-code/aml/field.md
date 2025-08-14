@@ -21,6 +21,7 @@ type                | Specifies the data type you want to apply to the dimension
 description         | Describes the semantic of the dimension
 hidden              | Hides dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
 definition          | Determines how the dimension will be calculated using SQL-based syntax or [AQL](/as-code/aql/) syntax.
+primary_key         | Marks this dimension as the primary key of the model. This enables query optimization and supports [Single Model Conditions](/as-code/reference/where#single-model-condition) in AQL. Only one dimension per model should have `primary_key: true`.
 
 ### SQL Definition of Dimension
 
@@ -42,6 +43,13 @@ Model orders {
   table_name: 'ecommerce.orders'
   data_source_name: 'mydemodb'
   description: "This is the AML Orders Model"
+
+  dimension id {
+    label: 'Order ID'
+    type: 'number'
+    primary_key: true  // Mark as primary key for optimization and AQL features
+    definition: @sql {{ #SOURCE.id }};;
+  }
 
   dimension status {
     label: 'Status'

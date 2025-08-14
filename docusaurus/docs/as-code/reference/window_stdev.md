@@ -27,6 +27,12 @@ window_stdev(count(users.id))
 window_stdev(count(users.id), order: count(users.id) | desc())
 window_stdev(count(users.id), -2..2, order: users.created_at | month())
 window_stdev(count(users.id), order: users.created_at | month(), reset: users.gender)
+
+// Axis-aware examples
+window_stdev(revenue, order: 'rows')                          // Running standard deviation across rows
+window_stdev(revenue, order: 'columns', partition: 'rows')    // Running standard deviation within each row
+window_stdev(revenue, order: 'x_axis' | desc())               // Running standard deviation in reverse row order
+window_stdev(revenue, order: 'legend', partition: 'x_axis')   // Running standard deviation within each column
 ```
 
 
@@ -35,11 +41,18 @@ window_stdev(count(users.id), order: users.created_at | month(), reset: users.ge
 - `range` (**optional**): A range of rows to include in the (sample) standard deviation. Negative values indicate rows before the current row, and positive values indicate rows after the current row, while 0 indicates the current row. If the beginning or end of the range is not specified, the range will include all rows from the beginning or end of the table. By default, if the range is not specified:
   - If `order` is specified, the range is `..0` (from the first row to the current row).
   - If `order` is not specified, the range is `..` (from the first row to the last row).
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order is default to ascending. The order can be set explicitly with `asc()` or `desc()`.
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`.
+
+  You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions):
+  - `'rows'` or `'x_axis'`: Order by row position in the visualization
+  - `'columns'` or `'legend'`: Order by column position in the visualization
+
+  Axis references can be modified with `asc()` or `desc()`: `order: 'rows' | desc()`
+
   :::warning
   If the specified order does not uniquely identify rows, the result of the function can be non-deterministic. For example, if you use `order: users.age`, and there are multiple users with the same age in the same partition, the result can be unexpected.
   :::
-- `partition` or `reset` (**repeatable**, **optional**): A field that is used for partitioning the table. If partitions are not specified:
+- `partition` or `reset` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. If partitions are not specified:
   - If `order` is specified, the table will be partitioned by all other grouping columns.
   - If `order` is not specified, the table will be considered as a single partition.
 

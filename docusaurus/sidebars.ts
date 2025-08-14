@@ -500,7 +500,8 @@ const sidebars = {
         "docs/ai/architecture",
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
-        "docs/ai/ai-generated-commit-message",
+        "docs/ai/ai-commit-message",
+        "docs/ai/ai-field-description",
         "docs/ai/modes/perform-ai-queries",
             ],
     },
@@ -1185,6 +1186,7 @@ const sidebars = {
             "as-code/reference/of_all",
             "as-code/reference/keep",
             "as-code/reference/dimensionalize",
+            "as-code/reference/percent_of_total",
           ],
         },
         {
