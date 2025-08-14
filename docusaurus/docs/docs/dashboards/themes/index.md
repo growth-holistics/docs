@@ -138,7 +138,7 @@ You can apply pre-built themes to your Canvas Dashboard using either the GUI or 
 **GUI Method:**
 1. Open **Themes Setting** at the top right corner of your dashboard
 2. Choose from either **system themes** (built-in by Holistics) or **your organization's custom themes**
-<img alt="themes-panel" title="Themes panel" src="https://media.holistics.io/j63m1k-theme-panel.png" width=""/>
+<img alt="themes-panel" title="Themes panel" src="https://media.holistics.io/j63m1k-theme-panel.png"/>
 
 **Code Method:**
 Reference the theme directly in your dashboard code using the following syntax:
