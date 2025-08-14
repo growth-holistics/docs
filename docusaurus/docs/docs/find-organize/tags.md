@@ -63,7 +63,7 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 - Widget _(to be supported)_
 - Field _(to be supported)_
 
-### Syntax
+## Syntax
 
 #### `tags.aml` file
 
@@ -125,12 +125,6 @@ For example, if you rename “Marketing Dept” to “Marketing,” all dashboar
 
 <img src="https://media.holistics.io/6cb14a53-docs-tags-merge-tags.png" alt = "Merging tags" />
 
-:::info
-Renaming special tags like [Endorsed](/docs/find-organize/content-endorsement) or [Archived](/docs/find-organize/archive) can have an extra effect. For details, refer to:
-
-- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-would-happen-when-i-rename-an-endorsed-tag)
-- [Rename an archive tag](/docs/find-organize/archive#3-what-would-happen-when-i-rename-an-archive-tag)
-:::
 ### Tags of extended items
 
 When you extend an item from a master item using [AML Extend](/as-code/aml/extend), the extended item automatically inherits all tags from its master. However, if you add new tags directly to the extended item using code, these new tags will override the inherited tags. 
