@@ -9,168 +9,118 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbna
   <title>Quick Start - Aggregate Awareness</title>
 </head>
 
-To set up Aggregate Awareness in Holistics, you can follow these two steps
+Setting up Aggregate Awareness is simple and requires just two steps:
 
-- Defining pre-aggregate in the dataset
-- Assigning the pre-aggregated tables by either:
-    - Creating aggregated tables using Holistics Persistence, OR
-    - Bringing in external pre-aggregated tables created in advance using data tools like dbt, Airflow, etc.
+1. **Define the pre-aggregate mapping** in your dataset
+2. **Connect to your pre-aggregated table** (either existing tables from your warehouse or tables created by Holistics)
 
-## Define the pre-aggregate {#define-the-pre-aggregate}
+## Step 1: Define the pre-aggregate mapping {#define-the-pre-aggregate}
 
-In the dataset file, add the `pre_aggregates` config to map model dimensions and measures to the respective pre-aggregated table fields.
+In your dataset file, add a `pre_aggregates` config that maps your model's dimensions and measures to the columns in your pre-aggregated table.
 
 ```aml
 Dataset ecommerce {
-  //... other dataset settings
-
   models: [transactions]
 
-  // Add pre-aggregate
   pre_aggregates: {
     agg_transactions: PreAggregate {
-      // This dimension is in the pre-aggregated table `agg_transactions`
-      dimension created_at_day {
-        // It references the field `created_at` in model `transactions`
-        for: r(transactions.created_at),
-        time_granularity: "day"
-      }
-      dimension status {
-        for: r(transactions.status)
-      }
-      dimension country {
-        for: r(transactions.country)
-      }
-      dimension city {
-        for: r(transactions.city)
-      }
-      measure count_transactions {
-        for: r(transactions.id)
-        aggregation_type: 'count'
-      }
-    },
-  }
-}
-```
-
-## Persist the aggregated table {#persisting-the-aggregated-tables}
-
-The above setup only defines the mapping between your model fields and the pre-aggregate fields. In order for queries to use the pre-aggregate, an actual pre-aggregated table must be created/persisted in your Data Warehouse.
-
-To define how the pre-aggregate is persisted, specify the `persistence` attribute in your PreAggregate.
-
-### Using Holistics built-in persistence
-Holistics supports the creation of pre-aggregate tables through Holistics built-in Persistence:
-
-- You specify a writeable schema in the data warehouse.
-- Holistics handles persisting and refreshing of tables behind the scenes.
-
-For example, you can use a `FullPersistence` config for your PreAggregate's `persistence`:
-```aml
-  pre_aggregates: {
-    transactions_agg: PreAggregate {
-      //... other pre-aggregate configs
+      // Map each column in your pre-aggregated table to the corresponding model field
       
-      // PERSISTENCE CONFIG
-      persistence: FullPersistence {
-        schema: 'persisted'
+      dimension created_at_day {
+        for: r(transactions.created_at),  // Maps to transactions.created_at
+        time_granularity: "day"           // Aggregated at day level
+      }
+      
+      dimension status {
+        for: r(transactions.status)        // Maps to transactions.status
+      }
+      
+      dimension country {
+        for: r(transactions.country)       // Maps to transactions.country
+      }
+      
+      dimension city {
+        for: r(transactions.city)          // Maps to transactions.city
+      }
+      
+      measure count_transactions {
+        for: r(transactions.id)            // Count of transaction IDs
+        aggregation_type: 'count'
       }
     }
   }
+}
 ```
 
-This config instructs Holistics to use Full Persistence to create pre-aggregated tables for `transactions_agg` in the schema named `persisted` in your Data Warehouse.
+## Step 2: Connect to a pre-aggregated table {#connect-to-table}
 
-:::info **NOTES**
+Now you need to tell Holistics where to find the actual pre-aggregated table. You have two options:
 
-Make sure that:
+### Option A: Use your existing pre-aggregated table {#using-externally-built-table}
 
-- The schema (e.g. `persisted`) exists in the data warehouse.
-- Holistics connection has proper [permission to create a table and write data to this schema](/docs/connect/create-db-user#read-only-or-write-permission).
-:::
+If you already have pre-aggregated tables in your data warehouse (created by dbt, Airflow, or other tools), simply point to them using `ExternalPersistence`:
 
-Then, you will need to run the persistence process.
-
-#### Trigger persistence manually {#trigger-persistence-manually}
-
-To manually trigger the table creation (persistence process), go to Dataset’s Pre-aggregate section in the List tab to invoke the Run button and wait for it to finish.
-
-<VideoPlayer src="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4" />
-
-#### Set up scheduled refreshes {#setting-up-scheduled-refreshes}
-
-When the original tables change, the pre-aggregate could become outdated. Instead of just using UI to manually trigger the persistence, you can use a schedule trigger to define the pre-aggregate cadence.
-
-In Holistics, you can create a `schedules.aml` file at the root of your AML project:
-
-```aml
-const schedules = [
-  // Schedule for specific PreAggregates in a Dataset
-  PreAggregateSchedule {
-    cron: '15 20 * * *'
-    object: ecommerce_dataset
-    pre_aggregates: ['agg_transactions'] // persist the PreAggregate 'agg_transactions' only
-  }
-  
-  // Schedule for all PreAggregates in a Dataset
-  PreAggregateSchedule {
-    cron: '15 20 * * *'
-    object: ecommerce_dataset
-  }
-]
-```
-
-You can find the full syntax reference [here](/as-code/aml/persistence#schedule-for-preaggregate-persistence).
-
-#### Trigger via API (coming soon) {#trigger-persistence-via-api}
-
-Alternatively, you can also trigger to create and refresh pre-aggregated tables using API (coming soon).
-
-:::tip Learn more
-Learn more about Holistics Built-in Pre-Aggregate Persistence [here](/docs/aggregate-awareness/persistence).
-:::
-
-### Using externally-built tables {#using-externally-built-table}
-
-If you prefer to build the aggregated tables outside of Holistics (with tools like Airflow, dbt, etc.),
-you can use `ExternalPersistence` to map those tables to your PreAggregate definitions.
-
-For example, given that we have an externally-built pre-aggregated table named `persisted.agg_transactions` that contains 2 columns:
-* `created_at_day`
-* `count_transactions`
-
-We can define the PreAggregate like this:
 ```aml
 Dataset ecommerce {
-  // ... other settings
   pre_aggregates: {
     agg_transactions: PreAggregate {
-      dimension created_at_day { // This dimension name (`created_at_day`) must match the column name in the pre-aggregated table (`persisted.agg_transactions`)
+      // Your dimension/measure mappings (from Step 1)
+      dimension created_at_day { 
         for: r(transactions.created_at),
         time_granularity: "day"
       }
-      measure count_transactions { // This measure name (`count_transactions`) must match the column name in the pre-aggregated table (`persisted.agg_transactions`)
-        for: r(transactions.id)
-        aggregation_type: 'count'
-      }
-
-      // Map to external pre-aggregated table using ExternalPersistence
+      // ... other dimensions and measures
+      
+      // Point to your existing table
       persistence: ExternalPersistence {
-        table_name: 'persisted.agg_transactions'
+        table_name: 'your_schema.your_aggregated_table'  // Replace with your actual table name
       }
-    },
+    }
   }
 }
 ```
 
-:::info NOTES
-* Ensure that the names of `dimension` and `measure` of your PreAggregate are the same as the column names in your external pre-aggregated tables.
+:::important Key requirement
+The dimension and measure names in your PreAggregate must **exactly match** the column names in your external table.
 :::
 
-## Tip: Leverage AML Reusability {#leveraging-aml-reusability}
+### Option B: Let Holistics create the table {#using-holistics-persistence}
 
-It is a common need to create different PreAggregates for different _time granularities_ so that you can configure more _efficient_ persistence pipelines.  
+If you don't have a pre-aggregated table yet, Holistics can create and manage it for you:
 
-To conveniently generate multiple PreAggregates for different time granularities, you can leverage AML Reusability.  
+```aml
+Dataset ecommerce {
+  pre_aggregates: {
+    agg_transactions: PreAggregate {
+      // Your dimension/measure mappings (from Step 1)
+      dimension created_at_day { 
+        for: r(transactions.created_at),
+        time_granularity: "day"
+      }
+      // ... other dimensions and measures
+      
+      // Let Holistics create the table
+      persistence: FullPersistence {
+        schema: 'persisted'  // Schema where Holistics will create the table
+      }
+    }
+  }
+}
+```
 
-[Build multiple PreAggregates using AML Extend](/as-code/aml/use-cases/build-multiple-pre-aggregates) is a great example for you to get started!
+After adding this configuration, you'll need to trigger the table creation. See [Built-in Pre-aggregate Persistence](/docs/aggregate-awareness/persistence) for detailed instructions.
+
+:::tip Quick tip
+- **Have existing tables?** Use `ExternalPersistence` (Option A)
+- **Need Holistics to create tables?** Use `FullPersistence` (Option B)
+:::
+
+## That's it! {#complete}
+
+Once configured, Holistics will automatically use your pre-aggregated tables when users query the data, resulting in faster performance without any changes to their reports or explorations.
+
+## Next steps {#next-steps}
+
+- **Using Holistics persistence?** Learn how to [create and refresh tables](/docs/aggregate-awareness/persistence)
+- **Multiple time granularities**: [Build multiple PreAggregates using AML Extend](/as-code/aml/use-cases/build-multiple-pre-aggregates)
+- **Best practices**: Check out [Aggregate Awareness highlights and tips](/docs/aggregate-awareness/highlights)
