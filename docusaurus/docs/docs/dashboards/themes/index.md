@@ -26,7 +26,7 @@ With Themes, you can easily create visually appealing dashboards, align your das
 
 ### Theme types
 
-There are two types of themes in Holistics: **Pre-built themes**, and **Local themes**. Each serves different use cases:
+There are two types of themes in Holistics: **pre-built themes**, and **local themes**. Each serves different use cases:
 
 <table>
   <thead style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
@@ -37,7 +37,7 @@ There are two types of themes in Holistics: **Pre-built themes**, and **Local th
   </thead>
   <tbody>
     <tr>
-      <td><b>Pre-built themes (or Reusable themes)</b></td>
+      <td><b>Pre-built themes (or reusable themes)</b></td>
       <td>
         <p>Pre-built themes that can be applied across multiple dashboards, providing consistency and efficiency. There are two sub-types:</p>
         <ul>
@@ -48,7 +48,7 @@ There are two types of themes in Holistics: **Pre-built themes**, and **Local th
       </td>
     </tr>
     <tr>
-      <td><b>Local themes (or Ad hoc themes)</b></td>
+      <td><b>Local themes (or ad-hoc themes)</b></td>
       <td>
         <p>Local customizations applied directly to a specific dashboard that cannot be reused elsewhere. Perfect for:</p>
         <ul>
@@ -131,7 +131,7 @@ Each level allows for the definition of its associated properties. (See [Syntax 
  Themes feature is only available when [building dashboards in Development](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development). It won't be visible in [Reporting edit mode](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 :::
 
-### Applying Pre-built themes
+### Applying pre-built themes
 
 You can apply pre-built themes to your Canvas Dashboard using either the GUI or code approach:
 
@@ -198,12 +198,13 @@ Dashboard ecommerce_dashboard {
 }
 ```
 
-### Creating new Custom themes (or reusable themes)
-If you want your created themes to be reusable by other team members, you can convert them to Custom themes using code. 
+### Creating new custom themes (or reusable themes)
+
+If you want your created themes to be reusable by other team members, you can convert them to custom themes using code. 
 
 To create a reusable custom theme, simply follow these steps:
 * **Step 1:** Declare a reusable variable for the PageTheme using [AML Constant](/as-code/aml/constant). 
-* **Step 2:** Apply the Custom Theme from the Themes menu; or call the variable at the dashboard's `theme` parameter.
+* **Step 2:** Apply the custom theme from the Themes menu; or call the variable at the dashboard's `theme` parameter.
 
 :::tip Best Practice
 While reusable themes can be declared anywhere in your project, we recommend organizing them in a separate file (e.g. `themes.aml`) for better management. 
@@ -377,10 +378,9 @@ block viz_block: VizBlock {
 }
 ```
 
-## Advanced features
-### Custom CSS
+## Custom CSS
 
-You can add snippets of CSS directly within your theme definitions using the new custom_css parameter:
+You can add snippets of CSS directly within your theme definitions using the new `custom_css` parameter:
 
 ```tsx
 PageTheme classic {
@@ -395,10 +395,11 @@ PageTheme classic {
 
 Define your CSS once in your theme and reuse it across multiple dashboards that apply the same theme. The CSS rules are scoped to only apply to elements inside the Canvas Dashboard area, preventing any interference with the rest of the application.
 
-### Reusing themes with AML Reusability
-You can use [AML Reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
+## Reusing themes with AML reusability
+You can use [AML reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
 
-**Make it easier to change color and font family without worrying about consistency**
+### Make it easier to change color and font family without worrying about consistency
+
 ```tsx
 const classic_blue_border_color = "#4896EA"
 const classic_blue_font_color = "#1357A0"
@@ -430,7 +431,8 @@ PageTheme classic_blue {
 }
 ```
 
-**Use AML Dict to avoid polluting project namespace**
+### Use AML Dict to avoid polluting project namespace
+
 ```tsx
 // Instead of separate constant for each variable
 // const classic_blue_border_color = "#4896EA"
