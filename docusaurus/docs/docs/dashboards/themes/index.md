@@ -166,7 +166,7 @@ There are two types of pre-built themes:
 
 ### Creating a new Local theme
 **Local themes** are defined directly within your dashboard code using the `theme` parameter. When your dashboard uses a local theme, you'll see a local theme indicator in the Theme Settings panel: 
-<img alt="local-themes" title="Local theme" src="https://media.holistics.io/4a052a01-local-theme.png" width=""/>
+<img alt="local-themes" title="Local theme" src="https://media.holistics.io/4a052a01-local-theme.png"/>
 
 Holistics offers different customization levels to provide more granular control over your dashboard styling:
 - **Page Theme:** Properties that apply to the entire Canvas Dashboard page
