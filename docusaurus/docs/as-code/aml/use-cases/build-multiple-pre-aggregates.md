@@ -55,6 +55,7 @@ Dataset movie_rating_analysis {
         aggregation_type: 'sum'
       }
     }
+
     aggr_movie_ratings_weekly: PreAggregate {
       persistence: IncrementalPersistence {
         schema: 'persisted'
@@ -77,6 +78,7 @@ Dataset movie_rating_analysis {
         aggregation_type: 'sum'
       }
     }
+    
     aggr_movie_ratings_daily: PreAggregate {
       persistence: IncrementalPersistence {
         schema: 'persisted'
@@ -111,7 +113,7 @@ As shown in this example, we have to repeat many things: `persistence`, `highest
 
 ## Refactoring using AML Extend
 
-Now let's refactor them more better reusability using [AML Extend](/as-code/aml/extend).
+Now let's refactor them for better reusability using [AML Extend](/as-code/aml/extend).
 
 We can update the above codes using 2 steps:
 
@@ -127,25 +129,26 @@ Dataset movie_rating_analysis {
   ...
 
   PreAggregate aggr_movie_ratings_daily {
-    persistence: IncrementalPersistence {
-      schema: 'persisted'
-      incremental_column: 'timestamp'
-    }
-    dimension timestamp {
-      for: r(public_ratings.timestamp)
-      time_granularity: 'day'
-    }
-    measure highest_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'max'
-    }
-    measure lowest_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'min'
-    }
-    measure sum_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'sum'
+      persistence: IncrementalPersistence {
+        schema: 'persisted'
+        incremental_column: 'timestamp'
+      }
+      dimension timestamp {
+        for: r(public_ratings.timestamp)
+        time_granularity: 'day'
+      }
+      measure highest_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'max'
+      }
+      measure lowest_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'min'
+      }
+      measure sum_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'sum'
+      }
     }
   }
 
@@ -155,7 +158,7 @@ Dataset movie_rating_analysis {
 **Step 2**: Create other PreAggregates by _extending_ the variable we just created.
 
 ```aml title="movie_rating_analysis.dataset.aml"
-Dataset {
+Dataset movie_rating_analysis {
   ...
 
   pre_aggregates: {
@@ -177,6 +180,6 @@ Dataset {
 }
 ```
 
-Just like that, we reduced 66 lines of codes into 35 lines of codes, making it **more maintainable** and **more readable** at the same time.
+Just like that, we reduced 66 lines of code into 35 lines of code, making it **more maintainable** and **more readable** at the same time.
 
 [AML Extend](/as-code/aml/extend) has made this so convenient!
