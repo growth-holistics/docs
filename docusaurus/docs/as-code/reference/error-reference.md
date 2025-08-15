@@ -444,75 +444,102 @@ date_part('unix_time', users.created_date)
 Consult the documentation for [datetime functions](/as-code/reference/time-intelligence-functions) to use the correct units.
 
 ## ERR-236: Invalid conditional expression {#ERR-236}
-**Description:** Conditions must follow specific forms to be valid in AQL.
+**Description:** Conditions must follow specific forms to be valid in AQL. See [Condition Types](/as-code/reference/where#condition-types) in the `where()` documentation for detailed explanations of each condition type.
 
 **Valid Simple Conditions:**
-- `dimension operator value`:
+- **Constant Condition** - `dimension operator constant_value`:
   ```aml
   orders.status == 'delivered'
   orders.created_at matches @(last 7 days)
-  ```
-- `dimension in [value1, value2, ...]`:
-  ```aml
   orders.status in ['delivered', 'cancelled']
   ```
-- and/or between simple conditions:
+- **Single Model Condition** - expressions using fields from a single model:
   ```aml
-  orders.status in ['delivered', 'cancelled'] and
-  orders.created_at matches @(last 7 days)
+  date_diff('day', orders.created_at, orders.delivered_at) < 30
+  // and/or combinations within single model:
+  orders.status == 'delivered' and orders.amount > 100
+  ```
+- **Cross Model Condition** - expressions using fields from multiple models:
+  ```aml
+  products.price < 30 and order_items.quantity == 3
+  // and/or combinations across models:
+  products.category == 'Electronics' or users.country == 'US'
   ```
 
 **Valid Complex Conditions:**
-- `dimension in table`:
+- **Table Condition** - `dimension in table_expression` or just `table_expression`:
   ```aml
+  // Explicit form
   orders.status in unique(orders.status)
   | where(orders.status != 'delivered')
-  ```
-- `table`:
-  ```aml
+
+  // Implicit form (internally {users.id} in ...)
   top(5, users.id, by: value)
   ```
-- `dimension operator measure`:
+- **Semi-additive Condition** - `dimension operator metric`:
   ```aml
   users.age > avg(users.age)
   ```
 
 **Common Invalid Cases:**
-- Condition between two fields: `users.created_day == users.activated_day`
-- Condition using a function on a dimension: `rank(users.created_day) == 2`
+- Using and/or between complex conditions or between complex and simple conditions:
+  ```aml
+  // Invalid: OR between table condition and simple condition
+  where(users.id in top(5, users.id, by: users.revenue) or users.country == 'US')
+
+  // Invalid: AND between two complex conditions
+  where(users.age > avg(users.age) and users.id in top(10, users.id, by: users.revenue))
+  ```
 
 **Solutions:**
-1. Create a dimension for complex expressions:
+1. For AND conditions - separate into multiple condition parameters:
    ```aml
-   dimension is_same_day_activation {
-     definition: @aql users.created_day == users.activated_day ;;
-   }
-   ```
-   Then use the new dimension:
-   ```aml
-   count_users | where(users.is_same_day_activation is true)
+   // Instead of: where(users.age > avg(users.age) and users.id in top(10, users.id, by: users.revenue))
+   // Use:
+   count(users.id)
+   | where(users.age > avg(users.age), users.id in top(10, users.id, by: users.revenue))
    ```
 
-2. Use `dimension in table`:
-   ```aml
-   count_users | where(
-     users.id in
-       users | filter(users.created_day == users.activated_day) | select(users.id)
-   )
-   ```
-
-3. Copy definition of the original metric with `filter`:
-   ```aml
-   users
-   | filter(users.created_day == users.activated_day)
-   | count(users.id)
-   ```
+2. For OR conditions - rewrite as a single complex condition.
 
 ## ERR-237: Unknown function {#ERR-237}
 **Description:** The function being called does not exist.
 
 **Solution:**
 Check for typos and refer to the [function cheatsheet](/as-code/aql/aql-cheatsheet/functions) for all available functions.
+
+## ERR-246: No primary key found for model {#ERR-246}
+**Description:** This error occurs when using a [Single Model Condition](/as-code/reference/where#single-model-condition) on a model that doesn't have a primary key defined.
+
+**Example:**
+```aml
+// Model definition without primary key
+Model orders {
+  dimension id {
+    type: 'number'
+  }
+  dimension created_at {
+    type: 'datetime'
+  }
+}
+
+// This will error
+count(orders.id) | where(date_diff('day', orders.created_at, orders.delivered_at) < 30)
+```
+
+**Solution:**
+Add `primary_key: true` to one dimension in your model definition:
+```aml
+Model orders {
+  dimension id {
+    type: 'number'
+    primary_key: true  // Add this line
+  }
+  dimension created_at {
+    type: 'datetime'
+  }
+}
+```
 
 ## ERR-238: Cannot match row with table {#ERR-238}
 **Description:** Similar to [ERR-227](#ERR-227), but with real tables instead of table literals.
