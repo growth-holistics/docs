@@ -34,10 +34,6 @@ Dataset movie_rating_analysis {
 
   pre_aggregates: {
     aggr_movie_ratings_monthly: PreAggregate {
-      persistence: IncrementalPersistence {
-        schema: 'persisted'
-        incremental_column: 'timestamp'
-      }
       dimension timestamp {
         for: r(public_ratings.timestamp)
         time_granularity: 'month'
@@ -54,13 +50,14 @@ Dataset movie_rating_analysis {
         for: r(public_ratings.rating)
         aggregation_type: 'sum'
       }
-    }
-
-    aggr_movie_ratings_weekly: PreAggregate {
+      
       persistence: IncrementalPersistence {
         schema: 'persisted'
         incremental_column: 'timestamp'
       }
+    },
+
+    aggr_movie_ratings_weekly: PreAggregate {
       dimension timestamp {
         for: r(public_ratings.timestamp)
         time_granularity: 'week'
@@ -77,13 +74,14 @@ Dataset movie_rating_analysis {
         for: r(public_ratings.rating)
         aggregation_type: 'sum'
       }
-    }
-    
-    aggr_movie_ratings_daily: PreAggregate {
+      
       persistence: IncrementalPersistence {
         schema: 'persisted'
         incremental_column: 'timestamp'
       }
+    },
+    
+    aggr_movie_ratings_daily: PreAggregate {
       dimension timestamp {
         for: r(public_ratings.timestamp)
         time_granularity: 'day'
@@ -99,6 +97,11 @@ Dataset movie_rating_analysis {
       measure sum_rating {
         for: r(public_ratings.rating)
         aggregation_type: 'sum'
+      }
+      
+      persistence: IncrementalPersistence {
+        schema: 'persisted'
+        incremental_column: 'timestamp'
       }
     }
   }
@@ -125,33 +128,32 @@ We can update the above codes using 2 steps:
 :::
 
 ```aml title="movie_rating_analysis.dataset.aml"
+PreAggregate aggr_movie_ratings_daily {
+  dimension timestamp {
+    for: r(public_ratings.timestamp)
+    time_granularity: 'day'
+  }
+  measure highest_rating {
+    for: r(public_ratings.rating)
+    aggregation_type: 'max'
+  }
+  measure lowest_rating {
+    for: r(public_ratings.rating)
+    aggregation_type: 'min'
+  }
+  measure sum_rating {
+    for: r(public_ratings.rating)
+    aggregation_type: 'sum'
+  }
+  
+  persistence: IncrementalPersistence {
+    schema: 'persisted'
+    incremental_column: 'timestamp'
+  }
+}
+
 Dataset movie_rating_analysis {
   ...
-
-  PreAggregate aggr_movie_ratings_daily {
-      persistence: IncrementalPersistence {
-        schema: 'persisted'
-        incremental_column: 'timestamp'
-      }
-      dimension timestamp {
-        for: r(public_ratings.timestamp)
-        time_granularity: 'day'
-      }
-      measure highest_rating {
-        for: r(public_ratings.rating)
-        aggregation_type: 'max'
-      }
-      measure lowest_rating {
-        for: r(public_ratings.rating)
-        aggregation_type: 'min'
-      }
-      measure sum_rating {
-        for: r(public_ratings.rating)
-        aggregation_type: 'sum'
-      }
-    }
-  }
-
 }
 ```
 
@@ -167,13 +169,13 @@ Dataset movie_rating_analysis {
         for: r(public_ratings.timestamp)
         time_granularity: 'month'
       }
-    })
+    }),
     aggr_movie_ratings_weekly: aggr_movie_ratings_daily.extend({
       dimension timestamp {
         for: r(public_ratings.timestamp)
         time_granularity: 'week'
       }
-    })
+    }),
     aggr_movie_ratings_daily: aggr_movie_ratings_daily
   }
 
