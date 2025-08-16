@@ -112,4 +112,3 @@ Once configured, Holistics will automatically use your pre-aggregated tables whe
 
 - **Using Holistics persistence?** Learn how to [create and refresh tables](/docs/aggregate-awareness/persistence)
 - **Multiple time granularities**: [Build multiple pre-aggregates using AML Extend](/as-code/aml/use-cases/build-multiple-pre-aggregates)
-- **Best practices**: Check out [Aggregate Awareness highlights and tips](/docs/aggregate-awareness/highlights)
