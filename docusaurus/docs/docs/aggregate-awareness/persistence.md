@@ -152,3 +152,24 @@ The countdown resets whenever:
 
 - [AML Persistence Syntax Reference](/as-code/aml/persistence)
 - [Query Model Persistence](/docs/persistence) (similar concepts apply)
+
+
+<!-- 
+
+## Built-in Persistence (aka Table Materialization) {#built-in-persistence}
+
+In some BI platforms, analysts have to manually persist their pre-aggregated tables, often relying on external tools like dbt to write the data back to the database. With Holistics, we've simplified this process by offering built-in persistence directly within the platform.
+
+<VideoPlayer src="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4" />
+
+Persistence can be triggered in a few different ways:
+
+- **Manual Trigger:** Analysts can manually persist tables by clicking a button in the UI, making it easy to refresh data on demand.
+- **Scheduled Refresh:** Use Holistics' built-in scheduling system to automate persistence, ensuring your tables are always up-to-date without any manual intervention.
+- **API Trigger:** For more advanced workflows, integrate persistence with your existing orchestration tools via our upcoming API trigger feature.
+
+In terms of persistence modes, Holistics supports both **full refresh** and **incremental refresh (upsert)**, giving analysts the flexibility to optimize depending on the nature of the table’s data.
+
+Additionally, the platform automatically cleans up stale tables, so you don’t have to worry about managing outdated data.
+
+With Holistics, analysts have the option to full-cycle manage the pre-aggregates within the tool itself, rather than relying on external data transformation tools. -->

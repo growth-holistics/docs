@@ -2,7 +2,6 @@
 title: "Quick Start"
 description: "Set up Aggregate Awareness in Holistics"
 pagination_label: "Aggregate Awareness - Quick Start"
-slug: /docs/aggregate-awareness/quick-start
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
 <head>

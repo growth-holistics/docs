@@ -185,3 +185,48 @@ Dataset movie_rating_analysis {
 Just like that, we reduced 66 lines of code into 35 lines of code, making it **more maintainable** and **more readable** at the same time.
 
 [AML Extend](/as-code/aml/extend) has made this so convenient!
+
+<!-- 
+
+
+## Reusable Configurations When Defining Multiple Pre-aggregates {#reusability}
+
+Setting up Aggregate Awareness in BI tools often involves building multiple pre-aggregated tables with similar configurations. This can be a maintenance hassle. With Holistics' [AML language](/as-code/amql), pre-aggregated tables can be built and extended, simplifying the process.
+
+In the example below, monthly and weekly aggregates are built by extending the existing daily aggregate and modifying only the time granularity.
+
+```aml
+PreAggregate aggr_movie_ratings_daily {
+  dimension timestamp {
+    for: r(ratings.timestamp)
+    time_granularity: 'day'
+  }
+  dimension timestamp { ... }
+  measure highest_rating { ... }
+  measure lowest_rating { ... }
+  measure count_rating { ... }
+  persistence: { ... }
+}
+
+pre_aggregates: {
+  aggr_movie_ratings_monthly: aggr_movie_ratings_daily.extend({
+    dimension timestamp {
+      for: r(ratings.timestamp)
+      time_granularity: 'month'
+    }
+  })
+  aggr_movie_ratings_weekly: aggr_movie_ratings_daily.extend({
+    dimension timestamp {
+      for: r(ratings.timestamp)
+      time_granularity: 'week'
+    }
+  })
+  aggr_movie_ratings_daily: aggr_movie_ratings_daily
+}
+```
+
+Check out the [full example here](/as-code/aml/use-cases/build-multiple-pre-aggregates).
+
+
+
+-->
