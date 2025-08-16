@@ -15,12 +15,7 @@ If you don't have existing pre-aggregated tables, Holistics can create and manag
 
 ## How it works
 
-1. **You define the pre-aggregate** with dimensions and measures
-2. **Holistics generates the SQL** to create the aggregated table
-3. **Holistics creates the table** in your specified schema
-4. **The table gets refreshed** manually or on a schedule
-
-### Step 1: Configure the persistence setting in your pre-aggregate
+### Step 1: Configure persistence setting
 
 Just add a persistence config to your pre-aggregate:
 
@@ -59,7 +54,7 @@ Dataset ecommerce {
 - Your Holistics connection needs [write permissions](/docs/connect/create-db-user#read-only-or-write-permission) to this schema
 :::
 
-### Step 2: Manual trigger to create the pre-aggregated table
+### Step 2: Manually trigger table creation
 
 Head to your Dataset in Holistics, find the Pre-aggregate section. Locate the relevant pre-aggregate, and click on **Run** button.
 
@@ -72,78 +67,74 @@ Now it's all set up. This pre-aggregated table will be considered by Aggregate A
 
 ## Rerunning your preaggregated tables
 
-Pre-aggregated tables need to be refreshed when your source data changes. This ca ben triggered in a few ways.
+Pre-aggregated tables need to be refreshed when your source data changes. This can be triggered in a few ways.
 
-### Manual refresh
+- **Manual refresh:** Analysts can manually persist tables by clicking a button in the UI (video above), making it easy to refresh data on demand.
 
-Analysts can manually persist tables by clicking a button in the UI, making it easy to refresh data on demand.
+- **Scheduled refresh**: You can configure the preaggregated tables to refresh based on Holistics' built-in scheduling system. Modify the `schedules.aml` file in your project root (if it's not there, you can go ahead and create it) to add `PreAggregateSchedule` configs.
 
-### Scheduled refresh
+  ```aml
+  const schedules = [
+    // Refresh specific pre-aggregates daily at 8:15 PM
+    PreAggregateSchedule {
+      cron: '15 20 * * *'
+      object: ecommerce_dataset
+      pre_aggregates: ['agg_transactions']
+    }
+    
+    // Or refresh all pre-aggregates in a dataset
+    PreAggregateSchedule {
+      cron: '0 2 * * *'  // 2 AM daily
+      object: ecommerce_dataset
+    }
+  ]
+  ```
 
-You can configure the preaggregated tables to refresh based on Holistics' built-in scheduling system.
+- **API refresh (to be implemented)**: For more advanced workflows, integrate persistence with your existing orchestration tools via our API trigger. This is currently not supported but it is to be implemented.
 
-Modify the `schedules.aml` file in your project root (if it's not there, you can go ahead and create it) to add `PreAggregateSchedule` configs.
-
-```aml
-const schedules = [
-  // Refresh specific pre-aggregates daily at 8:15 PM
-  PreAggregateSchedule {
-    cron: '15 20 * * *'
-    object: ecommerce_dataset
-    pre_aggregates: ['agg_transactions']
-  }
-  
-  // Or refresh all pre-aggregates in a dataset
-  PreAggregateSchedule {
-    cron: '0 2 * * *'  // 2 AM daily
-    object: ecommerce_dataset
-  }
-]
-```
-
-### API refresh (to be implemented)
-
-For more advanced workflows, integrate persistence with your existing orchestration tools via our API trigger. This is currently not supported but it is to be implemented.
-
-## Persistence Syntax
-
-Learn more about persistence syntax at [AML Persistence](/docs/as-code/aml/persistence.md).
 
 ## Persistence types
 
-### FullPersistence
-This one's straightforward - it rebuilds the whole table from scratch each time:
+When configuring built-in persistence, you have 2 options: full and incremental.
 
-```aml
-persistence: FullPersistence {
-  schema: 'persisted'
-}
-```
+- **FullPersistence**: Rebuilds the whole table from scratch each time. Use this option when you have smaller datasets that refresh quickly, or data that needs to a clean slate each time.
 
-Perfect when you have:
-- Smaller datasets that refresh quickly
-- Data that needs a clean slate each time
-- No time for complex setups
+  ```aml
+  persistence: FullPersistence {
+    schema: 'persisted'
+  }
+  ```
 
-### IncrementalPersistence
-This only updates what's changed:
+- **IncrementalPersistence**: Pull in the new change (incremental upsert) based on a incremental column key. Use this when you have big datasets where full refreshes take forever, for example time-series data that grows daily.
 
-```aml
-persistence: IncrementalPersistence {
-  schema: 'persisted'
-  incremental_column: 'created_at_day'
-}
-```
+  ```aml
+  persistence: IncrementalPersistence {
+    schema: 'persisted'
+    incremental_column: 'created_at_day'
+  }
+  ```
 
-Great for:
-- Big datasets where full refreshes take forever
-- Time-series data that grows daily
-- When you need speedy updates
+Learn more about persistence syntax at [AML Persistence](/docs/as-code/aml/persistence.md).
 
 
-## Table management
+## Uniqueness of persisted tables
 
-### Automatic cleanup
+Holistics generates a key for each Pre-Aggregate based on its semantics. When running a Persistence, Holistics would associate that key to the persisted table.
+
+The semantics of a Pre-Aggregate includes (but is not limited to):
+
+- Name
+- Dimensions (including their SQL/AQL definitions)
+- Measures (including their SQL/AQL definitions)
+- Dataset's Relationships (that are relevant to the Dimensions and Measures)
+- Dataset's Data Source
+
+Therefore, if you make semantic changes to your Pre-Aggregate (for example, by changing a Dimension's definition in its Model), because the key is changed, Holistics will not use the old persisted tables of that Pre-Aggregate.
+
+Additional notes: Pre-Aggregates defined in different git branches of your project can re-use the same persisted tables if (and only if) they have the same semantics.
+
+
+## Automated table cleanup
 We'll clean up unused tables after 7 days (but you can change that):
 
 1. Pop into **Administration Settings**
@@ -156,14 +147,6 @@ The countdown resets whenever:
 - You update the table's data
 - Someone queries the table
 
-### How we name your tables
-We create unique names using:
-- Your pre-aggregate name
-- The dimensions and measures you picked
-- How your datasets connect
-- Which data source you're using
-
-Change any of these? You'll get a fresh table (don't worry, we'll clean up the old one later).
 
 ## Learn more
 
