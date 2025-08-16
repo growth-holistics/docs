@@ -24,25 +24,21 @@ Dataset ecommerce {
 
   pre_aggregates: {
     agg_transactions: PreAggregate {
+
       // Map each column in your pre-aggregated table to the corresponding model field
-      
       dimension created_at_day {
         for: r(transactions.created_at),  // Maps to transactions.created_at
         time_granularity: "day"           // Aggregated at day level
       }
-      
       dimension status {
         for: r(transactions.status)        // Maps to transactions.status
       }
-      
       dimension country {
         for: r(transactions.country)       // Maps to transactions.country
       }
-      
       dimension city {
         for: r(transactions.city)          // Maps to transactions.city
       }
-      
       measure count_transactions {
         for: r(transactions.id)            // Count of transaction IDs
         aggregation_type: 'count'
@@ -64,24 +60,21 @@ If you already have pre-aggregated tables in your data warehouse (created by dbt
 Dataset ecommerce {
   pre_aggregates: {
     agg_transactions: PreAggregate {
-      // Your dimension/measure mappings (from Step 1)
-      dimension created_at_day { 
-        for: r(transactions.created_at),
-        time_granularity: "day"
-      }
-      // ... other dimensions and measures
+      // ... mapping of dimensions and measures
       
+// highlight-start
       // Point to your existing table
       persistence: ExternalPersistence {
         table_name: 'your_schema.your_aggregated_table'  // Replace with your actual table name
       }
+// highlight-end
     }
   }
 }
 ```
 
 :::important Key requirement
-The dimension and measure names in your PreAggregate must **exactly match** the column names in your external table.
+The dimension and measure names in your pre-aggregate must **exactly match** the column names in your external table.
 :::
 
 ### Option B: Let Holistics create the table {#using-holistics-persistence}
@@ -92,17 +85,14 @@ If you don't have a pre-aggregated table yet, Holistics can create and manage it
 Dataset ecommerce {
   pre_aggregates: {
     agg_transactions: PreAggregate {
-      // Your dimension/measure mappings (from Step 1)
-      dimension created_at_day { 
-        for: r(transactions.created_at),
-        time_granularity: "day"
-      }
-      // ... other dimensions and measures
+      // ... mapping of dimensions and measures
       
+// highlight-start
       // Let Holistics create the table
       persistence: FullPersistence {
         schema: 'persisted'  // Schema where Holistics will create the table
       }
+// highlight-end
     }
   }
 }
@@ -122,5 +112,5 @@ Once configured, Holistics will automatically use your pre-aggregated tables whe
 ## Next steps {#next-steps}
 
 - **Using Holistics persistence?** Learn how to [create and refresh tables](/docs/aggregate-awareness/persistence)
-- **Multiple time granularities**: [Build multiple PreAggregates using AML Extend](/as-code/aml/use-cases/build-multiple-pre-aggregates)
+- **Multiple time granularities**: [Build multiple pre-aggregates using AML Extend](/as-code/aml/use-cases/build-multiple-pre-aggregates)
 - **Best practices**: Check out [Aggregate Awareness highlights and tips](/docs/aggregate-awareness/highlights)

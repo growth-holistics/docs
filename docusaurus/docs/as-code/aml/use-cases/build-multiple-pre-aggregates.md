@@ -1,7 +1,7 @@
 ---
-title: "Build multiple PreAggregates using AML Extend"
+title: "Build multiple pre-aggregates using AML Extend"
 description: "How to use AML Extend to conveniently build multiple PreAggregates with different time granularities"
-sidebar_label: "Build multiple PreAggregates"
+sidebar_label: "Build Multiple Pre-aggregates"
 ---
 
 ## Introduction

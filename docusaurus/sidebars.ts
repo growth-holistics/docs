@@ -686,11 +686,8 @@ const sidebars = {
         {
           type: "category",
           label: "Aggregate Awareness",
-          link: {
-            type: "doc",
-            id: "docs/aggregate-awareness/overview",
-          },
           items: [
+            "docs/aggregate-awareness/overview",
             "docs/aggregate-awareness/quick-start",
             "docs/aggregate-awareness/capabilities",
             "docs/aggregate-awareness/persistence",
