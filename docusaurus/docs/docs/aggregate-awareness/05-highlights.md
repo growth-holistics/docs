@@ -103,7 +103,8 @@ public_ratings.count_all_ratings | running_total(public_ratings.timestamp)
 
 **Aggregate Awareness will automatically use the Count pre-aggregate that we already have, effectively lifting out the heaviest computation (aggregation)** in our report query:
 
-<VideoPlayer src="https://cdn.holistics.io/product/performance-aggregate-awareness-highlight-metric-awareness-running-count-20240906-256.mp4" />
+
+<!-- 
 
 ## Built-in Persistence (aka Table Materialization) {#built-in-persistence}
 
@@ -121,4 +122,4 @@ In terms of persistence modes, Holistics supports both **full refresh** and *
 
 Additionally, the platform automatically cleans up stale tables, so you don’t have to worry about managing outdated data.
 
-With Holistics, analysts have the option to full-cycle manage the pre-aggregates within the tool itself, rather than relying on external data transformation tools.
+With Holistics, analysts have the option to full-cycle manage the pre-aggregates within the tool itself, rather than relying on external data transformation tools. -->
