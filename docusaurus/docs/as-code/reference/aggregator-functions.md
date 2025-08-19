@@ -79,6 +79,48 @@ Whole number
 
 ---
 
+### approx_count_distinct (alias: approx_countd)
+
+```aml
+approx_count_distinct(field)
+approx_count_distinct(table, field)
+```
+
+```aml title="Examples"
+approx_count_distinct(orders.user_id)
+approx_count_distinct(orders, orders.user_id)
+
+// with pipe
+orders | approx_count_distinct(orders.user_id)
+
+// using alias
+approx_countd(orders.user_id)
+```
+
+**Description**
+
+Counts the approximate number of distinct items in a group, not including NULL values. This function uses HyperLogLog algorithm to provide an approximate count that is much faster and uses less memory than exact count_distinct for large datasets.
+
+**Return type**
+
+Whole number
+
+**Supported databases**
+
+- Snowflake
+- BigQuery
+- Databricks
+- MotherDuck
+- Presto/Athena
+
+**Notes**
+
+- The approximation error is typically within 2-3% of the actual value
+- For running totals with `approx_count_distinct`, MotherDuck is not supported due to missing DataSketch extension
+- This function is particularly useful for large datasets where exact counts are expensive
+
+---
+
 ### average (alias: avg)
 
 ```aml
