@@ -146,14 +146,14 @@ Dataset ecommerce {
 
 In your dashboard, create a filter that maps to the parameter field:
 
-```aml
+```aml title="ecommerce_dashboard.page.aml"
 Dashboard ecommerce_dashboard {
   
   // Create a filter block connected to the parameter
   block date_filter: FilterBlock {
     label: 'Order Date Range'
     type: 'field'
-    
+
     //highlight-start
     source: FieldFilterSource {
       dataset: ecommerce
@@ -204,6 +204,7 @@ Dataset ecommerce {
       | where(users.country == (param_model.country_param | first()))
       | dimensionalize(users.id)
     ;;
+    model: users
   }
 
   // For multi-value filters
@@ -215,6 +216,7 @@ Dataset ecommerce {
       | where(products.category in [param_model.category_param])
       | dimensionalize(users.id)
     ;;
+    model: users
   }
 }
 ```
@@ -239,6 +241,7 @@ Dataset ecommerce {
         )
       | dimensionalize(users.id)
     ;;
+    model: users
   }
 }
 ```
@@ -251,7 +254,7 @@ Dataset ecommerce {
 
 3. **Create a dedicated param model**: For complex scenarios with multiple parameters, consider creating a dedicated model just for parameters to keep your code organized:
 
-```aml
+```aml title="param_model.model.aml"
 Model param_model {
   type: 'query'
   

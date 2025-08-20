@@ -76,3 +76,44 @@ Using the above metric to find Average Customer Lifetime Value per Continent
   <img src="https://cdn.holistics.io/docs/as-code/exact-grains-2.png" width="548" height="179" />
 </div>
 
+## Static Filtering Limitation
+
+### The Challenge
+
+When using `dimensionalize()`, the resulting dimension is **static**. This means that dashboard filters and visualization conditions **will not affect** the metric calculation inside the `dimensionalize()` function.
+
+For example, if you have:
+```aml
+dimension customer_lifetime_value {
+  definition: @aql sum(orders.amount) | dimensionalize(users.id) ;;
+}
+```
+
+Applying a date filter on your dashboard (e.g., "Last 30 days") will **not** filter the orders used to calculate the lifetime value. The dimension will always show the total lifetime value across all time periods.
+
+### Why This Happens
+
+Dimensions are evaluated **before** filters are applied in the query execution order. Since `dimensionalize()` creates a dimension, the metric inside it is calculated without considering any runtime filters from dashboards or explorations.
+
+### Solution: Using Parameter Fields
+
+To make dimensionalized measures responsive to filters, you need to use **parameter fields** to pass filter values directly into the dimension definition.
+
+For a complete guide on implementing filterable dimensionalized measures, see [Filtering Dimensionalized Measures](/docs/modeling/filter-dimensionalized-measures).
+
+The basic approach involves:
+1. Creating [parameter fields](/docs/modeling/param-fields) to receive filter values
+2. Using `where()` clause with parameters inside the dimensionalize function
+3. Connecting dashboard filters to the parameter fields
+
+Example with filtering:
+```aml
+dimension customer_lifetime_value {
+  definition: @aql 
+    sum(orders.amount) 
+    | where(orders.created_at matches (orders.date_param | first()))
+    | dimensionalize(users.id) 
+  ;;
+}
+```
+
