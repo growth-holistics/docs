@@ -99,8 +99,6 @@ Dimensions are evaluated **before** filters are applied in the query execution o
 
 To make dimensionalized measures responsive to filters, you need to use **parameter fields** to pass filter values directly into the dimension definition.
 
-For a complete guide on implementing filterable dimensionalized measures, see [Filtering Dimensionalized Measures](/docs/modeling/filter-dimensionalized-measures).
-
 The basic approach involves:
 1. Creating [parameter fields](/docs/modeling/param-fields) to receive filter values
 2. Using `where()` clause with parameters inside the dimensionalize function
@@ -116,4 +114,6 @@ dimension customer_lifetime_value {
   ;;
 }
 ```
+
+For more details on using parameter fields, see the [Parameter Fields documentation](/docs/modeling/param-fields).
 
