@@ -536,6 +536,11 @@ const sidebars = {
         {
           type: "category",
           label: "Access Control",
+          link: {
+            type: "generated-index",
+            slug: "/docs/access-control",
+          },
+
           items: [
             "docs/permission-system",
             "docs/user-types",
