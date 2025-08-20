@@ -138,7 +138,7 @@ Dataset your_dateset {
   }
 
   metric total_rev_date {
-    definition: @aql total_revenue | where(orders.created_at matches @(param_model.date_param | first())) ;;
+    definition: @aql total_revenue | where(orders.created_at matches (param_model.date_param | first())) ;;
   }
 }
 
