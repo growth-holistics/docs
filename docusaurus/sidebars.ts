@@ -240,6 +240,7 @@ const sidebars = {
                 { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
                 { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
                 { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
+                { type: "doc", id: "docs/modeling/filter-dimensionalized-measures", label: "Filtering Dimensionalized Measures" },
               ]
             },
             { type: "doc", id: "docs/data-types", label: "Data Types" },
