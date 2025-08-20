@@ -129,7 +129,7 @@ Param fields can receive multiple values from dashboard filters. However, some A
 
 **When your AQL expects a single value**, use the `first()` function to extract only the first value from the array:
 ```aml
-Dataset your_dateset {
+Dataset your_dataset {
   ...
   models: [categories, orders, param_model]
 
