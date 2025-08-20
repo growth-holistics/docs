@@ -228,7 +228,16 @@ const sidebars = {
           items: [
             { type: "doc", id: "docs/data-model" },
             { type: "doc", id: "docs/table-models", label: "Table Models" },
-            { type: "doc", id: "docs/query-models", label: "Query Models" },
+            {
+              type: "category",
+              label: "Query Models",
+              link: { type: "doc", id: "docs/query-models" },
+              items: [
+                { type: "doc", id: "docs/query-models", label: "Query Models" },
+                { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
+              ]
+            },
+            
             { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
             {
               type: "category",
@@ -410,7 +419,6 @@ const sidebars = {
           type: "category",
           label: "Advanced Topics",
           items: [
-            { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
             { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
             "docs/faqs/how-holistics-handles-joins",
             "docs/faqs/fan-out-issue",
