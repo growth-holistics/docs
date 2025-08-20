@@ -1,13 +1,13 @@
 ---
-title: "AI for Better Developer Experience"
-sidebar_label: "AI for Better DevEx"
-description: "Streamline your development workflow with AI-powered documentation tools"
+title: "Enriching Data Context using AI"
+sidebar_label: "Enriching Context"
+description: "How Holistics AI helps you enrich your data context"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
 ## Introduction
 
-Here are the list of AI features that Holistics built to help improve analyst productivity while working on Holistics.
+Holistics uses AI to help data teams more easily enrich the business context of their data.
 
 ## AI Field Description
 
@@ -17,6 +17,6 @@ Holistics helps automatically generating clear, contextual descriptions for your
 
 ## AI Commit Message
 
-Writing good message when committing your analytic logic changes take mental energy. Holistics automatically analyzes your code changes and generate descriptive commit messages.
+Holistics AI can automatically collect your current code changes and generate a useful commit message, allowing you to maintain a good version history with less effort.
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-ai-commit-messages-20250807-795.mp4" autoPlay={false} />
