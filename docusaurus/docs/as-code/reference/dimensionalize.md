@@ -111,7 +111,7 @@ Example with filtering:
 dimension customer_lifetime_value {
   definition: @aql 
     sum(orders.amount) 
-    | where(orders.created_at matches (orders.date_param | first()))
+    | where(orders.created_at matches @(orders.date_param | first()))
     | dimensionalize(users.id) 
   ;;
 }
