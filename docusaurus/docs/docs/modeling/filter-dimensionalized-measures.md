@@ -7,29 +7,46 @@ description: "Learn how to apply filters to dimensionalized measures using param
 
 ## Introduction
 
-When using `dimensionalize()` to convert metrics into dimensions, you may encounter situations where you need to filter the underlying data before the dimensionalization occurs. Since dimensions are static and dashboard filters don't directly affect the metrics defined inside them, you need a special approach to make these dimensions filterable.
+When using [`dimensionalize()`](/as-code/reference/dimensionalize) to convert metrics into dimensions, you may encounter situations where you need to filter the underlying data before the dimensionalization occurs. 
+
+Since dimensions are static and dashboard filters don't directly affect the metrics defined inside them, you need a special approach to make these dimensions filterable.
 
 This guide shows you how to use parameter fields to pass filter values into dimensionalized measures, enabling dynamic filtering while maintaining the benefits of Level of Detail (LoD) calculations.
 
-## Current Setup with dimensionalize()
+## Current Setup with `dimensionalize()`
 
 The `dimensionalize()` function evaluates a measure at a specific Level of Detail, converting it into a dimension that can be used for grouping and analysis. For example:
 
-```aml
-dimension customer_lifetime_value_category {
-  label: 'Customer Lifetime Value Category'
-  type: 'text'
-  definition: @aql 
-    case(
-      when: sum(order_items.quantity * products.price) >= 10000, then: 'VIP',
-      when: sum(order_items.quantity * products.price) >= 5000, then: 'High Value',
-      when: sum(order_items.quantity * products.price) >= 1000, then: 'Regular',
-      when: sum(order_items.quantity * products.price) >= 0, then: 'Low Value',
-      else: 'No Purchase'
-    )
-    | dimensionalize(users.id)
-  ;;
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+
+  models: [users, orders, order_items, products]
+  relationships: [
+    relationship(orders.user_id > users.id, true),
+    relationship(order_items.order_id > orders.id, true),
+    relationship(order_items.product_id > products.id, true)
+  ]
+
+  //highlight-next-line
+  dimension customer_lifetime_value_category {
+    label: 'Customer Lifetime Value Category'
+    type: 'text'
+    definition: @aql 
+      case(
+        when: sum(order_items.quantity * products.price) >= 10000, then: 'VIP',
+        when: sum(order_items.quantity * products.price) >= 5000, then: 'High Value',
+        when: sum(order_items.quantity * products.price) >= 1000, then: 'Regular',
+        when: sum(order_items.quantity * products.price) >= 0, then: 'Low Value',
+        else: 'No Purchase'
+      )
+      | dimensionalize(users.id)
+    ;;
+    model: users
+  }
+
 }
+
 ```
 
 **The Challenge**: When you apply filters in your dashboard or visualization, they won't affect the metric calculation inside `dimensionalize()` because dimensions are evaluated before filters are applied. This means you cannot directly filter the underlying data (e.g., by date range) that contributes to the dimensionalized measure.
@@ -42,7 +59,7 @@ To make dimensionalized measures filterable, you need to use parameter fields to
 
 First, define parameter fields in the model that contains the data you want to filter:
 
-```aml
+```aml title="orders.model.aml"
 Model orders {
   type: 'table'
   
@@ -63,12 +80,14 @@ Model orders {
   }
   
   // Define parameter to receive filter values
+  //highlight-next-line
   param date_param {
     label: 'Order Date Filter' 
     type: 'datetime'
     description: 'Filter orders by date range'
   }
-  
+
+  //highlight-next-line
   param status_param {
     label: 'Order Status Filter'
     type: 'text'
@@ -81,10 +100,17 @@ Model orders {
 
 Modify your dimensionalized measure to include a `where()` clause that uses the parameter field:
 
-```aml
+```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
+  ...
   models: [users, orders, order_items, products]
-  
+  relationships: [
+    relationship(orders.user_id > users.id, true),
+    relationship(order_items.order_id > orders.id, true),
+    relationship(order_items.product_id > products.id, true)
+  ]
+
+  //highlight-next-line  
   dimension customer_lifetime_value_category {
     label: 'Customer Lifetime Value Category'
     type: 'text'
@@ -96,9 +122,11 @@ Dataset ecommerce {
         when: sum(order_items.quantity * products.price) >= 0, then: 'Low Value',
         else: 'No Purchase'
       )
+      //highlight-next-line
       | where(orders.created_at matches (orders.date_param | first()))
       | dimensionalize(users.id)
     ;;
+    model: users
   }
   
   // Now you can use this dimension with your metrics
@@ -125,6 +153,8 @@ Dashboard ecommerce_dashboard {
   block date_filter: FilterBlock {
     label: 'Order Date Range'
     type: 'field'
+    
+    //highlight-start
     source: FieldFilterSource {
       dataset: ecommerce
       field: r(orders.date_param)
@@ -133,22 +163,23 @@ Dashboard ecommerce_dashboard {
       operator: 'matches'
       value: 'last 90 days'
     }
+    //highlight-end
   }
   
   // Your visualization using the filtered dimension
   block customer_segmentation: VizBlock {
     viz: ColumnChart {
       dataset: ecommerce
-      x_axis: r(customer_lifetime_value_category)
-      y_axis: r(customer_count)
+      x_axis: r(ecommerce, users.customer_lifetime_value_category)
+      y_axis: r(ecommerce.customer_count)
     }
   }
   
   block revenue_by_segment: VizBlock {
     viz: PieChart {
       dataset: ecommerce
-      legend: r(customer_lifetime_value_category)
-      value: r(total_revenue)
+      legend: r(ecommerce, users.customer_lifetime_value_category)
+      value: r(ecommerce.total_revenue)
     }
   }
 }
@@ -160,23 +191,31 @@ Dashboard ecommerce_dashboard {
 
 When your filter needs to accept multiple values, adjust your `where()` clause accordingly:
 
-```aml
-// For single value filters
-dimension customer_segment_by_country {
-  definition: @aql 
-    sum(order_items.quantity * products.price)
-    | where(users.country == (param_model.country_param | first()))
-    | dimensionalize(users.id)
-  ;;
-}
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  models: [users, orders, order_items, products, param_model]
+  
+  // For single value filters
+  dimension customer_segment_by_country {
+    label: 'Customer Segment by Country'
+    type: 'text'
+    definition: @aql 
+      sum(order_items.quantity * products.price)
+      | where(users.country == (param_model.country_param | first()))
+      | dimensionalize(users.id)
+    ;;
+  }
 
-// For multi-value filters
-dimension customer_segment_by_categories {
-  definition: @aql 
-    sum(order_items.quantity * products.price)
-    | where(products.category in [param_model.category_param])
-    | dimensionalize(users.id)
-  ;;
+  // For multi-value filters
+  dimension customer_segment_by_categories {
+    label: 'Customer Segment by Categories'
+    type: 'text'
+    definition: @aql 
+      sum(order_items.quantity * products.price)
+      | where(products.category in [param_model.category_param])
+      | dimensionalize(users.id)
+    ;;
+  }
 }
 ```
 
@@ -184,17 +223,23 @@ dimension customer_segment_by_categories {
 
 You can apply multiple parameter-based filters in a single dimensionalized measure:
 
-```aml
-dimension customer_value_filtered {
-  definition: @aql 
-    sum(order_items.quantity * products.price)
-    | where(
-        orders.created_at matches (orders.date_param | first())
-        and orders.status in [orders.status_param]
-        and products.category == (param_model.category_param | first())
-      )
-    | dimensionalize(users.id)
-  ;;
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  models: [users, orders, order_items, products, param_model]
+  
+  dimension customer_value_filtered {
+    label: 'Customer Value (Filtered)'
+    type: 'number'
+    definition: @aql 
+      sum(order_items.quantity * products.price)
+      | where(
+          orders.created_at matches (orders.date_param | first())
+          and orders.status in [orders.status_param]
+          and products.category == (param_model.category_param | first())
+        )
+      | dimensionalize(users.id)
+    ;;
+  }
 }
 ```
 
