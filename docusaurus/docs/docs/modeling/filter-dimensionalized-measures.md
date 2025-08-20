@@ -51,6 +51,8 @@ Dataset ecommerce {
 
 ### The Challenge
 
+When you apply filters in your dashboard or visualization, they won't affect the metric calculation inside `dimensionalize()` because dimensions are evaluated before filters are applied. This means you cannot directly filter the underlying data (e.g., by date range) that contributes to the dimensionalized measure.
+
 ## How to Filter Dimensionalized Measures
 
 To make dimensionalized measures filterable, you need to use parameter fields to pass filter values directly into the dimension definition. Here's how to implement this solution:
