@@ -28,13 +28,21 @@ To set up 2FA, you can go to **My Account > Security Settings > click Enable 2FA
 
 If 2FA isn’t [enforced for the entire organization](/docs/two-factor-authentication#enforcement), users can turn off 2FA themselves. Go to **My Account > Security Settings > click Disable 2FA**.
 
-<img src="https://cdn.holistics.io/product/settings-disable-2fa-20241212-489.png" width="1558" height="374" alt="Disable 2FA - User" />
+<img src="https://media.holistics.io/dfc54405-07-disable-2fa.png" width="772" height="183" alt="Disable 2FA - User" />
 
 After the 2FA is disabled, the previous 2FA setup in the authenticator app and the old backup codes will no longer be valid.
 
 If 2FA is enforced or in case you lose access to your account, only admins can disable 2FA for specific users on the User list page. If the organization still requires 2FA, those users have to set up 2FA again on the next sign-in.
 
 <img src="https://cdn.holistics.io/product/settings-admin-disable-2fa-20241209-466.png" width="2040" height="1741" alt="Disable 2FA - Admin" />
+
+### Update 2FA {#update-2fa}
+
+If you want to change your authenticator app or refresh your setup, go to **My Account > Security Settings > click Update 2FA**.
+
+**<u>Note:</u>** After updating 2FA, your previous authenticator setup and old backup codes will no longer be valid. Make sure to save the new backup codes securely.
+
+<img src="https://media.holistics.io/d130d8bb-08-update-2fa.png" width="772" height="183" alt="Disable 2FA - Admin" />
 
 
 ### 2FA Recovery {#2fa-recovery}
