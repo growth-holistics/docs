@@ -49,7 +49,7 @@ Dataset ecommerce {
 
 ```
 
-**The Challenge**: When you apply filters in your dashboard or visualization, they won't affect the metric calculation inside `dimensionalize()` because dimensions are evaluated before filters are applied. This means you cannot directly filter the underlying data (e.g., by date range) that contributes to the dimensionalized measure.
+### The Challenge
 
 ## How to Filter Dimensionalized Measures
 
