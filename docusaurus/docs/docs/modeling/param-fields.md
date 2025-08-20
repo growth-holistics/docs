@@ -144,7 +144,7 @@ Dataset your_dateset {
 
 ```
 
-By doing this, although how many values that users pass to the param field via dashboard filter, Holistics will only extract the first one.
+By doing this, even if a user passes multiple values to the param field via a dashboard filter, Holistics will only use the first value in the calculation.
 
 **When your AQL can handle multiple values**, you don't need `first()` - use the `in` operator instead:
 ```aml
