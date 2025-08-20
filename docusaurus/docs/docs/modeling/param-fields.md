@@ -218,3 +218,4 @@ For detailed implementation, see [Dynamic Explore Conditions](/docs/modeling/dyn
 - [Dynamic Dimensions](/docs/modeling/dynamic-dimensions)
 - [Dynamic Measures](/docs/modeling/dynamic-measures)
 - [Dynamic Explore Conditions](/docs/modeling/dynamic-conditions) 
+- [Filter Dimensionalized Measure](/docs/modeling/filter-dimensionalized-measures)
