@@ -74,11 +74,11 @@ Unarchiving an item automatically shows it back to its original location and rem
 
 Deleting an archived item removes it completely from all locations in the application. This action is irreversible, so use with caution. 
 
-<!-- #### Archive recommendations
+#### Archive recommendations
 
 This section helps you identify content that may be ready for archiving. It provides a list of items that have not been viewed in **Reporting** in the last 30, 60, or 90 days.
 
-<img src="https://media.holistics.io/9106ec6d-docs-content-endorsement-archive-recommendation.png" alt = "Archive recommendations" /> -->
+<VideoPlayer src="https://media.holistics.io/82a9cf1a-docs-archive-recommendation-demo.mp4" autoplay loop muted />
 
 ## FAQs
 
