@@ -5,10 +5,6 @@ image: "https://media.holistics.io/a5b39f15-docs-archive-thumbnail.png"
 toc_max_heading_level: 3
 --- 
 
-:::tip Coming soon
-This feature is currently in development and will be available soon.
-:::
-
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [**Tags**](/docs/find-organize/tags)
