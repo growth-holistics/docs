@@ -43,6 +43,16 @@
   --ifm-heading-line-height: 1.25;
 }
 
+/* Code block tab size configuration */
+pre,
+pre code,
+.theme-code-block pre,
+.theme-code-block pre code {
+  tab-size: 2;
+  -moz-tab-size: 2;
+  -o-tab-size: 2;
+}
+
 .admonition-icon {
   margin-right: 0.5em;
 }
