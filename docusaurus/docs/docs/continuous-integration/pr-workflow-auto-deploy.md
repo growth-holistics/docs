@@ -47,6 +47,8 @@ Holistics uses a [**GitHub Personal Access Token**](https://docs.github.com/en/a
 
 ### Step 1: Enable PR workflow for your organization 
 
+<VideoPlayer src="https://media.holistics.io/a8f7a5aa-enable-pr.mp4" />
+
 1. Navigate to **Settings** > **Project Settings** > **Enable PR Workflow**.
 2. Toggle on **Enable PR Workflow** button.
 3. You will then be prompted to add the **GitHub Access Token**.
@@ -118,6 +120,43 @@ After pasting the token in Holistics, you may need to wait for approval before t
 </Tabs>
 
 </div>
+
+### Set up PR is required or optional
+
+Admin can control whether Pull Requests are mandatory for all changes or if analysts can publish small changes directly. This gives teams flexibility to balance between strict code review processes and allowing quick fixes.
+
+#### How it works
+
+1. **Default behavior**: By default, PR is **not required**. Users can publish changes directly from Development to Production without creating a Pull Request.
+    ![Enable PR requirement toggle off](https://media.holistics.io/b3b0f335-non-required-pr.png)
+
+2. **Enabling PR requirement**: When you toggle on "Require PR for all changes", every change must go through a Pull Request before it can be published to production. This ensures all code modifications are reviewed before going live.
+    ![Enable PR requirement toggle on](https://media.holistics.io/f5f18201-reuqired-pr.png)
+
+#### Configuration steps
+
+1. Navigate to **Settings** > **Project Settings** > **Git Integration**
+2. Under the PR Workflow section, locate the **"Require PR for all changes"** toggle
+3. Toggle it **ON** to require PRs for every change, or leave it **OFF** to allow direct publishing
+
+#### Impact on workflow
+
+**When PR is NOT required (default)**:
+- Users can publish changes directly using the "Publish" button
+- Suitable for teams that trust analysts to make small, low-risk changes
+- Faster deployment for urgent fixes
+
+**When PR is required**:
+- The "Publish" button is disabled
+- Users must create a PR for every change, regardless of size
+- All changes go through review process
+- Better for teams requiring strict change control
+
+:::tip Best Practice
+Consider your team's needs when deciding whether to require PRs:
+- **Require PRs** if you have strict compliance requirements or want to ensure all changes are reviewed
+- **Keep optional** if you trust your team to use PRs for significant changes while allowing quick fixes to go through directly
+:::
 
 ## Using the PR Workflow
 
