@@ -1,6 +1,6 @@
 ---
 slug: 2025-08-upcoming-content-archiving
-date: 2025-08-04
+date: 2025-08-25
 ---
 
 # 📦 Content Archiving
@@ -17,8 +17,6 @@ Content Archiving provides a clear way to streamline your workspace and ensure d
 
 - **Organized workspace and fresh content**: Hide outdated content from views, searches, and reports, ensuring a clean workspace and that users only see current, relevant data.
 - **Preserve history**: Maintain full access to all archived data for reference.
-
-Documentation
 
 ## Documentation
 For details, visit our public documentation: [Content Archiving](/docs/find-organize/archive)
