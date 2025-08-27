@@ -72,6 +72,10 @@ Deleting an archived item removes it completely from all locations in the applic
 
 #### Archive recommendations
 
+:::info Coming soon
+This feature is currently in development and will be released soon!
+:::
+
 This section helps you identify content that may be ready for archiving. It provides a list of items that have not been viewed in **Reporting** in the last 30, 60, or 90 days.
 
 <VideoPlayer src="https://media.holistics.io/82a9cf1a-docs-archive-recommendation-demo.mp4" autoplay loop muted />
