@@ -5,10 +5,6 @@ image: "https://media.holistics.io/a5b39f15-docs-archive-thumbnail.png"
 toc_max_heading_level: 3
 --- 
 
-:::tip Coming soon
-This feature is currently in development and will be available soon.
-:::
-
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [**Tags**](/docs/find-organize/tags)
@@ -26,7 +22,7 @@ Content Archiving is powered by Holistics's existing [**tagging system**](/docs/
 
 Once a tag is marked as archived, the following happens to all objects associated with that tag:
 
-- They will no longer show up on **Reporting**, and will instead appear on the [**Archives**](/docs/find-organize/archive#managing-archived-objects) page. However:
+- They will no longer show up on **Reporting**, and will instead appear on the [**Archives**](/docs/find-organize/archive#manage-archived-objects) page. However:
     - They remain visible in **Development** to preserve the file structure.
     - Users can still include them from search results using the **Show archived items** toggle.
 - An archive banner appears on the object, indicating its archived status.
@@ -74,11 +70,15 @@ Unarchiving an item automatically shows it back to its original location and rem
 
 Deleting an archived item removes it completely from all locations in the application. This action is irreversible, so use with caution. 
 
-<!-- #### Archive recommendations
+#### Archive recommendations
+
+:::info Coming soon
+This feature is currently in development and will be released soon!
+:::
 
 This section helps you identify content that may be ready for archiving. It provides a list of items that have not been viewed in **Reporting** in the last 30, 60, or 90 days.
 
-<img src="https://media.holistics.io/9106ec6d-docs-content-endorsement-archive-recommendation.png" alt = "Archive recommendations" /> -->
+<VideoPlayer src="https://media.holistics.io/82a9cf1a-docs-archive-recommendation-demo.mp4" autoplay loop muted />
 
 ## FAQs
 

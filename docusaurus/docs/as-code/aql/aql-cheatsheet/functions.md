@@ -166,6 +166,65 @@ products
 [count_distinct (AQL Doc)](/as-code/reference/aggregator-functions#count_distinct)
 
 
+### approx_count_distinct()
+
+#### Syntax
+```tsx
+approx_count_distinct([table], expression)
+```
+
+#### Description
+Counts the approximate number of distinct items in a group, excluding NULL values. Uses HyperLogLog algorithm for fast, memory-efficient approximation.
+
+#### Tags
+Function, Aggregate Function, Performance
+
+#### Examples
+```tsx title="Count approximate unique users"
+orders
+| approx_count_distinct(orders.user_id)
+```
+
+```tsx title="Count approximate unique customers per month"
+orders
+| group(orders.created_at | month())
+| select(
+    month: orders.created_at | month(),
+    unique_customers: approx_count_distinct(orders.customer_id)
+  )
+```
+
+```tsx title="Using alias approx_countd"
+orders
+| approx_countd(orders.user_id)
+```
+
+#### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+#### Output
+- Number: The approximate count of distinct non-NULL values.
+
+#### Supported Databases
+- Snowflake
+- BigQuery
+- Databricks
+- MotherDuck
+- Presto/Athena
+
+#### Notes
+- Approximation error is typically within 2-3%
+- Much faster than exact count_distinct for large datasets
+- MotherDuck doesn't support running totals with this function
+
+#### Aliases
+approx_countd()
+
+#### Learn more
+[approx_count_distinct (AQL Doc)](/as-code/reference/aggregator-functions#approx_count_distinct-alias-approx_countd)
+
+
 ### average()
 
 #### Syntax

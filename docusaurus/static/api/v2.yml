@@ -163,6 +163,9 @@ components:
         paused:
           type: boolean
           description: Pause execution temporarily.
+        is_archived:
+          type: boolean
+          description: The schedule is paused because the associated dashboard is archived.
       required:
         - repeat
         - paused
@@ -690,6 +693,27 @@ components:
                   type: string
                   nullable: true
                   description: Text content inside email body.
+                selected_type:
+                  type: string
+                  nullable: true
+                  description: >-
+                    Specifies the type of content to be exported, which
+                    determines how the data will be structured in the export
+                    output.
+                  enum:
+                    - dashboard
+                    - tab
+                    - widget
+                selected_values:
+                  type: array
+                  items:
+                    anyOf:
+                      - type: string
+                      - type: integer
+                  nullable: true
+                  description: >-
+                    An array of selected export option values, which can include
+                    tab names or widget IDs.
                 attachment_formats:
                   type: array
                   items:
@@ -923,6 +947,12 @@ components:
               properties:
                 id:
                   type: integer
+                existing_job_id:
+                  type: integer
+                  nullable: true
+                  description: >-
+                    The ID of an existing job. Only present if the job has
+                    status `already_existed`.
             - $ref: '#/components/schemas/JobStatus'
       required:
         - job
@@ -1105,6 +1135,11 @@ components:
             $ref: '#/components/schemas/DashboardWidget'
         url:
           type: string
+        tags:
+          type: array
+          items:
+            type: string
+          nullable: true
         embed_info:
           $ref: '#/components/schemas/DashboardEmbedInfo'
     VizType:
@@ -1698,6 +1733,18 @@ components:
                   block_id: v1
                   block_type: VizBlock
                   block_display_title: Yearly Report
+            existing_job_id:
+              description: >
+                The ID of another existing Pending/Starting/Running job.
+
+                For more information, see [Job
+                duplication](https://docs.holistics.io/docs/api/jobs#job-duplication).
+
+
+                Note: Only available for Jobs with status `already_existed`.
+                Otherwise, this field will be `null`.
+              type: integer
+              nullable: true
         - $ref: '#/components/schemas/JobStatus'
     JobLog:
       type: object
@@ -2511,6 +2558,11 @@ components:
         project_id:
           type: integer
           nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+          nullable: true
     AMLDataSet:
       type: object
       allOf:
@@ -2837,6 +2889,9 @@ components:
             - scout
             - suga_commit_message
             - suga_dataset_description
+            - suga_model_field_description
+            - suga_pr_description
+            - suga_tag_description
       required:
         - _name
     AgentPhoebe:
@@ -2932,6 +2987,51 @@ components:
             dataset_description:
               type: string
         - $ref: '#/components/schemas/Agent'
+    AgentSugaModelFieldDescription:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            aml_binding:
+              type: object
+              nullable: true
+            project_id:
+              type: integer
+            field_name:
+              type: string
+            field_description:
+              type: string
+        - $ref: '#/components/schemas/Agent'
+    AgentSugaPrDescription:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            project_id:
+              type: number
+          required:
+            - project_id
+        - $ref: '#/components/schemas/Agent'
+    AgentSugaTagDescription:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            tag_name:
+              type: string
+            existing_description:
+              type: string
+            endorsed_tag:
+              type: string
+            archived_tag:
+              type: string
+            tag_list:
+              type: object
+              additionalProperties:
+                type: string
+          required:
+            - tag_name
+        - $ref: '#/components/schemas/Agent'
     Answer:
       type: object
       properties:
@@ -2981,6 +3081,22 @@ components:
             propertyName: provider
             mapping:
               openai: '#/components/schemas/OpenAISecret'
+    Tool:
+      type: object
+      properties:
+        name:
+          type: string
+          enum:
+            - explore_dataset
+            - list_datasets
+        title:
+          type: string
+        description:
+          type: string
+        input_schema:
+          type: object
+        output_schema:
+          type: object
   parameters:
     Before:
       name: before
@@ -5625,6 +5741,125 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /tags:
+    get:
+      operationId: TaggingSystem_List
+      tags:
+        - Tagging System
+      summary: List all production tags
+      description: >-
+        Use this API to list all tags that are available in your <a
+        href='docs/find-organize/tags#create-tags' target='_blank'>production
+        tags.aml file</a>.
+      responses:
+        '200':
+          description: List of production tags.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tags:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        description:
+                          type: string
+                          nullable: true
+                        color:
+                          type: string
+                          nullable: true
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+  /tags/submit_add_object_tags:
+    post:
+      operationId: TaggingSystem_SubmitAddObjectTags
+      summary: Add tags to an object
+      tags:
+        - Tagging System
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                object_params:
+                  type: object
+                  properties:
+                    uname:
+                      type: string
+                    type:
+                      type: string
+                      enum:
+                        - dataset
+                        - dashboard
+                tags:
+                  type: array
+                  items:
+                    type: string
+                  description: List of tags to add to the object
+                project_id:
+                  type: number
+                  description: >-
+                    AML Project Id. If not provided, default to user's first
+                    project.
+                  nullable: true
+              required:
+                - object_params
+                - tags
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+  /tags/submit_remove_object_tags:
+    post:
+      operationId: TaggingSystem_SubmitRemoveObjectTags
+      summary: Remove tags from an object
+      tags:
+        - Tagging System
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                object_params:
+                  type: object
+                  properties:
+                    uname:
+                      type: string
+                    type:
+                      type: string
+                      enum:
+                        - dataset
+                        - dashboard
+                tags:
+                  type: array
+                  items:
+                    type: string
+                  description: >-
+                    List of tags to remove from the object. Pass in an empty
+                    array to remove all tags.
+                project_id:
+                  type: number
+                  nullable: true
+                  description: >-
+                    AML Project Id. If not provided, default to user's first
+                    project.
+              required:
+                - object_params
+                - tags
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
   /git_webhooks/github_event:
     post:
       operationId: GitWebhooks_GithubEvent
@@ -5867,6 +6102,6 @@ tags:
     description: Data Model Persistences
   - name: Embed
     description: Embedded Analytics
-  - name: Taggings
+  - name: Tagging System
     x-holistics-internal: true
-    description: Tags
+    description: Tagging system for content organization.

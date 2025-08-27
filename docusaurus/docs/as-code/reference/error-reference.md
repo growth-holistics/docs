@@ -310,9 +310,10 @@ users.group in H.current_user.groups
 - Adding/subtracting intervals: `(interval(1 month) + interval(2 day))`
   - Note that `users.created_at + interval(1 month) + interval(2 day)` is fine because it's evaluated left to right without adding intervals directly together
 - `running_total(median())`
+- `running_total(count_distinct())` - Use `running_total(approx_count_distinct())` as an alternative (supported on Snowflake, BigQuery, Databricks, and Presto/Athena)
 
 **Solution:**
-When encountering these errors, you may need to fall back to `@sql` to use database-specific functions.
+When encountering these errors, you may need to fall back to `@sql` to use database-specific functions. For `running_total(count_distinct())`, consider using `running_total(approx_count_distinct())` which provides an approximate count with 2-3% error margin and is much more performant for large datasets.
 
 ## ERR-225: Row expression must contain only dimension {#ERR-225}
 **Description:** You included a measure in a row expression for comparison.
