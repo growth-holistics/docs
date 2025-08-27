@@ -22,7 +22,7 @@ Content Archiving is powered by Holistics's existing [**tagging system**](/docs/
 
 Once a tag is marked as archived, the following happens to all objects associated with that tag:
 
-- They will no longer show up on **Reporting**, and will instead appear on the [**Archives**](/docs/find-organize/archive#managing-archived-objects) page. However:
+- They will no longer show up on **Reporting**, and will instead appear on the [**Archives**](/docs/find-organize/archive#manage-archived-objects) page. However:
     - They remain visible in **Development** to preserve the file structure.
     - Users can still include them from search results using the **Show archived items** toggle.
 - An archive banner appears on the object, indicating its archived status.
