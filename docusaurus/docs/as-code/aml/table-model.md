@@ -79,13 +79,14 @@ Model users {
   dimension id {
     label: 'ID'
     type: 'number'
+    primary_key: true // recommended for query optimization and AQL features
     hidden: false // optional
     definition: @sql {{#SOURCE.id}};; // optional
   }
 
   dimension email {
     label: 'Email'
-    type: 'number'
+    type: 'text'
     // without "definition", it automatically uses the same column name as the dimension name ('email')
   }
 

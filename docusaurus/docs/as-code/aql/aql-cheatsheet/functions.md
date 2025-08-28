@@ -166,6 +166,65 @@ products
 [count_distinct (AQL Doc)](/as-code/reference/aggregator-functions#count_distinct)
 
 
+### approx_count_distinct()
+
+#### Syntax
+```tsx
+approx_count_distinct([table], expression)
+```
+
+#### Description
+Counts the approximate number of distinct items in a group, excluding NULL values. Uses HyperLogLog algorithm for fast, memory-efficient approximation.
+
+#### Tags
+Function, Aggregate Function, Performance
+
+#### Examples
+```tsx title="Count approximate unique users"
+orders
+| approx_count_distinct(orders.user_id)
+```
+
+```tsx title="Count approximate unique customers per month"
+orders
+| group(orders.created_at | month())
+| select(
+    month: orders.created_at | month(),
+    unique_customers: approx_count_distinct(orders.customer_id)
+  )
+```
+
+```tsx title="Using alias approx_countd"
+orders
+| approx_countd(orders.user_id)
+```
+
+#### Inputs
+- expression (Any: required): A field or an AQL expression to be evaluated in each row of the table to be aggregated.
+- table (Table: optional): The table to aggregate. It's only optional when the table can be inferred from the expression.
+
+#### Output
+- Number: The approximate count of distinct non-NULL values.
+
+#### Supported Databases
+- Snowflake
+- BigQuery
+- Databricks
+- MotherDuck
+- Presto/Athena
+
+#### Notes
+- Approximation error is typically within 2-3%
+- Much faster than exact count_distinct for large datasets
+- MotherDuck doesn't support running totals with this function
+
+#### Aliases
+approx_countd()
+
+#### Learn more
+[approx_count_distinct (AQL Doc)](/as-code/reference/aggregator-functions#approx_count_distinct-alias-approx_countd)
+
+
 ### average()
 
 #### Syntax
@@ -969,6 +1028,61 @@ min(users.created_at | month())
 
 [dimensionalize (AQL Doc)](/as-code/reference/dimensionalize)
 
+### percent_of_total()
+
+#### Syntax
+
+```tsx
+percent_of_total(metric, total_type)
+```
+
+#### Description
+
+Calculates the percentage of a metric relative to a specified total type.
+
+#### Tags
+
+Function, Metric Function, Level of Detail Function
+
+#### Examples
+
+```tsx title="Calculate percent of total revenue by category"
+percent_of_total(sum(orders.revenue), 'grand_total')
+```
+
+```tsx title="Calculate percent within each row (year)"
+// In a pivot table with years as rows and categories as columns
+percent_of_total(sum(orders.revenue), 'row_total')
+```
+
+```tsx title="Calculate percent within each column (category)"
+// In a pivot table with years as rows and categories as columns
+percent_of_total(sum(orders.revenue), 'column_total')
+```
+
+```tsx title="Using axis aliases"
+// Same as row_total
+percent_of_total(sum(orders.revenue), 'x_axis_total')
+
+// Same as column_total
+percent_of_total(sum(orders.revenue), 'legend_total')
+```
+
+#### Inputs
+- metric (Any: required): A metric or aggregation expression to calculate the percentage for.
+- total_type (String: required): The type of total to use as denominator:
+  - `'row_total'` or `'x_axis_total'`: Percentage of row total
+  - `'column_total'` or `'legend_total'`: Percentage of column total
+  - `'grand_total'`: Percentage of overall total
+
+#### Output
+
+- Number: A percentage value (0-100) representing the metric's proportion of the specified total.
+
+#### Learn more
+
+[percent_of_total (AQL Doc)](/as-code/reference/percent_of_total)
+
 <!-- group-description
 Logical functions return value based on some logical conditions.
 -->
@@ -1275,11 +1389,11 @@ time shift, period comparison, offset, time travel, relative analysis, time tran
 #### Syntax
 
 ```tsx type="Original"
-relative_period(metric, time_dimension, time_interval)
+relative_period(metric, time_dimension, offset)
 ```
 
 ```tsx type="Pipe"
-metric | relative_period(time_dimension, time_interval)
+metric | relative_period(time_dimension, offset)
 ```
 
 #### Description
@@ -1301,10 +1415,22 @@ orders.total_orders
 | relative_period(orders.created_at, interval(-1 month))
 ```
 
+```tsx title="Using number offset (requires time grain)"
+// Previous month when grouped by month
+orders.total_orders
+| relative_period(orders.created_at, -1)
+
+// Two quarters ago when grouped by quarter
+orders.total_orders
+| relative_period(orders.created_at, -2)
+```
+
 #### Inputs
 - metric (Any: required): The metric to calculate within the shifted time range.
 - time_dimension (Dimension: required): A pre-defined datetime/date dimension used for shifting.
-- time_interval (Interval: required): A relative interval for shifting from the active time condition, e.g., `interval(-1 month)`.
+- offset (Interval or Number: required): Either:
+  - A relative interval for shifting from the active time condition, e.g., `interval(-1 month)`
+  - A number specifying how many periods to shift based on the current time grain, e.g., `-1` for previous period
 
 #### Output
 - Any: The input metric calculated in the active time range shifted by the specified interval.
@@ -1349,10 +1475,22 @@ count(orders.id)
 | trailing_period(orders.created_at, interval(3 months))
 ```
 
+```tsx title="Using number of periods (requires time grain)"
+// Last 3 months when grouped by month
+count(orders.id)
+| trailing_period(orders.created_at, 3)
+
+// Last 7 days when grouped by day
+count(orders.id)
+| trailing_period(orders.created_at, 7)
+```
+
 #### Inputs
 - metric (Any: required): The metric to apply the trailing_period function to.
 - date_dimension (Dimension: required): The date dimension used to determine the periods.
-- period (Interval: required): An interval literal that specifies the number of periods to calculate (includes the current period), e.g., `interval(3 months)`, `interval(1 year)`.
+- period (Interval or Number: required): Either:
+  - An interval literal that specifies the number of periods to calculate (includes the current period), e.g., `interval(3 months)`, `interval(1 year)`
+  - A number specifying how many periods to include based on the current time grain, e.g., `3` for 3 months when grouped by month
 
 #### Output
 - Any: The input metric calculated over the specified number of date periods up to the current period.
@@ -2714,9 +2852,20 @@ Function, Metric Function, Window Function
 rank(order: count(orders.id) | desc())
 ```
 
+```tsx title="Rank by visualization axis"
+// Rank by row position
+rank(order: 'rows')
+
+// Rank by column position in descending order
+rank(order: 'columns' | desc())
+
+// Rank within each row
+rank(order: revenue | desc(), partition: 'rows')
+```
+
 #### Inputs
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The rank of the current row within its partition.
@@ -2746,9 +2895,17 @@ Function, Metric Function, Window Function
 dense_rank(order: count(orders.id) | desc())
 ```
 
+```tsx title="Using visualization axes"
+// Order by row position
+dense_rank(order: 'rows')
+
+// With partition by columns
+dense_rank(order: 'x_axis', partition: 'columns')
+```
+
 #### Inputs
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The dense rank of the current row within its partition.
@@ -2777,9 +2934,17 @@ Function, Metric Function, Window Function
 percent_rank(order: count(orders.id) | desc())
 ```
 
+```tsx title="Using visualization axes"
+// Order by row position
+percent_rank(order: 'rows')
+
+// With partition by columns
+percent_rank(order: 'x_axis', partition: 'columns')
+```
+
 #### Inputs
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The percentile rank of the current row within its partition.
@@ -2809,10 +2974,18 @@ Function, Metric Function, Window Function
 ntile(4, order: count(orders.id) | desc())
 ```
 
+```tsx title="Using visualization axes"
+// Order by row position
+ntile(4, order: 'rows')
+
+// With partition by columns
+ntile(4, order: 'x_axis', partition: 'columns')
+```
+
 #### Inputs
 - ranks (Number: required): The number of ranked groups to divide the rows into.
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The rank group (or bucket number) the current row belongs to, between 1 and `ranks`.
@@ -2841,11 +3014,19 @@ Function, Metric Function, Window Function, Moving Calculation
 next(count(users.id), order: count(users.id) | desc())
 ```
 
+```tsx title="Using visualization axes"
+// Order by row position
+next(count(users.id), order: 'rows')
+
+// With partition by columns
+next(count(users.id), order: 'x_axis', partition: 'columns')
+```
+
 #### Inputs
 - expr (Any: required): The value you want to retrieve from the next row.
 - offset (Number: optional): The number of rows ahead to look. Default is 1.
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table. Alias: `reset`.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Alias: `reset`. Can also use axis references.
 
 #### Output
 - Any: The value of the next row at the specified offset relative to the current row.
@@ -2875,11 +3056,19 @@ Function, Metric Function, Window Function, Moving Calculation
 previous(count(users.id), order: count(users.id) | desc())
 ```
 
+```tsx title="Using visualization axes"
+// Order by row position
+previous(count(users.id), order: 'rows')
+
+// With partition by columns
+previous(count(users.id), order: 'x_axis', partition: 'columns')
+```
+
 #### Inputs
 - expr (Any: required): The value you want to retrieve from the previous row.
 - offset (Number: optional): The number of rows back to look. Default is 1.
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table. Alias: `reset`.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Alias: `reset`. Can also use axis references.
 
 #### Output
 - Any: The value of the previous row at the specified offset relative to the current row.
@@ -2908,10 +3097,18 @@ Function, Metric Function, Window Function
 first_value(count(orders.id), order: users.created_at | asc())
 ```
 
+```tsx title="Using visualization axes"
+// Order by row position
+first_value(count(orders.id), order: 'rows')
+
+// With partition by columns
+first_value(count(orders.id), order: 'x_axis', partition: 'columns')
+```
+
 #### Inputs
 - expr (Any: required): The expression to retrieve the first value from.
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Any: The value of the expression from the first row of the window frame.
@@ -2941,10 +3138,18 @@ Function, Metric Function, Window Function
 last_value(count(orders.id), order: users.created_at | asc())
 ```
 
+```tsx title="Using visualization axes"
+// Order by row position
+last_value(count(orders.id), order: 'rows')
+
+// With partition by columns
+last_value(count(orders.id), order: 'x_axis', partition: 'columns')
+```
+
 #### Inputs
 - expr (Any: required): The expression to retrieve the last value from.
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Any: The value of the expression from the last row of the window frame.
@@ -2973,11 +3178,19 @@ Function, Metric Function, Window Function
 nth_value(count(orders.id), 2, order: users.created_at | asc())
 ```
 
+```tsx title="Using visualization axes"
+// Order by row position
+nth_value(count(orders.id), 2, order: 'rows')
+
+// With partition by columns
+nth_value(count(orders.id), 2, order: 'x_axis', partition: 'columns')
+```
+
 #### Inputs
 - expr (Any: required): The expression to retrieve the Nth value from.
 - index (Number: required): The index of the row from which to retrieve the value.
-- order (Any: required, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: required, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Any: The value of the expression from the Nth row of the window frame.
@@ -3029,12 +3242,19 @@ window_sum(
 )
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_sum(count(users.id), order: 'rows')
+
+// Running calculation within each row
+window_sum(count(users.id), order: 'columns', partition: 'rows')
+```
 
 #### Inputs
 - aggregation_expression (Any: required): An aggregation expression to be summed.
 - range (Range: optional): A range of rows to include in the sum. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table. Alias: `reset`.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Alias: `reset`. Can also use axis references.
 
 #### Output
 - Number: The sum of the rows within the specified range.
@@ -3084,11 +3304,19 @@ window_count(
 )
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_count(count(users.id), order: 'rows')
+
+// Running calculation within each row
+window_count(count(users.id), order: 'columns', partition: 'rows')
+```
+
 #### Inputs
 - aggregation_expression (Any: required): An aggregation expression that we want to count.
 - range (Range: optional): A range of rows to include in the count. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The count of the rows within the specified range.
@@ -3143,11 +3371,19 @@ window_min(
 )
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_min(count(users.id), order: 'rows')
+
+// Running calculation within each row
+window_min(count(users.id), order: 'columns', partition: 'rows')
+```
+
 #### Inputs
 - aggregation_expression (Any: required): An aggregation expression that we want to find min of.
 - range (Range: optional): A range of rows to include in the min. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The minimum value within the specified range of rows.
@@ -3203,11 +3439,19 @@ window_max(
 )
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_max(count(users.id), order: 'rows')
+
+// Running calculation within each row
+window_max(count(users.id), order: 'columns', partition: 'rows')
+```
+
 #### Inputs
 - agg_expr (Any: required): An aggregation expression that we want to find max of.
 - range (Range: optional): A range of rows to include in the max. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The maximum value within the specified range of rows.
@@ -3239,11 +3483,19 @@ Function, Metric Function, Window Function, Cumulative Calculation, Moving Calcu
 window_avg(sum(orders.value))
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_avg(sum(orders.value), order: 'rows')
+
+// Running calculation within each row
+window_avg(sum(orders.value), order: 'columns', partition: 'rows')
+```
+
 #### Inputs
 - agg_expr (Any: required): An aggregation expression to be averaged.
 - range (Range: optional): A range of rows to include in the average. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The average of values within the specified range of rows.
@@ -3275,11 +3527,19 @@ Function, Metric Function, Window Function, Cumulative Calculation, Moving Calcu
 window_stdev(sum(orders.value))
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_stdev(sum(orders.value), order: 'rows')
+
+// Running calculation within each row
+window_stdev(sum(orders.value), order: 'columns', partition: 'rows')
+```
+
 #### Inputs
 - agg_expr (Any: required): An aggregation expression that we want to find the (sample) standard deviation of.
 - range (Range: optional): A range of rows to include in the (sample) standard deviation. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The sample standard deviation of values within the specified range of rows.
@@ -3312,11 +3572,19 @@ Function, Metric Function, Window Function, Cumulative Calculation, Moving Calcu
 window_stdevp(sum(orders.value))
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_stdevp(sum(orders.value), order: 'rows')
+
+// Running calculation within each row
+window_stdevp(sum(orders.value), order: 'columns', partition: 'rows')
+```
+
 #### Inputs
 - agg_expr (Any: required): An aggregation expression that we want to find the (population) standard deviation of.
 - range (Range: optional): A range of rows to include in the (population) standard deviation. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The population standard deviation of values within the specified range of rows.
@@ -3350,11 +3618,19 @@ Function, Metric Function, Window Function, Cumulative Calculation, Moving Calcu
 window_var(sum(orders.value))
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_var(sum(orders.value), order: 'rows')
+
+// Running calculation within each row
+window_var(sum(orders.value), order: 'columns', partition: 'rows')
+```
+
 #### Inputs
 - agg_expr (Any: required): An aggregation expression that we want to find the (sample) variance of.
 - range (Range: optional): A range of rows to include in the (sample) variance. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The sample variance of values within the specified range of rows.
@@ -3387,11 +3663,19 @@ Function, Metric Function, Window Function, Cumulative Calculation, Moving Calcu
 window_varp(sum(orders.value))
 ```
 
+```tsx title="Using visualization axes"
+// Running calculation across rows
+window_varp(sum(orders.value), order: 'rows')
+
+// Running calculation within each row
+window_varp(sum(orders.value), order: 'columns', partition: 'rows')
+```
+
 #### Inputs
 - agg_expr (Any: required): An aggregation expression that we want to find the (population) variance of.
 - range (Range: optional): A range of rows to include in the (population) variance. Default is `..0` if `order` is specified, else `..`.
-- order (Any: optional, repeatable): A field used for ordering rows within partitions.
-- partition (Any: optional, repeatable): A field used for partitioning the table.
+- order (Any: optional, repeatable): A field used for ordering rows within partitions. Can also use axis references: `'rows'`, `'x_axis'`, `'columns'`, or `'legend'`.
+- partition (Any: optional, repeatable): A field used for partitioning the table. Can also use axis references.
 
 #### Output
 - Number: The population variance of values within the specified range of rows.

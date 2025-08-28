@@ -46,44 +46,44 @@ The URL can be defined as a Custom Field within the Model/Dataset for better reu
 
 ```tsx
 Model ticket {
-	...
-	dimension id {
-		label: 'Ticket Id'
-		type: 'text'
-		definition: @sql {{ #SOURCE.id }} ;;
-	}
-	// Construct a Zendesk URL with Ticket Id, used in "Open in Zendesk" Action
-	dimension zendesk_url {
-		label: 'Zendesk URL'
-		type: 'text'
-		definition: @aql
-			concat('https://organization.zendesk.com/api/v2/tickets/', ticket.id)
-		;;
-	}
-	
-	// Reply in Email Action
-	dimension requester_email {
-		label: 'Requester Email'
-		type: 'text'
-		definition: @sql {{ #SOURCE.requester_email }} ;;
-	}
-	dimension subject {
-		label: 'Ticket Subject'
-		type: 'text'
-		definition: @sql {{ #SOURCE.subject }} ;;
-	}
-	// Construct a mailto URL with prefill subject and recipient
-	dimension reply_in_email_url {
-		label: 'Reply via Email URL'
-		type: 'text'
-		definition: @aql
-		  concat(
-				'mailto:',
-			  ticket.requester_email,
-			  '?subject=[Customer Support] ',
-			  ticket.subject
-			)
-		;;
-	}
+  ...
+  dimension id {
+    label: 'Ticket Id'
+    type: 'text'
+    definition: @sql {{ #SOURCE.id }} ;;
+  }
+  // Construct a Zendesk URL with Ticket Id, used in "Open in Zendesk" Action
+  dimension zendesk_url {
+    label: 'Zendesk URL'
+    type: 'text'
+    definition: @aql
+      concat('https://organization.zendesk.com/api/v2/tickets/', ticket.id)
+    ;;
+  }
+
+  // Reply in Email Action
+  dimension requester_email {
+    label: 'Requester Email'
+    type: 'text'
+    definition: @sql {{ #SOURCE.requester_email }} ;;
+  }
+  dimension subject {
+    label: 'Ticket Subject'
+    type: 'text'
+    definition: @sql {{ #SOURCE.subject }} ;;
+  }
+  // Construct a mailto URL with prefill subject and recipient
+  dimension reply_in_email_url {
+    label: 'Reply via Email URL'
+    type: 'text'
+    definition: @aql
+      concat(
+        'mailto:',
+        ticket.requester_email,
+        '?subject=[Customer Support] ',
+        ticket.subject
+      )
+    ;;
+  }
 }
 ```

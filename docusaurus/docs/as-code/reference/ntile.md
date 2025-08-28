@@ -25,13 +25,21 @@ ntile(4, order: count(orders.id) | desc(), order: average(users.age))
 
 // with partition
 ntile(4, order: count(orders.id) | desc(), partition: orders.status)
+
+// Axis-aware examples
+ntile(4, order: 'rows')                              // Divide into 4 groups by row order
+ntile(3, order: 'columns' | desc())                  // Divide into 3 groups by column order (descending)
+ntile(5, order: revenue | desc(), partition: 'rows') // Divide into 5 groups within each row
 ```
 
 
 **Input**
 - `ranks` (**required**, **number**): The number of ranked groups to divide the rows into.
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order is default to ascending. The order can be set explicitly with `asc()` or `desc()`. E.g. `ntile(4, order: count(orders.id) | desc())`
-- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. E.g. `ntile(4, order: count(orders.id), partition: orders.status)`
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions):
+  - `'rows'` or `'x_axis'`: Order by dimensions mapped to rows/x-axis
+  - `'columns'` or `'legend'`: Order by dimensions mapped to columns/legend
+  - E.g. `ntile(4, order: count(orders.id) | desc())` or `ntile(4, order: 'rows')`
+- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `ntile(4, order: count(orders.id), partition: orders.status)` or `ntile(4, order: revenue, partition: 'rows')`
 
 **Output**
 

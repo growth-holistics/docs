@@ -228,7 +228,16 @@ const sidebars = {
           items: [
             { type: "doc", id: "docs/data-model" },
             { type: "doc", id: "docs/table-models", label: "Table Models" },
-            { type: "doc", id: "docs/query-models", label: "Query Models" },
+            {
+              type: "category",
+              label: "Query Models",
+              link: { type: "doc", id: "docs/query-models" },
+              items: [
+                { type: "doc", id: "docs/query-models", label: "Query Models" },
+                { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
+              ]
+            },
+            
             { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
             {
               type: "category",
@@ -410,7 +419,6 @@ const sidebars = {
           type: "category",
           label: "Advanced Topics",
           items: [
-            { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
             { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
             "docs/faqs/how-holistics-handles-joins",
             "docs/faqs/fan-out-issue",
@@ -500,9 +508,9 @@ const sidebars = {
         "docs/ai/architecture",
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
-        "docs/ai/ai-generated-commit-message",
         "docs/ai/modes/perform-ai-queries",
-            ],
+        "docs/ai/enriching-context",
+      ],
     },
     { type: "category",
       label: "Authentication & Access Control",
@@ -528,6 +536,11 @@ const sidebars = {
         {
           type: "category",
           label: "Access Control",
+          link: {
+            type: "generated-index",
+            slug: "/docs/access-control",
+          },
+
           items: [
             "docs/permission-system",
             "docs/user-types",
@@ -685,15 +698,15 @@ const sidebars = {
         {
           type: "category",
           label: "Aggregate Awareness",
-          link: {
-            type: "doc",
-            id: "docs/aggregate-awareness/overview",
-          },
           items: [
+            "docs/aggregate-awareness/overview",
             "docs/aggregate-awareness/quick-start",
-            "docs/aggregate-awareness/capabilities",
             "docs/aggregate-awareness/persistence",
-            "docs/aggregate-awareness/highlights",
+            "docs/aggregate-awareness/dimension-awareness",
+            "docs/aggregate-awareness/join-awareness",
+            "docs/aggregate-awareness/time-granularity-awareness",
+            "docs/aggregate-awareness/metric-awareness",
+            // "docs/aggregate-awareness/highlights",
             "as-code/aml/use-cases/build-multiple-pre-aggregates",
             "docs/aggregate-awareness/faqs",
           ],
@@ -1185,6 +1198,7 @@ const sidebars = {
             "as-code/reference/of_all",
             "as-code/reference/keep",
             "as-code/reference/dimensionalize",
+            "as-code/reference/percent_of_total",
           ],
         },
         {

@@ -11,24 +11,58 @@ Calculates a metric in the **active time-range** shifted by a specified interval
 
 **Syntax**
 ```aml
-relative_period(metric, time_dimension, time_interval)
+relative_period(metric, time_dimension, offset)
 ```
 
 ```aml title="Examples"
+// Using interval for specific time shift
 relative_period(orders.total_orders, orders.created_at, interval(-1 month))
+
+// Using number for period-based shift (requires time grain)
+relative_period(orders.total_orders, orders.created_at, -1)
 
 // with pipe
 orders.total_orders | relative_period(orders.created_at, interval(-1 month))
+orders.total_orders | relative_period(orders.created_at, -1)
 ```
 
 **Input**
 - `metric`: A metric that you want to calculate within a relative interval
 - `time_dimension`: A pre-defined datetime/date dimension that is used for shifting
-- `time_interval`: A relative interval for shifting from the time condition. E.g. `interval(-1 month)`
+- `offset`: Either:
+  - A relative interval for shifting from the time condition. E.g. `interval(-1 month)`, `interval(-7 days)`
+  - A number that specifies how many periods to shift based on the current time grain. E.g. `-1` for previous month when grouped by month, or previous day when grouped by day. **Note: When using a number, the date dimension in visualization must have a time grain applied (e.g., `| month()`, `| day()`).**
 
 **Output**
 
 The same metric calculated in the active time-range shifted by the specified interval.
+
+## Number-based Offset Example
+
+When using a number instead of an interval, the offset is determined by the time grain applied to the date dimension:
+
+```aml
+explore {
+  dimensions {
+    rows {
+      rollup(order_items.created_at | month())  // Time grain is month
+    }
+  }
+  measures {
+    this_month_count: count(order_items.order_id),
+    last_month_count: count(order_items.order_id) | relative_period(order_items.created_at, -1)  // Previous month
+  }
+  filters {
+    order_items.created_at matches @2021
+  }
+}
+```
+
+In this example:
+- Since the dimension is grouped by month (`| month()`), the number `-1` means "previous month"
+- If the dimension was grouped by quarter (`| quarter()`), the number `-1` would mean "previous quarter"
+- Positive numbers shift forward in time, negative numbers shift backward
+- If no time grain is specified, an error will be raised
 
 ## Combine with dimension
 

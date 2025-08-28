@@ -1429,3 +1429,7 @@ redirects:
     dst: /release-notes/2025-06-dynamic-data-source
   - src: /release-notes/2024-12-closed-beta-dynamic-schema
     dst: /release-notes/2025-06-dynamic-schema
+
+  # 20 Aug 2025: AI DevEx -> Enriching Context
+  - src: /docs/ai/ai-devex
+    dst: /docs/ai/enriching-context
