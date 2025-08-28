@@ -20,6 +20,9 @@ You can **[request Beta access](https://form.jotform.com/230511857392457/prefill
 
 Creating an Embed Portal involves four main steps:
 
+<img alt="embed portal getting started" title="Embed Portal Getting Started" src="https://media.holistics.io/347e2a6d-embed-portal-getting-started.png" />
+
+
 **Setup in Holistics** <br/>
 **1. Define** your portal in a `.embed.aml` file <br/>
 **2. Generate** embed credentials <br/>
