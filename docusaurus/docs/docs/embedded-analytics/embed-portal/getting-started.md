@@ -1,13 +1,11 @@
 ---
-title: "Embed portal - Getting started"
+title: "Embed Portal - Getting started"
 sidebar_label: "Getting Started"
 description: "This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities"
 ---
 
 :::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly.
-
-You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
+This is a Beta feature. The documentation and feature may change rapidly. You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
 :::
 
 
