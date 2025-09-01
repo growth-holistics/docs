@@ -157,11 +157,11 @@ Dataset galaxy_schema {
 
   // AQL Metrics here
   metric total_available_products {
-    label: 'Total Avaiable Quantity Product'
+    label: 'Total Available Quantity Product'
     type: 'number'
     definition: @aql 
       fct_inventory 
-        | sum(fct_inventory.quantity_avaiable) 
+        | sum(fct_inventory.quantity_available) 
         | with_relationships(fct_inventory.product_id > dim_products.id) 
       ;;
   }

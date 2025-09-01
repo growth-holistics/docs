@@ -37,6 +37,10 @@ Once a tag is marked as archived, the following happens to all objects associate
 
 ## How-to
 
+### Create a tag
+
+If you don't already have a tag, you’ll need to create one before configuring it as an archived tag. Learn how to [create tags](/docs/find-organize/tags#create-tags).
+
 ### Configure an archive tag
 
 As an admin, you can designate a tag as an **archive tag** in **Admin Settings > Endorsement & Archive**.
