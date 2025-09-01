@@ -30,6 +30,10 @@ Changes only apply after the code is pushed to production.
 
 ## How-to
 
+### Create a tag
+
+If you don't already have a tag, you’ll need to create one before configuring it as an endorsed tag. Learn how to [create tags](/docs/find-organize/tags#create-tags).
+
 ### Configure an endorsed tag
 
 As an admin, you can can designate a tag as an **endorsed tag** in **Admin Settings > Endorsement & Archive**.
