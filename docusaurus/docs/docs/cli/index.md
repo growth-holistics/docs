@@ -4,10 +4,6 @@ description: "Use Holistics CLI to interact with Holistics services."
 sidebar_label: "CLI Overview"
 ---
 
-:::info Beta
-The Holistics CLI is currently in beta. Some features may not be available or may be unstable.
-:::
-
 ## Introduction
 
 The Holistics CLI tool provides a powerful tooling to interact with Holistics services. This tool allows developers and analysts to integrate Holistics capabilities directly into their analytics development pipeline.
