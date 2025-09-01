@@ -27,7 +27,9 @@ Changes are only fully applied after they are published to production.
 :::
 
 ### Create tags
-You can create tags in two ways:
+**Quick start:** Create your tagging system using our [recommended list of tags](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system).
+
+Or by yourself in these two ways:
 
 - **Centralized in `tags.aml`**: Create and manage tags in the `tags.aml` file located in the **Development** workspace, under the `settings` folder. You can modify that file using either the Visual editor or Code editor. Using this file, you can:
     
@@ -38,7 +40,6 @@ You can create tags in two ways:
 
 <VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
 
-**Quick start:** Create our tagging system using our [recommended list of tags](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system).
 
 :::warning important
 - `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.

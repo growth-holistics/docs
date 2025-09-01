@@ -71,6 +71,12 @@ Holistics helps automatically generating clear, contextual descriptions for your
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-ai-bulk-field-descriptions-20250812-796.mp4" autoPlay={false} />
 
+### AI tag description
+
+Holistics automatically generates meaningful, contextual descriptions for your [tags](/docs/find-organize/tags) based on the tag name, user-provided keywords, or conventions from existing tags in your workspace. This helps teams maintain consistent tag documentation and ensures that tags provide clear context for content categorization.
+
+<VideoPlayer src="https://media.holistics.io/63c9adb4-launch-ai-generated-description-enrich-context.mp4" autoPlay={false} />
+
 ### Create metric and dimension with AI
 
 As mentioned earlier, the best way to encapsulate context is to translate text-based business rules into actual metrics or dimensions. Our [AI Explore Data](/docs/ai/modes/explore-data) helps you quickly create these. You can always review its analysis and AQL formula before adding the field back to the dataset.
