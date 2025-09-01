@@ -19,7 +19,7 @@ Key characteristics:
 
 - **Unique name:** Each tag name must be unique and is case insensitive. Renaming a tag to an existing name will [merge these two tags](/docs/find-organize/tags#merging-tags).
 - **Nested structure**: You can create nested tags up to one level deep (e.g., `status/done`).
-- **Enrich details**: You can make your tags more meaningful and visually distinctive by adding descriptions and colors.
+- **Enrich details**: You can make your tags more meaningful and visually distinctive by adding descriptions and colors. [Use AI to generate descriptions](/docs/ai/enriching-context#ai-tag-description) based on tag names, keywords, or existing conventions from similar tags.
 
 ## How-to
 :::warning important
