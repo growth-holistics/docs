@@ -75,7 +75,7 @@ Holistics helps automatically generating clear, contextual descriptions for your
 
 Holistics automatically generates meaningful, contextual descriptions for your [tags](/docs/find-organize/tags) based on the tag name, user-provided keywords, or conventions from existing tags in your workspace. This helps teams maintain consistent tag documentation and ensures that tags provide clear context for content categorization.
 
-<VideoPlayer src="https://media.holistics.io/c1a210ac-launch-ai-generated-description-v2.mp4" autoPlay={false} />
+<VideoPlayer src="https://media.holistics.io/04815e4a-launch-ai-generated-description-v3.mp4" autoPlay={false} />
 
 ### Create metric and dimension with AI
 
