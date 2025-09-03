@@ -13,11 +13,11 @@ We believe in being transparent and fair in our pricing. That means that you wil
 
 ### Example: Removing Users
 
-1. Let's say you are on our annual Standard plan that comes with 20 users, and your date of renewal is 1st of Jan annually. You had chosen to add 10 users ($12.50/mth each) for an additional $1500 annually. 
+1. Let's say you are on our annual Standard plan that comes with 20 users, and your date of renewal is 1st of Jan annually. You had chosen to add 10 users (\$12.50/mth each) for an additional \$1500 annually. 
 2. On 1st July, you decide to remove 5 users from your subscription plan due to changes in your organization and team.
 3. The remaining 6 months of subscription for these 5 users will be automatically prorated as credits towards your next bill on 1st Jan of the following year. 
-4. Credits that will be applied = $12.50 * 6 months * 5 users = $375
-5. Amount you need to pay in your next bill = $600 * 12 (Annual Standard Plan) + $12.50 * 12 * 5 (Additional 5 users) - $375 (Credits) = $7575
+4. Credits that will be applied = \$12.50 * 6 months * 5 users = \$375
+5. Amount you need to pay in your next bill = \$600 * 12 (Annual Standard Plan) + \$12.50 * 12 * 5 (Additional 5 users) - \$375 (Credits) = \$7575
 
 ## Switching Payment Frequency
 
@@ -28,10 +28,10 @@ Please keep in the mind the following important points:
 
 ### **Example: Switching from Monthly to Annual Payments**
 
-1. You are on the monthly Standard plan ($720/mth) and your original renewal date is the 1st of each month, and you decide on the 15th of the month that you want to switch to an annual payment frequency ($7200/yr).
+1. You are on the monthly Standard plan (\$720/mth) and your original renewal date is the 1st of each month, and you decide on the 15th of the month that you want to switch to an annual payment frequency (\$7200/yr).
 2. Your existing monthly plan will be prorated, and the remaining value will be applied as credits towards the new annual plan.
-3. Credits that will be applied = No. of Days Left in the Month / 30 * $720 = 15/30 * $720 = $360
-4. Amount you need to pay to switch = $7200 - Credits Applied = $6840
+3. Credits that will be applied = No. of Days Left in the Month / 30 * \$720 = 15/30 * \$720 = \$360
+4. Amount you need to pay to switch = \$7200 - Credits Applied = \$6840
 5. New Renewal Date: The day that you made the switch to the new plan
 
 For assistance or specific requests, contact your account manager or submit a support ticket in-app under the Subscription/Billing category.

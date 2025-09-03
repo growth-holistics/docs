@@ -1,7 +1,7 @@
 ---
-title: "Build multiple PreAggregates using AML Extend"
+title: "Build multiple pre-aggregates using AML Extend"
 description: "How to use AML Extend to conveniently build multiple PreAggregates with different time granularities"
-sidebar_label: "Build multiple PreAggregates"
+sidebar_label: "Build Multiple Pre-aggregates"
 ---
 
 ## Introduction
@@ -28,93 +28,86 @@ To conveniently generate multiple PreAggregates for different time granularities
 
 Here's how you define it without reusability.
 
-<Tabs defaultValue="codes"
-values={[
-  {label: "Codes", value: 'codes'},
-  {label: "Screenshots", value: 'screenshot'},
-]}>
+```aml title="movie_rating_analysis.dataset.aml"
+Dataset movie_rating_analysis {
+  ...
 
-<TabItem value="screenshot">
+  pre_aggregates: {
+    aggr_movie_ratings_monthly: PreAggregate {
+      dimension timestamp {
+        for: r(public_ratings.timestamp)
+        time_granularity: 'month'
+      }
+      measure highest_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'max'
+      }
+      measure lowest_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'min'
+      }
+      measure sum_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'sum'
+      }
+      
+      persistence: IncrementalPersistence {
+        schema: 'persisted'
+        incremental_column: 'timestamp'
+      }
+    },
 
-  ![Multiple PreAggregates - Before](https://cdn.holistics.io/docs/aggregate-awareness/multiple-pre-aggregates-before3.png)
-
-</TabItem>
-
-<TabItem value="codes">
-
-```aml
-pre_aggregates: {
-  aggr_movie_ratings_monthly: PreAggregate {
-    persistence: IncrementalPersistence {
-      schema: 'persisted'
-      incremental_column: 'timestamp'
-    }
-    dimension timestamp {
-      for: r(public_ratings.timestamp)
-      time_granularity: 'month'
-    }
-    measure highest_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'max'
-    }
-    measure lowest_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'min'
-    }
-    measure sum_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'sum'
+    aggr_movie_ratings_weekly: PreAggregate {
+      dimension timestamp {
+        for: r(public_ratings.timestamp)
+        time_granularity: 'week'
+      }
+      measure highest_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'max'
+      }
+      measure lowest_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'min'
+      }
+      measure sum_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'sum'
+      }
+      
+      persistence: IncrementalPersistence {
+        schema: 'persisted'
+        incremental_column: 'timestamp'
+      }
+    },
+    
+    aggr_movie_ratings_daily: PreAggregate {
+      dimension timestamp {
+        for: r(public_ratings.timestamp)
+        time_granularity: 'day'
+      }
+      measure highest_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'max'
+      }
+      measure lowest_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'min'
+      }
+      measure sum_rating {
+        for: r(public_ratings.rating)
+        aggregation_type: 'sum'
+      }
+      
+      persistence: IncrementalPersistence {
+        schema: 'persisted'
+        incremental_column: 'timestamp'
+      }
     }
   }
-  aggr_movie_ratings_weekly: PreAggregate {
-    persistence: IncrementalPersistence {
-      schema: 'persisted'
-      incremental_column: 'timestamp'
-    }
-    dimension timestamp {
-      for: r(public_ratings.timestamp)
-      time_granularity: 'week'
-    }
-    measure highest_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'max'
-    }
-    measure lowest_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'min'
-    }
-    measure sum_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'sum'
-    }
-  }
-  aggr_movie_ratings_daily: PreAggregate {
-    persistence: IncrementalPersistence {
-      schema: 'persisted'
-      incremental_column: 'timestamp'
-    }
-    dimension timestamp {
-      for: r(public_ratings.timestamp)
-      time_granularity: 'day'
-    }
-    measure highest_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'max'
-    }
-    measure lowest_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'min'
-    }
-    measure sum_rating {
-      for: r(public_ratings.rating)
-      aggregation_type: 'sum'
-    }
-  }
+
 }
 ```
-</TabItem>
-
-</Tabs>
 
 As shown in this example, we have to repeat many things: `persistence`, `highest_rating`, `lowest_rating`, `sum_rating`.  
 
@@ -123,7 +116,7 @@ As shown in this example, we have to repeat many things: `persistence`, `highest
 
 ## Refactoring using AML Extend
 
-Now let's refactor them more better reusability using [AML Extend](/as-code/aml/extend).
+Now let's refactor them for better reusability using [AML Extend](/as-code/aml/extend).
 
 We can update the above codes using 2 steps:
 
@@ -134,24 +127,8 @@ We can update the above codes using 2 steps:
 * You can also declare this variable in a separate file!
 :::
 
-<Tabs defaultValue="codes"
-values={[
-  {label: "Codes", value: 'codes'},
-  {label: "Screenshots", value: 'screenshot'},
-]}>
-
-<TabItem value="screenshot">
-<img src="https://cdn.holistics.io/docs/aggregate-awareness/multiple-pre-aggregates-after1.png" width="388" height="440" alt="Multiple PreAggregates - After 1" />
-</TabItem>
-
-<TabItem value="codes">
-
-```aml
+```aml title="movie_rating_analysis.dataset.aml"
 PreAggregate aggr_movie_ratings_daily {
-  persistence: IncrementalPersistence {
-    schema: 'persisted'
-    incremental_column: 'timestamp'
-  }
   dimension timestamp {
     for: r(public_ratings.timestamp)
     time_granularity: 'day'
@@ -168,36 +145,79 @@ PreAggregate aggr_movie_ratings_daily {
     for: r(public_ratings.rating)
     aggregation_type: 'sum'
   }
+  
+  persistence: IncrementalPersistence {
+    schema: 'persisted'
+    incremental_column: 'timestamp'
+  }
+}
+
+Dataset movie_rating_analysis {
+  ...
 }
 ```
-</TabItem>
-</Tabs>
 
 **Step 2**: Create other PreAggregates by _extending_ the variable we just created.
 
-<Tabs defaultValue="codes"
-values={[
-  {label: "Codes", value: 'codes'},
-  {label: "Screenshots", value: 'screenshot'},
-]}>
+```aml title="movie_rating_analysis.dataset.aml"
+Dataset movie_rating_analysis {
+  ...
 
-<TabItem value="screenshot">
-<img src="https://cdn.holistics.io/docs/aggregate-awareness/multiple-pre-aggregates-after2.png" width="547" height="273" alt="Multiple PreAggregates - After 2" />
-</TabItem>
+  pre_aggregates: {
+    aggr_movie_ratings_monthly: aggr_movie_ratings_daily.extend({
+      dimension timestamp {
+        for: r(public_ratings.timestamp)
+        time_granularity: 'month'
+      }
+    }),
+    aggr_movie_ratings_weekly: aggr_movie_ratings_daily.extend({
+      dimension timestamp {
+        for: r(public_ratings.timestamp)
+        time_granularity: 'week'
+      }
+    }),
+    aggr_movie_ratings_daily: aggr_movie_ratings_daily
+  }
 
-<TabItem value="codes">
+}
+```
+
+Just like that, we reduced 66 lines of code into 35 lines of code, making it **more maintainable** and **more readable** at the same time.
+
+[AML Extend](/as-code/aml/extend) has made this so convenient!
+
+<!-- 
+
+
+## Reusable Configurations When Defining Multiple Pre-aggregates {#reusability}
+
+Setting up Aggregate Awareness in BI tools often involves building multiple pre-aggregated tables with similar configurations. This can be a maintenance hassle. With Holistics' [AML language](/as-code/amql), pre-aggregated tables can be built and extended, simplifying the process.
+
+In the example below, monthly and weekly aggregates are built by extending the existing daily aggregate and modifying only the time granularity.
 
 ```aml
+PreAggregate aggr_movie_ratings_daily {
+  dimension timestamp {
+    for: r(ratings.timestamp)
+    time_granularity: 'day'
+  }
+  dimension timestamp { ... }
+  measure highest_rating { ... }
+  measure lowest_rating { ... }
+  measure count_rating { ... }
+  persistence: { ... }
+}
+
 pre_aggregates: {
   aggr_movie_ratings_monthly: aggr_movie_ratings_daily.extend({
     dimension timestamp {
-      for: r(public_ratings.timestamp)
+      for: r(ratings.timestamp)
       time_granularity: 'month'
     }
   })
   aggr_movie_ratings_weekly: aggr_movie_ratings_daily.extend({
     dimension timestamp {
-      for: r(public_ratings.timestamp)
+      for: r(ratings.timestamp)
       time_granularity: 'week'
     }
   })
@@ -205,10 +225,8 @@ pre_aggregates: {
 }
 ```
 
-</TabItem>
+Check out the [full example here](/as-code/aml/use-cases/build-multiple-pre-aggregates).
 
-</Tabs>
 
-Just like that, we reduced 66 lines of codes into 35 lines of codes, making it **more maintainable** and **more readable** at the same time.
 
-[AML Extend](/as-code/aml/extend) has made this so convenient!
+-->

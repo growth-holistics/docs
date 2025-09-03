@@ -37,6 +37,11 @@ You can create tags in two ways:
     
 - **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
 
+:::tip
+- Use [the recommended list of tags](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to quickly set up the tagging system.
+- Use [AI to generate descriptions](/docs/ai/enriching-context#ai-tag-description) based on tag names, keywords you provided, or existing conventions from similar tags.
+:::
+
 <VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
 
 :::warning important
@@ -63,7 +68,7 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 - Widget _(to be supported)_
 - Field _(to be supported)_
 
-### Syntax
+## Syntax
 
 #### `tags.aml` file
 
@@ -125,12 +130,6 @@ For example, if you rename “Marketing Dept” to “Marketing,” all dashboar
 
 <img src="https://media.holistics.io/6cb14a53-docs-tags-merge-tags.png" alt = "Merging tags" />
 
-:::info
-Renaming special tags like [Endorsed](/docs/find-organize/content-endorsement) or [Archived](/docs/find-organize/archive) can have an extra effect. For details, refer to:
-
-- [Rename an endorsed tag](/docs/find-organize/content-endorsement#3-what-would-happen-when-i-rename-an-endorsed-tag)
-- [Rename an archive tag](/docs/find-organize/archive#3-what-would-happen-when-i-rename-an-archive-tag)
-:::
 ### Tags of extended items
 
 When you extend an item from a master item using [AML Extend](/as-code/aml/extend), the extended item automatically inherits all tags from its master. However, if you add new tags directly to the extended item using code, these new tags will override the inherited tags. 
@@ -154,3 +153,134 @@ But, if you then add a new tag, `dept/Sales`, directly to the “**Extend Ecomme
 Tagging System is available exclusively on **Holistics version 4.0**. Please ensure you are using this version. 
 
 If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration).
+
+#### 2. How to set up your tagging system?
+- Go to Development
+- Find your `tags.aml` file in **settings** folder or create it yourself
+- Copy our recommended list of tags into your `tags.aml` file
+
+<Tabs defaultValue="1.0"
+values={[
+    {label: "View the list", value: '1.0'},
+    {label: "Get the code", value: '2.0'},
+]}>
+<TabItem value = "1.0">
+<img alt="" title="" src="https://media.holistics.io/95582bbc-default-tag-list.png" width="75%"/>
+</TabItem>
+
+<TabItem value = "2.0">
+```
+// #############################################################
+// 📘 TAGGING SYSTEM OVERVIEW
+//
+// This section defines a reusable tagging system to simulate how BI teams manage:
+// - ✅ Trust: What is recommended?
+// - 📊 Status: Is it up to date and ready to use?
+// - 🚨 Issues: What are the known issue?
+// - 🧑‍💼 Owner: Who is responsible for this content?
+//
+// 🎯 PURPOSE:
+// Tags help BI teams communicate quality, lifecycle, and audience directly inside the reporting tool.
+// It's part of a best practice for dashboard governance.
+//
+// 🛠️ SETUP INSTRUCTIONS:
+// You can selectively uncomment relevant Tag blocks below to include in your demo or project.
+// For more information, visit our public docs:
+// - https://docs.holistics.io/docs/find-organize/tags
+// - https://docs.holistics.io/docs/find-organize/content-endorsement
+// - https://docs.holistics.io/docs/find-organize/archive
+//
+// #############################################################
+
+// ---------------------
+// ✅ TRUST TAGS
+// Signal how trustworthy or recommended this content is
+// ---------------------
+Tag {
+  name: 'Trust/Endorsed'
+  description: 'The item is highly recommended.'
+  color: '#00ff00'
+}
+
+// ---------------------
+// 📊 STATUS TAGS
+// Communicate lifecycle state of the content
+// ---------------------
+Tag {
+  name: 'Status/Active'
+  color: '#00ff00'
+  description: 'The item is ready to use.'
+}
+
+Tag {
+  name: 'Status/Archived'
+  color: '#808080'
+  description: 'The item is no longer maintained and only preserved for historical or reference purposes.'
+}
+
+Tag {
+  name: 'Status/Deprecated'
+  color: '#808080'
+  description: 'The item is outdated and will eventually be removed.'
+}
+
+Tag {
+  name: 'Status/In Development'
+  color: '#ffa500'
+  description: 'The item is still being developed and not ready to use.'
+}
+
+// ---------------------
+// 🚨 ISSUE TAGS
+// Call out known issues in the dataset or dashboard
+// ---------------------
+Tag {
+  name: 'Issue/Stale Data'
+  description: 'This item is temporarily outdated.'
+  color: '#ff0000'
+}
+
+Tag {
+  name: 'Issue/Missing Context'
+  description: 'This item lacks documentation, explanation, or dimensions.'
+  color: '#ff0000'
+}
+
+Tag {
+  name: 'Issue/Data Mismatch'
+  description: 'Values are inconsistent or conflict with other sources.'
+  color: '#ff0000'
+}
+
+// ---------------------
+// 🧑‍💼 OWNER TAGS
+// Indicates which team or department owns and maintains this content
+// ---------------------
+Tag {
+  name: 'Owner/Marketing'
+  description: 'Maintained by the Marketing team. Related to campaigns, channels, or brand efforts.'
+  color: '#800080'
+}
+
+Tag {
+  name: 'Owner/Sales'
+  description: 'Maintained by the Sales team. Related to sales performance or operations.'
+  color: '#800080'
+}
+
+Tag {
+  name: 'Owner/Finance'
+  description: 'Maintained by the Finance team. Related to revenue, costs, budgets, and forecasts.'
+  color: '#800080'
+}
+
+Tag {
+  name: 'Owner/Product'
+  description: 'Maintained by the Product team. Related to product analytics, feature usage, and insights.'
+  color: '#800080'
+}
+```
+
+</TabItem>
+
+</Tabs>

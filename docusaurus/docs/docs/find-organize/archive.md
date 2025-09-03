@@ -5,10 +5,6 @@ image: "https://media.holistics.io/a5b39f15-docs-archive-thumbnail.png"
 toc_max_heading_level: 3
 --- 
 
-:::tip Coming soon
-This feature is currently in development and will be available soon.
-:::
-
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [**Tags**](/docs/find-organize/tags)
@@ -26,12 +22,11 @@ Content Archiving is powered by Holistics's existing [**tagging system**](/docs/
 
 Once a tag is marked as archived, the following happens to all objects associated with that tag:
 
-- They will no longer show up on **Reporting**, and will instead appear on the [**Archives**](/docs/find-organize/archive#managing-archived-objects) page. However:
+- They will no longer show up on **Reporting**, and will instead appear on the [**Archives**](/docs/find-organize/archive#manage-archived-objects) page. However:
     - They remain visible in **Development** to preserve the file structure.
     - Users can still include them from search results using the **Show archived items** toggle.
 - An archive banner appears on the object, indicating its archived status.
-- Dashboard auto-run is disabled and cannot be re-enabled.
-- Data schedules and alerts running on archived dashboards are paused and cannot be resumed or newly created.
+- Dashboard auto-run is disabled; Data schedules and alerts running on archived dashboards are paused. After unarchive, they would restore to their initial states.
 
 :::warning important
 - Changes only apply after the code is pushed to production.
@@ -40,6 +35,10 @@ Once a tag is marked as archived, the following happens to all objects associate
 :::
 
 ## How-to
+
+### Create a tag
+
+If you don't already have a tag, you’ll need to create one before configuring it as an archive tag. Learn how to [create tags](/docs/find-organize/tags#create-tags).
 
 ### Configure an archive tag
 
@@ -74,11 +73,15 @@ Unarchiving an item automatically shows it back to its original location and rem
 
 Deleting an archived item removes it completely from all locations in the application. This action is irreversible, so use with caution. 
 
-<!-- #### Archive recommendations
+#### Archive recommendations
+
+:::info Coming soon
+This feature is currently in development and will be released soon!
+:::
 
 This section helps you identify content that may be ready for archiving. It provides a list of items that have not been viewed in **Reporting** in the last 30, 60, or 90 days.
 
-<img src="https://media.holistics.io/9106ec6d-docs-content-endorsement-archive-recommendation.png" alt = "Archive recommendations" /> -->
+<VideoPlayer src="https://media.holistics.io/82a9cf1a-docs-archive-recommendation-demo.mp4" autoplay loop muted />
 
 ## FAQs
 
@@ -94,23 +97,3 @@ When you delete the archive tag from the `tags.aml` file, it is permanently remo
 
 - All items that had this tag will lose both the tag itself and its archive status. All related functions such as data schedule and alert will resume to work normally.
 - Your system will no longer have an active archive tag. To re-establish this function, you will need to designate another existing tag as archive.
-
-#### 3. What would happen when I rename an archive tag?
-Renaming affects both the items tagged and the behavior tied to the archive tag:
-
-- **Case 1: Renaming a tag → an archive tag:**
-    
-    Similar to [merging tags](/docs/find-organize/tags#merging-tags):
-    
-    - All items from the renamed tag will be reassigned to the archive tag.
-    - These items will now **inherit the [archive behavior](/docs/find-organize/archive#high-level-mechanism)**
-
-- **Case 2: Renaming an archive tag → any other name**
-    
-    This tag will **no longer** be the archive tag: All tagged items will be reassigned to the new name and will now **lose the [archive behavior](/docs/find-organize/archive#high-level-mechanism)**. 
-     
-    To reassign a new Archive tag, see [Configure an archive tag](/docs/find-organize/archive#configure-an-archive-tag).
-
-:::note
-A tag cannot be both [endorsed](/docs/find-organize/content-endorsement) and archived. If the tag is already in one category, it cannot be reassigned to the other without removing the first role.
-:::

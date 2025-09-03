@@ -30,6 +30,10 @@ Changes only apply after the code is pushed to production.
 
 ## How-to
 
+### Create a tag
+
+If you don't already have a tag, you’ll need to create one before configuring it as an endorsed tag. Learn how to [create tags](/docs/find-organize/tags#create-tags).
+
 ### Configure an endorsed tag
 
 As an admin, you can can designate a tag as an **endorsed tag** in **Admin Settings > Endorsement & Archive**.
@@ -55,23 +59,3 @@ If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to
 When you delete an endorsed tag from the `tags.aml` file, it is permanently removed from your system. This leads to:
 - All items that had this tag will lose both the tag itself and its **✅** endorsement icon.
 - Your system will no longer have an active endorsed tag. To re-establish endorsement, you will need to designate another existing tag as endorsed.
-
-#### 3. What would happen when I rename an endorsed tag?
-Renaming affects both the items tagged and the behavior tied to the endorsed tag:
-
-- **Case 1: Renaming a tag → an endorsed tag:**
-    
-    Similar to [merging tags](/docs/find-organize/tags#merging-tags):
-    
-    - All items from the renamed tag will be reassigned to the endorsed tag.
-    - These items will now **inherit the [endorsed behavior](/docs/find-organize/content-endorsement#high-level-mechanism)**
-
-- **Case 2: Renaming an endorsed tag → any other name**
-    
-    This tag will **no longer** be the endorsed tag: All tagged items will be reassigned to the new name and will now **lose the [endorsed behavior](/docs/find-organize/content-endorsement#high-level-mechanism).** 
-     
-    To reassign a new Endorsed tag, see [Configure an endorsed tag](/docs/find-organize/content-endorsement#configure-an-endorsed-tag).
-
-:::note
-A tag cannot be both endorsed and [archived](/docs/find-organize/archive). If the tag is already in one category, it cannot be reassigned to the other without removing the first role.
-:::

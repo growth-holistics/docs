@@ -19,7 +19,7 @@ In this document, we will go through two common scenarios in which ambiguous pat
 ### Definition
 In Star Schema design, a **role-playing dimensions** are dimensions that are used more than once in a fact table, each time with a different meaning or role.
 
-In Holistics, this design can be imitated by creating multiple relationships between two tables. For example, in an Ecommerce company, the date dimension model has three relationships to the `Orders` facts. The same dimension table can be used to filter the facts by order date, delivery date, or cancelled date.
+In Holistics, this design can be imitated by creating multiple relationships between two tables. For example, in an eCommerce company, the date dimension model has three relationships to the `Orders` facts. The same dimension table can be used to filter the facts by order date, delivery date, or cancelled date.
 
 <img alt="Role Playing Dim Date Orders" title="" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/role-playing-dim-date-orders.png" width="811" height="447" />
 
@@ -152,11 +152,11 @@ Dataset galaxy_schema {
 
   // AQL Metrics here
   metric total_available_products {
-    label: 'Total Avaiable Quantity Product'
+    label: 'Total Available Quantity Product'
     type: 'number'
     definition: @aql 
       fct_inventory 
-        | sum(fct_inventory.quantity_avaiable) 
+        | sum(fct_inventory.quantity_available) 
         | with_relationships(fct_inventory.product_id > dim_products.id) 
       ;;
   }

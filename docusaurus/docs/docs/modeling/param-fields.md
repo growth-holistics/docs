@@ -124,6 +124,40 @@ Dashboard sales {
 }
 ```
 
+### Handling Multiple Values in Param Fields
+Param fields can receive multiple values from dashboard filters. However, some AQL definitions may only accept a single value. 
+
+**When your AQL expects a single value**, use the `first()` function to extract only the first value from the array:
+```aml
+Dataset your_dataset {
+  ...
+  models: [categories, orders, param_model]
+
+  metric total_rev_cate_single {
+    definition: @aql total_revenue | where(categories.name == (param_model.category_param | first())) ;;
+  }
+
+  metric total_rev_date {
+    definition: @aql total_revenue | where(orders.created_at matches (param_model.date_param | first())) ;;
+  }
+}
+
+```
+
+By doing this, even if a user passes multiple values to the param field via a dashboard filter, Holistics will only use the first value in the calculation.
+
+**When your AQL can handle multiple values**, you don't need `first()` - use the `in` operator instead:
+```aml
+Dataset your_dataset {
+  ...
+  models: [categories, orders, param_model]
+
+  metric revenue_cate_multiple {
+    definition: @aql total_revenue | where(categories.name in [param_model.category_param]) ;;
+  }
+}
+```
+
 ## Key Use Cases
 
 ### 1. Dynamic Query Models
@@ -183,4 +217,4 @@ For detailed implementation, see [Dynamic Explore Conditions](/docs/modeling/dyn
 - [Dynamic Query Model](/docs/query-parameters)
 - [Dynamic Dimensions](/docs/modeling/dynamic-dimensions)
 - [Dynamic Measures](/docs/modeling/dynamic-measures)
-- [Dynamic Explore Conditions](/docs/modeling/dynamic-conditions) 
+- [Dynamic Explore Conditions](/docs/modeling/dynamic-conditions)
