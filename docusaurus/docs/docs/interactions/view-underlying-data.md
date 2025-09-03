@@ -82,7 +82,7 @@ The configuration is currently done through code, with a GUI solution in develop
 Detail views for metric 'Revenue' is defined under `context > analysis > underlying_data`
     
     ```aml
-    //Define resuable field lists
+    //Define reusable field lists
     const order_details = [
       r(order_master.order_id),
       r(order_master.order_created_date),
