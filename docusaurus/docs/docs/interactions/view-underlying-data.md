@@ -35,8 +35,8 @@ This feature is not available to users accessing visualizations via shareable li
 
 In Holistics, you can configure the "View Underlying Data" feature as follows:
 
-- **Customize detail views** for a specific metric
-- **Enable or disable** the "View Underlying Data" feature for a specific metric
+- **Customize detail views** for a specific metric at dataset level or visualization level
+- **Disable the feature** for an entire dataset or a specific visualization
 
 ### Customize detail views
 
