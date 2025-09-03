@@ -38,7 +38,7 @@ To set a Slack schedule for a dashboard, in the dashboard view page, click on **
 ![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-2-20250218-636.png)
 
 You'll see the following form:
-![](https://media.holistics.io/9c406bce-slack-schedule-modal.png)
+<img alt="Slack schedule modal with new attachment options" src="https://media.holistics.io/9c406bce-slack-schedule-modal.png" />
 - **Channels**: Choose the public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
 - **Controls (optional)**: Customize dashboard controls before sending schedules. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills).
     - Changes made here **will not** affect the main dashboard.
