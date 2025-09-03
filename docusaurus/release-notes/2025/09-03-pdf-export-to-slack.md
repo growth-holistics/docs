@@ -7,7 +7,7 @@ date: 2025-09-03
 
 Share complete dashboards to Slack as a single PDF file—no more flooding channels with multiple images.
 
-![](https://media.holistics.io/e578456a-pdfExport.png)
+<img alt="A dashboard being exported as a PDF to a Slack channel" src="https://media.holistics.io/e578456a-pdfExport.png" />
 
 ## The Problem
 
