@@ -42,7 +42,7 @@ In Holistics, you can configure the "View Underlying Data" feature as follows:
 
 #### Problem and solution
 
-When a user clicks “View Underlying Data," Holistics generates a default table. Sometimes, the default table may not include the most relevant fields, or it might include more fields than necessary for the analytical patterns your users expect. 
+When you click "View Underlying Data," Holistics generates a default table. Sometimes, the default table may not include the most relevant fields, or it might include more fields than necessary for the analytical patterns your users expect. 
 
 For instance, a 'Revenue' metric might generate a large table with order ID, user ID, product ID, and all related information, without knowing the user's intended analysis.
 
