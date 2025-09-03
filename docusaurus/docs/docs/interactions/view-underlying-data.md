@@ -169,7 +169,7 @@ Detail views for metric 'Revenue' is defined under `context > analysis > underly
               }
               
               view list_of_products {
-                label: 'Lisf of Products'
+                label: 'List of Products'
                 description: 'List of products contributing to Revenue'
                 fields: product_details
               }
