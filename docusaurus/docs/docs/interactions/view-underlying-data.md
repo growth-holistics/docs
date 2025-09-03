@@ -110,7 +110,7 @@ Detail views for metric 'Revenue' is defined under `context > analysis > underly
       r(ecommerce_products.price),
     ]
     
-    //Dateset definition
+    //Dataset definition
     Dataset ecommerce_demo {
       __engine__: 'aql'
       label: 'Ecommerce Demo'
