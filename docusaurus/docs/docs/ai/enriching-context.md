@@ -1,5 +1,5 @@
 ---
-title: "Enrich Context using AI"
+title: "Enrich Context Using AI"
 sidebar_label: "Enrich Context"
 description: "How Holistics AI helps you enrich your data context"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
