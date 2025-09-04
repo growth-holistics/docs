@@ -67,7 +67,7 @@ Holistics AI uses the following properties for context:
             <td > Including `name`, `label`, `description`, and `type` </td>
          </tr>
          <tr>
-            <td >`defintion`</td>
+            <td >`definition`</td>
             <td > e.g. `@aql sum(order_items.quantity * products.price) | where(orders.status == 'delivered')`</td>
          </tr>
          <tr>
