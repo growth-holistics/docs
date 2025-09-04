@@ -24,6 +24,10 @@ The basic features of Git are made accessible via the friendly graphical interfa
 
 ## Enable Git workflow
 
+:::info Note 
+The Git workflow is available to all customers in **Standard Plan and above**.
+:::
+
 Simply go to Development workspace > Settings tab > click "Enable Git Workflow".
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/enable-git-workflow.png" width="832" height="275" />
