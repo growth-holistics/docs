@@ -27,7 +27,7 @@ Holistics AI uses the following properties for context:
       </thead>
       <tbody>
          <tr>
-            <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="5"><b>Semantic layer</b></td>
+            <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="2"><b>Semantic layer</b></td>
          </tr>
          <tr>
             <td  style={{ background: "#ccede0", textAlign: "center" }} colspan="5"><b>Dataset's properties</b></td>
