@@ -1,9 +1,11 @@
 ---
-title: "Enriching Context using AI"
-sidebar_label: "Enriching Context"
+title: "Enrich Context using AI"
+sidebar_label: "Enrich Context"
 description: "How Holistics AI helps you enrich your data context"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
+
+import StickyTable from "react-sticky-table-thead"
 
 ## Introduction
 
@@ -11,10 +13,96 @@ When AI doesn't understand your business context, it can't provide accurate answ
 
 Context is information that educates AI about your specific business and analytic needs - for example business rules, goals, terms, possible data values, and common analysis patterns.
 
-This guide shows you how to:
+## What does Holistics AI use for context?
 
-1. Teach AI about your business
-2. Use AI to build context faster
+Holistics AI uses the following properties for context:
+
+<StickyTable height={1220}> 
+    <table>
+      <thead style={{ background: "#009F6F", color: "white" }}>
+         <tr>
+            <th>Property</th>
+            <th>Description</th>
+         </tr>
+      </thead>
+      <tbody>
+         <tr>
+            <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="5"><b>Semantic layer</b></td>
+         </tr>
+         <tr>
+            <td  style={{ background: "#ccede0", textAlign: "center" }} colspan="5"><b>Dataset's properties</b></td>
+         </tr>
+         <tr>
+            <td > Dataset's metadata</td>
+            <td > Including `name`, `label` and `description`</td>
+         </tr>
+         <tr>
+            <td >`relationship`</td>
+            <td > Relationships among data models within the dataset </td>
+         </tr>
+         <tr>
+            <td >`context` (coming soon) </td>
+            <td > Currently context includes analysis configuration for [view underlying data](/docs/interactions/view-underlying-data#feature-configurations-coming-soon) and [break down](/docs/interactions/break-down#customizing-list-of-dimensions-coming-soon) </td>
+         </tr>
+         <tr>
+            <td >`tag` (coming soon) </td>
+            <td > [Tags](/docs/find-organize/tags) assigned to the dataset, e.g. "finance", "marketing", "trusted," etc </td>
+         </tr>
+         <tr>
+            <td  style={{ background: "#ccede0", textAlign: "center" }} colspan="5"><b>Data model's properties</b></td>
+         </tr>
+         <tr>
+            <td > Data model's metadata</td>
+            <td > Including `name`, `label` and `description` </td>
+         </tr>
+         <tr>
+            <td >`tag` (coming soon) </td>
+            <td > [Tags](/docs/find-organize/tags) assigned to the data model </td>
+         </tr>
+         <tr>
+            <td  style={{ background: "#ccede0", textAlign: "center" }} colspan="5"><b>Field's properties</b></td>
+         </tr>
+         <tr>
+            <td > Field's metadata </td>
+            <td > Including `name`, `label`, `description`, and `type` </td>
+         </tr>
+         <tr>
+            <td >`defintion`</td>
+            <td > e.g. `@aql sum(order_items.quantity * products.price) | where(orders.status == 'delivered')`</td>
+         </tr>
+         <tr>
+            <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="5"><b>Reporting layer</b></td>
+         </tr>
+         <tr>
+            <td >Dashboard (coming soon)</td>
+            <td >Including dashboard's metadata, charts, text blocks, and filters</td>
+         </tr>
+         <tr>
+            <td > Visualization</td>
+            <td > Currently you can only explore one visualization using AI at a time. For context, Holistics takes in the visualization's metadata, settings and result data (if shared)</td>
+         </tr>
+         <tr>
+            <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="5"><b>Others</b></td>
+         </tr>
+         <tr>
+            <td > Context and tuning pre-built by the Holistics Engineering Team </td>
+            <td > Including information such as: role and scope of the AI, basic knowledge about Holistics, instructions and guidelines for the specific feature, foundational knowledge of AQL, and Holistics documentation</td>
+         </tr>
+         <tr>
+            <td > User's current chat </td>
+            <td > Questions asked by users in one single conversation</td>
+         </tr>
+         <tr>
+            <td > Auto-learning context (coming soon) </td>
+            <td > AI learns about user’s preference, such as: more concise responses, more suggestions, etc</td>
+         </tr>
+      </tbody>
+    </table>
+</StickyTable>
+
+## Where can you enrich context for AI?
+
+You can enhance the context for AI by adding additional details for any property within the semantic layer.
 
 ## Teach AI about your business
 
@@ -41,8 +129,7 @@ metric sales {
 
 ### Encapsulate context within metrics and dimensions
 
-
-While AI is powerful, it isn't infallible. For easily confused terms or complex business logic, encapsulate definitions within metric and dimension formulas to ensure accuracy and consistency.
+To ensure accuracy and consistency, you should encapsulate definitions within metric and dimension formulas, especially for easily confused terms or complext business logic.
 
 Example of “Active User” with both text definition and formula:
 
@@ -59,7 +146,6 @@ metric active_user_count {
 }
 ```
 
-This approach guarantees that both AI and users always apply the same business logic - no ambiguity, no errors.
 
 ## Use AI tools to build context faster
 
@@ -71,6 +157,6 @@ Holistics helps automatically generating clear, contextual descriptions for your
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-ai-bulk-field-descriptions-20250812-796.mp4" autoPlay={false} />
 
-### Create metric and dimension with AI
+### Create metrics and dimensions with AI
 
 As mentioned earlier, the best way to encapsulate context is to translate text-based business rules into actual metrics or dimensions. Our [AI Explore Data](/docs/ai/modes/explore-data) helps you quickly create these. You can always review its analysis and AQL formula before adding the field back to the dataset.
