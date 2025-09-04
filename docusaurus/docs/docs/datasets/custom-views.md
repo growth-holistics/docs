@@ -11,9 +11,9 @@ This feature is available from Standard plan and above.
 
 ## Introduction
 
-When designing a dataset, it can be challenging to strike the right balance between comprehensiveness and usability. A "comprehensive" dataset with a lot of models and fields offers high amount of information, but it can be overwhelming to the end users. On the other hand, a model focusing too much on being "easy to use" may not have enough information and is not as useful for power users.
+**Dataset views** allow admins/analysts to **customize how datasets are presented to end users** without changing the underlying models, fields, or metrics.
 
-To address this challenge, we introduce **Dataset Custom View** which allows data analysts to further **customize how their datasets look** to the end users, while the underlying models, fields and metrics are unaffected. 
+This makes datasets more user-friendly because end users now only see relevant, curated fields.
 
 <img alt="datasetviewdoc.gif" title="" src="https://cdn.holistics.io/docs/dataset-view/dataset-view-concept.gif" width="1080" height="1080" />
 
@@ -46,94 +46,7 @@ When a dataset has a custom view, the view is displayed by default. This makes i
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/dataset-view/datasetview-exploration.gif" width="1280" height="1280" />
 
-## How to create dataset view 
-
-### Hierarchy of a properties
-
-The following properties are accepted in the view definition:
-
-- `model`: to specify models to be included in the view.
-  - `field`: to specify model fields to be included. `field` covers both dimensions and measures.
-  - `group`: within a model, this is used to create a group of fields.
-- `group`: to create a group containing other objects, like `model` and `metric`.
-
-The hierarchy of the properties can be visualized as follows:
-
-```
-Dataset
-└── view
-    ├── model
-    │   ├── field
-    │   └── group
-    │       └── field
-    ├── group
-    │   └── model
-    │       ├── field
-    │       └── group
-    │           └── field
-    └── group
-        └── metric
-```
-
-:::caution
-- `metric` must be declared in a `group`.
--  "Group of groups" is not allowed. In other words, the following structure **is invalid**:
-  ```
-  Dataset
-  └── view
-      └── group
-          └── group
-  ```
-:::
-
-### Syntax
-
-Suppose we have the following models and datasets setup as follows:
-
-<details>
-<summary><b>Setup</b></summary>
-
-```aml
-// Model definitions in .model.aml files
-Model model_1 {
-  ...
-  dimension dimension_1 {...}
-  dimension dimension_2 {...}
-  dimension dimension_3 {...}
-
-  measure measure_1 {...}
-  measure measure_2 {...}
-  measure measure_3 {...}
-}
-
-Model model_2 {...}
-Model model_3 {...}
-Model model_4 {...}
-Model model_5 {...}
-
-// Dataset definition in .dataset.aml file
-Dataset dataset_name {
-  ...
-  models: [
-    model_1, 
-    model_2, 
-    model_3
-  ]
-
-  relationships: [...]
-
-  metric metric_1 {...}
-  metric metric_2 {...}
-  metric metric_3 {...}
-
-  // view is defined as a property in dataset
-  view {
-    ...
-  }
-}
-
-```
-</details>
+## Syntax
 
 Dataset view is declared with the `view` keyword. Properties to be included are declared with the form `property_type property_name`:
 
@@ -184,7 +97,8 @@ Dataset dataset_name {
 | field field_name | Specifies a dimension or a measure to be included in the dataset view. The field name must be the name of a field that is defined in the model that is included in the view. | -->
 
 
-## Example 
+Example view of ecommerce dataset:
+
 
 ```aml
 Dataset ecommerce {
@@ -235,3 +149,47 @@ Dataset ecommerce {
 ```
 
 <img alt="view-syntax-structure.png" title="" src="https://cdn.holistics.io/docs/dataset-view/view-syntax-structure.png" width="2406" height="1556" />
+
+
+## Hierarchy of a properties
+
+The following properties are accepted in the view definition:
+
+- `model`: to specify models to be included in the view.
+  - `field`: to specify model fields to be included. `field` covers both dimensions and measures.
+  - `group`: within a model, this is used to create a group of fields.
+- `group`: to create a group containing other objects, like `model` and `metric`.
+
+The hierarchy of the properties can be visualized as follows:
+
+```
+Dataset
+└── view
+    ├── model
+    │   ├── field
+    │   └── group
+    │       └── field
+    ├── group
+    │   └── model
+    │       ├── field
+    │       └── group
+    │           └── field
+    └── group
+        └── metric
+```
+
+Notes:
+- `metric` must be declared in a `group`.
+- Currently we don't support declaring fields without a container model. That means you cannot do this:
+    ```
+    Dataset
+    └── view
+        └── group
+            └── model.field
+-  "Group of groups" is not allowed. In other words, the following structure **is invalid**:
+    ```
+    Dataset
+    └── view
+        └── group
+            └── group
+    ```

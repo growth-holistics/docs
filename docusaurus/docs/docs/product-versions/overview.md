@@ -15,7 +15,7 @@ There are three main Holistics versions:
 
 - **Version 2.0 (SQL Reporting)**: This version involves building reports directly by writing SQL. This version is no longer being actively developed.
 - **Version 3.0 (Modelling-based Reporting)**: The key differences in this version are our modeling-centric layer, self-service analytics, modelling/datasets-based reports. This version is no longer being actively developed.
-- **Version 4.0 (3.0 + Analytics-as-code)**: Our latest, actively developing version. Its key concepts include Analytics-as-code (with AMQL development, Holistics's Modeling & Querying languages), Git Version Control, and dbt Integration.
+- **Version 4.0 (3.0 + Analytics-as-code)**: Our latest, actively developing version. Its key concepts include Analytics-as-code (with AMQL development, Holistics's Modeling & Querying languages), Holistics AI, Git Version Control, and dbt Integration.
 
 Both version 2.0 and 3.0 are currently in maintainence mode (no new feature development). If you're on these 2 versions, consider [migrating to the latest version](/as-code/3.0-to-4.0-migration.md).
 
@@ -69,7 +69,7 @@ To differentiate these three main versions in details, please take a glance at t
     <td>The process of preparing and presenting reports, allowing users to share actionable insights and make informed decisions</td>
     <td>Build reports by writing SQL queries</td>
     <td>Build reports by drag-and-drop</td>
-    <td>Build reports by drag-and-drop</td>
+    <td>Build reports by drag-and-drop & natural language querying (AI)</td>
   </tr>
   <tr>
     <td><p><strong>Analytics As-Code</strong></p></td>
