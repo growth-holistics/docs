@@ -129,7 +129,7 @@ metric sales {
 
 ### Encapsulate context within metrics and dimensions
 
-To ensure accuracy and consistency, you should encapsulate definitions within metric and dimension formulas, especially for easily confused terms or complext business logic.
+To ensure accuracy and consistency, you should encapsulate definitions within metric and dimension formulas, especially for easily confused terms or complex business logic.
 
 Example of “Active User” with both text definition and formula:
 
