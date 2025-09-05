@@ -3,6 +3,10 @@ title: "Connect to GitHub/GitLab"
 description: "Link Holistics project to GitHub/GitLab"
 ---
 
+:::info Note 
+External Git is available to all customers in **Standard Plan and above**.
+:::
+
 ## Introduction
 
 By default, your analytics code in Holistics is kept in an internal Git repository that Holistics maintains. In case you want to have more granular control of your code base, you can easily connect your Holistics account with an **external repository** in GitHub or GitLab.
