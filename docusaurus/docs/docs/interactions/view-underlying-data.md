@@ -40,31 +40,80 @@ In Holistics, you can configure the "View Underlying Data" feature as follows:
 
 ### Customize detail views
 
-#### Problem and solution
+When viewing underlying data, the default table presented might not be relevant to what the users are after. Holistics allows admins/analysts to **customize different views for the underlying data**.
 
-When you click "View Underlying Data," Holistics generates a default table. Sometimes, the default table may not include the most relevant fields, or it might include more fields than necessary for the analytical patterns your users expect. 
+<!-- Holistics generates a default table. Sometimes, the default table may not include the most relevant fields, or it might include more fields than necessary for the analytical patterns your users expect.  -->
 
-For instance, a 'Revenue' metric might generate a large table with order ID, user ID, product ID, and all related information, without knowing the user's intended analysis.
+<!-- To enhance the user experience, we’ve developed a feature that allows analysts to customize the underlying data table for each metric. -->
 
-To enhance the user experience, we’ve developed a feature that allows analysts to customize the underlying data table for each metric.
-
-Each metric can have multiple **detail views** to provide various analytical perspectives, with preselected fields tailored to different needs.
-
-Continue with the 'Revenue' metric example, now you can create multiple detail views:
-
-- **List of Orders**: order ID, order date, status
-- **List of Users**: user ID, full name, email, city
-- **List of Products**: product ID, product name, price
-
-Before and after the customization:
+See example below, where users can choose different views (orders, users, products) when viewing underlying data of metric Revenue.
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-vud-customize-detail-views-20250903-801.mp4" />
 
 #### How it works
 
-##### Method
+Each view is attached to a metric. A metric can contain multiple views.
 
-The configuration is currently done through code, with a GUI solution in development.
+Open up your dataset definition and add views definition under `dataset > context > analysis > underlying_data > metric > view`
+
+```aml
+Dataset ecommerce_demo {
+  label: 'Ecommerce Demo'
+  data_source_name: 'postgres_test'
+  models: [users, orders]
+  relationships: [
+    relationship(orders.user_id > users.id, true)
+  ]
+  
+  metric revenue {
+    label: "Revenue"
+    type: "number"
+    definition: @aql order_master.revenue;;
+  }
+  
+  // Define context
+  context {
+    analysis {
+      // highlight-start
+      underlying_data { //underlying_data is defined for each metric
+        metric revenue {
+          view list_of_orders {
+            label: 'List of Orders'
+            description: 'List of orders contributing to Revenue'
+            fields: [
+              r(order_master.order_id),
+              r(order_master.order_created_date),
+              r(ecommerce_users.full_name),
+              r(order_master.status),
+              r(ecommerce_products.name),
+              r(order_master.quantity),
+              r(order_master.price),
+            ]
+          }  
+
+          view list_of_users {
+            label: 'List of Users'
+            description: 'List of users contributing to Revenue'
+            fields: [
+              r(ecommerce_users.id),
+              r(ecommerce_users.sign_up_date), 
+              r(ecommerce_users.full_name), 
+              r(ecommerce_users.gender),
+              r(ecommerce_users.age),
+              r(ecommerce_countries.name),
+              r(ecommerce_cities.name),
+              r(ecommerce_users.email),
+            ]
+          }
+        }
+      }
+      // highlight-end
+    }
+  }
+}
+```
+    
+
 
 ##### Configuration levels
 
@@ -79,106 +128,6 @@ The configuration is currently done through code, with a GUI solution in develop
 
 ##### Code structure at dataset level
 
-Detail views for metric 'Revenue' is defined under `context > analysis > underlying_data`
-    
-    ```aml
-    //Define reusable field lists
-    const order_details = [
-      r(order_master.order_id),
-      r(order_master.order_created_date),
-      r(ecommerce_users.full_name),
-      r(order_master.status),
-      r(ecommerce_products.name),
-      r(order_master.quantity),
-      r(order_master.price),
-    ]
-    
-    const user_details = [
-      r(ecommerce_users.id),
-      r(ecommerce_users.sign_up_date), 
-      r(ecommerce_users.full_name), 
-      r(ecommerce_users.gender),
-      r(ecommerce_users.age),
-      r(ecommerce_countries.name),
-      r(ecommerce_cities.name),
-      r(ecommerce_users.email),
-    ]
-    
-    const product_details = [
-      r(ecommerce_products.id),
-      r(ecommerce_products.name),
-      r(ecommerce_products.price),
-    ]
-    
-    //Dataset definition
-    Dataset ecommerce_demo {
-      __engine__: 'aql'
-      label: 'Ecommerce Demo'
-      description: 'All logic of our e-commerce platform'
-      data_source_name: 'postgres_test'
-      
-    	models: [
-        ecommerce_merchants,
-        ecommerce_products,
-        ecommerce_users,
-        ecommerce_countries,
-        ecommerce_cities,
-        ecommerce_categories,
-        order_master
-        ,
-      ]
-
-      relationships: [
-        relationship(order_master_ecommerce_merchants, true),
-        // relationship(order_master.user_id > ecommerce_orders.user_id, true),
-        relationship(order_master_ecommerce_products, true),
-        // relationship(ecommerce_products.id - ecommerce_product_images.product_id, true),
-        relationship(ecommerce_cities.country_code > ecommerce_countries.code, true)
-        ,
-        relationship(ecommerce_products.category_id > ecommerce_categories.id, true)
-        ,
-        relationship(order_master.user_id > ecommerce_users.id, true)
-        ,
-        relationship(ecommerce_users.city_id > ecommerce_cities.id, true)
-      ]
-      owner: 'team@holistics.io'
-    	
-      metric revenue {
-        label: "Revenue"
-        type: "number"
-        hidden: false
-        description: "Revenue is total order value"
-        definition: @aql order_master.revenue;;
-      }
-      
-      //Define context
-      context {
-        analysis {
-          underlying_data { //underlying_data is defined for each metric
-            metric revenue {
-              view list_of_orders {
-                label: 'List of Orders'
-                description: 'List of orders contributing to Revenue'
-                fields: order_details //reusing the field list order_details
-              }  
-    
-              view list_of_users {
-                label: 'List of Users'
-                description: 'List of users contributing to Revenue'
-                fields: user_details
-              }
-              
-              view list_of_products {
-                label: 'List of Products'
-                description: 'List of products contributing to Revenue'
-                fields: product_details
-              }
-            }
-          }
-        }
-      }
-    }
-    ```
     
 ##### Code structure at visualization level
 
