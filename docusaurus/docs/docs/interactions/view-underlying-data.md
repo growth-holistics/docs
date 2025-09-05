@@ -154,9 +154,10 @@ block v23: VizBlock {
 ```
     
 
-#### Pro tips
+#### Best practices
 
-- Assign a clear and intuitive `label` to each view to improve the end-user experience.
+- This `context` will be used by Holistics' AI. We encourage you to configure it, rather than relying on the default settings. Learn more about [Context for AI](docs/ai/enriching-context).
+- Assign a clear and intuitive `label` to each view. This not only improves the end-user experience, but also helps AI better understand each view.
 - Arrange fields in the `view` according to the preferred order, as this will determine how they appear in the underlying table.
 - Use `const` ([AML Constant](/as-code/aml/constant)) to define a reusable field list for the `view`. It can be utilized across various metrics and visualizations, enhancing consistency and efficiency. See example below:
 
