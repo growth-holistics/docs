@@ -115,7 +115,7 @@ block v23: VizBlock {
                         r(users.country),
                         r(users.city),
                         r(users.gender),
-                        r(under.age_group)
+                        r(users.age_group)
                     ]
                 }
             }
