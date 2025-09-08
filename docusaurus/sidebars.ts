@@ -510,6 +510,7 @@ const sidebars = {
         "docs/ai/modes/search-docs",
         "docs/ai/modes/perform-ai-queries",
         "docs/ai/enriching-context",
+        "docs/ai/streamline-workflow",
       ],
     },
     { type: "category",
