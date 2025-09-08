@@ -1,5 +1,5 @@
 ---
-slug: 2025-09-apply-block-filter-in-dashboard-interface
+slug: 2025-09-filter-widget-from-dashboard-interface
 date: 2025-09-08
 ---
 
