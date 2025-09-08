@@ -26,19 +26,13 @@ Holistics' View Underlying Data requires zero setup and lets you flexibly tailor
 
 ## Who has access to this feature
 
-Users with permission to explore the underlying dataset of a visualization — typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics) — can use this feature.
+Access to view underlying data in a dashboard is available to users who have permission to explore the associated dataset — typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics).
 
 This feature is not available to users accessing visualizations via shareable links, as they are limited to Viewer role.
 
+To customize the underlying views or disable the feature, you must have either the Analyst or Admin role.
 
-## Feature configurations (Coming soon)
-
-As an Analyst or Admin, you can:
-
-- **Customize the underlying views** for a specific metric at dataset level or visualization level
-- **Disable the feature** for an entire dataset or a specific visualization
-
-### Customize the underlying views
+## Customize the underlying views
 
 When viewing underlying data, the default table shown may not always be relevant to users' needs. Holistics enables you to ​​**customize different views of the underlying data​​.**
 
@@ -46,9 +40,9 @@ For example, when examining the underlying data for the Revenue metric, users ca
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-vud-customize-detail-views-20250903-801.mp4" />
 
-#### How it works
+You can set up the underlying views at dataset level or visualization level. Each view is attached to a metric. A metric can contain multiple views.
 
-Each view is attached to a metric. A metric can contain multiple views.
+### In dataset
 
 In Development, open your dataset definition, and add your view definition under: `dataset > context > analysis > underlying_data > metric > view`
 
@@ -103,9 +97,12 @@ Dataset ecommerce {
   }
 }
 ```
-    
 
-You can also apply this configuration to a specific visualization by adding the code to its definition. Note that this will override any configuration defined at the dataset level.
+### In visualization
+
+In Development, open your dashboard definition, and add your view definition under: `dashboard > VizBlock > analysis > underlying_data > metric > view`
+
+Note that this will override any configuration defined at the dataset level.
         
 ```aml
 block v23: VizBlock {
@@ -154,10 +151,9 @@ block v23: VizBlock {
 ```
     
 
-#### Best practices
+### Best practices
 
-- This `context` will be used by Holistics' AI. We encourage you to configure it, rather than relying on the default settings. Learn more about [Context for AI](/docs/ai/enriching-context).
-- Assign a clear and intuitive `label` to each view. This not only improves the end-user experience, but also helps AI better understand each view.
+- Assign a clear and intuitive `label` to each view to improve the end-user experience.
 - Arrange fields in the `view` according to the preferred order, as this will determine how they appear in the underlying table.
 - Use `const` ([AML Constant](/as-code/aml/constant)) to define a reusable field list for the `view`. It can be utilized across various metrics and visualizations, enhancing consistency and efficiency. See example below:
 
@@ -202,11 +198,7 @@ Dataset ecommerce {
 }
 ```
 
-### Disable the feature
-
-Holistics turns on "View underlying data" by default. However, sometimes you don’t want your users to access the detailed data, commonly in the case of embedded dashboards for external clients. Holistics allows you to disable this feature.
-
-#### How it works
+## Disable the feature
 
 In Development, you can disable the feature for an entire dataset or a specific visualization as follow:
     
@@ -231,3 +223,7 @@ Dataset ecommerce {
 }
 ```
 Note that the most restrictive configuration applies. In other words, for "View underlying data" to be available in a visualization, it must be enabled at both the dataset and visualization levels.
+
+## Underlying views as context for AI
+
+Holistics AI uses `context` to enhance its capabilities. We encourage you to configure the underlying views, as this benefits both end users and the AI, rather than relying on the default settings. Learn more about [Context for AI](/docs/ai/enriching-context).
