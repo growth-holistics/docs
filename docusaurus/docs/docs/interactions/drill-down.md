@@ -134,7 +134,7 @@ block v23: VizBlock {
 
 ## Disable the feature
 
-In Development, you can disable the feature for an entire dataset or a specific visualization as follow:
+In Development, you can disable the feature for an entire dataset or a specific visualization as follows:
     
 ```aml
 Dataset ecommerce {
