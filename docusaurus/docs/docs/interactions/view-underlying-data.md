@@ -26,7 +26,7 @@ Holistics' View Underlying Data requires zero setup and lets you flexibly tailor
 
 ## Who has access to this feature
 
-Access to view underlying data in a dashboard is available to users who have permission to explore the associated dataset — typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics).
+Users with permission to explore the associated dataset can view underlying data in a dashboard — typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics).
 
 This feature is not available to users accessing visualizations via shareable links, as they are limited to Viewer role.
 
