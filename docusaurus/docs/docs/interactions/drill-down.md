@@ -32,7 +32,7 @@ To customize the dimension list or disable these features, you must have either 
 
 ## Customize the dimension list
 
-When a user clicks "drill down" or "break down," the default dimension list displays all available dimensions from the dataset. Holistics allows you to ​​customize this dimension list​​ to enhance your users' experience.
+When a user clicks "drill down" or "break down," the default dimension list displays all available dimensions from the dataset. Holistics allows you to customize this dimension list to enhance your users' experience.
 
 For example, you can highlight the most relevant dimensions and organize them into groups such as locations, products, and user demographics as shown in the video below.
 
