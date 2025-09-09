@@ -1,6 +1,9 @@
 ---
 slug: 2025-09-filter-widget-from-dashboard-interface
 date: 2025-09-08
+title: "Filter Widgets Directly From The Dashboard Interface"
+description: "Apply filters to any widget directly from the dashboard interface, simplifying your data exploration workflow."
+sidebar_label: "Filter Widget From Dashboard"
 ---
 
 # 🔍 Filter your widget directly from dashboard interface
