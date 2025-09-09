@@ -42,7 +42,7 @@ Holistics AI uses the following properties for context:
          </tr>
          <tr>
             <td >`context` (coming soon) </td>
-            <td > Currently context includes analysis configuration for [view underlying data](/docs/interactions/view-underlying-data#feature-configurations-coming-soon) and [break down](/docs/interactions/break-down#customizing-list-of-dimensions-coming-soon) </td>
+            <td > Currently context includes analysis configuration for [view underlying data](/docs/interactions/view-underlying-data#customize-the-underlying-views) and [break down](/docs/interactions/drill-down#customize-the-dimension-list) </td>
          </tr>
          <tr>
             <td >`tag` (coming soon) </td>
