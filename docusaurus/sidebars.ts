@@ -343,7 +343,6 @@ const sidebars = {
             "docs/interactions/interact-with-canvas-dashboard",
             "docs/interactions/view-underlying-data",
             "docs/interactions/drill-down",
-            "docs/interactions/break-down",
             "docs/cross-filtering",
             "docs/interactions/date-drills",
             "docs/interactions/drill-through",
