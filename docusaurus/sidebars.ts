@@ -367,6 +367,7 @@ const sidebars = {
                 "docs/delivery/slack-schedules",
                 "docs/delivery/google-sheets",
                 "docs/delivery/sftp-schedules",
+                "docs/delivery/telegram-schedules",
                 "docs/delivery/notify-failed-deliveries",
               ],
             },
