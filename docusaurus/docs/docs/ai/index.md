@@ -58,14 +58,38 @@ Each AI capability uses only the data it needs. You stay in control of what’s 
     <tr class="align-top">
       <td>Explore Data (with thinking)</td>
       <td>✅ Yes</td>
-      <td>❌ No</td>
+      <td>⚪ No</td>
       <td>🟡 Optional <br/><br/> Allow the AI to provide summary, insights, and analysis on the result.</td>
     </tr>
     <tr>
       <td>Search Docs</td>
-      <td>❌ No</td>
-      <td>❌ No</td>
-      <td>❌ No</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
+    </tr>
+    <tr>
+      <td>Generate data model field description</td>
+      <td>✅ Yes</td>
+      <td>🟡 Optional <br/><br/> Allow the AI to learn about the data structure and patterns to generate more useful descriptions.</td>
+      <td>⚪ No</td>
+    </tr>
+    <tr>
+      <td>Generate tag description</td>
+      <td>✅ Yes</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
+    </tr>
+    <tr>
+      <td>Generate commit message</td>
+      <td>✅ Yes</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
+    </tr>
+    <tr>
+      <td>Generate PR description</td>
+      <td>✅ Yes</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
     </tr>
   </tbody>
 </table>
