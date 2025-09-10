@@ -77,7 +77,7 @@ EmbedPortal customer_analytics {
   ],
   // Optional: Set default user attributes (can be overridden in embed token)
   default_user_attributes {
-    region: 'US'
+    region: ['US']
   }
 }
 ```
@@ -88,8 +88,8 @@ EmbedPortal customer_analytics {
 // Basic embed payload
 const embed_payload = {
   user_attributes: {
-    region: 'US',
-    company_id: 456,
+    region: ['US'],
+    company_id: [456],
   },
 };
 ```
@@ -102,10 +102,10 @@ You can bypass specific row-level permissions by setting the user attribute to `
 
 ```jsx
 const embed_payload = {
-    user_attributes: {
-        region: '__ALL__',  // This will let this user view all data regardless of region  
-        company_id: 456,    // Still applies company_id restrictions
-    }
+  user_attributes: {
+    region: '__ALL__',  // This will let this user view all data regardless of region  
+    company_id: 456,    // Still applies company_id restrictions
+  }
 }
 ```
 
