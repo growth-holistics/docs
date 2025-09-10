@@ -33,7 +33,7 @@ When Holistics joins tables, it starts from the table containing your metrics (l
 For more details, visit our doc about [**How JOINS are constructed**](/docs/datasets/dataset-relationships#how-joins-are-constructed)
 
 
-## Use Case 1: Show All Users (Even with Zero Orders)
+## Use Case 1: Show All Users (Even with Empty Orders)
 
 ### The Problem
 You want a table showing order counts by user, but users who haven't placed any orders are missing from the results.
@@ -146,9 +146,8 @@ Since count is always 0 or positive, this condition is always true and forces al
 
 ## When NOT to Use This
 
-- **Large dimension tables**: Showing all 1 million users might crash browsers. Consider filtering first (e.g., users from last 3 months)
+- **Large dimension tables**: Showing all 1 million users might affect the performance. Consider filtering first (e.g., users from last 3 months)
 - **Irrelevant dimensions**: Not every report needs every possible value
-- **Performance concerns**: Each additional metric adds processing time
 
 ## Related Concepts
 - [Understanding Dataset Relationships](/docs/datasets/dataset-relationships)
