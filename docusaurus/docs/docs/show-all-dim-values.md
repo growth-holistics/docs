@@ -42,7 +42,7 @@ For more details, visit our doc about [**How JOINS are constructed**](/docs/data
 
 You want a table showing order counts by user, but users who haven't placed any orders are missing from the results.
 
-![report with missing users](https://media.holistics.io/6738cd66-show-no-data-dim.png)
+![report with missing users](https://media.holistics.io/bb513d74-users-no-orders-demo.png)
 
 ### High-Level Approach
 
