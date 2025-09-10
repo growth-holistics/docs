@@ -128,7 +128,7 @@ This configuration improves end-user exploration and gives AI more signal. For e
 
 ### Object's tags
 
-Tags help organize and categorize models, datasets, and dashboards, benefiting both users and AI. For example, a “verified” or “trusted” tag signals reliable content to prefer; a “deprecated” tag signals content to avoid. [Learn more about tags](docs/find-organize/tags)
+Tags help organize and categorize models, datasets, and dashboards, benefiting both users and AI. For example, a “verified” or “trusted” tag signals reliable content to prefer; a “deprecated” tag signals content to avoid. [Learn more about tags](/docs/find-organize/tags)
 
 
 ## How to enrich context faster?
