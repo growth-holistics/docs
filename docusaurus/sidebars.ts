@@ -508,7 +508,7 @@ const sidebars = {
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
         "docs/ai/modes/perform-ai-queries",
-        "docs/ai/enriching-context",
+        "docs/ai/enrich-context",
         "docs/ai/streamline-workflow",
       ],
     },
