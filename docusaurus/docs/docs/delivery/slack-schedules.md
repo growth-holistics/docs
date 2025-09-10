@@ -38,29 +38,23 @@ To set a Slack schedule for a dashboard, in the dashboard view page, click on **
 ![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-2-20250218-636.png)
 
 You'll see the following form:
-![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-3-20250218-637.png)
+<img alt="Slack schedule modal with new attachment options" src="https://media.holistics.io/9c406bce-slack-schedule-modal.png" />
 - **Channels**: Choose the public channels you want to send to. For private channels, please manually type the channel name: e.g. `#top_secret`
 - **Controls (optional)**: Customize dashboard controls before sending schedules. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills).
     - Changes made here **will not** affect the main dashboard.
     - You can only modify **existing** controls. New controls **cannot** be created.
 - **Frequency**: Set the schedule interval (e.g., every X hours, daily, weekly, monthly, etc.).
-- **Message Content**: You can customize Slack message using [Slack markup](https://api.slack.com/reference/surfaces/formatting#basic-formatting) and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
+- **Exported options**: Choose to export the entire dashboard or individual tabs.
+- **Attachments (optional)**: Attach dashboards as PNG or PDF formats.
+- **Message content**: You can customize Slack message using [Slack markup](https://api.slack.com/reference/surfaces/formatting#basic-formatting) and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
 
-## Report Expiration
+## Report Storage
 
-:::info Report Expiration
-The reports sent to Slack Channel expired after **one week**.
+Reports are **uploaded directly to your Slack workspace** and remain available according to your Slack plan's [storage limits](https://slack.com/help/articles/115002422943-Message-file-and-app-limits-on-the-free-version-of-Slack#file-storage-limit).
+
+:::info
+You may need to re-authorize Slack in Holistics to grant the file uploading permission. Visit the **Integration Settings** page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
 :::
-
-Right now, by default, the images posted to Slack are stored in our storage. But the image may contain your sensitive data, so for security reasons,  we will automatically expire the images after **one week**.
-
-***Upcoming resolution***: 
-We'll also support uploading the image directly to your Slack workspace, and the images will always be available (please note that there is a [File Storage Limit](https://slack.com/help/articles/115002422943-Message-file-and-app-limits-on-the-free-version-of-Slack#file-storage-limit) in Slack).
-
-If you would love to upload the image directly to Slack, please contact support@holistics.io  and we can enable it for you.
-
-
-Note that you may need to re-authorize the Slack in Holistics in order to grant the image uploading permission. Visit the **Integration Settings** page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
 
 ## Managing all Slack Schedules
 

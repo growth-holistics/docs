@@ -1,13 +1,11 @@
 ---
-title: "Embed portal - Identity & Workspace Settings"
+title: "Embed Portal - Identity & Workspace Settings"
 sidebar_label: "Identity & Workspace Settings"
 description: "This guide shows you how to set up identity and workspace permissions for your embed users"
 ---
 
 :::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly.
-
-You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
+This is a Beta feature. The documentation and feature may change rapidly. You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
 :::
 
 ## Introduction

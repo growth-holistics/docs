@@ -27,6 +27,7 @@ Changes are only fully applied after they are published to production.
 :::
 
 ### Create tags
+
 You can create tags in two ways:
 
 - **Centralized in `tags.aml`**: Create and manage tags in the `tags.aml` file located in the **Development** workspace, under the `settings` folder. You can modify that file using either the Visual editor or Code editor. Using this file, you can:
@@ -36,9 +37,12 @@ You can create tags in two ways:
     
 - **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
 
-<VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
+:::tip
+- Use [the recommended list of tags](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to quickly set up the tagging system.
+- Use [AI to generate descriptions](/docs/ai/enriching-context#ai-tag-description) based on tag names, keywords you provided, or existing conventions from similar tags.
+:::
 
-**Quick start:** Create our tagging system using our [recommended list of tags](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system).
+<VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
 
 :::warning important
 - `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.

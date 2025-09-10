@@ -21,6 +21,8 @@ Please list down more details about the changes you made to docs. For example:
 
 Please check directly on the box once each of these are done
 
+- [ ] Update doc v3, v2, legacy (if any)
+- [ ] Update sidebars.js (if any)
 - [ ] Update CHANGELOG.md
 - [ ] Documentation (if necessary)
 - [ ] Tests (integration test/unit test)

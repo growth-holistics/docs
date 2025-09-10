@@ -1,13 +1,11 @@
 ---
-title: "Embed portal - Data Permission Settings"
+title: "Embed Portal - Data Permission Settings"
 sidebar_label: "Data Permission Settings"
 description: "This guide shows you how to set up and enforce row-level permissions for your embed users"
 ---
 
 :::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly.
-
-You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
+This is a Beta feature. The documentation and feature may change rapidly. You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
 :::
 
 ## Introduction
@@ -15,7 +13,7 @@ You can **[request Beta access](https://form.jotform.com/230511857392457/prefill
 Holistics supports setting data permissions via row-level permissions to control which data users can access in your embed portals.
 
 <figure class='video-container'>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/YAVjnzsRDxU?si=EoxEUdO9IlzxRmT2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/YAVjnzsRDxU?si=EoxEUdO9IlzxRmT2&autoplay=1&mute=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
 **Row-level permissions have two key parts:**

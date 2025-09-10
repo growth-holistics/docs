@@ -26,8 +26,7 @@ Once a tag is marked as archived, the following happens to all objects associate
     - They remain visible in **Development** to preserve the file structure.
     - Users can still include them from search results using the **Show archived items** toggle.
 - An archive banner appears on the object, indicating its archived status.
-- Dashboard auto-run is disabled and cannot be re-enabled.
-- Data schedules and alerts running on archived dashboards are paused and cannot be resumed or newly created.
+- Dashboard auto-run is disabled; Data schedules and alerts running on archived dashboards are paused. After unarchive, they would restore to their initial states.
 
 :::warning important
 - Changes only apply after the code is pushed to production.
@@ -36,6 +35,10 @@ Once a tag is marked as archived, the following happens to all objects associate
 :::
 
 ## How-to
+
+### Create a tag
+
+If you don't already have a tag, you’ll need to create one before configuring it as an archive tag. Learn how to [create tags](/docs/find-organize/tags#create-tags).
 
 ### Configure an archive tag
 

@@ -24,11 +24,15 @@ The basic features of Git are made accessible via the friendly graphical interfa
 
 ## Enable Git workflow
 
-Simply go to Development workspace > Settings tab > click "Enable Git Workflow".
+:::info Note 
+By default, Holistics will use the **Holistics Repository** to keep track of code changes.
+
+In Standard Plan and above, you can also [connect to an **external repository**](/docs/git-version-control/external-git) that you manage yourself.
+:::
+
+Simply go to **Development** workspace > **Settings** tab > click "**Enable Git Workflow**".
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/git/enable-git-workflow.png" width="832" height="275" />
-
-By default, Holistics will use the **Holistics Repository** to keep track of code changes. You can also [connect to an external repository](/docs/git-version-control/external-git) that you manage yourself.
 
 ## High-level workflow
 
