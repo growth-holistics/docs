@@ -6,7 +6,7 @@ description: "Learn how to display all users, dates, or categories in your repor
 ## Introduction
 
 Missing data in reports is a common issue. Sometimes you need to see all possible values in your dimensions, even when there's no associated data. For example:
-- Show all users, including those who made zero orders
+- Show all users, including those who made no orders yet
 - Display all dates in a time series, even days with no sales
 
 This guide covers two main scenarios and how to handle each one.
@@ -26,7 +26,10 @@ Dataset ecommerce {
 }
 ```
 
-When Holistics joins tables, it starts from the table containing your metrics (like orders) and joins outward. If a dimension has no matching data, those rows disappear from your results.
+When Holistics explores data with metrics from the many-side of a relationship (like `orders`), it performs a LEFT JOIN from many to one. This means:
+- Start from `orders` (many side) → LEFT JOIN to `users` (one side)
+- Only users who have orders will appear in results
+- Users with no orders are excluded because they don't exist in the starting table
 
 <img alt="Diagram showing that a join starting from the 'orders' model will exclude users who have no corresponding orders" title="Join path for missing data" src="https://media.holistics.io/41870f43-no-data-join-path.png" width="500" height="250" />
 
@@ -36,12 +39,14 @@ For more details, visit our doc about [**How JOINS are constructed**](/docs/data
 ## Use Case 1: Show All Users (Even with Empty Orders)
 
 ### The Problem
+
 You want a table showing order counts by user, but users who haven't placed any orders are missing from the results.
 
 ![report with missing users](https://media.holistics.io/6738cd66-show-no-data-dim.png)
 
 ### High-Level Approach
-Force Holistics to include all users by adding a metric from the users table. When a table has a metric, Holistics ensures all its rows appear in results.
+
+Force Holistics to include all users by adding a metric from the users model (for e.g., `total users`). When a model has a metric, Holistics ensures all its rows appear in results.
 
 <VideoPlayer src="https://media.holistics.io/36730f7b-add-metric-from-1-end-model.mp4" />
 
@@ -58,11 +63,12 @@ explore {
 ```
 
 ### Hide the Helper Metric
+
 Since you don't want to show "Total Users" in your report, simply hide the column:
 
 <VideoPlayer src="https://media.holistics.io/652e8bfb-no-data-hide-field.mp4" />
 
-Right-click the column header → Hide Column. Your table now shows all users (including those with 0 orders) but keeps the helper metric hidden.
+Click the column header → Hide Column. Your table now shows all users (including those with no orders) but keeps the helper metric hidden.
 
 For more details, see [**Show/hide columns**](/docs/charts/table#show--hide-columns)
 
