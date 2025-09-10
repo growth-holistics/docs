@@ -1,0 +1,156 @@
+---
+title: "Show all dimension values (including empty)"
+description: "Learn how to display all users, dates, or categories in your reports, even when they have no associated data"
+---
+
+## Introduction
+
+Missing data in reports is a common issue. Sometimes you need to see all possible values in your dimensions, even when there's no associated data. For example:
+- Show all users, including those who made zero orders
+- Display all dates in a time series, even days with no sales
+
+This guide covers two main scenarios and how to handle each one.
+
+## Why This Happens
+
+Let's say we have a dataset ecommerce like this
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+    ...
+    models: [orders, users, date_dim]
+    relationships: [
+        relationship(orders.user_id > users.id, true),
+        relationship(orders.created_date > date_dim.date_key)
+    ]
+}
+```
+
+When Holistics joins tables, it starts from the table containing your metrics (like orders) and joins outward. If a dimension has no matching data, those rows disappear from your results.
+
+<img alt="" title="" src="https://media.holistics.io/41870f43-no-data-join-path.png" width="500" height="250" />
+
+For more details, visit our doc about [**How JOINS are constructed**](/docs/datasets/dataset-relationships#how-joins-are-constructed)
+
+
+## Use Case 1: Show All Users (Even with Zero Orders)
+
+### The Problem
+You want a table showing order counts by user, but users who haven't placed any orders are missing from the results.
+
+![report with missing users](https://media.holistics.io/6738cd66-show-no-data-dim.png)
+
+### High-Level Approach
+Force Holistics to include all users by adding a metric from the users table. When a table has a metric, Holistics ensures all its rows appear in results.
+
+<VideoPlayer src="https://media.holistics.io/36730f7b-add-metric-from-1-end-model.mp4" />
+
+```aml
+explore {
+    dimensions {
+        users.full_name
+    }
+    measures {
+        count_orders: count(orders.id),    // Your original metric
+        total_users: count(users.id)       // Forces all users to appear
+    }
+}
+```
+
+### Hide the Helper Metric
+Since you don't want to show "Total Users" in your report, simply hide the column:
+
+<VideoPlayer src="https://media.holistics.io/652e8bfb-no-data-hide-field.mp4" />
+
+Right-click the column header → Hide Column. Your table now shows all users (including those with 0 orders) but keeps the helper metric hidden.
+
+For more details, see [**Show/hide columns**](/docs/charts/table#show--hide-columns)
+
+## Use Case 2: Running Totals Across All Dates
+
+### The Problem
+You want to create a running total chart by date, but missing dates create awkward jumps in your line chart instead of smooth continuity.
+
+![](https://media.holistics.io/0e80988a-running-total-missing-values.png)
+
+### High-Level Approach
+Same principle as Use Case 1, but applied to dates: add a metric from the date dimension to force all dates to appear.
+
+```aml title:"ecommerce.dataset.aml"
+Dataset ecommerce {
+    ...
+    metrics running_total_orders {
+        label: 'Running Total Orders'
+        type: 'number'
+        definition: @aql window_sum(orders.total_orders, order: 'x_axis') ;;
+    }
+
+    metrics total_dates {
+        label: 'Total Dates'
+        type: 'number'
+        definition: @aql count(date_dim.date_key);;
+    }
+
+}
+```
+
+```aml
+explore {
+    dimensions {
+        date_dim.date_key
+    }
+    measures {
+        running_total_orders: running_total_orders,
+        total_dates: total_dates    // Forces all dates to appear
+    }
+}
+```
+
+### Hide the Helper Metric
+
+Since charts work differently than tables, you have several options to hide the helper metric:
+
+#### Option 1: Use tooltips
+Add the helper metric to tooltips instead of the main visualization:
+
+<VideoPlayer src="https://media.holistics.io/e0a7ec5c-running-total-date.mp4" />
+
+This keeps your chart clean while ensuring all dates appear.
+
+#### Option 2: The mathematical trick
+Combine the helper with your main metric to make it invisible:
+
+```aml
+measure running_total_all_dates {
+    type: "number" 
+    definition: @aql 
+        running_total(count(orders.id)) + count(date_dim.date_key) - count(date_dim.date_key)
+    ;;
+}
+```
+
+<VideoPlayer src="https://media.holistics.io/51d5c1ca-running-total-all-date.mp4" />
+
+This adds and subtracts the same value, forcing inclusion without changing results.
+
+#### Option 3: Use conditions
+Add the helper metric to visualization conditions instead of displaying it:
+
+<VideoPlayer src="https://media.holistics.io/6dd371f0-filter-approach-no-data.mp4" />
+
+Set the condition: `count(date_dim.date_key) > -1`
+
+Since count is always 0 or positive, this condition is always true and forces all dates to appear without showing the metric.
+
+---
+
+## When NOT to Use This
+
+- **Large dimension tables**: Showing all 1 million users might crash browsers. Consider filtering first (e.g., users from last 3 months)
+- **Irrelevant dimensions**: Not every report needs every possible value
+- **Performance concerns**: Each additional metric adds processing time
+
+## Related Concepts
+- [Understanding Dataset Relationships](/docs/datasets/dataset-relationships)
+- [Customizing Table Visualizations](/docs/charts/table)
+- [Working with Tooltips](/docs/charts/customizing-chart-tooltip)
