@@ -1,6 +1,7 @@
 ---
 title: "Enrich Context for AI"
 sidebar_label: "Enrich Context for AI"
+slug: "/docs/ai/enrich-context"
 description: "Enrich context for AI to improve answer's accuracy and relevance"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
@@ -11,7 +12,7 @@ import StickyTable from "react-sticky-table-thead"
 
 Context is the information that guides Holistics AI to understand your specific business and analytics needs — such as business rules, goals, terms, possible values, and common analysis patterns.
 
-## What does Holistic AI use for context?
+## What does Holistics AI use for context?
 
 ### From the modeling layer
 
@@ -93,7 +94,7 @@ dataset marketing_campaigns {
    description: '''
       Instruction for AI:
       - Language: Always respond in both English and Chinese.
-      - Clarify: If user says "Facebook", clarify if they also means "Thread", and "Instagram".
+      - Clarify: If user says "Facebook", clarify if they also mean "Thread", and "Instagram".
       - Rounding: Show currency with 2 decimals; percentages with 2 decimal places.
   '''
 }
@@ -128,7 +129,7 @@ This configuration improves end-user exploration and gives AI more signal. For e
 
 ### Object's tags
 
-Tags help organize and categorize models, datasets, and dashboards, benefiting both users and AI. For example, a “verified” or “trusted” tag signals reliable content to prefer; a “deprecated” tag signals content to avoid. [Learn more about tags](docs/find-organize/tags)
+Tags help organize and categorize models, datasets, and dashboards, benefiting both users and AI. For example, a “verified” or “trusted” tag signals reliable content to prefer; a “deprecated” tag signals content to avoid. [Learn more about tags](/docs/find-organize/tags)
 
 
 ## How to enrich context faster?
@@ -137,7 +138,7 @@ Holistics AI includes built-in features that help you enrich data context quickl
 
 ### Create field descriptions with AI
 
-Holistics helps automatically generating clear, contextual descriptions for your data fields. This helps business users to understand data fields better, as well as improve the quality of AI-powered queries by providing better semantic context about your data.
+Holistics helps automatically generate clear, contextual descriptions for your data fields. This helps business users to understand data fields better, as well as improve the quality of AI-powered queries by providing better semantic context about your data.
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-ai-bulk-field-descriptions-20250812-796.mp4" autoPlay={false} />
 
