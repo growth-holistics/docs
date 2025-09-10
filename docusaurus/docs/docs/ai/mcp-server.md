@@ -22,16 +22,17 @@ It enables you to combine and leverage:
     * Other "tools" that you provided to it
     * etc.
 
-## Quickstart
+## How to connect
 ### Prerequisites
-1. Enable Holistics AI and MCP server in your Holistics workspace
+1. Enable Holistics AI and MCP server in your Holistics workspace [settings](/docs/ai#settings)
+<img alt="ai-mcp-setting" title="ai-mcp-setting" src="https://cdn.holistics.io/product/ai-mcp-setting-20250910-807.png" width="2464" height="744" />
 2. Obtain a [Holistics API key](/api/#section/Authentication)
 
 ### Using remote url config
 Example supported tools:
-* Claude Code
-* Cursor
-* VS Code
+* [Claude Code](https://docs.anthropic.com/en/docs/claude-code/mcp#add-mcp-servers-from-json-configuration)
+* [Cursor](https://docs.cursor.com/en/context/mcp#configuration-locations)
+* [VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers#_add-an-mcp-server) (NOTE: specify `"servers"` instead of `"mcpServers"`)
 
 
 ```json
@@ -49,10 +50,10 @@ Example supported tools:
 
 ### Using local command config
 Example supported tools:
-* Claude Desktop
-* Claude Code
-* Cursor
-* VS Code
+* [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers#installing-the-filesystem-server)
+* [Claude Code](https://docs.anthropic.com/en/docs/claude-code/mcp#add-mcp-servers-from-json-configuration)
+* [Cursor](https://docs.cursor.com/en/context/mcp#configuration-locations)
+* [VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers#_add-an-mcp-server) (NOTE: specify `"servers"` instead of `"mcpServers"`)
 
 ```json
 {
@@ -116,7 +117,7 @@ async function chat(input: ResponseInput) {
 ## Protocol
 Holistics MCP server supports:
 * **Transport**: **Streamable HTTP**
-  * **Addresses**: (choose the correct one according to your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on))
+  * **Addresses**: (choose the correct region according to your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on))
     * APAC: https://mcp-apac.holistics.io/mcp
     * US: https://mcp-us.holistics.io/mcp
     * EU: https://mcp-eu.holistics.io/mcp
