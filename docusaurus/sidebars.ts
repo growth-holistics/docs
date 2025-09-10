@@ -494,7 +494,7 @@ const sidebars = {
             "guides/setting-goal-metric-in-holistics",
             "guides/adding-annotations-to-charts",
             "as-code/guides/aql-customer-order-frequency",
-
+            "docs/dimension-fill",
           ]
         },
       ]
