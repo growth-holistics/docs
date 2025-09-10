@@ -11,7 +11,7 @@ import StickyTable from "react-sticky-table-thead"
 
 Context is the information that guides Holistics AI to understand your specific business and analytics needs — such as business rules, goals, terms, possible values, and common analysis patterns.
 
-## What does Holistic AI use for context?
+## What does Holistics AI use for context?
 
 ### From the modeling layer
 
