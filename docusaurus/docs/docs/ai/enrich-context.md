@@ -94,7 +94,7 @@ dataset marketing_campaigns {
    description: '''
       Instruction for AI:
       - Language: Always respond in both English and Chinese.
-      - Clarify: If user says "Facebook", clarify if they also means "Thread", and "Instagram".
+      - Clarify: If user says "Facebook", clarify if they also mean "Thread", and "Instagram".
       - Rounding: Show currency with 2 decimals; percentages with 2 decimal places.
   '''
 }
