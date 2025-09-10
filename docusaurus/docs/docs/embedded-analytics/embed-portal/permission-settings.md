@@ -102,7 +102,7 @@ You can bypass specific row-level permissions by setting the user attribute to `
 const embed_payload = {
   user_attributes: {
     region: '__ALL__',  // This will let this user view all data regardless of region  
-    company_id: 456,    // Still applies company_id restrictions
+    company_id: [456],    // Still applies company_id restrictions
   }
 }
 ```
