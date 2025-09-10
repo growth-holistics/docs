@@ -1,6 +1,7 @@
 ---
 title: "Enrich Context for AI"
 sidebar_label: "Enrich Context for AI"
+slug: "/docs/ai/enrich-context"
 description: "Enrich context for AI to improve answer's accuracy and relevance"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
