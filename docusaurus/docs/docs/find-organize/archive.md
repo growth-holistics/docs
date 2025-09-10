@@ -54,16 +54,11 @@ To archive an object, simply add the archive tag to this object.
 
 ### Manage archived objects
 
-Admins and analysts can manage all archived objects through a dedicated **Archives** page in **Reporting**.
-
-Since the Archive feature is powered by the tagging system, you can also view all associated objects with the archive tag in the `tags.aml` file. 
+Admins and analysts can manage all archived objects through a dedicated **Archives** page in **Reporting**. You must enable the Edit on reporting settings to unarchive or archive directly from this page.
 
 <img src="https://media.holistics.io/ea003a43-docs-content-endorsement-archived-item-list.png" alt = "Managing archived objects" />
 
-:::info
-- On Reporting, dashboards can only be archived, unarchived, or deleted if **Edit on Reporting** settings is enabled.
-- Otherwise, all changes — including for datasets and models — must be made in **Development**.
-:::
+
 #### Unarchiving items
 You can unarchive an object by removing the archive tag from it, or clicking the **Unarchive** button.
 
@@ -73,15 +68,21 @@ Unarchiving an item automatically shows it back to its original location and rem
 
 Deleting an archived item removes it completely from all locations in the application. This action is irreversible, so use with caution. 
 
-#### Archive recommendations
+## Archive recommendations
 
 :::info Coming soon
 This feature is currently in development and will be released soon!
 :::
 
-This section helps you identify content that may be ready for archiving. It provides a list of items that have not been viewed in **Reporting** in the last 30, 60, or 90 days.
-
+This section helps you identify content that may be ready for archiving.
 <VideoPlayer src="https://media.holistics.io/82a9cf1a-docs-archive-recommendation-demo.mp4" autoplay loop muted />
+
+#### Supported objects
+- Dashboard: hasn't been viewed for the last 30 days
+- Dataset _(to be supported)_
+- Data model _(to be supported)_
+- Widget _(to be supported)_
+- Field _(to be supported)_
 
 ## FAQs
 
