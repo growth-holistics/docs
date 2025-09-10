@@ -512,6 +512,7 @@ const sidebars = {
         "docs/ai/enriching-context",
         "docs/ai/streamline-workflow",
         "docs/ai/mcp-server",
+        "docs/ai/custom-ai-providers",
       ],
     },
     { type: "category",
