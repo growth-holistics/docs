@@ -28,7 +28,7 @@ Dataset ecommerce {
 
 When Holistics joins tables, it starts from the table containing your metrics (like orders) and joins outward. If a dimension has no matching data, those rows disappear from your results.
 
-<img alt="" title="" src="https://media.holistics.io/41870f43-no-data-join-path.png" width="500" height="250" />
+<img alt="Diagram showing that a join starting from the 'orders' model will exclude users who have no corresponding orders" title="Join path for missing data" src="https://media.holistics.io/41870f43-no-data-join-path.png" width="500" height="250" />
 
 For more details, visit our doc about [**How JOINS are constructed**](/docs/datasets/dataset-relationships#how-joins-are-constructed)
 
@@ -71,12 +71,12 @@ For more details, see [**Show/hide columns**](/docs/charts/table#show--hide-colu
 ### The Problem
 You want to create a running total chart by date, but missing dates create awkward jumps in your line chart instead of smooth continuity.
 
-![](https://media.holistics.io/0e80988a-running-total-missing-values.png)
+![A line chart showing a running total with awkward gaps for dates that have no sales data.](https://media.holistics.io/0e80988a-running-total-missing-values.png)
 
 ### High-Level Approach
 Same principle as Use Case 1, but applied to dates: add a metric from the date dimension to force all dates to appear.
 
-```aml title:"ecommerce.dataset.aml"
+```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
     ...
     metrics running_total_orders {
