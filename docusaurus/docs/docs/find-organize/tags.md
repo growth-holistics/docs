@@ -38,7 +38,7 @@ You can create tags in two ways:
 - **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
 
 :::tip
-- Use [the recommended list of tags](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to quickly set up the tagging system.
+- Use [auto setup or the recommended tag list](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to quickly set up the tagging system.
 - Use [AI to generate descriptions](/docs/ai/enriching-context#ai-tag-description) based on tag names, keywords you provided, or existing conventions from similar tags.
 :::
 
@@ -155,7 +155,12 @@ Tagging System is available exclusively on **Holistics version 4.0**. Please ens
 If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration).
 
 #### 2. How to set up your tagging system?
-- Go to Development
+**Auto setup**: As an admin, go to Development, open any object file, use auto setup, and then publish your changes.
+
+<VideoPlayer src="https://media.holistics.io/e1ce9f9b-quick-set-up.mp4" autoplay loop muted />
+
+**Manual setup:**
+- As an admin/analyst, go to Development
 - Find your `tags.aml` file in **settings** folder or create it yourself
 - Copy our recommended list of tags into your `tags.aml` file
 
