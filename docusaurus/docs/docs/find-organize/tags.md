@@ -39,7 +39,7 @@ You can create tags in two ways:
 
 :::tip
 - Use [auto setup or the recommended tag list](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to quickly set up the tagging system.
-- Use [AI to generate descriptions](/docs/ai/enriching-context#ai-tag-description) based on tag names, keywords you provided, or existing conventions from similar tags.
+- Use [AI to generate descriptions](/docs/ai/enrich-context#create-tag-descriptions-with-ai) based on tag names, keywords you provided, or existing conventions from similar tags.
 :::
 
 <VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
