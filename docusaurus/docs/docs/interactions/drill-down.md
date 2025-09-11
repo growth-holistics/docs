@@ -1,5 +1,5 @@
 ---
-title: "Drill down"
+title: "Drill down & break down"
 description: "Quickly drill down into a data point to see what makes up its value"
 ---
 
@@ -10,27 +10,154 @@ This is a Beta feature. The documentation and feature may change rapidly.
 
 ## Introduction
 
-When viewing the sales data for a specific country, you may want to drill down further by city, gender, age group, and more.
+When viewing sales data, you may want to analyze it further by country, city, gender, and more.
 
-Holistics' Drill Down feature lets you do this easily, with no setup required.
-
-The Drill Down feature also works seamlessly with other interactions, including [Break Down](/docs/interactions/break-down) and [Cross-Filtering](/docs/cross-filtering), so you can perform different analyses on the fly.
+Holistics' Drill Down and Break Down features make this easy, with no setup required.
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-dd-bd-cf-20250612-783.mp4" />
 
-## Supported Visualizations
+## Supported visualizations
 - Line, column, bar, area and combination charts
 - Pie, donut, pyramid and funnel charts
 - Pivot table
+- Conversion funnel chart (only Break Down available)
 
-## Who Has Access to This Feature
+## Who has access to this feature
 
-Users with permission to explore the underlying dataset of a visualization — typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics) — can use this feature.
+Users with permission to explore the associated dataset can access these interactions in a dashboard — typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics).
 
-This feature is not available to users accessing visualizations via shareable links, as they are limited to Viewer role.
+These features are not available to users accessing the dashboards via shareable links, as they are limited to Viewer role.
 
-## Customizing List of Dimensions (coming soon)
+To customize the dimension list or disable these features, you must have either the Analyst or Admin role.
 
-Dashboard builders can configure a list of relevant dimensions to ensure the best user experience.
+## Customize the dimension list
 
-This feature is currently under development.
+When a user clicks "drill down" or "break down," the default dimension list displays all available dimensions from the dataset. Holistics allows you to customize this dimension list to enhance your users' experience.
+
+For example, you can highlight the most relevant dimensions and organize them into groups such as locations, products, and user demographics as shown in the video below.
+
+<VideoPlayer src="https://cdn.holistics.io/product/reporting-bd-customize-dim-list-20250908-802.mp4" />
+
+You can configure the dimension list at either the dataset level or the visualization level. This customization will apply to all metrics within the selected dataset or visualization.
+
+### In dataset
+
+In Development, open your dataset definition, and add your breakdown group definition under: `dataset > context > analysis > breakdown > group`
+
+```aml
+Dataset ecommerce {
+  
+  models: [users, orders, cities, products]
+  
+  relationships: [
+    relationship(orders.user_id > users.id, true),
+    ...
+  ]
+    
+  context {
+    analysis {
+      // highlight-start
+      breakdown{
+        group location {
+          label: 'Locations'
+          fields: [
+            r(users.continent),
+            r(users.country),
+            r(users.city),
+          ]
+        }
+
+        group product {
+          label: 'Products'
+          fields: [
+            r(products.category),
+            r(products.name),
+          ]
+        }
+      }
+      // highlight-end
+    }
+  }
+}
+```
+
+### In visualization
+
+In Development, open your dashboard definition, and add your breakdown group definition under: `dashboard > VizBlock > analysis > breakdown > group`
+
+Note that this will override any configuration defined at the dataset level.
+        
+```aml
+block v23: VizBlock {
+  label: 'Count of Users'
+  viz: CombinationChart {
+    dataset: ecommerce
+    
+    x_axis: VizFieldFull {
+      ref: r(users.sign_up_date)
+    }
+    
+    y_axis {
+      series {
+        field: VizFieldFull {
+          ref: 'count_of_users'
+        }
+      }
+    }
+
+    context {
+        analysis {
+            // highlight-start
+            breakdown {
+                group user_attributes {
+                    label: 'User attributes'
+                    fields: [
+                        r(users.country),
+                        r(users.city),
+                        r(users.gender),
+                        r(users.age_group)
+                    ]
+                }
+            }
+        // highlight-end
+        }
+    }
+  }
+}
+```
+    
+
+### Best practices
+
+- Assign a clear and intuitive `label` to each breakdown group to improve the end-user experience.
+- Arrange fields in the `group` according to the preferred order, as this will imply the drill-down hierarchy, for instance: continent > country > city.
+
+## Disable the feature
+
+In Development, you can disable the feature for an entire dataset or a specific visualization as follows:
+    
+```aml
+Dataset ecommerce {
+
+  models: [...]
+  
+  relationships: [...]
+
+  metric {...}
+
+  // highlight-start
+  settings {
+    analysis_interactions {
+      breakdown {
+        enabled: false
+      }
+    }
+  }
+  // highlight-end
+}
+```
+Note that the most restrictive configuration applies. In other words, for "Drill down" and "Break down" to be available in a visualization, it must be enabled at both the dataset and visualization levels.
+
+## Breakdown groups as context for AI
+
+Holistics AI uses `context` to enhance its capabilities. We encourage you to configure the breakdown groups, as this benefits both end users and the AI, rather than relying on the default settings. Learn more about [Context for AI](/docs/ai/enrich-context).

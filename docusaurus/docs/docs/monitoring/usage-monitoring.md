@@ -62,13 +62,13 @@ According to our [**Data Rentention Policy**](/docs/data-retention-period), Holi
 
 You can utilize the [Date-drill](/docs/interactions/date-drills) feature to quickly change the time granularity of Usage data as well.
 
-*Date-drill is available in Standard Plan & above.*
-
 ## Export widget data
 
 You can download the data (Excel, CSV) of Usage Monitoring dashboard & its widgets.
 
-*Exporting widget data is available in Standard Plan & above.*
+:::info Note 
+Exporting widget data is available in **Standard Plan and above**.
+:::
 
 ## Acknowledgements
 

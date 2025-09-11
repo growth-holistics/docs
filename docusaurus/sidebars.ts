@@ -343,7 +343,6 @@ const sidebars = {
             "docs/interactions/interact-with-canvas-dashboard",
             "docs/interactions/view-underlying-data",
             "docs/interactions/drill-down",
-            "docs/interactions/break-down",
             "docs/cross-filtering",
             "docs/interactions/date-drills",
             "docs/interactions/drill-through",
@@ -368,6 +367,7 @@ const sidebars = {
                 "docs/delivery/slack-schedules",
                 "docs/delivery/google-sheets",
                 "docs/delivery/sftp-schedules",
+                "docs/delivery/telegram-schedules",
                 "docs/delivery/notify-failed-deliveries",
               ],
             },
@@ -494,7 +494,7 @@ const sidebars = {
             "guides/setting-goal-metric-in-holistics",
             "guides/adding-annotations-to-charts",
             "as-code/guides/aql-customer-order-frequency",
-
+            "docs/show-all-dim-values",
           ]
         },
       ]
@@ -509,8 +509,10 @@ const sidebars = {
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
         "docs/ai/modes/perform-ai-queries",
-        "docs/ai/enriching-context",
+        "docs/ai/enrich-context",
         "docs/ai/streamline-workflow",
+        "docs/ai/mcp-server",
+        "docs/ai/custom-ai-providers",
       ],
     },
     { type: "category",

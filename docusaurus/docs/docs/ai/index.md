@@ -26,6 +26,17 @@ Holistics AI is currently in alpha. If you're interested in trying it out:
 - We'll contact you when access becomes available
 - Your organization admin can enable/disable Holistics AI in workspace settings
 
+## Settings
+In Holistics, on the top right corner, select **Your Tenant name** > **Organization Settings** > **More Settings**.  
+At the Settings screen, navigate to **AI Settings**.
+
+<img alt="ai-ai-settings" title="ai-ai-settings" src="https://cdn.holistics.io/product/ai-ai-settings-20250910-808.png" width="2344" height="2425" />
+
+On this page, you can control workspace-level settings:
+* Enable/disable **AI entirely**
+* Enable/disable specific **data provided to AI**
+* Enable/disable specific **AI features**
+
 
 ## AI data policy
 
@@ -58,14 +69,38 @@ Each AI capability uses only the data it needs. You stay in control of what’s 
     <tr class="align-top">
       <td>Explore Data (with thinking)</td>
       <td>✅ Yes</td>
-      <td>❌ No</td>
+      <td>⚪ No</td>
       <td>🟡 Optional <br/><br/> Allow the AI to provide summary, insights, and analysis on the result.</td>
     </tr>
     <tr>
       <td>Search Docs</td>
-      <td>❌ No</td>
-      <td>❌ No</td>
-      <td>❌ No</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
+    </tr>
+    <tr>
+      <td>Generate data model field description</td>
+      <td>✅ Yes</td>
+      <td>🟡 Optional <br/><br/> Allow the AI to learn about the data structure and patterns to generate more useful descriptions.</td>
+      <td>⚪ No</td>
+    </tr>
+    <tr>
+      <td>Generate tag description</td>
+      <td>✅ Yes</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
+    </tr>
+    <tr>
+      <td>Generate commit message</td>
+      <td>✅ Yes</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
+    </tr>
+    <tr>
+      <td>Generate PR description</td>
+      <td>✅ Yes</td>
+      <td>⚪ No</td>
+      <td>⚪ No</td>
     </tr>
   </tbody>
 </table>
