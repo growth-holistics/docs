@@ -326,6 +326,34 @@ Model intelligent_tickets {
 }
 ```
 
+## Using AI to generate AI queries
+Holistics' [Explore Data](/docs/ai/modes/explore-data) AI is also capable of leveraging Data Warehouse AI functions!
+
+### Example 1
+
+> List movies with ratings above 9, at least 800 reviews, recorded in 2024.
+    For each movie, extract 3 of its best aspects (based on the review). Note: do not simply summarize the review
+
+<img alt="ai-dw-ai-functions" title="ai-dw-ai-functions" src="https://cdn.holistics.io/product/ai-dw-ai-functions-20250910-803.jpg" width="1920" height="914" />
+
+<br/>
+<br/>
+
+AI chat demo:
+<VideoPlayer src="https://cdn.holistics.io/product/ai-dw-ai-functions-20250821-798.mp4" width="5008" height="2392" autoPlay={false} />
+
+### Example 2
+
+> List movies with at least 5000 reviews, recorded in 2024.
+For each movie, identify whether the featured review is positive or negative
+
+<img alt="ai-dw-ai-functions-classify" title="ai-dw-ai-functions-classify" src="https://cdn.holistics.io/product/ai-dw-ai-functions-classify-20250910-804.jpg" width="1920" height="1064" />
+
+<br/>
+<br/>
+
+AI chat demo:
+<VideoPlayer src="https://cdn.holistics.io/product/ai-dw-ai-functions-classify-20250821-799.mp4" width="4436" height="2462" autoPlay={false} />
 
 ## Next steps
 
