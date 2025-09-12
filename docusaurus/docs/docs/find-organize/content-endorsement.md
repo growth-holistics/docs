@@ -5,11 +5,6 @@ image: "https://media.holistics.io/58e96d78-docs-content-endorsement-thumbnail.p
 toc_max_heading_level: 3
 --- 
 
-:::tip knowledge checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [**Tags**](/docs/find-organize/tags)
-:::
-
 ## Introduction
 
 **Content Endorsement** provides your organization a powerful way to mark trusted and reliable content and data. This helps users quickly identify the best information available for wider organizational use. 
@@ -18,34 +13,22 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## High-level mechanism
 
-Content Endorsement is powered by Holistics's existing [**tagging system**](/docs/find-organize/tags). This means you will use your existing tag (or create a new one) and designate it as an **endorsed tag**. 
-
 Once a tag is marked as endorsed, all objects associated with that tag will have a ✅ icon next to it.
 
 <img src="https://media.holistics.io/9dd8c586-docs-content-endorsement-indicator.png" alt = "Endorsement indicator" />
 
-:::warning important
-Changes only apply after the code is pushed to production.
-:::
-
 ## How-to
 
-### Create a tag
+### Set up
 
-If you don't already have a tag, you’ll need to create one before configuring it as an endorsed tag. Learn how to [create tags](/docs/find-organize/tags#create-tags).
-
-### Configure an endorsed tag
-
-As an admin, you can can designate a tag as an **endorsed tag** in **Admin Settings > Endorsement & Archive**.
+Content Endorsement uses Holistics's [**tagging system**](/docs/find-organize/tags): A tag is designated as an endorsed tag. Any object with this tag will be marked as endorsed. To set up:
+- [Create a tag](/docs/find-organize/tags#create-tags)
+- Go to **Admin Settings > Endorsement & Archive** and select your tag as the **Endorsed tag**
 
 <img src="https://media.holistics.io/e446d04e-docs-content-endorsement-configure-endorsement.png" alt = "Configure endorsed tag" />
 
 ### Endorse an object
-To endorse an object, simply add the endorsed tag to this object.
-
-**Permissions:**
-- **Development:** Anyone with access permission to Development can endorse an item.
-- **Reporting:** Only admins and analysts have permission to endorse an item.
+Analysts and admins can archive an object by adding the archive tag to it.
 
 <VideoPlayer src="https://media.holistics.io/89b19b57-docs-content-endorsement-endorsing-an-item.mp4" autoplay loop muted />
 
@@ -59,3 +42,11 @@ If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to
 When you delete an endorsed tag from the `tags.aml` file, it is permanently removed from your system. This leads to:
 - All items that had this tag will lose both the tag itself and its **✅** endorsement icon.
 - Your system will no longer have an active endorsed tag. To re-establish endorsement, you will need to designate another existing tag as endorsed.
+
+#### 3. Why can't I archive/unarchive on Reporting?
+To archive/unarchive on Reporting, ensure that:
+- You are an analyst or admin
+- You have the **Edit** permission on the object
+- Your organization has **Edit on Reporting** enabled
+
+<img src="https://media.holistics.io/d5563b4c-docs-edit-on-reporting.png" alt="Edit on Reporting" />

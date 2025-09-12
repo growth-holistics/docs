@@ -1433,3 +1433,18 @@ redirects:
   # 20 Aug 2025: AI DevEx -> Enriching Context
   - src: /docs/ai/ai-devex
     dst: /docs/ai/enriching-context
+
+  # 12 Sep 2025: Redirect Archive & Endorsement docs (internal structure change)
+  - src: /docs/find-organize/archive#high-level-mechanism
+    dst: /docs/find-organize/archive#archive-an-object
+  - src: /docs/find-organize/archive#create-a-tag
+    dst: /docs/find-organize/archive#set-up
+  - src: /docs/find-organize/archive#configure-an-archive-tag
+    dst: /docs/find-organize/archive#set-up
+
+  # - src: /docs/find-organize/content-endorsement#high-level-mechanism
+  #   dst: /docs/find-organize/content-endorsement#archive-an-object
+  - src: /docs/find-organize/content-endorsement#create-a-tag
+    dst: /docs/find-organize/content-endorsement#set-up
+  - src: /docs/find-organize/content-endorsement#configure-an-endorsed-tag
+    dst: /docs/find-organize/content-endorsement#set-up
