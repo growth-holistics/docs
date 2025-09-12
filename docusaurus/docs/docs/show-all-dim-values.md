@@ -11,7 +11,16 @@ Missing data in reports is a common issue. Sometimes you need to see all possibl
 
 This guide covers two main scenarios and how to handle each one.
 
-## Why This Happens
+
+## Use Case 1: Show All Users (Even with Empty Orders)
+
+### The Problem
+
+You want a table showing order counts by user, but users who haven't placed any orders are missing from the results.
+
+![report with missing users](https://media.holistics.io/bb513d74-users-no-orders-demo.png)
+
+### Why This Happens
 
 Let's say we have a dataset ecommerce like this
 
@@ -34,15 +43,6 @@ When Holistics explores data with metrics from the many-side of a relationship (
 <img alt="Diagram showing that a join starting from the 'orders' model will exclude users who have no corresponding orders" title="Join path for missing data" src="https://media.holistics.io/41870f43-no-data-join-path.png" width="500" height="250" />
 
 For more details, visit our doc about [**How JOINS are constructed**](/docs/datasets/dataset-relationships#how-joins-are-constructed)
-
-
-## Use Case 1: Show All Users (Even with Empty Orders)
-
-### The Problem
-
-You want a table showing order counts by user, but users who haven't placed any orders are missing from the results.
-
-![report with missing users](https://media.holistics.io/bb513d74-users-no-orders-demo.png)
 
 ### High-Level Approach
 
@@ -147,8 +147,6 @@ Add the helper metric to visualization conditions instead of displaying it:
 Set the condition: `count(date_dim.date_key) > -1`
 
 Since count is always 0 or positive, this condition is always true and forces all dates to appear without showing the metric.
-
----
 
 ## When NOT to Use This
 
