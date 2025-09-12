@@ -13,7 +13,7 @@ Tags help you efficiently categorize analytics content, allowing users to quickl
 
 ## High-level concept
 
-Tags are a type of object metadata that helps organize and categorize your analytics content. Tags can be applied to data models, datasets, and dashboards. 
+Tags are a type of object metadata that helps organize and categorize your analytics content. Tags can be assigned to dashboards, datasets, and data models.
 
 Key characteristics:
 
@@ -22,33 +22,30 @@ Key characteristics:
 - **Enrich details**: You can make your tags more meaningful and visually distinctive by adding descriptions and colors.
 
 ## How-to
+<!-- 
 :::warning important
-Changes are only fully applied after they are published to production.
-:::
+- Changes are only fully applied after they are published to production.
+- To ensure changes propagate across all linked files, **always use the Visual Editor when updating tags**. Updates made through the Code Editor will not automatically apply to related files.
+- `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.
+- We don't recommend deleting the `tags.aml` file, all tags will become [ad hoc tags](/docs/find-organize/tags#ad-hoc-tags).
+::: -->
 
 ### Create tags
 
+:::tip
+We provide a quick start to create a default tag list and configure two special tags ([endorsed](/docs/find-organize/content-endorsement)/[archived](/docs/find-organize/archive)) for you. Follow the tutorial [here](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system).
+:::
+
 You can create tags in two ways:
 
-- **Centralized in `tags.aml`**: Create and manage tags in the `tags.aml` file located in the **Development** workspace, under the `settings` folder. You can modify that file using either the Visual editor or Code editor. Using this file, you can:
+- **Centralized in `tags.aml`**: All tags are centralized in the `tags.aml` file, located in Development > settings folder. Using the Code or Visual editor, you can:
     
-    - Create, view, edit, and delete tags
+    - Create, view, edit (name, description, and color), and delete tags
     - Manage all data models, datasets, and dashboards associated with a specific tag
     
 - **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
 
-:::tip
-- Use [auto setup or the recommended tag list](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to quickly set up the tagging system.
-- Use [AI to generate descriptions](/docs/ai/enrich-context#create-tag-descriptions-with-ai) based on tag names, keywords you provided, or existing conventions from similar tags.
-:::
-
 <VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
-
-:::warning important
-- `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.
-- If you delete the `tags.aml`, all tags will become [ad hoc tags](/docs/find-organize/tags#ad-hoc-tags).
-- To ensure changes propagate across all linked files, **always use the Visual Editor when updating tags**. Updates made through the Code Editor will not automatically apply to related files.
-:::
 
 ### Add tags to an item
 
@@ -70,7 +67,7 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 
 ## Syntax
 
-#### `tags.aml` file
+**`tags.aml` file**: This file centralized as-code definition of all tags.
 
 ```aml {title="settings/tags.aml"}
 // Create a new tag in tags.aml
@@ -86,7 +83,7 @@ Tag {
 }
 ```
 
-#### Object’s file (e.g., `dashboard.page.aml`)
+**Object’s file (e.g., `dashboard.page.aml`)**: In each tagged object's file, tags are reference as-code.
 
 ```aml {title="dashboard.page.aml"}
 // Add a tag to a data model

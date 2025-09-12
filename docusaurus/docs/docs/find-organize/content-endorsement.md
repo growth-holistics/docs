@@ -13,7 +13,7 @@ toc_max_heading_level: 3
 
 ## High-level mechanism
 
-Once a tag is marked as endorsed, all objects associated with that tag will have a ✅ icon next to it. Endorsed items are prioritized over normal items in Search box, given the same keywords.
+Once a tag is marked as endorsed, all objects associated with that tag will have a ✅ icon next to it. Endorsed items are prioritized over normal items in Reporting Search, given the same keywords.
 
 <img src="https://media.holistics.io/9dd8c586-docs-content-endorsement-indicator.png" alt = "Endorsement indicator" />
 
@@ -21,14 +21,14 @@ Once a tag is marked as endorsed, all objects associated with that tag will have
 
 ### Set up
 
-Content Endorsement uses Holistics's [**tagging system**](/docs/find-organize/tags): A tag is designated as an endorsed tag. Any object with this tag will be marked as endorsed. To set up:
+Content Endorsement uses Holistics's [**tagging system**](/docs/find-organize/tags). A tag is designated as an endorsed tag. Any object with this tag will be marked as endorsed. To set up:
 - [Create a tag](/docs/find-organize/tags#create-tags)
 - Go to **Admin Settings > Endorsement & Archive** and select your tag as the **Endorsed tag**
 
 <img src="https://media.holistics.io/e446d04e-docs-content-endorsement-configure-endorsement.png" alt = "Configure endorsed tag" />
 
 ### Endorse an object
-Analysts and admins can archive an object by adding the archive tag to it.
+Analysts and admins can endorse an object by adding the endorsed tag to it.
 
 <VideoPlayer src="https://media.holistics.io/89b19b57-docs-content-endorsement-endorsing-an-item.mp4" autoplay loop muted />
 
@@ -43,8 +43,8 @@ When you delete an endorsed tag from the `tags.aml` file, it is permanently remo
 - All items that had this tag will lose both the tag itself and its **✅** endorsement icon.
 - Your system will no longer have an active endorsed tag. To re-establish endorsement, you will need to designate another existing tag as endorsed.
 
-#### 3. Why can't I archive/unarchive on Reporting?
-To archive/unarchive on Reporting, ensure that:
+#### 3. Why can't I endorse/unendorse on Reporting?
+To endorse/unendorse on Reporting, ensure that:
 - You are an analyst or admin
 - You have the **Edit** permission on the object
 - Your organization has **Edit on Reporting** enabled

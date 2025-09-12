@@ -13,7 +13,7 @@ toc_max_heading_level: 3
 
 
 ## Set up
-Content Archiving uses Holistics's [**tagging system**](/docs/find-organize/tags): A tag is designated as an archive tag. Any object with this tag will be marked as archived. To set up:
+Content Archiving uses Holistics's [**tagging system**](/docs/find-organize/tags). A tag is designated as an archive tag. Any object with this tag will be marked as archived. To set up:
 - [Create a tag](/docs/find-organize/tags#create-tags)
 - Go to **Admin Settings > Endorsement & Archive** and select your tag as the **Archive tag**
 
@@ -28,7 +28,7 @@ Analysts and admins can archive an object by adding the archive tag to it.
 Once an object is archived:
 
   - Data schedules and alerts are paused. They’ll resume automatically when the item is unarchived.
-  - Shareable and embedded links continue working.
+  - Shareable and embedded links continue working as usual.
   - Auto-run for dashboards is disabled.
 
 ### Supported objects
@@ -47,14 +47,14 @@ Admins and analysts can manage all archived objects through a dedicated **Archiv
 <br/>
 
 :::info
-Since the Archive feature is powered by the tagging system, you can also view all associated objects with the archive tag in the `tags.aml` file. 
+Since the Archive feature is powered by the tagging system, you can also view all associated objects with the archive tag in the `tags.aml` file on **Development**.
 :::
 
 
 ### Unarchiving items
 You can unarchive an object by removing the archive tag from it, or clicking the **Unarchive** button.
 
-Unarchiving an item automatically shows it back to its original location and removes it from the **Archive** page. Then, all automated features (auto-run, schedules, alerts) will be restored to their initial status. 
+Unarchiving an item automatically make it visible in its original location and removes it from the **Archive** page. Then, all automated features (auto-run, schedules, alerts) will be restored to their initial status.
 
 ### Deleting archived items
 
