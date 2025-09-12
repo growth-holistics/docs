@@ -31,7 +31,7 @@ Once an object is archived:
   - Shareable and embedded links continue working as usual.
   - Auto-run for dashboards is disabled.
 
-### Supported objects
+#### Supported objects
 - Dashboard
 - Dataset
 - Data model
@@ -70,12 +70,9 @@ Items that haven't been viewed in the past 30 days will be recommended for archi
 
 <VideoPlayer src="https://media.holistics.io/82a9cf1a-docs-archive-recommendation-demo.mp4" autoplay loop muted />
 
-### Supported objects
-- Dashboard: no views on Reporting in the last 30+ days
-- Dataset _(to be supported)_
-- Data model _(to be supported)_
-- Widget _(to be supported)_
-- Field _(to be supported)_
+:::info
+Currently, we only support recommending dashboards with no views in the last 30+ days.
+:::
 
 ## FAQs
 
