@@ -33,7 +33,7 @@ Key characteristics:
 ### Create tags
 
 :::tip
-We provide a quick start to create a default tag list and configure two special tags ([endorsed](/docs/find-organize/content-endorsement)/[archived](/docs/find-organize/archive)) for you. Follow the tutorial [here](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system).
+We provide a quick start to set up with our recommended tag list and configure two special tags ([endorsed](/docs/find-organize/content-endorsement)/[archived](/docs/find-organize/archive)) for you. Follow the tutorial [here](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system).
 :::
 
 You can create tags in two ways:
@@ -43,7 +43,7 @@ You can create tags in two ways:
     - Create, view, edit (name, description, and color), and delete tags
     - Manage all data models, datasets, and dashboards associated with a specific tag
     
-- **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
+- **Directly on objects:** Create tag by adding them directly to objects without pre-defining them.
 
 <VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
 
@@ -152,14 +152,17 @@ Tagging System is available exclusively on **Holistics version 4.0**. Please ens
 If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration).
 
 #### 2. How to set up your tagging system?
-**Auto setup**: As an admin, go to Development, open any object file, use auto setup, and then publish your changes.
+**Option 1: Auto setup** _(Available to admins without the `tags.aml` file)_
+- Go to Development, open any object file
+- Select **Set up for me** to automatically apply our recommended tag list and configure two special tags ([endorsed](/docs/find-organize/content-endorsement)/[archived](/docs/find-organize/archive)). 
+- Publish to save your changes
 
 <VideoPlayer src="https://media.holistics.io/e1ce9f9b-quick-set-up.mp4" autoplay loop muted />
 
-**Manual setup:**
-- As an admin/analyst, go to Development
-- Find your `tags.aml` file in **settings** folder or create it yourself
+**Option 2: Manual setup** _(Available to analysts and admins)_
+- Go to Development, find your `tags.aml` file in **settings** folder or create it yourself
 - Copy our recommended list of tags into your `tags.aml` file
+- Publish to save your changes
 
 <Tabs defaultValue="1.0"
 values={[
