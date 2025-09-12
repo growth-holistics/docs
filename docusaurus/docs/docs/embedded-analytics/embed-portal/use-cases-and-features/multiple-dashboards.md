@@ -97,8 +97,8 @@ const embed_payload = {
   object_name: 'analytics_hub',
   object_type: 'EmbedPortal',
   user_attributes: {
-    company_id: user.company_id,
-    region: user.region,
+    company_id: [user.company_id],
+    region: [user.region],
   }
 };
 
