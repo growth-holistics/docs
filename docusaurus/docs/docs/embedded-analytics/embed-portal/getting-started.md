@@ -53,13 +53,25 @@ EmbedPortal sales_portal { // object with a unique name
 
 #### Choosing What to Embed
 
-**Dashboards**: Deliver instant, actionable insights through pre-built reports—no configuration required.
+- **Dashboards**: Deliver instant, actionable insights through pre-built reports—no configuration required.
 
-**Datasets**: Enable powerful data exploration—let users slice and dice data to create custom visualizations on demand.
+- **Datasets**: Enable powerful data exploration—let users slice and dice data to create custom visualizations on demand.
+
+#### Preview in development
+
+You can preview your embed portal before publishing to production by navigating to the **Preview** tab. It helps you validate changes, catch errors, and test configurations in development.
+
+<VideoPlayer 
+  src="https://media.holistics.io/932dc39e-Preview-Embed-Portal-in-Development.**mp4**"
+  poster="https://media.holistics.io/939271d6-preview-embed-portal-in-development.png"
+  title="Preview Embed Portal in Development"
+  autoPlay={false}
+/>
+
 
 #### Publish to production
 
-Once you've defined your Embed Portal in the `.embed.aml` file, you need to publish it to make it available for embedding.
+Once you're satisfied with the preview, publish your portal to make it available for embedding.
 
 For more information, please refer to [**publishing to production**](/docs/development/dev-prod-mode#publishing-to-production-go-live)
 
