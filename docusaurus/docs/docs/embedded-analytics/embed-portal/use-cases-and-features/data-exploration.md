@@ -88,7 +88,7 @@ embed_payload = {
   object_name: 'interactive_portal',
   object_type: 'EmbedPortal',
   user_attributes: {
-    company_id: user.company_id,  // User only sees their company's data
+    company_id: [user.company_id],  // User only sees their company's data
   }
 };
 ```
