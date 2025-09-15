@@ -25,7 +25,7 @@ This approach allows you to create a single embed portal that serves multiple us
 
 ## How to set up row-level permission in embed portal
 
-**The Permission Flow:**
+Follow these four steps to configure row-level permissions that control which data each user can access:
 1. **Define user attributes** in Holistics (e.g., `region`, `company_id`)
 2. **Set up permissions** in your dataset to match these attributes with specific fields
 3. **Portal Permission Settings (optional)** - Set default user attributes for all users
@@ -84,6 +84,8 @@ EmbedPortal customer_analytics {
 ```
 
 ### 4. Passing user attributes from the backend via the embed payload
+
+When generating embed tokens, include user-specific attribute values to enforce the row-level permissions you've configured.
 
 ```jsx
 // Basic embed payload
