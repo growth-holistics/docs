@@ -12,9 +12,7 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 Holistics supports setting data permissions via row-level permissions to control which data users can access in your embed portals.
 
-<figure class='video-container'>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/YAVjnzsRDxU?si=EoxEUdO9IlzxRmT2&autoplay=1&mute=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
+<img alt="embed portal getting started" title="Embed Portal Getting Started" src="https://media.holistics.io/2e1033af-embed-portal-data-permission.png" />
 
 **Row-level permissions have two key parts:**
 
@@ -32,6 +30,11 @@ This approach allows you to create a single embed portal that serves multiple us
 2. **Set up permissions** in your dataset to match these attributes with specific fields
 3. **Portal Permission Settings (optional)** - Set default user attributes for all users
 4. **Pass user attribute values** from your backend in the embed payload
+
+<figure class='video-container'>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/YAVjnzsRDxU?si=EoxEUdO9IlzxRmT2&mute=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
 
 ### 1. Define User Attributes First
 
