@@ -97,7 +97,7 @@ const embed_payload = {
 };
 ```
 
-Now this embed portal will show rows which have: `orders.region` is `US` and `orders.company_id` is 456
+Now this embed portal will show rows which have: `orders.region` is `US` and `orders.company_id` is `456`
 
 ### Bypassing Permissions with `__ALL__`
 
