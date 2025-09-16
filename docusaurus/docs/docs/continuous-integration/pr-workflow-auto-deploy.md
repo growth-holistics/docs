@@ -42,7 +42,7 @@ The setup process depends on your Git provider. Each provider has specific requi
 
 Both workflows provide the same core functionality - enforcing code review before production deployment - but use different terminology and authentication methods based on your Git provider.
 
-## Using the PR/MR Workflow
+## Using the PR Workflow
 
 After setting up the workflow for your Git provider, the process is the same regardless of whether you use GitHub or GitLab:
 
