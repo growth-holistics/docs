@@ -582,7 +582,6 @@ const sidebars = {
           label: "Validation / Testing",
           items: [
             { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
-            { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review" },
           ]
         },
         {

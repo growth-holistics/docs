@@ -9,7 +9,7 @@ GitLab integration for the MR Workflow is currently in development. The instruct
 
 ## Introduction
 
-This guide walks you through setting up the Merge Request (MR) Workflow in Holistics for GitLab repositories. The MR Workflow ensures all changes go through proper code review before reaching production, maintaining code quality and preventing errors.
+This guide walks you through setting up the Merge Request (MR) Workflow in Holistics for GitLab repositories.
 
 ## How to set up
 
@@ -84,40 +84,9 @@ If your GitLab group has disabled personal access tokens, you'll need to use a p
 
 </div>
 
-### Configure MR requirements
+### Step 3: Configure MR required or optional
 
-As an admin, you can control whether Merge Requests are mandatory for all changes or optional. This flexibility helps teams balance code review requirements with the need for quick fixes.
-
-#### How it works
-
-1. **Default behavior**: By default, MR is **not required**. Users can publish changes directly from Development to Production without creating a Merge Request.
-
-2. **Enabling MR requirement**: When you toggle on "Require PR for all changes", every change must go through a Merge Request before it can be published to production. This ensures all code modifications are reviewed before going live.
-
-#### Configuration steps
-
-1. Navigate to **Settings** > **Project Settings** > **Git Integration**
-2. Under the MR Workflow section, locate the **"Require MR for all changes"** toggle
-3. Toggle it **ON** to require MRs for every change, or leave it **OFF** to allow direct publishing
-
-#### Impact on workflow
-
-**When MR is NOT required (default)**:
-- Users can publish changes directly using the "Publish" button
-- Suitable for teams that trust analysts to make small, low-risk changes
-- Faster deployment for urgent fixes
-
-**When MR is required**:
-- The "Publish" button is disabled
-- Users must create a MR for every change, regardless of size
-- All changes go through review process
-- Better for teams requiring strict change control
-
-:::tip Choosing the right setting
-Consider your team's needs:
-- **Require MRs**: Best for teams with compliance requirements or those wanting strict review processes
-- **Keep optional**: Suitable for experienced teams who can judge when reviews are needed
-:::
+Admin can control whether Merge Requests are mandatory or optional for all changes. For detailed configuration instructions, see [Configure PR/MR Requirements](/docs/continuous-integration/pr-workflow-auto-deploy#configure-prmr-required-or-optional) in the main workflow documentation.
 
 ## Using the MR Workflow
 
@@ -127,7 +96,7 @@ Once configured, the MR workflow in GitLab works similarly to the GitHub PR work
 2. **Track status**: Holistics displays the MR status and updates it automatically
 3. **Auto-publish**: When merged to master, changes publish to production automatically
 
-For detailed usage instructions, see [Using the PR/MR Workflow](/docs/continuous-integration/pr-workflow-auto-deploy#using-the-prmr-workflow). 
+For detailed usage instructions, see [Using the PR/MR Workflow](/docs/continuous-integration/pr-workflow-auto-deploy#using-the-pr-workflow). 
 
 ## Best Practices and Additional Tips
 

@@ -1433,3 +1433,7 @@ redirects:
   # 20 Aug 2025: AI DevEx -> Enriching Context
   - src: /docs/ai/ai-devex
     dst: /docs/ai/enriching-context
+
+  # Aug 20, 2025: Redirect to the correct external git doc
+  - src: /docs/git-version-control/code-review
+    dst: /docs/continuous-integration/pr-workflow-auto-deploy

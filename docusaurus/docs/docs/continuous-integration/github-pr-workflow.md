@@ -5,7 +5,7 @@ description: "Learn how to setup Pull Request Workflow for GitHub in Holistics"
 
 ## Introduction
 
-This guide walks you through setting up the Pull Request (PR) Workflow in Holistics for GitHub repositories. The PR Workflow enforces code review practices by requiring all changes to go through pull requests before reaching production.
+This guide walks you through setting up the Pull Request (PR) Workflow in Holistics for GitHub repositories.
 
 ## How to set up
 
@@ -97,42 +97,9 @@ After pasting the token in Holistics, you may need to wait for approval before t
 
 </div>
 
-### Set up PR is required or optional
+### Step 3: Configure PR required or optional
 
-Admin can control whether Pull Requests are mandatory for all changes or if analysts can publish small changes directly. This gives teams flexibility to balance between strict code review processes and allowing quick fixes.
-
-#### How it works
-
-1. **Default behavior**: By default, PR is **not required**. Users can publish changes directly from Development to Production without creating a Pull Request.
-    ![Enable PR requirement toggle off](https://media.holistics.io/b3b0f335-non-required-pr.png)
-
-2. **Enabling PR requirement**: When you toggle on "Require PR for all changes", every change must go through a Pull Request before it can be published to production. This ensures all code modifications are reviewed before going live.
-    ![Enable PR requirement toggle on](https://media.holistics.io/f5f18201-reuqired-pr.png)
-
-#### Configuration steps
-
-1. Navigate to **Settings** > **Project Settings** > **Git Integration**
-2. Under the PR Workflow section, locate the **"Require PR for all changes"** toggle
-3. Toggle it **ON** to require PRs for every change, or leave it **OFF** to allow direct publishing
-
-#### Impact on workflow
-
-**When PR is NOT required (default)**:
-- Users can publish changes directly using the "Publish" button
-- Suitable for teams that trust analysts to make small, low-risk changes
-- Faster deployment for urgent fixes
-
-**When PR is required**:
-- The "Publish" button is disabled
-- Users must create a PR for every change, regardless of size
-- All changes go through review process
-- Better for teams requiring strict change control
-
-:::tip Best Practice
-Consider your team's needs when deciding whether to require PRs:
-- **Require PRs** if you have strict compliance requirements or want to ensure all changes are reviewed
-- **Keep optional** if you trust your team to use PRs for significant changes while allowing quick fixes to go through directly
-:::
+Admin can control whether Pull Requests are mandatory or optional for all changes. For detailed configuration instructions, see [Configure PR/MR Requirements](/docs/continuous-integration/pr-workflow-auto-deploy#configure-prmr-required-or-optional) in the main workflow documentation.
 
 ## Using the PR Workflow
 
@@ -144,7 +111,7 @@ Once configured, you can start using the PR workflow to manage code changes:
 
 3. **Auto-publish on merge**: When your PR is approved and merged to master, Holistics automatically publishes changes to production. No manual intervention needed.
 
-For more details about the overall workflow, see [Pull Request Workflow in Holistics](/docs/continuous-integration/pr-workflow-auto-deploy#using-the-prmr-workflow). 
+For more details about the overall workflow, see [Pull Request Workflow in Holistics](/docs/continuous-integration/pr-workflow-auto-deploy#using-the-pr-workflow). 
 
 ## Best Practices and Additional Tips
 

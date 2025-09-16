@@ -5,8 +5,8 @@ description: "Learn how to setup PR Workflow in Holistics"
 
 :::info Beta Feature
 The PR/MR Workflow is currently in beta:
-- **GitHub**: Fully available
-- **GitLab**: Coming soon
+- ✅ [**GitHub**](/docs/continuous-integration/github-pr-workflow): Fully available 
+- ⌛ [**GitLab**](/docs/continuous-integration/gitlab-mr-workflow): Coming soon 
 :::
 
 ## Introduction
@@ -65,10 +65,39 @@ After setting up the workflow for your Git provider, the process is the same reg
 - If auto-publish fails, use the **Publish** button in Holistics to retry manually
 - For custom publish logic (e.g., avoiding weekend deployments), use our [Publish API](/docs/continuous-integration/auto-publish)
 
-### Workflow flexibility
+## Configure PR/MR required or optional
 
-Admins can configure whether PRs/MRs are:
-- **Optional** (default): Allow direct publishing for quick fixes while encouraging PRs/MRs for major changes
-- **Required**: Enforce code review for every change, ensuring all modifications are reviewed
+Admin can control whether Pull/Merge Requests are mandatory for all changes or optional, giving teams flexibility to balance code review requirements with the need for quick fixes.
 
-This setting is configured in **Settings > Project Settings > Git Integration**.
+### How it works
+
+1. **Default behavior**: By default, PR/MR is **not required**. Users can publish changes directly from Development to Production without creating a Pull/Merge Request.
+   ![Enable PR requirement toggle off](https://media.holistics.io/b3b0f335-non-required-pr.png)
+
+2. **Enabling PR/MR requirement**: When you toggle on "Require PR for all changes", every change must go through a Pull/Merge Request before it can be published to production. This ensures all code modifications are reviewed before going live.
+   ![Enable PR requirement toggle on](https://media.holistics.io/f5f18201-reuqired-pr.png)
+
+### Configuration steps
+
+1. Navigate to **Settings > Project Settings > Git Integration**
+2. Under the PR/MR Workflow section, locate the **"Require PR for all changes"** toggle
+3. Toggle it **ON** to require PRs/MRs for every change, or leave it **OFF** to allow direct publishing
+
+### Impact on workflow
+
+**When PR/MR is NOT required (default)**:
+- Users can publish changes directly using the "Publish" button
+- Suitable for teams that trust analysts to make small, low-risk changes
+- Faster deployment for urgent fixes
+
+**When PR/MR is required**:
+- The "Publish" button is disabled
+- Users must create a PR/MR for every change, regardless of size
+- All changes go through review process
+- Better for teams requiring strict change control
+
+:::tip Choosing the right setting
+Consider your team's needs:
+- **Require PRs/MRs**: Best for teams with compliance requirements or those wanting strict review processes
+- **Keep optional**: Suitable for experienced teams who can judge when reviews are needed
+:::
