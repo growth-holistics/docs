@@ -87,7 +87,7 @@ If your GitLab group has disabled personal access tokens, you'll need to use a p
 
 ### Step 3: Configure MR required or optional
 
-Admin can control whether Merge Requests are mandatory or optional for all changes. For detailed configuration instructions, see [Configure PR/MR Requirements](/docs/continuous-integration/pr-workflow-auto-deploy#configure-prmr-required-or-optional) in the main workflow documentation.
+Admin can control whether Merge Requests are mandatory or optional for all changes. For detailed configuration instructions, see [**configure MR workflow required or optional**](/docs/continuous-integration/pr-workflow-auto-deploy#configure-pr-workflow-required-or-optional) in the main workflow documentation.
 
 ## Using the MR Workflow
 
@@ -121,6 +121,7 @@ Standardize your merge request process with templates:
    - If no default template exists, Holistics selects one randomly
    - With only one template, it's used regardless of name
    - Users can manually switch templates when creating MRs
+   - If there are no templates defined, Holistics will auto fill in our default template when creating merge request.
 
 For template syntax and examples, see [GitLab's template documentation](https://docs.gitlab.com/user/project/description_templates/#create-a-merge-request-template).
 

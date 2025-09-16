@@ -99,7 +99,7 @@ After pasting the token in Holistics, you may need to wait for approval before t
 
 ### Step 3: Configure PR required or optional
 
-Admin can control whether Pull Requests are mandatory or optional for all changes. For detailed configuration instructions, see [Configure PR/MR Requirements](/docs/continuous-integration/pr-workflow-auto-deploy#configure-prmr-required-or-optional) in the main workflow documentation.
+Admin can control whether Pull Requests are mandatory or optional for all changes. For detailed configuration instructions, see [**configure PR workflow required or optional**](/docs/continuous-integration/pr-workflow-auto-deploy#configure-pr-workflow-required-or-optional) in the main workflow documentation.
 
 ## Using the PR Workflow
 

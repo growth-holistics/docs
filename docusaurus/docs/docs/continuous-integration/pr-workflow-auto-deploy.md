@@ -65,7 +65,7 @@ After setting up the workflow for your Git provider, the process is the same reg
 - If auto-publish fails, use the **Publish** button in Holistics to retry manually
 - For custom publish logic (e.g., avoiding weekend deployments), use our [Publish API](/docs/continuous-integration/auto-publish)
 
-## Configure PR/MR required or optional
+## Configure PR workflow required or optional
 
 Admin can control whether Pull/Merge Requests are mandatory for all changes or optional, giving teams flexibility to balance code review requirements with the need for quick fixes.
 
