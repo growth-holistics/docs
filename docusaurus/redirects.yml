@@ -1428,7 +1428,7 @@ redirects:
   - src: /docs/ai/ai-devex
     dst: /docs/ai/enriching-context
 
-  # Sept 16, 2025: Redirect to the new drill down doc
+  # Sept 16, 2025: Redirect to the new drill down doc + PR workflow redirect
   - src: /docs/interactions/break-down
     dst: /docs/interactions/drill-down
   - src: /docs/interactions/dynamic-dimension
