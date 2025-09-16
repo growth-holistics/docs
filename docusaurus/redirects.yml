@@ -1356,12 +1356,6 @@ redirects:
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
     dst: /docs/create-a-dashboard
 
-  # Jun 17, 2025: Redirect to the new break down doc
-  - src: /docs/interactions/drill-down
-    dst: /docs/interactions/break-down
-  - src: /docs/interactions/dynamic-dimension
-    dst: /docs/interactions/break-down
-
   # Jun 17, 2025: Redirect to the correct create data exploration dashboard doc
   - src: /docs/create-data-exploration-dashboard
     dst: /docs/dashboards/create-from-exploration
@@ -1434,6 +1428,10 @@ redirects:
   - src: /docs/ai/ai-devex
     dst: /docs/ai/enriching-context
 
-  # Aug 20, 2025: Redirect to the correct external git doc
+  # Sept 16, 2025: Redirect to the new drill down doc
+  - src: /docs/interactions/break-down
+    dst: /docs/interactions/drill-down
+  - src: /docs/interactions/dynamic-dimension
+    dst: /docs/interactions/drill-down
   - src: /docs/git-version-control/code-review
     dst: /docs/continuous-integration/pr-workflow-auto-deploy
