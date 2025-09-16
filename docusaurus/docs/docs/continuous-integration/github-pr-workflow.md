@@ -5,7 +5,7 @@ description: "Learn how to setup Pull Request Workflow for GitHub in Holistics"
 
 ## Introduction
 
-This guide will show you show to set up Pull Request Workflow in Holistics (specifically for GitHub)
+This guide walks you through setting up the Pull Request (PR) Workflow in Holistics for GitHub repositories. The PR Workflow enforces code review practices by requiring all changes to go through pull requests before reaching production.
 
 ## How to set up
 
@@ -136,7 +136,15 @@ Consider your team's needs when deciding whether to require PRs:
 
 ## Using the PR Workflow
 
-After successfully configuring the PR workflow, you can now use it. Please refer to [using PR workflow](/docs/continuous-integration/pr-workflow-auto-deploy#using-the-pr-workflow) for more details. 
+Once configured, you can start using the PR workflow to manage code changes:
+
+1. **Create a PR**: After committing changes in Development, click **Create PR** in the top-right corner. This opens GitHub with a pre-filled pull request for your branch.
+
+2. **Track PR status**: Holistics displays your PR status (Open, Closed, Merged) directly in the workspace. Continue making commits - they'll automatically update the existing PR.
+
+3. **Auto-publish on merge**: When your PR is approved and merged to master, Holistics automatically publishes changes to production. No manual intervention needed.
+
+For more details about the overall workflow, see [Pull Request Workflow in Holistics](/docs/continuous-integration/pr-workflow-auto-deploy#using-the-prmr-workflow). 
 
 ## Best Practices and Additional Tips
 

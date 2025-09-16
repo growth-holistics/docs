@@ -3,40 +3,44 @@ title: "Set up Merge Request Workflow (for GitLab)"
 description: "Learn how to setup Merge Request Workflow for GitLab in Holistics"
 ---
 
-:::warning Coming Soon
-This feature is under development and will be released soon!
+:::warning Comming soon
+GitLab integration for the MR Workflow is currently in development. The instructions below are for preview purposes and will be fully available soon.
 :::
 
 ## Introduction
 
-This guide will show you show to set up Merge Request Workflow in Holistics (specifically for GitLab)
+This guide walks you through setting up the Merge Request (MR) Workflow in Holistics for GitLab repositories. The MR Workflow ensures all changes go through proper code review before reaching production, maintaining code quality and preventing errors.
 
 ## How to set up
 
-:::info Notes
+:::info How it works
 Holistics uses a **GitLab Access Token** to:
 - Create Merge Requests in your repository
 - Monitor MR status (open, closed, or merged)
-- Enable necessary actions based on MR status (for e.g., auto trigger publish when the PR is merged to `master` branch)
+- Automatically publish changes when MRs are merged to the `master` branch
 :::
 
 ### Prerequisites
 
-- You must be maintainer/owner of this repository or GitLab administrator.
-- Personal access token has been enabled by your administrator/group owner.
-- For self-hosted GitLab behind a firewall, whitelist [Holistics IP addresses](/docs/data-centers#whitelist-holistics-data-center-ip-addresses).
+Before setting up the MR workflow, ensure you have:
 
-### Step 1: Enable MR workflow for your organization 
+- **Repository permissions**: Maintainer or owner role in the GitLab repository
+- **Token permissions**: Your GitLab administrator has enabled personal access tokens
+- **Network access**: For self-hosted GitLab, [Holistics IP addresses are whitelisted](/docs/data-centers#whitelist-holistics-data-center-ip-addresses)
+- **Git connection**: Your GitLab repository is already [connected to Holistics](/docs/git-version-control/external-git)
 
-1. Navigate to **Settings** > **Project Settings** > **Enable PR Workflow**.
-2. Toggle on **Enable PR Workflow** button.
-3. You will then be prompted to add the **GitLab Access Token**.
+### Step 1: Enable MR workflow in Holistics
+
+1. Navigate to **Settings** > **Project Settings** > **Git Integration**
+2. Toggle on **Enable MR Workflow**
+3. You'll be prompted to add a GitLab Access Token
 
 ### Step 2: Create GitLab access token
 
-You can use either **Project access token** or **Personal access token**
-* **Project access token**:  
-* **Personal access token**: 
+Choose the appropriate token type for your needs:
+
+- **Project access token (Recommended)**: Scoped to a specific repository, more secure for production use
+- **Personal access token**: Tied to your user account, works across multiple projects but has broader permissions 
 
 <div class="tabs-wrapper-padding">
 
@@ -47,37 +51,42 @@ values={[
 ]}>
 
 <TabItem value="project-at">
-1. Go to [**Project > Settings > Access tokens**](https://docs.gitlab.com/user/project/settings/project_access_tokens/) and create new token
-    * <img alt="" title="" src="https://media.holistics.io/b55896fb-gitlab-project-access-token.png" width="300" height="100" />
-2. **Configure Token settings**:
-    * Fill in name, description for the token
-    * Set an appropriate expiration date (we recommend 90 days)
-    * Select the maintainer/owner role
-    * Select the api scope
-3. Click "**Create project access token**" and copy the token to your clipboard
-4. **Copy the token** and **paste it in the Holistics dialog**
+1. In your GitLab project, go to **Settings > Access tokens**
+    * <img alt="" title="" src="https://media.holistics.io/b55896fb-gitlab-project-access-token.png" width="300" height="100"/>
+2. Click **Add new token** and configure:
+   - **Token name**: `Holistics MR Integration`
+   - **Expiration date**: Set to 90 days (you'll receive warnings before expiry)
+   - **Role**: Select **Maintainer** (required for webhook management)
+   - **Scopes**: Check **api** (required for MR and webhook operations)
+3. Click **Create project access token**
+4. Copy the generated token immediately (it won't be shown again)
+5. Paste the token in the Holistics dialog
 
 </TabItem>
 
 <TabItem value="per-at">
-1. Go to [**Edit profile > Access token > Add new token**](https://docs.gitlab.com/user/profile/personal_access_tokens/) to create new token
-    * ![](https://media.holistics.io/afcddf25-gitlab-pat.png)
-2. **Configure Token settings**:
-    * Set an appropriate expiration date (we recommend **90 days**)
-    * ![](https://media.holistics.io/5339fd25-expiration-date-gitlab.png)
-3. Select **api** scope
-    * ![](https://media.holistics.io/9cc81d26-gitlab-api-scope-pat.png)
-4. Click "**Create token**" and copy the token to your clipboard
-5. **Copy the token** and **paste it in the Holistics dialog**
+1. In GitLab, click your avatar and go to **Edit profile > Access tokens**
+    ![](https://media.holistics.io/afcddf25-gitlab-pat.png)
+2. Click **Add new token** and configure:
+   - **Token name**: `Holistics MR Integration`
+   - **Expiration date**: Set to 90 days (you'll receive warnings before expiry)
+   - **Scopes**: Check **api** (required for MR and webhook operations)
+3. Click **Create personal access token**
+4. Copy the generated token immediately (it won't be shown again)
+5. Paste the token in the Holistics dialog
+
+:::caution GitLab Group Restrictions
+If your GitLab group has disabled personal access tokens, you'll need to use a project access token instead or contact your GitLab administrator.
+:::
 </TabItem>
 
 </Tabs>
 
 </div>
 
-### Set up MR is required or optional
+### Configure MR requirements
 
-Admin can control whether Merge Requests are mandatory for all changes or if analysts can publish small changes directly. This gives teams flexibility to balance between strict code review processes and allowing quick fixes.
+As an admin, you can control whether Merge Requests are mandatory for all changes or optional. This flexibility helps teams balance code review requirements with the need for quick fixes.
 
 #### How it works
 
@@ -88,7 +97,7 @@ Admin can control whether Merge Requests are mandatory for all changes or if ana
 #### Configuration steps
 
 1. Navigate to **Settings** > **Project Settings** > **Git Integration**
-2. Under the PR Workflow section, locate the **"Require MR for all changes"** toggle
+2. Under the MR Workflow section, locate the **"Require MR for all changes"** toggle
 3. Toggle it **ON** to require MRs for every change, or leave it **OFF** to allow direct publishing
 
 #### Impact on workflow
@@ -104,23 +113,53 @@ Admin can control whether Merge Requests are mandatory for all changes or if ana
 - All changes go through review process
 - Better for teams requiring strict change control
 
-:::tip Best Practice
-Consider your team's needs when deciding whether to require PRs:
-- **Require MR** if you have strict compliance requirements or want to ensure all changes are reviewed
-- **Keep optional** if you trust your team to use PRs for significant changes while allowing quick fixes to go through directly
+:::tip Choosing the right setting
+Consider your team's needs:
+- **Require MRs**: Best for teams with compliance requirements or those wanting strict review processes
+- **Keep optional**: Suitable for experienced teams who can judge when reviews are needed
 :::
 
 ## Using the MR Workflow
 
-After successfully configuring the MR workflow, you can now use it. Please refer to [using PR workflow](/docs/continuous-integration/pr-workflow-auto-deploy#using-the-pr-workflow) for more details. 
+Once configured, the MR workflow in GitLab works similarly to the GitHub PR workflow:
+
+1. **Create MR**: Make changes in Development, commit, and click **Create MR** to open GitLab
+2. **Track status**: Holistics displays the MR status and updates it automatically
+3. **Auto-publish**: When merged to master, changes publish to production automatically
+
+For detailed usage instructions, see [Using the PR/MR Workflow](/docs/continuous-integration/pr-workflow-auto-deploy#using-the-prmr-workflow). 
 
 ## Best Practices and Additional Tips
 
-### Customize PR templates
-- define the MR templates inside your project, under `.gitlab/merge_request_templates/mytemplate.md` where `mytemplate` is the name of your merge request template
-- details can be found here: https://docs.gitlab.com/user/project/description_templates/#create-a-merge-request-template
-- you can create as many templates as you want
-- by default, when creating MR from Holistics, Holistics will 
-    - choose the template file with the name `default_template.md`
-    - if we cannot find the file with that name, we will select a random one as the template (you can always manually switch template file when creating MR)
-    - if there are only 1 template in the foldet `.gitlab/merge_request_templates/`, we will set that template (regardless of its name)
+### Customize MR templates
+
+Standardize your merge request process with templates:
+
+1. Create a directory `.gitlab/merge_request_templates/` in your repository
+2. Add template files with the `.md` extension:
+   ```
+   project-root/
+   └── .gitlab/
+       └── merge_request_templates/
+           ├── default_template.md    # Holistics uses this by default
+           ├── feature.md
+           └── bugfix.md
+   ```
+
+3. Template selection behavior:
+   - Holistics automatically uses `default_template.md` if it exists
+   - If no default template exists, Holistics selects one randomly
+   - With only one template, it's used regardless of name
+   - Users can manually switch templates when creating MRs
+
+For template syntax and examples, see [GitLab's template documentation](https://docs.gitlab.com/user/project/description_templates/#create-a-merge-request-template).
+
+### Set up branch protection
+
+Protect your master branch to enforce the MR workflow:
+
+1. Go to **Project Settings > Repository > Protected branches**
+2. Configure protection for the `master` branch:
+   - **Allowed to merge**: Maintainers only
+   - **Allowed to push**: No one
+3. This ensures all changes must go through merge requests

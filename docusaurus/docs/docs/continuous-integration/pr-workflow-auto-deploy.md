@@ -3,8 +3,10 @@ title: "Pull Request Workflow in Holistics"
 description: "Learn how to setup PR Workflow in Holistics"
 ---
 
-:::info Open Beta
-PR Workflow is in open beta and currently supports GitHub only
+:::info Beta Feature
+The PR/MR Workflow is currently in beta:
+- **GitHub**: Fully available
+- **GitLab**: Coming soon
 :::
 
 ## Introduction
@@ -33,27 +35,40 @@ This workflow ensures that all production changes go through proper review while
 
 ## How to setup PR Workflow in Holistics
 
-- If you're using GitHub, please refer to [Set up Pull Request Workflow (for GitHub)](/docs/continuous-integration/github-pr-workflow)
-- If you're using GitLab, please refer to [Set up Merge Request Workflow (for GitLab)](/docs/continuous-integration/gitlab-mr-workflow)
+The setup process depends on your Git provider. Each provider has specific requirements for access tokens and permissions:
 
-## Using the PR Workflow
+- **GitHub users**: Follow our [GitHub Pull Request setup guide](/docs/continuous-integration/github-pr-workflow) to configure Personal Access Tokens and enable the workflow
+- **GitLab users**: Check our [GitLab Merge Request setup guide](/docs/continuous-integration/gitlab-mr-workflow) for Project Access Token configuration (coming soon)
 
-Once you have set up the PR workflow, here's how to use it:
+Both workflows provide the same core functionality - enforcing code review before production deployment - but use different terminology and authentication methods based on your Git provider.
 
-### Step 1: Make changes and create a PR
+## Using the PR/MR Workflow
 
-* Make changes to your files in Development Workspace. And then Commit 
-* Click on **Create PR** button in the top right corner
-* After that, you will be redirected to GitHub to create a PR.
-* Once the PR is created, back in Holistics, you will see the PR status has been updated in Holistics with `Open status`.
+After setting up the workflow for your Git provider, the process is the same regardless of whether you use GitHub or GitLab:
 
-### Step 2: Review, update, and approve the PR
+### Step 1: Create a Pull/Merge Request
 
-* Once the PR is created, other people can review your PR and make comments.
-* In the meantime, you can make changes to your PR in Holistics.
+1. Make your changes in the Development Workspace and commit them
+2. Click the **Create PR** button (GitHub) or **Create MR** button (GitLab) in the top right corner
+3. You'll be redirected to your Git provider to complete the PR/MR creation
+4. Return to Holistics to see the PR/MR status tracked as "Open"
 
-### Step 3: Publish the PR
+### Step 2: Collaborate and iterate
 
-* Once the PR is approved and merged to `master` branch, the changes will be published to production automatically.
-* If somehow the Publish process failed, you can try to publish it manually by clicking on **Publish** button in Holistics.
-* In case you want to customize the Publish logic (for e.g., don't publish to production in weekend), you can use our [Publish API](/docs/continuous-integration/auto-publish) instead of our normal Auto-Publish workflow.
+- Team members can review your changes and leave comments in your Git provider
+- Continue making commits in Holistics - they'll automatically update the existing PR/MR
+- No need to create new PRs/MRs for additional changes
+
+### Step 3: Auto-publish on merge
+
+- Once approved and merged to the `master` branch, changes automatically publish to production
+- If auto-publish fails, use the **Publish** button in Holistics to retry manually
+- For custom publish logic (e.g., avoiding weekend deployments), use our [Publish API](/docs/continuous-integration/auto-publish)
+
+### Workflow flexibility
+
+Admins can configure whether PRs/MRs are:
+- **Optional** (default): Allow direct publishing for quick fixes while encouraging PRs/MRs for major changes
+- **Required**: Enforce code review for every change, ensuring all modifications are reviewed
+
+This setting is configured in **Settings > Project Settings > Git Integration**.
