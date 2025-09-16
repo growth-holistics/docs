@@ -28,6 +28,7 @@ Before setting up the MR workflow, ensure you have:
 - **Token permissions**: Your GitLab administrator has enabled personal access tokens
 - **Network access**: For self-hosted GitLab, [Holistics IP addresses are whitelisted](/docs/data-centers#whitelist-holistics-data-center-ip-addresses)
 - **Git connection**: Your GitLab repository is already [connected to Holistics](/docs/git-version-control/external-git)
+- **GitLab version**: Your [GitLab version](https://docs.gitlab.com/user/version/) must be 17.0 or higher
 
 ### Step 1: Enable MR workflow in Holistics
 
@@ -135,25 +136,21 @@ Protect your master branch to enforce the MR workflow:
 
 ## Troubleshooting Common Issues {#common-issues}
 
-### `Token validation failed` error
-
-**Most likely cause: Your token expired**
+### Authentication failed
 
 - **Token expiration**:
-    - Access tokens have expiration dates. Verify that the token you are using has not expired.
-        - To check for personal access token expiration. In GitLab, click your **avatar → Edit profile → Access tokens**. This page lists your active tokens and their **expiration date.**
-        - Open the **Group that contains the repository connected to Holistics** → **Settings → Access tokens**. Active tokens (and, on recent versions, **inactive** ones) are listed with their **expiration date**.
-        - Open the **Project connected to Holistics** → **Settings → Access tokens**. Active tokens (and, on recent versions, **inactive** ones) are listed with their **expiration date**.
-    - If the token is not listed by one of the lists above, then it has expired (you can verify this by filtering the **Expired Tokens** on the same page). And you need to create a new one following the same steps and update it for the PR workflow in the Holistics app.
+    - Access tokens have expiration dates. Verify that the token you are using has not expired
+        - To check for personal access token expiration. In GitLab, click your **Avatar → Edit profile → Access tokens**. This page lists your active tokens and their **expiration date**
+        - To check for project access token expiration. Open the **Project connected to Holistics** → **Settings → Access tokens**. Active tokens (and, on recent versions, **inactive** ones) are listed with their **expiration date**
+   - If your token has expired, please create it by following the steps in [this section](/docs/continuous-integration/gitlab-mr-workflow#how-to-set-up)
 - **Permission levels**:
-    - For **Project/Group tokens**: You need the "Maintainer" role or higher
+    - For **Project**: You need the "Maintainer" role or higher
     - For **Personal Access Tokens**: You must have "Maintainer" access or above in the project
-    - Learn more about [roles and permissions](https://docs.gitlab.com/user/permissions/) on GitLab.
+    - Learn more about [roles and permissions](https://docs.gitlab.com/user/permissions/) on GitLab
 - **Token restrictions**:
     - Your GitLab administrator may have disabled Personal Access Tokens organization-wide
     - Your Group Admin might have restricted token usage at the group level
     - Check with your IT team if you suspect this is the case. [Learn more](https://docs.gitlab.com/user/version/)
-- **API version compatibility**: This app requires GitLab version 11.0 or newer (which supports RESTful API v4). [Learn more](https://docs.gitlab.com/user/version/) about how to check the GitLab version.
 
 ### Integration Setup Issues
 
@@ -165,13 +162,13 @@ Protect your master branch to enforce the MR workflow:
 Common causes and fixes:
 
 - **Expired token**: This is the most common issue
-    - Solution: Follow Holistics’ guidance to generate a new token in GitLab and update it in Holistics project settings.
-- **Webhook template changed**: Our app uses a specific webhook format.
+    - Solution: Follow Holistics’ guidance to generate a new token in GitLab and update it in Holistics project settings
+- **Webhook template changed**: Our app uses default webhook format
     - If someone modified the default webhook template, the integration will break
-    - Solution: Restore the default webhook template or contact support for the correct format
-    - [Learn more](https://docs.gitlab.com/user/project/integrations/webhooks/#custom-webhook-template)
+    - Solution: Restore the default webhook template or contact support for the correct format. [Learn more](https://docs.gitlab.com/user/project/integrations/webhooks/#custom-webhook-template)
+   
 - If **a webhook fails so many times**, GitLab will automatically disable it
     - Check the Recent Events in your webhook settings to see why it failed
     - Fix the underlying issue (expired token, network problem, etc.) before re-enabling
     - Re-enable the webhook only after resolving the problem (if no issues on your side, please contact our support at support@holistics.io)
-    - You'll need to manually re-enable it once the issue is fixed. [Learn more](https://docs.gitlab.com/user/project/integrations/webhooks/#re-enable-disabled-webhooks) about how to re-enable it.
+    - You'll need to manually re-enable it once the issue is fixed. [Learn more](https://docs.gitlab.com/user/project/integrations/webhooks/#re-enable-disabled-webhooks) about how to re-enable it
