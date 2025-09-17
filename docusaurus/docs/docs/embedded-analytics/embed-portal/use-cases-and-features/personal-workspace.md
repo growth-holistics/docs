@@ -2,8 +2,8 @@
 title: "Embed portal - Personal workspace"
 sidebar_label: "Personal workspace"
 description: Enable users to save their data exploration results as personal dashboards within your embedded environment
+draft: true
 ---
-
 
 ## Summary
 

@@ -51,7 +51,7 @@ Holistics provides **two distinct approaches** to embedded analytics, each desig
 
 Embed a mini BI application within your application where users can explore data, create dashboards, and collaborate with their teams. Think of it as **embedding an entire BI application** with full self-service capabilities.
 
-**[→ Overview](/docs/embedded-analytics/embed-portal/)** | **[→ Getting Started](/docs/embedded-analytics/embed-portal/getting-started)** | **[→ Use Cases & Features ](/docs/embedded-analytics/embed-portal/use-cases-and-features/multiple-dashboards)**
+**[→ Overview](/docs/embedded-analytics/embed-portal/)** | **[→ Getting Started](/docs/embedded-analytics/embed-portal/getting-started)** | **[→ Interactive Embedding ](/docs/embedded-analytics/embed-portal/interactive-embedding)**
 
 ### 📊 Single Dashboard
 **Quick integration for targeted dashboard embedding**
