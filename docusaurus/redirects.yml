@@ -1356,12 +1356,6 @@ redirects:
   - src: /docs/canvas-dashboard/create-edit-canvas-dashboard/canvas-dashboard-workspace
     dst: /docs/create-a-dashboard
 
-  # Jun 17, 2025: Redirect to the new break down doc
-  - src: /docs/interactions/drill-down
-    dst: /docs/interactions/break-down
-  - src: /docs/interactions/dynamic-dimension
-    dst: /docs/interactions/break-down
-
   # Jun 17, 2025: Redirect to the correct create data exploration dashboard doc
   - src: /docs/create-data-exploration-dashboard
     dst: /docs/dashboards/create-from-exploration
@@ -1430,11 +1424,11 @@ redirects:
   - src: /release-notes/2024-12-closed-beta-dynamic-schema
     dst: /release-notes/2025-06-dynamic-schema
 
-  # 20 Aug 2025: AI DevEx -> Enriching Context
+  # Aug 20, 2025: AI DevEx -> Enriching Context
   - src: /docs/ai/ai-devex
     dst: /docs/ai/enriching-context
 
-  # 12 Sep 2025: Redirect Archive docs (internal structure change)
+  # Sep 12, 2025: Redirect Archive docs (internal structure change)
   - src: /docs/find-organize/archive#high-level-mechanism
     dst: /docs/find-organize/archive#archive-an-object
   - src: /docs/find-organize/archive#create-a-tag
@@ -1450,13 +1444,14 @@ redirects:
   - src: /docs/find-organize/archive#3-why-cant-i-archiveunarchive-on-reporting
     dst: /docs/find-organize/archive#2-why-cant-i-archiveunarchive-on-reporting
 
-  # 17-Sep-2025: Redirect for Dashboard Auto-run (In-app & Public docs)
+  # Sep 16, 2025: Redirect to the new drill down doc + PR workflow redirect
+  - src: /docs/interactions/break-down
+    dst: /docs/interactions/drill-down
+  - src: /docs/interactions/dynamic-dimension
+    dst: /docs/interactions/drill-down
+  - src: /docs/git-version-control/code-review
+    dst: /docs/continuous-integration/pr-workflow-auto-deploy
+
+  # Sep 17, 2025: Redirect for Dashboard Auto-run (In-app & Public docs)
   - src: /docs/canvas-dashboard/interact-with-canvas-dashboard#disable-dashboard-autoruns
     dst: /docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run
-  
-  # - src: /docs/find-organize/content-endorsement#high-level-mechanism
-  #   dst: /docs/find-organize/content-endorsement#endorse-an-object
-  # - src: /docs/find-organize/content-endorsement#create-a-tag
-  #   dst: /docs/find-organize/content-endorsement#set-up
-  # - src: /docs/find-organize/content-endorsement#configure-an-endorsed-tag
-  #   dst: /docs/find-organize/content-endorsement#set-up

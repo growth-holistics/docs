@@ -2,6 +2,7 @@
 title: "Embed portal - Shared workspace"
 sidebar_label: "Shared workspace"
 description: Enable users to share their personal dashboards with teammates and collaborate on team dashboards within their organization, with complete isolation between different organizations
+draft: true
 ---
 
 ## Summary
