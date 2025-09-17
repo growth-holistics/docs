@@ -9,7 +9,7 @@ toc_max_heading_level: 3
 
 ## Search
 
-You can find items across your workspace using keywords, and also narrow down your search results with **Search filters**. These filters let you refine your search by **object types** and by [**tags**](/docs/find-organize/tags).
+**Search** your workspace using keywords (with [endorsed items](/docs/find-organize/content-endorsement) on top) or directly with [tags](/docs/find-organize/tags). To narrow down your search results, use filer by **object types** or by tags, and choose to show or hide [archived items](/docs/find-organize/archive).
 
 <VideoPlayer src="https://media.holistics.io/5d755e0f-docs-search-bookmark-search.mp4" autoplay loop muted />
 
