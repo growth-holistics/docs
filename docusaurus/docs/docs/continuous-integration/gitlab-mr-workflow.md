@@ -116,22 +116,21 @@ Standardize your merge request process with templates:
            └── bugfix.md
    ```
 
+
 3. Template selection behavior:
    - Holistics automatically uses `default_template.md` if it exists
-   - If no default template exists, Holistics selects one randomly
-   - With only one template, it's used regardless of name
-   - Users can manually switch templates when creating MRs
+   - If the folder contains only one template, it will be used regardless of the name
    - If there are no templates defined, Holistics will auto fill in our default template when creating merge request.
 
 For template syntax and examples, see [GitLab's template documentation](https://docs.gitlab.com/user/project/description_templates/#create-a-merge-request-template).
 
 ### Set up branch protection
 
-Protect your master branch to enforce the MR workflow:
+[Protect your master branch](https://docs.gitlab.com/user/project/repository/branches/protected/) to enforce the MR workflow:
 
 1. Go to **Project Settings > Repository > Protected branches**
 2. Configure protection for the `master` branch:
-   - **Allowed to merge**: Maintainers only
+   - **Allowed to merge**: the role(s) you want (usually Maintainers)
    - **Allowed to push**: No one
 3. This ensures all changes must go through merge requests
 
@@ -157,6 +156,10 @@ Protect your master branch to enforce the MR workflow:
 
 - **Whitelist requirements**:
     - If your GitLab instance is behind a firewall, make sure to whitelist our [Holistics IP addresses](https://docs.holistics.io/docs/data-centers#whitelist-holistics-data-center-ip-addresses)
+- **API endpoint & port requirements (HTTPS 443 only)**:
+    - Holistics will setup everything by calling the GitLab REST API over HTTPS on port 443 using the same domain you connected via Git. We do not use custom SSH ports for API traffic.
+    - If previously you used `git@gitlab.dev:2222:holistics/holistics.git` to connect your repository to Holistics
+    - Then Holistics will use this domain: `https://gitlab.dev/api/v4`   (HTTPS on port 443 not 2222) to make API calls
 
 ### Workflow Interruptions
 
