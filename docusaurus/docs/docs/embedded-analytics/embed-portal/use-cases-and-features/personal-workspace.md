@@ -2,8 +2,8 @@
 title: "Embed portal - Personal workspace"
 sidebar_label: "Personal workspace"
 description: Enable users to save their data exploration results as personal dashboards within your embedded environment
+draft: true
 ---
-
 
 ## Summary
 
@@ -63,7 +63,7 @@ const embed_payload = {
     enable_personal_workspace: true,      // Enable personal space
   },
   user_attributes: {
-    company_id: user.company_id,
+    company_id: [user.company_id],
   }
 };
 ```
@@ -98,13 +98,12 @@ function enablePersonalWorkspace(userId, companyId) {
 }
 
 // DO: Use attributes for personal workspace features
-function personalWorkspaceWithAccess(userId, companyId, datasource, region) {
+function personalWorkspaceWithAccess(userId, companyId, region) {
   return {
     embed_user_id: userId,
     embed_org_id: companyId,  // ✅ Maintains secure organizational boundary
     user_attributes: {
-      datasource: datasource,  // ✅ Controls data access for personal dashboards
-      user_region: region  // ✅ Controls regional data access
+      user_region: [region]  // ✅ Controls regional data access
     },
     permissions: {
       enable_personal_workspace: true

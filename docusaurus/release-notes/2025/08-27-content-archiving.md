@@ -1,5 +1,5 @@
 ---
-slug: 2025-08-upcoming-content-archiving
+slug: 2025-08-content-archiving
 date: 2025-08-27
 ---
 

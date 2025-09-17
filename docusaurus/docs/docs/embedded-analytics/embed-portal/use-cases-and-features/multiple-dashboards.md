@@ -2,6 +2,7 @@
 title: "Embed portal - Embedding multiple dashboards"
 sidebar_label: "Embedding multiple dashboards"
 description: Learn how to consolidate multiple dashboard embeds into a single Embed Portal with built-in navigation, eliminating the need to manage separate credentials and custom navigation code for each dashboard.
+draft: true
 ---
 
 ## Summary
@@ -97,8 +98,8 @@ const embed_payload = {
   object_name: 'analytics_hub',
   object_type: 'EmbedPortal',
   user_attributes: {
-    company_id: user.company_id,
-    region: user.region,
+    company_id: [user.company_id],
+    region: [user.region],
   }
 };
 

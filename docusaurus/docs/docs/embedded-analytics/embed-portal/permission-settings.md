@@ -12,9 +12,7 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 Holistics supports setting data permissions via row-level permissions to control which data users can access in your embed portals.
 
-<figure class='video-container'>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/YAVjnzsRDxU?si=EoxEUdO9IlzxRmT2&autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
+<img alt="embed portal data permission" title="Embed Portal Data Permission" src="https://media.holistics.io/2e1033af-embed-portal-data-permission.png" />
 
 **Row-level permissions have two key parts:**
 
@@ -27,11 +25,16 @@ This approach allows you to create a single embed portal that serves multiple us
 
 ## How to set up row-level permission in embed portal
 
-**The Permission Flow:**
+Follow these four steps to configure row-level permissions that control which data each user can access:
 1. **Define user attributes** in Holistics (e.g., `region`, `company_id`)
 2. **Set up permissions** in your dataset to match these attributes with specific fields
 3. **Portal Permission Settings (optional)** - Set default user attributes for all users
 4. **Pass user attribute values** from your backend in the embed payload
+
+<figure class='video-container'>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/YAVjnzsRDxU?si=EoxEUdO9IlzxRmT2&mute=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
 
 ### 1. Define User Attributes First
 
@@ -75,24 +78,26 @@ EmbedPortal customer_analytics {
   ],
   // Optional: Set default user attributes (can be overridden in embed token)
   default_user_attributes {
-    region: 'US'
+    region: ['US']
   }
 }
 ```
 
 ### 4. Passing user attributes from the backend via the embed payload
 
+When generating embed tokens, include user-specific attribute values to enforce the row-level permissions you've configured.
+
 ```jsx
 // Basic embed payload
 const embed_payload = {
   user_attributes: {
-    region: 'US',
-    company_id: 456,
+    region: ['US'],
+    company_id: [456],
   },
 };
 ```
 
-Now this embed portal will show rows which have: `orders.region` is `US` and `orders.company_id` is 456
+Now this embed portal will show rows which have: `orders.region` is `US` and `orders.company_id` is `456`
 
 ### Bypassing Permissions with `__ALL__`
 
@@ -100,10 +105,10 @@ You can bypass specific row-level permissions by setting the user attribute to `
 
 ```jsx
 const embed_payload = {
-    user_attributes: {
-        region: '__ALL__',  // This will let this user view all data regardless of region  
-        company_id: 456,    // Still applies company_id restrictions
-    }
+  user_attributes: {
+    region: '__ALL__',  // This will let this user view all data regardless of region  
+    company_id: [456],    // Still applies company_id restrictions
+  }
 }
 ```
 

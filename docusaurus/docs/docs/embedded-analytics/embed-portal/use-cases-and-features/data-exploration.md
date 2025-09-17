@@ -2,8 +2,8 @@
 title: "Embed portal - Data exploration"
 sidebar_label: "Data exploration"
 description: Transform your embedded analytics from "view-only dashboards" to "interactive data discovery" - users can explore data in dashboards or datasets to uncover insights beyond what's pre-built within the Embed Portal.
+draft: true
 ---
-
 
 ## Summary
 
@@ -88,7 +88,7 @@ embed_payload = {
   object_name: 'interactive_portal',
   object_type: 'EmbedPortal',
   user_attributes: {
-    company_id: user.company_id,  // User only sees their company's data
+    company_id: [user.company_id],  // User only sees their company's data
   }
 };
 ```

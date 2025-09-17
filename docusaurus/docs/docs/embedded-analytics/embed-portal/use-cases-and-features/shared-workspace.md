@@ -2,6 +2,7 @@
 title: "Embed portal - Shared workspace"
 sidebar_label: "Shared workspace"
 description: Enable users to share their personal dashboards with teammates and collaborate on team dashboards within their organization, with complete isolation between different organizations
+draft: true
 ---
 
 ## Summary
@@ -60,7 +61,7 @@ const embed_payload = {
     org_workspace_role: 'editor',         // or 'viewer' or 'no_access'
   },
   user_attributes: {
-    company_id: user.company_id,
+    company_id: [user.company_id],
   }
 };
 ```
@@ -94,9 +95,9 @@ function updateSharedWorkspaceRole(userId, companyId, newRole) {
     embed_user_id: userId,
     embed_org_id: companyId,  // ✅ Same org boundary maintained
     user_attributes: {
-      department: 'analytics',  // ✅ Additional context via attributes
+      department: []'analytics'],  // ✅ Additional context via attributes
     },
-    permissions: { 
+    permissions: {
       enable_personal_workspace: true,
       org_workspace_role: newRole  // ✅ Role change without breaking security
     }

@@ -20,6 +20,7 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 
 - Be conversational, make it sounds like humans instead of AI.
 - Supplement with examples when suitable/necessary.
+- Add brief introductions (1-2 sentences) after section headings to provide context before diving into details.
 
 ## Essential Commands
 
@@ -208,3 +209,12 @@ Github Actions runs 4 jobs on every commit:
 2. **Broken links** - Run link checker before committing
 3. **Search not updating** - Trigger Algolia reindex
 4. **Redirect not working** - Check YAML syntax and rebuild
+
+## Documentation Writing Guidelines
+
+For detailed documentation writing guidelines specific to Holistics, see the local documentation files:
+- `CLAUDE.local.md` - Quick reference and most-used prompts
+- `CLAUDE_DOCS_GUIDE.local.md` - Comprehensive writing guide with voice/tone and templates
+- `DOCUMENTATION_PROMPTS.local.md` - Full prompt library for documentation tasks
+
+Note: These `.local.md` files are git-ignored and won't be committed to the repository.
