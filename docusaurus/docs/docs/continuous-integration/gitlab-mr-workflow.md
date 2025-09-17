@@ -158,9 +158,7 @@ For template syntax and examples, see [GitLab's template documentation](https://
     - If your GitLab instance is behind a firewall, make sure to whitelist our [Holistics IP addresses](https://docs.holistics.io/docs/data-centers#whitelist-holistics-data-center-ip-addresses)
 - **API endpoint & port requirements (HTTPS 443 only)**:
     - Holistics will setup everything by calling the GitLab REST API over HTTPS on port 443 using the same domain you connected via Git. We do not use custom SSH ports for API traffic.
-    - If previously you used `git@gitlab.dev:2222:holistics/holistics.git` to connect your repository to Holistics
-    - Then Holistics will use this domain: `https://gitlab.dev/api/v4`   (HTTPS on port 443 not 2222) to make API calls
-
+    - If previously you used `git@gitlab.dev:2222:holistics/holistics.git` to connect your repository to Holistics. Then Holistics will use this domain: `https://gitlab.dev/api/v4`   (HTTPS on port 443 not 2222) to make API calls
 ### Workflow Interruptions
 
 Common causes and fixes:
