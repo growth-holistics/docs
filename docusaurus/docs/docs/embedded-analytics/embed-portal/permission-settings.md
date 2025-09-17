@@ -12,7 +12,7 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 Holistics supports setting data permissions via row-level permissions to control which data users can access in your embed portals.
 
-<img alt="embed portal getting started" title="Embed Portal Getting Started" src="https://media.holistics.io/2e1033af-embed-portal-data-permission.png" />
+<img alt="embed portal data permission" title="Embed Portal Data Permission" src="https://media.holistics.io/2e1033af-embed-portal-data-permission.png" />
 
 **Row-level permissions have two key parts:**
 
