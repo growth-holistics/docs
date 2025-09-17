@@ -582,7 +582,6 @@ const sidebars = {
           label: "Validation / Testing",
           items: [
             { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
-            { type: "doc", id: "docs/git-version-control/code-review", label: "Code Review" },
           ]
         },
         {
@@ -608,7 +607,16 @@ const sidebars = {
             "docs/continuous-integration/index",
             "docs/continuous-integration/validation-api",
             "docs/continuous-integration/auto-publish",
-            "docs/continuous-integration/pr-workflow-auto-deploy",
+            {
+              type: "category",
+              label: "Pull Request Workflow",
+              link: { type: "doc", id: "docs/continuous-integration/pr-workflow-auto-deploy" },
+              items: [
+                "docs/continuous-integration/pr-workflow-auto-deploy",
+                "docs/continuous-integration/github-pr-workflow",
+                "docs/continuous-integration/gitlab-mr-workflow",
+              ]
+            }
           ]
         },
         {
