@@ -27,8 +27,8 @@ For **dashboards** specifically, once archived:
   - [Shareable links](/docs/delivery/shareable-links) and [embedded links](/docs/delivery/public-embedding) continue working as usual.
 
 ## Set up
-Content Archiving uses Holistics's [tagging system](/docs/find-organize/tags). Admin will designate a tag as **Archived** and used it to mark objects as archived. To setup: 
-  - Go to **Admin Settings > Endorsement & Archive** and select a tag in the **Archive settings** section
+Content Archiving uses Holistics's [tagging system](/docs/find-organize/tags). Admin will designate a tag as **Archive** and used it to mark objects as archived. To setup: 
+  - Go to **Admin Settings > Endorsement & Archive** > **Archive settings**, select a tag
   - If you don't have any tags, follow this guide to [create tags.](/docs/find-organize/tags#create-tags)
 
 <!-- <img src="https://media.holistics.io/2d5a63dc-archive-settings.gif" alt = "Archive Settings" /> -->

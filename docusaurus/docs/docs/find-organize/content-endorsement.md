@@ -21,9 +21,9 @@ Once a tag is marked as endorsed, all objects associated with that tag will have
 
 ### Set up
 
-Content Endorsement uses Holistics's [**tagging system**](/docs/find-organize/tags). A tag is designated as an endorsed tag. Any object with this tag will be marked as endorsed. To set up:
-- [Create a tag](/docs/find-organize/tags#create-tags)
-- Go to **Admin Settings > Endorsement & Archive** and select your tag as the **Endorsed tag**
+Content Endorsement uses Holistics's [tagging system](/docs/find-organize/tags). Admin will designate a tag as **Endorse** and used it to mark objects as endorsed. To setup: 
+  - Go to **Admin Settings > Endorsement & Archive** > **Endorsement settings**, select a tag
+  - If you don't have any tags, follow this guide to [create tags.](/docs/find-organize/tags#create-tags)
 
 <img src="https://media.holistics.io/e446d04e-docs-content-endorsement-configure-endorsement.png" alt = "Configure endorsed tag" />
 
@@ -38,12 +38,7 @@ Analysts and admins can endorse an object by adding the endorsed tag to it.
 This feature is available exclusively on **Holistics version 4.0** (since it’s powered by the tagging system). Please ensure you are using this version. 
 If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration)
 
-#### 2. What would happen when I delete an endorsed tag?
-When you delete an endorsed tag from the `tags.aml` file, it is permanently removed from your system. This leads to:
-- All items that had this tag will lose both the tag itself and its **✅** endorsement icon.
-- Your system will no longer have an active endorsed tag. To re-establish endorsement, you will need to designate another existing tag as endorsed.
-
-#### 3. Why can't I endorse/unendorse on Reporting?
+#### 2. Why can't I endorse/unendorse on Reporting?
 To endorse/unendorse on Reporting, ensure that:
 - You are an analyst or admin
 - You have the **Edit** permission on the object
