@@ -22,18 +22,11 @@ Key characteristics:
 - **Enrich details**: You can make your tags more meaningful and visually distinctive by adding descriptions and colors.
 
 ## How-to
-<!-- 
-:::warning important
-- Changes are only fully applied after they are published to production.
-- To ensure changes propagate across all linked files, **always use the Visual Editor when updating tags**. Updates made through the Code Editor will not automatically apply to related files.
-- `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.
-- We don't recommend deleting the `tags.aml` file, all tags will become [ad hoc tags](/docs/find-organize/tags#ad-hoc-tags).
-::: -->
 
 ### Create tags
 
-:::tip
-We provide a quick start to set up with our recommended tag list and configure two special tags ([endorsed](/docs/find-organize/content-endorsement)/[archived](/docs/find-organize/archive)) for you. Follow the tutorial [here](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system).
+:::tip quick start
+Admin can follow the tutorial [**here**](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to automatically set up the organization tagging system.
 :::
 
 You can create tags in two ways:
@@ -67,7 +60,7 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 
 ## Syntax
 
-**`tags.aml` file**: This file centralized as-code definition of all tags.
+**`tags.aml` file**: This file centralized the as-code definition of all tags.
 
 ```aml {title="settings/tags.aml"}
 // Create a new tag in tags.aml
@@ -152,10 +145,9 @@ Tagging System is available exclusively on **Holistics version 4.0**. Please ens
 If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration).
 
 #### 2. How to set up your tagging system?
-**Option 1: Auto setup** _(Available to admins without the `tags.aml` file)_
-- Go to Development, open any object file
-- Select **Set up for me** to automatically apply our recommended tag list and configure two special tags ([endorsed](/docs/find-organize/content-endorsement)/[archived](/docs/find-organize/archive)). 
-- Publish to save your changes
+**Option 1: Auto setup** _(Only available to admins, and tenants without the `tags.aml` file)_
+
+Admins can automatically set up the organization tagging system with a default tag list and configure the two special tags ([endorse](/docs/find-organize/content-endorsement)/[archive](/docs/find-organize/archive)).
 
 <VideoPlayer src="https://media.holistics.io/e1ce9f9b-quick-set-up.mp4" autoplay loop muted />
 

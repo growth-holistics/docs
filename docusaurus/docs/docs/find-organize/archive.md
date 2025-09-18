@@ -16,8 +16,8 @@ Once archived, the following will happen:
 
 <VideoPlayer src="https://media.holistics.io/c885d285-docs-intro-video.mp4" autoplay loop muted />
 
-:::info
-  - **Currently available**: dashboards, datasets, and data models
+:::info Supported objects
+  - **Available to**: dashboards, datasets, and data models
   - **To be supported**: widgets and fields
 :::
 
