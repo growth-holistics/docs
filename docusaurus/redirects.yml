@@ -1438,9 +1438,9 @@ redirects:
   - src: /docs/find-organize/archive#how-to
     dst: /docs/find-organize/archive
   - src: /docs/find-organize/archive#unarchiving-items
-    dst: /docs/find-organize/archive#unarchive-items
+    dst: /docs/find-organize/archive#unarchive-objects
   - src: /docs/find-organize/archive#deleting-archived-items
-    dst: /docs/find-organize/archive#delete-archived-items
+    dst: /docs/find-organize/archive#delete-archived-objects
   - src: /docs/find-organize/archive#3-why-cant-i-archiveunarchive-on-reporting
     dst: /docs/find-organize/archive#2-why-cant-i-archiveunarchive-on-reporting
 

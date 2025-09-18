@@ -7,30 +7,39 @@ toc_max_heading_level: 3
 
 ## Introduction
 
-**Content Archiving** provides a way to hide outdated items without permanently deleting them. This helps maintain a clean analytics environment while preserving access to historical content when needed.
+**Content Archiving** provides a way to hide outdated objects without permanently deleting them. This helps maintain a clean analytics environment while preserving access to historical content when needed.
+ 
 
 <VideoPlayer src="https://media.holistics.io/c885d285-docs-intro-video.mp4" autoplay loop muted />
 
-With archived dashboards:
-  - [Data schedules](/docs/delivery/export-data#scheduled-delivery) and [data alerts](/docs/delivery/data-alert) are paused.
-  - [Shareable links](/docs/delivery/shareable-links) and [embedded links](/docs/delivery/public-embedding) continue working as usual.
-  - [Auto-run for dashboards](/docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run) is disabled.
+:::info
+  - Currently available: dashboards, datasets, and data models
+  - To be supported: widgets and fields
+:::
 
-#### Supported objects
-- Dashboard
-- Dataset
-- Data model
-- Widget _(to be supported)_
-- Field _(to be supported)_
+#### How it works
+
+Users use a tag to mark objects as archived. Once archived, the following happens:
+  - **Visual cues**: Objects appear dimmed, show a 📦 icon, and display a banner when opened, so their archival status is always clear
+  - **Functionalities**: 
+    - On Reporting, objects are hidden from folders and search (unless you enable **Show archived items**), but centralized in the [Archive page](/docs/find-organize/archive#manage-archived-objects).
+    - On Development, objects remain visible to preserve the file structure
+
+For archived **dashboards** specifically:
+  - [Data schedules](/docs/delivery/export-data#scheduled-delivery) and [data alerts](/docs/delivery/data-alert) are paused.
+  - [Auto-run for dashboards](/docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run) is disabled.
+  - [Shareable links](/docs/delivery/shareable-links) and [embedded links](/docs/delivery/public-embedding) continue working as usual.
 
 ## Set up
-Content Archiving uses Holistics's [**tagging system**](/docs/find-organize/tags). A tag is designated as an archive tag. Any object with this tag will be marked as archived. To set up:
-- [Create a tag](/docs/find-organize/tags#create-tags)
-- Go to **Admin Settings > Endorsement & Archive** and choose a tag as the **Archive tag**
+Content Archiving uses Holistics's [tagging system](/docs/find-organize/tags). A tag is designated as **Archived** and used to mark objects as archived. To setup: 
+  - Go to **Admin Settings > Endorsement & Archive** and select a tag in the **Archive settings** section
+  - If you don't have any tags, follow this guide to [create tags.](/docs/find-organize/tags#create-tags)
+
+<img src="https://media.holistics.io/2d5a63dc-archive-settings.gif" alt = "Archive Settings" />
 
 ## Archive an object
 
-Analysts and admins can archive an object by adding the archive tag to it.
+Admins and analysts can archive an object by adding the archive tag to it.
 
 <img src="https://media.holistics.io/d78bc217-archive-object.gif" alt = "Archive an object" />
 
@@ -38,27 +47,24 @@ Analysts and admins can archive an object by adding the archive tag to it.
 
 Admins and analysts can manage all archived objects through a dedicated **Archive** page on **Reporting**.
 
-:::info
-Since the Archive feature is powered by the tagging system, you can also view all associated objects with the archive tag in the `tags.aml` file on **Development**.
-:::
-
 <img src="https://media.holistics.io/99076a50-archive-page.gif" alt="Managing archived objects" />
 
-<br/>
+Since the Archive feature is powered by the tagging system, you can also view all associated objects with the archive tag in the `tags.aml` file on **Development**.
 
-### Unarchive items
+### Unarchive objects
 Unarchiving an item removes it from the **Archive** page and show in its original location. Then, all automated features (auto-run, schedules, alerts) will be restored to their initial status.
 
-### Delete archived items
+### Delete archived objects
 
 Deleting an archived item removes it completely from all locations in the application. This action is irreversible, so use with caution. 
 
 ## Archive recommendations
 
-In the **Archive recommendations** panel within the **Archive** page, inactive items are recommended for archival with the following rules:
+Archive recommendations identify inactive objects suitable for archival. Admins and analysts can access the **Archive recommendations** panel on the **Archive** page to review and archive them.
 
-- Dashboard: No views in the past 30+ days
-- Dataset, data model, widget, field: _to be supported_
+Objects are recommended based on these following rules:
+- **Dashboard**: No views on Reporting in the past 30+ days
+- **Dataset, data model, widget, field**: To be supported
 
 <VideoPlayer src="https://media.holistics.io/82a9cf1a-docs-archive-recommendation-demo.mp4" autoplay loop muted />
 
