@@ -12,7 +12,7 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 Holistics supports setting data permissions via row-level permissions to control which data users can access in your embed portals.
 
-<img alt="embed portal data permission" title="Embed Portal Data Permission" src="https://media.holistics.io/9f8f4b64-embed-portal-data-permissions-updated.png" />
+<img alt="embed portal data permission mechanism" title="Embed Portal Data Permission" src="https://media.holistics.io/9f8f4b64-embed-portal-data-permissions-updated.png" />
 
 **Row-level permissions have two key parts:**
 
@@ -40,7 +40,7 @@ Follow these four steps to configure row-level permissions that control which da
 
 Before using user attributes in dataset permissions, you must define them in Holistics. See: [User Attributes Documentation](/docs/user-attributes)
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d12f2e8-add-new-attribute.gif" width="1918" height="982" />
+<img alt="GIF showing the process of adding a new user attribute in the Holistics UI" title="Adding a new user attribute" src="https://cdn.holistics.io/docs/readme/d12f2e8-add-new-attribute.gif" width="1918" height="982" />
 
 ### 2. Define permission in the dataset
 
@@ -58,7 +58,7 @@ Dataset sales_data {
   // highlight-end
 }
 ```
-The above code define `regional_access` which will make embed users only see data for their assigned attribute `region`.
+The code above defines a `regional_access` permission, which ensures that embed users only see data corresponding to their assigned `region` attribute.
 
 **Key points:**
 - `field`: reference the field in your dataset that you want to restrict
@@ -85,7 +85,7 @@ const embed_payload = {
 
 **Result** Now this embed portal will only show rows which have: `orders.region` is `US` 
 
-<img alt="embed portal data permission" title="Embed Portal Data Permission" src="https://media.holistics.io/23d865f3-embed-portal-data-permission-us.jpg" />
+<img alt="Example result showing a chart filtered to display only US data after applying row-level permissions" title="Embed Portal Data Permission highlight US" src="https://media.holistics.io/23d865f3-embed-portal-data-permission-us.jpg" />
 
 
 ## Advanced configurations
@@ -102,8 +102,8 @@ const embed_payload = {
   }
 }
 ```
-Result user will see data of all region
-<img alt="embed portal data permission" title="Embed Portal Data Permission" src="https://media.holistics.io/5003cca4-embed-portal-data-permissions-global.png" />
+**Result** the user will see data from all regions.
+<img alt="Example result showing a chart with data from all regions, demonstrating the effect of bypassing permissions." title="Embed Portal Data Permission highlight global" src="https://media.holistics.io/5003cca4-embed-portal-data-permissions-global.png" />
 
 This will be useful for cases where you want a specific user or a group of users to see all data (like CEO, regional manager, etc.)
 
