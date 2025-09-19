@@ -1,33 +1,135 @@
 ---
 title: "Ad-hoc Fields"
-description: "Define ad-hoc Fields when building reports"
+description: "Define ad-hoc fields when building reports"
 ---
 
 ## Introduction
-You're building a report to answer a business question, but you notice that the formula you need is not available in the current dataset yet, which means you either have to ask the Data Team to add that formula for you, or you have to add it yourself. In both cases, it takes longer, and the formula is exposed to other dataset users who may it confusing.
 
-Now, you can define custom formula directly within a report/exploration with our AQL Ad-hoc Fields, so that you can answer more business questions yourself.
+When building a report, you might need a formula that isn’t available in your dataset. Instead of waiting for the Data Team to prepare new fields in the datasets, you can create custom metrics and dimensions — called Ad-hoc Fields — directly in your report.
 
-Ad-hoc Fields are Ad-hoc Dimensions and Ad-hoc Metrics which are defined within a report (unlike [Dataset Dimensions](/docs/dimensions-in-datasets) and [Dataset Metrics](/docs/metrics-in-datasets) which are defined in datasets)
+<img src="https://media.holistics.io/e5d5a283-ad-hoc-field-overview.png" width="1377" height="821" alt="Ad-hoc fields overview" />
 
-<VideoPlayer src="https://cdn.holistics.io/product/aql-aql-adhoc-fields-demo-video-20240917-287.mp4" />
+## Where to create ad-hoc fields
+### Ad-hoc dimension
+Add an ad-hoc dimension to analyze data by new categories or groupings. You can add it to any model in the dataset tree.
 
-## Walkthrough video
+<img src="https://media.holistics.io/c73b5d91-ad-hoc-dim.png" width="1383" height="815" alt="Add ad-hoc dimension" />
 
-This video walks you through an example where defining AQL Ad-hoc Fields is useful:
+### Ad-hoc metric
+Add an ad-hoc metric to calculate new aggregations or KPIs. You can add it in several places:
+- Using the `Add` button in the dataset tree
+- In the visualization settings
+- In the table
+
+<img src="https://media.holistics.io/f0a348d0-ad-hoc-metric.png" width="1379" height="822" alt="Add ad-hoc metric" />
+
+## How to create Ad-hoc Fields
+
+Ad-hoc fields can be created using two views: **Calculation Builder** or **Formula**. You can switch between them at any time, depending on your preference. Some advanced logic may only be available in Formula.
+
+<img src="https://media.holistics.io/98c1ef8e-calculation-builder-vs-formula.png" width="1920" height="1080" alt="Calculation builder vs. Formula" />
+
+
+
+### Using calculation builder
+**Calculation builder** uses a visual, no-code interface to help you build your field easily.
+
+<img src="https://community.holistics.io/uploads/default/original/2X/1/190c6912bcd0b62bbd777347924200f25e8e7a49.jpeg" width="1920" height="1080" alt="Calculation Builder" />
+
+
+#### Supported calculations
+The calculation builder is currently in beta; more calculations and capabilities are coming soon.
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Calculations</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="11">Basic Aggregations</td>
+      <td>Count</td>
+    </tr>
+    <tr><td>Count Distinct</td></tr>
+    <tr><td>Average</td></tr>
+    <tr><td>Minimum</td></tr>
+    <tr><td>Maximum</td></tr>
+    <tr><td>Sum</td></tr>
+    <tr><td>Median</td></tr>
+    <tr><td>Sample Standard Deviation</td></tr>
+    <tr><td>Population Standard Deviation</td></tr>
+    <tr><td>Sample Variance</td></tr>
+    <tr><td>Population Variance</td></tr>
+
+    <tr>
+      <td rowspan="7">Conditional Aggregations</td>
+      <td>Count if</td>
+    </tr>
+    <tr><td>Count Distinct if</td></tr>
+    <tr><td>Average if</td></tr>
+    <tr><td>Min if</td></tr>
+    <tr><td>Max if</td></tr>
+    <tr><td>Sum if</td></tr>
+    <tr><td>Case when</td></tr>
+
+    <tr>
+      <td rowspan="2">Cumulative Calculations</td>
+      <td>Ranking</td>
+    </tr>
+    <tr><td>Moving Calculations</td></tr>
+
+    <tr>
+      <td rowspan="2">Comparative Calculations</td>
+      <td>Percent of total</td>
+    </tr>
+    <tr><td>Period over Period Comparison</td></tr>
+
+    <tr>
+      <td rowspan="2">Text Transformation</td>
+      <td>Concat</td>
+    </tr>
+    <tr><td>List</td></tr>
+
+    <tr>
+      <td rowspan="3">Date Transformation</td>
+      <td>Date difference</td>
+    </tr>
+    <tr><td>Date add</td></tr>
+  </tbody>
+</table>
+
+#### Walkthrough
+<figure class='video-container'>
+    <iframe
+        src="https://www.youtube.com/embed/p17IC5Oes5M?si=x10d45qNU8gHzdYA"
+        frameborder="0"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;"
+        allowfullscreen
+    >
+    </iframe>
+</figure>
+
+
+### Using AQL
+Write your own formula using [Analytics Query Language (AQL)](/as-code/aql) for greater flexibility and control. 
+
+
+#### AQL Quick Reference
+
+If you're new to AQL, the AQL Quick Reference helps you write queries faster with instant, in-editor access to functions, operators, and examples. No need to switch between Holistics and documentation.
+
+<img src="https://media.holistics.io/a5cb7363-aql-quick-reference.png" width="1214" height="1080" alt="AQL Quick Reference" />
+
+Besides, there are handy cheatsheets you can read anytime:
+- [AQL Cheatsheet - Functions](/as-code/aql/aql-cheatsheet/functions)
+- [AQL Cheatsheet - Operators](/as-code/aql/aql-cheatsheet/operators)
+
+
+#### Walkthrough
 
 <iframe width="850" height="500" src="https://www.youtube.com/embed/aZLzlbCwA-U?si=1y2QQEkrABZ35PjV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-
-## How to create define Ad-hoc Fields?
-
-### Create an Ad-hoc Metric
-
-<img alt="aql-create-adhoc-metrics" title="aql-create-adhoc-metrics" src="https://cdn.holistics.io/product/aql-create-adhoc-metrics-20240913-275.gif" width="963" height="820" />
-
-### Create an Ad-hoc Dimension
-
-<img alt="aql-create-adhoc-dims" title="aql-create-adhoc-dims" src="https://cdn.holistics.io/product/aql-create-adhoc-dims-20240913-276.gif" width="963" height="820" />
 
 ## Reference Ad-hoc Fields
 
