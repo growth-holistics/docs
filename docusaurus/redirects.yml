@@ -1455,3 +1455,9 @@ redirects:
   # Sep 17, 2025: Redirect for Dashboard Auto-run (In-app & Public docs)
   - src: /docs/canvas-dashboard/interact-with-canvas-dashboard#disable-dashboard-autoruns
     dst: /docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run
+  - src: /docs/dashboards#disable-dashboard-auto-runs
+    dst: /docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run
+
+  # Sep 19, 2025: Redirect for Canvas Dashboard
+  - src: /docs/dashboards/#analytics-blocks-in-canvas-dashboard
+    dst: /docs/dashboards/#dashboard-components
