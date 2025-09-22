@@ -755,7 +755,12 @@ redirects:
 
   # Google Spreadsheet set up redirects
   - src: /docs/google-spreadsheets-setup
-    dst: /guides/import-data-from-google-sheet
+    # (old) dst: /guides/import-data-from-google-sheet
+    dst: /docs/import-csv-googlesheets
+
+  # Redirect deprecated Google Sheets doc to new Holistics 4.0 Import doc (Date: Sep 2025)
+  - src: /guides/import-data-from-google-sheet
+    dst: /docs/import-csv-googlesheets
 
   # FAQ Billing and Subscription redirects
   - src: /faqs/billing-and-subscriptions
