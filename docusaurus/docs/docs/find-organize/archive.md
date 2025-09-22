@@ -55,9 +55,11 @@ Unarchiving an item removes it from the **Archive** page and show in its origina
 Deleting an archived item removes it completely from all locations in the application. This action is irreversible, so use with caution. 
 
 ## Archive recommendations
+
 :::info coming soon
 This feature is currently in development and will be released soon!
 :::
+
 Archive recommendations identify inactive objects suitable for archival. Admins and analysts can access the **Archive recommendations** panel on the **Archive** page to review and archive them.
 
 Objects are recommended based on these following rules:
