@@ -17,20 +17,24 @@ We will work to support such a capability for **Viewers** and **Explorers** late
 
 ## Introduction
 
-You might often need to quickly analyze data from CSV files or Google Sheets for temporary reporting needs. It can be a customer survey analysis, or an ad-hoc exploration on some CRM export.
+Sometimes you might need to quickly analyze data from CSV files or Google Sheets for temporary reporting needs. It can be an analysis on some customer survey data, or a CRM export.
 
-This typically include waiting for data engineers, navigating complex ETL setups, and dealing with access issues — resulting in hours or even days of waiting for what should be simple, temporary data analysis.
+The painful thing is: This typically include waiting for data engineers, navigating complex ETL setups, and dealing with access issues — resulting in hours or even days of waiting for what should be simple, temporary data analysis.
 
-Holistics will soon support a seamless way to load CSV files or Google Sheets directly into your existing data warehouse. From there, Holistics will create data models against these warehouse tables.
+To aid this, Holistics will soon support a seamless way to load spreadsheet data directly into your connected data warehouse, and create a data model ready to use.
+
+> **Note:** CSV and Google Sheets import is designed for you to quickly get started with your reporting needs, and does NOT intend to replace full-fledged data integration solutions.
+
+## How To Use
+
+- Simply choose a local CSV file or a Google Sheets URL for upload
+- From there, preview the data and configure further if necessary
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250708-789.mp4" />
 
-
-> **Note:** CSV and Google Sheets import is designed for you to quickly get started with your reporting needs, and do not intend to replace full-fledged data integration solutions.
+You will have a new data model ready for exploration within seconds.
 
 ## How It Works
-
-- Simply drag and drop your CSV file, and you’ll have a new data model ready for exploration within seconds.
 - Under the hood, your CSV files or Google Sheets are loaded directly into your existing data warehouse through Holistics.
 - Admins can designate which database schema for your files to be imported from Holistics, too.
 
