@@ -1,6 +1,7 @@
 ---
 title: "Filter Data"
 description: "Focus on what matters by narrowing your dashboard results with filters — across all widgets or specific visualizations"
+sidebar_label: "Filter Data"
 slug: /docs/filter-data
 ---
 
