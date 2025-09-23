@@ -341,9 +341,10 @@ const sidebars = {
           label: "Interact with Dashboards",
           items: [
             "docs/interactions/interact-with-canvas-dashboard",
+            "docs/interactions/filter-data",
+            "docs/cross-filtering",
             "docs/interactions/view-underlying-data",
             "docs/interactions/drill-down",
-            "docs/cross-filtering",
             "docs/interactions/date-drills",
             "docs/interactions/drill-through",
           ],
