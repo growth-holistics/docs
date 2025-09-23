@@ -10,9 +10,13 @@ This is a Beta feature. The documentation and feature may change rapidly.
 
 ## Introduction
 
-When viewing sales data, you may want to analyze it further by country, city, gender, and more.
+Drill down and break down give your team instant analytical depth without leaving the dashboard. These powerful interactions transform static charts into exploratory tools—click any data point to understand what's driving the numbers.
 
-Holistics' Drill Down and Break Down features make this easy, with no setup required.
+**Break down** lets you split a metric by any dimension you choose — product, region, customer segment, and more. While viewing a chart, you can add or change breakdowns at will to see different perspectives of the same number
+
+**Drill down** is a filtered breakdown applied to a specific data point. When you click a value, the chart filters to that item and then shows its breakdown based on your selected dimension. Each click takes you one level deeper in the hierarchy.
+
+Both features work immediately on your existing dashboards with **zero configuration required**.
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-dd-bd-cf-20250612-783.mp4" />
 
@@ -21,6 +25,10 @@ Holistics' Drill Down and Break Down features make this easy, with no setup requ
 - Pie, donut, pyramid and funnel charts
 - Pivot table
 - Conversion funnel chart (only Break Down available)
+
+## Getting started
+
+Simply right-click any data point in a supported chart or hover to see the drill-down options. No setup needed—if you can view a dashboard, these features are ready to use.
 
 ## Who has access to this feature
 
