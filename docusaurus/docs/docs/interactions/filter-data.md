@@ -100,7 +100,7 @@ Holistics also supports other advanced filtering options:
 - [Filter with condition group](/docs/filter-with-condition-group)
 - [Top/Bottom N Filters](/docs/top-bottom-n-filter)
 
-#### **Other scenarios you may encounter when applying filters**
+#### Other scenarios you may encounter when applying filters
 
 - [Show rows with no data when applying filters](/docs/filters/show-row-no-data-applying-filter)
 
