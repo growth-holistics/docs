@@ -29,7 +29,7 @@ Dashboard filters let you apply filters across all widgets in a dashboard, or fo
 - Once you've found the filters you want to use, adjust them to your desired values.
 - After making your selections, click the `Apply` button to activate the filters across your dashboard. You'll immediately see all compatible visualizations refresh with the filtered data, giving you a focused view of your specific data subset.
 
-<img alt="" title="" src="https://media.holistics.io/2a733261-Dashboard-Fitler---Docs.gif" width="2000" height="607" />
+<img alt="Applying a dashboard filter and seeing the charts update" title="" src="https://media.holistics.io/2a733261-Dashboard-Fitler---Docs.gif" width="2000" height="607" />
 
 - To keep track of what filters are currently active, check the dashboard filter panel. 
 - The `Reset` button in the Filter & Controls panel is used to clear all filters and restore the original data view.
