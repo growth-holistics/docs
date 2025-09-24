@@ -78,45 +78,39 @@ Sometimes you'll need to filter your data - for instance, you might only want to
 
 Here's the catch: when you apply this filter, users without any orders disappear from your report again. Why? The filter travels from the `orders` model to the `users` model. Since some users don't have any delivered orders (or any orders at all), they get filtered out completely.
 
+```aml
+explore {
+    dimensions {
+        users.full_name
+    }
+    measures {
+        count_orders: count(orders.id),    // Your original metric
+        total_users: count(users.id)       // Forces all users to appear
+    }
+    filters {
+        //highlight-next-line
+        orders.status == "delivered"
+    } 
+}
+```
+
 <VideoPlayer src="https://media.holistics.io/91cd467e-filter-loss-data.mp4" />
 
 The solution is to modify your helper metric so it stays isolated at the `users` level and isn't affected by filters on other models like `orders`. You do this by adding `keep_grains(users)` to your metric definition.
 
-**Before (users disappear when filtered)**:
-
-```aml title="ecommerce.dataset.aml"
-Dataset ecommerce {
-    ...
-    models: [orders, users, date_dim]
-    relationships: [
-        relationship(orders.user_id > users.id, true),
-        relationship(orders.created_date > date_dim.date_key)
-    ]
-
-    metric total_users {
-        ...
-        //highlight-next-line
-        definition: @aql count(users.id);;
+```aml
+explore {
+    dimensions {
+        users.full_name
     }
-}
-```
-
-**After (users remain visible)**:
-
-```aml title="ecommerce.dataset.aml"
-Dataset ecommerce {
-    ...
-    models: [orders, users, date_dim]
-    relationships: [
-        relationship(orders.user_id > users.id, true),
-        relationship(orders.created_date > date_dim.date_key)
-    ]
-
-    metric total_users {
-        ...
+    measures {
+        count_orders: count(orders.id),    
         //highlight-next-line
-        definition: @aql count(users.id) | keep_grains(users);;
+        total_users: count(users.id) | keep_grains(users)
     }
+    filters {
+        orders.status == "delivered"
+    } 
 }
 ```
 
