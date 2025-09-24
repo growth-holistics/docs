@@ -9,7 +9,7 @@ A grasp of these concepts will help you understand this documentation better:
 :::
 
 
-## Introduction
+## Explore with datasets
 
 Exploring data from a dataset is the starting point toward building a dashboard. Using datasets, users can slice and dice your data with a familiar drag-and-drop interface.
 
@@ -27,7 +27,7 @@ In the following sections, we will walk through some basic concepts to get start
 When opening a dataset, user is presented with a list of fields:
 
 - **Dimensions** are non-aggregated data fields displayed in black. Dimensions can be of any data type.
-- **Measures** are aggregated data fields (counting, summing, averaging, etc.). Measures always return a numerical result and are displayed in blue along with a sigma icon.
+- **Measures** are aggregated data fields (counting, summing, averaging, etc.). Measures are displayed in blue along with a sigma icon.
 
 <img src="https://cdn.holistics.io/docs/fields-calculation/field-types.png" width="600" height="600"></img>
 
