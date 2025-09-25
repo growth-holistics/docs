@@ -56,6 +56,10 @@ Deleting an archived item removes it completely from all locations in the applic
 
 ## Archive recommendations
 
+:::info coming soon
+This feature is currently in development and will be released soon!
+:::
+
 Archive recommendations identify inactive objects suitable for archival. Admins and analysts can access the **Archive recommendations** panel on the **Archive** page to review and archive them.
 
 Objects are recommended based on these following rules:
