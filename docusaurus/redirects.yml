@@ -755,7 +755,12 @@ redirects:
 
   # Google Spreadsheet set up redirects
   - src: /docs/google-spreadsheets-setup
-    dst: /guides/import-data-from-google-sheet
+    # (old) dst: /guides/import-data-from-google-sheet
+    dst: /docs/import-csv-googlesheets
+
+  # Redirect deprecated Google Sheets doc to new Holistics 4.0 Import doc (Date: Sep 2025)
+  - src: /guides/import-data-from-google-sheet
+    dst: /docs/import-csv-googlesheets
 
   # FAQ Billing and Subscription redirects
   - src: /faqs/billing-and-subscriptions
@@ -1022,7 +1027,7 @@ redirects:
     dst: /docs/dashboards
 
   - src: /docs/dashboards/disable-dashboard-autorun
-    dst: /docs/canvas-dashboard/interact-with-canvas-dashboard#disable-dashboard-autoruns
+    dst: /docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run
 
   # Jul 2024: Handle out-dated docs
   - src: /guides/running-total-report
@@ -1451,12 +1456,6 @@ redirects:
     dst: /docs/interactions/drill-down
   - src: /docs/git-version-control/code-review
     dst: /docs/continuous-integration/pr-workflow-auto-deploy
-
-  # Sep 17, 2025: Redirect for Dashboard Auto-run (In-app & Public docs)
-  - src: /docs/canvas-dashboard/interact-with-canvas-dashboard#disable-dashboard-autoruns
-    dst: /docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run
-  - src: /docs/dashboards#disable-dashboard-auto-runs
-    dst: /docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run
 
   # Sep 19, 2025: Redirect for Canvas Dashboard
   - src: /docs/dashboards/#analytics-blocks-in-canvas-dashboard
