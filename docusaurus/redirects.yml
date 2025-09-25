@@ -992,8 +992,6 @@ redirects:
     dst: /docs/persistence
 
   # Jul 2024: Fix dead link
-  - src: /docs/filter-data#limiting-data
-    dst: /docs/data-exploration#limiting-data
 
   - src: /docs/non-additive-measures
     dst: /docs/non-additive-metrics
