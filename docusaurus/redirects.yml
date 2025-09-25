@@ -1207,8 +1207,6 @@ redirects:
   - src: /as-code/amql/aql-learn-in-30-minutes
     dst: /as-code/aql/learn-in-30-minutes
 
-  - src: /docs/filter-data
-    dst: /data-exploration#limiting-data
 
   # Nov 02, 2024: Revamp Date filter-related docs
   - src: /docs/filters/date-filters#exact-date
