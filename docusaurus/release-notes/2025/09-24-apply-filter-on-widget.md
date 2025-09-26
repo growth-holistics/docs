@@ -5,7 +5,7 @@ title: "🔍 Filter Widgets Directly From The Dashboard Interface"
 description: "Apply filters to any widget directly from the dashboard interface, simplifying your data exploration workflow."
 sidebar_label: "🔍 Filter Widget From Dashboard"
 ---
-Ever wanted to adjust filter on a single chart - say, switching Status from WIP to Done, but there wasn’t a filter control ready for you?
+Ever wanted to adjust a filter on a single chart—say, switching Status from WIP to Done—but there wasn’t a filter control ready for you?
 
 Now you can!
 
