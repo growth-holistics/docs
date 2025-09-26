@@ -18,9 +18,9 @@ Now you can!
 
 
 ## 🎯 Benefits
-- Better self-service for business users: you can quickly adjust the filter, no learning curve required.
-- Stay in context: adjust filters right on the dashboard while still interacting with drill-downs, cross-filtering, and other widgets
-- Less setup for builders: dashboard creators no longer have to prepare every filter in advance.
+- Better self-service for business users: You can quickly adjust the filter, no learning curve required.
+- Stay in context: Adjust filters right on the dashboard while still interacting with drill-downs, cross-filtering, and other widgets
+- Less setup for builders: Dashboard creators no longer have to prepare every filter in advance.
 
 ## 📝 Notes
 - Available for Holistics 4.0 users only
