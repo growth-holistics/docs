@@ -10,7 +10,7 @@ Ever wanted to adjust a filter on a single chart—say, switching Status from WI
 Now you can!
 
 ## ✨ What's new
-**Filter Visualization Directly on the Dashboard**: You can now apply filters to any widget right from the dashboard. No need to pre-create filter controls or open the full data exploration. There are 2 ways you can do that:
+**Filter Visualization Directly on the Dashboard**: You can now apply filters to any widget right from the dashboard. No need to pre-create filter controls or open the full data exploration. There are two ways you can do that:
 
 - **Filtering through the visualization action bar** <VideoPlayer src="https://media.holistics.io/8956acc2-Block-Filter---New---v1.mp4" muted/>
 
