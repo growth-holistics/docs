@@ -14,7 +14,7 @@ Now you can!
 
 - **Filtering through the visualization action bar** <VideoPlayer src="https://media.holistics.io/8956acc2-Block-Filter---New---v1.mp4" muted/>
 
-- **Or use the table context menu** <VideoPlayer src="https://media.holistics.io/af02cf8d-Block-filter---Context-menu.mp4" muted/>
+- **Use the table context menu** <VideoPlayer src="https://media.holistics.io/af02cf8d-Block-filter---Context-menu.mp4" muted/>
 
 
 ## 🎯 Benefits
