@@ -32,7 +32,7 @@ This feature is not available to users accessing visualizations via shareable li
 
 To customize the underlying views or disable the feature, you must have either the Analyst or Admin role.
 
-## Customize the underlying views
+## Customize the underlying views (coming soon)
 
 When viewing underlying data, the default table shown may not always be relevant to users' needs. Holistics enables you to ​​**customize different views of the underlying data​​.**
 
@@ -45,6 +45,8 @@ You can set up the underlying views at dataset level or visualization level. Eac
 ### In dataset
 
 In Development, open your dataset definition, and add your view definition under: `dataset > context > analysis > underlying_data > metric > view`
+
+Currently, only dimensions are allowed. Metrics or model measures are not supported in `view`
 
 ```aml
 Dataset ecommerce {
@@ -198,7 +200,7 @@ Dataset ecommerce {
 }
 ```
 
-## Disable the feature
+## Disable the feature (coming soon)
 
 In Development, you can disable the feature for an entire dataset or a specific visualization as follow:
     
