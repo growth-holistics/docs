@@ -19,4 +19,4 @@ Holistics AI can automatically collect your current code changes and generate a 
 
 Holistics AI can automatically generate a clear title and detailed message for your [**Pull Request**](/docs/continuous-integration/pr-workflow-auto-deploy), ensuring every PR has consistent, high-quality documentation.
 
-<VideoPlayer src="https://media.holistics.io/78cda2d8-ai-generated-pr.mp4" />
+<VideoPlayer src="https://media.holistics.io/7e910bb3-ai-pr-generated-short.mp4" />
