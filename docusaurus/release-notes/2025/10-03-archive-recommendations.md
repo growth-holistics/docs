@@ -12,7 +12,7 @@ Archive Recommendations analyzes your workspace and surfaces content that shows 
 - **Dashboard**: No views in the last 30 days
 - **Dataset**: No direct views or no connected dashboard views in the last 30 days.
 
-<VideoPlayer src="https://media.holistics.dev/files/5e403dae-330d-4ae3-943f-4d0620357eca" autoplay loop muted />
+<VideoPlayer src="https://media.holistics.io/c207a359-launch-archive-recommendations.mp4" autoplay loop muted />
 
 For more information, check out our public docs: [Archive recommendations](/docs/find-organize/archive#archive-recommendations)
 
