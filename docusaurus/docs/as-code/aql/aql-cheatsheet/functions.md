@@ -4841,6 +4841,381 @@ product_reviews
 
 
 <!-- group-description
+SQL passthrough functions allow you to call native database functions directly within AQL queries.
+-->
+## SQL Passthrough Function
+
+### sql_text()
+
+#### Syntax
+
+```tsx
+sql_text('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL function that returns a text/string value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Convert text to uppercase using SQL function"
+sql_text('UPPER', users.name)
+```
+
+```tsx title="Concatenate with separator"
+sql_text('CONCAT_WS', '-', users.first_name, users.last_name)
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Text: The result from the SQL function
+
+#### Learn more
+[sql_text (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_text)
+
+
+### sql_number()
+
+#### Syntax
+
+```tsx
+sql_number('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL function that returns a numeric value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Square a number"
+sql_number('POWER', orders.amount, 2)
+```
+
+```tsx title="Get the greater of two values"
+sql_number('GREATEST', orders.quantity, 1)
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Number: The result from the SQL function
+
+#### Learn more
+[sql_number (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_number)
+
+
+### sql_datetime()
+
+#### Syntax
+
+```tsx
+sql_datetime('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL function that returns a datetime value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Add days to a date"
+sql_datetime('DATE_ADD', orders.created_at, interval(7 days))
+```
+
+```tsx title="Convert timezone"
+sql_datetime('CONVERT_TZ', orders.created_at, '+00:00', '+07:00')
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Datetime: The result from the SQL function
+
+#### Learn more
+[sql_datetime (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_datetime)
+
+
+### sql_date()
+
+#### Syntax
+
+```tsx
+sql_date('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL function that returns a date value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Get current date"
+sql_date('CURRENT_DATE')
+```
+
+```tsx title="Extract date from datetime"
+sql_date('DATE', orders.created_at)
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Date: The result from the SQL function
+
+#### Learn more
+[sql_date (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_date)
+
+
+### sql_truefalse()
+
+#### Syntax
+
+```tsx
+sql_truefalse('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL function that returns a boolean/truefalse value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Validate email with regex"
+sql_truefalse('REGEXP_LIKE', users.email, '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$')
+```
+
+```tsx title="Check if string starts with value"
+sql_truefalse('STARTS_WITH', users.name, 'John')
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Truefalse: The result from the SQL function
+
+#### Learn more
+[sql_truefalse (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_truefalse)
+
+
+### agg_text()
+
+#### Syntax
+
+```tsx
+agg_text('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL aggregate function that returns a text/string value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Concatenate all status values"
+agg_text('GROUP_CONCAT', orders.status)
+```
+
+```tsx title="Aggregate emails with separator"
+agg_text('STRING_AGG', users.email, ',')
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL aggregate function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Text: The result from the SQL aggregate function
+
+#### Learn more
+[agg_text (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_text)
+
+
+### agg_number()
+
+#### Syntax
+
+```tsx
+agg_number('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL aggregate function that returns a numeric value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Calculate sample standard deviation"
+agg_number('STDDEV_SAMP', orders.amount)
+```
+
+```tsx title="Calculate population variance"
+agg_number('VAR_POP', sales.revenue)
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL aggregate function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Number: The result from the SQL aggregate function
+
+#### Learn more
+[agg_number (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_number)
+
+
+### agg_datetime()
+
+#### Syntax
+
+```tsx
+agg_datetime('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL aggregate function that returns a datetime value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Get latest order date"
+agg_datetime('MAX', orders.created_at)
+```
+
+```tsx title="Get earliest registration date"
+agg_datetime('MIN', users.registered_at)
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL aggregate function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Datetime: The result from the SQL aggregate function
+
+#### Learn more
+[agg_datetime (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_datetime)
+
+
+### agg_date()
+
+#### Syntax
+
+```tsx
+agg_date('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL aggregate function that returns a date value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Get latest order date"
+agg_date('MAX', orders.order_date)
+```
+
+```tsx title="Get earliest event date"
+agg_date('MIN', events.event_date)
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL aggregate function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Date: The result from the SQL aggregate function
+
+#### Learn more
+[agg_date (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_date)
+
+
+### agg_truefalse()
+
+#### Syntax
+
+```tsx
+agg_truefalse('FUNCTION_NAME', param1, param2, ...)
+```
+
+#### Description
+
+Calls a native SQL aggregate function that returns a boolean/truefalse value. The first argument is the SQL function name (as a string), followed by any parameters that function requires.
+
+#### Tags
+
+Function, SQL Passthrough Function
+
+#### Examples
+
+```tsx title="Check if all orders are paid"
+agg_truefalse('BOOL_AND', orders.is_paid)
+```
+
+```tsx title="Check if any user is active"
+agg_truefalse('BOOL_OR', users.is_active)
+```
+
+#### Inputs
+- function_name (Text: required): The name of the SQL aggregate function to call
+- params (Any: optional, repeatable): Parameters to pass to the SQL function
+
+#### Output
+- Truefalse: The result from the SQL aggregate function
+
+#### Learn more
+[agg_truefalse (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_truefalse)
+
+
+<!-- group-description
 Miscellaneous functions are other utility operations for various data processing needs.
 -->
 ## Miscellaneous Function

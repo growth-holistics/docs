@@ -1258,6 +1258,7 @@ const sidebars = {
         "as-code/reference/ai-functions",
         "as-code/reference/time-intelligence-functions",
         "as-code/reference/null-and-zero-functions",
+        "as-code/reference/sql-passthrough-functions",
         "as-code/reference/miscellaneous-functions",
       ]
     },
