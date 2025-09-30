@@ -14,28 +14,28 @@ Context is the information that guides Holistics AI to understand your specific 
 
 ### From the modeling layer
 
-- **Dataset:**
+- **Datasets:**
    - Metadata: `name`, `label` and `description`
    - `relationships` between data models
    - `context > analysis` including [underlying views](/docs/interactions/view-underlying-data#customize-the-underlying-views) for View Underlying Data and [breakdown groups](/docs/interactions/drill-down#customize-the-dimension-list) for Drill Down & Break Down
    - `tags`
 
-- **Data model:**
+- **Data models:**
    - Metadata: `name`, `label` and `description`
    - `tags`
 
-- **Field:**
+- **Fields (dimensions, measures, and metrics):**
    - Metadata: `name`, `label`, `type` and `description`
    - `definition`
 
 ### From the reporting layer
 
-- **Dashboard:**
+- **Dashboards:**
    - Metadata: `name` and `label`
    - `blocks`: visualization blocks, text blocks, controls and filters
    - `tags`
 
-- **Visualization:**
+- **Visualizations:**
    - Metadata: `label`
    - Fields and filters used in the visualization
    - Result data (if shared with Holistics AI)
@@ -57,46 +57,81 @@ You can enhance AI context by adding details to:
 
 ### Object's description
 
-Descriptions give you the most space and flexibility to add business context, synonyms, and AI instructions. See examples below:
+Descriptions give you the most space and flexibility to add business context, goals, synonyms, and AI instructions. 
 
-**Include business context for a dataset**
+Below are examples of before & after enriching the context for AI:
+
+**Example #1: Adding a business goal**
+
+You can create a separate metric for the goal, or add it to the metric's description, to help your business executives get answers faster.
 
 ```aml
-dataset marketing_campaigns {
-	label: "Marketing Campaigns"
+metric net_sales {
+	label: "Net Sales"
    description: '''
-      This dataset lists all campaigns you run (ID, name, platform, start/end dates, etc.) 
-      and their key metrics (spend, impressions, reach, clicks, CTR, CVR, etc.),
-      so you can easily compare performance across channels and creatives.
+   // highlight-start
+      Business Goal: Average monthly Net Sales of this year should be 
+      at least 20% more than that of last year
+   // highlight-end
   '''
 }
 ```
+<img alt="" title="" src="https://cdn.holistics.io/product/ai-context-goal-compare-20250930-816.png" width="2464" height="744" />
 
-**Include synonyms for a metric**
+**Example #2: Adding operational context**
 
-```aml
-metric cvr {
-	label: "CVR"
-   description: '''
-      Synonyms: Conversion Rate, CR, Sign-up Rate
-  '''
-  definition: @aql ...
-}
-```
-
-**Include instructions for AI**
+Add operational context to let both your users and the AI know what isn't always reflected in the data.
 
 ```aml
-dataset marketing_campaigns {
-	label: "Marketing Campaigns"
+metric return_ratio {
+   label: "Return Ratio"
    description: '''
-      Instruction for AI:
-      - Language: Always respond in both English and Chinese.
-      - Clarify: If user says "Facebook", clarify if they also mean "Thread" and "Instagram".
-      - Rounding: Show currency with 2 decimals; percentages with 2 decimal places.
-  '''
+      // highlight-start
+      Product quality issue: If the return ratio of a particular product_id is 
+      higher than 30%, it means the product has quality issues 
+      // highlight-end
+   '''
+   definition: @aql safe_divide(return_amount, gross_sales)
 }
 ```
+<img alt="" title="" src="https://cdn.holistics.io/product/ai-context-operational-context-20250930-817.png" width="2464" height="744" />
+
+**Example #3: Add common breakdown**
+
+With more declarative context for "Locations," "Continent" was added to the result.
+
+```aml
+dataset dataset ecommerce_sales {
+   label: "Ecommerce - Sales"
+   description: '''
+      // highlight-start
+      Common breakdowns: Locations (continent, country, city),
+      // highlight-end
+      Category (category name, product name),
+      Demographics (gender, age group)
+   '''
+}
+```
+<img alt="" title="" src="https://cdn.holistics.io/product/ai-context-common-breakdown-20250930-815.png" width="2464" height="744" />
+
+**Example #4: Add an instruction for the AI response's language**
+
+The AI responded in Vietnamese - the language used in the user's question. 
+
+For general instructions, please use "IMPORTANT INSTRUCTION" (all caps) to get more accurate answers.
+
+```aml
+dataset ecommerce_sales {
+   label: "Ecommerce - Sales"
+   description: '''
+      // highlight-start
+	   IMPORTANT INSTRUCTION: ALWAYS RESPOND IN THE LANGUAGE USED IN THE USER'S QUESTION
+      // highlight-end
+   '''
+}
+```
+<img alt="" title="" src="https://cdn.holistics.io/product/ai-context-response-language-20250930-818.png" width="2464" height="744" />
+
 ### Metric and dimension definitions
 
 For accuracy and consistency, encapsulate logic in metric and dimension formulas - especially for ambiguous terms or complex business rules.
