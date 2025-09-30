@@ -64,7 +64,7 @@ Objects are recommended based on these following rules:
 
 Viewing and opening items from the recommendation list does not count toward your view metrics, so you can review safely before deciding to archive.
 
-<VideoPlayer src="https://media.holistics.dev/files/beef13ec-9d54-4cf0-b7eb-ed37e107e62e" autoplay loop muted />
+<VideoPlayer src="https://media.holistics.io/e0258552--Docs--Archive-recommendations.mp4" autoplay loop muted />
 
 
 ## FAQs

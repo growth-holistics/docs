@@ -14,7 +14,7 @@ Archive Recommendations analyzes your workspace and surfaces content that shows 
 
 <VideoPlayer src="https://media.holistics.io/c207a359-launch-archive-recommendations.mp4" autoplay loop muted />
 
-For more information, check out our public docs: [Archive recommendations](/docs/find-organize/archive#archive-recommendations)
+For more information, check out our public docs: [Archive Recommendations](/docs/find-organize/archive#archive-recommendations)
 
 ## ⌛ Timeline
 - `released` Archive recommendations for dashboards
