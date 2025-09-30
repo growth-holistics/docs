@@ -156,7 +156,7 @@ EmbedPortal customer_analytics {
     sales_performance
   ],
   // highlight-start
-  default_user_attributes {
+  default_user_attributes: {
     region: ['US'],
     employee_id: '__ALL__'
   }

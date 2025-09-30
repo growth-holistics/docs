@@ -16,6 +16,7 @@ Here are the main function types of AQL:
 | [AI Functions](/as-code/reference/ai-functions) | Provide natural language processing and machine learning capabilities |
 | [Time Intelligence Functions](/as-code/reference/time-intelligence-functions) | Process date/time value such as truncating a timestamp or extracting a subfield from a date or time value|
 | [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions) | Make working with null and zero values easier |
+| [SQL Passthrough Functions](/as-code/reference/sql-passthrough-functions) | Call native database functions directly within AQL queries |
 | [Miscellaneous Functions](/as-code/reference/miscellaneous-functions) | Other functions that don't fit into the above categories |
 
 
@@ -152,6 +153,22 @@ AI functions are **only available on Databricks and Snowflake** data platforms.
 | [ai_similarity](/as-code/reference/ai-functions#ai_similarity) | `ai_similarity(text1, text2)` | Calculates the semantic similarity between two text strings. |
 | [ai_classify](/as-code/reference/ai-functions#ai_classify) | `ai_classify(text, ...categories)` | Classifies text into one of the provided categories using AI. |
 | [ai_summarize](/as-code/reference/ai-functions#ai_summarize) | `ai_summarize(content)` | Generates a concise summary of the provided text content using AI. |
+
+### [SQL Passthrough Functions](/as-code/reference/sql-passthrough-functions)
+Call native database functions directly within AQL queries.
+
+| Function | Syntax | Purpose |
+| --- | --- | --- |
+| [sql_text](/as-code/reference/sql-passthrough-functions#sql_text) | `sql_text('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL function that returns a text value. |
+| [sql_number](/as-code/reference/sql-passthrough-functions#sql_number) | `sql_number('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL function that returns a numeric value. |
+| [sql_datetime](/as-code/reference/sql-passthrough-functions#sql_datetime) | `sql_datetime('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL function that returns a datetime value. |
+| [sql_date](/as-code/reference/sql-passthrough-functions#sql_date) | `sql_date('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL function that returns a date value. |
+| [sql_truefalse](/as-code/reference/sql-passthrough-functions#sql_truefalse) | `sql_truefalse('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL function that returns a boolean value. |
+| [agg_text](/as-code/reference/sql-passthrough-functions#agg_text) | `agg_text('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL aggregate function that returns a text value. |
+| [agg_number](/as-code/reference/sql-passthrough-functions#agg_number) | `agg_number('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL aggregate function that returns a numeric value. |
+| [agg_datetime](/as-code/reference/sql-passthrough-functions#agg_datetime) | `agg_datetime('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL aggregate function that returns a datetime value. |
+| [agg_date](/as-code/reference/sql-passthrough-functions#agg_date) | `agg_date('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL aggregate function that returns a date value. |
+| [agg_truefalse](/as-code/reference/sql-passthrough-functions#agg_truefalse) | `agg_truefalse('FUNCTION_NAME', param1, param2, ...)` | Calls a native SQL aggregate function that returns a boolean value. |
 
 ### [Miscellaneous Functions](/as-code/reference/miscellaneous-functions)
 Other functions that don't fit into the above categories.
