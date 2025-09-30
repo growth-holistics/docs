@@ -42,6 +42,5 @@ If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to
 To endorse/unendorse on Reporting, ensure that:
 - You are an analyst or admin
 - Your organization has **Allow direct Dashboard Editing in Reporting** enabled
-- Your object isn't an extending object
 
 <img src="https://media.holistics.io/d5563b4c-docs-edit-on-reporting.png" alt="Edit on Reporting" />

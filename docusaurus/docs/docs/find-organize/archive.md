@@ -80,6 +80,5 @@ To archive/unarchive on Reporting, ensure that:
 - You are an analyst or admin
 - You have the **Edit** permission on the object
 - Your organization has **Allow direct Dashboard Editing in Reporting** enabled
-- Your object isn't an extending object
 
 <img src="https://media.holistics.io/d5563b4c-docs-edit-on-reporting.png" alt="Edit on Reporting" />
