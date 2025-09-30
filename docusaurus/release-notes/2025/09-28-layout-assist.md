@@ -13,7 +13,7 @@ Here's what's included:
 - **Shift multiple blocks** at once for faster adjustments.
 - **Auto-expand the canvas** as you add new blocks.
 
-<VideoPlayer src="https://media.holistics.io/ff934d69-Layout-Assist-vid.mp4" muted />
+<VideoPlayer src="https://media.holistics.io/ff934d69-Layout-Assist-vid.mp4" title="Demonstration of the Layout Assist feature" muted />
 
 We hope these updates streamline your workflow and make dashboard editing a breeze. We can’t wait to hear what you think! :blush:
 
