@@ -29,8 +29,7 @@ And yes, your filters stay synchronized across tabs, because continuity matters.
     </iframe>
 </figure>
 
-# Documentation
+## Documentation
 For details, visit our public documentation: https://docs.holistics.io/docs/dashboards/tabs
-
 
 If you have any feedback for us, [share it here](https://community.holistics.io/t/upcoming-tabs-in-canvas-dashboard/2386). We're all ears!
