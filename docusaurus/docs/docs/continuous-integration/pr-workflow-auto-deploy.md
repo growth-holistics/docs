@@ -3,12 +3,6 @@ title: "Pull Request Workflow in Holistics"
 description: "Learn how to setup PR Workflow in Holistics"
 ---
 
-:::info Beta Feature
-The PR/MR Workflow is currently in beta:
-- ✅ [**GitHub**](/docs/continuous-integration/github-pr-workflow): Fully available 
-- ⌛ [**GitLab**](/docs/continuous-integration/gitlab-mr-workflow): Coming soon 
-:::
-
 ## Introduction
 
 In a typical development process, when you make changes in the development branch, you need to create a Pull Request (in GitHub) or a Merge Request (in GitLab) before publishing to production. This allows other users to review your changes and triggers the CI workflow for testing and validation.
