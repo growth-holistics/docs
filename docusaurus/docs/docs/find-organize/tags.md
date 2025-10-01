@@ -138,7 +138,7 @@ But, if you then add a new tag, `dept/Sales`, directly to the “**Extend Ecomme
 
 ## FAQs
 
-#### 1. We’re on version 3.0. How can we use Tags and Endorsement features?
+#### 1. We’re on version 3.0. How can we use Tags features?
 
 Tagging System is available exclusively on **Holistics version 4.0**. Please ensure you are using this version. 
 
