@@ -3,11 +3,11 @@ title: "Tabs"
 description: "Combine multiple, connected dashboards into a single interface with easy-to-use tab navigation."
 ---
 
-:::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly.
-:::
 
 ## Introduction
+
+<VideoPlayer src="https://www.youtube.com/embed/TjGtMWw1uiI" />
+
 ### What are Tabs?
 
 **Tabs** (in Canvas Dashboard) let you combine multiple, connected dashboards into a single interface with easy-to-use tab navigation.
