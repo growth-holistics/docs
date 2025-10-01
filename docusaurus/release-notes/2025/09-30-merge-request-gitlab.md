@@ -18,7 +18,7 @@ This is a new feature that brings our [PR Workflow goodness](/release-notes/2025
 What you will get:
 
 - :zap: **One-click MR creation** from Holistics, with AI to draft the MR title and description.
-- :speaker: **Live MR status** inside Holistics (assignees, approvals, checks) — no more tab-hopping to GitLab.
+- :speaker: **Live MR status** inside Holistics — no more tab-hopping to GitLab.
 - :twisted_rightwards_arrows: **Auto-publish on merge**: when an MR is approved and merged into your master branch, the changes publish themselves.
 - :eyes: **Better visibility and control over changes**, helping keep data reliable and audits painless.
 
