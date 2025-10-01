@@ -1,9 +1,9 @@
 ---
 slug: 2025-09-merge-request-gitlab
 date: 2025-09-30
+title: "👀 Streamlined Merge Request Workflow for GitLab users"
+description: "Announcing the general availability of the Merge Request workflow for GitLab."
 ---
-
-# 👀 Streamlined Merge Request Workflow for GitLab users
 
 Hi everyone,
 
