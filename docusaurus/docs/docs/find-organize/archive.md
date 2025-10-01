@@ -56,18 +56,15 @@ Deleting an archived item removes it completely from all locations in the applic
 
 ## Archive recommendations
 
-:::info coming soon
-This feature is currently in development and will be released soon!
-:::
-
 Archive recommendations identify inactive objects suitable for archival. Admins and analysts can access the **Archive recommendations** panel on the **Archive** page to review and archive them.
 
 Objects are recommended based on these following rules:
-- **Dashboard**: No views on Reporting in the past 30+ days
+- **Dashboard**: No views in the past 30+ days (including views on Reporting, sharable links, and embedded links)
 - **Dataset, data model, widget, field**: To be supported
 
-<VideoPlayer src="https://media.holistics.io/82a9cf1a-docs-archive-recommendation-demo.mp4" autoplay loop muted />
+Viewing and opening items from the recommendation list does not count toward your view metrics, so you can review safely before deciding to archive.
 
+<VideoPlayer src="https://media.holistics.io/e0258552--Docs--Archive-recommendations.mp4" autoplay loop muted />
 
 
 ## FAQs
@@ -82,6 +79,6 @@ If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to
 To archive/unarchive on Reporting, ensure that:
 - You are an analyst or admin
 - You have the **Edit** permission on the object
-- Your organization has **Edit on Reporting** enabled
+- Your organization has **Allow direct Dashboard Editing in Reporting** enabled
 
 <img src="https://media.holistics.io/d5563b4c-docs-edit-on-reporting.png" alt="Edit on Reporting" />
