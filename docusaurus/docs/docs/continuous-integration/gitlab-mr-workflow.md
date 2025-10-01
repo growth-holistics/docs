@@ -3,13 +3,13 @@ title: "Set up Merge Request Workflow (for GitLab)"
 description: "Learn how to setup Merge Request Workflow for GitLab in Holistics"
 ---
 
-:::warning Comming soon
-GitLab integration for the MR Workflow is currently in development. The instructions below are for preview purposes and will be fully available soon.
-:::
-
 ## Introduction
 
 This guide walks you through setting up the Merge Request (MR) Workflow in Holistics for GitLab repositories.
+
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/wWoySApR_6k?si=lOShwhxkEEfJZDwH&autoplay=1&loop=1&playlist=wWoySApR_6k&mute=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
 ## How to set up
 
