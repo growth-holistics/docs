@@ -45,8 +45,8 @@ This workflow ensures that all production changes go through proper review while
 
 The setup process depends on your Git provider. Each provider has specific requirements for access tokens and permissions:
 
-- **GitHub users**: Follow our [GitHub Pull Request setup guide](/docs/continuous-integration/github-pr-workflow) to configure Personal Access Tokens and enable the workflow
-- **GitLab users**: Check our [GitLab Merge Request setup guide](/docs/continuous-integration/gitlab-mr-workflow) for Project Access Token configuration (coming soon)
+- **GitHub users**: Follow our [GitHub Pull Request setup guide](/docs/continuous-integration/github-pr-workflow) to configure Personal Access Tokens and enable the workflow.
+- **GitLab users**: Check our [GitLab Merge Request setup guide](/docs/continuous-integration/gitlab-mr-workflow) for Project Access Token configuration.
 
 Both workflows provide the same core functionality - enforcing code review before production deployment - but use different terminology and authentication methods based on your Git provider.
 
