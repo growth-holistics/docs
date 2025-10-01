@@ -6,15 +6,7 @@ description: "Combine multiple, connected dashboards into a single interface wit
 
 ## Introduction
 
-<figure class='video-container'>
-    <iframe
-        src="https://www.youtube.com/embed/TjGtMWw1uiI"
-        frameborder="0"
-        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen;"
-        allowfullscreen
-    >
-    </iframe>
-</figure>
+<VideoPlayer src="https://www.youtube.com/embed/TjGtMWw1uiI" />
 
 ### What are Tabs?
 
