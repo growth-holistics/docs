@@ -13,13 +13,14 @@ This document will walk you through the basic settings you can configure interac
 ## General Settings
 
 The **General Settings** controls some general aspects of the embedded dashboard, including:
+- Allowing users to export dashboard or not
 - Allowing users to export raw data or not
 - Showing or hiding the dashboard header panel
-- Showing or hiding the dashboard control panel.
+- Showing or hiding the dashboard control panel
 
 When you toggle on/off the options, the generated embedding script will be updated accordingly.
 
-<VideoPlayer src="https://cdn.holistics.io/docs/embedded/general-setings-20241003.mp4" />
+<VideoPlayer src="https://media.holistics.io/0711f453-single-dashboard-embedding-sandbox.mp4" />
 
 
 ## Timezone settings

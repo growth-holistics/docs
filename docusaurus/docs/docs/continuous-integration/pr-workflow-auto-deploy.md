@@ -3,12 +3,6 @@ title: "Pull Request Workflow in Holistics"
 description: "Learn how to setup PR Workflow in Holistics"
 ---
 
-:::info Beta Feature
-The PR/MR Workflow is currently in beta:
-- ✅ [**GitHub**](/docs/continuous-integration/github-pr-workflow): Fully available 
-- ⌛ [**GitLab**](/docs/continuous-integration/gitlab-mr-workflow): Coming soon 
-:::
-
 ## Introduction
 
 In a typical development process, when you make changes in the development branch, you need to create a Pull Request (in GitHub) or a Merge Request (in GitLab) before publishing to production. This allows other users to review your changes and triggers the CI workflow for testing and validation.
@@ -51,8 +45,8 @@ This workflow ensures that all production changes go through proper review while
 
 The setup process depends on your Git provider. Each provider has specific requirements for access tokens and permissions:
 
-- **GitHub users**: Follow our [GitHub Pull Request setup guide](/docs/continuous-integration/github-pr-workflow) to configure Personal Access Tokens and enable the workflow
-- **GitLab users**: Check our [GitLab Merge Request setup guide](/docs/continuous-integration/gitlab-mr-workflow) for Project Access Token configuration (coming soon)
+- **GitHub users**: Follow our [GitHub Pull Request setup guide](/docs/continuous-integration/github-pr-workflow) to configure Personal Access Tokens and enable the workflow.
+- **GitLab users**: Check our [GitLab Merge Request setup guide](/docs/continuous-integration/gitlab-mr-workflow) for Project Access Token configuration.
 
 Both workflows provide the same core functionality - enforcing code review before production deployment - but use different terminology and authentication methods based on your Git provider.
 

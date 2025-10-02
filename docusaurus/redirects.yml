@@ -755,7 +755,12 @@ redirects:
 
   # Google Spreadsheet set up redirects
   - src: /docs/google-spreadsheets-setup
-    dst: /guides/import-data-from-google-sheet
+    # (old) dst: /guides/import-data-from-google-sheet
+    dst: /docs/import-csv-googlesheets
+
+  # Redirect deprecated Google Sheets doc to new Holistics 4.0 Import doc (Date: Sep 2025)
+  - src: /guides/import-data-from-google-sheet
+    dst: /docs/import-csv-googlesheets
 
   # FAQ Billing and Subscription redirects
   - src: /faqs/billing-and-subscriptions
@@ -1022,7 +1027,7 @@ redirects:
     dst: /docs/dashboards
 
   - src: /docs/dashboards/disable-dashboard-autorun
-    dst: /docs/canvas-dashboard/interact-with-canvas-dashboard#disable-dashboard-autoruns
+    dst: /docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run
 
   # Jul 2024: Handle out-dated docs
   - src: /guides/running-total-report
@@ -1424,11 +1429,27 @@ redirects:
   - src: /release-notes/2024-12-closed-beta-dynamic-schema
     dst: /release-notes/2025-06-dynamic-schema
 
-  # 20 Aug 2025: AI DevEx -> Enriching Context
+  # Aug 20, 2025: AI DevEx -> Enriching Context
   - src: /docs/ai/ai-devex
     dst: /docs/ai/enriching-context
 
-  # Sept 16, 2025: Redirect to the new drill down doc + PR workflow redirect
+  # Sep 12, 2025: Redirect Archive docs (internal structure change)
+  - src: /docs/find-organize/archive#high-level-mechanism
+    dst: /docs/find-organize/archive#archive-an-object
+  - src: /docs/find-organize/archive#create-a-tag
+    dst: /docs/find-organize/archive#set-up
+  - src: /docs/find-organize/archive#configure-an-archive-tag
+    dst: /docs/find-organize/archive#set-up
+  - src: /docs/find-organize/archive#how-to
+    dst: /docs/find-organize/archive
+  - src: /docs/find-organize/archive#unarchiving-items
+    dst: /docs/find-organize/archive#unarchive-objects
+  - src: /docs/find-organize/archive#deleting-archived-items
+    dst: /docs/find-organize/archive#delete-archived-objects
+  - src: /docs/find-organize/archive#3-why-cant-i-archiveunarchive-on-reporting
+    dst: /docs/find-organize/archive#2-why-cant-i-archiveunarchive-on-reporting
+
+  # Sep 16, 2025: Redirect to the new drill down doc + PR workflow redirect
   - src: /docs/interactions/break-down
     dst: /docs/interactions/drill-down
   - src: /docs/interactions/dynamic-dimension
@@ -1436,7 +1457,10 @@ redirects:
   - src: /docs/git-version-control/code-review
     dst: /docs/continuous-integration/pr-workflow-auto-deploy
 
+  # Sep 19, 2025: Redirect for Canvas Dashboard
+  - src: /docs/dashboards/#analytics-blocks-in-canvas-dashboard
+    dst: /docs/dashboards/#dashboard-components
+
   # Oct 02, 2025: Redirect deprecated aggregate awareness capabilities to the overview page
   - src: /docs/aggregate-awareness/capabilities
     dst: /docs/aggregate-awareness
-
