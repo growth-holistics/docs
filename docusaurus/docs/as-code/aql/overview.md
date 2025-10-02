@@ -27,7 +27,7 @@ The root cause of the problem is due to the [limitation of SQL in terms of compo
 * **Composability**: Metrics logic can be [broken down into smaller components and incrementally composed](/as-code/reference/pipe). This enhances maintainability and reusability.
 * **Built-in analytical abilities**: Most common metrics analytics use case can be usually done using a [single pre-built AQL function](/as-code/reference/metric-function), while more complex ones can be easily composed from a few functions.
 * **Instant feedback**: Robust type system and IDE should allow faster feedback loop during development compared to SQL.
-* **Query performance**: Semantic understanding of the metrics should allow more [fine-grained performance optimization](/docs/aggregate-awareness/capabilities).
+* **Query performance**: Semantic understanding of the metrics should allow more [fine-grained performance optimization](/docs/aggregate-awareness).
 * **Complement, not a replacement of SQL**: AQL is not designed to replace SQL, but as a tool to cover [SQL's gap](https://www.holistics.io/blog/metrics-deserve-better-composition/#composition-in-sql) when it comes to metrics.
 
 ## Documentation Structure

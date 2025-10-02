@@ -1435,3 +1435,8 @@ redirects:
     dst: /docs/interactions/drill-down
   - src: /docs/git-version-control/code-review
     dst: /docs/continuous-integration/pr-workflow-auto-deploy
+
+  # Oct 02, 2025: Redirect deprecated aggregate awareness capabilities to the overview page
+  - src: /docs/aggregate-awareness/capabilities
+    dst: /docs/aggregate-awareness
+
