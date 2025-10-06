@@ -14,7 +14,7 @@ This feature is designed specifically for admins who need to enforce brand stand
 - **Before:** New dashboards automatically inherited the base Holistics look, meaning users had to manually spend time aligning new dashboards with your structural and brand requirements.
 - **Now:** Admins can define one master template that is automatically applied to every new dashboard created.
 
-This guarantees organizational consistency from the moment a user starts building his dashboard.
+This guarantees organizational consistency from the moment a user starts building their dashboard.
 
 ## How to set the default dashboard template
 **Step 1: Create a template**: A dashboard template can include:
