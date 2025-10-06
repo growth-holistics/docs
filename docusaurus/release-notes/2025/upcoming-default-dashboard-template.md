@@ -22,7 +22,7 @@ This guarantees organizational consistency from the moment a user starts buildin
 - Structured layouts and pre-configured components
 - Defined block interactions, and much more.
 
-**Step 2: Set the default template**: Once marked as the default, this template will be auto applied to all new dashboards across the organization.
+**Step 2: Set the default template**: Once marked as the default, this template will be automatically applied to all new dashboards across the organization.
 
 ## Documentation
 To be updated.
