@@ -1,5 +1,5 @@
 ---
-slug: default-dashboard-template
+slug: upcoming-default-dashboard-template
 date: 2025-10-06
 ---
 
