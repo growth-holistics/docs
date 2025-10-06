@@ -11,8 +11,8 @@ This feature is designed specifically for admins who need to enforce brand stand
 <VideoPlayer src="https://media.holistics.io/14f306f4-default-dashboard-template.mp4" title="Demonstration of default dashboard template feature" muted />
 
 ## What’s New
-- **Before:** New dashboards auto inherited the base Holistics look, meaning users had to manually spend time aligning new dashboards with your structural and brand requirements.
-- **Now:** Admins can define one master template that is auto applied to every new dashboard created.
+- **Before:** New dashboards automatically inherited the base Holistics look, meaning users had to manually spend time aligning new dashboards with your structural and brand requirements.
+- **Now:** Admins can define one master template that is automatically applied to every new dashboard created.
 
 This guarantees organizational consistency from the moment a user starts building his dashboard.
 
