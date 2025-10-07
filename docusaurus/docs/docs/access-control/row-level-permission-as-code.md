@@ -34,7 +34,7 @@ Dataset ecommerce {
   permission regional_access {
     field: r(order.user_d)
     operator: 'is'
-    value: H.current_user.region // user attribute
+    value: 'region' // user attribute
   }
   permission vendor_access {
     field: r(product.vendor_id)
@@ -60,7 +60,7 @@ Dataset ecommerce {
   permission regional_access {
     field: r(order.region)
     operator: 'is'
-    value: H.current_user.region
+    value: 'region'
   }
 }
 ```
