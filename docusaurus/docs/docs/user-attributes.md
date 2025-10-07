@@ -52,7 +52,6 @@ There are two types of User Attributes.
 
 - **System User Attributes**: These are predefined attributes by Holistics and cannot be modified.
 - **Custom User Attributes**: These are admin-defined attributes to customize the experience for their users.
-<br />
 
 ### System User Attributes
 
