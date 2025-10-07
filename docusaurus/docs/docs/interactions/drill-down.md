@@ -30,7 +30,7 @@ These features are not available to users accessing the dashboards via shareable
 
 To customize the dimension list or disable these features, you must have either the Analyst or Admin role.
 
-## Customize the dimension list (coming soon)
+## Customize the dimension list
 
 When a user clicks "drill down" or "break down," the default dimension list displays all available dimensions from the dataset. Holistics allows you to customize this dimension list to enhance your users' experience.
 
@@ -134,7 +134,7 @@ block v23: VizBlock {
 - Assign a clear and intuitive `label` to each breakdown group to improve the end-user experience.
 - Arrange fields in the `group` according to the preferred order, as this will imply the drill-down hierarchy, for instance: continent > country > city.
 
-## Disable the feature (coming soon)
+## Disable the feature
 
 In Development, you can disable the feature for an entire dataset or a specific visualization as follows:
     
