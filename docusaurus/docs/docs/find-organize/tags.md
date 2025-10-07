@@ -158,123 +158,99 @@ Admins can automatically set up the organization tagging system with a default t
 
 <Tabs defaultValue="1.0"
 values={[
-    {label: "View the list", value: '1.0'},
+    {label: "Preview the list", value: '1.0'},
     {label: "Get the code", value: '2.0'},
 ]}>
 <TabItem value = "1.0">
-<img alt="" title="" src="https://media.holistics.io/95582bbc-default-tag-list.png" width="75%"/>
+<img alt="" title="" src="https://media.holistics.io/4437d7e0-default-tag.png" width="75%"/>
 </TabItem>
 
 <TabItem value = "2.0">
 ```
-// #############################################################
+// ############################################################# 
 // 📘 TAGGING SYSTEM OVERVIEW
-//
-// This section defines a reusable tagging system to simulate how BI teams manage:
-// - ✅ Trust: What is recommended?
-// - 📊 Status: Is it up to date and ready to use?
-// - 🚨 Issues: What are the known issue?
-// - 🧑‍💼 Owner: Who is responsible for this content?
-//
+// 
+// This section defines a reusable tagging system to help BI teams manage:
+// - 🎯 System: Special tags with automated behaviors (endorsement & archival)
+// - 📊 Status: Track content maturity and maintenance needs
+// - 🧑‍💼 Owner: Identify which team maintains this content
+// 
 // 🎯 PURPOSE:
-// Tags help BI teams communicate quality, lifecycle, and audience directly inside the reporting tool.
-// It's part of a best practice for dashboard governance.
-//
+// Tags help BI teams communicate quality, lifecycle, and ownership directly 
+// inside the reporting tool. It's part of a best practice for dashboard governance.
+// 
 // 🛠️ SETUP INSTRUCTIONS:
-// You can selectively uncomment relevant Tag blocks below to include in your demo or project.
 // For more information, visit our public docs:
 // - https://docs.holistics.io/docs/find-organize/tags
 // - https://docs.holistics.io/docs/find-organize/content-endorsement
 // - https://docs.holistics.io/docs/find-organize/archive
-//
-// #############################################################
+// 
+// ############################################################# 
 
-// ---------------------
-// ✅ TRUST TAGS
-// Signal how trustworthy or recommended this content is
-// ---------------------
+// --------------------- 
+// 🎯 SYSTEM TAGS
+// Special tags with automated platform behaviors
+// --------------------- 
+
 Tag {
-  name: 'Trust/Endorsed'
+  name: 'Endorsed'
+  color: '#00ff00'
   description: 'The item is highly recommended.'
-  color: '#00ff00'
-}
-
-// ---------------------
-// 📊 STATUS TAGS
-// Communicate lifecycle state of the content
-// ---------------------
-Tag {
-  name: 'Status/Active'
-  color: '#00ff00'
-  description: 'The item is ready to use.'
 }
 
 Tag {
-  name: 'Status/Archived'
+  name: 'Archived'
   color: '#808080'
   description: 'The item is no longer maintained and only preserved for historical or reference purposes.'
 }
 
+// --------------------- 
+// 📊 STATUS TAGS
+// Track content maturity and maintenance needs
+// --------------------- 
+
 Tag {
-  name: 'Status/Deprecated'
-  color: '#808080'
-  description: 'The item is outdated and will eventually be removed.'
+  name: 'Status/Active'
+  color: '#00ffff'
+  description: 'Indicates the item is finalized, maintained, and currently in use for official purposes.'
 }
 
 Tag {
-  name: 'Status/In Development'
+  name: 'Status/Draft'
   color: '#ffa500'
-  description: 'The item is still being developed and not ready to use.'
-}
-
-// ---------------------
-// 🚨 ISSUE TAGS
-// Call out known issues in the dataset or dashboard
-// ---------------------
-Tag {
-  name: 'Issue/Stale Data'
-  description: 'This item is temporarily outdated.'
-  color: '#ff0000'
+  description: 'Indicates the item is in development and not yet finalized for official use.'
 }
 
 Tag {
-  name: 'Issue/Missing Context'
-  description: 'This item lacks documentation, explanation, or dimensions.'
+  name: 'Status/Error'
   color: '#ff0000'
+  description: 'Indicates the presence of issues or inaccuracies that require correction before use.'
 }
 
-Tag {
-  name: 'Issue/Data Mismatch'
-  description: 'Values are inconsistent or conflict with other sources.'
-  color: '#ff0000'
-}
-
-// ---------------------
+// --------------------- 
 // 🧑‍💼 OWNER TAGS
-// Indicates which team or department owns and maintains this content
-// ---------------------
-Tag {
-  name: 'Owner/Marketing'
-  description: 'Maintained by the Marketing team. Related to campaigns, channels, or brand efforts.'
-  color: '#800080'
-}
+// Identify which team or department owns and maintains this content
+// --------------------- 
 
 Tag {
   name: 'Owner/Sales'
-  description: 'Maintained by the Sales team. Related to sales performance or operations.'
   color: '#800080'
+  description: @md Maintained by the **Sales team**. 
+Revenue, pipeline, and customer acquisition metrics.;;
+}
+
+Tag {
+  name: 'Owner/Marketing'
+  color: '#800080'
+  description: @md Maintained by the **Marketing team**.
+Campaign, channel, and brand performance.;;
 }
 
 Tag {
   name: 'Owner/Finance'
-  description: 'Maintained by the Finance team. Related to revenue, costs, budgets, and forecasts.'
   color: '#800080'
-}
-
-Tag {
-  name: 'Owner/Product'
-  description: 'Maintained by the Product team. Related to product analytics, feature usage, and insights.'
-  color: '#800080'
+  description: @md Maintained by the **Finance team**. 
+Revenue, costs, budgets, and forecasts.;;
 }
 ```
 

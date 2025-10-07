@@ -1,6 +1,6 @@
 ---
 slug: 2025-10-archive-recommendations
-date: 2025-10-03
+date: 2025-10-01
 ---
 # 📦 Archive Recommendations
 
