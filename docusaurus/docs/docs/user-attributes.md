@@ -61,6 +61,7 @@ System User Attributes are provided by Holistics, prefixed with `h_` and cannot 
 Here is the list of System Attributes we currently support
 
 - `h_email`: email of a user account
+- `h_role`: role of a user account (admin, analyst, explorer, viewer)
 
 Note: You cannot create custom User Attributes beginning with `h_` since this keyword is reserved for System Attributes.
 
