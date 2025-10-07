@@ -162,7 +162,7 @@ values={[
     {label: "Get the code", value: '2.0'},
 ]}>
 <TabItem value = "1.0">
-<img alt="" title="" src="https://media.holistics.io/2dc6681c-default-tag.png" width="75%"/>
+<img alt="" title="" src="https://media.holistics.io/6c7b9119-default-tag.png" width="75%"/>
 </TabItem>
 
 <TabItem value = "2.0">
