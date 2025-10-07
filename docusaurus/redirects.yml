@@ -1460,3 +1460,7 @@ redirects:
   # Sep 19, 2025: Redirect for Canvas Dashboard
   - src: /docs/dashboards/#analytics-blocks-in-canvas-dashboard
     dst: /docs/dashboards/#dashboard-components
+
+  # Oct 02, 2025: Redirect deprecated aggregate awareness capabilities to the overview page
+  - src: /docs/aggregate-awareness/capabilities
+    dst: /docs/aggregate-awareness
