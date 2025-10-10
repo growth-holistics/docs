@@ -26,20 +26,17 @@ Find the filter either directly on the dashboard or in the Filter Panel. After u
 
 ### Things to know
 
-- **Dashboard filters modify the queries** of your visualizations, ensuring that only data matching your criteria is displayed.
-
-- **Filters can be scoped** to affect all charts using the filtered field, or configured to apply to specific visualization blocks only (see [Setup dashboard filter](/docs/filters)).
+- **Filtered views can be shared and bookmarked** as the URL contains your filter state. Recipients see the same filtered view when they click your link.
 
 - **Filters work on hidden fields** - Dashboard filters work even when the filtered field isn't visible in the chart. For example, filter by customer segment without showing the segment column in your revenue table.
 
-- **Filtered views can be shared and bookmarked** as the URL contains your filter state. Recipients see the same filtered view when they click your link.
+- **Filters can be scoped** to affect all charts using the filtered field, or configured to apply to specific visualization blocks only (see [Setup dashboard filter](/docs/filters)).
 
 ---
 
 ## Locate available filters of your dashboard
-[Leave for c Minh]
 
-When you've applied multiple filters and want to see what's currently active, or need to reset filters to their default state, use the dashboard filter panel.
+When you've applied multiple filters and want to see what's currently active, or need to reset filters to their default state, use the dashboard filter panel. This helps you track which filters are affecting your data and quickly restore the original view.
 
 You can also use the `Reset` button to clear all filters and restore the original data view
 
@@ -51,19 +48,21 @@ You can also use the `Reset` button to clear all filters and restore the origina
 
 When you want to drill into a specific chart without affecting other visualizations — like investigating an outlier or exploring a particular data segment — use **local condition** to isolate your analysis to just that chart.
 
+Local conditions are filters that apply only to one specific visualization block, leaving all other charts unchanged. This gives you the flexibility to explore individual charts independently while maintaining the overall dashboard context.
+
 You can add local conditions in multiple ways as below:
 
 ### From the visualization's action bar
 
 Hover over any chart and click on the filter icon in the action bar. You'll see the list of currently applied conditions in your chart, then you can configure your filter conditions.
 
-<img alt="Adjust block filter from the chart action bar" title="" src="https://media.holistics.io/a1c2d2c4-Adobe-Express---Block-Filter---Docs---Gif.gif" width="2000" height="607" />
+<VideoPlayer src="https://media.holistics.io/64260b62-Block-Filter---Docs.mp4" />
 
 ### From table context menu
 
 For tables, click on any column header and select "Filter" to filter based on that column.
 
-<img alt="Adjust block filter from the table context menu" title="" src="https://media.holistics.io/00cc7de5-Block-filter---Context-menu.gif" width="2000" height="607" />
+<VideoPlayer src="https://media.holistics.io/684f4365-Block-filter---Context-menu.mp4" />
 
 ### From data point right-click (Coming Soon)
 
@@ -76,11 +75,10 @@ Right-click on any data point in a chart and select `Filter`. The filter popover
 ### Things to know
 
 - **Filters work on hidden fields** - Block filters work even when the filtered field isn't visible in the chart. For example, filter by customer segment without showing the segment column in your revenue table.
+
 - **Block filters are temporary** and reset when the page refreshes. They're ideal for quick, exploratory analysis without permanently changing your dashboard view.
 
-:::important Note
-When block filters exist alongside dashboard filters, they combine using AND logic - both conditions must be met for the data to be rendered.
-:::
+- **Block filters combine with dashboard filters** - When both exist, they use AND logic, meaning both conditions must be met for data to be rendered.
 
 ---
 
