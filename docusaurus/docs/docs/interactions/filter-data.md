@@ -32,17 +32,24 @@ Find the filter either directly on the dashboard or in the Filter Panel. After u
 
 - **Filters can be scoped** to affect all charts using the filtered field, or configured to apply to specific visualization blocks only (see [Setup dashboard filter](/docs/filters)).
 
----
+## Track and manage filters across dashboard tabs
 
-## Locate available filters of your dashboard
+When working with multi-tab dashboards that have different visualizations and filter mappings, understanding which filters affect which charts can become challenging—especially as you navigate between tabs. 
 
-When you've applied multiple filters and want to see what's currently active, or need to reset filters to their default state, use the dashboard filter panel. This helps you track which filters are affecting your data and quickly restore the original view.
+The **Controls & filters panel** provides a centralized view to help you manage this complexity.
 
-You can also use the `Reset` button to clear all filters and restore the original data view
+<img alt="" title="" src="https://media.holistics.io/f1aa3fa1-filter-panel.png" width="1089" height="625" />
 
-<img alt="Open dashboard filter panel to see which filters is active" title="" src="https://media.holistics.io/31fe68ae-Dashboard-Fitler-Panel---Docs.gif" width="2000" height="607" />
+What you can do with the **Controls & filters panel**:
 
----
+- **See recently changed controls** - Purple dots indicate which controls have newly applied values.
+- **View controls grouped by relevant context**: Controls are grouped into "In this tab" and "From other tabs," making it clear which filters are relevant to your current view.
+- **Identify unmapped controls** - Inactive controls with no mappings are displayed, helping you spot controls that need to be connected to visualizations
+- **Quickly locate any control** - Click the locate icon next to any control to jump directly to it on the dashboard
+- **View filter mappings on hover** - Hover over any control to see which visualizations it affects.
+    - You can also click on any listed visualization to locate it
+- **Reset** **filters** **at different levels** - Reset controls to their default values at different levels: current tab only, specific tabs, or the entire dashboard.
+- **Interact with filters directly** - Apply filter changes directly from the panel without returning to the dashboard view.
 
 ## Filter a single chart
 
