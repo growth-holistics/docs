@@ -43,10 +43,14 @@ Ensure that your external Git repository is **a bare repository**. It must not h
 5. Copy the **Deploy Key** which Holistics provides on the **Version Control Settings** page and paste it into the Settings for the repository:
    <!-- ![](https://cdn.holistics.io/docs/external-git/provider.png) -->
    <img alt="" title="" src="https://cdn.holistics.io/docs/external-git/provider.png" width="5120" height="4176" />
-   
+
    Make sure to select the **Allow write access** option because Holistics requires this setting to make and deploy changes.
-   
+
    <img alt="" title="" src="https://cdn.holistics.io/docs/external-git/allow-write.png" width="5120" height="2720" />
+
+   :::info
+   The Deploy Key you're pasting is a public key - even if exposed, it can't be used to access your repository on its own. Learn more about [how Deploy Keys are secured](#how-secure-deploy-key).
+   :::
    
 6. Navigate back to the **Version Control Settings** page and click **Test connection**.
 7. Once the connection is successfully established, a new `master` branch will appear in the repository, along with a set of folders, one for each object type that is synced. Holistics will then sync with the `master` branch in the repository as the **Production** branch.
@@ -72,33 +76,31 @@ You **should not modify the commit history** (for e.g., force push) via GitHub o
 
 ![](https://cdn.holistics.io/product/modeling-unlink-external-git-20250203-580.png)
 
-Unlinking your external repository won’t delete your changes or break your project and dashboard. All changes and project logic are stored safely in our Internal System Repository. **You can unlink safely without affecting anything in Holistics**.
+No worries - unlinking won't delete your changes or break anything. Your projects and dashboards will continue working normally because everything is stored in Holistics' internal repository. **You can unlink anytime without any impact**.
 
 ### 2. Can I connect Holistics to an existing repository?
 
-Yes, you can connect Holistics to an existing repository if it:
-- Is empty, or
-- Has the same commit ancestor as the Holistics repository.
+Yes, but only if your repository is either:
+- Completely empty, or
+- Was previously connected to Holistics (i.e., you unlinked it and now want to reconnect)
 
-This ensures compatibility between the repositories.
+Otherwise, the Git histories won't match and the connection will fail.
 
 ### 3. How can I migrate my repository (for e.g., from GitHub to GitLab)?
 
-To migrate your repository:
+Here's how to switch providers:
 
-1. Import your project from the old repository to the new one (for example, from [GitHub to GitLab](https://docs.gitlab.com/ee/user/project/import/github.html))
-2. Unlink the current connection to the old repository.
-3. Connect to your new repository (in step 1).
+1. Import your repository to the new platform (e.g., [GitHub to GitLab](https://docs.gitlab.com/ee/user/project/import/github.html))
+2. In Holistics, unlink your current repository
+3. Connect to the new repository you just imported
 
 ### 4. Does Holistics support custom git domains or other git providers?
 
-Yes, Holistics supports custom git domains and any git provider that supports SSH connections.
+Yes - any Git provider that supports SSH connections will work, including custom Git domains.
 
-For custom git domains, we need to verify your domain for security purposes.
-Please submit a [domain verification request](https://form.jotform.com/201562151159045?ticketType[2]=true&priority14[1]=true&subject=Git%20Domain%20Verification%20Request) to our support team.
-Our team will then review your request and approve the domain.
+For custom domains, we'll need to verify them first for security. Just [submit a verification request](https://form.jotform.com/201562151159045?ticketType[2]=true&priority14[1]=true&subject=Git%20Domain%20Verification%20Request) and our team will review and approve it.
 
-### 5. How secure is the Deploy Key method?
+### 5. How secure is the Deploy Key method? {#how-secure-deploy-key}
 
 Holistics uses Deploy Keys (SSH key pairs) to connect with your Git provider (see [step 5](#how-to-connect) in the connection guide). Our Deploy Key implementation is secure and designed with multiple layers of protection:
 
