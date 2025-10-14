@@ -32,9 +32,9 @@ Find the filter either directly on the dashboard or in the Filter Panel. After u
 
 - **Filters can be scoped** to affect all charts using the filtered field, or configured to apply to specific visualization blocks only (see [Setup dashboard filter](/docs/filters)).
 
-## Track and manage filters across dashboard tabs
+## Track and manage filters across dashboard
 
-When working with multi-tab dashboards that have different visualizations and filter mappings, understanding which filters affect which charts can become challenging—especially as you navigate between tabs. 
+When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which charts can become challenging—especially as you navigate between tabs. 
 
 The **Controls & filters panel** provides a centralized view to help you manage this complexity.
 
@@ -42,14 +42,13 @@ The **Controls & filters panel** provides a centralized view to help you manage 
 
 What you can do with the **Controls & filters panel**:
 
-- **See recently changed controls** - Purple dots indicate which controls have newly applied values.
-- **View controls grouped by relevant context**: Controls are grouped into "In this tab" and "From other tabs," making it clear which filters are relevant to your current view.
-- **Identify unmapped controls** - Inactive controls with no mappings are displayed, helping you spot controls that need to be connected to visualizations
-- **Quickly locate any control** - Click the locate icon next to any control to jump directly to it on the dashboard
-- **View filter mappings on hover** - Hover over any control to see which visualizations it affects.
-    - You can also click on any listed visualization to locate it
+- **See recently changed filters** - Purple dots indicate which controls have newly applied values.
+- **View filters grouped by relevant context**: Controls are grouped into "In this tab" and "From other tabs," making it clear which filters are relevant to your current view.
+- **Identify unmapped filters** - Inactive controls with no mappings are displayed, helping you spot controls that need to be connected to visualizations.
+- **Quickly locate any filter** - Click the locate icon next to any control to jump directly to it on the dashboard.
+- **View filter mappings on hover** - Hover over any control to see which visualizations it affects. You can also click on any listed visualization to locate it.
 - **Reset** **filters** **at different levels** - Reset controls to their default values at different levels: current tab only, specific tabs, or the entire dashboard.
-- **Interact with filters directly** - Apply filter changes directly from the panel without returning to the dashboard view.
+- **Interact with filters directly at the panel** - Apply filter changes directly from the panel without returning to the dashboard view. This is especially useful for dense or lengthy dashboards.
 
 ## Filter a single chart
 
