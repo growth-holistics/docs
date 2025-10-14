@@ -48,7 +48,7 @@ To differentiate these three main versions in details, please take a glance at t
     <td>The process of transferring data from other source into SQL database</td>
     <td>✅</td>
     <td>✅</td>
-    <td>❌</td>
+    <td>✅ (from CSV, Google Sheets)</td>
   </tr>
   <tr>
     <td><p><strong>Data Transformation</strong></p></td>
