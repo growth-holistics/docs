@@ -3,11 +3,6 @@ title: "Drill down & break down"
 description: "Quickly drill down into a data point to see what makes up its value"
 ---
 
-:::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly.
-:::
-
-
 ## Introduction
 
 Drill down and break down give your team instant analytical depth without leaving the dashboard. These powerful interactions transform static charts into exploratory tools—click any data point to understand what's driving the numbers.
@@ -37,6 +32,8 @@ Users with permission to explore the associated dataset can access these interac
 These features are not available to users accessing the dashboards via shareable links, as they are limited to Viewer role.
 
 To customize the dimension list or disable these features, you must have either the Analyst or Admin role.
+
+If you want to have this feature enabled for your [Embed Portal](/docs/embedded-analytics/embed-portal), please reach out to us.
 
 ## Customize the dimension list
 

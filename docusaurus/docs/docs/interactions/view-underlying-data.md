@@ -3,11 +3,6 @@ title: "View underlying data"
 description: "Quickly see \"what makes up this value\" at the most detailed level."
 ---
 
-:::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly.
-:::
-
-
 ## Introduction
 
 View Underlying Data helps you quickly see “what makes up this number” at the most detailed level. By examining the details behind every data point, you can make more informed, data-driven decisions.
@@ -31,6 +26,8 @@ Users with permission to explore the associated dataset can view underlying data
 This feature is not available to users accessing visualizations via shareable links, as they are limited to Viewer role.
 
 To customize the underlying views or disable the feature, you must have either the Analyst or Admin role.
+
+If you want to have this feature enabled for your [Embed Portal](/docs/embedded-analytics/embed-portal), please reach out to us.
 
 ## Customize the underlying views
 
