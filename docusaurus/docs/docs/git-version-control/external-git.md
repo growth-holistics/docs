@@ -113,7 +113,7 @@ When you set up the connection, Holistics generates an SSH key pair:
   - The passphrase itself is also encrypted
   - Stored in our secure infrastructure with strict access controls
 
-**Security benefits of this approach:**
+#### Security benefits of this approach:
 
 - The Deploy Key is scoped to a single repository, limiting potential exposure
 - You control write permissions by toggling the "Allow write access" option in your Git provider
