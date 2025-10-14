@@ -17,7 +17,7 @@ Benefits of using an external repository:
 - You can apply proper data governance and quality control protocols by [**enabling review workflow**](/docs/continuous-integration/pr-workflow-auto-deploy) in Holistics.
 - You can leverage your own local editor (i.e. VS Code) to manage Holistics modeling layer and push changes back to Holistics conveniently.
 
-## How to connect to your external Git repository
+## How to connect to your external Git repository {#how-to-connect}
 
 :::info
 Ensure that your external Git repository is **a bare repository**. It must not have any commits, or contain any default files like `README.md`, `LICENSE.md`, etc.
@@ -92,8 +92,30 @@ To migrate your repository:
 
 ### 4. Does Holistics support custom git domains or other git providers?
 
-Yes, Holistics supports custom git domains and any git provider that supports SSH connections. 
+Yes, Holistics supports custom git domains and any git provider that supports SSH connections.
 
 For custom git domains, we need to verify your domain for security purposes.
 Please submit a [domain verification request](https://form.jotform.com/201562151159045?ticketType[2]=true&priority14[1]=true&subject=Git%20Domain%20Verification%20Request) to our support team.
 Our team will then review your request and approve the domain.
+
+### 5. How secure is the Deploy Key method?
+
+Holistics uses Deploy Keys (SSH key pairs) to connect with your Git provider (see [step 5](#how-to-connect) in the connection guide). Our Deploy Key implementation is secure and designed with multiple layers of protection:
+
+**How Deploy Keys work in Holistics:**
+
+When you set up the connection, Holistics generates an SSH key pair:
+- **Public Key**: This is what you paste into your Git provider's Deploy Key settings. Even if this key is exposed, it grants no access to your repository on its own—it can only be used when paired with the corresponding private key.
+- **Private Key**: This remains securely stored on Holistics servers and is never exposed. The private key is protected with multiple encryption layers:
+  - Encrypted with a passphrase
+  - The passphrase itself is also encrypted
+  - Stored in our secure infrastructure with strict access controls
+
+**Security benefits of this approach:**
+
+- The Deploy Key is scoped to a single repository, limiting potential exposure
+- You control write permissions by toggling the "Allow write access" option in your Git provider
+- You can revoke access instantly by removing the Deploy Key from your repository settings
+- No OAuth tokens or app credentials are stored that could provide broader access to your Git account
+
+This implementation follows SSH key security best practices and provides a secure, reliable connection between Holistics and your Git repository.
