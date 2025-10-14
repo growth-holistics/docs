@@ -104,7 +104,7 @@ For custom domains, we'll need to verify them first for security. Just [submit a
 
 Holistics uses Deploy Keys (SSH key pairs) to connect with your Git provider (see [step 5](#how-to-connect) in the connection guide). Our Deploy Key implementation is secure and designed with multiple layers of protection:
 
-**How Deploy Keys work in Holistics:**
+#### How Deploy Keys work in Holistics:
 
 When you set up the connection, Holistics generates an SSH key pair:
 - **Public Key**: This is what you paste into your Git provider's Deploy Key settings. Even if this key is exposed, it grants no access to your repository on its own—it can only be used when paired with the corresponding private key.
