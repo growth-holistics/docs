@@ -23,7 +23,9 @@ This process can be frustrating, as it typically includes waiting for data engin
 
 To aid this, Holistics will soon support a seamless way to load spreadsheet data directly into your connected data warehouse, and create a data model ready to use.
 
-> **Note:** CSV and Google Sheets import is designed for you to quickly get started with your reporting needs, and does NOT intend to replace full-fledged data integration solutions.
+:::tip Usage note
+CSV and Google Sheets import is designed for quickly setting up your ad-hoc analysis. It is NOT intended to replace full-fledged data integration solutions *(See [Data Models](/docs/data-model))*.
+:::
 
 ## How To Use
 
