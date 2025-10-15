@@ -2,7 +2,7 @@
 slug: 2025-10-relationship-list-improve
 date: 2025-10-15
 title: "✨ Easier to Read Relationship List"
-description: "New icons and visual indicators help you quickly understand data model connections in dataset"
+description: "New icons and visual indicators help you quickly understand data model connections in a dataset."
 ---
 
 # ✨ Easier to Read Relationship List
