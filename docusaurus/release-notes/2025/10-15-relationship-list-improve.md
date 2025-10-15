@@ -17,7 +17,7 @@ When reviewing relationships—especially in complex data models—it can be cha
 - **Visual separation** — Model names and field names are now clearly differentiated with color coding, where model names appear in a lighter gray while field names stand out in bold
 - **Better scannability** — The improved layout helps you quickly navigate through long lists of relationships without getting lost in the text
 
-### 🎯 **Benefits**
+## 🎯 **Benefits**
 
 This enhancement is particularly helpful when you're working with unfamiliar data models or need to quickly verify relationship configurations across multiple tables. The visual cues reduce cognitive load and help you spot patterns or issues more quickly.
 
