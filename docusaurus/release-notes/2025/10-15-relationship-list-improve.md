@@ -11,7 +11,7 @@ We've improved the relationship list view to make it much easier to understand y
 
 When reviewing relationships—especially in complex data models—it can be challenging to quickly distinguish between model names and field names. We've added visual indicators to help you parse this information more efficiently.
 
-### ✨ **What's New**
+## ✨ **What's New**
 
 - **Field type icons** — Each field now displays an icon indicating its data type, making it easier to understand the relationship at a glance
 - **Visual separation** — Model names and field names are now clearly differentiated with color coding, where model names appear in a lighter gray while field names stand out in bold
