@@ -21,11 +21,13 @@ Holistics AI ensures a secure and transparent approach to data processing. To pr
 
 ### AI providers
 #### OpenAI
-We currently use **OpenAI APIs**.
+Holistics currently uses **OpenAI APIs**.
 * All processing follows OpenAI's [usage policies](https://openai.com/policies/privacy-policy/) and [API data policies](https://platform.openai.com/docs/guides/your-data).
-* API call logging is disabled
-* Chat completion's [`store`](https://platform.openai.com/docs/api-reference/chat/create#chat-create-store) is set to `false`
 * [Data sharing](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai) is disabled
+* API call logging is disabled
+
+#### Custom AI provider
+When using [Custom AI providers](/docs/ai/custom-ai-providers), you can manage your provider's data settings, such as [Data sharing](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai), on the provider's platform.
 
 ## Data shared by features
 
