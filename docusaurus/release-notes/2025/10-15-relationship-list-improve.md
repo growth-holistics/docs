@@ -21,7 +21,7 @@ When reviewing relationships—especially in complex data models—it can be cha
 
 This enhancement is particularly helpful when you're working with unfamiliar data models or need to quickly verify relationship configurations across multiple tables. The visual cues reduce cognitive load and help you spot patterns or issues more quickly.
 
-### 📸 Before and After
+## 📸 Before and After
 
 **Before:**
 ![Old relationship list view](https://media.holistics.io/00739838-rel-list-before.png)
