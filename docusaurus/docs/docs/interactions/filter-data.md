@@ -21,7 +21,7 @@ When you need to see trends across your entire dashboard with a consistent lens 
 
 Find the filter either directly on the dashboard or in the Filter Panel. After updating the values, click Apply to see all compatible visualizations refresh with the new data.
 
-<VideoPlayer src="https://media.holistics.io/25c9cda2-Dashboard-Fitler---Docs---latest.mp4" />
+<VideoPlayer src="https://media.holistics.io/873af963-Dashboard-Filter---Docs---Latest-v2.mp4" />
 
 
 ### Things to know
@@ -36,11 +36,12 @@ Find the filter either directly on the dashboard or in the Filter Panel. After u
 
 When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which charts can become challenging—especially as you navigate between tabs. 
 
-The **Controls & filters panel** provides a centralized view to help you manage this complexity.
+The **controls & filters panel** provides a centralized view to help you manage this complexity.
 
-<img alt="" title="" src="https://media.holistics.io/f1aa3fa1-filter-panel.png" width="1089" height="625" />
+<img alt="" title="" src="https://media.holistics.io/e9803bde-Controls---filters-panel--resized-.png" width="1089" height="625" />
 
-What you can do with the **Controls & filters panel**:
+<p></p>
+What you can do with the **controls & filters panel**:
 
 - **See recently changed filters** - Purple dots indicate which controls have newly applied values.
 - **View filters grouped by relevant context**: Controls are grouped into "In this tab" and "From other tabs," making it clear which filters are relevant to your current view.
