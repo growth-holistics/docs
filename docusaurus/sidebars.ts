@@ -507,6 +507,7 @@ const sidebars = {
       items: [
         "docs/ai/index",
         "docs/ai/architecture",
+        "docs/ai/data-policy",
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
         "docs/ai/modes/perform-ai-queries",
