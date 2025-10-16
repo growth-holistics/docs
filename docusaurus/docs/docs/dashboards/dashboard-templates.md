@@ -28,7 +28,7 @@ Templates work best when you're building similar dashboards regularly — like w
 ## Template components
 Templates can include everything you need to build a complete dashboard, including:
 - **Dashboard layouts**: Predefined component positioning and arrangements
-- **[Visual themes](/dashboards/themes/index.md)**: Standardized colors, fonts, and styling
+- **[Visual themes](/docs/dashboards/themes/index.md)**: Standardized colors, fonts, and styling
 - **Pre-configured blocks**: Ready-to-use charts, filters, and text elements
 - **Block interactions**: Pre-established connections and filters between components
 

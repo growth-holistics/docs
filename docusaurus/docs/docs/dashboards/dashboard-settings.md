@@ -7,7 +7,7 @@ toc_max_heading_level: 3
 ---
 
 # Canvas Dashboard Settings
-This doc covers settings for [Canvas dashboards](/docs/canvas-dashboard/) in two categories:
+This doc covers settings for [Canvas dashboards](/docs/dashboards/) in two categories:
 - **[Canvas Settings](#canvas-dashboard-settings)** help you design and arrange components while building your dashboard. These settings are unique to canvas-based dashboards.
 - **[General Dashboard Settings](#general-dashboard-settings)** control how your dashboard runs and displays for end users.
 

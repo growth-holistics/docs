@@ -42,7 +42,7 @@ Holistics provides a wide range of analytics blocks:
 - **Control block:** Such as [Filter](/docs/filters/), [Period Comparison](/docs/period-comparison), [Date Dril](/docs/interactions/date-drills), allowing you to manipulate data and add interactivity to your dashboard.
   <img alt="reporting-intro-to-blocks-ic-blocks" title="reporting-intro-to-blocks-ic-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-ic-blocks-20241011-315.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-- **[Reused block](/docs/reused-blocksk):** Let you define a single “main block” and reference it in many dashboards. That way, you can build it once and reuse it multiple times, while having the flexibility to customize where needed.
+- **[Reused block](/docs/reused-blocks.md):** Let you define a single “main block” and reference it in many dashboards. That way, you can build it once and reuse it multiple times, while having the flexibility to customize where needed.
 
 ### Layouts
 Blocks are positioned and organized by a **layout**. Holistics supports two layout types:
