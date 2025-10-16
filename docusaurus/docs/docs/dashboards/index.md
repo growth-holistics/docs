@@ -14,66 +14,51 @@ For more details on the differences between these two dashboard types, please re
 
 ## Introduction
 
-**Canvas Dashboard** helps you create versatile and interactive data presentations. You can combine and customize visualizations, interactive control, and text elements for various purposes, including executive dashboards, narrative reports, and operational monitoring. 
+**Canvas Dashboard** gives you complete design freedom to create data presentations that match your exact requirements. Build executive dashboards, analytical reports, and operational monitors with full control over how your data is presented and organized.
 
-Here are the key features of Holistics Canvas Dashboards:
+Key features of Holistics Canvas Dashboards:
 
-- **Canvas layout**: Build dashboards that match your narrative with visualizations, filters, and texts as your building blocks. Add, remove, and rearrange blocks on a blank canvas with pixel-perfect precision.
-- **Definition as code**: Define your dashboard as code in AMQL for version control with Git integration, reusable components, and bulk editing at scale.
-- **Dedicated development space**: Build dashboards in the **Development** workspace and deploy your dashboards to production, while preventing in-progress changes disrupt the end-user's experience.
+- **Flexible layout control**: Position visualizations, filters, and text elements exactly where you need them without grid constraints. Arrange your dashboard to support your narrative and meet your specific design requirements.
 
+- **[Definition as code](#dashboard-as-code)**: Define your dashboard as code in AMQL for seamless version control through Git, reusable components, and bulk editing at scale.
+
+- **Separate development environment**: Build and refine your dashboards in a dedicated Development workspace before deploying to production. This ensures end-users only see completed, ready-to-use dashboards while you work on improvements.
 
 <img alt="canvas-dashboard-thumbnail" title="canvas-dashboard-thumbnail" src="https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png" />
 
 ## Dashboard components
+Canvas Dashboards combine two key concepts: **[Building blocks](#building-blocks)**, and **[Layout](#layouts)**.
 
-Canvas Dashboards are built from modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks. This approach provides the flexibility to create powerful dashboards tailored to your specific needs.
+### Building blocks
+A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks — each block serves a specific purpose and can be combined in countless ways. 
+  
+Holistics provides a wide range of analytics blocks: 
+- **[Text block](/docs/canvas-dashboard/text-block):** To incorporate context and information into your dashboards. They support Markdown, images, and embedded videos. 
+  <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-Holistics provides a wide range of analytics blocks: [**Text**](/docs/dashboards#text-block), [**Visualization**](/docs/dashboards#visualization-block), [**Control**](/docs/dashboards#interactive-control-block), and [**Reused**](/docs/dashboards#reused-block) blocks.
+- **[Visualization block](/docs/visualizations/):** To add a variety of visualizations to your dashboards, including custom charts.
+  <img alt="reporting-intro-to-blocks-viz-blocks" title="reporting-intro-to-blocks-viz-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-viz-blocks-20241011-314.png" width="1800" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-<VideoPlayer src="https://cdn.holistics.io/marketing/landing-page/canvas-dashboard-edit-20240731-174.mp4" autoplay loop muted />
+- **Control block:** Such as [Filter](/docs/filters/), [Period Comparison](/docs/period-comparison), [Date Dril](/docs/interactions/date-drills), allowing you to manipulate data and add interactivity to your dashboard.
+  <img alt="reporting-intro-to-blocks-ic-blocks" title="reporting-intro-to-blocks-ic-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-ic-blocks-20241011-315.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-### Text Block
+- **[Reused block](/docs/reused-blocksk):** Let you define a single “main block” and reference it in many dashboards. That way, you can build it once and reuse it multiple times, while having the flexibility to customize where needed.
 
-Text blocks allow you to incorporate context and information into your dashboard. They are Markdown-supported, which should serve your most common formatting requirements. You can use this to add text, images, or embed videos, etc.
+### Layouts
+Blocks are positioned and organized by a **layout**. Holistics supports two layout types:
+- **Canvas layout**: A single free-form page; this is the default for new Canvas dashboards.
+- **[Tab layout](/docs/dashboards/tabs.md):** Functionally similar to Canvas, but content is split into tabbed sections.
 
-For more information, you can refer to [Text Block](/docs/canvas-dashboard/text-block).
-
-<img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
-
-### Visualization Block
-
-Visualization blocks allow you to add a variety of visualizations, including custom charts. 
-
-Each block contains a single visualization. You can easily combine multiple visualization blocks from various datasets on one dashboard, and even [explore the underlying data](/docs/data-exploration) directly within each block for deeper insights.
-
-For more information, you can refer to [Visualizations](/docs/visualizations/).
-
-<img alt="reporting-intro-to-blocks-viz-blocks" title="reporting-intro-to-blocks-viz-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-viz-blocks-20241011-314.png" width="1800" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
-
-### Interactive Control Block
-
-Interactive Control blocks — such as Filters, Period Comparisons, and Date Drills — allow you to manipulate data and add interactivity to your dashboard. Unlike traditional sticky filters, you can place these blocks anywhere on your Canvas, offering complete flexibility to optimize user experience.
-
-For more information, you can refer to [Filter](/docs/filters/), [Period Comparison](/docs/period-comparison), [Date Drill](/docs/interactions/date-drills).
-
-<img alt="reporting-intro-to-blocks-ic-blocks" title="reporting-intro-to-blocks-ic-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-ic-blocks-20241011-315.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
-
-### Reused Block
-
-Reused blocks let you define a single “main block” and reference it in many dashboards. That way, you can build it once and reuse it multiple times, while having the flexibility to customize where needed.
-
-For more information, you can refer to [Reused blocks](/docs/reused-blocks).
 
 ## Dashboard as code
-When you build a Canvas Dashboard, Holistics automatically generates its underlying code. This approach allows you to apply engineering best practices to your dashboard development. 
+When you build a Canvas Dashboard, Holistics automatically generates [its underlying code.](/as-code/amql/) This approach allows you to apply engineering best practices to your dashboard development. 
 
 This means you can:
 
-- Govern your dashboards with Git version control
+- Govern your dashboards with [Git version control](/docs/git-version-control/)
 - Refactor your dashboards at scale
-- Define reusable functions
-- Perform code reviews
+- Define [reusable functions](/as-code/aml/reusability-overview)
+- Perform [code reviews](/docs/continuous-integration/pr-workflow-auto-deploy.md)
 
 And much more.
 
@@ -86,11 +71,15 @@ And much more.
 
 You can create a new dashboard in both **Development** and **Reporting** environments:
 
-- **Development (for Admins / Analysts):** This environment is designed for creating, modifying, and reviewing dashboard changes with full version control. In addition, you’ll get access to both a **Code editor** and a **Visual editor**, allowing you to work directly with our [Analytics Modeling Language (AML)](/as-code/amql/) or use a drag-and-drop interface. Learn more in [Developing in Development](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development).
+- **Development (for Admins / Analysts):** This environment is designed for creating, modifying, and reviewing dashboard changes with full version control. In addition, you’ll get access to both a **Code editor** and a **Visual editor**, allowing you to work directly with our [Analytics Modeling Language (AML)](/as-code/amql/) or use a drag-and-drop interface. 
+
+  Learn more in [Developing in Development](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development).
 
   <VideoPlayer src="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4" autoplay loop muted />
 
-- **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities. Learn more in [Developing in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
+- **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities. 
+
+  Learn more in [Developing in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 
   <VideoPlayer src="https://media.holistics.io/e8f23254-docs-canvas-dashboard-create-dashboard-from-scratch-on-reporting.mp4" autoplay loop muted />
 
