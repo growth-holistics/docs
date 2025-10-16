@@ -1,8 +1,8 @@
 ---
-title: "Canvas Dasboard Settings"
-description: ""
+title: "Canvas Dashboard Settings"
+description: "Learn about the various settings available for Canvas dashboards, including canvas-specific and general dashboard settings."
 sidebar_label: "Canvas Dashboard Settings"
-slug: /docs/dashboards/dashboard_settings
+slug: /docs/dashboards/dashboard-settings
 toc_max_heading_level: 3
 ---
 
