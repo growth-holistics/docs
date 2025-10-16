@@ -51,7 +51,7 @@ Blocks are positioned and organized by a **layout**. Holistics supports two layo
 
 
 ## Dashboard as code
-When you build a Canvas Dashboard, Holistics automatically generates [its underlying code.](/as-code/amql/) This approach allows you to apply engineering best practices to your dashboard development. 
+When you build a Canvas Dashboard, Holistics automatically generates [its underlying code](/as-code/amql/). This approach allows you to apply engineering best practices to your dashboard development. 
 
 This means you can:
 
