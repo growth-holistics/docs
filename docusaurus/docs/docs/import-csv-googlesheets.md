@@ -12,19 +12,19 @@ If you're interested in an early access, let us know via this **[Beta Request fo
 :::info
 Upon release, only **Admins** and **Data Analysts** can import CSV and Google Sheets data in the Development workspace. 
 
-We will work to support such a capability for **Viewers** and **Explorers** later.
+In the future, we will work to support this capability for **Viewers** and **Explorers**.
 :::
 
 ## Introduction
 
 Sometimes you might need to quickly analyze data from CSV files or Google Sheets for temporary reporting needs. It can be an analysis on some customer survey data, or a CRM export.
 
-This process can be frustrating, as it typically includes waiting for data engineers, navigating complex ETL setups, and dealing with access issues — resulting in hours or even days of waiting for what should be simple, temporary data analysis.
+This process typically includes waiting for data engineers, navigating complex ETL setups, and dealing with access issues. It can be frustrating and result in hours or even days of waiting for what should be a simple, temporary data analysis.
 
 To aid this, Holistics will soon support a seamless way to load spreadsheet data directly into your connected data warehouse, and create a data model ready to use.
 
 :::tip Usage note
-CSV and Google Sheets import is designed for quickly setting up your ad-hoc analysis. It is NOT intended to replace full-fledged data integration solutions *(See [Data Models](/docs/data-model))*.
+CSV and Google Sheets import is designed for quickly setting up your ad-hoc analysis. It is NOT intended to replace full-fledged data integration solutions *(see [Data Models](/docs/data-model))*.
 :::
 
 ## How To Use
@@ -59,12 +59,14 @@ This feature is not yet available for other data warehouses, such as Databricks 
 ## Other Configurations
 
 ### Select Destination Schema For Import
-You can specify the WRITE schema for import in this file path `settings > general.aml`.
+You can specify the destination schema for import in this file path `settings > general.aml`.
 
 ```
  ImportSettings {
-   default_schema: 'public'
+   default_schema: 'public' //<--Your destination schema goes here.
  }
 ```
 
 This configuration is global for all data sources.
+
+Please make sure the schema has WRITE access for the import to work.
