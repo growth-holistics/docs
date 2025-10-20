@@ -55,3 +55,16 @@ Holistics currently supports the following data warehouses as CSV and Google She
 - Clickhouse
 
 This feature is not yet available for other data warehouses, such as Databricks or MotherDuck.
+
+## Other Configurations
+
+### Select Destination Schema For Import
+You can specify the WRITE schema for import in this file path `settings > general.aml`.
+
+```
+ ImportSettings {
+   default_schema: 'public'
+ }
+```
+
+This configuration is global for all data sources.
