@@ -26,7 +26,7 @@ This setting includes smart features that make it faster and easier to arrange d
 - **Smart shifting**: Move multiple blocks together at once instead of repositioning them individually.
 - **Auto-expand canvas**: The canvas grows automatically when you add blocks near the edge, so you never run out of space.
 
-<VideoPlayer src="https://media.holistics.io/ff934d69-Layout-Assist-vid.mp4"  autoplay loop muted/>
+<VideoPlayer src="https://media.holistics.io/ff934d69-Layout-Assist-vid.mp4" autoplay loop muted/>
 
 ### Zoom Settings
 Adjust your canvas dashboard view while editing with flexible zoom controls:
