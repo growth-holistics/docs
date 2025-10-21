@@ -58,7 +58,7 @@ This means you can:
 - Govern your dashboards with [Git version control](/docs/git-version-control/)
 - Refactor your dashboards at scale
 - Define [reusable functions](/as-code/aml/reusability-overview)
-- Perform [code reviews](/docs/continuous-integration/pr-workflow-auto-deploy.md)
+- Perform [code reviews](/docs/continuous-integration/pr-workflow-auto-deploy)
 
 And much more.
 
