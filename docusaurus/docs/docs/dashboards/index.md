@@ -77,7 +77,7 @@ You can create a new dashboard in both **Development** and **Reporting** environ
 
   <VideoPlayer src="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4" autoplay loop muted />
 
-- **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities. 
+- **Reporting (for all authorized users, except for Viewers):** This environment is ideal for exploring data and making minor changes if you have the necessary permissions. It offers only the **Visual editor**, which means you'll have limited access to the more powerful “as-code” functionalities.
 
   Learn more in [Developing in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 
