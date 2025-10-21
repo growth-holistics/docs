@@ -94,7 +94,7 @@ Learn more: [Dashboard Timezone](/docs/datetimes/timezones#2-dashboard-timezone)
 Control who can view and edit your dashboard. Learn more: [Dashboard-level Permissions](/docs/permission-system#dashboard-level-permission)
 
 ### Data Schedules
-Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data Schedules](/docs/delivery/data-schedules)
+Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data Schedules](/docs/delivery/external)
 
 ### Shareable Links
 Create public or password-protected links to share your dashboard with people outside your workspace. Shareable links let you distribute dashboards without requiring recipients to have a Holistics account, making it easy to share insights with clients, partners, or stakeholders.
