@@ -2,16 +2,16 @@
 title: "Canvas Dashboard Settings"
 description: "Learn about the various settings available for Canvas dashboards, including canvas-specific and general dashboard settings."
 sidebar_label: "Canvas Dashboard Settings"
-slug: /docs/dashboards/dashboard-settings
+slug: /docs/dashboards/settings
 toc_max_heading_level: 3
 ---
 
 # Canvas Dashboard Settings
 This doc covers settings for [Canvas dashboards](/docs/dashboards/) in two categories:
-- **[Canvas Settings](#canvas-dashboard-settings)** help you design and arrange components while building your dashboard. These settings are unique to canvas-based dashboards.
+- **[Layout Settings](#layout-settings)** help you design and arrange components while building your dashboard. These settings are unique to canvas-based dashboards.
 - **[General Dashboard Settings](#general-dashboard-settings)** control how your dashboard runs and displays for end users.
 
-## Canvas Settings
+## Layout Settings
 ### Grid Settings
 Enable **Snap to grid** to automatically align blocks to an invisible grid as you position them. This helps you create neat, consistently-spaced layouts.
 
@@ -29,13 +29,12 @@ This setting includes smart features that make it faster and easier to arrange d
 <VideoPlayer src="https://media.holistics.io/ff934d69-Layout-Assist-vid.mp4"  autoplay loop muted/>
 
 ### Zoom Settings
-Adjust your canvas dashboard view while editing with flexible zoom controls.
-
-Available zoom options: 
+Adjust your canvas dashboard view while editing with flexible zoom controls:
 - **Zoom in/out**: Adjust your dashboard view incrementally
 - **Zoom to 100%**: Return to actual size of the dashboard
 - **Fit to width**: Scale dashboard to match your screen width
 - **Fit to page**: Fit the entire dashboard in your viewport
+
 You can also enter a custom zoom percentage directly in the zoom field.
 
 ![](https://media.holistics.io/4a9ca4bd-zoom-settings.png)
@@ -46,25 +45,34 @@ To make a canvas dashboard always open at a specific zoom level:
 2. Click **Make current zoom default** and save your changes
 
 ## General Dashboard Settings
+
+![](https://media.holistics.io/92fb5eca-general-dashboard-settings.png)
+
+:::info
+These settings are only available in Reporting environment: [User Access](#user-access), [Data Schedules](#data-schedules), [Shareable Links](#shareable-links), [Embedded Analytics](#embedded-analytics).
+:::
+
 ### Disable Dashboard Auto-run
-By default, dashboards automatically run all their widgets when a user opens them. While this provides instant results, you may want to disable auto-run to:
-- Give users control over when to load data (reducing wait times)
-- Minimize unnecessary queries to your data warehouse
-- Free up [Job Workers](/docs/job-queues-and-workers) for higher-priority tasks
+By default, dashboards auto-run all widgets upon opening, but you can turn this feature off.
 
-#### How to turn off auto-run:
-1. Go to **Dashboard Preferences** > **General**
-2. Turn off the dashboard auto-run and save your change
-3. Apply the change:
-   - If editing in **Development**: Publish your changes to Production
-   - If editing in **Reporting**: Reload the page
-
-When auto-run is off, the dashboard stays blank until you:
+When auto-run is disabled, the dashboard will remain blank until you manually trigger it:
 - Click **Run Dashboard** to load all widgets
 - Apply filters to run specific widgets
 - Click **Refresh** to reload the dashboard
 
 <VideoPlayer src="https://media.holistics.io/307a10af-disable-auto-run.mp4" />
+
+#### Benefits of disabling auto-run
+- Give users control over when to load data, reducing the initial wait time
+- Minimize unnecessary queries to your data warehouse
+- Free up [Job Workers](/docs/job-queues-and-workers) for higher-priority tasks
+
+#### How to disable auto-run:
+1. Go to **Dashboard Preferences** > **General**
+2. Turn off the dashboard auto-run and save your change
+3. Apply the change:
+   - If editing in **Development**: Publish your changes to Production
+   - If editing in **Reporting**: Reload the page
 
 :::caution
 This setting is NOT applicable for [Shareable links](/docs/delivery/shareable-links), [Embed links](/docs/embedded-analytics/single-dashboard/), and dashboard URLs with pre-applied filters.
@@ -81,3 +89,19 @@ Learn more: [Data Caching](/docs/data-caching.md)
 Set the timezone for how dates and times display in your dashboard. This ensures all users see data in the correct time context, which is especially important for time-sensitive metrics or teams across different regions.
 
 Learn more: [Dashboard Timezone](/docs/datetimes/timezones#2-dashboard-timezone)
+
+### User Access
+Control who can view and edit your dashboard. Learn more: [Dashboard-level Permissions](/docs/permission-system#dashboard-level-permission)
+
+### Data Schedules
+Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data Schedules](/docs/delivery/data-schedules)
+
+### Shareable Links
+Create public or password-protected links to share your dashboard with people outside your workspace. Shareable links let you distribute dashboards without requiring recipients to have a Holistics account, making it easy to share insights with clients, partners, or stakeholders.
+
+Learn more: [Shareable Links](/docs/delivery/shareable-links)
+
+### Embedded Analytics
+Configure settings for embedding your dashboard in external applications, websites, or internal tools. This allows you to integrate Holistics dashboards seamlessly into your product or portal while maintaining security and branding.
+
+Learn more: [Embedded Analytics](/docs/embedded-analytics/)

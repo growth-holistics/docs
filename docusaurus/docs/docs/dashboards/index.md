@@ -27,12 +27,12 @@ Key features of Holistics Canvas Dashboards:
 <img alt="canvas-dashboard-thumbnail" title="canvas-dashboard-thumbnail" src="https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png" />
 
 ## Dashboard components
-Canvas Dashboards combine two key concepts: **[Building blocks](#building-blocks)**, and **[Layout](#layouts)**.
+Canvas Dashboards combine two key concepts: **[Blocks](#blocks)**, and **[Layout](#layouts)**.
 
-### Building blocks
+### Blocks
 A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks — each block serves a specific purpose and can be combined in countless ways. 
   
-Holistics provides a wide range of analytics blocks: 
+Holistics provides a wide range of blocks: 
 - **[Text block](/docs/canvas-dashboard/text-block):** To incorporate context and information into your dashboards. They support Markdown, images, and embedded videos. 
   <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
