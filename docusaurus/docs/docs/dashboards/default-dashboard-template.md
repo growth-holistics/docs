@@ -36,7 +36,7 @@ The template will be saved as a `.page.tpl.aml` file in **library > dashboard_te
         @template(
             title='Sales Template',   
             description='',             // optional
-            thumbnail=''                // optional, leaving blank uses Holistics default thumbnail
+            thumbnail=''                // optional, leaving it blank uses Holistics's default thumbnail
         )
         //highlight-end
         Dashboard sales_template {      // dashboard structure included in the template 
