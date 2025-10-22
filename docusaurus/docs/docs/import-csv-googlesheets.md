@@ -61,6 +61,8 @@ This feature is not yet available for other data warehouses, such as Databricks 
 ### Select Destination Schema For Import
 You can specify the destination schema for import in this file path `settings > general.aml`.
 
+<img alt="" title="write-schema-global" src="https://cdn.holistics.io/product/modeling-write-schema-global-20251020-825.png"/>
+
 ```
  ImportSettings {
    default_schema: 'public' //<--Your destination schema goes here.
