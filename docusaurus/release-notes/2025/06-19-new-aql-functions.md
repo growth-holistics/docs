@@ -29,7 +29,7 @@ We’re excited to introduce some fresh functions to enhance your data manipulat
 - **len/lpad/rpad:** `len(text)`, `lpad(text, length, pad_string)`, `rpad(text, length, pad_string)` — Length, left/right padding.
 - **lower/upper:** `lower(text)`, `upper(text)` — Change case of text.
 - **trim/ltrim/rtrim:** `trim(text)`, `ltrim(text)`, `rtrim(text)` — Remove whitespace from sides.
-- **regexp_extract/match/replace:** `regexp_extract(text, regex, ...)`, `regexp_match(text, regex)`, `regexp_replace(text, regex, substitute)` — Regex operations on text.
+- **regexp_extract/match/replace:** `regexp_extract(text, regex, ...)`, `regexp_like(text, regex)`, `regexp_replace(text, regex, substitute)` — Regex operations on text.
 - **replace**: `replace(text, old_substring, new_substring)` — Replace all occurrences of a substring.
 - **split_part:** `split_part(text, delimiter, part_number)` — Split text and return a specific part.
 
