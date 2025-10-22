@@ -5849,12 +5849,12 @@ regexp_extract('Product123.3', '(\\d+)\\.\\d+', group: 1) // Returns '123'
 #### Learn more
 [regexp_extract (AQL Doc)](/as-code/reference/text-functions#regexp_extract)
 
-### regexp_match()
+### regexp_like()
 
 #### Syntax
 
 ```tsx
-regexp_match(text, regex, [flags: _flags])
+regexp_like(text, regex, [flags: _flags])
 ```
 
 #### Description
@@ -5868,11 +5868,11 @@ Function, Miscellaneous Function
 #### Examples
 
 ```tsx title="Check if a string contains a number"
-regexp_match('Product123', '[0-9]+')  // Returns true
+regexp_like('Product123', '[0-9]+')  // Returns true
 ```
 
 ```tsx title="Check if a string starts with 'hello' (case insensitive)"
-regexp_match('Hello World', '^hello', flags: 'i')  // Returns true
+regexp_like('Hello World', '^hello', flags: 'i')  // Returns true
 ```
 
 #### Inputs
@@ -5884,7 +5884,7 @@ regexp_match('Hello World', '^hello', flags: 'i')  // Returns true
 - Truefalse: True if the text string matches the regular expression pattern, otherwise false.
 
 #### Learn more
-[regexp_match (AQL Doc)](/as-code/reference/text-functions#regexp_match)
+[regexp_like (AQL Doc)](/as-code/reference/text-functions#regexp_like)
 
 ### regexp_replace()
 
