@@ -1,5 +1,6 @@
 ---
 title: "Drill down & break down"
+sidebar_label: "Drill Down & Break Down"
 description: "Quickly drill down into a data point to see what makes up its value"
 ---
 

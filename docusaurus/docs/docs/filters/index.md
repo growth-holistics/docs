@@ -1,5 +1,5 @@
 ---
-title: "Filters"
+title: "Filter Controls"
 description: "Filters allow users to control the displayed data according to their preferences"
 ---
 

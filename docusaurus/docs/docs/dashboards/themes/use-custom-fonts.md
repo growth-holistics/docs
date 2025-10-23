@@ -1,7 +1,7 @@
 ---
 title: "Using Custom Fonts in Dashboard Themes"
 description: "Learn how to use custom fonts to give your dashboards a unique appearance"
-sidebar_label: Using Custom Fonts
+sidebar_label: "Custom Fonts"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
