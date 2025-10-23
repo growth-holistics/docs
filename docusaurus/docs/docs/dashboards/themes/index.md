@@ -380,7 +380,7 @@ block viz_block: VizBlock {
 
 ## Custom CSS
 
-You can add snippets of CSS directly within your theme definitions using the new `custom_css` parameter:
+You can include CSS snippets directly in your theme using the custom_css parameter and reuse it across dashboards. [Read more for details and examples](/docs/dashboards/themes/custom-css).
 
 ```tsx
 PageTheme classic {
@@ -393,9 +393,7 @@ PageTheme classic {
 }
 ```
 
-Define your CSS once in your theme and reuse it across multiple dashboards that apply the same theme. The CSS rules are scoped to only apply to elements inside the Canvas Dashboard area, preventing any interference with the rest of the application.
-
-## Reuse themes with AML reusability
+## Reusing themes with AML reusability
 You can use [AML reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
 
 ### Make it easier to change color and font family without worrying about consistency

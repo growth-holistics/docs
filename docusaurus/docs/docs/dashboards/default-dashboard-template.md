@@ -1,7 +1,7 @@
 ---
-title: "Default Dashboard Template"
+title: "Default Dashboard Templates"
 description: "Configure the default template for new dashboards"
-sidebar_label: "Default Dashboard Template"
+sidebar_label: "Default Templates"
 slug: /docs/dashboards/default-dashboard-template
 toc_max_heading_level: 3
 ---

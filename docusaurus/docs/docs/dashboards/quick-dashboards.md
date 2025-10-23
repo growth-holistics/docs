@@ -1,5 +1,5 @@
 ---
-title: "Quick Dashboard"
+title: "Quick Dashboards"
 description: "Quick Dashboard is the Dashboard 3.0 (Legacy) that we still maintain for tenants using the 3.0 version. This dashboard has limited functionalities compared to Canvas Dashboard, and we are in the process of deprecating Quick Dashboard, expected by the end of 2025."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
