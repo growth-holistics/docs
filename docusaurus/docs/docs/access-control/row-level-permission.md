@@ -29,7 +29,9 @@ Now, whenever the user views a dashboard or explores a dataset, the permission r
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-mechanism.png" width="762" height="437" />
 
 :::info 
-Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
+Please note that **Permission Rules**:
+- applies to: explorers, viewers, and analysts without data source access
+- does NOT apply to: admins and analysts with data source access
 :::
 
 ## Implementation

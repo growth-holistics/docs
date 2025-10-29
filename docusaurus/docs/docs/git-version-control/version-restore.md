@@ -1,35 +1,38 @@
 ---
-title: "Revert Changes"
+title: "Restore Previous Versions"
 description: "Learn how to restore your AML project to a particular version"
-sidebar_label: Revert Changes
+sidebar_label: Version Restore
 ---
 
 ## Introduction
 
-Holistics supports two operations to help you revert the changes you have made to your analytics code: **Discard Changes** and **Version Restore.**
-
-## Discard Changes
-
-If you are not satisfied with all the changes you have made to a file, and **you have not committed the changes**, you can discard all changes. This is similar to the `git restore` command.
-
-Click on the `...` symbol next to the modified file, and click **Discard Changes**. 
-
-:::warning Note
-This operation is not reversible. Once you **discarded your uncommitted changes**, you cannot recover them.
-:::
-
-<img alt="" title="" src="https://cdn.holistics.io/version-control/vc-discard-changes.png" width="574" height="543"/>
-
-
-## Version Restore
-
-:::info Note
-- **Version Restore maintains version history**. This means Holistics will take the code of the older version and apply it on top of your current code as if is a new version. Your version history will not be altered.
-- **Version restore is reversible**. You can choose to restore to get back to where you started.
-:::
+We've all been there: you make some changes to your project, publish, and then realize something broke. Maybe a model stopped working, or you accidentally deleted an important relationship. Version Restore gives you the confidence to experiment and make changes, knowing you can always go back to a working state.
 
 <VideoPlayer src="https://cdn.holistics.io/version-control/restore_demo.mp4" />
 
+### Why Version Restore Matters
+
+Version Restore acts as your project's safety net. Whether you're refactoring models, updating relationships, or testing new transformations, mistakes happen. Instead of manually undoing changes or trying to remember what you changed, Version Restore lets you jump back to any previous version with a single click.
+
+### Key Benefits
+
+- **Non-destructive rollback**: Restoring doesn't delete your version history—it creates a new version with the old code, so nothing is lost
+- **Fully reversible**: Changed your mind? You can restore again to get back to where you were
+- **Zero downtime**: Quickly recover from mistakes without disrupting your team's work
+
+### How It Works
+
+Think of Version Restore as a time machine for your project. Here's the high-level flow:
+
+1. **Browse your history**: View all previous versions of your project in the Source Control tab, with commit messages showing what changed
+2. **Pick a restore point**: Find the version before things went wrong, usually the immediate previous version
+3. **Restore safely**: Click the restore button, and Holistics copies that version's code forward as a new version
+4. **Continue working**: Your Development workspace updates with the restored code, and you can keep working normally
+
+The key thing to understand: Version Restore doesn't "rewind" your history like an undo button. Instead, it takes a snapshot of an older version and applies it as a brand new version on top of your current code. This means your entire version history stays intact, and you can always restore forward again if needed.
+
+
+## How to restore to the previous version
 
 ### Step 1: Go to Source Control
 
