@@ -76,8 +76,8 @@ Source Control is the final item on the leftmost bar of your workspace.
 
 The Source Control screen is where you perform high-level operations with your code base, for example:
 
-- [Version Restore](/docs/git-version-control/version-restore#version-restore)
-- Review and [discard changes](/docs/git-version-control/version-restore#discard-changes)
+- [Version Restore](/docs/git-version-control/version-restore)
+- Review and discard changes
 - [Delete branches](/docs/git-version-control/branch-management#delete-branch)
 
 For more details about each operation, please refer to the dedicated docs.
