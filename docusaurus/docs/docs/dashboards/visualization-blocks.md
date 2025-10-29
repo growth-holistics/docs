@@ -3,7 +3,7 @@ title: "Visualization Blocks"
 sidebar_label: "Visualization Blocks"
 ---
 
-Visualization blocks (charts, tables) are key componennts that help you tell the story on your dashboards. They're the primary way to present data findings and enable interactive exploration.
+Visualization blocks (charts, tables) are key components that help you tell the story on your dashboards. They're the primary way to present data findings and enable interactive exploration.
 
 <img alt="Dashboard Visualization Block" src="https://media.holistics.io/14ae0724-dashboard-viz-block.png" width="1200" />
 
