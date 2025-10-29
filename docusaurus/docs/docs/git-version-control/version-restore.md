@@ -6,7 +6,7 @@ sidebar_label: Version Restore
 
 ## Introduction
 
-We've all been there: you make some changes to your project, hit save, and then realize something broke. Maybe a model stopped working, or you accidentally deleted an important relationship. Version Restore gives you the confidence to experiment and make changes, knowing you can always go back to a working state.
+We've all been there: you make some changes to your project, publish, and then realize something broke. Maybe a model stopped working, or you accidentally deleted an important relationship. Version Restore gives you the confidence to experiment and make changes, knowing you can always go back to a working state.
 
 <VideoPlayer src="https://cdn.holistics.io/version-control/restore_demo.mp4" />
 
