@@ -992,8 +992,6 @@ redirects:
     dst: /docs/persistence
 
   # Jul 2024: Fix dead link
-  - src: /docs/filter-data#limiting-data
-    dst: /docs/data-exploration#limiting-data
 
   - src: /docs/non-additive-measures
     dst: /docs/non-additive-metrics
@@ -1096,8 +1094,8 @@ redirects:
     dst: /docs/git-version-control/code-review
 
   # Data exploration
-  - src: /docs/query-editor
-    dst: /docs/data-exploration#explore-with-sql
+  # - src: /docs/query-editor
+  #   dst: /docs/data-exploration#explore-with-sql
 
   - src: /docs/data-exploration-actions
     dst: /docs/data-exploration
@@ -1207,8 +1205,6 @@ redirects:
   - src: /as-code/amql/aql-learn-in-30-minutes
     dst: /as-code/aql/learn-in-30-minutes
 
-  - src: /docs/filter-data
-    dst: /data-exploration#limiting-data
 
   # Nov 02, 2024: Revamp Date filter-related docs
   - src: /docs/filters/date-filters#exact-date

@@ -10,7 +10,7 @@ toc_max_heading_level: 3
 
 ## Introduction
 
-Themes (in Canvas Dashboard) allow greater control over the styling and visual appearance of your dashboards. This feature lets you customize a wide range of elements, including:
+**Themes** (in Canvas Dashboard) allow greater control over the styling and visual appearance of your dashboards. This feature lets you customize a wide range of elements, including:
 
 - **Typography:** Modify the font family, font size of text and data labels
 - **Colors:** Customize the color of dashboard backgrounds, borders, and other elements
@@ -131,7 +131,7 @@ Each level allows for the definition of its associated properties. (See [Syntax 
  Themes feature is only available when [building dashboards in Development](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development). It won't be visible in [Reporting edit mode](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
 :::
 
-### Applying pre-built themes
+### Apply pre-built themes
 
 You can apply pre-built themes to your Canvas Dashboard using either the GUI or code approach:
 
@@ -164,7 +164,7 @@ There are two types of pre-built themes:
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-themes-overview-20240909-258.mp4" /> -->
 
-### Creating a new Local theme
+### Create a new Local theme
 **Local themes** are defined directly within your dashboard code using the `theme` parameter. When your dashboard uses a local theme, you'll see a local theme indicator in the Theme Settings panel: 
 <img alt="local-themes" title="Local theme" src="https://media.holistics.io/4a052a01-local-theme.png"/>
 
@@ -198,7 +198,7 @@ Dashboard ecommerce_dashboard {
 }
 ```
 
-### Creating new custom themes (or reusable themes)
+### Create new custom themes (or reusable themes)
 
 If you want your created themes to be reusable by other team members, you can convert them to custom themes using code. 
 
@@ -338,7 +338,7 @@ PageTheme classic_blue {
 **Result:**
 <img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://media.holistics.io/iorwpi-custom-theme-result.png"/>
 
-### Modifying specific blocks
+### Modify specific blocks
 
 <img alt="modify-theme" title="Modify selected theme" src="https://media.holistics.io/4b3bnz-modify-selected-theme.png" width="85%"/>
 
@@ -380,7 +380,7 @@ block viz_block: VizBlock {
 
 ## Custom CSS
 
-You can add snippets of CSS directly within your theme definitions using the new `custom_css` parameter:
+You can include CSS snippets directly in your theme using the custom_css parameter and reuse it across dashboards. [Read more for details and examples](/docs/dashboards/themes/custom-css).
 
 ```tsx
 PageTheme classic {
@@ -392,8 +392,6 @@ PageTheme classic {
   // highlight-end
 }
 ```
-
-Define your CSS once in your theme and reuse it across multiple dashboards that apply the same theme. The CSS rules are scoped to only apply to elements inside the Canvas Dashboard area, preventing any interference with the rest of the application.
 
 ## Reusing themes with AML reusability
 You can use [AML reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:

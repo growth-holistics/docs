@@ -69,70 +69,15 @@ From here, you can:
 ## Data Schedule: Dynamic Variables Support
 You can use the following variables to personalize your scheduled Email and Slack messages:
 
-<div class="table-condensed" />
-
-<table>
-  <thead>
-    <tr>
-      <th>Variables</th>
-      <th>Description</th>
-      <th>Email Subject</th>
-      <th>Email Body</th>
-      <th>Slack</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>&#123;&#123;$dashboard_title&#125;&#125;</td>
-      <td>Insert the dashboard title</td>
-      <td>✅ Available</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$dashboard_url&#125;&#125;</td>
-      <td>Include a link to the dashboard (accessible only to users with the right permissions)</td>
-      <td>❌ Not available</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$dashboard_controls&#125;&#125;</td>
-      <td>List the applied dashboard controls</td>
-      <td>❌</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$today&#125;&#125;</td>
-      <td>Display the date the schedule is sent.<br/>Example: Sales report for &#123;&#123;$today&#125;&#125; → Sales report for 2024-02-18 Tue.</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$yesterday&#125;&#125;</td>
-      <td>Display the previous day's date</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$this_month&#125;&#125;</td>
-      <td>Display the current month</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$last_month&#125;&#125;</td>
-      <td>Display the previous month</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-  </tbody>
-</table>
+| Variables | Description | Email Subject | Email Body | Slack |
+| --- | --- | --- | --- | --- |
+| `{{$dashboard_title}}` | Insert the dashboard title | ✅ Available | ✅ | ✅ |
+| `{{$dashboard_url}}` | Include a link to the dashboard (accessible only to users with the right permissions) | ❌ Not available | ✅ | ✅ |
+| `{{$dashboard_controls}}` | List the applied dashboard controls | ❌ | ✅ | ✅ |
+| `{{$today}}` | Display the date the schedule is sent. Example: Sales report for `{{$today}}` → Sales report for 2024-02-18 Tue. | ✅ | ✅ | ✅ |
+| `{{$yesterday}}` | Display the previous day's date | ✅ | ✅ | ✅ |
+| `{{$this_month}}` | Display the current month | ✅ | ✅ | ✅ |
+| `{{$last_month}}` | Display the previous month | ✅ | ✅ | ✅ |
 
 ## Setting Sender Name
 

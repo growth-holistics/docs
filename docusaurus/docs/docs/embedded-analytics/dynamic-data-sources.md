@@ -54,7 +54,6 @@ Modify the dataset code that powers the embedded dashboard to use this `data_sou
 ```tsx
 Dataset dynamic_client_dataset {
   label: 'Dynamic Client Dataset'
-
   // highlight-next-line
   data_source_name: client_data_source
   models: [ orders ]
@@ -133,6 +132,7 @@ Model dynamic_model {
 embedded_payload = {
   permissions: {},
   user_attributes: {
+    // highlight-next-line
     schema: [ 'your_schema_name' ]
   }
 }
@@ -158,7 +158,9 @@ You pass those values in the embedded payload:
 embedded_payload = {
   permissions: {},
   user_attributes: {
+    // highlight-next-line
     data_source: 'embed_datasource',
+    // highlight-next-line
     schema: 'embed_schema'
   }
 }

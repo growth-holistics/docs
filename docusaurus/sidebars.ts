@@ -277,77 +277,7 @@ const sidebars = {
           ]
         },
         { type: "doc", id: "docs/import-csv-googlesheets" },
-        { type: "doc", id:'docs/data-exploration' },
-        {
-          type: "category",
-          label: "Build Dashboards",
-          items: [
-            "docs/dashboards/index",
-            "docs/dashboards/quick-dashboards",
-            "docs/dashboards/tabs",
-            "docs/canvas-dashboard/text-block",
-            "docs/reused-blocks",
-            {
-              type: "category",
-              label: "Themes",
-              items: [
-                "docs/dashboards/themes/index",
-                "docs/dashboards/themes/use-custom-fonts",
-              ],
-            },
-            "docs/canvas-dashboard/mobile-responsive",
-            "docs/actions",
-            'docs/ad-hoc-fields',
-            'docs/modeling/field-promotion',
-            {
-              type: "category",
-              label: "Guides",
-              items: [
-                "docs/canvas-dashboard/guides/embed-external-content",
-                "docs/canvas-dashboard/guides/build-library-blocks",
-                "docs/canvas-dashboard/reusable-components",
-                "docs/canvas-dashboard/build-similar-dashboards",
-                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-              ],
-            },
-          ]
-        },
-        {
-          type: "category",
-          label: "Work with Filters",
-          items: [
-            "docs/filters/index",
-            "docs/filters/field-filters",
-            {
-              type: "category",
-              label: "Manual Filters",
-              items: [
-                "docs/filters/text-filters",
-                "docs/filters/number-filters",
-                "docs/filters/truefalse-filters",
-                "docs/filters/date-filters",
-                "docs/datetimes/relative-dates",
-              ],
-            },
-            "docs/top-bottom-n-filter",
-            "docs/filters/parent-child",
-            "docs/filters/show-row-no-data-applying-filter",
-            "docs/filter-with-condition-group",
-            "docs/url-parameters",
-          ],
-        },
-        {
-          type: "category",
-          label: "Interact with Dashboards",
-          items: [
-            "docs/interactions/interact-with-canvas-dashboard",
-            "docs/interactions/view-underlying-data",
-            "docs/interactions/drill-down",
-            "docs/cross-filtering",
-            "docs/interactions/date-drills",
-            "docs/interactions/drill-through",
-          ],
-        },
+        
         {
           type: "category",
           label: "Sharing Data",
@@ -394,27 +324,15 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Analytic Functions",
-          items: [
-            "docs/reporting/period-comparison",
-            "docs/running-total",
-            "docs/moving-calculation",
-            "docs/percent-of-total",
-            "docs/trend-line",
-            "docs/reference-line",
-          ],
-        },
-        {
-          type: "category",
           label: "Date & Time",
           items: [
             "docs/datetimes/timezones",
             "docs/datetimes/database-setup-for-timezones",
             "docs/datetimes/week-start-day",
+            // TODO-P2: date-parts should be a calculation
             "docs/datetimes/date-parts",
           ],
         },
-        { type: "doc", id: "docs/data-format" },
         {
           type: "category",
           label: "Advanced Topics",
@@ -444,6 +362,138 @@ const sidebars = {
             "best-practices/dashboard",
             "best-practices/tagging",
           ]
+        },
+        
+      ]
+    },
+    {
+      type: "category",
+      collapsible: false,
+      label: "Exploration & Analysis",
+      items: [
+        {
+          type: "category",
+          label: "Explore Data",
+          items: [
+            "docs/data-exploration",
+            {
+              type: "category",
+              label: "Filters and Conditions",
+              items: [
+                "docs/top-bottom-n-filter",
+                "docs/filters/show-row-no-data-applying-filter",
+                "docs/filter-with-condition-group",
+                "docs/data-exploration/condition-expressions"
+              ],
+            },
+            // TODO-P2: Need to add Explore Date drill, tranform, aggregation etc.
+            {
+              type: "category",
+              label: "Ad-hoc Fields",
+              items: [
+                "docs/ad-hoc-fields",
+                "docs/modeling/field-promotion",
+              ],
+            },
+            "docs/actions",
+            { type: "doc", id: "docs/data-format" },
+          ],
+        },
+        {
+          type: "category",
+          label: "Build Dashboards",
+          items: [
+            { type: "doc", id: "docs/dashboards/index", label: "Canvas Dashboards" },
+            "docs/dashboards/tabs",
+            // TODO: Revisit
+            "docs/dashboards/visualization-blocks",
+            { type: "doc", id: "docs/canvas-dashboard/text-block", label: "Text, Markdown, HTML Blocks" },
+            {
+              type: "category",
+              label: "Filter Controls",
+              items: [
+                // TODO-P2: Update filter controls
+                "docs/filters/index",
+                "docs/filters/field-filters",
+                {
+                  type: "category",
+                  label: "Manual Filters",
+                  items: [
+                    "docs/filters/text-filters",
+                    "docs/filters/number-filters",
+                    "docs/filters/truefalse-filters",
+                    "docs/filters/date-filters",
+                    "docs/datetimes/relative-dates",
+                  ],
+                },
+                "docs/filters/parent-child",
+                { type: "doc", id: "docs/url-parameters", label: "Passing Filter Parameters via URL" },
+              ],
+            },
+            // TODO: Add Date Drill controls here
+            "docs/dashboards/pop-controls",
+            "docs/dashboards/date-drill-controls",
+            {
+              type: "category",
+              label: "Reused Blocks",
+              link: { type: "doc", id: "docs/reused-blocks" },
+              items: [
+                "docs/reused-blocks",
+                { type: "doc", id: "docs/canvas-dashboard/guides/build-library-blocks", label: "Block Library - Reusable Components" },
+                "docs/canvas-dashboard/reusable-components",
+              ],
+            },
+            {
+              type: "category",
+              label: "Dashboard Appearance",
+              items: [
+                "docs/dashboards/themes/index",
+                "docs/dashboards/themes/use-custom-fonts",
+                "docs/dashboards/themes/custom-css",
+                "docs/canvas-dashboard/mobile-responsive",
+              ],
+            },
+            "docs/dashboards/default-dashboard-template",
+            "docs/dashboards/settings",
+            "docs/dashboards/quick-dashboards",
+            {
+              type: "category",
+              label: "Guides",
+              items: [
+                "docs/canvas-dashboard/guides/embed-external-content",
+                "docs/canvas-dashboard/build-similar-dashboards",
+                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+              ],
+            },
+          ]
+        },
+        {
+          type: "category",
+          label: "Interact with Dashboards",
+          items: [
+            // TODO: Revisit the content here
+            "docs/interactions/interact-with-canvas-dashboard",
+            "docs/interactions/filter-data",
+            "docs/cross-filtering",
+            // TODO: Revisit - date drill is used in multiple sections (Explore, Build, Interact)
+            { type: "doc", id: "docs/interactions/date-drills", label: "Date Drill" },
+            "docs/interactions/drill-through",
+            { type: "doc", id: "docs/interactions/drill-down", label: "Drill-down and Break Down" },
+            "docs/interactions/view-underlying-data",
+          ],
+        },
+        {
+          type: "category",
+          label: "Analytic Functions",
+          items: [
+            "docs/reporting/period-comparison",
+            // TODO: To udpate
+            "docs/running-total",
+            "docs/moving-calculation",
+            "docs/percent-of-total",
+            "docs/trend-line",
+            "docs/reference-line",
+          ],
         },
         {
           type: "category",
@@ -498,6 +548,7 @@ const sidebars = {
             "docs/show-all-dim-values",
           ]
         },
+        "docs/query-editor",
       ]
     },
     {
@@ -507,6 +558,7 @@ const sidebars = {
       items: [
         "docs/ai/index",
         "docs/ai/architecture",
+        "docs/ai/data-policy",
         "docs/ai/modes/explore-data",
         "docs/ai/modes/search-docs",
         "docs/ai/modes/perform-ai-queries",

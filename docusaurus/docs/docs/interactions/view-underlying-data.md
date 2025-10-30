@@ -3,11 +3,6 @@ title: "View underlying data"
 description: "Quickly see \"what makes up this value\" at the most detailed level."
 ---
 
-:::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly.
-:::
-
-
 ## Introduction
 
 View Underlying Data helps you quickly see “what makes up this number” at the most detailed level. By examining the details behind every data point, you can make more informed, data-driven decisions.
@@ -32,7 +27,9 @@ This feature is not available to users accessing visualizations via shareable li
 
 To customize the underlying views or disable the feature, you must have either the Analyst or Admin role.
 
-## Customize the underlying views (coming soon)
+If you want to have this feature enabled for your [Embed Portal](/docs/embedded-analytics/embed-portal), please reach out to us.
+
+## Customize the underlying views
 
 When viewing underlying data, the default table shown may not always be relevant to users' needs. Holistics enables you to ​​**customize different views of the underlying data​​.**
 
@@ -200,7 +197,7 @@ Dataset ecommerce {
 }
 ```
 
-## Disable the feature (coming soon)
+## Disable the feature
 
 In Development, you can disable the feature for an entire dataset or a specific visualization as follow:
     

@@ -135,7 +135,7 @@ Manipulate and transform text strings.
 | [ltrim](/as-code/reference/text-functions#ltrim) | `ltrim(text)` | Removes leading whitespace. |
 | [rtrim](/as-code/reference/text-functions#rtrim) | `rtrim(text)` | Removes trailing whitespace. |
 | [regexp_extract](/as-code/reference/text-functions#regexp_extract) | `regexp_extract(text, regex, [occurrence], [group], [flags])` | Extracts substrings using regular expressions. |
-| [regexp_match](/as-code/reference/text-functions#regexp_match) | `regexp_match(text, regex, [flags])` | Checks if text matches a regular expression. |
+| [regexp_like](/as-code/reference/text-functions#regexp_like) | `regexp_like(text, regex, [flags])` | Checks if text matches a regular expression. |
 | [regexp_replace](/as-code/reference/text-functions#regexp_replace) | `regexp_replace(text, regex, substitute, [flags])` | Replaces text using regular expressions. |
 | [replace](/as-code/reference/text-functions#replace) | `replace(text, old_substring, new_substring)` | Replaces all occurrences of a substring. |
 | [split_part](/as-code/reference/text-functions#split_part) | `split_part(text, delimiter, part_number)` | Splits text and returns a specific part. |
