@@ -121,9 +121,9 @@ In reports/dashboards, when clicking on the Refresh button, end-users will see t
 When the filter value changes, the underlying query changed thus invalidated the cache.
 What we can suggest is that you can use our [Query Model](/docs/query-models) functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
 
-### How long are filter values cached?
+### How long is the list of filter options cached?
 
-Holistics fetches up to 100k distinct values for a [field filter](/docs/filters/field-filters#holistics-will-fetch-100k-distinct-values-of-the-filter-and-cache-them-for-8-hours) and caches them for 8 hours. After 8 hours, the filter values will be refreshed the next time the filter is loaded.
+Holistics fetches up to 100k distinct values for a [field filter](/docs/filters/field-filters#holistics-will-fetch-100k-distinct-values-of-the-filter-and-cache-them-for-8-hours) and caches that dropdown list for 8 hours. After 8 hours, the list of selectable options is refreshed the next time the filter loads. (Changing the selected filter value still triggers a new query, as described above.)
 
 ### How does caching work with relative date syntax?
 Please refer to this [doc](/docs/datetimes/relative-dates#caching-implications).
