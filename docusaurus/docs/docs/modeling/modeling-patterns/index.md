@@ -121,13 +121,8 @@ The most common pattern where one fact table connects to multiple dimensions, cr
 - Simple, fast queries
 
 **Visual:**
-```
-[dim_products] ──┐
-                 │
-[dim_dates] ─────┼────► [fct_orders] ◄──── [dim_users]
-                 │
-[dim_cities] ────┘
-```
+
+<iframe width="100%" height="600" src='https://dbdiagram.io/e/6904832d6735e11170a3ba8d/690484116735e11170a3e464'> </iframe>
 
 [Learn more about Star Schema →](/docs/modeling/modeling-patterns/star-schema)
 
@@ -141,14 +136,8 @@ Multiple fact tables sharing common dimensions, also known as fact constellation
 - Building metrics that span multiple fact tables
 
 **Visual:**
-```
-                [dim_products]
-                 ↗          ↖
-[fct_orders] ───┘            └─── [fct_inventory]
-     │                               │
-     ↓                               ↓
-[dim_dates] ─────────────────── [dim_dates]
-```
+
+<iframe width="100%" height="600" src='https://dbdiagram.io/e/690485026735e11170a40735/690485cd6735e11170a4292d'> </iframe>
 
 [Learn more about Galaxy Schema →](/docs/modeling/modeling-patterns/galaxy-schema)
 
@@ -156,6 +145,8 @@ Multiple fact tables sharing common dimensions, also known as fact constellation
 ### [Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions) (Dimension Hierarchies)
 
 Dimensions that connect to other dimensions, creating hierarchies and normalized structures.
+
+<iframe width="100%" height="600" src='https://dbdiagram.io/e/69048a856735e11170a4e7a1/69048c606735e11170a5329c'> </iframe>
 
 **When to use:**
 - Natural dimension hierarchies exist

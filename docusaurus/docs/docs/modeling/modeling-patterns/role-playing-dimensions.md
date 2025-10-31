@@ -11,15 +11,6 @@ Role-playing dimensions are when the same dimension is used multiple times in a 
 For example, an Order model contains information about when an order is created, delivered, cancelled, and refunded. You want to enable users to analyze orders by any of these dates - but they all refer to the same underlying date dimension.
 
 **Visual:**
-```
-            ┌──────────────┐
-            │  dim_dates   │
-            └──────────────┘
-              ↗    ↑    ↖
-     created_at   |    delivered_at
-              |   |    |
-            [fct_orders]
-```
 
 <img alt="Role Playing Dim Date Orders" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/role-playing-dim-date-orders.png" width="811" height="447" />
 
@@ -164,7 +155,7 @@ explore {
 
 **Result:** All metrics can be analyzed by date, each using the correct relationship:
 
-<img alt="Chart Role Playing Dim" src="https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/chart-role-playing.png" width="1563" height="847" />
+
 
 ### Key Points for `with_relationships()` Approach
 
@@ -181,7 +172,7 @@ explore {
 
 With AML Extend, you define one base Date model and extend it into different models for each role (Created Date, Delivered Date, etc.). This avoids the relationship conflict entirely.
 
-<img alt="AML Extend Diagram" src="https://cdn.holistics.io/docs/aml/aml_extend_diagram.png" width="800" />
+<iframe width="100%" height="600" src='https://dbdiagram.io/e/69048cb36735e11170a53f8b/690490586735e11170a5c6b2'> </iframe>
 
 ### Implementation with `extend()`
 

@@ -15,14 +15,8 @@ For example, products can be classified by category and subcategory. In a snowfl
 This creates a hierarchy: **Product → Subcategory → Category**
 
 **Conceptual Visual:**
-```
-                    [dim_categories]
-                           ↑
-                  [dim_subcategories]
-                           ↑
-    [fct_sales] ─→  [dim_products]
-       (Fact)           (Dim)
-```
+
+<iframe width="100%" height="600" src='https://dbdiagram.io/e/69048a856735e11170a4e7a1/69048c606735e11170a5329c'> </iframe>
 
 If you imagine the normalized dimension tables positioned outwards from the fact table, they form a snowflake design - hence the name.
 
