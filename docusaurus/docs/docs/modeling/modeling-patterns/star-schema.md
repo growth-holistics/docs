@@ -9,14 +9,8 @@ sidebar_label: "Star Schema"
 Star schema is the most common and straightforward data modeling pattern where one fact table sits at the center, connected to multiple dimension tables radiating outward like points on a star.
 
 **Visual Structure:**
-```
-    [dim_products] ──┐
-                     │
-    [dim_dates] ─────┼────► [fct_orders] ◄──── [dim_users]
-                     │         (Fact)
-                     │
-    [dim_cities] ────┘
-```
+
+<iframe width="100%" height="600" src='https://dbdiagram.io/e/6904832d6735e11170a3ba8d/690484116735e11170a3e464'> </iframe>
 
 When you run a query like "Total revenue by product category last month":
 - **Dimensions filter:** Products (category), Dates (last month)

@@ -9,17 +9,8 @@ sidebar_label: "Galaxy Schema"
 Galaxy schema, also called fact constellation, is when you have multiple fact tables that share the same dimensions. Think of it as multiple star schemas connected through common dimensions.
 
 **Visual Structure:**
-```
-                    [dim_products]
-                     ↗          ↖
-    [fct_orders] ───┘            └─── [fct_inventory]
-         │                               │
-         ↓                               ↓
-    [dim_dates] ─────────────────── [dim_dates]
-    (same dimension)
-```
 
-<img alt="Fact Constellation Schema" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/fact_constellation_schema.png" width="1164" height="723" />
+<iframe width="100%" height="600" src='https://dbdiagram.io/e/690485026735e11170a40735/690485cd6735e11170a4292d'> </iframe>
 
 ## When to Use Galaxy Schema
 
