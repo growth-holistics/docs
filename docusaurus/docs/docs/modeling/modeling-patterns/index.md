@@ -29,6 +29,9 @@ Before diving into specific patterns, you need to understand the two fundamental
 **Example:**
 ```aml title="dim_products.model.aml"
 Model dim_products {
+  type: 'table'
+  table_name: 'ecommerce.products'
+
   dimension id {
     label: 'Product ID'
     type: 'number'
@@ -62,6 +65,9 @@ Model dim_products {
 **Example:**
 ```aml title="fct_orders.model.aml"
 Model fct_orders {
+  type: 'table'
+  table_name: 'ecommerce.orders'
+  
   dimension id {
     label: 'Order ID'
     type: 'number'

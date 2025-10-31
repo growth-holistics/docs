@@ -142,7 +142,7 @@ Model dim_products {
 }
 ```
 
-```title="dim_dates.model.aml"
+```aml title="dim_dates.model.aml"
 Model dim_dates {
   dimension date {
     label: 'Date'
