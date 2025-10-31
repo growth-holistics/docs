@@ -1,5 +1,5 @@
 ---
-title: "Modeling Best Practices in Holistics"
+title: "Modeling Patterns in Holistics"
 description: "Learn how to design scalable and maintainable analytics models in Holistics using proven data modeling patterns"
 sidebar_label: "Overview"
 slug: /docs/modeling-patterns
@@ -30,12 +30,21 @@ Before diving into specific patterns, you need to understand the two fundamental
 ```aml
 Model dim_products {
   dimension id {
+    label: 'Product ID'
     type: 'number'
     primary_key: true
     hidden: true
   }
-  dimension name { type: 'text' }
-  dimension category { type: 'text' }
+
+  dimension name {
+    label: 'Product Name'
+    type: 'text'
+  }
+
+  dimension category {
+    label: 'Category'
+    type: 'text'
+  }
 }
 ```
 
@@ -53,21 +62,39 @@ Model dim_products {
 **Example:**
 ```aml
 Model fct_orders {
-  dimension id { label: 'Order ID', type: 'number', primary_key: true, hidden: true }
-  dimension user_id { label: 'User ID', type: 'number', hidden: true }
-  dimension created_at { label: 'Order Date', type: 'datetime' }
+  dimension id {
+    label: 'Order ID'
+    type: 'number'
+    primary_key: true
+    hidden: true
+  }
+
+  dimension user_id {
+    label: 'User ID'
+    type: 'number'
+    hidden: true
+  }
+
+  dimension created_at {
+    label: 'Order Date'
+    type: 'datetime'
+  }
+
+  dimension amount {
+    label: 'Amount'
+    type: 'number'
+  }
 
   measure total_orders {
     label: 'Total Orders'
     type: 'number'
-    aggregation_type: 'count'
+    definition: @aql count(fct_orders.id) ;;
   }
 
   measure total_revenue {
     label: 'Total Revenue'
     type: 'number'
-    definition: @sql {{ #SOURCE.amount }};;
-    aggregation_type: 'sum'
+    definition: @aql sum(fct_orders.amount) ;;
   }
 }
 ```
