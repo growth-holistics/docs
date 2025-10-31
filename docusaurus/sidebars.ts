@@ -348,7 +348,7 @@ const sidebars = {
           items: [
             {
               type: "category",
-              label: "Modeling Best Practices",
+              label: "Modeling best practices",
               link: { type: "doc", id: "best-practices/modeling/intro" },
               items: [
                 "guides/using-date-dim-model",
@@ -360,6 +360,7 @@ const sidebars = {
             },
             "docs/datasets/best-practices",
             "best-practices/dashboard",
+            "best-practices/tagging",
           ]
         },
         
