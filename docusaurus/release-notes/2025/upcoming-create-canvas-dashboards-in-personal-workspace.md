@@ -1,5 +1,7 @@
 ---
 slug: upcoming-create-canvas-dashboards-in-personal-workspace
+title: "Create Canvas Dashboards in Personal Workspaces"
+description: "Announcing the ability for users to save Canvas Dashboards directly to their personal workspace."
 date: 2025-10-29
 ---
 
@@ -15,7 +17,7 @@ We are thrilled to announce that you will soon be **able to save Canvas Dashboar
 
 ## Key Benefits
 - **Instant creation & Full user autonomy**: Stop waiting for administrative setup. You’ll have full user autonomy to instantly create and save your private Canvas Dashboards.
-- **Git Control**: All Canvas Dashboards created in your Personal workspace will be automatically trackable, versionable, and manageable through Git, giving you complete version control
+- **Git Control**: All Canvas Dashboards created in your Personal workspace will be automatically trackable, versionable, and manageable through Git, giving you complete version control.
 
 ## Documentation
 To be updated.
