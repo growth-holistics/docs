@@ -1,5 +1,7 @@
 ---
 slug: upcoming-admin-control-over-users-personal-workspaces
+title: "Direct Admin Control over Personal Workspaces"
+description: "Admins will gain direct access and full control over any user's personal workspace content, removing the need for impersonation."
 date: 2025-10-29
 ---
 
