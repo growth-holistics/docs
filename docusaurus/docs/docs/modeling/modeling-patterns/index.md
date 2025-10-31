@@ -27,7 +27,7 @@ Before diving into specific patterns, you need to understand the two fundamental
 - The "one" side of relationships
 
 **Example:**
-```aml
+```aml title="dim_products.model.aml"
 Model dim_products {
   dimension id {
     label: 'Product ID'
@@ -60,7 +60,7 @@ Model dim_products {
 - The "many" side of relationships
 
 **Example:**
-```aml
+```aml title="fct_orders.model.aml"
 Model fct_orders {
   dimension id {
     label: 'Order ID'
@@ -163,7 +163,6 @@ Dimensions that connect to other dimensions, creating hierarchies and normalized
 
 [Learn more about Snowflake Dimensions →](/docs/modeling/modeling-patterns/snowflake-dimensions)
 
----
 
 ### [Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)
 
