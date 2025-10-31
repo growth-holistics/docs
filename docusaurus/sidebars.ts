@@ -276,6 +276,20 @@ const sidebars = {
             "as-code/amql/metrics-by-example"
           ]
         },
+        {
+          type: "category",
+          label: "Modeling Best Practices",
+          link: { type: "doc", id: "docs/modeling/modeling-best-practices/index" },
+          items: [
+            { type: "doc", id: "docs/modeling/modeling-best-practices/index" },
+            { type: "doc", id: "docs/modeling/modeling-best-practices/star-schema", label: "Star Schema" },
+            { type: "doc", id: "docs/modeling/modeling-best-practices/galaxy-schema", label: "Galaxy Schema (Fact Constellation)" },
+            { type: "doc", id: "docs/modeling/modeling-best-practices/snowflake-dimensions", label: "Snowflake Dimensions" },
+            { type: "doc", id: "docs/modeling/modeling-best-practices/slowly-changing-dimensions", label: "Slowly Changing Dimensions" },
+            { type: "doc", id: "docs/modeling/modeling-best-practices/role-playing-dimensions", label: "Role-Playing Dimensions" },
+            { type: "doc", id: "docs/modeling/modeling-best-practices/factless-facts", label: "Factless Fact Models" },
+          ]
+        },
         { type: "doc", id: "docs/import-csv-googlesheets" },
         
         {
