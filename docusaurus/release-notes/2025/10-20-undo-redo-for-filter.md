@@ -5,7 +5,7 @@ title: Undo/Redo Now Supports Filter Actions
 description: Announcing support for undoing and redoing filter actions on dashboards.
 ---
 
-# Undo/Redo Now Supports Filter Actions
+# ↩️ Undo/Redo Now Supports Filter Actions
 
 We’re excited to share that you can now undo and redo your filter actions while exploring dashboards.
 
