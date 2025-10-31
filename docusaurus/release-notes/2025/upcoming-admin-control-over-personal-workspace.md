@@ -1,7 +1,5 @@
 ---
-slug: upcoming-admin-control-over-users-personal-workspaces
-title: "Direct Admin Control over Personal Workspaces"
-description: "Admins will gain direct access and full control over any user's personal workspace content, removing the need for impersonation."
+slug: upcoming-admin-control-over-personal-workspaces
 date: 2025-10-29
 ---
 
@@ -10,12 +8,12 @@ We're excited to announce a major upgrade to operational governance! Soon, **Adm
 
 <VideoPlayer src="https://media.holistics.io/a12e372f-Direct-Admin-control-over-Personal-workspaces.mp4" title="Direct Admin control over Personal workspaces" muted />
 
-## Key Benefits
+## 🌟 Key Benefits
 - **Eliminate impersonation friction**: No more slow, inconvenient switching to manage or modify content across multiple users’ personal workspaces (especially for dependency cleanup).
 - **Full Admin coverage**: Admins will be able to manage or clean up content within other Admin accounts. This resolves the current limitation where Admins cannot impersonate one another.
 
-## Documentation
+## 📝 Documentation
 To be updated.
 
-## Timeline
+## ⏰ Timeline
 We expect to release this feature in November 2025.
