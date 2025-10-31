@@ -1,5 +1,7 @@
 ---
 slug: upcoming-create-canvas-dashboards-in-personal-workspace
+title: "Create Canvas Dashboards in Personal Workspaces"
+description: "Announcing the ability for users to save Canvas Dashboards directly to their personal workspace."
 date: 2025-10-29
 ---
 
