@@ -13,14 +13,14 @@ You can give users in your organization access to a dashboard, or share it with 
 
 ## Dashboard Metadata
 You can find useful information about your dashboard by hovering on the 🛈 icon next to the dashboard title. The information includes:
-* Owner - Assign ownership in code
-* Created time & person
-* Last edited time & person
-* Favorites - The number of users who have added the dashboard to their favorites
-* Views - The number of dashboard views in the last 30 days
-* Frequent viewers - Top 5 users who view the dashboard most frequently in the last 30 days (excluding public users)
-* [Tags](/docs/find-organize/tags)
-* Dashboard description
+* **Owner**: Assign ownership in code
+* **Created time & person**: The first person who published the item
+* **Last edited time & person**: The last person who published the item (with changes)
+* **Favorites**: The number of users who have added the dashboard to their favorites
+* **Views**: The number of dashboard views in the last 30 days
+* **Frequent viewers**: Top 5 users who view the dashboard most frequently in the last 30 days (excluding public users)
+* [**Tags**](/docs/find-organize/tags)
+* **Description**
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-dashboard-metadata-20241016-326.mp4" />
 
