@@ -11,7 +11,7 @@ toc_max_heading_level: 3
 ## Introduction
 **Default dashboard templates** ensure every new [canvas dashboard](/docs/dashboards/index.md) in your organization starts with approved layouts, styling, and components. 
 
-![](https://media.holistics.io/7226ca0d-default-dashboard-template.png)
+<img alt="A new dashboard being created with the default template applied." src="https://media.holistics.io/51364798-Default-Dashboard-Template.png" />
 
 **Benefits:**
 - **Enforce standards**: All dashboards automatically follow your design guidelines and brand identity
