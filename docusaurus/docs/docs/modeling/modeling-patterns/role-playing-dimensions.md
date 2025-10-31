@@ -41,22 +41,59 @@ In Holistics, only ONE relationship between two models can be active at a time.
 ```aml
 // fct_orders.model.aml
 Model fct_orders {
-  dimension id { type: 'number', primary_key: true, hidden: true }
+  dimension id {
+    label: 'Order ID'
+    type: 'number'
+    primary_key: true
+    hidden: true
+  }
 
   // Multiple date fields (role-playing)
-  dimension created_at { type: 'datetime' }
-  dimension delivered_at { type: 'datetime' }
-  dimension cancelled_at { type: 'datetime' }
-  dimension refunded_at { type: 'datetime' }
+  dimension created_at {
+    label: 'Created At'
+    type: 'datetime'
+  }
 
-  measure order_count { type: 'count' }
+  dimension delivered_at {
+    label: 'Delivered At'
+    type: 'datetime'
+  }
+
+  dimension cancelled_at {
+    label: 'Cancelled At'
+    type: 'datetime'
+  }
+
+  dimension refunded_at {
+    label: 'Refunded At'
+    type: 'datetime'
+  }
+
+  measure order_count {
+    label: 'Order Count'
+    type: 'number'
+    definition: @sql {{ id }};;
+    aggregation_type: 'count'
+  }
 }
 
 // dim_dates.model.aml
 Model dim_dates {
-  dimension date { type: 'date', primary_key: true }
-  dimension month { type: 'text' }
-  dimension quarter { type: 'text' }
+  dimension date {
+    label: 'Date'
+    type: 'date'
+    primary_key: true
+  }
+
+  dimension month {
+    label: 'Month'
+    type: 'text'
+  }
+
+  dimension quarter {
+    label: 'Quarter'
+    type: 'text'
+  }
 }
 
 // Dataset with role-playing dimension

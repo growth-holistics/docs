@@ -34,14 +34,29 @@ Model fct_student_attendance {
   type: 'table'
   table_name: 'school.attendance'
 
-  dimension student_id { type: 'number', hidden: true }
-  dimension class_id { type: 'number', hidden: true }
-  dimension date { type: 'date' }
+  dimension student_id {
+    label: 'Student ID'
+    type: 'number'
+    hidden: true
+  }
+
+  dimension class_id {
+    label: 'Class ID'
+    type: 'number'
+    hidden: true
+  }
+
+  dimension date {
+    label: 'Date'
+    type: 'date'
+  }
 
   // No numeric measures, just count presence
   measure attendance_count {
-    type: 'count'
     label: 'Attendance Count'
+    type: 'number'
+    definition: @sql {{ student_id }};;
+    aggregation_type: 'count'
   }
 }
 ```
@@ -60,20 +75,47 @@ Model bridge_product_tags {
   type: 'table'
   table_name: 'ecommerce.product_tags'
 
-  dimension product_id { type: 'number', hidden: true }
-  dimension tag_id { type: 'number', hidden: true }
+  dimension product_id {
+    label: 'Product ID'
+    type: 'number'
+    hidden: true
+  }
+
+  dimension tag_id {
+    label: 'Tag ID'
+    type: 'number'
+    hidden: true
+  }
 }
 
 // dim_products.model.aml
 Model dim_products {
-  dimension id { type: 'number', primary_key: true, hidden: true }
-  dimension name { type: 'text' }
+  dimension id {
+    label: 'Product ID'
+    type: 'number'
+    primary_key: true
+    hidden: true
+  }
+
+  dimension name {
+    label: 'Product Name'
+    type: 'text'
+  }
 }
 
 // dim_tags.model.aml
 Model dim_tags {
-  dimension id { type: 'number', primary_key: true, hidden: true }
-  dimension name { type: 'text', label: 'Tag' }
+  dimension id {
+    label: 'Tag ID'
+    type: 'number'
+    primary_key: true
+    hidden: true
+  }
+
+  dimension name {
+    label: 'Tag'
+    type: 'text'
+  }
 }
 
 // Dataset with bridge table
