@@ -21,25 +21,18 @@ Role-playing dimensions are when the same dimension is used multiple times in a 
 
 <img alt="Role Playing Dim Date Orders" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/role-playing-dim-date-orders.png" width="811" height="447" />
 
----
-
 ## The Challenge
 
 In Holistics, only ONE relationship between two models can be active at a time.
 
----
-
 ## The Solution
 
 1. Create multiple relationships (only one active)
-2. Use `with_relationships()` to specify which relationship each metric should use
-
----
+2. Use [`with_relationships()`](/as-code/reference/with_relationships) to specify which relationship each metric should use
 
 ## Implementation Example
 
-```aml
-// fct_orders.model.aml
+```aml title="fct_orders.model.aml"
 Model fct_orders {
   dimension id {
     label: 'Order ID'
@@ -72,12 +65,12 @@ Model fct_orders {
   measure order_count {
     label: 'Order Count'
     type: 'number'
-    definition: @sql {{ id }};;
-    aggregation_type: 'count'
+    definition: @aql count(fct_orders.id);;
   }
 }
+```
 
-// dim_dates.model.aml
+```aml title="dim_dates.model.aml"
 Model dim_dates {
   dimension date {
     label: 'Date'
@@ -95,7 +88,9 @@ Model dim_dates {
     type: 'text'
   }
 }
+```
 
+```aml title="role_playing_example.dataset.aml"
 // Dataset with role-playing dimension
 Dataset role_playing_example {
   models: [fct_orders, dim_dates]
@@ -138,11 +133,9 @@ Dataset role_playing_example {
 }
 ```
 
----
-
 ## Using Role-Playing Dimensions
 
-```aql
+```aml
 explore {
   dimensions {
     dim_dates.date
@@ -160,18 +153,8 @@ explore {
 
 <img alt="Chart Role Playing Dim" src="https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/chart-role-playing.png" width="1563" height="847" />
 
----
-
 ## Key Rules
 
 1. **Only ONE relationship active** between two models
-2. **Always use `with_relationships()`** for inactive paths
+2. **Always use [`with_relationships()`](/as-code/reference/with_relationships)** for inactive paths
 3. **Pre-define all relationships** in dataset (even inactive ones)
-
----
-
-## Additional Resources
-
-- [Back to Overview](/docs/modeling-patterns)
-- [Handle Path Ambiguity - Role-Playing](/docs/dataset-path-ambiguity#example-1-role-playing-dimension)
-- [with_relationships() Reference](/as-code/reference/with_relationships)
