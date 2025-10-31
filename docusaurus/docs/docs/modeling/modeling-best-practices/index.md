@@ -136,22 +136,7 @@ Dimensions that connect to other dimensions, creating hierarchies and normalized
 
 [Learn more about Snowflake Dimensions →](/docs/modeling/modeling-best-practices/snowflake-dimensions)
 
-
-### [Slowly Changing Dimensions](/docs/modeling/modeling-best-practices/slowly-changing-dimensions) (SCD)
-
-Techniques for tracking how dimension attributes change over time.
-
-**When to use:**
-- Need to track historical changes
-- Report accurately on past time periods
-- Dimension attributes change over time
-
-**Common Types:**
-- **Type 1:** Overwrite (no history)
-- **Type 2:** Keep full history with validity dates
-
-[Learn more about Slowly Changing Dimensions →](/docs/modeling/modeling-best-practices/slowly-changing-dimensions)
-
+---
 
 ### [Role-Playing Dimensions](/docs/modeling/modeling-best-practices/role-playing-dimensions)
 
@@ -185,13 +170,12 @@ Fact tables containing only dimension keys, used for tracking events or many-to-
 
 ### Pattern Selection Guide
 
-| Pattern | Use When | 
+| Pattern | Use When |
 |---------|----------|
 | **Star Schema** | Single business process, simple queries |
-| **Galaxy Schema** | Multiple facts, shared dimensions | 
+| **Galaxy Schema** | Multiple facts, shared dimensions |
 | **Snowflake Dimensions** | Dimension hierarchies, data normalization |
-| **Slowly Changing Dimensions** | Track historical dimension changes | 
-| **Role-Playing Dimensions** | Same dimension, multiple meanings | 
+| **Role-Playing Dimensions** | Same dimension, multiple meanings |
 | **Factless Facts** | Events without measures, many-to-many | 
 
 

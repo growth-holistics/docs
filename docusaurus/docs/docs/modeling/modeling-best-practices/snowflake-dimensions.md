@@ -14,8 +14,6 @@ Snowflake dimensions are when dimensions connect to other dimensions, creating n
    (Fact)       (Dim)          (Dim)           (Dim)
 ```
 
----
-
 ## When to Use Snowflake Dimensions
 
 **Ideal for:**
@@ -26,35 +24,35 @@ Snowflake dimensions are when dimensions connect to other dimensions, creating n
 
 **Not ideal for:**
 - ❌ Only one fact uses this dimension
-- ❌ Query performance is critical (more joins = slower)
 - ❌ Simplicity matters more than normalization
-
----
 
 ## Implementation Example
 
-```aml
-// dim_users.model.aml
+```aml title="dim_users.model.aml"
 Model dim_users {
   dimension id { type: 'number', primary_key: true, hidden: true }
   dimension name { type: 'text' }
   dimension city_id { type: 'number', hidden: true }  // FK to cities
 }
+```
 
-// dim_cities.model.aml
+```aml title="dim_cities.model.aml"
 Model dim_cities {
   dimension id { type: 'number', primary_key: true, hidden: true }
   dimension name { type: 'text', label: 'City' }
   dimension country_code { type: 'text', hidden: true }  // FK to countries
 }
+```
 
-// dim_countries.model.aml
+```aml title="dim_countries.model.aml"
 Model dim_countries {
   dimension code { type: 'text', primary_key: true, hidden: true }
   dimension name { type: 'text', label: 'Country' }
   dimension continent { type: 'text' }
 }
+```
 
+```aml title="snowflake_example.dataset.aml"
 // Dataset with snowflake dimensions
 Dataset snowflake_example {
   models: [fct_orders, dim_users, dim_cities, dim_countries]
@@ -72,18 +70,6 @@ Dataset snowflake_example {
 
 **Result:** Users can analyze orders by country and continent, even though orders don't directly link to countries.
 
----
-
-## Trade-offs
-
-| Snowflake (Normalized) | Star (Denormalized) |
-|------------------------|---------------------|
-| ✅ No data duplication | ❌ Duplicate data |
-| ✅ Reusable across facts | ✅ Simpler queries |
-| ✅ Easier to maintain | ✅ Faster performance |
-| ❌ More joins = slower | ❌ More storage |
-
----
 
 ## When to Flatten Instead
 
@@ -92,7 +78,7 @@ Consider denormalizing when:
 - Query speed is more important than storage
 - Users need simpler, faster queries
 
-```aml
+```aml title="dim_users.model.aml"
 // Flattened dim_users (denormalized)
 Model dim_users {
   dimension id { type: 'number', primary_key: true, hidden: true }
@@ -102,8 +88,6 @@ Model dim_users {
   dimension continent { type: 'text' }
 }
 ```
-
----
 
 ## Additional Resources
 
