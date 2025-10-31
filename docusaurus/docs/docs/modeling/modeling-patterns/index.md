@@ -2,7 +2,7 @@
 title: "Modeling Best Practices in Holistics"
 description: "Learn how to design scalable and maintainable analytics models in Holistics using proven data modeling patterns"
 sidebar_label: "Overview"
-slug: /docs/modeling-best-practices
+slug: /docs/modeling-patterns
 ---
 
 ## Introduction
@@ -79,7 +79,7 @@ Model fct_orders {
 
 ## Common Modeling Patterns
 
-### [Star Schema](/docs/modeling/modeling-best-practices/star-schema) (Single Fact, Multiple Dimensions)
+### [Star Schema](/docs/modeling/modeling-patterns/star-schema) (Single Fact, Multiple Dimensions)
 
 The most common pattern where one fact table connects to multiple dimensions, creating a star-like structure.
 
@@ -96,9 +96,9 @@ The most common pattern where one fact table connects to multiple dimensions, cr
 [dim_cities] ────┘
 ```
 
-[Learn more about Star Schema →](/docs/modeling/modeling-best-practices/star-schema)
+[Learn more about Star Schema →](/docs/modeling/modeling-patterns/star-schema)
 
-### [Galaxy Schema](/docs/modeling/modeling-best-practices/galaxy-schema) (Multiple Facts, Shared Dimensions)
+### [Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema) (Multiple Facts, Shared Dimensions)
 
 Multiple fact tables sharing common dimensions, also known as fact constellation schema.
 
@@ -117,10 +117,10 @@ Multiple fact tables sharing common dimensions, also known as fact constellation
 [dim_dates] ─────────────────── [dim_dates]
 ```
 
-[Learn more about Galaxy Schema →](/docs/modeling/modeling-best-practices/galaxy-schema)
+[Learn more about Galaxy Schema →](/docs/modeling/modeling-patterns/galaxy-schema)
 
 
-### [Snowflake Dimensions](/docs/modeling/modeling-best-practices/snowflake-dimensions) (Dimension Hierarchies)
+### [Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions) (Dimension Hierarchies)
 
 Dimensions that connect to other dimensions, creating hierarchies and normalized structures.
 
@@ -134,11 +134,11 @@ Dimensions that connect to other dimensions, creating hierarchies and normalized
 [fct_orders] → [dim_users] → [dim_cities] → [dim_countries]
 ```
 
-[Learn more about Snowflake Dimensions →](/docs/modeling/modeling-best-practices/snowflake-dimensions)
+[Learn more about Snowflake Dimensions →](/docs/modeling/modeling-patterns/snowflake-dimensions)
 
 ---
 
-### [Role-Playing Dimensions](/docs/modeling/modeling-best-practices/role-playing-dimensions)
+### [Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)
 
 The same dimension used multiple times in a fact table, each with different meanings.
 
@@ -148,23 +148,8 @@ The same dimension used multiple times in a fact table, each with different mean
 
 **Example:** Orders with created_at, delivered_at, cancelled_at, refunded_at all linking to the same date dimension.
 
-[Learn more about Role-Playing Dimensions →](/docs/modeling/modeling-best-practices/role-playing-dimensions)
+[Learn more about Role-Playing Dimensions →](/docs/modeling/modeling-patterns/role-playing-dimensions)
 
-
-### [Factless Fact Models](/docs/modeling/modeling-best-practices/factless-facts)
-
-Fact tables containing only dimension keys, used for tracking events or many-to-many relationships.
-
-**When to use:**
-- Tracking events without measurements
-- Building bridge tables for many-to-many relationships
-- Recording that something happened
-
-**Types:**
-- Event tracking (attendance, clicks)
-- Many-to-many bridges (products ↔ tags)
-
-[Learn more about Factless Fact Models →](/docs/modeling/modeling-best-practices/factless-facts)
 
 ## Quick Reference
 
@@ -176,7 +161,6 @@ Fact tables containing only dimension keys, used for tracking events or many-to-
 | **Galaxy Schema** | Multiple facts, shared dimensions |
 | **Snowflake Dimensions** | Dimension hierarchies, data normalization |
 | **Role-Playing Dimensions** | Same dimension, multiple meanings |
-| **Factless Facts** | Events without measures, many-to-many | 
 
 
 ## Additional Resources

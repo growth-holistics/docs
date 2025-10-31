@@ -271,9 +271,9 @@ explore {
 
 Once you've mastered star schema, explore more advanced patterns:
 
-- **[Galaxy Schema](/docs/modeling/modeling-best-practices/galaxy-schema)** - Multiple facts sharing dimensions
-- **[Snowflake Dimensions](/docs/modeling/modeling-best-practices/snowflake-dimensions)** - Normalized dimension hierarchies
-- **[Role-Playing Dimensions](/docs/modeling/modeling-best-practices/role-playing-dimensions)** - Same dimension, multiple meanings
+- **[Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema)** - Multiple facts sharing dimensions
+- **[Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)** - Normalized dimension hierarchies
+- **[Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)** - Same dimension, multiple meanings
 
 
 ## Additional Resources

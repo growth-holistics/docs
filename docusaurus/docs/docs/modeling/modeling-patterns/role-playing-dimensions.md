@@ -135,6 +135,6 @@ explore {
 
 ## Additional Resources
 
-- [Back to Overview](/docs/modeling-best-practices)
+- [Back to Overview](/docs/modeling-patterns)
 - [Handle Path Ambiguity - Role-Playing](/docs/dataset-path-ambiguity#example-1-role-playing-dimension)
 - [with_relationships() Reference](/as-code/reference/with_relationships)

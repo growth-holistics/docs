@@ -134,6 +134,6 @@ explore {
 
 ## Additional Resources
 
-- [Back to Overview](/docs/modeling-best-practices)
-- [Star Schema](/docs/modeling/modeling-best-practices/star-schema)
-- [Galaxy Schema](/docs/modeling/modeling-best-practices/galaxy-schema)
+- [Back to Overview](/docs/modeling-patterns)
+- [Star Schema](/docs/modeling/modeling-patterns/star-schema)
+- [Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema)

@@ -229,8 +229,8 @@ explore {
 
 ## Next Steps
 
-- **[Snowflake Dimensions](/docs/modeling/modeling-best-practices/snowflake-dimensions)** - Add dimension hierarchies
-- **[Role-Playing Dimensions](/docs/modeling/modeling-best-practices/role-playing-dimensions)** - Same dimension, multiple meanings
+- **[Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)** - Add dimension hierarchies
+- **[Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)** - Same dimension, multiple meanings
 - **[Handle Path Ambiguity Guide](/docs/dataset-path-ambiguity)** - Deep dive into ambiguity resolution
 
 ---

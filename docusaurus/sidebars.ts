@@ -278,14 +278,14 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Modeling Best Practices",
-          link: { type: "doc", id: "docs/modeling/modeling-best-practices/index" },
+          label: "Modeling Patterns",
+          link: { type: "doc", id: "docs/modeling/modeling-patterns/index" },
           items: [
-            { type: "doc", id: "docs/modeling/modeling-best-practices/star-schema", label: "Star Schema" },
-            { type: "doc", id: "docs/modeling/modeling-best-practices/galaxy-schema", label: "Galaxy Schema (Fact Constellation)" },
-            { type: "doc", id: "docs/modeling/modeling-best-practices/snowflake-dimensions", label: "Snowflake Dimensions" },
-            { type: "doc", id: "docs/modeling/modeling-best-practices/role-playing-dimensions", label: "Role-Playing Dimensions" },
-            { type: "doc", id: "docs/modeling/modeling-best-practices/factless-facts", label: "Factless Fact Models" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/index", label: "Modeling Patterns" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/star-schema", label: "Star Schema" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/galaxy-schema", label: "Galaxy Schema (Fact Constellation)" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/snowflake-dimensions", label: "Snowflake Dimensions" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/role-playing-dimensions", label: "Role-Playing Dimensions" },
           ]
         },
         { type: "doc", id: "docs/import-csv-googlesheets" },
