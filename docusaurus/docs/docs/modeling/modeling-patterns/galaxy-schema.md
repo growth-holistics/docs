@@ -25,22 +25,21 @@ Galaxy schema, also called fact constellation, is when you have multiple fact ta
 - ❌ Facts don't share dimensions
 
 
-## The Challenge: Path Ambiguity
+## Understanding Path Selection
 
-When multiple facts connect to the same dimensions, Holistics sees **multiple paths** between models, creating ambiguity.
+When multiple facts connect to the same dimensions, there are multiple possible paths between models. Holistics automatically chooses the most analytically correct path using smart heuristics.
 
-**Problem:** "Total quantity available by product"
+**Example:** "Total quantity available by product"
 
-If you enable all relationships, there are two paths from Products:
-- **Path A:** `dim_products` → `fct_orders` → `dim_dates` → `fct_inventory` (WRONG)
-- **Path B:** `dim_products` → `fct_inventory` (CORRECT)
+When you query inventory metrics by product, Holistics intelligently selects the direct path:
+- **Selected path:** `dim_products` → `fct_inventory` ✅ (Direct, correct)
+- **Alternative path:** `dim_products` → `fct_orders` → `dim_dates` → `fct_inventory` (Indirect, likely wrong)
 
-Each path produces different results!
+Holistics automatically picks the shorter, many-to-one path because it's typically the most accurate for analytics.
 
-## The Solution: Disable + `with_relationships()`
+## Using Alternative Paths with `with_relationships()`
 
-1. **Disable one relationship** to break ambiguity
-2. **Use `with_relationships()`** in metrics to explicitly specify the path
+If you need a specific path for your use case, you can explicitly specify it using `with_relationships()` in your metric definitions.
 
 ## Step-by-Step Implementation
 
@@ -161,12 +160,12 @@ Model dim_dates {
 }
 ```
 
-### Step 3: Build Dataset with Disabled Relationship
+### Step 3: Build Dataset with All Relationships
 
 ```aml title="galaxy_schema.dataset.aml"
 Dataset galaxy_schema {
   label: 'Orders and Inventory Analysis'
-  
+
   models: [
     fct_orders,
     fct_inventory,
@@ -175,27 +174,25 @@ Dataset galaxy_schema {
   ]
 
   relationships: [
-    // Orders path (active by default)
+    // Orders connections
     relationship(fct_orders.product_id > dim_products.id, true),
     relationship(fct_orders.created_at > dim_dates.date, true),
 
-    // Inventory path (disable product relationship to avoid ambiguity)
-    relationship(fct_inventory.product_id > dim_products.id, false),  // ❌ Inactive
+    // Inventory connections (all active - Holistics handles ambiguity automatically)
+    relationship(fct_inventory.product_id > dim_products.id, true),
     relationship(fct_inventory.created_at > dim_dates.date, true)
   ]
 
-  // Override inactive relationship with with_relationships()
+  // Holistics automatically uses the direct path: fct_inventory → dim_products
   metric total_available_products {
     label: 'Total Available Quantity'
     type: 'number'
     definition: @aql
-      fct_inventory
-        | sum(fct_inventory.quantity_available)
-        | with_relationships(fct_inventory.product_id > dim_products.id)
+      fct_inventory | sum(fct_inventory.quantity_available)
     ;;
   }
 
-  // This metric uses the default active relationship
+  // Uses the direct path: fct_orders → dim_products
   metric total_gmv {
     label: 'Total GMV'
     type: 'number'
@@ -238,4 +235,3 @@ explore {
 
 - [Dataset Relationships](/docs/datasets/dataset-relationships)
 - [with_relationships() Reference](/as-code/reference/with_relationships)
-- [Handle Path Ambiguity](/docs/dataset-path-ambiguity#example-2-fact-constellation-schema-design)
