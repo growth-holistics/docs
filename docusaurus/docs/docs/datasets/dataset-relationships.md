@@ -54,7 +54,7 @@ Dataset ecommerce {
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png" width="1683" height="865" />
 
-To answer the question **"Total order values by customers' countries"**, you drag in Country Name from `countries` and Orders Count from `orders`. 
+To answer the question **"Total order quantities by countries"**, you drag in Country Name from `countries` and Orders Count from `orders`. 
 
 ```aml
 explore {
@@ -62,12 +62,12 @@ explore {
     country_name: countries.name
   }
   measures {
-    total_orders: count(orders.id)
+    total_orders: sum(order_items.quantity)
   }
 }
 ```
 
-As you can see, there are two ways to go from `countries` to `orders`:
+As you can see, there are two ways to go from `countries` to `order_items`:
 
 - **Path A:** countries → cities → **users → orders → order_items** (by customer country)
 - **Path B:** countries → cities → **merchants → products → order_items** (by merchant country)
