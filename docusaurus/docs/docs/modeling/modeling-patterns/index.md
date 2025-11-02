@@ -153,11 +153,6 @@ Dimensions that connect to other dimensions, creating hierarchies and normalized
 - Reusing dimensions across multiple facts
 - Data normalization is important
 
-**Visual:**
-```
-[fct_orders] → [dim_users] → [dim_cities] → [dim_countries]
-```
-
 [Learn more about Snowflake Dimensions →](/docs/modeling/modeling-patterns/snowflake-dimensions)
 
 

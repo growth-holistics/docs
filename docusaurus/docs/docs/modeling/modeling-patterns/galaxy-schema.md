@@ -69,11 +69,15 @@ Model fct_orders {
     type: 'datetime'
   }
 
+  dimension item_value {
+    label: 'Item Value'
+    type: 'number'
+  }
+
   measure total_gmv {
     label: 'Total GMV'
     type: 'number'
-    definition: @sql {{ #SOURCE.item_value }};;
-    aggregation_type: 'sum'
+    definition: @aql sum(fct_orders.item_value);;
   }
 }
 ```
@@ -101,11 +105,15 @@ Model fct_inventory {
     type: 'datetime'
   }
 
+  dimension quantity_available {
+    label: 'Quantity Available'
+    type: 'number'
+  }
+
   measure total_quantity {
     label: 'Total Available Quantity'
     type: 'number'
-    definition: @sql {{ #SOURCE.quantity_available }};;
-    aggregation_type: 'sum'
+    definition: @aql sum(fct_inventory.quantity_available);;
   }
 }
 ```

@@ -153,16 +153,11 @@ explore {
 }
 ```
 
-**Result:** All metrics can be analyzed by date, each using the correct relationship:
-
-
-
 ### Key Points for `with_relationships()` Approach
 
 - ✅ Explicit control over which relationship each metric uses
 - ✅ Works well for metrics defined in datasets
 - ❌ Requires `with_relationships()` for every metric using inactive paths
-- ❌ More verbose, especially with many role-playing scenarios
 
 ## Approach 2: Using `extend()`
 
@@ -263,9 +258,8 @@ explore {
 
 - ✅ **Cleaner and more concise** - no need for `with_relationships()`
 - ✅ **All relationships can be active** - avoids the one-active-relationship limitation
-- ✅ **Better user experience** - report authors see clearly labeled dimensions (Created Date, Delivered Date)
 - ✅ **No duplication** - extends from a single base model
-- ✅ **Recommended approach** for role-playing dimensions in Holistics
+- ❌ **Too many date fields** - might confuse end-users when they want to apply date filter in dashboard
 
 ## Additional Resources
 

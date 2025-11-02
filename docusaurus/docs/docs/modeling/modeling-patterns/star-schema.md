@@ -96,7 +96,7 @@ Model fct_orders {
   measure total_orders {
     label: 'Total Orders'
     type: 'number'
-    definition: @aql count(fct_orders.id) ;; 
+    definition: @aql count(fct_orders.id) ;;
   }
 
   measure total_revenue {
