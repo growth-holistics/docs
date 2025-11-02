@@ -87,7 +87,7 @@ All possible paths are categorized into 4 tiers based on common analytics patter
 - **Tier 1 (Best):** Only **one-to-many** relationships (e.g., dimension → fact, like `countries → cities → users → orders`)
 - **Tier 2:** Only **many-to-one** relationships (e.g., fact → dimension, like `orders → users → cities → countries`)
 - **Tier 3:** Special sequential patterns (e.g., many-to-many using junction tables, like `users → orders → order_items → products`)
-- **Tier 4 (Worst):** Mixed patterns not matching the above
+- **Tier 4:** Mixed patterns not matching the above
 
 #### Step 2: Assign Weights
 
