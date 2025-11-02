@@ -5,7 +5,7 @@ description: "Upcoming search updates include expanded matching against item des
 date: 2025-10-31
 ---
 
-# 🔎 Search Improvements: Search by Item descriptions and Show Recently opened items
+# 🔎 Search Improvements: Search by Item Descriptions and Show Recently Opened Items
 
 We are excited to share our upcoming Search updates this month that will significantly improve how you find and access content. The focus is on **better results** and **faster recall** of your recently used items.
 
