@@ -72,7 +72,7 @@ As you can see, there are two ways to go from `countries` to `order_items`:
 - **Path A:** countries → cities → **users → orders → order_items** (by customer country)
 - **Path B:** countries → cities → **merchants → products → order_items** (by merchant country)
 
-Each JOIN path will produce a different result with different business meanings (total values by users' countries vs. by merchants' countries).
+Each path will produce a different result with different business meanings (total values by users' countries vs. by merchants' countries).
 
 ### How Holistics Resolves Ambiguity Automatically
 
@@ -180,18 +180,21 @@ In this tie situation, Holistics will automatically pick a path, and may show a 
 
 If you need the merchant path instead, override with [`with_relationships()`](/as-code/reference/with_relationships):
 
-```aml
-metric orders_by_merchant_countries {
-  label: 'Total Orders by Merchant Countries'
-  type: 'number'
-  definition: @aql
-    order_items
-      | count(order_items.id)
-      | with_relationships(
-          //highlight-next-line
-          relationship(order_items.product_id > products.id, false, 'two_ways')
-        )
-  ;;
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+  metric orders_by_merchant_countries {
+    label: 'Total Orders by Merchant Countries'
+    type: 'number'
+    definition: @aql
+      order_items
+        | count(order_items.id)
+        | with_relationships(
+            //highlight-next-line
+            relationship(order_items.product_id > products.id, false, 'two_ways')
+          )
+    ;;
+  }
 }
 ```
 
@@ -213,11 +216,9 @@ Dataset ecommerce {
     relationship(orders.user_id > users.id, true),
     relationship(order_items.order_id > orders.id, true),
     relationship(order_items.product_id > products.id, true),
-    
     relationship(users.city_id > cities.id, true),
     relationship(cities.country_code > countries.code, true),
     relationship(products.merchant_id > merchants.id, true),
-
     //highlight-next-line
     relationship(merchants.city_id > cities.id, false)  // The relationship is currently disabled
   ]
@@ -227,6 +228,7 @@ Dataset ecommerce {
     type: 'number'
     definition: @aql orders
       | count(orders.id)
+      //highlight-next-line
       | with_relationships(merchants.city_id > cities.id);;
     ;;
   }
