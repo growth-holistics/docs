@@ -54,7 +54,7 @@ Dataset ecommerce {
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png" width="1683" height="865" />
 
-To answer the question **"Total order quantities by countries"**, you drag in Country Name from `countries` and Sum Quantity from `order_items`. 
+To answer the question **"Total order quantity by countries"**, you drag in Country Name from `countries` and Total Order Quantity from `order_items`.
 
 ```aml
 explore {
@@ -62,7 +62,7 @@ explore {
     country_name: countries.name
   }
   measures {
-    total_orders: sum(order_items.quantity)
+    total_order_quantity: sum(order_items.quantity)
   }
 }
 ```
@@ -176,7 +176,7 @@ Query: "Total order items by countries"
 - Same length (5 hops)
 - Same weights
 
-In this tie situation, Holistics will automatically pick the path ourselves, and may show a warning suggesting you explicitly define the path for clarity.
+In this tie situation, Holistics will automatically pick a path, and may show a warning suggesting you explicitly define the path for clarity.
 
 If you need the merchant path instead, override with [`with_relationships()`](/as-code/reference/with_relationships):
 
@@ -223,13 +223,13 @@ Dataset ecommerce {
   ]
 
   metric order_values_by_merchant_countries {
-        label: 'Total Order Values by Merchant Countries'
-        type: 'number'
-        definition: @aql ecommerce_orders 
-          | count(ecommerce_orders.id) 
-          | with_relationships(merchants.city_id > cities.id);;
-        ;;
-    }
+    label: 'Total Order Values by Merchant Countries'
+    type: 'number'
+    definition: @aql orders
+      | count(orders.id)
+      | with_relationships(merchants.city_id > cities.id);;
+    ;;
+  }
 }
 ```
 
