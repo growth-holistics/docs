@@ -162,19 +162,19 @@ Dataset ecommerce {
 Query: "Total order items by countries"
 
 **Path A:** `countries → cities → users → orders → order_items` **(5 hops)**
-- **Business meaning:** Orders by customer countries
-- **Tier:** Mixed pattern → Tier 4
+- **Business meaning:** Order items from customers in each country
+- **Tier:** Only one-to-many relationships → **Tier 1**
 - **Length:** 5 hops
 
 **Path B:** `countries → cities → merchants → products → order_items` **(5 hops)**
-- **Business meaning:** Orders by merchant countries
-- **Tier:** Mixed pattern → Tier 4
+- **Business meaning:** Order items from merchants located in each country
+- **Tier:** Only one-to-many relationships → **Tier 1**
 - **Length:** 5 hops
 
 **Result:** Both paths have:
-- Same tier (Tier 4)
+- Same tier (Tier 1 - both are valid dimension-to-fact patterns)
 - Same length (5 hops)
-- Same weights
+- Same weights (both use default relationships)
 
 In this tie situation, Holistics will automatically pick a path, and may show a warning suggesting you explicitly define the path for clarity.
 
