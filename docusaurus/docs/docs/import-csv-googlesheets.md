@@ -3,10 +3,11 @@ title: "Import CSV & Google Sheets"
 description: "Create data models from importing a CSV file or Google Sheets"
 ---
 
-:::warning Coming Soon
-This feature is under development and will be released soon!
+:::tip Feature Availability
+- **CSV Import** is now available in closed beta!
+- **Google Sheets Import** is under development and will be released soon.
 
-If you're interested in an early access, let us know via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
+If you'd like to participate in the CSV Import beta or be in the waitlist for Google Sheets Import early access, contact us via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
 :::
 
 :::info
@@ -21,25 +22,36 @@ Sometimes you might need to quickly analyze data from CSV files or Google Sheets
 
 This process typically includes waiting for data engineers, navigating complex ETL setups, and dealing with access issues. It can be frustrating and result in hours or even days of waiting for what should be a simple, temporary data analysis.
 
-To aid this, Holistics will soon support a seamless way to load spreadsheet data directly into your connected database, and create a data model ready to use.
+To address this, Holistics supports a seamless way to load spreadsheet data directly into your connected database, and create a data model ready to use.
 
 :::tip Usage note
 CSV and Google Sheets import is designed for quickly setting up your ad-hoc analysis. It is NOT intended to replace full-fledged data integration solutions *(see [Data Models](/docs/data-model))*.
 :::
 
-## How To Use
+## CSV Import
 
-- Simply choose a local CSV file or a Google Sheets URL for upload
-- From there, configure the data if necessary and import
+### Initial Upload
 
-You will have a new data model ready for exploration within seconds.
+Simply choose a local CSV file for upload, configure the data if necessary, and import. You will have a new data model ready for exploration within seconds.
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250708-789.mp4" />
 
-## How It Works
-Under the hood, Holistics will load the data from your CSV files or Google Sheets into a new table in your connected database. Then, Holistics will also create a data model from that table.
+### Replacing Your CSV Data
 
-## Supported Data Sources
+After the initial CSV upload, you can always replace this data with a new CSV for fresh data. The new CSV should have the same column structure to ensure compatibility with existing reports and dashboards.
+
+To do this, navigate to the Data model → **Details** tab → **Replace file** button.
+
+<img alt="Replace CSV file button location" title="Replace file option in Details tab" src="https://media.holistics.io/fc6371ff-replace-csv.png"/>
+
+## Google Sheets Import (Coming Soon)
+
+Simply provide a Google Sheets URL for upload, configure the data if necessary, and import. You will have a new data model ready for exploration within seconds.
+
+## How It Works
+Under the hood, Holistics loads the data from your CSV files (and Google Sheets when available) into a new table in your connected database. Then, Holistics also creates a data model from that table.
+
+## Supported Databases
 
 <!-- :::note -->
 :::warning Note
