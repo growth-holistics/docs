@@ -54,7 +54,7 @@ Dataset ecommerce {
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png" width="1683" height="865" />
 
-To answer the question **"Total order quantities by countries"**, you drag in Country Name from `countries` and Orders Count from `orders`. 
+To answer the question **"Total order quantities by countries"**, you drag in Country Name from `countries` and Sum Quantity from `order_items`. 
 
 ```aml
 explore {
