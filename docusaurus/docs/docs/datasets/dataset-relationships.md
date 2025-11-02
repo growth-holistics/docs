@@ -140,7 +140,7 @@ Query: "Total products by cities"
 Both paths are analytically correct but answer different business questions. If you need Path 2 instead, override with [`with_relationships()`](/as-code/reference/with_relationships):
 
 ```aml title="ecommerce.dataset.aml"
-Dataset ecommnerce {
+Dataset ecommerce {
   ...
   metric products_bought_by_city_residents {
     label: 'Products Bought by City Residents'
