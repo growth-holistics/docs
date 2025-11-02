@@ -1,6 +1,6 @@
 ---
 slug: upcoming-search-improvements
-title: "Search by Item descriptions and Show Recently opened items"
+title: "Search by Item Descriptions and Show Recently Opened Items"
 description: "Upcoming search updates include expanded matching against item descriptions and quick access to recently opened items."
 date: 2025-10-31
 ---
