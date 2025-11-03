@@ -153,6 +153,8 @@ explore {
 }
 ```
 
+<img alt="Chart Role Playing Dim" title="" src="https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/chart-role-playing.png" width="1563" height="847" />
+
 ### Key Points for `with_relationships()` Approach
 
 - ✅ Explicit control over which relationship each metric uses
