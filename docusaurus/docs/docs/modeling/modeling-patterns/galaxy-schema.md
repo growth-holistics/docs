@@ -27,15 +27,24 @@ Galaxy schema, also called fact constellation, is when you have multiple fact ta
 
 ## Understanding Path Selection
 
-When multiple facts connect to the same dimensions, there are multiple possible paths between models. Holistics automatically chooses the most analytically correct path using smart heuristics.
+When multiple facts connect to the same dimensions, there are multiple possible paths between models. Holistics automatically chooses the most analytically correct path using a [ranking algorithm](/docs/datasets/dataset-relationships#how-holistics-resolves-ambiguity-automatically) based on path tier, weight, and length.
 
 **Example:** "Total quantity available by product"
 
 When you query inventory metrics by product, Holistics intelligently selects the direct path:
-- **Selected path:** `dim_products` → `fct_inventory` ✅ (Direct, correct)
-- **Alternative path:** `dim_products` → `fct_orders` → `dim_dates` → `fct_inventory` (Indirect, likely wrong)
+- **Selected path:** `dim_products` → `fct_inventory` ✅
+  - **Pattern:** Dimension to fact (one-to-many)
+  - **Tier:** Tier 1 (Best - pure one-to-many relationships)
+  - **Length:** 2 hops
 
-Holistics automatically picks the shorter, many-to-one path because it's typically the most accurate for analytics.
+- **Alternative path:** `dim_products` → `fct_orders` → `dim_dates` → `fct_inventory` ❌
+  - **Pattern:** Mixed - goes through multiple facts
+  - **Tier:** Tier 4 (Mixed pattern not following standard analytics patterns)
+  - **Length:** 4 hops
+
+Holistics automatically selects the first path because **Tier 1 ranks higher than Tier 4**. The direct dimension-to-fact relationship follows the most common and reliable analytics pattern.
+
+For more details on how path selection works, see [Ambiguity in Join Paths](/docs/datasets/dataset-relationships#ambiguity-in-join-paths).
 
 ## Using Alternative Paths with `with_relationships()`
 
