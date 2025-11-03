@@ -160,6 +160,8 @@ Dimensions that connect to other dimensions, creating hierarchies and normalized
 
 The same dimension used multiple times in a fact table, each with different meanings.
 
+<iframe width="100%" height="600" src='https://dbdiagram.io/e/690823dc6735e11170e60957/6908241c6735e11170e6107d'> </iframe>
+
 **When to use:**
 - Multiple date fields in a fact (created, shipped, delivered)
 - Same dimension referenced in different contexts
