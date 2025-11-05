@@ -276,6 +276,18 @@ const sidebars = {
             "as-code/amql/metrics-by-example"
           ]
         },
+        {
+          type: "category",
+          label: "Modeling Patterns",
+          link: { type: "doc", id: "docs/modeling/modeling-patterns/index" },
+          items: [
+            { type: "doc", id: "docs/modeling/modeling-patterns/index", label: "Modeling Patterns" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/star-schema", label: "Star Schema" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/galaxy-schema", label: "Galaxy Schema (Fact Constellation)" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/snowflake-dimensions", label: "Snowflake Dimensions" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/role-playing-dimensions", label: "Role-Playing Dimensions" },
+          ]
+        },
         { type: "doc", id: "docs/import-csv-googlesheets" },
         
         {
