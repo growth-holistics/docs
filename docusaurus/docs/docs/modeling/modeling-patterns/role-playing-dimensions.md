@@ -35,8 +35,14 @@ This approach uses a single date dimension with multiple relationships, where yo
 
 ### Step 1: Define Models
 
+First, create your fact model with multiple date fields that will reference the same date dimension. Notice how each date field represents a different stage in the order lifecycle.
+
 ```aml title="fct_orders.model.aml"
 Model fct_orders {
+  type: 'table'
+  table_name: 'ecommerce.orders'
+  data_source_name: 'your_datasource_name'
+
   dimension id {
     label: 'Order ID'
     type: 'number'
@@ -75,6 +81,10 @@ Model fct_orders {
 
 ```aml title="dim_dates.model.aml"
 Model dim_dates {
+  type: 'table'
+  table_name: 'ecommerce.dates'
+  data_source_name: 'your_datasource_name'
+
   dimension date {
     label: 'Date'
     type: 'date'
@@ -95,17 +105,22 @@ Model dim_dates {
 
 ### Step 2: Define Dataset with Multiple Relationships
 
+Set up your dataset with multiple relationships to the same dimension. Only one can be active by default, and you'll use `with_relationships()` to specify which one to use for each metric.
+
 ```aml title="role_playing_example.dataset.aml"
 // Dataset with role-playing dimension
 Dataset role_playing_example {
+
+  data_source_name: 'your_datasource_name'
+
   models: [fct_orders, dim_dates]
 
   relationships: [
     // Only ONE active by default
-    relationship(fct_orders.created_at > dim_dates.date, true),      // ✅ Active
-    relationship(fct_orders.delivered_at > dim_dates.date, false),   // ❌ Inactive
-    relationship(fct_orders.cancelled_at > dim_dates.date, false),   // ❌ Inactive
-    relationship(fct_orders.refunded_at > dim_dates.date, false)     // ❌ Inactive
+    relationship(fct_orders.created_at > dim_dates.date, true),      // Active
+    relationship(fct_orders.delivered_at > dim_dates.date, false),   // Inactive
+    relationship(fct_orders.cancelled_at > dim_dates.date, false),   // Inactive
+    relationship(fct_orders.refunded_at > dim_dates.date, false)     // Inactive
   ]
 
   // Default metric uses active relationship (created_at)
@@ -157,9 +172,10 @@ explore {
 
 ### Key Points for `with_relationships()` Approach
 
-- ✅ Explicit control over which relationship each metric uses
-- ✅ Works well for metrics defined in datasets
-- ❌ Requires `with_relationships()` for every metric using inactive paths
+This approach gives you:
+- Explicit control over which relationship each metric uses
+- Works well for metrics defined in datasets
+- Trade-off: Requires `with_relationships()` for every metric using inactive paths
 
 ## Approach 2: Using `extend()`
 
@@ -173,12 +189,15 @@ With AML Extend, you define one base Date model and extend it into different mod
 
 ### Implementation with `extend()`
 
+Start with a base date model, then extend it into separate models for each role. Each extended model points to the same underlying table but has its own label and field names.
+
 ```aml title="dim_dates.model.aml"
 // Base date model
 Model dim_dates {
   label: 'Dates'
   type: 'table'
-  table_name: 'dates'
+  table_name: 'ecommerce.dates'
+  data_source_name: 'your_datasource_name'
 
   dimension date {
     label: 'Date'
@@ -228,6 +247,8 @@ Model cancelled_date = dim_dates.extend({
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
+  data_source_name: 'your_datasource_name'
+
   models: [fct_orders, created_date, delivered_date, cancelled_date]
 
   relationships: [
@@ -258,10 +279,11 @@ explore {
 
 ### Key Points for `extend()` Approach
 
-- ✅ **Cleaner and more concise** - no need for `with_relationships()`
-- ✅ **All relationships can be active** - avoids the one-active-relationship limitation
-- ✅ **No duplication** - extends from a single base model
-- ❌ **Too many date fields** - might confuse end-users when they want to apply date filter in dashboard
+This approach offers:
+- **Cleaner and more concise** - no need for `with_relationships()`
+- **All relationships can be active** - avoids the one-active-relationship limitation
+- **No duplication** - extends from a single base model
+- Trade-off: **Too many date fields** - might confuse end-users when they want to apply date filter in dashboard
 
 ## Additional Resources
 

@@ -18,14 +18,12 @@ When you run a query like "Total revenue by product category last month":
 
 ## When to Use Star Schema
 
-**Ideal for:**
-- ✅ Single primary business process (orders, page views, transactions)
-- ✅ Simple, fast queries with few joins
-- ✅ When query performance is critical
+Star schema works best when you have:
+- A single primary business process to analyze (like orders, page views, or transactions)
+- Need for simple, fast queries with minimal joins
+- Performance as a key priority
 
-**Not ideal for:**
-- ❌ Multiple related business processes (use Galaxy Schema instead)
-- ❌ Complex dimension hierarchies that need normalization (consider Snowflake Dimensions)
+You might want a different pattern if you're dealing with multiple related business processes ([Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema) is better for this) or have complex dimension hierarchies that benefit from normalization ([Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)).
 
 
 ## Step-by-Step Implementation
@@ -49,10 +47,13 @@ Start by classifying your models:
 
 ### Step 2: Create the Fact Model
 
+Your fact model is where the action happens - it stores the measurable events and metrics. Focus on defining clear measures and hiding technical fields like foreign keys that users don't need to see.
+
 ```aml title="fct_orders.model.aml"
 Model fct_orders {
   type: 'table'
   table_name: 'ecommerce.orders'
+  data_source_name: 'your_datasource_name'
 
   dimension id {
     label: 'Order ID'
@@ -61,7 +62,7 @@ Model fct_orders {
     hidden: true
   }
 
-  // Foreign keys - hide from end users
+  // Foreign keys - link to dim_users model & hide from end users
   dimension user_id {
     label: 'User ID'
     type: 'number'
@@ -115,10 +116,13 @@ Model fct_orders {
 
 ### Step 3: Create Dimension Models
 
+Dimension models provide the context for your analysis - the attributes you'll filter and group by. Each dimension needs a unique primary key, and should contain descriptive attributes that make sense to your users.
+
 ```aml title="dim_products.model.aml"
 Model dim_products {
   type: 'table'
   table_name: 'ecommerce.products'
+  data_source_name: 'your_datasource_name'
 
   dimension id {
     label: 'Product ID'
@@ -148,6 +152,7 @@ Model dim_products {
 Model dim_users {
   type: 'table'
   table_name: 'ecommerce.users'
+  data_source_name: 'your_datasource_name'
 
   dimension id {
     label: 'User ID'
@@ -175,10 +180,14 @@ Model dim_users {
 
 ### Step 4: Connect Models in a Dataset
 
+Now bring everything together in a dataset by defining the relationships.
+
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
   label: 'E-commerce Analytics'
   description: 'Core dataset for analyzing orders, users, and products using star schema design.'
+
+  data_source_name: 'your_datasource_name'
 
   models: [
     fct_orders,      // Fact (center)
@@ -200,36 +209,47 @@ Dataset ecommerce {
 
 ### Relationship Rules
 
-1. **Always many-to-one** (fact → dimension)
-   ```aml
-   // ✅ Correct
-   relationship(fct_orders.user_id > dim_users.id, true)
+**1. Always many-to-one (fact → dimension)**
 
-   // ❌ Wrong direction
-   relationship(dim_users.id > fct_orders.user_id, true)
-   ```
+Relationships should always point from the fact table to the dimension table:
 
-2. **The "one" side must have unique primary key**
-   ```aml
-   Model dim_users {
-     dimension id {
-       label: 'User ID'
-       type: 'number'
-       primary_key: true  // ✅ Must be unique!
-     }
-   }
-   ```
+```aml
+// Correct
+relationship(fct_orders.user_id > dim_users.id, true)
 
-3. **Hide foreign keys**
-   ```aml
-   Model fct_orders {
-     dimension user_id {
-       label: 'User ID'
-       type: 'number'
-       hidden: true  // ✅ Hide technical fields
-     }
-   }
-   ```
+// Wrong direction
+relationship(dim_users.id > fct_orders.user_id, true)
+```
+
+**2. The "one" side must have unique primary key**
+
+Make sure your dimension's primary key is actually unique:
+
+```aml
+Model dim_users {
+  ...
+  dimension id {
+    label: 'User ID'
+    type: 'number'
+    primary_key: true  // Must be unique!
+  }
+}
+```
+
+**3. Hide foreign keys**
+
+Technical fields like foreign keys should be hidden from end users:
+
+```aml
+Model fct_orders {
+  ...
+  dimension user_id {
+    label: 'User ID'
+    type: 'number'
+    hidden: true  // Hide technical fields
+  }
+}
+```
 
 
 ## Example Queries

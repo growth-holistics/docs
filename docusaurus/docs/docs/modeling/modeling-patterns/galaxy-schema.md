@@ -14,15 +14,13 @@ Galaxy schema, also called fact constellation, is when you have multiple fact ta
 
 ## When to Use Galaxy Schema
 
-**Ideal for:**
-- ✅ Analyzing multiple business processes together (orders + inventory)
-- ✅ Different facts share common dimensions (products, dates, locations)
-- ✅ Building metrics that span multiple fact tables
-- ✅ Comprehensive business analysis
+Galaxy schema is the right choice when you need to:
+- Analyze multiple business processes together (like orders and inventory)
+- Work with different facts that share common dimensions (products, dates, locations)
+- Build metrics that span multiple fact tables
+- Get a comprehensive view of your business
 
-**Not ideal for:**
-- ❌ Single business process (use Star Schema instead)
-- ❌ Facts don't share dimensions
+If you only have a single business process or your facts don't share dimensions, [Star Schema](/docs/modeling/modeling-patterns/star-schema) is simpler and more appropriate.
 
 
 ## Understanding Path Selection
@@ -32,12 +30,12 @@ When multiple facts connect to the same dimensions, there are multiple possible 
 **Example:** "Total quantity available by product"
 
 When you query inventory metrics by product, Holistics intelligently selects the direct path:
-- **Selected path:** `dim_products` → `fct_inventory` ✅
+- **Selected path:** `dim_products` → `fct_inventory`
   - **Pattern:** Dimension to fact (one-to-many)
   - **Tier:** Tier 1 (Best - pure one-to-many relationships)
   - **Length:** 2 hops
 
-- **Alternative path:** `dim_products` → `fct_orders` → `dim_dates` → `fct_inventory` ❌
+- **Alternative path:** `dim_products` → `fct_orders` → `dim_dates` → `fct_inventory`
   - **Pattern:** Mixed - goes through multiple facts
   - **Tier:** Tier 4 (Mixed pattern not following standard analytics patterns)
   - **Length:** 4 hops
@@ -46,18 +44,17 @@ Holistics automatically selects the first path because **Tier 1 ranks higher tha
 
 For more details on how path selection works, see [Ambiguity in Join Paths](/docs/datasets/dataset-relationships#ambiguity-in-join-paths).
 
-## Using Alternative Paths with `with_relationships()`
-
-If you need a specific path for your use case, you can explicitly specify it using `with_relationships()` in your metric definitions.
-
 ## Step-by-Step Implementation
 
 ### Step 1: Create Your Fact Models
+
+Start by defining each fact model for your different business processes. Each fact represents a distinct measurable event - in this example, we have orders and inventory.
 
 ```aml title="fct_orders.model.aml"
 Model fct_orders {
   type: 'table'
   table_name: 'ecommerce.orders'
+  data_source_name: 'your_data_source_name'
 
   dimension id {
     label: 'Order ID'
@@ -94,6 +91,7 @@ Model fct_orders {
 Model fct_inventory {
   type: 'table'
   table_name: 'ecommerce.inventory'
+  data_source_name: 'your_data_source_name'
 
   dimension id {
     label: 'Inventory ID'
@@ -128,8 +126,14 @@ Model fct_inventory {
 
 ### Step 2: Create Shared Dimension Models
 
+These are the dimensions that both fact tables will connect to. Since they're shared across multiple facts, they act as the common ground for cross-process analysis.
+
 ```aml title="dim_products.model.aml"
 Model dim_products {
+  type: 'table'
+  table_name: 'ecommerce.products'
+  data_source_name: 'your_data_source_name'
+
   dimension id {
     label: 'Product ID'
     type: 'number'
@@ -151,6 +155,10 @@ Model dim_products {
 
 ```aml title="dim_dates.model.aml"
 Model dim_dates {
+  type: 'table'
+  table_name: 'ecommerce.dates'
+  data_source_name: 'your_data_source_name'
+
   dimension date {
     label: 'Date'
     type: 'date'
@@ -171,9 +179,12 @@ Model dim_dates {
 
 ### Step 3: Build Dataset with All Relationships
 
+Now connect everything in a dataset. Notice that all relationships are active - Holistics will automatically choose the best path for each query based on what you're trying to analyze.
+
 ```aml title="galaxy_schema.dataset.aml"
 Dataset galaxy_schema {
   label: 'Orders and Inventory Analysis'
+  data_source_name: 'your_data_source_name'
 
   models: [
     fct_orders,

@@ -44,7 +44,8 @@ Let's implement a snowflake dimension for products with category and subcategory
 ```aml title="dim_products.model.aml"
 Model dim_products {
   type: 'table'
-  table_name: 'products'
+  table_name: 'ecommerce.products'
+  data_source_name: 'your_datasource_name'
 
   dimension id {
     label: 'Product ID'
@@ -69,7 +70,8 @@ Model dim_products {
 ```aml title="dim_subcategories.model.aml"
 Model dim_subcategories {
   type: 'table'
-  table_name: 'product_subcategories'
+  table_name: 'ecommerce.product_subcategories'
+  data_source_name: 'your_datasource_name'
 
   dimension id {
     label: 'Subcategory ID'
@@ -94,7 +96,8 @@ Model dim_subcategories {
 ```aml title="dim_categories.model.aml"
 Model dim_categories {
   type: 'table'
-  table_name: 'product_categories'
+  table_name: 'ecommerce.product_categories'
+  data_source_name: 'your_datasource_name'
 
   dimension id {
     label: 'Category ID'
@@ -113,6 +116,9 @@ Model dim_categories {
 ```aml title="snowflake_dataset.dataset.aml"
 // Dataset with snowflake product dimensions
 Dataset product_sales {
+
+  data_source_name: 'your_datasource_name'
+
   models: [fct_sales, dim_products, dim_subcategories, dim_categories]
 
   relationships: [
