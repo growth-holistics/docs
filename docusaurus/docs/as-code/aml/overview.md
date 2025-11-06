@@ -42,7 +42,7 @@ Some common reporting use cases that can be solved easily with AML and AQL inclu
 - [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics)
 - [Nested Aggregation](/as-code/guides/aql-nested-aggregation)
 - [Period comparison](/as-code/guides/aql-period-comparison)
-- [Role-playing dimension](/as-code/guides/extend-role-playing-dimension)
+- [Role-playing dimension](/docs/modeling/modeling-patterns/role-playing-dimensions)
 - ...
 
 Please visit our [Guides](/guides/) for more examples of how to leverage AML and AQL to answer your business questions.

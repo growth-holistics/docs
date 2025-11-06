@@ -1460,3 +1460,8 @@ redirects:
   # Oct 02, 2025: Redirect deprecated aggregate awareness capabilities to the overview page
   - src: /docs/aggregate-awareness/capabilities
     dst: /docs/aggregate-awareness
+
+  # PLEASE ADD NEW REDIRECTS BELOW THIS LINE
+  # Nov 06, 2025: Redirect obsolete role-playing dimension guide to new modeling patterns doc
+  - src: /as-code/guides/extend-role-playing-dimension
+    dst: /docs/modeling/modeling-patterns/role-playing-dimensions
