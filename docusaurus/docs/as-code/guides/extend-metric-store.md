@@ -26,8 +26,7 @@ You can mix both approaches to build a flexible metric store that suits your tea
 
 You can define individual metrics as standalone objects and reference them when needed:
 
-```tsx
-// In metrics.aml
+```aml title="metrics.aml"
 // Define standalone metrics
 Metric total_orders {
   label: "Total Orders"
@@ -63,8 +62,7 @@ Metric aov {
 
 Then extend your dataset with individual metrics:
 
-```tsx
-// In company.dataset.aml
+```aml title = "company.dataset.aml"
 Dataset company {
   // Base dataset definition
   // Omitted for brevity
@@ -83,8 +81,7 @@ Dataset company_with_metrics = company.extend({
 
 For better organization, group related metrics into thematic `PartialDataset` objects. This makes it easier to reuse entire groups of metrics:
 
-```tsx
-// In metrics.aml
+```aml title="metrics.aml"
 // Define individual metrics first
 Metric total_orders {
   label: "Total Orders"
@@ -144,8 +141,7 @@ PartialDataset revenue_metrics {
 
 Now you can reuse these metric groups across different datasets:
 
-```tsx
-// In company.dataset.aml
+```aml title="company.dataset.aml"
 Dataset company {
   // Omitted for brevity
 }
@@ -161,8 +157,7 @@ Dataset company_analytics = company
 
 You can combine both approaches, extending datasets with metric groups and individual metrics:
 
-```tsx
-// In store.dataset.aml
+```aml title="store.dataset.aml" 
 Dataset store {
   // Omitted for brevity
 }
@@ -190,7 +185,7 @@ When you need to reuse the same metric logic across different contexts (e.g., di
 
 Imagine you price products differently for US and UK markets using separate data models. Without parameterization, you'd duplicate the metric definition:
 
-```tsx
+```aml
 // Without parameterization - duplicated logic
 PartialDataset regional_revenue_metrics {
   metric order_value_us {
@@ -215,7 +210,7 @@ Notice the formula is identical except for the product model reference. This dup
 
 Instead, create a function that returns a `PartialDataset` with parameterized metrics:
 
-```tsx
+```aml
 // Declare a function that accepts a product model as parameter
 // highlight-next-line
 Func getRevenueMetrics(product_model: Model) {
@@ -244,8 +239,7 @@ Func getRevenueMetrics(product_model: Model) {
 
 Now you can reuse this metric logic for different regions by passing the appropriate product model:
 
-```tsx
-// In us_data.dataset.aml
+```aml title="us_data.dataset.aml"
 Dataset us_market {
   // Base dataset definition
   // Omitted for brevity
