@@ -14,7 +14,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 When building datasets with multiple models, you may encounter situations where there are multiple possible join paths between two models. This is called path ambiguity, and understanding how Holistics handles it is crucial for building accurate analytics.
 
-For example, you have some models with relationships as below:
+For example, let's say you have an e-commerce dataset with the following models and relationships:
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
@@ -35,7 +35,13 @@ Dataset ecommerce {
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png" width="1683" height="865" />
 
-To answer the question **"Total order quantity by countries"**, you drag in Country Name from `countries` and Total Order Quantity from `order_items`.
+When you set up relationships like this, you'll see ambiguous path indicators in the dataset editor. **This indicator is there to raise awareness, not to block you**, so you can still use the dataset normally. Holistics will automatically resolve the ambiguity for you. 
+
+![](https://media.holistics.io/6117c23c-ambiguous-relationship-indicators.png)
+
+This documentation explains how that resolution works so you can understand which path Holistics chooses and why.
+
+Let's look at a concrete example. Say you want to answer: **"What's the total order quantity by country?"** You'd drag in Country Name from `countries` and Total Order Quantity from `order_items`:
 
 ```aml
 explore {
@@ -48,16 +54,16 @@ explore {
 }
 ```
 
-As you can see, there are two ways to go from `countries` to `order_items`:
+Here's where ambiguity comes in. There are two valid ways to join from `countries` to `order_items`:
 
-- **Path A:** countries → cities → **users → orders → order_items** (by customer country)
-- **Path B:** countries → cities → **merchants → products → order_items** (by merchant country)
+- **Path A:** countries → cities → **users → orders → order_items** (orders by customer country)
+- **Path B:** countries → cities → **merchants → products → order_items** (orders by merchant country)
 
-Each path will produce a different result with different business meanings (total values by users' countries vs. by merchants' countries).
+Each path gives you a different answer with a different business meaning: are you analyzing orders based on where your customers live, or where your merchants operate?
 
 ## How Holistics Resolves Ambiguity Automatically
 
-When multiple paths exist, Holistics intelligently selects the most analytically correct path using a ranking algorithm. You can create datasets with all relationships active, and Holistics will automatically choose the right path at query time.
+When **multiple paths exist**, Holistics intelligently selects the most analytically correct path **using a ranking algorithm**. You can create datasets with all relationships active, and Holistics will automatically choose the right path at query time.
 
 The algorithm works in 4 steps:
 
