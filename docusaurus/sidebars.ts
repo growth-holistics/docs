@@ -545,7 +545,6 @@ const sidebars = {
               items: [
                 "as-code/aml/reusability-guide",
                 "as-code/guides/const-reuse-sql-definitions",
-                "docs/modeling/modeling-patterns/role-playing-dimensions",
                 "as-code/guides/extend-metric-store",
                 "as-code/guides/extend-reuse-modify-expose-data",
                 "as-code/guides/extend-reuse-modify-values",
