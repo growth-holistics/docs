@@ -42,7 +42,7 @@ When you query inventory metrics by product, Holistics intelligently selects the
 
 Holistics automatically selects the first path because **Tier 1 ranks higher than Tier 4**. The direct dimension-to-fact relationship follows the most common and reliable analytics pattern.
 
-For more details on how path selection works, see [Ambiguity in Join Paths](/docs/datasets/dataset-relationships#ambiguity-in-join-paths).
+For more details on how path selection works, see [Path Ambiguity in Dataset](/docs/dataset-path-ambiguity).
 
 ## Step-by-Step Implementation
 
