@@ -4,7 +4,7 @@ date: 2025-11-06
 ---
 
 # 📊 Default Dashboard Template
-We're thrilled to announce that **Default dashboard template** is now available! :tada: :tada:
+We're thrilled to announce that **Default Dashboard Template** is now available! :tada: :tada:
 
 This feature is designed specifically for admins who need to enforce brand standards and best practices across their entire organization.
 
